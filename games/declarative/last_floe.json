@@ -10,384 +10,418 @@
   "allows_join_mid_match": false,
   "server_code": "const game = {\n  ROW_LENGTHS: [7,8,7,8,7,8,7,8],\n  DIRS: [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]],\n  penguinsFor: function(n){ if(n===2) return 4; if(n===3) return 3; return 2; },\n  buildPositions: function(){\n    var pos=[]; var lens=this.ROW_LENGTHS;\n    for(var r=0;r<8;r++) for(var c=0;c<lens[r];c++) pos.push({id:pos.length,row:r,col:c,q:c-Math.floor(r/2),r:r});\n    return pos;\n  },\n  tileById: function(state,id){ return state.tiles[id]||null; },\n  at: function(state,q,r){\n    var id=state.coordToId[q+','+r];\n    if(id===undefined||id===null) return null;\n    return state.tiles[id];\n  },\n  isOpen: function(t){ return !!t && !t.removed && t.penguin===-1; },\n  clone: function(s){ return JSON.parse(JSON.stringify(s)); },\n  legalPlacements: function(state,idx){\n    if(state.phase!=='placement'||state.finished||state.currentPlayer!==idx) return [];\n    if(state.penguinsPlaced[idx]>=state.penguinsPerPlayer) return [];\n    var out=[];\n    for(var i=0;i<state.tiles.length;i++){var t=state.tiles[i]; if(!t.removed&&t.penguin===-1&&t.fish===1) out.push(t.id);}\n    return out;\n  },\n  destinations: function(state,id,idx){\n    if(state.phase!=='movement'||state.finished) return [];\n    var start=state.tiles[id];\n    if(!start||start.removed||start.penguin!==idx) return [];\n    var res=[];\n    for(var d=0;d<this.DIRS.length;d++){\n      var q=start.q+this.DIRS[d][0], r=start.r+this.DIRS[d][1];\n      while(true){var t=this.at(state,q,r); if(!this.isOpen(t)) break; res.push(t.id); q+=this.DIRS[d][0]; r+=this.DIRS[d][1];}\n    }\n    return res;\n  },\n  movesByFrom: function(state,idx){\n    var m={};\n    if(state.phase!=='movement'||state.finished) return m;\n    for(var i=0;i<state.tiles.length;i++){var t=state.tiles[i]; if(!t.removed&&t.penguin===idx){var d=this.destinations(state,t.id,idx); if(d.length) m[t.id]=d;}}\n    return m;\n  },\n  allMoves: function(state,idx){\n    var by=this.movesByFrom(state,idx); var out=[];\n    for(var f in by){var arr=by[f]; for(var i=0;i<arr.length;i++) out.push({from:Number(f),to:arr[i]});}\n    return out;\n  },\n  canMove: function(state,idx){\n    if(state.phase!=='movement'||state.finished) return false;\n    for(var i=0;i<state.tiles.length;i++){var t=state.tiles[i]; if(!t.removed&&t.penguin===idx&&this.destinations(state,t.id,idx).length) return true;}\n    return false;\n  },\n  payoutsFor: function(state,ctx){\n    var humans=ctx.players.filter(function(p){return p.kind==='human';});\n    var pay={}; var pot=ctx.pot||0;\n    humans.forEach(function(p){pay[p.id]=0;});\n    if(!humans.length) return pay;\n    var best=Math.max.apply(null,state.scores);\n    var overallWinners=[];\n    for(var i=0;i<state.scores.length;i++) if(state.scores[i]===best) overallWinners.push(i);\n    var humanWinners=overallWinners.filter(function(idx){return ctx.players[idx]&&ctx.players[idx].kind==='human';});\n    var recipients=humanWinners.length?humanWinners.slice():null;\n    if(!recipients){\n      var hb=-Infinity;\n      for(var j=0;j<humans.length;j++){var idx2=ctx.players.findIndex(function(p){return p.id===humans[j].id;}); var s=state.scores[idx2]; if(s>hb) hb=s;}\n      recipients=[];\n      for(var k=0;k<humans.length;k++){var ix=ctx.players.findIndex(function(p){return p.id===humans[k].id;}); if(state.scores[ix]===hb) recipients.push(ix);}\n    }\n    var recIds=recipients.map(function(idx){return ctx.players[idx].id;});\n    recIds.sort();\n    var share=Math.floor(pot/recIds.length); var rem=pot-share*recIds.length;\n    for(var a=0;a<recIds.length;a++) pay[recIds[a]]=share+(a<rem?1:0);\n    return pay;\n  },\n  finishState: function(state){\n    var n=this.clone(state);\n    if(n.finished) return n;\n    for(var i=0;i<n.tiles.length;i++){var t=n.tiles[i]; if(!t.removed&&t.penguin>=0) n.scores[t.penguin]+=t.fish;}\n    n.finished=true; n.phase='finished';\n    var best=Math.max.apply(null,n.scores);\n    n.winners=[];\n    for(var j=0;j<n.scores.length;j++) if(n.scores[j]===best) n.winners.push(j);\n    n.winner=n.winners.length===1?n.winners[0]:null;\n    return n;\n  },\n  advanceMovement: function(state){\n    var n=this.clone(state);\n    for(var i=0;i<n.playerCount;i++){ if(this.canMove(n,n.currentPlayer)) return n; n.currentPlayer=(n.currentPlayer+1)%n.playerCount; }\n    return this.finishState(n);\n  },\n  newMatch: function(ctx){\n    var n=ctx.players.length;\n    var pos=this.buildPositions();\n    var bag=[];\n    for(var i=0;i<30;i++) bag.push(1);\n    for(var j=0;j<20;j++) bag.push(2);\n    for(var k=0;k<10;k++) bag.push(3);\n    for(var s=bag.length-1;s>0;s--){var r=Math.floor(ctx.random()*(s+1)); var tmp=bag[s]; bag[s]=bag[r]; bag[r]=tmp;}\n    var tiles=pos.map(function(p,i){return {id:p.id,row:p.row,col:p.col,q:p.q,r:p.r,fish:bag[i],removed:false,penguin:-1};});\n    var coordToId={};\n    tiles.forEach(function(t){coordToId[t.q+','+t.r]=t.id;});\n    var ppp=this.penguinsFor(n);\n    var state={playerCount:n,phase:'placement',currentPlayer:0,tiles:tiles,coordToId:coordToId,scores:[],penguinsPlaced:[],penguinsPerPlayer:ppp,finished:false,winner:null,winners:[]};\n    for(var a=0;a<n;a++){state.scores.push(0); state.penguinsPlaced.push(0);}\n    return {state:state, turn:[ctx.players[0].id]};\n  },\n  applyMove: function(state,playerId,move,ctx){\n    var idx=ctx.players.findIndex(function(p){return p.id===playerId;});\n    if(idx<0) throw new InvalidMove('unknown player');\n    if(state.finished) throw new InvalidMove('game over');\n    if(state.currentPlayer!==idx) throw new InvalidMove('not your turn');\n    if(!move||typeof move!=='object') throw new InvalidMove('bad move');\n    var n;\n    if(move.kind==='place'){\n      if(state.phase!=='placement') throw new InvalidMove('not placement');\n      var id=move.id;\n      if(!Number.isInteger(id)||id<0||id>=state.tiles.length) throw new InvalidMove('bad tile');\n      var ok=this.legalPlacements(state,idx).indexOf(id)>=0;\n      if(!ok) throw new InvalidMove('choose an empty 1-fish tile');\n      n=this.clone(state);\n      n.tiles[id].penguin=idx;\n      n.penguinsPlaced[idx]++;\n      if(n.penguinsPlaced.every(function(x){return x===n.penguinsPerPlayer;})){n.phase='movement'; n.currentPlayer=0; n=this.advanceMovement(n);}\n      else n.currentPlayer=(idx+1)%n.playerCount;\n    } else if(move.kind==='move'||(move.from!==undefined&&move.to!==undefined)){\n      if(state.phase!=='movement') throw new InvalidMove('not movement');\n      var from=move.from, to=move.to;\n      if(!Number.isInteger(from)||!Number.isInteger(to)) throw new InvalidMove('bad move');\n      var dests=this.destinations(state,from,idx);\n      if(dests.indexOf(to)<0) throw new InvalidMove('illegal slide');\n      n=this.clone(state);\n      n.scores[idx]+=n.tiles[from].fish;\n      n.tiles[from].penguin=-1; n.tiles[from].removed=true;\n      n.tiles[to].penguin=idx;\n      n.currentPlayer=(idx+1)%n.playerCount;\n      n=this.advanceMovement(n);\n    } else if(move.kind==='pass'){\n      if(state.phase!=='movement') throw new InvalidMove('cannot pass');\n      if(this.canMove(state,idx)) throw new InvalidMove('you have a move');\n      n=this.clone(state);\n      n.currentPlayer=(idx+1)%n.playerCount;\n      n=this.advanceMovement(n);\n    } else throw new InvalidMove('unknown move');\n    if(n.finished) return {state:n, turn:null, payouts:this.payoutsFor(n,ctx)};\n    return {state:n, turn:[ctx.players[n.currentPlayer].id]};\n  },\n  computerMove: function(state,playerId,ctx){\n    var idx=ctx.players.findIndex(function(p){return p.id===playerId;});\n    if(state.phase==='placement'){\n      var ids=this.legalPlacements(state,idx);\n      var best=null,bs=-Infinity;\n      for(var i=0;i<ids.length;i++){var t=state.tiles[ids[i]]; var nb=0; for(var d=0;d<this.DIRS.length;d++){var u=this.at(state,t.q+this.DIRS[d][0],t.r+this.DIRS[d][1]); if(this.isOpen(u)) nb++;} var sc=nb*10+ctx.random()*3; if(sc>bs){bs=sc; best=ids[i];}}\n      return {kind:'place',id:best};\n    }\n    var all=this.allMoves(state,idx);\n    if(!all.length) return {kind:'pass'};\n    var bm=null,bms=-Infinity;\n    for(var k=0;k<all.length;k++){var m=all[k]; var from=state.tiles[m.from], to=state.tiles[m.to]; var esc=0; for(var e=0;e<this.DIRS.length;e++){var v=this.at(state,to.q+this.DIRS[e][0],to.r+this.DIRS[e][1]); if(this.isOpen(v)&&v.id!==m.from) esc++;} var s2=from.fish*100+to.fish*8+esc*15+ctx.random()*4; if(s2>bms){bms=s2; bm=m;}}\n    return {kind:'move',from:bm.from,to:bm.to};\n  },\n  randomMove: function(state,playerId,ctx){\n    var idx=ctx.players.findIndex(function(p){return p.id===playerId;});\n    if(state.phase==='placement'){var ids=this.legalPlacements(state,idx); return {kind:'place',id:ids[Math.floor(ctx.random()*ids.length)]};}\n    var all=this.allMoves(state,idx);\n    if(!all.length) return {kind:'pass'};\n    var m=all[Math.floor(ctx.random()*all.length)];\n    return {kind:'move',from:m.from,to:m.to};\n  },\n  viewFor: function(state,playerId,ctx){\n    var idx=playerId?ctx.players.findIndex(function(p){return p.id===playerId;}):-1;\n    var v=this.clone(state);\n    delete v.coordToId;\n    var legal={placements:[],moves:{}};\n    if(idx>=0&&!state.finished&&state.currentPlayer===idx){\n      if(state.phase==='placement') legal.placements=this.legalPlacements(state,idx);\n      else legal.moves=this.movesByFrom(state,idx);\n    }\n    v.legal=legal;\n    return v;\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 500,
-      "height": 470,
-      "camera_enabled": false
-    },
+    "assets": {},
     "boards": [
       {
-        "id": "board",
-        "x": 10,
-        "y": 100,
-        "width": 480,
-        "height": 360,
-        "kind": "graph",
+        "alternate_color": "#25484a",
         "cells": [
           {
             "id": "0",
-            "x": 61.5,
-            "y": 25
+            "x": 29.0,
+            "y": 27
           },
           {
             "id": "1",
-            "x": 120.5,
-            "y": 25
+            "x": 80.0,
+            "y": 27
           },
           {
             "id": "2",
-            "x": 179.5,
-            "y": 25
+            "x": 131.0,
+            "y": 27
           },
           {
             "id": "3",
-            "x": 238.5,
-            "y": 25
+            "x": 182.0,
+            "y": 27
           },
           {
             "id": "4",
-            "x": 297.5,
-            "y": 25
+            "x": 233.0,
+            "y": 27
           },
           {
             "id": "5",
-            "x": 356.5,
-            "y": 25
+            "x": 284.0,
+            "y": 27
           },
           {
             "id": "6",
-            "x": 415.5,
-            "y": 25
+            "x": 335.0,
+            "y": 27
           },
           {
             "id": "7",
-            "x": 32,
+            "x": 54.5,
             "y": 68
           },
           {
             "id": "8",
-            "x": 91,
+            "x": 105.5,
             "y": 68
           },
           {
             "id": "9",
-            "x": 150,
+            "x": 156.5,
             "y": 68
           },
           {
             "id": "10",
-            "x": 209,
+            "x": 207.5,
             "y": 68
           },
           {
             "id": "11",
-            "x": 268,
+            "x": 258.5,
             "y": 68
           },
           {
             "id": "12",
-            "x": 327,
+            "x": 309.5,
             "y": 68
           },
           {
             "id": "13",
-            "x": 386,
+            "x": 360.5,
             "y": 68
           },
           {
             "id": "14",
-            "x": 445,
+            "x": 411.5,
             "y": 68
           },
           {
             "id": "15",
-            "x": 61.5,
-            "y": 111
+            "x": 29.0,
+            "y": 109
           },
           {
             "id": "16",
-            "x": 120.5,
-            "y": 111
+            "x": 80.0,
+            "y": 109
           },
           {
             "id": "17",
-            "x": 179.5,
-            "y": 111
+            "x": 131.0,
+            "y": 109
           },
           {
             "id": "18",
-            "x": 238.5,
-            "y": 111
+            "x": 182.0,
+            "y": 109
           },
           {
             "id": "19",
-            "x": 297.5,
-            "y": 111
+            "x": 233.0,
+            "y": 109
           },
           {
             "id": "20",
-            "x": 356.5,
-            "y": 111
+            "x": 284.0,
+            "y": 109
           },
           {
             "id": "21",
-            "x": 415.5,
-            "y": 111
+            "x": 335.0,
+            "y": 109
           },
           {
             "id": "22",
-            "x": 32,
-            "y": 154
+            "x": 54.5,
+            "y": 150
           },
           {
             "id": "23",
-            "x": 91,
-            "y": 154
+            "x": 105.5,
+            "y": 150
           },
           {
             "id": "24",
-            "x": 150,
-            "y": 154
+            "x": 156.5,
+            "y": 150
           },
           {
             "id": "25",
-            "x": 209,
-            "y": 154
+            "x": 207.5,
+            "y": 150
           },
           {
             "id": "26",
-            "x": 268,
-            "y": 154
+            "x": 258.5,
+            "y": 150
           },
           {
             "id": "27",
-            "x": 327,
-            "y": 154
+            "x": 309.5,
+            "y": 150
           },
           {
             "id": "28",
-            "x": 386,
-            "y": 154
+            "x": 360.5,
+            "y": 150
           },
           {
             "id": "29",
-            "x": 445,
-            "y": 154
+            "x": 411.5,
+            "y": 150
           },
           {
             "id": "30",
-            "x": 61.5,
-            "y": 197
+            "x": 29.0,
+            "y": 191
           },
           {
             "id": "31",
-            "x": 120.5,
-            "y": 197
+            "x": 80.0,
+            "y": 191
           },
           {
             "id": "32",
-            "x": 179.5,
-            "y": 197
+            "x": 131.0,
+            "y": 191
           },
           {
             "id": "33",
-            "x": 238.5,
-            "y": 197
+            "x": 182.0,
+            "y": 191
           },
           {
             "id": "34",
-            "x": 297.5,
-            "y": 197
+            "x": 233.0,
+            "y": 191
           },
           {
             "id": "35",
-            "x": 356.5,
-            "y": 197
+            "x": 284.0,
+            "y": 191
           },
           {
             "id": "36",
-            "x": 415.5,
-            "y": 197
+            "x": 335.0,
+            "y": 191
           },
           {
             "id": "37",
-            "x": 32,
-            "y": 240
+            "x": 54.5,
+            "y": 232
           },
           {
             "id": "38",
-            "x": 91,
-            "y": 240
+            "x": 105.5,
+            "y": 232
           },
           {
             "id": "39",
-            "x": 150,
-            "y": 240
+            "x": 156.5,
+            "y": 232
           },
           {
             "id": "40",
-            "x": 209,
-            "y": 240
+            "x": 207.5,
+            "y": 232
           },
           {
             "id": "41",
-            "x": 268,
-            "y": 240
+            "x": 258.5,
+            "y": 232
           },
           {
             "id": "42",
-            "x": 327,
-            "y": 240
+            "x": 309.5,
+            "y": 232
           },
           {
             "id": "43",
-            "x": 386,
-            "y": 240
+            "x": 360.5,
+            "y": 232
           },
           {
             "id": "44",
-            "x": 445,
-            "y": 240
+            "x": 411.5,
+            "y": 232
           },
           {
             "id": "45",
-            "x": 61.5,
-            "y": 283
+            "x": 29.0,
+            "y": 273
           },
           {
             "id": "46",
-            "x": 120.5,
-            "y": 283
+            "x": 80.0,
+            "y": 273
           },
           {
             "id": "47",
-            "x": 179.5,
-            "y": 283
+            "x": 131.0,
+            "y": 273
           },
           {
             "id": "48",
-            "x": 238.5,
-            "y": 283
+            "x": 182.0,
+            "y": 273
           },
           {
             "id": "49",
-            "x": 297.5,
-            "y": 283
+            "x": 233.0,
+            "y": 273
           },
           {
             "id": "50",
-            "x": 356.5,
-            "y": 283
+            "x": 284.0,
+            "y": 273
           },
           {
             "id": "51",
-            "x": 415.5,
-            "y": 283
+            "x": 335.0,
+            "y": 273
           },
           {
             "id": "52",
-            "x": 32,
-            "y": 326
+            "x": 54.5,
+            "y": 314
           },
           {
             "id": "53",
-            "x": 91,
-            "y": 326
+            "x": 105.5,
+            "y": 314
           },
           {
             "id": "54",
-            "x": 150,
-            "y": 326
+            "x": 156.5,
+            "y": 314
           },
           {
             "id": "55",
-            "x": 209,
-            "y": 326
+            "x": 207.5,
+            "y": 314
           },
           {
             "id": "56",
-            "x": 268,
-            "y": 326
+            "x": 258.5,
+            "y": 314
           },
           {
             "id": "57",
-            "x": 327,
-            "y": 326
+            "x": 309.5,
+            "y": 314
           },
           {
             "id": "58",
-            "x": 386,
-            "y": 326
+            "x": 360.5,
+            "y": 314
           },
           {
             "id": "59",
-            "x": 445,
-            "y": 326
+            "x": 411.5,
+            "y": 314
           }
         ],
         "color": "#19383b",
-        "alternate_color": "#25484a",
-        "line_color": "#63878b"
+        "height": 338,
+        "id": "board",
+        "kind": "graph",
+        "line_color": "#63878b",
+        "width": 440,
+        "x": 8,
+        "y": 120
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
+      "ice": {
+        "shape": "hex",
+        "width": 55,
+        "height": 51,
+        "font_size": 23,
+        "color": "#c8e5ec",
+        "text_color": "#122735",
+        "border_color": "#6b9eac",
+        "action_outline": "none"
+      },
       "seat0": {
-        "shape": "circle",
-        "width": 40,
-        "height": 40,
         "color": "#7bb8ff",
-        "text_color": "#111c23"
+        "height": 34,
+        "shape": "circle",
+        "text_color": "#111c23",
+        "width": 34,
+        "font_size": 16,
+        "action_outline": "ellipse"
       },
       "seat1": {
-        "shape": "circle",
-        "width": 40,
-        "height": 40,
         "color": "#ffdc70",
-        "text_color": "#111c23"
+        "height": 34,
+        "shape": "circle",
+        "text_color": "#111c23",
+        "width": 34,
+        "font_size": 16,
+        "action_outline": "ellipse"
       },
       "seat2": {
-        "shape": "circle",
-        "width": 40,
-        "height": 40,
         "color": "#ff899b",
-        "text_color": "#111c23"
+        "height": 34,
+        "shape": "circle",
+        "text_color": "#111c23",
+        "width": 34,
+        "font_size": 16,
+        "action_outline": "ellipse"
       },
       "seat3": {
-        "shape": "circle",
-        "width": 40,
-        "height": 40,
         "color": "#80deaf",
-        "text_color": "#111c23"
-      },
-      "ice": {
+        "height": 34,
         "shape": "circle",
-        "width": 45,
-        "height": 39,
-        "color": "#d8f0f5",
-        "text_color": "#172743"
+        "text_color": "#111c23",
+        "width": 34,
+        "font_size": 16,
+        "action_outline": "ellipse"
+      },
+      "legal_ice": {
+        "shape": "hex",
+        "width": 55,
+        "height": 51,
+        "font_size": 23,
+        "color": "#dcffc5",
+        "text_color": "#122735",
+        "border_color": "#356d4b",
+        "action_outline": "none"
       }
     },
-    "assets": {},
     "strings": {
-      "server_unknown_player": "unknown player",
-      "server_game_over": "game over",
-      "server_not_your_turn": "not your turn",
       "server_bad_move": "bad move",
-      "server_not_placement": "not placement",
       "server_bad_tile": "bad tile",
-      "server_choose_an_empty_1_fish_tile": "choose an empty 1-fish tile",
-      "server_not_movement": "not movement",
-      "server_illegal_slide": "illegal slide",
       "server_cannot_pass": "cannot pass",
+      "server_choose_an_empty_1_fish_tile": "choose an empty 1-fish tile",
+      "server_game_over": "game over",
+      "server_illegal_slide": "illegal slide",
+      "server_not_movement": "not movement",
+      "server_not_placement": "not placement",
+      "server_not_your_turn": "not your turn",
+      "server_unknown_move": "unknown move",
+      "server_unknown_player": "unknown player",
       "server_you_have_a_move": "you have a move",
-      "server_unknown_move": "unknown move"
+      "seat_name": "Player {seat}",
+      "your_turn": "Your turn · {name}",
+      "turn": "{name}’s turn",
+      "wins": "{name} wins",
+      "draw": "Draw · equal fish totals",
+      "ended": "Match ended",
+      "score": "{seat} · {name} · {fish}",
+      "final_fish": "Final scores include fish under penguins.",
+      "placing": "Placing penguins",
+      "sliding": "Sliding penguins",
+      "place": "Place penguin {number} of 2 on marked ice",
+      "select": "Choose an outlined penguin",
+      "destination": "Choose marked ice · collect {fish} from here",
+      "place_floe": "Place on floe {floe} · {fish} fish",
+      "slide_floe": "Slide to floe {floe} · {fish} fish",
+      "floe": "Floe {floe} · {fish} fish",
+      "penguin": "{name}’s penguin on floe {floe} · {fish} fish"
     },
-    "ui_code": "const KIND = \"last_floe\";\nconst baseLastFloeGameUI = {\n  reduce(message, previous) {\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const view = match.view || match.state;\n    const click = message.event?.type === \"tap\" ? message.event.id : \"\";\n    const actor = match.acting_for_player_index;\n    const turn = view.currentPlayer;\n    const over = match.status === \"over\" || view.finished;\n    const active = !over && !match.replay && actor === turn &&\n      match.turn_of_player_indices?.includes(actor);\n    const name = seat => match.players?.[seat]?.name || \"Player \" + (seat + 1);\n    const scene = {pieces:[], targets:[], controls:[], labels:[]};\n    const offers = new Map();\n    const label = (id,text,y,font_size) => scene.labels.push({id,text,x:12,y,font_size});\n    const button = (id,text,move) => {\n      scene.controls.push({id,kind:\"button\",label:text});\n      if (move) offers.set(id,move);\n    };\n    const piece = (id,type,board,cell,extra = {}) => scene.pieces.push({\n      id,type,board,position:{cell:String(cell)},actions:[],...extra\n    });\n    const target = (cell,move,preview) => {\n      const id = \"to_\"+cell;\n      const aria_label = KIND === \"last_floe\" ? \"Floe \" + (cell+1) :\n        \"Row \" + (Math.floor(cell/SIZE)+1) + \", column \" + (cell%SIZE+1);\n      scene.targets.push({id,board:\"board\",position:{cell:String(cell)},label:\"•\",aria_label,\n        ...(preview ? {preview} : {})});\n      offers.set(id,move);\n    };\n    label(\"turn\",over ? (view.winners || []).map(name).join(\", \") || \"Game over\" :\n      active ? name(turn)+\" · Your turn\" : \"Waiting for \"+name(turn),14,24);\n    label(\"scores\",(view.scores || []).slice(0,match.players?.length).map((score,i) =>\n      name(i)+\": \"+score).join(\"  ·  \"),46,16);\n    const local = previous?.moveCount === match.move_count && previous.actor === actor\n      ? {...previous} : {moveCount:match.move_count,actor};\n    if (KIND === \"last_floe\") {\n      const legal = view.legal || {placements:[],moves:{}};\n      const sources = legal.moves || {};\n      if (active && /^penguin_\\d+$/.test(click || \"\")) {\n        const source = Number(click.slice(8));\n        if (sources[source]?.length) local.from = source;\n      }\n      label(\"phase\",view.phase === \"placement\" ? \"Place on a one-fish floe\" :\n        local.from == null ? \"Select a penguin\" : \"Select a destination\",75,17);\n      for (const tile of view.tiles) {\n        if (tile.removed) continue;\n        piece(\"tile_\"+tile.id,\"ice\",\"board\",tile.id,{text:String(tile.fish)});\n        if (tile.penguin >= 0) piece(\"penguin_\"+tile.id,\"seat\"+tile.penguin,\"board\",tile.id,{\n          text:\"🐧\"+tile.fish,z:2,selected:tile.id === local.from,\n          actions:active && sources[tile.id]?.length ? [\"tap\"] : []\n        });\n      }\n      if (active && view.phase === \"placement\") {\n        for (const id of legal.placements) target(id,{kind:\"place\",id});\n      } else if (active) {\n        for (const to of sources[local.from] || []) target(to,{kind:\"move\",from:local.from,to});\n        if (!Object.keys(sources).length) button(\"pass\",\"No slides left — pass\",{kind:\"pass\"});\n      }\n    } else {\n      for (const [row,line] of view.board.entries()) {\n        for (const [col,color] of line.entries()) {\n          if (color >= 0) piece(\"square_\"+row+\"_\"+col,\"seat\"+color,\"board\",row*SIZE+col);\n        }\n      }\n      if (active) {\n        const pick = /^pick_(\\d+)_(\\d+)$/.exec(click || \"\");\n        if (pick && view.colorOwners[Number(pick[1])] === turn && view.available[Number(pick[1])][Number(pick[2])]) {\n          local.color = Number(pick[1]);\n          local.piece = Number(pick[2]);\n          local.ori = 0;\n        }\n        const orientations = ORIENTS[local.piece];\n        label(\"phase\",orientations ? \"Choose an outlined placement\" : \"Choose a piece below the board\",75,17);\n        if (orientations) {\n          if (click === \"rotate\") local.ori = (local.ori+1)%orientations.length;\n          button(\"rotate\",\"Next orientation\");\n          const shape = orientations[local.ori];\n          for (const [r,c] of shape) piece(\"preview_\"+r+\"_\"+c,\"seat\"+local.color,\"tray\",r*5+c);\n          for (let row=0;row<SIZE;row++) for(let col=0;col<SIZE;col++) {\n            if (isLegal(view.board,view.available,view.colorOwners,local.color,local.piece,shape,row,col)) {\n              target(row*SIZE+col,{color:local.color,piece:local.piece,ori:local.ori,row,col});\n            }\n          }\n        }\n        const colors = [\"Blue\",\"Gold\",\"Red\",\"Green\"];\n        view.colorOwners.forEach((owner,color) => {\n          if (owner !== turn) return;\n          view.available[color].forEach((available,index) => {\n            if (available) button(\"pick_\"+color+\"_\"+index,colors[color]+\" \"+(index+1));\n          });\n        });\n        button(\"pass\",\"Pass\",{pass:true});\n      }\n    }\n    const result = {scene,local_state:local};\n    if (offers.has(click)) result.make_move = offers.get(click);\n    return result;\n  }\n};\n\n\n// LAST_FLOE_MOTION_BEGIN\nconst gameUI = {\n  reduce(message, previous) {\n    const frame = baseLastFloeGameUI.reduce(message, previous);\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const view = match.view || match.state || {};\n    const viewer = match.my_player_index;\n    const adjacent = message.type === \"state_changed\" &&\n      Number.isSafeInteger(previous?.motion_move_count) &&\n      Number.isSafeInteger(match.move_count) &&\n      previous.motion_move_count + 1 === match.move_count &&\n      previous.motion_viewer === viewer;\n    const oldPositions = previous?.motion_positions || {};\n    const oldOwners = previous?.motion_owners || {};\n    const currentTiles = new Map((view.tiles || []).map(tile => [String(tile.id),tile]));\n    const animations = [];\n    if (adjacent) {\n      for (const tile of view.tiles || []) {\n        if (tile.removed || tile.penguin < 0) continue;\n        const id = `penguin_${tile.id}`;\n        if (oldPositions[id]) continue;\n        const source = Object.entries(oldOwners).find(([tileId,owner]) => {\n          const current = currentTiles.get(tileId);\n          return owner === tile.penguin && current?.removed && current.penguin < 0;\n        });\n        const from = source && oldPositions[`penguin_${source[0]}`];\n        animations.push({piece_id:id,key:`floe-${match.move_count}-${tile.id}`,\n          from:from\n            ?{board:from.board,position:from.position,scale:1,opacity:1}\n            :{board:\"board\",position:{cell:String(tile.id)},scale:.08,opacity:0},\n          duration_ms:520});\n      }\n    }\n    if (animations.length) frame.animations = animations;\n    const positions = Object.fromEntries((frame.scene.pieces || []).map(piece =>\n      [piece.id,{board:piece.board,position:{...(piece.position || {})}}]));\n    const owners = Object.fromEntries((view.tiles || []).filter(tile =>\n      !tile.removed && tile.penguin >= 0).map(tile => [String(tile.id),tile.penguin]));\n    frame.local_state = {...(frame.local_state || {}),motion_move_count:match.move_count,\n      motion_viewer:viewer,motion_positions:positions,motion_owners:owners};\n    return frame;\n  }\n};\n",
-    "motion": {
-      "move_ms": 520,
-      "easing": "ease-out"
+    "ui_code": "const SEAT_COLORS = [\"#7bb8ff\", \"#ffdc70\", \"#ff899b\", \"#80deaf\"];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const view = match.view || match.state;\n    const tap = message.event?.type === \"tap\" ? message.event.id : null;\n    const actor = match.acting_for_player_index;\n    const turn = view.currentPlayer;\n    const over = view.finished || match.status === \"over\";\n    const active = !over && !match.replay && actor === turn &&\n      match.turn_of_player_indices?.includes(actor);\n    const placing = view.phase === \"placement\";\n    const sources = view.legal?.moves || {};\n    const placements = new Set(active ? view.legal?.placements : []);\n    const t = (key, values = {}) =>\n      match.strings[key].replace(/\\{(\\w+)\\}/g, (_, field) => values[field]);\n    const name = seat => match.players?.[seat]?.name || t(\"seat_name\", {seat:seat + 1});\n    const shortName = (seat, limit) => {\n      const chars = Array.from(name(seat));\n      return chars.length > limit ? chars.slice(0, limit - 1).join(\"\") + \"…\" : name(seat);\n    };\n\n    const sameTurn = previous?.moveCount === match.move_count && previous.actor === actor;\n    let from = active && sameTurn && sources[previous.from]?.length ? previous.from : null;\n    const origin = /^penguin_(\\d+)$/.exec(tap || \"\");\n    if (active && origin && sources[Number(origin[1])]?.length) {\n      const cell = Number(origin[1]);\n      from = from === cell ? null : cell;\n    }\n    const destinations = new Set(sources[from]);\n    const scene = {pieces:[], labels:[]};\n    const label = (id, text, x, y, font_size, color = \"#eef8ff\") =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, tile, text, aria_label, actions, extra = {}) =>\n      scene.pieces.push({id, type, board:\"board\", position:{cell:String(tile.id)},\n        text, aria_label, actions, ...extra});\n\n    const winners = view.winners || [];\n    const status = over\n      ? winners.length === 1 ? t(\"wins\", {name:shortName(winners[0], 21)})\n        : winners.length > 1 ? t(\"draw\") : t(\"ended\")\n      : active ? t(\"your_turn\", {name:shortName(turn, 18)})\n        : t(\"turn\", {name:shortName(turn, 21)});\n    label(\"status\", status, 14, 9, 25, over ? \"#eef8ff\" : SEAT_COLORS[turn]);\n    view.scores.forEach((score, seat) => {\n      const marker = over ? winners.includes(seat) ? \"★ \" : \"\" : seat === turn ? \"› \" : \"\";\n      label(\"score_\" + seat, marker + t(\"score\", {seat:seat + 1, name:shortName(seat, 12), fish:score}),\n        14 + 220 * (seat % 2), 43 + 24 * Math.floor(seat / 2), 18, SEAT_COLORS[seat]);\n    });\n\n    const hint = over ? view.finished ? t(\"final_fish\") : \"\"\n      : !active ? t(placing ? \"placing\" : \"sliding\")\n      : placing ? t(\"place\", {number:view.penguinsPlaced[turn] + 1})\n      : from === null ? t(\"select\") : t(\"destination\", {fish:view.tiles[from].fish});\n    if (hint) label(\"hint\", hint, 14, 96, 19);\n\n    let move;\n    for (const tile of view.tiles) {\n      if (tile.removed) continue;\n      const fish = String(tile.fish);\n      const place = placements.has(tile.id);\n      const slide = destinations.has(tile.id);\n      const enabled = place || slide;\n      const floeId = \"floe_\" + tile.id;\n      piece(floeId, enabled ? \"legal_ice\" : \"ice\", tile, tile.penguin < 0 ? fish : \"\",\n        t(place ? \"place_floe\" : slide ? \"slide_floe\" : \"floe\", {floe:tile.id + 1, fish:tile.fish}),\n        enabled ? [\"tap\"] : []);\n      if (tap === floeId && enabled) {\n        move = place ? {kind:\"place\", id:tile.id} : {kind:\"move\", from, to:tile.id};\n      }\n      if (tile.penguin >= 0) {\n        const movable = active && !!sources[tile.id]?.length;\n        piece(\"penguin_\" + tile.id, \"seat\" + tile.penguin, tile, (tile.penguin + 1) + \"·\" + fish,\n          t(\"penguin\", {name:name(tile.penguin), floe:tile.id + 1, fish:tile.fish}),\n          movable ? [\"tap\"] : [], {z:2, selected:tile.id === from});\n      }\n    }\n\n    const result = {scene, local_state:{moveCount:match.move_count, actor, from}};\n    if (move) result.make_move = move;\n    return result;\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "camera_enabled": false,
+      "height": 466,
+      "width": 456
     }
   },
   "unit_tests": {
@@ -12572,7 +12606,24 @@
         "server_illegal_slide": "Jugada no válida",
         "server_cannot_pass": "Jugada no válida",
         "server_you_have_a_move": "Jugada no válida",
-        "server_unknown_move": "Jugada no válida"
+        "server_unknown_move": "Jugada no válida",
+        "seat_name": "Jugador {seat}",
+        "your_turn": "Tu turno · {name}",
+        "turn": "Turno de {name}",
+        "wins": "Gana {name}",
+        "draw": "Empate en peces",
+        "ended": "Partida terminada",
+        "score": "{seat} · {name} · {fish}",
+        "final_fish": "El total incluye los peces bajo los pingüinos.",
+        "placing": "Colocando pingüinos",
+        "sliding": "Deslizando pingüinos",
+        "place": "Coloca el pingüino {number} de 2 en hielo marcado",
+        "select": "Elige un pingüino con borde",
+        "destination": "Elige hielo marcado · recoge {fish} aquí",
+        "place_floe": "Coloca en el témpano {floe} · {fish} peces",
+        "slide_floe": "Desliza al témpano {floe} · {fish} peces",
+        "floe": "Témpano {floe} · {fish} peces",
+        "penguin": "Pingüino de {name} en el témpano {floe} · {fish} peces"
       }
     },
     "fr": {
@@ -12596,7 +12647,24 @@
         "server_illegal_slide": "Coup illégal",
         "server_cannot_pass": "Coup illégal",
         "server_you_have_a_move": "Coup illégal",
-        "server_unknown_move": "Coup illégal"
+        "server_unknown_move": "Coup illégal",
+        "seat_name": "Joueur {seat}",
+        "your_turn": "À vous · {name}",
+        "turn": "Tour de {name}",
+        "wins": "{name} gagne",
+        "draw": "Égalité de poissons",
+        "ended": "Partie terminée",
+        "score": "{seat} · {name} · {fish}",
+        "final_fish": "Le total inclut les poissons sous les manchots.",
+        "placing": "Placement des manchots",
+        "sliding": "Déplacement des manchots",
+        "place": "Placez le manchot {number} sur 2 sur la glace marquée",
+        "select": "Choisissez un manchot encadré",
+        "destination": "Glace marquée · prenez {fish} poissons ici",
+        "place_floe": "Placez sur la case {floe} · {fish} poissons",
+        "slide_floe": "Glissez vers la case {floe} · {fish} poissons",
+        "floe": "Case {floe} · {fish} poissons",
+        "penguin": "Manchot de {name} sur la case {floe} · {fish} poissons"
       }
     },
     "de": {
@@ -12620,7 +12688,24 @@
         "server_illegal_slide": "Ungültiger Zug",
         "server_cannot_pass": "Ungültiger Zug",
         "server_you_have_a_move": "Ungültiger Zug",
-        "server_unknown_move": "Ungültiger Zug"
+        "server_unknown_move": "Ungültiger Zug",
+        "seat_name": "Spieler {seat}",
+        "your_turn": "Du bist dran · {name}",
+        "turn": "{name} ist dran",
+        "wins": "{name} gewinnt",
+        "draw": "Gleichstand bei den Fischen",
+        "ended": "Partie beendet",
+        "score": "{seat} · {name} · {fish}",
+        "final_fish": "Fische unter Pinguinen zählen zum Endstand.",
+        "placing": "Pinguine setzen",
+        "sliding": "Pinguine ziehen",
+        "place": "Pinguin {number} von 2 aufs markierte Eis setzen",
+        "select": "Wähle einen umrandeten Pinguin",
+        "destination": "Wähle markiertes Eis · sammle hier {fish}",
+        "place_floe": "Auf Scholle {floe} setzen · {fish} Fische",
+        "slide_floe": "Zu Scholle {floe} ziehen · {fish} Fische",
+        "floe": "Scholle {floe} · {fish} Fische",
+        "penguin": "{name}s Pinguin auf Scholle {floe} · {fish} Fische"
       }
     },
     "pt": {
@@ -12644,7 +12729,24 @@
         "server_illegal_slide": "Jogada inválida",
         "server_cannot_pass": "Jogada inválida",
         "server_you_have_a_move": "Jogada inválida",
-        "server_unknown_move": "Jogada inválida"
+        "server_unknown_move": "Jogada inválida",
+        "seat_name": "Jogador {seat}",
+        "your_turn": "Sua vez · {name}",
+        "turn": "Vez de {name}",
+        "wins": "{name} vence",
+        "draw": "Empate em peixes",
+        "ended": "Partida encerrada",
+        "score": "{seat} · {name} · {fish}",
+        "final_fish": "O total inclui os peixes sob os pinguins.",
+        "placing": "Colocando pinguins",
+        "sliding": "Movendo pinguins",
+        "place": "Coloque o pinguim {number} de 2 no gelo marcado",
+        "select": "Escolha um pinguim contornado",
+        "destination": "Escolha gelo marcado · recolha {fish} daqui",
+        "place_floe": "Coloque na placa {floe} · {fish} peixes",
+        "slide_floe": "Deslize para a placa {floe} · {fish} peixes",
+        "floe": "Placa {floe} · {fish} peixes",
+        "penguin": "Pinguim de {name} na placa {floe} · {fish} peixes"
       }
     },
     "zh": {
@@ -12668,7 +12770,24 @@
         "server_illegal_slide": "非法着法",
         "server_cannot_pass": "非法着法",
         "server_you_have_a_move": "非法着法",
-        "server_unknown_move": "非法着法"
+        "server_unknown_move": "非法着法",
+        "seat_name": "玩家 {seat}",
+        "your_turn": "轮到你 · {name}",
+        "turn": "轮到 {name}",
+        "wins": "{name} 获胜",
+        "draw": "鱼数相同，平局",
+        "ended": "对局结束",
+        "score": "{seat} · {name} · {fish}",
+        "final_fish": "最终得分包含企鹅脚下的鱼。",
+        "placing": "放置企鹅阶段",
+        "sliding": "滑动企鹅阶段",
+        "place": "将第 {number} 只企鹅（共 2 只）放在高亮冰面",
+        "select": "选择带轮廓的企鹅",
+        "destination": "选择高亮冰面 · 在原地收取 {fish} 条鱼",
+        "place_floe": "放到浮冰 {floe} · {fish} 条鱼",
+        "slide_floe": "滑到浮冰 {floe} · {fish} 条鱼",
+        "floe": "浮冰 {floe} · {fish} 条鱼",
+        "penguin": "{name} 的企鹅在浮冰 {floe} · {fish} 条鱼"
       }
     },
     "hi": {
@@ -12692,7 +12811,24 @@
         "server_illegal_slide": "अमान्य चाल",
         "server_cannot_pass": "अमान्य चाल",
         "server_you_have_a_move": "अमान्य चाल",
-        "server_unknown_move": "अमान्य चाल"
+        "server_unknown_move": "अमान्य चाल",
+        "seat_name": "खिलाड़ी {seat}",
+        "your_turn": "आपकी बारी · {name}",
+        "turn": "{name} की बारी",
+        "wins": "{name} जीते",
+        "draw": "बराबर मछलियाँ · ड्रॉ",
+        "ended": "मैच समाप्त",
+        "score": "{seat} · {name} · {fish}",
+        "final_fish": "अंतिम अंक में पेंगुइनों के नीचे की मछलियाँ भी हैं।",
+        "placing": "पेंगुइन रखने की बारी",
+        "sliding": "पेंगुइन चलाने की बारी",
+        "place": "चिह्नित बर्फ़ पर पेंगुइन {number} (कुल 2) रखें",
+        "select": "घेरे वाला पेंगुइन चुनें",
+        "destination": "चिह्नित बर्फ़ चुनें · यहाँ से {fish} मछलियाँ लें",
+        "place_floe": "पट्टी {floe} पर रखें · {fish} मछलियाँ",
+        "slide_floe": "पट्टी {floe} पर जाएँ · {fish} मछलियाँ",
+        "floe": "पट्टी {floe} · {fish} मछलियाँ",
+        "penguin": "{name} का पेंगुइन पट्टी {floe} पर · {fish} मछलियाँ"
       }
     },
     "ar": {
@@ -12716,7 +12852,24 @@
         "server_illegal_slide": "نقلة غير صالحة",
         "server_cannot_pass": "نقلة غير صالحة",
         "server_you_have_a_move": "نقلة غير صالحة",
-        "server_unknown_move": "نقلة غير صالحة"
+        "server_unknown_move": "نقلة غير صالحة",
+        "seat_name": "اللاعب {seat}",
+        "your_turn": "دورك · {name}",
+        "turn": "دور {name}",
+        "wins": "فاز {name}",
+        "draw": "تعادل في عدد الأسماك",
+        "ended": "انتهت المباراة",
+        "score": "{seat} · {name} · {fish}",
+        "final_fish": "المجموع النهائي يشمل الأسماك تحت البطاريق.",
+        "placing": "مرحلة وضع البطاريق",
+        "sliding": "مرحلة تحريك البطاريق",
+        "place": "ضع البطريق {number} من 2 على الجليد المميز",
+        "select": "اختر بطريقًا محاطًا بإطار",
+        "destination": "اختر الجليد المميز · اجمع {fish} من هنا",
+        "place_floe": "ضع البطريق على القطعة {floe} · {fish} سمك",
+        "slide_floe": "تحرك إلى القطعة {floe} · {fish} سمك",
+        "floe": "القطعة {floe} · {fish} سمك",
+        "penguin": "بطريق {name} على القطعة {floe} · {fish} سمك"
       }
     }
   }

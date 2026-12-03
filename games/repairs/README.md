@@ -3957,3 +3957,28 @@ in cards, coins and sevens, the seven of coins, and each escoba.
 [escoba-v1]: https://buildplay.fun/games/c9ba57fe-37cb-40a1-b2a4-075e76b452c4/versions/1
 [escoba-fournier]: https://www.nhfournier.es/como-jugar/escoba/
 [escoba-pagat]: https://www.pagat.com/es/fishing/escoba.html
+
+### Last Floe v3
+
+Export the [pinned v2 package][last-floe-v2] as `ui.js`,
+`presentation.json` (without `ui_code`), and `translations.json` (the seven
+authored locales). Use sorted two-space UTF-8 JSON and a final newline in
+each export. Apply [last-floe-v2.patch](last-floe-v2.patch) with `patch -p1`.
+The maintained [package](../declarative/last_floe.json) embeds the
+[reducer](../declarative/last_floe_ui.js).
+
+The board projects the rules engine's axial coordinates so legal slides
+appear straight. Legal ice is directly tappable, the selected penguin shows
+how many fish the starting floe yields, and the four numbered seats and fish
+totals fit in two rows. The result distinguishes a win, a draw and an early
+ending.
+
+BuildPlay's four-seat variant uses two penguins per player, skips blocked
+seats, tallies fish under stranded penguins at the end and draws on equal
+highest fish totals. The publisher rules also describe other seat counts and
+break equal fish totals by collected floes.
+[Fantasy Flight Games][last-floe-ffg] · [Next Move Games][last-floe-nextmove]
+
+[last-floe-v2]: https://buildplay.fun/games/c9e1c2ad-5329-4460-b570-b8e9bd49ab37/versions/2
+[last-floe-ffg]: https://images-cdn.fantasyflightgames.com/ffg_content/hey-thats-my-fish-board-game/hey-thats-my-fish-rulebook.pdf
+[last-floe-nextmove]: https://cdn.svc.asmodee.net/production-nextmove/uploads/2024/05/EN-HTMF-Rulebook-lowres.pdf
