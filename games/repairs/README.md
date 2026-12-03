@@ -5557,3 +5557,20 @@ number rolled. BuildPlay keeps its two-seat, eight-round virtual-points
 variant. The table names the current player, shows the stake and symbol
 choices together, identifies the previous wager, highlights matching dice,
 and shows the result with the correct final round.
+
+### Ultimate tic-tac-toe v2
+
+Export [pinned v1](https://buildplay.fun/games/446bf79e-06e9-485d-b2a3-00bd93868dfb/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `unit-tests.json`
+from the authoring package. Use LF endings, sorted two-space UTF-8 JSON, and
+one final newline per file. Apply [ultimate-tic-tac-toe-v1.patch](ultimate-tic-tac-toe-v1.patch)
+with `patch -p1`. Regenerate the presentation with
+`python3 tools/build_archived_abstract_games.py ultimate_tic_tac_toe`.
+
+BuildPlay uses [Ben Orlin's revised closed-board rules](https://mathwithbaddrawings.com/2013/06/16/ultimate-tic-tac-toe/),
+including the free choice after being sent to a won or full board as documented
+by [Transum](https://www.transum.org/software/game/ultimate/noughts_and_crosses.asp).
+The repair centers each tap target, highlights the required mini-board,
+marks won and drawn boards, and identifies the turn and winning line. The
+rules engine records the latest accepted square for move feedback and replay.

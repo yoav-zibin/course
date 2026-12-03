@@ -680,6 +680,73 @@ def build_bagh_chal(package):
     }
 
 
+def build_ultimate_tic_tac_toe(package):
+    extra = {
+        "marked_player": ("{name} ({mark})",) * 8,
+        "marked_turn": ("{name} to play", "Juega {name}", "À {name} de jouer",
+                        "{name} ist am Zug", "Vez de {name}", "轮到 {name}", "{name} की बारी", "دور {name}"),
+        "board_history": ("Move history", "Historial de jugadas", "Historique des coups",
+                          "Zugverlauf", "Histórico de jogadas", "走棋记录", "चालों का इतिहास", "سجل النقلات"),
+        "forced_hint": ("Tap a lit square in the outlined board.", "Toca una casilla resaltada del tablero enmarcado.",
+                        "Touchez une case éclairée du plateau encadré.", "Tippe auf ein helles Feld im umrandeten Brett.",
+                        "Toque numa casa destacada do tabuleiro contornado.", "点击边框内小棋盘的高亮格。",
+                        "घेरे वाले बोर्ड में चमकते खाने पर टैप करें।", "اضغط على مربع مضاء في اللوحة المحددة بإطار."),
+        "free_hint": ("Tap a lit square in any open board.", "Toca una casilla resaltada en cualquier tablero abierto.",
+                      "Touchez une case éclairée d’un plateau encore ouvert.", "Tippe auf ein helles Feld in einem offenen Brett.",
+                      "Toque numa casa destacada de qualquer tabuleiro aberto.", "点击任意未结束小棋盘的高亮格。",
+                      "किसी भी खुले बोर्ड में चमकते खाने पर टैप करें।", "اضغط على مربع مضاء في أي لوحة مفتوحة."),
+        "play_cell": ("Play in board {board}, square {cell}", "Juega en el tablero {board}, casilla {cell}",
+                      "Jouer sur le plateau {board}, case {cell}", "Brett {board}, Feld {cell} spielen",
+                      "Jogar no tabuleiro {board}, casa {cell}", "在第 {board} 个小棋盘的第 {cell} 格落子",
+                      "बोर्ड {board} के खाने {cell} में खेलें", "العب في اللوحة {board}، المربع {cell}"),
+        "claimed_board": ("Board {board} won by {mark}", "Tablero {board} ganado por {mark}",
+                          "Plateau {board} gagné par {mark}", "Brett {board} von {mark} gewonnen",
+                          "Tabuleiro {board} vencido por {mark}", "第 {board} 个小棋盘由 {mark} 获胜",
+                          "बोर्ड {board} पर {mark} की जीत", "فاز {mark} باللوحة {board}"),
+        "drawn_board": ("Board {board} drawn", "Tablero {board} empatado", "Plateau {board} nul",
+                        "Brett {board} unentschieden", "Tabuleiro {board} empatado", "第 {board} 个小棋盘和局",
+                        "बोर्ड {board} पर बराबरी", "تعادل في اللوحة {board}"),
+    }
+    retained = {"title", "board_wait", "board_wins", "board_draw", "board_finished"}
+    original = package["declarative_ui"]["strings"]
+    for i, language in enumerate(LOCALES):
+        old = original if language == "en" else package["translations"][language]["client_strings"]
+        table = {key: old[key] for key in sorted(old) if key.startswith("server_") or key in retained}
+        table.update({key: values[i] for key, values in extra.items()})
+        if language == "en":
+            strings = table
+        else:
+            package["translations"][language]["client_strings"] = table
+
+    width, height = 544, 600
+    background = "#182233"
+    types = {
+        "open_board": piece("rect", 154, "#344760"),
+        "forced_board": piece("rect", 168, "#f4d27d"),
+        "win_frame": piece("rect", 168, "#f4d27d"),
+        "recent_board": piece("rect", 168, "#cdb5ff"),
+        "claimed_x": piece("rect", 154, "#735630", "#fff0c9"),
+        "claimed_o": piece("rect", 154, "#285a71", "#dcf6ff"),
+        "drawn_board": piece("rect", 154, "#4b5163", "#e4e8f3"),
+        "cell": piece("rect", 46, "#202c41"),
+        "legal_cell": piece("rect", 46, "#53766d"),
+        "recent_cell": piece("rect", 44, "#cdb5ff"),
+        "mark_x": {**piece("circle", 34, "#f9dc97"), "font_size": 26},
+        "mark_o": {**piece("circle", 34, "#a9e4f3"), "font_size": 26},
+    }
+    source = (PACKAGES / "ultimate_tic_tac_toe_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [{"id": "board", "kind": "free", "width": width, "height": height,
+                    "x": 0, "y": 0, "color": background, "line_color": background}],
+        "piece_types": types,
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 360, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -701,6 +768,8 @@ def main():
             build_breakthrough(package)
         elif kind == "bagh_chal":
             build_bagh_chal(package)
+        elif kind == "ultimate_tic_tac_toe":
+            build_ultimate_tic_tac_toe(package)
         elif kind in GRAPH_GAMES:
             build_graph(kind, package, graph_source)
         else:
