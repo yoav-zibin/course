@@ -55,7 +55,7 @@ HIDDEN_FIXTURES.update({
     "balloon_cup", "dead_mans_draw", "hanamikoji", "sea_salt_and_paper",
     "pai_gow", "tapp_tarock",
     "blackjack_table", "brazilian_truco",
-    "punct", "rithmomachy",
+    "rithmomachy",
     "laser_reflection", "orapa_mine",
     "cinch", "lost_cities", "lost_cities_single_round",
     "casino", "go_stop", "koi_koi",

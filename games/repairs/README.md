@@ -5611,3 +5611,22 @@ keeps its single deal of 13 tricks, clockwise auction, permanent passes,
 and required bid after three opening passes. Every trump now outranks the
 led suit. The table groups partners, shows legal actions and trick counts,
 and retains the last completed trick and contract result.
+
+### PÜNCT v2
+
+Export [pinned v1](https://buildplay.fun/games/c9f88673-b2c0-45f5-98c0-8e742e4ba681/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `ui-instructions.txt` from
+`game_ui_rules`, and `all-state-public.json`. Take `unit-tests.json` from the
+[original authoring package](https://github.com/yoav-zibin/course/blob/b921ecda1687f2eb3265e006a3d94aac6eba9fcf/games/declarative/punct.json).
+Use LF endings, sorted two-space UTF-8 JSON, and one final newline per file.
+Apply [punct-v1.patch](punct-v1.patch) with `patch -p1`. Regenerate the
+presentation with `python3 tools/build_archived_strategy_boards.py punct`.
+
+The [Project GIPF rules](https://www.gipf.com/punct/rules/PUNCT_english.pdf)
+and [Rio Grande rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/PUNCT-Rules.pdf)
+describe Basic PÜNCT. BuildPlay retains its interchangeable triangle anchors,
+no-legal-move draw, and 300-move cap. The board shows reserve shapes, legal
+anchors and their three-dot previews, the latest piece, and the winning
+chain. The public board and reserves enable pass-and-play. The no-legal-move
+draw uses the same move enumeration as the generators.

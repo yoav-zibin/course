@@ -1,11 +1,12 @@
 """Compile the geometry and scenes for Rithmomachy and PÜNCT."""
+import argparse
 import json
 
 from build_archived_abstract_games import PACKAGES
 from build_archived_tactical_cards import tile
 
 GAMES = {"rithmomachy": ("#3e3447", 799),
-         "punct": ("#293c46", 851)}
+         "punct": ("#142731", 805)}
 
 
 def rebuild(package, kind, source):
@@ -16,13 +17,18 @@ def rebuild(package, kind, source):
         rules = package["server_code"]
         geometry = rules[rules.index("const CELLS"):rules.index("// Does `seat`'s topmost dots")]
         types = {
-            "base": tile(29, 29, "#55747a", 15, "circle"),
-            "center": tile(29, 29, "#675d79", 15, "circle"),
-            "outside": tile(31, 31, "#a28e6e", 15, "circle"),
-            "destination": tile(34, 34, "#9fe7cc", 16, "circle"),
-            "selected": tile(34, 34, "#f5d080", 16, "circle"),
-            "faction_0": tile(27, 27, "#a8bbef", 15, "circle"),
-            "faction_1": tile(27, 27, "#efbb8c", 15, "circle"),
+            "base": tile(29, 29, "#34515b", 15, "circle"),
+            "center": tile(29, 29, "#655476", 15, "circle"),
+            "edge_q": tile(30, 30, "#718dbc", 15, "circle"),
+            "edge_r": tile(30, 30, "#bd8d63", 15, "circle"),
+            "edge_s": tile(30, 30, "#719e83", 15, "circle"),
+            "legal_ring": tile(38, 38, "#8ef0cf", 16, "circle"),
+            "move_ring": tile(38, 38, "#82cdfb", 16, "circle"),
+            "win_ring": tile(39, 39, "#ffe47b", 16, "circle"),
+            "faction_0": tile(28, 28, "#fff1d7", 16, "circle"),
+            "faction_1": {**tile(28, 28, "#080d16", 16, "circle"), "text_color": "#f9f5e9"},
+            "mark": tile(9, 9, "#ffbf59", 12, "circle"),
+            "tray": tile(102, 80, "#284652", 18),
         }
     else:
         types = {
@@ -34,9 +40,12 @@ def rebuild(package, kind, source):
             "faction_0": tile(38, 38, "#f8d4ab", 21, "circle"),
             "faction_1": tile(38, 38, "#b6c8f2", 21, "circle"),
         }
+    viewport = {"width": 680, "height": height}
+    if kind == "punct":
+        viewport["camera_controls"] = True
     return {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 680, "height": height},
+        "viewport": viewport,
         "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": 680, "height": height,
                     "color": color, "line_color": color}],
         "piece_types": types,
@@ -47,8 +56,12 @@ def rebuild(package, kind, source):
 
 
 if __name__ == "__main__":
-    source = (PACKAGES / "archived_strategy_board_ui.js").read_text(encoding="utf-8")
-    for kind in GAMES:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("kind", nargs="?", choices=GAMES)
+    args = parser.parse_args()
+    for kind in (args.kind,) if args.kind else GAMES:
+        filename = "punct_ui.js" if kind == "punct" else "archived_strategy_board_ui.js"
+        source = (PACKAGES / filename).read_text(encoding="utf-8")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, source)
