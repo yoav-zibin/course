@@ -2529,3 +2529,21 @@ threefold and 50-move draws and a 400-half-move cap. [FIDE Laws of Chess][three-
 
 [three-minute-chess-v1]: https://buildplay.fun/games/a2e9e477-2404-4ec1-afe0-f24940d87f61/versions/1
 [three-minute-chess-rules]: https://handbook.fide.com/chapter/E012023
+
+### Tic-tac-toe 4x4 v2
+
+Export the [pinned v1 package][tic-tac-toe-4x4-v1]. Write the rules engine
+and presentation reducer to `server.js` and `ui.js`. Serialize the rest of
+`declarative_ui`, the seven authored translations, and the approved examples
+with their schemas to `presentation.json`, `translations.json`, and
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and one trailing newline.
+Apply [tic-tac-toe-4x4-v1.patch](tic-tac-toe-4x4-v1.patch) with `patch -p1`.
+The authored package is in [tic_tac_toe_4x4.json](../declarative/tic_tac_toe_4x4.json).
+
+The board identifies whose mark is next, aligns tap targets with empty squares,
+keeps the latest move visible, and highlights every completed winning line.
+X starts. Four identical marks in a row, column, or long diagonal win. A full
+board with no winning line draws. [UC Irvine Math CEO][tic-tac-toe-4x4-uci]
+
+[tic-tac-toe-4x4-v1]: https://buildplay.fun/games/71cce990-0a7f-4025-8335-ba862ff4131a/versions/1
+[tic-tac-toe-4x4-uci]: https://sites.ps.uci.edu/mathceo-old/meeting-3/tic-tac-toe/4/
