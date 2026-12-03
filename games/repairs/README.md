@@ -3,6 +3,31 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Lewis & Clark v2
+
+Export [pinned v1][lewis-and-clark-v1] and write the server code, UI code,
+and game rules to `server.js`, `ui.js`, and `rules.txt`. Serialize the rest
+of the declarative UI and the seven authored translations in
+`presentation.json` and `translations.json`. Use sorted two-space
+UTF-8 JSON and one trailing newline per file. Apply
+`lewis-and-clark-v1.patch` with `patch -p1`.
+
+The board shows the numbered route, camp and scout positions, and named
+cargo. Legal actions are grouped by task. The controls name characters and
+village places and spell out costs and effects. At the action limit the
+result shows who won without claiming they reached Fort Clatsop. The
+Partisan can copy another eligible character once per activation. The rules
+text identifies Joseph Gravelines as a passive character and describes the
+action limit consistently.
+
+BuildPlay adapts the original 2013 rules and downstream reset FAQ for two
+expeditions. Its 640-action limit ranks camp position, then scout position.
+[Publisher rulebook][lewis-and-clark-rules] · [Publisher FAQ][lewis-and-clark-faq]
+
+[lewis-and-clark-v1]: https://buildplay.fun/games/c52bfcb9-7586-420f-b45e-bef766e1357e/versions/1
+[lewis-and-clark-rules]: https://www.ludonaute.fr/en/lewis-clark-downloads/
+[lewis-and-clark-faq]: https://test.ludonaute.fr/lewisclark-faq-2/
+
 ### Categories (Two-player) v2
 
 Export the [pinned v1 game][categories-two-player-v1]. Write the reducer to
@@ -23,7 +48,6 @@ concession. [Western DuPage Special Recreation Association activity manual][cate
 [categories-two-player-v1]: https://buildplay.fun/games/f34b666f-5f01-41d1-9b82-926280157656/versions/1
 [categories-wdsra]: https://www.wdsra.com/pdfs/Pages/Games%20and%20Activities%20Manual%202017.pdf#page=168
 [categories-southfolk]: https://southfolk.com.au/activity/tabletop-categories/
-
 ### Königrufen v2
 
 Export the [pinned v1 game][koenigrufen-v1] and use the approved authoring
