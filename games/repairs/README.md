@@ -6117,3 +6117,24 @@ region, labels the current decision and the turn owner, and shows the game
 winner during Chronicle cleanup. Short decision lists are immediately
 available. Pawns keep their identity across travel, and players awaiting
 board selection in the next game have valid neutral seat markers.
+
+### Ludo v2
+
+Export [pinned v1](https://buildplay.fun/games/d6a745c7-bec1-4d0a-9ad5-901896d5ff91/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit-tests.json` with the
+approved examples and schemas, and `images.json` with the cover and illustrations.
+Keep the JavaScript line endings and use sorted two-space UTF-8 JSON with
+final newlines. Apply [ludo-v1.patch](ludo-v1.patch) with `patch -p1` and
+retain the other import fields. Regenerate the package with
+`python3 tools/build_catalog_additions.py ludo`.
+
+[Funskool](https://funskoolindia.com/wp-content/uploads/2024/09/Ludo_Instructions.pdf)
+documents six-to-enter, an extra roll on a six, capture on landing and an
+exact finish. [Lotus Ludo](https://lotusludo.com/guides/ludo-rules) documents
+shared safe starts and star squares. BuildPlay supports two to four seats
+with fixed clockwise order, automatic rolls, sharing at those safe squares,
+no blockades or three-sixes penalty, and a win for the first four pawns home.
+The repair separates the opening and first move draws in numeric-seed play,
+makes the active color and available moves visible, keeps the previous roll
+and action on the board, and replays moves along the track.

@@ -36,7 +36,11 @@ const game = {
   newMatch(ctx) {
     const count = ctx.players.length;
     const sides = count === 2 ? [0, 2] : Array.from({length: count}, (_, index) => index);
-    return result({sides, pawns: sides.map(() => [-1, -1, -1, -1]), turn: 0, die: roll(ctx), winner: null}, ctx);
+    // Numeric-seed matches reuse the opening seed for the first accepted move.
+    // Use a different draw so the following die does not copy the opening die.
+    ctx.random();
+    return result({sides, pawns: sides.map(() => [-1, -1, -1, -1]), turn: 0,
+      die: roll(ctx), last: null, winner: null}, ctx);
   },
   applyMove(state, id, move, ctx) {
     if (!canAct(state, id, ctx) || !legal(state).some(option => option.pawn === move.pawn)) {
@@ -44,17 +48,19 @@ const game = {
     }
     const pawns = state.pawns.map(row => row.slice());
     const seat = state.turn;
+    const last = {seat, die: state.die, pawn: move.pawn, from: -1, to: -1, capture: null};
     if (move.pawn >= 0) {
-      const end = destination(pawns[seat][move.pawn], state.die);
-      const capture = captured(state, end);
-      if (capture) pawns[capture.seat][capture.pawn] = -1;
-      pawns[seat][move.pawn] = end;
+      last.from = pawns[seat][move.pawn];
+      last.to = destination(last.from, state.die);
+      last.capture = captured(state, last.to);
+      if (last.capture) pawns[last.capture.seat][last.capture.pawn] = -1;
+      pawns[seat][move.pawn] = last.to;
     }
     if (pawns[seat].every(step => step === finish)) {
-      return result({...state, pawns, winner: seat}, ctx);
+      return result({...state, pawns, last, winner: seat}, ctx);
     }
     const turn = state.die === 6 ? seat : (seat + 1) % pawns.length;
-    return result({...state, pawns, turn, die: roll(ctx)}, ctx);
+    return result({...state, pawns, last, turn, die: roll(ctx)}, ctx);
   },
   viewFor(state, id, ctx) {
     return {...state, legal: canAct(state, id, ctx) ? legal(state) : []};

@@ -46,8 +46,12 @@ def schemas(kind):
     state = dict(turn=integer(0, max_players - 1), winner=nullable(integer(-1, max_players - 1)))
     if kind == 'ludo':
         move = record(pawn=integer(-1, 3))
+        capture = record(seat=integer(0, 3), pawn=integer(0, 3))
         state.update(sides=array(integer(0, 3), 2, 4, unique=True),
-                     pawns=array(array(integer(-1, 56), 4, 4), 2, 4), die=integer(1, 6))
+                     pawns=array(array(integer(-1, 56), 4, 4), 2, 4), die=integer(1, 6),
+                     last=nullable(record(seat=integer(0, 3), die=integer(1, 6),
+                                          pawn=integer(-1, 3), **{'from': integer(-1, 56)},
+                                          to=integer(-1, 56), capture=nullable(capture))))
         view = dict(state)
         max_moves = 4
     elif kind == 'junction_words':
@@ -112,6 +116,8 @@ def ludo_board():
             artwork.append(rect(30 * x + 1, 30 * y + 1, 28, 28, color, 3))
         x, y = rotate(6, 2, side)
         artwork.append(f'<path d="M{30*x+15} {30*y+7}l2.4 5 5.6 1-4 4 .9 5.6-4.9-2.6-4.9 2.6.9-5.6-4-4 5.6-1Z" fill="{INK}"/>')
+        x, y = rotate(1, 6, side)
+        artwork.append(f'<circle cx="{30*x+15}" cy="{30*y+15}" r="11" fill="none" stroke="{INK}" stroke-width="1.5"/>')
     artwork.append(rect(181, 181, 88, 88, '#fff5e6', 8))
     for side, color in enumerate(PAWN_COLORS):
         a, b = rotate(6, 6, side)
@@ -136,12 +142,17 @@ def presentation(kind, table, background):
     prefix = 'const SOURCE_STRINGS = ' + json.dumps(table, ensure_ascii=False) + ';\n'
     assets = {}
     if kind == 'ludo':
-        width, height = 480, 607
+        width, height = 480, 640
         image = base64.b64encode(svg(450, 450, background).encode()).decode()
         assets['ludo_board'] = {'uri': 'data:image/svg+xml;base64,' + image, 'media_type': 'image/svg+xml'}
-        boards = [board('main', 15, 80, 450, 450, background_asset='ludo_board'),
-                  board('status', 17, 15, 48, 48, color=PAPER)]
-        types = {f'pawn{i}': tile('circle', 23, 23, color) for i, color in enumerate(PAWN_COLORS)}
+        boards = [board('main', 15, 116, 450, 450, background_asset='ludo_board'),
+                  board('status', 15, 11, 80, 48, color=PAPER),
+                  board('scores', 15, 577, 450, 54, color=PAPER)]
+        types = {
+            f'pawn{i}': {**tile('circle', 23, 23, color, '#ffffff' if i == 1 else INK),
+                         'action_outline': 'ellipse'}
+            for i, color in enumerate(PAWN_COLORS)
+        }
         types['die'] = tile('dice', 44, 44, PAPER)
         mechanics, ui = ('ludo-layout',), 'ludo-ui'
     elif kind == 'junction_words':
