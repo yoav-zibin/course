@@ -1462,7 +1462,9 @@
         "select_point": "اختر النقطة {point}",
         "last_pass": "مرّر {name} الدور",
         "last_step": "{name}‏: {from} ← {to} (النرد {die})",
-        "last_hit": "{name}‏: {from} ← {to} (النرد {die})، ضرب قطعة"
+        "last_hit": "{name}‏: {from} ← {to} (النرد {die})، ضرب قطعة",
+        "match_ended": "انتهت المباراة",
+        "timed_out": "انتهى الوقت"
       }
     },
     "de": {
@@ -1494,7 +1496,9 @@
         "select_point": "Punkt {point} auswählen",
         "last_pass": "{name} hat ausgesetzt",
         "last_step": "{name}: {from} → {to} (Würfel {die})",
-        "last_hit": "{name}: {from} → {to} (Würfel {die}), Treffer"
+        "last_hit": "{name}: {from} → {to} (Würfel {die}), Treffer",
+        "match_ended": "Partie beendet",
+        "timed_out": "Zeit abgelaufen"
       }
     },
     "es": {
@@ -1526,7 +1530,9 @@
         "select_point": "Seleccionar punto {point}",
         "last_pass": "{name} pasó",
         "last_step": "{name}: {from} → {to} (dado {die})",
-        "last_hit": "{name}: {from} → {to} (dado {die}), captura"
+        "last_hit": "{name}: {from} → {to} (dado {die}), captura",
+        "match_ended": "Partida terminada",
+        "timed_out": "Se acabó el tiempo"
       }
     },
     "fr": {
@@ -1558,7 +1564,9 @@
         "select_point": "Sélectionner le point {point}",
         "last_pass": "{name} a passé son tour",
         "last_step": "{name} : {from} → {to} (dé {die})",
-        "last_hit": "{name} : {from} → {to} (dé {die}), frappe"
+        "last_hit": "{name} : {from} → {to} (dé {die}), frappe",
+        "match_ended": "Partie terminée",
+        "timed_out": "Temps écoulé"
       }
     },
     "hi": {
@@ -1590,7 +1598,9 @@
         "select_point": "बिंदु {point} चुनें",
         "last_pass": "{name} ने बारी छोड़ी",
         "last_step": "{name}: {from} → {to} (पासा {die})",
-        "last_hit": "{name}: {from} → {to} (पासा {die}), गोटी मारी"
+        "last_hit": "{name}: {from} → {to} (पासा {die}), गोटी मारी",
+        "match_ended": "मैच समाप्त",
+        "timed_out": "समय समाप्त"
       }
     },
     "pt": {
@@ -1622,7 +1632,9 @@
         "select_point": "Selecionar ponto {point}",
         "last_pass": "{name} passou a vez",
         "last_step": "{name}: {from} → {to} (dado {die})",
-        "last_hit": "{name}: {from} → {to} (dado {die}), captura"
+        "last_hit": "{name}: {from} → {to} (dado {die}), captura",
+        "match_ended": "Partida encerrada",
+        "timed_out": "Tempo esgotado"
       }
     },
     "zh": {
@@ -1654,7 +1666,9 @@
         "select_point": "选择第{point}点",
         "last_pass": "{name}跳过了回合",
         "last_step": "{name}：{from} → {to}（骰子{die}）",
-        "last_hit": "{name}：{from} → {to}（骰子{die}），击中"
+        "last_hit": "{name}：{from} → {to}（骰子{die}），击中",
+        "match_ended": "对局结束",
+        "timed_out": "时间已到"
       }
     }
   },
@@ -1761,9 +1775,11 @@
       "select_point": "Select point {point}",
       "last_pass": "{name} passed",
       "last_step": "{name}: {from} → {to} (die {die})",
-      "last_hit": "{name}: {from} → {to} (die {die}), hit"
+      "last_hit": "{name}: {from} → {to} (die {die}), hit",
+      "match_ended": "Match ended",
+      "timed_out": "Time expired"
     },
-    "ui_code": "const SEAT_COLORS = ['#ffe0a3', '#a4e6d9'];\nconst ORIGIN = '#f6d084';\nconst DESTINATION = '#c6f7b5';\nconst INK = '#fff4df';\nconst MUTED = '#ddcbbb';\n\nfunction pointAt(point) {\n  const row = Math.floor(point / 6);\n  const column = point % 6;\n  return {x: 50 + 68 * (row % 2 ? 5 - column : column), y: 201 + 72 * row};\n}\n\nfunction barAt(seat) {\n  return {x: 110 + 220 * seat, y: 143};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => state.strings[key].replace(/\\{(\\w+)\\}/g,\n      (_, name) => String(values[name]));\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const names = [0, 1].map(seat => {\n      const chars = Array.from(state.players[seat]?.name || String(seat + 1));\n      return chars.length > 15 ? chars.slice(0, 14).join('') + '…' : chars.join('');\n    });\n    const done = view.over || state.status === 'over';\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const legal = active ? view.legal : [];\n    const origins = new Set(legal.map(move => move.from));\n    const key = state.move_count + ':' + view.seat;\n    let selected = previous?.key === key && origins.has(previous.origin) ? previous.origin : null;\n    if (event?.type === 'tap' && event.id.startsWith('from_')) {\n      const origin = Number(event.id.slice(5));\n      if (origins.has(origin)) selected = selected === origin ? null : origin;\n    }\n\n    function label(id, text, x, y, size, color = INK, maxWidth = 440 - x - 14) {\n      const units = Array.from(text).reduce((width, char) =>\n        width + (/\\p{Script=Han}/u.test(char) ? 1 : 0.61), 0);\n      scene.labels.push({id, text, x, y, font_size: Math.min(size, maxWidth / (units || 1)), color});\n    }\n\n    function piece(id, type, position, extra = {}) {\n      scene.pieces.push({id, type, board: 'frame', position, actions: [], ...extra});\n    }\n\n    function box(id, position, width, height, color, thickness) {\n      const left = position.x - width / 2;\n      const top = position.y - height / 2;\n      scene.paths.push({id, color, width: thickness, points: [\n        {x: left, y: top}, {x: left + width, y: top},\n        {x: left + width, y: top + height}, {x: left, y: top + height}, {x: left, y: top},\n      ]});\n    }\n\n    function target(id, position, aria_label, color, width = 64, height = 68) {\n      scene.targets.push({id, board: 'frame', position, aria_label, color,\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    }\n\n    const status = done ? view.winners.length === 1 ? t('wins', {name: names[view.winners[0]]})\n      : t('draw') : t('turn_of', {name: names[view.seat]});\n    label('status', status, 16, 11, 27, done ? ORIGIN : SEAT_COLORS[view.seat]);\n    const home = [view.board.slice(18), view.board.slice(0, 6)].map((points, seat) =>\n      points.reduce((sum, count) => sum + Math.max(0, seat ? -count : count), 0));\n    const prompt = done ? view.winners.length === 0 ? (view.over ? t('turn_limit') : '')\n      : view.over ? t(home[view.winners[0]] === 15 ? 'home_win' : 'block_win') : ''\n      : !active ? '' : !legal.length ? t('no_moves')\n      : selected !== null ? t('choose_destination') : view.bar[view.seat] ? t('choose_bar') : t('choose_checker');\n    if (prompt) label('prompt', prompt, 16, 47, 21, MUTED);\n\n    for (const seat of [0, 1]) {\n      const x = 16 + 220 * seat;\n      const color = SEAT_COLORS[seat];\n      label('name_' + seat, names[seat], x, 87, 22, color, 188);\n      label('home_' + seat, t('home_count', {range: seat ? '1–6' : '19–24', count: home[seat]}),\n        x, 112, 17, color, 188);\n      const position = barAt(seat);\n      piece('bar_' + seat, 'bar', position);\n      label('bar_count_' + seat, t('bar_count', {count: view.bar[seat]}), x + 12, 134, 18, color, 168);\n    }\n\n    const destinations = new Map(legal.filter(move => move.from === selected)\n      .map(move => [move.to, move]));\n    for (let point = 0; point < 24; point++) {\n      const position = pointAt(point);\n      const type = point < 6 ? 'home_1' : point >= 18 ? 'home_0' : point % 2 ? 'felt_light' : 'felt_dark';\n      piece('point_' + point, type, position);\n      label('point_number_' + point, String(point + 1), position.x - 26, position.y - 29, 17);\n      const count = view.board[point];\n      if (count) piece('checker_' + point, count > 0 ? 'checker_0' : 'checker_1',\n        {x: position.x + 5, y: position.y + 10}, {text: String(Math.abs(count))});\n      if (view.last?.to === point && selected !== point) {\n        box('last_to', position, 60, 64, '#a7c8fc', 2);\n      }\n      const destination = destinations.get(point);\n      if (destination) {\n        label('use_die_' + point, '+' + destination.die, position.x + 1, position.y - 29, 16, DESTINATION);\n        box('destination_' + point, position, 60, 64, DESTINATION, 3);\n        const from = selected === -1 ? t('bar_word') : selected + 1;\n        target('to_' + point, position, t('move_label', {from, to: point + 1, die: destination.die}), DESTINATION);\n      } else if (origins.has(point)) {\n        box('origin_' + point, position, 60, 64, ORIGIN, selected === point ? 5 : 2.5);\n        target('from_' + point, position, t('select_point', {point: point + 1}), ORIGIN);\n      }\n    }\n    if (origins.has(-1)) {\n      const position = barAt(view.seat);\n      box('origin_bar', position, 186, 34, ORIGIN, selected === -1 ? 5 : 2.5);\n      target('from_-1', position, t('choose_bar'), ORIGIN, 192, 45);\n    }\n\n    if (!done) {\n      label('dice', t('dice_left'), 16, 458, 19, MUTED, 254);\n      view.dice.forEach((die, i) =>\n        piece('die_' + i, 'die', {x: 336 + 53 * i, y: 471}, {die_value: die}));\n    }\n    if (view.last) {\n      const last = view.last;\n      const name = names[last.seat];\n      const from = last.from === -1 ? t('bar_word') : last.from + 1;\n      const text = last.pass ? t('last_pass', {name}) : t(last.hit ? 'last_hit' : 'last_step',\n        {name, from, to: last.to + 1, die: last.die});\n      label('last_action', text, 16, 510, 21, '#c4d9fe');\n    }\n    if (active && !legal.length) scene.controls.push({id: 'pass', kind: 'button', label: t('pass')});\n    let move;\n    if (event?.type === 'tap') {\n      if (active && !legal.length && event.id === 'pass') move = {pass: true};\n      if (event.id.startsWith('to_')) move = destinations.get(Number(event.id.slice(3)));\n    }\n    return {scene, local_state: {key, origin: selected}, ...(move ? {make_move: move} : {})};\n  },\n\n  getLastMoveAnimations() {\n    return [];\n  },\n};\n",
+    "ui_code": "const SEAT_COLORS = ['#ffe0a3', '#a4e6d9'];\nconst ORIGIN = '#f6d084';\nconst DESTINATION = '#c6f7b5';\nconst INK = '#fff4df';\nconst MUTED = '#ddcbbb';\n\nfunction pointAt(point) {\n  const row = Math.floor(point / 6);\n  const column = point % 6;\n  return {x: 50 + 68 * (row % 2 ? 5 - column : column), y: 201 + 72 * row};\n}\n\nfunction barAt(seat) {\n  return {x: 110 + 220 * seat, y: 143};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => state.strings[key].replace(/\\{(\\w+)\\}/g,\n      (_, name) => String(values[name]));\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const names = [0, 1].map(seat => {\n      const chars = Array.from(state.players[seat]?.name || String(seat + 1));\n      return chars.length > 15 ? chars.slice(0, 14).join('') + '…' : chars.join('');\n    });\n    const done = view.over || state.status === 'over';\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const legal = active ? view.legal : [];\n    const origins = new Set(legal.map(move => move.from));\n    const key = state.move_count + ':' + view.seat;\n    let selected = previous?.key === key && origins.has(previous.origin) ? previous.origin : null;\n    if (event?.type === 'tap' && event.id.startsWith('from_')) {\n      const origin = Number(event.id.slice(5));\n      if (origins.has(origin)) selected = selected === origin ? null : origin;\n    }\n\n    function label(id, text, x, y, size, color = INK, maxWidth = 440 - x - 14) {\n      const units = Array.from(text).reduce((width, char) =>\n        width + (/\\p{Script=Han}/u.test(char) ? 1 : 0.61), 0);\n      scene.labels.push({id, text, x, y, font_size: Math.min(size, maxWidth / (units || 1)), color});\n    }\n\n    function piece(id, type, position, extra = {}) {\n      scene.pieces.push({id, type, board: 'frame', position, actions: [], ...extra});\n    }\n\n    function box(id, position, width, height, color, thickness) {\n      const left = position.x - width / 2;\n      const top = position.y - height / 2;\n      scene.paths.push({id, color, width: thickness, points: [\n        {x: left, y: top}, {x: left + width, y: top},\n        {x: left + width, y: top + height}, {x: left, y: top + height}, {x: left, y: top},\n      ]});\n    }\n\n    function target(id, position, aria_label, color, width = 64, height = 68) {\n      scene.targets.push({id, board: 'frame', position, aria_label, color,\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    }\n\n    const status = done && !view.over ? t(state.end_reason === 'timed_out' ? 'timed_out' : 'match_ended')\n      : done ? view.winners.length === 1 ? t('wins', {name: names[view.winners[0]]})\n      : t('draw') : t('turn_of', {name: names[view.seat]});\n    label('status', status, 16, 11, 27, done ? ORIGIN : SEAT_COLORS[view.seat]);\n    const home = [view.board.slice(18), view.board.slice(0, 6)].map((points, seat) =>\n      points.reduce((sum, count) => sum + Math.max(0, seat ? -count : count), 0));\n    const prompt = done ? view.winners.length === 0 ? (view.over ? t('turn_limit') : '')\n      : view.over ? t(home[view.winners[0]] === 15 ? 'home_win' : 'block_win') : ''\n      : !active ? '' : !legal.length ? t('no_moves')\n      : selected !== null ? t('choose_destination') : view.bar[view.seat] ? t('choose_bar') : t('choose_checker');\n    if (prompt) label('prompt', prompt, 16, 47, 21, MUTED);\n\n    for (const seat of [0, 1]) {\n      const x = 16 + 220 * seat;\n      const color = SEAT_COLORS[seat];\n      label('name_' + seat, names[seat], x, 87, 22, color, 188);\n      label('home_' + seat, t('home_count', {range: seat ? '1–6' : '19–24', count: home[seat]}),\n        x, 112, 17, color, 188);\n      const position = barAt(seat);\n      piece('bar_' + seat, 'bar', position);\n      label('bar_count_' + seat, t('bar_count', {count: view.bar[seat]}), x + 12, 134, 18, color, 168);\n    }\n\n    const destinations = new Map(legal.filter(move => move.from === selected)\n      .map(move => [move.to, move]));\n    for (let point = 0; point < 24; point++) {\n      const position = pointAt(point);\n      const type = point < 6 ? 'home_1' : point >= 18 ? 'home_0' : point % 2 ? 'felt_light' : 'felt_dark';\n      piece('point_' + point, type, position);\n      label('point_number_' + point, String(point + 1), position.x - 26, position.y - 29, 17);\n      const count = view.board[point];\n      if (count) piece('checker_' + point, count > 0 ? 'checker_0' : 'checker_1',\n        {x: position.x + 5, y: position.y + 10}, {text: String(Math.abs(count))});\n      if (view.last?.to === point && selected !== point) {\n        box('last_to', position, 60, 64, '#a7c8fc', 2);\n      }\n      const destination = destinations.get(point);\n      if (destination) {\n        label('use_die_' + point, '+' + destination.die, position.x + 1, position.y - 29, 16, DESTINATION);\n        box('destination_' + point, position, 60, 64, DESTINATION, 3);\n        const from = selected === -1 ? t('bar_word') : selected + 1;\n        target('to_' + point, position, t('move_label', {from, to: point + 1, die: destination.die}), DESTINATION);\n      } else if (origins.has(point)) {\n        box('origin_' + point, position, 60, 64, ORIGIN, selected === point ? 5 : 2.5);\n        target('from_' + point, position, t('select_point', {point: point + 1}), ORIGIN);\n      }\n    }\n    if (origins.has(-1)) {\n      const position = barAt(view.seat);\n      box('origin_bar', position, 186, 34, ORIGIN, selected === -1 ? 5 : 2.5);\n      target('from_-1', position, t('choose_bar'), ORIGIN, 192, 45);\n    }\n\n    if (!done) {\n      label('dice', t('dice_left'), 16, 458, 19, MUTED, 254);\n      view.dice.forEach((die, i) =>\n        piece('die_' + i, 'die', {x: 336 + 53 * i, y: 471}, {die_value: die}));\n    }\n    if (view.last) {\n      const last = view.last;\n      const name = names[last.seat];\n      const from = last.from === -1 ? t('bar_word') : last.from + 1;\n      const text = last.pass ? t('last_pass', {name}) : t(last.hit ? 'last_hit' : 'last_step',\n        {name, from, to: last.to + 1, die: last.die});\n      label('last_action', text, 16, 510, 21, '#c4d9fe');\n    }\n    if (active && !legal.length) scene.controls.push({id: 'pass', kind: 'button', label: t('pass')});\n    let move;\n    if (event?.type === 'tap') {\n      if (active && !legal.length && event.id === 'pass') move = {pass: true};\n      if (event.id.startsWith('to_')) move = destinations.get(Number(event.id.slice(3)));\n    }\n    return {scene, local_state: {key, origin: selected}, ...(move ? {make_move: move} : {})};\n  },\n\n  getLastMoveAnimations() {\n    return [];\n  },\n};\n",
     "version": 1,
     "viewport": {
       "width": 440,

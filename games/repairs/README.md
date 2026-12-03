@@ -2588,3 +2588,13 @@ and a draw at 200 turns. [Japan Backgammon League rules][sugoroku-rules]
 
 [sugoroku-v1]: https://buildplay.fun/games/e249642e-d42b-4658-b433-34a3d07073ed/versions/1
 [sugoroku-rules]: https://backgammon.or.jp/wp-content/uploads/2024/03/Bansugoroku_web_JBL.pdf#page=3
+
+### Sugoroku v3
+
+Export [pinned v2][sugoroku-v2] as `ui.js`, `presentation.json`, and
+`translations.json` using the same split as the v2 repair. Apply
+[sugoroku-v2.patch](sugoroku-v2.patch) with `patch -p1`.
+The board identifies a multiplayer timeout when the platform ends play
+before the rules report an outcome.
+
+[sugoroku-v2]: https://buildplay.fun/games/e249642e-d42b-4658-b433-34a3d07073ed/versions/2
