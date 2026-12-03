@@ -199,7 +199,7 @@ KRIEGSPIEL_TEXT = {
 
 
 def rebuild(kind, package, source, assets):
-    if kind in {"khet", "kharbaga", "seirawan_chess"}:
+    if kind in {"khet", "kharbaga", "seirawan_chess", "los_alamos_chess"}:
         spec = package["declarative_ui"]
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer

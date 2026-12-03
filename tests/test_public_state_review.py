@@ -98,7 +98,7 @@ HIDDEN_FIXTURES.update({
     "i_packed_my_bag", "imhotep", "incan_gold", "jass", "jenga", "jotto",
     "jungle_speed", "karnoffel", "keno", "kerplunk", "kingsburg", "kitsune_bakuchi",
     "klaberjass", "knockout_whist", "knuffeln", "kriegspiel", "libertalia",
-    "loaded_questions", "loopin_louie", "los_alamos_chess", "macao", "manhattan",
+    "loaded_questions", "loopin_louie", "macao", "manhattan",
     "marbles", "mastermind_duel", "masterpiece", "mensch_argere_dich_nicht",
     "mexico", "microscope", "mini_bulls_and_cows", "mini_mastermind",
     "movie_trivia", "omega_chess", "once_upon_a_time", "panzerblitz",

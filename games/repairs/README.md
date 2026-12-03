@@ -4859,3 +4859,29 @@ describe the tabletop campaign and its practice scenario. The repair shows
 legal routes, full hands grouped by city and disease, public action and
 infection feedback, and the cause of defeat. Computer teammates return to
 Atlanta when they have the cards for a cure.
+
+### Los Alamos Chess v2
+
+Export [pinned v1][los-alamos-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` without
+synthesized English, `flags.json` with `all_state_public`, and
+`ui_instructions.txt` from `game_ui_rules`. Take `unit_tests.json` from the
+[v1 source package][los-alamos-original]. Use sorted two-space UTF-8 JSON
+and one final newline per file. Apply
+[los-alamos-chess-v1.patch](los-alamos-chess-v1.patch) with `patch -p1`.
+Rebuild the [authored presentation](../declarative/los_alamos_chess.json)
+from its [reducer](../declarative/los_alamos_chess_ui.js) with
+`python3 tools/build_archived_chess_family.py los_alamos_chess`.
+
+The [ICGA Journal analysis][los-alamos-icga] describes the historical
+six-by-six game with single-step pawns and queen, rook or knight promotion.
+BuildPlay uses the same setup and movement alongside [FIDE draw rules][los-alamos-fide]
+and a 300-half-move limit. The board identifies the active color and legal
+moves, highlights check and the last move, and names the result. The opening
+draw offer can be accepted on Black's first turn. Pass-and-play shows the
+public board directly at each turn.
+
+[los-alamos-v1]: https://buildplay.fun/games/2419ae10-9734-413a-b974-3da2f66acb2f/versions/1
+[los-alamos-original]: https://github.com/yoav-zibin/course/blob/696fb33/games/declarative/los_alamos_chess.json
+[los-alamos-icga]: https://journals.sagepub.com/doi/10.3233/ICG-240247
+[los-alamos-fide]: https://handbook.fide.com/chapter/OnlineChessRegulations
