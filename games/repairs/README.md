@@ -1612,3 +1612,22 @@ splits up to four hands, dealer stands on soft 17 and up to ten rounds.
 [Published v1](https://buildplay.fun/games/1f89dbe5-4ea8-4248-9637-c8afcdb43097/versions/1)
 · [Bicycle blackjack rules](https://bicyclecards.com/how-to-play/blackjack/)
 · [Massachusetts Gaming Commission blackjack rules](https://massgaming.com/wp-content/uploads/RULES-Blackjack-4-9-26.pdf)
+
+For Six Men’s Morris v10 (`98ce6990-74bf-49c9-a830-c11c0a4af1ee`), export
+the pinned v9 authoring package. Write its server code, UI code and
+instructions to `server.js`, `ui.js` and `ui_instructions.txt`. Serialize
+the rest of `declarative_ui` as `presentation.json`, the approved
+examples and schemas as `unit_tests.json`, and the seven authored
+translations as `translations.json`. Use sorted, two-space UTF-8 JSON
+and a single trailing newline in every file. Apply
+`six-mens-morris-v9.patch` with `patch -p1` and restore the changed fields.
+
+The board offers direct placement, tap and drag slides, and a separate
+capture step even when only one target is eligible. It marks mills and
+the last move, shows both players’ reserves, and explains the result.
+The computer prioritizes an immediate win over a repetition draw claim.
+This edition keeps the two-square, six-piece game without flying and
+retains BuildPlay’s published draw rules.
+[Published v9](https://buildplay.fun/games/98ce6990-74bf-49c9-a830-c11c0a4af1ee/versions/9)
+· [BEAD’s Six Men’s Morris rules](https://www.bead.game/games/traditional/six-men-s-morris)
+· [UC Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/games.php?game=ninemensmorris)
