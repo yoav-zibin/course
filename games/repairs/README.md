@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Watten v2
+
+Export [pinned v1][watten-v1] as `server.js`, `ui.js`, `presentation.json`,
+`translations.json`, and `ui_instructions.txt`. The presentation excludes
+`ui_code`, and the translations exclude the synthesized English entry.
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
+[watten-v1.patch](watten-v1.patch) with `patch -p1`. The maintained source is
+[watten.json](../declarative/watten.json).
+
+The table identifies whose turn it is, the declaration choices, legal cards,
+the stake and the hand result. The completed trick survives the redeal so
+the cards that decided the hand remain visible. BuildPlay follows
+two-player Bavarian Watten to 11 points, with three permanent Kritische,
+first-trick calling, and alternating raises limited to the bettor’s own turn.
+[Pagat’s two-player rules][watten-pagat] and [trumpfstich’s Bavarian rules][watten-trumpfstich]
+describe these conventions and related local variations.
+
+[watten-v1]: https://buildplay.fun/games/125a8e58-97de-4520-a942-ed6b34f991d8/versions/1
+[watten-pagat]: https://www.pagat.com/trumps/watten.html#2or3
+[watten-trumpfstich]: https://www.trumpfstich.de/rules.html
+
 ### Sprouts v2
 
 Export the [pinned v1 game][sprouts-v1] rules and reducer to `server.js` and

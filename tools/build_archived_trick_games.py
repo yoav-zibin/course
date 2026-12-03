@@ -5,7 +5,7 @@ import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
-ARCHIVED_TABLE_GAMES = {"bisca", "watten", "gaigel", "triomphe", "bierkopf", "briscan", "put", "koenigrufen"}
+ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "briscan", "put", "koenigrufen"}
 STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche", "tarocchi"}
 SEQUENCE_GAMES = {"cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
