@@ -107,7 +107,7 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
   </>;
 }
 
-type PlayMode = 'computer' | 'online' | 'pass';
+type PlayMode = 'computer' | 'online' | 'pass' | 'random';
 
 export function GameDetail() {
   const {p,run,openAccount,showSelectedMatch} = useApp(),t=useText();
@@ -122,6 +122,7 @@ export function GameDetail() {
   const [onlineSetup,setOnlineSetup]=useState(false);
   const [setupError,setSetupError]=useState('');
   const [starting,setStarting]=useState(false);
+  const [matching,setMatching]=useState(false);
   const [rulesExpanded,setRulesExpanded]=useState(false);
   useEffect(()=>{setRulesExpanded(false);setSelectedPlayers(null);},[game?.id]);
   useEffect(()=>{setOnlineSetup(false);setSetupError('');},[game?.id,p.account?.id]);
@@ -140,22 +141,26 @@ export function GameDetail() {
   const multiplayerTitle=copyText('Multiplayer');
   const passTitle=t('ui.practice.pass','Pass and play');
   const inviteLabel=copyText('Invite your friends to play');
+  const randomLabel=copyText('Random opponent');
   const start=async(mode:PlayMode)=>{
     if(!p.account){openAccount();return;}
     if(creating.current||(solo&&mode!=='pass'))return;
     const online=mode==='online',computer=mode==='computer';
     creating.current=true;
     if(online){setStarting(true);setSetupError('');}
+    if(mode==='random')setMatching(true);
     try {
-      const match=online
+      const match=mode==='random'
+        ? await p.actions.matchRandomOpponent(game.id,players)
+        : online
         ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',target_player_count:players,bet_per_player:stake,turn_seconds:speed||null})
         : await p.actions.startPractice(game.id,{humans:computer?1:players,computers:computer?players-1:0,humanSeat:computer?Math.floor(Math.random()*players):0});
       setOnlineSetup(false);
-      showSelectedMatch(match.id);
+      showSelectedMatch(match.id,match.random_opponent);
     } catch(error) {
       if(!online)throw error;
       setSetupError(visibleErrorMessage(error)??'');
-    } finally {creating.current=false;if(online)setStarting(false);}
+    } finally {creating.current=false;if(online)setStarting(false);if(mode==='random')setMatching(false);}
   };
   const chooseMode=(mode:PlayMode)=>{
     if(!p.account){openAccount();return;}
@@ -185,6 +190,9 @@ export function GameDetail() {
         <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
       </Card>
+      {!solo&&<Card testID="play-random" style={s.column}><Title small>{randomLabel}</Title><Copy muted>{copyText('Find players in your 100-point Elo bracket.')}</Copy>
+        <Button disabled={matching||!p.network} onPress={()=>chooseMode('random')}>{matching?copyText('Finding a match…'):randomLabel}</Button>
+      </Card>}
     </View>
     {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
       <Choices label={t('ui.stakes.entry_per_player','Tokens per person')} value={stake} options={[0,1,5,10,50,100].map(value=>({value,label:value?`${value} ✦`:t('ui.stakes.free','Free')}))} onChange={setStake}/>

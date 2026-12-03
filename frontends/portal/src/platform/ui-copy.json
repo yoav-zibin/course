@@ -4006,5 +4006,50 @@
     "zh": "请输入有效数字。",
     "hi": "मान्य संख्या दर्ज करें।",
     "ar": "أدخل رقمًا صالحًا."
+  },
+  "Random opponent": {
+    "es": "Rival aleatorio",
+    "fr": "Adversaire aléatoire",
+    "de": "Zufälliger Gegner",
+    "pt": "Adversário aleatório",
+    "zh": "随机对手",
+    "hi": "यादृच्छिक प्रतिद्वंद्वी",
+    "ar": "خصم عشوائي"
+  },
+  "Find players in your 100-point Elo bracket.": {
+    "es": "Encuentra jugadores en tu rango de 100 puntos Elo.",
+    "fr": "Trouvez des joueurs dans votre tranche de 100 points Elo.",
+    "de": "Finde Spieler in deinem Elo-Bereich von 100 Punkten.",
+    "pt": "Encontre jogadores na sua faixa de 100 pontos Elo.",
+    "zh": "寻找与你同属一个 100 分 Elo 区间的玩家。",
+    "hi": "अपने 100 अंक वाले Elo रेटिंग वर्ग में खिलाड़ी खोजें।",
+    "ar": "اعثر على لاعبين ضمن فئتك التي تمتد على 100 نقطة Elo."
+  },
+  "Finding a match…": {
+    "es": "Buscando partida…",
+    "fr": "Recherche d’une partie…",
+    "de": "Partie wird gesucht…",
+    "pt": "Procurando partida…",
+    "zh": "正在寻找对局…",
+    "hi": "मैच खोज रहे हैं…",
+    "ar": "جارٍ البحث عن مباراة…"
+  },
+  "Waiting for opponents": {
+    "es": "Esperando rivales",
+    "fr": "En attente d’adversaires",
+    "de": "Warten auf Gegner",
+    "pt": "Aguardando adversários",
+    "zh": "正在等待对手",
+    "hi": "प्रतिद्वंद्वियों का इंतज़ार",
+    "ar": "في انتظار الخصوم"
+  },
+  "Your seat will become available to another player.": {
+    "es": "Tu plaza quedará disponible para otro jugador.",
+    "fr": "Votre place sera disponible pour un autre joueur.",
+    "de": "Dein Platz wird für einen anderen Spieler frei.",
+    "pt": "Seu lugar ficará disponível para outro jogador.",
+    "zh": "你的席位将开放给其他玩家。",
+    "hi": "आपकी जगह किसी और खिलाड़ी के लिए उपलब्ध हो जाएगी।",
+    "ar": "سيصبح مقعدك متاحًا للاعب آخر."
   }
 }

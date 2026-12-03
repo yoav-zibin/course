@@ -157,6 +157,8 @@ class Store(Protocol):
 
     def get_match(self, match_id: str) -> Match | None: ...
 
+    def get_random_lobby(self, game_id: str, player_count: int, elo_floor: int) -> Match | None: ...
+
     def list_matches_involving(self, user_id: str) -> list[Match]:
         """Matches that [user_id] owns or holds a seat in, oldest first."""
         ...
@@ -729,6 +731,12 @@ class InMemoryStore:
 
     def get_match(self, match_id: str) -> Match | None:
         return self._matches.get(match_id)
+
+    def get_random_lobby(self, game_id: str, player_count: int, elo_floor: int) -> Match | None:
+        return next((match for match in self._matches.values()
+                     if match.status == "waiting_for_players"
+                     and (match.game_id, match.target_player_count, match.matchmaking_elo_floor)
+                     == (game_id, player_count, elo_floor)), None)
 
     def list_matches_involving(self, user_id: str) -> list[Match]:
         return [

@@ -596,6 +596,44 @@ def test_two_instances_can_claim_a_game_proposal_only_once(store):
     assert gp.delete_proposal(store, proposal["id"]) is False
 
 
+def test_concurrent_random_matchmaking_reuses_one_lobby_and_replays_request(store):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    api = api_for(store)
+    first = api.client.app.state.platform
+    alice, bob = api.new_user("Alice"), api.new_user("Bob")
+    with first._lock:
+        first._ensure_bundled_game(2)
+    cold = QueryStore(store.client, namespace=store.namespace)
+    second = ScalablePlatform(store=cold, computer_move_delay_seconds=0)
+    barrier = Barrier(2)
+
+    def find(platform, user_id):
+        return platform.match_random_opponent(
+            caller_id=user_id, game_id="bundled-tictactoe", target_player_count=2,
+            request_id="find-a-match",
+        )
+
+    def concurrent_find(platform, user_id):
+        barrier.wait(timeout=5)
+        return find(platform, user_id)
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            a = pool.submit(concurrent_find, first, alice)
+            b = pool.submit(concurrent_find, second, bob)
+            match_id = a.result().id
+            assert b.result().id == match_id
+        assert find(second, alice).id == match_id
+        assert find(first, bob).status == "ongoing"
+        assert [match.id for match in store.list_all_matches()] == [match_id]
+    finally:
+        second.close_workers()
+        cold.close()
+        first.close_workers()
+
+
 def test_two_instances_cannot_allocate_the_same_invite_code(store):
     from concurrent.futures import ThreadPoolExecutor
     import threading

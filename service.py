@@ -1237,7 +1237,8 @@ class GamePlatform:
                 return None
             invite_match_id = invite.match_id
         match = self._store.get_match(invite_match_id) if invite_match_id else None
-        return match if match and match.effective_match_kind == "multiplayer" else None
+        return (match if match and match.effective_match_kind == "multiplayer"
+                and match.matchmaking_elo_floor is None else None)
 
     def _attribute_recruitment(self, user: User, *, match: Match | None = None,
                                invite_token: str | None = None,
@@ -1254,7 +1255,8 @@ class GamePlatform:
             return user
         # Match reads already have the match and the resolved caller. Private
         # matches and a caller's own match cannot add recruitment attribution.
-        if match is not None and (match.effective_match_kind != "multiplayer" or match.owner_user_id == user.id):
+        if match is not None and (match.effective_match_kind != "multiplayer"
+                                  or match.matchmaking_elo_floor is not None or match.owner_user_id == user.id):
             return user
         historical = self._store.get_analytics("recruitment_nodes", user.id)
         if historical and historical.get("inviter_user_id"):
@@ -2773,7 +2775,8 @@ class GamePlatform:
                 self._check_client_match_not_deleted(client_match_id)
                 previous = self._store.get_match(client_match_id)
                 if previous is not None:
-                    if (previous.owner_user_id, previous.game_id, previous.bet_per_player,
+                    if previous.matchmaking_elo_floor is not None or (
+                            previous.owner_user_id, previous.game_id, previous.bet_per_player,
                             previous.turn_seconds, previous.target_player_count) != (
                                 caller_id, game_id, bet_per_player, turn_seconds, target_player_count):
                         raise ConflictError("client_match_id is already used by a different match")
@@ -2805,6 +2808,50 @@ class GamePlatform:
                 target_player_count=target_player_count,
             )
 
+    def match_random_opponent(
+        self, *, caller_id: str, game_id: str, target_player_count: int,
+    ) -> Match:
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            game = self._get_live_game(game_id)
+            if not game.published:
+                raise NotFoundError("game not found")
+            if not game.server_code or target_player_count < 2 or (
+                target_player_count not in game.rules.allowed_player_counts
+            ):
+                raise InvalidRequestError("the target player count must be supported by the game")
+            elo_floor = self._matchmaking_elo_floor(user, game_id)
+            lobby = self._store.get_random_lobby(game_id, target_player_count, elo_floor)
+            if lobby is not None:
+                # Other matches may change Elo while a player waits. Recheck
+                # each seat in the same transaction that fills the lobby.
+                eligible = []
+                for user_id in lobby.human_user_ids:
+                    player = self._opponent_account(user_id)
+                    if (player is not None and player.id == user_id
+                            and self._matchmaking_elo_floor(player, game_id) == elo_floor):
+                        eligible.append(user_id)
+                if not eligible:
+                    self._store.delete_match(lobby.id)
+                else:
+                    if tuple(eligible) != lobby.human_user_ids:
+                        lobby = self._resize_random_lobby(lobby, eligible)
+                    if lobby.seat_of(user.id) is not None:
+                        return lobby
+                    return self._join(lobby, caller_id=user.id, random_opponent=True)
+            return self._new_match(game, caller_id=user.id, target_player_count=target_player_count,
+                                   matchmaking_elo_floor=elo_floor)
+
+    @staticmethod
+    def _matchmaking_elo_floor(user: User, game_id: str) -> int:
+        rating = user.game_ratings.get(game_id, ratings.INITIAL_RATING)
+        return rating // 100 * 100
+
+    def _resize_random_lobby(self, match: Match, players: list[str]) -> Match:
+        owner = match.owner_user_id if match.owner_user_id in players else players[0]
+        return self._save(replace(match, owner_user_id=owner,
+                                  seats=_waiting_seats(human_user_ids=players, num_computer_opponents=0)))
+
     def _new_match(
         self,
         game: Game,
@@ -2814,6 +2861,7 @@ class GamePlatform:
         turn_seconds: int | None = None,
         client_match_id: str | None = None,
         target_player_count: int | None = None,
+        matchmaking_elo_floor: int | None = None,
     ) -> Match:
         """Stores a new waiting match of [game] owned (and first seated) by [caller_id].
         The caller holds the lock and has checked the game."""
@@ -2830,6 +2878,7 @@ class GamePlatform:
             owner_user_id=caller_id,
             match_kind="pass_and_play" if game.rules.max_players == 1 else "multiplayer",
             target_player_count=target_player_count,
+            matchmaking_elo_floor=matchmaking_elo_floor,
             game_version=game.version,
             status="waiting_for_players",
             seats=_waiting_seats(
@@ -2871,13 +2920,15 @@ class GamePlatform:
                 match = self._ensure_match_invite(match, required=False)
             if caller_id is not None:
                 self._attribute_recruitment(self._resolve_replaced(self._require_user(caller_id)), match=match, visitor_id=visitor_id)
-            if track_open:
+            if track_open and match.matchmaking_elo_floor is None:
                 conversion_funnel.link_opened(self._store, match, at=self._clock(),
                     user_id=caller_id, visitor_id=visitor_id)
             return match
 
     @staticmethod
     def _check_match_viewer(match: Match, caller_id: str | None) -> None:
+        if match.matchmaking_elo_floor is not None and (caller_id is None or match.seat_of(caller_id) is None):
+            raise NotFoundError("match not found")
         if match.effective_match_kind != "multiplayer" and caller_id != match.owner_user_id:
             raise NotFoundError("match not found")
 
@@ -3063,13 +3114,15 @@ class GamePlatform:
 
     def _join(
         self, match: Match, *, caller_id: str, visitor_id: str | None = None,
-        added_by_owner: bool = False,
+        added_by_owner: bool = False, random_opponent: bool = False,
     ) -> Match:
         """Seats [caller_id] in [match]. The caller holds the lock."""
         if not self._match_is_declarative(match):
             raise NotFoundError("match not found")
         if match.effective_match_kind != "multiplayer":
             raise ForbiddenError("single-player matches cannot be joined or shared")
+        if match.matchmaking_elo_floor is not None and not random_opponent:
+            raise NotFoundError("match not found")
         if match.seat_of(caller_id) is not None:
             raise ConflictError("you are already a player in this match")
         if caller_id in match.removed_user_ids:
@@ -3206,6 +3259,7 @@ class GamePlatform:
     @staticmethod
     def _check_opponent_invite_lobby(match: Match) -> None:
         if (match.effective_match_kind != "multiplayer" or match.awaiting_rematch_confirmation
+                or match.matchmaking_elo_floor is not None
                 or match.status != "waiting_for_players" or not match.seat_of(match.owner_user_id)):
             raise ConflictError("previous opponents can only be invited to an open multiplayer lobby")
 
@@ -3274,6 +3328,9 @@ class GamePlatform:
     def request_rematch(self, *, caller_id: str, match_id: str) -> Match:
         with self._lock:
             match = self._get_match(match_id)
+            if match.matchmaking_elo_floor is not None:
+                self._check_match_viewer(match, caller_id)
+                raise ConflictError("use Random opponent to find another match")
             if match.effective_match_kind != "multiplayer":
                 raise ConflictError("start a new single-player match to play again")
             self._get_seat(match, caller_id)
@@ -4279,6 +4336,8 @@ class GamePlatform:
             match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
             if match.status != "waiting_for_players":
                 raise ConflictError("the match has already started")
+            if match.matchmaking_elo_floor is not None:
+                raise ConflictError("random-opponent matches start when all seats are filled")
             if match.awaiting_rematch_confirmation:
                 raise ConflictError("all original players must accept this rematch")
             if match.num_computer_opponents and len(match.human_user_ids) != 1:
@@ -4314,6 +4373,8 @@ class GamePlatform:
             match = self._get_owned_match(caller_id=caller_id, match_id=match_id)
             if match.status != "waiting_for_players":
                 raise ConflictError("players can only be removed before the match starts")
+            if match.matchmaking_elo_floor is not None:
+                raise ForbiddenError("players cannot be removed from random-opponent matches")
             if user_id == caller_id:
                 raise ConflictError(
                     "the owner cannot remove themselves; delete the match instead"
@@ -4357,6 +4418,8 @@ class GamePlatform:
         decides the complete result; without that handler the match ends
         and the pot is split equally."""
         if match.status == "waiting_for_players":
+            if match.matchmaking_elo_floor is not None:
+                return self._leave_random_lobby(match, caller_id)
             if caller_id == match.owner_user_id:
                 raise ConflictError(
                     "the owner cannot leave a match that has not started; "
@@ -4394,6 +4457,13 @@ class GamePlatform:
         return self._apply_leave_preview(
             match, seat=seat, caller_id=caller_id, preview=preview
         )
+
+    def _leave_random_lobby(self, match: Match, caller_id: str) -> Match:
+        remaining = [user_id for user_id in match.human_user_ids if user_id != caller_id]
+        if remaining:
+            return self._resize_random_lobby(match, remaining)
+        self._store.delete_match(match.id)
+        return match
 
     def _compute_leave_preview(
         self, match: Match, game: Game, caller_id: str
@@ -4683,6 +4753,9 @@ class GamePlatform:
                 self._delete_match_and_invites(match_id)
                 return
             if match.status != "over" and caller_id in match.active_human_user_ids:
+                if match.matchmaking_elo_floor is not None and match.status == "waiting_for_players":
+                    self._leave_random_lobby(match, caller_id)
+                    return
                 if match.status == "ongoing" and match.token_pot > 0:
                     raise ConflictError(
                         "an ongoing paid match cannot be deleted; preview and confirm leaving instead"
@@ -4715,7 +4788,8 @@ class GamePlatform:
         QueryStore includes the absent code document in its read set, so two
         processes choosing the same code cannot overwrite one another's match.
         """
-        if match.effective_match_kind != "multiplayer" or match.invite_code is not None:
+        if (match.effective_match_kind != "multiplayer" or match.invite_code is not None
+                or match.matchmaking_elo_floor is not None):
             return match
         at = at if at is not None else match.created_at
         for _ in range(128):
@@ -4743,6 +4817,8 @@ class GamePlatform:
 
     def _ensure_match_invite(self, match: Match, *, required: bool = True) -> Match:
         """Give older matches and reopened lobbies a usable code on demand."""
+        if match.matchmaking_elo_floor is not None:
+            return match
         now = self._clock()
         if match.invite_code:
             invite = self._store.get_invite(match.invite_code)
@@ -4782,6 +4858,8 @@ class GamePlatform:
             match = self._get_match(match_id)
             if match.effective_match_kind != "multiplayer":
                 raise ForbiddenError("single-player matches cannot be shared")
+            if match.matchmaking_elo_floor is not None:
+                raise ForbiddenError("random-opponent matches cannot be shared")
             if not match.involves(caller_id):
                 raise ForbiddenError("you are not a player in this match")
             if match.status != "waiting_for_players":
@@ -4801,6 +4879,8 @@ class GamePlatform:
             match = self._get_match(match_id)
             if match.effective_match_kind != "multiplayer":
                 raise ForbiddenError("single-player matches cannot be shared")
+            if match.matchmaking_elo_floor is not None:
+                raise ForbiddenError("random-opponent matches cannot be shared")
             if channel not in {"copy_code", "share_link"}:
                 raise InvalidRequestError("unsupported sharing channel")
             conversion_funnel.record_event(self._store, "invite_shared", at=self._clock(),
@@ -4923,7 +5003,8 @@ class GamePlatform:
                 or (invite.expires_at is not None and self._clock() >= invite.expires_at)):
             raise NotFoundError("invite not found")
         match = self._store.get_match(invite.match_id)
-        if match is not None and match.effective_match_kind != "multiplayer":
+        if match is not None and (match.effective_match_kind != "multiplayer"
+                                  or match.matchmaking_elo_floor is not None):
             raise NotFoundError("invite not found")
         return invite
 

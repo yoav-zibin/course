@@ -635,6 +635,12 @@ class FeedbackOut(BaseModel):
         )
 
 
+class RandomOpponentMatch(_Request):
+    game_id: str
+    target_player_count: Annotated[int, Field(strict=True, ge=2)]
+    request_id: Annotated[str, Field(min_length=1, max_length=128)] | None = None
+
+
 class MatchCreate(_Request):
     model_config = _example({"game_id": ""})
 
@@ -720,6 +726,7 @@ class MatchOut(BaseModel):
     owner_user_id: str
     match_kind: MatchKind = "multiplayer"
     target_player_count: int | None = None
+    random_opponent: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
     cloud_revision: int = 0
     single_player_state: dict[str, JsonValue] | None = None
     status: MatchStatus
@@ -783,6 +790,7 @@ class MatchOut(BaseModel):
             owner_user_id=match.owner_user_id,
             match_kind=match.effective_match_kind,
             target_player_count=match.target_player_count,
+            random_opponent=match.matchmaking_elo_floor is not None,
             cloud_revision=match.cloud_revision,
             single_player_state=match.single_player_state,
             status=match.status,
@@ -866,6 +874,7 @@ class MatchSummaryOut(BaseModel):
     owner_user_id: str
     match_kind: MatchKind = "multiplayer"
     target_player_count: int | None = None
+    random_opponent: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
     cloud_revision: int = 0
     status: MatchStatus
     invite_code: str | None = None

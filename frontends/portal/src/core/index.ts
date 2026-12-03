@@ -94,6 +94,7 @@ export class PortalStore {
   private generation = 0;
   private profileRevision = 0;
   private matchIndexRevision = 0;
+  private randomOpponentRequest?: {scope: string; id: string};
   private selection = 0;
   private localTurnFeedback: {matchId: string; moveCount: number; selection: number; generation: number; feedback: LocalTurnFeedback} | null = null;
   private replaySelection = 0;
@@ -743,7 +744,19 @@ export class PortalStore {
     }
     let match: Match;
     if (this.data.queues[selected.id]?.length) { await this.sync().catch(() => {}); guard(); match = this.data.responses[`/matches/${selected.id}`] || selected; }
-    else match = await this.read(`/matches/${encodeURIComponent(selected.id)}`);
+    else {
+      try {
+        match = await this.read(`/matches/${encodeURIComponent(selected.id)}`);
+      } catch (error) {
+        guard();
+        if (token === this.selection && selected.random_opponent && selected.status === 'waiting_for_players'
+            && error instanceof ApiError && error.status === 404) {
+          ++this.matchIndexRevision;
+          await this.archiveMatch(selected.id, {deleted:true, hidePermanently:false});
+        }
+        throw error;
+      }
+    }
     await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,selected.id)) return;
     this.patch({ selectedMatch: this.decorate(match) });
     const game = await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id);
@@ -1074,6 +1087,31 @@ export class PortalStore {
     if(!this.localOnly&&isOnline())void this.sync().catch(()=>{});
     return this.decorate(match)!;
   }
+  async matchRandomOpponent(gameId: string, playerCount: number) {
+    if (!this.state.account) throw new Error(copyText('Log in to save your matches in the cloud.'));
+    const guard = this.capture();
+    const scope = JSON.stringify([this.state.baseUrl, this.identity(), gameId, playerCount]);
+    const request = this.randomOpponentRequest?.scope === scope
+      ? this.randomOpponentRequest : {scope, id:requestId()};
+    this.randomOpponentRequest = request;
+    let match: Match;
+    try {
+      match = await this.request('POST', '/matches/random-opponent', {
+        game_id: gameId, target_player_count: playerCount, request_id: request.id,
+      });
+    } catch (error) {
+      if (error instanceof ApiError && error.status < 500 && this.randomOpponentRequest === request)
+        this.randomOpponentRequest = undefined;
+      throw error;
+    }
+    guard();
+    await this.selectMatch(match.id, undefined, match, false);
+    guard();
+    if (this.randomOpponentRequest === request) this.randomOpponentRequest = undefined;
+    ++this.matchIndexRevision;
+    this.patch({myMatches:unique([match, ...this.state.myMatches])});
+    return match;
+  }
   private async requestMatchAction(match: Match, action: string, body?: any) { const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&!match.can_accept_opponent_invite&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
   async matchAction(action: string, body?: any) { const match = this.state.selectedMatch; if (!match) throw new Error('Choose a match first'); return this.requestMatchAction(match,action,body); }
   async removePlayer(userId: string) { const match = this.state.selectedMatch; if (!match) return; const token = this.selection; const result = await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}/players/${encodeURIComponent(userId)}`); await this.cache(`/matches/${result.id}`, result); if (token === this.selection) this.patch({ selectedMatch: this.decorate(result) }); }
@@ -1103,7 +1141,7 @@ export class PortalStore {
     guard(); if (!match) return;
     if (id && (this.data.queues[id]?.length || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
     const waiting = match.status === 'waiting_for_players', over = match.status === 'over';
-    if (over || waiting && match.owner_user_id === this.state.account?.id) {
+    if (over || waiting && !match.random_opponent && match.owner_user_id === this.state.account?.id) {
       // The existing endpoint hides a finished match for this player, or
       // cancels a waiting lobby and refunds its players when the host leaves.
       await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}`); guard();
@@ -1512,6 +1550,7 @@ export class PortalStore {
     requestAccountDeletion: () => this.perform(() => this.changeAccountDeletion(true), false), cancelAccountDeletion: () => this.perform(() => this.changeAccountDeletion(false), false),
     switchAccount: (id: string,intentGuard?:()=>void) => this.perform(() => this.switchAccount(id,intentGuard)), logout: (id?: string) => this.perform(() => this.logout(id)), updateProfile: (patch: any) => this.perform(() => this.updateProfile(patch)),
     createMatch: (options: any) => this.perform(() => this.createMatch(options)),
+    matchRandomOpponent: (gameId: string, playerCount: number) => this.perform(() => this.matchRandomOpponent(gameId, playerCount)),
     matchAction: (action: 'join' | 'start' | 'leave' | 'rematch' | 'decline-rematch' | 'maybeLeave' | 'playerLeft' | 'invite-opponent', body?: any) => this.perform(() => this.matchAction(action, body)), removePlayer: (id: string) => this.perform(() => this.removePlayer(id)),
     leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)),
     startPractice: (id: string, options?: PracticeOptions) => this.perform(() => this.startPractice(id, options)), practiceMove: (move:any,options?:{waitForSave?:boolean}) => this.perform(() => this.practiceMove(move,options),false), localTurnFeedback: () => this.currentLocalTurnFeedback(), dismissLocalTurnFeedback: () => this.dismissLocalTurnFeedback(),

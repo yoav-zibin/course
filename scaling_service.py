@@ -674,20 +674,45 @@ class ScalablePlatform(GamePlatform):
                         self._store.raw_put(doc.reference, None)
 
     def make_move(self, *, request_id=None, **kwargs):
+        return self._retry_match_transaction(lambda: self._make_move_once(request_id=request_id, **kwargs))
+
+    def match_random_opponent(self, *, caller_id, game_id, target_player_count, request_id=None):
+        match_opponent = super().match_random_opponent
+
+        def match_once():
+            kwargs = {"caller_id": caller_id, "game_id": game_id, "target_player_count": target_player_count}
+            if request_id is None:
+                return match_opponent(**kwargs)
+            ref = self._store.ref("requests", json.dumps([
+                "random-opponent", caller_id, game_id, target_player_count, request_id,
+            ]))
+            previous = self._store.raw_get(ref)
+            if previous:
+                return self.get_match(previous["match_id"], caller_id=caller_id)
+            result = match_opponent(**kwargs)
+            self._store.raw_put(ref, {
+                "user_id": caller_id,
+                "match_id": result.id,
+                "expires_at": dt.datetime.now(dt.UTC) + dt.timedelta(days=30),
+            })
+            return result
+
+        return self._retry_match_transaction(match_once)
+
+    def _retry_match_transaction(self, operation):
         from google.api_core.exceptions import Aborted
-        import time
 
         retry_id = None
         for attempt in range(5):
             try:
                 with self._store.atomic(retry_id=retry_id):
-                    return self._make_move_once(request_id=request_id, **kwargs)
+                    return operation()
             except ConflictError as exc:
                 if not isinstance(exc.__cause__, Aborted) or attempt == 4:
                     raise
                 retry_id = retry_id or getattr(exc, "transaction_id", None)
-                # Only database contention is retried. Revision/turn conflicts
-                # are returned to the client; all mutation side effects remain
+                # Only database contention is retried. Semantic conflicts are
+                # returned to the client; all mutation side effects remain
                 # in the transaction/outbox and failed attempts are discarded.
                 time.sleep((0.02 * (2**attempt)) + secrets.randbelow(20) / 1000)
 

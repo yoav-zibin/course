@@ -506,6 +506,8 @@ class Match:
     # A host-selected seat limit for multiplayer. Legacy lobbies use the
     # pinned game's maximum when no limit was saved.
     target_player_count: int | None = None
+    # A random-opponent match stays private to its players after it starts.
+    matchmaking_elo_floor: int | None = None
     cloud_revision: int = 0
     # Owner-only, portable save for the two single-account modes. It contains
     # the local rules state and full replay, including turns made while offline.

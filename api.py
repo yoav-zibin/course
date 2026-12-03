@@ -70,6 +70,7 @@ from game_platform.schemas import (
     FeedbackStatusChange,
     MatchOut,
     MatchSummaryOut,
+    RandomOpponentMatch,
     MatchHistoryOut,
     MergeRequest,
     MoveCreate,
@@ -1235,6 +1236,16 @@ def list_matches(
 ) -> list[MatchSummaryOut]:
     matches = platform.list_matches(caller_id=caller_id, status=status, game_id=game_id)
     return [_match_summary_out(platform, match) for match in matches]
+
+
+@router.post("/matches/random-opponent")
+def match_random_opponent(platform: Platform, caller_id: CallerId, body: RandomOpponentMatch) -> MatchOut:
+    extra = {"request_id": body.request_id} if getattr(platform._store, "scalable", False) else {}
+    match = platform.match_random_opponent(
+        caller_id=caller_id, game_id=body.game_id, target_player_count=body.target_player_count,
+        **extra,
+    )
+    return _match_out(platform, match, caller_id=caller_id)
 
 
 @router.post("/matches/single-player-sync")

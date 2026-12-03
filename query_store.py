@@ -1195,6 +1195,12 @@ class QueryStore:
                 [match.owner_user_id, *match.human_user_ids], match_id=match.id)
             ref = self.ref("matches", match.id)
             old = self.raw_get(ref) or {}
+            if not old and match.status == "waiting_for_players" and match.matchmaking_elo_floor is not None:
+                # A single document per bracket serializes lobby creation
+                # across server processes, even when there is no lobby yet.
+                slot = self._random_lobby_ref(
+                    match.game_id, match.target_player_count, match.matchmaking_elo_floor)
+                self.raw_put(slot, {"match_id": match.id})
             if match.single_player_state is not None:
                 # A complete offline session is one atomic save, regardless of
                 # how many turns happened offline. The portable snapshot is the
@@ -1246,6 +1252,21 @@ class QueryStore:
 
     def get_match(self, match_id):
         return self._get("matches", match_id)
+
+    def _random_lobby_ref(self, game_id, player_count, elo_floor):
+        return self.ref("matchmaking", json.dumps(["random", game_id, player_count, elo_floor]))
+
+    def get_random_lobby(self, game_id, player_count, elo_floor):
+        slot = self.raw_get(self._random_lobby_ref(game_id, player_count, elo_floor))
+        if slot is None:
+            return None
+        # The most recent lobby may have started or been deleted.
+        match = self._get("matches", slot["match_id"], detail=False)
+        if (match is not None and match.status == "waiting_for_players"
+                and (match.game_id, match.target_player_count, match.matchmaking_elo_floor)
+                == (game_id, player_count, elo_floor)):
+            return match
+        return None
 
     def delete_match(self, match_id):
         with self.atomic():
