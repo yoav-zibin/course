@@ -2598,3 +2598,23 @@ The board identifies a multiplayer timeout when the platform ends play
 before the rules report an outcome.
 
 [sugoroku-v2]: https://buildplay.fun/games/e249642e-d42b-4658-b433-34a3d07073ed/versions/2
+
+### Heroscape v2
+
+Export the [pinned v1 package][heroscape-v1]. Write the complete declarative
+UI and the seven authored translations to `presentation.json` and
+`translations.json` as sorted two-space UTF-8 JSON. Write the English
+interface instructions to `ui_instructions.txt`. End each file with one
+newline and apply [heroscape-v1.patch](heroscape-v1.patch) with `patch -p1`.
+The authored package is [heroscape.json](../declarative/heroscape.json).
+
+Players tap a unit and see its legal moves on the board. The board shows
+whose turn it is, each army's remaining strength, the latest action, and
+the result. BuildPlay uses deterministic combat on a 5×4 square grid,
+four units per army, and an ending by elimination or after 30 actions.
+[Renegade's tabletop guide][heroscape-guide] and the [Annihilation
+scenario][heroscape-annihilation] document the tabletop version.
+
+[heroscape-v1]: https://buildplay.fun/games/6e9dceb3-a2d2-4774-a482-a79d5916255b/versions/1
+[heroscape-guide]: https://heroscape.renegadegamestudios.com/pages.php?pageid=19054
+[heroscape-annihilation]: https://renegadegamestudios.com/content/File%20Storage%20for%20site/Heroscape/Heroscape_SKU2_Scenario-Book_Print2_v2_WEB.pdf#page=12
