@@ -1396,3 +1396,18 @@ BuildPlay retains its cooperative relay theme, three storm speeds, movement
 within the sensor total and memory-based signal review.
 [Published v3](https://buildplay.fun/games/775281a7-70ca-4314-bf37-4a6ea12fdd33/versions/3)
 · [Gamewright's Outfoxed! rules](https://gamewright.com/pdfs/Rules/OutFoxed-Rules-English.pdf)
+
+For Nine Stars v5 (`ec8c2782-50aa-4f5d-a345-784ae7b3ce70`), export the
+authoring package pinned at v4. Extract the UI code as `ui.js`. Serialize
+the boards, piece types, strings, viewport, public-state flag and seven
+authored translations as sorted, two-space UTF-8 JSON with trailing
+newlines. Apply `nine-stars-v4.patch` with `patch -p1` and restore those
+fields to the authoring package.
+
+The compact board highlights selectable stars, shows whose turn it is,
+and previews the star value and line bonus before confirmation. Gold and
+Blue have distinct symbols. The scoreboard separates the line bonus from
+the total, and an early ending has its own status. The two players claim
+all nine weighted stars and earn +2 per completed line.
+[Published v4 rules](https://buildplay.fun/games/ec8c2782-50aa-4f5d-a345-784ae7b3ce70/versions/4)
+· [AtCoder's related Weighted Tic-Tac-Toe rules](https://atcoder.jp/contests/abc349/tasks/abc349_e?lang=en)
