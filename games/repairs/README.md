@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Categories (Two-player) v2
+
+Export the [pinned v1 game][categories-two-player-v1]. Write the reducer to
+`ui.js` and serialize the rest of `declarative_ui`, the seven authored
+translations, and the visibility flag as `presentation.json`,
+`translations.json`, and `all_state_public.json`. Use sorted two-space UTF-8
+JSON and one trailing newline per file. Apply `categories-two-player-v1.patch`
+with `patch -p1`.
+
+Players can tap any unused animal or check a typed word before playing it.
+The board shows the active seat, the last answer, and the unused words.
+Concession requires confirmation and explains the ending. The open position
+allows direct pass-and-play turns. BuildPlay keeps two seats, the fixed list
+of 17 English animal names beginning with A, and untimed elimination by
+concession. [Western DuPage Special Recreation Association activity manual][categories-wdsra]
+· [Southfolk’s Categories rules][categories-southfolk]
+
+[categories-two-player-v1]: https://buildplay.fun/games/f34b666f-5f01-41d1-9b82-926280157656/versions/1
+[categories-wdsra]: https://www.wdsra.com/pdfs/Pages/Games%20and%20Activities%20Manual%202017.pdf#page=168
+[categories-southfolk]: https://southfolk.com.au/activity/tabletop-categories/
+
 ### Königrufen v2
 
 Export the [pinned v1 game][koenigrufen-v1] and use the approved authoring
