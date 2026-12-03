@@ -75,6 +75,33 @@ def rebuild(package, mode, reducer):
     }
 
 
+def rebuild_modern_art(package):
+    english = package["declarative_ui"]["strings"]
+    localized = json.loads((PACKAGES / "modern_art_open_auction_strings.json").read_text(encoding="utf-8"))
+    keep = ("activity_turn", "balance", "bid", "board_draw", "choose_bid", "offer_art",
+            "own_cards", "pass", "server_illegal", "winners")
+    for i, locale in enumerate(LOCALES):
+        strings = english if i == 0 else package["translations"][locale]["client_strings"]
+        used = {key: strings[key] for key in keep}
+        strings.clear()
+        strings.update(used)
+        strings.update({key: phrases[i] for key, phrases in localized.items()})
+    reducer = (PACKAGES / "modern_art_open_auction_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 400, "height": 488},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 400, "height": 488,
+             "color": "#213e39", "line_color": "#436d5f"},
+            {"id": "scoreboard", "kind": "zone", "x": 6, "y": 62, "width": 388, "height": 92,
+             "color": "#2d5147", "line_color": "#446f61"},
+        ],
+        "piece_types": {f"color_{i}": {**piece("rect", 55, color), "height": 48, "font_size": 22}
+                        for i, color in enumerate(COLORS[:5])},
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
@@ -85,5 +112,8 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        rebuild(package, GAMES[kind], reducer)
+        if GAMES[kind] == "art":
+            rebuild_modern_art(package)
+        else:
+            rebuild(package, GAMES[kind], reducer)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

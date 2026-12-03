@@ -3256,3 +3256,27 @@ marks the winning line or repetition draw.
 [tsoro-yematatu-v1]: https://buildplay.fun/games/af9e3c51-4157-402f-908e-2d32c79fb1f1/versions/1
 [tsoro-yematatu-infomap]: https://www.infomap.co.za/wp-content/uploads/2016/08/TSORO-A4.pdf
 [tsoro-yematatu-ludii]: https://ludii.games/data.php?gameId=1390
+
+### Modern Art (Open Auction) v2
+
+Export the [pinned v1 game][modern-art-open-v1] rules engine and reducer as
+`server.js` and `ui.js`. Save its English rules and interface instructions
+as `rules.txt` and `ui_instructions.txt`. Save the remaining declarative UI
+and seven authored locales as `presentation.json` and `translations.json`.
+Use the original authored examples and schemas as `unit_tests.json`. Use sorted
+two-space UTF-8 JSON and a trailing newline for these files. Apply
+[modern-art-open-auction-v1.patch](modern-art-open-auction-v1.patch) with
+`patch -p1`. The [maintained package](../declarative/modern_art_open_auction.json)
+rebuilds its presentation with
+`python3 tools/build_archived_auction_games.py modern_art_open_auction`.
+
+The table identifies the seller, active bidder, highest bid, legal paintings,
+the latest sale and the final result. Every painting has a matching tap target
+even with a full second-round hand. An all-pass auction awards the painting to
+the seller for free. BuildPlay keeps its 3–5 player, two-round, once-around
+variant with the seller bidding last, raises of 1–8, and the third painting
+by an artist ending the round. [CMON's rulebook][modern-art-cmon] describes the
+underlying auction, payment, and artist valuation rules.
+
+[modern-art-open-v1]: https://buildplay.fun/games/35499733-cba5-46a2-9357-ff040a455f37/versions/1
+[modern-art-cmon]: https://www.cmon.com/wp-content/uploads/2023/06/MA_Rulebbok_Artbook_v18-low.pdf
