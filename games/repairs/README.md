@@ -5274,3 +5274,21 @@ islands, gives the first turn to seat one, and retains its 300-action draw cap.
 Filling the final ring now credits all remaining marbles to the winner.
 The table highlights legal rings and jumpers, names the active seat, and
 shows the last action, capture totals and the result.
+
+### Ruff and Honours v2
+
+Export [pinned v1](https://buildplay.fun/games/929e4da4-cd60-4158-8b60-cba8a0ad4164/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, and `ui-instructions.txt`. Write sorted
+two-space UTF-8 JSON with unescaped Unicode and a final newline. Apply
+[ruff-and-honours-v1.patch](ruff-and-honours-v1.patch) with `patch -p1`.
+Regenerate the reducer in the [authored package](../declarative/ruff_and_honours.json)
+with `python3 tools/build_archived_trick_games.py ruff_and_honours`.
+
+[Cotton's account, reproduced by Cavendish](https://upload.wikimedia.org/wikipedia/commons/7/76/The_laws_and_principles_of_whist_stated_and_explained_%28IA_lawsprinciplesof00cave%29.pdf#page=50),
+describes the four-card stock exchange and partnership honours. BuildPlay
+plays one twelve-trick hand, gives the exchange to the dealer if the
+trump ace is in the stock, and counts honours after the discard. The
+repair fits the full sixteen-card opening hand on the table, tracks the
+four discards, marks legal plays and the last trick winner, and explains
+the final score.
