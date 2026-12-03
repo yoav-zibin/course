@@ -1,10 +1,10 @@
-"""Render the archived Golf, Cabo and Schwimmen card layouts."""
+"""Render the archived Golf and Schwimmen card layouts."""
 import argparse
 import json
 
 from build_archived_abstract_games import PACKAGES
 
-GAMES = {"golf_face_up_columns": "golf", "cabo": "cabo", "schwimmen": "schwimmen"}
+GAMES = {"golf_face_up_columns": "golf", "schwimmen": "schwimmen"}
 
 
 def box(width, height, color, **text):

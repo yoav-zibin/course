@@ -309,6 +309,38 @@
         },
         "secure_deals": {
           "type": "boolean"
+        },
+        "last_action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "action"
+          ],
+          "properties": {
+            "seat": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "action": {
+              "enum": [
+                "draw_stock",
+                "draw_discard",
+                "call_cabo",
+                "swap",
+                "discard_drawn",
+                "skip_power",
+                "use_peek",
+                "use_spy",
+                "use_swap",
+                "use_king",
+                "king_swap",
+                "king_pass"
+              ]
+            }
+          }
         }
       }
     },
@@ -566,6 +598,65 @@
               "type": "integer",
               "minimum": -1,
               "maximum": 1
+            }
+          ]
+        },
+        "last_action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "action"
+          ],
+          "properties": {
+            "seat": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "action": {
+              "enum": [
+                "draw_stock",
+                "draw_discard",
+                "call_cabo",
+                "swap",
+                "discard_drawn",
+                "skip_power",
+                "use_peek",
+                "use_spy",
+                "use_swap",
+                "use_king",
+                "king_swap",
+                "king_pass"
+              ]
+            }
+          }
+        },
+        "king": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "own",
+                "opp"
+              ],
+              "properties": {
+                "own": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "opp": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                }
+              }
             }
           ]
         }
@@ -1003,7 +1094,11 @@
           "last_round": null,
           "winner": null,
           "to_move": 0,
-          "round_moves": 1
+          "round_moves": 1,
+          "last_action": {
+            "seat": 0,
+            "action": "draw_stock"
+          }
         },
         "expected_turn": [
           "u1"
@@ -1039,7 +1134,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "draw_stock"
+          }
         },
         "expected_view_of_other": {
           "round": 1,
@@ -1072,7 +1171,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "draw_stock"
+          }
         },
         "images": [
           {
@@ -1808,7 +1911,11 @@
           "last_round": null,
           "winner": null,
           "to_move": 1,
-          "round_moves": 4
+          "round_moves": 4,
+          "last_action": {
+            "seat": 0,
+            "action": "swap"
+          }
         },
         "expected_turn": [
           "u2"
@@ -1844,7 +1951,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "swap"
+          }
         },
         "expected_view_of_other": {
           "round": 1,
@@ -1877,7 +1988,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "swap"
+          }
         },
         "images": [
           {
@@ -2187,7 +2302,11 @@
           "last_round": null,
           "winner": null,
           "to_move": 0,
-          "round_moves": 10
+          "round_moves": 10,
+          "last_action": {
+            "seat": 1,
+            "action": "use_peek"
+          }
         },
         "expected_turn": [
           "u1"
@@ -2223,7 +2342,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 1,
+            "action": "use_peek"
+          }
         },
         "expected_view_of_other": {
           "round": 2,
@@ -2256,7 +2379,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 1,
+            "action": "use_peek"
+          }
         },
         "images": [
           {
@@ -2567,7 +2694,11 @@
           "last_round": null,
           "winner": null,
           "to_move": 1,
-          "round_moves": 7
+          "round_moves": 7,
+          "last_action": {
+            "seat": 0,
+            "action": "use_swap"
+          }
         },
         "expected_turn": [
           "u2"
@@ -2603,7 +2734,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "use_swap"
+          }
         },
         "expected_view_of_other": {
           "round": 1,
@@ -2636,7 +2771,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "use_swap"
+          }
         },
         "images": [
           {
@@ -2950,7 +3089,11 @@
           "last_round": null,
           "winner": null,
           "to_move": 0,
-          "round_moves": 8
+          "round_moves": 8,
+          "last_action": {
+            "seat": 0,
+            "action": "use_king"
+          }
         },
         "expected_turn": [
           "u1"
@@ -2986,7 +3129,15 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "use_king"
+          },
+          "king": {
+            "own": 0,
+            "opp": 1
+          }
         },
         "expected_view_of_other": {
           "round": 1,
@@ -3019,7 +3170,11 @@
           "cabo_by": null,
           "final_left": 0,
           "last_round": null,
-          "winner": null
+          "winner": null,
+          "last_action": {
+            "seat": 0,
+            "action": "use_king"
+          }
         },
         "images": [
           {
@@ -3220,7 +3375,7 @@
               null
             ]
           ],
-          "drawn": null,
+          "drawn": "3D",
           "drawn_from": "discard",
           "discard_top": "AH",
           "stock_count": 20,
@@ -3358,7 +3513,11 @@
           },
           "winner": 0,
           "to_move": 0,
-          "round_moves": 31
+          "round_moves": 31,
+          "last_action": {
+            "seat": 0,
+            "action": "swap"
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -3425,7 +3584,11 @@
             ],
             "reason": "cabo"
           },
-          "winner": 0
+          "winner": 0,
+          "last_action": {
+            "seat": 0,
+            "action": "swap"
+          }
         },
         "expected_view_of_other": {
           "round": 5,
@@ -3488,7 +3651,11 @@
             ],
             "reason": "cabo"
           },
-          "winner": 0
+          "winner": 0,
+          "last_action": {
+            "seat": 0,
+            "action": "swap"
+          }
         },
         "images": [
           {
@@ -3832,7 +3999,11 @@
           },
           "winner": 1,
           "to_move": 1,
-          "round_moves": 27
+          "round_moves": 27,
+          "last_action": {
+            "seat": 1,
+            "action": "discard_drawn"
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -3899,7 +4070,11 @@
             ],
             "reason": "cabo"
           },
-          "winner": 1
+          "winner": 1,
+          "last_action": {
+            "seat": 1,
+            "action": "discard_drawn"
+          }
         },
         "expected_view_of_other": {
           "round": 5,
@@ -3962,7 +4137,11 @@
             ],
             "reason": "cabo"
           },
-          "winner": 1
+          "winner": 1,
+          "last_action": {
+            "seat": 1,
+            "action": "discard_drawn"
+          }
         },
         "images": [
           {
@@ -4265,7 +4444,11 @@
           },
           "winner": 0,
           "to_move": 0,
-          "round_moves": 44
+          "round_moves": 44,
+          "last_action": {
+            "seat": 0,
+            "action": "draw_stock"
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -4332,7 +4515,11 @@
             ],
             "reason": "stock"
           },
-          "winner": 0
+          "winner": 0,
+          "last_action": {
+            "seat": 0,
+            "action": "draw_stock"
+          }
         },
         "expected_view_of_other": {
           "round": 5,
@@ -4395,7 +4582,11 @@
             ],
             "reason": "stock"
           },
-          "winner": 0
+          "winner": 0,
+          "last_action": {
+            "seat": 0,
+            "action": "draw_stock"
+          }
         },
         "images": [
           {
@@ -4450,7 +4641,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" fill=\"#2a1a0e\"/><ellipse cx=\"400\" cy=\"310\" rx=\"330\" ry=\"215\" fill=\"#4a2c14\"/><polygon points=\"150,180 190,110 240,165 290,95 340,165 390,110 420,180\" fill=\"#e8c96a\"/><polygon points=\"400,180 440,110 490,165 540,95 590,165 640,110 670,180\" fill=\"#c9a227\"/><rect x=\"170\" y=\"260\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#2a1a0e\" stroke-width=\"3\"/><circle cx=\"220\" cy=\"330\" r=\"20\" fill=\"#a11212\"/><rect x=\"290\" y=\"260\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#2a1a0e\" stroke-width=\"3\"/><circle cx=\"340\" cy=\"330\" r=\"20\" fill=\"#a11212\"/><rect x=\"410\" y=\"260\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#2a1a0e\" stroke-width=\"3\"/><circle cx=\"460\" cy=\"330\" r=\"20\" fill=\"#182140\"/><rect x=\"530\" y=\"260\" width=\"100\" height=\"140\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#2a1a0e\" stroke-width=\"3\"/><circle cx=\"580\" cy=\"330\" r=\"20\" fill=\"#182140\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Cabo server code (v2 Game API).\n// Two-player Cabo (the memory game by Melissa Limes and Mandy Henning),\n// played with a standard 52-card pack in its folk \"Cambio\" form, as\n// summarised on Wikipedia (\"Cabo (game)\") and pagat.com (Cabo / Golf).\n// Fixed variant used by this package:\n//   * 52-card pack. Card values: ace 1, 2-10 face value, jack 11,\n//     queen 12, king 13.\n//   * A match is exactly 5 rounds. The lowest cumulative total after\n//     round 5 wins the match (this replaces the open-ended race past\n//     100 points of the boxed game; the exactly-100-becomes-50 rule is\n//     kept). Round 1 is started by seat 0; the starting seat then\n//     alternates each round.\n//   * Each round, each player is dealt 4 cards face down in a row.\n//     Each player has peeked at their own two nearest cards (slots 0\n//     and 1) — that knowledge is part of the opening view, not a move.\n//     One card is turned up to start the discard pile.\n//   * On your turn you either draw the top card of the stock, take the\n//     top card of the discard pile, or call \"Cabo\".\n//   * A card taken from the discard pile must be swapped into your\n//     grid. A card drawn from the stock may be swapped in or discarded\n//     at once. Swapping may replace a single card, or two or more of\n//     your cards that all share one rank (they are all discarded and\n//     the taken card replaces the whole set, shrinking your grid).\n//     The replaced cards go face up onto the discard pile.\n//   * Choice cards: a card drawn from the stock and discarded at once\n//     may use its power (using it is optional): 7 or 8 peek at one of\n//     your own cards; 9 or 10 spy on one of your opponent's cards;\n//     jack or queen swap one of your cards with one of your opponent's\n//     (blind); king: look at one of your cards and one of your\n//     opponent's, then swap those two or leave them. Cards taken from\n//     the discard pile never give a power.\n//   * Calling Cabo: instead of drawing, call Cabo if you believe your\n//     total is lowest. Your opponent then takes one final turn and the\n//     round is scored.\n//   * Round scoring: hand totals are the sums of the grid values. The\n//     lowest total scores 0; everyone else scores their total. A\n//     player who called Cabo without having the lowest total (ties\n//     count as lowest for the caller) scores their total plus 10.\n//     Kamikaze: a grid of exactly two queens and two kings scores 0\n//     and every other player scores 50. If a cumulative total lands on\n//     exactly 100 it drops to 50. If the stock runs out, the round\n//     ends after the current turn; a round is also capped at 400 moves.\n//   * Knowledge is tracked per card: a player knows a card they have\n//     seen (their opening peek, a card they drew from the stock, a card\n//     they peeked at or spied on, a card they took from the face-up\n//     discard pile — which both players can see) for as long as the\n//     flag travels with that card. A blind swap moves the cards\n//     without revealing them: each card keeps the knowledge flags it\n//     already had.\n//   * The out-of-turn \"snap\" discard of matching cards from the folk\n//     game is not used. This game itself stakes no tokens; if there is\n//     a pot, the match winner, if human, takes it; a draw splits it\n//     among the humans, and if the winner is a computer the pot goes\n//     back to the humans.\n// Every shuffle is derived deterministically from the player ids, the\n// pot and the round number (FNV-1a hash + splitmix-style PRNG), never\n// from ctx.random(), so every function is fully verifiable.\n\nconst ROUNDS = 5;\nconst ROUND_MOVE_CAP = 400;\nconst RANKS = [\"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\"];\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst VALUES = { A: 1, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 6, \"7\": 7, \"8\": 8, \"9\": 9, \"10\": 10, J: 11, Q: 12, K: 13 };\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(VALUES, rankOf(card)) &&\n    SUITS.indexOf(suitOf(card)) >= 0 && (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction valueOf(card) {\n  return VALUES[rankOf(card)];\n}\nfunction powerOf(card) {\n  const r = rankOf(card);\n  if (r === \"7\" || r === \"8\") return \"peek\";\n  if (r === \"9\" || r === \"10\") return \"spy\";\n  if (r === \"J\" || r === \"Q\") return \"swap\";\n  if (r === \"K\") return \"king\";\n  return null;\n}\nfunction hashText(s) {\n  let h = 2166136261 >>> 0;\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619);\n  }\n  return h >>> 0;\n}\nfunction rngFromSeed(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a |= 0;\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction shuffledDeck(rng) {\n  const deck = [];\n  for (const s of SUITS) for (const r of RANKS) deck.push(r + s);\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const t = deck[i]; deck[i] = deck[j]; deck[j] = t;\n  }\n  return deck;\n}\nfunction clone(o) {\n  return JSON.parse(JSON.stringify(o));\n}\nfunction seatOf(ctx, playerId) {\n  return ctx.players.findIndex(function (p) { return p.id === playerId; });\n}\nfunction gridSum(grid) {\n  return grid.reduce(function (a, c) { return a + valueOf(c); }, 0);\n}\nfunction isKamikaze(grid) {\n  if (grid.length !== 4) return false;\n  const ranks = grid.map(rankOf).sort();\n  return ranks[0] === \"K\" && ranks[1] === \"K\" && ranks[2] === \"Q\" && ranks[3] === \"Q\";\n}\n\n// Deal one round. scores and lastRound are carried over from the state\n// being replaced (null at the start of a match).\nfunction dealRound(ctx, round, scores, lastRound, secureDeals) {\n  const seed = hashText(ctx.players.map(function (p) { return p.id; }).join(\"|\") + \"|\" + ctx.pot + \"|cabo|\" + round);\n  const deck = shuffledDeck(secureDeals ? ctx.random : rngFromSeed(seed));\n  const grids = [deck.slice(0, 4), deck.slice(4, 8)];\n  const known = grids.map(function (grid, seat) {\n    return grid.map(function (_card, slot) {\n      const pair = [false, false];\n      if (slot < 2) pair[seat] = true; // opening peek: your two nearest cards\n      return pair;\n    });\n  });\n  const starter = (round - 1) % 2;\n  return {\n    ...(secureDeals ? {secure_deals:true} : {}),\n    round: round,\n    starter: starter,\n    grids: grids,\n    known: known,\n    stock: deck.slice(9),\n    discard: [deck[8]],\n    drawn: null,\n    drawn_from: null,\n    phase: \"draw\",\n    power: null,\n    king: null,\n    cabo_by: null,\n    final_left: 0,\n    scores: scores ? scores.slice() : [0, 0],\n    last_round: lastRound || null,\n    winner: null,\n    to_move: starter,\n    round_moves: 0,\n  };\n}\n\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = state.winner !== null && state.winner >= 0 ? ctx.players[state.winner] : null;\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  // Draw, or a computer won: the pot goes back to the humans, split\n  // equally with any remainder to the earliest human.\n  const payouts = {};\n  const share = Math.floor(ctx.pot / humans.length);\n  let rest = ctx.pot - share * humans.length;\n  for (const h of humans) {\n    payouts[h.id] = share + (rest > 0 ? 1 : 0);\n    if (rest > 0) rest--;\n  }\n  return payouts;\n}\n\nfunction endRound(state, ctx, reason) {\n  const next = state;\n  const sums = [gridSum(next.grids[0]), gridSum(next.grids[1])];\n  const kami = [isKamikaze(next.grids[0]), isKamikaze(next.grids[1])];\n  let points;\n  if (kami[0] || kami[1]) {\n    points = [kami[0] ? 0 : 50, kami[1] ? 0 : 50];\n  } else {\n    const min = Math.min(sums[0], sums[1]);\n    points = [sums[0] === min ? 0 : sums[0], sums[1] === min ? 0 : sums[1]];\n    if (next.cabo_by !== null && sums[next.cabo_by] !== min) {\n      points[next.cabo_by] = sums[next.cabo_by] + 10;\n    }\n  }\n  for (let s = 0; s < 2; s++) {\n    next.scores[s] += points[s];\n    if (next.scores[s] === 100) next.scores[s] = 50;\n  }\n  next.last_round = {\n    round: next.round,\n    grids: clone(next.grids),\n    sums: sums,\n    points: points,\n    cabo_by: next.cabo_by,\n    kamikaze: kami,\n    reason: reason,\n  };\n  next.drawn = null;\n  next.drawn_from = null;\n  next.power = null;\n  next.king = null;\n  if (next.round >= ROUNDS) {\n    next.phase = \"over\";\n    next.winner = next.scores[0] < next.scores[1] ? 0 : next.scores[1] < next.scores[0] ? 1 : -1;\n    return { state: next, turn: null, payouts: settle(next, ctx) };\n  }\n  const fresh = dealRound(ctx, next.round + 1, next.scores, next.last_round, next.secure_deals);\n  return { state: fresh, turn: [ctx.players[fresh.to_move].id] };\n}\n\n// Finish the current player's turn (after a swap, a discarded drawn\n// card plus any power, or a king decision).\nfunction endTurn(state, ctx, mover) {\n  const next = state;\n  next.drawn = null;\n  next.drawn_from = null;\n  next.power = null;\n  next.king = null;\n  next.round_moves += 1;\n  if (next.cabo_by !== null && mover !== next.cabo_by) {\n    next.final_left -= 1;\n    if (next.final_left <= 0) return endRound(next, ctx, \"cabo\");\n  }\n  if (next.round_moves >= ROUND_MOVE_CAP) return endRound(next, ctx, \"cap\");\n  next.to_move = 1 - mover;\n  next.phase = \"draw\";\n  if (next.stock.length === 0) return endRound(next, ctx, \"stock\");\n  return { state: next, turn: [ctx.players[next.to_move].id] };\n}\n\nfunction fail(msg) {\n  throw new InvalidMove(msg);\n}\nfunction ownSlot(state, seat, idx) {\n  if (!Number.isInteger(idx) || idx < 0 || idx >= state.grids[seat].length) {\n    fail(\"choose one of your own cards\");\n  }\n  return idx;\n}\nfunction oppSlot(state, seat, idx) {\n  if (!Number.isInteger(idx) || idx < 0 || idx >= state.grids[1 - seat].length) {\n    fail(\"choose one of your opponent's cards\");\n  }\n  return idx;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = dealRound(ctx, 1, null, null, true);\n    return { state: state, turn: [ctx.players[state.to_move].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move) || typeof move.action !== \"string\") {\n      fail(\"send a move object with an action\");\n    }\n    const seat = seatOf(ctx, playerId);\n    if (state.phase === \"over\") fail(\"the game is over\");\n    if (seat !== state.to_move) fail(\"it is not your turn\");\n    const next = clone(state);\n    const opp = 1 - seat;\n\n    if (next.phase === \"draw\") {\n      if (move.action === \"draw_stock\") {\n        if (next.stock.length === 0) return endRound(next, ctx, \"stock\");\n        next.drawn = next.stock.pop();\n        next.drawn_from = \"stock\";\n        next.phase = \"decide\";\n        next.round_moves += 1;\n        return { state: next, turn: [playerId] };\n      }\n      if (move.action === \"draw_discard\") {\n        if (next.discard.length === 0) fail(\"the discard pile is empty\");\n        next.drawn = next.discard.pop();\n        next.drawn_from = \"discard\";\n        next.phase = \"decide\";\n        next.round_moves += 1;\n        return { state: next, turn: [playerId] };\n      }\n      if (move.action === \"call_cabo\") {\n        if (next.cabo_by !== null) fail(\"cabo has already been called\");\n        next.cabo_by = seat;\n        next.final_left = 1;\n        next.to_move = opp;\n        next.round_moves += 1;\n        return { state: next, turn: [ctx.players[opp].id] };\n      }\n      fail(\"that move is not allowed now\");\n    }\n\n    if (next.phase === \"decide\") {\n      if (move.action === \"swap\") {\n        let indices;\n        if (Array.isArray(move.indices)) {\n          indices = move.indices.slice();\n        } else if (Number.isInteger(move.index)) {\n          indices = [move.index];\n        } else {\n          fail(\"choose one of your own cards\");\n        }\n        if (indices.length === 0) fail(\"choose one of your own cards\");\n        indices.sort(function (a, b) { return a - b; });\n        for (let k = 0; k < indices.length; k++) {\n          ownSlot(next, seat, indices[k]);\n          if (k > 0 && indices[k] === indices[k - 1]) fail(\"choose one of your own cards\");\n        }\n        if (indices.length > 1) {\n          if (indices.some(i=>!next.known[seat][i][seat])) fail(\"cards swapped together must all share a rank\");\n          const r = rankOf(next.grids[seat][indices[0]]);\n          for (const i of indices) {\n            if (rankOf(next.grids[seat][i]) !== r) fail(\"cards swapped together must all share a rank\");\n          }\n        }\n        const incoming = next.drawn;\n        const incomingKnown = next.drawn_from === \"discard\" ? [true, true]\n          : (seat === 0 ? [true, false] : [false, true]);\n        const removed = indices.map(function (i) { return next.grids[seat][i]; });\n        const newGrid = [];\n        const newKnown = [];\n        next.grids[seat].forEach(function (card, i) {\n          if (indices.indexOf(i) === -1) {\n            newGrid.push(card);\n            newKnown.push(next.known[seat][i]);\n          }\n        });\n        // The incoming card takes the place of the first replaced slot.\n        const pos = Math.min(indices[0], newGrid.length);\n        newGrid.splice(pos, 0, incoming);\n        newKnown.splice(pos, 0, incomingKnown);\n        next.grids[seat] = newGrid;\n        next.known[seat] = newKnown;\n        for (const c of removed) next.discard.push(c);\n        return endTurn(next, ctx, seat);\n      }\n      if (move.action === \"discard_drawn\") {\n        if (next.drawn_from !== \"stock\") {\n          fail(\"you must swap the card you took from the discard pile\");\n        }\n        const card = next.drawn;\n        next.discard.push(card);\n        next.drawn = null;\n        next.drawn_from = null;\n        const p = powerOf(card);\n        if (p !== null) {\n          next.phase = \"power\";\n          next.power = p;\n          return { state: next, turn: [playerId] };\n        }\n        return endTurn(next, ctx, seat);\n      }\n      fail(\"that move is not allowed now\");\n    }\n\n    if (next.phase === \"power\") {\n      if (move.action === \"skip_power\") {\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"peek\" && move.action === \"use_peek\") {\n        const i = ownSlot(next, seat, move.index);\n        next.known[seat][i][seat] = true;\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"spy\" && move.action === \"use_spy\") {\n        const j = oppSlot(next, seat, move.index);\n        next.known[opp][j][seat] = true;\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"swap\" && move.action === \"use_swap\") {\n        const i = ownSlot(next, seat, move.index);\n        const j = oppSlot(next, seat, move.opp_index);\n        const tc = next.grids[seat][i]; next.grids[seat][i] = next.grids[opp][j]; next.grids[opp][j] = tc;\n        const tk = next.known[seat][i]; next.known[seat][i] = next.known[opp][j]; next.known[opp][j] = tk;\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"king\" && move.action === \"use_king\") {\n        const i = ownSlot(next, seat, move.index);\n        const j = oppSlot(next, seat, move.opp_index);\n        next.known[seat][i][seat] = true;\n        next.known[opp][j][seat] = true;\n        next.king = { own: i, opp: j };\n        next.phase = \"king_decide\";\n        return { state: next, turn: [playerId] };\n      }\n      fail(\"that power is not available now\");\n    }\n\n    if (next.phase === \"king_decide\") {\n      if (move.action === \"king_swap\") {\n        const i = next.king.own;\n        const j = next.king.opp;\n        const tc = next.grids[seat][i]; next.grids[seat][i] = next.grids[opp][j]; next.grids[opp][j] = tc;\n        const tk = next.known[seat][i]; next.known[seat][i] = next.known[opp][j]; next.known[opp][j] = tk;\n        return endTurn(next, ctx, seat);\n      }\n      if (move.action === \"king_pass\") {\n        return endTurn(next, ctx, seat);\n      }\n      fail(\"that move is not allowed now\");\n    }\n\n    fail(\"that move is not allowed now\");\n  },\n\n  // All legal moves for the player to move (used by randomMove).\n  legalMoves(state, seat) {\n    const moves = [];\n    const opp = 1 - seat;\n    if (state.phase === \"draw\") {\n      if (state.stock.length > 0) moves.push({ action: \"draw_stock\" });\n      if (state.discard.length > 0) moves.push({ action: \"draw_discard\" });\n      if (state.cabo_by === null) moves.push({ action: \"call_cabo\" });\n    } else if (state.phase === \"decide\") {\n      const n = state.grids[seat].length;\n      for (let i = 0; i < n; i++) moves.push({ action: \"swap\", index: i });\n      // Multi-card sets: every subset of size >= 2 within one rank group.\n      const byRank = {};\n      state.grids[seat].forEach(function (card, i) {\n        if (!state.known[seat][i][seat]) return;\n        const r = rankOf(card);\n        if (!byRank[r]) byRank[r] = [];\n        byRank[r].push(i);\n      });\n      for (const r of Object.keys(byRank)) {\n        const idxs = byRank[r];\n        if (idxs.length >= 2) {\n          const total = 1 << idxs.length;\n          for (let mask = 0; mask < total; mask++) {\n            const sub = idxs.filter(function (_v, k) { return (mask >> k) & 1; });\n            if (sub.length >= 2) moves.push({ action: \"swap\", indices: sub });\n          }\n        }\n      }\n      if (state.drawn_from === \"stock\") moves.push({ action: \"discard_drawn\" });\n    } else if (state.phase === \"power\") {\n      moves.push({ action: \"skip_power\" });\n      if (state.power === \"peek\") {\n        for (let i = 0; i < state.grids[seat].length; i++) moves.push({ action: \"use_peek\", index: i });\n      } else if (state.power === \"spy\") {\n        for (let j = 0; j < state.grids[opp].length; j++) moves.push({ action: \"use_spy\", index: j });\n      } else if (state.power === \"swap\" || state.power === \"king\") {\n        const act = state.power === \"swap\" ? \"use_swap\" : \"use_king\";\n        for (let i = 0; i < state.grids[seat].length; i++) {\n          for (let j = 0; j < state.grids[opp].length; j++) {\n            moves.push({ action: act, index: i, opp_index: j });\n          }\n        }\n      }\n    } else if (state.phase === \"king_decide\") {\n      moves.push({ action: \"king_swap\" }, { action: \"king_pass\" });\n    }\n    return moves;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = seatOf(ctx, playerId);\n    const moves = game.legalMoves(state, seat);\n    return moves[Math.floor(ctx.random() * moves.length)];\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = seatOf(ctx, playerId);\n    const opp = 1 - seat;\n    const myGrid = state.grids[seat];\n    const knownVal = function (g, i, viewer) {\n      return state.known[g][i][viewer] ? valueOf(state.grids[g][i]) : null;\n    };\n    const myKnown = myGrid.map(function (_c, i) { return knownVal(seat, i, seat); });\n    const allKnown = myKnown.every(function (v) { return v !== null; });\n    const mySum = myKnown.reduce(function (a, v) { return a + (v || 0); }, 0);\n\n    if (state.phase === \"draw\") {\n      if (state.cabo_by === null && allKnown && mySum <= 7 && state.round_moves >= 4) {\n        return { action: \"call_cabo\" };\n      }\n      const top = state.discard[state.discard.length - 1];\n      if (top) {\n        const tv = valueOf(top);\n        const worst = Math.max.apply(null, myKnown.map(function (v) { return v === null ? -1 : v; }));\n        if (tv <= 5 && worst > tv) return { action: \"draw_discard\" };\n      }\n      if (state.stock.length > 0) return { action: \"draw_stock\" };\n      return { action: \"draw_discard\" };\n    }\n    if (state.phase === \"decide\") {\n      const dv = valueOf(state.drawn);\n      // A matching pair (or more) of high cards goes out together for a\n      // low drawn card.\n      if (dv <= 5) {\n        const byRank = {};\n        myGrid.forEach(function (card, i) {\n          if (myKnown[i] !== null) {\n            const r = rankOf(card);\n            if (!byRank[r]) byRank[r] = [];\n            byRank[r].push(i);\n          }\n        });\n        for (const r of Object.keys(byRank)) {\n          if (byRank[r].length >= 2 && VALUES[r] >= 8) {\n            return { action: \"swap\", indices: byRank[r] };\n          }\n        }\n      }\n      // Swap into the highest known card if that improves the grid.\n      let worstIdx = -1;\n      let worstVal = -1;\n      myKnown.forEach(function (v, i) {\n        if (v !== null && v > worstVal) { worstVal = v; worstIdx = i; }\n      });\n      if (worstIdx >= 0 && dv < worstVal) return { action: \"swap\", index: worstIdx };\n      // A power card with a high value is worth discarding for its power.\n      if (state.drawn_from === \"stock\" && powerOf(state.drawn) !== null && dv >= 7) {\n        return { action: \"discard_drawn\" };\n      }\n      if (state.drawn_from === \"stock\" && dv >= 9) return { action: \"discard_drawn\" };\n      // Otherwise gamble: replace an unknown card, or the worst known.\n      const unknownIdx = myKnown.findIndex(function (v) { return v === null; });\n      if (unknownIdx >= 0 && dv <= 8) return { action: \"swap\", index: unknownIdx };\n      if (worstIdx >= 0) return { action: \"swap\", index: worstIdx };\n      if (state.drawn_from === \"stock\") return { action: \"discard_drawn\" };\n      return { action: \"swap\", index: 0 };\n    }\n    if (state.phase === \"power\") {\n      if (state.power === \"peek\") {\n        const i = myKnown.findIndex(function (v) { return v === null; });\n        return i >= 0 ? { action: \"use_peek\", index: i } : { action: \"skip_power\" };\n      }\n      if (state.power === \"spy\") {\n        let j = -1;\n        state.grids[opp].forEach(function (_c, k) {\n          if (j < 0 && !state.known[opp][k][seat]) j = k;\n        });\n        return j >= 0 ? { action: \"use_spy\", index: j } : { action: \"skip_power\" };\n      }\n      if (state.power === \"swap\") {\n        let worstIdx = -1;\n        let worstVal = -1;\n        myKnown.forEach(function (v, i) {\n          if (v !== null && v > worstVal) { worstVal = v; worstIdx = i; }\n        });\n        if (worstIdx < 0 || worstVal < 8) return { action: \"skip_power\" };\n        // Give the bad card to a random opponent slot.\n        const j = Math.floor(ctx.random() * state.grids[opp].length);\n        return { action: \"use_swap\", index: worstIdx, opp_index: j };\n      }\n      if (state.power === \"king\") {\n        let i = myKnown.findIndex(function (v) { return v === null; });\n        if (i < 0) {\n          let worstVal = -1;\n          myKnown.forEach(function (v, k) {\n            if (v !== null && v > worstVal) { worstVal = v; i = k; }\n          });\n        }\n        let j = -1;\n        state.grids[opp].forEach(function (_c, k) {\n          if (j < 0 && !state.known[opp][k][seat]) j = k;\n        });\n        if (j < 0) j = 0;\n        return { action: \"use_king\", index: i, opp_index: j };\n      }\n      return { action: \"skip_power\" };\n    }\n    if (state.phase === \"king_decide\") {\n      const i = state.king.own;\n      const j = state.king.opp;\n      const mine = valueOf(state.grids[seat][i]);\n      const theirs = valueOf(state.grids[opp][j]);\n      return theirs < mine ? { action: \"king_swap\" } : { action: \"king_pass\" };\n    }\n    return { action: \"draw_stock\" };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const viewer = seatOf(ctx, playerId);\n    const seat = viewer >= 0 ? viewer : null;\n    const grids = state.grids.map(function (grid, g) {\n      return grid.map(function (card, i) {\n        if (seat === null) return null;\n        return state.known[g][i][seat] ? card : null;\n      });\n    });\n    return {\n      round: state.round,\n      phase: state.phase,\n      power: state.power,\n      my_seat: seat,\n      to_move: state.to_move,\n      grids: grids,\n      drawn: seat !== null && seat === state.to_move && state.phase === \"decide\" ? state.drawn : null,\n      drawn_from: state.phase === \"decide\" ? state.drawn_from : null,\n      discard_top: state.discard.length ? state.discard[state.discard.length - 1] : null,\n      stock_count: state.stock.length,\n      scores: state.scores.slice(),\n      cabo_by: state.cabo_by,\n      final_left: state.final_left,\n      last_round: clone(state.last_round),\n      winner: state.winner,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Cabo server code (v2 Game API).\n// Two-player Cabo (the memory game by Melissa Limes and Mandy Henning),\n// played with a standard 52-card pack in its folk \"Cambio\" form, as\n// summarised on Wikipedia (\"Cabo (game)\") and pagat.com (Cabo / Golf).\n// Fixed variant used by this package:\n//   * 52-card pack. Card values: ace 1, 2-10 face value, jack 11,\n//     queen 12, king 13.\n//   * A match is exactly 5 rounds. The lowest cumulative total after\n//     round 5 wins the match (this replaces the open-ended race past\n//     100 points of the boxed game; the exactly-100-becomes-50 rule is\n//     kept). Round 1 is started by seat 0; the starting seat then\n//     alternates each round.\n//   * Each round, each player is dealt 4 cards face down in a row.\n//     Each player has peeked at their own two nearest cards (slots 0\n//     and 1) — that knowledge is part of the opening view, not a move.\n//     One card is turned up to start the discard pile.\n//   * On your turn you either draw the top card of the stock, take the\n//     top card of the discard pile, or call \"Cabo\".\n//   * A card taken from the discard pile must be swapped into your\n//     grid. A card drawn from the stock may be swapped in or discarded\n//     at once. Swapping may replace a single card, or two or more of\n//     your cards that all share one rank (they are all discarded and\n//     the taken card replaces the whole set, shrinking your grid).\n//     The replaced cards go face up onto the discard pile.\n//   * Choice cards: a card drawn from the stock and discarded at once\n//     may use its power (using it is optional): 7 or 8 peek at one of\n//     your own cards; 9 or 10 spy on one of your opponent's cards;\n//     jack or queen swap one of your cards with one of your opponent's\n//     (blind); king: look at one of your cards and one of your\n//     opponent's, then swap those two or leave them. Cards taken from\n//     the discard pile never give a power.\n//   * Calling Cabo: instead of drawing, call Cabo if you believe your\n//     total is lowest. Your opponent then takes one final turn and the\n//     round is scored.\n//   * Round scoring: hand totals are the sums of the grid values. The\n//     lowest total scores 0; everyone else scores their total. A\n//     player who called Cabo without having the lowest total (ties\n//     count as lowest for the caller) scores their total plus 10.\n//     Kamikaze: a grid of exactly two queens and two kings scores 0\n//     and every other player scores 50. If a cumulative total lands on\n//     exactly 100 it drops to 50. If the stock runs out, the round\n//     ends after the current turn; a round is also capped at 400 moves.\n//   * Knowledge is tracked per card: a player knows a card they have\n//     seen (their opening peek, a card they drew from the stock, a card\n//     they peeked at or spied on, a card they took from the face-up\n//     discard pile — which both players can see) for as long as the\n//     flag travels with that card. A blind swap moves the cards\n//     without revealing them: each card keeps the knowledge flags it\n//     already had.\n//   * The out-of-turn \"snap\" discard of matching cards from the folk\n//     game is not used. This game itself stakes no tokens; if there is\n//     a pot, the match winner, if human, takes it; a draw splits it\n//     among the humans, and if the winner is a computer the pot goes\n//     back to the humans.\n// Every shuffle is derived deterministically from the player ids, the\n// pot and the round number (FNV-1a hash + splitmix-style PRNG), never\n// from ctx.random(), so every function is fully verifiable.\n\nconst ROUNDS = 5;\nconst ROUND_MOVE_CAP = 400;\nconst RANKS = [\"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\"];\nconst SUITS = [\"S\", \"H\", \"D\", \"C\"];\nconst VALUES = { A: 1, \"2\": 2, \"3\": 3, \"4\": 4, \"5\": 5, \"6\": 6, \"7\": 7, \"8\": 8, \"9\": 9, \"10\": 10, J: 11, Q: 12, K: 13 };\n\nfunction rankOf(card) {\n  return card.length === 3 ? card.slice(0, 2) : card[0];\n}\nfunction suitOf(card) {\n  return card[card.length - 1];\n}\nfunction isCard(card) {\n  return typeof card === \"string\" && card.length >= 2 && card.length <= 3 &&\n    Object.prototype.hasOwnProperty.call(VALUES, rankOf(card)) &&\n    SUITS.indexOf(suitOf(card)) >= 0 && (card.length === 2 || rankOf(card) === \"10\");\n}\nfunction valueOf(card) {\n  return VALUES[rankOf(card)];\n}\nfunction powerOf(card) {\n  const r = rankOf(card);\n  if (r === \"7\" || r === \"8\") return \"peek\";\n  if (r === \"9\" || r === \"10\") return \"spy\";\n  if (r === \"J\" || r === \"Q\") return \"swap\";\n  if (r === \"K\") return \"king\";\n  return null;\n}\nfunction hashText(s) {\n  let h = 2166136261 >>> 0;\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619);\n  }\n  return h >>> 0;\n}\nfunction rngFromSeed(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a |= 0;\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction shuffledDeck(rng) {\n  const deck = [];\n  for (const s of SUITS) for (const r of RANKS) deck.push(r + s);\n  for (let i = deck.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    const t = deck[i]; deck[i] = deck[j]; deck[j] = t;\n  }\n  return deck;\n}\nfunction clone(o) {\n  return JSON.parse(JSON.stringify(o));\n}\nfunction seatOf(ctx, playerId) {\n  return ctx.players.findIndex(function (p) { return p.id === playerId; });\n}\nfunction gridSum(grid) {\n  return grid.reduce(function (a, c) { return a + valueOf(c); }, 0);\n}\nfunction isKamikaze(grid) {\n  if (grid.length !== 4) return false;\n  const ranks = grid.map(rankOf).sort();\n  return ranks[0] === \"K\" && ranks[1] === \"K\" && ranks[2] === \"Q\" && ranks[3] === \"Q\";\n}\n\n// Deal one round. scores and lastRound are carried over from the state\n// being replaced (null at the start of a match).\nfunction dealRound(ctx, round, scores, lastRound, secureDeals) {\n  const seed = hashText(ctx.players.map(function (p) { return p.id; }).join(\"|\") + \"|\" + ctx.pot + \"|cabo|\" + round);\n  const deck = shuffledDeck(secureDeals ? ctx.random : rngFromSeed(seed));\n  const grids = [deck.slice(0, 4), deck.slice(4, 8)];\n  const known = grids.map(function (grid, seat) {\n    return grid.map(function (_card, slot) {\n      const pair = [false, false];\n      if (slot < 2) pair[seat] = true; // opening peek: your two nearest cards\n      return pair;\n    });\n  });\n  const starter = (round - 1) % 2;\n  return {\n    ...(secureDeals ? {secure_deals:true} : {}),\n    round: round,\n    starter: starter,\n    grids: grids,\n    known: known,\n    stock: deck.slice(9),\n    discard: [deck[8]],\n    drawn: null,\n    drawn_from: null,\n    phase: \"draw\",\n    power: null,\n    king: null,\n    cabo_by: null,\n    final_left: 0,\n    scores: scores ? scores.slice() : [0, 0],\n    last_round: lastRound || null,\n    winner: null,\n    to_move: starter,\n    round_moves: 0,\n  };\n}\n\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = state.winner !== null && state.winner >= 0 ? ctx.players[state.winner] : null;\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  // Draw, or a computer won: the pot goes back to the humans, split\n  // equally with any remainder to the earliest human.\n  const payouts = {};\n  const share = Math.floor(ctx.pot / humans.length);\n  let rest = ctx.pot - share * humans.length;\n  for (const h of humans) {\n    payouts[h.id] = share + (rest > 0 ? 1 : 0);\n    if (rest > 0) rest--;\n  }\n  return payouts;\n}\n\nfunction endRound(state, ctx, reason) {\n  const next = state;\n  const sums = [gridSum(next.grids[0]), gridSum(next.grids[1])];\n  const kami = [isKamikaze(next.grids[0]), isKamikaze(next.grids[1])];\n  let points;\n  if (kami[0] || kami[1]) {\n    points = [kami[0] ? 0 : 50, kami[1] ? 0 : 50];\n  } else {\n    const min = Math.min(sums[0], sums[1]);\n    points = [sums[0] === min ? 0 : sums[0], sums[1] === min ? 0 : sums[1]];\n    if (next.cabo_by !== null && sums[next.cabo_by] !== min) {\n      points[next.cabo_by] = sums[next.cabo_by] + 10;\n    }\n  }\n  for (let s = 0; s < 2; s++) {\n    next.scores[s] += points[s];\n    if (next.scores[s] === 100) next.scores[s] = 50;\n  }\n  next.last_round = {\n    round: next.round,\n    grids: clone(next.grids),\n    sums: sums,\n    points: points,\n    cabo_by: next.cabo_by,\n    kamikaze: kami,\n    reason: reason,\n  };\n  next.drawn = null;\n  next.drawn_from = null;\n  next.power = null;\n  next.king = null;\n  if (next.round >= ROUNDS) {\n    next.phase = \"over\";\n    next.winner = next.scores[0] < next.scores[1] ? 0 : next.scores[1] < next.scores[0] ? 1 : -1;\n    return { state: next, turn: null, payouts: settle(next, ctx) };\n  }\n  const fresh = dealRound(ctx, next.round + 1, next.scores, next.last_round, next.secure_deals);\n  return { state: fresh, turn: [ctx.players[fresh.to_move].id] };\n}\n\n// Finish the current player's turn (after a swap, a discarded drawn\n// card plus any power, or a king decision).\nfunction endTurn(state, ctx, mover) {\n  const next = state;\n  next.drawn = null;\n  next.drawn_from = null;\n  next.power = null;\n  next.king = null;\n  next.round_moves += 1;\n  if (next.cabo_by !== null && mover !== next.cabo_by) {\n    next.final_left -= 1;\n    if (next.final_left <= 0) return endRound(next, ctx, \"cabo\");\n  }\n  if (next.round_moves >= ROUND_MOVE_CAP) return endRound(next, ctx, \"cap\");\n  next.to_move = 1 - mover;\n  next.phase = \"draw\";\n  if (next.stock.length === 0) return endRound(next, ctx, \"stock\");\n  return { state: next, turn: [ctx.players[next.to_move].id] };\n}\n\nfunction fail(msg) {\n  throw new InvalidMove(msg);\n}\nfunction ownSlot(state, seat, idx) {\n  if (!Number.isInteger(idx) || idx < 0 || idx >= state.grids[seat].length) {\n    fail(\"choose one of your own cards\");\n  }\n  return idx;\n}\nfunction oppSlot(state, seat, idx) {\n  if (!Number.isInteger(idx) || idx < 0 || idx >= state.grids[1 - seat].length) {\n    fail(\"choose one of your opponent's cards\");\n  }\n  return idx;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = dealRound(ctx, 1, null, null, true);\n    return { state: state, turn: [ctx.players[state.to_move].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move) || typeof move.action !== \"string\") {\n      fail(\"send a move object with an action\");\n    }\n    const seat = seatOf(ctx, playerId);\n    if (state.phase === \"over\") fail(\"the game is over\");\n    if (seat !== state.to_move) fail(\"it is not your turn\");\n    const next = clone(state);\n    const opp = 1 - seat;\n\n    if (next.phase === \"draw\") {\n      if (move.action === \"draw_stock\") {\n        if (next.stock.length === 0) return endRound(next, ctx, \"stock\");\n        next.drawn = next.stock.pop();\n        next.drawn_from = \"stock\";\n        next.phase = \"decide\";\n        next.round_moves += 1;\n        return { state: next, turn: [playerId] };\n      }\n      if (move.action === \"draw_discard\") {\n        if (next.discard.length === 0) fail(\"the discard pile is empty\");\n        next.drawn = next.discard.pop();\n        next.drawn_from = \"discard\";\n        next.phase = \"decide\";\n        next.round_moves += 1;\n        return { state: next, turn: [playerId] };\n      }\n      if (move.action === \"call_cabo\") {\n        if (next.cabo_by !== null) fail(\"cabo has already been called\");\n        next.cabo_by = seat;\n        next.final_left = 1;\n        next.to_move = opp;\n        next.round_moves += 1;\n        return { state: next, turn: [ctx.players[opp].id] };\n      }\n      fail(\"that move is not allowed now\");\n    }\n\n    if (next.phase === \"decide\") {\n      if (move.action === \"swap\") {\n        let indices;\n        if (Array.isArray(move.indices)) {\n          indices = move.indices.slice();\n        } else if (Number.isInteger(move.index)) {\n          indices = [move.index];\n        } else {\n          fail(\"choose one of your own cards\");\n        }\n        if (indices.length === 0) fail(\"choose one of your own cards\");\n        indices.sort(function (a, b) { return a - b; });\n        for (let k = 0; k < indices.length; k++) {\n          ownSlot(next, seat, indices[k]);\n          if (k > 0 && indices[k] === indices[k - 1]) fail(\"choose one of your own cards\");\n        }\n        if (indices.length > 1) {\n          if (indices.some(i=>!next.known[seat][i][seat])) fail(\"cards swapped together must all share a rank\");\n          const r = rankOf(next.grids[seat][indices[0]]);\n          for (const i of indices) {\n            if (rankOf(next.grids[seat][i]) !== r) fail(\"cards swapped together must all share a rank\");\n          }\n        }\n        const incoming = next.drawn;\n        const incomingKnown = next.drawn_from === \"discard\" ? [true, true]\n          : (seat === 0 ? [true, false] : [false, true]);\n        const removed = indices.map(function (i) { return next.grids[seat][i]; });\n        const newGrid = [];\n        const newKnown = [];\n        next.grids[seat].forEach(function (card, i) {\n          if (indices.indexOf(i) === -1) {\n            newGrid.push(card);\n            newKnown.push(next.known[seat][i]);\n          }\n        });\n        // The incoming card takes the place of the first replaced slot.\n        const pos = Math.min(indices[0], newGrid.length);\n        newGrid.splice(pos, 0, incoming);\n        newKnown.splice(pos, 0, incomingKnown);\n        next.grids[seat] = newGrid;\n        next.known[seat] = newKnown;\n        for (const c of removed) next.discard.push(c);\n        return endTurn(next, ctx, seat);\n      }\n      if (move.action === \"discard_drawn\") {\n        if (next.drawn_from !== \"stock\") {\n          fail(\"you must swap the card you took from the discard pile\");\n        }\n        const card = next.drawn;\n        next.discard.push(card);\n        next.drawn = null;\n        next.drawn_from = null;\n        const p = powerOf(card);\n        if (p !== null) {\n          next.phase = \"power\";\n          next.power = p;\n          return { state: next, turn: [playerId] };\n        }\n        return endTurn(next, ctx, seat);\n      }\n      fail(\"that move is not allowed now\");\n    }\n\n    if (next.phase === \"power\") {\n      if (move.action === \"skip_power\") {\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"peek\" && move.action === \"use_peek\") {\n        const i = ownSlot(next, seat, move.index);\n        next.known[seat][i][seat] = true;\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"spy\" && move.action === \"use_spy\") {\n        const j = oppSlot(next, seat, move.index);\n        next.known[opp][j][seat] = true;\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"swap\" && move.action === \"use_swap\") {\n        const i = ownSlot(next, seat, move.index);\n        const j = oppSlot(next, seat, move.opp_index);\n        const tc = next.grids[seat][i]; next.grids[seat][i] = next.grids[opp][j]; next.grids[opp][j] = tc;\n        const tk = next.known[seat][i]; next.known[seat][i] = next.known[opp][j]; next.known[opp][j] = tk;\n        return endTurn(next, ctx, seat);\n      }\n      if (next.power === \"king\" && move.action === \"use_king\") {\n        const i = ownSlot(next, seat, move.index);\n        const j = oppSlot(next, seat, move.opp_index);\n        next.known[seat][i][seat] = true;\n        next.known[opp][j][seat] = true;\n        next.king = { own: i, opp: j };\n        next.phase = \"king_decide\";\n        return { state: next, turn: [playerId] };\n      }\n      fail(\"that power is not available now\");\n    }\n\n    if (next.phase === \"king_decide\") {\n      if (move.action === \"king_swap\") {\n        const i = next.king.own;\n        const j = next.king.opp;\n        const tc = next.grids[seat][i]; next.grids[seat][i] = next.grids[opp][j]; next.grids[opp][j] = tc;\n        const tk = next.known[seat][i]; next.known[seat][i] = next.known[opp][j]; next.known[opp][j] = tk;\n        return endTurn(next, ctx, seat);\n      }\n      if (move.action === \"king_pass\") {\n        return endTurn(next, ctx, seat);\n      }\n      fail(\"that move is not allowed now\");\n    }\n\n    fail(\"that move is not allowed now\");\n  },\n\n  // All legal moves for the player to move (used by randomMove).\n  legalMoves(state, seat) {\n    const moves = [];\n    const opp = 1 - seat;\n    if (state.phase === \"draw\") {\n      if (state.stock.length > 0) moves.push({ action: \"draw_stock\" });\n      if (state.discard.length > 0) moves.push({ action: \"draw_discard\" });\n      if (state.cabo_by === null) moves.push({ action: \"call_cabo\" });\n    } else if (state.phase === \"decide\") {\n      const n = state.grids[seat].length;\n      for (let i = 0; i < n; i++) moves.push({ action: \"swap\", index: i });\n      // Multi-card sets: every subset of size >= 2 within one rank group.\n      const byRank = {};\n      state.grids[seat].forEach(function (card, i) {\n        if (!state.known[seat][i][seat]) return;\n        const r = rankOf(card);\n        if (!byRank[r]) byRank[r] = [];\n        byRank[r].push(i);\n      });\n      for (const r of Object.keys(byRank)) {\n        const idxs = byRank[r];\n        if (idxs.length >= 2) {\n          const total = 1 << idxs.length;\n          for (let mask = 0; mask < total; mask++) {\n            const sub = idxs.filter(function (_v, k) { return (mask >> k) & 1; });\n            if (sub.length >= 2) moves.push({ action: \"swap\", indices: sub });\n          }\n        }\n      }\n      if (state.drawn_from === \"stock\") moves.push({ action: \"discard_drawn\" });\n    } else if (state.phase === \"power\") {\n      moves.push({ action: \"skip_power\" });\n      if (state.power === \"peek\") {\n        for (let i = 0; i < state.grids[seat].length; i++) moves.push({ action: \"use_peek\", index: i });\n      } else if (state.power === \"spy\") {\n        for (let j = 0; j < state.grids[opp].length; j++) moves.push({ action: \"use_spy\", index: j });\n      } else if (state.power === \"swap\" || state.power === \"king\") {\n        const act = state.power === \"swap\" ? \"use_swap\" : \"use_king\";\n        for (let i = 0; i < state.grids[seat].length; i++) {\n          for (let j = 0; j < state.grids[opp].length; j++) {\n            moves.push({ action: act, index: i, opp_index: j });\n          }\n        }\n      }\n    } else if (state.phase === \"king_decide\") {\n      moves.push({ action: \"king_swap\" }, { action: \"king_pass\" });\n    }\n    return moves;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = seatOf(ctx, playerId);\n    const moves = game.legalMoves(state, seat);\n    return moves[Math.floor(ctx.random() * moves.length)];\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = seatOf(ctx, playerId);\n    const opp = 1 - seat;\n    const myGrid = state.grids[seat];\n    const knownVal = function (g, i, viewer) {\n      return state.known[g][i][viewer] ? valueOf(state.grids[g][i]) : null;\n    };\n    const myKnown = myGrid.map(function (_c, i) { return knownVal(seat, i, seat); });\n    const allKnown = myKnown.every(function (v) { return v !== null; });\n    const mySum = myKnown.reduce(function (a, v) { return a + (v || 0); }, 0);\n\n    if (state.phase === \"draw\") {\n      if (state.cabo_by === null && allKnown && mySum <= 7 && state.round_moves >= 4) {\n        return { action: \"call_cabo\" };\n      }\n      const top = state.discard[state.discard.length - 1];\n      if (top) {\n        const tv = valueOf(top);\n        const worst = Math.max.apply(null, myKnown.map(function (v) { return v === null ? -1 : v; }));\n        if (tv <= 5 && worst > tv) return { action: \"draw_discard\" };\n      }\n      if (state.stock.length > 0) return { action: \"draw_stock\" };\n      return { action: \"draw_discard\" };\n    }\n    if (state.phase === \"decide\") {\n      const dv = valueOf(state.drawn);\n      // A matching pair (or more) of high cards goes out together for a\n      // low drawn card.\n      if (dv <= 5) {\n        const byRank = {};\n        myGrid.forEach(function (card, i) {\n          if (myKnown[i] !== null) {\n            const r = rankOf(card);\n            if (!byRank[r]) byRank[r] = [];\n            byRank[r].push(i);\n          }\n        });\n        for (const r of Object.keys(byRank)) {\n          if (byRank[r].length >= 2 && VALUES[r] >= 8) {\n            return { action: \"swap\", indices: byRank[r] };\n          }\n        }\n      }\n      // Swap into the highest known card if that improves the grid.\n      let worstIdx = -1;\n      let worstVal = -1;\n      myKnown.forEach(function (v, i) {\n        if (v !== null && v > worstVal) { worstVal = v; worstIdx = i; }\n      });\n      if (worstIdx >= 0 && dv < worstVal) return { action: \"swap\", index: worstIdx };\n      // A power card with a high value is worth discarding for its power.\n      if (state.drawn_from === \"stock\" && powerOf(state.drawn) !== null && dv >= 7) {\n        return { action: \"discard_drawn\" };\n      }\n      if (state.drawn_from === \"stock\" && dv >= 9) return { action: \"discard_drawn\" };\n      // Otherwise gamble: replace an unknown card, or the worst known.\n      const unknownIdx = myKnown.findIndex(function (v) { return v === null; });\n      if (unknownIdx >= 0 && dv <= 8) return { action: \"swap\", index: unknownIdx };\n      if (worstIdx >= 0) return { action: \"swap\", index: worstIdx };\n      if (state.drawn_from === \"stock\") return { action: \"discard_drawn\" };\n      return { action: \"swap\", index: 0 };\n    }\n    if (state.phase === \"power\") {\n      if (state.power === \"peek\") {\n        const i = myKnown.findIndex(function (v) { return v === null; });\n        return i >= 0 ? { action: \"use_peek\", index: i } : { action: \"skip_power\" };\n      }\n      if (state.power === \"spy\") {\n        let j = -1;\n        state.grids[opp].forEach(function (_c, k) {\n          if (j < 0 && !state.known[opp][k][seat]) j = k;\n        });\n        return j >= 0 ? { action: \"use_spy\", index: j } : { action: \"skip_power\" };\n      }\n      if (state.power === \"swap\") {\n        let worstIdx = -1;\n        let worstVal = -1;\n        myKnown.forEach(function (v, i) {\n          if (v !== null && v > worstVal) { worstVal = v; worstIdx = i; }\n        });\n        if (worstIdx < 0 || worstVal < 8) return { action: \"skip_power\" };\n        // Give the bad card to a random opponent slot.\n        const j = Math.floor(ctx.random() * state.grids[opp].length);\n        return { action: \"use_swap\", index: worstIdx, opp_index: j };\n      }\n      if (state.power === \"king\") {\n        let i = myKnown.findIndex(function (v) { return v === null; });\n        if (i < 0) {\n          let worstVal = -1;\n          myKnown.forEach(function (v, k) {\n            if (v !== null && v > worstVal) { worstVal = v; i = k; }\n          });\n        }\n        let j = -1;\n        state.grids[opp].forEach(function (_c, k) {\n          if (j < 0 && !state.known[opp][k][seat]) j = k;\n        });\n        if (j < 0) j = 0;\n        return { action: \"use_king\", index: i, opp_index: j };\n      }\n      return { action: \"skip_power\" };\n    }\n    if (state.phase === \"king_decide\") {\n      const i = state.king.own;\n      const j = state.king.opp;\n      const mine = valueOf(state.grids[seat][i]);\n      const theirs = valueOf(state.grids[opp][j]);\n      return theirs < mine ? { action: \"king_swap\" } : { action: \"king_pass\" };\n    }\n    return { action: \"draw_stock\" };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const viewer = seatOf(ctx, playerId);\n    const seat = viewer >= 0 ? viewer : null;\n    const grids = state.grids.map(function (grid, g) {\n      return grid.map(function (card, i) {\n        if (seat === null) return null;\n        return state.known[g][i][seat] ? card : null;\n      });\n    });\n    return {\n      round: state.round,\n      phase: state.phase,\n      power: state.power,\n      my_seat: seat,\n      to_move: state.to_move,\n      grids: grids,\n      drawn: state.phase === \"decide\" && (state.drawn_from === \"discard\" || seat === state.to_move)\n        ? state.drawn : null,\n      ...(seat === state.to_move && state.phase === \"king_decide\" ? { king: clone(state.king) } : {}),\n      ...(state.last_action ? { last_action: clone(state.last_action) } : {}),\n      drawn_from: state.phase === \"decide\" ? state.drawn_from : null,\n      discard_top: state.discard.length ? state.discard[state.discard.length - 1] : null,\n      stock_count: state.stock.length,\n      scores: state.scores.slice(),\n      cabo_by: state.cabo_by,\n      final_left: state.final_left,\n      last_round: clone(state.last_round),\n      winner: state.winner,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    // These fields describe a public action without storing private card faces or targets.\n    result.state.last_action = { seat: seatOf(ctx, playerId), action: move.action };\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "es": {
       "display_name": "Cabo",
@@ -4494,14 +4685,14 @@
         "skip_power": "Saltar el poder",
         "king_swap": "Cambiarlas",
         "king_pass": "Dejarlas",
-        "prompt_draw": "Roba una carta, toma el descarte o canta Cabo.",
-        "prompt_decide": "Elige cartas de tu zona para cambiarlas por la robada, o descártala.",
-        "prompt_decide_discard": "Elige cartas de tu zona para cambiarlas por la tomada.",
-        "prompt_peek": "Mirar: elige una de tus cartas para verla.",
-        "prompt_spy": "Espiar: elige una carta de tu oponente para verla.",
-        "prompt_swap": "Cambio: elige una de tus cartas y luego una de tu oponente.",
-        "prompt_king": "Rey: elige una de tus cartas y una de tu oponente para verlas.",
-        "prompt_king_decide": "Has visto ambas cartas. ¿Cambiarlas o dejarlas?",
+        "prompt_draw": "Roba, toma el descarte o di Cabo.",
+        "prompt_decide": "Elige qué cambiar o descarta.",
+        "prompt_decide_discard": "Elige qué cartas cambiar.",
+        "prompt_peek": "Mira una de tus cartas.",
+        "prompt_spy": "Espía una carta de la otra fila.",
+        "prompt_swap": "Cambio a ciegas: elige tu carta.",
+        "prompt_king": "Rey: elige una de tus cartas.",
+        "prompt_king_decide": "¿Cambiar las cartas marcadas o dejarlas?",
         "last_round_title": "Última ronda",
         "last_round_line": "Ronda {round} — {name1}: {points1} puntos (mano {hand1}), {name2}: {points2} puntos (mano {hand2})",
         "kamikaze_note": "¡Kamikaze: dos reinas y dos reyes!",
@@ -4529,7 +4720,24 @@
         "layout_return": "Volver a la mesa",
         "layout_round": "Ronda {n}",
         "layout_middle": "Cartas centrales",
-        "layout_hand": "Tu mano"
+        "layout_hand": "Tu mano",
+        "final_draw": "Último turno: roba o toma el descarte.",
+        "matching_swap": "Puedes cambiar cartas de igual valor.",
+        "choose_other": "Ahora elige una carta de la otra fila.",
+        "opening_peek": "Ya viste tus dos primeras cartas.",
+        "hand_to_points": "Total de mano → puntos de ronda",
+        "round_score": "{name} · {hand} → {points}",
+        "target_card": "{name} · posición {n} · {card}",
+        "drew_stock": "{name} robó del mazo.",
+        "drew_discard": "{name} tomó el descarte.",
+        "replaced_cards": "{name} cambió cartas de su fila.",
+        "discarded_card": "{name} descartó su carta robada.",
+        "skipped_power": "{name} no usó el poder.",
+        "peeked": "{name} miró una de sus cartas.",
+        "spied": "{name} espió una carta.",
+        "exchanged": "{name} intercambió cartas entre filas.",
+        "inspected": "{name} miró dos cartas.",
+        "kept_cards": "{name} dejó las cartas en su sitio."
       }
     },
     "fr": {
@@ -4574,14 +4782,14 @@
         "skip_power": "Passer le pouvoir",
         "king_swap": "Les échanger",
         "king_pass": "Les garder",
-        "prompt_draw": "Piochez une carte, prenez la défausse ou appelez Cabo.",
-        "prompt_decide": "Choisissez des cartes de votre grille à échanger contre la carte piochée, ou défaussez-la.",
-        "prompt_decide_discard": "Choisissez des cartes de votre grille à échanger contre la carte prise.",
-        "prompt_peek": "Regard : choisissez une de vos cartes à regarder.",
-        "prompt_spy": "Espionnage : choisissez une carte de votre adversaire à regarder.",
-        "prompt_swap": "Échange : choisissez une de vos cartes, puis une de votre adversaire.",
-        "prompt_king": "Roi : choisissez une de vos cartes et une de votre adversaire à regarder.",
-        "prompt_king_decide": "Vous avez vu les deux cartes. Les échanger ou les garder ?",
+        "prompt_draw": "Piochez, prenez la défausse ou dites Cabo.",
+        "prompt_decide": "Choisissez vos cartes ou défaussez.",
+        "prompt_decide_discard": "Choisissez vos cartes à remplacer.",
+        "prompt_peek": "Regardez une de vos cartes.",
+        "prompt_spy": "Espionnez une carte de l’autre rangée.",
+        "prompt_swap": "Échange à l’aveugle : choisissez votre carte.",
+        "prompt_king": "Roi : choisissez une de vos cartes.",
+        "prompt_king_decide": "Échanger ou garder les cartes marquées ?",
         "last_round_title": "Dernière manche",
         "last_round_line": "Manche {round} — {name1} : {points1} points (main {hand1}), {name2} : {points2} points (main {hand2})",
         "kamikaze_note": "Kamikaze — deux dames et deux rois !",
@@ -4609,7 +4817,24 @@
         "layout_return": "Retour à la table",
         "layout_round": "Manche {n}",
         "layout_middle": "Cartes du milieu",
-        "layout_hand": "Votre main"
+        "layout_hand": "Votre main",
+        "final_draw": "Dernier tour : pioche ou défausse.",
+        "matching_swap": "Échange possible entre cartes de même rang.",
+        "choose_other": "Choisissez une carte de l’autre rangée.",
+        "opening_peek": "Vous avez vu vos deux premières cartes.",
+        "hand_to_points": "Total en main → points de manche",
+        "round_score": "{name} · {hand} → {points}",
+        "target_card": "{name} · position {n} · {card}",
+        "drew_stock": "{name} a pioché.",
+        "drew_discard": "{name} a pris la défausse.",
+        "replaced_cards": "{name} a remplacé des cartes.",
+        "discarded_card": "{name} a défaussé la carte piochée.",
+        "skipped_power": "{name} a passé le pouvoir.",
+        "peeked": "{name} a regardé une de ses cartes.",
+        "spied": "{name} a espionné une carte.",
+        "exchanged": "{name} a échangé deux cartes.",
+        "inspected": "{name} a regardé deux cartes.",
+        "kept_cards": "{name} a laissé les cartes en place."
       }
     },
     "de": {
@@ -4654,14 +4879,14 @@
         "skip_power": "Kraft überspringen",
         "king_swap": "Sie tauschen",
         "king_pass": "Sie behalten",
-        "prompt_draw": "Ziehe eine Karte, nimm die Ablage oder rufe Cabo.",
-        "prompt_decide": "Wähle Karten in deinem Raster, die du gegen die gezogene Karte tauschst, oder lege sie ab.",
-        "prompt_decide_discard": "Wähle Karten in deinem Raster, die du gegen die genommene Karte tauschst.",
-        "prompt_peek": "Schauen: Wähle eine deiner Karten, um sie anzusehen.",
-        "prompt_spy": "Spähen: Wähle eine Karte deines Gegners, um sie anzusehen.",
-        "prompt_swap": "Tausch: Wähle eine deiner Karten, dann eine deines Gegners.",
-        "prompt_king": "König: Wähle eine deiner Karten und eine deines Gegners, um sie anzusehen.",
-        "prompt_king_decide": "Du hast beide Karten gesehen. Tauschen oder behalten?",
+        "prompt_draw": "Ziehen, Ablage nehmen oder Cabo rufen.",
+        "prompt_decide": "Karten zum Tausch wählen oder abwerfen.",
+        "prompt_decide_discard": "Wähle Karten zum Ersetzen.",
+        "prompt_peek": "Spähen: Wähle eine eigene Karte.",
+        "prompt_spy": "Spioniere eine Karte der anderen Reihe aus.",
+        "prompt_swap": "Blindtausch: Wähle eine eigene Karte.",
+        "prompt_king": "König: Wähle eine eigene Karte.",
+        "prompt_king_decide": "Markierte Karten tauschen oder behalten?",
         "last_round_title": "Letzte Runde",
         "last_round_line": "Runde {round} — {name1}: {points1} Punkte (Hand {hand1}), {name2}: {points2} Punkte (Hand {hand2})",
         "kamikaze_note": "Kamikaze — zwei Damen und zwei Könige!",
@@ -4689,7 +4914,24 @@
         "layout_return": "Zurück zum Tisch",
         "layout_round": "Runde {n}",
         "layout_middle": "Karten in der Mitte",
-        "layout_hand": "Deine Hand"
+        "layout_hand": "Deine Hand",
+        "final_draw": "Letzter Zug: Stapel oder Ablage.",
+        "matching_swap": "Bekannte Karten gleichen Rangs sind tauschbar.",
+        "choose_other": "Wähle jetzt eine Karte der anderen Reihe.",
+        "opening_peek": "Du kennst deine ersten beiden Karten.",
+        "hand_to_points": "Kartenwert → Rundenpunkte",
+        "round_score": "{name} · {hand} → {points}",
+        "target_card": "{name} · Platz {n} · {card}",
+        "drew_stock": "{name} hat vom Stapel gezogen.",
+        "drew_discard": "{name} nahm die Ablagekarte.",
+        "replaced_cards": "{name} hat eigene Karten ersetzt.",
+        "discarded_card": "{name} hat die gezogene Karte abgeworfen.",
+        "skipped_power": "{name} hat die Fähigkeit ausgelassen.",
+        "peeked": "{name} hat eine eigene Karte angesehen.",
+        "spied": "{name} hat eine fremde Karte angesehen.",
+        "exchanged": "{name} hat Karten der Reihen getauscht.",
+        "inspected": "{name} hat zwei Karten angesehen.",
+        "kept_cards": "{name} ließ beide Karten liegen."
       }
     },
     "pt": {
@@ -4734,14 +4976,14 @@
         "skip_power": "Saltar o poder",
         "king_swap": "Trocá-las",
         "king_pass": "Mantê-las",
-        "prompt_draw": "Compra uma carta, pega o descarte ou chama Cabo.",
-        "prompt_decide": "Escolhe cartas da tua grelha para trocar pela carta comprada, ou descarta-a.",
-        "prompt_decide_discard": "Escolhe cartas da tua grelha para trocar pela carta retirada.",
-        "prompt_peek": "Espreitar: escolhe uma das tuas cartas para olhar.",
-        "prompt_spy": "Espiar: escolhe uma carta do teu adversário para olhar.",
-        "prompt_swap": "Troca: escolhe uma das tuas cartas e depois uma do teu adversário.",
-        "prompt_king": "Rei: escolhe uma das tuas cartas e uma do teu adversário para olhar.",
-        "prompt_king_decide": "Viste as duas cartas. Trocá-las ou mantê-las?",
+        "prompt_draw": "Compre, pegue o descarte ou diga Cabo.",
+        "prompt_decide": "Escolha cartas para trocar ou descarte.",
+        "prompt_decide_discard": "Escolha as cartas a substituir.",
+        "prompt_peek": "Espie uma das suas cartas.",
+        "prompt_spy": "Espie uma carta da outra fila.",
+        "prompt_swap": "Troca às cegas: escolha sua carta.",
+        "prompt_king": "Rei: escolha uma das suas cartas.",
+        "prompt_king_decide": "Trocar ou manter as cartas marcadas?",
         "last_round_title": "Última ronda",
         "last_round_line": "Ronda {round} — {name1}: {points1} pontos (mão {hand1}), {name2}: {points2} pontos (mão {hand2})",
         "kamikaze_note": "Kamikaze — duas damas e dois reis!",
@@ -4769,7 +5011,24 @@
         "layout_return": "Voltar à mesa",
         "layout_round": "Rodada {n}",
         "layout_middle": "Cartas do meio",
-        "layout_hand": "Sua mão"
+        "layout_hand": "Sua mão",
+        "final_draw": "Última vez: compre ou pegue o descarte.",
+        "matching_swap": "Pode trocar cartas conhecidas de mesmo valor.",
+        "choose_other": "Agora escolha uma carta da outra fila.",
+        "opening_peek": "Você já viu suas duas primeiras cartas.",
+        "hand_to_points": "Total da mão → pontos da rodada",
+        "round_score": "{name} · {hand} → {points}",
+        "target_card": "{name} · posição {n} · {card}",
+        "drew_stock": "{name} comprou do monte.",
+        "drew_discard": "{name} pegou o descarte.",
+        "replaced_cards": "{name} trocou cartas da sua fila.",
+        "discarded_card": "{name} descartou a carta comprada.",
+        "skipped_power": "{name} pulou o poder.",
+        "peeked": "{name} espiou a própria carta.",
+        "spied": "{name} espiou uma carta.",
+        "exchanged": "{name} trocou cartas entre as filas.",
+        "inspected": "{name} olhou duas cartas.",
+        "kept_cards": "{name} deixou as cartas onde estavam."
       }
     },
     "zh": {
@@ -4814,14 +5073,14 @@
         "skip_power": "跳过能力",
         "king_swap": "交换它们",
         "king_pass": "保留它们",
-        "prompt_draw": "抽一张牌、拿弃牌，或喊 Cabo。",
-        "prompt_decide": "选择你牌阵中的牌与抽到的牌交换，或弃掉抽到的牌。",
-        "prompt_decide_discard": "选择你牌阵中的牌与拿到的牌交换。",
-        "prompt_peek": "看牌：选择你的一张牌查看。",
-        "prompt_spy": "窥看：选择对手的一张牌查看。",
-        "prompt_swap": "交换：先选择你的一张牌，再选择对手的一张牌。",
-        "prompt_king": "K：选择你的一张牌和对手的一张牌查看。",
-        "prompt_king_decide": "你已看到两张牌。交换它们，还是保留？",
+        "prompt_draw": "抽牌、拿弃牌或喊 Cabo。",
+        "prompt_decide": "选择要换掉的牌，或弃掉抽到的牌。",
+        "prompt_decide_discard": "选择要换掉的牌。",
+        "prompt_peek": "偷看：选择自己的一张牌。",
+        "prompt_spy": "侦察：选择对方的一张牌。",
+        "prompt_swap": "盲换：选择自己的一张牌。",
+        "prompt_king": "国王：选择自己的一张牌。",
+        "prompt_king_decide": "交换标记的牌，还是保留？",
         "last_round_title": "上一轮",
         "last_round_line": "第 {round} 轮 — {name1}：{points1} 分（手牌 {hand1}），{name2}：{points2} 分（手牌 {hand2}）",
         "kamikaze_note": "神风——两张 Q 和两张 K！",
@@ -4849,7 +5108,24 @@
         "layout_return": "回到牌桌",
         "layout_round": "第 {n} 轮",
         "layout_middle": "中央牌",
-        "layout_hand": "你的手牌"
+        "layout_hand": "你的手牌",
+        "final_draw": "最后一回合：抽牌或拿弃牌。",
+        "matching_swap": "可以一起换掉已知的同点数牌。",
+        "choose_other": "现在选择对方的一张牌。",
+        "opening_peek": "你已看过自己的前两张牌。",
+        "hand_to_points": "手牌总值 → 本轮得分",
+        "round_score": "{name} · {hand} → {points}",
+        "target_card": "{name} · 第 {n} 张 · {card}",
+        "drew_stock": "{name} 从牌堆抽牌。",
+        "drew_discard": "{name} 拿走了弃牌。",
+        "replaced_cards": "{name} 更换了自己一排中的牌。",
+        "discarded_card": "{name} 弃掉了抽到的牌。",
+        "skipped_power": "{name} 跳过了技能。",
+        "peeked": "{name} 偷看了自己的一张牌。",
+        "spied": "{name} 查看了对方的一张牌。",
+        "exchanged": "{name} 交换了双方的牌。",
+        "inspected": "{name} 查看了两张牌。",
+        "kept_cards": "{name} 保留了两张牌的位置。"
       }
     },
     "hi": {
@@ -4894,14 +5170,14 @@
         "skip_power": "शक्ति छोड़ो",
         "king_swap": "उन्हें बदलो",
         "king_pass": "उन्हें रखो",
-        "prompt_draw": "एक पत्ता खींचो, त्याग लो, या Cabo पुकारो।",
-        "prompt_decide": "अपने ग्रिड के पत्ते चुनो जिन्हें खींचे गए पत्ते से बदलना है, या उसे त्याग दो।",
-        "prompt_decide_discard": "अपने ग्रिड के पत्ते चुनो जिन्हें लिए गए पत्ते से बदलना है।",
-        "prompt_peek": "झाँको: अपना एक पत्ता चुनकर देखो।",
-        "prompt_spy": "देखो: प्रतिद्वंद्वी का एक पत्ता चुनकर देखो।",
-        "prompt_swap": "अदला-बदली: अपना एक पत्ता चुनो, फिर प्रतिद्वंद्वी का एक।",
-        "prompt_king": "बादशाह: अपना एक पत्ता और प्रतिद्वंद्वी का एक पत्ता चुनकर देखो।",
-        "prompt_king_decide": "तुमने दोनों पत्ते देख लिए। उन्हें बदलोगे या रखोगे?",
+        "prompt_draw": "कार्ड खींचें, छोड़ा कार्ड लें या Cabo बोलें।",
+        "prompt_decide": "बदलने के लिए अपने कार्ड चुनें या छोड़ें।",
+        "prompt_decide_discard": "बदलने के लिए अपने कार्ड चुनें।",
+        "prompt_peek": "झाँकें: अपना एक कार्ड चुनें।",
+        "prompt_spy": "जासूसी: दूसरी पंक्ति से एक कार्ड चुनें।",
+        "prompt_swap": "बिना देखे बदलें: अपना एक कार्ड चुनें।",
+        "prompt_king": "बादशाह: अपना एक कार्ड चुनें।",
+        "prompt_king_decide": "चिह्नित कार्ड बदलें या रखें?",
         "last_round_title": "पिछला राउंड",
         "last_round_line": "राउंड {round} — {name1}: {points1} अंक (हाथ {hand1}), {name2}: {points2} अंक (हाथ {hand2})",
         "kamikaze_note": "कामिकाज़े — दो बेगमें और दो बादशाह!",
@@ -4929,7 +5205,24 @@
         "layout_return": "मेज़ पर लौटें",
         "layout_round": "राउंड {n}",
         "layout_middle": "बीच के पत्ते",
-        "layout_hand": "आपके पत्ते"
+        "layout_hand": "आपके पत्ते",
+        "final_draw": "आखिरी बारी: कार्ड खींचें या छोड़ा कार्ड लें।",
+        "matching_swap": "एक ही अंक वाले ज्ञात कार्ड बदल सकते हैं।",
+        "choose_other": "अब दूसरी पंक्ति से एक कार्ड चुनें।",
+        "opening_peek": "आप अपने पहले दो कार्ड देख चुके हैं।",
+        "hand_to_points": "कार्डों का योग → दौर के अंक",
+        "round_score": "{name} · {hand} → {points}",
+        "target_card": "{name} · जगह {n} · {card}",
+        "drew_stock": "{name} ने ढेर से कार्ड खींचा।",
+        "drew_discard": "{name} ने छोड़ा हुआ कार्ड लिया।",
+        "replaced_cards": "{name} ने अपनी पंक्ति के कार्ड बदले।",
+        "discarded_card": "{name} ने खींचा कार्ड छोड़ दिया।",
+        "skipped_power": "{name} ने शक्ति का उपयोग नहीं किया।",
+        "peeked": "{name} ने अपना एक कार्ड देखा।",
+        "spied": "{name} ने दूसरे खिलाड़ी का कार्ड देखा।",
+        "exchanged": "{name} ने दोनों पंक्तियों के कार्ड आपस में बदले।",
+        "inspected": "{name} ने दो कार्ड देखे।",
+        "kept_cards": "{name} ने दोनों कार्ड अपनी जगह रखे।"
       }
     },
     "ar": {
@@ -4974,14 +5267,14 @@
         "skip_power": "تخطَّ القوة",
         "king_swap": "بدّلهما",
         "king_pass": "أبقِهما",
-        "prompt_draw": "اسحب ورقة، أو خذ الطرح، أو نادِ Cabo.",
-        "prompt_decide": "اختر أوراقًا من شبكتك لتبديلها بالورقة المسحوبة، أو اطرحها.",
-        "prompt_decide_discard": "اختر أوراقًا من شبكتك لتبديلها بالورقة المأخوذة.",
-        "prompt_peek": "نظرة: اختر إحدى أوراقك لتنظر إليها.",
-        "prompt_spy": "تجسس: اختر إحدى أوراق خصمك لتنظر إليها.",
-        "prompt_swap": "تبديل: اختر إحدى أوراقك ثم إحدى أوراق خصمك.",
-        "prompt_king": "الملك: اختر إحدى أوراقك وإحدى أوراق خصمك لتنظر إليهما.",
-        "prompt_king_decide": "لقد رأيت الورقتين. تبدّلهما أم تبقيهما؟",
+        "prompt_draw": "اسحب أو خذ بطاقة الرمي أو نادِ Cabo.",
+        "prompt_decide": "اختر بطاقات للتبديل أو ارمِ البطاقة.",
+        "prompt_decide_discard": "اختر بطاقاتك التي تريد استبدالها.",
+        "prompt_peek": "ألقِ نظرة على إحدى بطاقاتك.",
+        "prompt_spy": "تجسّس على بطاقة من الصف الآخر.",
+        "prompt_swap": "تبديل أعمى: اختر إحدى بطاقاتك.",
+        "prompt_king": "الملك: اختر إحدى بطاقاتك.",
+        "prompt_king_decide": "أتبدّل البطاقتين المحددتين أم تبقيهما؟",
         "last_round_title": "الجولة الماضية",
         "last_round_line": "الجولة {round} — {name1}: {points1} نقطة (اليد {hand1})، {name2}: {points2} نقطة (اليد {hand2})",
         "kamikaze_note": "كاميكازي — بنتان وملكان!",
@@ -5009,7 +5302,24 @@
         "layout_return": "العودة إلى الطاولة",
         "layout_round": "الجولة {n}",
         "layout_middle": "أوراق الوسط",
-        "layout_hand": "يدك"
+        "layout_hand": "يدك",
+        "final_draw": "الدور الأخير: اسحب أو خذ بطاقة الرمي.",
+        "matching_swap": "يمكن تبديل البطاقات المعروفة من الرتبة نفسها.",
+        "choose_other": "اختر الآن بطاقة من الصف الآخر.",
+        "opening_peek": "لقد رأيت أول بطاقتين لك.",
+        "hand_to_points": "مجموع البطاقات ← نقاط الجولة",
+        "round_score": "{name} · {points} ← {hand}",
+        "target_card": "{name} · الموقع {n} · {card}",
+        "drew_stock": "سحب {name} من الرزمة.",
+        "drew_discard": "أخذ {name} بطاقة الرمي.",
+        "replaced_cards": "استبدل {name} بطاقات في صفّه.",
+        "discarded_card": "رمى {name} البطاقة التي سحبها.",
+        "skipped_power": "تجاوز {name} القدرة.",
+        "peeked": "نظر {name} إلى إحدى بطاقاته.",
+        "spied": "تجسّس {name} على بطاقة.",
+        "exchanged": "بدّل {name} بطاقتين بين الصفين.",
+        "inspected": "نظر {name} إلى بطاقتين.",
+        "kept_cards": "أبقى {name} البطاقتين في مكانهما."
       }
     }
   },
@@ -5018,8 +5328,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 630,
-      "height": 613
+      "width": 424,
+      "height": 504
     },
     "boards": [
       {
@@ -5027,18 +5337,18 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 630,
-        "height": 613,
+        "width": 424,
+        "height": 504,
         "color": "#243c3d",
         "line_color": "#4e6965"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 12,
-        "y": 195,
-        "width": 606,
-        "height": 359,
+        "x": 8,
+        "y": 126,
+        "width": 408,
+        "height": 344,
         "color": "#35544e",
         "line_color": "#5f7c6d"
       }
@@ -5046,36 +5356,36 @@
     "piece_types": {
       "available": {
         "shape": "rect",
-        "width": 78,
-        "height": 88,
+        "width": 82,
+        "height": 86,
         "color": "#8bcbbd"
       },
       "selected": {
         "shape": "rect",
-        "width": 78,
-        "height": 88,
+        "width": 82,
+        "height": 86,
         "color": "#ffd082"
       },
       "back": {
         "shape": "rect",
-        "width": 66,
-        "height": 78,
+        "width": 70,
+        "height": 76,
         "color": "#546e77",
         "font_size": 31,
         "text_color": "#b8d4c9"
       },
       "dark": {
         "shape": "rect",
-        "width": 66,
-        "height": 78,
+        "width": 70,
+        "height": 76,
         "color": "#fff0d9",
         "font_size": 25,
         "text_color": "#283a45"
       },
       "red": {
         "shape": "rect",
-        "width": 66,
-        "height": 78,
+        "width": 70,
+        "height": 76,
         "color": "#fff0d9",
         "font_size": 25,
         "text_color": "#a83c50"
@@ -5111,14 +5421,14 @@
       "skip_power": "Skip the power",
       "king_swap": "Swap them",
       "king_pass": "Keep them",
-      "prompt_draw": "Draw a card, take the discard, or call Cabo.",
-      "prompt_decide": "Choose cards in your grid to swap the drawn card for, or discard it.",
-      "prompt_decide_discard": "Choose cards in your grid to swap the taken card for.",
-      "prompt_peek": "Peek: choose one of your cards to look at.",
-      "prompt_spy": "Spy: choose one of your opponent's cards to look at.",
-      "prompt_swap": "Swap: choose one of your cards, then one of your opponent's.",
-      "prompt_king": "King: choose one of your cards and one of your opponent's to look at.",
-      "prompt_king_decide": "You looked at both cards. Swap them, or keep them?",
+      "prompt_draw": "Draw, take the discard, or call Cabo.",
+      "prompt_decide": "Pick your cards to swap, or discard.",
+      "prompt_decide_discard": "Pick your cards to replace.",
+      "prompt_peek": "Peek: pick one of your cards.",
+      "prompt_spy": "Spy: pick a card from the other row.",
+      "prompt_swap": "Blind swap: pick one of your cards.",
+      "prompt_king": "King: pick one of your cards.",
+      "prompt_king_decide": "Swap the marked cards or keep them?",
       "last_round_title": "Last round",
       "last_round_line": "Round {round} — {name1}: {points1} points (hand {hand1}), {name2}: {points2} points (hand {hand2})",
       "kamikaze_note": "Kamikaze — two queens and two kings!",
@@ -5146,8 +5456,25 @@
       "layout_return": "Back to the table",
       "layout_round": "Round {n}",
       "layout_middle": "Middle cards",
-      "layout_hand": "Your hand"
+      "layout_hand": "Your hand",
+      "final_draw": "Final turn: draw or take the discard.",
+      "matching_swap": "You can swap known cards of one rank.",
+      "choose_other": "Now pick a card from the other row.",
+      "opening_peek": "You already peeked at your first two cards.",
+      "hand_to_points": "Hand total → round points",
+      "round_score": "{name} · {hand} → {points}",
+      "target_card": "{name} · slot {n} · {card}",
+      "drew_stock": "{name} drew from the stock.",
+      "drew_discard": "{name} took the discard.",
+      "replaced_cards": "{name} replaced cards in their row.",
+      "discarded_card": "{name} discarded their draw.",
+      "skipped_power": "{name} skipped the power.",
+      "peeked": "{name} peeked at their card.",
+      "spied": "{name} spied on a card.",
+      "exchanged": "{name} swapped across rows.",
+      "inspected": "{name} looked at two cards.",
+      "kept_cards": "{name} kept both cards in place."
     },
-    "ui_code": "const BOARD = {\"kind\": \"cabo\"};\nconst WORDS = {\"title\": \"Cabo\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins the match!\", \"draw_match\": \"The match is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"round_line\": \"Round {round} of 5\", \"totals\": \"{name1} {score1} · {name2} {score2}\", \"cabo_note\": \"{name} called Cabo!\", \"final_turn_note\": \"Final turn — Cabo was called.\", \"opp_grid\": \"Opponent's cards\", \"your_grid\": \"Your cards\", \"stock_label\": \"Stock\", \"stock_count\": \"Stock: {count} cards\", \"discard_label\": \"Discard pile\", \"drawn_label\": \"Drawn card\", \"face_down\": \"Face-down card\", \"card_label\": \"Card {card}\", \"draw_stock\": \"Draw from the stock\", \"draw_discard\": \"Take the discard\", \"call_cabo\": \"Call Cabo\", \"swap_selected\": \"Swap selected\", \"discard_drawn\": \"Discard it\", \"skip_power\": \"Skip the power\", \"king_swap\": \"Swap them\", \"king_pass\": \"Keep them\", \"prompt_draw\": \"Draw a card, take the discard, or call Cabo.\", \"prompt_decide\": \"Choose cards in your grid to swap the drawn card for, or discard it.\", \"prompt_decide_discard\": \"Choose cards in your grid to swap the taken card for.\", \"prompt_peek\": \"Peek: choose one of your cards to look at.\", \"prompt_spy\": \"Spy: choose one of your opponent's cards to look at.\", \"prompt_swap\": \"Swap: choose one of your cards, then one of your opponent's.\", \"prompt_king\": \"King: choose one of your cards and one of your opponent's to look at.\", \"prompt_king_decide\": \"You looked at both cards. Swap them, or keep them?\", \"last_round_title\": \"Last round\", \"last_round_line\": \"Round {round} — {name1}: {points1} points (hand {hand1}), {name2}: {points2} points (hand {hand2})\", \"kamikaze_note\": \"Kamikaze — two queens and two kings!\", \"round_reason_stock\": \"The stock ran out, so the round ended.\", \"round_reason_cap\": \"The round reached the move limit.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_move_object_with_an_action\": \"send a move object with an action\", \"server_unknown_action\": \"unknown action\", \"server_that_move_is_not_allowed_now\": \"that move is not allowed now\", \"server_cabo_has_already_been_called\": \"cabo has already been called\", \"server_the_stock_is_empty\": \"the stock is empty\", \"server_the_discard_pile_is_empty\": \"the discard pile is empty\", \"server_choose_one_of_your_own_cards\": \"choose one of your own cards\", \"server_choose_one_of_your_opponent_s_cards\": \"choose one of your opponent's cards\", \"server_cards_swapped_together_must_all_share_a_rank\": \"cards swapped together must all share a rank\", \"server_you_must_swap_the_card_you_took_from_the_discard_pile\": \"you must swap the card you took from the discard pile\", \"server_that_power_is_not_available_now\": \"that power is not available now\", \"layout_choose\": \"Card {n} {card}\", \"layout_draw\": \"Draw\", \"layout_turn\": \"Your turn\", \"layout_wait\": \"Waiting for {name}\", \"layout_lives\": \"{n} lives\", \"layout_discard\": \"Discard\", \"layout_return\": \"Back to the table\", \"layout_round\": \"Round {n}\", \"layout_middle\": \"Middle cards\", \"layout_hand\": \"Your hand\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\nconst RANK = {11:'J',12:'Q',13:'K',14:'A'};\n\nfunction face(card) {\n  if (typeof card === 'string') return card.slice(0,-1) + SUIT[card[card.length - 1]];\n  return (RANK[card.rank] ?? card.rank) + SUIT['SHDC'[card.suit]];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args={}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(p=>Array.from(p.name).slice(0,15).join(''));\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn && seat != null;\n    const displaySeat = v.my_seat ?? v.you ?? seat ?? 0;\n    const other = 1-displaySeat;\n    const key = state.move_count+':'+seat+':'+v.phase;\n    const local = previous?.key===key ? previous : {picked:[],summary:Boolean(v.last_round&&state.status==='over')};\n    let {picked,summary} = local;\n    const tap = event?.type==='tap' ? event.id : '';\n    if (tap==='summary') summary=!summary;\n    const scene = {labels:[],pieces:[],targets:[],controls:[]};\n    const commands = new Map();\n    const label = (id,text,x,y,font_size=19,color='#fbecdc') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id,type,x,y,text) => scene.pieces.push({id,type,position:{x,y},board:'main',text,actions:[]});\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      if (move) commands.set(id,move);\n    };\n    const card = (id,value,x,y,{usable=false,choice=false,move=null,slot=1,labelText}={}) => {\n      const shown = value == null ? '◇' : face(value);\n      if (choice || usable) piece('edge_'+id,choice?'selected':'available',x,y);\n      const type = value == null ? 'back' : shown.endsWith('♥') || shown.endsWith('♦') ? 'red' : 'dark';\n      piece('body_'+id,type,x,y,shown);\n      if (usable || move) {\n        scene.targets.push({id,board:'main',position:{x,y},color:'#00000000',\n          aria_label:labelText ?? t('layout_choose',{n:slot,card:value==null?'':shown}),\n          hit_area:{x:-39,y:-44,width:78,height:88}});\n        if (move) commands.set(id,move);\n      }\n    };\n    const over = state.status==='over';\n    const status = over ? v.winner!=null && v.winner>=0 ? t('wins',{name:names[v.winner]}) : t('layout_draw') :\n      active ? t('layout_turn') : t('layout_wait',{name:names[turn]});\n    label('title',t('title'),24,15,32);\n    label('status',status,24,55,21,'#b6d6c9');\n    names.forEach((name,i)=>{\n      const points = v.scores?.[i];\n      const detail = v.lives ? ' · '+t('layout_lives',{n:v.lives[i]}) : '';\n      const pointsLine = points==null ? '' : ' · '+points;\n      label('seat_'+i,name+detail+pointsLine,24+i*301,98,16,i===turn?'#ffce7d':'#f2ded0');\n    });\n\n    if (BOARD.kind==='golf') {\n      label('stock_label',t('stock_count',{count:v.stock}),24,141,17);\n      if (v.stockOut) label('final',t('stock_out_line'),24,173,17,'#ffce7d');\n      const layouts = v.layouts;\n      const base = [v.discardTop,v.drawn?.card];\n      base.forEach((value,i)=>{\n        const y=268+i*152;\n        label('pocket_'+i,t(i?'drawn_label':'layout_discard'),254,y-76,17,'#b6d6c9');\n        card('table_'+i,value,304,y);\n      });\n      for (const [g,row] of layouts.entries()) {\n        label('layout_'+g,names[g],g===displaySeat?32:404,333,17,'#b6d6c9');\n        row.forEach((value,i)=>{\n          const playable=active&&g===seat&&v.phase==='swap';\n          const x=(g===displaySeat?53:408)+i%3*79;\n          const y=393+Math.floor(i/3)*102;\n          card('layout_'+g+'_'+i,value,x,y,{usable:playable,move:playable?{swap:i}:null,slot:i+1});\n        });\n      }\n      if (active && v.phase==='draw') {\n        if (v.stock>0) button('stock',t('draw_stock_button'),{draw:'stock'});\n        if (v.discardTop) button('discard',t('take_discard_button'),{draw:'discard'});\n      }\n      if (active && v.phase==='swap' && v.drawn?.from==='stock') {\n        v.layouts[seat].forEach((value,i)=>{\n          if (value==null) button('flip_'+i,t('flip_button',{position:i+1}),{flip:i});\n        });\n      }\n    } else if (BOARD.kind==='cabo') {\n      label('round',t('round_line',{round:v.round}),24,134,18,'#ffce7d');\n      if (v.cabo_by!=null) label('decision',t('cabo_note',{name:names[v.cabo_by]}),329,134,18,'#ffce7d');\n      const grid = summary && v.last_round ? v.last_round.grids : v.grids;\n      const ownInput = /^own_(\\d+)$/.exec(tap);\n      const candidate = ownInput ? Number(ownInput[1]) : null;\n      if (active && !summary && candidate!=null && v.phase==='decide') {\n        const shown = v.grids[seat][candidate];\n        if (picked.includes(candidate)) picked=picked.filter(i=>i!==candidate);\n        else if (shown!=null && picked.length && picked.every(i=>v.grids[seat][i]!=null&&\n          v.grids[seat][i].slice(0,-1)===shown.slice(0,-1))) picked=[...picked,candidate];\n        else picked=[candidate];\n      } else if (active && !summary && candidate!=null && v.phase==='power' && ['swap','king'].includes(v.power)) {\n        picked=picked.includes(candidate)?[]:[candidate];\n      }\n      grid[other].forEach((value,i)=>{\n        const action = !active || summary || v.phase!=='power' ? null :\n          v.power==='spy'?{action:'use_spy',index:i} :\n          picked.length && ['swap','king'].includes(v.power) ? {action:'use_'+v.power,index:picked[0],opp_index:i} : null;\n        card('opponent_'+i,value,133+i*118,239,{usable:Boolean(action),move:action,slot:i+1});\n      });\n      grid[displaySeat].forEach((value,i)=>{\n        const power=active&&!summary&&v.phase==='power';\n        const usable=active&&!summary&&(v.phase==='decide'||power&&v.power!=='spy');\n        const move=power&&v.power==='peek'?{action:'use_peek',index:i}:null;\n        card('own_'+i,value,133+i*118,514,{usable,move,choice:!summary&&picked.includes(i),slot:i+1});\n      });\n      const last=v.last_round;\n      if (summary && last) {\n        label('record',t('last_round_title'),24,318,21,'#ffce7d');\n        for (let i=0;i<2;i++) label('total_'+i,names[i]+' · '+last.sums[i]+' → '+last.points[i],\n          24+i*300,366,20);\n      } else {\n        label('stock_label',t('stock_count',{count:v.stock_count}),27,324,18);\n        label('discard_label',t('layout_discard'),238,303,16,'#b6d6c9');\n        label('drawn_label',t('drawn_label'),405,303,16,'#b6d6c9');\n        card('discard',v.discard_top,271,373);\n        card('drawn',v.drawn,442,373);\n      }\n      if (last) button('summary',t(summary?'layout_return':'last_round_title'));\n      if (active && !summary) {\n        const stock=v.stock_count>0;\n        if (v.phase==='draw') {\n          if (stock || !v.discard_top) button('stock',t('draw_stock'),{action:'draw_stock'});\n          if (v.discard_top) button('discard',t('draw_discard'),{action:'draw_discard'});\n          if (v.cabo_by==null) button('cabo',t('call_cabo'),{action:'call_cabo'});\n        } else if (v.phase==='decide') {\n          if (v.drawn_from==='stock') button('drop',t('discard_drawn'),{action:'discard_drawn'});\n          if (picked.length) button('swap',t('swap_selected'),picked.length===1 ?\n            {action:'swap',index:picked[0]} : {action:'swap',indices:[...picked].sort((a,b)=>a-b)});\n        } else if (v.phase==='power') {\n          label('power',t('prompt_'+v.power),24,566,18,'#ffce7d');\n          button('skip',t('skip_power'),{action:'skip_power'});\n        } else if (v.phase==='king_decide') {\n          button('swap',t('king_swap'),{action:'king_swap'});\n          button('keep',t('king_pass'),{action:'king_pass'});\n        }\n      }\n    } else {\n      label('round',t('layout_round',{n:v.hand_number}),24,146,18,'#ffce7d');\n      if (v.closing!=null && !over) label('closing',t('knocked',{name:names[v.closing]}),191,146,17,'#ffce7d');\n      const ownInput = /^own_(\\d+)$/.exec(tap);\n      if (active&&v.phase==='play'&&ownInput) {\n        const i=Number(ownInput[1]);\n        picked=picked.includes(i)?[]:[i];\n      }\n      const middle=v.middle;\n      label('center',t('layout_middle'),24,225,19,'#b6d6c9');\n      const shown = v.phase==='choose'?Array.from({length:v.extra_count},()=>null):middle;\n      shown.forEach((value,i)=>{\n        const move=active&&v.phase==='play'&&picked.length?\n          {action:'swap_one',hand_index:picked[0],middle_index:i}:null;\n        card('middle_'+i,value,148+i*152,301,{usable:Boolean(move),move,slot:i+1});\n      });\n      const hand=v.hands?.[displaySeat] ?? v.hand;\n      label('hand',t('layout_hand'),24,415,19,'#b6d6c9');\n      hand.forEach((value,i)=>card('own_'+i,value,148+i*152,490,\n        {usable:active&&v.phase==='play',choice:picked.includes(i),slot:i+1}));\n      if (over && v.hands) {\n        label('other_hand',names[other],24,554,18,'#b6d6c9');\n        label('other_cards',v.hands[other].map(face).join('   '),250,554,22);\n      }\n      if (active&&v.phase==='choose') {\n        button('keep',t('keep_hand'),{action:'keep'});\n        button('take',t('take_hand'),{action:'take'});\n      }\n      if (active&&v.phase==='play') {\n        button('swap_all',t('swap_all'),{action:'swap_all'});\n        button('pass',t('pass'),{action:'pass'});\n        if (v.closing==null&&v.scores[seat]>=20) button('knock',t('knock'),{action:'knock'});\n      }\n    }\n    const move=active?commands.get(tap):null;\n    return {scene,local_state:{key,picked,summary},...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Cabo\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins the match!\", \"draw_match\": \"The match is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"round_line\": \"Round {round} of 5\", \"totals\": \"{name1} {score1} · {name2} {score2}\", \"cabo_note\": \"{name} called Cabo!\", \"final_turn_note\": \"Final turn — Cabo was called.\", \"opp_grid\": \"Opponent's cards\", \"your_grid\": \"Your cards\", \"stock_label\": \"Stock\", \"stock_count\": \"Stock: {count} cards\", \"discard_label\": \"Discard pile\", \"drawn_label\": \"Drawn card\", \"face_down\": \"Face-down card\", \"card_label\": \"Card {card}\", \"draw_stock\": \"Draw from the stock\", \"draw_discard\": \"Take the discard\", \"call_cabo\": \"Call Cabo\", \"swap_selected\": \"Swap selected\", \"discard_drawn\": \"Discard it\", \"skip_power\": \"Skip the power\", \"king_swap\": \"Swap them\", \"king_pass\": \"Keep them\", \"prompt_draw\": \"Draw, take the discard, or call Cabo.\", \"prompt_decide\": \"Pick your cards to swap, or discard.\", \"prompt_decide_discard\": \"Pick your cards to replace.\", \"prompt_peek\": \"Peek: pick one of your cards.\", \"prompt_spy\": \"Spy: pick a card from the other row.\", \"prompt_swap\": \"Blind swap: pick one of your cards.\", \"prompt_king\": \"King: pick one of your cards.\", \"prompt_king_decide\": \"Swap the marked cards or keep them?\", \"last_round_title\": \"Last round\", \"last_round_line\": \"Round {round} — {name1}: {points1} points (hand {hand1}), {name2}: {points2} points (hand {hand2})\", \"kamikaze_note\": \"Kamikaze — two queens and two kings!\", \"round_reason_stock\": \"The stock ran out, so the round ended.\", \"round_reason_cap\": \"The round reached the move limit.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_move_object_with_an_action\": \"send a move object with an action\", \"server_unknown_action\": \"unknown action\", \"server_that_move_is_not_allowed_now\": \"that move is not allowed now\", \"server_cabo_has_already_been_called\": \"cabo has already been called\", \"server_the_stock_is_empty\": \"the stock is empty\", \"server_the_discard_pile_is_empty\": \"the discard pile is empty\", \"server_choose_one_of_your_own_cards\": \"choose one of your own cards\", \"server_choose_one_of_your_opponent_s_cards\": \"choose one of your opponent's cards\", \"server_cards_swapped_together_must_all_share_a_rank\": \"cards swapped together must all share a rank\", \"server_you_must_swap_the_card_you_took_from_the_discard_pile\": \"you must swap the card you took from the discard pile\", \"server_that_power_is_not_available_now\": \"that power is not available now\", \"layout_choose\": \"Card {n} {card}\", \"layout_draw\": \"Draw\", \"layout_turn\": \"Your turn\", \"layout_wait\": \"Waiting for {name}\", \"layout_lives\": \"{n} lives\", \"layout_discard\": \"Discard\", \"layout_return\": \"Back to the table\", \"layout_round\": \"Round {n}\", \"layout_middle\": \"Middle cards\", \"layout_hand\": \"Your hand\", \"final_draw\": \"Final turn: draw or take the discard.\", \"matching_swap\": \"You can swap known cards of one rank.\", \"choose_other\": \"Now pick a card from the other row.\", \"opening_peek\": \"You already peeked at your first two cards.\", \"hand_to_points\": \"Hand total → round points\", \"round_score\": \"{name} · {hand} → {points}\", \"target_card\": \"{name} · slot {n} · {card}\", \"drew_stock\": \"{name} drew from the stock.\", \"drew_discard\": \"{name} took the discard.\", \"replaced_cards\": \"{name} replaced cards in their row.\", \"discarded_card\": \"{name} discarded their draw.\", \"skipped_power\": \"{name} skipped the power.\", \"peeked\": \"{name} peeked at their card.\", \"spied\": \"{name} spied on a card.\", \"exchanged\": \"{name} swapped across rows.\", \"inspected\": \"{name} looked at two cards.\", \"kept_cards\": \"{name} kept both cards in place.\"};\n\nconst SUITS = {S: '♠', H: '♥', D: '♦', C: '♣'};\nconst rank = card => card.slice(0, -1);\nconst face = card => rank(card) + SUITS[card[card.length - 1]];\nconst TWO_CARD_POWERS = ['swap', 'king'];\nconst ACTION_TEXT = {\n  draw_stock: 'drew_stock', draw_discard: 'drew_discard', call_cabo: 'cabo_note',\n  swap: 'replaced_cards', discard_drawn: 'discarded_card', skip_power: 'skipped_power',\n  use_peek: 'peeked', use_spy: 'spied', use_swap: 'exchanged', use_king: 'inspected',\n  king_swap: 'exchanged', king_pass: 'kept_cards',\n};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed ?? message;\n    const tap = message.event?.type === 'tap' ? message.event.id : '';\n    const v = state.view;\n    const t = (key, args = {}) => (state.strings?.[key] ?? WORDS[key])\n      .replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 12).join(''));\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = v.phase === 'over' || (state.status === 'over' && !state.replay);\n    const active = state.status === 'ongoing' && !state.replay && seat != null && seat === turn;\n    const viewer = v.my_seat ?? 0;\n    const other = 1 - viewer;\n    const key = [state.move_count, seat, v.my_seat, v.phase, state.status, state.replay?.index].join(':');\n    const last = v.last_round;\n    const summary = Boolean(last && (over || (tap === 'summary' ?\n      !(previous?.key === key && previous.summary) : previous?.key === key && previous.summary)));\n    let picked = active && !summary && previous?.key === key ? previous.picked : [];\n    const ownInput = /^own_(\\d+)$/.exec(tap);\n    const twoCardPower = v.phase === 'power' && TWO_CARD_POWERS.includes(v.power);\n    if (active && !summary && ownInput) {\n      const index = Number(ownInput[1]);\n      if (index < v.grids[seat].length && v.phase === 'decide') {\n        const card = v.grids[seat][index];\n        if (picked.includes(index)) picked = picked.filter(i => i !== index);\n        else if (card && picked.every(i => v.grids[seat][i] && rank(v.grids[seat][i]) === rank(card))) {\n          picked = [...picked, index];\n        } else picked = [index];\n      } else if (index < v.grids[seat].length && twoCardPower) {\n        picked = picked.includes(index) ? [] : [index];\n      }\n    }\n\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size = 19, color = '#f9eee0') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, position: {x, y}, board: 'main', text, actions: []});\n    const button = (id, text, move) => {\n      scene.controls.push({id, label: text, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n    const card = (id, value, x, y, {action, selectable, selected, title} = {}) => {\n      const shown = value ? face(value) : '◇';\n      if (selected || action || selectable) {\n        piece('edge_' + id, selected ? 'selected' : 'available', x, y);\n      }\n      const type = value ? (/[HD]$/.test(value) ? 'red' : 'dark') : 'back';\n      piece('body_' + id, type, x, y, shown);\n      if (action || selectable) {\n        scene.targets.push({id, board: 'main', position: {x, y}, color: '#00000000',\n          aria_label: title, hit_area: {x: -41, y: -43, width: 82, height: 86}});\n      }\n      if (action) moves.set(id, action);\n    };\n\n    const heading = over ? (v.winner === -1 ? t('draw_match') : v.winner != null ?\n      t('wins', {name: names[v.winner]}) : t('over')) :\n      state.replay ? t('replay', state.replay) :\n      active ? t('layout_turn') : turn != null ? t('layout_wait', {name: names[turn]}) : t('waiting_platform');\n    label('status', heading, 16, 10, 25, '#ffda98');\n    label('round', t('round_line', {round: summary ? last.round : v.round}), 16, 47);\n    label('scores', t('totals', {name1: names[0], score1: v.scores[0],\n      name2: names[1], score2: v.scores[1]}), 16, 73);\n\n    if (summary) {\n      const reason = last.kamikaze.some(Boolean) ? t('kamikaze_note') : last.reason === 'cabo' ?\n        t('cabo_note', {name: names[last.cabo_by]}) : t('round_reason_' + last.reason);\n      label('reason', reason, 16, 107, 18, '#ffda98');\n      label('score-guide', t('hand_to_points'), 16, 244, 20);\n    } else {\n      const action = v.last_action;\n      const feedback = v.cabo_by != null ? t('cabo_note', {name: names[v.cabo_by]}) :\n        action ? t(ACTION_TEXT[action.action], {name: names[action.seat]}) :\n        v.my_seat != null && v.round === 1 ? t('opening_peek') : '';\n      if (feedback) label('feedback', feedback, 16, 107, 18, '#c5e2d5');\n    }\n\n    const grid = summary ? last.grids : v.grids;\n    for (const g of [other, viewer]) {\n      const own = g === viewer;\n      const row = summary ? t('round_score', {name: names[g], hand: last.sums[g], points: last.points[g]}) :\n        own && v.my_seat != null ? t('your_grid') : names[g];\n      label('grid_' + g, row, 16, own ? 362 : 139, 20);\n      grid[g].forEach((value, i) => {\n        let action;\n        const playable = active && !summary;\n        if (playable && v.phase === 'power') {\n          if (own && v.power === 'peek') action = {action: 'use_peek', index: i};\n          if (!own && v.power === 'spy') action = {action: 'use_spy', index: i};\n          if (!own && twoCardPower && picked.length) {\n            action = {action: 'use_' + v.power, index: picked[0], opp_index: i};\n          }\n        }\n        const selectable = playable && own && (v.phase === 'decide' || twoCardPower);\n        const selected = !summary && ((own && picked.includes(i)) ||\n          (v.phase === 'king_decide' && v.king?.[own ? 'own' : 'opp'] === i));\n        card((own ? 'own_' : 'opponent_') + i, value, 62 + i * 100, own ? 427 : 207,\n          {action, selectable, selected,\n            title: t('target_card', {name: names[g], n: i + 1, card: value ? face(value) : t('face_down')})});\n      });\n    }\n    if (!summary) {\n      const drawing = active && v.phase === 'draw';\n      const stock = drawing && v.stock_count > 0 ? {action: 'draw_stock'} : null;\n      const discard = drawing && v.discard_top ? {action: 'draw_discard'} : null;\n      const piles = [\n        ['stock', 72, t('stock_count', {count: v.stock_count}), null, stock, t('draw_stock'), v.stock_count > 0],\n        ['discard', 210, t('layout_discard'), v.discard_top, discard, t('draw_discard'), v.discard_top != null],\n        ['drawn', 348, t('drawn_label'), v.drawn, null, '', v.drawn_from != null],\n      ];\n      for (const [id, x, text, value, action, title, present] of piles) {\n        label(id + '_label', text, x - 42, 256, 17);\n        if (present) card(id, value, x, 314, {action, title});\n      }\n      if (active) {\n        let prompt;\n        if (v.phase === 'draw') {\n          prompt = v.cabo_by != null ? 'final_draw' : 'prompt_draw';\n          if (stock) button('stock_button', t('draw_stock'), stock);\n          if (discard) button('discard_button', t('draw_discard'), discard);\n          if (v.cabo_by == null) button('cabo', t('call_cabo'), {action: 'call_cabo'});\n        } else if (v.phase === 'decide') {\n          prompt = picked.length ? 'matching_swap' : v.drawn_from === 'stock' ? 'prompt_decide' : 'prompt_decide_discard';\n          if (picked.length) button('swap', t('swap_selected'), picked.length === 1 ?\n            {action: 'swap', index: picked[0]} : {action: 'swap', indices: [...picked].sort((a, b) => a - b)});\n          if (v.drawn_from === 'stock') button('drop', t('discard_drawn'), {action: 'discard_drawn'});\n        } else if (v.phase === 'power') {\n          prompt = twoCardPower && picked.length ? 'choose_other' : 'prompt_' + v.power;\n          button('skip', t('skip_power'), {action: 'skip_power'});\n        } else if (v.phase === 'king_decide') {\n          prompt = 'prompt_king_decide';\n          button('swap', t('king_swap'), {action: 'king_swap'});\n          button('keep', t('king_pass'), {action: 'king_pass'});\n        }\n        if (prompt) label('prompt', t(prompt), 16, 477, 18, '#ffda98');\n      }\n    }\n    if (last && !over) button('summary', t(summary ? 'layout_return' : 'last_round_title'));\n    const move = active && !summary ? moves.get(tap) : null;\n    return {scene, local_state: {key, picked, summary}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }

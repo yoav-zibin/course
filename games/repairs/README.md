@@ -3,6 +3,33 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Cabo v2
+
+Export the rules and reducer from [pinned v1][cabo-v1] as `server.js`
+and `ui.js`. Save the rest of the presentation and the seven authored
+translations as `presentation.json` and `translations.json`. Use the
+[original approved examples and schemas][cabo-original] for
+`unit_tests.json`. Format JSON with sorted keys, two-space indentation,
+UTF-8 text and one final newline. Apply [cabo-v1.patch](cabo-v1.patch)
+with `patch -p1`. The maintained source is [cabo.json](../declarative/cabo.json).
+
+The compact table shows the active player, legal piles and cards, and the
+latest public action. A discard stays public while it is being taken. The
+King decision highlights the inspected cards only for the player using the
+power. Round review shows the revealed cards, hand totals, points and the
+reason the round ended.
+
+BuildPlay uses a two-player, five-round Cambio variant with a standard
+52-card deck, known matching-card swaps, a King inspection power and a
+10-point failed-call penalty. [Pagat's descriptions of folk Cabo and
+Cambio][cabo-pagat] and [Bézier Games' second-edition rules][cabo-bezier]
+document the related variants.
+
+[cabo-v1]: https://buildplay.fun/games/3e418837-8a99-4cf3-a127-24c1c9ac53ad/versions/1
+[cabo-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/cabo.json
+[cabo-pagat]: https://www.pagat.com/draw/golf.html#power
+[cabo-bezier]: https://www.board-game-rules.com/wp-content/uploads/2025/01/cabo_Official-Rules.pdf#page=1
+
 ### Old Maid (Blind Draw) v2
 
 Export [pinned v1](https://buildplay.fun/games/29e386f9-7abe-46a7-a2c4-6ddeaf0a4110/versions/1)
