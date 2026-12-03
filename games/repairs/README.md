@@ -1559,3 +1559,21 @@ sweep stones to their owners when either row empties.
 [Published v7](https://buildplay.fun/games/96189029-0cf8-401e-8320-50e08458cfe9/versions/7)
 · [Jaques of London’s Kalah rules](https://www.jaqueslondon.co.uk/blogs/posts/how-to-play-mancala-rules-setup-history)
 · [Kalah Online’s capture and sweep rules](https://kalahonline.com/)
+
+For Paper Soccer v8 (`27fa7868-caea-492e-a387-006d70d02eb9`), export the
+v7 authoring package. Write the server code, UI code, rules and instructions
+to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`. Serialize the
+UI boards, piece types, viewport, strings and motion plus the seven authored
+translations as sorted two-space UTF-8 JSON with trailing newlines. Use JSON
+`null` for absent motion. Apply `paper-soccer-v7.patch` with `patch -p1`
+and restore the changed fields.
+
+The board identifies the active player and where each player scores, exposes
+the legal kicks, and highlights the last segment. The result identifies a
+goal, own goal, blocked ball or 120-kick draw. A fresh midpoint in the open
+goal mouth passes the turn. Posts, walls and previously touched dots still
+give a bounce. BuildPlay uses the traditional 8×10-square pitch with one
+scoring point in each goal and a 120-kick draw limit.
+[Published v7](https://buildplay.fun/games/27fa7868-caea-492e-a387-006d70d02eb9/versions/7)
+· [Paper Football app rules](https://www.paper-football.com/home)
+· [Paper Soccer app rules](https://paper.soccer/rules/)
