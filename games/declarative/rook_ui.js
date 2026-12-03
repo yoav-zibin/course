@@ -22,17 +22,16 @@ const gameUI = {
       return letters.length > limit ? letters.slice(0, limit - 1).join('') + '…' : value;
     };
 
-    const scene = {pieces: [], targets: [], labels: []};
+    const scene = {pieces: [], labels: []};
     const moves = new Map();
     const gold = '#ffdd91';
     const label = (id, value, x, y, font_size = 17, color = '#f7f0de') =>
       scene.labels.push({id, text: value, x, y, font_size, color});
-    const piece = (id, type, x, y, value) =>
-      scene.pieces.push({id, type, board: 'table', position: {x, y}, ...(value ? {text: value} : {})});
-    const tap = (id, x, y, width, height, title, move) => {
+    const piece = (id, type, x, y, props = {}) =>
+      scene.pieces.push({id, type, board: 'table', position: {x, y}, actions: [], ...props});
+    const button = (id, type, x, y, value, title, move) => {
       moves.set(id, move);
-      scene.targets.push({id, board: 'table', position: {x, y}, color: '#00000000',
-        hit_area: {x: -width / 2, y: -height / 2, width, height}, aria_label: title});
+      piece(id, type, x, y, {text: value, aria_label: title, actions: ['tap']});
     };
     const teamNames = (team, limit) => [name(team, limit), name(team + 2, limit)].join(' + ');
     for (const team of [0, 1]) {
@@ -93,28 +92,27 @@ const gameUI = {
       const y = 205 + Math.floor(i / 4) * 50;
       const id = move.pass ? 'pass' : 'bid_' + move.bid;
       const value = move.pass ? text('table_pass') : String(move.bid);
-      piece('button_' + id, 'action', x, y, value);
-      tap(id, x, y, 94, 50, move.pass ? value : text('table_bid', {n: move.bid}), move);
+      button(id, 'action', x, y, value, move.pass ? value : text('table_bid', {n: move.bid}), move);
     }
     for (const [i, move] of trumps.entries()) {
       const x = 102 + i % 2 * 196;
       const y = 213 + Math.floor(i / 2) * 61;
       const id = 'trump_' + move.trump;
       const title = text('table_trump', {suit: suitName(move.trump)});
-      piece('button_' + id, 'trump_action', x, y, `${glyphs[move.trump]} ${suitName(move.trump)}`);
-      tap(id, x, y, 180, 54, title, move);
+      button(id, 'trump_action', x, y, `${glyphs[move.trump]} ${suitName(move.trump)}`, title, move);
     }
 
     const card = (value, x, y, move = null, table = false, winning = false) => {
       const type = value === 52 ? 'bird_card' : [1, 2].includes(cardSuit(value)) ? 'red_card' : 'black_card';
       if (move || winning) piece('halo_' + value, 'halo', x, y);
-      piece('card_' + value, type, x, y, face(value));
-      if (move) {
-        const action = move.discard != null ? 'table_discard' : 'table_play';
-        tap((move.discard != null ? 'discard_' : 'play_') + value,
-          x, y, 74, 64, text(action, {card: cardName(value)}), move);
-      }
-      if (!table && active && view.phase === 3 && !move) scene.pieces[scene.pieces.length - 1].opacity = 0.54;
+      const id = 'card_' + value;
+      const action = move?.discard != null ? 'table_discard' : 'table_play';
+      if (move) moves.set(id, move);
+      piece(id, type, x, y, {
+        text: face(value), actions: move ? ['tap'] : [],
+        aria_label: move ? text(action, {card: cardName(value)}) : cardName(value),
+        opacity: !table && active && view.phase === 3 && !move ? 0.54 : 1,
+      });
     };
     const shown = trick.length ? trick : (view.phase === 3 ? last?.cards || [] : []);
     shown.forEach(({card: value, seat: player}, i) => {

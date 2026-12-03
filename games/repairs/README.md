@@ -68,6 +68,15 @@ during a chain. [Phutball Endgames are Hard][phutball-endgames] ·
 [phutball-endgames]: https://library.slmath.org/books/Book42/files/dephut.pdf
 [phutball-draws]: https://www.math.ucla.edu/~sucharit/phutball.pdf
 
+### Rook v3
+
+Export `ui.js` from [pinned v2][rook-v2] with one trailing newline and
+apply [rook-v2.patch](rook-v2.patch) with `patch -p1`. Bids, trump choices
+and legal hand cards carry their own tap actions. Decorative pieces have
+no actions, so they cannot intercept pointer input.
+
+[rook-v2]: https://buildplay.fun/games/bd32b8ff-0a2e-4c3c-92c1-0f8f86f7a438/versions/2
+
 ### Rook v2
 
 Export [pinned v1][rook-v1] as `server.js`, `ui.js`, `presentation.json`
