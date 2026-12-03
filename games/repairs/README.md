@@ -3,7 +3,7 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
-### Pinochle v2
+### Pinochle v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/b3e41b89-4c88-4a50-829e-17a84b658284/versions/1)
 as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
@@ -20,6 +20,12 @@ four-player variant with bids from 100 to 240, no meld or exchange, an
 all-pass draw, and 250 available trick points. The board groups partners,
 shows contract progress and trick results, and fits legal bids and both
 rows of cards onto the table.
+
+For v3, export `ui.js` and `presentation.json` from
+[pinned v2](https://buildplay.fun/games/b3e41b89-4c88-4a50-829e-17a84b658284/versions/2)
+using the same format and apply [pinochle-v2.patch](pinochle-v2.patch).
+Actionable cards and auction choices receive tap events directly, while
+decorative pieces are inert.
 
 ### Nine Men's Morris v5
 
