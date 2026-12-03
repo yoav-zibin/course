@@ -2741,3 +2741,26 @@ report][katro-de-voogt] documents Malagasy Katra and Katro variants.
 
 [katro-v1]: https://buildplay.fun/games/aa219e54-8108-40df-ad57-e3a99d337ec4/versions/1
 [katro-de-voogt]: https://www.researchgate.net/publication/239522959_Distribution_of_mancala_board_games_a_methodological_inquiry
+
+### 221B Baker Street v2
+
+Export the [pinned v1 game][baker-street-v1]. Write the rules engine,
+presentation reducer and English interface instructions to `server.js`,
+`ui.js` and `ui_instructions.txt`. Save the remaining declarative UI,
+the seven authored translations and the original authored examples as
+`presentation.json`, `translations.json` and `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
+[baker-street-v1.patch](baker-street-v1.patch) with `patch -p1`. The
+authored package is [baker_street.json](../declarative/baker_street.json).
+
+The board shows legal routes, the active investigator, shared clues, and
+the latest move or strike. Accusations name each choice and can be reviewed
+and revised before submission. The result shows the solution and how the
+game ended, including platform timeouts. BuildPlay uses 2–4 players,
+adjacent moves, shared clues, three strikes and a 60-move limit.
+[Gibsons' edition][baker-street-gibsons] and its
+[how-to-play video][baker-street-video] describe the tabletop deduction race.
+
+[baker-street-v1]: https://buildplay.fun/games/a140bd3a-e699-4454-bc52-f58570a6c525/versions/1
+[baker-street-gibsons]: https://gibsonsgames.co.uk/products/221b-baker-street
+[baker-street-video]: https://www.youtube.com/watch?v=Od1n3IbAmSs
