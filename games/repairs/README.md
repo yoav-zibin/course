@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Dragonimo v2, export the [pinned v1 authoring package][dragonimo-v1].
+Write its server code, UI code and UI instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`,
+the seven authored translations and the approved examples with their schemas
+as `presentation.json`, `translations.json` and `unit_tests.json`. Use
+sorted, two-space UTF-8 JSON and one trailing newline per file. Apply
+`dragonimo-v1.patch` with `patch -p1`.
+
+The board identifies the active seat, previews the next total on each button,
+highlights the latest addition and reports the actual total at the finish.
+A platform ending without a board winner displays “Match ended.” The two-to-five
+player race uses a shared total, adds one or two each turn and awards the win
+at 10 or 11. [Cambridge NRICH][dragonimo-nrich] describes the related Race to 10.
+
+[dragonimo-v1]: https://buildplay.fun/games/82364db2-5c74-4fb3-8297-a454fce1d74f/versions/1
+[dragonimo-nrich]: https://nrich.maths.org/problems/got-it?tab=help
+
 For Oware v6, export the [pinned v5 authoring package][oware-v5].
 Write its UI code and UI instructions to `ui.js` and `ui_instructions.txt`.
 Serialize the declarative UI without `ui_code` and the seven authored
