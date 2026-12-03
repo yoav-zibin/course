@@ -1622,6 +1622,22 @@ For Mastermind v7, apply `mastermind-v6.patch` to v6's `ui.js`. Only the
 draft slots and palette colors accept board taps. The secret row, guess
 history and feedback counts remain available as display elements.
 
+For Mini Mastermind v2, export [pinned v1][mini-mastermind-v1] as `ui.js`,
+`presentation.json` without `ui_code`, and `translations.json` without
+synthesized English. Use `text.json` for `rules`, `ui_instructions` and
+`tutorial`, taking their values from `game_logic_rules`, `game_ui_rules`
+and the two tutorial fields. Use sorted, two-space UTF-8 JSON with LF
+endings and final newlines. Apply `mini-mastermind-v1.patch` with
+`patch -p1`. The authored package is `games/declarative/mini_mastermind.json`.
+
+The [Hasbro rules][mastermind-rules] describe repeat colors and both kinds
+of feedback. Mini Mastermind uses a shared computer-generated code of three
+pegs from four colors, one to four players, and eight attempts per player.
+The board highlights the next empty slot, allows editing before submission,
+and shows both feedback counts, remaining attempts and the revealed code.
+The instructions distinguish solo loss from a multiplayer draw.
+
+[mini-mastermind-v1]: https://buildplay.fun/games/96432788-fdba-40d1-b9d9-51b7bda304fa/versions/1
 [mastermind-rules]: https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2
 
 For Conquian v7, apply `conquian-v6.patch` to the authoring package pinned
