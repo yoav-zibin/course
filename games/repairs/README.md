@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Omweso v7, export the [pinned v6 authoring package][omweso-v6].
+Write the server code, UI code, description and instructions to
+`server.js`, `ui.js`, `description.txt` and `ui_instructions.txt`.
+Serialize the UI package without `ui_code`, the seven authored
+translations and the approved examples with their schemas as
+`presentation.json`, `translations.json` and `unit_tests.json`.
+Use sorted, two-space UTF-8 JSON and a trailing newline in each file.
+Apply `omweso-v6.patch` with `patch -p1`.
+
+Both seats sow counterclockwise, captures take the two physically facing
+pits, and captured seeds are sown starting in the pit after the capturing
+lap's source. The board highlights playable pits, shows the selected seed
+count before confirmation, marks the last sow and captures, and explains
+the outcome. BuildPlay uses fixed inner rows of four seeds per pit, automatic
+reverse capture from the player's own four leftmost columns only when the
+normal first lap would miss, and a 400-turn draw limit. Tournament special
+wins are omitted. [International Omweso Society][omweso-society] ·
+[Uganda Ministry of Gender, Labour and Social Development][omweso-ministry]
+
+[omweso-v6]: https://buildplay.fun/games/7c6c36dc-2083-4ed7-ae02-693cb7bfc260/versions/6
+[omweso-society]: https://www.geocities.ws/omweso/BasicRules.html
+[omweso-ministry]: https://mglsd.go.ug/department-of-family-and-cultural-affairs/
+
 For Ataxx v9, extract `server_code` from the [pinned v8 package][ataxx-v8]
 as `server.js` with one trailing newline. Apply `ataxx-v8.patch` with
 `patch -p1`. Either player now wins when they convert the opponent's final
