@@ -6,7 +6,7 @@ import {MenuGlyph} from './MenuGlyph';
 import {FocusGlyph} from './FocusGlyph';
 import {HistoryGlyph,historyButtons} from './HistoryGlyph';
 import {copyText} from '../platform/i18n';
-import {bugButtonLabel,focusButtonLabel,openBugReport,type BugButtonProps} from './bugControl';
+import {bugButtonLabel,focusButtonLabel,openBugReport,toggleFocusFromButton,type BugButtonProps} from './bugControl';
 import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,isBugDrag,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugPoint} from './bugPosition';
 import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
@@ -24,7 +24,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
   const size=docked?matchDockSize(screen.width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
   const bounds=bugBounds(screen.width,screen.height,insets,screen,size);
-  const point=resolveBugPoint(docked?null:saved??(grouped?{x:1,y:1}:null),bounds);
+  const point=resolveBugPoint(docked?null:saved,bounds);
   const buttons=docked&&history?historyButtons({...history,disabled:history.disabled||modalOpen}):[];
   const current=useRef({bounds,point});current.current={bounds,point};
   const drag=useRef<{id:number;start:BugPoint;origin:BugPoint;next?:BugPoint}|null>(null),suppressClick=useRef(false);
@@ -120,7 +120,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
   return host?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
     style={{position:'absolute',top:0,left:0,width:controlWidth,height:controlHeight,boxSizing:'border-box',display:'flex',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto',zIndex:2147483647}}>
     <button type="button" data-testid="bug-report-button" aria-label={bugButtonLabel()} title={bugButtonLabel()} {...pointerHandlers(openBugReport)} style={buttonStyle}><BugGlyph/></button>
-    {onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(onToggleFocus)} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
+    {onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(()=>toggleFocusFromButton(focused,onToggleFocus))} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
     {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}><HistoryGlyph kind={control.kind}/></button>)}

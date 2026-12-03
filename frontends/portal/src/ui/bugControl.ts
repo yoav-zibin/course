@@ -1,4 +1,5 @@
 import {copyText} from '../platform/i18n';
+import {setBugPosition} from './bugPosition';
 import type {MatchHistoryControls} from './matchHistory';
 export type BugButtonProps={
   onMenuPress?:()=>void;
@@ -9,6 +10,10 @@ export type BugButtonProps={
   onToggleFocus?:()=>void;
 };
 export const focusButtonLabel=(focused:boolean)=>copyText(focused?'Exit full screen':'Full screen');
+export function toggleFocusFromButton(focused:boolean,onToggleFocus:()=>void) {
+  if(!focused)setBugPosition({x:0,y:0});
+  onToggleFocus();
+}
 let open=()=>{};
 export const bugButtonLabel=()=>copyText('Report a bug or request a feature');
 export function configureBugControl(callback:()=>void) {open=callback;return()=>{if(open===callback)open=()=>{};};}

@@ -156,8 +156,13 @@ test('the docked match remote frees the board in focus mode and its compact cont
     for(const id of ['history-start','history-previous','history-play','history-next','history-end'])await expect(page.getByTestId(id)).toBeDisabled();
     if(isMobile)await menu.tap();else await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded','false');await expect(page.getByTestId('portal-header')).toHaveCount(0);
+    const dock=(await group.boundingBox())!;
     if(isMobile)await focus.tap();else await focus.click();
     await expect(group.getByRole('button')).toHaveCount(2);
+    await expect.poll(async()=>{
+      const floating=(await group.boundingBox())!;
+      return Math.max(Math.abs(floating.x-dock.x),Math.abs(floating.y-dock.y));
+    }).toBeLessThan(1);
   }
   if(isMobile)await bug.tap();else await bug.click();
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toBeVisible();

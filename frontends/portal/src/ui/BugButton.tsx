@@ -9,7 +9,7 @@ import {MenuGlyph} from './MenuGlyph';
 import {FocusGlyph} from './FocusGlyph';
 import {HistoryGlyph,historyButtons} from './HistoryGlyph';
 import {copyText} from '../platform/i18n';
-import {bugButtonLabel,focusButtonLabel,openBugReport,type BugButtonProps} from './bugControl';
+import {bugButtonLabel,focusButtonLabel,openBugReport,toggleFocusFromButton,type BugButtonProps} from './bugControl';
 import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugBounds,type BugPoint} from './bugPosition';
 import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
 import {protectBugControlGesture} from '../platform/legacy';
@@ -20,7 +20,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
   const size=docked?matchDockSize(width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
   const bounds=bugBounds(width,height,insets,undefined,size);
-  const point=resolveBugPoint(docked?null:saved??(grouped?{x:1,y:1}:null),bounds);
+  const point=resolveBugPoint(docked?null:saved,bounds);
   const translation=useSharedValue(point);
   const limits=useSharedValue(bounds);
   const origin=useSharedValue(point);
@@ -135,7 +135,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
     <Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={bugButtonLabel()}
       onPress={openBugReport} style={buttonStyle} testID="bug-report-button"><BugGlyph/></Pressable>
     {onToggleFocus&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={focusButtonLabel(focused)}
-      onPress={onToggleFocus} style={buttonStyle} testID="match-focus-button"><FocusGlyph focused={focused}/></Pressable>}
+      onPress={()=>toggleFocusFromButton(focused,onToggleFocus)} style={buttonStyle} testID="match-focus-button"><FocusGlyph focused={focused}/></Pressable>}
     {docked&&onMenuPress&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={copyText('Match menu')} accessibilityState={{expanded:menuExpanded}}
       onPress={onMenuPress} style={buttonStyle} testID="match-menu-button"><MenuGlyph/></Pressable>}
     {buttons.map(control=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled}} disabled={control.disabled}
