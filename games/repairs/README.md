@@ -5018,3 +5018,25 @@ describe the related specific-card, fully dealt variant. The table groups
 the private hand by rank, identifies legal opponents by name, and shows the
 stock, last request, public hand counts, collected ranks, and final standings.
 The rules return an explicit win or draw independently of token payouts.
+
+### Qin v2
+
+Export [pinned v1](https://buildplay.fun/games/713d0884-c647-4285-bc02-2cf6e5af2fb7/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` and
+`ui_instructions.txt` from the published text fields. Export `tutorial.json`
+with `html` and `text` from the published tutorial. Take
+`unit_tests.json` from the [original package](https://github.com/yoav-zibin/course/blob/55601fb8b9d1e564f6e1cd60f49e53351d088215/games/declarative/qin.json).
+Use sorted two-space UTF-8 JSON with unescaped Unicode and one trailing
+newline per export. Apply [qin-v1.patch](qin-v1.patch) with `patch -p1`.
+Rebuild the [maintained package](../declarative/qin.json) from its
+[reducer](../declarative/qin_ui.js) with
+`python3 tools/build_archived_hand_games.py qin`.
+
+BuildPlay uses a two-player, 12 × 10 Bird-style board, fixed White first,
+24 pagodas per seat and scoring when the next seat is blocked. The
+[R&R Games rulebook](https://rnrgames.com/Content/RRGames/images/ProductRules/QIN_Rules.pdf)
+allows placements touching lone province spaces and protects existing
+major provinces from absorption. The board identifies playable tiles,
+legal orientations and locations, turn, reserves, territory, the last
+placement, and the result.
