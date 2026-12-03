@@ -3154,3 +3154,27 @@ the kings plus a single bishop or knight remain. See [Trice’s patent][gothic-c
 [gothic-chess-v1]: https://buildplay.fun/games/e83fa756-4183-493e-996b-bac0b5302fe2/versions/1
 [gothic-chess-patent]: https://patentimages.storage.googleapis.com/b6/57/df/b38bda9e434608/US6481716.pdf
 [gothic-chess-green]: https://greenchess.net/rules.php?v=gothic
+
+### Ghost v2
+
+Export [pinned v1][ghost-v1] as `server.js`, `ui.js` and
+`ui_instructions.txt`. Save the rest of the declarative UI and the seven
+authored translations as `presentation.json` and `translations.json` in
+sorted, two-space UTF-8 JSON. Give each file one trailing newline. Apply
+[ghost-v1.patch](ghost-v1.patch) with `patch -p1`. The
+[Ghost package](../declarative/ghost.json) includes the result. Rebuild its
+presentation with `python3 tools/build_archived_deduction.py ghost`.
+
+Ghost keeps two to six players, an English dictionary, automatic round
+losses for completing words of four or more letters, challenges to resolve
+bluffs, rotating round starters, and elimination at five losses. The
+board highlights the newest letter and keeps the last round result visible
+as play resumes. Once the fragment reaches the existing 200-letter
+limit, the next player must challenge.
+[UC Berkeley GamesCrafters][ghost-berkeley] documents the prefix and
+completed-word rules. [Stanford's Ghost notes][ghost-stanford] describe
+how challenges resolve bluffs.
+
+[ghost-v1]: https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/1
+[ghost-berkeley]: https://gamescrafters.berkeley.edu/games/puzzles/software.php?game=ghost
+[ghost-stanford]: https://web.stanford.edu/class/cs64/0928.pdf#page=40
