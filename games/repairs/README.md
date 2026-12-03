@@ -4184,3 +4184,20 @@ activations and a campaign. [Steamforged core rulebook][dark-souls-rulebook]
 
 [dark-souls-v1]: https://buildplay.fun/games/19b40101-6402-4513-b65f-3679ba652f07/versions/1
 [dark-souls-rulebook]: https://cdn.1j1ju.com/medias/dc/56/ec-dark-souls-the-board-game-rulebook.pdf
+
+### Frontier Rails v2
+
+Export [pinned v1](https://buildplay.fun/games/83d08532-86cb-4010-ba7b-17e2173ced2d/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` containing the seven authored locales, and
+`ui_instructions.txt`. Use sorted, two-space UTF-8 JSON and one trailing
+newline per file. Apply [frontier-rails-v1.patch](frontier-rails-v1.patch)
+with `patch -p1`. Rebuild the maintained package with
+`python3 tools/build_frontier_rails.py`.
+
+The [TransAmerica rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/TransAmerica-Rules.pdf)
+describes the five secret destinations, shared network and track costs.
+Frontier Rails uses its original map, immediate round endings, and
+nearest-city-first penalties. The repair follows actual shortest-path
+predecessors when scoring and restores numbered destinations, usable
+track highlights, turn status and the round results.

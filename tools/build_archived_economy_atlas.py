@@ -1,4 +1,4 @@
-"""Build the linked maps, market boards, and frontier track for eight archival games."""
+"""Build the linked maps and market boards for archival games."""
 import json
 import re
 
@@ -12,7 +12,6 @@ GAMES = {
     "railway_1830": ("#333e4c", "#4c5c64", "city_", "boston newyork philadelphia baltimore washington pittsburgh buffalo albany"),
     "imperial": ("#363e4b", "#536471", "region_", "vienna paris berlin london belgium spain italy balkans"),
     "pandemic_legacy": ("#30464a", "#536264", "city_", "atlanta chicago london paris madrid lagos cairo mumbai"),
-    "frontier_rails": ("#35443f", "#5d704f", "", ""),
     "princes_of_florence": ("#413845", "#685368", "", ""),
     "through_the_ages": ("#3f3f4d", "#5c5d6f", "", ""),
 }
@@ -23,23 +22,6 @@ def array(code, name):
     body = re.search(r"\b(?:const|var) " + name + r" = (.*?);", code, re.DOTALL)[1]
     clean = re.sub(r"//[^\n]*", "", body)
     return json.loads(re.sub(r",\s*]", "]", clean))
-
-
-def frontier(code):
-    rows = array(code, "ROWS")
-    edges = []
-    for row, line in enumerate(rows):
-        for col, terrain in enumerate(line):
-            if terrain == " ":
-                continue
-            next_cells = [(row, col + 1), (row + 1, col - 1), (row + 1, col)] if row % 2 == 0 else [
-                (row, col + 1), (row + 1, col), (row + 1, col + 1)]
-            for r, c in next_cells:
-                if 0 <= r < len(rows) and 0 <= c < 15 and rows[r][c] != " ":
-                    cost = 2 if terrain in "^~" or rows[r][c] in "^~" else 1
-                    edges.append((row * 15 + col, r * 15 + c, cost))
-    cities = [[r * 15 + c for r, c, _ in region] for region in array(code, "CITY_SPOTS")]
-    return {"rows": rows, "edges": edges, "cities": cities}
 
 
 def rebuild(package, kind, source):
@@ -68,15 +50,13 @@ def rebuild(package, kind, source):
         data["bonds"] = array(code, "BOND_VALUES")
     if kind == "pandemic_legacy":
         data["diseases"] = array(code, "DISEASE_OF")
-    if kind == "frontier_rails":
-        data.update(frontier(code))
     if kind == "through_the_ages":
         cards = "farm mine granary irrigation writing chief theatre library market engineering philosophy king cathedral university palace steam printing pyramid"
         data.update(cards=["card_" + card for card in cards.split()],
                     food=array(code, "COST_FOOD"), stone=array(code, "COST_STONE"), points=array(code, "CARD_POINTS"))
     types = {
         "town": tile(74, 57, "#b1a18a", 18),
-        "town_hot": tile(36 if kind=="frontier_rails" else 76, 36 if kind=="frontier_rails" else 60, "#a6d3b8", 20),
+        "town_hot": tile(76, 60, "#a6d3b8", 20),
         "town_selected": tile(76, 60, "#e8c67d", 20),
         "edge_hot": tile(26, 26, "#dfcb94", 15, "circle"),
         "grass_light": tile(36, 36, "#9ba97a", 17, "hex"),
