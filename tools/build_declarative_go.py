@@ -74,7 +74,7 @@ def presentation(size, strings):
     def circle(width, color):
         return {'shape': 'circle', 'width': width, 'height': width, 'color': color}
 
-    return {
+    spec = {
         'format': 'buildplay-ui', 'version': 1,
         'viewport': {'width': 680, 'height': 840, 'camera_controls': True},
         'motion': {'move_ms': 230, 'scene_transitions': True},
@@ -102,6 +102,24 @@ def presentation(size, strings):
         'ui_code': f'const GO_SIZE = {size};\nconst GO_TEXT = {json.dumps(strings, ensure_ascii=False)};\n'
                    + (PACKAGES / 'go.ui.js').read_text(),
     }
+
+    if size == 9:
+        spec['viewport']['height'] = 873
+        spec['boards'][-1]['height'] = 77
+        spec['ui_code'] += '\n' + (PACKAGES / 'go_9.ui.js').read_text()
+        spec['assets'].update(
+            black_hint=svg_asset('<circle cx="24" cy="24" r="5.5" fill="none" stroke="#302219" stroke-width="2.4"/>'),
+            white_hint=svg_asset('<circle cx="24" cy="24" r="5.5" fill="#fff6e7" stroke="#302219" stroke-width="2.4"/>'),
+            mark_hint=svg_asset('<circle cx="24" cy="24" r="20" fill="none" stroke="#28545c" stroke-width="3"/>'),
+            last_ring=svg_asset('<circle cx="24" cy="24" r="15" fill="none" stroke="#231d19" stroke-width="6"/>'
+                                '<circle cx="24" cy="24" r="15" fill="none" stroke="#ffe09a" stroke-width="3"/>'),
+        )
+        spec['piece_types'].update(
+            last_ring={'shape': 'image', 'width': step * 0.56, 'height': step * 0.56, 'asset': 'last_ring'},
+            black_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#231d19'},
+            white_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#fff6e7'},
+        )
+    return spec
 
 
 def illustration(size, board, caption, *, cover=False):
@@ -172,9 +190,12 @@ def examples(size, logic):
 
 
 def package(size):
+    text = dict(TEXT)
+    if size == 9:
+        text.update(json.loads((PACKAGES / 'locales' / 'go_9.json').read_text()))
     translations = []
     for i in range(len(LOCALES)):
-        row = {key: values[i].replace('{size}', str(size)) for key, values in TEXT.items()}
+        row = {key: values[i].replace('{size}', str(size)) for key, values in text.items()}
         title, description, rules, instructions = (row.pop(key) for key in
                                                     ('title', 'description', 'rules', 'instructions'))
         translations.append({'display_name': title, 'short_description': description,
@@ -188,6 +209,8 @@ def package(size):
             rules: translation['game_logic_rules'], instructions: translation['game_ui_rules']
         }
     server_code = f'const GO_SIZE = {size};\n' + (PACKAGES / 'go.server.js').read_text()
+    if size == 9:
+        server_code += '\n' + (PACKAGES / 'go_9.computer.js').read_text()
     contracts = schemas(size)
     cases = list(examples(size, GameLogic(server_code, game_schemas=contracts)))
     cover = [-1] * (size ** 2)
