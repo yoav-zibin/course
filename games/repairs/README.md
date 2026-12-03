@@ -5040,3 +5040,22 @@ allows placements touching lone province spaces and protects existing
 major provinces from absorption. The board identifies playable tiles,
 legal orientations and locations, turn, reserves, territory, the last
 placement, and the result.
+
+### Oh Hell! v2
+
+Export [pinned v1](https://buildplay.fun/games/14f4ea16-1c8e-4526-89cb-fdb7ae3d2e93/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON with unescaped Unicode
+and a final newline on each file. Apply [oh-hell-v1.patch](oh-hell-v1.patch)
+with `patch -p1`. Rebuild the [authored package](../declarative/oh_hell.json)
+from its [reducer](../declarative/oh_hell_ui.js) with
+`python3 tools/build_archived_trick_games.py oh_hell`.
+
+BuildPlay plays a single seven-trick deal for three or four players. It uses
+the last-bid restriction documented by [Pagat](https://www.pagat.com/exact/ohhell.html)
+and the exact-bid scoring and trick rules described in
+[Bicycle's Oh Pshaw rules](https://bicyclecards.com/how-to-play/oh-pshaw).
+The table marks legal bids and cards, shows bids and tricks won by seat,
+and reports the last trick winner and final scores. Computer players that
+have hit their bid prefer a losing card when one is available.
