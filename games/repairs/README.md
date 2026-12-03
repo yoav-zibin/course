@@ -22,6 +22,12 @@ first player to empty their hand winning. The repair enforces the waiting
 turn, centers card taps, and shows the available draws, opening progress,
 active seat, and result.
 
+For v3, export `ui.js` from
+[pinned v2](https://buildplay.fun/games/afe65585-b7ec-4943-bce8-607fe6505a4a/versions/2)
+and apply [continental-rummy-v2.patch](continental-rummy-v2.patch) with
+`patch -p1`. The discard pile accepts the selected card directly, and a
+single-card selection can switch to another discard candidate.
+
 ### King v3
 
 Export [pinned v2](https://buildplay.fun/games/0c3d86cf-230b-49fc-990e-682faf68448c/versions/2)

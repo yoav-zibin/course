@@ -41,12 +41,14 @@ const gameUI = {
       if (event.id === 'melds_prev') table = Math.max(table - 1, 0);
       if (event.id === 'rummy_reset') picked = [];
       const match = /^rummy_pick_(\d+)$/.exec(event.id);
-      if (match && selectable(picked).has(Number(match[1]))) {
+      if (match) {
         const card = Number(match[1]);
-        picked = picked.includes(card) ? picked.filter(value => value !== card) : [...picked, card];
+        if (picked.includes(card)) picked = picked.filter(value => value !== card);
+        else if (selectable(picked).has(card)) picked = [...picked, card];
+        else if (picked.length === 1 && selectable([]).has(card)) picked = [card];
       }
     }
-    const usable = selectable(picked);
+    const usable = selectable(picked.length < 2 ? [] : picked);
     const scene = {labels: [], pieces: [], targets: [], controls: []};
     const commands = new Map();
     const label = (id, text, x, y, size, color = '#fff2d6', width = 590) =>
@@ -85,8 +87,9 @@ const gameUI = {
     label('discard_label', t('discard_top'), 129, 150, 17, '#efd19a', 105);
     const stockPosition = {x: 64, y: 218};
     if (!over) piece('stock_pile', 'stock_back', stockPosition, '▧');
-    const discardPosition = view.top >= 0 ? card('discard_pile', view.top, 172, 218) : null;
-    if (!discardPosition) label('empty_discard', '—', 163, 207, 24, '#efd19a');
+    const discardPosition = {x: 172, y: 218};
+    if (view.top >= 0) card('discard_pile', view.top, discardPosition.x, discardPosition.y);
+    else label('empty_discard', '—', 163, 207, 24, '#efd19a');
     if (rows.length) {
       label('meld_title', t('rummy_melds'), 245, 150, 19, '#efd19a', 348);
       rows.slice(table * 4, (table + 1) * 4).forEach((row, i) => {
@@ -118,16 +121,16 @@ const gameUI = {
       if (move.draw !== undefined) {
         const caption = t(move.draw === 0 ? 'stock' : 'take');
         const id = move.draw === 0 ? 'draw_stock' : 'take_discard';
-        const position = move.draw === 0 ? stockPosition : discardPosition;
-        if (position) {
-          target(id, position, caption);
-          commands.set(id, move);
-        }
+        target(id, move.draw === 0 ? stockPosition : discardPosition, caption);
+        commands.set(id, move);
         button('rummy_action_' + index, caption, move);
       } else if (move.append) {
         button('rummy_action_' + index, t('append', {card: face(move.append[1]), number: move.append[0] + 1}), move);
       } else if (move.discard !== undefined) {
-        button('rummy_action_' + index, t('discard', {card: face(move.discard)}), move);
+        const caption = t('discard', {card: face(move.discard)});
+        target('put_discard', discardPosition, caption);
+        commands.set('put_discard', move);
+        button('rummy_action_' + index, caption, move);
       } else if (move.cards) {
         const first = move.cards.slice(0, 3).map(face).join(' ');
         const cards = move.cards.length === 6 ? first + ' / ' + move.cards.slice(3).map(face).join(' ') : first;
