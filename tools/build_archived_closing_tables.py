@@ -5,7 +5,7 @@ from build_archived_abstract_games import PACKAGES
 from build_archived_tactical_cards import tile
 
 TABLES = {
-    "a_few_acres_of_snow": ("acres", "Acres", "#273e43", (12, 135, 656, 420), "#d8e1c7", 770),
+    "a_few_acres_of_snow": ("acres", "Acres", "#273e43", (12, 135, 656, 420), "#d8e1c7", 695),
     "dragon_castle": ("dragon_castle", "Dragon", "#203d39", (12, 156, 656, 344), "#456c5e", 710),
     "oath": ("oath", "Oath", "#303e49", (12, 155, 656, 430), "#4c5958", 770),
 }
@@ -13,13 +13,13 @@ TABLES = {
 
 def pieces():
     result = {
-        "atlas_focus": tile(22, 22, "#ffdf83", 13, "circle"),
+        "atlas_focus": tile(27, 27, "#ffbf45", 13, "circle"),
         "atlas_neutral": tile(17, 17, "#f7edc9", 11, "circle"),
         "atlas_side_0": tile(20, 20, "#dd9b87", 12, "circle"),
         "atlas_side_1": tile(20, 20, "#98c6d7", 12, "circle"),
+        "atlas_village_0": tile(17, 17, "#dd9b87", 12),
+        "atlas_village_1": tile(17, 17, "#98c6d7", 12),
         "atlas_fort": tile(25, 25, "#b89249", 11, "circle"),
-        "atlas_card": tile(74, 39, "#dce8cb", 15),
-        "atlas_unusable": tile(74, 39, "#b8c6bc", 15),
         "void": tile(26, 28, "#6a8575", 15),
         "down": tile(27, 29, "#b0ab91", 14),
         "tile_stack": tile(29, 30, "#9ea286", 15),
@@ -38,10 +38,12 @@ def pieces():
 def rebuild(package, kind):
     source, renderer, color, (x, y, width, height), field, viewport = TABLES[kind]
     code = package["server_code"]
+    base = (PACKAGES / "archived_closing_table_ui.js").read_text(encoding="utf-8")
     if kind == "a_few_acres_of_snow":
-        common = code[code.index("const AF_DATA"):code.index("function afOpening")]
-        # The renderer needs move validation, and receives only its viewer's projected hand.
-        common = common[:common.index("function afRng")]
+        # The viewer's projected hand is enough to list and validate their moves.
+        common = code[code.index("const AF_DATA"):code.index("function afRng")]
+        common += code[code.index("function afCandidates"):code.index("function afRank")]
+        base = base.replace("const context={v,", "const context={state,v,")
     elif kind == "dragon_castle":
         public_rules = code.split("'use strict';", 1)[1].split("// Report the game's outcome", 1)[0]
         definitions = public_rules[:public_rules.index("function dview")]
@@ -53,7 +55,8 @@ def rebuild(package, kind):
         common = (PACKAGES / "archived_oath_data.js").read_text(encoding="utf-8")
     strings = package["declarative_ui"]["strings"]
     ui = (PACKAGES / f"archived_{source}_ui.js").read_text(encoding="utf-8")
-    base = (PACKAGES / "archived_closing_table_ui.js").read_text(encoding="utf-8")
+    if source == "acres":
+        ui += "\n"
     all_types = pieces()
     prefixes = {"acres": ("atlas_",), "dragon_castle": ("dragon_", "tile_stack", "void", "down"),
                 "oath": ("oath_",)}
