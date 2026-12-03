@@ -9,8 +9,8 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Your roll is shown as dice to spend, one checker step per die; doubles give four steps of the same value. A step moves one of your checkers forward by the die. Landing on a single enemy checker (a blot) hits it to the bar, and checkers on the bar must re-enter at the far end before any other checker moves. A point holding two or more enemy checkers is blocked. Once all your checkers are in the last six points you may bear them off, with an exact roll or, from your farthest checker only, a larger one. Nard uses the classic racing formation later inherited by backgammon. The first side to bear off all fifteen checkers wins. If 360 steps pass with no winner, the match is a draw.",
-  "ui_instructions": "The board shows all the points with both sides' checkers, the bar and off trays, and your remaining dice. On your turn, tap one of your checkers (or your checker on the bar) to select it and the points it can reach light up; tap a lit point to step there, or drag the checker onto it. Tap a die first to spend that die. Move a checker onto the off tray to bear it off; if two dice could bear it off, tap the die to spend. If no checker can move, tap the board to pass.",
+  "rules": "Your roll is shown as dice to spend, one checker step per die; doubles give four steps of the same value. A step moves one of your checkers forward by the die. Landing on a single enemy checker (a blot) hits it to the bar, and checkers on the bar must re-enter at the far end before any other checker moves. A point holding two or more enemy checkers is blocked. Once all your checkers are in the last six points you may bear them off, with an exact roll or, from your farthest checker only, a larger one. Nard uses the classic racing formation later inherited by backgammon. The first side to bear off all fifteen checkers wins. Use as many dice as possible. If only one of two different dice can be played and either die is legal on its own, play the higher die. If 360 individual moves and passes have been played without a winner, the game is a draw.",
+  "ui_instructions": "The first player starts with dice already rolled. Tap a highlighted checker, then tap a highlighted destination or use a move button below the board. You can also drag the checker to an unambiguous destination. If two dice can bear off the same checker, choose the die using the move buttons. Re-enter from the bar first and use Pass when no die can be played.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Spend your dice, hit blots, bring everyone home, and bear off first.</p>",
     "text": "Spend your dice, hit blots, bring everyone home, and bear off first."
@@ -130,7 +130,14 @@
             ]
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "from": 0,
+            "to": 4,
+            "die": 4,
+            "hit": false
+          }
         },
         "expected_turn": [
           "u1"
@@ -144,6 +151,13 @@
             3
           ],
           "draw": false,
+          "last": {
+            "die": 4,
+            "from": 0,
+            "hit": false,
+            "seat": 0,
+            "to": 4
+          },
           "off": [
             0,
             0
@@ -240,6 +254,13 @@
             3
           ],
           "draw": false,
+          "last": {
+            "die": 4,
+            "from": 0,
+            "hit": false,
+            "seat": 0,
+            "to": 4
+          },
           "off": [
             0,
             0
@@ -759,7 +780,14 @@
             ]
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "from": 5,
+            "to": 7,
+            "die": 2,
+            "hit": true
+          }
         },
         "expected_turn": [
           "u1"
@@ -773,6 +801,13 @@
             5
           ],
           "draw": false,
+          "last": {
+            "die": 2,
+            "from": 5,
+            "hit": true,
+            "seat": 0,
+            "to": 7
+          },
           "off": [
             0,
             0
@@ -859,6 +894,13 @@
             5
           ],
           "draw": false,
+          "last": {
+            "die": 2,
+            "from": 5,
+            "hit": true,
+            "seat": 0,
+            "to": 7
+          },
           "off": [
             0,
             0
@@ -1328,7 +1370,14 @@
             ]
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "from": 21,
+            "to": 24,
+            "die": 3,
+            "hit": false
+          }
         },
         "expected_turn": [
           "u1"
@@ -1342,6 +1391,13 @@
             1
           ],
           "draw": false,
+          "last": {
+            "die": 3,
+            "from": 21,
+            "hit": false,
+            "seat": 0,
+            "to": 24
+          },
           "off": [
             11,
             3
@@ -1428,6 +1484,13 @@
             1
           ],
           "draw": false,
+          "last": {
+            "die": 3,
+            "from": 21,
+            "hit": false,
+            "seat": 0,
+            "to": 24
+          },
           "off": [
             11,
             3
@@ -1608,6 +1671,38 @@
           "winner": null
         },
         "view_of_mover": {
+          "bar": [
+            0,
+            0
+          ],
+          "dice": [
+            3,
+            1
+          ],
+          "draw": false,
+          "off": [
+            10,
+            3
+          ],
+          "options": [
+            {
+              "die": 3,
+              "from": 21,
+              "to": 24
+            },
+            {
+              "die": 1,
+              "from": 21,
+              "to": 22
+            },
+            {
+              "die": 1,
+              "from": 23,
+              "to": 24
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
           "pos": [
             [
               0,
@@ -1662,44 +1757,44 @@
               0
             ]
           ],
-          "bar": [
-            0,
-            0
-          ],
-          "off": [
-            10,
-            3
-          ],
-          "dice": [
-            3,
-            1
-          ],
           "seat": 0,
-          "your_seat": 0,
           "winner": null,
           "winner_name": null,
-          "over": false,
-          "draw": false,
-          "plies_left": 300,
-          "options": [
-            {
-              "from": 21,
-              "to": 24,
-              "die": 3
-            },
-            {
-              "from": 21,
-              "to": 22,
-              "die": 1
-            },
-            {
-              "from": 23,
-              "to": 24,
-              "die": 1
-            }
-          ]
+          "your_seat": 0
         },
         "view_of_other": {
+          "bar": [
+            0,
+            0
+          ],
+          "dice": [
+            3,
+            1
+          ],
+          "draw": false,
+          "off": [
+            10,
+            3
+          ],
+          "options": [
+            {
+              "die": 3,
+              "from": 21,
+              "to": 24
+            },
+            {
+              "die": 1,
+              "from": 21,
+              "to": 22
+            },
+            {
+              "die": 1,
+              "from": 23,
+              "to": 24
+            }
+          ],
+          "over": false,
+          "plies_left": 300,
           "pos": [
             [
               0,
@@ -1754,42 +1849,10 @@
               0
             ]
           ],
-          "bar": [
-            0,
-            0
-          ],
-          "off": [
-            10,
-            3
-          ],
-          "dice": [
-            3,
-            1
-          ],
           "seat": 0,
-          "your_seat": 1,
           "winner": null,
           "winner_name": null,
-          "over": false,
-          "draw": false,
-          "plies_left": 300,
-          "options": [
-            {
-              "from": 21,
-              "to": 24,
-              "die": 3
-            },
-            {
-              "from": 21,
-              "to": 22,
-              "die": 1
-            },
-            {
-              "from": 23,
-              "to": 24,
-              "die": 1
-            }
-          ]
+          "your_seat": 1
         }
       },
       {
@@ -1814,7 +1877,13 @@
           "pot": 0,
           "seed": 1
         },
-        "description": "The fifteenth checker is borne off and the match is won.",
+        "description": "The higher die is mandatory when either die alone can bear off the last checker.",
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
         "expected_payouts": {
           "u1": 0,
           "u2": 0
@@ -1889,7 +1958,14 @@
             ]
           ],
           "seat": 0,
-          "winner": 0
+          "winner": 0,
+          "last": {
+            "seat": 0,
+            "from": 23,
+            "to": 24,
+            "die": 4,
+            "hit": false
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1899,6 +1975,13 @@
           ],
           "dice": [],
           "draw": false,
+          "last": {
+            "die": 4,
+            "from": 23,
+            "hit": false,
+            "seat": 0,
+            "to": 24
+          },
           "off": [
             15,
             9
@@ -1972,6 +2055,13 @@
           ],
           "dice": [],
           "draw": false,
+          "last": {
+            "die": 4,
+            "from": 23,
+            "hit": false,
+            "seat": 0,
+            "to": 24
+          },
           "off": [
             15,
             9
@@ -2058,7 +2148,7 @@
         ],
         "kind": "terminal",
         "move": {
-          "die": 1,
+          "die": 4,
           "from": 23,
           "to": 24
         },
@@ -2156,11 +2246,6 @@
           ],
           "options": [
             {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            },
-            {
               "die": 4,
               "from": 23,
               "to": 24
@@ -2243,11 +2328,6 @@
           ],
           "options": [
             {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            },
-            {
               "die": 4,
               "from": 23,
               "to": 24
@@ -2313,12 +2393,6 @@
           "winner": null,
           "winner_name": null,
           "your_seat": 1
-        },
-        "expected_outcome": {
-          "kind": "win",
-          "winner_ids": [
-            "u1"
-          ]
         }
       },
       {
@@ -2344,6 +2418,9 @@
           "seed": 1
         },
         "description": "The last step of the budget passes with no winner, so the match is drawn.",
+        "expected_outcome": {
+          "kind": "draw"
+        },
         "expected_payouts": {
           "u1": 0,
           "u2": 0
@@ -2418,7 +2495,14 @@
             ]
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "from": 0,
+            "to": 4,
+            "die": 4,
+            "hit": false
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2428,6 +2512,13 @@
           ],
           "dice": [],
           "draw": true,
+          "last": {
+            "die": 4,
+            "from": 0,
+            "hit": false,
+            "seat": 0,
+            "to": 4
+          },
           "off": [
             0,
             0
@@ -2501,6 +2592,13 @@
           ],
           "dice": [],
           "draw": true,
+          "last": {
+            "die": 4,
+            "from": 0,
+            "hit": false,
+            "seat": 0,
+            "to": 4
+          },
           "off": [
             0,
             0
@@ -2902,9 +3000,6 @@
           "winner": null,
           "winner_name": null,
           "your_seat": 1
-        },
-        "expected_outcome": {
-          "kind": "draw"
         }
       }
     ],
@@ -3014,6 +3109,59 @@
           "type": [
             "integer",
             "null"
+          ]
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat"
+          ],
+          "properties": {
+            "seat": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "from": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 23
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "die": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "hit": {
+              "type": "boolean"
+            },
+            "pass": {
+              "const": true
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "pass"
+              ],
+              "maxProperties": 2
+            },
+            {
+              "required": [
+                "from",
+                "to",
+                "die",
+                "hit"
+              ],
+              "maxProperties": 5
+            }
           ]
         }
       },
@@ -3145,6 +3293,59 @@
           "maximum": 9,
           "minimum": -1,
           "type": "integer"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat"
+          ],
+          "properties": {
+            "seat": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "from": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 23
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "die": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "hit": {
+              "type": "boolean"
+            },
+            "pass": {
+              "const": true
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "pass"
+              ],
+              "maxProperties": 2
+            },
+            {
+              "required": [
+                "from",
+                "to",
+                "die",
+                "hit"
+              ],
+              "maxProperties": 5
+            }
+          ]
         }
       },
       "required": [
@@ -3164,295 +3365,377 @@
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst P = 24, NDICE = 2, ACEY = false, BUDGET = 360;\nconst START_POS = [[2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0], [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0]], START_BAR = [0, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nfunction rollFor(ctx) {\n  const vals = Array.from({length: NDICE}, () => 1 + Math.floor(ctx.random() * 6));\n  if (NDICE === 2 && vals[0] === vals[1]) return { dice: [vals[0], vals[0], vals[0], vals[0]], armed: false };\n  const armed = ACEY && NDICE === 2 && ((vals[0] === 1 && vals[1] === 2) || (vals[0] === 2 && vals[1] === 1));\n  return { dice: vals, armed };\n}\nfunction enemyAt(state, prog) { return state.pos[1 - state.seat][P - 1 - prog]; }\nfunction allHome(state, seat) {\n  if (state.bar[seat] > 0) return false;\n  for (let i = 0; i < P - 6; i++) if (state.pos[seat][i] > 0) return false;\n  return true;\n}\nfunction farthestFromHome(state, seat) {\n  for (let i = 0; i < P; i++) if (state.pos[seat][i] > 0) return i;\n  return -1;\n}\nfunction stepsFor(state) {\n  const out = [];\n  const seat = state.seat;\n  const diceVals = [...new Set(state.dice)];\n  const addStep = (from, to, die) => {\n    if (!out.some((m) => m.from === from && m.to === to && m.die === die)) out.push({ from, to, die });\n  };\n  if (state.bar[seat] > 0) {\n    for (const d of diceVals) {\n      const to = d - 1;\n      if (enemyAt(state, to) <= 1) addStep(-1, to, d);\n    }\n    return out;\n  }\n  const home = allHome(state, seat);\n  const farthest = farthestFromHome(state, seat);\n  for (let from = 0; from < P; from++) {\n    if (state.pos[seat][from] === 0) continue;\n    for (const d of diceVals) {\n      const to = from + d;\n      if (to < P) {\n        if (enemyAt(state, to) <= 1) addStep(from, to, d);\n      } else if (home && (to === P || from === farthest)) {\n        addStep(from, P, d);\n      }\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  if (state.chain === 1) return [1, 2, 3, 4, 5, 6].map((v) => ({ bonus: v }));\n  const steps = stepsFor(state);\n  return steps.length ? steps : [{ pass: true }];\n}\nfunction applyStep(state, move) {\n  const seat = state.seat;\n  const pos = state.pos.map((row) => row.slice());\n  const bar = state.bar.slice();\n  const off = state.off.slice();\n  if (move.from === -1) bar[seat]--;\n  else pos[seat][move.from]--;\n  if (move.to === P) off[seat]++;\n  else {\n    if (enemyAt(state, move.to) === 1) {\n      pos[1 - seat][P - 1 - move.to] = 0;\n      bar[1 - seat]++;\n    }\n    pos[seat][move.to]++;\n  }\n  const dice = state.dice.slice();\n  dice.splice(dice.indexOf(move.die), 1);\n  return { pos, bar, off, dice };\n}\nfunction endOfDice(state, viaPass, ctx) {\n  const seat = state.seat;\n  if (ACEY && !viaPass) {\n    if (state.chain === 0 && state.armed) {\n      return { ...state, chain: 1, dice: [], armed: false };\n    }\n    if (state.chain === 2) {\n      const r = rollFor(ctx);\n      return { ...state, chain: 0, dice: r.dice, armed: r.armed };\n    }\n  }\n  const opp = 1 - seat;\n  const r = rollFor(ctx);\n  return { ...state, seat: opp, chain: 0, dice: r.dice, armed: r.armed };\n}\nfunction advance(state, move, ctx, playerId) {\n  const seat = state.seat;\n  const plies = state.plies + 1;\n  if (move.pass) {\n    const base = { ...state, dice: [], plies };\n    if (plies >= BUDGET) return {\n      state: {...base, over: true, draw: true}, turn: null, payouts: settle(null, ctx),\n    };\n    const next = endOfDice(base, true, ctx);\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  const r = applyStep(state, move);\n  const after = { ...state, pos: r.pos, bar: r.bar, off: r.off, dice: r.dice, plies };\n  if (r.off[seat] >= 15) {\n    after.over = true; after.winner = seat; after.dice = [];\n    return { state: after, turn: null, payouts: settle(playerId, ctx) };\n  }\n  if (plies >= BUDGET) {\n    after.over = true; after.draw = true; after.dice = [];\n    return { state: after, turn: null, payouts: settle(null, ctx) };\n  }\n  if (r.dice.length === 0) {\n    const next = endOfDice(after, false, ctx);\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  const probe = { ...after };\n  if (stepsFor(probe).length === 0) {\n    const base = { ...after, dice: [] };\n    const next = endOfDice(base, false, ctx);\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  return { state: after, turn: [playerId] };\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pos = START_POS.map((row) => row.slice());\n    const bar = START_BAR.slice();\n    const off = [0, 0];\n    const r = rollFor(ctx);\n    const state = { pos, bar, off, seat: 0, dice: r.dice, chain: 0, armed: r.armed, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (typeof move.bonus === \"number\") {\n      if (!legal.some((m) => m.bonus === move.bonus)) throw new InvalidMove(\"that move is not allowed\");\n      const next = { ...state, dice: [move.bonus, move.bonus, move.bonus, move.bonus], chain: 2 };\n      if (stepsFor(next).length === 0) {\n        const base = { ...next, dice: [], plies: state.plies + 1 };\n        const passed = endOfDice(base, false, ctx);\n        return { state: passed, turn: [ctx.players[passed.seat].id] };\n      }\n      return { state: next, turn: [playerId] };\n    }\n    if (move.pass) {\n      if (!legal.some((m) => m.pass)) throw new InvalidMove(\"that move is not allowed\");\n      return advance(state, move, ctx, playerId);\n    }\n    const found = legal.find((m) => m.from === move.from && m.to === move.to && m.die === move.die);\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    return advance(state, found, ctx, playerId);\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      let score = hashStr(JSON.stringify(m) + \"|\" + playerId) % 7;\n      if (m.bonus) score += m.bonus * 10;\n      if (m.from !== undefined && !m.pass) {\n        const r = applyStep(state, m);\n        score += r.off[state.seat] * 1000;\n        if (state.bar[1 - state.seat] < r.bar[1 - state.seat]) score += 120;\n        if (m.to === P) score += 200;\n        score += m.to;\n      }\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      pos: state.pos,\n      bar: state.bar,\n      off: state.off,\n      dice: state.dice,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst P = 24, NDICE = 2, ACEY = false, BUDGET = 360;\nconst START_POS = [[2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0], [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0, 0]], START_BAR = [0, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nfunction rollFor(ctx) {\n  const vals = Array.from({length: NDICE}, () => 1 + Math.floor(ctx.random() * 6));\n  if (NDICE === 2 && vals[0] === vals[1]) return { dice: [vals[0], vals[0], vals[0], vals[0]], armed: false };\n  const armed = ACEY && NDICE === 2 && ((vals[0] === 1 && vals[1] === 2) || (vals[0] === 2 && vals[1] === 1));\n  return { dice: vals, armed };\n}\nfunction enemyAt(state, prog) { return state.pos[1 - state.seat][P - 1 - prog]; }\nfunction allHome(state, seat) {\n  if (state.bar[seat] > 0) return false;\n  for (let i = 0; i < P - 6; i++) if (state.pos[seat][i] > 0) return false;\n  return true;\n}\nfunction farthestFromHome(state, seat) {\n  for (let i = 0; i < P; i++) if (state.pos[seat][i] > 0) return i;\n  return -1;\n}\nfunction stepsFor(state) {\n  const out = [];\n  const seat = state.seat;\n  const diceVals = [...new Set(state.dice)];\n  const addStep = (from, to, die) => {\n    if (!out.some((m) => m.from === from && m.to === to && m.die === die)) out.push({ from, to, die });\n  };\n  if (state.bar[seat] > 0) {\n    for (const d of diceVals) {\n      const to = d - 1;\n      if (enemyAt(state, to) <= 1) addStep(-1, to, d);\n    }\n    return out;\n  }\n  const home = allHome(state, seat);\n  const farthest = farthestFromHome(state, seat);\n  for (let from = 0; from < P; from++) {\n    if (state.pos[seat][from] === 0) continue;\n    for (const d of diceVals) {\n      const to = from + d;\n      if (to < P) {\n        if (enemyAt(state, to) <= 1) addStep(from, to, d);\n      } else if (home && (to === P || from === farthest)) {\n        addStep(from, P, d);\n      }\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  if (state.chain === 1) return [1, 2, 3, 4, 5, 6].map((v) => ({ bonus: v }));\n  const steps = stepsFor(state);\n  if (!steps.length) return [{ pass: true }];\n  if (state.dice.length === 1) return steps;\n\n  // A legal step must leave a way to use as much of the roll as possible.\n  let best = 0, higherDie = 0;\n  let allowed = [];\n  for (const step of steps) {\n    const length = 1 + playableDice(applyStep(state, step), state.seat);\n    if (length < best || (length === 1 && step.die < higherDie)) continue;\n    if (length > best || (length === 1 && step.die > higherDie)) allowed = [];\n    allowed.push(step);\n    best = length;\n    higherDie = step.die;\n  }\n  return allowed;\n}\nfunction applyStep(state, move) {\n  const seat = state.seat;\n  const pos = state.pos.map((row) => row.slice());\n  const bar = state.bar.slice();\n  const off = state.off.slice();\n  if (move.from === -1) bar[seat]--;\n  else pos[seat][move.from]--;\n  if (move.to === P) off[seat]++;\n  else {\n    if (enemyAt(state, move.to) === 1) {\n      pos[1 - seat][P - 1 - move.to] = 0;\n      bar[1 - seat]++;\n    }\n    pos[seat][move.to]++;\n  }\n  const dice = state.dice.slice();\n  dice.splice(dice.indexOf(move.die), 1);\n  return { pos, bar, off, dice };\n}\nfunction playableDice(position, seat) {\n  if (position.dice.length === 0 || position.off[seat] === 15) return 0;\n  const state = { ...position, seat };\n  let best = 0;\n  for (const step of stepsFor(state)) {\n    best = Math.max(best, 1 + playableDice(applyStep(state, step), seat));\n    if (best === state.dice.length) break;\n  }\n  return best;\n}\nfunction endOfDice(state, viaPass, ctx) {\n  const seat = state.seat;\n  if (ACEY && !viaPass) {\n    if (state.chain === 0 && state.armed) {\n      return { ...state, chain: 1, dice: [], armed: false };\n    }\n    if (state.chain === 2) {\n      const r = rollFor(ctx);\n      return { ...state, chain: 0, dice: r.dice, armed: r.armed };\n    }\n  }\n  const opp = 1 - seat;\n  const r = rollFor(ctx);\n  return { ...state, seat: opp, chain: 0, dice: r.dice, armed: r.armed };\n}\nfunction advance(state, move, ctx, playerId) {\n  const seat = state.seat;\n  const plies = state.plies + 1;\n  if (move.pass) {\n    const base = { ...state, dice: [], plies, last: { seat, pass: true } };\n    if (plies >= BUDGET) return {\n      state: {...base, over: true, draw: true}, turn: null, payouts: settle(null, ctx),\n    };\n    const next = endOfDice(base, true, ctx);\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  const r = applyStep(state, move);\n  const last = { seat, ...move, hit: r.bar[1 - seat] > state.bar[1 - seat] };\n  const after = { ...state, ...r, plies, last };\n  if (r.off[seat] >= 15) {\n    after.over = true; after.winner = seat; after.dice = [];\n    return { state: after, turn: null, payouts: settle(playerId, ctx) };\n  }\n  if (plies >= BUDGET) {\n    after.over = true; after.draw = true; after.dice = [];\n    return { state: after, turn: null, payouts: settle(null, ctx) };\n  }\n  if (r.dice.length === 0) {\n    const next = endOfDice(after, false, ctx);\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  const probe = { ...after };\n  if (stepsFor(probe).length === 0) {\n    const base = { ...after, dice: [] };\n    const next = endOfDice(base, false, ctx);\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  return { state: after, turn: [playerId] };\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pos = START_POS.map((row) => row.slice());\n    const bar = START_BAR.slice();\n    const off = [0, 0];\n    const r = rollFor(ctx);\n    const state = { pos, bar, off, seat: 0, dice: r.dice, chain: 0, armed: r.armed, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (typeof move.bonus === \"number\") {\n      if (!legal.some((m) => m.bonus === move.bonus)) throw new InvalidMove(\"that move is not allowed\");\n      const next = { ...state, dice: [move.bonus, move.bonus, move.bonus, move.bonus], chain: 2 };\n      if (stepsFor(next).length === 0) {\n        const base = { ...next, dice: [], plies: state.plies + 1 };\n        const passed = endOfDice(base, false, ctx);\n        return { state: passed, turn: [ctx.players[passed.seat].id] };\n      }\n      return { state: next, turn: [playerId] };\n    }\n    if (move.pass) {\n      if (!legal.some((m) => m.pass)) throw new InvalidMove(\"that move is not allowed\");\n      return advance(state, move, ctx, playerId);\n    }\n    const found = legal.find((m) => m.from === move.from && m.to === move.to && m.die === move.die);\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    return advance(state, found, ctx, playerId);\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      let score = hashStr(JSON.stringify(m) + \"|\" + playerId) % 7;\n      if (m.bonus) score += m.bonus * 10;\n      if (m.from !== undefined && !m.pass) {\n        const r = applyStep(state, m);\n        score += r.off[state.seat] * 1000;\n        if (state.bar[1 - state.seat] < r.bar[1 - state.seat]) score += 120;\n        if (m.to === P) score += 200;\n        score += m.to;\n      }\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      pos: state.pos,\n      bar: state.bar,\n      off: state.off,\n      dice: state.dice,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n      ...(state.last ? { last: state.last } : {}),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 626,
-      "height": 471
-    },
     "boards": [
       {
+        "color": "#39262a",
+        "height": 472,
         "id": "frame",
         "kind": "free",
-        "x": 0,
-        "y": 0,
+        "line_color": "#39262a",
         "width": 626,
-        "height": 471,
-        "color": "#39262a",
-        "line_color": "#39262a"
+        "x": 0,
+        "y": 0
       },
       {
+        "color": "#5e3b37",
+        "height": 178,
         "id": "inlay",
         "kind": "zone",
-        "x": 19,
-        "y": 162,
+        "line_color": "#ad7856",
         "width": 587,
-        "height": 196,
-        "color": "#5e3b37",
-        "line_color": "#ad7856"
+        "x": 19,
+        "y": 132
       }
     ],
-    "piece_types": {
-      "checker_0": {
-        "shape": "circle",
-        "width": 34,
-        "height": 34,
-        "color": "#ffe1ab",
-        "font_size": 20,
-        "text_color": "#402526"
-      },
-      "checker_1": {
-        "shape": "circle",
-        "width": 34,
-        "height": 34,
-        "color": "#7cc5bd",
-        "font_size": 20,
-        "text_color": "#182c33"
-      },
-      "felt_dark": {
-        "shape": "rect",
-        "width": 45,
-        "height": 79,
-        "color": "#6b4843",
-        "font_size": 27,
-        "text_color": "#231f27"
-      },
-      "felt_light": {
-        "shape": "rect",
-        "width": 45,
-        "height": 79,
-        "color": "#80584b",
-        "font_size": 27,
-        "text_color": "#231f27"
-      },
-      "well": {
-        "shape": "rect",
-        "width": 42,
-        "height": 42,
-        "color": "#664840",
-        "font_size": 25,
-        "text_color": "#fff5de"
-      },
-      "die": {
-        "shape": "dice",
-        "width": 39,
-        "height": 39,
-        "color": "#fff0d1"
-      }
-    },
-    "strings": {
-      "title": "Nard",
-      "your_move": "Your move.",
-      "waiting_for": "Waiting for {name}.",
-      "wins": "{name} wins!",
-      "draw": "It's a draw.",
-      "pass_word": "pass",
-      "dice_part": " — {dice}",
-      "info_line": "{n0}: {o0} off, bar {b0} · {n1}: {o1} off, bar {b1}",
-      "bonus_label": "bonus {n}×4",
-      "move_label": "{from}→{to} [{die}]",
-      "bar_word": "bar",
-      "off_word": "off",
-      "server_the_game_is_over": "the game is over",
-      "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed"
-    },
-    "ui_code": "const BOARD = {\"points\": 24, \"bottom\": 372};\nconst WORDS = {\"title\": \"Nard\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"draw\": \"It's a draw.\", \"pass_word\": \"pass\", \"dice_part\": \" — {dice}\", \"info_line\": \"{n0}: {o0} off, bar {b0} · {n1}: {o1} off, bar {b1}\", \"bonus_label\": \"bonus {n}×4\", \"move_label\": \"{from}→{to} [{die}]\", \"bar_word\": \"bar\", \"off_word\": \"off\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const active = state.status === 'ongoing' && state.acting_for_player_index === view.seat && !state.replay;\n    const options = active ? view.options : [];\n    const key = (state.move_count ?? view.plies_left) + ':' + view.seat;\n    let selected = active && previous?.key === key ? previous.origin : null;\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const moves = new Map();\n    const origins = new Set(options.filter(option => option.from !== undefined).map(option => option.from));\n    const toPoint = (seat, progress) => progress < 0 ? BOARD.points + seat :\n      progress === BOARD.points ? BOARD.points + 2 + seat :\n      seat === 0 ? progress : BOARD.points - 1 - progress;\n    const at = point => {\n      const track = Math.floor(point / 12);\n      const lane = point % 12;\n      return {x: 49 + 48 * (track % 2 ? 11 - lane : lane), y: 214 + 96 * track};\n    };\n    const originName = point => point === -1 ? t('bar_word') :\n      String(toPoint(view.seat, point) + 1);\n    const destName = point => point === BOARD.points ? t('off_word') : originName(point);\n    const names = [0, 1].map(seat => Array.from(state.players[seat]?.name || String(seat + 1)).slice(0, 15).join(''));\n    const label = (id, text, x, y, font_size, color = '#fff5de') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'frame', position, text, actions: []});\n    const control = (id, label, move) => {\n      scene.controls.push({id, kind: 'button', label});\n      moves.set(id, move);\n    };\n    if (event?.type === 'tap' && event.id.startsWith('race_from_')) {\n      const origin = Number(event.id.slice('race_from_'.length));\n      if (origins.has(origin)) selected = selected === origin ? null : origin;\n    }\n    const highlights = (id, position, aria_label) => scene.targets.push({\n      id, board: 'frame', position, aria_label, color: '#f1c783',\n      hit_area: {x: -20, y: -28, width: 40, height: 56},\n    });\n    label('title', t('title'), 24, 18, 28);\n    label('status', view.over ? view.draw || view.winner == null ? t('draw') :\n      t('wins', {name: names[view.winner]}) : active ? t('your_move') :\n      t('waiting_for', {name: names[view.seat]}), 24, 56, 19, '#aedbce');\n    [0, 1].forEach(seat => {\n      const start = seat * 306;\n      piece('seat_' + seat, 'checker_' + seat, {x: 40 + start, y: 114});\n      label('name_' + seat, names[seat], 67 + start, 104, 19);\n    });\n    for (let point = 0; point < BOARD.points; point++) {\n      const position = at(point);\n      piece('point_' + point, point % 2 ? 'felt_light' : 'felt_dark', position);\n      label('point_no_' + point, String(point + 1), position.x - (point >= 9 ? 10 : 5), position.y - 38, 15);\n      [0, 1].forEach(seat => {\n        const count = view.pos[seat][seat ? BOARD.points - 1 - point : point];\n        if (count) {\n          const top = Math.min(count, 3);\n          for (let i = 0; i < top; i++) piece('checker_' + seat + '_' + point + '_' + i, 'checker_' + seat,\n            {x: position.x, y: position.y + 14 - i * 9}, i === top - 1 && count > 1 ? String(count) : undefined);\n        }\n      });\n    }\n    const barAt = seat => ({x: 69 + 406 * seat, y: BOARD.bottom + 36});\n    const offAt = seat => ({x: 138 + 408 * seat, y: BOARD.bottom + 36});\n    [0, 1].forEach(seat => {\n      piece('bar_' + seat, 'well', barAt(seat), String(view.bar[seat]));\n      piece('off_' + seat, 'well', offAt(seat), String(view.off[seat]));\n      label('bar_label_' + seat, t('bar_word'), barAt(seat).x - 17, BOARD.bottom + 62, 15);\n      label('off_label_' + seat, t('off_word'), offAt(seat).x - 16, BOARD.bottom + 62, 15);\n    });\n    view.dice.forEach((value, i) => scene.pieces.push({\n      id: 'die_' + i, type: 'die', board: 'frame', position: {x: 222 + 53 * i, y: BOARD.bottom + 40},\n      die_value: value, actions: [],\n    }));\n    const destinations = new Set(options.filter(move => move.from === selected).map(move => move.to));\n    for (const origin of origins) {\n      if (!destinations.has(origin)) highlights('race_from_' + origin,\n        origin === -1 ? barAt(view.seat) : at(toPoint(view.seat, origin)), originName(origin));\n    }\n    for (const move of options) {\n      if (move.pass) control('pass', t('pass_word'), move);\n      else if (move.bonus) control('bonus_' + move.bonus, t('bonus_label', {n: move.bonus}), move);\n      else if (move.from === selected) {\n        const id = 'race_to_' + move.to + '_' + move.die;\n        const label = t('move_label', {from: originName(move.from), to: destName(move.to), die: move.die});\n        const ambiguous = options.some(other => other.from === move.from && other.to === move.to && other.die !== move.die);\n        if (ambiguous) control(id, label, move);\n        else {\n          highlights(id, move.to === BOARD.points ? offAt(view.seat) : at(toPoint(view.seat, move.to)), label);\n          moves.set(id, move);\n        }\n      }\n    }\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    if (selected !== null && !move) {\n      const position = selected === -1 ? barAt(view.seat) : at(toPoint(view.seat, selected));\n      scene.paths = [{id: 'selected', points: [{x: position.x - 15, y: position.y + 28},\n        {x: position.x + 15, y: position.y + 28}], width: 4, color: '#f1c783'}];\n    }\n    return {scene, local_state: {key, origin: selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "format": "buildplay-ui",
     "motion": {
       "move_ms": 200,
       "turn_pause_ms": 0
+    },
+    "piece_types": {
+      "checker_0": {
+        "color": "#ffe1ab",
+        "font_size": 20,
+        "height": 38,
+        "shape": "circle",
+        "text_color": "#402526",
+        "width": 38,
+        "action_outline": "ellipse"
+      },
+      "checker_1": {
+        "color": "#7cc5bd",
+        "font_size": 20,
+        "height": 38,
+        "shape": "circle",
+        "text_color": "#182c33",
+        "width": 38,
+        "action_outline": "ellipse"
+      },
+      "die": {
+        "color": "#fff0d1",
+        "height": 39,
+        "shape": "dice",
+        "width": 39
+      },
+      "felt_dark": {
+        "color": "#6b4843",
+        "font_size": 27,
+        "height": 79,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 45
+      },
+      "felt_light": {
+        "color": "#80584b",
+        "font_size": 27,
+        "height": 79,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 45
+      },
+      "ready_point": {
+        "color": "#a1c9b7",
+        "font_size": 27,
+        "height": 79,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 45
+      },
+      "landing_point": {
+        "color": "#f5cd79",
+        "font_size": 27,
+        "height": 79,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 45
+      },
+      "recent_point": {
+        "color": "#90a6c3",
+        "font_size": 27,
+        "height": 79,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 45
+      }
+    },
+    "strings": {
+      "bar_word": "bar",
+      "draw": "It's a draw.",
+      "move_label": "{from}→{to} [{die}]",
+      "off_word": "off",
+      "pass_word": "pass",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_the_game_is_over": "the game is over",
+      "wins": "{name} wins!",
+      "turn_name": "{name} to move",
+      "pick_checker": "Choose a highlighted checker.",
+      "pick_destination": "Choose a highlighted point or a move below.",
+      "enter_bar": "Bring your checker in from the bar first.",
+      "blocked": "No legal move. Pass to end your turn.",
+      "off_total": "{name} · {count}/15 off",
+      "dice_left": "Dice left",
+      "last_step": "{name} · {from} → {to} ({die})",
+      "last_hit": "{name} hit · {from} → {to} ({die})",
+      "last_pass": "{name} passed.",
+      "choose_source": "Checker at {point}",
+      "win_off": "All 15 checkers borne off.",
+      "draw_limit": "The 360-action limit was reached.",
+      "match_ended": "Match ended."
+    },
+    "ui_code": "const WORDS = {\"bar_word\": \"bar\", \"draw\": \"It's a draw.\", \"move_label\": \"{from}→{to} [{die}]\", \"off_word\": \"off\", \"pass_word\": \"pass\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"wins\": \"{name} wins!\", \"turn_name\": \"{name} to move\", \"pick_checker\": \"Choose a highlighted checker.\", \"pick_destination\": \"Choose a highlighted point or a move below.\", \"enter_bar\": \"Bring your checker in from the bar first.\", \"blocked\": \"No legal move. Pass to end your turn.\", \"off_total\": \"{name} · {count}/15 off\", \"dice_left\": \"Dice left\", \"last_step\": \"{name} · {from} → {to} ({die})\", \"last_hit\": \"{name} hit · {from} → {to} ({die})\", \"last_pass\": \"{name} passed.\", \"choose_source\": \"Checker at {point}\", \"win_off\": \"All 15 checkers borne off.\", \"draw_limit\": \"The 360-action limit was reached.\", \"match_ended\": \"Match ended.\"};\n\nconst POINTS = 24;\nconst BOARD = 'frame';\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const ended = view.over || state.status === 'over';\n    const active = !ended && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;\n    const options = active ? view.options : [];\n    const key = (state.move_count ?? view.plies_left) + ':' + view.seat;\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const name = seat => Array.from(state.players[seat]?.name || String(seat + 1)).slice(0, 18).join('');\n    const pointFor = (seat, progress) => seat === 0 ? progress : POINTS - 1 - progress;\n    const at = point => {\n      if (point >= POINTS) return {x: [77, 549, 151, 475][point - POINTS], y: 357};\n      const lane = point % 12;\n      return {x: 49 + 48 * (point < 12 ? lane : 11 - lane), y: point < 12 ? 174 : 268};\n    };\n    const spot = (seat, progress) => progress < 0 ? POINTS + seat\n      : progress === POINTS ? POINTS + 2 + seat : pointFor(seat, progress);\n    const spotName = (seat, progress) => progress < 0 ? t('bar_word')\n      : progress === POINTS ? t('off_word') : String(pointFor(seat, progress) + 1);\n    const label = (id, text, x, y, size, color = '#fff5de', width = 606 - x) => {\n      const units = Array.from(text).reduce((sum, char) => sum + (/\\p{Script=Han}/u.test(char) ? 1 : 0.62), 0);\n      const font_size = Math.max(14, Math.min(size, width / Math.max(1, units)));\n      scene.labels.push({id, text, x, y, font_size, color});\n    };\n    const piece = (id, type, position, props = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position, actions: [], ...props});\n    const control = (id, text) => scene.controls.push({id, kind: 'button', label: text});\n    const originId = from => 'race_from_' + from;\n    const targetId = to => 'race_to_' + to;\n    const choiceId = option => 'use_' + option.die + '_to_' + option.to;\n    const byOrigin = new Map();\n    for (const option of options) {\n      if (option.from === undefined) continue;\n      if (!byOrigin.has(option.from)) byOrigin.set(option.from, []);\n      byOrigin.get(option.from).push(option);\n    }\n    const uniqueTarget = (steps, step) => steps.filter(other => other.to === step.to).length === 1;\n    const selectedBefore = active && previous?.key === key && byOrigin.has(previous.origin) ? previous.origin : null;\n    let selected = selectedBefore;\n    let move;\n    const pass = options.find(option => option.pass);\n    if (active && event?.type === 'tap') {\n      if (event.id === 'pass') move = pass;\n      else {\n        const from = [...byOrigin.keys()].find(origin => originId(origin) === event.id);\n        if (from !== undefined) selected = selected === from ? null : from;\n        else {\n          const steps = byOrigin.get(selected) || [];\n          move = steps.find(step => event.id === choiceId(step) ||\n            (event.id === targetId(step.to) && uniqueTarget(steps, step)));\n        }\n      }\n    }\n    if (active && event?.type === 'drop' && event.id === event.piece_id) {\n      const from = [...byOrigin.keys()].find(origin => originId(origin) === event.piece_id);\n      const steps = byOrigin.get(from) || [];\n      move = steps.find(step => event.target_id === targetId(step.to) && uniqueTarget(steps, step));\n    }\n    if (move) selected = null;\n    const selectedSteps = byOrigin.get(selected) || [];\n    const selection = new Set(selectedSteps.map(option => spot(view.seat, option.to)));\n    const playable = new Map([...byOrigin].map(([from, steps]) => [spot(view.seat, from), {from, steps}]));\n    const actionsAt = point => {\n      const entry = playable.get(point);\n      if (!entry) return {};\n      const move_targets = entry.steps.filter(step => uniqueTarget(entry.steps, step)).map(step => targetId(step.to));\n      return {actions: move_targets.length ? ['tap', 'move'] : ['tap'], move_targets, selected: entry.from === selected,\n        aria_label: t('choose_source', {point: spotName(view.seat, entry.from)})};\n    };\n\n    const last = view.last;\n    const previousSpots = new Set(last && !last.pass ? [spot(last.seat, last.from), spot(last.seat, last.to)] : []);\n    const shade = point => selection.has(point) ? 'landing'\n      : playable.has(point) ? 'ready' : previousSpots.has(point) ? 'recent' : null;\n    const title = ended ? (view.winner == null ? t(view.draw ? 'draw' : 'match_ended') : t('wins', {name: name(view.winner)}))\n      : t('turn_name', {name: name(view.seat)});\n    label('status', title, 22, 10, 30);\n    const cue = ended ? (view.draw ? t('draw_limit') : view.winner != null ? t('win_off') : '')\n      : active ? t(pass ? 'blocked' : selected === null ? (view.bar[view.seat] ? 'enter_bar' : 'pick_checker') : 'pick_destination')\n      : '';\n    if (cue) label('guidance', cue, 22, 49, 23, '#d6eadf');\n\n    [0, 1].forEach(seat => {\n      const start = seat * 301;\n      piece('seat_' + seat, 'checker_' + seat, {x: 40 + start, y: 99});\n      label('name_' + seat, t('off_total', {name: name(seat), count: view.off[seat]}), 66 + start, 87, 22,\n        seat === view.seat && !ended ? '#fbd48b' : '#fff5de', 238);\n    });\n\n    for (let point = 0; point < POINTS; point++) {\n      const position = at(point);\n      const accent = shade(point);\n      piece('point_' + point, accent ? accent + '_point' : point % 2 ? 'felt_light' : 'felt_dark', position);\n      label('point_no_' + point, String(point + 1), position.x - (point > 8 ? 11 : 6),\n        position.y + (point < 12 ? -39 : 25), 18, accent ? '#221c19' : '#fff5de');\n      for (let seat = 0; seat < 2; seat++) {\n        const count = view.pos[seat][pointFor(seat, point)];\n        const shown = Math.min(count, 3);\n        for (let index = 0; index < shown; index++) {\n          const top = index === shown - 1;\n          const canPlay = top && seat === view.seat && playable.has(point);\n          piece(canPlay ? originId(playable.get(point).from) : 'checker_' + seat + '_' + point + '_' + index,\n            'checker_' + seat, {x: position.x, y: position.y + (point < 12 ? 16 - index * 9 : -16 + index * 9)},\n            {...(count > 1 && top ? {text: String(count)} : {}), ...(canPlay ? actionsAt(point) : {})});\n        }\n      }\n    }\n    for (let seat = 0; seat < 2; seat++) {\n      for (const progress of [-1, POINTS]) {\n        const point = spot(seat, progress);\n        const id = progress === -1 && playable.has(point) ? originId(-1) : 'tray_' + point;\n        const accent = shade(point);\n        if (accent) piece('rim_' + point, accent + '_point', at(point));\n        piece(id, 'checker_' + seat, at(point), {\n          text: String((progress === -1 ? view.bar : view.off)[seat]), ...actionsAt(point),\n        });\n        label('tray_label_' + point, spotName(seat, progress), at(point).x - 19, 402, 17);\n      }\n    }\n\n    view.dice.forEach((value, i) => piece('die_' + i, 'die',\n      {x: 313 + (i - (view.dice.length - 1) / 2) * 46, y: 357}, {die_value: value}));\n    if (view.dice.length) label('dice_label', t('dice_left'), 251, 402, 17, '#d6eadf', 145);\n    if (last) {\n      const text = last.pass ? t('last_pass', {name: name(last.seat)})\n        : t(last.hit ? 'last_hit' : 'last_step', {name: name(last.seat), from: spotName(last.seat, last.from),\n          to: spotName(last.seat, last.to), die: last.die});\n      label('feedback', text, 23, 434, 23, '#f5d398');\n    }\n\n    const destinations = new Set();\n    for (const steps of byOrigin.values()) {\n      for (const step of steps) {\n        if (uniqueTarget(steps, step)) destinations.add(step.to);\n      }\n    }\n    for (const to of destinations) {\n      const position = at(spot(view.seat, to));\n      scene.targets.push({id: targetId(to), board: BOARD, position, color: '#00000000',\n        aria_label: spotName(view.seat, to), hit_area: {x: -23, y: -40, width: 46, height: 80}});\n    }\n    for (const step of selectedSteps) {\n      control(choiceId(step), t('move_label', {from: spotName(view.seat, step.from), to: spotName(view.seat, step.to), die: step.die}));\n    }\n    if (pass) control('pass', t('pass_word'));\n    return {scene, local_state: {key, origin: selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "height": 472,
+      "width": 626
     }
   },
   "translations": {
     "ar": {
       "display_name": "النرد",
       "short_description": "النرد هو السلف الفارسي للطاولة، وسُمي باسم اللوح الخشبي نفسه. يتسابق لاعبان بخمس عشرة قطعة حول 24 نقطة وإلى خارج اللوحة، بنرد واحد في كل مرة.",
-      "game_logic_rules": "تظهر رميتك كنرد عليك إنفاقه، خطوة قطعة واحدة لكل نرد؛ ويعطي الزوج أربع خطوات بنفس القيمة. الخطوة تحرك إحدى قطعك إلى الأمام بقيمة النرد. الهبوط على قطعة عدو وحيدة (بلوت) يضربها إلى الشريط، وعلى القطع في الشريط أن تعود للدخول من الطرف البعيد قبل أن تتحرك أي قطعة أخرى. النقطة التي تحمل قطعتين عدوين أو أكثر محظورة. عندما تصبح كل قطعك في النقاط الست الأخيرة يمكنك إخراجها، برمية دقيقة أو، من أبعد قطعك فقط، برمية أكبر. يستخدم النرد التشكيل الكلاسيكي للسباق الذي ورثته الطاولة لاحقًا. أول جانب يخرج قطعه الخمس عشرة يفوز. إذا مرت 360 خطوة دون فائز، تنتهي المباراة بالتعادل.",
-      "game_ui_rules": "تُظهر اللوحة كل النقاط وقطع الجانبين وصينيتي الشريط والخروج ونردك المتبقي. في دورك، اضغط إحدى قطعك (أو قطعتك على الشريط) لاختيارها فتضيء النقاط التي يمكنها بلوغها؛ اضغط نقطة مضيئة للتقدم إليها، أو اسحب القطعة عليها. اضغط نردًا أولًا لإنفاق ذلك النرد. حرّك قطعة إلى صينية الخروج لإخراجها؛ وإذا أمكن لنردين إخراجها، اضغط النرد المراد إنفاقه. إذا لم تستطع أي قطعة التحرك، اضغط اللوحة للتمرير.",
+      "game_logic_rules": "تظهر رميتك كنرد عليك إنفاقه، خطوة قطعة واحدة لكل نرد؛ ويعطي الزوج أربع خطوات بنفس القيمة. الخطوة تحرك إحدى قطعك إلى الأمام بقيمة النرد. الهبوط على قطعة عدو وحيدة (بلوت) يضربها إلى الشريط، وعلى القطع في الشريط أن تعود للدخول من الطرف البعيد قبل أن تتحرك أي قطعة أخرى. النقطة التي تحمل قطعتين عدوين أو أكثر محظورة. عندما تصبح كل قطعك في النقاط الست الأخيرة يمكنك إخراجها، برمية دقيقة أو، من أبعد قطعك فقط، برمية أكبر. يستخدم النرد التشكيل الكلاسيكي للسباق الذي ورثته الطاولة لاحقًا. أول جانب يخرج قطعه الخمس عشرة يفوز. استخدم أكبر عدد ممكن من أحجار النرد. إذا أمكن لعب حجر واحد فقط من حجرين مختلفين وكان كل منهما صالحاً بمفرده، فالعب الحجر الأعلى. إذا بلغ مجموع النقلات الفردية والتمريرات 360 دون فائز، تنتهي اللعبة بالتعادل.",
+      "game_ui_rules": "يبدأ اللاعب الأول بعد رمي النرد آلياً. اضغط على قطعة مميزة ثم على وجهة مميزة أو على زر نقلة أسفل اللوح. يمكنك أيضاً سحب القطعة إلى وجهة لها اختيار واحد. إذا أمكن إخراج القطعة نفسها بحجرين مختلفين، اختر الحجر بأزرار النقلات. أعد القطع من الحاجز أولاً ومرّر إذا تعذر لعب أي حجر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Spend your dice, hit blots, bring everyone home, and bear off first.": "انفق نردك، واضرب البلوتات، واجلب الجميع إلى البيت، واخرج أولًا."
       },
       "client_strings": {
         "bar_word": "الحاجز",
-        "bonus_label": "مكافأة {n}×4",
-        "dice_part": " — {dice}",
         "draw": "إنه تعادل.",
-        "info_line": "{n0}: {o0} خارج، الحاجز {b0} · {n1}: {o1} خارج، الحاجز {b1}",
         "move_label": "{from}→{to} [{die}]",
         "off_word": "خارج",
         "pass_word": "تمرير",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "title": "النرد",
-        "waiting_for": "في انتظار {name}.",
         "wins": "{name} يفوز!",
-        "your_move": "دورك."
+        "turn_name": "دور {name}",
+        "pick_checker": "اختر قطعة مميزة.",
+        "pick_destination": "اختر نقطة مميزة أو نقلة من الأسفل.",
+        "enter_bar": "أعد قطعتك من الحاجز أولاً.",
+        "blocked": "لا توجد نقلة قانونية. مرّر لإنهاء دورك.",
+        "off_total": "{name} · {count}/15 خارج اللوح",
+        "dice_left": "النرد المتبقي",
+        "last_step": "{name} · من {from} إلى {to} ({die})",
+        "last_hit": "{name} ضرب قطعة · من {from} إلى {to} ({die})",
+        "last_pass": "مرّر {name} دوره.",
+        "choose_source": "قطعة عند {point}",
+        "win_off": "أُخرجت القطع الـ15 كلها.",
+        "draw_limit": "تم بلوغ حد 360 إجراء.",
+        "match_ended": "انتهت المباراة."
       }
     },
     "de": {
       "display_name": "Nard",
       "short_description": "Nard ist der persische Vorfahre des Backgammons, benannt nach dem Holzbrett selbst. Zwei Spieler lassen fünfzehn Steine um 24 Punkte und vom Brett laufen, einen Würfel nach dem anderen.",
-      "game_logic_rules": "Dein Wurf wird als zu verbrauchende Würfel gezeigt, ein Steinschritt pro Würfel; ein Pasch gibt vier Schritte desselben Werts. Ein Schritt bewegt einen deiner Steine um den Würfelwert vorwärts. Landest du auf einem einzelnen feindlichen Stein (Blot), schlägst du ihn auf die Bar, und Steine auf der Bar müssen am fernen Ende wieder eintreten, bevor sich ein anderer Stein bewegt. Ein Punkt mit zwei oder mehr feindlichen Steinen ist blockiert. Sind alle deine Steine auf den letzten sechs Punkten, darfst du sie auswurfen, mit einem genauen Wurf oder, nur von deinem weitesten Stein, einem höheren. Nard nutzt die klassische Rennformation, die später das Backgammon erbte. Wer zuerst alle fünfzehn Steine ausgeworfen hat, gewinnt. Vergehen 360 Schritte ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Das Brett zeigt alle Punkte mit den Steinen beider Seiten, die Bar- und Aus-Schalen und deine übrigen Würfel. Tippe in deinem Zug einen deiner Steine (oder deinen Stein auf der Bar) an, um ihn zu wählen, und die Punkte, die er erreichen kann, leuchten auf; tippe auf einen leuchtenden Punkt, um dorthin zu ziehen, oder ziehe den Stein darauf. Tippe zuerst auf einen Würfel, um diesen Würfel zu verbrauchen. Ziehe einen Stein auf die Aus-Schale, um ihn auszuwürfeln; könnten zwei Würfel ihn auswürfeln, tippe auf den zu verbrauchenden Würfel. Kann kein Stein ziehen, tippe auf das Brett, um zu passen.",
+      "game_logic_rules": "Dein Wurf wird als zu verbrauchende Würfel gezeigt, ein Steinschritt pro Würfel; ein Pasch gibt vier Schritte desselben Werts. Ein Schritt bewegt einen deiner Steine um den Würfelwert vorwärts. Landest du auf einem einzelnen feindlichen Stein (Blot), schlägst du ihn auf die Bar, und Steine auf der Bar müssen am fernen Ende wieder eintreten, bevor sich ein anderer Stein bewegt. Ein Punkt mit zwei oder mehr feindlichen Steinen ist blockiert. Sind alle deine Steine auf den letzten sechs Punkten, darfst du sie auswurfen, mit einem genauen Wurf oder, nur von deinem weitesten Stein, einem höheren. Nard nutzt die klassische Rennformation, die später das Backgammon erbte. Wer zuerst alle fünfzehn Steine ausgeworfen hat, gewinnt. Spiele möglichst viele Würfel. Wenn von zwei verschiedenen Würfeln nur einer gespielt werden kann und beide einzeln spielbar sind, spiele den höheren. Wenn nach 360 einzelnen Zügen und Pässen niemand gewonnen hat, endet das Spiel unentschieden.",
+      "game_ui_rules": "Die Würfel liegen beim Start bereits bereit. Tippe auf einen markierten Stein und dann auf ein markiertes Ziel oder eine Zugschaltfläche unter dem Brett. Du kannst den Stein auch auf ein eindeutiges Ziel ziehen. Wenn zwei Würfel denselben Stein ausspielen können, wähle den Würfel über die Zugschaltflächen. Setze zuerst Steine von der Bar ein und passe, wenn kein Würfel spielbar ist.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Spend your dice, hit blots, bring everyone home, and bear off first.": "Verbrauche deine Würfel, schlag Blots, bring alle nach Hause und würfle zuerst aus."
       },
       "client_strings": {
         "bar_word": "Bar",
-        "bonus_label": "Bonus {n}×4",
-        "dice_part": " — {dice}",
         "draw": "Unentschieden.",
-        "info_line": "{n0}: {o0} draußen, Bar {b0} · {n1}: {o1} draußen, Bar {b1}",
         "move_label": "{from}→{to} [{die}]",
         "off_word": "raus",
         "pass_word": "passen",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Nard",
-        "waiting_for": "Warten auf {name}.",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist dran."
+        "turn_name": "{name} ist am Zug",
+        "pick_checker": "Wähle einen markierten Stein.",
+        "pick_destination": "Wähle einen markierten Punkt oder einen Zug unten.",
+        "enter_bar": "Bringe zuerst deinen Stein von der Bar ins Spiel.",
+        "blocked": "Kein Zug möglich. Passe, um den Zug zu beenden.",
+        "off_total": "{name} · {count}/15 draußen",
+        "dice_left": "Übrige Würfel",
+        "last_step": "{name} · {from} → {to} ({die})",
+        "last_hit": "{name} schlägt · {from} → {to} ({die})",
+        "last_pass": "{name} hat gepasst.",
+        "choose_source": "Stein auf {point}",
+        "win_off": "Alle 15 Steine sind draußen.",
+        "draw_limit": "Das Limit von 360 Aktionen ist erreicht.",
+        "match_ended": "Partie beendet."
       }
     },
     "es": {
       "display_name": "Nard",
       "short_description": "Nard es el ancestro persa del backgammon, nombrado por el propio tablero de madera. Dos jugadores hacen correr quince fichas alrededor de 24 puntos y fuera del tablero, un dado a la vez.",
-      "game_logic_rules": "Tu tirada se muestra como dados por gastar, un paso de ficha por dado; los dobles dan cuatro pasos del mismo valor. Un paso mueve una de tus fichas hacia adelante según el dado. Caer sobre una sola ficha enemiga (un blot) la manda a la barra, y las fichas en la barra deben reingresar por el extremo lejano antes de que se mueva cualquier otra. Un punto con dos o más fichas enemigas está bloqueado. Cuando todas tus fichas estén en los últimos seis puntos podrás sacarlas, con una tirada exacta o, solo desde tu ficha más lejana, una mayor. Nard usa la clásica formación de carrera que luego heredó el backgammon. El primer bando que saque sus quince fichas gana. Si pasan 360 pasos sin ganador, la partida es empate.",
-      "game_ui_rules": "El tablero muestra todos los puntos con las fichas de ambos bandos, las bandejas de la barra y de salida, y tus dados restantes. En tu turno, toca una de tus fichas (o tu ficha en la barra) para seleccionarla y los puntos que puede alcanzar se iluminan; toca un punto iluminado para avanzar allí, o arrastra la ficha hasta él. Toca primero un dado para gastar ese dado. Mueve una ficha a la bandeja de salida para sacarla; si dos dados pudieran sacarla, toca el dado que quieres gastar. Si ninguna ficha puede moverse, toca el tablero para pasar.",
+      "game_logic_rules": "Tu tirada se muestra como dados por gastar, un paso de ficha por dado; los dobles dan cuatro pasos del mismo valor. Un paso mueve una de tus fichas hacia adelante según el dado. Caer sobre una sola ficha enemiga (un blot) la manda a la barra, y las fichas en la barra deben reingresar por el extremo lejano antes de que se mueva cualquier otra. Un punto con dos o más fichas enemigas está bloqueado. Cuando todas tus fichas estén en los últimos seis puntos podrás sacarlas, con una tirada exacta o, solo desde tu ficha más lejana, una mayor. Nard usa la clásica formación de carrera que luego heredó el backgammon. El primer bando que saque sus quince fichas gana. Usa tantos dados como sea posible. Si solo puedes usar uno de dos dados distintos y cualquiera de los dos es legal por separado, usa el mayor. Si se completan 360 movimientos individuales y pases sin ganador, la partida termina en empate.",
+      "game_ui_rules": "El primer jugador empieza con los dados ya tirados. Toca una ficha resaltada y después un destino resaltado o un botón de jugada bajo el tablero. También puedes arrastrar la ficha a un destino sin ambigüedad. Si dos dados permiten sacar la misma ficha, elige el dado con los botones de jugada. Reingresa primero desde la barra y usa Pasar cuando no puedas jugar ningún dado.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gasta tus dados, golpea los blots, trae a todos a casa y sé el primero en sacarlos."
       },
       "client_strings": {
         "bar_word": "barra",
-        "bonus_label": "bono {n}×4",
-        "dice_part": " — {dice}",
         "draw": "Es un empate.",
-        "info_line": "{n0}: {o0} fuera, barra {b0} · {n1}: {o1} fuera, barra {b1}",
         "move_label": "{from}→{to} [{die}]",
         "off_word": "fuera",
         "pass_word": "pasar",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
-        "title": "Nard",
-        "waiting_for": "Esperando a {name}.",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno."
+        "turn_name": "Turno de {name}",
+        "pick_checker": "Elige una ficha resaltada.",
+        "pick_destination": "Elige un punto resaltado o una jugada abajo.",
+        "enter_bar": "Primero reingresa tu ficha de la barra.",
+        "blocked": "No hay jugadas legales. Pasa para terminar el turno.",
+        "off_total": "{name} · {count}/15 fuera",
+        "dice_left": "Dados restantes",
+        "last_step": "{name} · {from} → {to} ({die})",
+        "last_hit": "{name} golpeó · {from} → {to} ({die})",
+        "last_pass": "{name} pasó.",
+        "choose_source": "Ficha en {point}",
+        "win_off": "Las 15 fichas salieron.",
+        "draw_limit": "Se alcanzó el límite de 360 acciones.",
+        "match_ended": "Partida terminada."
       }
     },
     "fr": {
       "display_name": "Nard",
       "short_description": "Nard est l'ancêtre perse du backgammon, nommé d'après le plateau de bois lui-même. Deux joueurs font courir quinze dames autour de 24 cases et hors du plateau, un dé à la fois.",
-      "game_logic_rules": "Votre lancer s'affiche comme des dés à dépenser, un pas de dame par dé ; les doubles donnent quatre pas de la même valeur. Un pas avance une de vos dames du montant du dé. Tomber sur une dame ennemie seule (un blot) l'envoie à la barre, et les dames à la barre doivent rentrer par l'extrémité lointaine avant que toute autre dame bouge. Une case tenant deux dames ennemies ou plus est bloquée. Quand toutes vos dames sont dans les six dernières cases, vous pouvez les sortir, avec un lancer exact ou, depuis votre dame la plus lointaine seulement, un lancer supérieur. Nard utilise la classique formation de course héritée plus tard par le backgammon. Le premier camp à sortir ses quinze dames gagne. Si 360 pas passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Le plateau montre toutes les cases avec les dames des deux camps, les plateaux de la barre et de sortie, et vos dés restants. À votre tour, touchez l'une de vos dames (ou votre dame à la barre) pour la sélectionner et les cases qu'elle peut atteindre s'illuminent ; touchez une case illuminée pour y avancer, ou faites glisser la dame dessus. Touchez d'abord un dé pour dépenser ce dé. Déplacez une dame sur le plateau de sortie pour la sortir ; si deux dés pouvaient la sortir, touchez le dé à dépenser. Si aucune dame ne peut bouger, touchez le plateau pour passer.",
+      "game_logic_rules": "Votre lancer s'affiche comme des dés à dépenser, un pas de dame par dé ; les doubles donnent quatre pas de la même valeur. Un pas avance une de vos dames du montant du dé. Tomber sur une dame ennemie seule (un blot) l'envoie à la barre, et les dames à la barre doivent rentrer par l'extrémité lointaine avant que toute autre dame bouge. Une case tenant deux dames ennemies ou plus est bloquée. Quand toutes vos dames sont dans les six dernières cases, vous pouvez les sortir, avec un lancer exact ou, depuis votre dame la plus lointaine seulement, un lancer supérieur. Nard utilise la classique formation de course héritée plus tard par le backgammon. Le premier camp à sortir ses quinze dames gagne. Utilisez autant de dés que possible. Si un seul de deux dés différents peut être joué et que chacun est légal séparément, jouez le plus élevé. Après 360 déplacements individuels et passes sans vainqueur, la partie est nulle.",
+      "game_ui_rules": "Le premier joueur commence avec les dés déjà lancés. Touchez un pion surligné, puis une destination surlignée ou un bouton de coup sous le plateau. Vous pouvez aussi faire glisser le pion vers une destination sans ambiguïté. Si deux dés permettent de sortir le même pion, choisissez le dé avec les boutons. Rentrez d’abord depuis la barre et passez si aucun dé ne peut être joué.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Spend your dice, hit blots, bring everyone home, and bear off first.": "Dépensez vos dés, frappez les blots, ramenez tout le monde à la maison et sortez le premier."
       },
       "client_strings": {
         "bar_word": "barre",
-        "bonus_label": "bonus {n}×4",
-        "dice_part": " — {dice}",
         "draw": "Match nul.",
-        "info_line": "{n0}: {o0} sorties, barre {b0} · {n1}: {o1} sorties, barre {b1}",
         "move_label": "{from}→{to} [{die}]",
         "off_word": "dehors",
         "pass_word": "passer",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "title": "Nard",
-        "waiting_for": "En attente de {name}.",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer."
+        "turn_name": "À {name} de jouer",
+        "pick_checker": "Choisissez un pion surligné.",
+        "pick_destination": "Choisissez une case surlignée ou un coup ci-dessous.",
+        "enter_bar": "Faites d’abord rentrer votre pion depuis la barre.",
+        "blocked": "Aucun coup légal. Passez votre tour.",
+        "off_total": "{name} · {count}/15 sortis",
+        "dice_left": "Dés restants",
+        "last_step": "{name} · {from} → {to} ({die})",
+        "last_hit": "{name} a frappé · {from} → {to} ({die})",
+        "last_pass": "{name} a passé.",
+        "choose_source": "Pion sur {point}",
+        "win_off": "Les 15 pions sont sortis.",
+        "draw_limit": "La limite de 360 actions est atteinte.",
+        "match_ended": "Partie terminée."
       }
     },
     "hi": {
       "display_name": "नर्द",
       "short_description": "नर्द बैकगैमौन का फ़ारसी पूर्वज है, जिसका नाम लकड़ी के बोर्ड पर ही रखा गया है। दो खिलाड़ी पंद्रह मोहरों को 24 बिंदुओं के चारों ओर और बोर्ड से बाहर दौड़ाते हैं, एक बार में एक पासा।",
-      "game_logic_rules": "आपका फेंक खर्च करने वाले पासों के रूप में दिखता है, प्रति पासा एक मोहरे का कदम; डबल से उसी मान के चार कदम मिलते हैं। एक कदम आपके किसी मोहरे को पासे के मान से आगे बढ़ाता है। एक अकेले शत्रु मोहरे (ब्लॉट) पर पड़ने से वह बार पर चला जाता है, और बार पर मौजूद मोहरों को किसी और मोहरे के चलने से पहले दूर के सिरे से फिर प्रवेश करना होगा। दो या अधिक शत्रु मोहरों वाला बिंदु अवरुद्ध है। जब आपके सारे मोहरे अंतिम छह बिंदुओं में हों, तो आप उन्हें सटीक फेंक से, या केवल अपने सबसे दूर के मोहरे से बड़े फेंक से, बाहर निकाल सकते हैं। नर्द उस क्लासिक दौड़ व्यवस्था का उपयोग करता है जो बाद में बैकगैमौन को विरासत में मिली। पहले अपने पंद्रहों मोहरे बाहर निकालने वाला दल जीतता है। यदि 360 कदम तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
-      "game_ui_rules": "बोर्ड दोनों दलों के मोहरों के साथ सारे बिंदु, बार और बाहर की ट्रे, और आपके बचे हुए पासे दिखाता है। अपनी बारी में, अपने किसी मोहरे (या बार पर मौजूद मोहरे) को चुनने के लिए दबाएँ और जिन बिंदुओं तक वह पहुँच सकता है वे जगमगा उठेंगे; जगमगाते बिंदु को दबाकर वहाँ चलें, या मोहरे को खींचकर उस पर ले जाएँ। किसी पासे को खर्च करने के लिए पहले उसे दबाएँ। मोहरे को बाहर की ट्रे पर ले जाकर उसे बाहर निकालें; यदि दो पासे उसे निकाल सकते हों, तो खर्च करने वाला पासा दबाएँ। यदि कोई मोहरा न चल सके, तो बोर्ड दबाकर पास करें।",
+      "game_logic_rules": "आपका फेंक खर्च करने वाले पासों के रूप में दिखता है, प्रति पासा एक मोहरे का कदम; डबल से उसी मान के चार कदम मिलते हैं। एक कदम आपके किसी मोहरे को पासे के मान से आगे बढ़ाता है। एक अकेले शत्रु मोहरे (ब्लॉट) पर पड़ने से वह बार पर चला जाता है, और बार पर मौजूद मोहरों को किसी और मोहरे के चलने से पहले दूर के सिरे से फिर प्रवेश करना होगा। दो या अधिक शत्रु मोहरों वाला बिंदु अवरुद्ध है। जब आपके सारे मोहरे अंतिम छह बिंदुओं में हों, तो आप उन्हें सटीक फेंक से, या केवल अपने सबसे दूर के मोहरे से बड़े फेंक से, बाहर निकाल सकते हैं। नर्द उस क्लासिक दौड़ व्यवस्था का उपयोग करता है जो बाद में बैकगैमौन को विरासत में मिली। पहले अपने पंद्रहों मोहरे बाहर निकालने वाला दल जीतता है। जितने पासे संभव हों, उतने खेलें। अगर दो अलग पासों में से केवल एक चल सकता है और दोनों अलग-अलग वैध हैं, तो बड़ी संख्या वाला पासा खेलें। अगर 360 अलग-अलग चालों और बारी छोड़ने के बाद कोई विजेता नहीं है, तो खेल बराबर है।",
+      "game_ui_rules": "पहला खिलाड़ी पहले से फेंके गए पासों से शुरू करता है। चमकता गोटा छुएँ और फिर चमकती जगह या बोर्ड के नीचे चाल का बटन दबाएँ। जहाँ एक ही पासा लागू होता है, वहाँ गोटे को खींच भी सकते हैं। अगर दो पासों से एक ही गोटा बाहर निकल सकता है, तो चाल के बटन से पासा चुनें। पहले बार के गोटे लौटाएँ और कोई पासा न चल सके तो बारी छोड़ें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Spend your dice, hit blots, bring everyone home, and bear off first.": "अपने पासे खर्च करें, ब्लॉट मारें, सबको घर लाएँ, और सबसे पहले बाहर निकालें।"
       },
       "client_strings": {
         "bar_word": "बार",
-        "bonus_label": "बोनस {n}×4",
-        "dice_part": " — {dice}",
         "draw": "यह बराबरी है।",
-        "info_line": "{n0}: {o0} बाहर, बार {b0} · {n1}: {o1} बाहर, बार {b1}",
         "move_label": "{from}→{to} [{die}]",
         "off_word": "बाहर",
         "pass_word": "पास",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "नर्द",
-        "waiting_for": "{name} की प्रतीक्षा है।",
         "wins": "{name} जीता!",
-        "your_move": "आपकी बारी।"
+        "turn_name": "{name} की बारी",
+        "pick_checker": "चमकते गोटों में से एक चुनें।",
+        "pick_destination": "चमकती जगह या नीचे दी गई चाल चुनें।",
+        "enter_bar": "पहले बार से अपना गोटा वापस लाएँ।",
+        "blocked": "कोई वैध चाल नहीं है। बारी छोड़ें।",
+        "off_total": "{name} · {count}/15 बाहर",
+        "dice_left": "बचे पासे",
+        "last_step": "{name} · {from} → {to} ({die})",
+        "last_hit": "{name} ने मारा · {from} → {to} ({die})",
+        "last_pass": "{name} ने बारी छोड़ी।",
+        "choose_source": "{point} पर गोटा",
+        "win_off": "सभी 15 गोटे बाहर निकल गए।",
+        "draw_limit": "360 कार्रवाइयों की सीमा पूरी हुई।",
+        "match_ended": "मैच समाप्त।"
       }
     },
     "pt": {
       "display_name": "Nard",
       "short_description": "Nard é o ancestral persa do gamão, nomeado a partir do próprio tabuleiro de madeira. Dois jogadores fazem correr quinze peças ao redor de 24 pontos e para fora do tabuleiro, um dado de cada vez.",
-      "game_logic_rules": "O seu lançamento aparece como dados para gastar, um passo de peça por dado; os pares dão quatro passos do mesmo valor. Um passo move uma das suas peças para a frente pelo valor do dado. Cair sobre uma única peça inimiga (um blot) manda-a para a barra, e as peças na barra têm de reentrar pela extremidade mais distante antes de qualquer outra peça se mover. Um ponto com duas ou mais peças inimigas está bloqueado. Quando todas as suas peças estiverem nos últimos seis pontos, pode retirá-las, com um lançamento exato ou, apenas a partir da sua peça mais distante, um maior. Nard usa a clássica formação de corrida depois herdada pelo gamão. O primeiro lado a retirar as quinze peças vence. Se passarem 360 passos sem vencedor, a partida empata.",
-      "game_ui_rules": "O tabuleiro mostra todos os pontos com as peças dos dois lados, as bandejas da barra e de saída, e os seus dados restantes. Na sua vez, toque numa das suas peças (ou na sua peça na barra) para a selecionar e os pontos que ela pode alcançar iluminam-se; toque num ponto iluminado para avançar para lá, ou arraste a peça para cima dele. Toque primeiro num dado para gastar esse dado. Mova uma peça para a bandeja de saída para a retirar; se dois dados pudessem retirá-la, toque no dado a gastar. Se nenhuma peça puder mover-se, toque no tabuleiro para passar.",
+      "game_logic_rules": "O seu lançamento aparece como dados para gastar, um passo de peça por dado; os pares dão quatro passos do mesmo valor. Um passo move uma das suas peças para a frente pelo valor do dado. Cair sobre uma única peça inimiga (um blot) manda-a para a barra, e as peças na barra têm de reentrar pela extremidade mais distante antes de qualquer outra peça se mover. Um ponto com duas ou mais peças inimigas está bloqueado. Quando todas as suas peças estiverem nos últimos seis pontos, pode retirá-las, com um lançamento exato ou, apenas a partir da sua peça mais distante, um maior. Nard usa a clássica formação de corrida depois herdada pelo gamão. O primeiro lado a retirar as quinze peças vence. Use o maior número possível de dados. Se só puder jogar um de dois dados diferentes e ambos forem válidos separadamente, jogue o maior. Após 360 movimentos individuais e passes sem vencedor, a partida termina empatada.",
+      "game_ui_rules": "O primeiro jogador começa com os dados já lançados. Toque numa peça destacada e depois num destino destacado ou num botão de jogada abaixo do tabuleiro. Você também pode arrastar a peça para um destino inequívoco. Se dois dados permitirem retirar a mesma peça, escolha o dado pelos botões de jogada. Recoloque primeiro as peças da barra e passe se nenhum dado puder ser jogado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Spend your dice, hit blots, bring everyone home, and bear off first.": "Gaste os seus dados, bata nos blots, traga todos para casa e retire-os primeiro."
       },
       "client_strings": {
         "bar_word": "barra",
-        "bonus_label": "bónus {n}×4",
-        "dice_part": " — {dice}",
         "draw": "É um empate.",
-        "info_line": "{n0}: {o0} fora, barra {b0} · {n1}: {o1} fora, barra {b1}",
         "move_label": "{from}→{to} [{die}]",
         "off_word": "fora",
         "pass_word": "passar",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "title": "Nard",
-        "waiting_for": "Aguardando {name}.",
         "wins": "{name} vence!",
-        "your_move": "Sua vez."
+        "turn_name": "Vez de {name}",
+        "pick_checker": "Escolha uma peça destacada.",
+        "pick_destination": "Escolha um ponto destacado ou uma jogada abaixo.",
+        "enter_bar": "Recoloque primeiro sua peça da barra.",
+        "blocked": "Sem jogada legal. Passe para encerrar a vez.",
+        "off_total": "{name} · {count}/15 fora",
+        "dice_left": "Dados restantes",
+        "last_step": "{name} · {from} → {to} ({die})",
+        "last_hit": "{name} bateu · {from} → {to} ({die})",
+        "last_pass": "{name} passou.",
+        "choose_source": "Peça em {point}",
+        "win_off": "As 15 peças saíram.",
+        "draw_limit": "O limite de 360 ações foi atingido.",
+        "match_ended": "Partida encerrada."
       }
     },
     "zh": {
       "display_name": "纳尔德",
       "short_description": "纳尔德是波斯的双陆棋祖先,其名字源自木制棋盘本身。 两名玩家让十五枚棋子绕 24 个点竞速并移出棋盘,每次用一颗骰子。",
-      "game_logic_rules": "你的掷骰以待用骰子的形式显示,每颗骰子走一步棋;双骰给出四步相同点数。一步将你的一枚棋子按骰子点数向前移动。落到一枚单独的敌子(弱点)上会将其打到吧台,吧台上的棋子必须先从远端重新进入,其他棋子才能移动。有两枚或更多敌子的点被封锁。当你的棋子全部进入最后六个点时,你可以将其移出,需精确点数,或仅从你最远的棋子用更大的点数。纳尔德使用后来被双陆棋继承的经典竞速布局。 先将十五枚棋子全部移出的一方获胜。若 360 步后仍无胜者,本局平局。",
-      "game_ui_rules": "棋盘显示所有点及双方的棋子、吧台托盘和移出托盘,以及你剩余的骰子。轮到你时,点选你的一枚棋子(或吧台上的棋子),它能到达的点会亮起;点击亮起的点即可走过去,也可以把棋子拖到上面。若想使用某颗骰子,先点击它。把棋子移到移出托盘即可将其移出;若两颗骰子都能移出它,点击要使用的骰子。若没有棋子可走,点击棋盘跳过。",
+      "game_logic_rules": "你的掷骰以待用骰子的形式显示,每颗骰子走一步棋;双骰给出四步相同点数。一步将你的一枚棋子按骰子点数向前移动。落到一枚单独的敌子(弱点)上会将其打到栏,栏上的棋子必须先从远端重新进入,其他棋子才能移动。有两枚或更多敌子的点被封锁。当你的棋子全部进入最后六个点时,你可以将其移出,需精确点数,或仅从你最远的棋子用更大的点数。纳尔德使用后来被双陆棋继承的经典竞速布局。 先将十五枚棋子全部移出的一方获胜。 尽可能多地使用骰子。如果只能使用两枚不同骰子中的一枚，且两枚单独都能用，必须用点数较大的那枚。 单步移动和跳过累计达到 360 次且无人获胜时，判为和局。",
+      "game_ui_rules": "先手开局时骰子已经掷好。点按高亮棋子，再点按高亮目标，或使用棋盘下方的走法按钮。也可以把棋子拖到唯一对应骰子的目标。如果两枚骰子都能移出同一枚棋子，请用走法按钮选择骰子。优先让栏上的棋子入场，无骰可用时选择跳过。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Spend your dice, hit blots, bring everyone home, and bear off first.": "用掉骰子,打击弱点,把所有棋子带回家,并率先移出。"
       },
       "client_strings": {
         "bar_word": "栏",
-        "bonus_label": "奖励 {n}×4",
-        "dice_part": " — {dice}",
         "draw": "平局。",
-        "info_line": "{n0}: {o0} 已出, 栏 {b0} · {n1}: {o1} 已出, 栏 {b1}",
         "move_label": "{from}→{to} [{die}]",
         "off_word": "出",
         "pass_word": "过牌",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
-        "title": "纳尔德",
-        "waiting_for": "等待{name}。",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了。"
+        "turn_name": "轮到{name}",
+        "pick_checker": "选择一枚高亮棋子。",
+        "pick_destination": "选择高亮点位或下方的走法。",
+        "enter_bar": "先让栏上的棋子重新入场。",
+        "blocked": "无合法走法，跳过以结束回合。",
+        "off_total": "{name} · 已移出 {count}/15",
+        "dice_left": "剩余骰子",
+        "last_step": "{name} · {from} → {to}（{die}）",
+        "last_hit": "{name} · {from} → {to}（{die}）击中",
+        "last_pass": "{name}跳过了回合。",
+        "choose_source": "{point}上的棋子",
+        "win_off": "已移出全部 15 枚棋子。",
+        "draw_limit": "已达到 360 步上限。",
+        "match_ended": "对局结束。"
       }
     }
   },
