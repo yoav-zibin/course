@@ -205,6 +205,15 @@ BRANDUBH_TEXT = {
     ),
 }
 
+ALEA_TEXT = {
+    **{key: value for key, value in BRANDUBH_TEXT.items() if key != "captured"},
+    "capture_count": (
+        "Pieces captured: {n}", "Piezas capturadas: {n}", "Pions capturés : {n}",
+        "Geschlagene Figuren: {n}", "Peças capturadas: {n}", "吃子数：{n}",
+        "पकड़ी गई गोटियाँ: {n}", "القطع المأسورة: {n}",
+    ),
+}
+
 
 def escapes(size, mode):
     if mode in {"dux", "knights"}:
@@ -225,12 +234,13 @@ def build(kind, package, source):
                 "throne": None if mode == "dux" else size * size // 2}
     gwyddbwyll = kind == "gwyddbwyll"
     brandubh = kind == "brandubh"
-    custom = gwyddbwyll or brandubh
+    alea = kind == "alea_evangelii"
+    custom = gwyddbwyll or brandubh or alea
     text = TEXT
     if custom:
         source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         text = {**{key: TEXT[key] for key in ("board_draw", "board_finished", "tafl_from", "tafl_to")},
-                **(BRANDUBH_TEXT if brandubh else GWYDDBWYLL_TEXT)}
+                **(ALEA_TEXT if alea else BRANDUBH_TEXT if brandubh else GWYDDBWYLL_TEXT)}
         width, height = size * unit + 56, size * unit + 174
     if mode in {"dux", "knights"}:
         settings["preset"] = mode
@@ -255,7 +265,7 @@ def build(kind, package, source):
             {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": "#332e32", "line_color": "#332e32"},
             {"id": "board", "kind": "grid", "x": 28 if custom else 22,
-             "y": 105 if brandubh else 109 if gwyddbwyll else 95, "width": size * unit, "height": size * unit,
+             "y": 105 if brandubh or alea else 109 if gwyddbwyll else 95, "width": size * unit, "height": size * unit,
              "rows": size, "columns": size, "color": "#d3ab80", "alternate_color": "#af805f",
              "line_color": "#845c4b"},
         ],
@@ -281,7 +291,7 @@ def build(kind, package, source):
             "focus": piece("circle", unit * 0.92, "#b4f1da"),
             "hint": {**piece("circle", unit * 0.27, "#124438"), "border_color": "#d8ffea"},
         })
-    if brandubh:
+    if brandubh or alea:
         types["captured"] = piece("circle", unit * 0.44, "#813e40", "#ffffff")
 
 

@@ -5709,3 +5709,23 @@ referee announcements and a 300-half-move cap. The repair centers the tap
 targets, shows source and attempt markers, keeps check visible after a refusal,
 orients the board to the viewer, and removes every promotion choice for a
 refused route.
+
+### Alea Evangelii v2
+
+Export [pinned v1](https://buildplay.fun/games/cedd2728-9fd9-4bd6-89b7-bbd3975fe7f3/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Take `unit-tests.json`
+from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/94c61c5/games/declarative/alea_evangelii.json).
+Use LF endings, sorted two-space UTF-8 JSON, and a final newline for each
+file. Apply [alea-evangelii-v1.patch](alea-evangelii-v1.patch) with
+`patch -p1`, then reassemble with the retained import fields. Regenerate
+the authored presentation with `python3 tools/build_archived_tafl_games.py alea_evangelii`.
+
+[Damian Walker’s Cyningstan leaflet](https://www.scribd.com/document/467950705/Alea-Evangelii-pdf)
+describes the 19×19 reconstruction and its sixteen corner escape spaces.
+BuildPlay uses the published attacker-first setup, a castle that pieces may
+cross but never reenter, and its own king-capture and 400-move draw rules.
+A king next to the castle requires three attackers. A corner escape resolves
+captures on the winning move, and a blockade takes precedence over the draw
+cap. The board shows the active side, playable pieces, centered destinations,
+the last slide and captures, and the reason for the result.
