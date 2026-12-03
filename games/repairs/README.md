@@ -3794,3 +3794,29 @@ four-player implementation. Two-player games include the neutral faction.
 [domaine-v1]: https://buildplay.fun/games/668f5666-1edb-4796-a6f2-981ae43001dd/versions/1
 [domaine-rules]: https://www.catan.com/sites/default/files/2021-08/domaine_rules.pdf
 [domaine-faq]: https://www.catan.com/faq/domaine
+
+### Set v2
+
+Export [pinned v1][set-v1] as `server.js`, `ui.js` and `presentation.json`
+without `ui_code`. Export the seven authored locales as `translations.json`,
+the [original approved examples and schemas][set-original] as `unit_tests.json`,
+and the published rules and interface instructions as `rules.txt` and
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final newline
+in each file. Apply [set-game-v1.patch](set-game-v1.patch) with `patch -p1`.
+The maintained [package](../declarative/set_game.json) embeds the
+[reducer](../declarative/set_game_ui.js) after its English strings.
+
+The four-column table uses open, striped and solid symbols and names those
+attributes for assistive technology. Selection feedback identifies a feature
+to recheck. The board marks the active seat, retains the last claimed trio
+in the public view, and displays ties and final scores.
+
+BuildPlay uses an 81-card deck, two to six players taking turns, automatic
+dealing when no set exists, and one point per accepted set. It keeps its
+diamond, circle and triangle symbols. The [PlayMonster rulebook][set-rules]
+confirms the four-feature set test, 12-card deal and scoring. The tabletop
+rules use simultaneous claims and a penalty for an incorrect claim.
+
+[set-v1]: https://buildplay.fun/games/a7cd9ff0-f8d3-44d6-9f2b-1eea772486f2/versions/1
+[set-original]: https://github.com/yoav-zibin/course/blob/808d9beee1029164ad5327883b4645b1d9a7c60d/games/declarative/set_game.json
+[set-rules]: https://www.playmonster.com/wp-content/uploads/2020/01/SETRules.pdf

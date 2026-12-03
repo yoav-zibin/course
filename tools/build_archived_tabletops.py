@@ -4,7 +4,7 @@ import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, piece
 
-GAMES = {"set_game":"set","diamant":"diamant","bar_dice":"bar","cosmic_wimpout_cubes":"cosmic"}
+GAMES = {"diamant":"diamant","bar_dice":"bar","cosmic_wimpout_cubes":"cosmic"}
 TEXT = {
     "set_card": ("{n} symbols · shape {shape} · color {color} · shade {shade}",
                  "{n} símbolos · forma {shape} · color {color} · fondo {shade}",

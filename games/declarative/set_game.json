@@ -13,8 +13,8 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.",
-  "ui_instructions": "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.",
+  "rules": "Players take turns claiming one set of three different cards for one point. On those cards, number, shape, color and fill must each be all alike or all different. The table starts with 12 cards, refills to 12 after claims when possible, and adds three at a time when there is no set. Once the deck is empty and no set remains, most points wins. Equal top scores draw.",
+  "ui_instructions": "On your turn, tap three cards. Tap a selected card again to remove it, or clear the whole selection. If the cards do not form a set, the board names a feature to check. Select Claim the set to score and pass the turn. The last claimed trio appears above the table.",
   "unit_tests": {
     "cases": [
       {
@@ -130,7 +130,15 @@
             62,
             15
           ],
-          "winners": []
+          "winners": [],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              5,
+              25,
+              9
+            ]
+          }
         },
         "expected_turn": [
           "u2"
@@ -156,7 +164,15 @@
             62,
             15
           ],
-          "winners": []
+          "winners": [],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              5,
+              25,
+              9
+            ]
+          }
         },
         "expected_view_of_other": {
           "remaining": 66,
@@ -179,7 +195,15 @@
             62,
             15
           ],
-          "winners": []
+          "winners": [],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              5,
+              25,
+              9
+            ]
+          }
         },
         "images": [
           {
@@ -427,7 +451,15 @@
             68,
             33
           ],
-          "winners": []
+          "winners": [],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              77,
+              58,
+              66
+            ]
+          }
         },
         "expected_turn": [
           "u2"
@@ -453,7 +485,15 @@
             68,
             33
           ],
-          "winners": []
+          "winners": [],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              77,
+              58,
+              66
+            ]
+          }
         },
         "expected_view_of_other": {
           "remaining": 30,
@@ -476,7 +516,15 @@
             68,
             33
           ],
-          "winners": []
+          "winners": [],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              77,
+              58,
+              66
+            ]
+          }
         },
         "images": [
           {
@@ -636,6 +684,12 @@
           "seed": 1
         },
         "description": "Apply the selected legal card move.",
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
         "expected_payouts": {
           "u1": 0
         },
@@ -656,7 +710,15 @@
           ],
           "winners": [
             0
-          ]
+          ],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              64,
+              30,
+              26
+            ]
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -676,7 +738,15 @@
           ],
           "winners": [
             0
-          ]
+          ],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              64,
+              30,
+              26
+            ]
+          }
         },
         "expected_view_of_other": {
           "remaining": 0,
@@ -695,7 +765,15 @@
           ],
           "winners": [
             0
-          ]
+          ],
+          "lastClaim": {
+            "seat": 0,
+            "cards": [
+              64,
+              30,
+              26
+            ]
+          }
         },
         "images": [
           {
@@ -785,12 +863,6 @@
             23
           ],
           "winners": []
-        },
-        "expected_outcome": {
-          "kind": "win",
-          "winner_ids": [
-            "u1"
-          ]
         }
       }
     ],
@@ -857,6 +929,32 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "lastClaim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "cards"
+          ],
+          "properties": {
+            "seat": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cards": {
+              "items": {
+                "maximum": 80,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array",
+              "uniqueItems": true
+            }
+          }
         }
       },
       "required": [
@@ -907,6 +1005,32 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "lastClaim": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "cards"
+          ],
+          "properties": {
+            "seat": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "cards": {
+              "items": {
+                "maximum": 80,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array",
+              "uniqueItems": true
+            }
+          }
         }
       },
       "required": [
@@ -941,376 +1065,551 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
     }
   ],
-  "server_code": "function valid(a,b,c) {\n  for (let divisor=1;divisor<81;divisor*=3) {\n    const values=[a,b,c].map(n=>Math.floor(n/divisor)%3);\n    if ((values[0]+values[1]+values[2])%3!==0) return false;\n  }\n  return true;\n}\nfunction matches(table) {\n  const result=[];\n  for(let i=0;i<table.length;i++)for(let j=i+1;j<table.length;j++)for(let k=j+1;k<table.length;k++){\n    if(valid(table[i],table[j],table[k]))result.push([table[i],table[j],table[k]]);\n  }\n  return result;\n}\nfunction refill(table,deck){\n  while(deck.length&&(table.length<12||!matches(table).length))table.push(...deck.splice(0,3));\n}\nconst game={\n  newMatch(ctx){\n    const deck=Array.from({length:81},(_,i)=>i);\n    for(let i=80;i>0;i--){\n      const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n    }\n    const table=[];\n    refill(table,deck);\n    return {state:{deck,table,scores:ctx.players.map(()=>0),seat:0,winners:[]},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const cards=m?.cards;\n    if(s.winners.length||ctx.players[s.seat].id!==id||!m||Object.keys(m).length!==1||\n      !Array.isArray(cards)||cards.length!==3||new Set(cards).size!==3||\n      !cards.every(card=>s.table.includes(card))||!valid(...cards))throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const table=s.table.filter(card=>!cards.includes(card)),deck=[...s.deck],scores=[...s.scores];\n    refill(table,deck);\n    scores[s.seat]++;\n    const seat=(s.seat+1)%ctx.players.length;\n    const winners=matches(table).length?[]:scores.flatMap((score,i)=>score===Math.max(...scores)?[i]:[]);\n    const state={deck,table,scores,seat,winners};\n    if(!winners.length)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const eligible=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=eligible.length?eligible:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s){const {deck,...view}=s;return {...view,remaining:deck.length};},\n  computerMove(s){return {cards:matches(s.table)[0]};},\n  randomMove(s,id,ctx){const choices=matches(s.table);return {cards:choices[Math.floor(ctx.random()*choices.length)]};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "function valid(a,b,c) {\n  for (let divisor=1;divisor<81;divisor*=3) {\n    const values=[a,b,c].map(n=>Math.floor(n/divisor)%3);\n    if ((values[0]+values[1]+values[2])%3!==0) return false;\n  }\n  return true;\n}\nfunction matches(table) {\n  const result=[];\n  for(let i=0;i<table.length;i++)for(let j=i+1;j<table.length;j++)for(let k=j+1;k<table.length;k++){\n    if(valid(table[i],table[j],table[k]))result.push([table[i],table[j],table[k]]);\n  }\n  return result;\n}\nfunction refill(table,deck){\n  while(deck.length&&(table.length<12||!matches(table).length))table.push(...deck.splice(0,3));\n}\nconst game={\n  newMatch(ctx){\n    const deck=Array.from({length:81},(_,i)=>i);\n    for(let i=80;i>0;i--){\n      const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n    }\n    const table=[];\n    refill(table,deck);\n    return {state:{deck,table,scores:ctx.players.map(()=>0),seat:0,winners:[]},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const cards=m?.cards;\n    if(s.winners.length||ctx.players[s.seat].id!==id||!m||Object.keys(m).length!==1||\n      !Array.isArray(cards)||cards.length!==3||new Set(cards).size!==3||\n      !cards.every(card=>s.table.includes(card))||!valid(...cards))throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const table=s.table.filter(card=>!cards.includes(card)),deck=[...s.deck],scores=[...s.scores];\n    refill(table,deck);\n    scores[s.seat]++;\n    const seat=(s.seat+1)%ctx.players.length;\n    const winners=matches(table).length?[]:scores.flatMap((score,i)=>score===Math.max(...scores)?[i]:[]);\n    const state={deck,table,scores,seat,winners,lastClaim:{seat:s.seat,cards:[...cards]}};\n    if(!winners.length)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const eligible=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=eligible.length?eligible:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s){const {deck,...view}=s;return {...view,remaining:deck.length};},\n  computerMove(s){return {cards:matches(s.table)[0]};},\n  randomMove(s,id,ctx){const choices=matches(s.table);return {cards:choices[Math.floor(ctx.random()*choices.length)]};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Set",
       "short_description": "اختر ثلاث بطاقات. يجب أن يكون العدد والشكل واللون والتعبئة إما متطابقاً أو مختلفاً بالكامل. تناوبوا على إيجاد المجموعات. تضاف بطاقات عند الحاجة. يفوز صاحب أكبر عدد من المجموعات.",
-      "game_logic_rules": "اختر ثلاث بطاقات. يجب أن يكون العدد والشكل واللون والتعبئة إما متطابقاً أو مختلفاً بالكامل. تناوبوا على إيجاد المجموعات. تضاف بطاقات عند الحاجة. يفوز صاحب أكبر عدد من المجموعات.",
-      "game_ui_rules": "اختر ثلاث بطاقات. يجب أن يكون العدد والشكل واللون والتعبئة إما متطابقاً أو مختلفاً بالكامل. تناوبوا على إيجاد المجموعات. تضاف بطاقات عند الحاجة. يفوز صاحب أكبر عدد من المجموعات.",
+      "game_logic_rules": "يتناوب اللاعبون على أخذ مجموعة من ثلاث بطاقات مختلفة مقابل نقطة. يجب أن يكون كل من العدد والشكل واللون والتعبئة متطابقًا في البطاقات الثلاث أو مختلفًا في كل بطاقة. تبدأ الطاولة بـ 12 بطاقة وتعود إلى 12 بعد أخذ مجموعة إن أمكن. إذا لم توجد مجموعة تضاف ثلاث بطاقات في كل مرة. عندما ينفد الرصيد ولا تبقى أي مجموعة يفوز صاحب أعلى رصيد. تساوي أعلى الأرصدة يعني التعادل.",
+      "game_ui_rules": "في دورك اضغط على ثلاث بطاقات. اضغط على البطاقة المحددة مرة أخرى لإلغاء تحديدها أو امسح الاختيار كله. إذا كانت المجموعة غير صالحة تظهر سمة تحتاج إلى مراجعة. أكد المجموعة لتسجل نقطة وتمرر الدور. تظهر آخر مجموعة مأخوذة فوق الطاولة.",
       "tutorial_strings": {
         "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "اختر ثلاث بطاقات. يجب أن يكون العدد والشكل واللون والتعبئة إما متطابقاً أو مختلفاً بالكامل. تناوبوا على إيجاد المجموعات. تضاف بطاقات عند الحاجة. يفوز صاحب أكبر عدد من المجموعات."
       },
       "client_strings": {
-        "cards": "البطاقات: {cards}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Set",
-        "turn": "دور {name}",
-        "winners": "الفائز: {names}",
-        "set_card": "{n} رموز · الشكل {shape} · اللون {color} · الخلفية {shade}",
         "claim": "أعلن المجموعة",
         "reset": "امسح التحديد",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "set_card": "{n} · {shape} · {color} · {fill}",
         "stock": "البطاقات المتبقية · {n}",
-        "invalid_set": "يجب أن تتطابق كل سمة في البطاقات الثلاث أو تختلف في كل بطاقة.",
-        "expedition": "الرحلة {n}",
-        "loose": "على الطريق · {n} جواهر · {relics} آثار",
-        "keep": "احتفظ بالنرد {n} الذي يعرض {face}",
-        "unbanked": "النقاط غير المثبتة · {n}"
+        "title": "Set",
+        "turn": "دور {name}",
+        "your_turn": "دورك · {name}",
+        "waiting": "في انتظار بدء المباراة",
+        "finished": "انتهت المباراة",
+        "winner": "فاز {name}",
+        "draw": "تعادل عند {score} مجموعة",
+        "no_sets": "لا توجد مجموعات متبقية",
+        "select": "اختر ثلاث بطاقات · {n}/3",
+        "ready": "مجموعة صحيحة. أكدها لتحصل على نقطة.",
+        "mismatch": "تتطابق بطاقتان فقط في {feature}.",
+        "feature_count": "العدد",
+        "feature_shape": "الشكل",
+        "feature_color": "اللون",
+        "feature_fill": "التعبئة",
+        "shape_0": "معيّن",
+        "shape_1": "دائرة",
+        "shape_2": "مثلث",
+        "color_0": "أحمر",
+        "color_1": "أخضر",
+        "color_2": "أرجواني",
+        "fill_0": "فارغ",
+        "fill_1": "مخطّط",
+        "fill_2": "مصمت",
+        "remove_card": "ألغِ تحديد {card}",
+        "last_claim": "مجموعة {name}"
       }
     },
     "de": {
       "display_name": "Set",
       "short_description": "Wähle drei Karten. Anzahl, Form, Farbe und Füllung müssen jeweils gleich oder verschieden sein. Spielt abwechselnd. Bei Bedarf kommen Karten hinzu. Die meisten Sets gewinnen.",
-      "game_logic_rules": "Wähle drei Karten. Anzahl, Form, Farbe und Füllung müssen jeweils gleich oder verschieden sein. Spielt abwechselnd. Bei Bedarf kommen Karten hinzu. Die meisten Sets gewinnen.",
-      "game_ui_rules": "Wähle drei Karten. Anzahl, Form, Farbe und Füllung müssen jeweils gleich oder verschieden sein. Spielt abwechselnd. Bei Bedarf kommen Karten hinzu. Die meisten Sets gewinnen.",
+      "game_logic_rules": "Reihum beansprucht jede Person ein Set aus drei verschiedenen Karten für einen Punkt. Anzahl, Form, Farbe und Füllung müssen je auf allen drei Karten gleich oder auf jeder Karte anders sein. Zu Beginn liegen 12 Karten aus. Nach einem Set wird nach Möglichkeit auf 12 ergänzt. Gibt es kein Set, kommen jeweils drei Karten dazu. Sind der Stapel leer und keine Sets mehr möglich, gewinnt die höchste Punktzahl. Gleiche Höchstpunktzahlen ergeben ein Unentschieden.",
+      "game_ui_rules": "Wähle in deinem Zug drei Karten. Tippe erneut auf eine gewählte Karte oder hebe die ganze Auswahl auf. Bei einem ungültigen Set zeigt das Spiel ein Merkmal zum Prüfen. Bestätige das Set, um einen Punkt zu erhalten und den Zug weiterzugeben. Das letzte Set erscheint über dem Tisch.",
       "tutorial_strings": {
         "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Wähle drei Karten. Anzahl, Form, Farbe und Füllung müssen jeweils gleich oder verschieden sein. Spielt abwechselnd. Bei Bedarf kommen Karten hinzu. Die meisten Sets gewinnen."
       },
       "client_strings": {
-        "cards": "Karten: {cards}",
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Set",
-        "turn": "{name} ist am Zug",
-        "winners": "Gewonnen: {names}",
-        "set_card": "{n} Symbole · Form {shape} · Farbe {color} · Schattierung {shade}",
         "claim": "Set beanspruchen",
         "reset": "Auswahl aufheben",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "set_card": "{n} · {shape} · {color} · {fill}",
         "stock": "Übrige Karten · {n}",
-        "invalid_set": "Jedes Merkmal muss auf allen drei Karten gleich oder auf jeder anders sein.",
-        "expedition": "Expedition {n}",
-        "loose": "Auf dem Weg · {n} Edelsteine · {relics} Relikte",
-        "keep": "Würfel {n} mit {face} behalten",
-        "unbanked": "Ungesicherte Punkte · {n}"
+        "title": "Set",
+        "turn": "{name} ist dran",
+        "your_turn": "Du bist dran · {name}",
+        "waiting": "Warten auf Spielbeginn",
+        "finished": "Partie beendet",
+        "winner": "{name} gewinnt",
+        "draw": "Gleichstand bei {score} Sets",
+        "no_sets": "Keine Sets mehr möglich",
+        "select": "Drei Karten wählen · {n}/3",
+        "ready": "Gültiges Set. Bestätigen für 1 Punkt.",
+        "mismatch": "Bei {feature} stimmen nur zwei Karten überein.",
+        "feature_count": "der Anzahl",
+        "feature_shape": "der Form",
+        "feature_color": "der Farbe",
+        "feature_fill": "der Füllung",
+        "shape_0": "Raute",
+        "shape_1": "Kreis",
+        "shape_2": "Dreieck",
+        "color_0": "rot",
+        "color_1": "grün",
+        "color_2": "violett",
+        "fill_0": "leer",
+        "fill_1": "gestreift",
+        "fill_2": "voll",
+        "remove_card": "{card} abwählen",
+        "last_claim": "Set von {name}"
       }
     },
     "es": {
       "display_name": "Set",
       "short_description": "Elige tres cartas. Número, forma, color y relleno deben ser todos iguales o todos distintos. Se juega por turnos y se añaden cartas si no hay tríos. Gana quien consigue más.",
-      "game_logic_rules": "Elige tres cartas. Número, forma, color y relleno deben ser todos iguales o todos distintos. Se juega por turnos y se añaden cartas si no hay tríos. Gana quien consigue más.",
-      "game_ui_rules": "Elige tres cartas. Número, forma, color y relleno deben ser todos iguales o todos distintos. Se juega por turnos y se añaden cartas si no hay tríos. Gana quien consigue más.",
+      "game_logic_rules": "Por turnos, cada jugador reclama un trío de cartas distintas y gana un punto. En las tres cartas, el número, la forma, el color y el relleno deben ser, por separado, iguales en todas o distintos en cada una. Se empieza con 12 cartas y se repone hasta 12 cuando se puede. Si no hay tríos, se añaden cartas de tres en tres. Cuando se acaba el mazo y no quedan tríos, gana quien tiene más puntos. Si se iguala la mejor puntuación, hay empate.",
+      "game_ui_rules": "En tu turno, toca tres cartas. Toca otra vez una carta seleccionada para quitarla o borra toda la selección. Si el trío no es válido, el juego indica un rasgo que debes revisar. Confirma el trío para sumar un punto y pasar el turno. El último trío aparece sobre la mesa.",
       "tutorial_strings": {
         "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Elige tres cartas. Número, forma, color y relleno deben ser todos iguales o todos distintos. Se juega por turnos y se añaden cartas si no hay tríos. Gana quien consigue más."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Set",
-        "turn": "Turno de {name}",
-        "winners": "Gana: {names}",
-        "set_card": "{n} símbolos · forma {shape} · color {color} · fondo {shade}",
         "claim": "Reclamar el trío",
         "reset": "Borrar selección",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "set_card": "{n} · {shape} · {color} · {fill}",
         "stock": "Cartas restantes · {n}",
-        "invalid_set": "Cada rasgo debe coincidir en las tres cartas o ser distinto en cada una.",
-        "expedition": "Expedición {n}",
-        "loose": "En el camino · {n} gemas · {relics} reliquias",
-        "keep": "Guardar dado {n} con {face}",
-        "unbanked": "Puntos pendientes · {n}"
+        "title": "Set",
+        "turn": "Turno de {name}",
+        "your_turn": "Tu turno · {name}",
+        "waiting": "Esperando el inicio",
+        "finished": "Partida terminada",
+        "winner": "Gana {name}",
+        "draw": "Empate con {score} tríos",
+        "no_sets": "No quedan tríos",
+        "select": "Elige tres cartas · {n}/3",
+        "ready": "Trío válido. Confírmalo para ganar 1 punto.",
+        "mismatch": "Solo dos cartas coinciden en {feature}.",
+        "feature_count": "número",
+        "feature_shape": "forma",
+        "feature_color": "color",
+        "feature_fill": "relleno",
+        "shape_0": "rombo",
+        "shape_1": "círculo",
+        "shape_2": "triángulo",
+        "color_0": "rojo",
+        "color_1": "verde",
+        "color_2": "morado",
+        "fill_0": "vacío",
+        "fill_1": "rayado",
+        "fill_2": "relleno",
+        "remove_card": "Deseleccionar {card}",
+        "last_claim": "Trío de {name}"
       }
     },
     "fr": {
       "display_name": "Set",
       "short_description": "Choisissez trois cartes. Nombre, forme, couleur et remplissage doivent être identiques ou tous différents. Jouez à tour de rôle. Des cartes sont ajoutées si nécessaire. Le plus de trios gagne.",
-      "game_logic_rules": "Choisissez trois cartes. Nombre, forme, couleur et remplissage doivent être identiques ou tous différents. Jouez à tour de rôle. Des cartes sont ajoutées si nécessaire. Le plus de trios gagne.",
-      "game_ui_rules": "Choisissez trois cartes. Nombre, forme, couleur et remplissage doivent être identiques ou tous différents. Jouez à tour de rôle. Des cartes sont ajoutées si nécessaire. Le plus de trios gagne.",
+      "game_logic_rules": "À tour de rôle, chaque joueur prend un trio de cartes distinctes pour un point. Le nombre, la forme, la couleur et le remplissage doivent chacun être identiques sur les trois cartes ou différents sur chacune. On commence avec 12 cartes et on complète à 12 après un trio si possible. En l’absence de trio, on ajoute les cartes par trois. Quand la pioche est vide et qu’il ne reste aucun trio, le meilleur score l’emporte. Les meilleurs scores identiques donnent une égalité.",
+      "game_ui_rules": "À votre tour, touchez trois cartes. Touchez à nouveau une carte sélectionnée pour la retirer ou effacez la sélection. Si le trio est invalide, le jeu indique un attribut à vérifier. Validez le trio pour marquer un point et passer la main. Le dernier trio apparaît au-dessus de la table.",
       "tutorial_strings": {
         "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Choisissez trois cartes. Nombre, forme, couleur et remplissage doivent être identiques ou tous différents. Jouez à tour de rôle. Des cartes sont ajoutées si nécessaire. Le plus de trios gagne."
       },
       "client_strings": {
-        "cards": "Cartes : {cards}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Set",
-        "turn": "Tour de {name}",
-        "winners": "Victoire : {names}",
-        "set_card": "{n} symboles · forme {shape} · couleur {color} · fond {shade}",
         "claim": "Valider le trio",
         "reset": "Effacer la sélection",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "set_card": "{n} · {shape} · {color} · {fill}",
         "stock": "Cartes restantes · {n}",
-        "invalid_set": "Chaque attribut doit être identique sur les trois cartes ou différent sur chacune.",
-        "expedition": "Expédition {n}",
-        "loose": "Sur le chemin · {n} gemmes · {relics} reliques",
-        "keep": "Garder le dé {n} sur {face}",
-        "unbanked": "Points à sécuriser · {n}"
+        "title": "Set",
+        "turn": "Au tour de {name}",
+        "your_turn": "À vous · {name}",
+        "waiting": "En attente du départ",
+        "finished": "Partie terminée",
+        "winner": "{name} gagne",
+        "draw": "Égalité à {score} trios",
+        "no_sets": "Aucun trio restant",
+        "select": "Choisissez trois cartes · {n}/3",
+        "ready": "Trio valide. Validez pour gagner 1 point.",
+        "mismatch": "Deux cartes seulement ont {feature} identique.",
+        "feature_count": "le nombre",
+        "feature_shape": "la forme",
+        "feature_color": "la couleur",
+        "feature_fill": "le remplissage",
+        "shape_0": "losange",
+        "shape_1": "cercle",
+        "shape_2": "triangle",
+        "color_0": "rouge",
+        "color_1": "vert",
+        "color_2": "violet",
+        "fill_0": "vide",
+        "fill_1": "rayé",
+        "fill_2": "plein",
+        "remove_card": "Désélectionner {card}",
+        "last_claim": "Trio de {name}"
       }
     },
     "hi": {
       "display_name": "Set",
       "short_description": "तीन पत्ते चुनें। संख्या, आकार, रंग और भराव अलग-अलग या समान हों। बारी से सेट खोजें। ज़रूरत पर पत्ते जुड़ते हैं। सबसे अधिक सेट जीतते हैं।",
-      "game_logic_rules": "तीन पत्ते चुनें। संख्या, आकार, रंग और भराव अलग-अलग या समान हों। बारी से सेट खोजें। ज़रूरत पर पत्ते जुड़ते हैं। सबसे अधिक सेट जीतते हैं।",
-      "game_ui_rules": "तीन पत्ते चुनें। संख्या, आकार, रंग और भराव अलग-अलग या समान हों। बारी से सेट खोजें। ज़रूरत पर पत्ते जुड़ते हैं। सबसे अधिक सेट जीतते हैं।",
+      "game_logic_rules": "खिलाड़ी बारी-बारी से तीन अलग पत्तों का एक सेट बनाकर एक अंक पाते हैं। संख्या, आकार, रंग और भराव में से हर विशेषता तीनों पत्तों पर समान या हर पत्ते पर अलग होनी चाहिए। मेज़ पर शुरुआत में 12 पत्ते हैं। सेट लेने पर संभव हो तो फिर 12 पत्ते करें। कोई सेट न हो तो तीन-तीन पत्ते जुड़ते हैं। गड्डी खाली होने और कोई सेट न बचने पर सबसे ज़्यादा अंक वाला जीतता है। शीर्ष अंकों में बराबरी पर मैच ड्रॉ है।",
+      "game_ui_rules": "अपनी बारी में तीन पत्ते चुनें। किसी चुने हुए पत्ते को हटाने के लिए उसे फिर छुएँ, या पूरा चयन हटाएँ। ग़लत सेट होने पर खेल एक विशेषता बताता है जिसे जाँचना है। अंक पाने और बारी आगे बढ़ाने के लिए सेट का दावा करें। पिछला सेट मेज़ के ऊपर दिखता है।",
       "tutorial_strings": {
         "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "तीन पत्ते चुनें। संख्या, आकार, रंग और भराव अलग-अलग या समान हों। बारी से सेट खोजें। ज़रूरत पर पत्ते जुड़ते हैं। सबसे अधिक सेट जीतते हैं।"
       },
       "client_strings": {
-        "cards": "पत्ते: {cards}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Set",
-        "turn": "{name} की बारी",
-        "winners": "विजेता: {names}",
-        "set_card": "{n} चिह्न · आकार {shape} · रंग {color} · छाया {shade}",
         "claim": "सेट का दावा करें",
         "reset": "चयन हटाएँ",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "set_card": "{n} · {shape} · {color} · {fill}",
         "stock": "बचे पत्ते · {n}",
-        "invalid_set": "हर विशेषता तीनों पत्तों पर समान होनी चाहिए या हर पत्ते पर अलग।",
-        "expedition": "अभियान {n}",
-        "loose": "रास्ते पर · {n} रत्न · {relics} अवशेष",
-        "keep": "{face} दिखाने वाला पासा {n} रखें",
-        "unbanked": "अभी जमा नहीं हुए अंक · {n}"
+        "title": "Set",
+        "turn": "{name} की बारी",
+        "your_turn": "आपकी बारी · {name}",
+        "waiting": "खेल शुरू होने की प्रतीक्षा",
+        "finished": "मैच समाप्त",
+        "winner": "{name} जीते",
+        "draw": "{score} सेट पर बराबरी",
+        "no_sets": "कोई सेट बाकी नहीं",
+        "select": "तीन पत्ते चुनें · {n}/3",
+        "ready": "सही सेट। 1 अंक के लिए दावा करें।",
+        "mismatch": "सिर्फ़ दो पत्तों में {feature} समान है।",
+        "feature_count": "संख्या",
+        "feature_shape": "आकार",
+        "feature_color": "रंग",
+        "feature_fill": "भराव",
+        "shape_0": "हीरा",
+        "shape_1": "वृत्त",
+        "shape_2": "त्रिकोण",
+        "color_0": "लाल",
+        "color_1": "हरा",
+        "color_2": "बैंगनी",
+        "fill_0": "खाली",
+        "fill_1": "धारीदार",
+        "fill_2": "ठोस",
+        "remove_card": "{card} हटाएँ",
+        "last_claim": "{name} का सेट"
       }
     },
     "pt": {
       "display_name": "Set",
       "short_description": "Escolhe três cartas. Quantidade, forma, cor e preenchimento devem ser iguais ou todos diferentes. Joguem à vez. Acrescentam-se cartas se necessário. Vence quem conseguir mais conjuntos.",
-      "game_logic_rules": "Escolhe três cartas. Quantidade, forma, cor e preenchimento devem ser iguais ou todos diferentes. Joguem à vez. Acrescentam-se cartas se necessário. Vence quem conseguir mais conjuntos.",
-      "game_ui_rules": "Escolhe três cartas. Quantidade, forma, cor e preenchimento devem ser iguais ou todos diferentes. Joguem à vez. Acrescentam-se cartas se necessário. Vence quem conseguir mais conjuntos.",
+      "game_logic_rules": "Em cada turno, um jogador confirma um trio de cartas distintas e ganha um ponto. Número, forma, cor e preenchimento devem ser, separadamente, iguais nas três cartas ou diferentes em cada uma. A mesa começa com 12 cartas e volta a 12 após um trio, quando possível. Se não houver trios, são acrescentadas três cartas de cada vez. Quando o baralho acabar e não houver mais trios, vence quem tiver mais pontos. Pontuações máximas iguais dão empate.",
+      "game_ui_rules": "Na sua vez, toque em três cartas. Toque novamente numa carta selecionada para a remover ou limpe toda a seleção. Se o trio for inválido, o jogo indica uma característica a rever. Confirme o trio para pontuar e passar a vez. O último trio aparece acima da mesa.",
       "tutorial_strings": {
         "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "Escolhe três cartas. Quantidade, forma, cor e preenchimento devem ser iguais ou todos diferentes. Joguem à vez. Acrescentam-se cartas se necessário. Vence quem conseguir mais conjuntos."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Set",
-        "turn": "Vez de {name}",
-        "winners": "Vitória: {names}",
-        "set_card": "{n} símbolos · forma {shape} · cor {color} · fundo {shade}",
         "claim": "Confirmar o trio",
         "reset": "Limpar seleção",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "set_card": "{n} · {shape} · {color} · {fill}",
         "stock": "Cartas restantes · {n}",
-        "invalid_set": "Cada característica deve ser igual nas três cartas ou diferente em cada uma.",
-        "expedition": "Expedição {n}",
-        "loose": "Na trilha · {n} gemas · {relics} relíquias",
-        "keep": "Guardar o dado {n} com {face}",
-        "unbanked": "Pontos pendentes · {n}"
+        "title": "Set",
+        "turn": "Vez de {name}",
+        "your_turn": "Sua vez · {name}",
+        "waiting": "Aguardando o início",
+        "finished": "Partida encerrada",
+        "winner": "{name} vence",
+        "draw": "Empate com {score} trios",
+        "no_sets": "Não restam trios",
+        "select": "Escolha três cartas · {n}/3",
+        "ready": "Trio válido. Confirme para ganhar 1 ponto.",
+        "mismatch": "Só duas cartas coincidem em {feature}.",
+        "feature_count": "número",
+        "feature_shape": "forma",
+        "feature_color": "cor",
+        "feature_fill": "preenchimento",
+        "shape_0": "losango",
+        "shape_1": "círculo",
+        "shape_2": "triângulo",
+        "color_0": "vermelho",
+        "color_1": "verde",
+        "color_2": "roxo",
+        "fill_0": "vazio",
+        "fill_1": "listrado",
+        "fill_2": "cheio",
+        "remove_card": "Desmarcar {card}",
+        "last_claim": "Trio de {name}"
       }
     },
     "zh": {
       "display_name": "Set",
       "short_description": "选三张牌。数量、形状、颜色和填充分别必须全相同或全不同。轮流找组。无组时补牌。组数最多者获胜。",
-      "game_logic_rules": "选三张牌。数量、形状、颜色和填充分别必须全相同或全不同。轮流找组。无组时补牌。组数最多者获胜。",
-      "game_ui_rules": "选三张牌。数量、形状、颜色和填充分别必须全相同或全不同。轮流找组。无组时补牌。组数最多者获胜。",
+      "game_logic_rules": "玩家轮流认领由三张不同牌组成的一组，每组得一分。数量、形状、颜色和填充分别判断，每个特征必须在三张牌上完全相同或各不相同。桌面最初有 12 张牌，认领后尽可能补到 12 张。没有可用组合时每次加三张。牌堆用完且桌面无组合时，得分最高者获胜。最高分相同则打平。",
+      "game_ui_rules": "轮到你时，点选三张牌。再次点击已选牌可取消，也可清空全部选择。如果组合无效，棋盘会提示需要检查的特征。确认组合即可得分并交给下一位。上一组牌显示在桌面上方。",
       "tutorial_strings": {
         "Choose three cards. Number, shape, color and fill must each be all the same or all different. Players take turns finding sets. The board adds cards if no set is available. Most sets wins.": "选三张牌。数量、形状、颜色和填充分别必须全相同或全不同。轮流找组。无组时补牌。组数最多者获胜。"
       },
       "client_strings": {
-        "cards": "手牌：{cards}",
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Set",
-        "turn": "轮到 {name}",
-        "winners": "获胜：{names}",
-        "set_card": "{n} 个符号 · 形状 {shape} · 颜色 {color} · 底色 {shade}",
         "claim": "确认组合",
         "reset": "取消选择",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "set_card": "{n} · {shape} · {color} · {fill}",
         "stock": "剩余牌数 · {n}",
-        "invalid_set": "每种特征必须在三张牌上全部相同或全部不同。",
-        "expedition": "第 {n} 次探险",
-        "loose": "路径上 · {n} 宝石 · {relics} 遗物",
-        "keep": "保留显示 {face} 的第 {n} 个骰子",
-        "unbanked": "未存分数 · {n}"
+        "title": "Set",
+        "turn": "轮到 {name}",
+        "your_turn": "轮到你 · {name}",
+        "waiting": "等待开始",
+        "finished": "对局已结束",
+        "winner": "{name} 获胜",
+        "draw": "以 {score} 组打平",
+        "no_sets": "已无有效组合",
+        "select": "请选择三张牌 · {n}/3",
+        "ready": "组合有效。确认可得 1 分。",
+        "mismatch": "只有两张牌的{feature}相同。",
+        "feature_count": "数量",
+        "feature_shape": "形状",
+        "feature_color": "颜色",
+        "feature_fill": "填充",
+        "shape_0": "菱形",
+        "shape_1": "圆形",
+        "shape_2": "三角形",
+        "color_0": "红色",
+        "color_1": "绿色",
+        "color_2": "紫色",
+        "fill_0": "空心",
+        "fill_1": "条纹",
+        "fill_2": "实心",
+        "remove_card": "取消选择 {card}",
+        "last_claim": "{name} 的组合"
       }
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-set_game",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 636,
-      "height": 608
-    },
     "boards": [
       {
         "id": "table",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 636,
-        "height": 608,
-        "color": "#283d48",
-        "line_color": "#5d7781"
-      },
-      {
-        "id": "scores",
-        "kind": "zone",
-        "x": 13,
-        "y": 101,
-        "width": 610,
-        "height": 99,
-        "color": "#354f59",
-        "line_color": "#5d7781"
+        "width": 400,
+        "height": 590,
+        "color": "#182e2b",
+        "line_color": "#182e2b"
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
-      "dice": {
-        "shape": "dice",
-        "width": 74,
-        "height": 74,
-        "color": "#f1dcb6",
-        "font_size": 44,
-        "text_color": "#304548"
-      },
-      "cube": {
+      "card": {
         "shape": "rect",
-        "width": 76,
-        "height": 76,
-        "color": "#a8d7cc",
-        "font_size": 45,
-        "text_color": "#263845"
+        "width": 90,
+        "height": 60,
+        "color": "#fff8e9",
+        "border_color": "#81998e"
       },
-      "relic": {
+      "selected_card": {
         "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#edcb8c",
-        "font_size": 32,
-        "text_color": "#3f3541"
+        "width": 90,
+        "height": 60,
+        "color": "#ffe099",
+        "border_color": "#f0a42e"
       },
-      "treasure": {
+      "symbol": {
         "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#8ccab8",
-        "font_size": 32,
-        "text_color": "#29423c"
+        "width": 24,
+        "height": 34,
+        "color": "#00000000",
+        "border_color": "#00000000"
       },
-      "hazard_1": {
+      "score_highlight": {
         "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#c88479",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "hazard_2": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#b4a0dc",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "hazard_3": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#c69c71",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "hazard_4": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#91bfd4",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "hazard_5": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#adb58c",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "set_0_0": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#fff2de",
-        "font_size": 22,
-        "text_color": "#863744"
-      },
-      "set_0_1": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#d7dfd7",
-        "font_size": 22,
-        "text_color": "#863744"
-      },
-      "set_0_2": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#cfb888",
-        "font_size": 22,
-        "text_color": "#863744"
-      },
-      "set_1_0": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#fff2de",
-        "font_size": 22,
-        "text_color": "#226146"
-      },
-      "set_1_1": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#d7dfd7",
-        "font_size": 22,
-        "text_color": "#226146"
-      },
-      "set_1_2": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#cfb888",
-        "font_size": 22,
-        "text_color": "#226146"
-      },
-      "set_2_0": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#fff2de",
-        "font_size": 22,
-        "text_color": "#534087"
-      },
-      "set_2_1": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#d7dfd7",
-        "font_size": 22,
-        "text_color": "#534087"
-      },
-      "set_2_2": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#cfb888",
-        "font_size": 22,
-        "text_color": "#534087"
+        "width": 118,
+        "height": 23,
+        "color": "#3b4a37",
+        "border_color": "#8c7950"
       }
     },
     "strings": {
-      "title": "Set",
-      "cards": "Cards: {cards}",
-      "turn": "Player {name}'s turn",
-      "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
-      "set_card": "{n} symbols · shape {shape} · color {color} · shade {shade}",
       "claim": "Claim the set",
       "reset": "Clear selection",
+      "server_illegal": "Choose a legal move on your turn.",
+      "set_card": "{n} · {shape} · {color} · {fill}",
       "stock": "Cards remaining · {n}",
-      "invalid_set": "Each feature must match across all three cards or differ on every card.",
-      "expedition": "Expedition {n}",
-      "loose": "On the trail · {n} gems · {relics} relics",
-      "keep": "Keep die {n} showing {face}",
-      "unbanked": "Unbanked points · {n}"
+      "title": "Set",
+      "turn": "{name}’s turn",
+      "your_turn": "Your turn · {name}",
+      "waiting": "Waiting to start",
+      "finished": "Match ended",
+      "winner": "{name} wins",
+      "draw": "Tied at {score} sets",
+      "no_sets": "No sets remain",
+      "select": "Choose three cards · {n}/3",
+      "ready": "Valid set. Claim it for 1 point.",
+      "mismatch": "Only two cards match in {feature}.",
+      "feature_count": "number",
+      "feature_shape": "shape",
+      "feature_color": "color",
+      "feature_fill": "fill",
+      "shape_0": "diamond",
+      "shape_1": "circle",
+      "shape_2": "triangle",
+      "color_0": "red",
+      "color_1": "green",
+      "color_2": "purple",
+      "fill_0": "open",
+      "fill_1": "striped",
+      "fill_2": "solid",
+      "remove_card": "Deselect {card}",
+      "last_claim": "Claimed by {name}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"set\", \"hazards\": [\"✕\", \"♠\", \"▲\", \"☠\", \"✦\"]};\nconst WORDS = {\"title\": \"Set\", \"cards\": \"Cards: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"set_card\": \"{n} symbols · shape {shape} · color {color} · shade {shade}\", \"claim\": \"Claim the set\", \"reset\": \"Clear selection\", \"stock\": \"Cards remaining · {n}\", \"invalid_set\": \"Each feature must match across all three cards or differ on every card.\", \"expedition\": \"Expedition {n}\", \"loose\": \"On the trail · {n} gems · {relics} relics\", \"keep\": \"Keep die {n} showing {face}\", \"unbanked\": \"Unbanked points · {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const mode = BOARD.mode;\n    const set = mode === 'set';\n    const expedition = mode === 'diamant';\n    const bar = mode === 'bar';\n    const over = state.status === 'over' || view.winners?.length > 0;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selected = active && key === previous?.key ? previous.selected : [];\n    let mask = active && key === previous?.key ? previous.mask : 0;\n    const card = /^set_card_(\\d+)$/.exec(event);\n    if (active && set && card) {\n      const id=Number(card[1]);\n      if (selected.includes(id)) selected=selected.filter(n=>n!==id);\n      else if (selected.length<3) selected=[...selected,id];\n    }\n    const die = /^keep_([0-4])$/.exec(event);\n    if (active && bar && die && view.dice.includes(1) && view.rolls<3) mask^=1<<Number(die[1]);\n    if (event==='reset') selected=[];\n    const w = {...WORDS,...state.strings};\n    const t = (key,args={}) => w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label=(id,text,x,y,font_size,color='#f4ecdf')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,extra)=>scene.pieces.push({id,type,board:'table',position:{x,y},...extra});\n    const target=(id,x,y,aria_label,width,height)=>scene.targets.push({\n      id,board:'table',position:{x,y},aria_label,color:'#f6df8c60',\n      hit_area:{x:-width/2,y:-height/2,width,height},\n    });\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (move&&!disabled) moves.set(id,move);\n    };\n    const top = Math.max(...view.scores);\n    const winners = view.winners?.length ? view.winners :\n      view.scores.flatMap((score,i)=>score===top?[i]:[]);\n    const who = names[view.seat];\n    const status = over ? t(set||expedition?'winners':'winner',{names:winners.map(i=>names[i]).join(' · ')}) :\n      t('turn',{name:who,rolls:view.rolls ?? ''});\n    label('title',t('title'),25,19,32);\n    label('status',status,25,61,19,'#c6dfd6');\n    view.scores.forEach((score,i)=>{\n      const x=24+i%3*208,y=114+Math.floor(i/3)*46;\n      let number=score>=0 ? String(score) : '—';\n      if (expedition && view.explorers.includes(i)) number+=' · +'+view.carry[i];\n      label('score_'+i,names[i]+' · '+number,x,y,17,i===view.seat&&!over?'#f9d897':'#ede8d9');\n    });\n    if (set) {\n      const attrs = id=>[1,3,9,27].map(divisor=>Math.floor(id/divisor)%3);\n      view.table.forEach((id,i)=>{\n        const [n,shape,ink,background]=attrs(id);\n        const x=62+i%6*101,y=246+Math.floor(i/6)*80;\n        tile('patterns_'+id,'set_'+ink+'_'+background,x,y,\n          {text:['◆','●','▲'][shape].repeat(n+1), selected:selected.includes(id)});\n        if (active) target('set_card_'+id,x,y,t('set_card',{n:n+1,shape:shape+1,color:ink+1,shade:background+1}),82,58);\n      });\n      label('stock',t('stock',{n:view.remaining}),25,177,17,'#c6dfd6');\n      const valid = selected.length===3 && [1,3,9,27].every(divisor =>\n        selected.reduce((sum,id)=>sum+Math.floor(id/divisor)%3,0)%3===0);\n      if (active) {\n        control('claim',t('claim'),{cards:selected},!valid);\n        if (selected.length) control('reset',t('reset'));\n        if (selected.length===3&&!valid) label('invalid',t('invalid_set'),25,562,16,'#f3c3a0');\n      }\n    } else if (expedition) {\n      label('round',t('expedition',{n:Math.min(5,view.round+1)}),24,220,18,'#f5d494');\n      label('trail',t('loose',{n:view.loose,relics:view.trailRelics}),24,249,17,'#c6dfd6');\n      view.path.forEach((card,i)=>{\n        const x=54+(i%9)*67,y=315+Math.floor(i/9)*63;\n        tile('trail_'+i,card===0?'relic':card>0?'treasure':'hazard_'+(-card),x,y,\n          {text:card===0?'★':card>0?String(card):BOARD.hazards[-card-1]});\n      });\n      if (active) {\n        control('explore',t('explore'),{leave:false});\n        control('leave',t('leave'),{leave:true});\n      }\n    } else {\n      const count=view.dice.length;\n      label('hint',t('hint'),25,222,16,'#c6dfd6');\n      if (!bar) label('unbanked',t('unbanked',{n:view.points}),25,256,17,'#f5d494');\n      view.dice.forEach((value,i)=>{\n        const x=316+(i-(count-1)/2)*106,y=342;\n        const selected=!!(mask&(1<<i));\n        tile('die_'+i,bar?'dice':'cube',x,y,bar?{die_value:value,selected}:{text:value===0?'★':String(value)});\n        if (active&&bar&&view.dice.includes(1)&&view.rolls<3)\n          target('keep_'+i,x,y,t('keep',{n:i+1,face:value}),75,73);\n      });\n      if (active&&bar) {\n        control('roll',t('roll'),{keep:mask},view.rolls>=3||mask===31);\n        control('bank',t('bank'),{bank:true},view.rolls===0);\n      } else if (active) {\n        const canBank=!view.forced&&view.points>=(view.scores[view.seat]?5:35);\n        control('roll',t('roll'),{roll:true});\n        control('bank',t('bank'),{bank:true},!canBank);\n      }\n    }\n    const move=active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected,mask},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"claim\": \"Claim the set\", \"reset\": \"Clear selection\", \"server_illegal\": \"Choose a legal move on your turn.\", \"set_card\": \"{n} · {shape} · {color} · {fill}\", \"stock\": \"Cards remaining · {n}\", \"title\": \"Set\", \"turn\": \"{name}’s turn\", \"your_turn\": \"Your turn · {name}\", \"waiting\": \"Waiting to start\", \"finished\": \"Match ended\", \"winner\": \"{name} wins\", \"draw\": \"Tied at {score} sets\", \"no_sets\": \"No sets remain\", \"select\": \"Choose three cards · {n}/3\", \"ready\": \"Valid set. Claim it for 1 point.\", \"mismatch\": \"Only two cards match in {feature}.\", \"feature_count\": \"number\", \"feature_shape\": \"shape\", \"feature_color\": \"color\", \"feature_fill\": \"fill\", \"shape_0\": \"diamond\", \"shape_1\": \"circle\", \"shape_2\": \"triangle\", \"color_0\": \"red\", \"color_1\": \"green\", \"color_2\": \"purple\", \"fill_0\": \"open\", \"fill_1\": \"striped\", \"fill_2\": \"solid\", \"remove_card\": \"Deselect {card}\", \"last_claim\": \"Claimed by {name}\"};\n\nconst SET_FEATURES = ['count', 'shape', 'color', 'fill'];\n\nfunction setCardFeatures(card) {\n  return [1, 3, 9, 27].map(divisor => Math.floor(card / divisor) % 3);\n}\n\nfunction mismatchedFeature(cards) {\n  const features = cards.map(setCardFeatures);\n  return SET_FEATURES.find((_, index) =>\n    new Set(features.map(values => values[index])).size === 2);\n}\n\nfunction shortName(name, limit) {\n  const characters = Array.from(name);\n  return characters.length > limit ? characters.slice(0, limit - 1).join('') + '…' : name;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    if (!view) return {scene};\n\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const label = (id, text, x, y, font_size, color = '#eff7f4') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, extra = {}) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, ...extra});\n    const names = state.players.map(player => player.name);\n    const winners = view.winners ?? [];\n    const playing = state.status === 'ongoing' && !winners.length;\n    const active = playing && !state.replay && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    let selected = active && previous?.key === key ? previous.selected : [];\n    const picked = /^set_card_(\\d+)$/.exec(event);\n    if (active && picked && view.table.includes(Number(picked[1]))) {\n      const card = Number(picked[1]);\n      if (selected.includes(card)) selected = selected.filter(id => id !== card);\n      else if (selected.length < 3) selected = [...selected, card];\n    }\n    if (event === 'reset') selected = [];\n    const mismatch = selected.length === 3 ? mismatchedFeature(selected) : undefined;\n    const ready = selected.length === 3 && !mismatch;\n\n    let status = t('waiting');\n    if (winners.length > 1) status = t('draw', {score: view.scores[winners[0]]});\n    else if (winners.length === 1) status = t('winner', {name: shortName(names[winners[0]], 22)});\n    else if (state.status === 'over') status = t('finished');\n    else if (playing) {\n      status = t(active ? 'your_turn' : 'turn', {name: shortName(names[view.seat], 22)});\n    }\n    label('status', status, 13, 9, 24, '#ffdf91');\n    label('stock', t('stock', {n: view.remaining}), 13, 43, 16, '#bcd7cc');\n\n    view.scores.forEach((score, index) => {\n      const x = 13 + (index % 3) * 128;\n      const y = 67 + Math.floor(index / 3) * 26;\n      const highlighted = playing ? index === view.seat : winners.includes(index);\n      const text = shortName(names[index], 10) + ' · ' + score;\n      if (highlighted) piece('score_highlight_' + index, 'score_highlight', x + 59, y + 10);\n      label('score_' + index, text, x + 4, y, 16, highlighted ? '#ffdf91' : '#eff7f4');\n    });\n\n    function drawCard(prefix, card, x, y, scale, picked) {\n      const [countIndex, shape, color, fill] = setCardFeatures(card);\n      const count = countIndex + 1;\n      const description = t('set_card', {\n        n: count, shape: t('shape_' + shape), color: t('color_' + color), fill: t('fill_' + fill),\n      });\n      const asset = 'symbol_' + shape + '_' + color + '_' + fill;\n      piece(prefix, picked ? 'selected_card' : 'card', x, y, {scale, aria_label: description});\n      for (let index = 0; index < count; index++) {\n        const offset = (index - (count - 1) / 2) * 25 * scale;\n        piece(prefix + '_symbol_' + index, 'symbol', x + offset, y, {asset, scale, z: 1});\n      }\n      return description;\n    }\n\n    if (active) {\n      const hint = mismatch ? t('mismatch', {feature: t('feature_' + mismatch)}) :\n        ready ? t('ready') : t('select', {n: selected.length});\n      label('selection', hint, 13, 117, 17, mismatch ? '#ffc6ab' : '#c6ece0');\n      scene.controls.push({id: 'claim', kind: 'button', label: t('claim'), disabled: !ready});\n      scene.controls.push({id: 'reset', kind: 'button', label: t('reset'), disabled: !selected.length});\n    } else if (winners.length) {\n      label('selection', t('no_sets'), 13, 117, 17, '#c6ece0');\n    }\n\n    if (view.lastClaim) {\n      label('last_claim', t('last_claim', {name: shortName(names[view.lastClaim.seat], 16)}),\n        13, 152, 16, '#bcd7cc');\n      view.lastClaim.cards.forEach((card, index) =>\n        drawCard('claimed_' + card, card, 240 + index * 56, 160, 0.56, false));\n    }\n\n    view.table.forEach((card, index) => {\n      const x = 54 + (index % 4) * 98;\n      const y = 219 + Math.floor(index / 4) * 66;\n      const isSelected = selected.includes(card);\n      const description = drawCard('card_' + card, card, x, y, 1, isSelected);\n      if (active && (selected.length < 3 || isSelected)) {\n        scene.targets.push({\n          id: 'set_card_' + card, board: 'table', position: {x, y},\n          aria_label: isSelected ? t('remove_card', {card: description}) : description,\n          color: '#ffffff00', hit_area: {x: -45, y: -30, width: 90, height: 60},\n        });\n      }\n    });\n\n    return {\n      scene,\n      local_state: {key, selected},\n      ...(active && ready && event === 'claim' ? {make_move: {cards: selected}} : {}),\n    };\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 400,
+      "height": 590,
+      "camera_controls": true
+    },
+    "assets": {
+      "symbol_0_0_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_1_0_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNTI0NDgiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+      },
+      "symbol_2_0_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_0_0_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNyAxMUgxN000IDE3SDIwTTcgMjNIMTciIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_1_0_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNTI0NDgiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTUgMTBIMTlNNCAxNUgyME00IDIwSDIwTTYgMjVIMTgiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_2_0_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTAgMTFIMTRNOCAxNkgxNk02IDIxSDE4TTQgMjZIMjAiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_0_0_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9IiNhNTI0NDgiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_1_0_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSIjYTUyNDQ4IiBzdHJva2U9IiNhNTI0NDgiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+      },
+      "symbol_2_0_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9IiNhNTI0NDgiIHN0cm9rZT0iI2E1MjQ0OCIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_0_1_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_1_1_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTZhNTYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+      },
+      "symbol_2_1_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_0_1_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNyAxMUgxN000IDE3SDIwTTcgMjNIMTciIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_1_1_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiMxOTZhNTYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTUgMTBIMTlNNCAxNUgyME00IDIwSDIwTTYgMjVIMTgiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_2_1_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTAgMTFIMTRNOCAxNkgxNk02IDIxSDE4TTQgMjZIMjAiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_0_1_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9IiMxOTZhNTYiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_1_1_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSIjMTk2YTU2IiBzdHJva2U9IiMxOTZhNTYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+      },
+      "symbol_2_1_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9IiMxOTZhNTYiIHN0cm9rZT0iIzE5NmE1NiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_0_2_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_1_2_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzM2OWEiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+      },
+      "symbol_2_2_0": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_0_2_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNyAxMUgxN000IDE3SDIwTTcgMjNIMTciIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_1_2_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSJub25lIiBzdHJva2U9IiM1YzM2OWEiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTUgMTBIMTlNNCAxNUgyME00IDIwSDIwTTYgMjVIMTgiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_2_2_1": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTAgMTFIMTRNOCAxNkgxNk02IDIxSDE4TTQgMjZIMjAiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz48L3N2Zz4="
+      },
+      "symbol_0_2_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDNMMjIgMTcgMTIgMzEgMiAxN1oiIGZpbGw9IiM1YzM2OWEiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      },
+      "symbol_1_2_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTciIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSIjNWMzNjlhIiBzdHJva2U9IiM1YzM2OWEiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+"
+      },
+      "symbol_2_2_2": {
+        "media_type": "image/svg+xml",
+        "width": 24,
+        "height": 34,
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAzNCI+PHBhdGggZD0iTTEyIDRMMjIgMjlIMloiIGZpbGw9IiM1YzM2OWEiIHN0cm9rZT0iIzVjMzY5YSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="
+      }
+    }
   }
 }
