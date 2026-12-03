@@ -2173,3 +2173,22 @@ for the underlying scoring.
 [bulls-and-cows-v3]: https://buildplay.fun/games/83e1f741-be5a-4951-943d-818a019bbb5d/versions/3
 [bulls-and-cows-maple]: https://www.maplesoft.com/support/help/Maple/view.aspx?path=MathApps/BullsAndCows
 [bulls-and-cows-acm]: https://codeforces.com/gym/101411/attachments/download/5632/20092010-acmicpc-neerc-western-subregional-contest-en.pdf#page=2
+
+For Pendulum Foundry v4, export the UI code and instructions from the
+[pinned v3 package][pendulum-foundry-v3] as `ui.js` and
+`ui_instructions.txt`. Serialize the rest of `declarative_ui` and the seven
+authored translations as `presentation.json` and `translations.json`. Use
+sorted two-space UTF-8 JSON with one trailing newline per file. Apply
+`pendulum-foundry-v3.patch` with `patch -p1`.
+
+The compact rack marks open sockets and the shaft to spin, identifies the
+active artisan and both seal supplies, shows what the last spin did, and
+outlines winning seals. The two-player adaptation of Hasbro F5750 uses Open
+and Split modes, one weighted seal per player, simulated spin physics,
+a two-rotation minimum, and a full-rack draw. When both artisans complete
+a line on the same spin, the opponent of the spinner wins.
+[Hasbro F5750][pendulum-hasbro] · [Hasbro's printed instructions][pendulum-rules]
+
+[pendulum-foundry-v3]: https://buildplay.fun/games/882fad40-0f0d-4b95-a3bf-1efe06e50225/versions/3
+[pendulum-hasbro]: https://consumercare.hasbro.com/en-ca/product/connect-4-spin-game-features-spinning-connect-4-grid-game-for-2-players-strategy-game-for-families-and-kids-8-and-up/EE81E52E-AED6-481D-B6FC-A3D9A7B60981
+[pendulum-rules]: https://m.media-amazon.com/images/I/B1PEWOZdYRL.pdf
