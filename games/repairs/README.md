@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Gobblet v8, export the [pinned v7 authoring package][gobblet-v7].
+Write the server code, UI code and UI instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`,
+the seven authored translations, and the existing examples with schemas
+as `presentation.json`, `translations.json` and `unit_tests.json`.
+Use sorted, two-space UTF-8 JSON and one trailing newline per file.
+Apply `gobblet-v7.patch` with `patch -p1`.
+
+The board outlines playable sources and destinations, shows covered
+pieces below the top piece, and marks the last move and the winning line.
+Terminal views no longer advertise legal moves. BuildPlay's 4×4 variant
+keeps all available sizes playable from an open reserve, allows larger
+pieces to cover smaller pieces of either color, and draws on the third
+occurrence of the same position with the same side to move. It uses
+reversible selection and public stacks. [Blue Orange rules][gobblet-rules]
+
+[gobblet-v7]: https://buildplay.fun/games/6d9124c9-dd2e-40a0-be98-2e6b9dccdae5/versions/7
+[gobblet-rules]: https://blueorangegames.eu/wp-content/uploads/2023/04/Gobblet-Rules-EN.pdf
+
 For Kisolo v9, export the [pinned v8 authoring package][kisolo-v8].
 Write `server_code`, the UI code and the UI instructions to `server.js`,
 `ui.js` and `ui_instructions.txt`. Serialize the declarative UI without
