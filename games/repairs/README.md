@@ -1838,3 +1838,24 @@ to any vacant point, wins on rows, columns and diagonals, and the draw after
 [Published v7](https://buildplay.fun/games/a4f9e4da-c1ca-491f-8c8b-66857a7ce4f7/versions/7)
 · [National Park Service](https://www.nps.gov/morr/learn/kidsyouth/3-men-s-morris.htm)
 · [Advanced Mathematics Support Programme](https://meirezblobs.blob.core.windows.net/22847ebd-67f2-4007-3bab-08dcdc863398/AMSP-maths-games-from-around-the-world-teacher-notes.pdf#page=13)
+
+For Patolli v10 (`b3ed58bc-d084-409d-b8d7-1a8a905fd222`), export the pinned
+v9 authoring package. Write its server code, UI code and UI instructions to
+`server.js`, `ui.js` and `ui_instructions.txt`. Serialize the rest of
+`declarative_ui` as `presentation.json`, the approved examples and schemas
+as `unit_tests.json`, and the seven authored translations as
+`translations.json`. Use sorted two-space UTF-8 JSON and one trailing
+newline per file. Apply `patolli-v9.patch` with `patch -p1` and restore the
+changed fields.
+
+The shared route numbers all 52 squares and shows starts, capture squares,
+tolls and extra throws. Players choose from highlighted markers and preview
+the landing before confirming. The board distinguishes the current throw
+from the last action and names the reason a match ended. A forfeit reports
+its winner even with no token stake. BuildPlay retains its two-player
+reconstruction with six markers each, five beans, fixed route effects,
+exact finishes, treasures and the 150-action cap.
+[Published v9](https://buildplay.fun/games/b3ed58bc-d084-409d-b8d7-1a8a905fd222/versions/9)
+· [Florentine Codex, book 8, folio 18v](https://florentinecodex.getty.edu/book/8/folio/18v)
+· [The Ringling Museum’s Patolli account](https://emuseum.ringling.org/objects/details.detail.detailactions.detailviewreportscontroller%3Ageneratereport/2/Objects/3514842?sid=wE4s5ORrKoiqJ4al&t%3Aac=24926#page=1)
+· [Ancient Games’ playable reconstruction](https://ancient.games/pages/patolli)
