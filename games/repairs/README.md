@@ -3,6 +3,13 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Gobblet v9, extract `declarative_ui.ui_code` from the [pinned v8
+package][gobblet-v8] to `ui.js` with one trailing newline and apply
+`gobblet-v8.patch` with `patch -p1`. Decorative piece artwork is explicitly
+noninteractive so it cannot intercept taps intended for the legal targets.
+
+[gobblet-v8]: https://buildplay.fun/games/6d9124c9-dd2e-40a0-be98-2e6b9dccdae5/versions/8
+
 For Gobblet v8, export the [pinned v7 authoring package][gobblet-v7].
 Write the server code, UI code and UI instructions to `server.js`, `ui.js`
 and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`,
