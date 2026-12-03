@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Janggi v9, export the [pinned v8 authoring package][janggi-v8].
+Write the server and UI code and the UI instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the rest of `declarative_ui`, the seven
+authored translations, the approved examples and schemas, and the visibility
+flag to `presentation.json`, `translations.json`, `unit_tests.json` and
+`all_state_public.json`. Use sorted two-space UTF-8 JSON and end each file
+with one newline. Apply `janggi-v8.patch` with `patch -p1`.
+
+The generals start at the palace centers. Cannons cannot give diagonal check
+through another cannon. The compact board draws the intersections and palace
+lines, marks legal destinations and the last move, and names the reason for
+each ending. BuildPlay uses a fixed inner-elephant formation, checkmate,
+optional passes outside check, a bikjang draw claimed by passing, and draws
+after two consecutive passes or 240 turns. See the
+[Korean Janggi Association movement guide][janggi-kja] and the
+[Korean Janggi Federation tournament rules][janggi-kojf].
+
+[janggi-v8]: https://buildplay.fun/games/544109aa-ca2e-4ee3-b057-8d6165708992/versions/8
+[janggi-kja]: https://koreajanggi.cafe24.com/business/business3.php
+[janggi-kojf]: https://kojf.net/theme/sample30/html/content03.php
+
 For Cartographers (Two-Player) v7, export the [pinned v6 authoring package][cartographers-two-player-v6].
 Write the server and UI code, rules, and UI instructions to
 `server.js`, `ui.js`, `rules.txt`, and `ui_instructions.txt`. Serialize the
