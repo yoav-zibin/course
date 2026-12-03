@@ -1431,3 +1431,19 @@ stations. BuildPlay uses orbital maps for two to four crews, a storm, linked
 relays and stations, and the research leader's observatory bonus.
 [Published v8](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/8)
 · [CATAN Junior publisher rules](https://www.catan.com/sites/default/files/2026-03/catan_junior_rules_2ndEd_2600316.pdf)
+
+For Cablecar Couriers v4 (`7ce0ab88-dd8c-42bc-992d-6859e1efebd0`), export
+the authoring package pinned at v3. Write the UI code to `ui.js`. Serialize
+the UI assets, piece types and strings plus the top-level translations and
+UI instructions to `assets.json`, `piece_types.json`, `strings.json`,
+`translations.json` and `ui_instructions.json`. Use sorted two-space UTF-8
+JSON with trailing newlines. Apply `cablecar-couriers-v3.patch` with
+`patch -p1` and restore those fields to the authoring package.
+
+Setup identifies both the active crew and the chosen starter. Players tap
+legal couriers or select the shelter or trolley to see its destinations.
+The board identifies the start and summit, shows the last route and credits
+each winning crew. BuildPlay keeps its short and long lines for two to four
+crews, the shelter-assisted finishes and shared victories.
+[Published v3](https://buildplay.fun/games/7ce0ab88-dd8c-42bc-992d-6859e1efebd0/versions/3)
+· [Zoch’s Spinderella rules](https://cdn.simba-dickie-group.de/downloads/601105077/601105077_Spinderella_Regel-online_DE-EN-FR-IT.pdf)
