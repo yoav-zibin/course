@@ -5592,3 +5592,22 @@ uses Fortune and Fu dice for combat. BuildPlay keeps its existing two- or
 three-player scoring duel with three ordinary dice. The repair shows dice
 and round results together, marks the legal reroll, keeps triple rolls for
 computer seats, and enables public-state pass-and-play.
+
+### Tarneeb v2
+
+Export [pinned v1](https://buildplay.fun/games/d850314f-3702-4616-8ce0-ff8beecc0365/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Take `unit-tests.json`
+from the [original authoring package](https://github.com/yoav-zibin/course/blob/b921ecd/games/declarative/tarneeb.json).
+Use LF endings, sorted two-space UTF-8 JSON, and one trailing newline per
+file. Apply [tarneeb-v1.patch](tarneeb-v1.patch) with `patch -p1`. Regenerate
+the authored presentation with `python3 tools/build_archived_trick_games.py tarneeb`.
+
+The [Jawaker rules](https://blog.jawaker.com/en/tarneeb-rules-en/) and
+[VIP Jalsat rules](https://casualino-jsc.helpshift.com/hc/en/8-vip-jalsat/faq/313-tarneeb-rules/?p=all)
+document partnerships, bidding, and trump priority. [Pagat](https://www.pagat.com/auctionwhist/tarneeb.html)
+also records clockwise play and a forced dealer bid as variants. BuildPlay
+keeps its single deal of 13 tricks, clockwise auction, permanent passes,
+and required bid after three opening passes. Every trump now outranks the
+led suit. The table groups partners, shows legal actions and trick counts,
+and retains the last completed trick and contract result.
