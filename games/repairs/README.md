@@ -5215,3 +5215,23 @@ and the [Geography Travel Game activity](https://www.education.com/activity/arti
 The presentation distinguishes a filter with no matches from a turn with no
 legal city, shows the current letter and seat status, and labels a pass with
 its elimination consequence.
+
+### Forty-Five v2
+
+Export [pinned v1](https://buildplay.fun/games/c0c69a0e-aaec-444a-ab24-39cd675f5662/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit-tests.json`,
+`rules.txt`, and `ui-instructions.txt`. Use sorted two-space UTF-8 JSON
+with unescaped Unicode and a final newline on each file. Apply
+[forty-five-v1.patch](forty-five-v1.patch) with `patch -p1`.
+Regenerate the reducer in the [authored package](../declarative/forty_five.json)
+with `python3 tools/build_archived_trick_games.py forty_five`.
+
+[Bicycle](https://bicyclecards.com/how-to-play/forty-five/) and
+[Pagat's Irish Twenty-Five](https://www.pagat.com/spoil5/25.html) document
+the ranking and play conventions. BuildPlay uses opposite-seat partnerships,
+optional pre-play trump exchange, five points per trick and a five-point
+bonus for the deal's strongest winning card. The leading team wins at
+45 points or more after a deal, with a ten-deal cap. The repair removes
+the exchanged card from the upcard display, retains the last trick and its
+points, and uses trump and led suit when computer players compare plays.
