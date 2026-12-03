@@ -111,7 +111,7 @@ HIDDEN_FIXTURES.update({
     "space_alert", "squeak_piggy_squeak", "stock_ticker", "sueca",
     "super_mastermind", "take_it_easy", "tarneeb",
     "the_extraordinary_adventures_of_baron_munchausen", "the_farmer_in_the_dell",
-    "the_godfather_corleones_empire", "the_magic_labyrinth", "the_quiet_year",
+    "the_magic_labyrinth", "the_quiet_year",
     "three_check_chess", "tikal", "torres", "ultimate_mastermind", "utter_nonsense",
     "vinci", "vint", "washingtons_war", "waterloo", "white_elephant_gift_exchange",
     "wink_murder", "word_chain", "wordle", "would_you_rather",
