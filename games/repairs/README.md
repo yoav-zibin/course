@@ -3,6 +3,16 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Machi Koro v11
+
+Export [pinned v10][machi-koro-v10-market] as `ui.js`, `strings.json`, and
+`translations.json`. Use final newlines and sorted two-space UTF-8 JSON.
+Apply [machi-koro-v10-market.patch](machi-koro-v10-market.patch) with
+`patch -p1`. The market names the selected city and places its ownership count
+in a separate badge on each card.
+
+[machi-koro-v10-market]: https://buildplay.fun/games/6c4e11ef-4ada-4fd4-b611-41b4441b6242/versions/10
+
 ### High Society v2
 
 Export [pinned v1][high-society-v1] as `server.js`, `ui.js`,
