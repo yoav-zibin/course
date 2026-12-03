@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Bagh-Chal is the national hunt game of Nepal, played by two players on a 5x5 lattice of 25 points (rules as summarised on Wikipedia, 'Bagh-chal'). Points are numbered row by row. Every point is joined by a line to its horizontal and vertical neighbours, and a point whose row and column numbers add to an even number is also joined to its four diagonal neighbours — the standard alquerque-style board. Seat 0 plays the goats and moves first; seat 1 plays the tigers, which start on the four corners. Placing phase: on a goat turn, one new goat is placed on any empty point (20 goats in all); goats already on the board may not move yet. On a tiger turn, one tiger steps along a line to an adjacent empty point or captures. Capturing: a tiger jumps over an adjacent goat along a line to the empty point immediately beyond it, removing the goat; a tiger captures at most one goat per move, can never jump over another tiger, and is never forced to capture — it may play a quiet step instead. Movement phase: once all 20 goats are placed, a goat turn instead slides one goat along a line to an adjacent empty point. Goats never jump and never capture. The tigers win the moment they have captured five goats. The goats win when the tiger player, at the start of the tiger turn, has no legal move at all — no step and no capture for any tiger. If the goat player ever has no legal move in the movement phase, the game is a draw; and if 200 moves are played with no winner, the game is also a draw (a safety cap so every match ends). Against the computer, the tigers capture whenever it helps, press toward the herd and guard their mobility, while the goats fill the points around the tigers to close off their steps and jumps.",
-  "ui_instructions": "Tap a highlighted point to place a piece. To move one, tap the piece and then a highlighted destination.",
+  "ui_instructions": "Goats (●) start by placing on green points. To move, select an outlined tiger (▲) or goat (●), then tap a marked landing point. A destination marked × lets a tiger capture.",
   "tutorial": {
     "text": "Place goats, slide them into a living wall, and trap the four tigers — or hunt five goats as the tigers.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.</p><p>A tiger captures a goat by jumping over it along a line to the empty point beyond, but capturing is never forced. Once all 20 goats are placed, goats also slide along the lines.</p><p>The tigers win by capturing five goats. The goats win by surrounding the tigers so no tiger can move. If 200 moves pass with no winner, the game is a draw.</p>"
@@ -98,6 +98,35 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 200
+        },
+        "last_move": {
+          "type": "object",
+          "required": [
+            "to"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "over": [
+              "from"
+            ]
+          },
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "over": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            }
+          }
         }
       }
     },
@@ -201,6 +230,35 @@
                 }
               }
             ]
+          }
+        },
+        "last_move": {
+          "type": "object",
+          "required": [
+            "to"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "over": [
+              "from"
+            ]
+          },
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "over": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            }
           }
         }
       }
@@ -482,7 +540,10 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1
+          "moves": 1,
+          "last_move": {
+            "to": 12
+          }
         },
         "expected_turn": [
           "u2"
@@ -522,7 +583,10 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "to": 12
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -608,7 +672,10 @@
               "from": 24,
               "to": 23
             }
-          ]
+          ],
+          "last_move": {
+            "to": 12
+          }
         },
         "images": [
           {
@@ -1262,7 +1329,12 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 14
+          "moves": 14,
+          "last_move": {
+            "from": 12,
+            "to": 10,
+            "over": 11
+          }
         },
         "expected_turn": [
           "u1"
@@ -1302,7 +1374,12 @@
           "winner": null,
           "draw": false,
           "moves": 14,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "from": 12,
+            "to": 10,
+            "over": 11
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1385,7 +1462,12 @@
             {
               "to": 24
             }
-          ]
+          ],
+          "last_move": {
+            "from": 12,
+            "to": 10,
+            "over": 11
+          }
         },
         "images": [
           {
@@ -1634,7 +1716,11 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 14
+          "moves": 14,
+          "last_move": {
+            "from": 12,
+            "to": 13
+          }
         },
         "expected_turn": [
           "u1"
@@ -1674,7 +1760,11 @@
           "winner": null,
           "draw": false,
           "moves": 14,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "from": 12,
+            "to": 13
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1754,7 +1844,11 @@
             {
               "to": 24
             }
-          ]
+          ],
+          "last_move": {
+            "from": 12,
+            "to": 13
+          }
         },
         "images": [
           {
@@ -1956,7 +2050,10 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 40
+          "moves": 40,
+          "last_move": {
+            "to": 12
+          }
         },
         "expected_turn": [
           "u2"
@@ -1996,7 +2093,10 @@
           "winner": null,
           "draw": false,
           "moves": 40,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "to": 12
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2038,7 +2138,10 @@
               "from": 0,
               "to": 6
             }
-          ]
+          ],
+          "last_move": {
+            "to": 12
+          }
         },
         "images": [
           {
@@ -2634,7 +2737,12 @@
           "to_move": 1,
           "winner": 1,
           "draw": false,
-          "moves": 56
+          "moves": 56,
+          "last_move": {
+            "from": 12,
+            "to": 10,
+            "over": 11
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -2675,7 +2783,12 @@
           "winner": 1,
           "draw": false,
           "moves": 56,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "from": 12,
+            "to": 10,
+            "over": 11
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2712,7 +2825,12 @@
           "winner": 1,
           "draw": false,
           "moves": 56,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "from": 12,
+            "to": 10,
+            "over": 11
+          }
         },
         "images": [
           {
@@ -2947,7 +3065,11 @@
           "to_move": 1,
           "winner": 0,
           "draw": false,
-          "moves": 85
+          "moves": 85,
+          "last_move": {
+            "from": 13,
+            "to": 12
+          }
         },
         "expected_turn": null,
         "expected_payouts": {},
@@ -2986,7 +3108,11 @@
           "winner": 0,
           "draw": false,
           "moves": 85,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "from": 13,
+            "to": 12
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -3023,7 +3149,11 @@
           "winner": 0,
           "draw": false,
           "moves": 85,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "from": 13,
+            "to": 12
+          }
         },
         "images": [
           {
@@ -3237,7 +3367,10 @@
           "to_move": 1,
           "winner": null,
           "draw": true,
-          "moves": 200
+          "moves": 200,
+          "last_move": {
+            "to": 12
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -3279,7 +3412,10 @@
           "winner": null,
           "draw": true,
           "moves": 200,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "to": 12
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -3316,7 +3452,10 @@
           "winner": null,
           "draw": true,
           "moves": 200,
-          "actions": []
+          "actions": [],
+          "last_move": {
+            "to": 12
+          }
         },
         "images": [
           {
@@ -3342,93 +3481,114 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Bagh-Chal server code (v2 Game API).\n// Bagh-Chal (\"tigers and goats\"), the national hunt game of Nepal,\n// 2 players on a 5x5 lattice of 25 points (rules as summarised on\n// Wikipedia, \"Bagh-chal\"). Fixed variant used by this package:\n//   * Seat 0 plays the 20 goats and moves first; seat 1 plays the\n//     4 tigers, which start on the four corners (points 0, 4, 20, 24).\n//     Points are numbered row-major: point = row * 5 + col.\n//   * Lines: every point is joined to its horizontal and vertical\n//     neighbours; a point whose row + col is even is also joined to\n//     its four diagonal neighbours (the standard alquerque-style\n//     lattice — corners, edge midpoints of even parity and the centre\n//     are the diagonal hubs).\n//   * Phase 1 (placing): on a goat turn, one new goat is placed on an\n//     empty point; goats already on the board cannot move yet. On a\n//     tiger turn, one tiger steps along a line to an adjacent empty\n//     point, or captures (below).\n//   * Phase 2 (moving): once all 20 goats are placed, a goat turn\n//     instead slides one goat along a line to an adjacent empty\n//     point. Goats never jump and never capture.\n//   * Tiger capture: a tiger jumps over an adjacent goat along a\n//     line to the empty point immediately beyond it, removing the\n//     goat. Only one goat per move, a tiger can never jump over a\n//     tiger, and capturing is NOT obligatory (Wikipedia): a tiger\n//     with a capture available may play a quiet step instead.\n//   * Tigers win the moment they have captured 5 goats. Goats win\n//     when the tiger player, at the start of the tiger turn, has no\n//     legal move — no step and no capture for any tiger. If the goat\n//     player ever has no legal move in phase 2 (a complete\n//     stalemate), the game is a draw.\n//   * Safety cap: if 200 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed (tigers on the corners, empty board\n// otherwise), so newMatch needs no randomness and never calls\n// ctx.random().\n\nconst EMPTY = 0, TIGER = 1, GOAT = 2;\nconst GOAT_SEAT = 0, TIGER_SEAT = 1;\nconst TOTAL_GOATS = 20, CAPTURES_TO_WIN = 5, MOVE_CAP = 200;\n\n// Adjacency: orthogonal neighbours everywhere; diagonal neighbours\n// only from points with even row + col.\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 25; p++) {\n    const r = Math.floor(p / 5), c = p % 5;\n    const list = [];\n    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    if ((r + c) % 2 === 0) dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n    for (const [dr, dc] of dirs) {\n      const nr = r + dr, nc = c + dc;\n      if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) list.push(nr * 5 + nc);\n    }\n    list.sort((a, b) => a - b);\n    adj.push(list);\n  }\n  return adj;\n})();\n// Jumps: JUMPS[from] = [{ over, to }] for each straight two-step line\n// along a board line (collinear, both steps on drawn lines).\nconst JUMPS = (() => {\n  const jumps = [];\n  for (let p = 0; p < 25; p++) {\n    const r = Math.floor(p / 5), c = p % 5;\n    const list = [];\n    for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]]) {\n      const mr = r + dr, mc = c + dc, tr = r + 2 * dr, tc = c + 2 * dc;\n      if (mr < 0 || mr > 4 || mc < 0 || mc > 4 || tr < 0 || tr > 4 || tc < 0 || tc > 4) continue;\n      const over = mr * 5 + mc, to = tr * 5 + tc;\n      if (ADJ[p].includes(over) && ADJ[over].includes(to)) list.push({ over, to });\n    }\n    list.sort((a, b) => a.to - b.to);\n    jumps.push(list);\n  }\n  return jumps;\n})();\n\nfunction pieceOfSeat(seat) { return seat === GOAT_SEAT ? GOAT : TIGER; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    goats_to_place: state.goats_to_place,\n    captured: state.captured,\n    phase: state.phase,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// placements by point, or piece moves by from then to.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n    for (let p = 0; p < 25; p++) {\n      if (state.board[p] === EMPTY) moves.push({ to: p });\n    }\n    return moves;\n  }\n  const piece = pieceOfSeat(seat);\n  for (let from = 0; from < 25; from++) {\n    if (state.board[from] !== piece) continue;\n    const dests = [];\n    for (const to of ADJ[from]) {\n      if (state.board[to] === EMPTY) dests.push(to);\n    }\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[from]) {\n        if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) dests.push(j.to);\n      }\n    }\n    dests.sort((a, b) => a - b);\n    for (const to of dests) moves.push({ from: from, to: to });\n  }\n  return moves;\n}\nfunction tigerCaptureCount(state) {\n  let n = 0;\n  for (let from = 0; from < 25; from++) {\n    if (state.board[from] !== TIGER) continue;\n    for (const j of JUMPS[from]) {\n      if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) n++;\n    }\n  }\n  return n;\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end: tiger captures, blocked tigers, goat\n// stalemate and the move cap.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  if (move.from === undefined) {\n    next.board[move.to] = GOAT;\n    next.goats_to_place -= 1;\n  } else {\n    next.board[move.from] = EMPTY;\n    next.board[move.to] = pieceOfSeat(seat);\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[move.from]) {\n        if (j.to === move.to && next.board[j.over] === GOAT) {\n          next.board[j.over] = EMPTY;\n          next.captured += 1;\n        }\n      }\n    }\n  }\n  next.moves += 1;\n  next.phase = next.goats_to_place > 0 ? 1 : 2;\n  if (next.captured >= CAPTURES_TO_WIN) {\n    next.winner = TIGER_SEAT;\n    return next;\n  }\n  next.to_move = 1 - seat;\n  if (legalMoves(next, next.to_move).length === 0) {\n    if (next.to_move === TIGER_SEAT) next.winner = GOAT_SEAT;\n    else next.draw = true;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value <= 24;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < 25; i++) board.push(EMPTY);\n    board[0] = TIGER; board[4] = TIGER; board[20] = TIGER; board[24] = TIGER;\n    const state = {\n      board: board,\n      goats_to_place: TOTAL_GOATS,\n      captured: 0,\n      phase: 1,\n      to_move: GOAT_SEAT,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[GOAT_SEAT].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isPieceMove = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    if (!isPlace && !isPieceMove) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isPlace) {\n      if (!isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat !== GOAT_SEAT) {\n        throw new InvalidMove(\"tigers do not place pieces\");\n      }\n      if (state.goats_to_place <= 0) {\n        throw new InvalidMove(\"all goats have already been placed\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n    } else {\n      if (!isPoint(move.from) || !isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n        throw new InvalidMove(\"goats cannot move until all are placed\");\n      }\n      if (state.board[move.from] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.from] !== pieceOfSeat(seat)) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n      if (!ADJ[move.from].includes(move.to)) {\n        const jump = JUMPS[move.from].find(function (j) { return j.to === move.to; });\n        if (!jump) {\n          throw new InvalidMove(\"those points are not joined by a line\");\n        }\n        if (seat === GOAT_SEAT) {\n          throw new InvalidMove(\"goats cannot jump\");\n        }\n        if (state.board[jump.over] !== GOAT) {\n          throw new InvalidMove(\"a tiger can only jump over a goat\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    if (seat === TIGER_SEAT) {\n      // Prefer a capture; among captures and steps, maximise the\n      // tigers' mobility and keep pressure on the nearest goat.\n      let bestMove = legal[0];\n      let bestScore = -Infinity;\n      for (const move of legal) {\n        const next = applyUnchecked(state, seat, move);\n        let score;\n        if (next.winner === TIGER_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          const isCapture = next.captured > state.captured;\n          score = (isCapture ? 5000 : 0)\n            + legalMoves(next, TIGER_SEAT).length * 4\n            - nearestGoatDistance(next) * 6\n            + tigerCaptureCount(next) * 25;\n        }\n        if (score > bestScore) { bestScore = score; bestMove = move; }\n      }\n      return bestMove;\n    }\n    // Goats: minimise the tigers' mobility and, above all, the\n    // captures available to them; a move that blocks every tiger\n    // (mobility 0 after the reply check) wins outright.\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (next.winner === GOAT_SEAT) score = 100000;\n      else if (next.draw) score = -1000;\n      else {\n        score = -tigerCaptureCount(next) * 3000\n          - legalMoves(next, TIGER_SEAT).length * 40\n          + adjacentTigers(next, move.to) * 15;\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and counts.\n    return {\n      board: state.board.slice(),\n      goats_to_place: state.goats_to_place,\n      captured: state.captured,\n      phase: state.phase,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves\n    };\n  }\n};\n\n// Graph distance (along board lines, ignoring pieces) from any tiger\n// to the nearest goat — a pressure measure for the tiger heuristic.\nfunction nearestGoatDistance(state) {\n  let best = 99;\n  for (let p = 0; p < 25; p++) {\n    if (state.board[p] !== TIGER) continue;\n    const dist = new Array(25).fill(-1);\n    dist[p] = 0;\n    const queue = [p];\n    while (queue.length) {\n      const cur = queue.shift();\n      if (state.board[cur] === GOAT && dist[cur] > 0 && dist[cur] < best) best = dist[cur];\n      for (const nb of ADJ[cur]) {\n        if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n      }\n    }\n  }\n  return best === 99 ? 8 : best;\n}\nfunction adjacentTigers(state, point) {\n  let n = 0;\n  for (const nb of ADJ[point]) if (state.board[nb] === TIGER) n++;\n  return n;\n}\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.draw && seat === state.to_move;\n    return {...view, actions: active ? legalMoves(state, seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Bagh-Chal server code (v2 Game API).\n// Bagh-Chal (\"tigers and goats\"), the national hunt game of Nepal,\n// 2 players on a 5x5 lattice of 25 points (rules as summarised on\n// Wikipedia, \"Bagh-chal\"). Fixed variant used by this package:\n//   * Seat 0 plays the 20 goats and moves first; seat 1 plays the\n//     4 tigers, which start on the four corners (points 0, 4, 20, 24).\n//     Points are numbered row-major: point = row * 5 + col.\n//   * Lines: every point is joined to its horizontal and vertical\n//     neighbours; a point whose row + col is even is also joined to\n//     its four diagonal neighbours (the standard alquerque-style\n//     lattice — corners, edge midpoints of even parity and the centre\n//     are the diagonal hubs).\n//   * Phase 1 (placing): on a goat turn, one new goat is placed on an\n//     empty point; goats already on the board cannot move yet. On a\n//     tiger turn, one tiger steps along a line to an adjacent empty\n//     point, or captures (below).\n//   * Phase 2 (moving): once all 20 goats are placed, a goat turn\n//     instead slides one goat along a line to an adjacent empty\n//     point. Goats never jump and never capture.\n//   * Tiger capture: a tiger jumps over an adjacent goat along a\n//     line to the empty point immediately beyond it, removing the\n//     goat. Only one goat per move, a tiger can never jump over a\n//     tiger, and capturing is NOT obligatory (Wikipedia): a tiger\n//     with a capture available may play a quiet step instead.\n//   * Tigers win the moment they have captured 5 goats. Goats win\n//     when the tiger player, at the start of the tiger turn, has no\n//     legal move — no step and no capture for any tiger. If the goat\n//     player ever has no legal move in phase 2 (a complete\n//     stalemate), the game is a draw.\n//   * Safety cap: if 200 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed (tigers on the corners, empty board\n// otherwise), so newMatch needs no randomness and never calls\n// ctx.random().\n\nconst EMPTY = 0, TIGER = 1, GOAT = 2;\nconst GOAT_SEAT = 0, TIGER_SEAT = 1;\nconst TOTAL_GOATS = 20, CAPTURES_TO_WIN = 5, MOVE_CAP = 200;\n\n// Adjacency: orthogonal neighbours everywhere; diagonal neighbours\n// only from points with even row + col.\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 25; p++) {\n    const r = Math.floor(p / 5), c = p % 5;\n    const list = [];\n    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    if ((r + c) % 2 === 0) dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n    for (const [dr, dc] of dirs) {\n      const nr = r + dr, nc = c + dc;\n      if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5) list.push(nr * 5 + nc);\n    }\n    list.sort((a, b) => a - b);\n    adj.push(list);\n  }\n  return adj;\n})();\n// Jumps: JUMPS[from] = [{ over, to }] for each straight two-step line\n// along a board line (collinear, both steps on drawn lines).\nconst JUMPS = (() => {\n  const jumps = [];\n  for (let p = 0; p < 25; p++) {\n    const r = Math.floor(p / 5), c = p % 5;\n    const list = [];\n    for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]]) {\n      const mr = r + dr, mc = c + dc, tr = r + 2 * dr, tc = c + 2 * dc;\n      if (mr < 0 || mr > 4 || mc < 0 || mc > 4 || tr < 0 || tr > 4 || tc < 0 || tc > 4) continue;\n      const over = mr * 5 + mc, to = tr * 5 + tc;\n      if (ADJ[p].includes(over) && ADJ[over].includes(to)) list.push({ over, to });\n    }\n    list.sort((a, b) => a.to - b.to);\n    jumps.push(list);\n  }\n  return jumps;\n})();\n\nfunction pieceOfSeat(seat) { return seat === GOAT_SEAT ? GOAT : TIGER; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    goats_to_place: state.goats_to_place,\n    captured: state.captured,\n    phase: state.phase,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// placements by point, or piece moves by from then to.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n    for (let p = 0; p < 25; p++) {\n      if (state.board[p] === EMPTY) moves.push({ to: p });\n    }\n    return moves;\n  }\n  const piece = pieceOfSeat(seat);\n  for (let from = 0; from < 25; from++) {\n    if (state.board[from] !== piece) continue;\n    const dests = [];\n    for (const to of ADJ[from]) {\n      if (state.board[to] === EMPTY) dests.push(to);\n    }\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[from]) {\n        if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) dests.push(j.to);\n      }\n    }\n    dests.sort((a, b) => a - b);\n    for (const to of dests) moves.push({ from: from, to: to });\n  }\n  return moves;\n}\nfunction tigerCaptureCount(state) {\n  let n = 0;\n  for (let from = 0; from < 25; from++) {\n    if (state.board[from] !== TIGER) continue;\n    for (const j of JUMPS[from]) {\n      if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) n++;\n    }\n  }\n  return n;\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end: tiger captures, blocked tigers, goat\n// stalemate and the move cap.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.last_move = {...move};\n  if (move.from === undefined) {\n    next.board[move.to] = GOAT;\n    next.goats_to_place -= 1;\n  } else {\n    next.board[move.from] = EMPTY;\n    next.board[move.to] = pieceOfSeat(seat);\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[move.from]) {\n        if (j.to === move.to && next.board[j.over] === GOAT) {\n          next.board[j.over] = EMPTY;\n          next.captured += 1;\n          next.last_move.over = j.over;\n        }\n      }\n    }\n  }\n  next.moves += 1;\n  next.phase = next.goats_to_place > 0 ? 1 : 2;\n  if (next.captured >= CAPTURES_TO_WIN) {\n    next.winner = TIGER_SEAT;\n    return next;\n  }\n  next.to_move = 1 - seat;\n  if (legalMoves(next, next.to_move).length === 0) {\n    if (next.to_move === TIGER_SEAT) next.winner = GOAT_SEAT;\n    else next.draw = true;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value <= 24;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < 25; i++) board.push(EMPTY);\n    board[0] = TIGER; board[4] = TIGER; board[20] = TIGER; board[24] = TIGER;\n    const state = {\n      board: board,\n      goats_to_place: TOTAL_GOATS,\n      captured: 0,\n      phase: 1,\n      to_move: GOAT_SEAT,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[GOAT_SEAT].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isPieceMove = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    if (!isPlace && !isPieceMove) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isPlace) {\n      if (!isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat !== GOAT_SEAT) {\n        throw new InvalidMove(\"tigers do not place pieces\");\n      }\n      if (state.goats_to_place <= 0) {\n        throw new InvalidMove(\"all goats have already been placed\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n    } else {\n      if (!isPoint(move.from) || !isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n        throw new InvalidMove(\"goats cannot move until all are placed\");\n      }\n      if (state.board[move.from] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.from] !== pieceOfSeat(seat)) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n      if (!ADJ[move.from].includes(move.to)) {\n        const jump = JUMPS[move.from].find(function (j) { return j.to === move.to; });\n        if (!jump) {\n          throw new InvalidMove(\"those points are not joined by a line\");\n        }\n        if (seat === GOAT_SEAT) {\n          throw new InvalidMove(\"goats cannot jump\");\n        }\n        if (state.board[jump.over] !== GOAT) {\n          throw new InvalidMove(\"a tiger can only jump over a goat\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    if (seat === TIGER_SEAT) {\n      // Prefer a capture; among captures and steps, maximise the\n      // tigers' mobility and keep pressure on the nearest goat.\n      let bestMove = legal[0];\n      let bestScore = -Infinity;\n      for (const move of legal) {\n        const next = applyUnchecked(state, seat, move);\n        let score;\n        if (next.winner === TIGER_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          const isCapture = next.captured > state.captured;\n          score = (isCapture ? 5000 : 0)\n            + legalMoves(next, TIGER_SEAT).length * 4\n            - nearestGoatDistance(next) * 6\n            + tigerCaptureCount(next) * 25;\n        }\n        if (score > bestScore) { bestScore = score; bestMove = move; }\n      }\n      return bestMove;\n    }\n    // Goats: minimise the tigers' mobility and, above all, the\n    // captures available to them; a move that blocks every tiger\n    // (mobility 0 after the reply check) wins outright.\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (next.winner === GOAT_SEAT) score = 100000;\n      else if (next.draw) score = -1000;\n      else {\n        score = -tigerCaptureCount(next) * 3000\n          - legalMoves(next, TIGER_SEAT).length * 40\n          + adjacentTigers(next, move.to) * 15;\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and counts.\n    return {\n      board: state.board.slice(),\n      goats_to_place: state.goats_to_place,\n      captured: state.captured,\n      phase: state.phase,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      ...(state.last_move ? {last_move: {...state.last_move}} : {})\n    };\n  }\n};\n\n// Graph distance (along board lines, ignoring pieces) from any tiger\n// to the nearest goat — a pressure measure for the tiger heuristic.\nfunction nearestGoatDistance(state) {\n  let best = 99;\n  for (let p = 0; p < 25; p++) {\n    if (state.board[p] !== TIGER) continue;\n    const dist = new Array(25).fill(-1);\n    dist[p] = 0;\n    const queue = [p];\n    while (queue.length) {\n      const cur = queue.shift();\n      if (state.board[cur] === GOAT && dist[cur] > 0 && dist[cur] < best) best = dist[cur];\n      for (const nb of ADJ[cur]) {\n        if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n      }\n    }\n  }\n  return best === 99 ? 8 : best;\n}\nfunction adjacentTigers(state, point) {\n  let n = 0;\n  for (const nb of ADJ[point]) if (state.board[nb] === TIGER) n++;\n  return n;\n}\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.draw && seat === state.to_move;\n    return {...view, actions: active ? legalMoves(state, seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 466,
-      "height": 561
+      "height": 584,
+      "camera_controls": true
     },
     "boards": [
       {
         "id": "board",
         "kind": "free",
-        "width": 466,
-        "height": 561,
         "x": 0,
         "y": 0,
-        "color": "#342d44",
-        "line_color": "#342d44"
+        "width": 466,
+        "height": 584,
+        "color": "#292337",
+        "line_color": "#292337"
       },
       {
         "id": "panel",
         "kind": "zone",
+        "x": 20,
+        "y": 112,
         "width": 426,
-        "height": 426,
-        "x": 20.0,
-        "y": 79.0,
-        "color": "#4b3f58",
-        "line_color": "#4b3f58"
+        "height": 424,
+        "color": "#40364f",
+        "line_color": "#574963"
       }
     ],
     "piece_types": {
-      "empty": {
-        "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#342d44",
-        "font_size": 43,
+      "tiger": {
+        "shape": "circle",
+        "width": 54,
+        "height": 54,
+        "color": "#ffd395",
+        "font_size": 32,
         "text_color": "#231f27"
       },
-      "alternate": {
-        "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#342d44",
-        "font_size": 43,
+      "goat": {
+        "shape": "circle",
+        "width": 54,
+        "height": 54,
+        "color": "#d4e4f4",
+        "font_size": 32,
         "text_color": "#231f27"
       },
       "socket": {
         "shape": "circle",
-        "width": 12,
-        "height": 12,
-        "color": "#cbd6e4",
-        "font_size": 7,
+        "width": 10,
+        "height": 10,
+        "color": "#a49ab5",
+        "font_size": 6,
         "text_color": "#231f27"
       },
-      "first": {
+      "step": {
         "shape": "circle",
-        "width": 67,
-        "height": 67,
-        "color": "#f0cc99",
-        "font_size": 40,
+        "width": 26,
+        "height": 26,
+        "color": "#9ce6bd",
+        "font_size": 15,
         "text_color": "#231f27"
       },
-      "second": {
-        "shape": "circle",
-        "width": 67,
-        "height": 67,
-        "color": "#cbd6e4",
-        "font_size": 40,
-        "text_color": "#231f27"
-      },
-      "legal": {
+      "jump": {
         "shape": "rect",
-        "width": 79,
-        "height": 79,
-        "color": "#92ad98",
-        "font_size": 47,
+        "width": 35,
+        "height": 35,
+        "color": "#ffbd77",
+        "font_size": 21,
+        "text_color": "#231f27"
+      },
+      "taken": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#d9b9ff",
+        "font_size": 16,
+        "text_color": "#231f27"
+      },
+      "source": {
+        "shape": "circle",
+        "width": 65,
+        "height": 65,
+        "color": "#9ce6bd",
+        "font_size": 38,
         "text_color": "#231f27"
       },
       "selected": {
         "shape": "rect",
-        "width": 79,
-        "height": 79,
-        "color": "#ffe4a2",
-        "font_size": 47,
+        "width": 67,
+        "height": 67,
+        "color": "#fff0ae",
+        "font_size": 40,
+        "text_color": "#231f27"
+      },
+      "recent": {
+        "shape": "circle",
+        "width": 74,
+        "height": 74,
+        "color": "#d9b9ff",
+        "font_size": 44,
         "text_color": "#231f27"
       }
+    },
+    "motion": {
+      "move_ms": 250,
+      "turn_pause_ms": 0
     },
     "strings": {
       "server_a_tiger_can_only_jump_over_a_goat": "a tiger can only jump over a goat",
@@ -3445,26 +3605,42 @@
       "server_those_points_are_not_joined_by_a_line": "those points are not joined by a line",
       "server_tigers_do_not_place_pieces": "tigers do not place pieces",
       "title": "Bagh-Chal",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
       "board_draw": "Draw",
       "board_finished": "Game over",
-      "board_position": "Play at position {n}",
-      "board_select": "Select position {n}"
+      "goats": "Goats",
+      "tigers": "Tigers",
+      "your_turn": "{role} · Your turn",
+      "side_player": "{role} · {name} to play",
+      "side_turn": "{role} to play",
+      "goats_left": "Goats to place: {count}",
+      "goats_caught": "Captured: {count}/5",
+      "place_goat": "Place a goat on a green point.",
+      "pick_goat": "Choose an outlined goat.",
+      "pick_tiger": "Choose an outlined tiger.",
+      "choose_step": "Choose a green landing point.",
+      "choose_jump": "Choose a destination. × marks a capture.",
+      "five_captures": "The tigers captured five goats.",
+      "tigers_trapped": "All four tigers are trapped.",
+      "last_jump": "A tiger captured a goat.",
+      "last_place": "A goat entered the board.",
+      "last_tiger_step": "A tiger moved.",
+      "last_goat_step": "A goat moved.",
+      "select_tiger": "Select tiger at point {n}",
+      "select_goat": "Select goat at point {n}",
+      "jump_to": "Capture by jumping to point {n}",
+      "place_at": "Place goat at point {n}",
+      "step_to": "Step to point {n}",
+      "replay_position": "Replay · Move {index}/{total}"
     },
-    "ui_code": "const BOARD = {\"kind\": \"bagh_chal\", \"columns\": 5, \"positions\": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]], \"edges\": [[0, 5], [0, 1], [0, 6], [1, 6], [1, 2], [2, 7], [2, 3], [2, 6], [2, 8], [3, 8], [3, 4], [4, 9], [4, 8], [5, 10], [5, 6], [6, 11], [6, 7], [6, 10], [6, 12], [7, 12], [7, 8], [8, 13], [8, 9], [8, 12], [8, 14], [9, 14], [10, 15], [10, 11], [10, 16], [11, 16], [11, 12], [12, 17], [12, 13], [12, 16], [12, 18], [13, 18], [13, 14], [14, 19], [14, 18], [15, 20], [15, 16], [16, 21], [16, 17], [16, 20], [16, 22], [17, 22], [17, 18], [18, 23], [18, 19], [18, 22], [18, 24], [19, 24], [20, 21], [21, 22], [22, 23], [23, 24]], \"unit\": 82, \"left\": 69.0, \"top\": 128.0, \"height\": 561, \"line\": \"#cbd6e4\", \"graph\": true, \"marks\": [\"\", \"\\u25b2\", \"\\u25cf\"]};\nconst WORDS = {\"server_a_tiger_can_only_jump_over_a_goat\": \"a tiger can only jump over a goat\", \"server_all_goats_have_already_been_placed\": \"all goats have already been placed\", \"server_goats_cannot_jump\": \"goats cannot jump\", \"server_goats_cannot_move_until_all_are_placed\": \"goats cannot move until all are placed\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_place_or_a_move\": \"send a place or a move\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_tigers_do_not_place_pieces\": \"tigers do not place pieces\", \"title\": \"Bagh-Chal\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, positions, edges, unit, left, top, columns, height} = BOARD;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(state.acting_for_player_index);\n    const local = {turn: state.move_count, seat: state.acting_for_player_index, source: null};\n    const moves = active ? view.actions || view.options || [] : [];\n    const pointFor = move => move.b ?? move.to ?? move.at;\n    const sourceFor = move => {\n      const from = move.a ?? move.from;\n      return from >= 0 ? from : undefined;\n    };\n    const sources = new Set(moves.map(sourceFor));\n    sources.delete(undefined);\n    if (previous?.turn === local.turn && previous?.seat === local.seat &&\n        sources.has(previous.source)) local.source = previous.source;\n    const continuingCapture = (kind === 'felli' && Number.isInteger(view.chain) && view.chain >= 0) || (kind === 'adugo' && view.chain);\n    if (continuingCapture && sources.size === 1) local.source = sources.values().next().value;\n\n    let makeMove;\n    if (active && message.event?.type === 'tap') {\n      const id = message.event.id;\n      const matched = /^(source|to)_(\\d+)$/.exec(id);\n      if (matched?.[1] === 'source') {\n        const from = Number(matched[2]);\n        if (sources.has(from)) local.source = from === local.source ? null : from;\n      } else if (id === 'stop' || id === 'pass') {\n        makeMove = moves.find(move => move[id] === true);\n      } else if (matched) {\n        makeMove = moves.find(move => pointFor(move) === Number(matched[2]) &&\n          (sourceFor(move) ?? local.source) === local.source);\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: [], controls: []};\n    const label = (id, content, x, y, font_size = 20) =>\n      scene.labels.push({id, text: content, x, y, font_size, color: '#f7f1e2'});\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'board', position, ...(text ? {text} : {})});\n    const turn = state.turn_of_player_indices?.[0];\n    const player = index => state.players?.[index]?.name;\n    const winner = player(view.winner);\n    label('title', text('title'), 23, 18, 30);\n    if (state.status === 'over') {\n      label('status', winner ? text('board_wins', {name: winner}) : text(view.draw ? 'board_draw' : 'board_finished'), 24, 56);\n    } else if (active || player(turn)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: player(turn)}), 24, 56);\n    }\n\n    const meta = kind === 'ultimate_tic_tac_toe';\n    const layout = positions.map(([x, y]) => ({x: left + unit * x, y: top + unit * y}));\n    for (const [a, b] of edges) {\n      scene.paths.push({id: `edge_${a}_${b}`, points: [layout[a], layout[b]], color: BOARD.line, width: 3});\n    }\n    if (meta) {\n      for (let group = 0; group < 9; group++) {\n        const claimed = view.boards?.[group] || 0;\n        const type = ['subboard', 'subboard_first', 'subboard_second', 'subboard_draw'][claimed];\n        piece(`subboard_${group}`, view.forced === group ? 'subboard_forced' : type, layout[group * 9 + 4]);\n      }\n    }\n    const destinations = new Set(moves.filter(move => (sourceFor(move) ?? local.source) === local.source).map(pointFor));\n    const buildTarget = (point, source) => {\n      scene.targets.push({\n        id: `${source ? 'source' : 'to'}_${point}`, board: 'board', position: layout[point],\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, color: '#00000000',\n        aria_label: text(source ? 'board_select' : 'board_position', {n: point + 1})\n      });\n    };\n    for (const [point, pos] of layout.entries()) {\n      const value = kind === 'hare_and_hounds'\n        ? view.hounds?.includes(point) ? 1 : view.hare === point ? 2 : 0\n        : (view.board || view.cells || [])[point] || 0;\n      if (destinations.has(point) || sources.has(point)) {\n        piece(`halo_${point}`, point === local.source ? 'selected' : 'legal', pos);\n      }\n      const empty = BOARD.graph ? 'socket' : (point + Math.floor(point / columns)) % 2 ? 'alternate' : 'empty';\n      piece(`point_${point}`, value ? ['empty', 'first', 'second'][value] : empty, pos, BOARD.marks[value]);\n      if (destinations.has(point)) buildTarget(point, false);\n      if (sources.has(point)) buildTarget(point, true);\n    }\n    const reserve = kind === 'picaria' ? view.placed?.map(count => 3 - count) : view.reserve;\n    if (reserve?.some(Boolean)) {\n      label('reserve', text('board_reserve', {a: reserve[0], b: reserve[1]}), 24, height - 37);\n    } else if (kind === 'adugo' && Number.isInteger(view.captured)) {\n      label('captured', text('dogs_captured', {count: view.captured}), 24, height - 37);\n    } else if (kind === 'hare_and_hounds' && Number.isInteger(view.sideways)) {\n      label('sideways', text('board_sideways', {n: view.sideways}), 24, height - 37);\n    } else if (meta && active) {\n      label('send', text(Number.isInteger(view.forced) ? 'forced_hint' : 'free_hint'), 24, height - 37, 18);\n    }\n    for (const [id, key] of [['stop', 'stop_button'], ['pass', 'pass_button']]) {\n      if (moves.some(move => move[id])) scene.controls.push({id, kind: 'button', label: text(key)});\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
-    "motion": {
-      "move_ms": 220,
-      "turn_pause_ms": 0
-    }
+    "ui_code": "const BOARD = {\"positions\": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]], \"edges\": [[0, 5], [0, 1], [0, 6], [1, 6], [1, 2], [2, 7], [2, 3], [2, 6], [2, 8], [3, 8], [3, 4], [4, 9], [4, 8], [5, 10], [5, 6], [6, 11], [6, 7], [6, 10], [6, 12], [7, 12], [7, 8], [8, 13], [8, 9], [8, 12], [8, 14], [9, 14], [10, 15], [10, 11], [10, 16], [11, 16], [11, 12], [12, 17], [12, 13], [12, 16], [12, 18], [13, 18], [13, 14], [14, 19], [14, 18], [15, 20], [15, 16], [16, 21], [16, 17], [16, 20], [16, 22], [17, 22], [17, 18], [18, 23], [18, 19], [18, 22], [18, 24], [19, 24], [20, 21], [21, 22], [22, 23], [23, 24]], \"unit\": 82, \"left\": 69, \"top\": 160};\nconst WORDS = {\"server_a_tiger_can_only_jump_over_a_goat\": \"a tiger can only jump over a goat\", \"server_all_goats_have_already_been_placed\": \"all goats have already been placed\", \"server_goats_cannot_jump\": \"goats cannot jump\", \"server_goats_cannot_move_until_all_are_placed\": \"goats cannot move until all are placed\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_place_or_a_move\": \"send a place or a move\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_tigers_do_not_place_pieces\": \"tigers do not place pieces\", \"title\": \"Bagh-Chal\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"goats\": \"Goats\", \"tigers\": \"Tigers\", \"your_turn\": \"{role} · Your turn\", \"side_player\": \"{role} · {name} to play\", \"side_turn\": \"{role} to play\", \"goats_left\": \"Goats to place: {count}\", \"goats_caught\": \"Captured: {count}/5\", \"place_goat\": \"Place a goat on a green point.\", \"pick_goat\": \"Choose an outlined goat.\", \"pick_tiger\": \"Choose an outlined tiger.\", \"choose_step\": \"Choose a green landing point.\", \"choose_jump\": \"Choose a destination. × marks a capture.\", \"five_captures\": \"The tigers captured five goats.\", \"tigers_trapped\": \"All four tigers are trapped.\", \"last_jump\": \"A tiger captured a goat.\", \"last_place\": \"A goat entered the board.\", \"last_tiger_step\": \"A tiger moved.\", \"last_goat_step\": \"A goat moved.\", \"select_tiger\": \"Select tiger at point {n}\", \"select_goat\": \"Select goat at point {n}\", \"jump_to\": \"Capture by jumping to point {n}\", \"place_at\": \"Place goat at point {n}\", \"step_to\": \"Step to point {n}\", \"replay_position\": \"Replay · Move {index}/{total}\"};\n\nconst layout = BOARD.positions.map(([x, y]) => ({\n  x: BOARD.left + BOARD.unit * x, y: BOARD.top + BOARD.unit * y\n}));\n\nfunction isJump({from, to}) {\n  return from != null && (\n    Math.abs(from % 5 - to % 5) === 2 ||\n    Math.abs(Math.floor(from / 5) - Math.floor(to / 5)) === 2\n  );\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && seat != null && seat === turn;\n    const moves = active ? view.actions || [] : [];\n    const sources = new Set(moves.flatMap(move => move.from == null ? [] : [move.from]));\n    const local = {turn: state.move_count, seat, source: null};\n    if (previous && previous.turn === local.turn && previous.seat === seat && sources.has(previous.source)) {\n      local.source = previous.source;\n    }\n\n    const event = message.event?.type === 'tap' ? /^(source|to)_(\\d+)$/.exec(message.event.id) : null;\n    let makeMove;\n    if (active && event) {\n      const point = Number(event[2]);\n      if (event[1] === 'source' && sources.has(point)) {\n        local.source = local.source === point ? null : point;\n      } else if (event[1] === 'to') {\n        makeMove = moves.find(move => (move.from ?? null) === local.source && move.to === point);\n      }\n    }\n    const destinations = new Map(moves.filter(move => (move.from ?? null) === local.source)\n      .map(move => [move.to, move]));\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: []};\n    const label = (id, value, x, y, size, color = '#faf1e6', width = 424) => {\n      const font_size = Math.min(size, width / Math.max(1, Array.from(value).length * 0.64));\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    };\n    const piece = (id, type, position, mark) =>\n      scene.pieces.push({id, type, board: 'board', position, ...(mark ? {text: mark} : {})});\n    const path = (id, points, color, width) => scene.paths.push({id, points, color, width});\n    const goat = turn === 0;\n    const role = text(goat ? 'goats' : 'tigers');\n    const turnName = state.players?.[turn]?.name;\n    const name = index => state.players?.[index]?.name || text(index === 0 ? 'goats' : 'tigers');\n    const ended = state.status === 'over';\n    const winner = view.winner;\n    let status = text('board_finished');\n    let hint = '';\n    if (ended) {\n      if (winner != null) {\n        status = text('board_wins', {name: name(winner)});\n        hint = text(winner === 0 ? 'tigers_trapped' : 'five_captures');\n      } else if (view.draw) status = text('board_draw');\n    } else if (turn != null) {\n      status = text(active ? 'your_turn' : turnName ? 'side_player' : 'side_turn', {role, name: turnName});\n      if (active) {\n        if (goat && view.goats_to_place > 0) hint = text('place_goat');\n        else if (local.source === null) hint = text(goat ? 'pick_goat' : 'pick_tiger');\n        else hint = text([...destinations.values()].some(isJump) ? 'choose_jump' : 'choose_step');\n      }\n    } else status = text('title');\n    if (state.replay) hint = text('replay_position', state.replay);\n\n    const goatColor = '#d4e4f4', tigerColor = '#ffd395';\n    label('status', status, 20, 14, 28, ended ? undefined : goat ? goatColor : tigerColor);\n    if (view.goats_to_place != null) {\n      label('reserve', text('goats_left', {count: view.goats_to_place}), 20, 52, 21, goatColor, 211);\n      label('captures', text('goats_caught', {count: view.captured}), 245, 52, 21, tigerColor, 201);\n    }\n    if (hint) label('hint', hint, 20, 85, 22);\n\n    for (const [a, b] of BOARD.edges) {\n      path(`edge_${a}_${b}`, [layout[a], layout[b]], '#a49ab5', 3);\n    }\n\n    const last = view.last_move;\n    if (last) {\n      if (last.from != null) path('last_route', [layout[last.from], layout[last.to]], '#d9b9ff', 7);\n      if (last.over != null) piece('last_capture', 'taken', layout[last.over], '×');\n      const key = last.over != null ? 'last_jump' : last.from == null ? 'last_place'\n        : view.board[last.to] === 1 ? 'last_tiger_step' : 'last_goat_step';\n      label('last_move', text(key), 20, 549, 21, '#e6d5fa');\n    }\n\n    const half = BOARD.unit / 2 - 1;\n    for (const [point, position] of layout.entries()) {\n      const value = view.board?.[point] || 0;\n      const destination = destinations.get(point);\n      const source = sources.has(point);\n      if (point === last?.to) piece(`recent_${point}`, 'recent', position);\n      if (source) piece(`source_ring_${point}`, local.source === point ? 'selected' : 'source', position);\n      if (value) piece(`point_${point}`, value === 1 ? 'tiger' : 'goat', position, value === 1 ? '▲' : '●');\n      else if (destination) piece(`point_${point}`, isJump(destination) ? 'jump' : 'step', position, isJump(destination) ? '×' : '');\n      else if (point !== last?.over) piece(`point_${point}`, 'socket', position);\n      if (source || destination) {\n        const key = source ? value === 1 ? 'select_tiger' : 'select_goat'\n          : isJump(destination) ? 'jump_to' : destination.from == null ? 'place_at' : 'step_to';\n        scene.targets.push({\n          id: `${source ? 'source' : 'to'}_${point}`, board: 'board', position, color: '#00000000',\n          hit_area: {x: -half, y: -half, width: half * 2, height: half * 2},\n          aria_label: text(key, {n: point + 1})\n        });\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const move = view.last_move;\n    if (!move || move.from == null) return [];\n    const points = move.over == null ? [move.from, move.to] : [move.from, move.over, move.to];\n    return [{\n      piece_id: `point_${move.to}`,\n      path: points.map(point => ({board: 'board', position: layout[point]}))\n    }];\n  }\n};\n"
   },
   "translations": {
     "es": {
       "display_name": "Bagh-Chal",
       "short_description": "El juego nepalí de caza de tigres y cabras: cuatro tigres recorren una red de 5x5 mientras veinte cabras intentan rodearlos y atraparlos.",
       "game_logic_rules": "Bagh-Chal es el juego nacional de caza de Nepal, jugado por dos jugadores en una red de 5x5 con 25 puntos (reglas según el resumen de Wikipedia, «Bagh-chal»). Los puntos se numeran fila a fila. Cada punto está unido por una línea a sus vecinos horizontales y verticales, y un punto cuyas coordenadas de fila y columna suman un número par también está unido a sus cuatro vecinos diagonales: el tablero estándar de tipo alquerque. El asiento 0 juega con las cabras y mueve primero; el asiento 1 juega con los tigres, que empiezan en las cuatro esquinas. Fase de colocación: en un turno de cabras, se coloca una cabra nueva en cualquier punto vacío (20 cabras en total); las cabras que ya están en el tablero aún no pueden moverse. En un turno de tigres, un tigre avanza por una línea hasta un punto vacío adyacente o captura. Captura: un tigre salta sobre una cabra adyacente por una línea hasta el punto vacío inmediatamente posterior y la retira; un tigre captura como máximo una cabra por jugada, nunca puede saltar sobre otro tigre y nunca está obligado a capturar: puede hacer un paso tranquilo en su lugar. Fase de movimiento: cuando las 20 cabras están colocadas, un turno de cabras desplaza en cambio una cabra por una línea hasta un punto vacío adyacente. Las cabras nunca saltan ni capturan. Los tigres ganan en el momento en que han capturado cinco cabras. Las cabras ganan cuando el jugador de los tigres, al comienzo de su turno, no tiene ninguna jugada legal: ni un paso ni una captura para ningún tigre. Si el jugador de las cabras se queda alguna vez sin jugada legal en la fase de movimiento, la partida es empate; y si se juegan 200 jugadas sin ganador, también es empate (un tope de seguridad para que cada partida termine). Contra el ordenador, los tigres capturan cuando les conviene, presionan hacia el rebaño y cuidan su movilidad, mientras las cabras llenan los puntos alrededor de los tigres para cerrarles los pasos y los saltos.",
-      "game_ui_rules": "Toca un punto resaltado para colocar una ficha. Para moverla, toca la ficha y luego un destino resaltado.",
+      "game_ui_rules": "Las cabras (●) empiezan colocando fichas en puntos verdes. Para mover, elige un tigre (▲) o una cabra (●) resaltados y toca un destino marcado. Un tigre captura al saltar a un destino con ×.",
       "tutorial_strings": {
         "How to play": "Cómo se juega",
         "Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.": "Cuatro tigres empiezan en las esquinas de una red de 5x5. El jugador de las cabras mueve primero, colocando una cabra por turno en un punto vacío, mientras los tigres se desplazan por las líneas.",
@@ -3486,20 +3662,40 @@
         "server_those_points_are_not_joined_by_a_line": "esos puntos no están unidos por una línea",
         "server_tigers_do_not_place_pieces": "los tigres no colocan piezas",
         "title": "Bagh-Chal",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
-        "board_position": "Juega en la posición {n}",
-        "board_select": "Selecciona la posición {n}"
+        "goats": "Cabras",
+        "tigers": "Tigres",
+        "your_turn": "{role} · Tu turno",
+        "side_player": "{role} · Juega {name}",
+        "side_turn": "Turno de {role}",
+        "goats_left": "Por colocar: {count}",
+        "goats_caught": "Capturas: {count}/5",
+        "place_goat": "Coloca una cabra en un punto verde.",
+        "pick_goat": "Elige una cabra resaltada.",
+        "pick_tiger": "Elige un tigre resaltado.",
+        "choose_step": "Elige un destino verde.",
+        "choose_jump": "Elige un destino. × indica una captura.",
+        "five_captures": "Los tigres capturaron cinco cabras.",
+        "tigers_trapped": "Los cuatro tigres están atrapados.",
+        "last_jump": "Un tigre capturó una cabra.",
+        "last_place": "Entró una cabra al tablero.",
+        "last_tiger_step": "Se movió un tigre.",
+        "last_goat_step": "Se movió una cabra.",
+        "select_tiger": "Elige el tigre del punto {n}",
+        "select_goat": "Elige la cabra del punto {n}",
+        "jump_to": "Captura saltando al punto {n}",
+        "place_at": "Coloca una cabra en el punto {n}",
+        "step_to": "Muévete al punto {n}",
+        "replay_position": "Repetición · Jugada {index}/{total}"
       }
     },
     "fr": {
       "display_name": "Bagh-Chal",
       "short_description": "Le jeu de chasse népalais des tigres et des chèvres : quatre tigres parcourent un réseau de 5x5 pendant que vingt chèvres tentent de les entourer et de les piéger.",
       "game_logic_rules": "Bagh-Chal est le jeu de chasse national du Népal, joué par deux joueurs sur un réseau de 5x5 comptant 25 points (règles selon le résumé de Wikipédia, « Bagh-chal »). Les points sont numérotés rangée par rangée. Chaque point est relié par une ligne à ses voisins horizontaux et verticaux, et un point dont les numéros de rangée et de colonne donnent un total pair est aussi relié à ses quatre voisins diagonaux — le plateau standard de type alquerque. Le siège 0 joue les chèvres et joue en premier ; le siège 1 joue les tigres, qui commencent aux quatre coins. Phase de placement : au tour des chèvres, une nouvelle chèvre est placée sur n'importe quel point libre (20 chèvres en tout) ; les chèvres déjà sur le plateau ne peuvent pas encore bouger. Au tour des tigres, un tigre avance le long d'une ligne jusqu'à un point libre adjacent ou capture. Capture : un tigre saute par-dessus une chèvre adjacente le long d'une ligne jusqu'au point libre immédiatement derrière elle et la retire ; un tigre capture au plus une chèvre par coup, ne peut jamais sauter par-dessus un autre tigre et n'est jamais obligé de capturer — il peut jouer un pas tranquille à la place. Phase de déplacement : une fois les 20 chèvres placées, un tour de chèvres fait glisser une chèvre le long d'une ligne jusqu'à un point libre adjacent. Les chèvres ne sautent ni ne capturent jamais. Les tigres gagnent dès qu'ils ont capturé cinq chèvres. Les chèvres gagnent quand le joueur des tigres, au début de son tour, n'a aucun coup légal — ni pas ni capture pour aucun tigre. Si le joueur des chèvres n'a jamais de coup légal pendant la phase de déplacement, la partie est nulle ; et si 200 coups sont joués sans vainqueur, elle est aussi nulle (un plafond de sécurité pour que chaque partie se termine). Contre l'ordinateur, les tigres capturent quand cela les sert, pressent vers le troupeau et protègent leur mobilité, tandis que les chèvres remplissent les points autour des tigres pour fermer leurs pas et leurs sauts.",
-      "game_ui_rules": "Touchez un point en surbrillance pour poser un pion. Pour le déplacer, touchez-le puis choisissez une destination en surbrillance.",
+      "game_ui_rules": "Les chèvres (●) commencent en se posant sur les points verts. Pour avancer, sélectionnez un tigre (▲) ou une chèvre (●) entourés, puis touchez une arrivée marquée. Une arrivée avec × permet au tigre de capturer.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.": "Quatre tigres commencent aux coins d'un réseau de 5x5. Le joueur des chèvres joue en premier, plaçant une chèvre par tour sur un point libre, pendant que les tigres se déplacent le long des lignes.",
@@ -3521,20 +3717,40 @@
         "server_those_points_are_not_joined_by_a_line": "ces points ne sont pas reliés par une ligne",
         "server_tigers_do_not_place_pieces": "les tigres ne placent pas de pièces",
         "title": "Bagh-Chal",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
-        "board_position": "Jouer en position {n}",
-        "board_select": "Choisir la position {n}"
+        "goats": "Chèvres",
+        "tigers": "Tigres",
+        "your_turn": "{role} · À vous",
+        "side_player": "{role} · À {name} de jouer",
+        "side_turn": "Au tour des {role}",
+        "goats_left": "À placer : {count}",
+        "goats_caught": "Captures : {count}/5",
+        "place_goat": "Posez une chèvre sur un point vert.",
+        "pick_goat": "Choisissez une chèvre entourée.",
+        "pick_tiger": "Choisissez un tigre entouré.",
+        "choose_step": "Choisissez une arrivée verte.",
+        "choose_jump": "Choisissez une arrivée. × indique une capture.",
+        "five_captures": "Les tigres ont capturé cinq chèvres.",
+        "tigers_trapped": "Les quatre tigres sont piégés.",
+        "last_jump": "Un tigre a capturé une chèvre.",
+        "last_place": "Une chèvre a été posée.",
+        "last_tiger_step": "Un tigre s’est déplacé.",
+        "last_goat_step": "Une chèvre s’est déplacée.",
+        "select_tiger": "Choisir le tigre au point {n}",
+        "select_goat": "Choisir la chèvre au point {n}",
+        "jump_to": "Capturer en sautant au point {n}",
+        "place_at": "Poser une chèvre au point {n}",
+        "step_to": "Avancer au point {n}",
+        "replay_position": "Relecture · Coup {index}/{total}"
       }
     },
     "de": {
       "display_name": "Bagh-Chal",
       "short_description": "Das nepalesische Jagdspiel von Tigern und Ziegen: Vier Tiger durchstreifen ein 5x5-Gitter, während zwanzig Ziegen versuchen, sie einzukreisen und zu fangen.",
       "game_logic_rules": "Bagh-Chal ist das nationale Jagdspiel Nepals, gespielt von zwei Spielern auf einem 5x5-Gitter mit 25 Punkten (Regeln nach der Zusammenfassung auf Wikipedia, „Bagh-chal“). Die Punkte sind reihenweise nummeriert. Jeder Punkt ist durch eine Linie mit seinen horizontalen und vertikalen Nachbarn verbunden, und ein Punkt, dessen Reihen- und Spaltennummern eine gerade Summe ergeben, ist auch mit seinen vier diagonalen Nachbarn verbunden — das übliche Brett vom Alquerque-Typ. Platz 0 spielt die Ziegen und zieht zuerst; Platz 1 spielt die Tiger, die auf den vier Ecken beginnen. Setzphase: In einem Ziegenzug wird eine neue Ziege auf einen beliebigen leeren Punkt gesetzt (insgesamt 20 Ziegen); Ziegen, die schon auf dem Brett stehen, dürfen sich noch nicht bewegen. In einem Tigerzug schreitet ein Tiger entlang einer Linie auf einen angrenzenden leeren Punkt oder schlägt. Schlagen: Ein Tiger springt entlang einer Linie über eine angrenzende Ziege auf den leeren Punkt unmittelbar dahinter und entfernt sie; ein Tiger schlägt höchstens eine Ziege pro Zug, kann niemals über einen anderen Tiger springen und ist niemals zum Schlagen verpflichtet — er darf stattdessen einen ruhigen Schritt spielen. Zugphase: Sobald alle 20 Ziegen gesetzt sind, schiebt ein Ziegenzug stattdessen eine Ziege entlang einer Linie auf einen angrenzenden leeren Punkt. Ziegen springen und schlagen niemals. Die Tiger gewinnen in dem Moment, in dem sie fünf Ziegen geschlagen haben. Die Ziegen gewinnen, wenn der Tigerspieler zu Beginn seines Zuges keinen legalen Zug hat — weder einen Schritt noch ein Schlagen für irgendeinen Tiger. Hat der Ziegenspieler in der Zugphase jemals keinen legalen Zug, ist das Spiel unentschieden; und werden 200 Züge ohne Sieger gespielt, ist es ebenfalls unentschieden (eine Sicherheitsgrenze, damit jede Partie endet). Gegen den Computer schlagen die Tiger, wenn es ihnen nützt, drängen zur Herde und achten auf ihre Beweglichkeit, während die Ziegen die Punkte um die Tiger füllen, um ihre Schritte und Sprünge zu schließen.",
-      "game_ui_rules": "Tippe auf einen markierten Punkt, um eine Figur zu setzen. Zum Ziehen tippe auf die Figur und dann auf ein markiertes Ziel.",
+      "game_ui_rules": "Die Ziegen (●) beginnen und werden auf grüne Punkte gesetzt. Wähle zum Ziehen einen markierten Tiger (▲) oder eine markierte Ziege (●) und tippe auf ein markiertes Ziel. Mit × markierte Ziele erlauben einem Tiger einen Fang.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.": "Vier Tiger beginnen auf den Ecken eines 5x5-Gitters. Der Ziegenspieler zieht zuerst und setzt pro Zug eine Ziege auf einen leeren Punkt, während die Tiger entlang der Linien ziehen.",
@@ -3556,20 +3772,40 @@
         "server_those_points_are_not_joined_by_a_line": "diese Punkte sind nicht durch eine Linie verbunden",
         "server_tigers_do_not_place_pieces": "Tiger setzen keine Figuren",
         "title": "Bagh-Chal",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
-        "board_position": "Auf Feld {n} spielen",
-        "board_select": "Feld {n} auswählen"
+        "goats": "Ziegen",
+        "tigers": "Tiger",
+        "your_turn": "{role} · Du bist dran",
+        "side_player": "{role} · {name} ist dran",
+        "side_turn": "{role} am Zug",
+        "goats_left": "Noch zu setzen: {count}",
+        "goats_caught": "Gefangen: {count}/5",
+        "place_goat": "Setze eine Ziege auf einen grünen Punkt.",
+        "pick_goat": "Wähle eine markierte Ziege.",
+        "pick_tiger": "Wähle einen markierten Tiger.",
+        "choose_step": "Wähle einen grünen Zielpunkt.",
+        "choose_jump": "Wähle ein Ziel. × markiert einen Fang.",
+        "five_captures": "Die Tiger haben fünf Ziegen gefangen.",
+        "tigers_trapped": "Alle vier Tiger sitzen fest.",
+        "last_jump": "Ein Tiger hat eine Ziege gefangen.",
+        "last_place": "Eine Ziege wurde gesetzt.",
+        "last_tiger_step": "Ein Tiger ist gezogen.",
+        "last_goat_step": "Eine Ziege ist gezogen.",
+        "select_tiger": "Tiger auf Punkt {n} wählen",
+        "select_goat": "Ziege auf Punkt {n} wählen",
+        "jump_to": "Mit Sprung auf Punkt {n} fangen",
+        "place_at": "Ziege auf Punkt {n} setzen",
+        "step_to": "Auf Punkt {n} ziehen",
+        "replay_position": "Wiedergabe · Zug {index}/{total}"
       }
     },
     "pt": {
       "display_name": "Bagh-Chal",
       "short_description": "O jogo nepalês de caça de tigres e cabras: quatro tigres percorrem uma rede de 5x5 enquanto vinte cabras tentam cercá-los e prendê-los.",
       "game_logic_rules": "Bagh-Chal é o jogo nacional de caça do Nepal, jogado por dois jogadores numa rede de 5x5 com 25 pontos (regras segundo o resumo da Wikipédia, «Bagh-chal»). Os pontos são numerados fileira a fileira. Cada ponto está ligado por uma linha aos seus vizinhos horizontais e verticais, e um ponto cujos números de fileira e coluna somam um número par também está ligado aos seus quatro vizinhos diagonais — o tabuleiro padrão do tipo alquerque. O assento 0 joga com as cabras e joga primeiro; o assento 1 joga com os tigres, que começam nos quatro cantos. Fase de colocação: num turno das cabras, uma nova cabra é colocada em qualquer ponto vazio (20 cabras no total); as cabras que já estão no tabuleiro ainda não podem mover-se. Num turno dos tigres, um tigre avança ao longo de uma linha até um ponto vazio adjacente ou captura. Captura: um tigre salta sobre uma cabra adjacente ao longo de uma linha até ao ponto vazio imediatamente além dela e remove-a; um tigre captura no máximo uma cabra por jogada, nunca pode saltar sobre outro tigre e nunca é obrigado a capturar — pode jogar um passo tranquilo em vez disso. Fase de movimento: quando as 20 cabras estão colocadas, um turno das cabras desliza em vez disso uma cabra ao longo de uma linha até um ponto vazio adjacente. As cabras nunca saltam nem capturam. Os tigres vencem no momento em que capturam cinco cabras. As cabras vencem quando o jogador dos tigres, no início do seu turno, não tem nenhuma jogada legal — nem um passo nem uma captura para nenhum tigre. Se o jogador das cabras alguma vez não tiver jogada legal na fase de movimento, a partida é um empate; e se forem jogadas 200 jogadas sem vencedor, também é um empate (um limite de segurança para que cada partida termine). Contra o computador, os tigres capturam quando isso lhes convém, pressionam em direção ao rebanho e protegem a sua mobilidade, enquanto as cabras preenchem os pontos ao redor dos tigres para fechar os seus passos e saltos.",
-      "game_ui_rules": "Toque num ponto destacado para colocar uma peça. Para movê-la, toque na peça e depois num destino destacado.",
+      "game_ui_rules": "As cabras (●) começam por ocupar pontos verdes. Para mover, selecione um tigre (▲) ou uma cabra (●) em destaque e toque num destino marcado. Um destino com × permite ao tigre capturar.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.": "Quatro tigres começam nos cantos de uma rede de 5x5. O jogador das cabras joga primeiro, colocando uma cabra por turno num ponto vazio, enquanto os tigres se deslocam pelas linhas.",
@@ -3591,20 +3827,40 @@
         "server_those_points_are_not_joined_by_a_line": "esses pontos não estão ligados por uma linha",
         "server_tigers_do_not_place_pieces": "os tigres não colocam peças",
         "title": "Bagh-Chal",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
-        "board_position": "Jogar na posição {n}",
-        "board_select": "Selecionar a posição {n}"
+        "goats": "Cabras",
+        "tigers": "Tigres",
+        "your_turn": "{role} · Sua vez",
+        "side_player": "{role} · Vez de {name}",
+        "side_turn": "Vez de {role}",
+        "goats_left": "A colocar: {count}",
+        "goats_caught": "Capturas: {count}/5",
+        "place_goat": "Coloque uma cabra num ponto verde.",
+        "pick_goat": "Escolha uma cabra destacada.",
+        "pick_tiger": "Escolha um tigre destacado.",
+        "choose_step": "Escolha um destino verde.",
+        "choose_jump": "Escolha um destino. × indica captura.",
+        "five_captures": "Os tigres capturaram cinco cabras.",
+        "tigers_trapped": "Os quatro tigres estão encurralados.",
+        "last_jump": "Um tigre capturou uma cabra.",
+        "last_place": "Uma cabra entrou no tabuleiro.",
+        "last_tiger_step": "Um tigre se moveu.",
+        "last_goat_step": "Uma cabra se moveu.",
+        "select_tiger": "Escolha o tigre no ponto {n}",
+        "select_goat": "Escolha a cabra no ponto {n}",
+        "jump_to": "Capture saltando ao ponto {n}",
+        "place_at": "Coloque uma cabra no ponto {n}",
+        "step_to": "Mova para o ponto {n}",
+        "replay_position": "Repetição · Jogada {index}/{total}"
       }
     },
     "zh": {
       "display_name": "虎羊棋",
       "short_description": "尼泊尔的虎羊猎棋：四只虎在 5×5 网格上游猎，二十只羊试图围困它们。",
       "game_logic_rules": "虎羊棋是尼泊尔的国民猎棋，两名玩家在 5×5、共 25 个点的网格上对弈（规则依据维基百科“Bagh-chal”条目的概述）。各点按行编号。每个点都与其横向和纵向相邻点连线；行号与列号之和为偶数的点还与其四个对角相邻点连线——即标准的跳棋（alquerque）式棋盘。0 号座位执羊并先行；1 号座位执虎，四只虎从四个角出发。放置阶段：羊方回合时，把一只新羊放到任意空点上（共 20 只）；已在棋盘上的羊还不能移动。虎方回合时，一只虎沿连线走到相邻的空点，或进行吃子。吃子：虎沿连线跳过相邻的一只羊，落到其紧后方的空点，并将该羊移除；虎每步至多吃一只羊，永远不能跳过另一只虎，也从来没有必须吃子的义务——可以改为走一步安静的步。移动阶段：20 只羊全部放好后，羊方回合改为把一只羊沿连线滑到相邻空点。羊永远不能跳跃，也不能吃子。虎吃掉第五只羊的瞬间获胜。羊的获胜条件是：虎方在其回合开始时没有任何合法步——任何一只虎都无步可走、也无子可吃。如果羊方在移动阶段任何时候没有合法步，本局平局；如果 200 步后仍无胜者，同样平局（这是保证每局都能结束的安全上限）。对战电脑时，虎会在有利时吃子、向羊群逼近并保持机动；羊会填满虎周围的点，封死虎的步和跳跃。",
-      "game_ui_rules": "点击高亮点放置棋子。移动时先点击棋子，再点击高亮的目的地。",
+      "game_ui_rules": "山羊（●）先放在绿色交点上。移动时，先选带边框的老虎（▲）或山羊（●），再点标出的落点。老虎跳到带 × 的落点即可捕获山羊。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.": "四只虎从 5×5 网格的四个角出发。羊方先行，每回合把一只羊放到一个空点上，虎则沿连线移动。",
@@ -3626,20 +3882,40 @@
         "server_those_points_are_not_joined_by_a_line": "这两点之间没有连线",
         "server_tigers_do_not_place_pieces": "虎不能放置棋子",
         "title": "虎羊棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
-        "board_position": "在位置 {n} 落子",
-        "board_select": "选择位置 {n}"
+        "goats": "山羊",
+        "tigers": "老虎",
+        "your_turn": "{role} · 轮到你了",
+        "side_player": "{role} · 轮到 {name}",
+        "side_turn": "轮到{role}",
+        "goats_left": "待放山羊：{count}",
+        "goats_caught": "已捕获：{count}/5",
+        "place_goat": "把一只山羊放在绿色交点上。",
+        "pick_goat": "选择一只带边框的山羊。",
+        "pick_tiger": "选择一只带边框的老虎。",
+        "choose_step": "选择一个绿色落点。",
+        "choose_jump": "选择落点。× 表示可捕获山羊。",
+        "five_captures": "老虎捕获了五只山羊。",
+        "tigers_trapped": "四只老虎都被困住了。",
+        "last_jump": "一只老虎捕获了一只山羊。",
+        "last_place": "放下了一只山羊。",
+        "last_tiger_step": "一只老虎移动了。",
+        "last_goat_step": "一只山羊移动了。",
+        "select_tiger": "选择第 {n} 点的老虎",
+        "select_goat": "选择第 {n} 点的山羊",
+        "jump_to": "跳到第 {n} 点捕获山羊",
+        "place_at": "在第 {n} 点放一只山羊",
+        "step_to": "走到第 {n} 点",
+        "replay_position": "回放 · 第 {index}/{total} 步"
       }
     },
     "hi": {
       "display_name": "बाघ-चाल",
       "short_description": "नेपाल का बाघ और बकरियों वाला शिकार खेल: चार बाघ 5x5 जाली पर घूमते हैं और बीस बकरियाँ उन्हें घेरकर फँसाने की कोशिश करती हैं।",
       "game_logic_rules": "बाघ-चाल नेपाल का राष्ट्रीय शिकार खेल है, जिसे दो खिलाड़ी 25 बिंदुओं वाली 5x5 जाली पर खेलते हैं (नियम विकिपीडिया के सारांश, «Bagh-chal» के अनुसार)। बिंदु पंक्ति-दर-पंक्ति क्रमांकित हैं। प्रत्येक बिंदु अपने क्षैतिज और ऊर्ध्वाधर पड़ोसियों से रेखा द्वारा जुड़ा है, और जिस बिंदु की पंक्ति और स्तंभ संख्याओं का योग सम होता है, वह अपने चार विकर्ण पड़ोसियों से भी जुड़ा होता है — मानक अल्केर्के-प्रकार का बोर्ड। आसन 0 बकरियाँ खेलता है और पहले चलता है; आसन 1 बाघ खेलता है, जो चारों कोनों से शुरू करते हैं। रखने का चरण: बकरियों की बारी में, कोई एक नई बकरी किसी भी खाली बिंदु पर रखी जाती है (कुल 20 बकरियाँ); बोर्ड पर पहले से मौजूद बकरियाँ अभी नहीं चल सकतीं। बाघों की बारी में, एक बाघ रेखा के साथ सटे हुए खाली बिंदु पर चलता है या मारता है। मारना: बाघ सटी हुई बकरी के ऊपर से रेखा के साथ उसके ठीक पीछे के खाली बिंदु पर छलांग लगाकर उसे हटा देता है; बाघ प्रति चाल अधिकतम एक बकरी मारता है, किसी दूसरे बाघ के ऊपर से कभी नहीं कूद सकता और मारने के लिए कभी बाध्य नहीं होता — वह इसके बजाय शांत कदम चल सकता है। चलने का चरण: जब सभी 20 बकरियाँ रख दी जाती हैं, तो बकरियों की बारी में इसके बजाय एक बकरी रेखा के साथ सटे हुए खाली बिंदु पर खिसकती है। बकरियाँ कभी छलांग नहीं लगातीं और कभी नहीं मारतीं। बाघ उसी क्षण जीतते हैं जब वे पाँच बकरियाँ मार लेते हैं। बकरियाँ तब जीतती हैं जब बाघों वाला खिलाड़ी अपनी बारी की शुरुआत में कोई वैध चाल नहीं रखता — किसी भी बाघ के लिए न कदम, न मारना। यदि चलने के चरण में बकरियों वाले खिलाड़ी के पास कभी कोई वैध चाल न हो, तो खेल बराबर रहता है; और यदि 200 चालें बिना विजेता के खेली जाएँ, तो भी खेल बराबर रहता है (यह सुरक्षा सीमा है ताकि हर खेल समाप्त हो)। कंप्यूटर के विरुद्ध, बाघ जब फ़ायदेमंद हो तब मारते हैं, झुंड की ओर दबाव बनाते हैं और अपनी गतिशीलता बचाते हैं, जबकि बकरियाँ बाघों के आसपास के बिंदु भरकर उनके कदम और छलांग बंद करती हैं।",
-      "game_ui_rules": "गोटी रखने के लिए चमकते बिंदु पर टैप करें। गोटी चलाने के लिए पहले गोटी, फिर चमकते गंतव्य पर टैप करें।",
+      "game_ui_rules": "बकरियाँ (●) पहले हरे बिंदुओं पर रखी जाती हैं। चलने के लिए घेरे वाला बाघ (▲) या बकरी (●) चुनें, फिर चिह्नित गंतव्य पर टैप करें। × वाले गंतव्य पर कूदकर बाघ बकरी पकड़ता है।",
       "tutorial_strings": {
         "How to play": "खेलने का तरीका",
         "Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.": "चार बाघ 5x5 जाली के कोनों से शुरू करते हैं। बकरी वाला खिलाड़ी पहले चलता है, हर बारी में एक बकरी किसी खाली बिंदु पर रखता है, जबकि बाघ रेखाओं के साथ चलते हैं।",
@@ -3661,20 +3937,40 @@
         "server_those_points_are_not_joined_by_a_line": "ये बिंदु किसी रेखा से नहीं जुड़े हैं",
         "server_tigers_do_not_place_pieces": "बाघ गोटियाँ नहीं रखते",
         "title": "बाघ-चाल",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
-        "board_position": "स्थान {n} पर खेलें",
-        "board_select": "स्थान {n} चुनें"
+        "goats": "बकरियाँ",
+        "tigers": "बाघ",
+        "your_turn": "{role} · आपकी बारी",
+        "side_player": "{role} · {name} की बारी",
+        "side_turn": "{role} की बारी",
+        "goats_left": "रखने को बकरियाँ: {count}",
+        "goats_caught": "पकड़ी गईं: {count}/5",
+        "place_goat": "हरे बिंदु पर एक बकरी रखें।",
+        "pick_goat": "घेरे वाली बकरी चुनें।",
+        "pick_tiger": "घेरे वाला बाघ चुनें।",
+        "choose_step": "हरा गंतव्य चुनें।",
+        "choose_jump": "गंतव्य चुनें। × से पकड़ का संकेत मिलता है।",
+        "five_captures": "बाघों ने पाँच बकरियाँ पकड़ीं।",
+        "tigers_trapped": "चारों बाघ फँस गए हैं।",
+        "last_jump": "एक बाघ ने एक बकरी पकड़ी।",
+        "last_place": "एक बकरी रखी गई।",
+        "last_tiger_step": "एक बाघ चला।",
+        "last_goat_step": "एक बकरी चली।",
+        "select_tiger": "बिंदु {n} पर बाघ चुनें",
+        "select_goat": "बिंदु {n} पर बकरी चुनें",
+        "jump_to": "बिंदु {n} पर कूदकर पकड़ें",
+        "place_at": "बिंदु {n} पर बकरी रखें",
+        "step_to": "बिंदु {n} पर जाएँ",
+        "replay_position": "रीप्ले · चाल {index}/{total}"
       }
     },
     "ar": {
       "display_name": "باغ تشال",
       "short_description": "لعبة الصيد النيبالية بالنمور والماعز: أربعة نمور تجوب شبكة 5×5 بينما تحاول عشرون عنزة محاصرتها والإيقاع بها.",
       "game_logic_rules": "باغ تشال هي لعبة الصيد الوطنية في نيبال، يلعبها لاعبان على شبكة 5×5 من 25 نقطة (القواعد وفق ملخص ويكيبيديا، «Bagh-chal»). النقاط مرقمة صفًا بعد صف. كل نقطة متصلة بخط بجيرانها الأفقيين والعموديين، والنقطة التي يكون مجموع رقمي صفها وعمودها عددًا زوجيًا متصلة أيضًا بجيرانها القطريين الأربعة — اللوحة القياسية من نوع الألكويرك. المقعد 0 يلعب بالماعز ويتحرك أولًا؛ والمقعد 1 يلعب بالنمور التي تبدأ في الزوايا الأربع. مرحلة الوضع: في دور الماعز، توضع عنزة جديدة على أي نقطة فارغة (20 عنزة في المجموع)؛ والماعز الموجود على اللوحة لا يستطيع التحرك بعد. وفي دور النمور، يخطو نمر على طول خط إلى نقطة فارغة مجاورة أو يأسر. الأسر: يقفز النمر فوق عنزة مجاورة على طول خط إلى النقطة الفارغة خلفها مباشرة ويزيلها؛ ولا يأسر النمر أكثر من عنزة واحدة في النقلة، ولا يستطيع أبدًا القفز فوق نمر آخر، ولا يُجبر أبدًا على الأسر — بل يمكنه أن يلعب خطوة هادئة بدلًا من ذلك. مرحلة التحرك: بعد وضع الماعز العشرين كله، ينزلق في دور الماعز عنزة واحدة على طول خط إلى نقطة فارغة مجاورة. الماعز لا يقفز ولا يأسر أبدًا. تفوز النمور في اللحظة التي تأسر فيها خمس عنزات. ويفوز الماعز عندما لا يكون لدى لاعب النمور، في بداية دوره، أي نقلة قانونية — لا خطوة ولا أسر لأي نمر. وإذا لم يكن لدى لاعب الماعز أي نقلة قانونية في مرحلة التحرك، تنتهي المباراة بالتعادل؛ وإذا لُعبت 200 نقلة دون فائز، فهي تعادل أيضًا (حد أمان حتى تنتهي كل مباراة). ضد الحاسوب، تأسر النمور عندما ينفعها ذلك، وتضغط نحو القطيع وتحرس قدرتها على الحركة، بينما يملأ الماعز النقاط حول النمور لإغلاق خطواتها وقفزاتها.",
-      "game_ui_rules": "اضغط على نقطة مميزة لوضع قطعة. لتحريكها اضغط على القطعة ثم على وجهة مميزة.",
+      "game_ui_rules": "يبدأ الماعز (●) بالوضع على النقاط الخضراء. للتحريك، اختر نمرًا (▲) أو ماعزًا (●) محددًا بإطار ثم المس وجهة مميزة. يستطيع النمر الأسر بالقفز إلى وجهة تحمل ×.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Four tigers start on the corners of a 5x5 lattice. The goat player moves first, placing one goat per turn onto an empty point, while the tigers step along the lines.": "تبدأ أربعة نمور في زوايا شبكة 5×5. يلعب لاعب الماعز أولًا، ويضع عنزة واحدة في كل دور على نقطة فارغة، بينما تتحرك النمور على طول الخطوط.",
@@ -3696,13 +3992,33 @@
         "server_those_points_are_not_joined_by_a_line": "هاتان النقطتان غير متصلتين بخط",
         "server_tigers_do_not_place_pieces": "النمور لا تضع قطعًا",
         "title": "باغ تشال",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
-        "board_position": "العب في الموضع {n}",
-        "board_select": "حدد الموضع {n}"
+        "goats": "الماعز",
+        "tigers": "النمور",
+        "your_turn": "{role} · دورك",
+        "side_player": "{role} · دور {name}",
+        "side_turn": "دور {role}",
+        "goats_left": "ماعز لم توضع: {count}",
+        "goats_caught": "تم أسر: {count}/5",
+        "place_goat": "ضع ماعزًا على نقطة خضراء.",
+        "pick_goat": "اختر ماعزًا محددًا بإطار.",
+        "pick_tiger": "اختر نمرًا محددًا بإطار.",
+        "choose_step": "اختر نقطة وصول خضراء.",
+        "choose_jump": "اختر وجهة. تشير × إلى الأسر.",
+        "five_captures": "أسرت النمور خمسة ماعز.",
+        "tigers_trapped": "حُوصرت النمور الأربعة.",
+        "last_jump": "أسر نمرٌ ماعزًا.",
+        "last_place": "وُضعت قطعة ماعز على اللوحة.",
+        "last_tiger_step": "تحرك نمر.",
+        "last_goat_step": "تحركت قطعة ماعز.",
+        "select_tiger": "اختر النمر عند النقطة {n}",
+        "select_goat": "اختر الماعز عند النقطة {n}",
+        "jump_to": "اقفز إلى النقطة {n} للأسر",
+        "place_at": "ضع ماعزًا عند النقطة {n}",
+        "step_to": "انتقل إلى النقطة {n}",
+        "replay_position": "إعادة العرض · النقلة {index}/{total}"
       }
     }
   },

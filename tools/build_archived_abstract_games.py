@@ -535,6 +535,39 @@ def build_breakthrough(package):
     }
 
 
+def build_bagh_chal(package):
+    width, height, unit = 466, 584, 82
+    positions, edges = graph_geometry("bagh_chal", package, 5, 5)
+    layout = dict(positions=positions, edges=edges, unit=unit, left=69, top=160)
+    strings = package["declarative_ui"]["strings"]
+    source = (PACKAGES / "bagh_chal_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#292337", "line_color": "#292337"},
+            {"id": "panel", "kind": "zone", "x": 20, "y": 112, "width": 426, "height": 424,
+             "color": "#40364f", "line_color": "#574963"},
+        ],
+        "piece_types": {
+            "tiger": piece("circle", 54, "#ffd395"),
+            "goat": piece("circle", 54, "#d4e4f4"),
+            "socket": piece("circle", 10, "#a49ab5"),
+            "step": piece("circle", 26, "#9ce6bd"),
+            "jump": piece("rect", 35, "#ffbd77"),
+            "taken": piece("circle", 27, "#d9b9ff"),
+            "source": piece("circle", 65, "#9ce6bd"),
+            "selected": piece("rect", 67, "#fff0ae"),
+            "recent": piece("circle", 74, "#d9b9ff"),
+        },
+        "motion": {"move_ms": 250, "turn_pause_ms": 0},
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(layout)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -550,6 +583,8 @@ def main():
             build_tsoro(package)
         elif kind == "breakthrough":
             build_breakthrough(package)
+        elif kind == "bagh_chal":
+            build_bagh_chal(package)
         elif kind in GRAPH_GAMES:
             build_graph(kind, package, graph_source)
         else:

@@ -3520,3 +3520,30 @@ the original four dates and the matching-set objective.
 
 [mystery-date-v1]: https://buildplay.fun/games/72b4ee31-7f7a-44a9-8537-304ec046b0de/versions/1
 [mystery-date-rules]: https://winning-moves.com/images/MysteryDate_rules.pdf
+
+### Bagh-Chal v2
+
+Export [pinned v1][bagh-chal-v1] to `server.js`, `ui.js`, and
+`ui_instructions.txt`. Save the remaining declarative UI as
+`presentation.json`, the seven authored locales as `translations.json`,
+and the approved examples from the [original package][bagh-chal-original]
+as `unit_tests.json`. Use sorted two-space UTF-8 JSON and a trailing newline
+in each file. Apply [bagh-chal-v1.patch](bagh-chal-v1.patch) with `patch -p1`.
+The maintained package is [bagh_chal.json](../declarative/bagh_chal.json).
+
+Legal taps are centered on the intersections. The board shows the side to
+play, goat counts, legal sources, steps and jumps, the last move and the
+result. The engine records each accepted placement, step or capture so the
+board can show it during play and replay.
+
+Goats place first, then slide after twenty placements. Tigers start in the
+corners and may step or jump one goat along a drawn line. Five captures win
+for the tigers, and trapping all four tigers wins for the goats. BuildPlay's
+variant draws when goats cannot move or after 200 plies without a winner.
+See the [Lemery Games rulebook][bagh-chal-lemery] and
+[Baghchaal's rules][bagh-chal-nepal] for the board, phases and capture rules.
+
+[bagh-chal-v1]: https://buildplay.fun/games/018018d2-edd6-49ef-84b1-9c6cc7b6f535/versions/1
+[bagh-chal-original]: https://github.com/yoav-zibin/course/blob/0a9c63ce3eaade1a98b20b8499b57210efa44d60/games/declarative/bagh_chal.json
+[bagh-chal-lemery]: https://c.tabletopia.com/games/bagh-chal-the-ancient-game-of-nepal/rules/bagh-chal-rulebook/en
+[bagh-chal-nepal]: https://www.baghchaal.com/rules/
