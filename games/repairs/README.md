@@ -4257,3 +4257,20 @@ Frontier Rails uses its original map, immediate round endings, and
 nearest-city-first penalties. The repair follows actual shortest-path
 predecessors when scoring and restores numbered destinations, usable
 track highlights, turn status and the round results.
+
+### Kille — Värmland Five-Card Game v2
+
+Export [pinned v1](https://buildplay.fun/games/bb3bc4fd-494a-475a-b766-97cb1af475af/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+containing the seven authored locales. Use sorted, two-space UTF-8 JSON
+and one trailing newline per file. Apply
+[kille_varmland-v1.patch](kille_varmland-v1.patch) with `patch -p1`.
+The [maintained package](../declarative/kille_varmland.json) embeds the
+[reducer](../declarative/kille_varmland_ui.js) with its English strings.
+
+The table shows Kille ranks on the cards, the available exchange and lead
+actions, four public tricks with their winners, and the final cards and
+penalties. The rules engine keeps the five-card Värmland variant with up to
+three exchanges, forced follows, a lowest-card declaration, and elimination
+at 50 points. [Joachim Parrow's rules](https://user.it.uu.se/~joachim/kille.html) ·
+[Lyckans Talisman](https://kortspel.lyckans-talisman.se/Spelbeskrivningar/Krypkille%20%28Varmland%29.pdf)
