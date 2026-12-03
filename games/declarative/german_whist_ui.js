@@ -28,7 +28,7 @@ const gameUI = {
     const label = (id, content, x, y, font_size = 21, color = PLAIN) =>
       scene.labels.push({id, text: content, x, y, font_size, color});
     const piece = (id, type, position, extra = {}) =>
-      scene.pieces.push({id, type, board: 'table', position, ...extra});
+      scene.pieces.push({id, type, board: 'table', position, actions: [], ...extra});
     const card = (value, x, y, {playable = false, dimmed = false, aria_label} = {}) => {
       const position = {x, y};
       const face = cardText(value);

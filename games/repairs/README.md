@@ -3588,6 +3588,14 @@ and [Card Commons][german-whist-commons].
 [german-whist-pagat]: https://www.pagat.com/whist/german_whist.html
 [german-whist-commons]: https://play.jamesdamore.com/german-whist/rules/
 
+### German Whist v3
+
+Export the reducer from [pinned v2][german-whist-v2] to `ui.js` and apply
+[german-whist-v2.patch](german-whist-v2.patch) with `patch -p1`. The card
+artwork is passive so taps go to the highlighted card's centered target.
+
+[german-whist-v2]: https://buildplay.fun/games/0a2bb36a-2929-406c-abd2-fbd5cde744d2/versions/2
+
 ### Brass: Lancashire v2
 
 Export the [pinned v1 package][brass-lancashire-v1] rules and reducer as
