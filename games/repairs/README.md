@@ -3,6 +3,21 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Gomoku v8, apply `gomoku-v7.patch` to the authoring package pinned
+at v7 (`da303ede-4a34-4176-a2a6-6bd4ba444a96`). Extract `server.js`,
+`ui.js` (the package's `ui_code`), `rules.txt`, and `ui_instructions.txt`
+as text. Serialize boards, piece types, strings, viewport, approved examples
+and schemas (`unit_tests.json`), and the seven authored translations as
+sorted, two-space UTF-8 JSON. End each file with a newline and apply
+`patch -p1`. Add the resulting `motion.json` to the UI package.
+
+The 9×9 board marks legal intersections, the active color, the latest stone
+and every stone on each winning line formed by the final move. Coral starts.
+Either side wins with five or more in a row in any direction along a row,
+column or diagonal. A filled board without a winner is a draw.
+[Gomocup freestyle rules](https://gomocup.org/detail-information/) ·
+[Allis et al., Go-Moku and Threat-Space Search](https://renju.se/rif/proof/Go-Moku.pdf)
+
 For Reversi v7, apply `reversi-v6.patch` to the authoring package pinned
 at v6 (`d8f87443-1508-4696-9aef-3d2ff285bbe9`). Extract the server code and
 UI code as `server.js` and `ui.js`, and the UI instructions as
