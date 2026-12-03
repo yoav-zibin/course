@@ -74,6 +74,7 @@ const gameUI = {
         const card = cards?.[i];
         const suit = Math.floor(card / 13);
         scene.pieces.push({id: 'card_' + marker + '_' + i, board: 'table',
+          actions: [],
           type: card == null ? 'back' : suit === 1 || suit === 2 ? 'red' : 'dark',
           position: {x: x + 29 + 66 * i, y: y + 79},
           ...(card == null ? {} : {text: RANKS[card % 13] + SUITS[suit]})});

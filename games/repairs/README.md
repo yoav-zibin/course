@@ -3,6 +3,14 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Guts v3
+
+Export the reducer from [pinned v2][guts-v2] as `ui.js` with a final newline.
+Apply [guts-v2.patch](guts-v2.patch) with `patch -p1`. Cards are passive so
+keyboard and touch controls offer only Stay and Fold.
+
+[guts-v2]: https://buildplay.fun/games/4cef2a08-10b2-49d2-aa05-9805382e5aa9/versions/2
+
 ### Guts v2
 
 Export [pinned v1][guts-v1] as `server.js`, `ui.js`, `presentation.json`
