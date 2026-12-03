@@ -2356,3 +2356,29 @@ placement under the 14-part winged Beetle Drive rules. [Buglife rules][beetle-bu
 [beetle-v1]: https://buildplay.fun/games/872da4b4-8d18-45e6-92d9-002cadd67f26/versions/1
 [beetle-buglife]: https://cdn.buglife.org.uk/2022/09/BeetleDrive.pdf
 [beetle-wildlife]: https://www.worcswildlifetrust.co.uk/sites/default/files/2020-04/Beetle%20drive.pdf
+
+### Card tables, seed motion, and pair feedback
+
+| Game | Base version | Published version | Patch |
+| --- | ---: | ---: | --- |
+| Crazy Eights | 8 | 9 | [crazy-eights-v8-table.patch](crazy-eights-v8-table.patch) |
+| Old Maid | 5 | 6 | [old-maid-v5-table.patch](old-maid-v5-table.patch) |
+| Oware | 6 | 7 | [oware-v6-seeds.patch](oware-v6-seeds.patch) |
+| Six-Card Golf | 7 | 8 | [six-card-golf-v7-table.patch](six-card-golf-v7-table.patch) |
+| Casino War (Deck Duel) | 1 | 2 | [casino-war-deck-duel-v1-table.patch](casino-war-deck-duel-v1-table.patch) |
+| Hearts | 6 | 7 | [hearts-v6-table.patch](hearts-v6-table.patch) |
+| Memory pairs | 6 | 7 | [memory-pairs-v6-reveal.patch](memory-pairs-v6-reveal.patch) |
+| Blackjack | 8 | 9 | [blackjack-v8-table.patch](blackjack-v8-table.patch) |
+| Michigan | 6 | 7 | [michigan-v6-table.patch](michigan-v6-table.patch) |
+| War | 5 | 6 | [war-v5-table.patch](war-v5-table.patch) |
+| Cuarenta | 1 | 2 | [cuarenta-v1-table.patch](cuarenta-v1-table.patch) |
+
+Export each pinned base package and apply its patch from the exported directory.
+The patch uses `ui.js` and, where needed, `server.js`, `boards.json`,
+`viewport.json`, `piece_types.json`, and `unit_tests.json`. Encode the
+JSON files as UTF-8 with two-space indentation and sorted keys.
+
+The public Miscellaneous category retains Dragonimo and Star Count. Nine Stars
+(Demo), Solo Countdown (deployment check), and Tap to 10 (TEST GAME) were
+unpublished. Their stored versions and existing matches were retained. The
+separate Nine Stars listing remains available.
