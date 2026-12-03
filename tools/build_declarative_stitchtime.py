@@ -35,28 +35,23 @@ RULES = [
     'مبنية على Patchwork. لاعبان يخيطان رقعًا على لحاف 9×9. من يتأخر على مسار الوقت يلعب الدور التالي (وقد يلعب عدة مرات متتالية). في دورك إما أن تقدم علامتك إلى ما بعد خصمك مباشرة وتأخذ زرًا عن كل خانة، أو تشتري إحدى الرقع الثلاث التالية في الدائرة: تدفع أزرارها وتضعها حيث تتسع (مدوّرة أو مقلوبة) وتتقدم بقدر وقتها. عند تجاوز خانة الدخل تأخذ أزرار رقعك؛ وعند تجاوز خانة الجلد تأخذ رقعة 1×1 تضعها فورًا. أول من يملأ مربعًا 7×7 ينال 7 نقاط إضافية. عند وصول الاثنين للنهاية تُحسب الأزرار مع المكافأة ناقص 2 عن كل خانة فارغة؛ وعند التعادل يفوز من وصل أولًا.',
 ]
 UI_RULES = [
-    'Tap one of the three patch cards: a ghost of it appears on your quilt in a good spot. Tap a square to move it there, turn it with ↺ ↻ and mirror it with ⇋ (or select your patch in the toolbar and press R, Shift+R or F), then press ✓. Or press Advance to move just past your rival for buttons. Use “Rival’s quilt” to look at the other quilt.',
-    'Toca una de las tres cartas de parche: aparece una sombra en tu colcha en un buen sitio. Toca una casilla para moverla, gírala con ↺ ↻ y voltéala con ⇋ (o selecciona tu parche en la barra y pulsa R, Mayús+R o F), y pulsa ✓. O pulsa Avanzar para pasar a tu rival y ganar botones. Usa «Colcha rival» para ver la otra colcha.',
-    'Touchez l’une des trois cartes de pièce : son ombre apparaît sur votre patchwork à un bon endroit. Touchez une case pour la déplacer, tournez-la avec ↺ ↻ et retournez-la avec ⇋ (ou sélectionnez votre pièce dans la barre et appuyez sur R, Maj+R ou F), puis ✓. Ou appuyez sur Avancer pour dépasser votre rival contre des boutons. « Patchwork rival » montre l’autre patchwork.',
-    'Tippe auf eine der drei Flickenkarten: Ein Schatten erscheint an einer guten Stelle deiner Decke. Tippe auf ein Feld, um ihn dorthin zu schieben, drehe mit ↺ ↻ und spiegle mit ⇋ (oder wähle deinen Flicken in der Leiste und drücke R, Umschalt+R oder F), dann ✓. Oder drücke Vorrücken, um für Knöpfe am Gegner vorbeizuziehen. „Decke des Gegners“ zeigt die andere Decke.',
-    'Toque numa das três cartas de retalho: aparece uma sombra na sua colcha num bom lugar. Toque numa casa para movê-la, gire com ↺ ↻ e espelhe com ⇋ (ou selecione o retalho na barra e pressione R, Shift+R ou F) e pressione ✓. Ou pressione Avançar para passar o rival e ganhar botões. Use «Colcha rival» para ver a outra colcha.',
-    '点击三张补丁卡之一：它的虚影会出现在你拼布板的合适位置。点击格子移动它，用 ↺ ↻ 旋转、⇋ 翻面（或在工具栏选中补丁后按 R、Shift+R 或 F），然后按 ✓。也可以按“前进”越过对手换取纽扣。用“对手的拼布”查看另一块拼布。',
-    'तीन पैबंद-कार्डों में से किसी को छुएँ: रज़ाई पर अच्छी जगह उसकी छाया दिखेगी। खाना छूकर उसे खिसकाएँ, ↺ ↻ से घुमाएँ और ⇋ से उलटें (या टूलबार में पैबंद चुनकर R, Shift+R या F दबाएँ), फिर ✓ दबाएँ। या बटनों के लिए विरोधी से आगे जाने को आगे बढ़ें दबाएँ। “विरोधी की रज़ाई” से दूसरी रज़ाई देखें।',
-    'المس إحدى بطاقات الرقع الثلاث: يظهر ظلها على لحافك في مكان مناسب. المس خانة لتحريكها، وأدرها بـ ↺ ↻ واقلبها بـ ⇋ (أو حدد رقعتك في الشريط واضغط R أو Shift+R أو F)، ثم اضغط ✓. أو اضغط تقدّم لتتجاوز خصمك مقابل أزرار. استخدم «لحاف الخصم» لرؤية اللحاف الآخر.',
+    'Choose a highlighted patch, or advance to collect buttons. Each card shows its button cost (◉), time (⧗), and income (+) per income space. Tap a marked square to move the preview, use ↺ ⇋ ↻ to rotate or mirror it, and tap ✓ to buy and place it. Tap an empty square to place a leather patch. Use “Rival’s quilt” to inspect the other quilt.',
+    'Elige un parche resaltado o avanza para ganar botones. Cada carta muestra su coste en botones (◉), su tiempo (⧗) y lo que aporta por casilla de ingresos (+). Toca una casilla marcada para mover la vista previa, usa ↺ ⇋ ↻ para girarla o voltearla y toca ✓ para comprar y colocar el parche. Coloca el cuero en una casilla vacía. Usa «Colcha rival» para ver la otra colcha.',
+    'Choisissez une pièce en surbrillance ou avancez pour gagner des boutons. Les cartes indiquent le coût en boutons (◉), le temps (⧗) et le revenu (+) à chaque case de revenu. Touchez une case marquée pour déplacer l’aperçu, utilisez ↺ ⇋ ↻ pour tourner ou retourner la pièce, puis ✓ pour l’acheter et la poser. Posez le cuir sur une case vide. « Patchwork rival » montre l’autre patchwork.',
+    'Wähle einen markierten Flicken oder rücke vor, um Knöpfe zu erhalten. Jede Karte zeigt Knopfkosten (◉), Zeit (⧗) und Ertrag pro Einkommensfeld (+). Tippe auf ein markiertes Feld, um die Vorschau zu verschieben, nutze ↺ ⇋ ↻ zum Drehen oder Spiegeln und tippe zum Kaufen und Legen auf ✓. Lege Leder auf ein freies Feld. „Decke des Gegners“ zeigt die andere Decke.',
+    'Escolha um retalho destacado ou avance para ganhar botões. Cada carta mostra o custo em botões (◉), o tempo (⧗) e o rendimento (+) por casa de renda. Toque numa casa marcada para mover a prévia, use ↺ ⇋ ↻ para girar ou espelhar e toque em ✓ para comprar e colocar. Coloque o couro numa casa vazia. Use «Colcha rival» para ver a outra colcha.',
+    '选择高亮的补丁，或前进赚取纽扣。每张卡标明纽扣费用（◉）、时间（⧗）和每个收入格的收益（+）。点标记格移动预览，用 ↺ ⇋ ↻ 旋转或翻面，点 ✓ 购买并放置。皮革补丁放在空格上。用“对手的拼布”查看另一块拼布。',
+    'उभरा हुआ पैबंद चुनें या बटन पाने के लिए आगे बढ़ें। कार्ड पर बटन में कीमत (◉), समय (⧗) और हर आय-खाने की आय (+) है। झलक खिसकाने के लिए चिह्नित खाना छुएँ, ↺ ⇋ ↻ से घुमाएँ या पलटें और ख़रीदकर रखने के लिए ✓ छुएँ। चमड़े का पैबंद ख़ाली खाने पर रखें। “विरोधी की रज़ाई” से दूसरी रज़ाई देखें।',
+    'اختر رقعة مميزة أو تقدّم لكسب الأزرار. تعرض كل بطاقة كلفتها بالأزرار (◉) ووقتها (⧗) وعائدها (+) عند كل خانة دخل. المس خانة محددة لنقل المعاينة، واستعمل ↺ ⇋ ↻ للتدوير أو القلب، ثم ✓ للشراء والوضع. ضع رقعة الجلد في خانة فارغة. استخدم «لحاف الخصم» لرؤية اللحاف الآخر.',
 ]
 TEXTS = {
     'amber': ['Amber', 'Ámbar', 'Ambre', 'Bernstein', 'Âmbar', '琥珀', 'अंबर', 'كهرماني'],
     'jade': ['Jade', 'Jade', 'Jade', 'Jade', 'Jade', '翠玉', 'जेड', 'يشمي'],
-    'seat_name': ['{color} · {name}'] * 8,
-    'you': ['{name} (you)', '{name} (tú)', '{name} (vous)', '{name} (du)', '{name} (você)', '{name}（你）', '{name} (आप)', '{name} (أنت)'],
-    'player': ['Player {n}', 'Jugador {n}', 'Joueur {n}', 'Spieler {n}', 'Jogador {n}', '玩家{n}', 'खिलाड़ी {n}', 'اللاعب {n}'],
     'leather': ['Leather patch', 'Parche de cuero', 'Pièce de cuir', 'Lederflicken', 'Retalho de couro', '皮革补丁', 'चमड़े का पैबंद', 'رقعة جلد'],
     'patch_name': ['Patch of {n} squares', 'Parche de {n} casillas', 'Pièce de {n} cases', 'Flicken mit {n} Feldern', 'Retalho de {n} casas', '{n} 格补丁', '{n} खानों का पैबंद', 'رقعة من {n} خانات'],
     'quilt_of': ['Quilt of {name}', 'Colcha de {name}', 'Patchwork de {name}', 'Decke von {name}', 'Colcha de {name}', '{name}的拼布', '{name} की रज़ाई', 'لحاف {name}'],
     'buy_label': ['Choose this patch: {cost} buttons, {time} time, +{income} income', 'Elegir este parche: {cost} botones, {time} de tiempo, +{income} de ingresos', 'Choisir cette pièce : {cost} boutons, {time} de temps, +{income} de revenu', 'Diesen Flicken wählen: {cost} Knöpfe, {time} Zeit, +{income} Einkommen', 'Escolher este retalho: {cost} botões, {time} de tempo, +{income} de renda', '选择这块补丁：{cost} 纽扣，时间 {time}，收入 +{income}', 'यह पैबंद चुनें: {cost} बटन, {time} समय, +{income} आय', 'اختر هذه الرقعة: {cost} أزرار، وقت {time}، دخل +{income}'],
-    'cannot_afford': ['Too expensive: {cost} buttons, {time} time, +{income} income', 'Demasiado caro: {cost} botones, {time} de tiempo, +{income}', 'Trop cher : {cost} boutons, {time} de temps, +{income}', 'Zu teuer: {cost} Knöpfe, {time} Zeit, +{income}', 'Caro demais: {cost} botões, {time} de tempo, +{income}', '买不起：{cost} 纽扣，时间 {time}，收入 +{income}', 'बहुत महँगा: {cost} बटन, {time} समय, +{income}', 'باهظة: {cost} أزرار، وقت {time}، +{income}'],
     'price_line': ['◉ {cost}   ⧗ {time}   +{income}', '◉ {cost}   ⧗ {time}   +{income}', '◉ {cost}   ⧗ {time}   +{income}', '◉ {cost}   ⧗ {time}   +{income}', '◉ {cost}   ⧗ {time}   +{income}', '◉ {cost}   ⧗ {time}   +{income}', '◉ {cost}   ⧗ {time}   +{income}', '◉ {cost}   ⧗ {time}   +{income}'],
-    'circle_left': ['{count} more in the circle', '{count} más en el círculo', 'encore {count} dans le cercle', 'noch {count} im Kreis', 'mais {count} no círculo', '圆圈中还有 {count} 块', 'घेरे में {count} और', '{count} أخرى في الدائرة'],
     'leather_here': ['Place the leather patch on square {square}', 'Colocar el cuero en la casilla {square}', 'Poser le cuir sur la case {square}', 'Lederflicken auf Feld {square}', 'Colocar o couro na casa {square}', '把皮革补丁放在第 {square} 格', 'चमड़ा खाना {square} पर रखें', 'ضع الجلد على الخانة {square}'],
     'hint_leather': ['Tap an empty square for your leather patch', 'Toca una casilla vacía para tu parche de cuero', 'Touchez une case vide pour votre pièce de cuir', 'Tippe auf ein leeres Feld für deinen Lederflicken', 'Toque numa casa vazia para o retalho de couro', '点击空格放皮革补丁', 'चमड़े के पैबंद के लिए ख़ाली खाना छुएँ', 'المس خانة فارغة لرقعة الجلد'],
     'ghost_ok': ['Your patch of {n} squares fits here', 'Tu parche de {n} casillas cabe aquí', 'Votre pièce de {n} cases tient ici', 'Dein Flicken mit {n} Feldern passt hier', 'Seu retalho de {n} casas cabe aqui', '你的 {n} 格补丁可以放这里', 'आपका {n} खानों का पैबंद यहाँ समाता है', 'رقعتك من {n} خانات تتسع هنا'],
@@ -68,8 +63,15 @@ TEXTS = {
     'mirror': ['Mirror patch', 'Voltear parche', 'Retourner la pièce', 'Flicken spiegeln', 'Espelhar retalho', '翻转补丁', 'पैबंद उलटें', 'اقلب الرقعة'],
     'place_label': ['Place patch', 'Colocar parche', 'Poser la pièce', 'Flicken legen', 'Colocar retalho', '放置补丁', 'पैबंद रखें', 'ضع الرقعة'],
     'cancel': ['Cancel', 'Cancelar', 'Annuler', 'Abbrechen', 'Cancelar', '取消', 'रद्द करें', 'إلغاء'],
-    'hint_place': ['Tap a square to move it, ↺ ⇋ ↻ to turn or mirror, then ✓', 'Toca una casilla para moverlo, ↺ ⇋ ↻ para girar o voltear, y ✓', 'Touchez une case pour la déplacer, ↺ ⇋ ↻ pour tourner, puis ✓', 'Feld antippen zum Schieben, ↺ ⇋ ↻ zum Drehen, dann ✓', 'Toque numa casa para mover, ↺ ⇋ ↻ para girar, depois ✓', '点格子移动，↺ ⇋ ↻ 旋转或翻面，再按 ✓', 'खिसकाने को खाना छुएँ, ↺ ⇋ ↻ घुमाने को, फिर ✓', 'المس خانة لتحريكها، ↺ ⇋ ↻ للتدوير، ثم ✓'],
-    'hint_blocked': ['It does not fit there: move, turn or mirror it', 'No cabe ahí: muévelo, gíralo o voltéalo', 'Elle ne tient pas : déplacez, tournez ou retournez', 'Passt dort nicht: schieben, drehen oder spiegeln', 'Não cabe aí: mova, gire ou espelhe', '这里放不下：移动、旋转或翻面', 'यहाँ नहीं समाता: खिसकाएँ, घुमाएँ या उलटें', 'لا تتسع هنا: حرّكها أو أدرها أو اقلبها'],
+    'hint_place': ['Tap a dot to move the patch, then ✓ to place', 'Toca un punto para moverlo y ✓ para colocarlo', 'Point : déplacer la pièce. ✓ : la poser.', 'Punkt: Flicken verschieben. ✓: legen.', 'Toque num ponto para mover e em ✓ para colocar', '点圆点移动补丁，点 ✓ 放置', 'खिसकाने के लिए बिंदु छुएँ, रखने के लिए ✓', 'المس نقطة لنقل الرقعة، ثم ✓ لوضعها'],
+    'hint_blocked': ['No fit at this angle. Rotate or mirror the patch.', 'Así no cabe. Gira o voltea el parche.', 'La pièce ne tient pas. Tournez-la ou retournez-la.', 'Passt so nicht. Drehe oder spiegle den Flicken.', 'Assim não cabe. Gire ou espelhe o retalho.', '此方向放不下，请旋转或翻面。', 'यहाँ नहीं समाता। पैबंद घुमाएँ या पलटें।', 'لا تتسع بهذا الاتجاه. أدر الرقعة أو اقلبها.'],
+    'too_costly': ['Too expensive', 'Muy caro', 'Trop cher', 'Zu teuer', 'Caro demais', '买不起', 'बहुत महँगा', 'باهظة'],
+    'no_room': ['No room', 'Sin espacio', 'Pas de place', 'Kein Platz', 'Sem espaço', '放不下', 'जगह नहीं', 'لا مكان'],
+    'no_patches': ['The patch market is empty', 'El mercado se agotó', 'Le marché est vide', 'Der Markt ist leer', 'O mercado está vazio', '市场已无补丁', 'पैबंद बाज़ार ख़ाली है', 'سوق الرقع فارغ'],
+    'early_end': ['Match ended early', 'Partida terminada antes de tiempo', 'Partie terminée plus tôt', 'Spiel vorzeitig beendet', 'Partida encerrada antes da hora', '对局提前结束', 'मैच जल्दी समाप्त हुआ', 'انتهت المباراة مبكرًا'],
+    'last_advance': ['{name} advanced for +{count} buttons', '{name} avanzó por +{count} botones', '{name} avance : +{count} boutons', '{name} rückt vor: +{count} Knöpfe', '{name} avançou e ganhou +{count} botões', '{name}前进，获得 {count} 颗纽扣', '{name} आगे बढ़े, +{count} बटन', 'تقدّم {name} وكسب +{count} أزرار'],
+    'last_buy': ['{name} bought and placed a patch', '{name} compró y colocó un parche', '{name} a acheté et posé une pièce', '{name} hat einen Flicken gekauft und gelegt', '{name} comprou e colocou um retalho', '{name}购买并放置了补丁', '{name} ने पैबंद ख़रीदकर रखा', 'اشترى {name} رقعة ووضعها'],
+    'last_leather': ['{name} placed a leather patch', '{name} colocó un parche de cuero', '{name} a posé une pièce de cuir', '{name} hat einen Lederflicken gelegt', '{name} colocou um retalho de couro', '{name}放置了皮革补丁', '{name} ने चमड़े का पैबंद रखा', 'وضع {name} رقعة جلد'],
     'advance_button': ['Advance (+{count} buttons)', 'Avanzar (+{count} botones)', 'Avancer (+{count} boutons)', 'Vorrücken (+{count} Knöpfe)', 'Avançar (+{count} botões)', '前进（+{count} 纽扣）', 'आगे बढ़ें (+{count} बटन)', 'تقدّم (+{count} أزرار)'],
     'advance_label': ['Advance past your rival for {count} buttons', 'Avanzar más allá de tu rival por {count} botones', 'Avancer devant votre rival pour {count} boutons', 'Am Gegner vorbei für {count} Knöpfe', 'Avançar além do rival por {count} botões', '越过对手，获得 {count} 颗纽扣', 'विरोधी से आगे बढ़ें, {count} बटन लें', 'تقدّم بعد خصمك مقابل {count} أزرار'],
     'hint_pick': ['Tap a patch card, or advance for buttons', 'Toca una carta de parche o avanza por botones', 'Touchez une carte de pièce ou avancez pour des boutons', 'Tippe auf eine Flickenkarte oder rücke für Knöpfe vor', 'Toque numa carta de retalho ou avance por botões', '点补丁卡，或前进换纽扣', 'पैबंद कार्ड छुएँ, या बटनों के लिए आगे बढ़ें', 'المس بطاقة رقعة أو تقدّم مقابل أزرار'],
@@ -223,7 +225,9 @@ PLACE_OK = (SVG.format('0 0 72 72') + '<circle cx="36" cy="36" r="33" fill="#2f6
 CARD = SVG.format('0 0 190 124') + '<rect x="2" y="2" width="186" height="120" rx="12" fill="none" stroke="#e9c46a" stroke-width="3" stroke-dasharray="9 6"/></svg>'
 CARD_ON = SVG.format('0 0 190 124') + '<rect x="2" y="2" width="186" height="120" rx="12" fill="#e9c46a" fill-opacity=".14" stroke="#fff1c4" stroke-width="5"/></svg>'
 SPOT = SVG.format('0 0 46 46') + '<rect x="5" y="5" width="36" height="36" rx="6" fill="#e9c46a" fill-opacity=".2" stroke="#e9c46a" stroke-width="2.5" stroke-dasharray="5 4"/></svg>'
-CLEAR = SVG.format('0 0 10 10') + '<rect width="10" height="10" fill="#ffffff" fill-opacity=".01"/></svg>'
+ANCHOR = SVG.format('0 0 46 46') + '<circle cx="23" cy="23" r="4.5" fill="#fff3bb" stroke="#3a2c22" stroke-width="1.5"/></svg>'
+ANCHOR_ON = SVG.format('0 0 46 46') + '<circle cx="23" cy="23" r="7" fill="#fff3bb" stroke="#3a2c22" stroke-width="2"/></svg>'
+LAST_STITCH = SVG.format('0 0 44 44') + '<path d="M6 17V6h11" fill="none" stroke="#fff2a4" stroke-width="3" stroke-linecap="round"/></svg>'
 
 
 def uri(svg):
@@ -235,7 +239,8 @@ def asset(svg):
 
 
 def specification():
-    assets = {'quiltart': asset(quilt_svg()), 'card': asset(CARD), 'card_on': asset(CARD_ON), 'spot': asset(SPOT), 'clear': asset(CLEAR),
+    assets = {'quiltart': asset(quilt_svg()), 'card': asset(CARD), 'card_on': asset(CARD_ON), 'spot': asset(SPOT),
+              'anchor': asset(ANCHOR), 'anchor_on': asset(ANCHOR_ON), 'last_stitch': asset(LAST_STITCH),
               'rot_cw': asset(arrow_svg(True)), 'rot_ccw': asset(arrow_svg(False)), 'mirror': asset(MIRROR), 'place_ok': asset(PLACE_OK),
               'spool': asset(SPOOL)}
     for i in range(34):
@@ -246,16 +251,17 @@ def specification():
              'handle': {'shape': 'image', 'width': 64, 'height': 64, 'asset': 'spool', 'action_outline': 'rect'}}
     server = (DEST / f'{KIND}.server.js').read_text()
     shared = server[server.index('// ---- shared rules'):server.index('// ---- end shared rules ----')]
-    return {'format': 'buildplay-ui', 'version': 1, 'viewport': {'width': 600, 'height': 880},
+    return {'format': 'buildplay-ui', 'version': 1, 'viewport': {'width': 468, 'height': 798},
             'motion': {'move_ms': 600, 'turn_pause_ms': 450},
             'assets': assets,
             'boards': [
-                {'id': 'hud', 'kind': 'zone', 'x': 0, 'y': 0, 'width': 600, 'height': 96, 'color': '#241a14', 'line_color': '#241a14'},
-                {'id': 'track', 'kind': 'zone', 'x': 0, 'y': 96, 'width': 600, 'height': 44, 'color': '#2c2119', 'line_color': '#2c2119'},
-                {'id': 'market', 'kind': 'zone', 'x': 0, 'y': 140, 'width': 600, 'height': 190, 'color': '#241a14', 'line_color': '#241a14'},
-                {'id': 'quilt', 'kind': 'grid', 'x': 93, 'y': 336, 'width': 414, 'height': 414, 'rows': 9, 'columns': 9,
+                {'id': 'hud', 'kind': 'zone', 'x': 0, 'y': 0, 'width': 468, 'height': 87, 'color': '#241a14', 'line_color': '#241a14'},
+                {'id': 'track', 'kind': 'zone', 'x': 0, 'y': 87, 'width': 468, 'height': 45, 'color': '#2c2119', 'line_color': '#2c2119'},
+                {'id': 'market', 'kind': 'zone', 'x': 0, 'y': 132, 'width': 468, 'height': 118, 'color': '#241a14', 'line_color': '#241a14'},
+                {'id': 'actions', 'kind': 'zone', 'x': 0, 'y': 250, 'width': 468, 'height': 48, 'color': '#241a14', 'line_color': '#241a14'},
+                {'id': 'quilt', 'kind': 'grid', 'x': 27, 'y': 323, 'width': 414, 'height': 414, 'rows': 9, 'columns': 9,
                  'color': '#3a2c22', 'alternate_color': '#3a2c22', 'line_color': '#3a2c22'},
-                {'id': 'tools', 'kind': 'zone', 'x': 0, 'y': 756, 'width': 600, 'height': 124, 'color': '#241a14', 'line_color': '#241a14'}],
+                {'id': 'tools', 'kind': 'zone', 'x': 0, 'y': 739, 'width': 468, 'height': 59, 'color': '#241a14', 'line_color': '#241a14'}],
             'piece_types': types,
             'strings': strings(),
             'ui_code': 'const SOURCE_STRINGS=' + json.dumps(strings(), ensure_ascii=False) + ';\n' + shared + '\n' +

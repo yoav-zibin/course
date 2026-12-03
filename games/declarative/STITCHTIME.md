@@ -71,13 +71,18 @@ track with income and leather marks, and placing with a ghost preview.
 - Patches are drawn square by square in original fabrics, with buttons on
   their income squares, so any turn or mirror needs no extra pictures (the
   platform limits the number and size of pictures).
-- Tap a card: a ghost appears on your quilt in a good spot. Tap a square to
-  move it, ↺ ↻ to turn and ⇋ to mirror (72-unit buttons); if a turn makes it
-  not fit, it hops to the nearest spot that does. Or select the spool and use
-  the host's rotate and flip tools (R, Shift+R, F). ✓ places it.
-- "Advance (+N buttons)" is one big button with its words inside. Leather
-  patches: every empty square is offered. "Rival's quilt" shows the other quilt.
-- The end shows the winner and each player's score breakdown.
+- The market highlights patches the active player can both buy and fit.
+  Unavailable cards distinguish cost from lack of space. Advancing for buttons
+  and viewing the rival quilt are beside the market.
+- A selected card previews the patch at a legal anchor. Marked squares show
+  where the current orientation fits. Rotate or mirror with the on-board
+  tools, or select the spool and use R, Shift+R or F. Confirm with ✓ or cancel
+  to return to the market. The rival quilt offers inspection only.
+- The header names the active color and reports the last action. Corner marks
+  identify the last patch on its quilt, and empty squares are marked when
+  placing leather.
+- A scored ending shows both score breakdowns and the first-to-finish
+  tiebreak when needed. Early platform endings omit the quilt scores.
 
 ## Tests
 
