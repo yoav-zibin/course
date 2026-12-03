@@ -4075,3 +4075,24 @@ seven-card variant.
 [tonk-v1]: https://buildplay.fun/games/f01a6e81-e626-47f7-984f-42902dbebe46/versions/1
 [tonk-pagat]: https://www.pagat.com/rummy/tonk.html
 [tonk-bicycle]: https://bicyclecards.com/how-to-play/tunk/
+
+### Shogun v2
+
+Export the [pinned v1 authoring package][shogun-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` with the seven
+authored locales, `unit_tests.json`, `rules.txt` and `ui_instructions.txt`.
+Write JSON with sorted keys, two-space indentation and UTF-8 text.
+Preserve the server source's internal line endings and end each export with
+one newline. Apply [shogun-v1.patch](shogun-v1.patch) with `patch -p1`.
+The [authored package](../declarative/shogun.json) embeds the
+[reducer](../declarative/shogun_ui.js) preceded by its English string table.
+
+The map draws the authoritative links between regions, highlights available
+deployments and attacks, and records battle totals and territory changes.
+The rules explain the existing two- to four-player BuildPlay variant,
+including eight turns each, defender-favored combat ties, and scoring from
+stars and units. Dirk Henn’s tabletop rules use action planning and a battle
+tower. [Queen Games rulebook][shogun-queen]
+
+[shogun-v1]: https://buildplay.fun/games/de7cd21e-907b-4bec-8124-8c31ff32ae42/versions/1
+[shogun-queen]: https://rules.queen-games.com/shogun_en.pdf
