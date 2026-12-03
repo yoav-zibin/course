@@ -1648,3 +1648,23 @@ retains BuildPlay’s published draw rules.
 [Published v9](https://buildplay.fun/games/98ce6990-74bf-49c9-a830-c11c0a4af1ee/versions/9)
 · [BEAD’s Six Men’s Morris rules](https://www.bead.game/games/traditional/six-men-s-morris)
 · [UC Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/games.php?game=ninemensmorris)
+
+For Shisima v7 (`95fba15d-bd9c-44b4-a392-0178839eb7c4`), export the
+pinned v6 authoring package. Write the server code, UI code and instructions
+to `server.js`, `ui.js` and `ui_instructions.txt`. Serialize the rest of
+`declarative_ui` as `presentation.json`, the approved examples and schemas
+as `unit_tests.json`, and the seven authored translations as
+`translations.json`. Use sorted two-space UTF-8 JSON and a single trailing
+newline in every file. Apply `shisima-v6.patch` with `patch -p1` and restore
+the changed fields.
+
+The compact octagon aligns the paths and points and supports tap-to-slide
+and drag. It identifies the active player, legal sources and destinations,
+the last slide, and the result. Stable stone IDs preserve motion in replay,
+and the rules report an explicit outcome on forfeit. Play keeps the published
+two-player ring and spokes, three in a line through the centre, and the
+threefold repetition and 200-slide draw rules.
+[Published v6](https://buildplay.fun/games/95fba15d-bd9c-44b4-a392-0178839eb7c4/versions/6)
+· [Children’s Museum Houston](https://www.cmhouston.org/games/shisima)
+· [Paukwa](https://www.paukwa.or.ke/story-series/kegames/shisima/)
+· [NewVenture Games](https://newventuregames.com/products/shisima)
