@@ -5351,3 +5351,11 @@ BuildPlay retains its explicit no-castling rule and 300-half-move draw limit.
 The repair filters false checks and king captures, corrects the pawn rules,
 and adds centered square targets, legal-move markers, turn and outcome
 labels, and feedback about the last accepted move.
+
+### Monochromatic Chess v3
+
+Export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/f198a394-e6d1-407f-b839-4f625a060057/versions/2)
+as `ui.js` and apply [monochromatic-chess-v2.patch](monochromatic-chess-v2.patch)
+with `patch -p1`. The artwork and markers are passive so the renderer offers
+only the legal square targets and promotion controls as board actions.
