@@ -3232,3 +3232,27 @@ computer storytellers supply a line inspired by the prompt.
 [thread-tale-v2]: https://buildplay.fun/games/96ef7b10-924f-4b78-a512-1f450bfdfa04/versions/2
 [thread-tale-atlas]: https://www.atlas-games.com/pdf_storage/OUAT3RulesWEB.pdf
 [thread-tale-epic]: https://cdn.svc.asmodee.net/production-zygomatic/uploads/2025/04/ASMRSC02EN_ACTIONS_RULES_2024.pdf#page=2
+
+### Tsoro Yematatu v2
+
+Export the reducer from [pinned v1][tsoro-yematatu-v1] as `ui.js`, the
+remaining declarative UI as `presentation.json`, the seven authored
+translations as `translations.json`, and the English interface instructions
+as `ui_instructions.txt`. Use sorted two-space UTF-8 JSON and one final newline
+per file. Apply [tsoro-yematatu-v1.patch](tsoro-yematatu-v1.patch) with
+`patch -p1`. The [maintained package](../declarative/tsoro_yematatu.json)
+includes the result. Rebuild its presentation with
+`python3 tools/build_archived_abstract_games.py tsoro_yematatu`.
+
+The published variant uses the Zimbabwean seven-point triangle, first three in
+a line, adjacent slides or straight jumps over either player's stone, and a
+draw on the third occurrence with the same side to move. [InfoMap's game
+sheet][tsoro-yematatu-infomap] describes the slide-and-jump variant.
+[The Digital Ludeme Project][tsoro-yematatu-ludii] documents the historical
+Zimbabwean triangle and an unrestricted move to the vacancy. The repair centers
+the point hit areas, enables tap and drag movement, names the side to move and
+marks the winning line or repetition draw.
+
+[tsoro-yematatu-v1]: https://buildplay.fun/games/af9e3c51-4157-402f-908e-2d32c79fb1f1/versions/1
+[tsoro-yematatu-infomap]: https://www.infomap.co.za/wp-content/uploads/2016/08/TSORO-A4.pdf
+[tsoro-yematatu-ludii]: https://ludii.games/data.php?gameId=1390

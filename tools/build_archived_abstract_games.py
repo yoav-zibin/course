@@ -342,6 +342,92 @@ def build_graph(kind, package, source):
     }
 
 
+TSORO_STRINGS = {
+    "goal": ("Make three in a row", "Haz tres en raya", "Alignez trois pierres", "Bilde eine Dreierreihe",
+             "Faça três em linha", "将三枚棋子连成一线", "तीन गोटियाँ एक पंक्ति में लगाएँ", "صفّ ثلاث قطع على خط واحد"),
+    "turn": ("{mark} {name} to play", "Turno de {mark} {name}", "À {mark} {name} de jouer",
+             "{mark} {name} ist am Zug", "Vez de {mark} {name}", "轮到 {mark} {name}",
+             "{mark} {name} की बारी", "دور {mark} {name}"),
+    "player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
+    "place_hint": ("Tap a highlighted point", "Toca un punto marcado", "Touchez un point marqué",
+                   "Tippe auf einen markierten Punkt", "Toque num ponto marcado", "点击高亮的点",
+                   "चमकते बिंदु पर टैप करें", "اضغط على نقطة مميزة"),
+    "move_hint": ("Move a highlighted stone", "Mueve una ficha marcada", "Déplacez une pierre marquée",
+                  "Ziehe einen markierten Stein", "Mova uma peça marcada", "移动高亮的棋子",
+                  "चमकती गोटी चलाएँ", "حرّك قطعة مميزة"),
+    "placing": ("Placing stones", "Colocación de fichas", "Pose des pierres", "Steine setzen",
+                "Colocação das peças", "落子阶段", "गोटियाँ रखने का चरण", "مرحلة وضع القطع"),
+    "moving": ("Moving stones", "Movimiento de fichas", "Déplacement des pierres", "Steine ziehen",
+               "Movimento das peças", "移子阶段", "गोटियाँ चलाने का चरण", "مرحلة تحريك القطع"),
+    "winning_line": ("Three in a row", "Tres en raya", "Trois pierres alignées", "Drei in einer Reihe",
+                     "Três em linha", "三子连线", "एक पंक्ति में तीन गोटियाँ", "ثلاث قطع على خط واحد"),
+    "repetition": ("Same position three times", "La misma posición tres veces", "Même position trois fois",
+                   "Gleiche Stellung zum dritten Mal", "Mesma posição três vezes", "同一局面出现三次",
+                   "वही स्थिति तीन बार आई", "تكرر الوضع نفسه ثلاث مرات"),
+    "history": ("Move history", "Historial de jugadas", "Historique des coups", "Zugverlauf",
+                "Histórico de jogadas", "走棋记录", "चालों का इतिहास", "سجل النقلات"),
+    "stone_at": ("{name}'s stone at point {n}", "Ficha de {name} en el punto {n}",
+                 "Pierre de {name} au point {n}", "Stein von {name} auf Punkt {n}",
+                 "Peça de {name} no ponto {n}", "{name} 在第 {n} 点的棋子",
+                 "बिंदु {n} पर {name} की गोटी", "قطعة {name} عند النقطة {n}"),
+    "landing": ("Move to point {n}", "Mover al punto {n}", "Déplacer au point {n}",
+                "Zu Punkt {n} ziehen", "Mover para o ponto {n}", "移到第 {n} 点",
+                "बिंदु {n} पर जाएँ", "حرّك إلى النقطة {n}"),
+}
+TSORO_INSTRUCTIONS = (
+    "Tap a highlighted point to place a stone. To move, drag a highlighted stone to the empty point, or tap the stone and then the empty point.",
+    "Toca un punto marcado para colocar una ficha. Para moverla, arrastra una ficha marcada al punto libre o toca primero la ficha y luego el punto libre.",
+    "Touchez un point marqué pour poser une pierre. Pour la déplacer, faites glisser une pierre marquée vers le point libre ou touchez la pierre puis le point libre.",
+    "Tippe auf einen markierten Punkt, um einen Stein zu setzen. Ziehe einen markierten Stein zum freien Punkt oder tippe erst auf den Stein, dann auf den freien Punkt.",
+    "Toque num ponto marcado para colocar uma peça. Para mover, arraste uma peça marcada até ao ponto livre ou toque na peça e depois no ponto livre.",
+    "点击高亮的点落子。移子时，将高亮的棋子拖到空点，或先点击棋子，再点击空点。",
+    "गोटी रखने के लिए चमकते बिंदु पर टैप करें। चलने के लिए चमकती गोटी को खाली बिंदु तक खींचें, या पहले गोटी और फिर खाली बिंदु पर टैप करें।",
+    "اضغط على نقطة مميزة لوضع قطعة. للتحريك، اسحب قطعة مميزة إلى النقطة الفارغة أو اضغط على القطعة ثم على النقطة الفارغة.",
+)
+
+
+def build_tsoro(package):
+    config = json.loads(package["server_code"].splitlines()[0].removeprefix("const CFG=").removesuffix(";"))
+    source_strings = package["declarative_ui"]["strings"]
+    retained = {"title", "board_draw", "board_finished", "board_position", "board_reserve", "board_wins"}
+    retained.update(key for key in source_strings if key.startswith("server_"))
+    strings = {}
+    for index, locale in enumerate(LOCALES):
+        translation = package["translations"].get(locale)
+        old = source_strings if translation is None else translation["client_strings"]
+        localized = {key: old[key] for key in sorted(retained)}
+        localized.update({key: values[index] for key, values in TSORO_STRINGS.items()})
+        if translation is None:
+            strings = localized
+            package["ui_instructions"] = TSORO_INSTRUCTIONS[index]
+        else:
+            translation["client_strings"] = localized
+            translation["game_ui_rules"] = TSORO_INSTRUCTIONS[index]
+    width, height = 440, 366
+    background = "#3d293a"
+    panel = "#563d50"
+    geometry = {key: config[key] for key in ("positions", "edges", "lines")}
+    source = (PACKAGES / "tsoro_yematatu_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "width": 424, "height": 229,
+             "x": 8, "y": 101, "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "socket": piece("circle", 14, "#e6cfe3"),
+            "first": {**piece("circle", 62, "#f7d499"), "action_outline": "ellipse"},
+            "second": {**piece("circle", 62, "#abcfee"), "action_outline": "ellipse"},
+        },
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(geometry)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -353,7 +439,9 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text())
-        if kind in GRAPH_GAMES:
+        if kind == "tsoro_yematatu":
+            build_tsoro(package)
+        elif kind in GRAPH_GAMES:
             build_graph(kind, package, graph_source)
         else:
             build(kind, package, source)
