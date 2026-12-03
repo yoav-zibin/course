@@ -19,6 +19,8 @@ def rebuild(package, kind, source):
     else:
         spans = []
     shared = "\n".join(code[code.index(a):code.index(b)] for a, b in spans)
+    if kind == "buraco":
+        return buraco_presentation(strings, shared)
     types = {
         "plain": tile(56, 66, "#f8e9d1", 24),
         "red": {**tile(56, 66, "#f8e9d1", 24), "text_color": "#a8485a"},
@@ -41,6 +43,32 @@ def rebuild(package, kind, source):
         "piece_types": types, "strings": strings,
         "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
                    f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + shared + source,
+    }
+
+
+def buraco_presentation(strings, shared):
+    width, height = 480, 524
+    cards = {}
+    for name, face in [("plain", "#fff1d9"), ("selected", "#ffdb83"), ("staged", "#b4dbc8")]:
+        cards[name] = {**tile(49, 52, face, 23), "text_color": "#22362e"}
+        cards[name + "_red"] = {**cards[name], "text_color": "#93293e"}
+    source = (PACKAGES / "buraco_ui.js").read_text(encoding="utf-8")
+    return {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#213d35", "line_color": "#213d35"},
+            {"id": "discard_area", "kind": "zone", "x": 6, "y": 154, "width": 468, "height": 72,
+             "color": "#2d4e43", "line_color": "#668778"},
+            {"id": "team_a_area", "kind": "zone", "x": 6, "y": 226, "width": 232, "height": 74,
+             "color": "#284a3e", "line_color": "#668778"},
+            {"id": "team_b_area", "kind": "zone", "x": 242, "y": 226, "width": 232, "height": 74,
+             "color": "#284a3e", "line_color": "#668778"},
+        ],
+        "piece_types": cards,
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + shared + source,
     }
 
 

@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Buraco v2
+
+Export [pinned v1](https://buildplay.fun/games/29b0a27f-bb27-458e-8a2a-e25fd04a907b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON and final newlines.
+Apply [buraco-v1.patch](buraco-v1.patch) with `patch -p1` and reassemble
+with the original import fields. Regenerate the checked-in presentation with
+`python3 tools/build_archived_meld_projects.py`.
+
+[Copag's rules](https://www.copagloja.com.br/regras-jogos/buraco) and
+[Pagat's variant guide](https://www.pagat.com/rummy/buraco.html) document
+partnerships, open discards, reserve pots, and the natural suited two.
+BuildPlay retains its U.S.-style high-rank sets, opening minimums, scoring
+and three-deal cap. The repair pages through the open discard pile and both
+teams' melds, shows the active seat and deal scores, enforces the opening
+minimum in the staging controls, and lets the computer use natural twos.
+
 ### Boku v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/cbf6eaff-5899-4552-959c-09f1ca70e443/versions/1)
