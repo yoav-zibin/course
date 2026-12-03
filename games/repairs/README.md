@@ -3839,3 +3839,26 @@ scores. The rules view offers the swap only on White’s opening reply.
 [star-v1]: https://buildplay.fun/games/ea216726-5b23-4014-9a35-8d81e1a378ad/versions/1
 [star-rules]: https://drericsilverman.com/2020/02/22/connection-games-ii-y-poly-y-star-and-star/#star
 [star-history]: https://www.gamepuzzles.com/starbook-final.pdf#page=19
+
+### Tapp Tarock v2
+
+Export the [pinned v1 game][tapp-tarock-v1] reducer as `ui.js` and the
+rest of `declarative_ui` as `presentation.json`. Export the seven authored
+locales as `translations.json` and the published rules and interface
+instructions as `rules.txt` and `ui_instructions.txt`. Use sorted two-space
+UTF-8 JSON and a trailing newline for each export. Apply
+[tapp-tarock-v1.patch](tapp-tarock-v1.patch) with `patch -p1`. The maintained
+[package](../declarative/tapp_tarock.json) embeds the
+[reducer](../declarative/tapp_tarock_ui.js) after the English strings.
+
+The compact table names the active seat, shows both talon halves, counts
+selected discards and highlights legal cards. It keeps the last trick
+winner visible and shows the soloist's card points, payments and session
+standings during settlement. It preserves the three-player, three-deal
+Parlett/Babsch profile with a 54-card deck, four bids, a free choice of
+talon half in exchange contracts, and separate Pagat scoring.
+[Parlett's rules][tapp-tarock-parlett] · [Piatnik's card guide][tapp-tarock-piatnik]
+
+[tapp-tarock-v1]: https://buildplay.fun/games/e419284e-5b78-4f2c-87f6-51c755fca209/versions/1
+[tapp-tarock-parlett]: https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=512
+[tapp-tarock-piatnik]: https://www.piatnik.com/ueber-uns/magazin/die-abwechslungsreichen-spielvarianten-des-tarock
