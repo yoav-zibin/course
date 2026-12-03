@@ -44,7 +44,7 @@ const gameUI = {
       scene.labels.push({id, text: value, x, y, font_size, color});
     };
     const piece = (id, type, position, mark) =>
-      scene.pieces.push({id, type, board: 'board', position, ...(mark ? {text: mark} : {})});
+      scene.pieces.push({id, type, board: 'board', position, actions: [], ...(mark ? {text: mark} : {})});
     const path = (id, points, color, width) => scene.paths.push({id, points, color, width});
     const goat = turn === 0;
     const role = text(goat ? 'goats' : 'tigers');

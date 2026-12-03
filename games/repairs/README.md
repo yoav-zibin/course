@@ -3552,7 +3552,14 @@ variant draws when goats cannot move or after 200 plies without a winner.
 See the [Lemery Games rulebook][bagh-chal-lemery] and
 [Baghchaal's rules][bagh-chal-nepal] for the board, phases and capture rules.
 
+### Bagh-Chal v3
+
+Apply [bagh-chal-v2.patch](bagh-chal-v2.patch) to the reducer from
+[pinned v2][bagh-chal-v2]. Board pieces are passive so the legal targets
+receive taps through the visible pieces.
+
 [bagh-chal-v1]: https://buildplay.fun/games/018018d2-edd6-49ef-84b1-9c6cc7b6f535/versions/1
+[bagh-chal-v2]: https://buildplay.fun/games/018018d2-edd6-49ef-84b1-9c6cc7b6f535/versions/2
 [bagh-chal-original]: https://github.com/yoav-zibin/course/blob/0a9c63ce3eaade1a98b20b8499b57210efa44d60/games/declarative/bagh_chal.json
 [bagh-chal-lemery]: https://c.tabletopia.com/games/bagh-chal-the-ancient-game-of-nepal/rules/bagh-chal-rulebook/en
 [bagh-chal-nepal]: https://www.baghchaal.com/rules/
