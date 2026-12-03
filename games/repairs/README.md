@@ -3653,3 +3653,32 @@ movement and captures.
 [bashni-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/bashni.json
 [bashni-publisher]: https://cdn21vek.by/img/galleries/8552/977/5004920_desjatoe_korolevstvo_65f330faa5781.pdf#page=3
 [bashni-freeboardgames]: https://www.freeboardgames.org/en/play/bashni
+
+### Brandeln v2
+
+Export [pinned v1][brandeln-v1] as `server.js`, `ui.js`, and
+`presentation.json` without `ui_code`. Export the seven authored locales as
+`translations.json` and the [original approved examples and schemas][brandeln-original]
+as `unit_tests.json`. Use sorted two-space UTF-8 JSON and a final newline for
+each JSON export. Apply [brandeln-v1.patch](brandeln-v1.patch) with `patch -p1`.
+The maintained sources are [the package](../declarative/brandeln.json) and
+[the reducer](../declarative/brandeln_ui.js).
+
+The compact table explains each bid's trick target, names the soloist and
+trump, and shows the last trick and its winner. Legal cards have centered
+tap targets and passive artwork. At the finish the table names the winning
+side and keeps the final scores and trick visible.
+
+BuildPlay uses four seats, one seven-trick deal, five contracts, compulsory
+following, trumping when void and beating the trick when possible. The top
+trumps are jack and seven. A single bidding pass around the table and a
+forced Brändl for the first seat after four passes are part of this variant.
+See [Pierer][brandeln-pierer] and [ASS Altenburger][brandeln-ass] for the
+historical bidding and card play and [HowTo.Cards][brandeln-variant] for
+the five-contract variant.
+
+[brandeln-v1]: https://buildplay.fun/games/318ea94f-de34-4d1c-bf51-fb3d72d6a1d5/versions/1
+[brandeln-original]: https://github.com/yoav-zibin/course/blob/c8ca800b3aa5a8311e6dc2b96e27eb2ee822b8a6/games/declarative/brandeln.json
+[brandeln-pierer]: https://pierer.de-academic.com/127692/Brandeln
+[brandeln-ass]: https://www.spielkarten.com/wp-content/uploads/2019/07/22501345_365erSpielesammlung.pdf#page=36
+[brandeln-variant]: https://howto.cards/de/brandeln/

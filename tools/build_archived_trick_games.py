@@ -74,10 +74,10 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"german_whist", "mouche"}:
+    if kind in {"brandeln", "german_whist", "mouche"}:
         ui = package["declarative_ui"]
         authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
-        words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind == "german_whist")
+        words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind != "mouche")
         ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
         return
 
@@ -139,8 +139,6 @@ def rebuild(kind, package, source):
         settings["exchange"] = kind
     if kind in CONTRACT_GAMES:
         settings.update(contract=kind, team_scores=kind != "brandeln")
-        if kind == "brandeln":
-            settings["bid_names"] = ["", "Brändl", "Brand", "Bettel", "Mord", "Herrenmord"]
     if kind in AUCTION_GAMES:
         settings.update(auction=True, uses_points=kind in TAROT_GAMES | {"coinche"})
     if kind == "chicago":
