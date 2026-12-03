@@ -1227,3 +1227,21 @@ harbor variant, with one die, mandatory purchases, paired-berth fees, dispatches
 customs passes, and a cash-first result at the first unpaid bill.
 [Published Lantern Quay v3](https://buildplay.fun/games/5ee31421-4059-4a2c-83f8-54deeb5cd5cb/versions/3) ·
 [Hasbro's Monopoly rules](https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/8A23D51B5056900B10D5D32DB7705A7D.pdf#page=3)
+
+For Chase the Ace v3 (`bcac053c-a452-49e7-8736-899302470e31`), export the
+pinned authoring package. Extract `server.js`, `ui.js` (the package's
+`ui_code`), `rules.txt`, and `ui_instructions.txt` as text. Serialize
+`boards.json`, `piece_types.json`, `strings.json`, `viewport.json`, the
+approved examples and schemas (`unit_tests.json`), and the seven authored
+translations (`translations.json`) as sorted two-space UTF-8 JSON. End each
+file with a newline and apply `chase-the-ace-v3.patch` with `patch -p1` to
+build v4.
+
+The shorter table shows the active seat, named actions, lives, the previous
+showdown, and both cards at the end. King-block feedback survives the end of
+the round. New deals use the platform's match randomness to keep other
+players' cards private. BuildPlay gives two players three lives, alternates
+the opener, allows either player to swap with the other, and declares a
+draw if both lose their last life on the same round.
+[Published Chase the Ace v3](https://buildplay.fun/games/bcac053c-a452-49e7-8736-899302470e31/versions/3) ·
+[Pagat's Cuckoo rules and tie variants](https://www.pagat.com/cuckoo/cuckoo.html)
