@@ -18,6 +18,8 @@ import {dragPosition} from './dragPosition';
 import {projectCanvas,scenePoint} from './boardInputGeometry';
 import {useBoardInput,type BoardInputResult} from './BoardInput';
 import {pieceAnimation,STATIC_PIECE_Z_MAX} from './pieceAnimations';
+import {animateMoveScene,moveSoundForScene} from './moveFeedback';
+import {playGameMoveSound,unlockGameSounds} from './gameSound';
 
 export type GameRendererProps = {
   spec: unknown;
@@ -43,6 +45,7 @@ export type GameRendererProps = {
   };
   frameHeight?: number;
   fillFrame?: boolean;
+  soundEnabled?: boolean;
 };
 
 const copy = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
@@ -79,7 +82,7 @@ type Gesture = {
 };
 type Display = {scene: Scene; previous: Scene; animate: boolean; serial: number; replay:boolean;ghosts:Piece[];inferGroups?:boolean;moves?:Map<string,MoveTrack>;tracks?:Map<string,SceneTrack>;started?:number};
 
-function Renderer({spec, message, presentationHistory, onMove, onError, deliveryKey,onAnimationStateChange,onScene,showToolbar=true,showDestinationsAfterSelection=false,publicView=false,omitPieceId,boardPresentation,frameHeight,fillFrame=false}: GameRendererProps & {spec: GameSpec}) {
+function Renderer({spec, message, presentationHistory, onMove, onError, deliveryKey,onAnimationStateChange,onScene,showToolbar=true,showDestinationsAfterSelection=false,publicView=false,omitPieceId,boardPresentation,frameHeight,fillFrame=false,soundEnabled=false}: GameRendererProps & {spec: GameSpec}) {
   const [display, setDisplay] = useState<Display>({scene: {}, previous: {}, animate: false, serial: 0,replay:false,ghosts:[]});
   const [error, setError] = useState('');
   const [ready, setReady] = useState(false);
@@ -98,6 +101,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   const [,setGestureTick]=useState(0);
   const dimensions = useWindowDimensions();
   const callbacks = useRef({onMove,onError,onAnimationStateChange,onScene}); callbacks.current = {onMove,onError,onAnimationStateChange,onScene};
+  const soundEnabledRef = useRef(soundEnabled); soundEnabledRef.current = soundEnabled;
   const alive = useRef(true), revision = useRef(0), renderedRevision = useRef(-1), sent = useRef(false);
   const local = useRef<Json>(null), latest = useRef<StateMessage | null>(null), lastPaint = useRef<StateMessage | null>(null);
   const sceneRef = useRef<Scene>({}), queue = useRef(Promise.resolve());
@@ -222,6 +226,12 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
         return mark&&piece.type===mark?{...piece,animation:{kind:'pulse',key:`battleship-shot-${moveCount}-${piece.id}`,duration_ms:620}}:piece;
       });
     }
+    if(newMove&&typeof moveCount==='number'){
+      const before=sceneRef.current;
+      const decorated=animateMoveScene(spec,before,next,moveCount);
+      next.pieces=decorated.pieces;
+      if(soundEnabledRef.current)playGameMoveSound(moveSoundForScene(spec,before,next));
+    }
     // A host may provide an equivalent control outside the board. Omit its
     // board counterpart from both rendering and hit testing.
     if (omitPieceId && next.pieces) next.pieces = next.pieces.filter(piece => piece.id !== omitPieceId);
@@ -266,7 +276,8 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       timelineGhosts=plan.ghosts;
       timelineDuration=plan.duration;
     }
-    animate=animate||newShot;
+    const genericMoveFeedback=newMove&&!animate;
+    animate=animate||newShot||newMove;
     if (result.timeline) lastTimelineKey.current=result.timeline.key;
     animate=animate && !current.current.reducedMotion;
     local.current = result.local_state === undefined ? null : copy(result.local_state);
@@ -287,12 +298,13 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       const replay=animate&&!explicit&&animations===null&&(Boolean(latest.current?.replay)||spec.motion?.scene_transitions===true);
       const moves=explicit||animations===null?undefined:moveTracks(spec,animations);
       const started=Date.now();
-      setDisplay(old=>({scene:next,previous:before,animate,serial:old.serial+1,replay,ghosts:animate && timeline ? timelineGhosts : replay?historyChanges(before,next).removed:[],moves,tracks,inferGroups,started}));
+      setDisplay(old=>({scene:next,previous:before,animate,serial:old.serial+1,replay,
+        ghosts:animate?(timeline?timelineGhosts:newMove||replay?historyChanges(before,next).removed:[]):[],moves,tracks,inferGroups,started}));
       if(animate){
-        const movement=explicit?0:animations===null?(newShot?620:spec.motion?.move_ms??1440):Math.max(0,...[...moves!.values()].map(track=>track.duration));
+        const movement=explicit?0:animations===null?(newShot?620:genericMoveFeedback?480:spec.motion?.move_ms??1440):Math.max(0,...[...moves!.values()].map(track=>track.duration));
         const regularDuration=explicit?Math.max(0,...[...tracks!.values()].map(track=>track.duration+track.delay)):
           Math.max(movement,...(next.pieces||[]).filter(p=>animations===null||p.animation?.kind!=='move').map(p=>(p.animation?.duration_ms??(p.animation?.kind==='roll'?spec.motion?.roll_ms??650:0))+(p.animation?.delay_ms||0)))+(spec.motion?.roll_settle_ms??0)+(spec.motion?.turn_pause_ms??0);
-        const duration=timelineDuration??Math.max(newShot?620:0,regularDuration);
+        const duration=timelineDuration??Math.max(newShot?620:0,genericMoveFeedback?480:0,regularDuration);
         motionUntil.current=Date.now()+duration;setMotionBusy(true);callbacks.current.onAnimationStateChange?.(true);
         if(motionTimer.current)clearTimeout(motionTimer.current);
         motionTimer.current=setTimeout(()=>{if(alive.current){setMotionBusy(false);setDisplay(old=>({...old,animate:false,ghosts:[],tracks:undefined,moves:undefined}));callbacks.current.onAnimationStateChange?.(false);}},duration);
@@ -367,6 +379,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
 
   const dispatch = useCallback((event: UIEvent) => {
     if(!alive.current || Date.now()<motionUntil.current || !canMove(latest.current,sent.current) || renderedRevision.current!==revision.current || !validEvent(sceneRef.current,event))return;
+    if(soundEnabledRef.current)unlockGameSounds();
     const atRevision=revision.current,queuedAt=performance.now();
     const input={type:'ui_event' as const,event:copy(event),state_changed:latest.current};
     const submitted=queue.current.catch(()=>{}).then(async()=>{
@@ -853,7 +866,12 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,seria
   const impactScale=entryKind==='hit'?3.4-2.4*eased:1;
   const missScale=entryKind==='miss'?(eased<.78?.01+1.15*eased/.78:1.16-.16*(eased-.78)/.22):1;
   const eventOpacity=entryKind==='miss'?Math.min(1,eased*1.8):entryKind==='hit'?.9+.1*eased:1;
-  const visualScale=pulseScale*impactScale*missScale;
+  const travelled=before.x!==next.x||before.y!==next.y;
+  const travelLift=animate&&needsAnimation&&(!!moveTrack||inferMovement&&travelled)?1+.08*Math.sin(Math.PI*eased):1;
+  const exitScale=effect==='exit'?1-.22*eased:1;
+  const flipActive=animate&&needsAnimation&&newEffect&&piece.animation?.kind==='flip';
+  const flipScaleX=flipActive?Math.max(.045,Math.abs(Math.cos(Math.PI*p))):1;
+  const visualScale=pulseScale*impactScale*missScale*travelLift*exitScale;
   const actions=pieceActions(piece),outline=selected?'#b8ff67':enabled&&actions.length?'#79d5ff':'transparent';
   const roll=!sceneTrack&&animate&&newEffect&&piece.animation?.kind==='roll'?(1-p)*360:0;
   const notice=!sceneTrack&&piece.animation?.kind==='notice'?(animate&&newEffect&&p>.02&&p<.96?1:0):1;
@@ -866,14 +884,18 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,seria
   // touchMove/touchEnd delivery even though mouse dragging still appears fine.
   const touchStyle:Record<string,unknown>=Platform.OS==='web'&&actions.includes('move')?{style:{touchAction:'none',userSelect:'none',WebkitUserSelect:'none'}}:{};
   if(type.shape==='group'&&!actions.length)return null;
-  const shared = piece.face==='back' || ['card','card_pile','dice','counter'].includes(type.shape);
-  const customFace = piece.face==='back' ? type.back_asset : piece.asset??type.asset;
-  return <G transform={`translate(${x} ${y}) rotate(${rotation+roll}) scale(${piece.mirror_x||piece.mirror_y ? `${scale*visualScale*(piece.mirror_x?-1:1)} ${scale*visualScale*(piece.mirror_y?-1:1)}` : scale*visualScale})`} opacity={concealed?0:(authored?.opacity??piece.opacity??1)*notice*fade*eventOpacity} {...accessibility} {...touchStyle}>
-    {shared ? <TabletopGraphic piece={piece} type={type} width={size.width} height={size.height}
+  const flipFace=flipActive&&p<.5?previous:undefined;
+  const visualPiece=flipFace??piece;
+  const visualType=spec.piece_types[visualPiece.type]||type;
+  const shared = visualPiece.face==='back' || ['card','card_pile','dice','counter'].includes(visualType.shape);
+  const customFace = visualPiece.face==='back' ? visualType.back_asset : visualPiece.asset??visualType.asset;
+  const scaleX=scale*visualScale*flipScaleX*(piece.mirror_x?-1:1),scaleY=scale*visualScale*(piece.mirror_y?-1:1);
+  return <G transform={`translate(${x} ${y}) rotate(${rotation+roll}) scale(${scaleX} ${scaleY})`} opacity={concealed?0:(authored?.opacity??piece.opacity??1)*notice*fade*eventOpacity} {...accessibility} {...touchStyle}>
+    {shared ? <TabletopGraphic piece={visualPiece} type={visualType} width={size.width} height={size.height}
       artwork={customFace && <Asset spec={spec} id={customFace} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>}/> :
-     type.shape==='group' ? null : type.shape==='circle'?<Ellipse rx={size.width/2} ry={size.height/2} fill={type.color||'#d2ff5a'} stroke={type.border_color||'#0d202c'} strokeWidth={2}/>:type.shape==='hex'?<Polygon points={Array.from({length:6},(_,i)=>`${Math.cos((i*60+30)*Math.PI/180)*size.width/2},${Math.sin((i*60+30)*Math.PI/180)*size.height/2}`).join(' ')} fill={type.color||'#d2ff5a'} stroke={type.border_color||'#0d202c'} strokeWidth={2}/>:type.shape==='rect'?<Rect x={-size.width/2} y={-size.height/2} width={size.width} height={size.height} rx={4} fill={type.color||'#e4eced'} stroke={type.border_color||'#1d3544'} strokeWidth={2}/>:null}
-    {!shared && (artworkRef?<Use href={`#${artworkRef}`}/>:<Asset spec={spec} id={piece.asset??type.asset} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>)}
-    {!shared&&piece.text!==undefined&&<SvgText textAnchor="middle" alignmentBaseline="central" fill={type.text_color||(type.shape==='text'?'#ecf4fa':'#122735')} fontSize={type.font_size??Math.min(size.width*.5,size.height*.6,40)} fontWeight="700">{playerText(piece.text||'')}</SvgText>}
+     visualType.shape==='group' ? null : visualType.shape==='circle'?<Ellipse rx={size.width/2} ry={size.height/2} fill={visualType.color||'#d2ff5a'} stroke={visualType.border_color||'#0d202c'} strokeWidth={2}/>:visualType.shape==='hex'?<Polygon points={Array.from({length:6},(_,i)=>`${Math.cos((i*60+30)*Math.PI/180)*size.width/2},${Math.sin((i*60+30)*Math.PI/180)*size.height/2}`).join(' ')} fill={visualType.color||'#d2ff5a'} stroke={visualType.border_color||'#0d202c'} strokeWidth={2}/>:visualType.shape==='rect'?<Rect x={-size.width/2} y={-size.height/2} width={size.width} height={size.height} rx={4} fill={visualType.color||'#e4eced'} stroke={visualType.border_color||'#1d3544'} strokeWidth={2}/>:null}
+    {!shared && (artworkRef?<Use href={`#${artworkRef}`}/>:<Asset spec={spec} id={visualPiece.asset??visualType.asset} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>)}
+    {!shared&&visualPiece.text!==undefined&&<SvgText textAnchor="middle" alignmentBaseline="central" fill={visualType.text_color||(visualType.shape==='text'?'#ecf4fa':'#122735')} fontSize={visualType.font_size??Math.min(size.width*.5,size.height*.6,40)} fontWeight="700">{playerText(visualPiece.text||'')}</SvgText>}
     {type.action_outline!=='none'&&(type.action_outline==='ellipse'?<Ellipse rx={size.width/2+4} ry={size.height/2+4} fill="none" stroke={outline} strokeWidth={selected?4:2}/>:<Rect x={-size.width/2-4} y={-size.height/2-4} width={size.width+8} height={size.height+8} rx={8} fill="none" stroke={outline} strokeWidth={selected?4:2}/>)}
   </G>;
 });

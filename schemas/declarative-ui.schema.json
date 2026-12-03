@@ -612,14 +612,15 @@
         },
         "animation": {
           "type": "object",
-          "description": "Optional host-rendered visual event. Keep the key stable for the same event. Roll, notice and pulse effects are visual only; they do not alter game state or grant actions.",
+          "description": "Optional host-rendered visual event. Keep the key stable for the same event. Roll, notice, pulse and card-flip effects are visual only; they do not alter game state or grant actions.",
           "properties": {
             "kind": {
               "enum": [
                 "roll",
                 "move",
                 "notice",
-                "pulse"
+                "pulse",
+                "flip"
               ]
             },
             "duration_ms": {

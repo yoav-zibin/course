@@ -33,7 +33,7 @@ export type Piece = {
   /** @deprecated Use move_targets to offer legal destinations. */
   draggable?: boolean;
   actions?: PieceAction[];
-  animation?: { kind: 'roll' | 'move' | 'notice' | 'pulse'; key: string; duration_ms?: number; delay_ms?: number; z?:number };
+  animation?: { kind: 'roll' | 'move' | 'notice' | 'pulse' | 'flip'; key: string; duration_ms?: number; delay_ms?: number; z?:number };
 };
 export type HitShape =
   | { kind: 'line'; from: Point; to: Point; width: number }

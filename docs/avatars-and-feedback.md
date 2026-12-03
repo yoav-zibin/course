@@ -12,16 +12,17 @@ Assets total about 7.7 MB; the service worker caches only pictures actually requ
 not the entire catalog. New profile selection uses cosmetic randomness outside
 `ctx.random`; game logic and its seeded randomness are unchanged.
 
-In match Controls, **Sound off / Sound on** saves a browser-local preference.
-Sounds default off. Five short synthesized cues cover match start, your turn,
-explicit win, draw and loss. Unknown results and early endings do not imply a loss.
-Browsers require a user gesture before audio can play. Initial loads, repeated polls,
-history, pending offline moves, account/match switches and reconnects stay silent.
-No audio assets or third-party requests are required.
+In the web match menu, **Sound off / Sound on** saves a browser-local preference.
+Sounds default off. When enabled, short synthesized cues distinguish piece moves,
+placements, captures, Battleship hits and misses, card actions and dice rolls. A cue plays only after a newly
+accepted move; initial loads, repeated polls, history playback and reconnects stay
+silent. Browsers require a user gesture before audio can play. No audio assets or
+third-party requests are required.
 
-Button presses, controls opening and confirmed match events have short motion;
-OS reduced-motion preferences disable the new animations. No animation changes a
-move, result or timing rule.
+New pieces pulse in, cards flip, dice roll, moving pieces lift slightly, and captured
+pieces shrink away. These effects supplement each game's authored animations. OS
+reduced-motion preferences disable the motion. No animation changes a move, result
+or timing rule.
 
 ## Verification
 
@@ -29,12 +30,12 @@ move, result or timing rule.
   backfill, provider-picture replacement and repeat-login persistence and stable computer selection.
 - JavaScript tests cover event transitions, duplicate suppression and silent replay,
   offline, account/match switch cases.
-- Browser tests load real avatar images, enable synthesized audio, confirm a turn
-  produces exactly two tones despite repeated updates, save/reload the preference,
-  and check reduced-motion behavior on desktop and mobile emulation.
+- Browser checks should enable synthesized audio, make moves in board, card and dice
+  games, confirm repeated updates and history playback stay silent, save/reload the
+  preference, and check reduced-motion behavior on desktop and mobile emulation.
 
-For a manual check, open a match with another account, turn sound on in Controls,
-and alternate turns. Check that polling stays silent. Reload, browse match history,
-then disconnect/reconnect: old events should not replay. Try the same sequence with
-sound off and reduced motion enabled. Real iPhone/iPad Safari audio should also be
-checked before presenting; automated Chrome emulation does not replace that check.
+For a manual check, open a match, use the match menu to turn sound on, and make a
+move. Check that polling stays silent. Reload, browse match history, then
+disconnect/reconnect: old events should not replay. Try the same sequence with sound
+off and reduced motion enabled. Real iPhone/iPad Safari audio should also be checked
+before presenting; automated Chrome emulation does not replace that check.

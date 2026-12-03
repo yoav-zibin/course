@@ -25,9 +25,9 @@ export function pieceAnimation(spec:GameSpec,piece:Piece,previous:Piece|undefine
   const popAnimation=pulseEnabled&&newEffect&&piece.animation?.kind==='pulse';
   const needsAnimation=popAnimation||animate&&(sceneTrack?sceneTrack.duration+sceneTrack.delay>0:
     !!moveTrack||!!effect||inferMovement&&moved||newEffect&&!!piece.animation&&piece.animation.kind!=='move');
-  const duration=sceneTrack?.duration??moveTrack?.duration??(effect?(spec.motion?.move_ms??1440):
+  const duration=sceneTrack?.duration??moveTrack?.duration??(effect?(effect==='exit'?420:spec.motion?.move_ms??1440):
     piece.animation?.duration_ms??(piece.animation?.kind==='roll'?spec.motion?.roll_ms??650:
-      piece.animation?.kind==='pulse'?560:spec.motion?.move_ms??1440));
+      piece.animation?.kind==='pulse'?560:piece.animation?.kind==='flip'?460:spec.motion?.move_ms??1440));
   const delay=sceneTrack?.delay??(moveTrack||effect?0:piece.animation?.delay_ms??0);
   const elapsed=options.elapsed??0;
   const layers=sceneTrack?.layers;

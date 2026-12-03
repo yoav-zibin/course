@@ -37,6 +37,10 @@ game, follow the partial-update instructions below.
 4. Review scenes in `/static/declarative-test.html`; validate them with
    `POST /games/declarative/validate`. Include phone/tablet, spectators, covered
    pieces, available actions and complete matches in the review.
+   In a live web match, open the match menu to enable **Sound on** and check the
+   shared move feedback: placements pulse, cards flip, dice roll, moving pieces lift,
+   and captured pieces shrink away. Sounds default off, save per browser, and play
+   only for newly accepted moves. Check with reduced motion enabled as well.
    In the published **Battleship** game, start a match from the Portal game
    page. During setup, tap an arrow once to lay the selected ship in that
    direction. **Next ship** changes the ship and **Rotate ship** changes its
