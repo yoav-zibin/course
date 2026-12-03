@@ -4563,3 +4563,23 @@ the last opposing piece. [Digital Ludeme Project rules][kharbaga-rules]
 [kharbaga-v1]: https://buildplay.fun/games/5b3924e8-8681-4ee1-9415-7510922416ea/versions/1
 [kharbaga-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/kharbaga.json
 [kharbaga-rules]: https://ludii.games/details.php?keyword=Kharbaga
+
+### Tute v2
+
+Export the [pinned v1 presentation][tute-v1] as `ui.js`, `presentation.json`
+without `ui_code`, `ui_instructions.txt`, and `translations.json` without
+synthesized English. Use sorted two-space UTF-8 JSON, LF endings, and one
+trailing newline per file. Apply [tute-v1.patch](tute-v1.patch) with
+`patch -p1`. Rebuild the [maintained package](../declarative/tute.json)
+with `python3 tools/build_archived_trick_games.py tute`.
+
+BuildPlay uses one two-player deal, with eight cards per seat, strict
+following and overtaking throughout the deal, and an immediate win for
+declaring tute. The table shows captured and declared points, the previous
+trick alongside the current play, the actual trump exchange, and the deal
+result. [Fournier][tute-fournier] and the [Club Conservador de Cartes i Jocs][tute-club]
+describe related two-player variants with relaxed obligations during the draw.
+
+[tute-v1]: https://buildplay.fun/games/e12f976e-d1db-44af-aa90-7e4323bda3b4/versions/1
+[tute-fournier]: https://www.nhfournier.es/como-jugar/tute/
+[tute-club]: https://www.cccj.es/reglaments/tute.htm
