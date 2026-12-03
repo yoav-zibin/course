@@ -128,7 +128,14 @@
           ],
           "seat": 1,
           "turns": 1,
-          "loser": null
+          "loser": null,
+          "last": {
+            "seat": 0,
+            "kind": "play",
+            "count": 1,
+            "card": 36,
+            "cleared": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -151,7 +158,15 @@
           "top": 36,
           "choices": [],
           "stock_count": 41,
-          "portable_options": []
+          "portable_options": [],
+          "pile_count": 1,
+          "last": {
+            "seat": 0,
+            "kind": "play",
+            "count": 1,
+            "card": 36,
+            "cleared": false
+          }
         },
         "expected_view_of_other": {
           "seat": 1,
@@ -195,7 +210,15 @@
             {
               "draw": true
             }
-          ]
+          ],
+          "pile_count": 1,
+          "last": {
+            "seat": 0,
+            "kind": "play",
+            "count": 1,
+            "card": 36,
+            "cleared": false
+          }
         },
         "images": [
           {
@@ -366,7 +389,8 @@
             {
               "draw": true
             }
-          ]
+          ],
+          "pile_count": 0
         },
         "view_of_other": {
           "seat": 0,
@@ -386,7 +410,8 @@
           "top": null,
           "choices": [],
           "stock_count": 42,
-          "portable_options": []
+          "portable_options": [],
+          "pile_count": 0
         }
       },
       {
@@ -459,7 +484,14 @@
           ],
           "seat": 0,
           "turns": 44,
-          "loser": null
+          "loser": null,
+          "last": {
+            "seat": 1,
+            "kind": "play",
+            "count": 1,
+            "card": 0,
+            "cleared": false
+          }
         },
         "expected_turn": [
           "u1"
@@ -485,7 +517,15 @@
           "top": 0,
           "choices": [],
           "stock_count": 11,
-          "portable_options": []
+          "portable_options": [],
+          "pile_count": 8,
+          "last": {
+            "seat": 1,
+            "kind": "play",
+            "count": 1,
+            "card": 0,
+            "cleared": false
+          }
         },
         "expected_view_of_other": {
           "seat": 0,
@@ -519,7 +559,15 @@
             {
               "draw": true
             }
-          ]
+          ],
+          "pile_count": 8,
+          "last": {
+            "seat": 1,
+            "kind": "play",
+            "count": 1,
+            "card": 0,
+            "cleared": false
+          }
         },
         "images": [
           {
@@ -641,7 +689,8 @@
             {
               "draw": true
             }
-          ]
+          ],
+          "pile_count": 7
         },
         "view_of_other": {
           "seat": 1,
@@ -661,7 +710,8 @@
           "top": 26,
           "choices": [],
           "stock_count": 11,
-          "portable_options": []
+          "portable_options": [],
+          "pile_count": 7
         }
       },
       {
@@ -725,7 +775,14 @@
           ],
           "seat": 1,
           "turns": 87,
-          "loser": 1
+          "loser": 1,
+          "last": {
+            "seat": 0,
+            "kind": "play",
+            "count": 1,
+            "card": 26,
+            "cleared": false
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -740,7 +797,15 @@
           "top": 26,
           "choices": [],
           "stock_count": 0,
-          "portable_options": []
+          "portable_options": [],
+          "pile_count": 6,
+          "last": {
+            "seat": 0,
+            "kind": "play",
+            "count": 1,
+            "card": 26,
+            "cleared": false
+          }
         },
         "expected_view_of_other": {
           "seat": 1,
@@ -771,7 +836,15 @@
           "top": 26,
           "choices": [],
           "stock_count": 0,
-          "portable_options": []
+          "portable_options": [],
+          "pile_count": 6,
+          "last": {
+            "seat": 0,
+            "kind": "play",
+            "count": 1,
+            "card": 26,
+            "cleared": false
+          }
         },
         "images": [
           {
@@ -868,7 +941,8 @@
             {
               "take": true
             }
-          ]
+          ],
+          "pile_count": 5
         },
         "view_of_other": {
           "seat": 0,
@@ -899,7 +973,8 @@
           "top": 13,
           "choices": [],
           "stock_count": 0,
-          "portable_options": []
+          "portable_options": [],
+          "pile_count": 5
         },
         "expected_outcome": {
           "kind": "win",
@@ -1012,6 +1087,44 @@
           "maximum": 200,
           "minimum": 0,
           "type": "integer"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "kind": {
+              "enum": [
+                "take",
+                "draw_take",
+                "play",
+                "draw_play"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 51
+            },
+            "cleared": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "seat",
+            "kind",
+            "count",
+            "cleared"
+          ]
         }
       },
       "required": [
@@ -1187,6 +1300,49 @@
             ]
           },
           "maxItems": 2048
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "kind": {
+              "enum": [
+                "take",
+                "draw_take",
+                "play",
+                "draw_play"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 51
+            },
+            "cleared": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "seat",
+            "kind",
+            "count",
+            "cleared"
+          ]
+        },
+        "pile_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 52
         }
       },
       "required": [
@@ -1201,7 +1357,7 @@
       "type": "object"
     }
   },
-  "server_code": "const rank = card => card % 13 + 2;\nfunction playable(card, top) {\n  if (top === undefined) return true;\n  const a=rank(card), b=rank(top);\n  if (b===10||b===14||b===2) return a===b;\n  if (a===2) return true;\n  return a>=b && (a===14?b>=11:a>=11?b>6:true);\n}\nfunction choices(s) {\n  const hand=s.hands[s.seat], top=s.pile[s.pile.length-1];\n  const moves=[];\n  for(const value of new Set(hand.map(rank))) {\n    const cards=hand.filter(c=>rank(c)===value);\n    if(playable(cards[0],top))for(let i=1;i<=cards.length;i++)moves.push({cards:cards.slice(0,i)});\n  }\n  if(s.pile.length)moves.push({take:true});\n  if(s.stock.length)moves.push({draw:true});\n  return moves;\n}\nconst game={\n  newMatch(ctx){\n    const stock=Array.from({length:52},(_,i)=>i);\n    for(let i=51;i>0;i--){\n      const j=Math.floor(ctx.random()*(i+1));[stock[i],stock[j]]=[stock[j],stock[i]];\n    }\n    const hands=ctx.players.map(()=>stock.splice(0,5));\n    return {state:{hands,stock,pile:[],seat:0,turns:0,loser:null},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const moves=choices(s);\n    if(s.loser!==null||s.turns>=200||ctx.players[s.seat].id!==id||!m||Object.keys(m).length!==1||\n      !moves.some(move=>JSON.stringify(move)===JSON.stringify(m)))throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(h=>[...h]), stock=[...s.stock], hand=hands[s.seat];\n    let pile=[...s.pile], seat=s.seat, cleared=false;\n    const top=pile[pile.length-1];\n    if(m.take){hand.push(...pile);pile=[];}\n    else{\n      let cards=m.cards;\n      if(m.draw){\n        const card=stock.shift();\n        if(playable(card,top))cards=[card];\n        else{hand.push(card,...pile);pile=[];}\n      }else{\n        for(const card of cards)hand.splice(hand.indexOf(card),1);\n      }\n      if(cards){\n        const value=rank(cards[0]);\n        pile.push(...cards);\n        cleared=(top!==undefined&&((value===10&&rank(top)<10&&rank(top)>2)||\n          (value===14&&rank(top)>=11&&rank(top)<14)))||\n          (pile.length>=4&&pile.slice(-4).every(c=>rank(c)===value));\n        if(cleared)pile=[];\n        while(stock.length&&hand.length<5)hand.push(stock.shift());\n      }\n    }\n    const turns=s.turns+1;\n    const live=hands.flatMap((h,i)=>h.length?[i]:[]);\n    const loser=live.length===1?live[0]:null;\n    if(!cleared||!hand.length)do{seat=(seat+1)%hands.length;}while(!hands[seat].length&&live.length);\n    const state={hands,stock,pile,seat,turns,loser};\n    if(loser===null&&turns<200)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const win=humans.filter(p=>loser!==ctx.players.indexOf(p));\n    const paid=win.length?win:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {seat:s.seat,turns:s.turns,loser:s.loser,hand:s.hands[seat]??[],counts:s.hands.map(h=>h.length),\n      top:s.pile[s.pile.length-1]??null,choices:seat===s.seat&&s.loser===null&&s.turns<200?choices(s):[]};\n  },\n  computerMove(s){const moves=choices(s);return moves.find(m=>m.cards)||moves.find(m=>m.draw)||moves[0];},\n  randomMove(s,id,ctx){const moves=choices(s);return moves[Math.floor(ctx.random()*moves.length)];}\n};\n\n{\n  function portableOptions(state, seat) {\n    return choices(state);\n  }\n  const originalView = game.viewFor;\n  game.viewFor = function(state, id, ctx) {\n    const seat = ctx.players.findIndex(p => p.id === id);\n    return {...originalView.call(this, state, id, ctx), stock_count:state.stock.length,\n      portable_options: seat >= 0 && (state.loser === null && state.turns < 200 && state.seat === seat) ? portableOptions(state,seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.loser === null ? {kind:'draw'} :\n    win(roster.flatMap((_, i) => i === state.loser ? [] : [i]));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const rank = card => card % 13 + 2;\nfunction playable(card, top) {\n  if (top === undefined) return true;\n  const a=rank(card), b=rank(top);\n  if (b===10||b===14||b===2) return a===b;\n  if (a===2) return true;\n  return a>=b && (a===14?b>=11:a>=11?b>6:true);\n}\nfunction choices(s) {\n  const hand=s.hands[s.seat], top=s.pile[s.pile.length-1];\n  const moves=[];\n  for(const value of new Set(hand.map(rank))) {\n    const cards=hand.filter(c=>rank(c)===value);\n    if(playable(cards[0],top))for(let i=1;i<=cards.length;i++)moves.push({cards:cards.slice(0,i)});\n  }\n  if(s.pile.length)moves.push({take:true});\n  if(s.stock.length)moves.push({draw:true});\n  return moves;\n}\nfunction legalMove(s, move) {\n  if (!move || typeof move !== \"object\" || Object.keys(move).length !== 1) return false;\n  if (move.take === true) return s.pile.length > 0;\n  if (move.draw === true) return s.stock.length > 0;\n  const cards = move.cards;\n  if (!Array.isArray(cards) || !cards.length || cards.length > 4 ||\n      new Set(cards).size !== cards.length) return false;\n  const hand = s.hands[s.seat];\n  if (!cards.every(card => hand.includes(card))) return false;\n  const value = rank(cards[0]);\n  return cards.every(card => rank(card) === value) &&\n    playable(cards[0], s.pile[s.pile.length - 1]);\n}\nconst game={\n  newMatch(ctx){\n    const stock=Array.from({length:52},(_,i)=>i);\n    for(let i=51;i>0;i--){\n      const j=Math.floor(ctx.random()*(i+1));[stock[i],stock[j]]=[stock[j],stock[i]];\n    }\n    const hands=ctx.players.map(()=>stock.splice(0,5));\n    return {state:{hands,stock,pile:[],seat:0,turns:0,loser:null},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if (s.loser !== null || s.turns >= 200 || ctx.players[s.seat].id !== id || !legalMove(s, m))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(h=>[...h]), stock=[...s.stock], hand=hands[s.seat];\n    let pile=[...s.pile], seat=s.seat, cleared=false;\n    const top=pile[pile.length-1];\n    const last = {seat:s.seat, kind:\"take\", count:pile.length, cleared:false};\n    if(m.take){hand.push(...pile);pile=[];}\n    else{\n      let cards=m.cards;\n      if(m.draw){\n        const card=stock.shift();\n        if(playable(card,top))cards=[card];\n        else{last.kind=\"draw_take\";hand.push(card,...pile);pile=[];}\n      }else{\n        for(const card of cards)hand.splice(hand.indexOf(card),1);\n      }\n      if(cards){\n        const value=rank(cards[0]);\n        pile.push(...cards);\n        cleared=(top!==undefined&&((value===10&&rank(top)<10&&rank(top)>2)||\n          (value===14&&rank(top)>=11&&rank(top)<14)))||\n          (pile.length>=4&&pile.slice(-4).every(c=>rank(c)===value));\n        Object.assign(last, {kind:m.draw?\"draw_play\":\"play\", count:cards.length, card:cards[cards.length-1], cleared});\n        if(cleared)pile=[];\n        while(stock.length&&hand.length<5)hand.push(stock.shift());\n      }\n    }\n    const turns=s.turns+1;\n    const live=hands.flatMap((h,i)=>h.length?[i]:[]);\n    const loser=live.length===1?live[0]:null;\n    if(!cleared||!hand.length)do{seat=(seat+1)%hands.length;}while(!hands[seat].length&&live.length);\n    const state={hands,stock,pile,seat,turns,loser,last};\n    if(loser===null&&turns<200)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const win=humans.filter(p=>loser!==ctx.players.indexOf(p));\n    const paid=win.length?win:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {seat:s.seat,turns:s.turns,loser:s.loser,hand:s.hands[seat]??[],counts:s.hands.map(h=>h.length),\n      pile_count:s.pile.length, ...(s.last ? {last:s.last} : {}),\n      top:s.pile[s.pile.length-1]??null,choices:seat===s.seat&&s.loser===null&&s.turns<200?choices(s):[]};\n  },\n  computerMove(s){const moves=choices(s);return moves.find(m=>m.cards)||moves.find(m=>m.draw)||moves[0];},\n  randomMove(s,id,ctx){const moves=choices(s);return moves[Math.floor(ctx.random()*moves.length)];}\n};\n\n{\n  function portableOptions(state, seat) {\n    return choices(state);\n  }\n  const originalView = game.viewFor;\n  game.viewFor = function(state, id, ctx) {\n    const seat = ctx.players.findIndex(p => p.id === id);\n    return {...originalView.call(this, state, id, ctx), stock_count:state.stock.length,\n      portable_options: seat >= 0 && (state.loser === null && state.turns < 200 && state.seat === seat) ? portableOptions(state,seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.loser === null ? {kind:'draw'} :\n    win(roster.flatMap((_, i) => i === state.loser ? [] : [i]));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Paskahousu",
@@ -1217,32 +1373,43 @@
         "loser": "خسر {name}",
         "pile": "الكومة: {cards}",
         "server_illegal": "اختر حركة قانونية في دورك.",
+        "shed_declare": "اختر {suit}",
+        "shed_demand": "اطلب {rank}",
+        "shed_draw": "تعادل",
+        "shed_draw_card": "اسحب",
+        "shed_empty": "الكومة فارغة",
+        "shed_hand": "يدك",
+        "shed_next": "أوراق أخرى",
+        "shed_opening": "ابدأ بـ 3♠",
+        "shed_pass": "مرّر",
+        "shed_pile": "كومة اللعب",
+        "shed_place": "{name} · المركز {place}",
+        "shed_play": "العب المختار ({count})",
+        "shed_previous": "الأوراق السابقة",
+        "shed_ready": "جاهز",
+        "shed_reset": "امسح الاختيار",
+        "shed_revolution": "ثورة · انعكاس الرتب",
+        "shed_stock": "الرزمة · {count}",
+        "shed_suit": "النوع · {suit}",
+        "shed_swap": "اختر ورقة من يدك ثم ورقة من الصف",
+        "shed_take": "خذ الكومة",
+        "shed_turn": "دورك",
+        "shed_wait": "بانتظار {name}",
         "takePile": "خذ الكومة",
         "tie": "تعادل",
         "title": "Paskahousu",
         "turn": "دور {name}",
-        "shed_turn": "دورك",
-        "shed_wait": "بانتظار {name}",
-        "shed_draw": "تعادل",
-        "shed_pile": "كومة اللعب",
-        "shed_empty": "الكومة فارغة",
-        "shed_stock": "الرزمة · {count}",
-        "shed_suit": "النوع · {suit}",
-        "shed_hand": "يدك",
-        "shed_previous": "الأوراق السابقة",
-        "shed_next": "أوراق أخرى",
-        "shed_reset": "امسح الاختيار",
-        "shed_play": "العب المختار ({count})",
-        "shed_declare": "اختر {suit}",
-        "shed_draw_card": "اسحب",
-        "shed_take": "خذ الكومة",
-        "shed_pass": "مرّر",
-        "shed_ready": "جاهز",
-        "shed_place": "{name} · المركز {place}",
-        "shed_demand": "اطلب {rank}",
-        "shed_revolution": "ثورة · انعكاس الرتب",
-        "shed_swap": "اختر ورقة من يدك ثم ورقة من الصف",
-        "shed_opening": "ابدأ بـ 3♠"
+        "ph_lead": "اختر أي رتبة ثم العب.",
+        "ph_choose": "اختر ورقة مميزة.",
+        "ph_match": "أضف أوراقًا من الرتبة نفسها أو العب.",
+        "ph_no_cards": "لا توجد ورقة مناسبة في يدك.",
+        "ph_try": "اسحب وجرّب",
+        "ph_selected": "{card}، محددة",
+        "ph_play": "لعب {name} ‏{count} × {rank}",
+        "ph_draw_play": "سحب {name} ولعب {rank}",
+        "ph_take": "أخذ {name} الكومة ({count})",
+        "ph_draw_take": "سحب {name} وأخذ الكومة",
+        "ph_clear": "أُزيلت الكومة"
       }
     },
     "de": {
@@ -1259,32 +1426,43 @@
         "loser": "{name} verliert",
         "pile": "Stapel: {cards}",
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "shed_declare": "{suit} wählen",
+        "shed_demand": "{rank} fordern",
+        "shed_draw": "Unentschieden",
+        "shed_draw_card": "Ziehen",
+        "shed_empty": "Der Stapel ist leer",
+        "shed_hand": "Deine Hand",
+        "shed_next": "Weitere Karten",
+        "shed_opening": "Mit 3♠ eröffnen",
+        "shed_pass": "Passen",
+        "shed_pile": "Ablagestapel",
+        "shed_place": "{name} · Platz {place}",
+        "shed_play": "Auswahl spielen ({count})",
+        "shed_previous": "Vorherige Karten",
+        "shed_ready": "Bereit",
+        "shed_reset": "Auswahl löschen",
+        "shed_revolution": "Revolution · Ränge umgekehrt",
+        "shed_stock": "Vorrat · {count}",
+        "shed_suit": "Farbe · {suit}",
+        "shed_swap": "Wähle eine Handkarte und dann eine Reihenkarte",
+        "shed_take": "Stapel aufnehmen",
+        "shed_turn": "Du bist dran",
+        "shed_wait": "Warte auf {name}",
         "takePile": "Stapel nehmen",
         "tie": "Unentschieden",
         "title": "Paskahousu",
         "turn": "{name} ist am Zug",
-        "shed_turn": "Du bist dran",
-        "shed_wait": "Warte auf {name}",
-        "shed_draw": "Unentschieden",
-        "shed_pile": "Ablagestapel",
-        "shed_empty": "Der Stapel ist leer",
-        "shed_stock": "Vorrat · {count}",
-        "shed_suit": "Farbe · {suit}",
-        "shed_hand": "Deine Hand",
-        "shed_previous": "Vorherige Karten",
-        "shed_next": "Weitere Karten",
-        "shed_reset": "Auswahl löschen",
-        "shed_play": "Auswahl spielen ({count})",
-        "shed_declare": "{suit} wählen",
-        "shed_draw_card": "Ziehen",
-        "shed_take": "Stapel aufnehmen",
-        "shed_pass": "Passen",
-        "shed_ready": "Bereit",
-        "shed_place": "{name} · Platz {place}",
-        "shed_demand": "{rank} fordern",
-        "shed_revolution": "Revolution · Ränge umgekehrt",
-        "shed_swap": "Wähle eine Handkarte und dann eine Reihenkarte",
-        "shed_opening": "Mit 3♠ eröffnen"
+        "ph_lead": "Wähle einen Kartenwert und spiele.",
+        "ph_choose": "Wähle eine markierte Karte.",
+        "ph_match": "Ergänze gleiche Karten oder spiele.",
+        "ph_no_cards": "Keine Karte auf der Hand passt.",
+        "ph_try": "Ziehen und versuchen",
+        "ph_selected": "{card}, ausgewählt",
+        "ph_play": "{name} spielte {count} × {rank}",
+        "ph_draw_play": "{name} zog und spielte {rank}",
+        "ph_take": "{name} nahm den Stapel ({count})",
+        "ph_draw_take": "{name} zog und nahm den Stapel",
+        "ph_clear": "Stapel abgeräumt"
       }
     },
     "es": {
@@ -1301,32 +1479,43 @@
         "loser": "Pierde {name}",
         "pile": "Pila: {cards}",
         "server_illegal": "Elige una jugada válida en tu turno.",
+        "shed_declare": "Elegir {suit}",
+        "shed_demand": "Pedir {rank}",
+        "shed_draw": "Empate",
+        "shed_draw_card": "Robar",
+        "shed_empty": "La pila está vacía",
+        "shed_hand": "Tu mano",
+        "shed_next": "Más cartas",
+        "shed_opening": "Abre con el 3♠",
+        "shed_pass": "Pasar",
+        "shed_pile": "Pila de juego",
+        "shed_place": "{name} · {place}.º",
+        "shed_play": "Jugar selección ({count})",
+        "shed_previous": "Cartas anteriores",
+        "shed_ready": "Listo",
+        "shed_reset": "Borrar selección",
+        "shed_revolution": "Revolución · rangos invertidos",
+        "shed_stock": "Mazo · {count}",
+        "shed_suit": "Palo · {suit}",
+        "shed_swap": "Elige una carta de la mano y otra de la fila",
+        "shed_take": "Recoger la pila",
+        "shed_turn": "Tu turno",
+        "shed_wait": "Esperando a {name}",
         "takePile": "Tomar la pila",
         "tie": "Empate",
         "title": "Paskahousu",
         "turn": "Turno de {name}",
-        "shed_turn": "Tu turno",
-        "shed_wait": "Esperando a {name}",
-        "shed_draw": "Empate",
-        "shed_pile": "Pila de juego",
-        "shed_empty": "La pila está vacía",
-        "shed_stock": "Mazo · {count}",
-        "shed_suit": "Palo · {suit}",
-        "shed_hand": "Tu mano",
-        "shed_previous": "Cartas anteriores",
-        "shed_next": "Más cartas",
-        "shed_reset": "Borrar selección",
-        "shed_play": "Jugar selección ({count})",
-        "shed_declare": "Elegir {suit}",
-        "shed_draw_card": "Robar",
-        "shed_take": "Recoger la pila",
-        "shed_pass": "Pasar",
-        "shed_ready": "Listo",
-        "shed_place": "{name} · {place}.º",
-        "shed_demand": "Pedir {rank}",
-        "shed_revolution": "Revolución · rangos invertidos",
-        "shed_swap": "Elige una carta de la mano y otra de la fila",
-        "shed_opening": "Abre con el 3♠"
+        "ph_lead": "Elige un valor y juega.",
+        "ph_choose": "Elige una carta resaltada.",
+        "ph_match": "Añade cartas del mismo valor o juega.",
+        "ph_no_cards": "Ninguna carta de tu mano sirve.",
+        "ph_try": "Robar e intentar",
+        "ph_selected": "{card}, seleccionada",
+        "ph_play": "{name} jugó {count} × {rank}",
+        "ph_draw_play": "{name} robó y jugó {rank}",
+        "ph_take": "{name} recogió la pila ({count})",
+        "ph_draw_take": "{name} robó y recogió la pila",
+        "ph_clear": "Pila eliminada"
       }
     },
     "fr": {
@@ -1343,32 +1532,43 @@
         "loser": "{name} perd",
         "pile": "Pile : {cards}",
         "server_illegal": "Choisissez un coup légal à votre tour.",
+        "shed_declare": "Choisir {suit}",
+        "shed_demand": "Demander {rank}",
+        "shed_draw": "Match nul",
+        "shed_draw_card": "Piocher",
+        "shed_empty": "La pile est vide",
+        "shed_hand": "Votre main",
+        "shed_next": "Autres cartes",
+        "shed_opening": "Ouvrez avec le 3♠",
+        "shed_pass": "Passer",
+        "shed_pile": "Pile de jeu",
+        "shed_place": "{name} · nº {place}",
+        "shed_play": "Jouer la sélection ({count})",
+        "shed_previous": "Cartes précédentes",
+        "shed_ready": "Prêt",
+        "shed_reset": "Effacer la sélection",
+        "shed_revolution": "Révolution · rangs inversés",
+        "shed_stock": "Pioche · {count}",
+        "shed_suit": "Couleur · {suit}",
+        "shed_swap": "Choisissez une carte en main puis une carte de la rangée",
+        "shed_take": "Ramasser la pile",
+        "shed_turn": "À vous",
+        "shed_wait": "En attente de {name}",
         "takePile": "Prendre la pile",
         "tie": "Égalité",
         "title": "Paskahousu",
         "turn": "Tour de {name}",
-        "shed_turn": "À vous",
-        "shed_wait": "En attente de {name}",
-        "shed_draw": "Match nul",
-        "shed_pile": "Pile de jeu",
-        "shed_empty": "La pile est vide",
-        "shed_stock": "Pioche · {count}",
-        "shed_suit": "Couleur · {suit}",
-        "shed_hand": "Votre main",
-        "shed_previous": "Cartes précédentes",
-        "shed_next": "Autres cartes",
-        "shed_reset": "Effacer la sélection",
-        "shed_play": "Jouer la sélection ({count})",
-        "shed_declare": "Choisir {suit}",
-        "shed_draw_card": "Piocher",
-        "shed_take": "Ramasser la pile",
-        "shed_pass": "Passer",
-        "shed_ready": "Prêt",
-        "shed_place": "{name} · nº {place}",
-        "shed_demand": "Demander {rank}",
-        "shed_revolution": "Révolution · rangs inversés",
-        "shed_swap": "Choisissez une carte en main puis une carte de la rangée",
-        "shed_opening": "Ouvrez avec le 3♠"
+        "ph_lead": "Choisissez une valeur, puis jouez.",
+        "ph_choose": "Choisissez une carte en surbrillance.",
+        "ph_match": "Ajoutez des cartes de même valeur ou jouez.",
+        "ph_no_cards": "Aucune carte en main ne convient.",
+        "ph_try": "Piocher et tenter",
+        "ph_selected": "{card}, sélectionnée",
+        "ph_play": "{name} a joué {count} × {rank}",
+        "ph_draw_play": "{name} a pioché et joué {rank}",
+        "ph_take": "{name} a ramassé la pile ({count})",
+        "ph_draw_take": "{name} a pioché et ramassé la pile",
+        "ph_clear": "Pile défaussée"
       }
     },
     "hi": {
@@ -1385,32 +1585,43 @@
         "loser": "{name} हारे",
         "pile": "ढेर: {cards}",
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "shed_declare": "{suit} चुनें",
+        "shed_demand": "{rank} माँगें",
+        "shed_draw": "ड्रॉ",
+        "shed_draw_card": "पत्ता लें",
+        "shed_empty": "ढेर खाली है",
+        "shed_hand": "आपके पत्ते",
+        "shed_next": "और पत्ते",
+        "shed_opening": "3♠ से शुरू करें",
+        "shed_pass": "पास",
+        "shed_pile": "खेल का ढेर",
+        "shed_place": "{name} · स्थान {place}",
+        "shed_play": "चयन खेलें ({count})",
+        "shed_previous": "पिछले पत्ते",
+        "shed_ready": "तैयार",
+        "shed_reset": "चयन हटाएँ",
+        "shed_revolution": "क्रांति · रैंक उलटे हैं",
+        "shed_stock": "स्टॉक · {count}",
+        "shed_suit": "सूट · {suit}",
+        "shed_swap": "पहले हाथ से, फिर पंक्ति से पत्ता चुनें",
+        "shed_take": "ढेर उठाएँ",
+        "shed_turn": "आपकी बारी",
+        "shed_wait": "{name} की प्रतीक्षा",
         "takePile": "ढेर लें",
         "tie": "बराबरी",
         "title": "Paskahousu",
         "turn": "{name} की बारी",
-        "shed_turn": "आपकी बारी",
-        "shed_wait": "{name} की प्रतीक्षा",
-        "shed_draw": "ड्रॉ",
-        "shed_pile": "खेल का ढेर",
-        "shed_empty": "ढेर खाली है",
-        "shed_stock": "स्टॉक · {count}",
-        "shed_suit": "सूट · {suit}",
-        "shed_hand": "आपके पत्ते",
-        "shed_previous": "पिछले पत्ते",
-        "shed_next": "और पत्ते",
-        "shed_reset": "चयन हटाएँ",
-        "shed_play": "चयन खेलें ({count})",
-        "shed_declare": "{suit} चुनें",
-        "shed_draw_card": "पत्ता लें",
-        "shed_take": "ढेर उठाएँ",
-        "shed_pass": "पास",
-        "shed_ready": "तैयार",
-        "shed_place": "{name} · स्थान {place}",
-        "shed_demand": "{rank} माँगें",
-        "shed_revolution": "क्रांति · रैंक उलटे हैं",
-        "shed_swap": "पहले हाथ से, फिर पंक्ति से पत्ता चुनें",
-        "shed_opening": "3♠ से शुरू करें"
+        "ph_lead": "कोई भी अंक चुनें, फिर खेलें।",
+        "ph_choose": "चमकता हुआ पत्ता चुनें।",
+        "ph_match": "उसी अंक के पत्ते जोड़ें या खेलें।",
+        "ph_no_cards": "हाथ का कोई पत्ता नहीं चल सकता।",
+        "ph_try": "पत्ता खींचकर आज़माएँ",
+        "ph_selected": "{card}, चुना गया",
+        "ph_play": "{name} ने {count} × {rank} खेला",
+        "ph_draw_play": "{name} ने खींचकर {rank} खेला",
+        "ph_take": "{name} ने ढेर उठाया ({count})",
+        "ph_draw_take": "{name} ने खींचकर ढेर भी उठाया",
+        "ph_clear": "ढेर हट गया"
       }
     },
     "pt": {
@@ -1427,32 +1638,43 @@
         "loser": "{name} perde",
         "pile": "Pilha: {cards}",
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "shed_declare": "Escolher {suit}",
+        "shed_demand": "Pedir {rank}",
+        "shed_draw": "Empate",
+        "shed_draw_card": "Comprar",
+        "shed_empty": "A pilha está vazia",
+        "shed_hand": "Sua mão",
+        "shed_next": "Mais cartas",
+        "shed_opening": "Comece com o 3♠",
+        "shed_pass": "Passar",
+        "shed_pile": "Pilha de jogo",
+        "shed_place": "{name} · {place}.º",
+        "shed_play": "Jogar seleção ({count})",
+        "shed_previous": "Cartas anteriores",
+        "shed_ready": "Pronto",
+        "shed_reset": "Limpar seleção",
+        "shed_revolution": "Revolução · ordem invertida",
+        "shed_stock": "Monte · {count}",
+        "shed_suit": "Naipe · {suit}",
+        "shed_swap": "Escolha uma carta da mão e depois uma da fileira",
+        "shed_take": "Pegar a pilha",
+        "shed_turn": "Sua vez",
+        "shed_wait": "Esperando {name}",
         "takePile": "Recolher a pilha",
         "tie": "Empate",
         "title": "Paskahousu",
         "turn": "Vez de {name}",
-        "shed_turn": "Sua vez",
-        "shed_wait": "Esperando {name}",
-        "shed_draw": "Empate",
-        "shed_pile": "Pilha de jogo",
-        "shed_empty": "A pilha está vazia",
-        "shed_stock": "Monte · {count}",
-        "shed_suit": "Naipe · {suit}",
-        "shed_hand": "Sua mão",
-        "shed_previous": "Cartas anteriores",
-        "shed_next": "Mais cartas",
-        "shed_reset": "Limpar seleção",
-        "shed_play": "Jogar seleção ({count})",
-        "shed_declare": "Escolher {suit}",
-        "shed_draw_card": "Comprar",
-        "shed_take": "Pegar a pilha",
-        "shed_pass": "Passar",
-        "shed_ready": "Pronto",
-        "shed_place": "{name} · {place}.º",
-        "shed_demand": "Pedir {rank}",
-        "shed_revolution": "Revolução · ordem invertida",
-        "shed_swap": "Escolha uma carta da mão e depois uma da fileira",
-        "shed_opening": "Comece com o 3♠"
+        "ph_lead": "Escolha um valor e jogue.",
+        "ph_choose": "Escolha uma carta destacada.",
+        "ph_match": "Adicione cartas iguais ou jogue.",
+        "ph_no_cards": "Nenhuma carta da mão serve.",
+        "ph_try": "Comprar e tentar",
+        "ph_selected": "{card}, selecionada",
+        "ph_play": "{name} jogou {count} × {rank}",
+        "ph_draw_play": "{name} comprou e jogou {rank}",
+        "ph_take": "{name} recolheu a pilha ({count})",
+        "ph_draw_take": "{name} comprou e recolheu a pilha",
+        "ph_clear": "Pilha removida"
       }
     },
     "zh": {
@@ -1469,134 +1691,157 @@
         "loser": "{name} 输了",
         "pile": "牌堆：{cards}",
         "server_illegal": "请在自己的回合选择合法走法。",
+        "shed_declare": "选择 {suit}",
+        "shed_demand": "要求 {rank}",
+        "shed_draw": "平局",
+        "shed_draw_card": "摸牌",
+        "shed_empty": "牌堆为空",
+        "shed_hand": "你的手牌",
+        "shed_next": "更多手牌",
+        "shed_opening": "首轮须出 3♠",
+        "shed_pass": "跳过",
+        "shed_pile": "出牌堆",
+        "shed_place": "{name} · 第{place}名",
+        "shed_play": "打出所选牌（{count}）",
+        "shed_previous": "上一页手牌",
+        "shed_ready": "准备好了",
+        "shed_reset": "清除选择",
+        "shed_revolution": "革命 · 牌序反转",
+        "shed_stock": "牌库 · {count}",
+        "shed_suit": "花色 · {suit}",
+        "shed_swap": "先选手牌，再选行牌",
+        "shed_take": "收走牌堆",
+        "shed_turn": "轮到你",
+        "shed_wait": "等待 {name}",
         "takePile": "收走牌堆",
         "tie": "平局",
         "title": "Paskahousu",
         "turn": "轮到 {name}",
-        "shed_turn": "轮到你",
-        "shed_wait": "等待 {name}",
-        "shed_draw": "平局",
-        "shed_pile": "出牌堆",
-        "shed_empty": "牌堆为空",
-        "shed_stock": "牌库 · {count}",
-        "shed_suit": "花色 · {suit}",
-        "shed_hand": "你的手牌",
-        "shed_previous": "上一页手牌",
-        "shed_next": "更多手牌",
-        "shed_reset": "清除选择",
-        "shed_play": "打出所选牌（{count}）",
-        "shed_declare": "选择 {suit}",
-        "shed_draw_card": "摸牌",
-        "shed_take": "收走牌堆",
-        "shed_pass": "跳过",
-        "shed_ready": "准备好了",
-        "shed_place": "{name} · 第{place}名",
-        "shed_demand": "要求 {rank}",
-        "shed_revolution": "革命 · 牌序反转",
-        "shed_swap": "先选手牌，再选行牌",
-        "shed_opening": "首轮须出 3♠"
+        "ph_lead": "选择任意点数，然后出牌。",
+        "ph_choose": "选择一张高亮的牌。",
+        "ph_match": "可加选同点数的牌，或直接出牌。",
+        "ph_no_cards": "手中没有可出的牌。",
+        "ph_try": "抽牌试出",
+        "ph_selected": "已选中 {card}",
+        "ph_play": "{name} 出了 {count} 张 {rank}",
+        "ph_draw_play": "{name} 抽出并打出 {rank}",
+        "ph_take": "{name} 收走了牌堆（{count} 张）",
+        "ph_draw_take": "{name} 抽牌失败，收走了牌堆",
+        "ph_clear": "牌堆已清空"
       }
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-paskahousu",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 624,
-      "height": 528
-    },
     "boards": [
       {
         "id": "main",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 624,
-        "height": 528,
+        "width": 440,
+        "height": 526,
         "color": "#203c3b",
-        "line_color": "#355c58"
+        "line_color": "#203c3b"
       },
       {
         "id": "field",
         "kind": "zone",
-        "x": 12,
-        "y": 148,
-        "width": 600,
-        "height": 155,
+        "x": 10,
+        "y": 146,
+        "width": 420,
+        "height": 111,
         "color": "#294b47",
-        "line_color": "#41655c"
+        "line_color": "#62847a"
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
-      "quiet": {
-        "shape": "rect",
-        "width": 68,
-        "height": 72,
-        "color": "#54736b"
-      },
       "available": {
+        "color": "#9adacd",
+        "height": 64,
         "shape": "rect",
-        "width": 68,
-        "height": 72,
-        "color": "#9adacd"
-      },
-      "selected": {
-        "shape": "rect",
-        "width": 68,
-        "height": 72,
-        "color": "#ffca6d"
-      },
-      "red": {
-        "shape": "rect",
-        "width": 61,
-        "height": 65,
-        "color": "#f5ead7",
-        "font_size": 25,
-        "text_color": "#ab394a"
+        "width": 56
       },
       "dark": {
-        "shape": "rect",
-        "width": 61,
-        "height": 65,
         "color": "#f5ead7",
-        "font_size": 25,
-        "text_color": "#253d43"
+        "font_size": 23,
+        "height": 57,
+        "shape": "rect",
+        "text_color": "#253d43",
+        "width": 49
+      },
+      "quiet": {
+        "color": "#54736b",
+        "height": 64,
+        "shape": "rect",
+        "width": 56
+      },
+      "red": {
+        "color": "#f5ead7",
+        "font_size": 23,
+        "height": 57,
+        "shape": "rect",
+        "text_color": "#ab394a",
+        "width": 49
+      },
+      "selected": {
+        "color": "#ffca6d",
+        "height": 64,
+        "shape": "rect",
+        "width": 56
       }
     },
     "strings": {
-      "title": "Paskahousu",
-      "drawCard": "Draw",
-      "takePile": "Take pile",
       "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
-      "tie": "Draw",
+      "drawCard": "Draw",
       "loser": "{name} loses",
+      "pile": "Pile: {cards}",
       "server_illegal": "Choose a legal move on your turn.",
-      "shed_turn": "Your turn",
-      "shed_wait": "Waiting for {name}",
+      "shed_declare": "Choose {suit}",
+      "shed_demand": "Demand {rank}",
       "shed_draw": "Draw",
-      "shed_pile": "Play pile",
+      "shed_draw_card": "Draw",
       "shed_empty": "The pile is empty",
+      "shed_hand": "Your hand",
+      "shed_next": "More cards",
+      "shed_opening": "Lead with the 3♠",
+      "shed_pass": "Pass",
+      "shed_pile": "Play pile",
+      "shed_place": "{name} · #{place}",
+      "shed_play": "Play selected ({count})",
+      "shed_previous": "Previous cards",
+      "shed_ready": "Ready",
+      "shed_reset": "Clear selection",
+      "shed_revolution": "Revolution · ranks reversed",
       "shed_stock": "Stock · {count}",
       "shed_suit": "Suit · {suit}",
-      "shed_hand": "Your hand",
-      "shed_previous": "Previous cards",
-      "shed_next": "More cards",
-      "shed_reset": "Clear selection",
-      "shed_play": "Play selected ({count})",
-      "shed_declare": "Choose {suit}",
-      "shed_draw_card": "Draw",
-      "shed_take": "Take the pile",
-      "shed_pass": "Pass",
-      "shed_ready": "Ready",
-      "shed_place": "{name} · #{place}",
-      "shed_demand": "Demand {rank}",
-      "shed_revolution": "Revolution · ranks reversed",
       "shed_swap": "Choose a hand card, then a row card",
-      "shed_opening": "Lead with the 3♠"
+      "shed_take": "Take the pile",
+      "shed_turn": "Your turn",
+      "shed_wait": "Waiting for {name}",
+      "takePile": "Take pile",
+      "tie": "Draw",
+      "title": "Paskahousu",
+      "turn": "Player {name}'s turn",
+      "ph_lead": "Select any rank, then play.",
+      "ph_choose": "Select a highlighted card.",
+      "ph_match": "Add matching cards or play.",
+      "ph_no_cards": "No card in hand fits.",
+      "ph_try": "Draw and try",
+      "ph_selected": "{card}, selected",
+      "ph_play": "{name} played {count} × {rank}",
+      "ph_draw_play": "{name} drew and played {rank}",
+      "ph_take": "{name} took the pile ({count})",
+      "ph_draw_take": "{name} drew and took the pile",
+      "ph_clear": "Pile cleared"
     },
-    "ui_code": "const WORDS = {\"title\": \"Paskahousu\", \"drawCard\": \"Draw\", \"takePile\": \"Take pile\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"tie\": \"Draw\", \"loser\": \"{name} loses\", \"server_illegal\": \"Choose a legal move on your turn.\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_swap\": \"Choose a hand card, then a row card\", \"shed_opening\": \"Lead with the 3♠\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\n\nfunction cardKey(card) {\n  if (card && typeof card === 'object') return (card.rank ?? card.r) + ':' + (card.suit ?? card.s);\n  return card;\n}\n\nfunction face(card) {\n  if (card === 'JK') return '★';\n  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card[card.length - 1]];\n  if (card.s === 'SJ') return '★';\n  if (card.s === 'BJ') return '✦';\n  const rank = typeof card === 'number' ? card % 13 + 2 : card.rank ?? card.r;\n  const suit = typeof card === 'number' ? 'CDHS'[Math.floor(card / 13)] : card.s ?? 'SHDC'[card.suit];\n  return ({11:'J', 12:'Q', 13:'K', 14:'A',15:'2'}[rank] || rank) + SUIT[suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const seat = state.acting_for_player_index;\n    const top = v.plays?.[v.plays.length - 1]?.cards ?? v.pile ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);\n    const hand = v.hand ?? [];\n    const turn = state.turn_of_player_indices?.[0] ?? v.seat ?? v.to_move ?? v.turnSeat;\n    const counts = v.counts ?? v.hand_counts;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const options = active ? v.portable_options : [];\n    const key = state.move_count + ':' + seat + ':' + state.replay;\n    let {page, picked, staged} = previous?.key === key ? previous : {page:0,picked:[],staged:null};\n    const left = seat ?? 0;\n    const row = v.rows?.[left] ?? [];\n    const other = 1 - left;\n    const cardIndices = new Map(hand.map((card, index) => [cardKey(card), index]));\n    const byMove = new Map(options.map(o => [o, Array.isArray(o.play) ? o.play :\n      (o.cards ?? []).map(card => cardIndices.get(cardKey(card)))]));\n    const group = o => byMove.get(o);\n    const includes = (a, b) => b.every(c => a.includes(c));\n    const matches = (a, b) => a.length === b.length && includes(a, b);\n    const maxPage = Math.max(0, Math.ceil(hand.length / 14) - 1);\n    page = Math.min(page, maxPage);\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    let move;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap === 'shed_previous') page = Math.max(0, page - 1);\n    if (tap === 'shed_next') page = Math.min(maxPage, page + 1);\n    if (tap === 'shed_reset') { picked = []; staged = null; }\n    const hit = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      const value = hand[index];\n      if (v.phase === 'setup' && v.rows && options.some(o => o.swap?.hand === index)) staged = index;\n      else if (options.some(o => o.play === index || (o.type === 'play' && o.card === value))) {\n        const plays = options.filter(o => o.play === index || (o.type === 'play' && o.card === value));\n        if (plays.length === 1) move = plays[0];\n        else staged = index;\n      } else if (picked.includes(index)) picked = picked.filter(i => i !== index);\n      else if (options.some(o => includes(group(o), [...picked,index]))) picked = [...picked,index];\n    }\n\n    const label = (id, text, x, y, font_size, color='#f9ecd9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, text, action) => {\n      scene.controls.push({id, label:text, kind:'button'});\n      if (action) commands.set(id, action);\n    };\n    const card = (id, value, x, y, enabled = false, selected = false, action = null) => {\n      if (value == null) return;\n      const position = {x,y};\n      const text = face(value);\n      const warm = text.endsWith('♥') || text.endsWith('♦');\n      const outline = selected ? 'selected' : enabled ? 'available' : 'quiet';\n      scene.pieces.push({id:'edge_'+id,type:outline,position,board:'main',actions:[]},\n        {id:'face_'+id,type:warm?'red':'dark',position,board:'main',text,actions:[]});\n      if (enabled) {\n        scene.targets.push({id, position, board:'main', color:'#00000000', aria_label:text,\n          hit_area:{x:-34,y:-36,width:68,height:72}});\n        if (action) commands.set(id, action);\n      }\n    };\n\n    label('title', t('title'), 24, 14, 32);\n    const winner = v.winner ?? v.matchWinner;\n    const status = state.status === 'over' ?\n      winner != null ? t(v.round ? 'wins_match' : 'wins',{name:names[winner]}) :\n      v.loser != null ? t('loser',{name:names[v.loser]}) : t('shed_draw') :\n      active ? t('shed_turn') : t('shed_wait',{name:names[turn] ?? ''});\n    label('status', status, 24, 55, 21, '#b0d7ca');\n    counts.forEach((count, i) => {\n      const place = v.places?.indexOf(i) ?? -1;\n      const line = place >= 0 ? t('shed_place',{name:names[i],place:place+1}) : names[i] + ' · ' + count + (v.scores ? ' · ' + v.scores[i] : '');\n      label('count_'+i, line, 24 + i%3*200, 97+Math.floor(i/3)*25, 16,\n        i === turn ? '#f6cc80' : '#dce9e2');\n    });\n\n    label('pile', t('shed_pile'), 24, 159, 20, '#f6cc80');\n    if (!top.length) label('empty', t('shed_empty'), 24, 198, 18, '#b0d7ca');\n    top.forEach((c,i) => card('pile_'+i, c, 56+i%8*74, 234+Math.floor(i/8)*78));\n    const stock = v.stock ?? v.stock_count;\n    if (stock != null) label('stock', t('shed_stock',{count:stock}), 445, 159, 16);\n    if (v.currentSuit != null || v.top_suit) {\n      const suit = SUIT[v.top_suit || 'SHDC'[v.currentSuit]];\n      label('suit', t('shed_suit',{suit}), 445, 190, 16, '#b0d7ca');\n    }\n    if (v.round) label('round', t('round_line',{round:v.round,target:v.target}), 24, 283, 17, '#f6cc80');\n    if (v.pending_draw) label('effect', t('pending_draw',{count:v.pending_draw}), 24, 283, 17, '#f6cc80');\n    else if (v.demand_rank) label('effect', t(v.demand_rank === 'any' ? 'demand_any_text' : 'demand_rank_text',\n      {rank:v.demand_rank}), 24, 283, 17, '#f6cc80');\n    else if (v.revolution) label('effect', t('shed_revolution'), 24, top.length > 8 ? 361 : 283, 17, '#f6cc80');\n    else if (v.rows && v.phase === 'setup' && active) label('effect', t('shed_swap'), 24, 273, 17, '#f6cc80');\n    else if (v.first_move && active) label('effect', t('shed_opening'), 24, 283, 17, '#f6cc80');\n    else if (v.opening && active) label('effect', t('opening_hint'), 24, 283, 17, '#f6cc80');\n\n    if (v.rows) {\n      label('row_a', seat != null ? t('your_row') : names[left], 24, 290, 17, '#b0d7ca');\n      label('row_b', seat != null ? t('opponent_row') : names[other], 318, 290, 17, '#b0d7ca');\n      for (const [i, stack] of row.entries()) {\n        const id = 'shed_row_'+i;\n        const option = options.find(o => o.swap ? o.swap.hand === staged && o.swap.up === i :\n          !hand.length && o.cards?.length === 1 && o.cards[0] === stack.top);\n        card(id, stack.top, 55+i*74, 353, Boolean(option), false, option);\n        if (stack.size) label('size_'+i, String(stack.size), 53+i*74, 391, 14);\n      }\n      for (const [i, stack] of v.rows[other].entries()) {\n        card('other_'+i, stack.top, 350+i*74, 353);\n        if (stack.size) label('other_size_'+i, String(stack.size), 348+i*74, 391, 14);\n      }\n    }\n\n    const handY = v.rows || top.length > 8 ? 425 : 338;\n    if (hand.length) label('hand', t('shed_hand'), 24, handY, 20, '#b0d7ca');\n    hand.slice(page*14, (page+1)*14).forEach((value,i) => {\n      const index = page*14+i;\n      const selected = staged === index || picked.includes(index);\n      const legal = options.some(o => o.play === index || (o.type === 'play' && o.card === value) ||\n        o.swap?.hand === index || includes(group(o), [...picked,index]));\n      card('shed_hand_'+index, value, 63+i%7*82, handY+59+Math.floor(i/7)*82, selected || legal, selected);\n    });\n    if (page > 0) button('shed_previous',t('shed_previous'));\n    if (page < maxPage) button('shed_next',t('shed_next'));\n    if (picked.length || staged != null) button('shed_reset',t('shed_reset'));\n    const selection = picked.length ? options.find(o => matches(group(o), picked)) : null;\n    if (selection) button('shed_play',t('shed_play',{count:picked.length}),selection);\n    options.forEach((o,i) => {\n      if (o.swap || o.cards || Array.isArray(o.play)) return;\n      if (o.suit != null || o.rank != null) {\n        if (o.play !== staged && o.card !== hand[staged]) return;\n        const symbol = SUIT[typeof o.suit === 'number' ? 'SHDC'[o.suit] : o.suit];\n        button('shed_option_'+i, o.rank != null ? t('shed_demand',{rank:o.rank === 'any' ? t('rank_any') : o.rank}) :\n          t('shed_declare',{suit:symbol}), o);\n      } else if (o.draw || o.type === 'draw') button('shed_option_'+i,t('shed_draw_card'),o);\n      else if (o.take || o.pickup) button('shed_option_'+i,t('shed_take'),o);\n      else if (o.pass || o.type === 'pass') button('shed_option_'+i,t('shed_pass'),o);\n      else if (o.ready) button('shed_option_'+i,t('shed_ready'),o);\n    });\n    if (!move && active) move = commands.get(tap);\n    return {scene,local_state:{key,page,picked,staged},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"cards\": \"Cards: {cards}\", \"drawCard\": \"Draw\", \"loser\": \"{name} loses\", \"pile\": \"Pile: {cards}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"shed_declare\": \"Choose {suit}\", \"shed_demand\": \"Demand {rank}\", \"shed_draw\": \"Draw\", \"shed_draw_card\": \"Draw\", \"shed_empty\": \"The pile is empty\", \"shed_hand\": \"Your hand\", \"shed_next\": \"More cards\", \"shed_opening\": \"Lead with the 3♠\", \"shed_pass\": \"Pass\", \"shed_pile\": \"Play pile\", \"shed_place\": \"{name} · #{place}\", \"shed_play\": \"Play selected ({count})\", \"shed_previous\": \"Previous cards\", \"shed_ready\": \"Ready\", \"shed_reset\": \"Clear selection\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_swap\": \"Choose a hand card, then a row card\", \"shed_take\": \"Take the pile\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"takePile\": \"Take pile\", \"tie\": \"Draw\", \"title\": \"Paskahousu\", \"turn\": \"Player {name}'s turn\", \"ph_lead\": \"Select any rank, then play.\", \"ph_choose\": \"Select a highlighted card.\", \"ph_match\": \"Add matching cards or play.\", \"ph_no_cards\": \"No card in hand fits.\", \"ph_try\": \"Draw and try\", \"ph_selected\": \"{card}, selected\", \"ph_play\": \"{name} played {count} × {rank}\", \"ph_draw_play\": \"{name} drew and played {rank}\", \"ph_take\": \"{name} took the pile ({count})\", \"ph_draw_take\": \"{name} drew and took the pile\", \"ph_clear\": \"Pile cleared\"};\n\nconst rank = card => card % 13 + 2;\nconst face = card => (({11:'J', 12:'Q', 13:'K', 14:'A'})[rank(card)] ?? rank(card))\n  + '♣♦♥♠'[Math.floor(card / 13)];\nconst PAGE_SIZE = 14;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => {\n      const chars = Array.from(p.name);\n      return chars.length > 13 ? chars.slice(0, 12).join('') + '…' : p.name;\n    });\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? v.seat;\n    const over = state.status === 'over' || v.loser != null || v.turns >= 200;\n    const active = state.status === 'ongoing' && !over && !state.replay && seat === turn;\n    const options = active ? v.choices : [];\n    const legalRanks = new Set(options.filter(o => o.cards).map(o => rank(o.cards[0])));\n    const hand = v.hand;\n    const pages = Math.max(1, Math.ceil(hand.length / PAGE_SIZE));\n    const key = [state.move_count, seat, active, Boolean(state.replay)].join(':');\n    let {page, picked} = previous?.key === key ? previous : {page:0, picked:[]};\n    const selectionRank = () => picked.length ? rank(hand[picked[0]]) : null;\n    const canPick = card => legalRanks.has(rank(card)) &&\n      (selectionRank() === null || rank(card) === selectionRank());\n    const tap = event?.type === 'tap' ? event.id : null;\n    let move;\n    if (tap === 'shed_previous') page = Math.max(0, page - 1);\n    if (tap === 'shed_next') page = Math.min(pages - 1, page + 1);\n    if (active && tap === 'shed_reset') picked = [];\n    const hit = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      if (index >= page * PAGE_SIZE && index < (page + 1) * PAGE_SIZE &&\n          index < hand.length && canPick(hand[index])) {\n        picked = picked.includes(index) ? picked.filter(i => i !== index) : [...picked, index];\n      }\n    }\n    if (active) {\n      if (tap === 'shed_play' && picked.length)\n        move = {cards:[...picked].sort((a,b) => a-b).map(i => hand[i])};\n      if (tap === 'draw') move = options.find(o => o.draw);\n      if (tap === 'take') move = options.find(o => o.take);\n    }\n\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const label = (id, text, x, y, font_size, color = '#f9ecd9') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const button = (id, text) => scene.controls.push({id,label:text,kind:'button'});\n    const card = (id, value, x, y, enabled = false, selected = false) => {\n      const position = {x,y};\n      const text = face(value);\n      scene.pieces.push(\n        {id:'edge_'+value,type:selected?'selected':enabled?'available':'quiet',position,board:'main',actions:[]},\n        {id:'face_'+value,type:Math.floor(value/13)%3?'red':'dark',position,board:'main',text,actions:[]});\n      if (enabled) scene.targets.push({id,position,board:'main',color:'#00000000',\n        aria_label:selected?t('ph_selected',{card:text}):text,\n        hit_area:{x:-28,y:-32,width:56,height:64}});\n    };\n\n    const result = v.loser != null ? t('loser',{name:names[v.loser]}) : t('shed_draw');\n    label('status', over ? result : active ? t('shed_turn') : t('turn',{name:names[turn]}),\n      16, 14, 27, '#ffdc91');\n    for (const [i, count] of v.counts.entries()) {\n      const current = !over && i === turn;\n      label('seat_'+i, (current ? '▶ ' : '') + names[i] + ' · ' + count,\n        16 + i%2*210, 62 + Math.floor(i/2)*25, 18, current?'#ffdc91':'#dce9e2');\n    }\n\n    label('pile', t('shed_pile') + ' · ' + (v.pile_count ?? Number(v.top != null)),\n      22, 158, 20, '#ffdc91');\n    label('stock', t('shed_stock',{count:v.stock_count}), 247, 158, 20, '#ffdc91');\n    if (v.top == null) label('empty', t('shed_empty'), 22, 202, 18);\n    else card('top', v.top, 52, 219);\n    const last = v.last;\n    if (last) {\n      const args = {name:names[last.seat], count:last.count, rank:last.card == null ? '' : face(last.card).slice(0,-1)};\n      label('last', t('ph_'+last.kind,args), 16, 265, 17, '#b0d7ca');\n      if (last.cleared) label('clear', t('ph_clear'), 16, 290, 17, '#ffdc91');\n    }\n\n    if (hand.length) {\n      label('hand', t('shed_hand') + ' · ' + hand.length, 16, 324, 20);\n      if (pages > 1) label('page', (page+1) + ' / ' + pages, 353, 324, 20);\n    }\n    if (active) {\n      const prompt = picked.length ? 'ph_match' : !legalRanks.size ? 'ph_no_cards' :\n        v.top == null ? 'ph_lead' : 'ph_choose';\n      label('hint', t(prompt), 16, 354, 17, '#b0d7ca');\n    }\n    hand.slice(page*PAGE_SIZE, (page+1)*PAGE_SIZE).forEach((value,i) => {\n      const index = page*PAGE_SIZE+i;\n      card('shed_hand_'+index,value,34+i%7*62,414+Math.floor(i/7)*70,\n        active && canPick(value),picked.includes(index));\n    });\n\n    if (picked.length && active) {\n      button('shed_play',t('shed_play',{count:picked.length}));\n      button('shed_reset',t('shed_reset'));\n    }\n    if (options.some(o => o.draw)) button('draw',t('ph_try'));\n    if (options.some(o => o.take)) button('take',t('shed_take'));\n    if (page > 0) button('shed_previous',t('shed_previous'));\n    if (page < pages-1) button('shed_next',t('shed_next'));\n    return {scene,local_state:{key,page,picked},...(move ? {make_move:move} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 440,
+      "height": 526,
+      "camera_controls": true
+    }
   }
 }

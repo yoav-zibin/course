@@ -5672,3 +5672,22 @@ and the edge), and 160-move draw cap. A blockade takes precedence over the cap,
 and a corner escape resolves ordinary captures on the winning move. The board
 shows playable pieces, centered destinations, the last slide and captures,
 and the reason the game ended.
+
+### Paskahousu v2
+
+Export [pinned v1](https://buildplay.fun/games/a7f46897-8402-48b3-9496-4dcb805a356b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`unit-tests.json` from the authoring examples and schemas, and
+`translations.json` without synthesized English. Use LF endings, sorted
+two-space UTF-8 JSON, and final newlines. Apply
+[paskahousu-v1.patch](paskahousu-v1.patch) with `patch -p1` and retain the
+remaining import fields. Regenerate the reducer with
+`python3 tools/build_archived_shedding.py paskahousu`.
+
+[Pagat](https://www.pagat.com/beating/paskahousu.html) and
+[Paskahousu.net](https://paskahousu.net/saannot/) document the face-up shedding
+game and its table rules. BuildPlay starts with seat one and an open lead,
+allows picture cards from seven upward, clears on four matching cards including
+twos, and draws at 200 turns. The repair accepts any legal set of matching
+cards, keeps large hands within the board, and shows the active seat, pile and
+stock sizes, previous action, and result.

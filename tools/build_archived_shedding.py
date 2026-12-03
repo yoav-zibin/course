@@ -53,6 +53,12 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        source = (PACKAGES / "president_rounds_ui.js").read_text(encoding="utf-8") if kind == "president_rounds" else reducer
-        rebuild(package, kind, source)
+        if kind == "paskahousu":
+            ui = package["declarative_ui"]
+            strings = json.dumps(ui["strings"], ensure_ascii=False)
+            source = (PACKAGES / "paskahousu_ui.js").read_text(encoding="utf-8")
+            ui["ui_code"] = f"const WORDS = {strings};\n\n" + source
+        else:
+            source = (PACKAGES / "president_rounds_ui.js").read_text(encoding="utf-8") if kind == "president_rounds" else reducer
+            rebuild(package, kind, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
