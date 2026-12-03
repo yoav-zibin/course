@@ -4379,3 +4379,17 @@ status. Each duelist sets their own code and has ten guesses. Leading zero is
 legal, and four bulls win immediately. See the
 [two-player rules](https://www.bullsandcowsgame.com/printable-grid.pdf#page=1)
 and the [ACM contest rules](https://codeforces.com/gym/101411/attachments/download/5632/20092010-acmicpc-neerc-western-subregional-contest-en.pdf#page=2).
+
+### Khet v2
+
+Export the [pinned v1 package](https://buildplay.fun/games/47cc7da1-583f-439f-acb6-38d78e0bb070/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt`. Use sorted, two-space UTF-8 JSON
+and one trailing newline per file. Apply [khet-v1.patch](khet-v1.patch) with
+`patch -p1`. Rebuild the [maintained package](../declarative/khet.json) with
+`python3 tools/build_archived_chess_family.py khet`.
+
+BuildPlay uses the two-player Khet 2.0 Classic opening, automatic firing, the
+marked-square rule for both pieces in a swap, and a 400-turn draw cap. The
+board shows the actual mirror planes, the current player, legal destinations
+and rotations, and the latest shot and result. [Innovention Toys rulebook](https://www.jeux-abstraits.fr/wp-content/uploads/2026/01/The_Laser_Game_-_Khet_2.0_Instructions.pdf)

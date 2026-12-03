@@ -207,6 +207,11 @@ KRIEGSPIEL_TEXT = {
 
 
 def rebuild(kind, package, source, assets):
+    if kind == "khet":
+        spec = package["declarative_ui"]
+        reducer = (PACKAGES / "khet_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
+        return
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
