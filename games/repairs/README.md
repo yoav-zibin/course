@@ -5189,3 +5189,9 @@ passes, and the opening lead to the high bidder's left. The board shows the
 standing bid, partnerships, legal cards, contract progress and the result.
 Computer players pass when their estimated bid cannot beat the standing bid.
 Equivalent bid objects are accepted in either property order.
+
+### Courier Chess v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/06213cd5-06bd-4603-b407-fc22ec78e2c5/versions/2)
+as `ui.js`. Apply [courier-chess-v2.patch](courier-chess-v2.patch) with
+`patch -p1`. The board's artwork delegates all taps to the square targets.
