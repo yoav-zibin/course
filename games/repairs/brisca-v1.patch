@@ -515,2216 +515,371 @@
        "expected_state": {
          "captured": [
            [],
-@@ -30,6 +30,1045 @@
+@@ -30,13 +30,13 @@
          ],
          "hands": [
            [
+-            "6D",
+-            "3C"
 +            "3H",
 +            "JC"
-+          ],
-+          [
-+            "6D",
-+            "3C",
-+            "QC"
-+          ]
-+        ],
-+        "last_trick": null,
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock": [
-+          "4S",
-+          "AC",
-+          "6C",
-+          "AH",
-+          "2C",
-+          "JD",
-+          "QD",
-+          "2H",
-+          "7C",
-+          "4C",
-+          "QS",
-+          "6H",
-+          "4D",
-+          "AD",
-+          "6S",
-+          "KH",
-+          "2D",
-+          "2S",
-+          "7S",
-+          "QH",
-+          "3D",
-+          "JS",
-+          "KC",
-+          "KD",
-+          "5H",
-+          "5S",
-+          "7H",
-+          "JH",
-+          "4H",
-+          "7D",
-+          "5C",
-+          "KS",
-+          "AS",
-+          "5D"
-+        ],
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "3S",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "D",
-+        "trump_card": "5D",
-+        "winner": null
-+      },
-+      "expected_turn": [
-+        "u2"
-+      ],
-+      "expected_view_of_mover": {
-+        "hand": [
-+          "3H",
-+          "JC"
-+        ],
-+        "hand_counts": [
-+          2,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 34,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "3S",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "D",
-+        "trump_card": "5D",
-+        "winner": null
-+      },
-+      "expected_view_of_other": {
-+        "hand": [
-+          "6D",
-+          "3C",
-+          "QC"
-+        ],
-+        "hand_counts": [
-+          2,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [
-+          {
-+            "card": "6D"
-+          },
-+          {
-+            "card": "3C"
-+          },
-+          {
-+            "card": "QC"
-+          }
-+        ],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 34,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "3S",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "D",
-+        "trump_card": "5D",
-+        "winner": null
-+      },
-+      "images": [
-+        {
-+          "caption": "Before: Alice",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (3S, 3H, JC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "Before: Bob",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6D, 3C, QC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "After: Alice",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 2 cards (3H, JC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: 3S</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "After: Bob",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6D, 3C, QC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: 3S</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        }
-+      ],
-+      "kind": "initial",
-+      "move": {
-+        "card": "3S"
-+      },
-+      "name": "Opening lead",
-+      "other_player_id": "u2",
-+      "player_id": "u1",
-+      "state": {
-+        "captured": [
-+          [],
-+          []
-+        ],
-+        "hands": [
-+          [
-+            "3S",
-+            "3H",
-+            "JC"
-+          ],
-+          [
-+            "6D",
-+            "3C",
-+            "QC"
-+          ]
-+        ],
-+        "last_trick": null,
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock": [
-+          "4S",
-+          "AC",
-+          "6C",
-+          "AH",
-+          "2C",
-+          "JD",
-+          "QD",
-+          "2H",
-+          "7C",
-+          "4C",
-+          "QS",
-+          "6H",
-+          "4D",
-+          "AD",
-+          "6S",
-+          "KH",
-+          "2D",
-+          "2S",
-+          "7S",
-+          "QH",
-+          "3D",
-+          "JS",
-+          "KC",
-+          "KD",
-+          "5H",
-+          "5S",
-+          "7H",
-+          "JH",
-+          "4H",
-+          "7D",
-+          "5C",
-+          "KS",
-+          "AS",
-+          "5D"
-+        ],
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "D",
-+        "trump_card": "5D",
-+        "winner": null
-+      },
-+      "view_of_mover": {
-+        "hand": [
-+          "3S",
-+          "3H",
-+          "JC"
-+        ],
-+        "hand_counts": [
-+          3,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [
-+          {
-+            "card": "3S"
-+          },
-+          {
-+            "card": "3H"
-+          },
-+          {
-+            "card": "JC"
-+          }
-+        ],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 34,
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "D",
-+        "trump_card": "5D",
-+        "winner": null
-+      },
-+      "view_of_other": {
-+        "hand": [
-+          "6D",
-+          "3C",
-+          "QC"
-+        ],
-+        "hand_counts": [
-+          3,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 34,
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "D",
-+        "trump_card": "5D",
-+        "winner": null
-+      }
-+    },
-+    {
-+      "ctx": {
-+        "move_count": 1,
-+        "players": [
-+          {
-+            "display_name": "Alice",
-+            "id": "u1",
-+            "kind": "human",
-+            "max_loss": 0,
-+            "picture_url": ""
-+          },
-+          {
-+            "display_name": "Bob",
-+            "id": "u2",
-+            "kind": "human",
-+            "max_loss": 0,
-+            "picture_url": ""
-+          }
-+        ],
-+        "pot": 0,
-+        "seed": 23
-+      },
-+      "description": "Alice led the ace of hearts; Bob plays the two of clubs, the smallest trump, and wins the trick, scoring 11 points. As the winner, Bob draws the first card of the stock.",
-+      "expected_state": {
-+        "captured": [
-+          [],
-+          [
-+            "AH",
-+            "2C"
-+          ]
-+        ],
-+        "hands": [
-+          [
-+            "KH",
-+            "4H",
-+            "5C"
-+          ],
-+          [
-+            "6S",
-+            "3H",
-+            "7D"
-+          ]
-+        ],
-+        "last_trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            },
-+            {
-+              "card": "2C",
-+              "player": 1
-+            }
-+          ],
-+          "leader": 0,
-+          "winner": 1
-+        },
-+        "phase": "play",
-+        "points": [
-+          0,
-+          11
-+        ],
-+        "stock": [
-+          "QD",
-+          "JC"
-+        ],
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [],
-+          "leader": 1
-+        },
-+        "trick_number": 1,
-+        "tricks": [
-+          0,
-+          1
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "expected_turn": [
-+        "u2"
-+      ],
-+      "expected_view_of_mover": {
-+        "hand": [
-+          "6S",
-+          "3H",
-+          "7D"
-+        ],
-+        "hand_counts": [
-+          3,
-+          3
-+        ],
-+        "last_trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            },
-+            {
-+              "card": "2C",
-+              "player": 1
-+            }
-+          ],
-+          "leader": 0,
-+          "winner": 1
-+        },
-+        "options": [
-+          {
-+            "card": "6S"
-+          },
-+          {
-+            "card": "3H"
-+          },
-+          {
-+            "card": "7D"
-+          }
-+        ],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          11
-+        ],
-+        "stock_count": 2,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [],
-+          "leader": 1
-+        },
-+        "trick_number": 1,
-+        "tricks": [
-+          0,
-+          1
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "expected_view_of_other": {
-+        "hand": [
-+          "KH",
-+          "4H",
-+          "5C"
-+        ],
-+        "hand_counts": [
-+          3,
-+          3
-+        ],
-+        "last_trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            },
-+            {
-+              "card": "2C",
-+              "player": 1
-+            }
-+          ],
-+          "leader": 0,
-+          "winner": 1
-+        },
-+        "options": [],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          11
-+        ],
-+        "stock_count": 2,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [],
-+          "leader": 1
-+        },
-+        "trick_number": 1,
-+        "tricks": [
-+          0,
-+          1
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "images": [
-+        {
-+          "caption": "Before: Bob",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (2C, 3H, 7D)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "Before: Alice",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 2 cards (5C, KH)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "After: Bob",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-11   Tricks: 0-1</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6S, 3H, 7D)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "After: Alice",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-11   Tricks: 0-1</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (KH, 4H, 5C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        }
-+      ],
-+      "kind": "intermediate",
-+      "move": {
-+        "card": "2C"
-+      },
-+      "name": "Small trump beats the ace",
-+      "other_player_id": "u1",
-+      "player_id": "u2",
-+      "state": {
-+        "captured": [
-+          [],
-+          []
-+        ],
-+        "hands": [
-+          [
-+            "5C",
-+            "KH"
-+          ],
-+          [
-+            "2C",
-+            "3H",
-+            "7D"
-+          ]
-+        ],
-+        "last_trick": null,
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock": [
-+          "6S",
-+          "4H",
-+          "QD",
-+          "JC"
-+        ],
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "view_of_mover": {
-+        "hand": [
-+          "2C",
-+          "3H",
-+          "7D"
-+        ],
-+        "hand_counts": [
-+          2,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [
-+          {
-+            "card": "2C"
-+          },
-+          {
-+            "card": "3H"
-+          },
-+          {
-+            "card": "7D"
-+          }
-+        ],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 4,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "view_of_other": {
-+        "hand": [
-+          "5C",
-+          "KH"
-+        ],
-+        "hand_counts": [
-+          2,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 4,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      }
-+    },
-+    {
-+      "ctx": {
-+        "move_count": 1,
-+        "players": [
-+          {
-+            "display_name": "Alice",
-+            "id": "u1",
-+            "kind": "human",
-+            "max_loss": 0,
-+            "picture_url": ""
-+          },
-+          {
-+            "display_name": "Bob",
-+            "id": "u2",
-+            "kind": "human",
-+            "max_loss": 0,
-+            "picture_url": ""
-+          }
-+        ],
-+        "pot": 0,
-+        "seed": 23
-+      },
-+      "description": "Alice led the ace of hearts; Bob holds the three of hearts but sheds the king of spades instead, which is legal because Brisca has no follow-suit rule. The ace wins the trick and scores 15 points.",
-+      "expected_state": {
-+        "captured": [
-+          [
-+            "AH",
-+            "KS"
-+          ],
-+          []
-+        ],
-+        "hands": [
-+          [
-+            "6S",
-+            "5C",
-+            "2C"
-+          ],
-+          [
-+            "3H",
-+            "4H",
-+            "7D"
-+          ]
-+        ],
-+        "last_trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            },
-+            {
-+              "card": "KS",
-+              "player": 1
-+            }
-+          ],
-+          "leader": 0,
-+          "winner": 0
-+        },
-+        "phase": "play",
-+        "points": [
-+          15,
-+          0
-+        ],
-+        "stock": [
-+          "QD",
-+          "JC"
-+        ],
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-+          "leader": 0
-+        },
-+        "trick_number": 1,
-+        "tricks": [
-+          1,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "expected_turn": [
-+        "u1"
-+      ],
-+      "expected_view_of_mover": {
-+        "hand": [
-+          "3H",
-+          "4H",
-+          "7D"
-+        ],
-+        "hand_counts": [
-+          3,
-+          3
-+        ],
-+        "last_trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            },
-+            {
-+              "card": "KS",
-+              "player": 1
-+            }
-+          ],
-+          "leader": 0,
-+          "winner": 0
-+        },
-+        "options": [],
-+        "phase": "play",
-+        "points": [
-+          15,
-+          0
-+        ],
-+        "stock_count": 2,
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-+          "leader": 0
-+        },
-+        "trick_number": 1,
-+        "tricks": [
-+          1,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "expected_view_of_other": {
-+        "hand": [
-+          "6S",
-+          "5C",
-+          "2C"
-+        ],
-+        "hand_counts": [
-+          3,
-+          3
-+        ],
-+        "last_trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            },
-+            {
-+              "card": "KS",
-+              "player": 1
-+            }
-+          ],
-+          "leader": 0,
-+          "winner": 0
-+        },
-+        "options": [
-+          {
-+            "card": "6S"
-+          },
-+          {
-+            "card": "5C"
-+          },
-+          {
-+            "card": "2C"
-+          }
-+        ],
-+        "phase": "play",
-+        "points": [
-+          15,
-+          0
-+        ],
-+        "stock_count": 2,
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-+          "leader": 0
-+        },
-+        "trick_number": 1,
-+        "tricks": [
-+          1,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "images": [
-+        {
-+          "caption": "Before: Bob",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (3H, 7D, KS)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "Before: Alice",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 2 cards (2C, 5C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "After: Bob",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 15-0   Tricks: 1-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (3H, 4H, 7D)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        },
-+        {
-+          "caption": "After: Alice",
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 15-0   Tricks: 1-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6S, 5C, 2C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+        }
-+      ],
-+      "kind": "intermediate",
-+      "move": {
-+        "card": "KS"
-+      },
-+      "name": "No need to follow suit",
-+      "other_player_id": "u1",
-+      "player_id": "u2",
-+      "state": {
-+        "captured": [
-+          [],
-+          []
-+        ],
-+        "hands": [
-+          [
-+            "2C",
-+            "5C"
-+          ],
-+          [
-+            "3H",
-+            "7D",
-+            "KS"
-+          ]
-+        ],
-+        "last_trick": null,
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock": [
-+          "6S",
-+          "4H",
-+          "QD",
-+          "JC"
-+        ],
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "view_of_mover": {
-+        "hand": [
-+          "3H",
-+          "7D",
-+          "KS"
-+        ],
-+        "hand_counts": [
-+          2,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [
-+          {
-+            "card": "3H"
-+          },
-+          {
-+            "card": "7D"
-+          },
-+          {
-+            "card": "KS"
-+          }
-+        ],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 4,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      },
-+      "view_of_other": {
-+        "hand": [
-+          "2C",
-+          "5C"
-+        ],
-+        "hand_counts": [
-+          2,
-+          3
-+        ],
-+        "last_trick": null,
-+        "options": [],
-+        "phase": "play",
-+        "points": [
-+          0,
-+          0
-+        ],
-+        "stock_count": 4,
-+        "to_move": 1,
-+        "trick": {
-+          "cards": [
-+            {
-+              "card": "AH",
-+              "player": 0
-+            }
-+          ],
-+          "leader": 0
-+        },
-+        "trick_number": 0,
-+        "tricks": [
-+          0,
-+          0
-+        ],
-+        "trump": "C",
-+        "trump_card": "JC",
-+        "winner": null
-+      }
-+    },
-+    {
-+      "ctx": {
-+        "move_count": 0,
-+        "players": [
-+          {
-+            "display_name": "Alice",
-+            "id": "u1",
-+            "kind": "human",
-+            "max_loss": 0,
-+            "picture_url": ""
-+          },
-+          {
-+            "display_name": "Bob",
-+            "id": "u2",
-+            "kind": "human",
-+            "max_loss": 0,
-+            "picture_url": ""
-+          }
-+        ],
-+        "pot": 0,
-+        "seed": 7
-+      },
-+      "description": "Seat 0 tries to play the three of spades, which is not in their hand; the move is rejected and nothing changes.",
-+      "expected_error": "InvalidMove",
-+      "expected_state": {
-+        "captured": [
-+          [],
-+          []
-+        ],
-+        "hands": [
-+          [
-+            "AS",
-             "6D",
-             "3C"
            ],
-@@ -81,14 +1120,9 @@
-           "7S",
-           "5S"
+           [
+-            "4S",
+-            "4D",
+-            "KC"
++            "6D",
++            "3C",
++            "QC"
+           ]
          ],
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
+         "last_trick": null,
+@@ -46,46 +46,46 @@
+           0
+         ],
+         "stock": [
+-          "KH",
+-          "JH",
+-          "6H",
+-          "QC",
+-          "4C",
++          "4S",
++          "AC",
+           "6C",
+-          "5C",
+-          "AD",
+-          "2D",
+-          "QS",
+-          "7D",
++          "AH",
++          "2C",
+           "JD",
+-          "3D",
+-          "3H",
+-          "JC",
+           "QD",
+-          "AC",
+-          "KS",
+-          "5D",
+-          "KD",
+-          "JS",
+           "2H",
+-          "3S",
+           "7C",
+-          "2C",
+-          "7H",
+-          "5H",
++          "4C",
++          "QS",
++          "6H",
++          "4D",
++          "AD",
+           "6S",
+-          "QH",
++          "KH",
++          "2D",
+           "2S",
+-          "AH",
+-          "4H",
+           "7S",
+-          "5S"
++          "QH",
++          "3D",
++          "JS",
++          "KC",
++          "KD",
++          "5H",
++          "5S",
++          "7H",
++          "JH",
++          "4H",
++          "7D",
++          "5C",
++          "KS",
++          "AS",
++          "5D"
+         ],
+         "to_move": 1,
+         "trick": {
+           "cards": [
+             {
 -              "card": "AS",
--              "player": 0
--            }
--          ],
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-           "leader": 0
-         },
-         "trick_number": 0,
-@@ -101,33 +1135,39 @@
++              "card": "3S",
+               "player": 0
+             }
+           ],
+@@ -96,8 +96,8 @@
+           0,
+           0
+         ],
+-        "trump": "S",
+-        "trump_card": "5S",
++        "trump": "D",
++        "trump_card": "5D",
          "winner": null
        },
        "expected_turn": [
--        "u2"
-+        "u1"
+@@ -105,8 +105,8 @@
        ],
        "expected_view_of_mover": {
          "hand": [
-+          "AS",
-           "6D",
-           "3C"
+-          "6D",
+-          "3C"
++          "3H",
++          "JC"
          ],
          "hand_counts": [
--          2,
-+          3,
-           3
-         ],
-         "last_trick": null,
--        "options": [],
-+        "options": [
-+          {
-+            "card": "AS"
-+          },
-+          {
-+            "card": "6D"
-+          },
-+          {
-+            "card": "3C"
-+          }
-+        ],
-         "phase": "play",
-         "points": [
+           2,
+@@ -124,7 +124,7 @@
+         "trick": {
+           "cards": [
+             {
+-              "card": "AS",
++              "card": "3S",
+               "player": 0
+             }
+           ],
+@@ -135,15 +135,15 @@
            0,
            0
          ],
-         "stock_count": 34,
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AS",
--              "player": 0
--            }
--          ],
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-           "leader": 0
-         },
-         "trick_number": 0,
-@@ -146,35 +1186,20 @@
-           "KC"
+-        "trump": "S",
+-        "trump_card": "5S",
++        "trump": "D",
++        "trump_card": "5D",
+         "winner": null
+       },
+       "expected_view_of_other": {
+         "hand": [
+-          "4S",
+-          "4D",
+-          "KC"
++          "6D",
++          "3C",
++          "QC"
          ],
          "hand_counts": [
--          2,
-+          3,
-           3
-         ],
+           2,
+@@ -152,13 +152,13 @@
          "last_trick": null,
--        "options": [
--          {
+         "options": [
+           {
 -            "card": "4S"
--          },
--          {
++            "card": "6D"
+           },
+           {
 -            "card": "4D"
--          },
--          {
++            "card": "3C"
+           },
+           {
 -            "card": "KC"
--          }
--        ],
-+        "options": [],
++            "card": "QC"
+           }
+         ],
          "phase": "play",
-         "points": [
+@@ -171,7 +171,7 @@
+         "trick": {
+           "cards": [
+             {
+-              "card": "AS",
++              "card": "3S",
+               "player": 0
+             }
+           ],
+@@ -182,31 +182,31 @@
            0,
            0
          ],
-         "stock_count": 34,
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AS",
--              "player": 0
--            }
--          ],
-+        "to_move": 0,
-+        "trick": {
-+          "cards": [],
-           "leader": 0
+-        "trump": "S",
+-        "trump_card": "5S",
++        "trump": "D",
++        "trump_card": "5D",
+         "winner": null
+       },
+       "images": [
+         {
+           "caption": "Before: Alice",
+-          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (AS, 6D, 3C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
++          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (3S, 3H, JC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
          },
-         "trick_number": 0,
-@@ -197,18 +1222,18 @@
+         {
+           "caption": "Before: Bob",
+-          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (4S, 4D, KC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
++          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6D, 3C, QC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
          },
          {
            "caption": "After: Alice",
 -          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 2 cards (6D, 3C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AS</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (AS, 6D, 3C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
++          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 2 cards (3H, JC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: 3S</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
          },
          {
            "caption": "After: Bob",
 -          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (4S, 4D, KC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AS</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
-+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (4S, 4D, KC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
++          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: D   Trump card: 5D</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6D, 3C, QC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: 3S</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
          }
        ],
--      "kind": "initial",
-+      "kind": "intermediate",
+       "kind": "initial",
        "move": {
 -        "card": "AS"
--      },
--      "name": "Opening lead",
 +        "card": "3S"
-+      },
-+      "name": "Card not in your hand",
+       },
+       "name": "Opening lead",
        "other_player_id": "u2",
-       "player_id": "u1",
-       "state": {
-@@ -284,1031 +1309,6 @@
-         "trump_card": "5S",
+@@ -218,14 +218,14 @@
+         ],
+         "hands": [
+           [
+-            "AS",
+-            "6D",
+-            "3C"
++            "3S",
++            "3H",
++            "JC"
+           ],
+           [
+-            "4S",
+-            "4D",
+-            "KC"
++            "6D",
++            "3C",
++            "QC"
+           ]
+         ],
+         "last_trick": null,
+@@ -235,40 +235,40 @@
+           0
+         ],
+         "stock": [
+-          "KH",
+-          "JH",
+-          "6H",
+-          "QC",
+-          "4C",
++          "4S",
++          "AC",
+           "6C",
+-          "5C",
+-          "AD",
+-          "2D",
+-          "QS",
+-          "7D",
++          "AH",
++          "2C",
+           "JD",
+-          "3D",
+-          "3H",
+-          "JC",
+           "QD",
+-          "AC",
+-          "KS",
+-          "5D",
+-          "KD",
+-          "JS",
+           "2H",
+-          "3S",
+           "7C",
+-          "2C",
+-          "7H",
+-          "5H",
++          "4C",
++          "QS",
++          "6H",
++          "4D",
++          "AD",
+           "6S",
+-          "QH",
++          "KH",
++          "2D",
+           "2S",
+-          "AH",
+-          "4H",
+           "7S",
+-          "5S"
++          "QH",
++          "3D",
++          "JS",
++          "KC",
++          "KD",
++          "5H",
++          "5S",
++          "7H",
++          "JH",
++          "4H",
++          "7D",
++          "5C",
++          "KS",
++          "AS",
++          "5D"
+         ],
+         "to_move": 0,
+         "trick": {
+@@ -280,15 +280,15 @@
+           0,
+           0
+         ],
+-        "trump": "S",
+-        "trump_card": "5S",
++        "trump": "D",
++        "trump_card": "5D",
          "winner": null
        },
--      "view_of_mover": {
--        "hand": [
+       "view_of_mover": {
+         "hand": [
 -          "AS",
 -          "6D",
 -          "3C"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": null,
--        "options": [
--          {
++          "3S",
++          "3H",
++          "JC"
+         ],
+         "hand_counts": [
+           3,
+@@ -297,13 +297,13 @@
+         "last_trick": null,
+         "options": [
+           {
 -            "card": "AS"
--          },
--          {
++            "card": "3S"
+           },
+           {
 -            "card": "6D"
--          },
--          {
++            "card": "3H"
+           },
+           {
 -            "card": "3C"
--          }
--        ],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 34,
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
++            "card": "JC"
+           }
+         ],
+         "phase": "play",
+@@ -322,15 +322,15 @@
+           0,
+           0
+         ],
 -        "trump": "S",
 -        "trump_card": "5S",
--        "winner": null
--      },
--      "view_of_other": {
--        "hand": [
++        "trump": "D",
++        "trump_card": "5D",
+         "winner": null
+       },
+       "view_of_other": {
+         "hand": [
 -          "4S",
 -          "4D",
 -          "KC"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": null,
--        "options": [],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 34,
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
++          "6D",
++          "3C",
++          "QC"
+         ],
+         "hand_counts": [
+           3,
+@@ -354,8 +354,8 @@
+           0,
+           0
+         ],
 -        "trump": "S",
 -        "trump_card": "5S",
--        "winner": null
--      }
--    },
--    {
--      "ctx": {
--        "move_count": 1,
--        "players": [
--          {
--            "display_name": "Alice",
--            "id": "u1",
--            "kind": "human",
--            "max_loss": 0,
--            "picture_url": ""
--          },
--          {
--            "display_name": "Bob",
--            "id": "u2",
--            "kind": "human",
--            "max_loss": 0,
--            "picture_url": ""
--          }
--        ],
--        "pot": 0,
--        "seed": 23
--      },
--      "description": "Alice led the ace of hearts; Bob plays the two of clubs, the smallest trump, and wins the trick, scoring 11 points. As the winner, Bob draws the first card of the stock.",
--      "expected_state": {
--        "captured": [
--          [],
--          [
--            "AH",
--            "2C"
--          ]
--        ],
--        "hands": [
--          [
--            "KH",
--            "4H",
--            "5C"
--          ],
--          [
--            "6S",
--            "3H",
--            "7D"
--          ]
--        ],
--        "last_trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            },
--            {
--              "card": "2C",
--              "player": 1
--            }
--          ],
--          "leader": 0,
--          "winner": 1
--        },
--        "phase": "play",
--        "points": [
--          0,
--          11
--        ],
--        "stock": [
--          "QD",
--          "JC"
--        ],
--        "to_move": 1,
--        "trick": {
--          "cards": [],
--          "leader": 1
--        },
--        "trick_number": 1,
--        "tricks": [
--          0,
--          1
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "expected_turn": [
--        "u2"
--      ],
--      "expected_view_of_mover": {
--        "hand": [
--          "6S",
--          "3H",
--          "7D"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            },
--            {
--              "card": "2C",
--              "player": 1
--            }
--          ],
--          "leader": 0,
--          "winner": 1
--        },
--        "options": [
--          {
--            "card": "6S"
--          },
--          {
--            "card": "3H"
--          },
--          {
--            "card": "7D"
--          }
--        ],
--        "phase": "play",
--        "points": [
--          0,
--          11
--        ],
--        "stock_count": 2,
--        "to_move": 1,
--        "trick": {
--          "cards": [],
--          "leader": 1
--        },
--        "trick_number": 1,
--        "tricks": [
--          0,
--          1
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "expected_view_of_other": {
--        "hand": [
--          "KH",
--          "4H",
--          "5C"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            },
--            {
--              "card": "2C",
--              "player": 1
--            }
--          ],
--          "leader": 0,
--          "winner": 1
--        },
--        "options": [],
--        "phase": "play",
--        "points": [
--          0,
--          11
--        ],
--        "stock_count": 2,
--        "to_move": 1,
--        "trick": {
--          "cards": [],
--          "leader": 1
--        },
--        "trick_number": 1,
--        "tricks": [
--          0,
--          1
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "images": [
--        {
--          "caption": "Before: Bob",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (2C, 3H, 7D)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "Before: Alice",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 2 cards (5C, KH)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "After: Bob",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-11   Tricks: 0-1</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6S, 3H, 7D)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "After: Alice",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-11   Tricks: 0-1</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (KH, 4H, 5C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        }
--      ],
--      "kind": "intermediate",
--      "move": {
--        "card": "2C"
--      },
--      "name": "Small trump beats the ace",
--      "other_player_id": "u1",
--      "player_id": "u2",
--      "state": {
--        "captured": [
--          [],
--          []
--        ],
--        "hands": [
--          [
--            "5C",
--            "KH"
--          ],
--          [
--            "2C",
--            "3H",
--            "7D"
--          ]
--        ],
--        "last_trick": null,
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock": [
--          "6S",
--          "4H",
--          "QD",
--          "JC"
--        ],
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            }
--          ],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "view_of_mover": {
--        "hand": [
--          "2C",
--          "3H",
--          "7D"
--        ],
--        "hand_counts": [
--          2,
--          3
--        ],
--        "last_trick": null,
--        "options": [
--          {
--            "card": "2C"
--          },
--          {
--            "card": "3H"
--          },
--          {
--            "card": "7D"
--          }
--        ],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 4,
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            }
--          ],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "view_of_other": {
--        "hand": [
--          "5C",
--          "KH"
--        ],
--        "hand_counts": [
--          2,
--          3
--        ],
--        "last_trick": null,
--        "options": [],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 4,
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            }
--          ],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      }
--    },
--    {
--      "ctx": {
--        "move_count": 1,
--        "players": [
--          {
--            "display_name": "Alice",
--            "id": "u1",
--            "kind": "human",
--            "max_loss": 0,
--            "picture_url": ""
--          },
--          {
--            "display_name": "Bob",
--            "id": "u2",
--            "kind": "human",
--            "max_loss": 0,
--            "picture_url": ""
--          }
--        ],
--        "pot": 0,
--        "seed": 23
--      },
--      "description": "Alice led the ace of hearts; Bob holds the three of hearts but sheds the king of spades instead, which is legal because Brisca has no follow-suit rule. The ace wins the trick and scores 15 points.",
--      "expected_state": {
--        "captured": [
--          [
--            "AH",
--            "KS"
--          ],
--          []
--        ],
--        "hands": [
--          [
--            "6S",
--            "5C",
--            "2C"
--          ],
--          [
--            "3H",
--            "4H",
--            "7D"
--          ]
--        ],
--        "last_trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            },
--            {
--              "card": "KS",
--              "player": 1
--            }
--          ],
--          "leader": 0,
--          "winner": 0
--        },
--        "phase": "play",
--        "points": [
--          15,
--          0
--        ],
--        "stock": [
--          "QD",
--          "JC"
--        ],
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 1,
--        "tricks": [
--          1,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "expected_turn": [
--        "u1"
--      ],
--      "expected_view_of_mover": {
--        "hand": [
--          "3H",
--          "4H",
--          "7D"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            },
--            {
--              "card": "KS",
--              "player": 1
--            }
--          ],
--          "leader": 0,
--          "winner": 0
--        },
--        "options": [],
--        "phase": "play",
--        "points": [
--          15,
--          0
--        ],
--        "stock_count": 2,
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 1,
--        "tricks": [
--          1,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "expected_view_of_other": {
--        "hand": [
--          "6S",
--          "5C",
--          "2C"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            },
--            {
--              "card": "KS",
--              "player": 1
--            }
--          ],
--          "leader": 0,
--          "winner": 0
--        },
--        "options": [
--          {
--            "card": "6S"
--          },
--          {
--            "card": "5C"
--          },
--          {
--            "card": "2C"
--          }
--        ],
--        "phase": "play",
--        "points": [
--          15,
--          0
--        ],
--        "stock_count": 2,
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 1,
--        "tricks": [
--          1,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "images": [
--        {
--          "caption": "Before: Bob",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (3H, 7D, KS)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "Before: Alice",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 2 cards (2C, 5C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trick: AH</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "After: Bob",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 15-0   Tricks: 1-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (3H, 4H, 7D)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "After: Alice",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: C   Trump card: JC</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 15-0   Tricks: 1-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (6S, 5C, 2C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        }
--      ],
--      "kind": "intermediate",
--      "move": {
--        "card": "KS"
--      },
--      "name": "No need to follow suit",
--      "other_player_id": "u1",
--      "player_id": "u2",
--      "state": {
--        "captured": [
--          [],
--          []
--        ],
--        "hands": [
--          [
--            "2C",
--            "5C"
--          ],
--          [
--            "3H",
--            "7D",
--            "KS"
--          ]
--        ],
--        "last_trick": null,
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock": [
--          "6S",
--          "4H",
--          "QD",
--          "JC"
--        ],
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            }
--          ],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "view_of_mover": {
--        "hand": [
--          "3H",
--          "7D",
--          "KS"
--        ],
--        "hand_counts": [
--          2,
--          3
--        ],
--        "last_trick": null,
--        "options": [
--          {
--            "card": "3H"
--          },
--          {
--            "card": "7D"
--          },
--          {
--            "card": "KS"
--          }
--        ],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 4,
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            }
--          ],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      },
--      "view_of_other": {
--        "hand": [
--          "2C",
--          "5C"
--        ],
--        "hand_counts": [
--          2,
--          3
--        ],
--        "last_trick": null,
--        "options": [],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 4,
--        "to_move": 1,
--        "trick": {
--          "cards": [
--            {
--              "card": "AH",
--              "player": 0
--            }
--          ],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "C",
--        "trump_card": "JC",
--        "winner": null
--      }
--    },
--    {
--      "ctx": {
--        "move_count": 0,
--        "players": [
--          {
--            "display_name": "Alice",
--            "id": "u1",
--            "kind": "human",
--            "max_loss": 0,
--            "picture_url": ""
--          },
--          {
--            "display_name": "Bob",
--            "id": "u2",
--            "kind": "human",
--            "max_loss": 0,
--            "picture_url": ""
--          }
--        ],
--        "pot": 0,
--        "seed": 7
--      },
--      "description": "Seat 0 tries to play the three of spades, which is not in their hand; the move is rejected and nothing changes.",
--      "expected_error": "InvalidMove",
--      "expected_state": {
--        "captured": [
--          [],
--          []
--        ],
--        "hands": [
--          [
--            "AS",
--            "6D",
--            "3C"
--          ],
--          [
--            "4S",
--            "4D",
--            "KC"
--          ]
--        ],
--        "last_trick": null,
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock": [
--          "KH",
--          "JH",
--          "6H",
--          "QC",
--          "4C",
--          "6C",
--          "5C",
--          "AD",
--          "2D",
--          "QS",
--          "7D",
--          "JD",
--          "3D",
--          "3H",
--          "JC",
--          "QD",
--          "AC",
--          "KS",
--          "5D",
--          "KD",
--          "JS",
--          "2H",
--          "3S",
--          "7C",
--          "2C",
--          "7H",
--          "5H",
--          "6S",
--          "QH",
--          "2S",
--          "AH",
--          "4H",
--          "7S",
--          "5S"
--        ],
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "S",
--        "trump_card": "5S",
--        "winner": null
--      },
--      "expected_turn": [
--        "u1"
--      ],
--      "expected_view_of_mover": {
--        "hand": [
--          "AS",
--          "6D",
--          "3C"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": null,
--        "options": [
--          {
--            "card": "AS"
--          },
--          {
--            "card": "6D"
--          },
--          {
--            "card": "3C"
--          }
--        ],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 34,
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "S",
--        "trump_card": "5S",
--        "winner": null
--      },
--      "expected_view_of_other": {
--        "hand": [
--          "4S",
--          "4D",
--          "KC"
--        ],
--        "hand_counts": [
--          3,
--          3
--        ],
--        "last_trick": null,
--        "options": [],
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock_count": 34,
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "S",
--        "trump_card": "5S",
--        "winner": null
--      },
--      "images": [
--        {
--          "caption": "Before: Alice",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (AS, 6D, 3C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "Before: Bob",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (4S, 4D, KC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "After: Alice",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (AS, 6D, 3C)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        },
--        {
--          "caption": "After: Bob",
--          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#12351f\"/><text x=\"30\" y=\"50\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Brisca</text><text x=\"30\" y=\"86\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Trump: S   Trump card: 5S</text><text x=\"30\" y=\"122\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Phase: play   Points: 0-0   Tricks: 0-0</text><text x=\"30\" y=\"158\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">Hand: 3 cards (4S, 4D, KC)</text><text x=\"30\" y=\"194\" fill=\"#f2f2e8\" font-size=\"22\" font-family=\"sans-serif\">No cards played yet</text><rect x=\"30\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"150\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/><rect x=\"270\" y=\"230\" width=\"90\" height=\"130\" rx=\"10\" fill=\"#fdfdf6\" stroke=\"#182140\" stroke-width=\"3\"/></svg>"
--        }
--      ],
--      "kind": "intermediate",
--      "move": {
--        "card": "3S"
--      },
--      "name": "Card not in your hand",
--      "other_player_id": "u2",
--      "player_id": "u1",
--      "state": {
--        "captured": [
--          [],
--          []
--        ],
--        "hands": [
--          [
--            "AS",
--            "6D",
--            "3C"
--          ],
--          [
--            "4S",
--            "4D",
--            "KC"
--          ]
--        ],
--        "last_trick": null,
--        "phase": "play",
--        "points": [
--          0,
--          0
--        ],
--        "stock": [
--          "KH",
--          "JH",
--          "6H",
--          "QC",
--          "4C",
--          "6C",
--          "5C",
--          "AD",
--          "2D",
--          "QS",
--          "7D",
--          "JD",
--          "3D",
--          "3H",
--          "JC",
--          "QD",
--          "AC",
--          "KS",
--          "5D",
--          "KD",
--          "JS",
--          "2H",
--          "3S",
--          "7C",
--          "2C",
--          "7H",
--          "5H",
--          "6S",
--          "QH",
--          "2S",
--          "AH",
--          "4H",
--          "7S",
--          "5S"
--        ],
--        "to_move": 0,
--        "trick": {
--          "cards": [],
--          "leader": 0
--        },
--        "trick_number": 0,
--        "tricks": [
--          0,
--          0
--        ],
--        "trump": "S",
--        "trump_card": "5S",
--        "winner": null
--      },
-       "turn": [
-         "u1"
-       ],
++        "trump": "D",
++        "trump_card": "5D",
+         "winner": null
+       }
+     },
