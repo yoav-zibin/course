@@ -1794,3 +1794,24 @@ precedence, and the rotating player wins if a twist gives both players five.
 [Published v4](https://buildplay.fun/games/0689bc72-ffd9-4be7-a15e-5455bb8ed728/versions/4)
 · [Mindtwister USA rules](https://fgbradleys.com/wp-content/uploads/rules/Pentago.pdf)
 · [Publisher rule sheet](https://www.spielezar.ch/modules/genzo_zar/views/pdf/spielregeln-pentago.pdf)
+
+For Three Men's Morris v8 (`a4f9e4da-c1ca-491f-8c8b-66857a7ce4f7`), export
+the pinned v7 authoring package. Write the server code, UI code and
+instructions to `server.js`, `ui.js` and `ui_instructions.txt`. Serialize
+the rest of `declarative_ui` as `presentation.json`, the approved examples
+and schemas as `unit_tests.json`, and the seven authored translations as
+`translations.json`. Use sorted two-space UTF-8 JSON and one trailing newline
+per file. Apply `three-mens-morris-v7.patch` with `patch -p1` and restore
+the changed fields.
+
+The compact 3×3 board highlights playable points and pieces, names the active
+player, and shows both reserves during placement. Tap an empty point to place,
+or select a piece and tap an empty destination to move. The board marks the
+last move and the winning mill. Stable piece IDs support replay, the rules
+report an explicit result on forfeit, and the computer blocks an immediate
+mill when it has a safe reply. Play preserves three pieces per side, movement
+to any vacant point, wins on rows, columns and diagonals, and the draw after
+40 moves in the movement phase.
+[Published v7](https://buildplay.fun/games/a4f9e4da-c1ca-491f-8c8b-66857a7ce4f7/versions/7)
+· [National Park Service](https://www.nps.gov/morr/learn/kidsyouth/3-men-s-morris.htm)
+· [Advanced Mathematics Support Programme](https://meirezblobs.blob.core.windows.net/22847ebd-67f2-4007-3bab-08dcdc863398/AMSP-maths-games-from-around-the-world-teacher-notes.pdf#page=13)
