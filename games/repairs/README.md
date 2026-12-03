@@ -22,6 +22,30 @@ reversible selection and public stacks. [Blue Orange rules][gobblet-rules]
 [gobblet-v7]: https://buildplay.fun/games/6d9124c9-dd2e-40a0-be98-2e6b9dccdae5/versions/7
 [gobblet-rules]: https://blueorangegames.eu/wp-content/uploads/2023/04/Gobblet-Rules-EN.pdf
 
+
+For Morabaraba v8, export the [pinned v7 authoring package][morabaraba-v7].
+Write the server code, UI code, rules and UI instructions to
+`server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`. Serialize
+the declarative UI without `ui_code`, the seven authored translations,
+and the existing examples with their schemas as `presentation.json`,
+`translations.json` and `unit_tests.json`. Use sorted, two-space UTF-8
+JSON and one trailing newline per file. Apply `morabaraba-v7.patch`
+with `patch -p1`.
+
+The board shows the active side and reserves, offers legal placements
+and movement directly on the board, and previews mills until the player
+chooses an eligible capture. It marks the latest turn and explains the
+result. Forfeits report the winner in free and staked matches. BuildPlay
+uses 12 cows per side, one capture per turn, flying with exactly three
+cows, and draws on a full board or after 10 capture-free turns when both
+sides have three cows (40 otherwise). The federation rules include a
+tournament restriction on immediately moving back between two mills.
+[Mind Sports South Africa][morabaraba-mssa] · [Afrilingua's rules][morabaraba-afrilingua]
+
+[morabaraba-v7]: https://buildplay.fun/games/9161d33c-4617-4930-a5dd-f1f370b63b6a/versions/7
+[morabaraba-mssa]: https://esportscommentator.blogspot.com/2015/04/generally-accepted-rules-for-game-of_4.html
+[morabaraba-afrilingua]: https://afrilingua.ai/arcade/morabaraba
+
 For Kisolo v9, export the [pinned v8 authoring package][kisolo-v8].
 Write `server_code`, the UI code and the UI instructions to `server.js`,
 `ui.js` and `ui_instructions.txt`. Serialize the declarative UI without
