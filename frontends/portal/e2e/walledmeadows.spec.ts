@@ -5,7 +5,8 @@ import {ensureMatchMenuOpen,createUser,loginAs,uniqueName} from './helpers';
 
 // Walled Meadows (based on Carcassonne): a full game against the computer,
 // played only through the visible board: choosing a square, turning the tile
-// (with the ↻ button and with the host's rotate tool), placing followers.
+// (with the game's own button and with the renderer's keyboard rotate),
+// placing followers.
 const EVIDENCE=process.env.WALLEDMEADOWS_EVIDENCE_DIR;
 async function shot(page:Page,name:string,project:string){
   if(!EVIDENCE)return;fs.mkdirSync(EVIDENCE,{recursive:true});
@@ -54,12 +55,13 @@ test('Walled Meadows: a full game against the computer, with tile rotation and f
     await expect(place.first()).toBeVisible();
     if(!buttonTurn){await press(page,'Turn tile clockwise',isMobile);buttonTurn=true;}
     else if(!toolTurn){
-      // Select the tile in hand and turn it with the host's ↻ tool.
+      // Select the tile in hand and turn it with the renderer's keyboard
+      // rotate: selection exposes no host tools.
       // Select the tile from the keyboard: follower spots cover much of it.
       const hand=page.getByRole('button',{name:/^Your tile, /}).first();
       await hand.focus();await page.keyboard.press('Enter');
-      await expect(page.getByRole('button',{name:'Rotate clockwise',exact:true})).toBeVisible();
-      await press(page,'Rotate clockwise',isMobile);toolTurn=true;
+      await expect(page.getByRole('button',{name:'Rotate clockwise',exact:true})).toHaveCount(0);
+      await page.keyboard.press('r');toolTurn=true;
       // The tile stays selected; its follower spots must still work.
     }
     const spot=page.getByRole('button',{name:/^Put a follower on the /});

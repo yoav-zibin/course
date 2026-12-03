@@ -122,7 +122,7 @@ test('late history and player profiles keep controls enabled and preserve a held
   await expect.poll(()=>page.evaluate(()=>(window as any).__moves)).toEqual([{type:'drop',id:'token',piece_id:'token',target_id:'destination'}]);
 });
 
-test('a stationary touch reveals selection controls when the frozen gesture toolbar thaws',async({page,request})=>{
+test('a stationary touch selects the piece without revealing host selection controls',async({page,request})=>{
   await mount(page,request);
   const source=page.getByRole('button',{name:/Source token/});await expect(source).toBeVisible();
   const box=(await source.locator('ellipse').first().boundingBox())!;
@@ -130,7 +130,8 @@ test('a stationary touch reveals selection controls when the frozen gesture tool
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2,id:1}]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await expect(page.getByRole('button',{name:'Cancel selection',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Cancel selection',exact:true})).toHaveCount(0);
+  await expect(source).toHaveAttribute('aria-selected','true');
   expect(await page.evaluate(()=>(window as any).__moves)).toEqual([]);
 });
 

@@ -311,13 +311,13 @@ test('scene controls wrap complete 200-codepoint Unicode names inside the native
   }
 });
 
-test('piece selection exposes rotate/flip/resize and a legal destination submits one move',async({page,request})=>{
+test('piece selection offers keyboard transforms and a legal destination submits one move',async({page,request})=>{
   await mount(page,request);
   const piece=page.getByRole('button',{name:/Green token/});await expect(piece).toBeVisible();
   await piece.click();
-  await expect(page.getByRole('button',{name:'Rotate clockwise',exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Make piece larger',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Rotate clockwise',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Rotate clockwise',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Make piece larger',exact:true})).toHaveCount(0);
+  await page.keyboard.press('r');
   await expect.poll(()=>moves(page)).toEqual([{event:{type:'rotate',id:'token',delta:90}}]);
   await send(page,state({move_count:2}));await expect(page.getByRole('button',{name:'Roll dice',exact:true})).toBeEnabled();
   await piece.click();await page.getByRole('button',{name:'Place here',exact:true}).click();
@@ -325,10 +325,10 @@ test('piece selection exposes rotate/flip/resize and a legal destination submits
   expect((await moves(page))[1]).toEqual({event:{type:'drop',id:'token',piece_id:'token',target_id:'destination'}});
 });
 
-test('Escape from an outside piece control cancels a held selection without disabling direct placements',async({page,request})=>{
+test('Escape cancels a held selection without disabling direct placements',async({page,request})=>{
   await mount(page,request);await page.getByRole('button',{name:/Green token/}).click();
-  await expect(page.getByRole('button',{name:'Rotate clockwise',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Rotate clockwise',exact:true}).focus();await page.keyboard.press('Escape');
+  await expect(page.getByRole('button',{name:'Rotate clockwise',exact:true})).toHaveCount(0);
+  await page.keyboard.press('Escape');
   await expect(page.getByRole('button',{name:'Rotate clockwise',exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Place here',exact:true}).click();
   await expect.poll(()=>moves(page)).toEqual([{event:{type:'tap',id:'destination'}}]);
@@ -545,7 +545,7 @@ for(const outline of ['rect','none'])test(`a draggable tappable piece preserves 
   await expect.poll(()=>moves(page)).toEqual([{action:'tap'},{action:'tap'},{action:'drop'}]);
 });
 
-test('tapping a selected board piece again clears its highlight and selection tools',async({page,request})=>{
+test('tapping a selected board piece again clears its highlight and no host selection tools appear',async({page,request})=>{
   const pkg=spec(`const gameUI={reduce(m,local){
     const selected=m.type==='ui_event' && m.event.type==='tap' ? !local?.selected : !!local?.selected;
     return {local_state:{selected},scene:{
@@ -560,11 +560,11 @@ test('tapping a selected board piece again clears its highlight and selection to
   await expect(canvas).toBeVisible();
   const before=await canvas.boundingBox();
   await piece.click();
-  await expect(cancel).toBeVisible();
+  await expect(cancel).toHaveCount(0);
   expect(await canvas.boundingBox()).toEqual(before);
   await expect(piece.locator('[stroke="#b8ff67"]')).toHaveCount(1);
   await piece.click();
-  await expect(cancel).toBeHidden();
+  await expect(cancel).toHaveCount(0);
   await expect(piece.locator('[stroke="#b8ff67"]')).toHaveCount(0);
   await expect.poll(()=>moves(page)).toEqual([]);
 });
