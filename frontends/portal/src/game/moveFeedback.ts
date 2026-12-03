@@ -31,6 +31,7 @@ export function animateMoveScene(spec: GameSpec, before: Scene, after: Scene, mo
       else if (shape === 'card' && prior && piece.face !== 'back' &&
         (prior.face !== piece.face || prior.type !== piece.type)) kind = 'flip';
       else if (!prior) kind = 'pulse';
+      else if (!samePosition(prior, piece) || prior.rotation !== piece.rotation || prior.scale !== piece.scale || prior.type !== piece.type) kind = 'pulse';
       if (!kind) return piece;
       const duration_ms = kind === 'roll' ? 480 : kind === 'flip' ? 420 : 400;
       return {...piece, animation: {kind, key: eventKey(moveCount, piece.id), duration_ms}};
@@ -52,9 +53,6 @@ export function moveSoundForScene(spec: GameSpec, before: Scene, after: Scene): 
     return pieceShape(spec, piece) === 'card' && (!prior || !samePosition(prior, piece) || prior.face !== piece.face || prior.type !== piece.type);
   }) || (before.pieces || []).some(piece => pieceShape(spec, piece) === 'card' && !newById.has(piece.id));
   if (hasCards && changedCard) return 'card';
-  const revealedCard = newPieces.some(piece => pieceShape(spec, piece) === 'card' && piece.face !== 'back' &&
-    oldPieces.has(piece.id) && (oldPieces.get(piece.id)?.face !== piece.face || oldPieces.get(piece.id)?.type !== piece.type));
-  if (revealedCard) return 'card';
   if (newPieces.some(piece => piece.type === 'mark_hit' && oldPieces.get(piece.id)?.type !== 'mark_hit')) return 'hit';
   if (newPieces.some(piece => piece.type === 'mark_miss' && oldPieces.get(piece.id)?.type !== 'mark_miss')) return 'miss';
   if ((before.pieces || []).some(piece => !newById.has(piece.id))) return 'capture';

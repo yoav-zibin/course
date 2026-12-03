@@ -80,7 +80,7 @@ type Gesture = {
   kind: 'press' | 'pan' | 'pinch'; distance?: number; anchor?: Point; touch: boolean;
   grab:Point;toolbarPiece:string|null;toolbarPreview:string|null;
 };
-type Display = {scene: Scene; previous: Scene; animate: boolean; serial: number; replay:boolean;ghosts:Piece[];inferGroups?:boolean;moves?:Map<string,MoveTrack>;tracks?:Map<string,SceneTrack>;started?:number};
+type Display = {scene: Scene; previous: Scene; animate: boolean; feedback?:boolean; serial: number; replay:boolean;ghosts:Piece[];inferGroups?:boolean;moves?:Map<string,MoveTrack>;tracks?:Map<string,SceneTrack>;started?:number};
 
 function Renderer({spec, message, presentationHistory, onMove, onError, deliveryKey,onAnimationStateChange,onScene,showToolbar=true,showDestinationsAfterSelection=false,publicView=false,omitPieceId,boardPresentation,frameHeight,fillFrame=false,soundEnabled=false}: GameRendererProps & {spec: GameSpec}) {
   const [display, setDisplay] = useState<Display>({scene: {}, previous: {}, animate: false, serial: 0,replay:false,ghosts:[]});
@@ -276,8 +276,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       timelineGhosts=plan.ghosts;
       timelineDuration=plan.duration;
     }
-    const genericMoveFeedback=newMove&&!animate;
-    animate=animate||newShot||newMove;
+    animate=animate||newShot;
     if (result.timeline) lastTimelineKey.current=result.timeline.key;
     animate=animate && !current.current.reducedMotion;
     local.current = result.local_state === undefined ? null : copy(result.local_state);
@@ -298,13 +297,13 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       const replay=animate&&!explicit&&animations===null&&(Boolean(latest.current?.replay)||spec.motion?.scene_transitions===true);
       const moves=explicit||animations===null?undefined:moveTracks(spec,animations);
       const started=Date.now();
-      setDisplay(old=>({scene:next,previous:before,animate,serial:old.serial+1,replay,
-        ghosts:animate?(timeline?timelineGhosts:newMove||replay?historyChanges(before,next).removed:[]):[],moves,tracks,inferGroups,started}));
+      setDisplay(old=>({scene:next,previous:before,animate,feedback:newMove&&!current.current.reducedMotion,serial:old.serial+1,replay,
+        ghosts:animate?(timeline?timelineGhosts:newMove||replay?historyChanges(before,next).removed:[]):newMove?historyChanges(before,next).removed:[],moves,tracks,inferGroups,started}));
       if(animate){
-        const movement=explicit?0:animations===null?(newShot?620:genericMoveFeedback?480:spec.motion?.move_ms??1440):Math.max(0,...[...moves!.values()].map(track=>track.duration));
+        const movement=explicit?0:animations===null?(newShot?620:spec.motion?.move_ms??1440):Math.max(0,...[...moves!.values()].map(track=>track.duration));
         const regularDuration=explicit?Math.max(0,...[...tracks!.values()].map(track=>track.duration+track.delay)):
           Math.max(movement,...(next.pieces||[]).filter(p=>animations===null||p.animation?.kind!=='move').map(p=>(p.animation?.duration_ms??(p.animation?.kind==='roll'?spec.motion?.roll_ms??650:0))+(p.animation?.delay_ms||0)))+(spec.motion?.roll_settle_ms??0)+(spec.motion?.turn_pause_ms??0);
-        const duration=timelineDuration??Math.max(newShot?620:0,genericMoveFeedback?480:0,regularDuration);
+        const duration=timelineDuration??Math.max(newShot?620:0,regularDuration);
         motionUntil.current=Date.now()+duration;setMotionBusy(true);callbacks.current.onAnimationStateChange?.(true);
         if(motionTimer.current)clearTimeout(motionTimer.current);
         motionTimer.current=setTimeout(()=>{if(alive.current){setMotionBusy(false);setDisplay(old=>({...old,animate:false,ghosts:[],tracks:undefined,moves:undefined}));callbacks.current.onAnimationStateChange?.(false);}},duration);
@@ -603,10 +602,11 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     ];
     const paint=drawables.map(({piece,ghost})=>{
       const previous=ghost?piece:previousById.get(piece.id);
-      const options={animate:display.animate&&!reducedMotion&&(display.inferGroups||display.tracks===undefined||display.tracks.has(piece.id)),
-        effect:ghost?'exit' as const:replayEffects.get(piece.id),inferMovement:display.inferGroups||display.moves===undefined&&display.tracks===undefined,
+      const options={animate:ghost||display.animate&&!reducedMotion&&(display.inferGroups||display.tracks===undefined||display.tracks.has(piece.id)),
+        feedback:!ghost&&Boolean(display.feedback&&!reducedMotion),effect:ghost?'exit' as const:replayEffects.get(piece.id),inferMovement:display.inferGroups||display.moves===undefined&&display.tracks===undefined,
         moveTrack:display.moves?.get(piece.id),sceneTrack:display.tracks?.get(piece.id),pulseEnabled:!reducedMotion};
-      const motion=pieceAnimation(spec,piece,previous,{...options,elapsed:now-(display.started??now)});
+      const {feedback,...animationOptions}=options;
+      const motion=pieceAnimation(spec,piece,previous,{...animationOptions,elapsed:now-(display.started??now)});
       return {piece,ghost,previous,options,z:motion.layerActive?motion.z:piece.z??0,
         end:Number.isFinite(motion.layerTransition)?(display.started??now)+motion.layerTransition:Infinity};
     }).sort((a,b)=>a.z-b.z||(a.piece.z??0)-(b.piece.z??0));
@@ -843,10 +843,13 @@ const BoardGraphic=memo(function BoardGraphic({board,spec}:{board:Board;spec:Gam
   </G>;
 });
 
-const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,serial,enabled,selected,onPress,effect,inferMovement=true,moveTrack,sceneTrack,started,pulseEnabled=false,concealed=false,dragged=false,artworkRef}:{piece:Piece;previous?:Piece;spec:GameSpec;animate:boolean;serial:number;enabled:boolean;selected?:boolean;onPress?:(piece:Piece)=>void;effect?:'enter'|'change'|'exit';inferMovement?:boolean;moveTrack?:MoveTrack;sceneTrack?:SceneTrack;started?:number;pulseEnabled?:boolean;concealed?:boolean;dragged?:boolean;artworkRef?:string}) {
+const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,feedback=false,serial,enabled,selected,onPress,effect,inferMovement=true,moveTrack,sceneTrack,started,pulseEnabled=false,concealed=false,dragged=false,artworkRef}:{piece:Piece;previous?:Piece;spec:GameSpec;animate:boolean;feedback?:boolean;serial:number;enabled:boolean;selected?:boolean;onPress?:(piece:Piece)=>void;effect?:'enter'|'change'|'exit';inferMovement?:boolean;moveTrack?:MoveTrack;sceneTrack?:SceneTrack;started?:number;pulseEnabled?:boolean;concealed?:boolean;dragged?:boolean;artworkRef?:string}) {
   const [frameState,setFrameState]=useState({serial:-1,phase:1});
-  const {newEffect,next,before,popAnimation,needsAnimation,duration,delay}=pieceAnimation(spec,piece,previous,
+  const animation=pieceAnimation(spec,piece,previous,
     {animate,effect,inferMovement,moveTrack,sceneTrack,pulseEnabled});
+  const {newEffect,next,before,popAnimation,duration,delay}=animation;
+  const feedbackAnimation=feedback&&newEffect&&(piece.animation?.kind==='roll'||piece.animation?.kind==='flip');
+  const needsAnimation=animation.needsAnimation||feedbackAnimation;
   const type=spec.piece_types[piece.type],size=pieceSize(spec,piece);
   useEffect(()=>{
     if(!needsAnimation)return;
@@ -856,10 +859,10 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,seria
   },[serial,needsAnimation,duration,delay,started]);
   const p=!needsAnimation?1:frameState.serial===serial?frameState.phase:0,eased=spec.motion?.easing==='ease-in-out-quad'?(p<.5?2*p*p:1-(-2*p+2)**2/2):1-(1-p)**3;
   const authored=animate&&sceneTrack?(sceneTrack.sample ? sceneTrack.sample(p) : sceneTransform(sceneTrack,eased)):undefined;
-  const at=authored??(animate&&moveTrack?trackPosition(moveTrack,p*duration,spec.motion?.easing):inferMovement?{x:before.x+(next.x-before.x)*eased,y:before.y+(next.y-before.y)*eased}:next);
+  const at=authored??(animate&&moveTrack?trackPosition(moveTrack,p*duration,spec.motion?.easing):animate&&inferMovement?{x:before.x+(next.x-before.x)*eased,y:before.y+(next.y-before.y)*eased}:next);
   const x=at.x,y=at.y;
-  const rotation=authored?.rotation??(inferMovement?(previous?.rotation||0)+((piece.rotation||0)-(previous?.rotation||0))*eased:piece.rotation||0);
-  const scale=authored?.scale??(inferMovement?(previous?.scale??1)+((piece.scale??1)-(previous?.scale??1))*eased:piece.scale??1);
+  const rotation=authored?.rotation??(animate&&inferMovement?(previous?.rotation||0)+((piece.rotation||0)-(previous?.rotation||0))*eased:piece.rotation||0);
+  const scale=authored?.scale??(animate&&inferMovement?(previous?.scale??1)+((piece.scale??1)-(previous?.scale??1))*eased:piece.scale??1);
   const pulseScale=popAnimation&&needsAnimation?(p<.48?.46+.72*p/.48:1.18-.18*(p-.48)/.52):1;
   const shotKind=piece.type==='mark_hit'?'hit':piece.type==='mark_miss'?'miss':undefined;
   const entryKind=!sceneTrack&&animate&&newEffect&&piece.animation?.kind==='pulse'?shotKind:undefined;
@@ -869,11 +872,11 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,seria
   const travelled=before.x!==next.x||before.y!==next.y;
   const travelLift=animate&&needsAnimation&&(!!moveTrack||inferMovement&&travelled)?1+.08*Math.sin(Math.PI*eased):1;
   const exitScale=effect==='exit'?1-.22*eased:1;
-  const flipActive=animate&&needsAnimation&&newEffect&&piece.animation?.kind==='flip';
+  const flipActive=(animate||feedback)&&needsAnimation&&newEffect&&piece.animation?.kind==='flip';
   const flipScaleX=flipActive?Math.max(.045,Math.abs(Math.cos(Math.PI*p))):1;
   const visualScale=pulseScale*impactScale*missScale*travelLift*exitScale;
   const actions=pieceActions(piece),outline=selected?'#b8ff67':enabled&&actions.length?'#79d5ff':'transparent';
-  const roll=!sceneTrack&&animate&&newEffect&&piece.animation?.kind==='roll'?(1-p)*360:0;
+  const roll=!sceneTrack&&needsAnimation&&newEffect&&piece.animation?.kind==='roll'?(1-p)*360:0;
   const notice=!sceneTrack&&piece.animation?.kind==='notice'?(animate&&newEffect&&p>.02&&p<.96?1:0):1;
   const fade=sceneTrack?1:effect==='enter'?p:effect==='change'?.25+.75*p:effect==='exit'?(p<.65?1-p/.65*.2:.8*(1-(p-.65)/.35)):1;
   const accessibleName=`${playerText(pieceName(piece))}${enabled&&actions.length?`: ${actions.map(a=>copyText(labels[a])).join(', ')}`:''}`;
