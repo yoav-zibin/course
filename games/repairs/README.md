@@ -6205,3 +6205,22 @@ pawn move because White has no pawn that could capture en passant
 ([FIDE article 9.2.3](https://handbook.fide.com/chapter/E012023)). The
 board shows legal actions, the active side, check, the previous move and
 the reason the match ended.
+
+### Madrasi chess v2
+
+Export [pinned v1](https://buildplay.fun/games/a5ac3d31-4b27-4108-8b9f-ec30eda2056e/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `unit-tests.json` from
+the approved authoring examples and schemas. Use LF and one final newline.
+Write JSON sorted with two-space indentation and unescaped Unicode. Apply
+[madrasi-chess-v1.patch](madrasi-chess-v1.patch) with `patch -p1` and retain
+the other authoring fields. The resulting package is
+[madrasi_chess.json](../declarative/madrasi_chess.json).
+
+The [WFCC bulletin](https://www.wfcc.ch/wp-content/uploads/WCCC-2018-Bulletin.pdf#page=161)
+documents mutual paralysis, the king exemption and en passant. BuildPlay
+uses that variant with automatic draws and a 160-turn cap. Following
+[FIDE's repetition rule](https://handbook.fide.com/chapter/E012023), a
+double pawn move affects position identity only if there is a legal
+en passant reply. The board highlights the last move and check, marks
+paralyzed pieces, shows legal actions, and explains the result.

@@ -129,13 +129,18 @@
           ],
           "ep": 40,
           "history": [
-            "-4,-2,-3,-5,-6,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,4,2,3,5,6,3,2,4/1/15/40"
+            "-4,-2,-3,-5,-6,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,4,2,3,5,6,3,2,4/1/15/-1"
           ],
           "over": false,
           "quiet": 0,
           "rights": 15,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 48,
+            "to": 32,
+            "capture": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -210,7 +215,13 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 48,
+            "to": 32,
+            "capture": false
+          },
+          "frozen": []
         },
         "expected_view_of_other": {
           "board": [
@@ -383,7 +394,13 @@
             }
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 48,
+            "to": 32,
+            "capture": false
+          },
+          "frozen": []
         },
         "images": [
           {
@@ -660,7 +677,8 @@
             }
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "frozen": []
         },
         "view_of_other": {
           "board": [
@@ -732,7 +750,8 @@
           "check": false,
           "legal": [],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "frozen": []
         }
       },
       {
@@ -836,7 +855,12 @@
           "quiet": 1,
           "rights": 11,
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 1,
+            "to": 0,
+            "capture": false
+          }
         },
         "expected_turn": [
           "u1"
@@ -911,7 +935,20 @@
           "check": false,
           "legal": [],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 1,
+            "to": 0,
+            "capture": false
+          },
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            19,
+            20
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -1154,7 +1191,20 @@
             }
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 1,
+            "to": 0,
+            "capture": false
+          },
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            19,
+            20
+          ]
         },
         "images": [
           {
@@ -1386,7 +1436,15 @@
             }
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            19,
+            20
+          ]
         },
         "view_of_other": {
           "board": [
@@ -1458,7 +1516,15 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            19,
+            20
+          ]
         }
       },
       {
@@ -1575,7 +1641,13 @@
           "quiet": 10,
           "rights": 10,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 40,
+            "to": 32,
+            "capture": false
+          },
+          "reason": "repetition"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1648,7 +1720,23 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 40,
+            "to": 32,
+            "capture": false
+          },
+          "reason": "repetition",
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            15,
+            19,
+            20,
+            22
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -1720,7 +1808,23 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "from": 40,
+            "to": 32,
+            "capture": false
+          },
+          "reason": "repetition",
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            15,
+            19,
+            20,
+            22
+          ]
         },
         "images": [
           {
@@ -2086,7 +2190,17 @@
             }
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            15,
+            19,
+            20,
+            22
+          ]
         },
         "view_of_other": {
           "board": [
@@ -2158,7 +2272,17 @@
           "check": false,
           "legal": [],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "frozen": [
+            10,
+            11,
+            12,
+            13,
+            15,
+            19,
+            20,
+            22
+          ]
         },
         "expected_outcome": {
           "kind": "draw"
@@ -2242,6 +2366,40 @@
           },
           "maxItems": 2,
           "type": "array"
+        },
+        "reason": {
+          "enum": [
+            "checkmate",
+            "stalemate",
+            "quiet_limit",
+            "move_limit",
+            "repetition",
+            "bare_kings"
+          ]
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "capture"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            },
+            "capture": {
+              "type": "boolean"
+            }
+          }
         }
       },
       "required": [
@@ -2314,6 +2472,49 @@
           },
           "maxItems": 2,
           "type": "array"
+        },
+        "reason": {
+          "enum": [
+            "checkmate",
+            "stalemate",
+            "quiet_limit",
+            "move_limit",
+            "repetition",
+            "bare_kings"
+          ]
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "capture"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            },
+            "capture": {
+              "type": "boolean"
+            }
+          }
+        },
+        "frozen": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 63
+          }
         }
       },
       "required": [
@@ -2321,18 +2522,19 @@
         "seat",
         "winners",
         "check",
-        "legal"
+        "legal",
+        "frozen"
       ],
       "type": "object"
     }
   },
-  "server_code": "const N=8,H=8;\nconst home=[4,2,3,5,6,3,2,4];\nconst kingFile=home.indexOf(6);\nconst castleDist=2;\nconst side=p=>p>0?0:1;\nfunction attacks(board,from,to){\n  const p=board[from], kind=Math.abs(p);\n  const dx=to%N-from%N,dy=Math.floor(to/N)-Math.floor(from/N);\n  const x=Math.abs(dx),y=Math.abs(dy);\n  if(!x&&!y)return false;\n  if(kind===1)return x===1&&dy===(p>0?-1:1);\n  if(kind===2)return x*y===2;\n  if(kind>=7&&x*y===2)return true;\n  if(kind===6)return x<=1&&y<=1;\n  if((kind===3||kind===8)&&x!==y||(kind===4||kind===7)&&x&&y||kind===5&&x&&y&&x!==y)return false;\n  const step=Math.sign(dx)+N*Math.sign(dy);\n  for(let i=from+step;i!==to;i+=step)if(board[i])return false;\n  return true;\n}\nfunction frozen(board,from){\n  const p=board[from];\n  return Math.abs(p)!==6&&board.some((other,i)=>other===-p&&attacks(board,i,from)&&attacks(board,from,i));\n}\nfunction checked(board,seat){\n  const king=board.indexOf(seat===0?6:-6);\n  return board.some((p,i)=>p&&side(p)!==seat&&attacks(board,i,king)&&!frozen(board,i));\n}\nfunction changed(board,move,ep){\n  const next=[...board],p=next[move.from];\n  next[move.to]=move.promote?Math.sign(p)*move.promote:p;\n  next[move.from]=0;\n  if(Math.abs(p)===1&&move.to===ep&&!board[move.to])next[move.to+Math.sign(p)*N]=0;\n  if(Math.abs(p)===6&&Math.abs(move.to-move.from)===castleDist){\n    const direction=Math.sign(move.to-move.from);\n    const rook=Math.floor(move.from/N)*N+(direction>0?N-1:0);\n    next[move.to-direction]=next[rook];\n    next[rook]=0;\n  }\n  return next;\n}\nfunction legal(board,seat,rights,ep){\n  const moves=[],direction=seat===0?-N:N;\n  for(let from=0;from<N*H;from++){\n    const p=board[from];\n    if(!p||side(p)!==seat||frozen(board,from))continue;\n    for(let to=0;to<N*H;to++){\n      const dest=board[to];\n      if(dest&&(side(dest)===seat||Math.abs(dest)===6))continue;\n      const pawn=Math.abs(p)===1, file=from%N, row=Math.floor(from/N);\n      let ok=pawn&&!dest&&to!==ep?to===from+direction||\n        row===(seat===0?H-2:1)&&to===from+2*direction&&!board[from+direction]:attacks(board,from,to);\n      if(!ok&&Math.abs(p)===6&&row===(seat===0?H-1:0)&&file===kingFile&&\n        Math.abs(to-from)===castleDist&&!dest){\n        const dx=Math.sign(to-from),rookFile=dx>0?N-1:0,rook=row*N+rookFile;\n        const flag=1<<(seat*2+Number(dx>0));\n        ok=Boolean(rights&flag)&&board[rook]===Math.sign(p)*4&&!frozen(board,rook)&&!checked(board,seat);\n        for(let i=from+dx;ok&&i!==rook;i+=dx){\n          if(board[i])ok=false;\n          if(Math.abs(i-from)<castleDist){\n            const step=[...board];step[from]=0;step[i]=p;\n            if(checked(step,seat))ok=false;\n          }\n        }\n      }\n      if(!ok)continue;\n      const promotions=pawn&&Math.floor(to/N)===(seat===0?0:H-1)?\n        [5,4,3,2]:[0];\n      for(const promote of promotions){\n        const move={from,to,promote};\n        if(!checked(changed(board,move,ep),seat))moves.push(move);\n      }\n    }\n  }\n  return moves;\n}\nfunction finish(state,ctx){\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const state={board:[...home.map(p=>-p),...Array(N).fill(-1),...Array(N*(H-4)).fill(0),...Array(N).fill(1),...home],\n      seat:0,rights:15,ep:-1,quiet:0,history:[],winners:[],over:false};\n    state.history.push([state.board.join(\",\"),0,15,-1].join(\"/\"));\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==3||s.over||ctx.players[s.seat].id!==id||\n      !legal(s.board,s.seat,s.rights,s.ep).some(move=>move.from===m.from&&move.to===m.to&&move.promote===m.promote))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const board=changed(s.board,m,s.ep),seat=1-s.seat,piece=Math.abs(s.board[m.from]);\n    let rights=s.rights;\n    if(piece===6)rights&=~(3<<(s.seat*2));\n    for(const [i,square] of [(H-1)*N,H*N-1,0,N-1].entries()){\n      if(m.from===square||m.to===square)rights&=~(1<<i);\n    }\n    const ep=piece===1&&Math.abs(m.from-m.to)===2*N?(m.from+m.to)/2:-1;\n    const quiet=s.board[m.to]||Math.abs(s.board[m.from])===1?0:s.quiet+1;\n    const position=[board.join(\",\"),seat,rights,ep].join(\"/\");\n    const history=[...(quiet?s.history:[]),position];\n    const state={board,seat,rights,ep,quiet,history,winners:[],over:false};\n    if(!legal(board,seat,rights,ep).length){\n      state.over=true;\n      if(checked(board,seat))state.winners=[s.seat];\n    }else if(quiet>=100||ctx.move_count>=159||history.filter(key=>key===position).length>=3||\n      board.filter(p=>p&&Math.abs(p)!==6).length===0){\n      state.over=true;\n    }\n    return state.over?finish(state,ctx):{state,turn:[ctx.players[seat].id]};\n  },\n  viewFor(s,id,ctx){\n    return {board:s.board,seat:s.seat,winners:s.winners,check:checked(s.board,s.seat),\n      legal:!s.over&&ctx.players[s.seat].id===id?legal(s.board,s.seat,s.rights,s.ep):[]};\n  },\n  computerMove(s){\n    const values=[0,10,31,33,50,90,0,83,68];\n    const points=m=>{\n      const next=changed(s.board,m,s.ep);\n      return values[Math.abs(s.board[m.to])]+values[m.promote]-\n        (next.some((piece,index)=>piece&&side(piece)!==s.seat&&attacks(next,index,m.to)&&!frozen(next,index))?values[Math.abs(next[m.to])]:0)+\n        Number(checked(next,1-s.seat))*2;\n    };\n    return legal(s.board,s.seat,s.rights,s.ep).map(m=>[m,points(m)]).sort((a,b)=>b[1]-a[1])[0][0];\n  },\n  randomMove(s,id,ctx){\n    const moves=legal(s.board,s.seat,s.rights,s.ep);\n    return moves[Math.floor(ctx.random()*moves.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const N=8,H=8;\nconst home=[4,2,3,5,6,3,2,4];\nconst kingFile=home.indexOf(6);\nconst castleDist=2;\nconst side=p=>p>0?0:1;\nfunction attacks(board,from,to){\n  const p=board[from], kind=Math.abs(p);\n  const dx=to%N-from%N,dy=Math.floor(to/N)-Math.floor(from/N);\n  const x=Math.abs(dx),y=Math.abs(dy);\n  if(!x&&!y)return false;\n  if(kind===1)return x===1&&dy===(p>0?-1:1);\n  if(kind===2)return x*y===2;\n  if(kind>=7&&x*y===2)return true;\n  if(kind===6)return x<=1&&y<=1;\n  if((kind===3||kind===8)&&x!==y||(kind===4||kind===7)&&x&&y||kind===5&&x&&y&&x!==y)return false;\n  const step=Math.sign(dx)+N*Math.sign(dy);\n  for(let i=from+step;i!==to;i+=step)if(board[i])return false;\n  return true;\n}\nfunction frozen(board,from){\n  const p=board[from];\n  return Math.abs(p)!==6&&board.some((other,i)=>other===-p&&attacks(board,i,from)&&attacks(board,from,i));\n}\nfunction checked(board,seat){\n  const king=board.indexOf(seat===0?6:-6);\n  return board.some((p,i)=>p&&side(p)!==seat&&attacks(board,i,king)&&!frozen(board,i));\n}\nfunction changed(board,move,ep){\n  const next=[...board],p=next[move.from];\n  next[move.to]=move.promote?Math.sign(p)*move.promote:p;\n  next[move.from]=0;\n  if(Math.abs(p)===1&&move.to===ep&&!board[move.to])next[move.to+Math.sign(p)*N]=0;\n  if(Math.abs(p)===6&&Math.abs(move.to-move.from)===castleDist){\n    const direction=Math.sign(move.to-move.from);\n    const rook=Math.floor(move.from/N)*N+(direction>0?N-1:0);\n    next[move.to-direction]=next[rook];\n    next[rook]=0;\n  }\n  return next;\n}\nfunction legal(board,seat,rights,ep){\n  const moves=[],direction=seat===0?-N:N;\n  for(let from=0;from<N*H;from++){\n    const p=board[from];\n    if(!p||side(p)!==seat||frozen(board,from))continue;\n    for(let to=0;to<N*H;to++){\n      const dest=board[to];\n      if(dest&&(side(dest)===seat||Math.abs(dest)===6))continue;\n      const pawn=Math.abs(p)===1, file=from%N, row=Math.floor(from/N);\n      let ok=pawn&&!dest&&to!==ep?to===from+direction||\n        row===(seat===0?H-2:1)&&to===from+2*direction&&!board[from+direction]:attacks(board,from,to);\n      if(!ok&&Math.abs(p)===6&&row===(seat===0?H-1:0)&&file===kingFile&&\n        Math.abs(to-from)===castleDist&&!dest){\n        const dx=Math.sign(to-from),rookFile=dx>0?N-1:0,rook=row*N+rookFile;\n        const flag=1<<(seat*2+Number(dx>0));\n        ok=Boolean(rights&flag)&&board[rook]===Math.sign(p)*4&&!frozen(board,rook)&&!checked(board,seat);\n        for(let i=from+dx;ok&&i!==rook;i+=dx){\n          if(board[i])ok=false;\n          if(Math.abs(i-from)<castleDist){\n            const step=[...board];step[from]=0;step[i]=p;\n            if(checked(step,seat))ok=false;\n          }\n        }\n      }\n      if(!ok)continue;\n      const promotions=pawn&&Math.floor(to/N)===(seat===0?0:H-1)?\n        [5,4,3,2]:[0];\n      for(const promote of promotions){\n        const move={from,to,promote};\n        if(!checked(changed(board,move,ep),seat))moves.push(move);\n      }\n    }\n  }\n  return moves;\n}\nfunction finish(state,ctx){\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const state={board:[...home.map(p=>-p),...Array(N).fill(-1),...Array(N*(H-4)).fill(0),...Array(N).fill(1),...home],\n      seat:0,rights:15,ep:-1,quiet:0,history:[],winners:[],over:false};\n    state.history.push([state.board.join(\",\"),0,15,-1].join(\"/\"));\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==3||s.over||ctx.players[s.seat].id!==id||\n      !legal(s.board,s.seat,s.rights,s.ep).some(move=>move.from===m.from&&move.to===m.to&&move.promote===m.promote))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const board=changed(s.board,m,s.ep),seat=1-s.seat,piece=Math.abs(s.board[m.from]);\n    let rights=s.rights;\n    if(piece===6)rights&=~(3<<(s.seat*2));\n    for(const [i,square] of [(H-1)*N,H*N-1,0,N-1].entries()){\n      if(m.from===square||m.to===square)rights&=~(1<<i);\n    }\n    const ep=piece===1&&Math.abs(m.from-m.to)===2*N?(m.from+m.to)/2:-1;\n    const capture=Boolean(s.board[m.to]) || (piece===1 && m.to===s.ep);\n    const quiet=capture || piece===1 ? 0 : s.quiet+1;\n    const replies=legal(board,seat,rights,ep);\n    // The skipped square changes a position only if en passant can be played.\n    const availableEp=ep>=0 && replies.some(move=>move.to===ep && Math.abs(board[move.from])===1) ? ep : -1;\n    const position=[board.join(\",\"),seat,rights,availableEp].join(\"/\");\n    const history=[...(quiet?s.history:[]),position];\n    const last_move={from:m.from,to:m.to,capture};\n    const state={board,seat,rights,ep,quiet,history,last_move,winners:[],over:false};\n    if(!replies.length){\n      if(checked(board,seat)){\n        state.winners=[s.seat];\n        state.reason=\"checkmate\";\n      }else state.reason=\"stalemate\";\n    }else if(quiet>=100)state.reason=\"quiet_limit\";\n    else if(ctx.move_count>=159)state.reason=\"move_limit\";\n    else if(history.filter(key=>key===position).length>=3)state.reason=\"repetition\";\n    else if(board.every(p=>!p || Math.abs(p)===6))state.reason=\"bare_kings\";\n    state.over=Boolean(state.reason);\n    return state.over?finish(state,ctx):{state,turn:[ctx.players[seat].id]};\n  },\n  viewFor(s,id,ctx){\n    return {board:s.board,seat:s.seat,winners:s.winners,check:checked(s.board,s.seat),\n      frozen:s.board.flatMap((p,i)=>p && frozen(s.board,i) ? [i] : []),\n      ...(s.last_move ? {last_move:s.last_move} : {}),\n      ...(s.reason ? {reason:s.reason} : {}),\n      legal:!s.over&&ctx.players[s.seat].id===id?legal(s.board,s.seat,s.rights,s.ep):[]};\n  },\n  computerMove(s){\n    const values=[0,10,31,33,50,90,0,83,68];\n    const points=m=>{\n      const next=changed(s.board,m,s.ep);\n      return values[Math.abs(s.board[m.to])]+values[m.promote]-\n        (next.some((piece,index)=>piece&&side(piece)!==s.seat&&attacks(next,index,m.to)&&!frozen(next,index))?values[Math.abs(next[m.to])]:0)+\n        Number(checked(next,1-s.seat))*2;\n    };\n    return legal(s.board,s.seat,s.rights,s.ep).map(m=>[m,points(m)]).sort((a,b)=>b[1]-a[1])[0][0];\n  },\n  randomMove(s,id,ctx){\n    const moves=legal(s.board,s.seat,s.rights,s.ep);\n    return moves[Math.floor(ctx.random()*moves.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 600,
-      "height": 703,
+      "height": 726,
       "camera_controls": false
     },
     "boards": [
@@ -2342,7 +2544,7 @@
         "x": 0,
         "y": 0,
         "width": 600,
-        "height": 703,
+        "height": 726,
         "color": "#26313b",
         "line_color": "#26313b"
       },
@@ -2350,17 +2552,22 @@
         "id": "board_0",
         "kind": "grid",
         "x": 25,
-        "y": 95,
+        "y": 80,
         "width": 552,
         "height": 552,
         "rows": 8,
         "columns": 8,
-        "color": "#dbc6a4",
-        "alternate_color": "#526c6b",
+        "color": "#cebca0",
+        "alternate_color": "#486360",
         "line_color": "#405150"
       }
     ],
     "piece_types": {
+      "chess_piece": {
+        "shape": "image",
+        "width": 63.480000000000004,
+        "height": 63.480000000000004
+      },
       "selected": {
         "shape": "rect",
         "width": 67,
@@ -2369,58 +2576,37 @@
         "font_size": 40,
         "text_color": "#231f27"
       },
-      "hint": {
-        "shape": "circle",
-        "width": 49.68,
-        "height": 49.68,
-        "color": "#adcab8",
-        "font_size": 29,
-        "text_color": "#231f27"
-      },
-      "void": {
+      "recent": {
         "shape": "rect",
-        "width": 69,
-        "height": 69,
-        "color": "#26313b",
-        "font_size": 41,
-        "text_color": "#231f27"
+        "width": 65,
+        "height": 65,
+        "color": "#91a872"
       },
-      "light_man": {
+      "checked": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#ec9b87"
+      },
+      "capture": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#ffd189"
+      },
+      "destination_dot": {
         "shape": "circle",
-        "width": 50.37,
-        "height": 50.37,
-        "color": "#f7dba2",
-        "font_size": 30,
-        "text_color": "#3d2d2e"
+        "width": 18,
+        "height": 18,
+        "color": "#f7e6a6"
       },
-      "dark_man": {
+      "frozen_badge": {
         "shape": "circle",
-        "width": 50.37,
-        "height": 50.37,
-        "color": "#352e42",
-        "font_size": 30,
-        "text_color": "#f7e1ad"
-      },
-      "white_fairy": {
-        "shape": "circle",
-        "width": 49.68,
-        "height": 49.68,
-        "color": "#f5e8c8",
-        "font_size": 29,
-        "text_color": "#292b35"
-      },
-      "black_fairy": {
-        "shape": "circle",
-        "width": 49.68,
-        "height": 49.68,
-        "color": "#2d3042",
-        "font_size": 29,
-        "text_color": "#f8e3b2"
-      },
-      "chess_piece": {
-        "shape": "image",
-        "width": 63.480000000000004,
-        "height": 63.480000000000004
+        "width": 21,
+        "height": 21,
+        "color": "#7d341b",
+        "text_color": "#ffffff",
+        "font_size": 17
       }
     },
     "assets": {
@@ -2499,20 +2685,43 @@
     },
     "strings": {
       "server_illegal": "Choose a legal move on your turn.",
-      "title": "Madrasi chess",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
       "board_draw": "Draw",
-      "board_finished": "Game over",
-      "chess_origin": "Select piece on {square}",
       "chess_destination": "Move to {square}",
       "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
+      "chess_reset": "Clear selection",
+      "white": "White",
+      "black": "Black",
+      "white_turn": "White to move",
+      "black_turn": "Black to move",
+      "white_wins": "White wins",
+      "black_wins": "Black wins",
+      "watch_turn": "Opponent to move",
+      "pick_piece": "Select an outlined piece",
+      "pick_square": "Select a marked square",
+      "choose_promotion": "Choose a promotion piece",
+      "move_history": "Move history",
+      "in_check": "Check",
+      "last_move": "Last move {from} → {to}",
+      "last_capture": "Last capture {from} × {to}",
+      "paralysis_key": "× Paralyzed by a matching enemy piece",
+      "piece_at": "{color} {piece} on {square}",
+      "frozen_piece_at": "{color} {piece} on {square}, paralyzed",
+      "capture_at": "Capture on {square}",
+      "select_piece": "Select {piece} on {square}",
+      "piece_1": "pawn",
+      "piece_2": "knight",
+      "piece_3": "bishop",
+      "piece_4": "rook",
+      "piece_5": "queen",
+      "piece_6": "king",
+      "checkmate": "Checkmate",
+      "stalemate": "Stalemate",
+      "quiet_limit": "100 turns without a pawn move or capture",
+      "move_limit": "160 total turns",
+      "repetition": "Threefold repetition",
+      "bare_kings": "Only the kings remain"
     },
-    "ui_code": "const BOARD = {\"mode\": \"numeric\", \"columns\": 8, \"rows\": 8, \"unit\": 69, \"reverseRanks\": false, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 703};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Madrasi chess\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const local = {count: state.move_count, seat, board: 0, path: []};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => ({x: (point % columns + 0.5) * unit,\n      y: ((reverseRanks ? rows - 1 - Math.floor(point / columns) : Math.floor(point / columns)) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % columns) +\n      (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const boardState = boards[boardIndex] || [];\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        const pos = position(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.') {\n          if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"board_draw\": \"Draw\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_reset\": \"Clear selection\", \"white\": \"White\", \"black\": \"Black\", \"white_turn\": \"White to move\", \"black_turn\": \"Black to move\", \"white_wins\": \"White wins\", \"black_wins\": \"Black wins\", \"watch_turn\": \"Opponent to move\", \"pick_piece\": \"Select an outlined piece\", \"pick_square\": \"Select a marked square\", \"choose_promotion\": \"Choose a promotion piece\", \"move_history\": \"Move history\", \"in_check\": \"Check\", \"last_move\": \"Last move {from} → {to}\", \"last_capture\": \"Last capture {from} × {to}\", \"paralysis_key\": \"× Paralyzed by a matching enemy piece\", \"piece_at\": \"{color} {piece} on {square}\", \"frozen_piece_at\": \"{color} {piece} on {square}, paralyzed\", \"capture_at\": \"Capture on {square}\", \"select_piece\": \"Select {piece} on {square}\", \"piece_1\": \"pawn\", \"piece_2\": \"knight\", \"piece_3\": \"bishop\", \"piece_4\": \"rook\", \"piece_5\": \"queen\", \"piece_6\": \"king\", \"checkmate\": \"Checkmate\", \"stalemate\": \"Stalemate\", \"quiet_limit\": \"100 turns without a pawn move or capture\", \"move_limit\": \"160 total turns\", \"repetition\": \"Threefold repetition\", \"bare_kings\": \"Only the kings remain\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const active = state.status === 'ongoing' && !state.replay && turn === seat;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g,\n      (token, name) => args[name] ?? token);\n    const moves = active ? view.legal || [] : [];\n    const origins = new Set(moves.map(move => move.from));\n    const remember = previous?.count === state.move_count && previous?.seat === seat &&\n      origins.has(previous.from);\n    let from = remember ? previous.from : null;\n    let promotion = remember ? previous.promotion : null;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const target = /^(from|to)_0_(\\d+)$/.exec(event);\n    const promote = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (event === 'reset') {\n      from = promotion = null;\n    } else if (target) {\n      const point = Number(target[2]);\n      if (target[1] === 'from' && origins.has(point)) {\n        from = from === point ? null : point;\n        promotion = null;\n      } else if (target[1] === 'to' && promotion === null) {\n        const choices = moves.filter(move => move.from === from && move.to === point);\n        if (choices.some(move => move.promote)) promotion = point;\n        else if (choices.length === 1) makeMove = choices[0];\n      }\n    } else if (promote && promotion !== null) {\n      makeMove = moves.find(move => move.from === from && move.to === promotion &&\n        move.promote === Number(promote[1]));\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7efdf') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, point, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board_0', position: gameUI.point(point), actions: [], ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const coordinate = point => String.fromCharCode(97 + point % 8) + (8 - Math.floor(point / 8));\n    const over = state.status === 'over';\n    const winner = view.winners?.[0];\n    const side = seatIndex => seatIndex === 0 ? 'white' : 'black';\n    if (over) {\n      label('status', text(winner === undefined ? 'board_draw' : side(winner) + '_wins'), 25, 13, 29);\n      if (view.reason) label('guidance', text(view.reason), 25, 52, 21);\n    } else if (turn === 0 || turn === 1) {\n      label('status', text(side(turn) + '_turn'), 25, 13, 29);\n      const guidance = state.replay ? 'move_history' : !active ? (seat === null || seat === undefined ? null : 'watch_turn') :\n        promotion !== null ? 'choose_promotion' : from !== null ? 'pick_square' : 'pick_piece';\n      if (guidance) label('guidance', text(guidance), 25, 52, 21);\n      if (view.check) label('check', text('in_check'), 416, 17, 23, '#ffb4a0');\n    }\n\n    const destinations = new Map();\n    if (from !== null && promotion === null) {\n      for (const move of moves) {\n        if (move.from === from) destinations.set(move.to, move);\n      }\n    }\n    const frozen = new Set(view.frozen || []);\n    const last = view.last_move;\n    const board = view.board || [];\n    for (let index = 0; index < 8; index++) {\n      label('file_' + index, String.fromCharCode(97 + index), 53 + index * 69, 639, 17);\n      label('rank_' + index, String(8 - index), 7, 110 + index * 69, 17);\n    }\n    for (const [point, value] of board.entries()) {\n      const move = destinations.get(point);\n      const capture = move && (value || (Math.abs(board[from]) === 1 && from % 8 !== point % 8));\n      const square = coordinate(point);\n      const checked = view.check && value === (turn === 0 ? 6 : -6);\n      const source = origins.has(point) && promotion === null;\n      const recent = last && (last.from === point || last.to === point);\n      if (recent) piece('recent_' + point, 'recent', point, {z: 1});\n      if (checked) piece('check_' + point, 'checked', point, {z: 2});\n      if (point === from || point === promotion) piece('selected_' + point, 'selected', point, {z: 3});\n      else if (capture) piece('capture_' + point, 'capture', point, {z: 3});\n      if (move && !capture) piece('dot_' + point, 'destination_dot', point, {z: 4});\n      if (value) {\n        const color = side(value > 0 ? 0 : 1);\n        const kind = Math.abs(value);\n        const id = capture ? 'to_0_' + point : source ? 'from_0_' + point : 'piece_' + point;\n        const description = text(frozen.has(point) ? 'frozen_piece_at' : 'piece_at',\n          {color: text(color), piece: text('piece_' + kind), square});\n        piece(id, 'chess_piece', point, {\n          asset: color + '_' + kind,\n          aria_label: capture ? text('capture_at', {square}) :\n            source ? text('select_piece', {piece: text('piece_' + kind), square}) : description,\n          actions: source || capture ? ['tap'] : [], z: 5,\n        });\n        if (frozen.has(point)) piece('frozen_' + point, 'frozen_badge', point,\n          {position: {...gameUI.point(point), x: gameUI.point(point).x + 22, y: gameUI.point(point).y + 20},\n            text: '×', z: 6, aria_label: description});\n      }\n      if (move && !value) scene.targets.push({\n        id: 'to_0_' + point, board: 'board_0', position: gameUI.point(point),\n        hit_area: {x: -34, y: -34, width: 68, height: 68}, color: '#00000000',\n        aria_label: text(capture ? 'capture_at' : 'chess_destination', {square}),\n      });\n    }\n    if (last) {\n      label('last_move', text(last.capture ? 'last_capture' : 'last_move',\n        {from: coordinate(last.from), to: coordinate(last.to)}), 25, 668, 20);\n    }\n    if (frozen.size) label('paralysis', text('paralysis_key'), 25, 697, 20, '#ffd095');\n\n    if (promotion !== null) {\n      for (const move of moves.filter(move => move.from === from && move.to === promotion))\n        control('choose_' + move.promote, text('chess_promote', {piece: text('piece_' + move.promote)}));\n    }\n    if (from !== null) control('reset', text('chess_reset'));\n    return {scene, local_state: {count: state.move_count, seat, from, promotion},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  point(square) {\n    return {x: (square % 8 + 0.5) * 69, y: (Math.floor(square / 8) + 0.5) * 69};\n  },\n\n  getLastMoveAnimations(view, scene) {\n    const last = view.last_move;\n    if (!last) return [];\n    const board = 'board_0';\n    const path = (from, to) => {\n      const piece = scene.pieces.find(item => item.type === 'chess_piece' &&\n        item.position.x === gameUI.point(to).x && item.position.y === gameUI.point(to).y);\n      return piece && {piece_id: piece.id,\n        path: [from, to].map(square => ({board, position: gameUI.point(square)}))};\n    };\n    const paths = [path(last.from, last.to)];\n    if (Math.abs(view.board[last.to]) === 6 && Math.abs(last.to - last.from) === 2) {\n      const direction = Math.sign(last.to - last.from);\n      const rook = Math.floor(last.from / 8) * 8 + (direction > 0 ? 7 : 0);\n      paths.push(path(rook, last.to - direction));\n    }\n    return paths.filter(Boolean);\n  },\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
@@ -2529,18 +2738,41 @@
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Madrasi chess",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "chess_origin": "حدد القطعة على {square}",
         "chess_destination": "انتقل إلى {square}",
         "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "chess_reset": "امسح التحديد",
+        "white": "الأبيض",
+        "black": "الأسود",
+        "white_turn": "دور الأبيض",
+        "black_turn": "دور الأسود",
+        "white_wins": "فاز الأبيض",
+        "black_wins": "فاز الأسود",
+        "watch_turn": "دور الخصم",
+        "pick_piece": "اختر قطعة مؤطرة",
+        "pick_square": "اختر مربعًا معلّمًا",
+        "choose_promotion": "اختر قطعة الترقية",
+        "move_history": "سجل النقلات",
+        "in_check": "كش",
+        "last_move": "آخر نقلة {from} ← {to}",
+        "last_capture": "آخر أخذ {from} × {to}",
+        "paralysis_key": "× معطلة بقطعة خصم من النوع نفسه",
+        "piece_at": "{piece} في {square} ({color})",
+        "frozen_piece_at": "{piece} معطلة في {square} ({color})",
+        "capture_at": "خذ القطعة في {square}",
+        "select_piece": "اختر {piece} في {square}",
+        "piece_1": "بيدق",
+        "piece_2": "حصان",
+        "piece_3": "فيل",
+        "piece_4": "رخ",
+        "piece_5": "وزير",
+        "piece_6": "ملك",
+        "checkmate": "كش مات",
+        "stalemate": "ردب",
+        "quiet_limit": "١٠٠ نقلة بلا تحريك بيدق أو أخذ",
+        "move_limit": "١٦٠ نقلة في المجموع",
+        "repetition": "تكرار الوضع ثلاث مرات",
+        "bare_kings": "لم يبق سوى الملكين"
       }
     },
     "de": {
@@ -2553,18 +2785,41 @@
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Madrasi chess",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "chess_origin": "Figur auf {square} auswählen",
         "chess_destination": "Nach {square} ziehen",
         "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "chess_reset": "Auswahl aufheben",
+        "white": "Weiß",
+        "black": "Schwarz",
+        "white_turn": "Weiß am Zug",
+        "black_turn": "Schwarz am Zug",
+        "white_wins": "Weiß gewinnt",
+        "black_wins": "Schwarz gewinnt",
+        "watch_turn": "Gegner am Zug",
+        "pick_piece": "Umrandete Figur wählen",
+        "pick_square": "Markiertes Feld wählen",
+        "choose_promotion": "Figur für Umwandlung wählen",
+        "move_history": "Zugverlauf",
+        "in_check": "Schach",
+        "last_move": "Letzter Zug {from} → {to}",
+        "last_capture": "Letzter Schlag {from} × {to}",
+        "paralysis_key": "× Gelähmt durch eine gleichartige gegnerische Figur",
+        "piece_at": "{piece} auf {square} ({color})",
+        "frozen_piece_at": "{piece} auf {square} ({color}), gelähmt",
+        "capture_at": "Auf {square} schlagen",
+        "select_piece": "{piece} auf {square} wählen",
+        "piece_1": "Bauer",
+        "piece_2": "Springer",
+        "piece_3": "Läufer",
+        "piece_4": "Turm",
+        "piece_5": "Dame",
+        "piece_6": "König",
+        "checkmate": "Schachmatt",
+        "stalemate": "Patt",
+        "quiet_limit": "100 Halbzüge ohne Bauernzug oder Schlag",
+        "move_limit": "Insgesamt 160 Halbzüge",
+        "repetition": "Dreifache Stellungswiederholung",
+        "bare_kings": "Nur die Könige sind übrig"
       }
     },
     "es": {
@@ -2577,18 +2832,41 @@
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Madrasi chess",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "chess_origin": "Seleccionar pieza en {square}",
         "chess_destination": "Mover a {square}",
         "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "chess_reset": "Borrar selección",
+        "white": "Blanco",
+        "black": "Negro",
+        "white_turn": "Juegan las blancas",
+        "black_turn": "Juegan las negras",
+        "white_wins": "Ganan las blancas",
+        "black_wins": "Ganan las negras",
+        "watch_turn": "Turno del rival",
+        "pick_piece": "Elige una pieza resaltada",
+        "pick_square": "Elige una casilla marcada",
+        "choose_promotion": "Elige una pieza para coronar",
+        "move_history": "Historial de jugadas",
+        "in_check": "Jaque",
+        "last_move": "Última jugada {from} → {to}",
+        "last_capture": "Última captura {from} × {to}",
+        "paralysis_key": "× Paralizada por una pieza rival del mismo tipo",
+        "piece_at": "{piece} en {square} ({color})",
+        "frozen_piece_at": "{piece} paralizada en {square} ({color})",
+        "capture_at": "Capturar en {square}",
+        "select_piece": "Seleccionar {piece} en {square}",
+        "piece_1": "peón",
+        "piece_2": "caballo",
+        "piece_3": "alfil",
+        "piece_4": "torre",
+        "piece_5": "dama",
+        "piece_6": "rey",
+        "checkmate": "Jaque mate",
+        "stalemate": "Ahogado",
+        "quiet_limit": "100 turnos sin avance de peón ni captura",
+        "move_limit": "160 turnos en total",
+        "repetition": "Triple repetición",
+        "bare_kings": "Solo quedan los reyes"
       }
     },
     "fr": {
@@ -2601,18 +2879,41 @@
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Madrasi chess",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "chess_origin": "Choisir la pièce en {square}",
         "chess_destination": "Déplacer en {square}",
         "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "chess_reset": "Effacer la sélection",
+        "white": "Blanc",
+        "black": "Noir",
+        "white_turn": "Aux Blancs de jouer",
+        "black_turn": "Aux Noirs de jouer",
+        "white_wins": "Les Blancs gagnent",
+        "black_wins": "Les Noirs gagnent",
+        "watch_turn": "Tour adverse",
+        "pick_piece": "Choisissez une pièce encadrée",
+        "pick_square": "Choisissez une case marquée",
+        "choose_promotion": "Choisissez la pièce de promotion",
+        "move_history": "Historique des coups",
+        "in_check": "Échec",
+        "last_move": "Dernier coup {from} → {to}",
+        "last_capture": "Dernière prise {from} × {to}",
+        "paralysis_key": "× Paralysie par une pièce adverse du même type",
+        "piece_at": "{piece} en {square} ({color})",
+        "frozen_piece_at": "{piece} en {square} ({color}), paralysie",
+        "capture_at": "Prendre en {square}",
+        "select_piece": "Choisir {piece} en {square}",
+        "piece_1": "pion",
+        "piece_2": "cavalier",
+        "piece_3": "fou",
+        "piece_4": "tour",
+        "piece_5": "dame",
+        "piece_6": "roi",
+        "checkmate": "Échec et mat",
+        "stalemate": "Pat",
+        "quiet_limit": "100 tours sans coup de pion ni prise",
+        "move_limit": "160 tours au total",
+        "repetition": "Triple répétition",
+        "bare_kings": "Il ne reste que les rois"
       }
     },
     "hi": {
@@ -2625,18 +2926,41 @@
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Madrasi chess",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "chess_origin": "{square} की गोटी चुनें",
         "chess_destination": "{square} पर चलें",
         "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "chess_reset": "चयन हटाएँ",
+        "white": "सफ़ेद",
+        "black": "काला",
+        "white_turn": "सफ़ेद की बारी",
+        "black_turn": "काले की बारी",
+        "white_wins": "सफ़ेद जीता",
+        "black_wins": "काला जीता",
+        "watch_turn": "विरोधी की बारी",
+        "pick_piece": "घेरे वाला मोहरा चुनें",
+        "pick_square": "चिह्नित खाना चुनें",
+        "choose_promotion": "पदोन्नति के लिए मोहरा चुनें",
+        "move_history": "चालों का इतिहास",
+        "in_check": "शह",
+        "last_move": "पिछली चाल {from} → {to}",
+        "last_capture": "पिछली पकड़ {from} × {to}",
+        "paralysis_key": "× उसी प्रकार के विरोधी मोहरे ने रोक रखा है",
+        "piece_at": "{square} पर {color} {piece}",
+        "frozen_piece_at": "{square} पर {color} {piece} रुका है",
+        "capture_at": "{square} पर पकड़ें",
+        "select_piece": "{square} पर {piece} चुनें",
+        "piece_1": "प्यादा",
+        "piece_2": "घोड़ा",
+        "piece_3": "ऊँट",
+        "piece_4": "हाथी",
+        "piece_5": "रानी",
+        "piece_6": "राजा",
+        "checkmate": "शह और मात",
+        "stalemate": "गतिरोध",
+        "quiet_limit": "प्यादे की चाल या पकड़ के बिना 100 बारियाँ",
+        "move_limit": "कुल 160 बारियाँ",
+        "repetition": "स्थिति तीन बार दोहराई गई",
+        "bare_kings": "केवल राजा बचे हैं"
       }
     },
     "pt": {
@@ -2649,18 +2973,41 @@
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Madrasi chess",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "chess_origin": "Selecionar peça em {square}",
         "chess_destination": "Mover para {square}",
         "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "chess_reset": "Limpar seleção",
+        "white": "Branco",
+        "black": "Preto",
+        "white_turn": "Vez das brancas",
+        "black_turn": "Vez das pretas",
+        "white_wins": "As brancas vencem",
+        "black_wins": "As pretas vencem",
+        "watch_turn": "Vez do adversário",
+        "pick_piece": "Escolha uma peça contornada",
+        "pick_square": "Escolha uma casa marcada",
+        "choose_promotion": "Escolha a peça da promoção",
+        "move_history": "Histórico de lances",
+        "in_check": "Xeque",
+        "last_move": "Último lance {from} → {to}",
+        "last_capture": "Última captura {from} × {to}",
+        "paralysis_key": "× Paralisada por peça rival do mesmo tipo",
+        "piece_at": "{piece} em {square} ({color})",
+        "frozen_piece_at": "{piece} em {square} ({color}), paralisada",
+        "capture_at": "Capturar em {square}",
+        "select_piece": "Selecionar {piece} em {square}",
+        "piece_1": "peão",
+        "piece_2": "cavalo",
+        "piece_3": "bispo",
+        "piece_4": "torre",
+        "piece_5": "dama",
+        "piece_6": "rei",
+        "checkmate": "Xeque-mate",
+        "stalemate": "Afogamento",
+        "quiet_limit": "100 turnos sem mover peões nem capturar",
+        "move_limit": "160 turnos no total",
+        "repetition": "Tripla repetição",
+        "bare_kings": "Restam apenas os reis"
       }
     },
     "zh": {
@@ -2673,18 +3020,41 @@
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Madrasi chess",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "chess_origin": "选择 {square} 上的棋子",
         "chess_destination": "移到 {square}",
         "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "chess_reset": "清除选择",
+        "white": "白方",
+        "black": "黑方",
+        "white_turn": "白方走棋",
+        "black_turn": "黑方走棋",
+        "white_wins": "白方获胜",
+        "black_wins": "黑方获胜",
+        "watch_turn": "对手走棋",
+        "pick_piece": "选择带边框的棋子",
+        "pick_square": "选择已标记的格子",
+        "choose_promotion": "选择升变棋子",
+        "move_history": "走棋记录",
+        "in_check": "将军",
+        "last_move": "上一步 {from} → {to}",
+        "last_capture": "上次吃子 {from} × {to}",
+        "paralysis_key": "× 被同类敌方棋子冻结",
+        "piece_at": "{color}{piece}在{square}",
+        "frozen_piece_at": "{color}{piece}在{square}，已冻结",
+        "capture_at": "在{square}吃子",
+        "select_piece": "选择{square}的{piece}",
+        "piece_1": "兵",
+        "piece_2": "马",
+        "piece_3": "象",
+        "piece_4": "车",
+        "piece_5": "后",
+        "piece_6": "王",
+        "checkmate": "将死",
+        "stalemate": "逼和",
+        "quiet_limit": "连续100步未走兵或吃子",
+        "move_limit": "合计160步",
+        "repetition": "局面三次重复",
+        "bare_kings": "双方只剩王"
       }
     }
   },

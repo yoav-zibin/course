@@ -23,10 +23,9 @@ LETTER_CHESS = {
     "circular_chess": (8, 8), "embassy_chess": (10, 8), "hexagonal_chess": (11, 11),
     "kriegspiel": (8, 8), "three_minute_chess": (8, 8), "los_alamos_chess": (6, 6), "omega_chess": (12, 12), "three_check_chess": (8, 8),
 }
-# Gothic chess and Minichess have dedicated presentations in their checked-in packages.
+# Gothic chess, Minichess and Madrasi chess have dedicated presentations in their packages.
 NUMERIC_CHESS = {
     "chancellor_chess": (9, 9), "circe_chess": (8, 8), "dunsanys_chess": (8, 8),
-    "madrasi_chess": (8, 8),
     "maharajah_and_the_sepoys": (8, 8), "seirawan_chess": (8, 8),
 }
 OTHER_BOARDS = {
