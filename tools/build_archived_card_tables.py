@@ -22,6 +22,10 @@ LAST_REVEAL = ("Last reveal", "Última revelación", "Dernier tirage", "Letzte A
 
 def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
+    if kind == "guts":
+        reducer = (PACKAGES / "guts_ui.js").read_text(encoding="utf-8")
+        package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n" + reducer
+        return
     if GAMES[kind] in {"five_card_draw", "stay", "indexed", "blackjack"}:
         for i, locale in enumerate(LOCALES):
             words = english if locale == "en" else package["translations"][locale]["client_strings"]
@@ -66,4 +70,4 @@ if __name__ == "__main__":
         path = PACKAGES / (kind + ".json")
         package = json.loads(path.read_text(encoding="utf-8"))
         rebuild(kind, package, source)
-        path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(package, ensure_ascii=False, indent=2, sort_keys=(kind == "guts")) + "\n", encoding="utf-8")

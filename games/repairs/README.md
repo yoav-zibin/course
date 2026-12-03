@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Guts v2
+
+Export [pinned v1][guts-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `ui_instructions.txt`, and `translations.json` without
+English. Use `unit_tests.json` from the [original authored package][guts-original].
+Write sorted two-space UTF-8 JSON and end each file with a newline. Apply
+[guts-v1.patch](guts-v1.patch) with `patch -p1`. Rebuild the presentation in
+the [authored package](../declarative/guts.json) with
+`python3 tools/build_archived_card_tables.py guts`.
+
+BuildPlay deals three cards to each of three to six players for a single deal.
+Players decide in seat order and choices stay private until the last decision.
+Flushes beat straights, a ranking variation documented by [Pagat][guts-rules].
+The table confirms the viewer's own choice, marks the active seat and reveals
+the hands that enter a contested showdown. It distinguishes a lone player
+staying, a showdown win, a tie for best hand and an all-fold draw.
+
+[guts-v1]: https://buildplay.fun/games/4cef2a08-10b2-49d2-aa05-9805382e5aa9/versions/1
+[guts-original]: https://github.com/yoav-zibin/course/blob/108b126/games/declarative/guts.json
+[guts-rules]: https://www.pagat.com/poker/variants/guts.html#three
+
 ### Phutball v2
 
 Export [pinned v1][phutball-v1] as `server.js`, `ui.js`, `presentation.json`
