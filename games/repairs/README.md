@@ -4274,3 +4274,20 @@ penalties. The rules engine keeps the five-card Värmland variant with up to
 three exchanges, forced follows, a lowest-card declaration, and elimination
 at 50 points. [Joachim Parrow's rules](https://user.it.uu.se/~joachim/kille.html) ·
 [Lyckans Talisman](https://kortspel.lyckans-talisman.se/Spelbeskrivningar/Krypkille%20%28Varmland%29.pdf)
+
+### Crossroads Journal v3
+
+Export the [pinned v2 presentation](https://buildplay.fun/games/0bdcd009-1a3f-4c3d-a962-eb1e57b5f8e3/versions/2)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use sorted, two-space UTF-8 JSON and one trailing
+newline. Apply [crossroads-journal-v2.patch](crossroads-journal-v2.patch) with
+`patch -p1`. The [maintained package](../declarative/crossroads_journal.json)
+embeds the [reducer](../declarative/crossroads_journal_ui.js).
+
+Crossroads Journal uses a seven-stop loop for 2–4 players. Players write an
+entry and travel one or two stops. A new journal symbol gives two points, or a
+repeated symbol gives one point on that stop’s second shared visit. The highest
+score after 15 entries wins. The board identifies the current group stop and the
+legal destinations, and shows the acting player, latest entry, scores and
+result. The [Fall of Magic publisher rules](https://heartofthedeernicorn.com/wp-content/uploads/2016/01/instructions-EN.pdf)
+describe the original collaborative scroll journey.
