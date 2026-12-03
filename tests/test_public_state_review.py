@@ -33,7 +33,7 @@ HIDDEN_FIXTURES.update({
     "parques",
     "bulls_and_cows_bulgarian", "bulls_and_cows_notebook", "hangman", "lingo", "mastermind_shared_code",
     "labyrinth", "rock_paper_scissors", "tombola",
-    "baccarat", "casino_war_duel", "faro", "five_card_draw", "three_card_brag",
+    "baccarat", "casino_war_duel", "faro", "five_card_draw", "mississippi_stud", "three_card_brag",
     "brag", "guts", "red_dog", "sette_e_mezzo_single_deal", "trente_et_quarante",
     "blackjack_dealer_duel", "oicho_kabu", "sette_e_mezzo",
     "authors", "beggar_my_neighbour", "black_peter", "go_fish_duel", "happy_families",
