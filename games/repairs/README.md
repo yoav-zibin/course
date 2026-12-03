@@ -1740,3 +1740,8 @@ whether a win came from capture or reaching the opposing temple. BuildPlay
 uses the base game's five-card deal and exchange with a 500-turn draw limit.
 [Published v5](https://buildplay.fun/games/d7967539-2c46-45fe-a12a-0687bc055681/versions/5)
 · [Arcane Wonders rulebook](https://www.arcanewonders.com/eu/wp-content/uploads/sites/6/2024/06/Onitama-Rulebook.pdf)
+
+For Onitama v7, extract `ui.js` and `presentation.json` in the same way
+from the [pinned v6 package](https://buildplay.fun/games/d7967539-2c46-45fe-a12a-0687bc055681/versions/6)
+and apply `onitama-v6.patch`. Card diagrams use noninteractive labels so
+the renderer exposes a single selection control per playable card.
