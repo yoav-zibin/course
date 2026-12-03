@@ -1411,3 +1411,8 @@ the total, and an early ending has its own status. The two players claim
 all nine weighted stars and earn +2 per completed line.
 [Published v4 rules](https://buildplay.fun/games/ec8c2782-50aa-4f5d-a345-784ae7b3ce70/versions/4)
 · [AtCoder's related Weighted Tic-Tac-Toe rules](https://atcoder.jp/contests/abc349/tasks/abc349_e?lang=en)
+
+For Tidepool Atlas v5, apply `tidepool-atlas-v4.patch` to the pinned v4
+authoring package using the same extracted files. The marked ring places
+the tile in one tap. Its arrow points toward the second habitat, and the
+number shows how many edges match.
