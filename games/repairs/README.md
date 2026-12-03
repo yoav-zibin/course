@@ -4050,3 +4050,28 @@ and the same 100× profit for a royal flush and any other straight flush.
 [mississippi-stud-v2]: https://buildplay.fun/games/24f8a2b4-7bcc-497a-a54d-331b1564e234/versions/2
 [mississippi-mgc]: https://massgaming.com/wp-content/uploads/Rules-Mississippi-Stud-10-08-2020.pdf#page=7
 [mississippi-ocean]: https://www.theoceanac.com/casino/table-games/how-to-play-mississippi-stud
+
+### Tonk v2
+
+Export [pinned v1][tonk-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `translations.json` without the synthesized English
+entry, `rules.txt`, and `ui_instructions.txt`. Use sorted, two-space UTF-8
+JSON and one trailing newline per file. Apply [tonk-v1.patch](tonk-v1.patch)
+with `patch -p1`. Rebuild the [maintained package](../declarative/tonk.json)
+from the [rules](../declarative/tonk_rules.js) and
+[reducer](../declarative/tonk_ui.js) with
+`python3 tools/build_archived_meld_actions.py tonk`.
+
+The two-player table shows tappable draw piles, the selected cards, whose
+turn it is, and the latest play. At an opening tonk or the end of the hand
+it shows both hands and any points used to decide the result. Discarding
+the last card now wins the hand immediately. The five-card deal, opening
+49/50 rule, spreads and going out by discarding follow [Pagat’s account of
+Tonk][tonk-pagat]. BuildPlay opts for 50 over 49, hits on your own spreads,
+a knock after the draw with a strict deadwood comparison, and a showdown
+after two final turns. [Bicycle’s Tunk][tonk-bicycle] describes a separate
+seven-card variant.
+
+[tonk-v1]: https://buildplay.fun/games/f01a6e81-e626-47f7-984f-42902dbebe46/versions/1
+[tonk-pagat]: https://www.pagat.com/rummy/tonk.html
+[tonk-bicycle]: https://bicyclecards.com/how-to-play/tunk/
