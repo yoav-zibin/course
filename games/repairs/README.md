@@ -1360,3 +1360,24 @@ sample before drawing the second. The seven-survey, 2–4 player reef variant
 retains its scoring and optional Deep Vents rules.
 [Published v3](https://buildplay.fun/games/2b51928a-f21c-44eb-b47e-9faef2016dca/versions/3)
 · [Blue Orange's Dragomino rulebook](https://blueorangegames.eu/wp-content/uploads/2020/04/Dragomino-Rules-EN.pdf)
+
+For Beacon Blackout v4 (`775281a7-70ca-4314-bf37-4a6ea12fdd33`), export
+the pinned v3 authoring package. Extract `server.js` and `ui.js` as stored
+and write `ui_instructions.txt` with a trailing newline. Serialize the boards,
+piece types, strings, viewport and seven authored translations as sorted,
+two-space UTF-8 JSON with a trailing newline. Decode the `bg` and `ring`
+assets as SVG, add a newline between adjacent tags and at the end of each
+file, and apply `beacon-blackout-v3.patch` with `patch -p1`. Re-encode the
+four SVGs without the added newlines as base64 `image/svg+xml` data URIs
+under their filename stems in the UI's assets. Restore the text and JSON
+fields to the package, removing the trailing newline from the instructions.
+
+Setup and each turn show the active engineer and the next available action.
+The board distinguishes reachable fresh stations, held sensors, selected
+profiles and profiles that can be ruled out. The end screen identifies the
+faulty relay. Inspections require a face-down profile. Computer teammates
+identify the fault when the team's signals leave one possible relay.
+BuildPlay retains its cooperative relay theme, three storm speeds, movement
+within the sensor total and memory-based signal review.
+[Published v3](https://buildplay.fun/games/775281a7-70ca-4314-bf37-4a6ea12fdd33/versions/3)
+· [Gamewright's Outfoxed! rules](https://gamewright.com/pdfs/Rules/OutFoxed-Rules-English.pdf)
