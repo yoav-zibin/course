@@ -1947,3 +1947,23 @@ pit owner and one round with its 300-turn limit.
 · [Funskool relay rules](https://www.funskoolindia.com/wp-content/uploads/2024/09/Mancala-Instructions.pdf#page=2)
 · [Centre for Contemporary Folklore](https://centreforcontemporaryfolklore.org/2025/05/02/traditional-games-of-tamil-nadu/)
 · [Pallanguzhi rule guide](https://www.pallanguzhi.com/how-to-play-pallanguzhi)
+
+For Checkers v7, export the [pinned v6 authoring package][checkers-v6].
+Write the server code, UI code and UI instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`,
+the seven authored translations and the approved examples with schemas as
+`presentation.json`, `translations.json` and `unit_tests.json`. Use sorted
+two-space UTF-8 JSON and one trailing newline per file. Apply
+`checkers-v6.patch` with `patch -p1` and restore the changed fields.
+
+The board names the active player, outlines legal checkers, distinguishes
+jump destinations, and marks the last move and capture. Results distinguish
+elimination, immobilization and a draw. The rules report the outcome even
+with a zero-token pot. BuildPlay follows English draughts movement, mandatory
+captures, completed jump sequences and promotion that ends the turn. Blue
+starts against Red. The game draws automatically after 80 consecutive
+plies without a capture or an uncrowned piece advancing. Tournament
+repetition claims are outside this variant. [WCDF rules][checkers-wcdf]
+
+[checkers-v6]: https://buildplay.fun/games/04aad4ba-8cf6-4dd5-8d65-9dead4dab5ee/versions/6
+[checkers-wcdf]: https://wcdf.net/rules/rules_of_checkers_english.pdf
