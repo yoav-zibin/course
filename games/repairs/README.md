@@ -6019,3 +6019,23 @@ outside this variant. Eaten cards must stay in distinct phoms, consistent with
 [Pipo Game](https://pipo.game/phom) documents the same meld types and
 ace-low runs, with optional rules beyond this variant. The updated table shows
 the turn, round, legal choices, latest discard or take, and showdown reason.
+
+### Arimaa v5
+
+Export [pinned v4](https://buildplay.fun/games/3b2be137-e8dc-4226-aa2b-205e7a83ed9e/versions/4)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`,
+`ui-instructions.txt`, and `unit-tests.json` from the approved examples and
+schemas. Keep the JavaScript's existing line endings and use sorted
+two-space UTF-8 JSON with a final newline. Apply [arimaa-v4.patch](arimaa-v4.patch)
+with `patch -p1` and reassemble with the original import fields.
+
+The [official rules](https://arimaa.com/arimaa/learn/rulesIntro.html) and
+[Z-Man rulebook](https://arimaa.com/arimaa/rules/Zman_Arimaa_Rules.pdf)
+describe the four-step budget, freezing, traps, and rabbit goals. BuildPlay
+keeps its fixed opening, straight pushes, immediate rabbit results,
+permitted repetition, and 300-action cap. The board distinguishes legal
+steps, pushes and pulls, names the active side, and reports the last action,
+trap captures, and result. Blockade is checked before the draw cap and
+simultaneous rabbit elimination favors the mover. The computer scores
+resulting positions for advancement and trap losses.
