@@ -1313,3 +1313,20 @@ and a fixed scoring table headed by four 4s and two 1s.
 [Published BuildPlay variant](https://buildplay.fun/games/17611851-ae1f-4420-b479-fda58a057b08/versions/4) ·
 [Licheng District traditional rules](https://www.qzlc.gov.cn/zwgk/qzbm/wtly/whly/mjms/201401/t20140121_1340869.htm) ·
 [Gold Cup Games scorecard](https://www.goldcup.games/bo-bing-bobng-mooncakes-game-bangyan-poah-ching-goan-pian-poah-tiong-chhiu/)
+
+For Mangala v9 (`e7cb30e7-649f-4ea8-be24-5e45e1d71ecd`), export the
+authoring package pinned at v8. Extract `server.js`, `ui.js` (the package's
+`ui_code`), and `ui_instructions.txt` as text. Serialize the boards, viewport,
+piece types, strings, approved examples and schemas (`unit_tests.json`),
+and seven authored translations as sorted two-space UTF-8 JSON. End each file
+with a newline and apply `mangala-v8.patch` with `patch -p1`.
+
+The compact board identifies the active player, legal pits, and row scores.
+Tapping a marked pit sows its stones. The final drop and captured pits stay
+marked through replay and the result. The rules report a winner on departure.
+BuildPlay uses 48 stones, alternating turns, and classic two-or-four backward
+chain captures on either side, with row scoring when the next side is empty
+or the 400-move limit is reached.
+[Published v8](https://buildplay.fun/games/e7cb30e7-649f-4ea8-be24-5e45e1d71ecd/versions/8)
+· [Digital Ludeme Project's historical record](https://ludii.games/data.php?keyword=Turkey)
+· [Turkish Traditional Sports Federation tournament rules](https://shgm.gsb.gov.tr/Public/images/SGM/Federasyon/22116mangala.pdf#page=6)
