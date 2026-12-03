@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Cheat (Duel) v2
+
+Export the rules engine and reducer from the [pinned v1 game][cheat-duel-v1]
+as `server.js` and `ui.js`. Use `ui_instructions.txt` for the original
+English interface instructions. Save the rest of the declarative UI and the
+seven authored translations and approved examples as `presentation.json`,
+`translations.json`, and `unit_tests.json`, using sorted two-space UTF-8
+JSON. End each file with one newline and apply
+[cheat-duel-v1.patch](cheat-duel-v1.patch) with `patch -p1`. The maintained
+package is [cheat_duel.json](../declarative/cheat_duel.json).
+
+The challenger can explicitly accept a final claim. The table shows the
+active player, legal plays, selections across hand pages, revealed cards and
+who picks up the pile. BuildPlay follows the familiar Ace-to-King cycle with
+two 26-card hands, one to four cards per claim, the challenge winner playing
+next, and a 150-move backstop.
+[Pagat rules][cheat-duel-pagat] · [Bicycle rules][cheat-duel-bicycle]
+
+[cheat-duel-v1]: https://buildplay.fun/games/c91d806b-d261-4fa5-9eda-400ff6b20089/versions/1
+[cheat-duel-pagat]: https://www.pagat.com/beating/cheat.html
+[cheat-duel-bicycle]: https://bicyclecards.com/how-to-play/i-doubt-it
+
 ### Junction Words v2
 
 Export [pinned v1][junction-words-v1]. Write the server code and reducer to
