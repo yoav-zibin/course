@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Cartographers (Two-Player) v7, export the [pinned v6 authoring package][cartographers-two-player-v6].
+Write the server and UI code, rules, and UI instructions to
+`server.js`, `ui.js`, `rules.txt`, and `ui_instructions.txt`. Serialize the
+rest of the UI package, the seven authored translations, and the approved
+examples with their schemas as `presentation.json`, `translations.json`, and
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and end each file with a
+newline. Apply `cartographers-two-player-v6.patch` with `patch -p1`.
+
+The board shows the revealed card, legal squares, the active seat, current
+scoring objectives, both totals, and the last placement or pass. Players
+preview placements before confirming. Markers land on squares the shape
+covers, including shapes with an empty bounding-box corner. Match views
+reveal the deck through the current card. BuildPlay's two-player adaptation
+uses 7×7 maps, twelve shared cards, scoring every three cards, forced
+passes when no shape fits, and a draw on equal totals. The [Thunderworks
+rulebook][cartographers-rulebook] describes the tabletop game.
+
+[cartographers-two-player-v6]: https://buildplay.fun/games/75e2c2ff-7fcc-4c35-af8c-1ec92ba6c8a1/versions/6
+[cartographers-rulebook]: https://cdn.shopify.com/s/files/1/0525/7753/4134/files/CART-Rulebook-Web.pdf?v=1684163799
+
 For Take-away Nim v7, export the [pinned v6 authoring package][take-away-nim-v6].
 Write the server code, UI code and UI instructions to `server.js`, `ui.js`
 and `ui_instructions.txt`. Serialize the rest of `declarative_ui`, the seven
