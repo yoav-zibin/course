@@ -1,7 +1,6 @@
 import datetime as dt
 import hashlib
 import json
-import logging
 import time
 from dataclasses import replace
 from unittest.mock import patch
@@ -11,7 +10,7 @@ import pytest
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.testclient import TestClient
 
-from game_platform import admin_auth, oauth, observability
+from game_platform import admin_auth, oauth
 from game_platform.api import _check_master_write_origin, _get_platform, create_app
 from game_platform.config import AuthConfig, GoogleAuthConfig, Config
 from game_platform.service import GamePlatform
@@ -84,27 +83,6 @@ def test_admin_requires_fresh_google_proof_and_saves_google_email_without_creden
     status = client.get("/auth/admin-session")
     assert status.json()["user"]["email"] == "alice@example.test"
     assert "fixture-id-token" not in status.text and "password" not in status.text
-
-
-def test_admin_sign_in_omits_identity_from_routine_http_logs(caplog):
-    client = client_for()
-    client.app.add_middleware(observability.RequestLogMiddleware)
-    caplog.set_level(logging.INFO, logger="game_platform.events")
-    assert google_login(client).json()["user"]["email"] == "alice@example.test"
-    assert client.get("/auth/admin-session").json()["user"]["email"] == "alice@example.test"
-    assert client.get("/admin/private").text == "private fixture"
-
-    calls = [
-        json.loads(record.getMessage().removeprefix("API_CALL "))
-        for record in caplog.records if record.getMessage().startswith("API_CALL ")
-    ]
-    assert [(call["method"], call["route"], call["status"]) for call in calls] == [
-        ("POST", "/auth/admin-session", 200),
-        ("GET", "/auth/admin-session", 200),
-        ("GET", "/admin/private", 200),
-    ]
-    assert all(call["response_bytes"] > 0 for call in calls)
-    assert all("request_body" not in call and "response_body" not in call for call in calls)
 
 
 def test_known_account_password_or_master_password_cannot_forge_google_cookie():

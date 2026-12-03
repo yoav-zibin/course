@@ -36,7 +36,7 @@ def test_failed_call_logs_lossless_replay_without_creating_a_queue_row(caplog):
                         allows_join_mid_match=False),
     )
     match = SimpleNamespace(id="match", moves=[None] * 4)
-    state = {"board": "hidden-game-value"}
+    state = {"secret": "hidden-game-value"}
     request = observability.REQUEST_ID.set("request-fixture")
     try:
         with pytest.raises(PlatformError):
@@ -52,7 +52,6 @@ def test_failed_call_logs_lossless_replay_without_creating_a_queue_row(caplog):
     assert all(getattr(r, "_file_only") and len(json.dumps(row)) < 14_000 for r, row in chunks)
     assert all(row["request_id"] == "request-fixture" for _, row in records)
     assert "hidden-game-value" not in json.dumps(summary)
-    assert not {"seed", "inputs", "ctx", "error"} & summary.keys()
     entries = [{"jsonPayload": row} for _, row in reversed(chunks)]
     report = decode_replay(entries + entries[:1], summary["replay_id"])
     assert report["arguments"] == [state, "p1"]

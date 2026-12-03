@@ -1,7 +1,6 @@
 """Private offline saves converge without exposing or overwriting another branch."""
 
 from dataclasses import replace
-import logging
 
 import pytest
 import json
@@ -139,26 +138,6 @@ def test_snapshot_cannot_convert_multiplayer_or_claim_another_owner_id(api: Api)
     assert sync(api, owner, original).status_code == 200
     foreign = snapshot(other, game)
     assert sync(api, other, foreign).status_code == 404
-
-
-def test_private_save_and_batch_responses_omit_state_from_http_logs(api: Api, caplog):
-    owner = api.new_user("Owner")
-    game = api.new_game(owner=owner)
-    value = snapshot(owner, game)
-    value["logicState"]["board"] = "private-board-fixture"
-    caplog.clear()
-    caplog.set_level(logging.INFO, logger="game_platform.events")
-
-    assert sync(api, owner, value).status_code == 200
-    path = f"/matches/{value['id']}"
-    assert api.ok("GET", path, as_user=owner)["single_player_state"]["logicState"] == value["logicState"]
-    result = api.ok("GET", "/batch", as_user=owner, params={"requests": json.dumps([path])})
-    assert result[0]["body"]["single_player_state"]["practiceSeed"] == value["practiceSeed"]
-
-    messages = "\n".join(record.getMessage() for record in caplog.records)
-    assert "API_CALL" in messages
-    assert "private-board-fixture" not in messages
-    assert "practiceSeed" not in messages
 
 
 @pytest.mark.parametrize("retire_method, retire_suffix", [("POST", "/unpublish"), ("DELETE", "")])

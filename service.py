@@ -3717,8 +3717,8 @@ class GamePlatform:
                 *args,
                 **invocation,
             )
-        except InvalidMoveError:
-            self._log_illegal_move(game, match, function, args)
+        except InvalidMoveError as error:
+            self._log_illegal_move(game, match, function, args, error)
             raise
         except GameLogicError as error:
             self._record_logic_error(game, function, error, match=match, args=args, invocation=invocation)
@@ -3726,7 +3726,7 @@ class GamePlatform:
                 f"the game's server code failed in {function}"
             ) from error
         self._log_if_slow(
-            game, match, function,
+            game, match, function, args,
             (time.perf_counter() - started) * 1000, time_limit_seconds,
         )
         return result
@@ -3753,7 +3753,7 @@ class GamePlatform:
                         "seed_type": "integer", "effective_seed": GameLogic._effective_seed(invocation["seed"]),
                         "frozen_time_millis": int(invocation["now"].timestamp() * 1000),
                         "input_json": json.dumps({"args": list(args or ()), "ctx": invocation["ctx"]})}
-        self._log_logic_error(game, function, error, match, evidence=evidence)
+        self._log_logic_error(game, function, error, match, args, evidence=evidence)
         self._store.add_game_version_error(
             GameVersionError(
                 id=self._new_id(),
@@ -3777,6 +3777,8 @@ class GamePlatform:
             fields.update(
                 match_id=match.id,
                 move_count=len(match.moves),
+                # With the state and the seed, a call can be repeated exactly.
+                seed=self._logic_seed(match, function) if function != "viewFor" else None,
             )
         return fields
 
@@ -3786,12 +3788,15 @@ class GamePlatform:
         function: str,
         error: Exception,
         match: Match | None,
+        args: Sequence[Any] | None,
         *,
         evidence: dict[str, Any] | None = None,
     ) -> None:
         """A bug in a game's server code: a timeout, too much memory, an exception, a
-        bad result, or a computer's move that the game itself rejects."""
+        bad result, or a computer's move that the game itself rejects. Logged with the
+        function's inputs, so it can be reproduced."""
         monitor = observability.current()
+        limit = monitor.config.max_logged_game_input_bytes
         text = str(error).lower()
         if isinstance(error, InvalidMoveError):
             event = "computer_illegal_move"
@@ -3803,7 +3808,10 @@ class GamePlatform:
             event = "game_function_error"
         monitor.count("game_errors")
         fields = self._game_log_fields(game, match, function)
-        # Only the protected replay gets the state, arguments and seed.
+        if match is not None:
+            fields["ctx"] = observability.capture(self._game_ctx(match), limit)
+        if args is not None:
+            fields["inputs"] = observability.capture(list(args), limit, keep_long_strings=True)
         if evidence is not None:
             from game_platform.game_replay_log import log_replay
 
@@ -3816,9 +3824,10 @@ class GamePlatform:
             fields["replay_available"] = False
         observability.log_event(
             event,
-            f"{function} failed in {game.name} v{game.version}",
+            f"{function} failed in {game.name} v{game.version}: {str(error)[:300]}",
             level=logging.ERROR,
             alert="minor",
+            error=str(error)[:2000],
             error_type=type(error).__name__,
             **fields,
         )
@@ -3829,6 +3838,7 @@ class GamePlatform:
         match: Match,
         function: str,
         args: Sequence[Any],
+        error: InvalidMoveError,
     ) -> None:
         """The game rejected a move. That is usually a player's mistake, so it is only
         counted and logged (a computer's rejected move is a bug: see above)."""
@@ -3839,9 +3849,12 @@ class GamePlatform:
         monitor.count("illegal_moves")
         observability.log_event(
             "illegal_move",
-            f"{function} rejected a move in {game.name}",
+            f"{function} rejected a move in {game.name}: {error.message[:200]}",
             level=logging.INFO,
+            reason=error.message[:500],
             player_id=player_id,
+            move=observability.capture(args[2] if len(args) > 2 else None, 2048),
+            inputs=observability.capture(list(args), monitor.config.max_logged_body_bytes),
             **self._game_log_fields(game, match, function),
         )
 
@@ -3850,6 +3863,7 @@ class GamePlatform:
         game: Game,
         match: Match,
         function: str,
+        args: Sequence[Any],
         elapsed_ms: float,
         time_limit_seconds: float | None,
     ) -> None:
@@ -3867,6 +3881,9 @@ class GamePlatform:
             level=logging.WARNING,
             elapsed_ms=round(elapsed_ms, 1),
             limit_ms=round(limit_ms),
+            inputs=observability.capture(
+                list(args), monitor.config.max_logged_game_input_bytes, keep_long_strings=True
+            ),
             **self._game_log_fields(game, match, function),
         )
 

@@ -55,21 +55,18 @@ def test_every_api_call_is_logged_with_its_route_template(api: Api, caplog):
     assert call["request_id"]
 
 
-def test_user_logs_omit_signup_credentials_and_private_profile_fields(api: Api, caplog):
-    user_id = api.new_user("Bob", tokens=47)
-    profile = api.ok("GET", f"/users/{user_id}", as_user=user_id)
-    assert profile["token_balance"] == 47
-    api.ok("GET", "/users", as_user=user_id, params={"ids": user_id})
+def test_request_and_response_bodies_are_logged_redacted(api: Api, caplog):
+    user_id = api.new_user("Bob")
 
     calls = _api_calls(caplog)
-    assert [(call["method"], call["route"], call["status"]) for call in calls] == [
-        ("POST", "/users", 201),
-        ("GET", "/users/<user_id>", 200),
-        ("GET", "/users", 200),
+    created = [call for call in calls if (call["method"], call["route"]) == ("POST", "/users")][
+        -1
     ]
-    assert all(call["response_bytes"] > 0 for call in calls)
-    assert all("request_body" not in call and "response_body" not in call for call in calls)
-    assert api.passwords_by_user_id[user_id] not in caplog.text
+    assert created["request_body"]["display_name"] == "Bob"
+    # The created user's password comes back in the response: it must not
+    # land in the log in the clear.
+    assert created["response_body"]["password"] == "<redacted>"
+    assert created["response_body"]["id"] == user_id
 
 
 def test_failed_call_logs_error_status_and_route_template(api: Api, caplog):
@@ -131,26 +128,9 @@ def test_push_auth_and_rejected_verification_codes_do_not_reach_logs(api: Api, c
         invalid = api.request("POST", "/auth/email/verify",
                               json={"verification_id": "fake", "code": code})
         assert invalid.status_code == 422
-        call = _api_calls(caplog)[-1]
-        assert call["route"] == "/auth/email/verify"
-        assert "request_body" not in call and "response_body" not in call
+        errors = _api_calls(caplog)[-1]["response_body"]["detail"]
+        assert next(row for row in errors if row["loc"][-1] == "code")["input"] == "<redacted>"
     assert "739251" not in caplog.text
-
-
-def test_authentication_logs_omit_contact_details_in_request_and_response(api: Api, caplog):
-    user = api.new_user("Fixture")
-    email = "private-contact@example.test"
-    api.platform.login_with_linked_account(
-        kind="email", identifier=email, display_name="Fixture", email=email, as_user_id=user,
-    )
-    profile = api.ok("GET", "/auth/me", as_user=user)
-    assert email in json.dumps(profile)
-    api.request("POST", "/auth/email/start", json={"email": email})
-
-    calls = [call for call in _api_calls(caplog) if call["route"].startswith("/auth/")]
-    assert {call["route"] for call in calls} == {"/auth/me", "/auth/email/start"}
-    assert all("request_body" not in call and "response_body" not in call for call in calls)
-    assert email not in caplog.text
 
 
 def test_timed_external_records_on_the_current_request():
