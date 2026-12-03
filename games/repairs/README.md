@@ -4119,3 +4119,24 @@ selection, and shows the last accepted shot and the finish.
 
 [tiddlywinks-v1]: https://buildplay.fun/games/0d3d122f-4fca-4db7-bf43-4f2acbb74735/versions/1
 [tiddlywinks-iftwa]: https://www.iftwa.org/the-official-rules-of-tiddlywinks/
+
+### Take It Easy v2
+
+Export the reducer from [pinned v1][take-it-easy-v1] as `ui.js`, the
+declarative package without the reducer as `presentation.json`, and the seven
+authored locales as `translations.json`. Use sorted two-space UTF-8 JSON
+and one final newline for the JSON exports. Apply
+[take-it-easy-v1.patch](take-it-easy-v1.patch) with `patch -p1`. The maintained
+package is [Take It Easy](../declarative/take_it_easy.json).
+
+BuildPlay's explicitly documented 2–4 player drafting version scores nine
+numbered items and awards five bonus points for owning all three of a color.
+The board groups items by color and symbol, distinguishes legal picks from
+claimed items, and shows the active seat, the latest pick, set bonuses and
+the final result. The [Burley Games edition][take-it-easy-publisher] and
+[Ravensburger rulebook][take-it-easy-rules] describe the original parallel
+19-hex placement game.
+
+[take-it-easy-v1]: https://buildplay.fun/games/bae5dd85-d038-40d8-a189-b9565ee500e2/versions/1
+[take-it-easy-publisher]: https://www.burleygames.com/product-page/copy-of-take-it-easy-the-european-edition
+[take-it-easy-rules]: https://www.ggnf.de/spielanleitungen/takeiteasy/takeiteasy.pdf#page=1

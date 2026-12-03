@@ -2604,8 +2604,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 650
+      "width": 480,
+      "height": 480
     },
     "boards": [
       {
@@ -2613,264 +2613,62 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 650,
+        "width": 480,
+        "height": 480,
         "color": "#182d29",
         "line_color": "#182d29"
-      },
-      {
-        "id": "body",
-        "kind": "zone",
-        "x": 13,
-        "y": 143,
-        "width": 594,
-        "height": 494,
-        "color": "#2b423c",
-        "line_color": "#2b423c"
       }
     ],
     "piece_types": {
-      "tile_1_0": {
+      "tile_red": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#f3ede1"
+        "width": 124,
+        "height": 49,
+        "color": "#f4a29b"
       },
-      "tile_1_1": {
+      "tile_blue": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#fac1be"
+        "width": 124,
+        "height": 49,
+        "color": "#a9cef2"
       },
-      "tile_1_2": {
+      "tile_green": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b8d5f2"
+        "width": 124,
+        "height": 49,
+        "color": "#aee1c1"
       },
-      "tile_1_3": {
+      "taken": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_1_4": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_1_5": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_1_6": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_1_7": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_1_8": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_2_0": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_2_1": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_2_2": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_2_3": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_2_4": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_2_5": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_2_6": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_2_7": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_2_8": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_3_0": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_3_1": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_3_2": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_3_3": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_3_4": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_3_5": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_3_6": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_3_7": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_3_8": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_4_0": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_4_1": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_4_2": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_4_3": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_4_4": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_4_5": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_4_6": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_4_7": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_4_8": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#acb6c6"
+        "width": 124,
+        "height": 49,
+        "color": "#334942"
       }
     },
     "strings": {
-      "title": "Take It Easy",
       "waiting_platform": "Waiting for the platform…",
       "replay": "Viewing move {index} of {total} · read only",
-      "your_turn": "Your turn: tap a highlighted item or a button.",
       "waiting_for": "Waiting for {names}.",
       "over_wins": "{name} wins!",
       "over_draw": "It is a draw: {names}.",
       "over_none": "The match is over.",
-      "player_plain": "{name}",
       "player_you": "{name} (you)",
-      "player_score": "{name}: {score}",
-      "player_you_score": "{name} (you): {score}",
-      "pool_title": "Items: take one (number = points)",
-      "taken_title": "Taken so far",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
-      "panel_previous": "Previous page",
-      "panel_next": "Next page",
-      "panel_select": "Choose this option",
-      "panel_team_wins": "{names} win together!"
+      "red": "Red",
+      "blue": "Blue",
+      "green": "Green",
+      "draft_turn": "{name}, take one highlighted tile.",
+      "draft_tile": "{color} tile {row}, {points} points",
+      "draft_taken": "{color} tile {row}, {points} points, taken by {name}",
+      "draft_last": "{name} took {color} ({points} pts).",
+      "draft_bonus": "All three of a color earn +5 points.",
+      "draft_score": "{score} (+{bonus} bonus)",
+      "pool_title": "Items: take one (number = points)",
+      "taken_title": "Taken so far"
     },
-    "ui_code": "const BOARD = {\"height\": 650, \"max_cols\": 4, \"team\": false, \"palette\": \"forest\"};\nconst WORDS = {\"title\": \"Take It Easy\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_turn\": \"Your turn: tap a highlighted item or a button.\", \"waiting_for\": \"Waiting for {names}.\", \"over_wins\": \"{name} wins!\", \"over_draw\": \"It is a draw: {names}.\", \"over_none\": \"The match is over.\", \"player_plain\": \"{name}\", \"player_you\": \"{name} (you)\", \"player_score\": \"{name}: {score}\", \"player_you_score\": \"{name} (you): {score}\", \"pool_title\": \"Items: take one (number = points)\", \"taken_title\": \"Taken so far\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"panel_previous\": \"Previous page\", \"panel_next\": \"Next page\", \"panel_select\": \"Choose this option\", \"panel_team_wins\": \"{names} win together!\"};\n\nconst MARGIN = 24;\nconst WIDTH = 620;\nconst BODY_WIDTH = WIDTH - 2 * MARGIN;\nconst START = 150;\nconst SEAT_COLORS = ['#f3cd8e', '#a9ded3', '#b5ccff', '#efd0fc', '#ffaeb1', '#d2e4a8'];\n\nfunction words(text, width) {\n  const lines = [];\n  let line = '';\n  for (const word of text.trim().split(/\\s+/u)) {\n    if (line && line.length + 1 + word.length > width) {\n      lines.push(line);\n      line = '';\n    }\n    const chunks = Array.from(word);\n    while (chunks.length > width) lines.push(chunks.splice(0, width).join(''));\n    const tail = chunks.join('');\n    if (tail) line = line ? line + ' ' + tail : tail;\n  }\n  if (line) lines.push(line);\n  return lines;\n}\n\nfunction plan(panels, text) {\n  const pages = [[]];\n  let y = START;\n  const add = row => {\n    const height = row.height;\n    if (y + height > BOARD.height - 25) {\n      pages.push([]);\n      y = START;\n    }\n    pages[pages.length - 1].push({...row, y});\n    y += height;\n  };\n  for (const panel of panels) {\n    if (!panel.items.length) continue;\n    if (panel.title) add({title: text(panel.title), height: 36});\n    const list = panel.kind === 'list' || panel.kind === 'text';\n    const longest = Math.max(...panel.items.map(item => text(item).length));\n    const columns = longest > 72 ? 1 : longest > 42 ? 2 : 4;\n    const cols = list ? 1 : panel.kind === 'grid' ? panel.cols || 4 : Math.min(columns, panel.items.length);\n    for (let i = 0; i < panel.items.length; i += cols) {\n      const items = panel.items.slice(i, i + cols);\n      const height = list ? Math.max(30, Math.min(5, words(text(items[0]), 55).length) * 20 + 10) : 77;\n      add({items, first: i, panel: panel.id, height, list, cols});\n    }\n    y += 14;\n  }\n  return pages;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (token, arg) => String(values[arg] ?? token));\n    const itemText = item => item.h ? '?' : item.k ? t(item.k, item.p) : String(item.t ?? '');\n    const names = state.players.map(player => {\n      const name = Array.from(player.name);\n      return name.length > 16 ? name.slice(0, 15).join('') + '…' : name.join('');\n    });\n    const turn = state.turn_of_player_indices || [];\n    const active = !view.over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const legal = active ? view.legal : [];\n    const pages = plan(view.panels, itemText);\n    const key = String(state.move_count ?? 0) + ':' + view.cur;\n    let page = Math.min(previous?.key === key ? previous.page : 0, pages.length - 1);\n    if (event?.type === 'tap') {\n      if (event.id === 'panel_previous') page = Math.max(0, page - 1);\n      if (event.id === 'panel_next') page = Math.min(pages.length - 1, page + 1);\n    }\n\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const control = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n    const label = (id, text, x, y, font_size, color = '#f2f1f6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const lines = (id, text, x, y, size, width, limit, color) => {\n      const wrapped = words(text, width);\n      if (wrapped.length > limit) wrapped[limit - 1] = wrapped[limit - 1].slice(0, width - 1) + '…';\n      wrapped.slice(0, limit).forEach((line, index) => label(id + '_' + index, line, x,\n        y + index * (size + 3), size, color));\n    };\n\n    lines('title', t('title'), MARGIN, 15, 25, 45, 2, '#fff3d9');\n    const done = view.over || state.status === 'over';\n    const winners = view.winners.map(seat => names[seat]).join(', ');\n    const status = state.replay ? t('replay', state.replay) :\n      done ? view.winners.length === 1 ? t('over_wins', {name: winners})\n        : view.winners.length > 1 && BOARD.team ? t('panel_team_wins', {names: winners})\n        : view.winners.length > 1 ? t('over_draw', {names: winners})\n        : t('over_none') :\n      active ? view.status ? itemText(view.status) : t('your_turn') :\n      t('waiting_for', {names: turn.map(seat => names[seat]).join(', ')});\n    lines('status', status, MARGIN, 74, 17, 57, 2, '#c7dfdc');\n    const slots = Math.min(3, view.n);\n    names.slice(0, view.n).forEach((name, seat) => {\n      const score = view.scores?.[seat];\n      const you = state.my_player_index === seat;\n      const content = score == null ? t(you ? 'player_you' : 'player_plain', {name}) :\n        t(you ? 'player_you_score' : 'player_score', {name, score});\n      lines('player_' + seat, content, MARGIN + (seat % slots) * BODY_WIDTH / slots,\n        115 + Math.floor(seat / slots) * 21, 14, slots === 3 ? 22 : 30, 1, SEAT_COLORS[seat % SEAT_COLORS.length]);\n    });\n    scene.paths.push({id: 'separator', points: [{x: MARGIN, y: START - 4}, {x: WIDTH - MARGIN, y: START - 4}],\n      width: 2, color: '#686a88'});\n\n    const attached = new Map();\n    legal.forEach((entry, index) => {\n      const location = entry.at?.join(':');\n      const name = itemText(entry);\n      if (location && !attached.has(location)) {\n        attached.set(location, {entry, index, name});\n      } else {\n        control('panel_action_' + index, name || t('panel_select'), entry.move);\n      }\n    });\n    pages[page].forEach((row, rowIndex) => {\n      if (row.title !== undefined) {\n        lines('section_' + rowIndex, row.title, MARGIN, row.y + 4, 19, 54, 1, '#f3cd8e');\n        return;\n      }\n      const width = BODY_WIDTH / row.cols;\n      row.items.forEach((item, offset) => {\n        const index = row.first + offset;\n        const id = 'item_' + rowIndex + '_' + offset;\n        const content = itemText(item);\n        const left = MARGIN + offset * width;\n        const position = {x: left + width / 2, y: row.y + row.height / 2};\n        const treatment = item.h ? 8 : Math.max(0, Math.min(7, item.c ?? 0));\n        if (row.list) {\n          lines(id, content, left + 8, row.y + 5, 17, 55, 5, '#dae6e9');\n        } else {\n          scene.pieces.push({id, type: 'tile_' + row.cols + '_' + treatment,\n            board: 'table', position, aria_label: content || undefined, actions: []});\n          const columns = Math.max(7, Math.floor((width - 16) / 8.7));\n          lines(id, content, left + 9, row.y + 12, 16, columns, 3, treatment === 7 ? '#fff3d9' : '#182231');\n        }\n        const action = attached.get(row.panel + ':' + index);\n        if (action) {\n          const target = 'panel_action_' + action.index;\n          const aria_label = action.name || content || t('panel_select');\n          scene.targets.push({id: target, board: 'table', position, aria_label,\n            color: '#f3cd8e', hit_area: {x: -(width - 8) / 2, y: -(row.height - 10) / 2,\n              width: width - 8, height: row.height - 10}});\n          moves.set(target, action.entry.move);\n        }\n      });\n    });\n    if (page > 0) control('panel_previous', t('panel_previous'));\n    if (page + 1 < pages.length) control('panel_next', t('panel_next'));\n\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, local_state: {key, page}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const COLORS = ['red', 'blue', 'green'];\nconst MARKS = ['●', '◆', '▲'];\nconst INK = ['#f4a29b', '#a9cef2', '#aee1c1'];\nconst LEFT = 24;\n\nfunction claimedTile(item) {\n  const [, seat, points] = /^P(\\d+):(\\d+)$/.exec(item.t);\n  return {...item, seat: Number(seat) - 1, points: Number(points)};\n}\n\nfunction wrap(text, limit) {\n  const rows = [];\n  let rest = Array.from(text);\n  while (rest.length > limit) {\n    const space = rest.slice(0, limit + 1).lastIndexOf(' ');\n    const end = space > 0 ? space : limit;\n    rows.push(rest.slice(0, end).join(''));\n    rest = rest.slice(end + (space > 0 ? 1 : 0));\n  }\n  return [...rows, rest.join('')];\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => (state.strings?.[key] ?? key)\n      .replace(/\\{(\\w+)\\}/g, (token, arg) => String(values[arg] ?? token));\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, text, x, y, font_size, color = '#f7f6ee') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const line = (id, y) => scene.paths.push({id, points: [{x: LEFT, y}, {x: 456, y}],\n      color: '#55746d', width: 1.5});\n    if (!view) {\n      label('waiting', t('waiting_platform'), LEFT, 20, 23);\n      return {scene};\n    }\n\n    const names = state.players.map((player, seat) => {\n      const full = Array.from(player.name);\n      const name = full.length > 16 ? full.slice(0, 15).join('') + '…' : player.name;\n      return (seat + 1) + ' · ' + name;\n    });\n    const done = view.over || state.status === 'over';\n    const turn = state.turn_of_player_indices || [];\n    const active = !done && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const winners = view.winners.map(seat => view.winners.length === 1 ? names[seat] : '#' + (seat + 1)).join(', ');\n    const status = state.replay ? t('replay', state.replay) :\n      done ? view.winners.length > 1 ? t('over_draw', {names: winners})\n        : view.winners.length === 1 ? t('over_wins', {name: winners}) : t('over_none') :\n        active ? t('draft_turn', {name: names[view.cur]}) :\n          turn.length ? t('waiting_for', {names: turn.map(seat => names[seat]).join(', ')}) :\n            t('waiting_platform');\n    wrap(status, 34).slice(0, 3).forEach((text, i) =>\n      label('turn_' + i, text, LEFT, 16 + i * 25, 22, '#fff1cf'));\n\n    const pool = view.panels.find(panel => panel.id === 'pool').items;\n    const taken = view.panels.find(panel => panel.id === 'taken').items.map(claimedTile);\n    const legal = new Map(active ? view.legal.map(entry => [entry.move.take, entry.move]) : []);\n    let claimed = 0;\n    const tiles = pool.map((item, index) =>\n      item.c === 6 ? {...taken[claimed++], index} : {c: item.c, points: Number(item.t), index});\n    const last = tiles.find(tile => tile.index === view.last?.item);\n    const moves = new Map();\n    const piece = (id, type, position, aria_label) =>\n      scene.pieces.push({id, type, board: 'table', position, aria_label, actions: []});\n\n    COLORS.forEach((color, group) => {\n      const x = 94 + group * 146;\n      label('group_' + group, MARKS[group] + ' ' + t(color), x - 62, 96, 19, INK[group]);\n      tiles.filter(tile => tile.c === group + 1).forEach((tile, row) => {\n        const position = {x, y: 149 + row * 56};\n        const id = 'take_' + tile.index;\n        const owner = tile.seat === undefined ? null : tile.seat + 1;\n        const colorName = t(color);\n        const values = {color: colorName, row: row + 1, points: tile.points, name: names[tile.seat]};\n        const aria = t(owner === null ? 'draft_tile' : 'draft_taken', values);\n        piece('item_' + tile.index, owner === null ? 'tile_' + color : 'taken', position, aria);\n        label('points_' + tile.index, String(tile.points), x - 43, position.y - 16, 27,\n          owner === null ? '#152728' : '#d1e0dc');\n        if (owner !== null) {\n          label('owner_' + tile.index, '#' + owner, x + 9, position.y - 13, 20, INK[group]);\n        }\n        if (legal.has(tile.index)) {\n          scene.targets.push({id, board: 'table', position, aria_label: aria, color: '#ffdd96',\n            hit_area: {x: -60, y: -23, width: 120, height: 46}});\n          moves.set(id, legal.get(tile.index));\n        }\n      });\n    });\n\n    if (last) {\n      const text = t('draft_last', {name: names[last.seat],\n        color: t(COLORS[last.c - 1]), points: last.points});\n      wrap(text, 46).slice(0, 2).forEach((row, i) =>\n        label('last_' + i, row, LEFT, 293 + i * 20, 18, '#bfe3d7'));\n    } else {\n      label('bonus_hint', t('draft_bonus'), LEFT, 293, 18, '#bfe3d7');\n    }\n\n    line('score_divider', 337);\n    names.forEach((name, seat) => {\n      const y = 349 + seat * 31;\n      const sets = COLORS.filter((_, group) =>\n        taken.filter(tile => tile.seat === seat && tile.c === group + 1).length === 3).length;\n      const display = state.my_player_index === seat ? t('player_you', {name}) : name;\n      label('seat_' + seat, display, LEFT, y, 20, done && view.winners.includes(seat) ? '#ffdd96' : undefined);\n      label('score_' + seat, t('draft_score', {score: view.scores[seat], bonus: sets * 5}),\n        306, y, 18, '#f7f6ee');\n    });\n\n    const move = event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n",
     "motion": {
       "move_ms": 190,
       "turn_pause_ms": 0
@@ -2887,27 +2685,27 @@
         "How to play": "كيفية اللعب"
       },
       "client_strings": {
+        "waiting_platform": "في انتظار المنصة…",
+        "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
+        "waiting_for": "في انتظار {names}.",
+        "over_wins": "فاز {name}!",
         "over_draw": "تعادل: {names}.",
         "over_none": "انتهت المباراة.",
-        "over_wins": "فاز {name}!",
-        "player_plain": "{name}",
-        "player_score": "{name}: {score}",
         "player_you": "{name} (أنت)",
-        "player_you_score": "{name} (أنت): {score}",
-        "pool_title": "العناصر: خذ واحدًا (الرقم = النقاط)",
-        "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
+        "server_the_game_is_over": "انتهت المباراة",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
-        "server_the_game_is_over": "انتهت المباراة",
-        "taken_title": "ما أُخذ حتى الآن",
-        "title": "Take It Easy",
-        "waiting_for": "في انتظار {names}.",
-        "waiting_platform": "في انتظار المنصة…",
-        "your_turn": "دورك: المس عنصرًا محددًا أو زرًا.",
-        "panel_previous": "الصفحة السابقة",
-        "panel_next": "الصفحة التالية",
-        "panel_select": "اختر هذا الخيار",
-        "panel_team_wins": "فاز {names} معًا!"
+        "red": "أحمر",
+        "blue": "أزرق",
+        "green": "أخضر",
+        "draft_turn": "{name}، خذ قطعة واحدة مميزة.",
+        "draft_tile": "القطعة {row}، اللون {color}، {points} نقاط",
+        "draft_taken": "القطعة {row}، اللون {color}، {points} نقاط، أخذها {name}",
+        "draft_last": "أخذ {name} قطعة من لون {color} ({points} نقاط).",
+        "draft_bonus": "جمع القطع الثلاث من لون واحد يمنحك 5 نقاط إضافية.",
+        "draft_score": "{score} (مكافأة +{bonus})",
+        "pool_title": "العناصر: خذ واحدًا (الرقم = النقاط)",
+        "taken_title": "ما أُخذ حتى الآن"
       }
     },
     "de": {
@@ -2920,27 +2718,27 @@
         "How to play": "So wird gespielt"
       },
       "client_strings": {
+        "waiting_platform": "Warte auf die Plattform…",
+        "replay": "Zug {index} von {total} · nur Ansicht",
+        "waiting_for": "Warte auf {names}.",
+        "over_wins": "{name} gewinnt!",
         "over_draw": "Unentschieden: {names}.",
         "over_none": "Die Partie ist beendet.",
-        "over_wins": "{name} gewinnt!",
-        "player_plain": "{name}",
-        "player_score": "{name}: {score}",
         "player_you": "{name} (du)",
-        "player_you_score": "{name} (du): {score}",
-        "pool_title": "Gegenstände: nimm einen (Zahl = Punkte)",
-        "replay": "Zug {index} von {total} · nur Ansicht",
+        "server_the_game_is_over": "die Partie ist beendet",
         "server_it_is_not_your_turn": "du bist nicht am Zug",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
-        "server_the_game_is_over": "die Partie ist beendet",
-        "taken_title": "Bisher genommen",
-        "title": "Take It Easy",
-        "waiting_for": "Warte auf {names}.",
-        "waiting_platform": "Warte auf die Plattform…",
-        "your_turn": "Du bist dran: Tippe ein markiertes Element oder eine Taste an.",
-        "panel_previous": "Vorherige Seite",
-        "panel_next": "Nächste Seite",
-        "panel_select": "Diese Option wählen",
-        "panel_team_wins": "{names} gewinnen gemeinsam!"
+        "red": "Rot",
+        "blue": "Blau",
+        "green": "Grün",
+        "draft_turn": "{name}, nimm ein markiertes Plättchen.",
+        "draft_tile": "{color}, Plättchen {row}, {points} Punkte",
+        "draft_taken": "{color}, Plättchen {row}, {points} Punkte, genommen von {name}",
+        "draft_last": "{name} nahm {color} ({points} Pkt.).",
+        "draft_bonus": "Alle drei einer Farbe geben +5 Punkte.",
+        "draft_score": "{score} (+{bonus} Bonus)",
+        "pool_title": "Gegenstände: nimm einen (Zahl = Punkte)",
+        "taken_title": "Bisher genommen"
       }
     },
     "es": {
@@ -2953,27 +2751,27 @@
         "How to play": "Cómo jugar"
       },
       "client_strings": {
+        "waiting_platform": "Esperando a la plataforma…",
+        "replay": "Viendo la jugada {index} de {total} · solo lectura",
+        "waiting_for": "Esperando a {names}.",
+        "over_wins": "¡{name} gana!",
         "over_draw": "Empate: {names}.",
         "over_none": "La partida terminó.",
-        "over_wins": "¡{name} gana!",
-        "player_plain": "{name}",
-        "player_score": "{name}: {score}",
         "player_you": "{name} (tú)",
-        "player_you_score": "{name} (tú): {score}",
-        "pool_title": "Objetos: toma uno (número = puntos)",
-        "replay": "Viendo la jugada {index} de {total} · solo lectura",
+        "server_the_game_is_over": "la partida terminó",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "esa jugada no está permitida",
-        "server_the_game_is_over": "la partida terminó",
-        "taken_title": "Tomado hasta ahora",
-        "title": "Take It Easy",
-        "waiting_for": "Esperando a {names}.",
-        "waiting_platform": "Esperando a la plataforma…",
-        "your_turn": "Tu turno: toca un elemento resaltado o un botón.",
-        "panel_previous": "Página anterior",
-        "panel_next": "Página siguiente",
-        "panel_select": "Elegir esta opción",
-        "panel_team_wins": "¡{names} ganan juntos!"
+        "red": "Rojo",
+        "blue": "Azul",
+        "green": "Verde",
+        "draft_turn": "{name}, toma una ficha resaltada.",
+        "draft_tile": "Ficha {row} de color {color}, {points} puntos",
+        "draft_taken": "Ficha {row} de color {color}, {points} puntos, tomada por {name}",
+        "draft_last": "{name} tomó una ficha de color {color} ({points} pts).",
+        "draft_bonus": "Las tres del mismo color dan +5 puntos.",
+        "draft_score": "{score} (+{bonus} extra)",
+        "pool_title": "Objetos: toma uno (número = puntos)",
+        "taken_title": "Tomado hasta ahora"
       }
     },
     "fr": {
@@ -2986,27 +2784,27 @@
         "How to play": "Comment jouer"
       },
       "client_strings": {
+        "waiting_platform": "En attente de la plateforme…",
+        "replay": "Coup {index} sur {total} · lecture seule",
+        "waiting_for": "En attente de {names}.",
+        "over_wins": "{name} gagne !",
         "over_draw": "Égalité : {names}.",
         "over_none": "La partie est terminée.",
-        "over_wins": "{name} gagne !",
-        "player_plain": "{name}",
-        "player_score": "{name} : {score}",
         "player_you": "{name} (vous)",
-        "player_you_score": "{name} (vous) : {score}",
-        "pool_title": "Objets : prenez-en un (nombre = points)",
-        "replay": "Coup {index} sur {total} · lecture seule",
+        "server_the_game_is_over": "la partie est terminée",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
-        "server_the_game_is_over": "la partie est terminée",
-        "taken_title": "Déjà pris",
-        "title": "Take It Easy",
-        "waiting_for": "En attente de {names}.",
-        "waiting_platform": "En attente de la plateforme…",
-        "your_turn": "À vous : touchez un élément en surbrillance ou un bouton.",
-        "panel_previous": "Page précédente",
-        "panel_next": "Page suivante",
-        "panel_select": "Choisir cette option",
-        "panel_team_wins": "{names} gagnent ensemble !"
+        "red": "Rouge",
+        "blue": "Bleu",
+        "green": "Vert",
+        "draft_turn": "{name}, prends une tuile en surbrillance.",
+        "draft_tile": "Tuile {row}, couleur {color}, {points} points",
+        "draft_taken": "Tuile {row}, couleur {color}, {points} points, prise par {name}",
+        "draft_last": "{name} a pris une tuile de couleur {color} ({points} pts).",
+        "draft_bonus": "Les trois d’une couleur rapportent +5 points.",
+        "draft_score": "{score} (+{bonus} bonus)",
+        "pool_title": "Objets : prenez-en un (nombre = points)",
+        "taken_title": "Déjà pris"
       }
     },
     "hi": {
@@ -3019,27 +2817,27 @@
         "How to play": "कैसे खेलें"
       },
       "client_strings": {
+        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
+        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
+        "waiting_for": "{names} की प्रतीक्षा है।",
+        "over_wins": "{name} जीता!",
         "over_draw": "बराबरी: {names}।",
         "over_none": "खेल समाप्त हो गया।",
-        "over_wins": "{name} जीता!",
-        "player_plain": "{name}",
-        "player_score": "{name}: {score}",
         "player_you": "{name} (आप)",
-        "player_you_score": "{name} (आप): {score}",
-        "pool_title": "वस्तुएँ: एक लें (संख्या = अंक)",
-        "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
+        "server_the_game_is_over": "खेल समाप्त हो गया",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल मान्य नहीं है",
-        "server_the_game_is_over": "खेल समाप्त हो गया",
-        "taken_title": "अब तक लिया गया",
-        "title": "Take It Easy",
-        "waiting_for": "{names} की प्रतीक्षा है।",
-        "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
-        "your_turn": "आपकी बारी: कोई चमकता आइटम या बटन छुएँ।",
-        "panel_previous": "पिछला पृष्ठ",
-        "panel_next": "अगला पृष्ठ",
-        "panel_select": "यह विकल्प चुनें",
-        "panel_team_wins": "{names} एक साथ जीतते हैं!"
+        "red": "लाल",
+        "blue": "नीला",
+        "green": "हरा",
+        "draft_turn": "{name}, एक हाइलाइट की गई गोटी लें।",
+        "draft_tile": "{color} रंग की गोटी {row}, {points} अंक",
+        "draft_taken": "{color} रंग की गोटी {row}, {points} अंक, {name} ने ली",
+        "draft_last": "{name} ने {color} रंग की गोटी ली ({points} अंक)।",
+        "draft_bonus": "एक रंग की तीनों गोटियों पर +5 अंक।",
+        "draft_score": "{score} (+{bonus} बोनस)",
+        "pool_title": "वस्तुएँ: एक लें (संख्या = अंक)",
+        "taken_title": "अब तक लिया गया"
       }
     },
     "pt": {
@@ -3052,27 +2850,27 @@
         "How to play": "Como jogar"
       },
       "client_strings": {
+        "waiting_platform": "A aguardar a plataforma…",
+        "replay": "A ver a jogada {index} de {total} · só leitura",
+        "waiting_for": "A aguardar {names}.",
+        "over_wins": "{name} vence!",
         "over_draw": "Empate: {names}.",
         "over_none": "A partida terminou.",
-        "over_wins": "{name} vence!",
-        "player_plain": "{name}",
-        "player_score": "{name}: {score}",
         "player_you": "{name} (você)",
-        "player_you_score": "{name} (você): {score}",
-        "pool_title": "Objetos: tome um (número = pontos)",
-        "replay": "A ver a jogada {index} de {total} · só leitura",
+        "server_the_game_is_over": "a partida terminou",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "essa jogada não é permitida",
-        "server_the_game_is_over": "a partida terminou",
-        "taken_title": "Já escolhido",
-        "title": "Take It Easy",
-        "waiting_for": "A aguardar {names}.",
-        "waiting_platform": "A aguardar a plataforma…",
-        "your_turn": "A sua vez: toque num item destacado ou num botão.",
-        "panel_previous": "Página anterior",
-        "panel_next": "Página seguinte",
-        "panel_select": "Escolher esta opção",
-        "panel_team_wins": "{names} vencem juntos!"
+        "red": "Vermelho",
+        "blue": "Azul",
+        "green": "Verde",
+        "draft_turn": "{name}, pegue uma peça destacada.",
+        "draft_tile": "Peça {row} da cor {color}, {points} pontos",
+        "draft_taken": "Peça {row} da cor {color}, {points} pontos, pega por {name}",
+        "draft_last": "{name} pegou uma peça da cor {color} ({points} pts).",
+        "draft_bonus": "As três da mesma cor dão +5 pontos.",
+        "draft_score": "{score} (+{bonus} bônus)",
+        "pool_title": "Objetos: tome um (número = pontos)",
+        "taken_title": "Já escolhido"
       }
     },
     "zh": {
@@ -3085,27 +2883,27 @@
         "How to play": "玩法"
       },
       "client_strings": {
+        "waiting_platform": "正在等待平台…",
+        "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
+        "waiting_for": "正在等待 {names}。",
+        "over_wins": "{name} 获胜！",
         "over_draw": "平局：{names}。",
         "over_none": "比赛已结束。",
-        "over_wins": "{name} 获胜！",
-        "player_plain": "{name}",
-        "player_score": "{name}：{score}",
         "player_you": "{name}（你）",
-        "player_you_score": "{name}（你）：{score}",
-        "pool_title": "物品：拿一个（数字=分数）",
-        "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
+        "server_the_game_is_over": "比赛已结束",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许该操作",
-        "server_the_game_is_over": "比赛已结束",
-        "taken_title": "已被拿走",
-        "title": "Take It Easy",
-        "waiting_for": "正在等待 {names}。",
-        "waiting_platform": "正在等待平台…",
-        "your_turn": "轮到你：点按高亮的项目或按钮。",
-        "panel_previous": "上一页",
-        "panel_next": "下一页",
-        "panel_select": "选择此项",
-        "panel_team_wins": "{names} 共同获胜！"
+        "red": "红色",
+        "blue": "蓝色",
+        "green": "绿色",
+        "draft_turn": "{name}，选一枚高亮的棋子。",
+        "draft_tile": "{color}第{row}枚棋子，{points}分",
+        "draft_taken": "{color}第{row}枚棋子，{points}分，已被{name}选走",
+        "draft_last": "{name}选了{color}棋子（{points}分）。",
+        "draft_bonus": "集齐同色三枚可加5分。",
+        "draft_score": "{score}（含奖励{bonus}分）",
+        "pool_title": "物品：拿一个（数字=分数）",
+        "taken_title": "已被拿走"
       }
     }
   },
