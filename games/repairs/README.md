@@ -6066,3 +6066,18 @@ placements and attack steps, reserves, points, dice and battle totals,
 and final standings. The computer considers every legal placement before
 falling back to Pass. The written rules explain the existing defender tie
 advantage and troop losses.
+
+### Snort v2
+
+Export [pinned v1](https://buildplay.fun/games/095305a9-e461-4cc1-8f0c-acbe8d85b82b/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use two-space sorted UTF-8 JSON and final
+newlines. Apply [snort-v1.patch](snort-v1.patch) with `patch -p1` and retain
+the other import fields. Regenerate the checked-in package with
+`python3 tools/build_archived_abstract_games.py snort`.
+
+[Schaefer's description of Snort on graphs](https://www.sciencedirect.com/science/article/pii/0022000078900454/pdf#page=17)
+documents the opposite-color adjacency restriction and the first player
+without a move losing. BuildPlay uses a 5×5 grid with edge adjacency and
+Blue first. The repair centers legal targets, makes artwork passive, and
+shows the active color, blocked squares, recent placements and the result.

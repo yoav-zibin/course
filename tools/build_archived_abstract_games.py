@@ -747,6 +747,80 @@ def build_ultimate_tic_tac_toe(package):
     }
 
 
+def build_snort(package):
+    extra = {
+        "blue": ("Blue", "Azul", "Bleu", "Blau", "Azul", "蓝方", "नीला", "الأزرق"),
+        "red": ("Red", "Rojo", "Rouge", "Rot", "Vermelho", "红方", "लाल", "الأحمر"),
+        "place_hint": ("Tap a bright square to place your piece.",
+                       "Toca una casilla clara para poner tu ficha.",
+                       "Touchez une case claire pour poser un pion.",
+                       "Tippe auf ein helles Feld, um zu setzen.",
+                       "Toque numa casa clara para pôr sua peça.",
+                       "点击高亮方格放置棋子。",
+                       "गोटी रखने के लिए चमकते खाने पर टैप करें।",
+                       "اضغط على مربع مضيء لوضع قطعتك."),
+        "edge_rule": ("×  Shares an edge with an opposing piece",
+                      "×  Comparte un borde con una ficha rival",
+                      "×  Touche un pion adverse par un côté",
+                      "×  Grenzt an einen gegnerischen Stein",
+                      "×  Tem um lado em comum com peça rival",
+                      "×  与对方棋子共边",
+                      "×  विरोधी गोटी से किनारा साझा है",
+                      "×  يلامس قطعة الخصم من أحد الجوانب"),
+        "no_moves": ("{color} had no legal move.", "{color} se quedó sin jugadas.",
+                     "{color} ne pouvait plus jouer.", "{color} hatte keinen legalen Zug.",
+                     "{color} ficou sem jogadas.", "{color}无棋可走。",
+                     "{color} के पास कोई वैध चाल नहीं थी।", "لم يجد {color} نقلة قانونية."),
+        "play_at": ("Place at {square}", "Colocar en {square}", "Poser en {square}",
+                    "Auf {square} setzen", "Colocar em {square}", "在 {square} 落子",
+                    "{square} पर रखें", "ضع قطعة في {square}"),
+        "piece_at": ("{color} piece at {square}", "Ficha de {color} en {square}",
+                     "Pion {color} en {square}", "Stein von {color} auf {square}",
+                     "Peça de {color} em {square}", "{square} 的{color}棋子",
+                     "{square} पर {color} की गोटी", "قطعة {color} في {square}"),
+        "blocked_at": ("{square}, blocked by an opponent", "{square}, bloqueada por el rival",
+                       "{square}, bloquée par l’adversaire", "{square}, vom Gegner blockiert",
+                       "{square}, bloqueada pelo adversário", "{square}，被对手封锁",
+                       "{square}, विरोधी ने रोका है", "{square}، أغلقها الخصم"),
+        "history": ("Move history", "Historial de jugadas", "Historique des coups",
+                    "Zugverlauf", "Histórico de jogadas", "落子记录", "चालों का इतिहास", "سجل النقلات"),
+    }
+    retained = {"board_turn", "board_wait", "board_wins", "board_finished"}
+    original = package["declarative_ui"]["strings"]
+    for i, language in enumerate(LOCALES):
+        old = original if language == "en" else package["translations"][language]["client_strings"]
+        table = {key: old[key] for key in sorted(old) if key.startswith("server_") or key in retained}
+        table.update({key: values[i] for key, values in extra.items()})
+        if language == "en":
+            strings = table
+        else:
+            package["translations"][language]["client_strings"] = table
+
+    width, height = 370, 494
+    background = "#172235"
+    source = (PACKAGES / "snort_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "width": 320, "height": 320,
+             "x": 25, "y": 130, "color": "#24334a", "line_color": "#24334a"},
+        ],
+        "piece_types": {
+            "empty": {**piece("rect", 60, "#32455f", "#c3cedd"), "font_size": 25},
+            "legal": {**piece("rect", 60, "#d1eab7", "#2c4423"), "font_size": 35},
+            "blue": {**piece("text", 52, "#9fd1ff", "#9fd1ff"), "font_size": 39},
+            "red": {**piece("text", 52, "#ff9b9b", "#ff9b9b"), "font_size": 39},
+            "recent": piece("rect", 58, "#536a89"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -760,6 +834,8 @@ def main():
         package = json.loads(path.read_text())
         if kind == "achi":
             build_achi(package)
+        elif kind == "snort":
+            build_snort(package)
         elif kind == "picaria":
             build_picaria(package)
         elif kind == "tsoro_yematatu":

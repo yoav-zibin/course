@@ -916,112 +916,93 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 466,
-      "height": 571
+      "width": 370,
+      "height": 494
     },
     "boards": [
       {
         "id": "board",
         "kind": "free",
-        "width": 466,
-        "height": 571,
+        "width": 370,
+        "height": 494,
         "x": 0,
         "y": 0,
-        "color": "#243047",
-        "line_color": "#243047"
+        "color": "#172235",
+        "line_color": "#172235"
       },
       {
         "id": "panel",
         "kind": "zone",
-        "width": 426,
-        "height": 426,
-        "x": 20.0,
-        "y": 83.0,
-        "color": "#303e59",
-        "line_color": "#303e59"
+        "width": 320,
+        "height": 320,
+        "x": 25,
+        "y": 130,
+        "color": "#24334a",
+        "line_color": "#24334a"
       }
     ],
     "piece_types": {
       "empty": {
         "shape": "rect",
-        "width": 66,
-        "height": 66,
-        "color": "#243047",
-        "font_size": 39,
-        "text_color": "#231f27"
-      },
-      "recess": {
-        "shape": "rect",
-        "width": 66,
-        "height": 66,
-        "color": "#2d2023",
-        "font_size": 39,
-        "text_color": "#231f27"
-      },
-      "first": {
-        "shape": "circle",
-        "width": 66,
-        "height": 66,
-        "color": "#a4ccff",
-        "font_size": 39,
-        "text_color": "#231f27"
-      },
-      "second": {
-        "shape": "circle",
-        "width": 66,
-        "height": 66,
-        "color": "#ffb3a5",
-        "font_size": 39,
-        "text_color": "#231f27"
-      },
-      "socket": {
-        "shape": "circle",
-        "width": 13,
-        "height": 13,
-        "color": "#ffb3a5",
-        "font_size": 8,
-        "text_color": "#231f27"
-      },
-      "poison": {
-        "shape": "rect",
-        "width": 66,
-        "height": 66,
-        "color": "#803f55",
-        "font_size": 39,
-        "text_color": "#fff0db"
+        "width": 60,
+        "height": 60,
+        "color": "#32455f",
+        "font_size": 25,
+        "text_color": "#c3cedd"
       },
       "legal": {
         "shape": "rect",
-        "width": 75,
-        "height": 75,
-        "color": "#a0b99e",
-        "font_size": 44,
-        "text_color": "#231f27"
+        "width": 60,
+        "height": 60,
+        "color": "#d1eab7",
+        "font_size": 35,
+        "text_color": "#2c4423"
       },
-      "selected": {
+      "blue": {
+        "shape": "text",
+        "width": 52,
+        "height": 52,
+        "color": "#9fd1ff",
+        "font_size": 39,
+        "text_color": "#9fd1ff"
+      },
+      "red": {
+        "shape": "text",
+        "width": 52,
+        "height": 52,
+        "color": "#ff9b9b",
+        "font_size": 39,
+        "text_color": "#ff9b9b"
+      },
+      "recent": {
         "shape": "rect",
-        "width": 75,
-        "height": 75,
-        "color": "#fff1ad",
-        "font_size": 44,
+        "width": 58,
+        "height": 58,
+        "color": "#536a89",
+        "font_size": 34,
         "text_color": "#231f27"
       }
     },
     "strings": {
+      "board_finished": "Game over",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
       "server_cell": "Choose a board cell.",
       "server_illegal": "That cell is not available.",
       "server_over": "The game has ended.",
       "server_turn": "Wait for your turn.",
-      "title": "Snort",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "board_position": "Play at position {n}",
-      "board_select": "Select position {n}"
+      "blue": "Blue",
+      "red": "Red",
+      "place_hint": "Tap a bright square to place your piece.",
+      "edge_rule": "×  Shares an edge with an opposing piece",
+      "no_moves": "{color} had no legal move.",
+      "play_at": "Place at {square}",
+      "piece_at": "{color} piece at {square}",
+      "blocked_at": "{square}, blocked by an opponent",
+      "history": "Move history"
     },
-    "ui_code": "const BOARD = {\"kind\": \"snort\", \"columns\": 5, \"rows\": 5, \"unit\": 82, \"left\": 69.0, \"top\": 132.0, \"height\": 571, \"line\": \"#ffb3a5\"};\nconst WORDS = {\"server_cell\": \"Choose a board cell.\", \"server_illegal\": \"That cell is not available.\", \"server_over\": \"The game has ended.\", \"server_turn\": \"Wait for your turn.\", \"title\": \"Snort\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\n// Shared board interactions for the archived abstract games.\nfunction boardActions(view, active) {\n  const {kind} = BOARD;\n  if (!active) return [];\n  if (kind === 'tic_tac_toe_4x4') {\n    return (view.board || []).flatMap((mark, cell) => mark === '' ? [{point: cell, move: {cell}}] : []);\n  }\n  if (kind === 'snort') return (view.legal || []).map(cell => ({point: cell, move: {cell}}));\n  if (kind === 'cram') {\n    return (view.actions || []).flatMap(move => [\n      {from: move.a, point: move.b, move}, {from: move.b, point: move.a, move}\n    ]);\n  }\n  if (kind === 'hexapawn' || kind === 'toads_and_frogs') {\n    return (view.actions || []).map(move => ({from: move.a, point: move.b, move}));\n  }\n  if (kind === 'achi') {\n    return (view.options || []).map(move => ({from: move.from, point: move.place ?? move.to, move}));\n  }\n  if (kind === 'wythoff') {\n    return (view.options || []).map(move => {\n      const a = view.a - (move.pile !== 1 ? move.take : 0);\n      const b = view.b - (move.pile !== 0 ? move.take : 0);\n      return {point: a + BOARD.columns * b, move};\n    });\n  }\n  return (view.options || []).map(move => ({point: move.cell, move}));\n}\n\nfunction marker(view, index) {\n  const value = (view.board || view.cells || [])[index];\n  switch (BOARD.kind) {\n    case 'tic_tac_toe_4x4': return value === 'X' ? ['first', '×'] : value === 'O' ? ['second', '○'] : ['empty', ''];\n    case 'snort': return value === 0 ? ['first', '●'] : value === 1 ? ['second', '▲'] : ['empty', ''];\n    case 'achi': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['socket', ''];\n    case 'hexapawn': return value === 1 ? ['first', '♟'] : value === 2 ? ['second', '♟'] : ['empty', ''];\n    case 'toads_and_frogs': return value === 1 ? ['first', '›'] : value === 2 ? ['second', '‹'] : ['empty', ''];\n    case 'cram': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['empty', ''];\n    case 'treblecross': return value === 1 ? ['first', '×'] : ['empty', ''];\n    case 'chomp': return index === 0 ? ['poison', '×'] : value === 1 ? ['first', '▪'] : ['recess', ''];\n    case 'wythoff': {\n      const {columns} = BOARD;\n      if (index === view.a + columns * view.b) return ['first', '◆'];\n      return index === 0 ? ['second', '○'] : ['socket', ''];\n    }\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, columns, rows, unit, left, top, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const actions = boardActions(view, active);\n    const sources = new Set(actions.flatMap(action => action.from === undefined ? [] : [action.from]));\n    const position = point => {\n      const column = point % columns, row = Math.floor(point / columns);\n      const foldedColumn = kind === 'treblecross' && row % 2 ? columns - 1 - column : column;\n      const visualRow = kind === 'wythoff' ? rows - 1 - row : row;\n      return {x: left + unit * foldedColumn, y: top + unit * visualRow};\n    };\n    const strings = {...WORDS, ...state.strings};\n    const translate = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const local = {move_count: state.move_count, seat, source: null};\n    if (previous?.move_count === local.move_count && previous?.seat === seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let move;\n    const offered = point => actions.find(action => action.point === point &&\n      (action.from === undefined || action.from === local.source));\n    if (active && message.event?.type === 'tap') {\n      const clicked = /^(point|select)_(\\d+)$/.exec(message.event.id);\n      if (clicked) {\n        const point = Number(clicked[2]);\n        if (clicked[1] === 'point') {\n          move = offered(point)?.move;\n        } else if (sources.has(point) && !offered(point)) {\n          local.source = local.source === point ? null : point;\n        }\n      }\n    }\n\n    const winner = kind === 'tic_tac_toe_4x4'\n      ? ['X', 'O'].indexOf(view.winner) : view.winner;\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const turnName = state.players?.[turn]?.name;\n    const status = state.status === 'over'\n      ? (winnerName ? translate('board_wins', {name: winnerName}) : translate(view.draw || (kind === 'tic_tac_toe_4x4' && view.moves === 16) ? 'board_draw' : 'board_finished'))\n      : active ? translate('board_turn')\n      : turnName ? translate('board_wait', {name: turnName}) : '';\n    const label = (id, text, x, y, font_size, color = '#f8f2e8') => {\n      if (text) scene.labels.push({id, text, x, y, font_size, color});\n    };\n    label('title', translate('title'), 24, 17, 30);\n    label('status', status, 25, 56, 20, '#dbebdc');\n\n    const link = (a, b, id, color = BOARD.line, lineWidth = 3) => {\n      scene.paths.push({id, points: [position(a), position(b)], color, width: lineWidth});\n    };\n    if (kind === 'achi') {\n      for (const [a, b] of [[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]]) {\n        link(a, b, `line_${a}_${b}`);\n      }\n    }\n    if (kind === 'treblecross') {\n      for (let i = 1; i < columns * rows; i++) link(i - 1, i, `strip_${i}`);\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) link(col, col + columns * (rows - 1), `column_${col}`, BOARD.line, 1);\n      for (let row = 0; row < rows; row++) link(row * columns, row * columns + columns - 1, `row_${row}`, BOARD.line, 1);\n    }\n\n    for (let point = 0; point < columns * rows; point++) {\n      const [type, text] = marker(view, point);\n      const destination = offered(point);\n      const source = sources.has(point);\n      const selected = point === local.source;\n      const pos = position(point);\n      if (destination || source || selected) {\n        scene.pieces.push({id: `halo_${point}`, type: selected ? 'selected' : 'legal', board: 'board', position: pos});\n      }\n      scene.pieces.push({id: `mark_${point}`, type, board: 'board', position: pos, text});\n      if (kind === 'treblecross') {\n        label(`number_${point}`, String(point + 1), pos.x - (point < 9 ? 4 : 8), pos.y + unit / 2, 14);\n      }\n      if (!destination && !source) continue;\n      const tip = kind === 'wythoff'\n        ? translate(['take_a', 'take_b', 'take_both'][destination.move.pile], {n: destination.move.take})\n        : translate(destination ? 'board_position' : 'board_select', {n: point + 1});\n      scene.targets.push({\n        id: `${destination ? 'point' : 'select'}_${point}`, board: 'board', position: pos,\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, aria_label: tip,\n        color: '#00000000'\n      });\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) {\n        label(`axis_a_${col}`, String(col), position(col).x - 4, position(col).y + 20, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        const point = position(row * columns);\n        label(`axis_b_${row}`, String(row), point.x - 32, point.y - 8, 14);\n      }\n      label('counts', `A  ${view.a ?? '–'}     B  ${view.b ?? '–'}`, 25, height - 35, 22);\n    } else if (kind === 'chomp') {\n      label('poison', translate('board_poison'), 25, height - 32, 18, '#ffdac8');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"server_cell\": \"Choose a board cell.\", \"server_illegal\": \"That cell is not available.\", \"server_over\": \"The game has ended.\", \"server_turn\": \"Wait for your turn.\", \"blue\": \"Blue\", \"red\": \"Red\", \"place_hint\": \"Tap a bright square to place your piece.\", \"edge_rule\": \"×  Shares an edge with an opposing piece\", \"no_moves\": \"{color} had no legal move.\", \"play_at\": \"Place at {square}\", \"piece_at\": \"{color} piece at {square}\", \"blocked_at\": \"{square}, blocked by an opponent\", \"history\": \"Move history\"};\n\nconst SIZE = 5;\nconst CELL = 64;\nconst COLORS = ['#9fd1ff', '#ff9b9b'];\nconst MARKS = ['●', '▲'];\n\nfunction touchesOpponent(board, cell, seat) {\n  const col = cell % SIZE;\n  const opponent = 1 - seat;\n  return board[cell - SIZE] === opponent || board[cell + SIZE] === opponent ||\n    (col > 0 && board[cell - 1] === opponent) ||\n    (col < SIZE - 1 && board[cell + 1] === opponent);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const winner = view.winner;\n    const over = state.status === 'over' || winner === 0 || winner === 1;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(state.acting_for_player_index);\n    const legal = new Set(active ? view.legal : []);\n    const words = {...WORDS, ...state.strings};\n    const t = (key, parts = {}) =>\n      words[key].replace(/\\{(\\w+)\\}/g, (_, name) => parts[name]);\n    const square = cell => 'ABCDE'[cell % SIZE] + (Math.floor(cell / SIZE) + 1);\n    const colorName = seat => t(seat === 0 ? 'blue' : 'red');\n    const scene = {pieces: [], targets: [], labels: []};\n    const label = (id, text, x, y, font_size, color = '#f1f5fb') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n\n    let recent = null;\n    if (previous?.board && previous.move_count === state.move_count &&\n        board.every((value, i) => value === previous.board[i])) {\n      recent = previous.recent;\n    } else if (previous && previous.move_count + 1 === state.move_count) {\n      const changed = board.flatMap((value, cell) => value !== previous.board[cell] ? [cell] : []);\n      if (changed.length === 1 && previous.board[changed[0]] === -1 && board[changed[0]] >= 0) {\n        recent = changed[0];\n      }\n    }\n\n    const seat = over ? winner : turn;\n    const hasColor = seat === 0 || seat === 1;\n    const color = hasColor ? colorName(seat) : '';\n    const name = state.players?.[seat]?.name;\n    const status = over\n      ? (name ? t('board_wins', {name}) : hasColor ? t('board_wins', {name: color}) : t('board_finished'))\n      : state.replay ? t('history')\n      : active ? t('board_turn')\n      : name ? t('board_wait', {name}) : '';\n    if (status) label('status', status, 22, 13, 24);\n    if (hasColor) label('color', MARKS[seat] + '  ' + color, 22, 47, 21, COLORS[seat]);\n    if (over && hasColor) {\n      label('hint', t('no_moves', {color: colorName(1 - winner)}), 22, 77, 17);\n    } else if (active) {\n      label('hint', t('place_hint'), 22, 77, 17);\n    }\n\n    for (let i = 0; i < SIZE; i++) {\n      label('column_' + i, 'ABCDE'[i], 52 + CELL * i, 109, 14);\n      label('row_' + i, String(i + 1), 13, 154 + CELL * i, 14);\n    }\n    for (let cell = 0; cell < SIZE * SIZE; cell++) {\n      const position = {x: 57 + CELL * (cell % SIZE), y: 162 + CELL * Math.floor(cell / SIZE)};\n      const owner = board[cell];\n      const occupied = owner === 0 || owner === 1;\n      const available = legal.has(cell);\n      const blocked = !over && !occupied && (turn === 0 || turn === 1) &&\n        touchesOpponent(board, cell, turn);\n      const tile = available ? 'legal' : 'empty';\n      const text = available ? '·' : blocked ? '×' : '';\n      scene.pieces.push({id: 'tile_' + cell, type: tile, board: 'board', position, text, actions: [],\n        ...(blocked ? {aria_label: t('blocked_at', {square: square(cell)})} : {})});\n      if (occupied) {\n        if (recent === cell) {\n          scene.pieces.push({id: 'recent', type: 'recent', board: 'board', position, actions: []});\n        }\n        scene.pieces.push({id: 'mark_' + cell, type: owner === 0 ? 'blue' : 'red', board: 'board',\n          position, text: MARKS[owner], actions: [],\n          aria_label: t('piece_at', {color: colorName(owner), square: square(cell)})});\n      }\n      if (available) {\n        scene.targets.push({id: 'point_' + cell, board: 'board', position,\n          hit_area: {x: -31, y: -31, width: 62, height: 62},\n          aria_label: t('play_at', {square: square(cell)}), color: '#00000000'});\n      }\n    }\n    if (!over) label('edge_rule', t('edge_rule'), 22, 464, 16, '#bdcce1');\n\n    const click = message.event?.type === 'tap' && /^point_(\\d+)$/.exec(message.event.id);\n    const result = {scene, local_state: {board, move_count: state.move_count, recent}};\n    if (click && legal.has(Number(click[1]))) result.make_move = {cell: Number(click[1])};\n    return result;\n  }\n};\n",
     "motion": {
       "move_ms": 220,
       "turn_pause_ms": 0
@@ -1038,18 +1019,23 @@
         "How to play": "كيفية اللعب"
       },
       "client_strings": {
+        "board_finished": "انتهت اللعبة",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
         "server_cell": "اختر خانة.",
         "server_illegal": "هذه الخانة غير متاحة.",
         "server_over": "انتهت اللعبة.",
         "server_turn": "انتظر دورك.",
-        "title": "سنورت",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "board_position": "العب في الموضع {n}",
-        "board_select": "حدد الموضع {n}"
+        "blue": "الأزرق",
+        "red": "الأحمر",
+        "place_hint": "اضغط على مربع مضيء لوضع قطعتك.",
+        "edge_rule": "×  يلامس قطعة الخصم من أحد الجوانب",
+        "no_moves": "لم يجد {color} نقلة قانونية.",
+        "play_at": "ضع قطعة في {square}",
+        "piece_at": "قطعة {color} في {square}",
+        "blocked_at": "{square}، أغلقها الخصم",
+        "history": "سجل النقلات"
       }
     },
     "de": {
@@ -1062,18 +1048,23 @@
         "How to play": "Spielanleitung"
       },
       "client_strings": {
+        "board_finished": "Spiel beendet",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
         "server_cell": "Wähle ein Feld.",
         "server_illegal": "Dieses Feld ist nicht verfügbar.",
         "server_over": "Das Spiel ist beendet.",
         "server_turn": "Warte auf deinen Zug.",
-        "title": "Snort",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "board_position": "Auf Feld {n} spielen",
-        "board_select": "Feld {n} auswählen"
+        "blue": "Blau",
+        "red": "Rot",
+        "place_hint": "Tippe auf ein helles Feld, um zu setzen.",
+        "edge_rule": "×  Grenzt an einen gegnerischen Stein",
+        "no_moves": "{color} hatte keinen legalen Zug.",
+        "play_at": "Auf {square} setzen",
+        "piece_at": "Stein von {color} auf {square}",
+        "blocked_at": "{square}, vom Gegner blockiert",
+        "history": "Zugverlauf"
       }
     },
     "es": {
@@ -1086,18 +1077,23 @@
         "How to play": "Cómo jugar"
       },
       "client_strings": {
+        "board_finished": "Partida terminada",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
         "server_cell": "Elige una celda.",
         "server_illegal": "Esa celda no está disponible.",
         "server_over": "La partida terminó.",
         "server_turn": "Espera tu turno.",
-        "title": "Snort",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "board_position": "Juega en la posición {n}",
-        "board_select": "Selecciona la posición {n}"
+        "blue": "Azul",
+        "red": "Rojo",
+        "place_hint": "Toca una casilla clara para poner tu ficha.",
+        "edge_rule": "×  Comparte un borde con una ficha rival",
+        "no_moves": "{color} se quedó sin jugadas.",
+        "play_at": "Colocar en {square}",
+        "piece_at": "Ficha de {color} en {square}",
+        "blocked_at": "{square}, bloqueada por el rival",
+        "history": "Historial de jugadas"
       }
     },
     "fr": {
@@ -1110,18 +1106,23 @@
         "How to play": "Comment jouer"
       },
       "client_strings": {
+        "board_finished": "Partie terminée",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
         "server_cell": "Choisis une case.",
         "server_illegal": "Cette case est indisponible.",
         "server_over": "La partie est terminée.",
         "server_turn": "Attends ton tour.",
-        "title": "Snort",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "board_position": "Jouer en position {n}",
-        "board_select": "Choisir la position {n}"
+        "blue": "Bleu",
+        "red": "Rouge",
+        "place_hint": "Touchez une case claire pour poser un pion.",
+        "edge_rule": "×  Touche un pion adverse par un côté",
+        "no_moves": "{color} ne pouvait plus jouer.",
+        "play_at": "Poser en {square}",
+        "piece_at": "Pion {color} en {square}",
+        "blocked_at": "{square}, bloquée par l’adversaire",
+        "history": "Historique des coups"
       }
     },
     "hi": {
@@ -1134,18 +1135,23 @@
         "How to play": "कैसे खेलें"
       },
       "client_strings": {
+        "board_finished": "खेल समाप्त",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
         "server_cell": "बोर्ड का खाना चुनें।",
         "server_illegal": "वह खाना उपलब्ध नहीं है।",
         "server_over": "खेल समाप्त।",
         "server_turn": "अपनी बारी की प्रतीक्षा करें।",
-        "title": "स्नॉर्ट",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "board_position": "स्थान {n} पर खेलें",
-        "board_select": "स्थान {n} चुनें"
+        "blue": "नीला",
+        "red": "लाल",
+        "place_hint": "गोटी रखने के लिए चमकते खाने पर टैप करें।",
+        "edge_rule": "×  विरोधी गोटी से किनारा साझा है",
+        "no_moves": "{color} के पास कोई वैध चाल नहीं थी।",
+        "play_at": "{square} पर रखें",
+        "piece_at": "{square} पर {color} की गोटी",
+        "blocked_at": "{square}, विरोधी ने रोका है",
+        "history": "चालों का इतिहास"
       }
     },
     "pt": {
@@ -1158,18 +1164,23 @@
         "How to play": "Como jogar"
       },
       "client_strings": {
+        "board_finished": "Fim da partida",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
         "server_cell": "Escolha uma casa.",
         "server_illegal": "Essa casa não está disponível.",
         "server_over": "O jogo terminou.",
         "server_turn": "Espere sua vez.",
-        "title": "Snort",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "board_position": "Jogar na posição {n}",
-        "board_select": "Selecionar a posição {n}"
+        "blue": "Azul",
+        "red": "Vermelho",
+        "place_hint": "Toque numa casa clara para pôr sua peça.",
+        "edge_rule": "×  Tem um lado em comum com peça rival",
+        "no_moves": "{color} ficou sem jogadas.",
+        "play_at": "Colocar em {square}",
+        "piece_at": "Peça de {color} em {square}",
+        "blocked_at": "{square}, bloqueada pelo adversário",
+        "history": "Histórico de jogadas"
       }
     },
     "zh": {
@@ -1182,18 +1193,23 @@
         "How to play": "玩法"
       },
       "client_strings": {
+        "board_finished": "游戏结束",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
         "server_cell": "请选择棋盘格。",
         "server_illegal": "此格不可用。",
         "server_over": "游戏已结束。",
         "server_turn": "请等待你的回合。",
-        "title": "斯诺特",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "board_position": "在位置 {n} 落子",
-        "board_select": "选择位置 {n}"
+        "blue": "蓝方",
+        "red": "红方",
+        "place_hint": "点击高亮方格放置棋子。",
+        "edge_rule": "×  与对方棋子共边",
+        "no_moves": "{color}无棋可走。",
+        "play_at": "在 {square} 落子",
+        "piece_at": "{square} 的{color}棋子",
+        "blocked_at": "{square}，被对手封锁",
+        "history": "落子记录"
       }
     }
   },
