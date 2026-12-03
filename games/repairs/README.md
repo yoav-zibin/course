@@ -2858,3 +2858,13 @@ exception for repetition.
 [patrol-chess-v1]: https://buildplay.fun/games/5973b9f7-68c1-49f0-aaca-6800992ab856/versions/1
 [Patrol restriction]: https://www.wfcc.ch/wp-content/uploads/Agenda-Batumi-WCCC-2023.pdf#page=37
 [FIDE Laws of Chess]: https://handbook.fide.com/chapter/E012023
+
+### Gong Zhu v4
+
+Export the scene reducer from [pinned v3][gong-zhu-v3] as `ui.js` with
+LF line endings and one trailing newline. Apply
+[gong-zhu-v3.patch](gong-zhu-v3.patch) with `patch -p1`.
+Trick headings and seat captions clear the card artwork, and score changes
+sit inside their seat panels.
+
+[gong-zhu-v3]: https://buildplay.fun/games/847c6738-cc21-4459-8adc-67297ff8cc4f/versions/3
