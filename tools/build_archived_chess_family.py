@@ -207,9 +207,9 @@ KRIEGSPIEL_TEXT = {
 
 
 def rebuild(kind, package, source, assets):
-    if kind == "khet":
+    if kind in {"khet", "kharbaga"}:
         spec = package["declarative_ui"]
-        reducer = (PACKAGES / "khet_ui.js").read_text(encoding="utf-8")
+        reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
         return
     columns, rows = GAMES[kind]
@@ -221,8 +221,6 @@ def rebuild(kind, package, source, assets):
         mode = kind
     elif kind == "epaminondas":
         mode = "phalanx"
-    elif kind == "kharbaga":
-        mode = "lattice"
     elif kind == "terrace":
         mode = "terrace"
     geometry = GEOMETRY.get(kind)

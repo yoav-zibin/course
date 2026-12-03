@@ -4543,3 +4543,23 @@ Player turns, copper bets, splits and calling the final turn.
 [faro-v1]: https://buildplay.fun/games/000b2730-cd05-44c0-932a-8be6ce28b907/versions/1
 [faro-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/faro.json
 [faro-hoyle]: https://upload.wikimedia.org/wikipedia/commons/b/bc/The_American_Hoyle%2C_or%2C_Gentleman%27s_hand-book_of_games_%28Brisbane%2C_1864%29_%28americanhoyleorg00dick%29.pdf#page=214
+
+### Kharbaga v2
+
+Export [pinned v1][kharbaga-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `ui_instructions.txt`, and `translations.json` without
+synthesized English. Take `unit_tests.json` from the [original package][kharbaga-original].
+Use sorted, two-space UTF-8 JSON and one trailing newline per file. Apply
+[kharbaga-v1.patch](kharbaga-v1.patch) with `patch -p1`. Rebuild the
+[maintained package](../declarative/kharbaga.json) presentation with
+`python3 tools/build_archived_chess_family.py kharbaga`.
+
+BuildPlay uses a 25-point lattice with 12 pieces per side, compulsory maximum
+capture, and flying Mullahs. The board marks legal pieces and landings, keeps
+the jumping piece selected during a chain, and shows the last action and
+result. A man ending on the far rank is crowned even when its jump takes
+the last opposing piece. [Digital Ludeme Project rules][kharbaga-rules]
+
+[kharbaga-v1]: https://buildplay.fun/games/5b3924e8-8681-4ee1-9415-7510922416ea/versions/1
+[kharbaga-original]: https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/kharbaga.json
+[kharbaga-rules]: https://ludii.games/details.php?keyword=Kharbaga
