@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Cootie v2
+
+Export the [pinned v1 game][cootie-v1]. Write its rules engine, presentation
+reducer, rules and interface instructions to `server.js`, `ui.js`,
+`rules.txt` and `ui_instructions.txt`. Save the rest of the declarative UI,
+the seven authored translations, and the approved examples from the original
+`games/declarative/cootie.json` as `presentation.json`, `translations.json`
+and `unit_tests.json`. Use sorted two-space UTF-8 JSON and one trailing newline
+per file. Apply `cootie-v1.patch` with `patch -p1`. The updated package is
+[cootie.json](../declarative/cootie.json).
+
+The compact table names the active player, shows what each die face earns and
+reports whether the latest roll added a part, needed a body or head first, or
+found a complete set. The table shows each player's progress toward thirteen
+parts and distinguishes a completed bug, the roll-limit draw, and a match
+ended by the platform. BuildPlay keeps its 2–4 player variant with one roll
+per turn, two eyes, two antennae and legs available once the body is in place.
+[Hasbro's classic rules][cootie-hasbro] describe the edition that uses a bonus
+roll and requires the head before adding legs.
+
+[cootie-v1]: https://buildplay.fun/games/78548b70-be4b-4362-9e9d-4236494b9682/versions/1
+[cootie-hasbro]: https://www.hasbro.com/common/documents/dad2614e1c4311ddbd0b0800200c9a66/7D4CE46E5056900B105B480077B3AAF3.pdf
+
 ### Sic Bo v2
 
 Export [pinned v1][sic-bo-v1]. Write `declarative_ui.ui_code` to `ui.js`, the
