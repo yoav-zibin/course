@@ -4952,3 +4952,28 @@ public board directly at each turn.
 [los-alamos-original]: https://github.com/yoav-zibin/course/blob/696fb33/games/declarative/los_alamos_chess.json
 [los-alamos-icga]: https://journals.sagepub.com/doi/10.3233/ICG-240247
 [los-alamos-fide]: https://handbook.fide.com/chapter/OnlineChessRegulations
+
+### President (Round Series) v2
+
+Export [pinned v1][president-rounds-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `rules.txt` and `ui_instructions.txt`
+from the published rules fields, and `translations.json` without synthesized
+English. Use sorted two-space UTF-8 JSON and one trailing newline per export.
+Apply [president-round-series-v1.patch](president-round-series-v1.patch) with
+`patch -p1`. Rebuild the [authored package](../declarative/president_rounds.json)
+from its [reducer](../declarative/president_rounds_ui.js) with
+`python3 tools/build_archived_shedding.py president_rounds`.
+
+BuildPlay uses three to eight fixed seats, two jokers, equal-single skips,
+bombs, and automatic exchanges in a three-round series. The repair assigns
+the pile to the last player after a skip, resumes clockwise from the last
+player if they went out, and lets computer players use a single two to clear
+a multi-card pile. The move cap now allows the series to finish within the
+platform’s 1,000-move recording limit. The board shows turn, score, card count, finish order,
+pile feedback, and legal hand selections. [Bicycle][president-rounds-bicycle]
+describes the base climbing game and [Pagat][president-rounds-pagat] documents
+related opening, skip, bomb, and exchange variants.
+
+[president-rounds-v1]: https://buildplay.fun/games/47b774f2-f033-4823-82d2-0983850be004/versions/1
+[president-rounds-bicycle]: https://bicyclecards.com/how-to-play/presidents/
+[president-rounds-pagat]: https://www.pagat.com/climbing/president.html

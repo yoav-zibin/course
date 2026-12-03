@@ -14,7 +14,12 @@ def card_type(width, height, color, **text):
 
 def rebuild(package, kind, source):
     height = 611 if kind in {"vandtia", "daifugo", "tien_len"} else 528
+    field_y = 148
     field_height = 263 if kind == "vandtia" else 155
+    if kind == "president_rounds":
+        height = 622
+        field_y = 289
+        field_height = 143
     strings = package["declarative_ui"]["strings"]
     package["declarative_ui"] = {
         "format": "buildplay-ui",
@@ -23,7 +28,7 @@ def rebuild(package, kind, source):
         "boards": [
             {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 624, "height": height,
              "color": "#203c3b", "line_color": "#355c58"},
-            {"id": "field", "kind": "zone", "x": 12, "y": 148, "width": 600, "height": field_height,
+            {"id": "field", "kind": "zone", "x": 12, "y": field_y, "width": 600, "height": field_height,
              "color": "#294b47", "line_color": "#41655c"},
         ],
         "piece_types": {
@@ -48,5 +53,6 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        rebuild(package, kind, reducer)
+        source = (PACKAGES / "president_rounds_ui.js").read_text(encoding="utf-8") if kind == "president_rounds" else reducer
+        rebuild(package, kind, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
