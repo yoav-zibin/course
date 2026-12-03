@@ -1668,3 +1668,22 @@ threefold repetition and 200-slide draw rules.
 · [Children’s Museum Houston](https://www.cmhouston.org/games/shisima)
 · [Paukwa](https://www.paukwa.or.ke/story-series/kegames/shisima/)
 · [NewVenture Games](https://newventuregames.com/products/shisima)
+
+For Schwimmen v2 (`b16a2e36-123f-4a70-a00e-c7731142e338`), use the
+[current authored package](../declarative/schwimmen.json) or export the
+pinned v1 authoring package. Write the server code, UI code, rules and UI
+instructions to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`.
+Serialize the rest of the UI package as `presentation.json` and the seven
+authored translations as `translations.json`. Use sorted two-space UTF-8 JSON
+and a single trailing newline in each extracted file. Apply
+`schwimmen-v1.patch` with `patch -p1` and restore the changed fields.
+
+The compact table identifies the dealer and active player, labels the unseen
+spare hand, and lets players confirm a marked pair before exchanging it.
+It shows life losses, the last hand's scores and reason, and both final
+hands. Passing respects the 60-turn safety limit. A knock still gives the
+other player one final turn. BuildPlay uses two players, three lives each,
+a 20-point minimum to knock, Feuer, and the published rank and suit tiebreaks.
+[Published v1](https://buildplay.fun/games/b16a2e36-123f-4a70-a00e-c7731142e338/versions/1)
+· [TS Spielkarten rules](https://ts-spielkarten.de/wp-content/uploads/2024/07/schwimmen-spielregeln-ts-spielkarten.pdf)
+· [Pagat rules and variants](https://www.pagat.com/commerce/schwimmen.html)
