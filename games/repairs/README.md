@@ -5310,3 +5310,23 @@ trump ace is in the stock, and counts honours after the discard. The
 repair fits the full sixteen-card opening hand on the table, tracks the
 four discards, marks legal plays and the last trick winner, and explains
 the final score.
+
+### Monochromatic Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/f198a394-e6d1-407f-b839-4f625a060057/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`, and
+`ui-instructions.txt`. Take `unit-tests.json` from the
+[original package](https://github.com/yoav-zibin/course/blob/d9bc777/games/declarative/monochromatic_chess.json).
+Use sorted two-space UTF-8 JSON with unescaped Unicode and a final newline.
+Apply [monochromatic-chess-v1.patch](monochromatic-chess-v1.patch) with
+`patch -p1`. Rebuild the authored presentation from its reducer with
+`python3 tools/build_archived_chess_family.py monochromatic_chess`.
+
+The [Monochromatic Chess glossary](https://www.janko.at/Retros/Glossary/Monochromatic.htm)
+documents same-color moves and attacks, and [FIDE Laws of Chess](https://handbook.fide.com/chapter/e012023)
+cover the underlying checkmate, pawn promotion and en passant rules.
+BuildPlay retains its explicit no-castling rule and 300-half-move draw limit.
+The repair filters false checks and king captures, corrects the pawn rules,
+and adds centered square targets, legal-move markers, turn and outcome
+labels, and feedback about the last accepted move.

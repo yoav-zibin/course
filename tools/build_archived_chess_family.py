@@ -199,7 +199,7 @@ KRIEGSPIEL_TEXT = {
 
 
 def rebuild(kind, package, source, assets):
-    if kind in {"khet", "kharbaga", "seirawan_chess", "los_alamos_chess", "ploy", "turkish_draughts"}:
+    if kind in {"khet", "kharbaga", "seirawan_chess", "los_alamos_chess", "ploy", "turkish_draughts", "monochromatic_chess"}:
         spec = package["declarative_ui"]
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
@@ -231,8 +231,6 @@ def rebuild(kind, package, source, assets):
         colors = ("#d8c8a1", "#7d826a")
     if mode == "amazons":
         colors = ("#dccaa2", "#527767")
-    if kind == "monochromatic_chess":
-        colors = ("#d6bfa0", "#73505a")
     boards = [
         {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
          "color": "#26313b", "line_color": "#26313b"},
