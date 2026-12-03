@@ -178,9 +178,9 @@ export function GameDetail() {
         <Button onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
       </Card>}
-      {!solo&&<Card testID="play-online" style={s.column}><Title small>{multiplayerTitle}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
-        <Button onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
-      </Card>}
+      <Card testID="play-online" style={s.column}><Title small>{multiplayerTitle}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
+        <Button disabled={solo} onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
+      </Card>
       <Card testID="play-pass" style={s.column}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
         <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}

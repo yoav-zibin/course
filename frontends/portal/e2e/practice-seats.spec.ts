@@ -83,6 +83,7 @@ test('game details show a shared player count above the three play cards',async(
 });
 
 test('fixed-count and solo games skip the selector and mixed games default above one',async({page})=>{
+  const invite=page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play',exact:true});
   const countsByGame:Record<string,number[]>={'practice-fixed':[2],'practice-mixed':[1,4,3],'practice-solo':[1]};
   await page.route(url=>/^\/games\/practice-(?:fixed|mixed|solo)(?:\/versions\/1)?$/.test(url.pathname),route=>{
     const id=new URL(route.request().url()).pathname.split('/')[2];
@@ -96,12 +97,13 @@ test('fixed-count and solo games skip the selector and mixed games default above
   await page.getByRole('button',{name:'Players: 1',exact:true}).click();
   await expect(page.getByRole('button',{name:'Start game',exact:true})).toBeVisible();
   await expect(page.getByTestId('play-computer')).toHaveCount(0);
-  await expect(page.getByTestId('play-online')).toHaveCount(0);
+  await expect(invite).toBeDisabled();
   await page.getByRole('button',{name:'Players: 4',exact:true}).click();
   await expect(page.getByTestId('play-computer')).toBeVisible();
-  await expect(page.getByTestId('play-online')).toBeVisible();
+  await expect(invite).toBeEnabled();
   await page.goto('/portal#game=practice-solo');
   await expect(page.getByTestId('play-computer')).toHaveCount(0);
+  await expect(invite).toBeDisabled();
   await expect(page.getByRole('button',{name:/^Players: /})).toHaveCount(0);
   const local=page.getByTestId('play-pass');
   await expect(local.getByRole('heading',{name:'Single player',exact:true})).toBeVisible();
