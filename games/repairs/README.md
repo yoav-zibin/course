@@ -5059,3 +5059,20 @@ and the exact-bid scoring and trick rules described in
 The table marks legal bids and cards, shows bids and tricks won by seat,
 and reports the last trick winner and final scores. Computer players that
 have hit their bid prefer a losing card when one is available.
+
+### The Amazing Labyrinth v4
+
+Export [pinned v3](https://buildplay.fun/games/9e9703ec-c229-4eaf-9516-ff98254a1dde/versions/3)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from
+the other presentation fields, `ui_instructions.txt` from `game_ui_rules`,
+and `translations.json` without synthesized English. Use sorted two-space
+UTF-8 JSON with unescaped Unicode and one final newline in each export.
+Apply [the-amazing-labyrinth-v3.patch](the-amazing-labyrinth-v3.patch) with
+`patch -p1`.
+
+BuildPlay's five-by-five variant keeps three ordered, private goals per
+seat and scores at the 240-turn limit. The
+[Ravensburger rulebook](https://product-files.ravensburger.cloud/manuals/664586.pdf)
+describes the standard seven-by-seven race and return-home finish. The
+updated variant shows the slide preview, usable entrances, reachable
+destinations, each pawn on shared squares, and the result.
