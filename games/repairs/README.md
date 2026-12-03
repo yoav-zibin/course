@@ -3625,3 +3625,31 @@ Export the [pinned v2 reducer][brass-lancashire-v2] as `ui.js` and apply
 Decorative town, link, and industry pieces now leave taps to the legal targets.
 
 [brass-lancashire-v2]: https://buildplay.fun/games/b571b00f-7352-4764-9310-f0e3bb6ca81b/versions/2
+
+### Bashni v2
+
+Export the rules and reducer from [pinned v1][bashni-v1] as `server.js`
+and `ui.js`. Save the remaining presentation, seven authored translations,
+the [original approved examples][bashni-original], and interface instructions
+as `presentation.json`, `translations.json`, `unit_tests.json`, and
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final newline
+in each export, then apply [bashni-v1.patch](bashni-v1.patch) with `patch -p1`.
+The maintained package is [bashni.json](../declarative/bashni.json).
+
+Each tower displays the side and rank of its top piece. Outlines show legal
+sources, gold marks compulsory captures, and the board previews each landing
+before submitting the full capture. The board shows the last accepted path
+during play and replay. Human capture paths are validated hop by hop so
+routes that reach identical positions remain playable.
+
+BuildPlay uses 8×8 Russian column draughts with flying kings, backward
+captures, immediate promotion, and repeat jumps over a tower that still
+has an opposing leader. No legal move loses. A game that reaches 200 plies
+without a winner draws. See the [Desyatoe Korolevstvo rulebook][bashni-publisher]
+for the tower mechanics and [FreeBoardGames][bashni-freeboardgames] for
+movement and captures.
+
+[bashni-v1]: https://buildplay.fun/games/a4a18476-a2ee-412c-aabc-4696705a7c77/versions/1
+[bashni-original]: https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/bashni.json
+[bashni-publisher]: https://cdn21vek.by/img/galleries/8552/977/5004920_desjatoe_korolevstvo_65f330faa5781.pdf#page=3
+[bashni-freeboardgames]: https://www.freeboardgames.org/en/play/bashni
