@@ -30,7 +30,7 @@ const gameUI = {
     const label = (id, text, x, y, font_size, color = cream) =>
       scene.labels.push({id, text, x, y, font_size, color});
     const tile = (id, type, x, y, text, aria_label, selected = false) =>
-      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, selected});
+      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, selected, actions: []});
     const target = (id, x, y, aria_label) =>
       scene.targets.push({id, board: 'table', position: {x, y}, aria_label,
         color: '#ffe0a373', hit_area: {x: -30, y: -23, width: 60, height: 46}});

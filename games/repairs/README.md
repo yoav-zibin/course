@@ -34,6 +34,19 @@ in a separate badge on each card.
 
 [machi-koro-v10-market]: https://buildplay.fun/games/6c4e11ef-4ada-4fd4-b611-41b4441b6242/versions/10
 
+### High Society v3
+
+Export `declarative_ui.ui_code` from the [pinned v2 package][high-society-v2]
+as `ui.js` with a trailing newline and apply
+[high-society-v2.patch](high-society-v2.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/high_society.json) with
+`python3 tools/build_archived_auction_games.py high_society`.
+
+The lot and money card artwork is passive. Legal money-card selections
+and discards use the board's existing targets.
+
+[high-society-v2]: https://buildplay.fun/games/dc9bf377-acd6-4328-9c99-45b43452fb97/versions/2
+
 ### High Society v2
 
 Export [pinned v1][high-society-v1] as `server.js`, `ui.js`,
@@ -42,7 +55,7 @@ synthesized English. Take `unit_tests.json` from the
 [original authored package][high-society-original]. Use sorted two-space
 UTF-8 JSON with final newlines and apply
 [high-society-v1.patch](high-society-v1.patch) with `patch -p1`.
-Rebuild the [authored package](../declarative/high_society.json) with
+Rebuild the [v2 authored package](https://github.com/yoav-zibin/course/blob/0fd4d6f6357dc2c3448d4a5be8f964c4676ce0aa/games/declarative/high_society.json) with
 `python3 tools/build_archived_auction_games.py high_society`.
 
 BuildPlay follows the 16-card Osprey game for three to five players,
