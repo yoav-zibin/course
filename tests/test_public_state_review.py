@@ -10,7 +10,7 @@ from game_platform.agent_import import GameImport
 from game_platform.game_logic import GameLogic
 
 ROOT = Path(__file__).resolve().parents[1]
-HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "guess_who",
+HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "quartets", "guess_who",
                    "hearts", "memory", "spades", "thirty_one", "pedro",
                    "big_two", "last_floe", "court_piece",
                    "blokus", "dos", "catch_the_ten", "mille_bornes",
