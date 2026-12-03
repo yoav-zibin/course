@@ -91,8 +91,11 @@ server acknowledges creation. The four-letter address can be copied directly.
 A visitor can join an open lobby or watch the match after it starts. The code
 stays reserved during play and for seven days after the match ends.
 
-Play again starts a fresh match with the same rules version. A free multiplayer
-rematch starts with the original players and keeps the turn clock setting. A
+The first Play again request creates a rematch with the same rules version and
+saves its ID on the finished match. Later requests from that match open the
+same rematch. Use Play again on the rematch itself to start the next round.
+A free multiplayer rematch starts with the original players and keeps the turn
+clock setting. Random-opponent rematches stay private to the players. A
 paid rematch keeps the original stake and starts only after every original
 player accepts it. Opening the rematch notification or URL only shows the
 request. Declining before the match starts returns any stakes already paid.

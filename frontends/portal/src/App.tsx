@@ -261,16 +261,6 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
       || !link&&['/','/portal','/static/portal.html'].includes(window.location.pathname)&&!window.location.search)
       replaceMatchRoute(match);
   },[p.ready,p.selectedMatch?.id,p.selectedMatch?.match_kind,p.selectedMatch?.cloud_pending,p.selectedMatch?.invite_code,p.selectedMatch?.random_opponent]);
-  const observedMatch = useRef<{scope:string;id:string;rematch?:string|null}|null>(null);
-  useEffect(()=>{
-    const match=p.selectedMatch,previous=observedMatch.current;
-    const scope=notificationScope.current;
-    observedMatch.current=match?{scope,id:match.id,rematch:match.rematch_match_id}:null;
-    if(!match||match.status!=='over'||match.bet_per_player||isSinglePlayerMatch(match)
-      ||!match.rematch_match_id||previous?.scope!==scope||previous.id!==match.id||previous.rematch
-      ||p.replayIndex!==null||!p.account||!match.players.some(player=>player.user_id===p.account?.id))return;
-    void run(()=>openMatch(match.rematch_match_id));
-  },[p.selectedMatch,p.replayIndex,p.account?.id,p.baseUrl]);
   useEffect(()=>{
     if(!p.ready)return;
     let stopped=false,timer:ReturnType<typeof setTimeout>;

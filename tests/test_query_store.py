@@ -596,6 +596,43 @@ def test_two_instances_can_claim_a_game_proposal_only_once(store):
     assert gp.delete_proposal(store, proposal["id"]) is False
 
 
+def test_concurrent_rematch_requests_reuse_one_match(store):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    api = api_for(store)
+    first = api.client.app.state.platform
+    alice, bob = api.new_user("Alice"), api.new_user("Bob")
+    cold = QueryStore(store.client, namespace=store.namespace)
+    second = ScalablePlatform(store=cold, computer_move_delay_seconds=0)
+    try:
+        game = api.new_game(owner=alice)
+        match_id = api.new_match(owner=alice, game_id=game, joiners=[bob], start=True)
+        assert api.move(match_id, as_user=alice, next_turn=None).status_code == 201
+        assert cold.get_match(match_id).rematch_match_id is None
+        barrier = Barrier(2)
+
+        def play_again(platform, user_id):
+            barrier.wait(timeout=5)
+            return platform.request_rematch(caller_id=user_id, match_id=match_id)
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            alice_request = pool.submit(play_again, first, alice)
+            bob_request = pool.submit(play_again, second, bob)
+            rematch = alice_request.result()
+            assert bob_request.result().id == rematch.id
+
+        assert rematch.status == "ongoing"
+        assert set(rematch.human_user_ids) == {alice, bob}
+        assert rematch.rematch_match_id is None
+        assert first.get_match(match_id).rematch_match_id == rematch.id
+        assert {match.id for match in store.list_all_matches()} == {match_id, rematch.id}
+    finally:
+        second.close_workers()
+        cold.close()
+        first.close_workers()
+
+
 def test_concurrent_random_matchmaking_reuses_one_lobby_and_replays_request(store):
     from concurrent.futures import ThreadPoolExecutor
     from threading import Barrier

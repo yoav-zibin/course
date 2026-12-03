@@ -131,6 +131,11 @@ def test_free_rematch_starts_with_original_roster_and_pinned_game_version(
         api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)["id"]
         == rematch_id
     )
+    assert api.move(rematch_id, as_user=alice, next_turn=None).status_code == 201
+    reused = api.ok("POST", f"/matches/{match_id}/rematch", as_user=carol)
+    assert (reused["id"], reused["status"]) == (rematch_id, "over")
+    assert api.ok("GET", f"/matches/{match_id}")["rematch_match_id"] == rematch_id
+    assert api.ok("POST", f"/matches/{rematch_id}/rematch", as_user=carol)["id"] != rematch_id
 
 
 def test_rematch_requires_a_finished_match_and_an_original_player(api: Api) -> None:

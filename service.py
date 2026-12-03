@@ -3328,9 +3328,7 @@ class GamePlatform:
     def request_rematch(self, *, caller_id: str, match_id: str) -> Match:
         with self._lock:
             match = self._get_match(match_id)
-            if match.matchmaking_elo_floor is not None:
-                self._check_match_viewer(match, caller_id)
-                raise ConflictError("use Random opponent to find another match")
+            self._check_match_viewer(match, caller_id)
             if match.effective_match_kind != "multiplayer":
                 raise ConflictError("start a new single-player match to play again")
             self._get_seat(match, caller_id)
@@ -3339,13 +3337,23 @@ class GamePlatform:
                     "a rematch can only be requested after the match ends"
                 )
 
-            existing = (self._store.get_match(match.rematch_match_id)
-                        if match.rematch_match_id else None)
-            if existing is not None and (existing.status == "ongoing"
-                                         or existing.awaiting_rematch_confirmation):
-                if existing.seat_of(caller_id) is not None:
-                    return existing
-                return self._join(existing, caller_id=caller_id)
+            # The pot can be zero after payouts or refunds.
+            stake = match.bet_per_player
+            existing = self._get_match(match.rematch_match_id) if match.rematch_match_id else None
+            if existing is not None:
+                # Older free rematches could wait in a lobby. Start it in place
+                # when it has no outside players and allows the original roster.
+                can_start_legacy_lobby = (
+                    existing.status == "waiting_for_players" and not stake
+                    and set(existing.human_user_ids).issubset(match.human_user_ids)
+                    and existing.removed_user_ids.isdisjoint(match.human_user_ids)
+                )
+                if not can_start_legacy_lobby:
+                    if existing.status == "over" or existing.seat_of(caller_id) is not None:
+                        self._check_match_viewer(existing, caller_id)
+                        return existing
+                    return self._join(existing, caller_id=caller_id,
+                                      random_opponent=match.matchmaking_elo_floor is not None)
 
             game = self._get_game(match.game_id)
             game_version = self._store.get_game_version(
@@ -3355,23 +3363,16 @@ class GamePlatform:
                     or not game_version.is_declarative or not game_version.server_code):
                 raise ConflictError("this game is no longer available for rematches")
 
-            # The pot can be zero after payouts or refunds. The original stake
-            # tells us whether replaying this match commits anyone's tokens.
-            stake = match.bet_per_player
             players = [uid for uid in match.human_user_ids if self._store.get_user(uid) is not None]
             if len(players) not in game_version.rules.allowed_player_counts or len(players) < 2:
                 raise ConflictError("the original players are no longer available for a rematch")
             if stake:
                 self._check_can_stake(caller_id, stake)
-            # A free lobby from before automatic rematches can start in place
-            # when nobody outside the original roster has joined it.
             seats = _waiting_seats(
                 human_user_ids=[caller_id] if stake else players,
                 num_computer_opponents=0,
             )
-            if (existing is not None and existing.status == "waiting_for_players" and not stake
-                    and set(existing.human_user_ids).issubset(players)
-                    and existing.removed_user_ids.isdisjoint(players)):
+            if existing is not None:
                 rematch = replace(existing, seats=seats)
             else:
                 now = self._clock()
@@ -3394,6 +3395,8 @@ class GamePlatform:
                     bet_per_player=stake,
                     token_pot=stake,
                     reserved_for_user_ids=frozenset(players) if stake else frozenset(),
+                    target_player_count=match.target_player_count,
+                    matchmaking_elo_floor=match.matchmaking_elo_floor,
                 )
             if stake:
                 rematch = self._assign_match_invite(rematch)

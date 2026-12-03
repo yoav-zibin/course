@@ -676,6 +676,12 @@ class ScalablePlatform(GamePlatform):
     def make_move(self, *, request_id=None, **kwargs):
         return self._retry_match_transaction(lambda: self._make_move_once(request_id=request_id, **kwargs))
 
+    def request_rematch(self, *, caller_id: str, match_id: str) -> Match:
+        request_rematch = super().request_rematch
+        return self._retry_match_transaction(
+            lambda: request_rematch(caller_id=caller_id, match_id=match_id)
+        )
+
     def match_random_opponent(self, *, caller_id, game_id, target_player_count, request_id=None):
         match_opponent = super().match_random_opponent
 

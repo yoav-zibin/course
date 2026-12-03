@@ -62,7 +62,8 @@ def test_paid_rematch_preserves_stake_but_waits_for_original_players(api: Api, p
     assert api.ok("GET", path, as_user=bob)["can_respond_to_rematch"]
     assert balance(api, bob) == bob_before
 
-    started = api.ok("POST", f"{path}/join", as_user=bob)
+    started = api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)
+    assert started["id"] == rematch["id"]
     assert started["status"] == "ongoing"
     assert {p["user_id"] for p in started["players"]} == {alice, bob}
     assert started["token_pot"] == 10
@@ -81,4 +82,7 @@ def test_declining_refunds_the_requester_without_charging_the_opponent(api: Api,
     assert balance(api, alice) == alice_before
     assert balance(api, bob) == bob_before
     assert api.request("POST", f"{path}/decline-rematch", as_user=bob).status_code == 409
+    retry = api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)
+    assert (retry["id"], retry["end_reason"]) == (rematch["id"], "rematch_declined")
     assert balance(api, alice) == alice_before
+    assert balance(api, bob) == bob_before

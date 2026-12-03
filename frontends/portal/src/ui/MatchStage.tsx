@@ -91,11 +91,6 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     rematchInFlight.current=true;
     setRematching(true);
     try {
-      if(randomOpponent&&match.target_player_count){
-        const next=await p.actions.matchRandomOpponent(match.game_id,match.target_player_count);
-        showSelectedMatch(next.id,true);
-        return;
-      }
       if(!singlePlayer){
         const next=await p.actions.request('POST',`/matches/${encodeURIComponent(match.id)}/rematch`);
         await openMatch(next.id);return;
