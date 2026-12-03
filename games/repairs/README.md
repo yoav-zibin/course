@@ -2916,3 +2916,12 @@ seven-card Chinchón.
 [chinchon-v1]: https://buildplay.fun/games/37e94b59-e53e-43dd-9aa5-1b85a7d88fee/versions/1
 [chinchon-fournier]: https://www.nhfournier.es/como-jugar/chinchon/
 [chinchon-club]: https://www.cccj.es/reglaments/chinchon.htm
+
+### Chinchón v3
+
+Export the reducer from [pinned v2][chinchon-v2] as `ui.js` and apply
+[chinchon-v2.patch](chinchon-v2.patch) with `patch -p1`. The gold closing
+marker sits above the card face so it remains visible without covering the
+card's tap area.
+
+[chinchon-v2]: https://buildplay.fun/games/37e94b59-e53e-43dd-9aa5-1b85a7d88fee/versions/2
