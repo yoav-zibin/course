@@ -2547,3 +2547,23 @@ board with no winning line draws. [UC Irvine Math CEO][tic-tac-toe-4x4-uci]
 
 [tic-tac-toe-4x4-v1]: https://buildplay.fun/games/71cce990-0a7f-4025-8335-ba862ff4131a/versions/1
 [tic-tac-toe-4x4-uci]: https://sites.ps.uci.edu/mathceo-old/meeting-3/tic-tac-toe/4/
+
+### Glen More v2
+
+Export the [pinned v1 package][glen-more-v1]. Write the presentation reducer
+to `ui.js` and the English interface instructions to `ui_instructions.txt`.
+Save the rest of `declarative_ui` as `presentation.json` and the seven
+authored translations as `translations.json`. Use sorted two-space UTF-8
+JSON and one trailing newline per file. Apply
+[glen-more-v1.patch](glen-more-v1.patch) with `patch -p1`. The authored package
+is [glen_more.json](../declarative/glen_more.json).
+
+The board identifies the active clan, highlights available action spots,
+explains blocked actions, and shows the last placement. Resource panels
+show current points, the potential resource bonus, and the final total.
+BuildPlay uses a five-round worker-placement adaptation for two to four
+players. The [alea rulebook][glen-more-rules] describes the original
+tile-track game.
+
+[glen-more-v1]: https://buildplay.fun/games/c035f00d-1dda-43aa-8991-2946a936ab2e/versions/1
+[glen-more-rules]: https://tesera.ru/images/items/21484/Game_365_gameRules.pdf

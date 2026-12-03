@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "2 to 4 players, 5 rounds. Each round every player places one worker on a free action spot: gather wood, stone or gold (+2 each; each of those spots takes one worker per round), build (2 wood + 2 stone for 5 points), trade (2 gold + 1 wood for 4 points) or rest (+1 gold, never blocked). Each player starts with 1 of each resource. At the end every 3 leftover resources count as 1 point. The highest score wins; ties share the win.",
-  "ui_instructions": "2 to 4 players, 5 rounds. Each round every player places one worker on a free action spot: gather wood, stone or gold (+2 each; each of those spots takes one worker per round), build (2 wood + 2 stone for 5 points), trade (2 gold + 1 wood for 4 points) or rest (+1 gold, never blocked). Each player starts with 1 of each resource. At the end every 3 leftover resources count as 1 point. The highest score wins; ties share the win.",
+  "ui_instructions": "Tap a highlighted action spot to place your worker. Every spot except Rest can be used once per round. Build and Trade also require enough resources. Each panel shows points earned and the bonus your resources would add if held to the end.",
   "tutorial": {
     "text": "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.",
     "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:Inter,system-ui,sans-serif;margin:0;padding:16px;background:#f3f6f9;color:#16202a;line-height:1.5;max-width:640px}h1{font-size:22px}p{font-size:16px}</style></head><body><h1>How to play</h1><p>A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.</p></body></html>"
@@ -2293,8 +2293,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 556
+      "width": 400,
+      "height": 502
     },
     "boards": [
       {
@@ -2302,238 +2302,40 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 556,
+        "width": 400,
+        "height": 502,
         "color": "#182d29",
         "line_color": "#182d29"
-      },
-      {
-        "id": "body",
-        "kind": "zone",
-        "x": 13,
-        "y": 143,
-        "width": 594,
-        "height": 400,
-        "color": "#2b423c",
-        "line_color": "#2b423c"
       }
     ],
     "piece_types": {
-      "tile_1_0": {
+      "action_ready": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#f3ede1"
+        "width": 184,
+        "height": 70,
+        "color": "#285e4b",
+        "border_color": "#f6cf7a"
       },
-      "tile_1_1": {
+      "action_idle": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#fac1be"
+        "width": 184,
+        "height": 70,
+        "color": "#30443d",
+        "border_color": "#66756a"
       },
-      "tile_1_2": {
+      "clan_turn": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b8d5f2"
+        "width": 184,
+        "height": 60,
+        "color": "#384d41",
+        "border_color": "#b7d8a9"
       },
-      "tile_1_3": {
+      "clan_idle": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_1_4": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_1_5": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_1_6": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_1_7": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_1_8": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_2_0": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_2_1": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_2_2": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_2_3": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_2_4": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_2_5": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_2_6": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_2_7": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_2_8": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_3_0": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_3_1": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_3_2": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_3_3": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_3_4": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_3_5": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_3_6": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_3_7": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_3_8": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_4_0": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_4_1": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_4_2": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_4_3": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_4_4": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_4_5": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_4_6": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_4_7": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_4_8": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#acb6c6"
+        "width": 184,
+        "height": 60,
+        "color": "#253a32",
+        "border_color": "#55675c"
       }
     },
     "strings": {
@@ -2564,9 +2366,31 @@
       "panel_previous": "Previous page",
       "panel_next": "Next page",
       "panel_select": "Choose this option",
-      "panel_team_wins": "{names} win together!"
+      "panel_team_wins": "{names} win together!",
+      "action_wood": "Gather wood",
+      "action_stone": "Gather stone",
+      "action_gold": "Gather gold",
+      "action_build": "Build",
+      "action_trade": "Trade",
+      "action_rest": "Rest",
+      "effect_wood": "+2 wood",
+      "effect_stone": "+2 stone",
+      "effect_gold": "+2 gold",
+      "effect_build": "−2 wood, −2 stone → 5 pts",
+      "effect_trade": "−2 gold, −1 wood → 4 pts",
+      "effect_rest": "+1 gold · unlimited",
+      "turn_of": "{name} to play",
+      "round_place": "Round {r}/{total} · Tap a highlighted spot",
+      "last_action": "Last · {name} · {action}",
+      "used_round": "Taken this round",
+      "need_resources": "Need resources",
+      "shared_win": "Shared win · {names}",
+      "final_scoring": "Each 3 leftover resources add 1 point",
+      "stocks": "Wood {w} · Stone {s} · Gold {g}",
+      "running_score": "{vp} pts + {bonus} if held",
+      "final_total": "{total} pts ({vp} + {bonus} bonus)"
     },
-    "ui_code": "const BOARD = {\"height\": 556, \"max_cols\": 4, \"team\": false, \"palette\": \"forest\"};\nconst WORDS = {\"title\": \"Glen More\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_turn\": \"Your turn: tap a highlighted item or a button.\", \"waiting_for\": \"Waiting for {names}.\", \"over_wins\": \"{name} wins!\", \"over_draw\": \"It is a draw: {names}.\", \"over_none\": \"The match is over.\", \"player_plain\": \"{name}\", \"player_you\": \"{name} (you)\", \"player_score\": \"{name}: {score}\", \"player_you_score\": \"{name} (you): {score}\", \"spots_title\": \"Action spots\", \"spot_wood\": \"Gather wood (+2)\", \"spot_stone\": \"Gather stone (+2)\", \"spot_gold\": \"Gather gold (+2)\", \"spot_build\": \"Build (2 wood + 2 stone = 5 points)\", \"spot_trade\": \"Trade (2 gold + 1 wood = 4 points)\", \"spot_rest\": \"Rest (+1 gold, always free)\", \"res_line\": \"P{seat}: wood {w}, stone {s}, gold {g}, points {vp}\", \"round_of\": \"Round {r} of {total}\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"panel_previous\": \"Previous page\", \"panel_next\": \"Next page\", \"panel_select\": \"Choose this option\", \"panel_team_wins\": \"{names} win together!\"};\n\nconst MARGIN = 24;\nconst WIDTH = 620;\nconst BODY_WIDTH = WIDTH - 2 * MARGIN;\nconst START = 150;\nconst SEAT_COLORS = ['#f3cd8e', '#a9ded3', '#b5ccff', '#efd0fc', '#ffaeb1', '#d2e4a8'];\n\nfunction words(text, width) {\n  const lines = [];\n  let line = '';\n  for (const word of text.trim().split(/\\s+/u)) {\n    if (line && line.length + 1 + word.length > width) {\n      lines.push(line);\n      line = '';\n    }\n    const chunks = Array.from(word);\n    while (chunks.length > width) lines.push(chunks.splice(0, width).join(''));\n    const tail = chunks.join('');\n    if (tail) line = line ? line + ' ' + tail : tail;\n  }\n  if (line) lines.push(line);\n  return lines;\n}\n\nfunction plan(panels, text) {\n  const pages = [[]];\n  let y = START;\n  const add = row => {\n    const height = row.height;\n    if (y + height > BOARD.height - 25) {\n      pages.push([]);\n      y = START;\n    }\n    pages[pages.length - 1].push({...row, y});\n    y += height;\n  };\n  for (const panel of panels) {\n    if (!panel.items.length) continue;\n    if (panel.title) add({title: text(panel.title), height: 36});\n    const list = panel.kind === 'list' || panel.kind === 'text';\n    const longest = Math.max(...panel.items.map(item => text(item).length));\n    const columns = longest > 72 ? 1 : longest > 42 ? 2 : 4;\n    const cols = list ? 1 : panel.kind === 'grid' ? panel.cols || 4 : Math.min(columns, panel.items.length);\n    for (let i = 0; i < panel.items.length; i += cols) {\n      const items = panel.items.slice(i, i + cols);\n      const height = list ? Math.max(30, Math.min(5, words(text(items[0]), 55).length) * 20 + 10) : 77;\n      add({items, first: i, panel: panel.id, height, list, cols});\n    }\n    y += 14;\n  }\n  return pages;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (token, arg) => String(values[arg] ?? token));\n    const itemText = item => item.h ? '?' : item.k ? t(item.k, item.p) : String(item.t ?? '');\n    const names = state.players.map(player => {\n      const name = Array.from(player.name);\n      return name.length > 16 ? name.slice(0, 15).join('') + '…' : name.join('');\n    });\n    const turn = state.turn_of_player_indices || [];\n    const active = !view.over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const legal = active ? view.legal : [];\n    const pages = plan(view.panels, itemText);\n    const key = String(state.move_count ?? 0) + ':' + view.cur;\n    let page = Math.min(previous?.key === key ? previous.page : 0, pages.length - 1);\n    if (event?.type === 'tap') {\n      if (event.id === 'panel_previous') page = Math.max(0, page - 1);\n      if (event.id === 'panel_next') page = Math.min(pages.length - 1, page + 1);\n    }\n\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const control = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n    const label = (id, text, x, y, font_size, color = '#f2f1f6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const lines = (id, text, x, y, size, width, limit, color) => {\n      const wrapped = words(text, width);\n      if (wrapped.length > limit) wrapped[limit - 1] = wrapped[limit - 1].slice(0, width - 1) + '…';\n      wrapped.slice(0, limit).forEach((line, index) => label(id + '_' + index, line, x,\n        y + index * (size + 3), size, color));\n    };\n\n    lines('title', t('title'), MARGIN, 15, 25, 45, 2, '#fff3d9');\n    const done = view.over || state.status === 'over';\n    const winners = view.winners.map(seat => names[seat]).join(', ');\n    const status = state.replay ? t('replay', state.replay) :\n      done ? view.winners.length === 1 ? t('over_wins', {name: winners})\n        : view.winners.length > 1 && BOARD.team ? t('panel_team_wins', {names: winners})\n        : view.winners.length > 1 ? t('over_draw', {names: winners})\n        : t('over_none') :\n      active ? view.status ? itemText(view.status) : t('your_turn') :\n      t('waiting_for', {names: turn.map(seat => names[seat]).join(', ')});\n    lines('status', status, MARGIN, 74, 17, 57, 2, '#c7dfdc');\n    const slots = Math.min(3, view.n);\n    names.slice(0, view.n).forEach((name, seat) => {\n      const score = view.scores?.[seat];\n      const you = state.my_player_index === seat;\n      const content = score == null ? t(you ? 'player_you' : 'player_plain', {name}) :\n        t(you ? 'player_you_score' : 'player_score', {name, score});\n      lines('player_' + seat, content, MARGIN + (seat % slots) * BODY_WIDTH / slots,\n        115 + Math.floor(seat / slots) * 21, 14, slots === 3 ? 22 : 30, 1, SEAT_COLORS[seat % SEAT_COLORS.length]);\n    });\n    scene.paths.push({id: 'separator', points: [{x: MARGIN, y: START - 4}, {x: WIDTH - MARGIN, y: START - 4}],\n      width: 2, color: '#686a88'});\n\n    const attached = new Map();\n    legal.forEach((entry, index) => {\n      const location = entry.at?.join(':');\n      const name = itemText(entry);\n      if (location && !attached.has(location)) {\n        attached.set(location, {entry, index, name});\n      } else {\n        control('panel_action_' + index, name || t('panel_select'), entry.move);\n      }\n    });\n    pages[page].forEach((row, rowIndex) => {\n      if (row.title !== undefined) {\n        lines('section_' + rowIndex, row.title, MARGIN, row.y + 4, 19, 54, 1, '#f3cd8e');\n        return;\n      }\n      const width = BODY_WIDTH / row.cols;\n      row.items.forEach((item, offset) => {\n        const index = row.first + offset;\n        const id = 'item_' + rowIndex + '_' + offset;\n        const content = itemText(item);\n        const left = MARGIN + offset * width;\n        const position = {x: left + width / 2, y: row.y + row.height / 2};\n        const treatment = item.h ? 8 : Math.max(0, Math.min(7, item.c ?? 0));\n        if (row.list) {\n          lines(id, content, left + 8, row.y + 5, 17, 55, 5, '#dae6e9');\n        } else {\n          scene.pieces.push({id, type: 'tile_' + row.cols + '_' + treatment,\n            board: 'table', position, aria_label: content || undefined, actions: []});\n          const columns = Math.max(7, Math.floor((width - 16) / 8.7));\n          lines(id, content, left + 9, row.y + 12, 16, columns, 3, treatment === 7 ? '#fff3d9' : '#182231');\n        }\n        const action = attached.get(row.panel + ':' + index);\n        if (action) {\n          const target = 'panel_action_' + action.index;\n          const aria_label = action.name || content || t('panel_select');\n          scene.targets.push({id: target, board: 'table', position, aria_label,\n            color: '#f3cd8e', hit_area: {x: -(width - 8) / 2, y: -(row.height - 10) / 2,\n              width: width - 8, height: row.height - 10}});\n          moves.set(target, action.entry.move);\n        }\n      });\n    });\n    if (page > 0) control('panel_previous', t('panel_previous'));\n    if (page + 1 < pages.length) control('panel_next', t('panel_next'));\n\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, local_state: {key, page}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const WORDS = {\"title\": \"Glen More\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_turn\": \"Your turn: tap a highlighted item or a button.\", \"waiting_for\": \"Waiting for {names}.\", \"over_wins\": \"{name} wins!\", \"over_draw\": \"It is a draw: {names}.\", \"over_none\": \"The match is over.\", \"player_plain\": \"{name}\", \"player_you\": \"{name} (you)\", \"player_score\": \"{name}: {score}\", \"player_you_score\": \"{name} (you): {score}\", \"spots_title\": \"Action spots\", \"spot_wood\": \"Gather wood (+2)\", \"spot_stone\": \"Gather stone (+2)\", \"spot_gold\": \"Gather gold (+2)\", \"spot_build\": \"Build (2 wood + 2 stone = 5 points)\", \"spot_trade\": \"Trade (2 gold + 1 wood = 4 points)\", \"spot_rest\": \"Rest (+1 gold, always free)\", \"res_line\": \"P{seat}: wood {w}, stone {s}, gold {g}, points {vp}\", \"round_of\": \"Round {r} of {total}\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"panel_previous\": \"Previous page\", \"panel_next\": \"Next page\", \"panel_select\": \"Choose this option\", \"panel_team_wins\": \"{names} win together!\", \"action_wood\": \"Gather wood\", \"action_stone\": \"Gather stone\", \"action_gold\": \"Gather gold\", \"action_build\": \"Build\", \"action_trade\": \"Trade\", \"action_rest\": \"Rest\", \"effect_wood\": \"+2 wood\", \"effect_stone\": \"+2 stone\", \"effect_gold\": \"+2 gold\", \"effect_build\": \"−2 wood, −2 stone → 5 pts\", \"effect_trade\": \"−2 gold, −1 wood → 4 pts\", \"effect_rest\": \"+1 gold · unlimited\", \"turn_of\": \"{name} to play\", \"round_place\": \"Round {r}/{total} · Tap a highlighted spot\", \"last_action\": \"Last · {name} · {action}\", \"used_round\": \"Taken this round\", \"need_resources\": \"Need resources\", \"shared_win\": \"Shared win · {names}\", \"final_scoring\": \"Each 3 leftover resources add 1 point\", \"stocks\": \"Wood {w} · Stone {s} · Gold {g}\", \"running_score\": \"{vp} pts + {bonus} if held\", \"final_total\": \"{total} pts ({vp} + {bonus} bonus)\"};\n\nconst MARGIN = 12;\nconst SPOTS = ['wood', 'stone', 'gold', 'build', 'trade', 'rest'];\nconst SEATS = ['#ffe19c', '#a8eadb', '#c8d9fd', '#f6cff2'];\nconst INK = '#f8f0da';\nconst MUTED = '#d0ddd2';\n\nfunction shortName(name) {\n  const chars = Array.from(name);\n  return chars.length > 16 ? chars.slice(0, 15).join('') + '…' : name;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => (state.strings?.[key] ?? WORDS[key]).replace(/\\{(\\w+)\\}/g,\n      (_, name) => String(values[name]));\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const names = state.players.map(player => shortName(player.name));\n    const done = view.over || state.status === 'over';\n    const turn = state.turn_of_player_indices || [];\n    const seat = turn.includes(view.cur) ? view.cur : turn[0];\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      seat != null && seat === state.acting_for_player_index;\n    const legal = new Map((active ? view.legal : []).map(entry => [\n      'spot_' + entry.move.spot, entry.move,\n    ]));\n    const spots = view.panels.find(panel => panel.id === 'spots').items;\n    const resources = view.panels.find(panel => panel.id === 'res').items;\n    const rtl = state.direction === 'rtl';\n\n    function label(id, text, x, y, size, color = INK) {\n      scene.labels.push({id, text, x, y, font_size: size, color});\n    }\n\n    function cardLabel(id, text, x, y, size, color) {\n      const units = Array.from(text).reduce((width, char) =>\n        width + (/\\p{Script=Han}/u.test(char) ? 1 : 0.59), 0);\n      label(id, text, x, y, Math.min(size, 166 / units), color);\n    }\n\n    function wrap(id, text, y, size, max, color) {\n      let line = '';\n      let index = 0;\n      for (const word of text.split(/\\s+/u)) {\n        if (line && Array.from(line + ' ' + word).length > max) {\n          label(id + '_' + index++, line, MARGIN, y, size, color);\n          y += size + 2;\n          line = '';\n        }\n        line = line ? line + ' ' + word : word;\n      }\n      if (line) label(id + '_' + index, line, MARGIN, y, size, color);\n    }\n\n    function card(id, type, x, y, width, height, aria, tap = false) {\n      scene.pieces.push({id, type, board: 'table',\n        position: {x: x + width / 2, y: y + height / 2},\n        aria_label: aria, actions: tap ? ['tap'] : []});\n    }\n\n    function column(index) {\n      const col = index % 2;\n      return MARGIN + (rtl ? 1 - col : col) * 192;\n    }\n\n    const winners = view.winners.map(i => names[i]).join(', ');\n    const status = done ? view.winners.length === 1 ? t('over_wins', {name: winners})\n      : view.winners.length > 1 ? t('shared_win', {names: winners}) : t('over_none')\n      : seat == null ? t('waiting_platform') : t('turn_of', {name: names[seat]});\n    wrap('status', status, 8, view.winners.length > 1 ? 18 : 22, 36, done ? SEATS[0] : INK);\n    const subheading = state.replay ? t('replay', state.replay)\n      : done ? t('final_scoring')\n      : active ? t('round_place', view.status.p)\n      : t('round_of', view.status.p);\n    wrap('prompt', subheading, 67, 16, 43, MUTED);\n\n    if (view.last) {\n      const name = names[view.last.seat];\n      wrap('last', t('last_action', {name, action: t('action_' + SPOTS[view.last.spot])}),\n        101, 16, 42, SEATS[view.last.seat]);\n    }\n\n    SPOTS.forEach((spot, i) => {\n      const id = 'spot_' + i;\n      const canPlay = legal.has(id);\n      const taken = spots[i].c === 6;\n      const unavailable = taken ? 'used_round' : active && !canPlay ? 'need_resources' : null;\n      const x = column(i);\n      const y = 141 + Math.floor(i / 2) * 76;\n      const detail = t('effect_' + spot);\n      const aria = t(spots[i].k) + (unavailable ? ' · ' + t(unavailable) : '');\n      card(id, canPlay ? 'action_ready' : 'action_idle', x, y, 184, 70, aria, canPlay);\n      cardLabel(id + '_name', t('action_' + spot), x + 9, y + 7, 18);\n      cardLabel(id + '_effect', detail, x + 9, y + 29, 14, MUTED);\n      if (unavailable) cardLabel(id + '_reason', t(unavailable), x + 9, y + 49, 13, '#ffcc9e');\n    });\n\n    resources.forEach((item, index) => {\n      const id = 'clan_' + index;\n      const {w, s, g, vp} = item.p;\n      const total = view.scores[index];\n      const name = names[index];\n      const title = t(index === state.my_player_index\n        ? 'player_you' : 'player_plain', {name});\n      const stocks = t('stocks', {w, s, g});\n      const score = t(done ? 'final_total' : 'running_score', {vp, bonus: total - vp, total});\n      const x = column(index);\n      const y = 375 + Math.floor(index / 2) * 66;\n      card(id, !done && seat === index ? 'clan_turn' : 'clan_idle',\n        x, y, 184, 60, [title, stocks, score].join(' · '));\n      cardLabel(id + '_name', title, x + 8, y + 4, 14, SEATS[index]);\n      cardLabel(id + '_stocks', stocks, x + 8, y + 23, 13, MUTED);\n      cardLabel(id + '_score', score, x + 8, y + 40, 13);\n    });\n\n    const move = event?.type === 'tap' ? legal.get(event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n",
     "motion": {
       "move_ms": 190,
       "turn_pause_ms": 0
@@ -2577,7 +2401,7 @@
       "display_name": "Glen More",
       "short_description": "نسخة مبسطة لوضع العمال من Glen More: اجمع الموارد وابنِ وتاجر لتنال أكبر عدد من النقاط.",
       "game_logic_rules": "2 to 4 لاعبين، 5 جولات. في كل جولة يضع كل لاعب عاملًا على موضع إجراء شاغر: جمع الخشب أو الحجر أو الذهب (+2 لكل منها؛ يتسع كل موضع لعامل واحد في الجولة)، أو البناء (2 خشب + 2 حجر مقابل 5 نقاط)، أو التجارة (2 ذهب + 1 خشب مقابل 4 نقاط)، أو الراحة (+1 ذهب، ولا تُحجب أبدًا). يبدأ كل لاعب بواحد من كل مورد. في النهاية يُحتسب كل 3 موارد متبقية بنقطة. تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
-      "game_ui_rules": "2 to 4 لاعبين، 5 جولات. في كل جولة يضع كل لاعب عاملًا على موضع إجراء شاغر: جمع الخشب أو الحجر أو الذهب (+2 لكل منها؛ يتسع كل موضع لعامل واحد في الجولة)، أو البناء (2 خشب + 2 حجر مقابل 5 نقاط)، أو التجارة (2 ذهب + 1 خشب مقابل 4 نقاط)، أو الراحة (+1 ذهب، ولا تُحجب أبدًا). يبدأ كل لاعب بواحد من كل مورد. في النهاية يُحتسب كل 3 موارد متبقية بنقطة. تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
+      "game_ui_rules": "اضغط على خانة مميزة لوضع عاملك. يمكن استخدام كل خانة مرة واحدة في الجولة ما عدا الاستراحة. يتطلب البناء والتجارة موارد كافية. تعرض كل لوحة النقاط المكتسبة والمكافأة عند الاحتفاظ بالموارد حتى النهاية.",
       "tutorial_strings": {
         "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.": "نسخة مبسطة لوضع العمال من Glen More: اجمع الموارد وابنِ وتاجر لتنال أكبر عدد من النقاط.",
         "How to play": "كيفية اللعب"
@@ -2610,14 +2434,36 @@
         "panel_previous": "الصفحة السابقة",
         "panel_next": "الصفحة التالية",
         "panel_select": "اختر هذا الخيار",
-        "panel_team_wins": "فاز {names} معًا!"
+        "panel_team_wins": "فاز {names} معًا!",
+        "action_wood": "اجمع الخشب",
+        "action_stone": "اجمع الحجر",
+        "action_gold": "اجمع الذهب",
+        "action_build": "ابنِ",
+        "action_trade": "تاجر",
+        "action_rest": "استرح",
+        "effect_wood": "+2 خشب",
+        "effect_stone": "+2 حجر",
+        "effect_gold": "+2 ذهب",
+        "effect_build": "−2 خشب، −2 حجر ← 5 نقاط",
+        "effect_trade": "−2 ذهب، −1 خشب ← 4 نقاط",
+        "effect_rest": "+1 ذهب · بلا حدّ",
+        "turn_of": "دور {name}",
+        "round_place": "الجولة {r}/{total} · اضغط على خانة مميزة",
+        "last_action": "آخر حركة · {name} · {action}",
+        "used_round": "مشغولة هذه الجولة",
+        "need_resources": "الموارد غير كافية",
+        "shared_win": "فوز مشترك · {names}",
+        "final_scoring": "كل 3 موارد متبقية تضيف نقطة",
+        "stocks": "خشب {w} · حجر {s} · ذهب {g}",
+        "running_score": "{vp} نقطة + {bonus} عند الاحتفاظ",
+        "final_total": "{total} نقطة ({vp} + {bonus} إضافية)"
       }
     },
     "de": {
       "display_name": "Glen More",
       "short_description": "Eine vereinfachte Arbeitereinsatz-Version von Glen More: Sammle Ressourcen, baue und handle für die meisten Punkte.",
       "game_logic_rules": "2 to 4 Spieler, 5 Runden. In jeder Runde setzt jeder Spieler einen Arbeiter auf ein freies Aktionsfeld: Holz, Stein oder Gold sammeln (je +2; jedes dieser Felder fasst einen Arbeiter pro Runde), bauen (2 Holz + 2 Stein für 5 Punkte), handeln (2 Gold + 1 Holz für 4 Punkte) oder ausruhen (+1 Gold, nie blockiert). Jeder startet mit 1 von jeder Ressource. Am Ende zählen je 3 übrige Ressourcen als 1 Punkt. Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
-      "game_ui_rules": "2 to 4 Spieler, 5 Runden. In jeder Runde setzt jeder Spieler einen Arbeiter auf ein freies Aktionsfeld: Holz, Stein oder Gold sammeln (je +2; jedes dieser Felder fasst einen Arbeiter pro Runde), bauen (2 Holz + 2 Stein für 5 Punkte), handeln (2 Gold + 1 Holz für 4 Punkte) oder ausruhen (+1 Gold, nie blockiert). Jeder startet mit 1 von jeder Ressource. Am Ende zählen je 3 übrige Ressourcen als 1 Punkt. Die höchste Punktzahl gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
+      "game_ui_rules": "Tippe auf ein markiertes Feld, um deine Figur einzusetzen. Jedes Feld außer Rasten ist einmal pro Runde nutzbar. Zum Bauen und Handeln brauchst du genügend Rohstoffe. Jede Übersicht zeigt die erzielten Punkte und den Bonus für Rohstoffe, die du bis zum Ende behältst.",
       "tutorial_strings": {
         "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.": "Eine vereinfachte Arbeitereinsatz-Version von Glen More: Sammle Ressourcen, baue und handle für die meisten Punkte.",
         "How to play": "So wird gespielt"
@@ -2650,14 +2496,36 @@
         "panel_previous": "Vorherige Seite",
         "panel_next": "Nächste Seite",
         "panel_select": "Diese Option wählen",
-        "panel_team_wins": "{names} gewinnen gemeinsam!"
+        "panel_team_wins": "{names} gewinnen gemeinsam!",
+        "action_wood": "Holz sammeln",
+        "action_stone": "Stein sammeln",
+        "action_gold": "Gold sammeln",
+        "action_build": "Bauen",
+        "action_trade": "Handeln",
+        "action_rest": "Rasten",
+        "effect_wood": "+2 Holz",
+        "effect_stone": "+2 Stein",
+        "effect_gold": "+2 Gold",
+        "effect_build": "−2 Holz, −2 Stein → 5 P.",
+        "effect_trade": "−2 Gold, −1 Holz → 4 P.",
+        "effect_rest": "+1 Gold · beliebig",
+        "turn_of": "{name} ist am Zug",
+        "round_place": "Runde {r}/{total} · Freies Feld antippen",
+        "last_action": "Zuletzt · {name} · {action}",
+        "used_round": "Diese Runde belegt",
+        "need_resources": "Rohstoffe fehlen",
+        "shared_win": "Gemeinsamer Sieg · {names}",
+        "final_scoring": "Je 3 übrige Rohstoffe geben 1 Punkt",
+        "stocks": "Holz {w} · Stein {s} · Gold {g}",
+        "running_score": "{vp} P. + {bonus} bei Vorrat",
+        "final_total": "{total} P. ({vp} + {bonus} Bonus)"
       }
     },
     "es": {
       "display_name": "Glen More",
       "short_description": "Una versión simplificada de colocación de trabajadores de Glen More: reúne recursos, construye y comercia para lograr más puntos.",
       "game_logic_rules": "2 to 4 jugadores, 5 rondas. En cada ronda cada jugador coloca un trabajador en un espacio de acción libre: recoger madera, piedra u oro (+2 cada uno; cada uno de esos espacios admite un trabajador por ronda), construir (2 madera + 2 piedra por 5 puntos), comerciar (2 oro + 1 madera por 4 puntos) o descansar (+1 oro, nunca bloqueado). Cada jugador empieza con 1 de cada recurso. Al final cada 3 recursos sobrantes cuentan como 1 punto. Gana la puntuación más alta; los empates comparten la victoria.",
-      "game_ui_rules": "2 to 4 jugadores, 5 rondas. En cada ronda cada jugador coloca un trabajador en un espacio de acción libre: recoger madera, piedra u oro (+2 cada uno; cada uno de esos espacios admite un trabajador por ronda), construir (2 madera + 2 piedra por 5 puntos), comerciar (2 oro + 1 madera por 4 puntos) o descansar (+1 oro, nunca bloqueado). Cada jugador empieza con 1 de cada recurso. Al final cada 3 recursos sobrantes cuentan como 1 punto. Gana la puntuación más alta; los empates comparten la victoria.",
+      "game_ui_rules": "Toca una acción resaltada para colocar tu trabajador. Cada acción salvo Descansar se puede usar una vez por ronda. Para Construir y Comerciar hacen falta recursos. Cada panel muestra los puntos ganados y la bonificación si conservas los recursos hasta el final.",
       "tutorial_strings": {
         "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.": "Una versión simplificada de colocación de trabajadores de Glen More: reúne recursos, construye y comercia para lograr más puntos.",
         "How to play": "Cómo jugar"
@@ -2690,14 +2558,36 @@
         "panel_previous": "Página anterior",
         "panel_next": "Página siguiente",
         "panel_select": "Elegir esta opción",
-        "panel_team_wins": "¡{names} ganan juntos!"
+        "panel_team_wins": "¡{names} ganan juntos!",
+        "action_wood": "Recoger madera",
+        "action_stone": "Recoger piedra",
+        "action_gold": "Recoger oro",
+        "action_build": "Construir",
+        "action_trade": "Comerciar",
+        "action_rest": "Descansar",
+        "effect_wood": "+2 madera",
+        "effect_stone": "+2 piedra",
+        "effect_gold": "+2 oro",
+        "effect_build": "−2 madera, −2 piedra → 5 pt",
+        "effect_trade": "−2 oro, −1 madera → 4 pt",
+        "effect_rest": "+1 oro · sin límite",
+        "turn_of": "Turno de {name}",
+        "round_place": "Ronda {r}/{total} · Toca una acción resaltada",
+        "last_action": "Última · {name} · {action}",
+        "used_round": "Ocupada esta ronda",
+        "need_resources": "Faltan recursos",
+        "shared_win": "Victoria compartida · {names}",
+        "final_scoring": "Cada 3 recursos sobrantes dan 1 punto",
+        "stocks": "Madera {w} · Piedra {s} · Oro {g}",
+        "running_score": "{vp} pt + {bonus} si conservas",
+        "final_total": "{total} pt ({vp} + {bonus} extra)"
       }
     },
     "fr": {
       "display_name": "Glen More",
       "short_description": "Une version simplifiée de Glen More en placement d'ouvriers : récoltez des ressources, construisez et commercez pour marquer le plus de points.",
       "game_logic_rules": "2 to 4 joueurs, 5 manches. À chaque manche, chaque joueur place un ouvrier sur un emplacement d'action libre : récolter du bois, de la pierre ou de l'or (+2 chacun ; chacun de ces emplacements accepte un ouvrier par manche), construire (2 bois + 2 pierre pour 5 points), commercer (2 or + 1 bois pour 4 points) ou se reposer (+1 or, jamais bloqué). Chaque joueur commence avec 1 de chaque ressource. À la fin, chaque lot de 3 ressources restantes vaut 1 point. Le meilleur score gagne ; les égalités partagent la victoire.",
-      "game_ui_rules": "2 to 4 joueurs, 5 manches. À chaque manche, chaque joueur place un ouvrier sur un emplacement d'action libre : récolter du bois, de la pierre ou de l'or (+2 chacun ; chacun de ces emplacements accepte un ouvrier par manche), construire (2 bois + 2 pierre pour 5 points), commercer (2 or + 1 bois pour 4 points) ou se reposer (+1 or, jamais bloqué). Chaque joueur commence avec 1 de chaque ressource. À la fin, chaque lot de 3 ressources restantes vaut 1 point. Le meilleur score gagne ; les égalités partagent la victoire.",
+      "game_ui_rules": "Touchez une case en surbrillance pour placer votre ouvrier. Chaque case sauf Repos est utilisable une fois par manche. Pour construire et échanger, il faut assez de ressources. Chaque panneau affiche les points gagnés et le bonus si les ressources sont conservées jusqu’à la fin.",
       "tutorial_strings": {
         "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.": "Une version simplifiée de Glen More en placement d'ouvriers : récoltez des ressources, construisez et commercez pour marquer le plus de points.",
         "How to play": "Comment jouer"
@@ -2730,14 +2620,36 @@
         "panel_previous": "Page précédente",
         "panel_next": "Page suivante",
         "panel_select": "Choisir cette option",
-        "panel_team_wins": "{names} gagnent ensemble !"
+        "panel_team_wins": "{names} gagnent ensemble !",
+        "action_wood": "Récolter du bois",
+        "action_stone": "Récolter de la pierre",
+        "action_gold": "Récolter de l’or",
+        "action_build": "Construire",
+        "action_trade": "Échanger",
+        "action_rest": "Se reposer",
+        "effect_wood": "+2 bois",
+        "effect_stone": "+2 pierres",
+        "effect_gold": "+2 or",
+        "effect_build": "−2 bois, −2 pierres → 5 pts",
+        "effect_trade": "−2 or, −1 bois → 4 pts",
+        "effect_rest": "+1 or · sans limite",
+        "turn_of": "Au tour de {name}",
+        "round_place": "Manche {r}/{total} · Touchez une case en surbrillance",
+        "last_action": "Dernier coup · {name} · {action}",
+        "used_round": "Prise cette manche",
+        "need_resources": "Ressources manquantes",
+        "shared_win": "Victoire partagée · {names}",
+        "final_scoring": "3 ressources restantes donnent 1 point",
+        "stocks": "Bois {w} · Pierre {s} · Or {g}",
+        "running_score": "{vp} pts + {bonus} si gardées",
+        "final_total": "{total} pts ({vp} + {bonus} bonus)"
       }
     },
     "hi": {
       "display_name": "Glen More",
       "short_description": "Glen More का सरल कर्मचारी-नियोजन संस्करण: संसाधन जुटाएँ, निर्माण और व्यापार करके सबसे ज़्यादा अंक पाएँ।",
       "game_logic_rules": "2 to 4 खिलाड़ी, 5 राउंड। हर राउंड में हर खिलाड़ी एक कर्मचारी को किसी ख़ाली कार्रवाई स्थान पर रखता है: लकड़ी, पत्थर या सोना जुटाना (हर एक +2; इन स्थानों पर हर राउंड एक कर्मचारी), निर्माण (2 लकड़ी + 2 पत्थर के 5 अंक), व्यापार (2 सोना + 1 लकड़ी के 4 अंक) या आराम (+1 सोना, कभी बंद नहीं)। हर खिलाड़ी हर संसाधन के 1 के साथ शुरू करता है। अंत में हर 3 बचे संसाधन 1 अंक गिने जाते हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
-      "game_ui_rules": "2 to 4 खिलाड़ी, 5 राउंड। हर राउंड में हर खिलाड़ी एक कर्मचारी को किसी ख़ाली कार्रवाई स्थान पर रखता है: लकड़ी, पत्थर या सोना जुटाना (हर एक +2; इन स्थानों पर हर राउंड एक कर्मचारी), निर्माण (2 लकड़ी + 2 पत्थर के 5 अंक), व्यापार (2 सोना + 1 लकड़ी के 4 अंक) या आराम (+1 सोना, कभी बंद नहीं)। हर खिलाड़ी हर संसाधन के 1 के साथ शुरू करता है। अंत में हर 3 बचे संसाधन 1 अंक गिने जाते हैं। सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
+      "game_ui_rules": "अपना मज़दूर रखने के लिए चमकते स्थान को छुएँ। आराम के अलावा हर स्थान का उपयोग हर दौर में एक बार हो सकता है। निर्माण और व्यापार के लिए पर्याप्त संसाधन चाहिए। हर पैनल अर्जित अंक और अंत तक संसाधन बचाने पर मिलने वाला बोनस दिखाता है।",
       "tutorial_strings": {
         "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.": "Glen More का सरल कर्मचारी-नियोजन संस्करण: संसाधन जुटाएँ, निर्माण और व्यापार करके सबसे ज़्यादा अंक पाएँ।",
         "How to play": "कैसे खेलें"
@@ -2770,14 +2682,36 @@
         "panel_previous": "पिछला पृष्ठ",
         "panel_next": "अगला पृष्ठ",
         "panel_select": "यह विकल्प चुनें",
-        "panel_team_wins": "{names} एक साथ जीतते हैं!"
+        "panel_team_wins": "{names} एक साथ जीतते हैं!",
+        "action_wood": "लकड़ी लें",
+        "action_stone": "पत्थर लें",
+        "action_gold": "सोना लें",
+        "action_build": "निर्माण",
+        "action_trade": "व्यापार",
+        "action_rest": "आराम",
+        "effect_wood": "+2 लकड़ी",
+        "effect_stone": "+2 पत्थर",
+        "effect_gold": "+2 सोना",
+        "effect_build": "−2 लकड़ी, −2 पत्थर → 5 अंक",
+        "effect_trade": "−2 सोना, −1 लकड़ी → 4 अंक",
+        "effect_rest": "+1 सोना · कोई सीमा नहीं",
+        "turn_of": "{name} की बारी",
+        "round_place": "दौर {r}/{total} · चमकते स्थान को छुएँ",
+        "last_action": "पिछली चाल · {name} · {action}",
+        "used_round": "इस दौर में लिया गया",
+        "need_resources": "संसाधन कम हैं",
+        "shared_win": "साझा जीत · {names}",
+        "final_scoring": "हर 3 बचे संसाधन से 1 अंक",
+        "stocks": "लकड़ी {w} · पत्थर {s} · सोना {g}",
+        "running_score": "{vp} अंक + बचत पर {bonus}",
+        "final_total": "{total} अंक ({vp} + {bonus} बोनस)"
       }
     },
     "pt": {
       "display_name": "Glen More",
       "short_description": "Uma versão simplificada de colocação de trabalhadores de Glen More: recolha recursos, construa e comercie para obter mais pontos.",
       "game_logic_rules": "2 to 4 jogadores, 5 rondas. Em cada ronda cada jogador coloca um trabalhador num espaço de ação livre: recolher madeira, pedra ou ouro (+2 cada; cada um desses espaços aceita um trabalhador por ronda), construir (2 madeira + 2 pedra por 5 pontos), comerciar (2 ouro + 1 madeira por 4 pontos) ou descansar (+1 ouro, nunca bloqueado). Cada jogador começa com 1 de cada recurso. No fim, cada 3 recursos restantes valem 1 ponto. Ganha a pontuação mais alta; os empates partilham a vitória.",
-      "game_ui_rules": "2 to 4 jogadores, 5 rondas. Em cada ronda cada jogador coloca um trabalhador num espaço de ação livre: recolher madeira, pedra ou ouro (+2 cada; cada um desses espaços aceita um trabalhador por ronda), construir (2 madeira + 2 pedra por 5 pontos), comerciar (2 ouro + 1 madeira por 4 pontos) ou descansar (+1 ouro, nunca bloqueado). Cada jogador começa com 1 de cada recurso. No fim, cada 3 recursos restantes valem 1 ponto. Ganha a pontuação mais alta; os empates partilham a vitória.",
+      "game_ui_rules": "Toque numa ação destacada para colocar o seu trabalhador. Cada ação, exceto Descansar, pode ser usada uma vez por rodada. Para Construir e Negociar, precisa de recursos suficientes. Cada painel mostra os pontos ganhos e o bónus se guardar os recursos até ao fim.",
       "tutorial_strings": {
         "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.": "Uma versão simplificada de colocação de trabalhadores de Glen More: recolha recursos, construa e comercie para obter mais pontos.",
         "How to play": "Como jogar"
@@ -2810,14 +2744,36 @@
         "panel_previous": "Página anterior",
         "panel_next": "Página seguinte",
         "panel_select": "Escolher esta opção",
-        "panel_team_wins": "{names} vencem juntos!"
+        "panel_team_wins": "{names} vencem juntos!",
+        "action_wood": "Colher madeira",
+        "action_stone": "Colher pedra",
+        "action_gold": "Colher ouro",
+        "action_build": "Construir",
+        "action_trade": "Negociar",
+        "action_rest": "Descansar",
+        "effect_wood": "+2 madeira",
+        "effect_stone": "+2 pedra",
+        "effect_gold": "+2 ouro",
+        "effect_build": "−2 madeira, −2 pedra → 5 pts",
+        "effect_trade": "−2 ouro, −1 madeira → 4 pts",
+        "effect_rest": "+1 ouro · sem limite",
+        "turn_of": "Vez de {name}",
+        "round_place": "Rodada {r}/{total} · Toque numa ação destacada",
+        "last_action": "Última · {name} · {action}",
+        "used_round": "Ocupada nesta rodada",
+        "need_resources": "Faltam recursos",
+        "shared_win": "Vitória partilhada · {names}",
+        "final_scoring": "A cada 3 recursos restantes, ganhe 1 ponto",
+        "stocks": "Madeira {w} · Pedra {s} · Ouro {g}",
+        "running_score": "{vp} pts + {bonus} se guardar",
+        "final_total": "{total} pts ({vp} + {bonus} bónus)"
       }
     },
     "zh": {
       "display_name": "Glen More",
       "short_description": "Glen More的简化工人放置版：采集资源、建造和交易，争取最高分。",
       "game_logic_rules": "2 to 4名玩家，共5轮。每轮每位玩家把一名工人放到一个空闲的行动位：采集木材、石头或黄金（各+2；这些位置每轮只能放一名工人）、建造（2木材+2石头得5分）、交易（2黄金+1木材得4分）或休息（+1黄金，永不被占）。每位玩家开局每种资源各1。结束时每3个剩余资源算1分。得分最高者获胜；平局时共同获胜。",
-      "game_ui_rules": "2 to 4名玩家，共5轮。每轮每位玩家把一名工人放到一个空闲的行动位：采集木材、石头或黄金（各+2；这些位置每轮只能放一名工人）、建造（2木材+2石头得5分）、交易（2黄金+1木材得4分）或休息（+1黄金，永不被占）。每位玩家开局每种资源各1。结束时每3个剩余资源算1分。得分最高者获胜；平局时共同获胜。",
+      "game_ui_rules": "点击高亮的行动格放置工人。除休息外，每个行动格每轮只能使用一次。建造和交易需要足够的资源。每个面板显示已获得的分数，以及保留资源到终局可获的奖励。",
       "tutorial_strings": {
         "A simplified worker-placement version of Glen More: gather resources, build and trade for the most points.": "Glen More的简化工人放置版：采集资源、建造和交易，争取最高分。",
         "How to play": "玩法"
@@ -2850,7 +2806,29 @@
         "panel_previous": "上一页",
         "panel_next": "下一页",
         "panel_select": "选择此项",
-        "panel_team_wins": "{names} 共同获胜！"
+        "panel_team_wins": "{names} 共同获胜！",
+        "action_wood": "收集木材",
+        "action_stone": "收集石材",
+        "action_gold": "收集黄金",
+        "action_build": "建造",
+        "action_trade": "交易",
+        "action_rest": "休息",
+        "effect_wood": "+2 木材",
+        "effect_stone": "+2 石材",
+        "effect_gold": "+2 黄金",
+        "effect_build": "−2 木材、−2 石材 → 5 分",
+        "effect_trade": "−2 黄金、−1 木材 → 4 分",
+        "effect_rest": "+1 黄金 · 不限次数",
+        "turn_of": "轮到 {name}",
+        "round_place": "第 {r}/{total} 轮 · 点击高亮行动",
+        "last_action": "上一步 · {name} · {action}",
+        "used_round": "本轮已占用",
+        "need_resources": "资源不足",
+        "shared_win": "共同获胜 · {names}",
+        "final_scoring": "每剩余 3 个资源得 1 分",
+        "stocks": "木材 {w} · 石材 {s} · 黄金 {g}",
+        "running_score": "{vp} 分 · 保留可加 {bonus} 分",
+        "final_total": "{total} 分（{vp} + {bonus} 奖励）"
       }
     }
   },
