@@ -7,7 +7,7 @@ with an original name, emblems, artwork and text. Built by
 
 ## Rules
 
-Source: the official rulebook (Catalyst Game Labs, 2013;
+Source: the base-set rulebook (Catalyst Game Labs;
 <https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/The%20Duke.pdf>).
 
 - 6×6 board. Each player has a bag of troop tiles: the Duke (here "Lord"),
@@ -76,14 +76,17 @@ tile, and a clear "draw a troop" action.
 - Every tile shows its 5×5 grid with icons (dot: move, ring: jump, triangle:
   slide, red star: strike, blue corners: command), an original emblem for its
   type, and a corner mark on its starting side.
-- Tap one of your tiles: green rings show moves, red rings captures, red stars
-  strikes, blue diamonds command sources and then destinations. "Draw a troop"
-  (a 220×68 button) shows the squares beside your Lord.
+- Choose the Lord and two Footmen on the board. Tap a drafted Footman again to
+  remove it, or confirm the setup to end the placement turn.
+- Outlined tiles have legal actions. Green rings show moves, red rings captures,
+  red stars strikes, and blue diamonds command sources and then destinations.
+  "Draw a troop" shows safe squares beside your Lord.
 - Select a tile and use the host's flip tool (or F) to preview its other side,
   as the physical rules allow; it does not change the game.
-- The board is drawn from the viewer's side. The last move is outlined, a
-  threatened Lord gets a red frame, and at the end the trapped Lord is framed
-  and the status names the winner and why.
+- The board is drawn from the viewer's side. It labels the last move and outlines
+  its squares, including the commanded troop's origin. A threatened Lord gets
+  a red frame. The ending distinguishes a captured or trapped Lord, no safe
+  move, a quiet-turn draw, and an ending reported by the host.
 
 ## Tests
 

@@ -272,7 +272,9 @@ def test_setup_picks_the_lord_then_two_footmen():
     assert sorted(feet) == sorted(f'foot-{sq(n)}' for n in ('B1', 'D1', 'C2'))
     one = reduce(message(view, 0), lord['local_state'], {'type': 'tap', 'id': f'foot-{sq("B1")}'})
     two = reduce(message(view, 0), one['local_state'], {'type': 'tap', 'id': f'foot-{sq("C2")}'})
-    assert two['make_move'] == {'duke': sq('C1'), 'footmen': [sq('B1'), sq('C2')]}
+    assert 'make_move' not in two
+    confirmed = reduce(message(view, 0), two['local_state'], {'type': 'tap', 'id': 'confirm-setup'})
+    assert confirmed['make_move'] == {'duke': sq('C1'), 'footmen': [sq('B1'), sq('C2')]}
 
 
 def test_selecting_a_tile_shows_exactly_its_legal_actions():
@@ -301,12 +303,13 @@ def test_draw_then_place_beside_the_lord_and_draw_works_with_a_tile_selected():
     game, state = position({'C1': (0, 'duke', 0), 'B1': (0, 'footman', 0), 'F6': (1, 'duke', 0)})
     view = game.call('viewFor', state, 'p0', ctx=ctx(), seed=1)
     first = reduce(message(view, 0))
-    draw = next(t for t in first['scene']['targets'] if t['id'] == 'draw')
-    assert draw['hit_area']['width'] >= 88 and draw['label']
+    draw = next(t for t in first['scene']['controls'] if t['id'] == 'draw')
+    assert draw['kind'] == 'button' and draw['label']
     tile = next(p for p in first['scene']['pieces'] if p.get('asset') == 'footman_0_light')
     picked = reduce(message(view, 0), first['local_state'], {'type': 'tap', 'id': tile['id']})
     selected = next(p for p in picked['scene']['pieces'] if p['id'] == tile['id'])
-    assert 'draw' in selected.get('move_targets', ['draw'])
+    assert 'draw' not in selected.get('move_targets', [])
+    assert 'draw' in ids(picked, 'controls')
     drawing = reduce(message(view, 0), picked['local_state'], {'type': 'tap', 'id': 'draw'})
     assert sorted(t for t in ids(drawing) if t.startswith('place-')) == sorted(f'place-{sq(n)}' for n in ('C2', 'D1'))
     sent = reduce(message(view, 0), drawing['local_state'], {'type': 'tap', 'id': f'place-{sq("C2")}'})

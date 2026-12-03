@@ -43,14 +43,12 @@ test('Flipside Lords: a full game against the computer, with a tile flip, ends w
   await press(page,feet[0],isMobile);
   await page.waitForTimeout(400);
   await press(page,feet[1],isMobile);
+  await press(page,'Confirm setup',isMobile);
 
   const mine=page.getByRole('button',{name:/ of (Ivory|Walnut) · Ana \(.*\) on [A-F][1-6]: /});
   const actions=page.getByRole('button',{name:/^(Capture on|Strike|Move to|Command the) /});
   const drawTroop=async()=>{
-    // A tile examined for moves may still own the board's pointer targets.
-    const selection=page.getByRole('button',{name:'Cancel selection',exact:true});
-    if(await selection.isVisible())await press(page,'Cancel selection',isMobile);
-    await press(page,/^Draw a troop from your bag/,isMobile);
+    await press(page,/^Draw a troop \(/,isMobile);
     await press(page,/^Place the new troop on /,isMobile);
   };
   let flipped=false,turns=0,draws=0;
@@ -80,7 +78,7 @@ test('Flipside Lords: a full game against the computer, with a tile flip, ends w
       }
       flipped=true;
     }
-    const draw=page.getByRole('button',{name:/^Draw a troop from your bag/});
+    const draw=page.getByRole('button',{name:/^Draw a troop \(/});
     if(turns%3===0&&await draw.count()){
       await expect(draw.first()).toBeEnabled({timeout:15000});
       await drawTroop();draws++;

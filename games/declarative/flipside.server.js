@@ -120,7 +120,7 @@ function flSeat(ctx, playerId) {
 }
 function flCopy(s) { return JSON.parse(JSON.stringify(s)); }
 function flSame(a, b) {
-  return a.action === b.action && a.to === b.to && (a.from === undefined || a.from === b.from) && (a.via === undefined || a.via === b.via);
+  return a.action === b.action && a.to === b.to && a.from === b.from && a.via === b.via;
 }
 function flPayouts(ctx, winner) {
   var humans = ctx.players.filter(function (p) { return p.kind === 'human' && p.active !== false; }), out = {}, pot = ctx.pot || 0;
