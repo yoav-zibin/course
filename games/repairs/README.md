@@ -2698,3 +2698,26 @@ The home labels sit on solid dark panels, the point numbers are light over
 the colored triangles, and the direction arrows are dark over the tan board.
 
 [gul-bara-v3]: https://buildplay.fun/games/94efc481-08f8-4e35-82f8-b6a499849c04/versions/3
+
+### Card Foundry v3
+
+Export the server rules, presentation reducer and English interface
+instructions from the [pinned v2 package][card-foundry-v2] as `server.js`,
+`ui.js` and `ui_instructions.txt`. Save the remainder of the declarative UI,
+the seven authored translations, the visibility flag and the approved
+examples with schemas from the original authored package as
+`presentation.json`, `translations.json`, `all_state_public.json` and
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and one trailing newline
+per file. Apply [card-foundry-v2.patch](card-foundry-v2.patch) with
+`patch -p1`. The current authored package is [card_foundry.json](../declarative/card_foundry.json).
+
+Edit the suggested name and pick a named power. The table identifies the
+active player, highlights playable cards, previews their point gains, and
+shows the shared bank, last play and final scores. Computer players consider
+the available point gains. The open table advances directly in pass-and-play.
+BuildPlay keeps three or four seats, one forged card per player, reusable
+shared cards, three fixed powers, and 16 total actions. [Riff Conner’s
+rules][card-foundry-conner] document the free-form game that inspired it.
+
+[card-foundry-v2]: https://buildplay.fun/games/1b234916-bafd-4a3d-9622-211cc199a403/versions/2
+[card-foundry-conner]: https://www.math.stonybrook.edu/~gaston/barbelith/bwcards.pdf
