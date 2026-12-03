@@ -9,8 +9,8 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Each side has a king (K, one square any way), a gold general (GD, one square any way except the back diagonals), a silver general (SV, one square forward or diagonally), a rook (RK, slides along ranks and files), a bishop (BI, slides diagonally) and one pawn (PA, one square forward). Players alternate moving a piece or dropping a captured piece onto any empty square; captured pieces change sides and are held in hand, unpromoted. A pawn may not be dropped on the far rank, nor into a file that already holds your unpromoted pawn. Moving a silver, rook, bishop or pawn into the far rank lets it promote (a pawn arriving there must): a promoted silver or pawn moves as a gold, the rook gains the diagonal steps and becomes DK, the bishop gains the straight steps and becomes DH. Win by capturing the enemy king or by leaving your opponent no legal move. If 300 plies pass with no winner, the game is drawn.",
-  "ui_instructions": "Tap a piece on the board or in your reserve, then tap a highlighted destination. Choose whether to promote when asked.",
+  "rules": "Each side has a king (K, one square any way), a gold general (GD, one square any way except the back diagonals), a silver general (SV, one square forward or diagonally), a rook (RK, slides along ranks and files), a bishop (BI, slides diagonally) and one pawn (PA, one square forward). Players alternate moving a piece or dropping a captured piece onto any empty square; captured pieces change sides and are held in hand, unpromoted. A pawn may not be dropped on the far rank, nor into a file that already holds your unpromoted pawn. Moving a silver, rook, bishop or pawn into the far rank lets it promote (a pawn arriving there must): a promoted silver or pawn moves as a gold, the rook gains the diagonal steps and becomes DK, the bishop gains the straight steps and becomes DH. Win by capturing the enemy king or by leaving your opponent no legal move. If 300 plies pass with no winner, the game is drawn. Silver, rook and bishop may also promote when moving out of the far rank. The bottom side moves first. Each pawn starts one square in front of its king.",
+  "ui_instructions": "Select an outlined piece on the board or in your reserve, then select a marked square. You can also drag the piece there. A corner dot marks a capture. If promotion is optional, choose Promote or Keep current rank.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Drop captured pieces back in, and hunt the king.</p>",
     "text": "Drop captured pieces back in, and hunt the king."
@@ -65,16 +65,16 @@
             "1SV",
             "1GD",
             "1K",
+            "",
+            "",
+            "",
+            "",
             "1PA",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "0PA",
+            "",
+            "",
+            "",
+            "",
             "",
             "",
             "",
@@ -91,6 +91,13 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": 15,
+            "piece": null,
+            "promote": false,
+            "to": 10
+          },
           "over": false,
           "plies": 1,
           "seat": 1,
@@ -106,16 +113,16 @@
             "1SV",
             "1GD",
             "1K",
+            "",
+            "",
+            "",
+            "",
             "1PA",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "0PA",
+            "",
+            "",
+            "",
+            "",
             "",
             "",
             "",
@@ -132,7 +139,32 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": 15,
+            "piece": null,
+            "promote": false,
+            "to": 10
+          },
           "options": [
+            {
+              "from": 0,
+              "piece": null,
+              "promote": false,
+              "to": 5
+            },
+            {
+              "from": 0,
+              "piece": null,
+              "promote": false,
+              "to": 10
+            },
+            {
+              "from": 1,
+              "piece": null,
+              "promote": false,
+              "to": 5
+            },
             {
               "from": 1,
               "piece": null,
@@ -182,28 +214,16 @@
               "to": 8
             },
             {
-              "from": 3,
-              "piece": null,
-              "promote": false,
-              "to": 9
-            },
-            {
               "from": 4,
               "piece": null,
               "promote": false,
               "to": 8
             },
             {
-              "from": 4,
+              "from": 9,
               "piece": null,
               "promote": false,
-              "to": 9
-            },
-            {
-              "from": 5,
-              "piece": null,
-              "promote": false,
-              "to": 10
+              "to": 14
             }
           ],
           "over": false,
@@ -220,16 +240,16 @@
             "1SV",
             "1GD",
             "1K",
+            "",
+            "",
+            "",
+            "",
             "1PA",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "0PA",
+            "",
+            "",
+            "",
+            "",
             "",
             "",
             "",
@@ -246,7 +266,32 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": 15,
+            "piece": null,
+            "promote": false,
+            "to": 10
+          },
           "options": [
+            {
+              "from": 0,
+              "piece": null,
+              "promote": false,
+              "to": 5
+            },
+            {
+              "from": 0,
+              "piece": null,
+              "promote": false,
+              "to": 10
+            },
+            {
+              "from": 1,
+              "piece": null,
+              "promote": false,
+              "to": 5
+            },
             {
               "from": 1,
               "piece": null,
@@ -296,28 +341,16 @@
               "to": 8
             },
             {
-              "from": 3,
-              "piece": null,
-              "promote": false,
-              "to": 9
-            },
-            {
               "from": 4,
               "piece": null,
               "promote": false,
               "to": 8
             },
             {
-              "from": 4,
+              "from": 9,
               "piece": null,
               "promote": false,
-              "to": 9
-            },
-            {
-              "from": 5,
-              "piece": null,
-              "promote": false,
-              "to": 10
+              "to": 14
             }
           ],
           "over": false,
@@ -347,10 +380,10 @@
         ],
         "kind": "initial",
         "move": {
-          "from": 19,
+          "from": 15,
           "piece": null,
           "promote": false,
-          "to": 14
+          "to": 10
         },
         "name": "The pawn steps up",
         "other_player_id": "u2",
@@ -362,21 +395,21 @@
             "1SV",
             "1GD",
             "1K",
+            "",
+            "",
+            "",
+            "",
             "1PA",
             "",
             "",
             "",
             "",
             "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "0PA",
+            "",
+            "",
+            "",
+            "",
             "0K",
             "0GD",
             "0SV",
@@ -400,21 +433,21 @@
             "1SV",
             "1GD",
             "1K",
+            "",
+            "",
+            "",
+            "",
             "1PA",
             "",
             "",
             "",
             "",
             "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "0PA",
+            "",
+            "",
+            "",
+            "",
             "0K",
             "0GD",
             "0SV",
@@ -428,28 +461,16 @@
           ],
           "options": [
             {
-              "from": 19,
+              "from": 15,
               "piece": null,
               "promote": false,
-              "to": 14
-            },
-            {
-              "from": 20,
-              "piece": null,
-              "promote": false,
-              "to": 15
+              "to": 10
             },
             {
               "from": 20,
               "piece": null,
               "promote": false,
               "to": 16
-            },
-            {
-              "from": 21,
-              "piece": null,
-              "promote": false,
-              "to": 15
             },
             {
               "from": 21,
@@ -498,6 +519,30 @@
               "piece": null,
               "promote": false,
               "to": 5
+            },
+            {
+              "from": 23,
+              "piece": null,
+              "promote": false,
+              "to": 19
+            },
+            {
+              "from": 24,
+              "piece": null,
+              "promote": false,
+              "to": 19
+            },
+            {
+              "from": 24,
+              "piece": null,
+              "promote": false,
+              "to": 14
+            },
+            {
+              "from": 24,
+              "piece": null,
+              "promote": false,
+              "to": 9
             }
           ],
           "over": false,
@@ -514,21 +559,21 @@
             "1SV",
             "1GD",
             "1K",
+            "",
+            "",
+            "",
+            "",
             "1PA",
             "",
             "",
             "",
             "",
             "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
             "0PA",
+            "",
+            "",
+            "",
+            "",
             "0K",
             "0GD",
             "0SV",
@@ -542,28 +587,16 @@
           ],
           "options": [
             {
-              "from": 19,
+              "from": 15,
               "piece": null,
               "promote": false,
-              "to": 14
-            },
-            {
-              "from": 20,
-              "piece": null,
-              "promote": false,
-              "to": 15
+              "to": 10
             },
             {
               "from": 20,
               "piece": null,
               "promote": false,
               "to": 16
-            },
-            {
-              "from": 21,
-              "piece": null,
-              "promote": false,
-              "to": 15
             },
             {
               "from": 21,
@@ -612,6 +645,30 @@
               "piece": null,
               "promote": false,
               "to": 5
+            },
+            {
+              "from": 23,
+              "piece": null,
+              "promote": false,
+              "to": 19
+            },
+            {
+              "from": 24,
+              "piece": null,
+              "promote": false,
+              "to": 19
+            },
+            {
+              "from": 24,
+              "piece": null,
+              "promote": false,
+              "to": 14
+            },
+            {
+              "from": 24,
+              "piece": null,
+              "promote": false,
+              "to": 9
             }
           ],
           "over": false,
@@ -680,6 +737,13 @@
             ],
             []
           ],
+          "last_move": {
+            "captured": "PA",
+            "from": 23,
+            "piece": null,
+            "promote": false,
+            "to": 5
+          },
           "over": false,
           "plies": 11,
           "seat": 1,
@@ -723,6 +787,13 @@
             ],
             []
           ],
+          "last_move": {
+            "captured": "PA",
+            "from": 23,
+            "piece": null,
+            "promote": false,
+            "to": 5
+          },
           "options": [
             {
               "from": 4,
@@ -785,6 +856,13 @@
             ],
             []
           ],
+          "last_move": {
+            "captured": "PA",
+            "from": 23,
+            "piece": null,
+            "promote": false,
+            "to": 5
+          },
           "options": [
             {
               "from": 4,
@@ -1103,6 +1181,13 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": -1,
+            "piece": "PA",
+            "promote": false,
+            "to": 12
+          },
           "over": false,
           "plies": 11,
           "seat": 1,
@@ -1144,6 +1229,13 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": -1,
+            "piece": "PA",
+            "promote": false,
+            "to": 12
+          },
           "options": [
             {
               "from": 4,
@@ -1204,6 +1296,13 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": -1,
+            "piece": "PA",
+            "promote": false,
+            "to": 12
+          },
           "options": [
             {
               "from": 4,
@@ -1792,6 +1891,13 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": 6,
+            "piece": null,
+            "promote": true,
+            "to": 1
+          },
           "over": false,
           "plies": 11,
           "seat": 1,
@@ -1833,6 +1939,13 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": 6,
+            "piece": null,
+            "promote": true,
+            "to": 1
+          },
           "options": [
             {
               "from": 4,
@@ -1893,6 +2006,13 @@
             [],
             []
           ],
+          "last_move": {
+            "captured": null,
+            "from": 6,
+            "piece": null,
+            "promote": true,
+            "to": 1
+          },
           "options": [
             {
               "from": 4,
@@ -2226,6 +2346,12 @@
           "seed": 1
         },
         "description": "The rook climbs the file and captures the king.",
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
         "expected_payouts": {
           "u1": 0,
           "u2": 0
@@ -2265,6 +2391,13 @@
             ],
             []
           ],
+          "last_move": {
+            "captured": "K",
+            "from": 9,
+            "piece": null,
+            "promote": false,
+            "to": 4
+          },
           "over": true,
           "plies": 11,
           "seat": 1,
@@ -2306,6 +2439,13 @@
             ],
             []
           ],
+          "last_move": {
+            "captured": "K",
+            "from": 9,
+            "piece": null,
+            "promote": false,
+            "to": 4
+          },
           "options": [],
           "over": true,
           "plies_left": 289,
@@ -2349,6 +2489,13 @@
             ],
             []
           ],
+          "last_move": {
+            "captured": "K",
+            "from": 9,
+            "piece": null,
+            "promote": false,
+            "to": 4
+          },
           "options": [],
           "over": true,
           "plies_left": 289,
@@ -2650,12 +2797,6 @@
           "winner": null,
           "winner_name": null,
           "your_seat": 1
-        },
-        "expected_outcome": {
-          "kind": "win",
-          "winner_ids": [
-            "u1"
-          ]
         }
       }
     ],
@@ -2719,6 +2860,46 @@
           "minItems": 2,
           "type": "array"
         },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "captured": {
+              "maxLength": 3,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "from": {
+              "maximum": 24,
+              "minimum": -1,
+              "type": "integer"
+            },
+            "piece": {
+              "maxLength": 2,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "promote": {
+              "type": "boolean"
+            },
+            "to": {
+              "maximum": 24,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "piece",
+            "promote",
+            "captured"
+          ],
+          "type": "object"
+        },
         "over": {
           "type": "boolean"
         },
@@ -2779,6 +2960,46 @@
           "maxItems": 2,
           "minItems": 2,
           "type": "array"
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "captured": {
+              "maxLength": 3,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "from": {
+              "maximum": 24,
+              "minimum": -1,
+              "type": "integer"
+            },
+            "piece": {
+              "maxLength": 2,
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "promote": {
+              "type": "boolean"
+            },
+            "to": {
+              "maximum": 24,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "piece",
+            "promote",
+            "captured"
+          ],
+          "type": "object"
         },
         "options": {
           "items": {
@@ -2864,110 +3085,169 @@
       "type": "object"
     }
   },
-  "server_code": "\nconst CFG = {\"W\": 5, \"H\": 5, \"zone\": 1, \"budget\": 300, \"royal\": \"K\", \"try_rule\": false, \"promotable\": [\"BI\", \"PA\", \"RK\", \"SV\"]};\nconst TABLES = {\"K\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"QU\": {\"slides\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"LN\": {\"leaps\": [[-2, -2], [-2, -1], [-2, 0], [-2, 1], [-2, 2], [-1, -2], [-1, -1], [-1, 0], [-1, 1], [-1, 2], [0, -2], [0, -1], [0, 1], [0, 2], [1, -2], [1, -1], [1, 0], [1, 1], [1, 2], [2, -2], [2, -1], [2, 0], [2, 1], [2, 2]]}, \"KR\": {\"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 1]], \"leaps\": [[-2, 0], [2, 0], [0, -2], [0, 2]]}, \"PH\": {\"steps\": [[-1, 0], [1, 0], [0, -1], [0, 1]], \"leaps\": [[-2, -2], [-2, 2], [2, -2], [2, 2]]}, \"DE\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1]]}, \"FL\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]]}, \"BT\": {\"steps\": [[-1, -1], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"CG\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, 0]]}, \"IG\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1]]}, \"SG\": {\"steps\": [[-1, -1], [-1, 1]]}, \"WG\": {\"steps\": [[-1, -1], [-1, 1], [0, -1], [0, 1]]}, \"TG\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 1]]}, \"EG\": {\"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 0], [1, 1]]}, \"GD\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, 0]]}, \"SV\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 1]]}, \"KN\": {\"leaps\": [[-2, -1], [-2, 1]]}, \"LA\": {\"slides\": [[-1, 0]]}, \"PA\": {\"steps\": [[-1, 0]]}, \"GB\": {\"steps\": [[-1, 0], [1, 0]]}, \"VM\": {\"slides\": [[-1, 0], [1, 0]], \"steps\": [[0, -1], [0, 1]]}, \"HM\": {\"slides\": [[0, -1], [0, 1]], \"steps\": [[-1, 0], [1, 0]]}, \"RK\": {\"slides\": [[-1, 0], [1, 0], [0, -1], [0, 1]]}, \"BI\": {\"slides\": [[-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"DK\": {\"slides\": [[-1, 0], [1, 0], [0, -1], [0, 1]], \"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"DH\": {\"slides\": [[-1, -1], [-1, 1], [1, -1], [1, 1]], \"steps\": [[-1, 0], [1, 0], [0, -1], [0, 1]]}, \"CP\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"FB\": {\"slides\": [[-1, 0], [1, 0], [0, -1], [0, 1]], \"steps\": [[-1, -1], [-1, 1]]}, \"FO\": {\"slides\": [[-1, 0], [1, 0], [-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"GF\": {\"steps\": [[-1, 0], [1, 0], [0, -1], [0, 1]]}, \"EL\": {\"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"CH\": {\"steps\": [[-1, 0]]}, \"HN\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, 0]]}};\nconst PROMOTE = {\"SV\": \"+SV\", \"KN\": \"+KN\", \"LA\": \"+LA\", \"PA\": \"+PA\", \"SG\": \"+SG\", \"WG\": \"+WG\", \"TG\": \"+TG\", \"EG\": \"+EG\", \"IG\": \"+IG\", \"RK\": \"DK\", \"BI\": \"DH\", \"FL\": \"BI\", \"DE\": \"CP\", \"KR\": \"LN\", \"PH\": \"QU\", \"CG\": \"VM\", \"VM\": \"FO\", \"HM\": \"FB\", \"BT\": \"FB\", \"GB\": \"FO\", \"CH\": \"HN\"};\nconst DEMOTE = {\"DK\": \"RK\", \"DH\": \"BI\", \"CP\": \"DE\", \"FB\": \"HM\", \"FO\": \"VM\", \"LN\": \"LN\", \"QU\": \"QU\"};\nconst DEAD = {\"PA\": 1, \"LA\": 1, \"KN\": 2, \"CH\": 1};\nconst PROMO_GOLD = new Set([\"+EG\", \"+IG\", \"+KN\", \"+LA\", \"+PA\", \"+SG\", \"+SV\", \"+TG\", \"+WG\"]);\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction parseCell(cell) {\n  if (!cell) return null;\n  const owner = Number(cell[0]);\n  let rest = cell.slice(1);\n  let prom = false;\n  if (rest.startsWith(\"+\")) { prom = true; rest = rest.slice(1); }\n  return [owner, rest, prom];\n}\nfunction tableFor(ptype, prom) {\n  if (prom && PROMO_GOLD.has(\"+\" + ptype)) return TABLES[\"GD\"];\n  return TABLES[ptype];\n}\nfunction distFar(row, seat) { return seat === 0 ? row : CFG.H - 1 - row; }\nfunction targets(state, idx) {\n  const cells = state.cells;\n  const W = CFG.W, H = CFG.H;\n  const pc = parseCell(cells[idx]);\n  const owner = pc[0], ptype = pc[1], prom = pc[2];\n  const table = tableFor(ptype, prom);\n  const r = Math.floor(idx / W), c = idx % W;\n  const flip = owner === 0 ? 1 : -1;\n  const out = [];\n  const tryAdd = (nr, nc) => {\n    if (nr < 0 || nr >= H || nc < 0 || nc >= W) return;\n    const t = cells[nr * W + nc];\n    if (!t || parseCell(t)[0] !== owner) out.push(nr * W + nc);\n  };\n  for (const [dr, dc] of table.steps || []) tryAdd(r + dr * flip, c + dc);\n  for (const [dr, dc] of table.leaps || []) tryAdd(r + dr * flip, c + dc);\n  for (const [dr, dc] of table.slides || []) {\n    let nr = r + dr * flip, nc = c + dc;\n    while (nr >= 0 && nr < H && nc >= 0 && nc < W) {\n      const t = cells[nr * W + nc];\n      if (!t) out.push(nr * W + nc);\n      else {\n        if (parseCell(t)[0] !== owner) out.push(nr * W + nc);\n        break;\n      }\n      nr += dr * flip;\n      nc += dc;\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  const W = CFG.W, H = CFG.H, zone = CFG.zone;\n  const moves = [];\n  state.cells.forEach((cell, idx) => {\n    if (!cell) return;\n    const pc = parseCell(cell);\n    if (pc[0] !== seat) return;\n    const ptype = pc[1], prom = pc[2];\n    const r = Math.floor(idx / W);\n    const fromZone = distFar(r, seat) < zone;\n    for (const to of targets(state, idx)) {\n      const tr = Math.floor(to / W);\n      const toZone = distFar(tr, seat) < zone;\n      if (!prom && CFG.promotable.includes(ptype)) {\n        const need = DEAD[ptype] || 0;\n        if (distFar(tr, seat) < need) {\n          moves.push({ from: idx, to, piece: null, promote: true });\n        } else if (fromZone || toZone) {\n          moves.push({ from: idx, to, piece: null, promote: false });\n          moves.push({ from: idx, to, piece: null, promote: true });\n        } else {\n          moves.push({ from: idx, to, piece: null, promote: false });\n        }\n      } else {\n        moves.push({ from: idx, to, piece: null, promote: false });\n      }\n    }\n  });\n  const hand = state.hands[seat];\n  for (const ptype of [...new Set(hand)].sort()) {\n    const need = DEAD[ptype] || 0;\n    for (let to = 0; to < W * H; to++) {\n      if (state.cells[to]) continue;\n      const tr = Math.floor(to / W), tc = to % W;\n      if (distFar(tr, seat) < need) continue;\n      if (ptype === \"PA\" || ptype === \"CH\") {\n        let blocked = false;\n        for (let rr = 0; rr < H; rr++) if (state.cells[rr * W + tc] === String(seat) + ptype) { blocked = true; break; }\n        if (blocked) continue;\n      }\n      moves.push({ from: -1, to, piece: ptype, promote: false });\n    }\n  }\n  return moves;\n}\nfunction sameMove(a, b) {\n  return a.from === b.from && a.to === b.to && a.piece === b.piece && a.promote === b.promote;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: {\"cells\":[\"1RK\",\"1BI\",\"1SV\",\"1GD\",\"1K\",\"1PA\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"0PA\",\"0K\",\"0GD\",\"0SV\",\"0BI\",\"0RK\"],\"hands\":[[],[]],\"seat\":0,\"winner\":null,\"over\":false,\"draw\":false,\"plies\":0}, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells,\n      hands: state.hands,\n      seat: state.seat,\n      your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: CFG.budget - state.plies,\n      options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    let capturedRoyal = false;\n    let movedType = null;\n    if (move.from === -1) {\n      const hi = st.hands[seat].indexOf(move.piece);\n      st.hands[seat].splice(hi, 1);\n      st.cells[move.to] = String(seat) + move.piece;\n      movedType = move.piece;\n    } else {\n      const pc = parseCell(st.cells[move.from]);\n      const ptype = pc[1], prom = pc[2];\n      const target = st.cells[move.to];\n      if (target) {\n        const tp = parseCell(target);\n        const ttype = tp[1], tprom = tp[2];\n        if (ttype === CFG.royal && !tprom) capturedRoyal = true;\n        let handType;\n        if (tprom) handType = ttype;\n        else if (Object.prototype.hasOwnProperty.call(DEMOTE, ttype)) handType = DEMOTE[ttype];\n        else handType = ttype;\n        st.hands[seat].push(handType);\n      }\n      st.cells[move.from] = \"\";\n      let newType = ptype, newProm = prom;\n      if (move.promote && !prom && CFG.promotable.includes(ptype)) {\n        const result = PROMOTE[ptype];\n        if (result.startsWith(\"+\")) newProm = true;\n        else newType = result;\n      }\n      st.cells[move.to] = String(seat) + (newProm ? \"+\" : \"\") + newType;\n      movedType = newType;\n    }\n    const nxt = 1 - seat;\n    st.seat = nxt;\n    if (CFG.try_rule && move.from !== -1 && movedType === CFG.royal) {\n      const tr = Math.floor(move.to / CFG.W);\n      if (distFar(tr, seat) === 0) {\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n    }\n    if (capturedRoyal) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= CFG.budget) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    if (legalMoves(st).length === 0) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[nxt].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    for (const o of opts) {\n      const t = state.cells[o.to];\n      if (t && parseCell(t)[1] === CFG.royal) return o;\n    }\n    for (const o of opts) if (state.cells[o.to]) return o;\n    for (const o of opts) if (o.promote) return o;\n    return opts[0];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst CFG = {\"W\": 5, \"H\": 5, \"zone\": 1, \"budget\": 300, \"royal\": \"K\", \"try_rule\": false, \"promotable\": [\"BI\", \"PA\", \"RK\", \"SV\"]};\nconst TABLES = {\"K\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"QU\": {\"slides\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"LN\": {\"leaps\": [[-2, -2], [-2, -1], [-2, 0], [-2, 1], [-2, 2], [-1, -2], [-1, -1], [-1, 0], [-1, 1], [-1, 2], [0, -2], [0, -1], [0, 1], [0, 2], [1, -2], [1, -1], [1, 0], [1, 1], [1, 2], [2, -2], [2, -1], [2, 0], [2, 1], [2, 2]]}, \"KR\": {\"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 1]], \"leaps\": [[-2, 0], [2, 0], [0, -2], [0, 2]]}, \"PH\": {\"steps\": [[-1, 0], [1, 0], [0, -1], [0, 1]], \"leaps\": [[-2, -2], [-2, 2], [2, -2], [2, 2]]}, \"DE\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1]]}, \"FL\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]]}, \"BT\": {\"steps\": [[-1, -1], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"CG\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, 0]]}, \"IG\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1]]}, \"SG\": {\"steps\": [[-1, -1], [-1, 1]]}, \"WG\": {\"steps\": [[-1, -1], [-1, 1], [0, -1], [0, 1]]}, \"TG\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 1]]}, \"EG\": {\"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 0], [1, 1]]}, \"GD\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, 0]]}, \"SV\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 1]]}, \"KN\": {\"leaps\": [[-2, -1], [-2, 1]]}, \"LA\": {\"slides\": [[-1, 0]]}, \"PA\": {\"steps\": [[-1, 0]]}, \"GB\": {\"steps\": [[-1, 0], [1, 0]]}, \"VM\": {\"slides\": [[-1, 0], [1, 0]], \"steps\": [[0, -1], [0, 1]]}, \"HM\": {\"slides\": [[0, -1], [0, 1]], \"steps\": [[-1, 0], [1, 0]]}, \"RK\": {\"slides\": [[-1, 0], [1, 0], [0, -1], [0, 1]]}, \"BI\": {\"slides\": [[-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"DK\": {\"slides\": [[-1, 0], [1, 0], [0, -1], [0, 1]], \"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"DH\": {\"slides\": [[-1, -1], [-1, 1], [1, -1], [1, 1]], \"steps\": [[-1, 0], [1, 0], [0, -1], [0, 1]]}, \"CP\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]}, \"FB\": {\"slides\": [[-1, 0], [1, 0], [0, -1], [0, 1]], \"steps\": [[-1, -1], [-1, 1]]}, \"FO\": {\"slides\": [[-1, 0], [1, 0], [-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"GF\": {\"steps\": [[-1, 0], [1, 0], [0, -1], [0, 1]]}, \"EL\": {\"steps\": [[-1, -1], [-1, 1], [1, -1], [1, 1]]}, \"CH\": {\"steps\": [[-1, 0]]}, \"HN\": {\"steps\": [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, 0]]}};\nconst PROMOTE = {\"SV\": \"+SV\", \"KN\": \"+KN\", \"LA\": \"+LA\", \"PA\": \"+PA\", \"SG\": \"+SG\", \"WG\": \"+WG\", \"TG\": \"+TG\", \"EG\": \"+EG\", \"IG\": \"+IG\", \"RK\": \"DK\", \"BI\": \"DH\", \"FL\": \"BI\", \"DE\": \"CP\", \"KR\": \"LN\", \"PH\": \"QU\", \"CG\": \"VM\", \"VM\": \"FO\", \"HM\": \"FB\", \"BT\": \"FB\", \"GB\": \"FO\", \"CH\": \"HN\"};\nconst DEMOTE = {\"DK\": \"RK\", \"DH\": \"BI\", \"CP\": \"DE\", \"FB\": \"HM\", \"FO\": \"VM\", \"LN\": \"LN\", \"QU\": \"QU\"};\nconst DEAD = {\"PA\": 1, \"LA\": 1, \"KN\": 2, \"CH\": 1};\nconst PROMO_GOLD = new Set([\"+EG\", \"+IG\", \"+KN\", \"+LA\", \"+PA\", \"+SG\", \"+SV\", \"+TG\", \"+WG\"]);\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction parseCell(cell) {\n  if (!cell) return null;\n  const owner = Number(cell[0]);\n  let rest = cell.slice(1);\n  let prom = false;\n  if (rest.startsWith(\"+\")) { prom = true; rest = rest.slice(1); }\n  return [owner, rest, prom];\n}\nfunction tableFor(ptype, prom) {\n  if (prom && PROMO_GOLD.has(\"+\" + ptype)) return TABLES[\"GD\"];\n  return TABLES[ptype];\n}\nfunction distFar(row, seat) { return seat === 0 ? row : CFG.H - 1 - row; }\nfunction targets(state, idx) {\n  const cells = state.cells;\n  const W = CFG.W, H = CFG.H;\n  const pc = parseCell(cells[idx]);\n  const owner = pc[0], ptype = pc[1], prom = pc[2];\n  const table = tableFor(ptype, prom);\n  const r = Math.floor(idx / W), c = idx % W;\n  const flip = owner === 0 ? 1 : -1;\n  const out = [];\n  const tryAdd = (nr, nc) => {\n    if (nr < 0 || nr >= H || nc < 0 || nc >= W) return;\n    const t = cells[nr * W + nc];\n    if (!t || parseCell(t)[0] !== owner) out.push(nr * W + nc);\n  };\n  for (const [dr, dc] of table.steps || []) tryAdd(r + dr * flip, c + dc);\n  for (const [dr, dc] of table.leaps || []) tryAdd(r + dr * flip, c + dc);\n  for (const [dr, dc] of table.slides || []) {\n    let nr = r + dr * flip, nc = c + dc;\n    while (nr >= 0 && nr < H && nc >= 0 && nc < W) {\n      const t = cells[nr * W + nc];\n      if (!t) out.push(nr * W + nc);\n      else {\n        if (parseCell(t)[0] !== owner) out.push(nr * W + nc);\n        break;\n      }\n      nr += dr * flip;\n      nc += dc;\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  const W = CFG.W, H = CFG.H, zone = CFG.zone;\n  const moves = [];\n  state.cells.forEach((cell, idx) => {\n    if (!cell) return;\n    const pc = parseCell(cell);\n    if (pc[0] !== seat) return;\n    const ptype = pc[1], prom = pc[2];\n    const r = Math.floor(idx / W);\n    const fromZone = distFar(r, seat) < zone;\n    for (const to of targets(state, idx)) {\n      const tr = Math.floor(to / W);\n      const toZone = distFar(tr, seat) < zone;\n      if (!prom && CFG.promotable.includes(ptype)) {\n        const need = DEAD[ptype] || 0;\n        if (distFar(tr, seat) < need) {\n          moves.push({ from: idx, to, piece: null, promote: true });\n        } else if (fromZone || toZone) {\n          moves.push({ from: idx, to, piece: null, promote: false });\n          moves.push({ from: idx, to, piece: null, promote: true });\n        } else {\n          moves.push({ from: idx, to, piece: null, promote: false });\n        }\n      } else {\n        moves.push({ from: idx, to, piece: null, promote: false });\n      }\n    }\n  });\n  const hand = state.hands[seat];\n  for (const ptype of [...new Set(hand)].sort()) {\n    const need = DEAD[ptype] || 0;\n    for (let to = 0; to < W * H; to++) {\n      if (state.cells[to]) continue;\n      const tr = Math.floor(to / W), tc = to % W;\n      if (distFar(tr, seat) < need) continue;\n      if (ptype === \"PA\" || ptype === \"CH\") {\n        let blocked = false;\n        for (let rr = 0; rr < H; rr++) if (state.cells[rr * W + tc] === String(seat) + ptype) { blocked = true; break; }\n        if (blocked) continue;\n      }\n      moves.push({ from: -1, to, piece: ptype, promote: false });\n    }\n  }\n  return moves;\n}\nfunction sameMove(a, b) {\n  return a.from === b.from && a.to === b.to && a.piece === b.piece && a.promote === b.promote;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: {\"cells\":[\"1RK\",\"1BI\",\"1SV\",\"1GD\",\"1K\",\"\",\"\",\"\",\"\",\"1PA\",\"\",\"\",\"\",\"\",\"\",\"0PA\",\"\",\"\",\"\",\"\",\"0K\",\"0GD\",\"0SV\",\"0BI\",\"0RK\"],\"hands\":[[],[]],\"seat\":0,\"winner\":null,\"over\":false,\"draw\":false,\"plies\":0}, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells,\n      ...(state.last_move ? {last_move: state.last_move} : {}),\n      hands: state.hands,\n      seat: state.seat,\n      your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: CFG.budget - state.plies,\n      options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    st.last_move = {from: move.from, to: move.to, piece: move.piece, promote: move.promote,\n      captured: state.cells[move.to] ? state.cells[move.to].slice(1) : null};\n    let capturedRoyal = false;\n    let movedType = null;\n    if (move.from === -1) {\n      const hi = st.hands[seat].indexOf(move.piece);\n      st.hands[seat].splice(hi, 1);\n      st.cells[move.to] = String(seat) + move.piece;\n      movedType = move.piece;\n    } else {\n      const pc = parseCell(st.cells[move.from]);\n      const ptype = pc[1], prom = pc[2];\n      const target = st.cells[move.to];\n      if (target) {\n        const tp = parseCell(target);\n        const ttype = tp[1], tprom = tp[2];\n        if (ttype === CFG.royal && !tprom) capturedRoyal = true;\n        let handType;\n        if (tprom) handType = ttype;\n        else if (Object.prototype.hasOwnProperty.call(DEMOTE, ttype)) handType = DEMOTE[ttype];\n        else handType = ttype;\n        st.hands[seat].push(handType);\n      }\n      st.cells[move.from] = \"\";\n      let newType = ptype, newProm = prom;\n      if (move.promote && !prom && CFG.promotable.includes(ptype)) {\n        const result = PROMOTE[ptype];\n        if (result.startsWith(\"+\")) newProm = true;\n        else newType = result;\n      }\n      st.cells[move.to] = String(seat) + (newProm ? \"+\" : \"\") + newType;\n      movedType = newType;\n    }\n    const nxt = 1 - seat;\n    st.seat = nxt;\n    if (CFG.try_rule && move.from !== -1 && movedType === CFG.royal) {\n      const tr = Math.floor(move.to / CFG.W);\n      if (distFar(tr, seat) === 0) {\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n    }\n    if (capturedRoyal) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= CFG.budget) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    if (legalMoves(st).length === 0) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[nxt].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    for (const o of opts) {\n      const t = state.cells[o.to];\n      if (t && parseCell(t)[1] === CFG.royal) return o;\n    }\n    for (const o of opts) if (state.cells[o.to]) return o;\n    for (const o of opts) if (o.promote) return o;\n    return opts[0];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 460,
-      "height": 682,
-      "camera_controls": false
+      "width": 428,
+      "height": 637,
+      "camera_controls": true
     },
     "boards": [
       {
-        "id": "background",
+        "id": "table",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 460,
-        "height": 682,
-        "color": "#28363c",
-        "line_color": "#28363c"
+        "width": 428,
+        "height": 637,
+        "color": "#172f35",
+        "line_color": "#172f35"
       },
       {
-        "id": "board_0",
+        "id": "board",
         "kind": "grid",
-        "x": 30.0,
-        "y": 163,
-        "width": 400,
-        "height": 400,
-        "rows": 5,
+        "x": 20,
+        "y": 134,
+        "width": 380,
+        "height": 380,
         "columns": 5,
-        "color": "#d5aa74",
-        "alternate_color": "#c49a68",
-        "line_color": "#865c46"
+        "rows": 5,
+        "color": "#a67951",
+        "alternate_color": "#896044",
+        "line_color": "#60412d"
       }
     ],
     "piece_types": {
-      "piece": {
+      "bottom_piece": {
         "shape": "rect",
-        "width": 63.2,
-        "height": 63.2,
-        "color": "#f9e3b6",
-        "font_size": 37,
-        "text_color": "#252931"
+        "width": 61,
+        "height": 61,
+        "color": "#ffe1a9",
+        "font_size": 27,
+        "text_color": "#11282d"
       },
-      "opponent": {
+      "top_piece": {
         "shape": "rect",
-        "width": 63.2,
-        "height": 63.2,
-        "color": "#cbdbae",
-        "font_size": 37,
-        "text_color": "#252931"
+        "width": 61,
+        "height": 61,
+        "color": "#bfe4ed",
+        "font_size": 27,
+        "text_color": "#11282d"
+      },
+      "bottom_hand": {
+        "shape": "rect",
+        "width": 61,
+        "height": 45,
+        "color": "#ffe1a9",
+        "font_size": 20,
+        "text_color": "#11282d"
+      },
+      "top_hand": {
+        "shape": "rect",
+        "width": 61,
+        "height": 45,
+        "color": "#bfe4ed",
+        "font_size": 20,
+        "text_color": "#11282d"
+      },
+      "available": {
+        "shape": "rect",
+        "width": 68,
+        "height": 68,
+        "color": "#173f35",
+        "font_size": 16,
+        "text_color": "#11282d"
       },
       "selected": {
         "shape": "rect",
-        "width": 78,
-        "height": 78,
-        "color": "#efcd80",
-        "font_size": 46,
-        "text_color": "#231f27"
+        "width": 71,
+        "height": 71,
+        "color": "#a6ffc8",
+        "font_size": 16,
+        "text_color": "#11282d"
       },
-      "hint": {
-        "shape": "circle",
-        "width": 53.6,
-        "height": 53.6,
-        "color": "#87bb9c",
-        "font_size": 32,
-        "text_color": "#231f27"
-      },
-      "hand": {
+      "hand_available": {
         "shape": "rect",
-        "width": 34,
-        "height": 34,
-        "color": "#edd3a5",
-        "font_size": 20,
-        "text_color": "#231f27"
+        "width": 68,
+        "height": 51,
+        "color": "#2e8d66",
+        "font_size": 16,
+        "text_color": "#11282d"
       },
       "hand_selected": {
         "shape": "rect",
-        "width": 34,
-        "height": 34,
-        "color": "#8cc6a3",
-        "font_size": 20,
-        "text_color": "#231f27"
+        "width": 70,
+        "height": 52,
+        "color": "#a6ffc8",
+        "font_size": 16,
+        "text_color": "#11282d"
+      },
+      "recent": {
+        "shape": "rect",
+        "width": 73,
+        "height": 73,
+        "color": "#d8a85a",
+        "font_size": 16,
+        "text_color": "#11282d"
+      },
+      "chosen": {
+        "shape": "rect",
+        "width": 73,
+        "height": 73,
+        "color": "#a6ffc8",
+        "font_size": 16,
+        "text_color": "#11282d"
+      },
+      "hint": {
+        "shape": "circle",
+        "width": 24,
+        "height": 24,
+        "color": "#a6ffc8",
+        "font_size": 16,
+        "text_color": "#11282d"
+      },
+      "capture_hint": {
+        "shape": "circle",
+        "width": 16,
+        "height": 16,
+        "color": "#a6ffc8",
+        "font_size": 16,
+        "text_color": "#11282d"
       }
     },
     "strings": {
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_the_game_is_over": "the game is over",
-      "title": "Minishogi",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
-      "board_draw": "Draw",
       "board_finished": "Game over",
-      "shogi_from": "Select piece on {square}",
       "shogi_to": "Move to {square}",
       "shogi_clear": "Clear selection",
       "shogi_drop": "Select {piece} from hand",
       "shogi_promote": "Promote",
-      "shogi_plain": "Keep current rank"
+      "shogi_plain": "Keep current rank",
+      "shogi_top": "Top side",
+      "shogi_bottom": "Bottom side",
+      "shogi_preview": "Minishogi",
+      "shogi_turn": "{name} to move",
+      "shogi_reserve": "{name} · reserve",
+      "shogi_empty": "No captured pieces",
+      "shogi_select": "Select a highlighted piece",
+      "shogi_destination": "Select a marked square",
+      "shogi_choice": "Choose whether to promote",
+      "shogi_piece": "{name} · {piece} on {square}",
+      "shogi_king_taken": "King captured",
+      "shogi_no_move": "Opponent has no legal move",
+      "shogi_limit": "Draw · 300 turns played",
+      "shogi_dropped": "Dropped {piece} on {square}",
+      "shogi_capture": "Captured {piece}",
+      "shogi_promoted": "Promoted"
     },
-    "ui_code": "const BOARD = {\"columns\": 5, \"rows\": 5, \"unit\": 80, \"width\": 460, \"height\": 682, \"left\": 30.0, \"top\": 163, \"names\": [], \"countedHands\": false};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Minishogi\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"shogi_from\": \"Select piece on {square}\", \"shogi_to\": \"Move to {square}\", \"shogi_clear\": \"Clear selection\", \"shogi_drop\": \"Select {piece} from hand\", \"shogi_promote\": \"Promote\", \"shogi_plain\": \"Keep current rank\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {columns, rows, unit, width, height, left, top, names, countedHands} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const options = active ? (view.choices || view.legal || view.options || []) : [];\n    const drop = choice => choice.type === 'drop' || choice.from === -1;\n    const code = choice => choice.piece ?? choice.drop;\n    const keyFor = choice => drop(choice) ? `drop_${code(choice)}` : `from_0_${choice.from}`;\n    const slides = options.filter(choice => Number.isInteger(choice.to));\n    const sources = new Set(slides.map(keyFor));\n    const prior = previous?.turn === state.move_count && previous?.seat === seat ? previous : null;\n    const local = {turn: state.move_count, seat,\n      source: sources.has(prior?.source) ? prior.source : null,\n      destination: sources.has(prior?.source) ? prior.destination : null, resign: prior?.resign === true};\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    if (sources.has(event)) {\n      local.source = local.source === event ? null : event;\n      local.destination = null;\n      local.resign = false;\n    }\n    const sourceMoves = slides.filter(choice => keyFor(choice) === local.source);\n    const destination = /^to_0_(\\d+)$/.exec(event);\n    if (destination) {\n      const choices = sourceMoves.filter(choice => choice.to === Number(destination[1]));\n      if (choices.length) {\n        local.destination = Number(destination[1]);\n        if (choices.length === 1) makeMove = choices[0];\n      }\n    }\n    if (event === 'clear') {\n      local.source = null;\n      local.destination = null;\n      local.resign = false;\n    }\n    const choices = sourceMoves.filter(choice => choice.to === local.destination);\n    if (/^choose_\\d+$/.test(event)) makeMove = choices[Number(event.slice(7))];\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#f3ead9') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const piece = (id, type, board, position, text, rotation) =>\n      scene.pieces.push({id, type, board, position, ...(text ? {text} : {}),\n        ...(rotation ? {rotation} : {})});\n    const target = (id, board, position, size, aria_label) =>\n      scene.targets.push({id, board, position, hit_area: {x: 0, y: 0, width: size, height: size},\n        color: '#00000000', aria_label});\n    const position = point => ({x: (point % columns + 0.5) * unit,\n      y: (Math.floor(point / columns) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % columns) + (rows - Math.floor(point / columns));\n    const valueName = value => typeof value === 'string' ? value : names[Math.abs(value)] || String(value);\n    label('title', text('title'), 22, 18, 30);\n    const name = state.players?.[state.turn_of_player_indices?.[0]]?.name;\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 56);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 56);\n    }\n    const destinations = new Set(sourceMoves.map(choice => choice.to));\n    for (const [point, raw] of (view.cells || view.board || []).entries()) {\n      const pos = position(point);\n      const source = `from_0_${point}`;\n      const landing = destinations.has(point);\n      if (local.source === source || local.destination === point) piece('selected_' + point, 'selected', 'board_0', pos);\n      if (landing) piece('hint_' + point, 'hint', 'board_0', pos);\n      if (raw) {\n        const owner = typeof raw === 'string' ? Number(raw[0]) : raw > 0 ? 0 : 1;\n        const value = typeof raw === 'string' ? raw.slice(1) : raw;\n        piece('piece_' + point, owner ? 'opponent' : 'piece', 'board_0', pos, valueName(value), owner ? 180 : 0);\n      }\n      if (landing || sources.has(source)) {\n        target(landing ? `to_0_${point}` : source, 'board_0', pos, unit - 1,\n          text(landing ? 'shogi_to' : 'shogi_from', {square: coordinate(point)}));\n      }\n    }\n    for (let i = 0; i < columns; i++) {\n      label('file_' + i, String.fromCharCode(97 + i), left + (i + 0.5) * unit - 3, top + rows * unit + 5, 13);\n    }\n    const hands = (view.hands || []).map(values => {\n      const types = new Map();\n      for (const [i, value] of values.entries()) {\n        if (countedHands) {\n          if (value > 0) types.set(i + 2, value);\n        } else types.set(value, (types.get(value) || 0) + 1);\n      }\n      return [...types.entries()];\n    });\n    for (const [owner, hand] of hands.entries()) {\n      const belongs = owner === seat;\n      const y = owner ? 109 : height - 44;\n      hand.forEach(([value, count], index) => {\n        const pos = {x: 25 + 22 + (index % 11) * ((width - 55) / 11),\n          y: y + (owner ? 1 : -1) * Math.floor(index / 11) * 36};\n        const source = `drop_${value}`;\n        const signedSource = typeof value === 'number' && owner === 1 ? `drop_${-value}` : source;\n        const action = sources.has(source) ? source : signedSource;\n        const chosen = local.source === action && belongs;\n        piece(`hand_${owner}_${index}`, chosen ? 'hand_selected' : 'hand', 'background', pos,\n          valueName(value) + (count > 1 ? `·${count}` : ''));\n        if (belongs && sources.has(action)) target(action, 'background', pos, 36,\n          text('shogi_drop', {piece: valueName(value)}));\n      });\n    }\n    if (choices.length > 1) choices.forEach((choice, i) =>\n      control('choose_' + i, text(choice.promote ? 'shogi_promote' : 'shogi_plain')));\n    if (local.source || local.resign) control('clear', text('shogi_clear'));\n    for (const choice of options.filter(choice => !Number.isInteger(choice.to))) {\n      if (!strings[choice.type]) continue;\n      if (choice.type === 'resign') {\n        if (event === 'resign') local.resign = true;\n        if (event === 'confirm' && local.resign) makeMove = choice;\n        control(local.resign ? 'confirm' : 'resign', text(local.resign ? 'confirm' : 'resign'));\n      } else {\n        control(choice.type, text(choice.type));\n        if (event === choice.type) makeMove = choice;\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"board_wins\": \"{name} wins\", \"board_finished\": \"Game over\", \"shogi_to\": \"Move to {square}\", \"shogi_clear\": \"Clear selection\", \"shogi_drop\": \"Select {piece} from hand\", \"shogi_promote\": \"Promote\", \"shogi_plain\": \"Keep current rank\", \"shogi_top\": \"Top side\", \"shogi_bottom\": \"Bottom side\", \"shogi_preview\": \"Minishogi\", \"shogi_turn\": \"{name} to move\", \"shogi_reserve\": \"{name} · reserve\", \"shogi_empty\": \"No captured pieces\", \"shogi_select\": \"Select a highlighted piece\", \"shogi_destination\": \"Select a marked square\", \"shogi_choice\": \"Choose whether to promote\", \"shogi_piece\": \"{name} · {piece} on {square}\", \"shogi_king_taken\": \"King captured\", \"shogi_no_move\": \"Opponent has no legal move\", \"shogi_limit\": \"Draw · 300 turns played\", \"shogi_dropped\": \"Dropped {piece} on {square}\", \"shogi_capture\": \"Captured {piece}\", \"shogi_promoted\": \"Promoted\"};\n\nconst CELL = 76;\nconst HAND_ORDER = [\"PA\", \"GD\", \"SV\", \"BI\", \"RK\"];\nconst position = point => ({x: (point % 5 + 0.5) * CELL, y: (Math.floor(point / 5) + 0.5) * CELL});\nconst square = point => String.fromCharCode(97 + point % 5) + (5 - Math.floor(point / 5));\nconst handPosition = (owner, type) => ({x: 51 + HAND_ORDER.indexOf(type) * CELL, y: owner ? 106 : 578});\nconst targetId = to => \"to_\" + to;\nconst boardId = from => \"piece_\" + from;\nconst handId = (owner, type) => \"hand_\" + owner + \"_\" + type;\nconst sourceId = (move, seat) => move.from < 0 ? handId(seat, move.piece) : boardId(move.from);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === \"ongoing\" && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const playerName = index => {\n      const name = state.players?.[index]?.name || (view.winner === index && view.winner_name) ||\n        text(index ? \"shogi_top\" : \"shogi_bottom\");\n      const chars = Array.from(name);\n      return chars.length > 23 ? chars.slice(0, 22).join(\"\") + \"…\" : name;\n    };\n    const movesBySource = new Map();\n    for (const move of (active ? view.options || [] : [])) {\n      const id = sourceId(move, seat);\n      if (!movesBySource.has(id)) movesBySource.set(id, []);\n      movesBySource.get(id).push(move);\n    }\n    const sameTurn = previous && previous.turn === state.move_count && previous.seat === seat;\n    const source = sameTurn && movesBySource.has(previous.source) ? previous.source : null;\n    const local = {turn: state.move_count, seat, source, to: source ? previous.to : null};\n    const event = active ? message.event : null;\n    let makeMove;\n\n    function land(id, destination) {\n      const moves = movesBySource.get(id)?.filter(move => targetId(move.to) === destination) || [];\n      if (moves.length === 1) makeMove = moves[0];\n      if (moves.length > 1) {\n        local.source = id;\n        local.to = moves[0].to;\n      }\n    }\n    if (event?.type === \"tap\") {\n      if (event.id === \"clear\") {\n        local.source = null;\n        local.to = null;\n      } else if (movesBySource.has(event.id)) {\n        local.source = source === event.id ? null : event.id;\n        local.to = null;\n      } else if (event.id === \"promote\" || event.id === \"keep\") {\n        makeMove = movesBySource.get(source)?.find(move => move.to === local.to && move.promote === (event.id === \"promote\"));\n      } else if (local.to == null) {\n        land(source, event.id);\n      }\n    } else if (event?.type === \"drop\") {\n      land(event.piece_id, event.target_id);\n    }\n    if (makeMove) {\n      local.source = null;\n      local.to = null;\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = \"#fff4df\") =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, key) => scene.controls.push({id, label: text(key), kind: \"button\"});\n    const marker = (id, type, board, pos) => scene.pieces.push({id, type, board, position: pos, actions: []});\n    const piece = (id, type, board, pos, glyph, aria_label) => {\n      const moves = movesBySource.get(id);\n      const move_targets = moves ? [...new Set(moves.map(move => targetId(move.to)))] : [];\n      if (moves) {\n        const edge = local.source === id ? \"selected\" : \"available\";\n        marker(id + \"_edge\", board === \"table\" ? \"hand_\" + edge : edge, board, pos);\n      }\n      scene.pieces.push({id, type, board, position: pos, text: glyph, aria_label,\n        actions: moves ? [\"tap\", \"move\"] : [], move_targets, selected: local.source === id});\n    };\n\n    const ended = state.status === \"over\" || view.over;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    let status = text(\"shogi_preview\");\n    if (ended) {\n      status = view.draw ? text(\"shogi_limit\") : Number.isInteger(view.winner)\n        ? text(\"board_wins\", {name: playerName(view.winner)}) : text(\"board_finished\");\n    } else if (Number.isInteger(turn)) {\n      const name = playerName(turn);\n      status = (turn ? \"▼ \" : \"▲ \") + text(\"shogi_turn\", {name});\n    }\n    label(\"status\", status, 20, 9, 24);\n    if (active) {\n      const key = local.to != null ? \"shogi_choice\" : local.source ? \"shogi_destination\" : \"shogi_select\";\n      label(\"action\", text(key), 20, 40, 18, \"#c8ebdc\");\n    } else if (ended && !view.draw && view.last_move) {\n      label(\"action\", text(view.last_move.captured === \"K\" ? \"shogi_king_taken\" : \"shogi_no_move\"), 20, 40, 18);\n    }\n\n    for (let owner = 0; owner < 2; owner++) {\n      const reserveName = text(\"shogi_reserve\", {name: playerName(owner)});\n      const hand = view.hands?.[owner] || [];\n      const y = owner ? 60 : 532;\n      const color = owner ? \"#c1e6ed\" : \"#ffdda3\";\n      label(\"reserve_\" + owner, (owner ? \"▼ \" : \"▲ \") + reserveName, 20, y, 17, color);\n      const handTypes = HAND_ORDER.filter(type => hand.includes(type));\n      if (!handTypes.length) label(\"empty_\" + owner, text(\"shogi_empty\"), 21, y + 24, 17, \"#d6e3e5\");\n      for (const type of handTypes) {\n        const count = hand.filter(value => value === type).length;\n        const name = text(\"shogi_drop\", {piece: type});\n        piece(handId(owner, type), owner ? \"top_hand\" : \"bottom_hand\", \"table\",\n          handPosition(owner, type), count > 1 ? type + \"×\" + count : type, name);\n      }\n    }\n\n    const selectedMoves = movesBySource.get(local.source) || [];\n    const destinations = new Set(selectedMoves.map(move => move.to));\n    const possible = new Set([...movesBySource.values()].flatMap(moves => moves.map(move => move.to)));\n    const last = view.last_move;\n    for (const [point, raw] of (view.cells || []).entries()) {\n      const pos = position(point);\n      if (last?.from === point || last?.to === point) marker(\"last_\" + point, \"recent\", \"board\", pos);\n      if (local.to === point) marker(\"chosen_\" + point, \"chosen\", \"board\", pos);\n      if (raw) {\n        piece(boardId(point), raw[0] === \"1\" ? \"top_piece\" : \"bottom_piece\", \"board\", pos,\n          raw.slice(1), text(\"shogi_piece\", {piece: raw.slice(1), square: square(point), name: playerName(Number(raw[0]))}));\n      }\n      if (destinations.has(point) && local.to == null) {\n        marker(\"hint_\" + point, raw ? \"capture_hint\" : \"hint\", \"board\", raw ? {x: pos.x + 26, y: pos.y - 26} : pos);\n      }\n      if (possible.has(point)) {\n        scene.targets.push({id: targetId(point), board: \"board\", position: pos,\n          // The transparent rounded target gives both input methods the same hit zone.\n          // The scene marks only the selected piece's destinations.\n          hit_shape: {kind: \"line\", from: {x: -1, y: 0}, to: {x: 1, y: 0}, width: CELL - 2},\n          color: \"#00000000\",\n          aria_label: text(\"shogi_to\", {square: square(point)})});\n      }\n    }\n\n    for (let i = 0; i < 5; i++) {\n      label(\"file_\" + i, String.fromCharCode(97 + i), 45 + i * CELL, 515, 14);\n      label(\"rank_\" + i, String(5 - i), 403, 162 + i * CELL, 14);\n    }\n    if (last) {\n      const route = last.from < 0 ? text(\"shogi_dropped\", {piece: last.piece, square: square(last.to)})\n        : square(last.from) + \" → \" + square(last.to);\n      const details = [route];\n      if (last.captured) details.push(text(\"shogi_capture\", {piece: last.captured}));\n      if (last.promote) details.push(text(\"shogi_promoted\"));\n      label(\"last\", details.join(\" · \"), 20, 609, 18, \"#ffdda3\");\n    }\n    if (local.to != null) {\n      control(\"promote\", \"shogi_promote\");\n      control(\"keep\", \"shogi_plain\");\n      control(\"clear\", \"shogi_clear\");\n    }\n\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n  getLastMoveAnimations(view) {\n    if (!view.last_move) return [];\n    const move = view.last_move;\n    const start = move.from < 0 ? {board: \"table\", position: handPosition(1 - view.seat, move.piece)}\n      : {board: \"board\", position: position(move.from)};\n    return [{piece_id: boardId(move.to), path: [start, {board: \"board\", position: position(move.to)}], z: 20}];\n  }\n};\n",
     "motion": {
-      "move_ms": 230,
+      "move_ms": 1440,
       "turn_pause_ms": 0
     }
   },
@@ -2975,8 +3255,8 @@
     "ar": {
       "display_name": "مينيشوغي",
       "short_description": "مينيشوغي: شوغي حقيقي على لوحة 5 في 5 — إسقاطات وترقيات وصيد ملك بمقياس مصغّر.",
-      "game_logic_rules": "لكل جانب ملك (K، مربع واحد في أي اتجاه)، وجنرال ذهب (GD، مربع واحد في أي اتجاه عدا القطرين الخلفيين)، وجنرال فضة (SV، مربع واحد للأمام أو قطرياً)، ورخ (RK، ينزلق على الصفوف والأعمدة)، وأسقف (BI، ينزلق قطرياً)، وبيدق واحد (PA، مربع واحد للأمام). يتناوب اللاعبان على تحريك قطعة أو إسقاط قطعة مأسورة في أي مربع فارغ؛ والقطع المأسورة تبدّل جانبها وتبقى في اليد دون ترقية. لا يجوز إسقاط بيدق في الصف البعيد، ولا في عمود فيه بيدقك غير المرقّى. تحريك فضة أو رخ أو أسقف أو بيدق إلى الصف البعيد يتيح الترقية (والبيدق الواصل يجب أن يترقّى): الفضة أو البيدق المرقّى يتحرك كالذهب، والرخ يكسب الخطوات القطرية ويصبح DK، والأسقف يكسب الخطوات المستقيمة ويصبح DH. الفوز بأسر ملك العدو أو بترك الخصم بلا حركة قانونية. وإن مرّت 300 نصف حركة دون فائز، تعادلت المباراة.",
-      "game_ui_rules": "اضغط على قطعة في اللوحة أو في احتياطك ثم اضغط على وجهة مميزة. اختر الترقية عند ظهور الخيار.",
+      "game_logic_rules": "لكل جانب ملك (K، مربع واحد في أي اتجاه)، وجنرال ذهب (GD، مربع واحد في أي اتجاه عدا القطرين الخلفيين)، وجنرال فضة (SV، مربع واحد للأمام أو قطرياً)، ورخ (RK، ينزلق على الصفوف والأعمدة)، وأسقف (BI، ينزلق قطرياً)، وبيدق واحد (PA، مربع واحد للأمام). يتناوب اللاعبان على تحريك قطعة أو إسقاط قطعة مأسورة في أي مربع فارغ؛ والقطع المأسورة تبدّل جانبها وتبقى في اليد دون ترقية. لا يجوز إسقاط بيدق في الصف البعيد، ولا في عمود فيه بيدقك غير المرقّى. تحريك فضة أو رخ أو أسقف أو بيدق إلى الصف البعيد يتيح الترقية (والبيدق الواصل يجب أن يترقّى): الفضة أو البيدق المرقّى يتحرك كالذهب، والرخ يكسب الخطوات القطرية ويصبح DK، والأسقف يكسب الخطوات المستقيمة ويصبح DH. الفوز بأسر ملك العدو أو بترك الخصم بلا حركة قانونية. وإن مرّت 300 نصف حركة دون فائز، تعادلت المباراة. يمكن أيضًا ترقية الجنرال الفضي والرخ والفيل عند مغادرة الصف الأبعد. يبدأ الطرف السفلي. يبدأ كل بيدق في المربع أمام ملكه مباشرة.",
+      "game_ui_rules": "اختر قطعة ذات إطار على اللوحة أو في احتياطك ثم اختر مربعًا محددًا. يمكنك أيضًا سحب القطعة. تشير النقطة في الزاوية إلى الأخذ. إذا كانت الترقية اختيارية، فاختر الترقية أو الاحتفاظ بالرتبة الحالية.",
       "tutorial_strings": {
         "Drop captured pieces back in, and hunt the king.": "أسقط القطع المأسورة من جديد، واصطد الملك.",
         "How to play": "كيفية اللعب"
@@ -2985,25 +3265,36 @@
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "title": "مينيشوغي",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
-        "shogi_from": "حدد القطعة على {square}",
         "shogi_to": "انتقل إلى {square}",
         "shogi_clear": "امسح التحديد",
         "shogi_drop": "اختر {piece} من اليد",
         "shogi_promote": "رقِّ القطعة",
-        "shogi_plain": "احتفظ بالرتبة الحالية"
+        "shogi_plain": "احتفظ بالرتبة الحالية",
+        "shogi_top": "الطرف العلوي",
+        "shogi_bottom": "الطرف السفلي",
+        "shogi_preview": "ميني شوغي",
+        "shogi_turn": "دور {name}",
+        "shogi_reserve": "{name} · الاحتياط",
+        "shogi_empty": "لا قطع مأخوذة",
+        "shogi_select": "اختر قطعة مميزة",
+        "shogi_destination": "اختر مربعًا محددًا",
+        "shogi_choice": "اختر ما إذا كنت تريد الترقية",
+        "shogi_piece": "{name} · {piece} في {square}",
+        "shogi_king_taken": "أُخذ الملك",
+        "shogi_no_move": "لا يملك الخصم نقلة قانونية",
+        "shogi_limit": "تعادل · بعد 300 نقلة",
+        "shogi_dropped": "أُسقطت {piece} في {square}",
+        "shogi_capture": "أُخذت {piece}",
+        "shogi_promoted": "تمت الترقية"
       }
     },
     "de": {
       "display_name": "Minishogi",
       "short_description": "Minishogi: echtes Shogi auf 5 mal 5 — Absetzungen, Umwandlungen und Königjagd in Miniatur.",
-      "game_logic_rules": "Jede Seite hat einen König (K, ein Feld in jede Richtung), einen Goldgeneral (GD, ein Feld in jede Richtung außer den hinteren Diagonalen), einen Silbergeneral (SV, ein Feld vorwärts oder diagonal), einen Turm (RK, gleitet entlang Reihen und Linien), einen Läufer (BI, gleitet diagonal) und einen Bauern (PA, ein Feld vorwärts). Die Spieler bewegen abwechselnd eine Figur oder setzen eine gefangene auf ein leeres Feld ab; Gefangene wechseln die Seite und werden unumgewandelt in der Hand gehalten. Ein Bauer darf weder auf der fernen Reihe noch in einer Linie abgesetzt werden, die schon deinen unumgewandelten Bauern hält. Zieht ein Silber, Turm, Läufer oder Bauer in die ferne Reihe, darf er umwandeln (ein ankommender Bauer muss): Ein umgewandelter Silber oder Bauer zieht wie ein Gold, der Turm gewinnt die Diagonalschritte und wird DK, der Läufer gewinnt die Geradschritte und wird DH. Gewinne durch Fangen des feindlichen Königs oder indem du dem Gegner keinen legalen Zug lässt. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Tippe auf eine Figur auf dem Brett oder in deinem Vorrat und dann auf ein markiertes Ziel. Wähle eine Beförderung, wenn sie angeboten wird.",
+      "game_logic_rules": "Jede Seite hat einen König (K, ein Feld in jede Richtung), einen Goldgeneral (GD, ein Feld in jede Richtung außer den hinteren Diagonalen), einen Silbergeneral (SV, ein Feld vorwärts oder diagonal), einen Turm (RK, gleitet entlang Reihen und Linien), einen Läufer (BI, gleitet diagonal) und einen Bauern (PA, ein Feld vorwärts). Die Spieler bewegen abwechselnd eine Figur oder setzen eine gefangene auf ein leeres Feld ab; Gefangene wechseln die Seite und werden unumgewandelt in der Hand gehalten. Ein Bauer darf weder auf der fernen Reihe noch in einer Linie abgesetzt werden, die schon deinen unumgewandelten Bauern hält. Zieht ein Silber, Turm, Läufer oder Bauer in die ferne Reihe, darf er umwandeln (ein ankommender Bauer muss): Ein umgewandelter Silber oder Bauer zieht wie ein Gold, der Turm gewinnt die Diagonalschritte und wird DK, der Läufer gewinnt die Geradschritte und wird DH. Gewinne durch Fangen des feindlichen Königs oder indem du dem Gegner keinen legalen Zug lässt. Vergehen 300 Halbzüge ohne Sieger, ist die Partie unentschieden. Silbergeneral, Turm und Läufer können auch beim Verlassen der letzten Reihe befördert werden. Die untere Seite beginnt. Jeder Bauer beginnt ein Feld vor seinem König.",
+      "game_ui_rules": "Wähle eine umrandete Figur auf dem Brett oder im Vorrat und dann ein markiertes Feld. Du kannst die Figur auch dorthin ziehen. Ein Punkt in der Ecke markiert einen Schlagzug. Ist die Beförderung freiwillig, kannst du auch den bisherigen Rang behalten.",
       "tutorial_strings": {
         "Drop captured pieces back in, and hunt the king.": "Setze gefangene Figuren wieder ein und jage den König.",
         "How to play": "So wird gespielt"
@@ -3012,25 +3303,36 @@
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Minishogi",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
-        "shogi_from": "Figur auf {square} auswählen",
         "shogi_to": "Nach {square} ziehen",
         "shogi_clear": "Auswahl aufheben",
         "shogi_drop": "{piece} aus der Hand auswählen",
         "shogi_promote": "Befördern",
-        "shogi_plain": "Aktuellen Rang behalten"
+        "shogi_plain": "Aktuellen Rang behalten",
+        "shogi_top": "Obere Seite",
+        "shogi_bottom": "Untere Seite",
+        "shogi_preview": "Minishogi",
+        "shogi_turn": "{name} ist am Zug",
+        "shogi_reserve": "{name} · Vorrat",
+        "shogi_empty": "Keine geschlagenen Figuren",
+        "shogi_select": "Wähle eine markierte Figur",
+        "shogi_destination": "Wähle ein markiertes Feld",
+        "shogi_choice": "Wähle, ob du befördern willst",
+        "shogi_piece": "{name} · {piece} auf {square}",
+        "shogi_king_taken": "König geschlagen",
+        "shogi_no_move": "Gegner hat keinen legalen Zug",
+        "shogi_limit": "Unentschieden · 300 Züge",
+        "shogi_dropped": "{piece} auf {square} eingesetzt",
+        "shogi_capture": "{piece} geschlagen",
+        "shogi_promoted": "Befördert"
       }
     },
     "es": {
       "display_name": "Minishogi",
       "short_description": "Minishogi: shogi de verdad en un tablero de 5 por 5 — soltados, promociones y caza del rey en miniatura.",
-      "game_logic_rules": "Cada bando tiene un rey (K, una casilla en cualquier dirección), un general de oro (GD, una casilla en cualquier dirección excepto las diagonales traseras), un general de plata (SV, una casilla hacia adelante o en diagonal), una torre (RK, se desliza por filas y columnas), un alfil (BI, se desliza en diagonal) y un peón (PA, una casilla hacia adelante). Los jugadores alternan mover una pieza o soltar una capturada en cualquier casilla vacía; las capturadas cambian de bando y se guardan en mano, sin promoción. Un peón no puede soltarse en la fila lejana, ni en una columna que ya tenga tu peón sin promocionar. Mover una plata, torre, alfil o peón a la fila lejana permite promocionar (un peón que llega debe hacerlo): una plata o peón promocionado se mueve como un oro, la torre gana los pasos diagonales y se vuelve DK, el alfil gana los pasos rectos y se vuelve DH. Se gana capturando al rey enemigo o dejando al rival sin jugadas legales. Si pasan 300 pliegos sin ganador, la partida es tablas.",
-      "game_ui_rules": "Toca una pieza del tablero o de tu reserva y luego un destino resaltado. Elige si quieres promocionar cuando se indique.",
+      "game_logic_rules": "Cada bando tiene un rey (K, una casilla en cualquier dirección), un general de oro (GD, una casilla en cualquier dirección excepto las diagonales traseras), un general de plata (SV, una casilla hacia adelante o en diagonal), una torre (RK, se desliza por filas y columnas), un alfil (BI, se desliza en diagonal) y un peón (PA, una casilla hacia adelante). Los jugadores alternan mover una pieza o soltar una capturada en cualquier casilla vacía; las capturadas cambian de bando y se guardan en mano, sin promoción. Un peón no puede soltarse en la fila lejana, ni en una columna que ya tenga tu peón sin promocionar. Mover una plata, torre, alfil o peón a la fila lejana permite promocionar (un peón que llega debe hacerlo): una plata o peón promocionado se mueve como un oro, la torre gana los pasos diagonales y se vuelve DK, el alfil gana los pasos rectos y se vuelve DH. Se gana capturando al rey enemigo o dejando al rival sin jugadas legales. Si pasan 300 pliegos sin ganador, la partida es tablas. El general de plata, la torre y el alfil también pueden promocionar al salir de la última fila. El lado inferior empieza. Cada peón comienza en la casilla delante de su rey.",
+      "game_ui_rules": "Elige una pieza con contorno en el tablero o en tu reserva y luego una casilla marcada. También puedes arrastrar la pieza. Un punto en la esquina indica una captura. Si la promoción es opcional, elige si quieres promocionar o mantener el rango.",
       "tutorial_strings": {
         "Drop captured pieces back in, and hunt the king.": "Suelta las piezas capturadas y caza al rey.",
         "How to play": "Cómo jugar"
@@ -3039,25 +3341,36 @@
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
-        "title": "Minishogi",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
-        "board_draw": "Empate",
         "board_finished": "Partida terminada",
-        "shogi_from": "Seleccionar pieza en {square}",
         "shogi_to": "Mover a {square}",
         "shogi_clear": "Borrar selección",
         "shogi_drop": "Seleccionar {piece} de la mano",
         "shogi_promote": "Promocionar",
-        "shogi_plain": "Mantener el rango actual"
+        "shogi_plain": "Mantener el rango actual",
+        "shogi_top": "Lado superior",
+        "shogi_bottom": "Lado inferior",
+        "shogi_preview": "Minishogi",
+        "shogi_turn": "Juega {name}",
+        "shogi_reserve": "{name} · reserva",
+        "shogi_empty": "Sin piezas capturadas",
+        "shogi_select": "Elige una pieza resaltada",
+        "shogi_destination": "Elige una casilla marcada",
+        "shogi_choice": "Elige si quieres promocionar",
+        "shogi_piece": "{name} · {piece} en {square}",
+        "shogi_king_taken": "Rey capturado",
+        "shogi_no_move": "El rival no tiene jugadas legales",
+        "shogi_limit": "Empate · 300 jugadas",
+        "shogi_dropped": "{piece} colocada en {square}",
+        "shogi_capture": "Captura de {piece}",
+        "shogi_promoted": "Promoción"
       }
     },
     "fr": {
       "display_name": "Minishogi",
       "short_description": "Minishogi : le vrai shogi sur un plateau de 5 sur 5 — parachutages, promotions et chasse au roi en miniature.",
-      "game_logic_rules": "Chaque camp a un roi (K, une case dans toutes les directions), un général d'or (GD, une case dans toutes les directions sauf les diagonales arrière), un général d'argent (SV, une case en avant ou en diagonale), une tour (RK, glisse le long des rangées et colonnes), un fou (BI, glisse en diagonale) et un pion (PA, une case en avant). Les joueurs alternent un déplacement ou le parachutage d'une pièce capturée sur une case vide ; les pièces capturées changent de camp et sont gardées en main, non promues. Un pion ne peut être parachuté ni sur la rangée lointaine, ni dans une colonne qui contient déjà votre pion non promu. Déplacer un argent, une tour, un fou ou un pion vers la rangée lointaine permet de promouvoir (un pion qui y arrive doit le faire) : un argent ou pion promu se déplace comme un or, la tour gagne les pas diagonaux et devient DK, le fou gagne les pas droits et devient DH. On gagne en capturant le roi adverse ou en laissant l'adversaire sans coup légal. Si 300 plis passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Touchez une pièce du plateau ou de votre réserve, puis une destination en surbrillance. Choisissez une promotion si elle est proposée.",
+      "game_logic_rules": "Chaque camp a un roi (K, une case dans toutes les directions), un général d'or (GD, une case dans toutes les directions sauf les diagonales arrière), un général d'argent (SV, une case en avant ou en diagonale), une tour (RK, glisse le long des rangées et colonnes), un fou (BI, glisse en diagonale) et un pion (PA, une case en avant). Les joueurs alternent un déplacement ou le parachutage d'une pièce capturée sur une case vide ; les pièces capturées changent de camp et sont gardées en main, non promues. Un pion ne peut être parachuté ni sur la rangée lointaine, ni dans une colonne qui contient déjà votre pion non promu. Déplacer un argent, une tour, un fou ou un pion vers la rangée lointaine permet de promouvoir (un pion qui y arrive doit le faire) : un argent ou pion promu se déplace comme un or, la tour gagne les pas diagonaux et devient DK, le fou gagne les pas droits et devient DH. On gagne en capturant le roi adverse ou en laissant l'adversaire sans coup légal. Si 300 plis passent sans vainqueur, la partie est nulle. Le général d’argent, la tour et le fou peuvent aussi être promus en quittant la dernière rangée. Le camp du bas commence. Chaque pion commence une case devant son roi.",
+      "game_ui_rules": "Choisissez une pièce entourée sur le plateau ou dans votre réserve, puis une case marquée. Vous pouvez aussi faire glisser la pièce. Un point au coin indique une prise. Si la promotion est facultative, choisissez de promouvoir ou de garder le rang actuel.",
       "tutorial_strings": {
         "Drop captured pieces back in, and hunt the king.": "Reparachutez les pièces capturées et chassez le roi.",
         "How to play": "Comment jouer"
@@ -3066,25 +3379,36 @@
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "title": "Minishogi",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
         "board_finished": "Partie terminée",
-        "shogi_from": "Choisir la pièce en {square}",
         "shogi_to": "Déplacer en {square}",
         "shogi_clear": "Effacer la sélection",
         "shogi_drop": "Choisir {piece} dans la réserve",
         "shogi_promote": "Promouvoir",
-        "shogi_plain": "Garder le rang actuel"
+        "shogi_plain": "Garder le rang actuel",
+        "shogi_top": "Camp du haut",
+        "shogi_bottom": "Camp du bas",
+        "shogi_preview": "Minishogi",
+        "shogi_turn": "Au tour de {name}",
+        "shogi_reserve": "{name} · réserve",
+        "shogi_empty": "Aucune pièce capturée",
+        "shogi_select": "Choisissez une pièce surlignée",
+        "shogi_destination": "Choisissez une case marquée",
+        "shogi_choice": "Choisissez de promouvoir ou non",
+        "shogi_piece": "{name} · {piece} en {square}",
+        "shogi_king_taken": "Roi capturé",
+        "shogi_no_move": "L’adversaire ne peut pas jouer",
+        "shogi_limit": "Match nul · 300 coups",
+        "shogi_dropped": "{piece} parachutée en {square}",
+        "shogi_capture": "Prise de {piece}",
+        "shogi_promoted": "Promotion"
       }
     },
     "hi": {
       "display_name": "मिनिशोगी",
       "short_description": "मिनिशोगी: 5 गुणा 5 बोर्ड पर असली शोगी — गिराना, पदोन्नति, और लघु रूप में राजा की शिकार।",
-      "game_logic_rules": "हर पक्ष के पास एक राजा (K, किसी भी दिशा में एक खाना), एक स्वर्ण सेनापति (GD, पिछले तिरछों को छोड़ हर दिशा में एक खाना), एक रजत सेनापति (SV, आगे या तिरछे एक खाना), एक रूक (RK, पंक्तियों और स्तंभों के अनुदिश फिसलता है), एक बिशप (BI, तिरछे फिसलता है) और एक प्यादा (PA, आगे एक खाना) है। खिलाड़ी बारी-बारी से मोहरा चलाते हैं या पकड़ा मोहरा किसी खाली खाने में गिराते हैं; पकड़े मोहरे पक्ष बदलकर हाथ में रहते हैं, बिना पदोन्नति के। प्यादा दूर वाली पंक्ति में, या ऐसे स्तंभ में नहीं गिराया जा सकता जिसमें पहले से आपका अपदोन्नत प्यादा हो। रजत, रूक, बिशप या प्यादे को दूर वाली पंक्ति में ले जाने पर पदोन्नति हो सकती है (पहुँचने वाले प्यादे को करनी ही होगी): पदोन्नत रजत या प्यादा स्वर्ण की तरह चलता है, रूक तिरछे कदम पाकर DK बनता है, बिशप सीधे कदम पाकर DH बनता है। दुश्मन राजा को पकड़कर या प्रतिद्वंद्वी के पास कोई वैध चाल न छोड़कर जीतें। यदि 300 अर्ध-चालों में कोई विजेता न हो, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "बोर्ड या अपनी आरक्षित गोटियों से गोटी चुनें, फिर चमकते गंतव्य पर टैप करें। पूछे जाने पर पदोन्नति चुनें।",
+      "game_logic_rules": "हर पक्ष के पास एक राजा (K, किसी भी दिशा में एक खाना), एक स्वर्ण सेनापति (GD, पिछले तिरछों को छोड़ हर दिशा में एक खाना), एक रजत सेनापति (SV, आगे या तिरछे एक खाना), एक रूक (RK, पंक्तियों और स्तंभों के अनुदिश फिसलता है), एक बिशप (BI, तिरछे फिसलता है) और एक प्यादा (PA, आगे एक खाना) है। खिलाड़ी बारी-बारी से मोहरा चलाते हैं या पकड़ा मोहरा किसी खाली खाने में गिराते हैं; पकड़े मोहरे पक्ष बदलकर हाथ में रहते हैं, बिना पदोन्नति के। प्यादा दूर वाली पंक्ति में, या ऐसे स्तंभ में नहीं गिराया जा सकता जिसमें पहले से आपका अपदोन्नत प्यादा हो। रजत, रूक, बिशप या प्यादे को दूर वाली पंक्ति में ले जाने पर पदोन्नति हो सकती है (पहुँचने वाले प्यादे को करनी ही होगी): पदोन्नत रजत या प्यादा स्वर्ण की तरह चलता है, रूक तिरछे कदम पाकर DK बनता है, बिशप सीधे कदम पाकर DH बनता है। दुश्मन राजा को पकड़कर या प्रतिद्वंद्वी के पास कोई वैध चाल न छोड़कर जीतें। यदि 300 अर्ध-चालों में कोई विजेता न हो, तो खेल ड्रॉ होता है। चाँदी का सेनापति, रुख और ऊँट आखिरी पंक्ति से बाहर जाते समय भी पदोन्नत हो सकते हैं। नीचे वाला पक्ष पहले चलता है। हर प्यादा अपने राजा के ठीक सामने से शुरू करता है।",
+      "game_ui_rules": "बोर्ड या भंडार से घेरे वाली गोटी चुनें, फिर चिह्नित खाना चुनें। गोटी को खींचकर भी वहाँ रख सकते हैं। कोने का बिंदु किसी गोटी को पकड़ने का संकेत है। वैकल्पिक पदोन्नति मिलने पर पदोन्नति या मौजूदा श्रेणी चुनें।",
       "tutorial_strings": {
         "Drop captured pieces back in, and hunt the king.": "पकड़े मोहरों को वापस गिराएँ, और राजा का शिकार करें।",
         "How to play": "कैसे खेलें"
@@ -3093,25 +3417,36 @@
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "मिनिशोगी",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
-        "shogi_from": "{square} की गोटी चुनें",
         "shogi_to": "{square} पर चलें",
         "shogi_clear": "चयन हटाएँ",
         "shogi_drop": "हाथ से {piece} चुनें",
         "shogi_promote": "पदोन्नति",
-        "shogi_plain": "मौजूदा श्रेणी रखें"
+        "shogi_plain": "मौजूदा श्रेणी रखें",
+        "shogi_top": "ऊपरी पक्ष",
+        "shogi_bottom": "निचला पक्ष",
+        "shogi_preview": "मिनी शोगी",
+        "shogi_turn": "{name} की बारी",
+        "shogi_reserve": "{name} · भंडार",
+        "shogi_empty": "कोई पकड़ी हुई गोटी नहीं",
+        "shogi_select": "उभरी हुई गोटी चुनें",
+        "shogi_destination": "चिह्नित खाना चुनें",
+        "shogi_choice": "तय करें कि पदोन्नति करनी है या नहीं",
+        "shogi_piece": "{name} · {square} पर {piece}",
+        "shogi_king_taken": "राजा पकड़ा गया",
+        "shogi_no_move": "प्रतिद्वंद्वी के पास कोई वैध चाल नहीं है",
+        "shogi_limit": "बराबरी · 300 चालें पूरी",
+        "shogi_dropped": "{piece} को {square} पर रखा",
+        "shogi_capture": "{piece} पकड़ी",
+        "shogi_promoted": "पदोन्नति हुई"
       }
     },
     "pt": {
       "display_name": "Minishogi",
       "short_description": "Minishogi: shogi a sério num tabuleiro de 5 por 5 — largadas, promoções e caça ao rei em miniatura.",
-      "game_logic_rules": "Cada lado tem um rei (K, uma casa em qualquer direção), um general de ouro (GD, uma casa em qualquer direção exceto as diagonais traseiras), um general de prata (SV, uma casa para a frente ou na diagonal), uma torre (RK, desliza por filas e colunas), um bispo (BI, desliza na diagonal) e um peão (PA, uma casa para a frente). Os jogadores alternam mover uma peça ou largar uma capturada em qualquer casa vazia; as capturadas mudam de lado e ficam na mão, sem promoção. Um peão não pode ser largado na fila distante, nem numa coluna que já tenha o seu peão não promovido. Mover uma prata, torre, bispo ou peão para a fila distante permite promover (um peão que chegue tem de o fazer): uma prata ou peão promovido move-se como um ouro, a torre ganha os passos diagonais e vira DK, o bispo ganha os passos retos e vira DH. Vence capturando o rei inimigo ou deixando o adversário sem jogadas legais. Se 300 lances passarem sem vencedor, o jogo é empate.",
-      "game_ui_rules": "Toque numa peça do tabuleiro ou da sua reserva e depois num destino destacado. Escolha se deseja promover quando solicitado.",
+      "game_logic_rules": "Cada lado tem um rei (K, uma casa em qualquer direção), um general de ouro (GD, uma casa em qualquer direção exceto as diagonais traseiras), um general de prata (SV, uma casa para a frente ou na diagonal), uma torre (RK, desliza por filas e colunas), um bispo (BI, desliza na diagonal) e um peão (PA, uma casa para a frente). Os jogadores alternam mover uma peça ou largar uma capturada em qualquer casa vazia; as capturadas mudam de lado e ficam na mão, sem promoção. Um peão não pode ser largado na fila distante, nem numa coluna que já tenha o seu peão não promovido. Mover uma prata, torre, bispo ou peão para a fila distante permite promover (um peão que chegue tem de o fazer): uma prata ou peão promovido move-se como um ouro, a torre ganha os passos diagonais e vira DK, o bispo ganha os passos retos e vira DH. Vence capturando o rei inimigo ou deixando o adversário sem jogadas legais. Se 300 lances passarem sem vencedor, o jogo é empate. O general de prata, a torre e o bispo também podem promover ao sair da última fileira. O lado de baixo joga primeiro. Cada peão começa uma casa à frente do seu rei.",
+      "game_ui_rules": "Escolha uma peça contornada no tabuleiro ou na reserva e depois uma casa marcada. Também pode arrastar a peça. Um ponto no canto indica uma captura. Se a promoção for opcional, escolha promover ou manter o valor atual.",
       "tutorial_strings": {
         "Drop captured pieces back in, and hunt the king.": "Largue as peças capturadas de volta e cace o rei.",
         "How to play": "Como jogar"
@@ -3120,25 +3455,36 @@
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "title": "Minishogi",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
-        "board_draw": "Empate",
         "board_finished": "Fim da partida",
-        "shogi_from": "Selecionar peça em {square}",
         "shogi_to": "Mover para {square}",
         "shogi_clear": "Limpar seleção",
         "shogi_drop": "Selecionar {piece} da mão",
         "shogi_promote": "Promover",
-        "shogi_plain": "Manter o valor atual"
+        "shogi_plain": "Manter o valor atual",
+        "shogi_top": "Lado de cima",
+        "shogi_bottom": "Lado de baixo",
+        "shogi_preview": "Minishogi",
+        "shogi_turn": "Vez de {name}",
+        "shogi_reserve": "{name} · reserva",
+        "shogi_empty": "Sem peças capturadas",
+        "shogi_select": "Escolha uma peça destacada",
+        "shogi_destination": "Escolha uma casa marcada",
+        "shogi_choice": "Escolha se deseja promover",
+        "shogi_piece": "{name} · {piece} em {square}",
+        "shogi_king_taken": "Rei capturado",
+        "shogi_no_move": "O adversário não tem jogada legal",
+        "shogi_limit": "Empate · 300 jogadas",
+        "shogi_dropped": "{piece} colocada em {square}",
+        "shogi_capture": "Captura de {piece}",
+        "shogi_promoted": "Promoção"
       }
     },
     "zh": {
       "display_name": "迷你将棋",
       "short_description": "迷你将棋：5×5 棋盘上的真正将棋——打入、升变与猎王，一应俱全。",
-      "game_logic_rules": "每方有一只王（K，任意方向一格）、金将（GD，除后斜外任意方向一格）、银将（SV，向前或斜向一格）、飞车（RK，沿横竖直线滑动）、角行（BI，沿斜线滑动）和一枚步（PA，向前一格）。玩家轮流移动棋子，或把吃掉的棋子打入任意空位；被吃的棋子归对方所有，以未升变状态留在手牌中。步不能打在最远一行，也不能打入已有你方未升变步的纵列。把银、飞车、角行或步移入最远一行可以升变（步到达时必须升变）：升变后的银或步按金将方式移动，飞车获得斜向步成为龙王 DK，角行获得直向步成为龙马 DH。捉住对方王，或使对方无合法着法，即获胜。若 300 个半回合无人获胜，则平局。",
-      "game_ui_rules": "点击棋盘上或手中的己方棋子，再点击高亮目的地。出现提示时选择是否升变。",
+      "game_logic_rules": "每方有一只王（K，任意方向一格）、金将（GD，除后斜外任意方向一格）、银将（SV，向前或斜向一格）、飞车（RK，沿横竖直线滑动）、角行（BI，沿斜线滑动）和一枚步（PA，向前一格）。玩家轮流移动棋子，或把吃掉的棋子打入任意空位；被吃的棋子归对方所有，以未升变状态留在手牌中。步不能打在最远一行，也不能打入已有你方未升变步的纵列。把银、飞车、角行或步移入最远一行可以升变（步到达时必须升变）：升变后的银或步按金将方式移动，飞车获得斜向步成为龙王 DK，角行获得直向步成为龙马 DH。捉住对方王，或使对方无合法着法，即获胜。若 300 个半回合无人获胜，则平局。 银将、飞车和角行离开对方底线时也可升变。下方先行。每枚步兵起始于己方王将正前方一格。",
+      "game_ui_rules": "选择棋盘或持驹区中带边框的棋子，再点击标记的格子，也可直接拖动棋子。角上的圆点表示可以吃子。若升变是可选的，请选择升变或保持当前等级。",
       "tutorial_strings": {
         "Drop captured pieces back in, and hunt the king.": "把吃掉的棋子打回来，猎杀对方的王。",
         "How to play": "玩法"
@@ -3147,18 +3493,29 @@
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
-        "title": "迷你将棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
-        "board_draw": "平局",
         "board_finished": "游戏结束",
-        "shogi_from": "选择 {square} 上的棋子",
         "shogi_to": "移到 {square}",
         "shogi_clear": "清除选择",
         "shogi_drop": "从手中选择 {piece}",
         "shogi_promote": "升变",
-        "shogi_plain": "保留当前等级"
+        "shogi_plain": "保留当前等级",
+        "shogi_top": "上方",
+        "shogi_bottom": "下方",
+        "shogi_preview": "迷你将棋",
+        "shogi_turn": "轮到 {name}",
+        "shogi_reserve": "{name} · 持驹",
+        "shogi_empty": "暂无俘获棋子",
+        "shogi_select": "选择高亮的棋子",
+        "shogi_destination": "选择标记的格子",
+        "shogi_choice": "选择是否升变",
+        "shogi_piece": "{name} · {square} 上的 {piece}",
+        "shogi_king_taken": "王将被俘获",
+        "shogi_no_move": "对手无合法走法",
+        "shogi_limit": "和棋 · 已走满 300 步",
+        "shogi_dropped": "将 {piece} 打入 {square}",
+        "shogi_capture": "俘获 {piece}",
+        "shogi_promoted": "已升变"
       }
     }
   },
