@@ -3617,3 +3617,11 @@ edition uses cards, changing turn order, and separate Canal and Rail eras.
 [brass-lancashire-v1]: https://buildplay.fun/games/b571b00f-7352-4764-9310-f0e3bb6ca81b/versions/1
 [brass-lancashire-original]: https://github.com/yoav-zibin/course/blob/d896d1d/games/declarative/brass_lancashire.json
 [brass-lancashire-roxley]: https://roxley.com/products/brass-lancashire
+
+### Brass: Lancashire v3
+
+Export the [pinned v2 reducer][brass-lancashire-v2] as `ui.js` and apply
+[brass-lancashire-v2.patch](brass-lancashire-v2.patch) with `patch -p1`.
+Decorative town, link, and industry pieces now leave taps to the legal targets.
+
+[brass-lancashire-v2]: https://buildplay.fun/games/b571b00f-7352-4764-9310-f0e3bb6ca81b/versions/2
