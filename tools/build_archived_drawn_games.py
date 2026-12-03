@@ -1,4 +1,4 @@
-"""Rebuild the paper pitch, branch picture, and Sprouts games."""
+"""Rebuild the archived Paper Soccer, Green Hackenbush, and Brussels Sprouts boards."""
 import argparse
 import json
 import math
@@ -7,7 +7,7 @@ import re
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {"paper_soccer_first_to_three": "paper", "hackenbush_green": "hackenbush",
-         "sprouts": "sprouts", "brussels_sprouts": "brussels"}
+         "brussels_sprouts": "brussels"}
 REGION = ("Region {n}", "Región {n}", "Région {n}", "Region {n}", "Região {n}",
           "区域 {n}", "क्षेत्र {n}", "المنطقة {n}")
 ARM = ("Arm {n}", "Brazo {n}", "Branche {n}", "Arm {n}", "Braço {n}",
@@ -73,11 +73,6 @@ def rebuild(package, mode, source):
         )]
         height = 532
         types = {"root": piece("circle", 10, "#c39467")}
-    elif mode == "sprouts":
-        settings["points"] = [(326+x*56, 354+y*56) for y in range(-4, 5) for x in range(-4, 5)
-                              if x*x+y*y <= 16]
-        height = 616
-        types = {"sprout": piece("circle", 37, "#b7dec0"), "dead": piece("circle", 27, "#788886")}
     else:
         height = 642
         types = {"arm": piece("rect", 31, "#e6c58c")}

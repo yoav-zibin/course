@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Sprouts v2
+
+Export the [pinned v1 game][sprouts-v1] rules and reducer to `server.js` and
+`ui.js` with their original line endings. Save the remaining presentation
+with sorted top-level keys as `presentation.json`, the seven authored
+locales as `translations.json`, and the original approved examples and
+schemas from the authored package as `unit_tests.json`. Use two-space
+UTF-8 JSON and a final newline for these files and for
+`ui_instructions.txt`. Apply [sprouts-v1.patch](sprouts-v1.patch) with
+`patch -p1`. The maintained source is [the game package](../declarative/sprouts.json).
+
+The board shows legal starts and destinations, the server's loop preview,
+the last curve and its author, and the winner when no moves remain.
+North decreases the screen's vertical coordinate, so loop fallback follows
+the documented compass order. BuildPlay uses normal play with four shared
+spots on a 49-point lattice, fixed-length joins, and automatic loop placement.
+The [original rules][sprouts-conway] and [Cambridge's NRICH guide][sprouts-nrich]
+describe the freehand game that this lattice variant adapts.
+
+[sprouts-v1]: https://buildplay.fun/games/5898ea2f-8b75-418e-8339-970ee603374d/versions/1
+[sprouts-conway]: https://www.quantamagazine.org/john-conways-life-in-games-20150828/
+[sprouts-nrich]: https://nrich.maths.org/games/sprouts
+
 ### Cheat (Duel) v2
 
 Export the rules engine and reducer from the [pinned v1 game][cheat-duel-v1]
