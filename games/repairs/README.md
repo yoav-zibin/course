@@ -1485,3 +1485,20 @@ turn if a square remains. High score wins and equal scores draw.
 [Published v4](https://buildplay.fun/games/fe2ca717-19c3-4ab0-be80-4c11d869f1ff/versions/4)
 · [Just Paper Games' General SOS rules](https://justpapergames.com/games/sos/)
 · [Museums Victoria's archive of a traditional SOS variant](https://museumsvictoria.com.au/media/3794/australian-childrens-folklore-issue13-nov1987.pdf#page=7)
+
+For Mancala (Kalah) v8 (`96189029-0cf8-401e-8320-50e08458cfe9`), export
+the pinned v7 authoring package. Write `server.js`, `ui.js`, `rules.txt`
+and `ui_instructions.txt` as text. Serialize the boards, piece types, strings,
+viewport, approved examples and schemas (`unit_tests.json`), and seven
+authored translations as sorted two-space UTF-8 JSON. End each file with a
+newline, apply `mancala-kalah-v7.patch` with `patch -p1`, and restore the
+fields to the package.
+
+The compact board names the active player, highlights selectable pits, shows
+sowing direction, marks the start and landing of the last move, and identifies
+captures, bonus turns and final store totals. The four-stone Kalah rules keep
+Player 1 as the starter, require stones opposite for capture, and immediately
+sweep stones to their owners when either row empties.
+[Published v7](https://buildplay.fun/games/96189029-0cf8-401e-8320-50e08458cfe9/versions/7)
+· [Jaques of London’s Kalah rules](https://www.jaqueslondon.co.uk/blogs/posts/how-to-play-mancala-rules-setup-history)
+· [Kalah Online’s capture and sweep rules](https://kalahonline.com/)
