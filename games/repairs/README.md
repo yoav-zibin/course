@@ -2788,3 +2788,26 @@ On-board labels shorten long display names and include the seat number
 so players can identify turns and results on the fitted board.
 
 [baker-street-v2]: https://buildplay.fun/games/a140bd3a-e699-4454-bc52-f58570a6c525/versions/2
+### Fury of Dracula v2
+
+Export the presentation reducer from [pinned v1][fury-dracula-v1] as
+`ui.js` and the rest of `declarative_ui` as `presentation.json`. Export
+the English interface instructions as `ui_instructions.txt`, the tutorial
+as `tutorial.json` with `text` and `html`, and the seven authored locales as
+`translations.json` (omit the generated English locale). Use sorted two-space
+UTF-8 JSON and one trailing newline per file. Apply
+[fury-of-dracula-v1.patch](fury-of-dracula-v1.patch) with `patch -p1`.
+The authored package is [fury_of_dracula.json](../declarative/fury_of_dracula.json).
+
+The map and action buttons identify legal travel and staying in place. The
+round and active player stay visible alongside the numbered public trail.
+Hunters and spectators see searches and trail clues. The board distinguishes
+capture, survival, timeout, and early termination. The BuildPlay variant
+keeps 2–4 seats, ten cities, a three-entry public trail and a 12-round
+survival limit. [WizKids' fourth-edition overview][fury-dracula-wizkids] and
+the [published Rules Reference][fury-dracula-reference] describe the
+tabletop game's combat and influence rules.
+
+[fury-dracula-v1]: https://buildplay.fun/games/c10ee62f-095a-479b-896b-9e6cd3e1b333/versions/1
+[fury-dracula-wizkids]: https://wizkids.com/2019/01/02/hunt-the-worlds-most-notorious-vampire-in-fury-of-dracula-4th-edition-available-now/
+[fury-dracula-reference]: https://assets.nmds.co.uk/furyofdracula/development/1.0.0/documents/rules-reference.pdf
