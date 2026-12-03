@@ -3412,3 +3412,25 @@ repetition and fifty-move draws as automatic.
 [minichess-v1]: https://buildplay.fun/games/0566c500-7ac6-46ac-8d94-d4e80e19f3e7/versions/1
 [minichess-study]: https://arxiv.org/abs/1307.7118
 [minichess-fide]: https://handbook.fide.com/chapter/e012023
+
+### Sleeping Queens v2
+
+Export the [pinned v1 game][sleeping-queens-v1] rules engine and reducer as
+`server.js` and `ui.js`. Save the remaining declarative UI as
+`presentation.json` and the English interface instructions as
+`ui_instructions.txt`. Use the original authored examples and seven locales
+for `unit_tests.json` and `translations.json`. Format JSON with sorted keys,
+two-space indentation and UTF-8 text. Use one final newline in each file.
+Apply [sleeping-queens-v1.patch](sleeping-queens-v1.patch) with `patch -p1`.
+Regenerate the [maintained package](../declarative/sleeping_queens.json) with
+`python3 tools/build_archived_collection_cards.py sleeping_queens`.
+
+The compact table shows the turn, legal cards, queen points at stake, the
+previous play and the final result. Either matching number card can select
+the pair. The latest play is saved in the filtered game view. BuildPlay
+retains its 2–4 player variant with eight queens, a four-queen or 40-point
+win, automatic defense, and scoring when the draw pile is exhausted.
+[Gamewright's rules][sleeping-queens-rules] describe the tabletop game.
+
+[sleeping-queens-v1]: https://buildplay.fun/games/99cdd028-e7ce-4f0d-88a2-365dc58f0689/versions/1
+[sleeping-queens-rules]: https://gamewright.com/pdfs/Rules/SleepingQueensTM-RULES.pdf

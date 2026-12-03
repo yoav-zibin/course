@@ -8,6 +8,29 @@ GAMES = {"sleeping_queens": "queens", "monopoly_deal": "properties", "unstable_u
 PALETTE = ("#b99479", "#9bcbd5", "#d99cae", "#ead0a5", "#dd9492", "#f1d58b", "#a8c7a0", "#9da9ce")
 
 
+def queens_table(strings, source):
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 390, "height": 408},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 390, "height": 408,
+             "color": "#273945", "line_color": "#4b6271"},
+        ],
+        "piece_types": {
+            "selected": {"shape": "rect", "width": 68, "height": 58, "color": "#ffd479"},
+            "available": {"shape": "rect", "width": 68, "height": 58, "color": "#a4c7cf"},
+            "caption": {"shape": "rect", "width": 70, "height": 15, "color": "#00000000",
+                        "font_size": 12, "text_color": "#f8ead6"},
+            **{f"card_{i}": {"shape": "rect", "width": 60, "height": 50, "color": hue,
+                            "font_size": 27, "text_color": "#273843"}
+               for i, hue in enumerate(PALETTE[:6])},
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(package, kind, source):
     strings = package["declarative_ui"]["strings"]
     types = {"selected": {"shape": "rect", "width": 88, "height": 86, "color": "#ffde8e"}}
@@ -43,5 +66,9 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        package["declarative_ui"] = rebuild(package, GAMES[kind], source)
+        if kind == "sleeping_queens":
+            queens_source = (PACKAGES / "sleeping_queens_ui.js").read_text(encoding="utf-8")
+            package["declarative_ui"] = queens_table(package["declarative_ui"]["strings"], queens_source)
+        else:
+            package["declarative_ui"] = rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
