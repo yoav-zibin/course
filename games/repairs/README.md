@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Quantum Tic-Tac-Toe v3
+
+Export [pinned v2][quantum-v2] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` without the
+synthesized English locale, and `ui_instructions.txt`. Export `unit_tests.json`
+from the stored v2 authoring package. Use sorted two-space UTF-8 JSON,
+normalize line endings to LF, and end each file with a newline.
+Apply [quantum_tic_tac_toe-v2.patch](quantum_tic_tac_toe-v2.patch) with `patch -p1`.
+
+BuildPlay uses Goff's 3×3 board, numbered pairs and opponent-chosen collapse.
+The opponent chooses which square holds the last mark and then plays their
+own pair if the game continues. When both players make lines, the lower
+highest move number wins. BuildPlay draws when fewer than two squares remain
+open without a line. The board shows which squares can be played, retains
+the numbers on solid marks, and highlights the latest action and the
+winning line. Final moves report the winner or draw to the Portal.
+[Goff's rules][quantum-rules] · [Original paper][quantum-paper]
+
+[quantum-v2]: https://buildplay.fun/games/191562e2-f341-41c3-804e-5e2aa4ba7f88/versions/2
+[quantum-rules]: https://www.cel.edu/Quantum/Tic-Tac-Toe/
+[quantum-paper]: https://doi.org/10.1119/1.2213635
+
 ### Grid Chess v3
 
 Export `ui.js`, `ui_instructions.txt`, and `translations.json` from
