@@ -74,7 +74,7 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"agram", "bid_euchre", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
+    if kind in {"agram", "bid_euchre", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
         ui = package["declarative_ui"]
         authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind != "mouche")
@@ -91,9 +91,6 @@ def rebuild(kind, package, source):
     elif kind == "bierkopf":
         suits = "ALHB"
         deck = [(suit, rank) for suit in range(4) for rank in ("A", "10", "K", "O", "U", "9")]
-    elif kind == "poch":
-        suits = "CDHS"
-        deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "Q", "K", "A")]
     elif kind == "kille_varmland":
         suits = "X"
         deck = [(0, str(card//2+1)) for card in range(42)]
@@ -141,7 +138,7 @@ def rebuild(kind, package, source):
         settings.update(auction=True, uses_points=kind in TAROT_GAMES | {"coinche"})
     if kind == "chicago":
         settings["multi_discard"] = True
-    if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra", "cucu", "kille_varmland", "poch"}:
+    if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra", "cucu", "kille_varmland"}:
         settings["shared_outcome"] = True
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if kind in ACTION_GAMES or key.startswith("server_") or key == "title")

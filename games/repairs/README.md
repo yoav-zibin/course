@@ -5942,3 +5942,23 @@ a man finishes its route before promotion. The 200-turn draw cap applies
 after checking for a win by capture or blockade. The board marks legal
 pieces and landing squares, previews the capture route, shows whose turn it
 is, and displays the last accepted move and outcome.
+
+### Poch v2
+
+Export [pinned v1](https://buildplay.fun/games/5ea5eed5-8748-431c-acd2-4c7343462312/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_logic_rules`
+and `game_ui_rules` as `rules.txt` and `ui_instructions.txt`. Export the
+original approved examples and schemas from the authoring package as
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and end each file with a
+newline. Apply [poch-v1.patch](poch-v1.patch) with `patch -p1`.
+Regenerate the checked-in UI with `python3 tools/build_archived_trick_games.py poch`.
+
+[Poch by Philos](https://www.philosshop.de/media/spielanleitungen/3188.pdf)
+documents matching-rank bids, the pay-suit tiebreak and the winning bidder's
+lead. [Pagat's modern Poch rules](https://www.pagat.com/stops/poch.html)
+describe ascending same-suit runs and the last player leading again at a stop.
+BuildPlay plays one deal for three to five players with automatic pay-suit
+rewards, one-coin bids and clockwise passes during shedding. The repair
+applies the bid tiebreak, gives the winner first lead, keeps a run going when
+its last player holds the next card, and shows legal cards, moves and scores.
