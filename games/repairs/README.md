@@ -2742,6 +2742,21 @@ report][katro-de-voogt] documents Malagasy Katra and Katro variants.
 [katro-v1]: https://buildplay.fun/games/aa219e54-8108-40df-ad57-e3a99d337ec4/versions/1
 [katro-de-voogt]: https://www.researchgate.net/publication/239522959_Distribution_of_mancala_board_games_a_methodological_inquiry
 
+### Katro v3
+
+Export the scene reducer and interface instructions from [pinned v2][katro-v2]
+as `ui.js` and `ui_instructions.txt`. Save the remaining declarative UI and the
+seven authored translations as `presentation.json` and `translations.json`,
+using sorted two-space UTF-8 JSON with one trailing newline per file. Apply
+[katro-v2.patch](katro-v2.patch) with `patch -p1`.
+
+Each gold pit is a tap control with the seed count on the same element. Other
+pits and the blue last-drop marker are inert. This removes the separate
+target under the pit artwork that the Portal could mistake for a piece
+selection.
+
+[katro-v2]: https://buildplay.fun/games/aa219e54-8108-40df-ad57-e3a99d337ec4/versions/2
+
 ### 221B Baker Street v2
 
 Export the [pinned v1 game][baker-street-v1]. Write the rules engine,
