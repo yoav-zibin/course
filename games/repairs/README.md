@@ -3,6 +3,30 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Shax v2
+
+Export the [pinned v1 package][shax-v1] as `server.js`, `ui.js`,
+`presentation.json` without the reducer, `translations.json` without the
+synthesized English locale, and `ui_instructions.txt`. Take `unit_tests.json`
+from the original authored package. Use sorted two-space UTF-8 JSON and a
+trailing newline in each export. Apply [shax-v1.patch](shax-v1.patch) with
+`patch -p1`. Rebuild the [authored package](../declarative/shax.json) from the
+[reducer](../declarative/shax_ui.js) with
+`python3 tools/build_archived_morris_games.py shax`.
+
+The board centers each legal tap area, distinguishes the seats by symbol and
+color, and names the active player, phase, last action and result. The rules
+view records the latest placement, slide or removal for replay. BuildPlay
+uses twelve stones per player, deferred opening removals, adjacent-only
+slides, no capture on a freeing slide, and a win at two opposing stones.
+It also draws at 400 actions or when there is no freeing slide.
+[Davies's field account][shax-davies] and [Marin's 1931 rules][shax-marin]
+document the opening and how to free a blocked player.
+
+[shax-v1]: https://buildplay.fun/games/2f234960-ec14-48e3-9f97-6e166ef279fc/versions/1
+[shax-davies]: https://mogadishuimages.wordpress.com/wp-content/uploads/2016/05/an-introduction-to-shax-a-somali-game2.pdf#page=3
+[shax-marin]: https://ludii.games/data.php?gameId=671
+
 ### Duell v3
 
 Export the reducer from [pinned v2][duell-v2] as `ui.js` and apply

@@ -41,6 +41,17 @@ def graph(kind):
 
 def rebuild(kind, package, source):
     points, links = graph(kind)
+    if kind == "shax":
+        ui = package["declarative_ui"]
+        surface = next(board for board in ui["boards"] if board["id"] == "board")
+        layout = {"points": points, "links": links, "x": surface["x"], "y": surface["y"],
+                  "margin": 36, "unit": 65}
+        reducer = (PACKAGES / "shax_ui.js").read_text(encoding="utf-8")
+        ui["ui_code"] = (f"const BOARD = {json.dumps(layout)};\n"
+                         f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n"
+                         + reducer)
+        return
+
     grid = kind == "dala"
     board = {"points": points, "links": links, "grid": grid, "x": 54, "y": 111,
              "margin": 30 if grid else 25, "unit": 90 if grid else 76}
