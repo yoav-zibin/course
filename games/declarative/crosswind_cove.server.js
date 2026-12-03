@@ -11,7 +11,8 @@ function ccResult(state, ctx) {
   recipients.forEach((player, index) => {
     payouts[player.id] = share + (index < remainder ? 1 : 0);
   });
-  return {state, turn: null, payouts};
+  const winner_ids = state.winners.map(seat => ctx.players[seat].id);
+  return {state, turn: null, payouts, outcome: {kind: 'win', winner_ids}};
 }
 
 function ccAdvance(state, move) {
@@ -19,12 +20,11 @@ function ccAdvance(state, move) {
   const seat = state.ply % state.positions.length;
   const cargo = next.cargo[seat];
   const at = state.positions[seat];
-  next.last = null;
+  next.last = {seat, from: at, move};
   switch (move.action) {
     case 'sail':
       next.positions[seat] = move.target;
       if (move.target !== CC_HARBOR) cargo[CC_SUPPLY[move.target]]++;
-      next.last = {seat, from: at};
       break;
     case 'build':
       cargo[0]--;
@@ -117,26 +117,3 @@ const game = {
     return best;
   },
 };
-
-// Report the game's outcome independently of its token settlement.
-{
-  function matchOutcomeFromRules(state, ctx) {
-    const roster = ctx.players;
-    const win = winners => {
-      const ids = winners.map(winner => {
-        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);
-        if (!player) throw new Error('Match winner must be a roster player');
-        return player.id;
-      });
-      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};
-    };
-    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};
-    return tied(state.winners);
-  }
-  const applyMove = game.applyMove;
-  game.applyMove = function (state, playerId, move, ctx) {
-    const result = applyMove.call(this, state, playerId, move, ctx);
-    if (result.turn !== null || result.outcome !== undefined) return result;
-    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };
-  };
-}

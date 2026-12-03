@@ -45,8 +45,7 @@ INSTRUCTIONS = (
 TEXT = {
     'crew': ('Crew {n}', 'Equipo {n}', 'Équipage {n}', 'Crew {n}', 'Equipe {n}', '船队 {n}', 'दल {n}', 'الطاقم {n}'),
     'round': ('Round {n} / 10', 'Ronda {n} / 10', 'Manche {n} / 10', 'Runde {n} / 10', 'Rodada {n} / 10', '第 {n} / 10 轮', 'दौर {n} / 10', 'الجولة {n} / 10'),
-    'your_turn': ('Your turn', 'Tu turno', 'À vous', 'Du bist dran', 'Sua vez', '你的回合', 'आपकी बारी', 'دورك'),
-    'waiting': ('Waiting for {name}', 'Espera a {name}', 'Au tour de {name}', '{name} ist dran', 'Vez de {name}', '等待 {name}', '{name} की बारी', 'بانتظار {name}'),
+    'waiting': ('{name} to play', 'Turno de {name}', 'Au tour de {name}', '{name} ist dran', 'Vez de {name}', '轮到 {name}', '{name} की बारी', 'دور {name}'),
     'winner': ('{name} wins', 'Gana {name}', '{name} gagne', '{name} gewinnt', '{name} venceu', '{name} 获胜', '{name} जीता', 'فاز {name}'),
     'tie': ('Shared victory', 'Victoria compartida', 'Victoire partagée', 'Geteilter Sieg', 'Vitória compartilhada', '并列获胜', 'साझा जीत', 'فوز مشترك'),
     'history': ('Match history', 'Historial', 'Historique', 'Spielverlauf', 'Histórico', '对局记录', 'खेल का इतिहास', 'سجل المباراة'),
@@ -61,16 +60,25 @@ TEXT = {
     'timber': ('Timber', 'Madera', 'Bois', 'Holz', 'Madeira', '木材', 'लकड़ी', 'خشب'),
     'canvas': ('Canvas', 'Lona', 'Toile', 'Segeltuch', 'Lona', '帆布', 'पाल का कपड़ा', 'قماش شراع'),
     'spice': ('Spice', 'Especia', 'Épice', 'Gewürz', 'Especiaria', '香料', 'मसाला', 'توابل'),
-    'build': ('Build hideout · +2 pts', 'Construir refugio · +2 pts', 'Bâtir un repaire · +2 pts', 'Versteck bauen · +2 Pkt', 'Construir esconderijo · +2 pts', '建造据点 · +2 分', 'अड्डा बनाएँ · +2 अंक', 'ابنِ مخبأ · +2 نقطة'),
-    'deliver': ('Deliver cargo · +3 pts', 'Entregar carga · +3 pts', 'Livrer la cargaison · +3 pts', 'Fracht liefern · +3 Pkt', 'Entregar carga · +3 pts', '交付货物 · +3 分', 'माल पहुँचाएँ · +3 अंक', 'سلّم البضاعة · +3 نقاط'),
-    'rig': ('Rig ship · open shortcuts', 'Aparejar · abrir atajos', 'Gréer · ouvrir les raccourcis', 'Aufrüsten · Abkürzungen öffnen', 'Equipar · abrir atalhos', '升级船只 · 开通捷径', 'जहाज़ सुधारें · छोटे रास्ते खोलें', 'جهّز السفينة · افتح الطرق المختصرة'),
+    'build': ('Build · 1 timber + 1 canvas · +2 pts', 'Construir · 1 madera + 1 lona · +2 pts', 'Bâtir · 1 bois + 1 toile · +2 pts', 'Bauen · 1 Holz + 1 Segeltuch · +2 Pkt', 'Construir · 1 madeira + 1 lona · +2 pts', '建造 · 1 木材 + 1 帆布 · +2 分', 'अड्डा · 1 लकड़ी + 1 पाल का कपड़ा · +2 अंक', 'بناء · 1 خشب + 1 قماش شراع · +2 نقطة'),
+    'deliver': ('Deliver · 1 timber + 1 spice · +3 pts', 'Entregar · 1 madera + 1 especia · +3 pts', 'Livrer · 1 bois + 1 épice · +3 pts', 'Liefern · 1 Holz + 1 Gewürz · +3 Pkt', 'Entregar · 1 madeira + 1 especiaria · +3 pts', '交货 · 1 木材 + 1 香料 · +3 分', 'पहुँचाएँ · 1 लकड़ी + 1 मसाला · +3 अंक', 'تسليم · 1 خشب + 1 توابل · +3 نقاط'),
+    'rig': ('Open shortcuts · 2 canvas', 'Abrir atajos · 2 lonas', 'Ouvrir les raccourcis · 2 toiles', 'Abkürzungen öffnen · 2 Segeltücher', 'Abrir atalhos · 2 lonas', '开放捷径 · 2 帆布', 'छोटे रास्ते खोलें · 2 पाल के कपड़े', 'افتح الطرق المختصرة · 2 قماش شراع'),
     'trade': ('Trade 2 {give} → 1 {take}', 'Cambiar 2 {give} → 1 {take}', 'Échanger 2 {give} → 1 {take}', 'Tausche 2 {give} → 1 {take}', 'Trocar 2 {give} → 1 {take}', '用 2 {give} 换 1 {take}', '2 {give} → 1 {take} बदलें', 'بادل 2 {give} ← 1 {take}'),
+    'choose_action': ('Tap a gold port or choose an action', 'Toca un puerto dorado o elige una acción', 'Touchez un port doré ou choisissez une action', 'Tippe auf einen goldenen Hafen oder wähle eine Aktion', 'Toque num porto dourado ou escolha uma ação', '点击金色港口或选择行动', 'सुनहरा बंदरगाह या कोई काम चुनें', 'المس ميناءً ذهبيًا أو اختر إجراءً'),
+    'last_sail': ('{name} sailed to island {n} · +1 {cargo}', '{name} llegó a la isla {n} · +1 {cargo}', '{name} arrive à l’île {n} · +1 {cargo}', '{name} segelt zu Insel {n} · +1 {cargo}', '{name} chegou à ilha {n} · +1 {cargo}', '{name} 抵达 {n} 号岛 · +1 {cargo}', '{name} द्वीप {n} पहुँचा · +1 {cargo}', 'أبحر {name} إلى الجزيرة {n} · +1 {cargo}'),
+    'last_harbor': ('{name} entered the central harbor', '{name} llegó al puerto central', '{name} arrive au port central', '{name} erreicht den Zentralhafen', '{name} chegou ao porto central', '{name} 抵达中央港', '{name} केंद्रीय बंदरगाह पहुँचा', 'وصل {name} إلى الميناء المركزي'),
+    'last_build': ('{name} built a hideout · +2 pts', '{name} construyó un refugio · +2 pts', '{name} bâtit un repaire · +2 pts', '{name} baut ein Versteck · +2 Pkt', '{name} construiu um esconderijo · +2 pts', '{name} 建造了据点 · +2 分', '{name} ने अड्डा बनाया · +2 अंक', 'بنى {name} مخبأً · +2 نقطة'),
+    'last_deliver': ('{name} delivered cargo · +3 pts', '{name} entregó carga · +3 pts', '{name} livre la cargaison · +3 pts', '{name} liefert Fracht · +3 Pkt', '{name} entregou carga · +3 pts', '{name} 交付了货物 · +3 分', '{name} ने माल पहुँचाया · +3 अंक', 'سلّم {name} البضاعة · +3 نقاط'),
+    'last_rig': ('{name} unlocked shortcuts', '{name} abrió los atajos', '{name} ouvre les raccourcis', '{name} schaltet Abkürzungen frei', '{name} abriu atalhos', '{name} 开通了捷径', '{name} ने छोटे रास्ते खोले', 'فتح {name} الطرق المختصرة'),
+    'last_trade': ('{name} traded 2 {give} → 1 {take}', '{name} cambió 2 {give} → 1 {take}', '{name} échange 2 {give} → 1 {take}', '{name} tauscht 2 {give} → 1 {take}', '{name} trocou 2 {give} → 1 {take}', '{name} 用 2 {give} 换了 1 {take}', '{name} ने 2 {give} के बदले 1 {take} लिया', 'بادل {name} 2 {give} ← 1 {take}'),
     'server_player_count': ('Use two to four players.', 'Juegan de dos a cuatro.', 'Jouez de deux à quatre.', 'Spielt zu zweit bis viert.', 'Jogue entre duas e quatro pessoas.', '请选择两至四名玩家。', 'दो से चार खिलाड़ी चाहिए।', 'يلزم لاعبان إلى أربعة.'),
     'server_illegal_move': ('Choose an available action on your turn.', 'Elige una acción disponible en tu turno.', 'Choisissez une action disponible à votre tour.', 'Wähle in deinem Zug eine verfügbare Aktion.', 'Escolha uma ação disponível na sua vez.', '请在你的回合选择可用行动。', 'अपनी बारी में उपलब्ध काम चुनें।', 'اختر إجراءً متاحًا في دورك.'),
 }
 
 MAP = [(245, 112), (376, 150), (427, 259), (370, 368), (247, 405),
        (113, 366), (70, 251), (124, 151), (249, 256)]
+PLAY_MAP = [(245, 138), (376, 162), (427, 259), (370, 355), (247, 385),
+            (113, 355), (70, 251), (124, 162), (249, 256)]
 COLORS = ('#ffc46a', '#7fe0ef', '#ffa8bb', '#c8e48a')
 SUPPLIES = ('timber', 'canvas', 'spice', 'timber', 'canvas', 'spice', 'timber', 'canvas')
 ICONS = {
@@ -101,14 +109,19 @@ def hideout(color):
             '<path d="M23 37V25h7v12M26 8V2h12" fill="none" stroke="#142932" stroke-width="3"/>')
 
 
-def chart():
+def chart(*, playable=False):
+    positions = PLAY_MAP if playable else MAP
     content = ['<rect width="500" height="625" rx="16" fill="#102c36"/>',
-               '<path d="M11 93Q239 66 487 92V438Q250 468 11 445Z" fill="#17414b" stroke="#44666a" stroke-width="2"/>',
-               '<path d="M21 470h458m-229 0v141m-229-70h458" stroke="#44666a" stroke-width="2"/>']
+               '<path d="M11 93Q239 66 487 92V438Q250 468 11 445Z" fill="#17414b" stroke="#44666a" stroke-width="2"/>']
+    if playable:
+        content.append('<path d="M14 446H486V481H14Z" fill="#1d3d46"/>'
+                       '<path d="M250 488V618M20 553H480" stroke="#44666a" stroke-width="2"/>')
+    else:
+        content.append('<path d="M21 470h458m-229 0v141m-229-70h458" stroke="#44666a" stroke-width="2"/>')
     for x, y in ((37, 143), (451, 117), (446, 351), (42, 388), (175, 242), (319, 281), (240, 355)):
         content.append(f'<path d="M{x} {y}q9-7 18 0t18 0m-32 8q9-7 18 0" fill="none" stroke="#56828a" stroke-width="2"/>')
-    for i, (x, y) in enumerate(MAP[:8]):
-        a, b = MAP[(i + 1) % 8]
+    for i, (x, y) in enumerate(positions[:8]):
+        a, b = positions[(i + 1) % 8]
         content.append(f'<path d="M{x} {y}L{a} {b}" stroke="#8ab6ad" stroke-width="4"/>')
         if i % 2:
             for step in range(1, 9):
@@ -116,14 +129,18 @@ def chart():
                 content.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.4" fill="#e0b875"/>')
         else:
             content.append(f'<path d="M{x} {y}L249 256" stroke="#8ab6ad" stroke-width="4"/>')
-    for i, (x, y) in enumerate(MAP):
+    for i, (x, y) in enumerate(positions):
         icon = ICONS[SUPPLIES[i] if i < 8 else 'harbor']
+        icon_y = -23 if playable and i < 8 else -17
+        number = (f'<text x="0" y="22" text-anchor="middle" font-size="19" '
+                  f'font-family="sans-serif" font-weight="bold" fill="#ffffff">{i + 1}</text>'
+                  if playable and i < 8 else '')
         content.append(
             f'<g transform="translate({x} {y})">'
             '<path d="M-35-9-27-28-10-35 17-31 30-19 34 4 24 25 5 32-18 28-34 13Z" '
             'fill="#446f65" stroke="#99b49a" stroke-width="3"/>'
             '<path d="M-30 7-21 21-3 28 16 23 27 16" fill="none" stroke="#d7c48c" stroke-width="3"/>'
-            f'<g transform="translate(-19 -17) scale(.76)">{icon}</g></g>'
+            f'<g transform="translate(-19 {icon_y}) scale(.76)">{icon}</g>{number}</g>'
         )
     return ''.join(content)
 
@@ -133,18 +150,20 @@ def strings(index):
 
 
 def presentation(rules):
-    assets = {'chart': asset(500, 625, chart()),
-              'destination': asset(74, 74, '<circle cx="37" cy="37" r="31" fill="none" stroke="#ffda85" stroke-width="5"/>')}
-    types = {}
+    assets = {'chart': asset(500, 625, chart(playable=True)),
+              'destination': asset(74, 74, '<circle cx="37" cy="37" r="34" fill="none" stroke="#ffda85" stroke-width="5"/>'),
+              'active_ship': asset(56, 56, '<circle cx="28" cy="28" r="25" fill="#102c36" stroke="#fff2cf" stroke-width="3"/>')}
+    types = {'active_ship': {'shape': 'image', 'width': 56, 'height': 56, 'asset': 'active_ship'}}
     for i, color in enumerate(COLORS):
         for kind, draw, width, height in [('ship', ship, 60, 56), ('hideout', hideout, 52, 43)]:
             key = f'{kind}_{i}'
             assets[key] = asset(width, height, draw(color))
-            types[key] = {'shape': 'image', 'width': width, 'height': height, 'asset': key}
+            types[key] = {'shape': 'image', 'width': 50 if kind == 'ship' else 44,
+                          'height': 46 if kind == 'ship' else 36, 'asset': key}
     for key in ('timber', 'canvas', 'spice'):
         assets[key] = asset(50, 44, ICONS[key])
-        types[key] = {'shape': 'image', 'width': 29, 'height': 26, 'asset': key}
-    constants = {'SOURCE_STRINGS': strings(0), 'CC_MAP': MAP, 'CC_COLORS': COLORS}
+        types[key] = {'shape': 'image', 'width': 34, 'height': 30, 'asset': key}
+    constants = {'SOURCE_STRINGS': strings(0), 'CC_MAP': PLAY_MAP, 'CC_COLORS': COLORS}
     prefix = ''.join(f'const {key} = {json.dumps(value, ensure_ascii=False)};\n'
                      for key, value in constants.items())
     return {
@@ -190,6 +209,11 @@ def schemas():
     seat = integer(0, 3)
     port = integer(0, 8)
     resource = integer(0, 2)
+    move = {'oneOf': [
+        object_schema(action={'const': 'sail'}, target=port),
+        object_schema(action={'enum': ['build', 'deliver', 'rig']}),
+        object_schema(action={'const': 'trade'}, give=resource, take=resource),
+    ]}
     state = object_schema(
         positions=array(port, 2, 4),
         cargo=array(array(integer(0, 11), 3, 3), 2, 4),
@@ -198,13 +222,8 @@ def schemas():
         hideouts=array(integer(-1, 3), 8, 8),
         ply=integer(0, 40),
         winners={'oneOf': [{'type': 'null'}, {**array(seat, 1, 4), 'uniqueItems': True}]},
-        last={'oneOf': [{'type': 'null'}, object_schema(seat=seat, **{'from': port})]},
+        last={'oneOf': [{'type': 'null'}, object_schema(seat=seat, **{'from': port}, move=move)]},
     )
-    move = {'oneOf': [
-        object_schema(action={'const': 'sail'}, target=port),
-        object_schema(action={'enum': ['build', 'deliver', 'rig']}),
-        object_schema(action={'const': 'trade'}, give=resource, take=resource),
-    ]}
     return {'state': state, 'move': move, 'view': state}
 
 
@@ -224,8 +243,7 @@ def examples(code, game_schemas):
     exchange = {**market, 'cargo': [[0, 2, 2], [1, 1, 0]], 'ply': 7}
     rig = {**market, 'cargo': [[2, 0, 1], [1, 1, 0]], 'rigged': [True, False], 'ply': 7}
     shortcut = {**rig, 'ply': 8}
-    sailed = {**shortcut, 'positions': [1, 6], 'cargo': [[2, 1, 1], [1, 1, 0]],
-              'ply': 9, 'last': {'seat': 0, 'from': 8}}
+    sailed = {**shortcut, 'positions': [1, 6], 'cargo': [[2, 1, 1], [1, 1, 0]], 'ply': 9}
     final = {**start, 'positions': [3, 8], 'cargo': [[0, 0, 0], [1, 0, 1]], 'ply': 19}
     win = {**final, 'ply': 20, 'cargo': [[0, 0, 0], [0, 0, 0]], 'deliveries': [0, 1], 'winners': [1]}
     tied = {**final, 'deliveries': [1, 0]}
@@ -241,6 +259,7 @@ def examples(code, game_schemas):
     cases = []
     for kind, name, before, move, after, payouts in scenarios:
         i = before['ply'] % 2
+        after['last'] = {'seat': i, 'from': before['positions'][i], 'move': move}
         cases.append({
             'kind': kind, 'name': name, 'description': name, 'ctx': {**ctx, 'seed': seed, 'move_count': before['ply']},
             'state': before, 'player_id': f'p{i}', 'other_player_id': f'p{1 - i}', 'move': move,
@@ -250,8 +269,14 @@ def examples(code, game_schemas):
             'images': [artwork(snapshot, label) for snapshot, label in
                        ((before, 'Mover before'), (before, 'Other before'),
                         (after, 'Mover after'), (after, 'Other after'))],
-            **({'expected_payouts': payouts} if payouts else {}),
+            **({'expected_payouts': payouts, 'expected_outcome': {
+                'kind': 'win', 'winner_ids': [f'p{seat}' for seat in after['winners']],
+            }} if payouts else {}),
         })
+    cases[-1]['ctx'] = {**cases[-1]['ctx'], 'pot': 0,
+                        'players': [{**player, 'max_loss': 0} for player in roster]}
+    cases[-1]['expected_payouts'] = {'p0': 0, 'p1': 0}
+    cases[-1]['name'] = cases[-1]['description'] = 'Equal scores share the win in a free match'
     images = [artwork(snapshot, label) for snapshot, label in (
         (start, 'Crosswind Cove'), (build, 'Build island hideouts'),
         (sailed, 'Rig a ship to take shortcuts'), (win, 'Deliver cargo to the central harbor'))]

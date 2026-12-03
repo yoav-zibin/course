@@ -22,6 +22,18 @@ board.
 · [Ludii's Museum Quintana ruleset](https://ludii.games/variantDetails.php?keyword=Ludus+Latrunculorum&variant=536)
 · [Locus Ludi's Seneca and Piso reconstructions](https://locusludi.ch/wp-content/uploads/2022/08/LUDUS-LATRUNCULORUM_rules_GB.pdf)
 
+For Crosswind Cove v2, apply `crosswind-cove-v1.patch` to the authoring
+package pinned at [v1][crosswind-v1]. Extract `server.js` and `ui.js` from
+`server_code` and `declarative_ui.ui_code` with a single trailing newline.
+Serialize the rest of `declarative_ui` as `presentation.json`, plus
+`unit_tests.json` and the seven authored translations as `translations.json`.
+Use sorted, two-space UTF-8 JSON with a trailing newline and apply `patch -p1`.
+The chart identifies the active crew, numbers the islands and retains the last
+action. Equal top scores report a shared win to the platform. The original
+two-to-four-crew, ten-round sailing and trading rules are unchanged.
+
+[crosswind-v1]: https://buildplay.fun/games/a5de3b29-f0e8-49cc-adcb-000b02097a79/versions/1
+
 For Mehen v13, apply `mehen-v12.patch` to the authoring package pinned at
 v12 (`da9757af-4ab4-4e8e-88ae-eb06f1cec5b5`). Extract the server and UI code
 and UI instructions as `server.js`, `ui.js` and `ui_instructions.txt`.
