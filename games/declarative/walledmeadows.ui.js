@@ -2,18 +2,16 @@
 // (tiles, placements, features) are prepended by the builder from the server
 // file, so highlights and spots use exactly the server's rules.
 //
-// Layout (600 wide): status and score line; the map, scaled so every tile and
-// open square fits, down to 44-unit tiles; a larger map shows a window with
-// ◀ ▶ ▲ ▼ arrows in a margin around it (nothing on the map is ever drawn too
-// small for a phone); a toolbar with a large preview of the tile in hand, its
-// follower spots, and ↺ ✓ ↻ buttons.
+// Layout (600 wide): status, scores and tile controls above the map. The
+// map fits the whole position down to 44-unit tiles. Larger maps use a
+// window with directional arrows in the margin.
 // Turn: tap a glowing square (the tile appears there, turned to fit), turn it
 // with ↺ ↻ (only turns that fit), tap a spot for a follower or "No follower",
 // then ✓.
 var PLAYER_KEYS = ['amber', 'jade', 'rose', 'sky', 'violet'];
 var PLAYER_HEX = ['#ffb347', '#3fd6a0', '#ff6f91', '#5cc8ff', '#c49bff'];
-var MAP = {x: 0, y: 96, width: 600, height: 520};
-var TOOLS_Y = 616, PREVIEW = {x: 18, y: 6, size: 196};
+var MAP = {x: 0, y: 306, width: 600, height: 520};
+var TOOLS_Y = 96, PREVIEW = {x: 18, y: 6, size: 196};
 var MIN_CELL = 44, WIN_CELL = 48, WIN_MARGIN = 52, FOLLOWER_SCALE = 1.2;
 
 function fill(text, values) {
@@ -45,6 +43,7 @@ var gameUI = {
       return seat === m.my_player_index ? fill(S.you, {name: label}) : label;
     };
     var kindName = function (k) { return S['kind_' + k]; };
+    var scoredFinish = view.phase === 'over' && view.winners && view.winners.length > 0;
     var over = m.status === 'over' || view.phase === 'over';
     var acting = !over && m.status === 'ongoing' && !m.replay && m.acting_for_player_index === view.turn && view.me === view.turn;
     var key = view.turn_no + ':' + view.tiles.length;
@@ -78,11 +77,12 @@ var gameUI = {
         }
       } else if (chosen && event.type === 'rotate') {
         // Only turns that fit: step to the next one in that direction.
-        newLocal({r: nextTurn(local.r, event.delta > 0 ? 1 : -1, chosen), f: null});
+        var rotated = nextTurn(local.r, event.delta > 0 ? 1 : -1, chosen);
+        if (rotated !== local.r) newLocal({r: rotated, f: null});
       // Button ids name the square and the turn or spot they lead to (e.g. rot-cw-101-99-2).
       } else if (chosen && (event.type === 'tap' || event.type === 'drop') && (match = /^rot-c?cw-(?:\d+-\d+-)?(\d)$/.exec(id))) {
         // The ↺ ↻ buttons are named after the turn they lead to.
-        if (chosen.indexOf(Number(match[1])) >= 0) newLocal({r: Number(match[1]), f: null});
+        if (Number(match[1]) !== local.r && chosen.indexOf(Number(match[1])) >= 0) newLocal({r: Number(match[1]), f: null});
       } else if (chosen && (event.type === 'tap' || event.type === 'drop') && (match = /^spot-(?:\d+-\d+-)?(\d)$/.exec(id))) {
         var fk = Number(match[1]);
         if (freeNow().indexOf(fk) >= 0) newLocal({f: local.f === fk ? null : fk});
@@ -104,20 +104,28 @@ var gameUI = {
     } else {
       cell = WIN_CELL;
       var wc = Math.floor((MAP.width - 2 * WIN_MARGIN) / cell), wr = Math.floor((MAP.height - 2 * WIN_MARGIN) / cell);
-      var clampX = function (v) { return Math.max(minX, Math.min(maxX - wc + 1, v)); }, clampY = function (v) { return Math.max(minY, Math.min(maxY - wr + 1, v)); };
-      var wx = local.wx === null ? Math.round(WM_ORIGIN - wc / 2) : local.wx, wy = local.wy === null ? Math.round(WM_ORIGIN - wr / 2) : local.wy;
-      // A new tile on the map that the window does not show: bring it into view.
-      if (view.last && local.seen !== view.turn_no && (view.last.x < wx || view.last.x >= wx + wc || view.last.y < wy || view.last.y >= wy + wr)) {
-        wx = view.last.x - Math.floor(wc / 2); wy = view.last.y - Math.floor(wr / 2);
+      var clamp = function (v, lo, hi, size) {
+        return hi - lo + 1 <= size ? lo - Math.floor((size - (hi - lo + 1)) / 2) : Math.max(lo, Math.min(hi - size + 1, v));
+      };
+      var wx = local.wx === null ? WM_ORIGIN - Math.floor(wc / 2) : local.wx;
+      var wy = local.wy === null ? WM_ORIGIN - Math.floor(wr / 2) : local.wy;
+      var visible = function (x, y) { return x >= wx && x < wx + wc && y >= wy && y < wy + wr; };
+      var focus = function (point) {
+        wx = clamp(point.x - Math.floor(wc / 2), minX, maxX, wc);
+        wy = clamp(point.y - Math.floor(wr / 2), minY, maxY, wr);
+      };
+      wx = clamp(wx, minX, maxX, wc);
+      wy = clamp(wy, minY, maxY, wr);
+      if (local.seen !== view.turn_no || local.wx === null) {
+        if (view.last && !visible(view.last.x, view.last.y)) focus(view.last);
+        if (cellList.length && !cellList.some(function (c) { return visible(c.x, c.y); })) focus(cellList[0]);
       }
-      // The chosen square (perhaps picked from an edge marker) is always shown.
-      if (local.x !== null && (local.x < wx || local.x >= wx + wc || local.y < wy || local.y >= wy + wr)) {
-        wx = local.x - Math.floor(wc / 2); wy = local.y - Math.floor(wr / 2);
-      }
-      wx = clampX(wx); wy = clampY(wy);
-      if (event && event.type === 'tap' && /^pan-/.test(event.id)) {
-        var step = event.id === 'pan-left' ? [-3, 0] : event.id === 'pan-right' ? [3, 0] : event.id === 'pan-up' ? [0, -3] : [0, 3];
-        wx = clampX(wx + step[0]); wy = clampY(wy + step[1]);
+      var pan = event && event.type === 'tap' && {
+        'pan-left': [-3, 0], 'pan-right': [3, 0], 'pan-up': [0, -3], 'pan-down': [0, 3]
+      }[event.id];
+      if (pan) {
+        wx = clamp(wx + pan[0], minX, maxX, wc);
+        wy = clamp(wy + pan[1], minY, maxY, wr);
       }
       newLocal({wx: wx, wy: wy});
       win = {x0: wx, y0: wy, x1: wx + wc - 1, y1: wy + wr - 1};
@@ -173,25 +181,12 @@ var gameUI = {
       var more = {left: win.x0 > minX, right: win.x1 < maxX, up: win.y0 > minY, down: win.y1 < maxY};
       var spotsOut = cellList.filter(function (c) { return !shows(c.x, c.y); }).length;
       [['pan-left', 26, MAP.height / 2, more.left, S.pan_left], ['pan-right', 574, MAP.height / 2, more.right, S.pan_right],
-       ['pan-up', 300, 26, more.up, S.pan_up], ['pan-down', 300, MAP.height - 26, more.down, S.pan_down]].forEach(function (a) {
+       ['pan-up', 300, 26, more.up, S.pan_up], ['pan-down', 420, MAP.height - 26, more.down, S.pan_down]].forEach(function (a) {
         // The host disables every target once the game is over, so no arrows then.
         if (a[3] && !over) targets.push({id: a[0], board: 'map', position: {x: a[1], y: a[2]}, asset: a[0].replace('-', '_'),
                                 hit_area: {x: -24, y: -24, width: 48, height: 48}, aria_label: a[4]});
       });
-      // Each open square outside the window gets a marker on that edge of the
-      // margin: tapping it picks the square and moves the window there.
-      var arrows = [[26, MAP.height / 2], [574, MAP.height / 2], [300, 26], [300, MAP.height - 26]];
-      if (acting) cellList.forEach(function (c) {
-        if (shows(c.x, c.y)) return;
-        var p = at(c.x, c.y), mx = Math.max(20, Math.min(580, p.x)), my = Math.max(20, Math.min(MAP.height - 20, p.y));
-        if (mx > 20 && mx < 580 && my > 20 && my < MAP.height - 20) mx = p.x < 300 ? 20 : 580;   // never inside the window
-        arrows.forEach(function (a) {
-          if (Math.abs(a[0] - mx) < 44 && Math.abs(a[1] - my) < 44) { if (a[1] === MAP.height / 2) my += my <= a[1] ? -48 : 48; else mx += mx <= a[0] ? -48 : 48; }
-        });
-        targets.push({id: cellId(c.x, c.y), board: 'map', position: {x: mx, y: my}, asset: 'marker',
-                      hit_area: {x: -18, y: -18, width: 36, height: 36}, aria_label: fill(S.place_here, {where: where(c.x, c.y)})});
-      });
-      if (acting && spotsOut) labels.push({id: 'spots-out', text: fill(S.spots_out, {count: spotsOut}), x: 14, y: MAP.y + MAP.height - 22, font_size: 14, color: '#ffe08a'});
+      if (acting && spotsOut) labels.push({id: 'spots-out', text: fill(S.spots_out, {count: spotsOut}), x: 14, y: MAP.y + MAP.height - 25, font_size: 14, color: '#ffe08a'});
     }
 
     // ---- toolbar: the tile in hand, large, with its follower spots ----
@@ -215,54 +210,56 @@ var gameUI = {
         targets.push({id: 'rot-ccw-' + local.x + '-' + local.y + '-' + nextTurn(local.r, -1, chosen), board: 'tools', position: {x: 300, y: 52}, asset: 'rot_ccw', hit_area: {x: -36, y: -36, width: 72, height: 72}, aria_label: S.rotate_ccw});
         targets.push({id: 'place', board: 'tools', position: {x: 400, y: 52}, asset: 'place_ok', hit_area: {x: -36, y: -36, width: 72, height: 72}, aria_label: S.place_label});
         targets.push({id: 'rot-cw-' + local.x + '-' + local.y + '-' + nextTurn(local.r, 1, chosen), board: 'tools', position: {x: 500, y: 52}, asset: 'rot_cw', hit_area: {x: -36, y: -36, width: 72, height: 72}, aria_label: S.rotate_cw});
-        // Kept left of x 460: the portal's floating menu sits in the bottom-right corner on phones.
-        targets.push({id: 'no-follower', board: 'tools', position: {x: 350, y: 138}, color: local.f === null ? '#e9c46a' : '#6b5a3c',
-                      label: hand ? S.no_follower : S.none_left, hit_area: {x: -100, y: -26, width: 200, height: 52}, aria_label: hand ? S.no_follower : S.none_left});
+        if (local.f !== null) targets.push({id: 'no-follower', board: 'tools', position: {x: 350, y: 138}, color: local.f === null ? '#e9c46a' : '#6b5a3c',
+                      label: S.no_follower, hit_area: {x: -100, y: -26, width: 200, height: 52}, aria_label: S.no_follower});
         controls.push({id: 'place-button', kind: 'button', label: S.place_label});
       }
     }
 
     // ---- status, scores ----
     var status, hint = '';
-    if (over) {
+    if (scoredFinish) {
       status = view.winners.length === 1 ? fill(S.wins, {name: name(view.winners[0]), score: view.scores[view.winners[0]]})
         : fill(S.tie, {names: view.winners.map(colorName).join(' & '), score: view.scores[view.winners[0]]});
       hint = S.hint_over;
+    } else if (over) {
+      status = S.server_game_over;
     } else if (acting) {
       status = fill(S.your_turn, {name: name(view.turn)});
-      hint = !chosen ? S.hint_cell : hand ? S.hint_spot : S.hint_none_left;
+      hint = !chosen ? S.hint_cell : freeNow().length ? S.hint_spot : hand ? S.hint_no_spot : S.hint_none_left;
     } else status = fill(S.waiting, {name: name(view.turn)});
-    if (!hint && view.last && view.last.events.length) {
-      var e = view.last.events[0];
-      hint = fill(S.scored, {names: e.owners.map(colorName).join(' & '), points: e.points, kind: kindName(e.kind)});
-    }
+    var lastPoints = view.scores.map(function () { return 0; });
+    if (view.last && !over) view.last.events.forEach(function (e) {
+      e.owners.forEach(function (seat) { lastPoints[seat] += e.points; });
+    });
     labels.push({id: 'status', text: status, x: 14, y: 6, font_size: 20,
-                 color: over ? (view.winners.length === 1 ? PLAYER_HEX[view.winners[0]] : '#f6efe0') : PLAYER_HEX[view.turn]});
-    if (hint) labels.push({id: 'hint', text: hint, x: 14, y: 36, font_size: 15, color: '#ffd98a'});
+                 color: over ? (scoredFinish && view.winners.length === 1 ? PLAYER_HEX[view.winners[0]] : '#f6efe0') : PLAYER_HEX[view.turn]});
+    if (hint) labels.push({id: 'hint', text: hint, x: 14, y: 31, font_size: 16, color: '#ffd98a'});
     var slot = 600 / n;
     for (var seat = 0; seat < n; seat++) {
       var nm = seat === m.my_player_index ? fill(S.you, {name: colorName(seat)}) : colorName(seat);
-      labels.push({id: 'score-' + seat, text: fill(S.score_chip, {name: nm, score: view.scores[seat], left: view.supply[seat]}),
-                   x: 10 + seat * slot, y: 64, font_size: n > 3 ? 13 : 15, color: PLAYER_HEX[seat]});
+      var x = 10 + seat * slot;
+      labels.push({id: 'seat-' + seat, text: nm, x: x, y: 54, font_size: 15, color: PLAYER_HEX[seat]});
+      var score = fill(S.score_chip, {score: view.scores[seat], left: view.supply[seat]});
+      if (lastPoints[seat]) score = fill(S.score_gain, {score: score, gain: lastPoints[seat]});
+      labels.push({id: 'score-' + seat, text: score, x: x, y: 74, font_size: 16, color: PLAYER_HEX[seat]});
     }
     if (!over) labels.push({id: 'deck', text: fill(S.deck_left, {count: view.deck}), x: 240, y: TOOLS_Y + 184, font_size: 14, color: '#c9d4e0'});
-    else {
+    else if (scoredFinish) {
       // End: what each player earned in the final count, by feature.
       for (var s2 = 0; s2 < n; s2++) {
         var sums = {city: 0, road: 0, cloister: 0, field: 0};
         (view.final || []).forEach(function (ev) { if (ev.owners.indexOf(s2) >= 0) sums[ev.kind] += ev.points; });
-        labels.push({id: 'final-' + s2, text: fill(S.final_line, {name: name(s2), score: view.scores[s2], city: sums.city, road: sums.road,
+        labels.push({id: 'final-' + s2, text: fill(S.final_line, {name: colorName(s2), score: view.scores[s2], city: sums.city, road: sums.road,
                                                                   cloister: sums.cloister, field: sums.field}),
                      x: 14, y: TOOLS_Y + 14 + s2 * 38, font_size: 15, color: PLAYER_HEX[s2]});
       }
     }
-    var offered = {};
-    targets.forEach(function (tg) { offered[tg.id] = true; });
     pieces.forEach(function (p) {
       // While the tile in hand is selected (host rotate tool), the host only
       // enables listed targets: keep the follower spots and buttons usable.
       if (p.actions && p.actions.indexOf('rotate') >= 0) p.move_targets = targets.map(function (tg) { return tg.id; })
-        .filter(function (tg) { return /^rot-/.test(tg) || tg === 'place' || tg === 'no-follower' || /^spot-/.test(tg); });
+        .filter(function (tg) { return /^(rot-|spot-|cell-|pan-)/.test(tg) || tg === 'place' || tg === 'no-follower'; });
     });
     result.scene = {pieces: pieces, targets: targets, labels: labels, controls: controls, paths: paths};
     result.local_state = local;

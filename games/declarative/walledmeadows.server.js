@@ -310,6 +310,7 @@ const game = {
     move = move || {};
     var x = move.x, y = move.y, r = move.r, f = move.f === undefined ? null : move.f;
     if (!Number.isInteger(x) || !Number.isInteger(y) || !Number.isInteger(r) || r < 0 || r > 3) throw new InvalidMove('choose a place and a turn for the tile');
+    if (x < 0 || x > 200 || y < 0 || y > 200) throw new InvalidMove('the tile does not fit there');
     var s = wmCopy(state);
     if (!wmFits(s.tiles, wmIndex(s.tiles), s.current, r, x, y)) throw new InvalidMove('the tile does not fit there');
     s.tiles.push({t: s.current, r: r, x: x, y: y});

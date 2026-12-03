@@ -7,10 +7,11 @@ by `tools/build_declarative_walledmeadows.py` from `walledmeadows.server.js`
 
 ## Rules
 
-Source: the Complete Annotated Rules for the base game ("CAR", standard
-edition, version 7.3; copy at
-<https://www.dover.nh.gov/Assets/government/city-operations/library/borrow/library-of-things/carcassonne-rules.pdf>),
-which reproduces the Hans im Glück / Rio Grande rulebook text.
+See the [Hans im Glück / Z-Man base rulebook][base-rules] and the
+[farmer supplement][farmers]. This edition includes farmers with the base
+tile set. The River and Abbot mini-expansions are omitted. The
+[Complete Annotated Rules (CAR v7.3)][annotated-rules] document the tile
+set and its standard-edition history.
 
 - 72 land tiles including the start tile (a city edge with a straight road),
   which begins face up; the rest are shuffled face down. Each player has 7
@@ -81,18 +82,20 @@ pages only, not run. The ideas used, common to digital versions of the game:
 glowing legal squares, a ghost of the tile where it will go, follower spots on
 the tile just placed, and a score line with followers left.
 
-- Map: scaled so every tile and open square fits, down to 44-unit tiles; a
-  larger map shows a window with ◀ ▶ ▲ ▼ arrows in a margin around it, and says
-  how many open places are off screen. Nothing on the map is drawn too small
-  for a phone (the portal will not shrink the canvas below 32 px pieces).
-- Turn: tap a glowing square; the tile appears there turned to fit. ↺ ↻ (or
-  selecting the tile in hand and the host's rotate tool, R / Shift+R) step
-  through only the turns that fit. The tile in hand is shown large below the
-  map with a spot on each free feature: tap one for a follower, or choose "No
-  follower", then ✓.
-- The last tile placed has a frame in its player's colour; the status line
-  says who scored what. Your seat says "(you)" everywhere.
-- End: the winner, and each player's final count by feature.
+- The preview tile, rotation buttons and **Place tile** control sit above the
+  map. Select a glowing square to preview the placement. The preview marks
+  vacant features where you can leave a follower. Select the same marker or
+  **No follower** to clear a follower choice before placing the tile.
+- Large maps show directional arrows and count legal spots beyond the visible
+  area. Each new turn opens with a legal square in view. Panning leaves the
+  tile draft intact, and the frame marks the last accepted placement.
+- The score row shows how many points each seat gained on the latest turn.
+  A scored finish shows the winner or shared winners and each seat's final
+  scoring breakdown. After an early finish, the portal shows the result.
+
+[base-rules]: https://cdn.svc.asmodee.net/production-zman/uploads/2024/09/carcassonne_v3_rulesheet_en-1.pdf
+[farmers]: https://cdn.svc.asmodee.net/production-zman/uploads/2024/09/carcassonne_v3_supplement_en.pdf
+[annotated-rules]: https://www.dover.nh.gov/Assets/government/city-operations/library/borrow/library-of-things/carcassonne-rules.pdf
 
 ## Tests
 

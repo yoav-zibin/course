@@ -33,14 +33,14 @@ RULES = [
     'مبنية على Carcassonne. من 2 إلى 5 لاعبين يبنون ريفًا من 72 بلاطة أرض. في دورك ضع البلاطة المسحوبة لك بجوار الخريطة بحيث تتطابق كل الحواف المتلامسة (مدينة مع مدينة، طريق مع طريق، مرج مع مرج)؛ ويمكنك تدويرها. ثم يمكنك وضع أحد أتباعك السبعة على مدينة أو طريق أو مرج أو دير في تلك البلاطة، إن لم يكن على ذلك البناء كله تابع بعد. المدينة المكتملة تمنح 2 لكل بلاطة و2 لكل درع، والطريق المكتمل 1 لكل بلاطة، والدير المحاط بثماني بلاطات 9؛ يسجل صاحب أكثر الأتباع (وفي التعادل الجميع) ويعود الأتباع. عند نفاد البلاطات، تمنح المدن غير المكتملة 1 لكل بلاطة ودرع، والطرق 1 لكل بلاطة، والأديرة 1 و1 لكل جار، وكل مرج 3 لكل مدينة مكتملة يلامسها، لصاحب أكثر الأتباع فيه. يفوز صاحب أكثر النقاط.',
 ]
 UI_RULES = [
-    'Tap a glowing square on the map: your tile appears there, turned to fit. Turn it with ↺ ↻ (only turns that fit), tap a spot on the large tile below to put a follower there, or choose “No follower”, then press ✓. On a large map, the arrows around it show the rest.',
-    'Toca una casilla iluminada del mapa: tu loseta aparece allí, girada para encajar. Gírala con ↺ ↻ (solo giros que encajan), toca un punto de la loseta grande de abajo para poner un seguidor, o elige «Sin seguidor», y pulsa ✓. En un mapa grande, las flechas alrededor muestran el resto.',
-    'Touchez une case lumineuse de la carte : votre tuile y apparaît, tournée pour convenir. Tournez-la avec ↺ ↻ (seulement les sens qui conviennent), touchez un point de la grande tuile en bas pour y poser un partisan, ou choisissez « Sans partisan », puis ✓. Sur une grande carte, les flèches autour montrent le reste.',
-    'Tippe auf ein leuchtendes Feld der Karte: Dein Plättchen erscheint dort, passend gedreht. Drehe es mit ↺ ↻ (nur passende Richtungen), tippe auf einen Punkt des großen Plättchens unten für einen Gefolgsmann oder wähle „Kein Gefolgsmann“, dann ✓. Bei einer großen Karte zeigen die Pfeile ringsum den Rest.',
-    'Toque numa casa iluminada do mapa: a sua peça aparece lá, girada para encaixar. Gire-a com ↺ ↻ (só giros que encaixam), toque num ponto da peça grande abaixo para pôr um seguidor, ou escolha «Sem seguidor», e pressione ✓. Num mapa grande, as setas à volta mostram o resto.',
-    '点击地图上发光的格子：你的板块会出现在那里并转到合适方向。用 ↺ ↻ 旋转（只在能放下的方向间切换），点下方大板块上的位置放随从，或选“不放随从”，然后按 ✓。地图很大时，用四周的箭头查看其余部分。',
-    'नक़्शे पर चमकते खाने को छुएँ: आपकी टाइल वहाँ सही दिशा में दिखेगी। ↺ ↻ से घुमाएँ (सिर्फ़ मेल खाती दिशाएँ), नीचे बड़ी टाइल पर किसी जगह को छूकर अनुयायी रखें, या “कोई अनुयायी नहीं” चुनें, फिर ✓ दबाएँ। बड़े नक़्शे पर चारों ओर के तीर बाक़ी हिस्सा दिखाते हैं।',
-    'المس خانة مضيئة على الخريطة: تظهر بلاطتك هناك مدوّرة لتناسب. أدرها بـ ↺ ↻ (الاتجاهات المناسبة فقط)، والمس موضعًا على البلاطة الكبيرة بالأسفل لوضع تابع، أو اختر «بلا تابع»، ثم اضغط ✓. في الخريطة الكبيرة تُظهر الأسهم حولها الباقي.',
+    'Tap a glowing square on the map: your tile appears there, turned to fit. Turn it with ↺ ↻ (only turns that fit), tap a spot on the large tile above to put a follower there, or choose “No follower”, then press ✓. On a large map, the arrows around it show the rest.',
+    'Toca una casilla iluminada del mapa: tu loseta aparece allí, girada para encajar. Gírala con ↺ ↻ (solo giros que encajan), toca un punto de la loseta grande de arriba para poner un seguidor, o elige «Sin seguidor», y pulsa ✓. En un mapa grande, las flechas alrededor muestran el resto.',
+    'Touchez une case lumineuse de la carte : votre tuile y apparaît, tournée pour convenir. Tournez-la avec ↺ ↻ (seulement les sens qui conviennent), touchez un point de la grande tuile en haut pour y poser un partisan, ou choisissez « Sans partisan », puis ✓. Sur une grande carte, les flèches autour montrent le reste.',
+    'Tippe auf ein leuchtendes Feld der Karte: Dein Plättchen erscheint dort, passend gedreht. Drehe es mit ↺ ↻ (nur passende Richtungen), tippe auf einen Punkt des großen Plättchens oben für einen Gefolgsmann oder wähle „Kein Gefolgsmann“, dann ✓. Bei einer großen Karte zeigen die Pfeile ringsum den Rest.',
+    'Toque numa casa iluminada do mapa: a sua peça aparece lá, girada para encaixar. Gire-a com ↺ ↻ (só giros que encaixam), toque num ponto da peça grande acima para pôr um seguidor, ou escolha «Sem seguidor», e pressione ✓. Num mapa grande, as setas à volta mostram o resto.',
+    '点击地图上发光的格子：你的板块会出现在那里并转到合适方向。用 ↺ ↻ 旋转（只在能放下的方向间切换），点上方大板块上的位置放随从，或选“不放随从”，然后按 ✓。地图很大时，用四周的箭头查看其余部分。',
+    'नक़्शे पर चमकते खाने को छुएँ: आपकी टाइल वहाँ सही दिशा में दिखेगी। ↺ ↻ से घुमाएँ (सिर्फ़ मेल खाती दिशाएँ), ऊपर बड़ी टाइल पर किसी जगह को छूकर अनुयायी रखें, या “कोई अनुयायी नहीं” चुनें, फिर ✓ दबाएँ। बड़े नक़्शे पर चारों ओर के तीर बाक़ी हिस्सा दिखाते हैं।',
+    'المس خانة مضيئة على الخريطة: تظهر بلاطتك هناك مدوّرة لتناسب. أدرها بـ ↺ ↻ (الاتجاهات المناسبة فقط)، والمس موضعًا على البلاطة الكبيرة بالأعلى لوضع تابع، أو اختر «بلا تابع»، ثم اضغط ✓. في الخريطة الكبيرة تُظهر الأسهم حولها الباقي.',
 ]
 TEXTS = {
     'seat_name': ['{color} · {name}'] * 8,
@@ -77,13 +77,14 @@ TEXTS = {
     'hint_cell': ['Tap a glowing square to put the tile there', 'Toca una casilla iluminada para poner la loseta', 'Touchez une case lumineuse pour y poser la tuile', 'Tippe auf ein leuchtendes Feld für das Plättchen', 'Toque numa casa iluminada para pôr a peça', '点击发光的格子放板块', 'टाइल रखने के लिए चमकता खाना छुएँ', 'المس خانة مضيئة لوضع البلاطة'],
     'hint_spot': ['Turn with ↺ ↻, tap a spot for a follower, then ✓', 'Gira con ↺ ↻, toca un punto para un seguidor y ✓', 'Tournez avec ↺ ↻, touchez un point pour un partisan, puis ✓', 'Mit ↺ ↻ drehen, Punkt für Gefolgsmann antippen, dann ✓', 'Gire com ↺ ↻, toque num ponto para um seguidor e ✓', '用 ↺ ↻ 旋转，点位置放随从，再按 ✓', '↺ ↻ से घुमाएँ, अनुयायी के लिए जगह छुएँ, फिर ✓', 'أدر بـ ↺ ↻ والمس موضعًا لتابع ثم ✓'],
     'hint_none_left': ['No followers left: turn with ↺ ↻, then ✓', 'Sin seguidores: gira con ↺ ↻ y ✓', 'Plus de partisans : tournez avec ↺ ↻, puis ✓', 'Keine Gefolgsleute: mit ↺ ↻ drehen, dann ✓', 'Sem seguidores: gire com ↺ ↻ e ✓', '没有随从：用 ↺ ↻ 旋转后按 ✓', 'अनुयायी नहीं: ↺ ↻ से घुमाएँ, फिर ✓', 'لا أتباع: أدر بـ ↺ ↻ ثم ✓'],
-    'scored': ['{names} scored {points} for a {kind}', '{names} anotó {points} por {kind}', '{names} a marqué {points} pour {kind}', '{names} erhielt {points} für {kind}', '{names} marcou {points} por {kind}', '{names}因{kind}得{points}分', '{names} को {kind} के {points} अंक', 'سجّل {names} {points} عن {kind}'],
-    'score_chip': ['{name} {score} · ♟{left}'] * 8,
+    'hint_no_spot': ['No free follower spots. Press ✓ to place the tile.', 'Sin lugares libres para seguidores. Pulsa ✓.', 'Aucun emplacement libre. Appuyez sur ✓.', 'Kein freier Platz für Gefolgsleute. Drücke ✓.', 'Sem lugares livres para seguidores. Pressione ✓.', '没有可放随从的位置。按 ✓ 放置板块。', 'अनुयायी के लिए जगह खाली नहीं है। ✓ दबाएँ।', 'لا مواضع شاغرة للأتباع. اضغط ✓ لوضع البلاطة.'],
+    'score_chip': ['{score} · ♟{left}'] * 8,
+    'score_gain': ['{score} (+{gain})'] * 8,
     'pan_left': ['Show more of the map to the left', 'Ver más del mapa a la izquierda', 'Voir plus de carte à gauche', 'Mehr Karte links zeigen', 'Ver mais do mapa à esquerda', '向左查看地图', 'नक़्शे का बायाँ हिस्सा देखें', 'اعرض المزيد من الخريطة يسارًا'],
     'pan_right': ['Show more of the map to the right', 'Ver más del mapa a la derecha', 'Voir plus de carte à droite', 'Mehr Karte rechts zeigen', 'Ver mais do mapa à direita', '向右查看地图', 'नक़्शे का दायाँ हिस्सा देखें', 'اعرض المزيد من الخريطة يمينًا'],
     'pan_up': ['Show more of the map above', 'Ver más del mapa arriba', 'Voir plus de carte en haut', 'Mehr Karte oben zeigen', 'Ver mais do mapa acima', '向上查看地图', 'नक़्शे का ऊपरी हिस्सा देखें', 'اعرض المزيد من الخريطة أعلى'],
     'pan_down': ['Show more of the map below', 'Ver más del mapa abajo', 'Voir plus de carte en bas', 'Mehr Karte unten zeigen', 'Ver mais do mapa abaixo', '向下查看地图', 'नक़्शे का निचला हिस्सा देखें', 'اعرض المزيد من الخريطة أسفل'],
-    'spots_out': ['{count} more places off screen: tap a marker at the edge', '{count} lugares fuera de vista: toca una marca del borde', '{count} places hors écran : touchez une marque au bord', '{count} Plätze außerhalb: Markierung am Rand antippen', '{count} lugares fora da tela: toque numa marca na borda', '屏幕外还有 {count} 处：点击边缘的标记', '{count} जगहें स्क्रीन से बाहर: किनारे का निशान छुएँ', '{count} أماكن خارج الشاشة: المس علامة على الحافة'],
+    'spots_out': ['{count} spots off screen', '{count} sitios fuera de vista', '{count} cases hors écran', '{count} Plätze außerhalb', '{count} lugares fora da tela', '另有 {count} 处', '{count} जगहें स्क्रीन से बाहर', '{count} مواضع خارج الشاشة'],
     'deck_left': ['{count} tiles left', 'Quedan {count} losetas', '{count} tuiles restantes', 'Noch {count} Plättchen', 'Restam {count} peças', '还剩 {count} 块', '{count} टाइलें बाक़ी', 'متبقٍ {count} بلاطة'],
     'final_line': ['{name}: {score} (end: cities {city}, roads {road}, cloisters {cloister}, meadows {field})',
                    '{name}: {score} (final: ciudades {city}, caminos {road}, claustros {cloister}, prados {field})',
@@ -280,8 +281,6 @@ def specification():
         assets[f'frame_{key}'] = asset(frame_svg(color))
     assets.update({'frame_ok': asset(frame_svg('#9dff9f', ' stroke-dasharray="12 7"')), 'open': asset(OPEN), 'spot': asset(SPOT),
                    'spot_on': asset(SPOT_ON), 'rot_cw': asset(arrow_svg(True)), 'rot_ccw': asset(arrow_svg(False)), 'place_ok': asset(PLACE_OK)})
-    assets['marker'] = asset(SVG.format('0 0 36 36') + '<circle cx="18" cy="18" r="14" fill="#ffe08a" fill-opacity=".22" stroke="#ffe08a" stroke-width="3" stroke-dasharray="6 4"/>'
-                             '<circle cx="18" cy="18" r="4" fill="#ffe08a"/></svg>')
     for name, turn in (('pan_up', 0), ('pan_right', 90), ('pan_down', 180), ('pan_left', 270)):
         assets[name] = asset(SVG.format('0 0 48 48') + '<circle cx="24" cy="24" r="22" fill="#2f3b22" fill-opacity=".9" stroke="#e9c46a" stroke-width="3"/>'
                              f'<path transform="rotate({turn} 24 24)" d="M24 12L35 28H13Z" fill="#ffe9b0"/></svg>')
@@ -292,8 +291,8 @@ def specification():
             'assets': assets,
             'boards': [
                 {'id': 'hud', 'kind': 'zone', 'x': 0, 'y': 0, 'width': 600, 'height': 96, 'color': '#1f2a17', 'line_color': '#1f2a17'},
-                {'id': 'map', 'kind': 'zone', 'x': 0, 'y': 96, 'width': 600, 'height': 520, 'color': '#2b3a20', 'line_color': '#2b3a20'},
-                {'id': 'tools', 'kind': 'zone', 'x': 0, 'y': 616, 'width': 600, 'height': 210, 'color': '#1f2a17', 'line_color': '#1f2a17'}],
+                {'id': 'map', 'kind': 'zone', 'x': 0, 'y': 306, 'width': 600, 'height': 520, 'color': '#2b3a20', 'line_color': '#2b3a20'},
+                {'id': 'tools', 'kind': 'zone', 'x': 0, 'y': 96, 'width': 600, 'height': 210, 'color': '#1f2a17', 'line_color': '#1f2a17'}],
             'piece_types': {
                 'tile': {'shape': 'image', 'width': 100, 'height': 100, 'asset': 'tile_D', 'action_outline': 'rect'},
                 'follower': {'shape': 'image', 'width': 28, 'height': 30, 'asset': 'follower_amber'},
