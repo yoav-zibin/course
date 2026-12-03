@@ -2721,3 +2721,23 @@ rules][card-foundry-conner] document the free-form game that inspired it.
 
 [card-foundry-v2]: https://buildplay.fun/games/1b234916-bafd-4a3d-9622-211cc199a403/versions/2
 [card-foundry-conner]: https://www.math.stonybrook.edu/~gaston/barbelith/bwcards.pdf
+
+### Katro v2
+
+Export the rules engine, scene reducer and interface instructions from
+[pinned v1][katro-v1] as `server.js`, `ui.js` and `ui_instructions.txt`.
+Save the remainder of the declarative UI, authored translations and
+approved examples with schemas from the v1 source package as
+`presentation.json`, `translations.json` and `unit_tests.json`. Use sorted
+two-space UTF-8 JSON and one trailing newline per file. Apply
+[katro-v1.patch](katro-v1.patch) with `patch -p1`. The authored package is
+[katro.json](../declarative/katro.json).
+
+Pit hit areas are centered on the pits. The board names the active player,
+marks the last drop, reports captures and shows the reason for finishing
+along with both final seed counts. BuildPlay uses the same four-row
+sowing track, two-pit captures and 360-turn limit. [De Voogt's field
+report][katro-de-voogt] documents Malagasy Katra and Katro variants.
+
+[katro-v1]: https://buildplay.fun/games/aa219e54-8108-40df-ad57-e3a99d337ec4/versions/1
+[katro-de-voogt]: https://www.researchgate.net/publication/239522959_Distribution_of_mancala_board_games_a_methodological_inquiry
