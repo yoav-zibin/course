@@ -74,6 +74,12 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
+    if kind == "mouche":
+        ui = package["declarative_ui"]
+        authored_ui = (PACKAGES / "mouche_ui.js").read_text(encoding="utf-8")
+        ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + authored_ui
+        return
+
     suits = ("CSHD" if kind in {"doppelkopf", "schafkopf"} else
              "CDHST" if kind in TAROT_GAMES else
              "CDHS" if kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES | CHOICE_GAMES | EXCHANGE_GAMES else "SHDC")

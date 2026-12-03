@@ -3289,3 +3289,25 @@ with `patch -p1`. Painting artwork is passive so the portal routes taps to
 the legal auction targets.
 
 [modern-art-open-v2]: https://buildplay.fun/games/35499733-cba5-46a2-9357-ff040a455f37/versions/2
+
+### Mouche v2
+
+Export [pinned v1][mouche-v1] as `server.js`, `ui.js`, and
+`ui_instructions.txt`. Save the remaining declarative UI and seven authored
+translations as `presentation.json` and `translations.json`. Save the authored
+examples and schemas as `unit_tests.json`. Use sorted two-space UTF-8 JSON and
+one trailing newline per file. Apply [mouche-v1.patch](mouche-v1.patch) with
+`patch -p1`. Rebuild the [maintained package](../declarative/mouche.json) with
+`python3 tools/build_archived_trick_games.py mouche`.
+
+The table distinguishes exchanging cards, keeping the original hand and passing
+the deal. It names the turn and required play, shows each player's score and
+recent trick, and preserves the fifth trick during the next exchange. BuildPlay
+keeps its two-player, three-deal variant with Écarté ranking and automatic
+mouche declarations. The [Académie des jeux][mouche-academie] documents the
+historical flush comparison, and [Académie des Jeux Oubliés][mouche-salon]
+describes the traditional exchange and trick rules.
+
+[mouche-v1]: https://buildplay.fun/games/67c765e0-32f5-4b5c-a000-7a4cffc7ac79/versions/1
+[mouche-academie]: https://upload.wikimedia.org/wikipedia/commons/a/a4/Acad%C3%A9mie_des_jeux-_contenant_les_principaux_jeux_de_cartes_et_de_combinaisons_%28IA_acadmiedesjeuxc00philgoog%29.pdf#page=108
+[mouche-salon]: https://salondesjeux.fr/mouche.htm
