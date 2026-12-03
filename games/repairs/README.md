@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Hackenbush v6, export the [pinned v5 authoring package][hackenbush-v5].
+Write the server code, UI code and UI instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`,
+the seven authored translations and the existing examples with their schemas
+as `presentation.json`, `translations.json` and `unit_tests.json`. Use sorted,
+two-space UTF-8 JSON and one trailing newline per file. Apply
+`hackenbush-v5.patch` with `patch -p1`.
+
+The board marks legal cuts, draws Blue with single lines and Red with double
+lines, and supports zoom. A cross marks the last cut and faded edges show
+which other branches fell. Normal endings report a winner even in free games.
+BuildPlay uses a fixed four-stalk Blue–Red board with Blue starting. Each move
+cuts one edge of the player's color, all disconnected edges fall, and the
+first player with no legal cut loses. [Berkeley Math Circle][hackenbush-rules]
+
+[hackenbush-v5]: https://buildplay.fun/games/dfe9ea4a-c283-43b8-8ae7-22dbcd74d091/versions/5
+[hackenbush-rules]: https://mathcircle.berkeley.edu/sites/default/files/archivedocs/2008_2009/lectures/0809lecturespdf/numbers%26games.pdf
+
 For Gobblet v9, extract `declarative_ui.ui_code` from the [pinned v8
 package][gobblet-v8] to `ui.js` with one trailing newline and apply
 `gobblet-v8.patch` with `patch -p1`. Decorative piece artwork is explicitly
