@@ -21,7 +21,7 @@ first-trick calling, and alternating raises limited to the bettor’s own turn.
 describe these conventions and related local variations.
 
 [watten-v1]: https://buildplay.fun/games/125a8e58-97de-4520-a942-ed6b34f991d8/versions/1
-[watten-pagat]: https://www.pagat.com/trumps/watten.html#2or3
+[watten-pagat]: https://www.pagat.com/trumps/watten.html#two-three
 [watten-trumpfstich]: https://www.trumpfstich.de/rules.html
 
 ### Sprouts v2
