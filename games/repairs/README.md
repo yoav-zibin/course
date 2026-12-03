@@ -24,7 +24,7 @@ decision, chip changes and the dealer result. When all seats fold, the
 flop remains the only shared cards revealed. The server reports the
 winner or draw from the chip standings, including in free play.
 
-### Gwyddbwyll v2
+### Gwyddbwyll v2 and v3
 
 Export [pinned v1][gwyddbwyll-v1] as `ui.js`, `presentation.json` without
 `ui_code`, `translations.json` without synthesized English, `description.txt`,
@@ -39,6 +39,11 @@ with a 300-move draw cap. Legal pieces have rings, tap and drag destinations
 are centered on the marked squares, and the board identifies the active side,
 last move, and reason for the result.
 
+For v3, export the reducer from [pinned v2][gwyddbwyll-v2] as `ui.js` and
+apply [gwyddbwyll-v2.patch](gwyddbwyll-v2.patch). Decorative markers and
+pieces without legal moves are inert.
+
+[gwyddbwyll-v2]: https://buildplay.fun/games/572d75d8-769a-4f97-8d95-2bb2b6796af0/versions/2
 [gwyddbwyll-v1]: https://buildplay.fun/games/572d75d8-769a-4f97-8d95-2bb2b6796af0/versions/1
 [gwyddbwyll-brandub]: https://ludii.games/variantDetails.php?keyword=Brandub&variant=579
 

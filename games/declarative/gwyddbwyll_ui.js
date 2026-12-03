@@ -39,7 +39,7 @@ const gameUI = {
     const label = (id, text, y, font_size, x = LEFT, color = '#fff4e2') =>
       scene.labels.push({id, text, x, y, font_size, color});
     const piece = (id, type, point, props = {}) =>
-      scene.pieces.push({id, type, board: 'board', position: position(point), ...props});
+      scene.pieces.push({id, type, board: 'board', position: position(point), actions: [], ...props});
 
     let status = t('title');
     let hint;
