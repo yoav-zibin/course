@@ -4338,3 +4338,24 @@ score after 15 entries wins. The board identifies the current group stop and the
 legal destinations, and shows the acting player, latest entry, scores and
 result. The [Fall of Magic publisher rules](https://heartofthedeernicorn.com/wp-content/uploads/2016/01/instructions-EN.pdf)
 describe the original collaborative scroll journey.
+
+### Bulls and Cows Duel v2
+
+Export the [pinned v1 authoring package](https://buildplay.fun/games/c52c2cde-d637-4156-a02d-30fc2af6b0e5/versions/1).
+Save `declarative_ui.ui_code` as `ui.js`. Save the rest of `declarative_ui`,
+the seven authored translations, and the tutorial as `presentation.json`,
+`translations.json`, and `tutorial.json` in sorted, two-space UTF-8 JSON.
+Save `rules` and `ui_instructions` as `rules.txt` and `ui_instructions.txt`.
+End each file with a newline and apply
+[bulls_and_cows_duel-v1.patch](bulls_and_cows_duel-v1.patch)
+with `patch -p1`. The standalone [source package](../declarative/bulls_and_cows_duel.json)
+includes the same changes.
+
+The keypad offers unused digits and enables submission after four distinct
+digits. The board names the active player, keeps secret codes hidden until
+revealed by their owner or a completed duel, and puts the newest guess first
+with separate bull and cow counts. A platform-ended match has a separate
+status. Each duelist sets their own code and has ten guesses. Leading zero is
+legal, and four bulls win immediately. See the
+[two-player rules](https://www.bullsandcowsgame.com/printable-grid.pdf#page=1)
+and the [ACM contest rules](https://codeforces.com/gym/101411/attachments/download/5632/20092010-acmicpc-neerc-western-subregional-contest-en.pdf#page=2).

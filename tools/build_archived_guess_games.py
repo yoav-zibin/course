@@ -62,6 +62,9 @@ def main():
     args = parser.parse_args()
     source = (PACKAGES / "archived_guess_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
+        if kind == "bulls_and_cows_duel":
+            print(f"{kind} uses the presentation in its own package.")
+            continue
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         ui_code = package["declarative_ui"]["ui_code"]
