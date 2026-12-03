@@ -10,6 +10,7 @@ import threading
 import time
 from dataclasses import replace
 from pydantic import TypeAdapter
+from game_platform.models import Match
 from game_platform.push import PushMessage
 
 from game_platform.service import (
