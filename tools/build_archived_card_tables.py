@@ -5,7 +5,7 @@ import json
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {
-    "casino_war_duel": "war", "three_card_brag": "three_card_brag",
+    "casino_war_duel": "war",
     "faro": "faro", "brag": "stay", "guts": "stay", "sette_e_mezzo_single_deal": "indexed",
     "red_dog": "indexed", "trente_et_quarante": "indexed",
     "sette_e_mezzo": "sette", "oicho_kabu": "oicho", "blackjack_dealer_duel": "blackjack", "baccarat": "baccarat", "five_card_draw": "five_card_draw",

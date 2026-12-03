@@ -3746,3 +3746,29 @@ the five-contract variant.
 [brandeln-pierer]: https://pierer.de-academic.com/127692/Brandeln
 [brandeln-ass]: https://www.spielkarten.com/wp-content/uploads/2019/07/22501345_365erSpielesammlung.pdf#page=36
 [brandeln-variant]: https://howto.cards/de/brandeln/
+
+### Three-Card Brag v2
+
+Export the [pinned v1 package][three-card-brag-v1] reducer as `ui.js` and the
+rest of `declarative_ui` as `presentation.json`. Export the seven authored
+locales as `translations.json`, and save the logic rules and interface
+instructions as `rules.txt` and `ui_instructions.txt`. Use sorted two-space
+UTF-8 JSON and a final newline in each export. Apply
+[three-card-brag-v1.patch](three-card-brag-v1.patch) with `patch -p1`.
+The maintained sources are [the package](../declarative/three_card_brag.json)
+and [the reducer](../declarative/three_card_brag_ui.js).
+
+The compact table keeps the viewer's hand at the bottom, marks the active
+seat, explains what Call and Fold do at each turn, and labels both hands
+at a showdown. Fold results identify the winner and the player who folded.
+The revised text describes the fixed pot and when it is set.
+
+BuildPlay uses a single deal for two seats, a fixed pot, call or fold,
+ace-high prials, and a split on equal hands. In traditional Brag, blind
+play and raises are available, a prial of threes is highest, and a tie
+at a paid showdown goes to the player who was seen.
+[Pagat][three-card-brag-pagat] · [David Parlett][three-card-brag-parlett]
+
+[three-card-brag-v1]: https://buildplay.fun/games/9f7bc1e7-25bf-4858-ac9e-040c7117f102/versions/1
+[three-card-brag-pagat]: https://www.pagat.com/vying/brag.html
+[three-card-brag-parlett]: https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=784
