@@ -2299,3 +2299,23 @@ claim count in pass-and-play. BuildPlay takes turns claiming words once per
 match, with a ten-claim limit per player and consecutive passes ending the
 hunt. It uses classic 4×4 adjacency and length-based scoring for its English
 word list. [Hasbro rules](https://www.hasbro.com/common/instruct/40960.pdf)
+
+### Kingdomino v2
+
+Export the [pinned v1 authoring package][kingdomino-v1]. Write declarative UI
+code and server rules to `ui.js` and `server.js`. Serialize the UI's
+`boards`, `piece_types`, `strings` and `viewport` to their corresponding
+JSON files. Serialize `ui_instructions`, the seven authored `translations`
+and the existing `unit_tests` to their corresponding JSON files. Use sorted
+keys, two-space UTF-8 JSON and one trailing newline per file. Apply
+`kingdomino-v1.patch` with `patch -p1`.
+
+BuildPlay uses the original 5×5 rules for two to four players and a solo
+mode with an internal opponent using the two-player setup. The next draft
+row appears after the opening draft. The compact board shows the current
+phase, available claims, legal placement anchors, both domino halves in the
+preview, running scores and final tie-break totals. The rules report match
+outcomes and settle ties among eligible human winners. [Blue Orange rulebook][kingdomino-rules]
+
+[kingdomino-v1]: https://buildplay.fun/games/41e87142-1640-4de7-9bc2-2b8ca33d038c/versions/1
+[kingdomino-rules]: https://blueorangegames.eu/wp-content/uploads/2023/04/Kingdomino-Rules-EN.pdf
