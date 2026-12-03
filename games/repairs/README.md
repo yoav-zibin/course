@@ -3,6 +3,20 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Reversi v7, apply `reversi-v6.patch` to the authoring package pinned
+at v6 (`d8f87443-1508-4696-9aef-3d2ff285bbe9`). Extract the server code and
+UI code as `server.js` and `ui.js`, and the UI instructions as
+`ui_instructions.txt` with a trailing newline. Serialize boards, piece types,
+strings, viewport, unit tests and the seven authored translations as sorted,
+two-space UTF-8 JSON with a trailing newline. Add the new motion settings
+from `motion.json` to the UI package. The square board marks legal placements,
+the last disc and its flips. It shows both scores, the active color, forced
+passes and the final result. The [World Othello Federation rules][reversi-rules]
+match BuildPlay's fixed opening, automatic forced pass and disc-count
+outcome, with Coral and Mint as the two seat colors.
+
+[reversi-rules]: https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english
+
 For Toguz Korgool v8, apply `toguz-korgool-v7.patch` to the authoring
 package pinned at v7 (`81721e8f-747f-4815-9d9f-d86d224b2892`). Extract
 `server.js`, `ui.js` and `ui_instructions.txt` as text. Serialize the UI's
