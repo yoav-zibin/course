@@ -4977,3 +4977,23 @@ related opening, skip, bomb, and exchange variants.
 [president-rounds-v1]: https://buildplay.fun/games/47b774f2-f033-4823-82d2-0983850be004/versions/1
 [president-rounds-bicycle]: https://bicyclecards.com/how-to-play/presidents/
 [president-rounds-pagat]: https://www.pagat.com/climbing/president.html
+
+### Eleven Men's Morris v2
+
+Export the [pinned v1 package](https://buildplay.fun/games/7d0592f2-7707-4911-9241-1dc7d895902c/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use `unit_tests.json` from the
+[original package](https://github.com/yoav-zibin/course/blob/a4d331b26390b4628ddaaf1498a54e170d08453b/games/declarative/eleven_mens_morris.json).
+Write sorted two-space UTF-8 JSON and one final newline per file. Apply
+[eleven-mens-morris-v1.patch](eleven-mens-morris-v1.patch) with `patch -p1`.
+Rebuild the [authored presentation](../declarative/eleven_mens_morris.json)
+with `python3 tools/build_archived_morris_games.py eleven_mens_morris`.
+
+BuildPlay uses eleven pieces per side, a 24-point diagonal board, one
+capture per mill and adjacent slides throughout. The new board centers
+the tap areas and shows the active player, phase, reserves, pieces in play,
+last action and result. A mill on move 400 can no longer start a 401st move.
+[Novel Games](https://www.novelgames.com/en/elevenmensmorris/) documents
+the eleven-piece game with flying. [Masters Traditional Games](https://www.mastersofgames.com/rules/morris-rules.htm)
+documents the diagonal layout, optional flying and the usual win conditions.
