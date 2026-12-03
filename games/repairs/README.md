@@ -3,6 +3,12 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Ludus Latrunculorum v9, apply `latrunculi-v8.patch` to the pinned v8
+authoring package's `ui.js` and sorted two-space UTF-8 `piece_types.json`.
+Movable soldiers have a dark green outline. Purple distinguishes the selected
+soldier and the staged destination. Each destination retains its full-square
+tap area and coordinate for assistive technology.
+
 For Ludus Latrunculorum v8 (`e823fd3f-35e9-42f4-b758-4c6c88db4ecd`), export
 the authoring package pinned at v7. Write the server code, UI code, rules and
 UI instructions to `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt`.
