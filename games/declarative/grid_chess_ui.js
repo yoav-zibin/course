@@ -58,7 +58,9 @@ const gameUI = {
     } else if (event?.type === "drop" && local.promotion === null) {
       const source = /^man_(\d+)$/.exec(event.piece_id);
       const destination = /^to_(\d+)$/.exec(event.target_id);
-      if (source && destination) choose(Number(source[1]), Number(destination[1]));
+      if (source && destination && Number(source[1]) === local.from) {
+        choose(local.from, Number(destination[1]));
+      }
     }
     if (makeMove) {
       local.from = null;
@@ -104,7 +106,6 @@ const gameUI = {
     }
 
     const interactive = local.promotion === null && !makeMove;
-    const destinations = new Set(interactive ? moves.map(move => move.to) : []);
     const selection = bySource.get(local.from) || [];
     const highlighted = new Set(interactive ? selection.map(move => move.to) : []);
     const isCapture = (from, to) => board[to] !== "." ||
@@ -114,6 +115,7 @@ const gameUI = {
       const at = position(square);
       const options = interactive ? bySource.get(square) : null;
       const occupied = value !== ".";
+      const selected = interactive && square === local.from;
       if (last && [last.from, last.to, last.rook_from, last.rook_to].includes(square)) {
         piece("last_" + square, "last_square", at, 0);
       }
@@ -126,7 +128,8 @@ const gameUI = {
           asset: color + "_" + ".PNBRQK".indexOf(token),
           aria_label: t(options ? "select_on" : "piece_on",
             {side: t(color), piece: t(PIECES[token]), square: coordinate(square)}),
-          ...(options ? {actions: ["tap", "move"], move_targets: [...new Set(options.map(move => targetId(move.to)))]} : {}),
+          ...(options ? {actions: ["tap"]} : {}),
+          ...(selected ? {selected, actions: ["tap", "move"], move_targets: [...highlighted].map(targetId)} : {}),
         });
       }
       if (options && square !== local.from) piece("source_" + square, "source_mark", {x: at.x - 24, y: at.y - 24}, 4);
@@ -135,7 +138,7 @@ const gameUI = {
         piece("hint_" + square, capture ? "capture_mark" : "hint",
           capture ? {x: at.x + 22, y: at.y - 22} : at, 4);
       }
-      if (destinations.has(square)) {
+      if (highlighted.has(square)) {
         scene.targets.push({
           id: targetId(square), board: BOARD, position: at, color: "#00000000",
           hit_area: {x: -UNIT / 2, y: -UNIT / 2, width: UNIT, height: UNIT},

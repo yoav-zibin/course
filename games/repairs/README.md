@@ -3,6 +3,17 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Grid Chess v3
+
+Export `ui.js`, `ui_instructions.txt`, and `translations.json` from
+[pinned v2][grid-chess-v2]. Omit the synthesized English translation.
+Use sorted two-space UTF-8 JSON and a final newline in each export.
+Apply [grid_chess-v2.patch](grid_chess-v2.patch) with `patch -p1`.
+The board offers destination outlines only for the selected piece.
+Select a marked piece first, then tap a destination or drag the piece there.
+
+[grid-chess-v2]: https://buildplay.fun/games/0e248039-4399-491f-b7c4-450082724950/versions/2
+
 ### Grid Chess v2
 
 Export the [pinned v1 game][grid-chess-v1] as `server.js`, `ui.js`,
