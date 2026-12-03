@@ -2976,3 +2976,12 @@ consecutive cells throughout the strip.
 
 [treblecross-v1]: https://buildplay.fun/games/47221f15-f8ec-42c3-97da-8980626cac97/versions/1
 [treblecross-winning-ways]: https://bobson.ludost.net/copycrime/Winning%20Ways%202nd%20Edition/Winning.Ways.for.Your.Mathematical.Plays.V1--1568811306.pdf#page=114
+
+### Treblecross v3
+
+Export the reducer from [pinned v2][treblecross-v2] as `ui.js` and apply
+[treblecross-v2.patch](treblecross-v2.patch) with `patch -p1`. Board tiles,
+marks, and the latest-move outline are passive. Only legal placements
+expose tap and keyboard actions.
+
+[treblecross-v2]: https://buildplay.fun/games/47221f15-f8ec-42c3-97da-8980626cac97/versions/2
