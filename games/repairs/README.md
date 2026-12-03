@@ -3,6 +3,30 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Königrufen v2
+
+Export the [pinned v1 game][koenigrufen-v1] and use the approved authoring
+examples from `games/declarative/koenigrufen.json`. Write server code, UI
+code, and UI instructions to `server.js`, `ui.js`, and
+`ui_instructions.txt`. Serialize the rest of the declarative UI, the seven
+authored translations, and the approved schemas and examples to
+`presentation.json`, `translations.json`, and `unit_tests.json`. Use sorted
+two-space UTF-8 JSON and one trailing newline per file. Apply
+`koenigrufen-v1.patch` with `patch -p1` to reconstruct the edited fields.
+
+The caller taps a king on the table and can see which calls mean playing solo.
+The board names the active player, highlights legal cards and retains the
+last completed trick with its winner and points. The final table shows the
+winning side and both sides' totals. BuildPlay uses a 36-card, nine-trick
+variant for four players, with self-calls allowed and any card legal when
+void in the led suit. The [Piatnik rulebook][koenigrufen-piatnik] and
+[Mühlviertler Tarockcup rules][koenigrufen-tarockcup] describe the Austrian
+game that the BuildPlay variant adapts.
+
+[koenigrufen-v1]: https://buildplay.fun/games/fb8da1b3-ef0e-47ab-8683-9816144b3a86/versions/1
+[koenigrufen-piatnik]: https://www.piatnik.com/uploads/media/default/0001/05/041040e18620720f3a0d4b7d6a04f1709191a5d3.pdf
+[koenigrufen-tarockcup]: https://www.haudum.at/userupload/editorupload/files/tarockcup/dokumente/Spielregeln_Tarockcup.pdf
+
 ### Bura v2
 
 Export the [pinned v1 authoring package](https://buildplay.fun/games/7af5b0e5-4ffb-4686-b73f-c3890a1568ff/versions/1).
