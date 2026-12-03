@@ -4096,3 +4096,26 @@ tower. [Queen Games rulebook][shogun-queen]
 
 [shogun-v1]: https://buildplay.fun/games/de7cd21e-907b-4bec-8124-8c31ff32ae42/versions/1
 [shogun-queen]: https://rules.queen-games.com/shogun_en.pdf
+
+### Tiddlywinks v2
+
+Export the [pinned v1 authoring package][tiddlywinks-v1] as `server.js`,
+`ui.js`, `presentation.json` without `ui_code`, `translations.json` with
+the seven authored locales, `unit_tests.json`, `rules.txt` and
+`ui_instructions.txt`. Use sorted, two-space UTF-8 JSON with a final newline.
+Apply [tiddlywinks-v1.patch](tiddlywinks-v1.patch) with `patch -p1`.
+Rebuild the [maintained package](../declarative/tiddlywinks.json) from the
+[rules](../declarative/tiddlywinks_rules.js) and
+[reducer](../declarative/tiddlywinks_ui.js) with
+`python3 tools/build_tiddlywinks.py`.
+
+The [IFTwA rules][tiddlywinks-iftwa] describe potting and squopping, where
+covering a wink makes it unavailable. BuildPlay uses two seats, four winks
+each, a 7×7 grid, exact one- to four-cell shots, automatic skips for a
+fully covered player, and a 120-shot limit. The first seat starts and
+potting does not grant another shot. The board names the acting player,
+marks legal sources and landing squares, supports tap and drag after
+selection, and shows the last accepted shot and the finish.
+
+[tiddlywinks-v1]: https://buildplay.fun/games/0d3d122f-4fca-4db7-bf43-4f2acbb74735/versions/1
+[tiddlywinks-iftwa]: https://www.iftwa.org/the-official-rules-of-tiddlywinks/
