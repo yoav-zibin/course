@@ -3123,6 +3123,15 @@ velocity caps, recovery move and 120-turn distance fallback.
 [racetrack-gardner]: https://www.scientificamerican.com/article/mathematical-games-1973-01/
 [racetrack-fun]: https://doi.org/10.4230/LIPIcs.FUN.2016.6
 
+### Racetrack v3
+
+Export `declarative_ui.ui_code` from the
+[pinned v2 game](https://buildplay.fun/games/5667a0bf-ceaf-4d31-9bba-e39437b207dd/versions/2)
+as `ui.js` and apply [racetrack-v2.patch](racetrack-v2.patch) with `patch -p1`.
+The car artwork, overview markers and landing rings are passive so taps
+on the rings reach the legal destination controls. Each hit area is centered
+on its ring.
+
 ### Gothic chess v3
 
 Export the [pinned v1 game][gothic-chess-v1] server and reducer as
