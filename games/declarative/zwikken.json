@@ -1,6 +1,6 @@
 {
   "name": "Zwikken",
-  "description": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
+  "description": "Bid for two or three tricks in a single deal. Can you make the contract?",
   "language": "en",
   "allowed_player_counts": [
     3,
@@ -11,11 +11,11 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "rules": "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.",
+  "ui_instructions": "Use the bid or pass buttons first. Then tap a highlighted card to play it.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.</p>",
-    "text": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract."
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.</p>",
+    "text": "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win."
   },
   "images": [
     {
@@ -420,7 +420,24 @@
           ],
           "trump": 0,
           "up": 9,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 12
+              },
+              {
+                "seat": 1,
+                "card": 8
+              },
+              {
+                "seat": 2,
+                "card": 22
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -455,7 +472,24 @@
             24
           ],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 12
+              },
+              {
+                "seat": 1,
+                "card": 8
+              },
+              {
+                "seat": 2,
+                "card": 22
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_view_of_other": {
           "bid": 2,
@@ -498,7 +532,24 @@
             {
               "card": 35
             }
-          ]
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 12
+              },
+              {
+                "seat": 1,
+                "card": 8
+              },
+              {
+                "seat": 2,
+                "card": 22
+              }
+            ],
+            "winner": 0
+          }
         },
         "images": [
           {
@@ -572,7 +623,24 @@
           ],
           "trump": 0,
           "up": 9,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 12
+              },
+              {
+                "seat": 1,
+                "card": 8
+              },
+              {
+                "seat": 2,
+                "card": 22
+              }
+            ],
+            "winner": 0
+          }
         },
         "view_of_mover": {
           "bid": 2,
@@ -610,7 +678,24 @@
             {
               "card": 24
             }
-          ]
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 12
+              },
+              {
+                "seat": 1,
+                "card": 8
+              },
+              {
+                "seat": 2,
+                "card": 22
+              }
+            ],
+            "winner": 0
+          }
         },
         "view_of_other": {
           "bid": 2,
@@ -638,7 +723,24 @@
             35
           ],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 12
+              },
+              {
+                "seat": 1,
+                "card": 8
+              },
+              {
+                "seat": 2,
+                "card": 22
+              }
+            ],
+            "winner": 0
+          }
         }
       },
       {
@@ -717,7 +819,24 @@
           "up": 9,
           "winners": [
             0
-          ]
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 24
+              },
+              {
+                "seat": 1,
+                "card": 35
+              },
+              {
+                "seat": 2,
+                "card": 34
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -745,7 +864,24 @@
           ],
           "hand": [],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 24
+              },
+              {
+                "seat": 1,
+                "card": 35
+              },
+              {
+                "seat": 2,
+                "card": 34
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_view_of_other": {
           "bid": 2,
@@ -772,7 +908,24 @@
           ],
           "hand": [],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 24
+              },
+              {
+                "seat": 1,
+                "card": 35
+              },
+              {
+                "seat": 2,
+                "card": 34
+              }
+            ],
+            "winner": 0
+          }
         },
         "images": [
           {
@@ -848,7 +1001,24 @@
           ],
           "trump": 0,
           "up": 9,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 50
+              },
+              {
+                "seat": 1,
+                "card": 38
+              },
+              {
+                "seat": 2,
+                "card": 47
+              }
+            ],
+            "winner": 0
+          }
         },
         "view_of_mover": {
           "bid": 2,
@@ -890,7 +1060,24 @@
             {
               "card": 34
             }
-          ]
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 50
+              },
+              {
+                "seat": 1,
+                "card": 38
+              },
+              {
+                "seat": 2,
+                "card": 47
+              }
+            ],
+            "winner": 0
+          }
         },
         "view_of_other": {
           "bid": 2,
@@ -924,7 +1111,24 @@
           "winners": [],
           "hand": [],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 50
+              },
+              {
+                "seat": 1,
+                "card": 38
+              },
+              {
+                "seat": 2,
+                "card": 47
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_outcome": {
           "kind": "win",
@@ -1121,6 +1325,45 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "last_trick": {
+          "type": "object",
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "winner": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cards",
+            "winner"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1328,6 +1571,45 @@
               }
             ]
           }
+        },
+        "last_trick": {
+          "type": "object",
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "winner": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cards",
+            "winner"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1350,93 +1632,103 @@
       "type": "object"
     }
   },
-  "server_code": "const mode=\"zwikken\";\nconst tarot=[\"dreierles\",\"dreiertarock\"].includes(mode), zwik=mode===\"zwikken\", quad=mode===\"quadrille\", coin=mode===\"coinche\";\nconst count=tarot?16:zwik?3:quad?10:coin?8:13;\nconst rank=c=>tarot?(c<32?c%8:c-32):c%13;\nconst suit=c=>tarot?(c<32?Math.floor(c/8):4):Math.floor(c/13);\nconst partners=coin||mode===\"vint\";\nconst values=[0,0,0,0,0,0,0,0,10,2,3,4,11];\nfunction color(s,c){\n if(quad&&[51,12].includes(c))return s.trump;\n return suit(c);\n}\nfunction power(s,c,led){\n const r=rank(c), t=color(s,c)===s.trump;\n let v=r;\n if(coin)v=t?([5,6,7,10,11,8,12,9].indexOf(r)):([5,6,7,9,10,11,8,12].indexOf(r));\n if(quad&&[51,12].includes(c))v=c===51?20:18;\n return v+(t?60:color(s,c)===led?30:0);\n}\nfunction legal(s){\n const h=s.hands[s.seat];\n if(s.phase!==2)return [];\n if(!s.table.length)return h;\n const lead=color(s,s.table[0].card);\n const follow=h.filter(c=>color(s,c)===lead);\n const trumps=h.filter(c=>color(s,c)===s.trump);\n if(follow.length){\n  if(coin&&lead===s.trump){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=follow.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return follow;\n }\n if((tarot||zwik||coin)&&trumps.length){\n  if(zwik||coin){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=trumps.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return trumps;\n }\n return h;\n}\nconst tarotPoints=c=>c>=32?([32,52,53].includes(c)?13:1):[1,1,1,1,4,7,10,13][rank(c)];\nfunction finish(s,ctx){\n const side=s.solo%2, target=s.bid;\n if(tarot)s.winners=s.points[s.solo]>105?[s.solo]:ctx.players.flatMap((_,i)=>i!==s.solo?[i]:[]);\n else if(partners){\n  let winner;\n  if(coin)winner=s.points[side]>=target?side:1-side;\n  else{\n   const base=[6,8,10,4,12][s.trump]+10*(target-7);\n   const totals=s.tricks.map((v,i)=>i<2?v*base:0);\n   totals[1-side]+=Math.max(0,target-s.tricks[side])*(target-6)*500;\n   winner=totals[0]===totals[1]?-1:totals[0]>totals[1]?0:1;\n  }\n  s.winners=ctx.players.flatMap((_,i)=>winner<0||i%2===winner?[i]:[]);\n }else{\n  const success=s.tricks[s.solo]>=target;\n  s.winners=ctx.players.flatMap((_,i)=>(i===s.solo)===success?[i]:[]);\n }\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst bidBounds=()=>[tarot?1:zwik?2:quad?6:coin?80:7, tarot?4:zwik?3:quad?10:coin?160:13];\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:tarot?54:52},(_,i)=>i).filter(c=>tarot||zwik?tarot||rank(c)>=8:quad?![6,7,8].includes(rank(c)):coin?rank(c)>=5:true);\n  for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const hands=ctx.players.map((_,i)=>deck.slice(i*count,i*count+count)), stock=deck.slice(n*count);\n  const state={hands,stock,seat:0,solo:0,trump:tarot?4:zwik?suit(stock[0]):4,up:zwik?stock[0]:-1,bid:0,phase:0,passes:0,steps:0,table:[],tricks:Array(n).fill(0),points:Array(n).fill(0),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],table:[...s.table],tricks:[...s.tricks],points:[...s.points]};\n  if(s.phase===0){\n   const [min,max]=bidBounds();\n   if(m.pass===true)state.passes++;\n   else{\n    if(!Number.isInteger(m.bid)||m.bid<min||m.bid>max||m.bid<=s.bid||(coin&&m.bid%10))fail();\n    state.bid=m.bid;state.solo=i;state.passes=0;\n   }\n   state.steps++;\n   state.seat=(i+1)%n;\n   if((!partners||coin)?state.steps===n:state.passes===12||!state.bid&&state.steps===n){\n    if(!state.bid)state.bid=min;\n    state.seat=state.solo;\n    if(tarot){\n     const take=4-state.bid;\n     state.hands[state.solo].push(...state.stock.splice(0,take));\n     state.phase=take?3:2;\n    }else state.phase=zwik?2:1;\n   }\n  }else if(s.phase===1){\n   if(!Number.isInteger(m.trump)||m.trump<0||m.trump>(mode===\"vint\"?4:3))fail();\n   state.trump=m.trump;state.phase=2;\n  }else if(s.phase===3){\n   if(!s.hands[i].includes(m.discard)||tarotPoints(m.discard)===13)fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.discard);\n   state.points[i]+=tarotPoints(m.discard);\n   if(state.hands[i].length===count)state.phase=2;\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.table.push({seat:i,card:m.card});state.seat=(i+1)%n;\n   if(state.table.length===n){\n    const led=color(s,state.table[0].card);\n    const win=state.table.reduce((a,b)=>power(s,b.card,led)>power(s,a.card,led)?b:a).seat;\n    const side=partners?win%2:win;\n    state.seat=win;state.tricks[side]++;\n    state.points[side]+=state.table.reduce((total,p)=>total+(tarot?tarotPoints(p.card):coin?(suit(p.card)===s.trump&&rank(p.card)===9?20:suit(p.card)===s.trump&&rank(p.card)===7?14:values[rank(p.card)]):0),0);\n    state.table=[];\n    if(state.hands.every(h=>!h.length)){\n     if(coin)state.points[side]+=10;\n     return finish(state,ctx);\n    }\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,...visible}=s,i=ctx.players.findIndex(p=>p.id===id);\n  const act=i===s.seat&&!s.winners.length;\n  const cards=act?legal(s):[];\n  const options=[];\n  if(act){\n   if(s.phase===0){\n    options.push({pass:true});\n    const [min,max]=bidBounds();\n    for(let bid=min;bid<=max;bid+=coin?10:1)if(bid>s.bid)options.push({bid});\n   }else if(s.phase===1){\n    for(let trump=0;trump<(mode===\"vint\"?5:4);trump++)options.push({trump});\n   }else if(s.phase===3){\n    for(const discard of hands[i])if(!tarot||tarotPoints(discard)!==13)options.push({discard});\n   }else{\n    for(const card of cards)options.push({card});\n   }\n  }\n  return {...visible,hand:hands[i]??[],legal:cards,options};\n },\n computerMove(s){\n  if(s.phase===0)return s.bid?{pass:true}:{bid:tarot?1:zwik?2:quad?6:coin?80:7};\n  if(s.phase===1)return {trump:suit(s.hands[s.seat][0])};\n  if(s.phase===3)return {discard:s.hands[s.seat].find(c=>tarotPoints(c)!==13)};\n  return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n  if(s.phase!==2)return this.computerMove(s);\n  const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.winners.length === roster.length ? {kind: 'draw'} : win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const mode=\"zwikken\";\nconst tarot=[\"dreierles\",\"dreiertarock\"].includes(mode), zwik=mode===\"zwikken\", quad=mode===\"quadrille\", coin=mode===\"coinche\";\nconst count=tarot?16:zwik?3:quad?10:coin?8:13;\nconst rank=c=>tarot?(c<32?c%8:c-32):c%13;\nconst suit=c=>tarot?(c<32?Math.floor(c/8):4):Math.floor(c/13);\nconst partners=coin||mode===\"vint\";\nconst values=[0,0,0,0,0,0,0,0,10,2,3,4,11];\nfunction color(s,c){\n if(quad&&[51,12].includes(c))return s.trump;\n return suit(c);\n}\nfunction power(s,c,led){\n const r=rank(c), t=color(s,c)===s.trump;\n let v=r;\n if(coin)v=t?([5,6,7,10,11,8,12,9].indexOf(r)):([5,6,7,9,10,11,8,12].indexOf(r));\n if(quad&&[51,12].includes(c))v=c===51?20:18;\n return v+(t?60:color(s,c)===led?30:0);\n}\nfunction legal(s){\n const h=s.hands[s.seat];\n if(s.phase!==2)return [];\n if(!s.table.length)return h;\n const lead=color(s,s.table[0].card);\n const follow=h.filter(c=>color(s,c)===lead);\n const trumps=h.filter(c=>color(s,c)===s.trump);\n if(follow.length){\n  if(coin&&lead===s.trump){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=follow.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return follow;\n }\n if((tarot||zwik||coin)&&trumps.length){\n  if(zwik||coin){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=trumps.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return trumps;\n }\n return h;\n}\nconst tarotPoints=c=>c>=32?([32,52,53].includes(c)?13:1):[1,1,1,1,4,7,10,13][rank(c)];\nfunction finish(s,ctx){\n const side=s.solo%2, target=s.bid;\n if(tarot)s.winners=s.points[s.solo]>105?[s.solo]:ctx.players.flatMap((_,i)=>i!==s.solo?[i]:[]);\n else if(partners){\n  let winner;\n  if(coin)winner=s.points[side]>=target?side:1-side;\n  else{\n   const base=[6,8,10,4,12][s.trump]+10*(target-7);\n   const totals=s.tricks.map((v,i)=>i<2?v*base:0);\n   totals[1-side]+=Math.max(0,target-s.tricks[side])*(target-6)*500;\n   winner=totals[0]===totals[1]?-1:totals[0]>totals[1]?0:1;\n  }\n  s.winners=ctx.players.flatMap((_,i)=>winner<0||i%2===winner?[i]:[]);\n }else{\n  const success=s.tricks[s.solo]>=target;\n  s.winners=ctx.players.flatMap((_,i)=>(i===s.solo)===success?[i]:[]);\n }\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst bidBounds=()=>[tarot?1:zwik?2:quad?6:coin?80:7, tarot?4:zwik?3:quad?10:coin?160:13];\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:tarot?54:52},(_,i)=>i).filter(c=>tarot||zwik?tarot||rank(c)>=8:quad?![6,7,8].includes(rank(c)):coin?rank(c)>=5:true);\n  for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const hands=ctx.players.map((_,i)=>deck.slice(i*count,i*count+count)), stock=deck.slice(n*count);\n  const state={hands,stock,seat:0,solo:0,trump:tarot?4:zwik?suit(stock[0]):4,up:zwik?stock[0]:-1,bid:0,phase:0,passes:0,steps:0,table:[],tricks:Array(n).fill(0),points:Array(n).fill(0),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],table:[...s.table],tricks:[...s.tricks],points:[...s.points]};\n  if(s.phase===0){\n   const [min,max]=bidBounds();\n   if(m.pass===true)state.passes++;\n   else{\n    if(!Number.isInteger(m.bid)||m.bid<min||m.bid>max||m.bid<=s.bid||(coin&&m.bid%10))fail();\n    state.bid=m.bid;state.solo=i;state.passes=0;\n   }\n   state.steps++;\n   state.seat=(i+1)%n;\n   if((!partners||coin)?state.steps===n:state.passes===12||!state.bid&&state.steps===n){\n    if(!state.bid)state.bid=min;\n    state.seat=state.solo;\n    if(tarot){\n     const take=4-state.bid;\n     state.hands[state.solo].push(...state.stock.splice(0,take));\n     state.phase=take?3:2;\n    }else state.phase=zwik?2:1;\n   }\n  }else if(s.phase===1){\n   if(!Number.isInteger(m.trump)||m.trump<0||m.trump>(mode===\"vint\"?4:3))fail();\n   state.trump=m.trump;state.phase=2;\n  }else if(s.phase===3){\n   if(!s.hands[i].includes(m.discard)||tarotPoints(m.discard)===13)fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.discard);\n   state.points[i]+=tarotPoints(m.discard);\n   if(state.hands[i].length===count)state.phase=2;\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.table.push({seat:i,card:m.card});state.seat=(i+1)%n;\n   if(state.table.length===n){\n    const led=color(s,state.table[0].card);\n    const win=state.table.reduce((a,b)=>power(s,b.card,led)>power(s,a.card,led)?b:a).seat;\n    const side=partners?win%2:win;\n    state.seat=win;state.tricks[side]++;\n    state.points[side]+=state.table.reduce((total,p)=>total+(tarot?tarotPoints(p.card):coin?(suit(p.card)===s.trump&&rank(p.card)===9?20:suit(p.card)===s.trump&&rank(p.card)===7?14:values[rank(p.card)]):0),0);\n    state.last_trick={cards:state.table,winner:win};\n    state.table=[];\n    if(state.hands.every(h=>!h.length)){\n     if(coin)state.points[side]+=10;\n     return finish(state,ctx);\n    }\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,...visible}=s,i=ctx.players.findIndex(p=>p.id===id);\n  const act=i===s.seat&&!s.winners.length;\n  const cards=act?legal(s):[];\n  const options=[];\n  if(act){\n   if(s.phase===0){\n    options.push({pass:true});\n    const [min,max]=bidBounds();\n    for(let bid=min;bid<=max;bid+=coin?10:1)if(bid>s.bid)options.push({bid});\n   }else if(s.phase===1){\n    for(let trump=0;trump<(mode===\"vint\"?5:4);trump++)options.push({trump});\n   }else if(s.phase===3){\n    for(const discard of hands[i])if(!tarot||tarotPoints(discard)!==13)options.push({discard});\n   }else{\n    for(const card of cards)options.push({card});\n   }\n  }\n  return {...visible,hand:hands[i]??[],legal:cards,options};\n },\n computerMove(s){\n  if(s.phase===0)return s.bid?{pass:true}:{bid:tarot?1:zwik?2:quad?6:coin?80:7};\n  if(s.phase===1)return {trump:suit(s.hands[s.seat][0])};\n  if(s.phase===3)return {discard:s.hands[s.seat].find(c=>tarotPoints(c)!==13)};\n  return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n  if(s.phase===0){\n   const options=this.viewFor(s,id,ctx).options;\n   return options[Math.floor(ctx.random()*options.length)];\n  }\n  if(s.phase!==2)return this.computerMove(s);\n  const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.winners.length === roster.length ? {kind: 'draw'} : win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 620,
-      "height": 590
-    },
     "boards": [
       {
+        "color": "#162f2e",
+        "height": 559,
         "id": "table",
         "kind": "free",
+        "line_color": "#162f2e",
+        "width": 500,
         "x": 0,
-        "y": 0,
-        "width": 620,
-        "height": 590,
-        "color": "#162f2e",
-        "line_color": "#162f2e"
+        "y": 0
       },
       {
+        "color": "#29473d",
+        "height": 153,
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
-        "color": "#29473d",
-        "line_color": "#8d7650"
+        "line_color": "#8d7650",
+        "width": 474,
+        "x": 13,
+        "y": 224
       }
     ],
-    "piece_types": {
-      "red_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#902934"
-      },
-      "black_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#233137"
-      },
-      "halo": {
-        "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
-      }
-    },
-    "strings": {
-      "server_illegal": "Choose a legal move on your turn.",
-      "title": "Zwikken",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "table_player": "Player {n}",
-      "table_play": "Play {card}",
-      "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
-      "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass",
-      "table_discard": "Discard {card}",
-      "table_no_trump": "No trump"
-    },
-    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false, \"auction\": true, \"uses_points\": false};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Zwikken\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\", \"table_discard\": \"Discard {card}\", \"table_no_trump\": \"No trump\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)\n      .map(move => [move.card ?? move.discard, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text(permitted.get(value).discard === undefined ? 'table_play' : 'table_discard', {card: face})});\n        playable.set(target, permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const tied = TABLE.auction ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, permitted.has(value));\n    });\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined || move.discard !== undefined) continue;\n      const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "format": "buildplay-ui",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
+    },
+    "piece_types": {
+      "black_card": {
+        "color": "#fff5df",
+        "font_size": 25,
+        "height": 83,
+        "shape": "card",
+        "text_color": "#233137",
+        "width": 68
+      },
+      "halo": {
+        "color": "#ffda8a",
+        "height": 91,
+        "shape": "rect",
+        "width": 76
+      },
+      "red_card": {
+        "color": "#fff5df",
+        "font_size": 25,
+        "height": 83,
+        "shape": "card",
+        "text_color": "#902934",
+        "width": 68
+      }
+    },
+    "strings": {
+      "board_finished": "Game over",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "table_bid": "Bid {n} tricks",
+      "table_hand": "Your hand",
+      "table_pass": "Pass",
+      "table_play": "Play {card}",
+      "table_player": "Player {n}",
+      "table_trick": "Trick {n}",
+      "table_trump": "Trump {suit}",
+      "title": "Zwikken",
+      "zwik_no_bid": "Bidding · No bids yet",
+      "zwik_high_bid": "High bid · {name} · {n} tricks",
+      "zwik_contract": "{name} · {won}/{n} tricks needed",
+      "zwik_all_pass": "All passed. First seat leads for 2.",
+      "zwik_tricks_won": "Tricks won",
+      "zwik_last_trick": "Last trick · {n}",
+      "zwik_took_trick": "{name} took trick {n}",
+      "zwik_bid_hint": "Bid for tricks or pass.",
+      "zwik_lead": "Lead any card.",
+      "zwik_follow": "Follow suit {suit}.",
+      "zwik_play_trump": "Play trump {suit}.",
+      "zwik_overtrump": "Beat the trump on the table {suit}.",
+      "zwik_discard": "Discard any card.",
+      "zwik_defenders": "Defenders win"
+    },
+    "ui_code": "const WORDS = {\"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"table_bid\": \"Bid {n} tricks\", \"table_hand\": \"Your hand\", \"table_pass\": \"Pass\", \"table_play\": \"Play {card}\", \"table_player\": \"Player {n}\", \"table_trick\": \"Trick {n}\", \"table_trump\": \"Trump {suit}\", \"title\": \"Zwikken\", \"zwik_all_pass\": \"All passed. First seat leads for 2.\", \"zwik_bid_hint\": \"Bid for tricks or pass.\", \"zwik_contract\": \"{name} · {won}/{n} tricks needed\", \"zwik_defenders\": \"Defenders win\", \"zwik_discard\": \"Discard any card.\", \"zwik_follow\": \"Follow suit {suit}.\", \"zwik_high_bid\": \"High bid · {name} · {n} tricks\", \"zwik_last_trick\": \"Last trick · {n}\", \"zwik_lead\": \"Lead any card.\", \"zwik_no_bid\": \"Bidding · No bids yet\", \"zwik_overtrump\": \"Beat the trump on the table {suit}.\", \"zwik_play_trump\": \"Play trump {suit}.\", \"zwik_took_trick\": \"{name} took trick {n}\", \"zwik_tricks_won\": \"Tricks won\"};\n\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst RANKS = ['10', 'J', 'Q', 'K', 'A'];\nconst suit = card => Math.floor(card / 13);\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const acting = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(acting) && acting === state.acting_for_player_index;\n    const over = state.status === 'over';\n    const bidding = view.phase === 0;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const playerName = (seat, limit = 14) => {\n      const name = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      const chars = Array.from(name);\n      return chars.length <= limit ? name : chars.slice(0, limit - 1).join('') + '…';\n    };\n\n    const scene = {pieces: [], controls: [], labels: []};\n    const moves = new Map();\n    const options = active ? view.options || [] : [];\n    const legal = new Map(options.filter(move => move.card !== undefined).map(move => [move.card, move]));\n    const gold = '#ffda8a';\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const card = (value, x, y, scale, move) => {\n      const id = 'card_' + value;\n      const position = {x, y};\n      const face = RANKS[value % 13 - 8] + SUITS[suit(value)];\n      if (move) {\n        scene.pieces.push({id: 'halo_' + value, board: 'table', type: 'halo', position, actions: []});\n        moves.set(id, move);\n      }\n      scene.pieces.push({id, board: 'table', type: suit(value) === 0 || suit(value) === 3 ? 'black_card' : 'red_card',\n        position, scale, text: face, z: 1, actions: move ? ['tap'] : [],\n        aria_label: move ? text('table_play', {card: face}) : face});\n    };\n\n    if (over) {\n      const winners = view.winners || [];\n      const status = winners.includes(view.solo) ? text('board_wins', {name: playerName(view.solo)}) :\n        winners.length ? text('zwik_defenders') : text('board_finished');\n      label('status', status, 18, 13, 25, gold);\n    } else if (Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: playerName(acting)}),\n        18, 13, 25, gold);\n    }\n\n    const tricks = view.tricks || [];\n    const completed = tricks.reduce((total, count) => total + count, 0);\n    const current = view.table || [];\n    const last = view.last_trick;\n    if (bidding) {\n      label('phase', view.bid ? text('zwik_high_bid', {name: playerName(view.solo), n: view.bid}) : text('zwik_no_bid'),\n        18, 51);\n    } else if (view.bid) {\n      label('phase', text('zwik_contract', {name: playerName(view.solo), won: tricks[view.solo], n: view.bid}), 18, 51);\n      if (completed === 0 && view.passes === tricks.length) {\n        label('forced', text('zwik_all_pass'), 18, 77, 17);\n      }\n    }\n    if (Number.isInteger(view.trump)) {\n      label('trump', text('table_trump', {suit: SUITS[view.trump]}), 18, 104, 21, gold);\n      if (view.up >= 0) card(view.up, 451, 64, 0.84);\n    }\n\n    if (tricks.length) {\n      label('tricks_won', text('zwik_tricks_won'), 18, 142, 18, '#c7e3d6');\n      tricks.forEach((count, seat) => {\n        const x = 18 + (seat % 3) * 162;\n        const y = 169 + Math.floor(seat / 3) * 24;\n        label('score_' + seat, `${playerName(seat, 10)} · ${count}`, x, y, 17, acting === seat ? gold : undefined);\n      });\n    }\n\n    const reviewing = !current.length && last;\n    const shown = reviewing ? last.cards : current;\n    if (!bidding && (!over || reviewing)) {\n      label('trick', text(reviewing ? 'zwik_last_trick' : 'table_trick',\n        {n: reviewing ? completed : completed + 1}), 20, 231, 19);\n    }\n    if (bidding && active) label('bid_hint', text('zwik_bid_hint'), 20, 231, 18);\n    shown.forEach((entry, index) => {\n      const x = 250 + (index - (shown.length - 1) / 2) * 94;\n      card(entry.card, x, 307, 0.9);\n      label('played_' + entry.seat, playerName(entry.seat, 8), x - 34, 353, 15,\n        reviewing && entry.seat === last.winner ? gold : undefined);\n    });\n    if (last) {\n      label('feedback', text('zwik_took_trick', {name: playerName(last.winner), n: completed}),\n        18, 389, 19, gold);\n    }\n\n    const hand = view.hand || [];\n    if (hand.length) {\n      let hint = text('table_hand');\n      if (active && !bidding) {\n        const lead = current.length ? suit(current[0].card) : null;\n        const canFollow = hand.some(value => suit(value) === lead);\n        const canTrump = hand.some(value => suit(value) === view.trump);\n        const highTrump = Math.max(-1, ...current.filter(entry => suit(entry.card) === view.trump)\n          .map(entry => entry.card));\n        hint = lead === null ? text('zwik_lead') :\n          canFollow ? text('zwik_follow', {suit: SUITS[lead]}) :\n          canTrump ? text(highTrump >= 0 && [...legal.keys()].every(value => value > highTrump)\n            ? 'zwik_overtrump' : 'zwik_play_trump', {suit: SUITS[view.trump]}) : text('zwik_discard');\n      }\n      label('hand', hint, 18, 427, 20, '#d8f0e6');\n      hand.forEach((value, index) => card(value, 250 + (index - (hand.length - 1) / 2) * 106,\n        500, 1, legal.get(value)));\n    }\n\n    if (bidding) {\n      for (const move of options) {\n        const id = move.pass ? 'pass' : 'bid_' + move.bid;\n        const label = move.pass ? text('table_pass') : text('table_bid', {n: move.bid});\n        scene.controls.push({id, label, kind: 'button'});\n        moves.set(id, move);\n      }\n    }\n\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 500,
+      "height": 559
     }
   },
   "translations": {
     "ar": {
       "display_name": "Zwikken",
-      "short_description": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_logic_rules": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "short_description": "زايد على لمّتين أو ثلاث في توزيعة واحدة. هل ستفي بعقدك؟",
+      "game_logic_rules": "يتلقى كل لاعب من ثلاثة إلى خمسة لاعبين ثلاث أوراق من رزمة تضم 20 ورقة. تحدد الورقة المكشوفة نوع الحكم. في جولة مزايدة واحدة يمكنك التمرير أو المزايدة على لمّتين أو ثلاث بشرط تجاوز أعلى عرض سابق. يبدأ صاحب أعلى عرض. إذا مرّر الجميع يبدأ اللاعب الأول بعقد لمّتين. اتبع نوع الورقة الأولى إن أمكن. إن لم يكن لديك من النوع المطلوب فالعب حكمًا إن توفر وحاول تجاوز أي حكم على الطاولة إذا كنت تستطيع. إن لم يكن لديك أي من النوعين فالعب أي ورقة. يفوز باللمّة أعلى حكم أو أعلى ورقة من النوع المطلوب إن لم يُلعب حكم. ترتيب الأوراق من الأعلى إلى الأدنى هو A، K، Q، J، 10. يبدأ الفائز باللمّة التالية. بعد ثلاث لمّات يفوز المزايد إن وفى بعقده، وإلا فاز جميع المدافعين.",
+      "game_ui_rules": "استخدم أولًا أزرار المزايدة أو التمرير، ثم اضغط على ورقة مميزة لتلعبها.",
       "tutorial_strings": {
-        "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract."
+        "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.": "يتلقى كل لاعب من ثلاثة إلى خمسة لاعبين ثلاث أوراق من رزمة تضم 20 ورقة. تحدد الورقة المكشوفة نوع الحكم. في جولة مزايدة واحدة يمكنك التمرير أو المزايدة على لمّتين أو ثلاث بشرط تجاوز أعلى عرض سابق. يبدأ صاحب أعلى عرض. إذا مرّر الجميع يبدأ اللاعب الأول بعقد لمّتين. اتبع نوع الورقة الأولى إن أمكن. إن لم يكن لديك من النوع المطلوب فالعب حكمًا إن توفر وحاول تجاوز أي حكم على الطاولة إذا كنت تستطيع. إن لم يكن لديك أي من النوعين فالعب أي ورقة. يفوز باللمّة أعلى حكم أو أعلى ورقة من النوع المطلوب إن لم يُلعب حكم. ترتيب الأوراق من الأعلى إلى الأدنى هو A، K، Q، J، 10. يبدأ الفائز باللمّة التالية. بعد ثلاث لمّات يفوز المزايد إن وفى بعقده، وإلا فاز جميع المدافعين."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1444,27 +1736,37 @@
         "board_turn": "دورك",
         "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "table_player": "اللاعب {n}",
         "table_play": "العب {card}",
         "table_hand": "أوراقك",
         "table_trump": "الحكم {suit}",
         "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
+        "table_bid": "زايد على {n} لمّات",
         "table_pass": "مرّر",
-        "table_discard": "استبعد {card}",
-        "table_no_trump": "بلا حكم"
+        "zwik_no_bid": "المزايدة · لا عروض بعد",
+        "zwik_high_bid": "أعلى عرض · {name} · {n} لمّات",
+        "zwik_contract": "{name} · {won}/{n} لمّات مطلوبة",
+        "zwik_all_pass": "مرّر الجميع. يبدأ الأول ويلزمه الفوز بلمّتين.",
+        "zwik_tricks_won": "اللمّات التي فاز بها اللاعبون",
+        "zwik_last_trick": "آخر لمّة · {n}",
+        "zwik_took_trick": "فاز {name} باللمّة {n}",
+        "zwik_bid_hint": "زايد على عدد اللمّات أو مرّر.",
+        "zwik_lead": "ابدأ بأي ورقة.",
+        "zwik_follow": "العب من النوع {suit}.",
+        "zwik_play_trump": "العب ورقة حكم {suit}.",
+        "zwik_overtrump": "العب ورقة حكم أعلى {suit}.",
+        "zwik_discard": "تخلّص من أي ورقة.",
+        "zwik_defenders": "فاز المدافعون"
       }
     },
     "de": {
       "display_name": "Zwikken",
-      "short_description": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_logic_rules": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "short_description": "Biete in einer einzigen Runde zwei oder drei Stiche. Erfüllst du deinen Vertrag?",
+      "game_logic_rules": "Drei bis fünf Spieler erhalten je drei Karten aus einem Stapel mit 20 Karten. Die aufgedeckte Karte bestimmt Trumpf. In einer Reizrunde kannst du passen oder zwei oder drei Stiche bieten. Jedes Gebot muss höher als das bisherige Höchstgebot sein. Der Höchstbietende spielt aus. Passen alle, eröffnet der erste Spieler mit einem Vertrag über zwei Stiche. Bediene die ausgespielte Farbe, wenn du kannst. Sonst spiele Trumpf, wenn du einen hast, und übertrumpfe, wenn möglich. Ohne Karten beider Farben kannst du jede Karte spielen. Der höchste Trumpf gewinnt den Stich. Ohne Trumpf gewinnt die höchste Karte der ausgespielten Farbe. Die Rangfolge ist A, K, Q, J, 10. Der Stichgewinner spielt als Nächstes aus. Nach drei Stichen gewinnt der Höchstbietende, wenn er seinen Vertrag erfüllt. Andernfalls gewinnen alle Gegenspieler.",
+      "game_ui_rules": "Biete oder passe zuerst über die Schaltflächen. Tippe dann auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
-        "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract."
+        "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.": "Drei bis fünf Spieler erhalten je drei Karten aus einem Stapel mit 20 Karten. Die aufgedeckte Karte bestimmt Trumpf. In einer Reizrunde kannst du passen oder zwei oder drei Stiche bieten. Jedes Gebot muss höher als das bisherige Höchstgebot sein. Der Höchstbietende spielt aus. Passen alle, eröffnet der erste Spieler mit einem Vertrag über zwei Stiche. Bediene die ausgespielte Farbe, wenn du kannst. Sonst spiele Trumpf, wenn du einen hast, und übertrumpfe, wenn möglich. Ohne Karten beider Farben kannst du jede Karte spielen. Der höchste Trumpf gewinnt den Stich. Ohne Trumpf gewinnt die höchste Karte der ausgespielten Farbe. Die Rangfolge ist A, K, Q, J, 10. Der Stichgewinner spielt als Nächstes aus. Nach drei Stichen gewinnt der Höchstbietende, wenn er seinen Vertrag erfüllt. Andernfalls gewinnen alle Gegenspieler."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1472,27 +1774,37 @@
         "board_turn": "Du bist am Zug",
         "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "table_player": "Spieler {n}",
         "table_play": "{card} spielen",
         "table_hand": "Deine Hand",
         "table_trump": "Trumpf {suit}",
         "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
+        "table_bid": "{n} Stiche bieten",
         "table_pass": "Passen",
-        "table_discard": "{card} abwerfen",
-        "table_no_trump": "Ohne Trumpf"
+        "zwik_no_bid": "Reizen · Noch kein Gebot",
+        "zwik_high_bid": "Höchstgebot · {name} · {n} Stiche",
+        "zwik_contract": "{name} · {won}/{n} nötige Stiche",
+        "zwik_all_pass": "Alle passen. Platz 1 eröffnet für 2.",
+        "zwik_tricks_won": "Gewonnene Stiche",
+        "zwik_last_trick": "Letzter Stich · {n}",
+        "zwik_took_trick": "{name} gewinnt Stich {n}",
+        "zwik_bid_hint": "Biete Stiche oder passe.",
+        "zwik_lead": "Spiele eine beliebige Karte aus.",
+        "zwik_follow": "Bediene die Farbe {suit}.",
+        "zwik_play_trump": "Spiele Trumpf {suit}.",
+        "zwik_overtrump": "Übertrumpfe mit {suit}.",
+        "zwik_discard": "Wirf eine beliebige Karte ab.",
+        "zwik_defenders": "Die Gegenspieler gewinnen"
       }
     },
     "es": {
       "display_name": "Zwikken",
-      "short_description": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_logic_rules": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "short_description": "Puja por dos o tres bazas en un solo reparto. ¿Cumplirás el contrato?",
+      "game_logic_rules": "De tres a cinco jugadores reciben tres cartas de una baraja de 20. La carta descubierta marca el triunfo. En una ronda, pasa o puja por dos o tres bazas, superando las pujas previas. Sale el mejor postor. Si todos pasan, el primer jugador sale con un contrato de dos bazas. Asiste al palo de salida si puedes. Si no, juega triunfo si tienes y supera cualquier triunfo ya jugado si es posible. Si no tienes ninguno de los dos palos, juega cualquier carta. Gana la baza el triunfo más alto o, si no se jugó triunfo, la carta más alta del palo de salida. El orden es A, K, Q, J y 10, de mayor a menor. Quien gana la baza sale en la siguiente. Tras tres bazas, gana el postor si cumple el contrato. En caso contrario, ganan todos los defensores.",
+      "game_ui_rules": "Primero usa los botones para pujar o pasar. Luego toca una carta resaltada para jugarla.",
       "tutorial_strings": {
-        "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract."
+        "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.": "De tres a cinco jugadores reciben tres cartas de una baraja de 20. La carta descubierta marca el triunfo. En una ronda, pasa o puja por dos o tres bazas, superando las pujas previas. Sale el mejor postor. Si todos pasan, el primer jugador sale con un contrato de dos bazas. Asiste al palo de salida si puedes. Si no, juega triunfo si tienes y supera cualquier triunfo ya jugado si es posible. Si no tienes ninguno de los dos palos, juega cualquier carta. Gana la baza el triunfo más alto o, si no se jugó triunfo, la carta más alta del palo de salida. El orden es A, K, Q, J y 10, de mayor a menor. Quien gana la baza sale en la siguiente. Tras tres bazas, gana el postor si cumple el contrato. En caso contrario, ganan todos los defensores."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1500,27 +1812,37 @@
         "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
-        "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "table_player": "Jugador {n}",
         "table_play": "Jugar {card}",
         "table_hand": "Tu mano",
         "table_trump": "Triunfo {suit}",
         "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
+        "table_bid": "Pujar por {n} bazas",
         "table_pass": "Pasar",
-        "table_discard": "Descartar {card}",
-        "table_no_trump": "Sin triunfo"
+        "zwik_no_bid": "Subasta · Sin pujas",
+        "zwik_high_bid": "Puja más alta · {name} · {n} bazas",
+        "zwik_contract": "{name} · {won}/{n} bazas requeridas",
+        "zwik_all_pass": "Todos pasan. El primero sale y necesita 2.",
+        "zwik_tricks_won": "Bazas ganadas",
+        "zwik_last_trick": "Última baza · {n}",
+        "zwik_took_trick": "{name} ganó la baza {n}",
+        "zwik_bid_hint": "Puja por bazas o pasa.",
+        "zwik_lead": "Sal con cualquier carta.",
+        "zwik_follow": "Asiste al palo {suit}.",
+        "zwik_play_trump": "Juega triunfo {suit}.",
+        "zwik_overtrump": "Supera el triunfo en mesa {suit}.",
+        "zwik_discard": "Descarta cualquier carta.",
+        "zwik_defenders": "Gana la defensa"
       }
     },
     "fr": {
       "display_name": "Zwikken",
-      "short_description": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_logic_rules": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "short_description": "Annoncez deux ou trois plis en une seule donne. Réussirez-vous votre contrat ?",
+      "game_logic_rules": "De trois à cinq joueurs reçoivent trois cartes parmi 20. La carte retournée indique l’atout. En un tour d’enchères, passez ou annoncez deux ou trois plis en dépassant toute annonce précédente. Le meilleur enchérisseur entame. Si tous passent, le premier joueur entame avec un contrat de deux plis. Fournissez à la couleur demandée si possible. À défaut, coupez si vous avez de l’atout et surcoupez si vous le pouvez. Si vous n’avez ni l’un ni l’autre, jouez une carte de votre choix. Le plus fort atout remporte le pli ou, sans atout joué, la plus forte carte de la couleur demandée. L’ordre décroissant est A, K, Q, J, 10. Le gagnant du pli entame le suivant. Après trois plis, le déclarant gagne s’il réussit son contrat. Sinon, tous les défenseurs gagnent.",
+      "game_ui_rules": "Utilisez d’abord les boutons pour enchérir ou passer. Touchez ensuite une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
-        "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract."
+        "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.": "De trois à cinq joueurs reçoivent trois cartes parmi 20. La carte retournée indique l’atout. En un tour d’enchères, passez ou annoncez deux ou trois plis en dépassant toute annonce précédente. Le meilleur enchérisseur entame. Si tous passent, le premier joueur entame avec un contrat de deux plis. Fournissez à la couleur demandée si possible. À défaut, coupez si vous avez de l’atout et surcoupez si vous le pouvez. Si vous n’avez ni l’un ni l’autre, jouez une carte de votre choix. Le plus fort atout remporte le pli ou, sans atout joué, la plus forte carte de la couleur demandée. L’ordre décroissant est A, K, Q, J, 10. Le gagnant du pli entame le suivant. Après trois plis, le déclarant gagne s’il réussit son contrat. Sinon, tous les défenseurs gagnent."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1528,27 +1850,37 @@
         "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "table_player": "Joueur {n}",
         "table_play": "Jouer {card}",
         "table_hand": "Votre main",
         "table_trump": "Atout {suit}",
         "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
+        "table_bid": "Annoncer {n} plis",
         "table_pass": "Passer",
-        "table_discard": "Écarter {card}",
-        "table_no_trump": "Sans atout"
+        "zwik_no_bid": "Enchères · Aucune annonce",
+        "zwik_high_bid": "Meilleure annonce · {name} · {n} plis",
+        "zwik_contract": "{name} · {won}/{n} plis requis",
+        "zwik_all_pass": "Tous passent. Le premier entame pour 2.",
+        "zwik_tricks_won": "Plis remportés",
+        "zwik_last_trick": "Dernier pli · {n}",
+        "zwik_took_trick": "{name} remporte le pli {n}",
+        "zwik_bid_hint": "Enchérissez ou passez.",
+        "zwik_lead": "Entamez avec la carte de votre choix.",
+        "zwik_follow": "Fournissez à la couleur {suit}.",
+        "zwik_play_trump": "Coupez avec un atout {suit}.",
+        "zwik_overtrump": "Surcoupez à l’atout {suit}.",
+        "zwik_discard": "Défaussez la carte de votre choix.",
+        "zwik_defenders": "La défense gagne"
       }
     },
     "hi": {
       "display_name": "Zwikken",
-      "short_description": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_logic_rules": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "short_description": "एक ही डील में दो या तीन चालों की बोली लगाएँ। क्या आप अपना करार पूरा कर पाएँगे?",
+      "game_logic_rules": "तीन से पाँच खिलाड़ियों को 20 पत्तों की गड्डी से तीन-तीन पत्ते मिलते हैं। खुला पत्ता तुरुप का सूट तय करता है। बोली के एक दौर में पास करें या दो या तीन चालों की बोली लगाएँ। नई बोली पिछली सबसे ऊँची बोली से अधिक होनी चाहिए। सबसे ऊँची बोली लगाने वाला पहला पत्ता चलता है। सब पास करें तो पहला खिलाड़ी दो चालों का करार लेकर शुरू करता है। जिस सूट से चाल शुरू हुई है, उसका पत्ता हो तो वही सूट चलें। वह सूट न हो तो तुरुप चलें और संभव हो तो मेज़ पर पड़े तुरुप से बड़ा पत्ता डालें। दोनों सूट न हों तो कोई भी पत्ता चलें। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो शुरुआती सूट का सबसे बड़ा पत्ता जीतता है। पत्तों का घटता क्रम A, K, Q, J, 10 है। चाल जीतने वाला अगली चाल शुरू करता है। तीन चालों के बाद करार पूरा करने पर बोली लगाने वाला जीतता है। वरना बचाव पक्ष के सभी खिलाड़ी जीतते हैं।",
+      "game_ui_rules": "पहले बटनों से बोली लगाएँ या पास करें। फिर चमकते पत्ते पर टैप करके उसे चलें।",
       "tutorial_strings": {
-        "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract."
+        "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.": "तीन से पाँच खिलाड़ियों को 20 पत्तों की गड्डी से तीन-तीन पत्ते मिलते हैं। खुला पत्ता तुरुप का सूट तय करता है। बोली के एक दौर में पास करें या दो या तीन चालों की बोली लगाएँ। नई बोली पिछली सबसे ऊँची बोली से अधिक होनी चाहिए। सबसे ऊँची बोली लगाने वाला पहला पत्ता चलता है। सब पास करें तो पहला खिलाड़ी दो चालों का करार लेकर शुरू करता है। जिस सूट से चाल शुरू हुई है, उसका पत्ता हो तो वही सूट चलें। वह सूट न हो तो तुरुप चलें और संभव हो तो मेज़ पर पड़े तुरुप से बड़ा पत्ता डालें। दोनों सूट न हों तो कोई भी पत्ता चलें। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो शुरुआती सूट का सबसे बड़ा पत्ता जीतता है। पत्तों का घटता क्रम A, K, Q, J, 10 है। चाल जीतने वाला अगली चाल शुरू करता है। तीन चालों के बाद करार पूरा करने पर बोली लगाने वाला जीतता है। वरना बचाव पक्ष के सभी खिलाड़ी जीतते हैं।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1556,27 +1888,37 @@
         "board_turn": "आपकी बारी",
         "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "table_player": "खिलाड़ी {n}",
         "table_play": "{card} खेलें",
         "table_hand": "आपके पत्ते",
         "table_trump": "तुरुप {suit}",
         "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
+        "table_bid": "{n} चालों की बोली",
         "table_pass": "पास",
-        "table_discard": "{card} छोड़ें",
-        "table_no_trump": "बिना तुरुप"
+        "zwik_no_bid": "बोली · अभी कोई बोली नहीं",
+        "zwik_high_bid": "सबसे ऊँची बोली · {name} · {n} चालें",
+        "zwik_contract": "{name} · ज़रूरी चालें {won}/{n}",
+        "zwik_all_pass": "सभी पास। पहला खिलाड़ी 2 चालों के लिए खेलेगा।",
+        "zwik_tricks_won": "जीती हुई चालें",
+        "zwik_last_trick": "पिछली चाल · {n}",
+        "zwik_took_trick": "{name} ने चाल {n} जीती",
+        "zwik_bid_hint": "बोली लगाएँ या पास करें।",
+        "zwik_lead": "कोई भी पत्ता चलें।",
+        "zwik_follow": "उसी सूट {suit} का पत्ता चलें।",
+        "zwik_play_trump": "तुरुप {suit} चलें।",
+        "zwik_overtrump": "बड़ा तुरुप {suit} चलें।",
+        "zwik_discard": "कोई भी पत्ता छोड़ें।",
+        "zwik_defenders": "बचाव पक्ष जीता"
       }
     },
     "pt": {
       "display_name": "Zwikken",
-      "short_description": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_logic_rules": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "short_description": "Licite duas ou três vazas numa única distribuição. Consegue cumprir o contrato?",
+      "game_logic_rules": "De três a cinco jogadores recebem três cartas de um baralho de 20. A carta revelada define o trunfo. Numa ronda de licitação, passe ou licite duas ou três vazas, acima de qualquer lance anterior. O maior licitante sai. Se todos passarem, o primeiro jogador sai com um contrato de duas vazas. Siga o naipe de saída se puder. Caso contrário, jogue um trunfo se tiver e supere qualquer trunfo já jogado se conseguir. Se não tiver nenhum dos dois naipes, jogue qualquer carta. O trunfo mais alto ganha a vaza ou, se não houver trunfo, a carta mais alta do naipe de saída. A ordem é A, K, Q, J, 10, da maior para a menor. Quem ganha a vaza sai para a próxima. Após três vazas, o licitante vence se cumprir o contrato. Caso contrário, todos os defensores vencem.",
+      "game_ui_rules": "Use primeiro os botões para licitar ou passar. Depois toque numa carta destacada para a jogar.",
       "tutorial_strings": {
-        "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.": "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract."
+        "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.": "De três a cinco jogadores recebem três cartas de um baralho de 20. A carta revelada define o trunfo. Numa ronda de licitação, passe ou licite duas ou três vazas, acima de qualquer lance anterior. O maior licitante sai. Se todos passarem, o primeiro jogador sai com um contrato de duas vazas. Siga o naipe de saída se puder. Caso contrário, jogue um trunfo se tiver e supere qualquer trunfo já jogado se conseguir. Se não tiver nenhum dos dois naipes, jogue qualquer carta. O trunfo mais alto ganha a vaza ou, se não houver trunfo, a carta mais alta do naipe de saída. A ordem é A, K, Q, J, 10, da maior para a menor. Quem ganha a vaza sai para a próxima. Após três vazas, o licitante vence se cumprir o contrato. Caso contrário, todos os defensores vencem."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1584,27 +1926,37 @@
         "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
-        "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "table_player": "Jogador {n}",
         "table_play": "Jogar {card}",
         "table_hand": "Sua mão",
         "table_trump": "Trunfo {suit}",
         "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
+        "table_bid": "Licitar {n} vazas",
         "table_pass": "Passar",
-        "table_discard": "Descartar {card}",
-        "table_no_trump": "Sem trunfo"
+        "zwik_no_bid": "Licitação · Sem lances",
+        "zwik_high_bid": "Maior lance · {name} · {n} vazas",
+        "zwik_contract": "{name} · {won}/{n} vazas necessárias",
+        "zwik_all_pass": "Todos passam. O primeiro sai para 2.",
+        "zwik_tricks_won": "Vazas ganhas",
+        "zwik_last_trick": "Última vaza · {n}",
+        "zwik_took_trick": "{name} levou a vaza {n}",
+        "zwik_bid_hint": "Licite vazas ou passe.",
+        "zwik_lead": "Saia com qualquer carta.",
+        "zwik_follow": "Siga o naipe {suit}.",
+        "zwik_play_trump": "Jogue trunfo {suit}.",
+        "zwik_overtrump": "Supere o trunfo na mesa {suit}.",
+        "zwik_discard": "Descarte qualquer carta.",
+        "zwik_defenders": "A defesa vence"
       }
     },
     "zh": {
       "display_name": "Zwikken",
-      "short_description": "单局二十张牌。竞叫赢两墩或三墩，明牌定主。能跟花色就跟，否则尽可能压主。达成合约即获胜。",
-      "game_logic_rules": "单局二十张牌。竞叫赢两墩或三墩，明牌定主。能跟花色就跟，否则尽可能压主。达成合约即获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "short_description": "一局定胜负，叫两墩或三墩。你能完成定约吗？",
+      "game_logic_rules": "三至五人游戏，从 20 张牌中每人发三张。翻开的牌决定主牌花色。只叫牌一轮，可以过牌，也可以叫两墩或三墩，但必须高于此前的叫牌。叫牌最高者首出。如果所有人都过牌，由首位玩家首出，定约为两墩。手中有首出花色就必须跟出。没有该花色时，有主牌就必须出主，并尽可能盖过桌上已出的主牌。两种花色都没有就可以出任意牌。有主牌时最大主牌赢墩，否则首出花色中最大的牌赢墩。牌从大到小为 A、K、Q、J、10。赢墩者领出下一墩。打完三墩后，叫牌者若完成定约则获胜，否则全体防守方获胜。",
+      "game_ui_rules": "先用按钮叫牌或过牌，然后点击高亮手牌出牌。",
       "tutorial_strings": {
-        "Single deal. Bid for two or three tricks with a twenty-card deck. The exposed card sets trump. Follow suit or overtrump when possible. The bidder wins by making the contract.": "单局二十张牌。竞叫赢两墩或三墩，明牌定主。能跟花色就跟，否则尽可能压主。达成合约即获胜。"
+        "Three to five players each receive three cards from a 20-card deck. The exposed card sets trump. In one round of bidding, pass or bid two or three tricks, higher than any previous bid. The highest bidder leads. If everyone passes, the first seat leads with a two-trick contract. Follow the led suit if you can. Otherwise, play trump if you have one, beating any trump already played if possible. If you have neither suit, play any card. The highest trump wins the trick, or the highest card of the led suit if no trump was played. Cards rank A, K, Q, J, 10 from high to low. The trick winner leads next. After three tricks, the bidder wins by meeting the contract. Otherwise, all defenders win.": "三至五人游戏，从 20 张牌中每人发三张。翻开的牌决定主牌花色。只叫牌一轮，可以过牌，也可以叫两墩或三墩，但必须高于此前的叫牌。叫牌最高者首出。如果所有人都过牌，由首位玩家首出，定约为两墩。手中有首出花色就必须跟出。没有该花色时，有主牌就必须出主，并尽可能盖过桌上已出的主牌。两种花色都没有就可以出任意牌。有主牌时最大主牌赢墩，否则首出花色中最大的牌赢墩。牌从大到小为 A、K、Q、J、10。赢墩者领出下一墩。打完三墩后，叫牌者若完成定约则获胜，否则全体防守方获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
@@ -1612,18 +1964,28 @@
         "board_turn": "轮到你了",
         "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
-        "board_draw": "平局",
         "board_finished": "游戏结束",
         "table_player": "玩家 {n}",
         "table_play": "打出 {card}",
         "table_hand": "你的手牌",
         "table_trump": "主牌 {suit}",
         "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
+        "table_bid": "叫 {n} 墩",
         "table_pass": "跳过",
-        "table_discard": "弃掉 {card}",
-        "table_no_trump": "无主"
+        "zwik_no_bid": "叫牌 · 尚无人叫牌",
+        "zwik_high_bid": "最高叫牌 · {name} · {n} 墩",
+        "zwik_contract": "{name} · 已赢 {won}/{n} 墩",
+        "zwik_all_pass": "全员过牌。首位玩家先出牌，须赢 2 墩。",
+        "zwik_tricks_won": "已赢墩数",
+        "zwik_last_trick": "上一墩 · 第 {n} 墩",
+        "zwik_took_trick": "{name} 赢得第 {n} 墩",
+        "zwik_bid_hint": "叫墩数或过牌。",
+        "zwik_lead": "首出任意一张牌。",
+        "zwik_follow": "跟出 {suit} 花色。",
+        "zwik_play_trump": "打出主牌 {suit}。",
+        "zwik_overtrump": "打出更大的主牌 {suit}。",
+        "zwik_discard": "垫任意一张牌。",
+        "zwik_defenders": "防守方获胜"
       }
     }
   },

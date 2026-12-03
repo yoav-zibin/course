@@ -6163,3 +6163,24 @@ and scores by books after all 13 are laid down or a required draw is
 unavailable. The repair makes the rank cards directly tappable, splits
 long hands into two rows, and shows turn ownership, request and draw
 results, completed books, and final book totals.
+
+### Zwikken v2
+
+Export [pinned v1](https://buildplay.fun/games/75c9c93a-8502-4c8d-93b3-88d878926d74/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit-tests.json`,
+and `text.json` containing `description`, `rules`, `tutorial` and
+`ui_instructions`. Use sorted two-space UTF-8 JSON with final newlines
+and preserve JavaScript line endings. Apply [zwikken-v1.patch](zwikken-v1.patch)
+with `patch -p1` and retain the other import fields. Regenerate the checked-in
+package with `python3 tools/build_archived_trick_games.py zwikken`.
+
+[Parlett’s Dutch Zwikken rules](https://www.rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=193)
+describe the 20-card deck, three cards per seat, exposed trump, and the high
+bidder’s contract. [999 Games](https://www.999games.nl/kaarten) documents
+a related points-based variant. BuildPlay keeps its three- to five-seat
+single deal, two- or three-trick contract, forced two-trick contract for
+the first seat on all passes, compulsory suit and trump rules, and shared
+defender win when the contract fails. The updated table makes legal cards
+directly playable and shows contract progress, the last completed trick,
+and the winning side.
