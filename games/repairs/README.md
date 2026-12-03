@@ -2642,3 +2642,15 @@ from each player's fourth turn. A blocked group ends that turn.
 [gul-bara-v2]: https://buildplay.fun/games/94efc481-08f8-4e35-82f8-b6a499849c04/versions/2
 [gul-bara-novel]: https://www.novelgames.com/en/mpgulbara/
 [gul-bara-galore]: https://www.bkgm.com/variants/GulBara.html
+
+### Gul Bara v4
+
+Export the UI reducer from [pinned v3][gul-bara-v3] as `ui.js` and the rest
+of `declarative_ui` as `presentation.json`. Use sorted two-space UTF-8 JSON,
+LF endings and one trailing newline per file. Apply
+[gul-bara-v3.patch](gul-bara-v3.patch) with `patch -p1`.
+
+The home labels sit on solid dark panels, the point numbers are light over
+the colored triangles, and the direction arrows are dark over the tan board.
+
+[gul-bara-v3]: https://buildplay.fun/games/94efc481-08f8-4e35-82f8-b6a499849c04/versions/3
