@@ -5254,3 +5254,23 @@ bonus for the deal's strongest winning card. The leading team wins at
 45 points or more after a deal, with a ten-deal cap. The repair removes
 the exchanged card from the upcard display, retains the last trick and its
 points, and uses trump and led suit when computer players compare plays.
+
+### Zertz v2
+
+Export [pinned v1](https://buildplay.fun/games/2dcdd653-4c4e-4ad0-8046-6a9fecc81a24/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Take `unit_tests.json` from
+the [original package](https://github.com/yoav-zibin/course/blob/6b41521/games/declarative/zertz.json).
+Write sorted two-space UTF-8 JSON with unescaped Unicode and a final newline
+in each export. Apply [zertz-v1.patch](zertz-v1.patch) with `patch -p1`.
+Rebuild the [authored package](../declarative/zertz.json) from its
+[reducer](../declarative/zertz_ui.js) with
+`python3 tools/build_archived_hex_stacks.py zertz`.
+
+BuildPlay uses the [Rio Grande Games standard rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Zertz-Rules.pdf)
+for the 37-ring setup, the shared 6/8/10 marble pool, compulsory jump chains,
+and the 4/5/6 or three-of-each winning sets. It automatically claims full
+islands, gives the first turn to seat one, and retains its 300-action draw cap.
+Filling the final ring now credits all remaining marbles to the winner.
+The table highlights legal rings and jumpers, names the active seat, and
+shows the last action, capture totals and the result.

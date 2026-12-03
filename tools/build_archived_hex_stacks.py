@@ -18,6 +18,12 @@ TEXT = {
 
 
 def rebuild(package, mode, source):
+    if mode == "zertz":
+        presentation = package["declarative_ui"]
+        words = json.dumps(presentation["strings"], ensure_ascii=False)
+        presentation["ui_code"] = f"const WORDS = {words};\n\n{source}"
+        return
+
     radius = 4 if mode in {"gipf", "tzaar"} else 3
     coordinates = [(q, r) for r in range(-radius, radius+1) for q in range(-radius, radius+1)
                    if abs(q+r) <= radius]
@@ -68,11 +74,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
     args = parser.parse_args()
-    source = (PACKAGES / "archived_hex_stacks_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
         if kind not in GAMES:
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
+        source_path = PACKAGES / ("zertz_ui.js" if kind == "zertz" else "archived_hex_stacks_ui.js")
+        source = source_path.read_text(encoding="utf-8")
         rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

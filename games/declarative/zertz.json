@@ -96,6 +96,85 @@
         "moves": {
           "type": "integer",
           "minimum": 0
+        },
+        "last_action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "move",
+            "captures"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "move": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "place": {
+                      "enum": [
+                        "white",
+                        "grey",
+                        "black"
+                      ],
+                      "type": "string"
+                    },
+                    "remove": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "place",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "to": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "captures": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "reason": {
+              "enum": [
+                "filled",
+                "blocked"
+              ]
+            }
+          }
         }
       }
     },
@@ -223,6 +302,85 @@
               "remove"
             ],
             "additionalProperties": false
+          }
+        },
+        "last_action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "move",
+            "captures"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "move": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "place": {
+                      "enum": [
+                        "white",
+                        "grey",
+                        "black"
+                      ],
+                      "type": "string"
+                    },
+                    "remove": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "place",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "from": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "to": {
+                      "maximum": 36,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "captures": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "reason": {
+              "enum": [
+                "filled",
+                "blocked"
+              ]
+            }
           }
         }
       }
@@ -2393,7 +2551,16 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1
+          "moves": 1,
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 18,
+              "place": "white",
+              "remove": 0
+            },
+            "captures": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -3254,7 +3421,16 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 18,
+              "place": "white",
+              "remove": 0
+            },
+            "captures": 0
+          }
         },
         "expected_view_of_other": {
           "drops": [
@@ -4112,7 +4288,16 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 18,
+              "place": "white",
+              "remove": 0
+            },
+            "captures": 0
+          }
         },
         "images": [
           {
@@ -8608,7 +8793,15 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 21
+          "moves": 21,
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 18,
+              "to": 20
+            },
+            "captures": 1
+          }
         },
         "expected_turn": [
           "u2"
@@ -9526,7 +9719,15 @@
           "winner": null,
           "draw": false,
           "moves": 21,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 18,
+              "to": 20
+            },
+            "captures": 1
+          }
         },
         "expected_view_of_other": {
           "drops": [
@@ -10441,7 +10642,15 @@
           "winner": null,
           "draw": false,
           "moves": 21,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 18,
+              "to": 20
+            },
+            "captures": 1
+          }
         },
         "images": [
           {
@@ -10924,7 +11133,15 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 22
+          "moves": 22,
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 11,
+              "to": 25
+            },
+            "captures": 1
+          }
         },
         "expected_turn": [
           "u1"
@@ -11036,7 +11253,15 @@
               25,
               36
             ]
-          ]
+          ],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 11,
+              "to": 25
+            },
+            "captures": 1
+          }
         },
         "expected_view_of_other": {
           "drops": [],
@@ -11145,7 +11370,15 @@
               25,
               36
             ]
-          ]
+          ],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 11,
+              "to": 25
+            },
+            "captures": 1
+          }
         },
         "images": [
           {
@@ -11791,7 +12024,16 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 15
+          "moves": 15,
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 8,
+              "place": "white",
+              "remove": 19
+            },
+            "captures": 2
+          }
         },
         "expected_turn": [
           "u2"
@@ -11954,7 +12196,16 @@
           "winner": null,
           "draw": false,
           "moves": 15,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 8,
+              "place": "white",
+              "remove": 19
+            },
+            "captures": 2
+          }
         },
         "expected_view_of_other": {
           "drops": [
@@ -12114,7 +12365,16 @@
           "winner": null,
           "draw": false,
           "moves": 15,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 8,
+              "place": "white",
+              "remove": 19
+            },
+            "captures": 2
+          }
         },
         "images": [
           {
@@ -12637,7 +12897,15 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 41
+          "moves": 41,
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 18,
+              "place": "grey"
+            },
+            "captures": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -12769,7 +13037,15 @@
           "winner": null,
           "draw": false,
           "moves": 41,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 18,
+              "place": "grey"
+            },
+            "captures": 0
+          }
         },
         "expected_view_of_other": {
           "drops": [
@@ -12898,7 +13174,15 @@
           "winner": null,
           "draw": false,
           "moves": 41,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 18,
+              "place": "grey"
+            },
+            "captures": 0
+          }
         },
         "images": [
           {
@@ -13381,7 +13665,15 @@
           "to_move": 0,
           "winner": 0,
           "draw": false,
-          "moves": 56
+          "moves": 56,
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 18,
+              "to": 20
+            },
+            "captures": 1
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -13489,7 +13781,15 @@
           "winner": 0,
           "draw": false,
           "moves": 56,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 18,
+              "to": 20
+            },
+            "captures": 1
+          }
         },
         "expected_view_of_other": {
           "drops": [],
@@ -13593,7 +13893,15 @@
           "winner": 0,
           "draw": false,
           "moves": 56,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "from": 18,
+              "to": 20
+            },
+            "captures": 1
+          }
         },
         "images": [
           {
@@ -13994,14 +14302,14 @@
             0,
             0,
             0,
-            1,
-            1,
             0,
             0,
             0,
             0,
             0,
-            1,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -14033,14 +14341,14 @@
             0,
             0,
             0,
-            1,
-            3,
             0,
             0,
             0,
             0,
             0,
-            2,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -14060,9 +14368,9 @@
           ],
           "captured": [
             [
-              0,
-              0,
-              0
+              1,
+              1,
+              1
             ],
             [
               0,
@@ -14074,7 +14382,16 @@
           "to_move": 0,
           "winner": 0,
           "draw": false,
-          "moves": 62
+          "moves": 62,
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 25,
+              "place": "grey"
+            },
+            "reason": "filled",
+            "captures": 3
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -14101,14 +14418,14 @@
             0,
             0,
             0,
-            1,
-            1,
             0,
             0,
             0,
             0,
             0,
-            1,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -14140,14 +14457,14 @@
             0,
             0,
             0,
-            1,
-            3,
             0,
             0,
             0,
             0,
             0,
-            2,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -14167,9 +14484,9 @@
           ],
           "captured": [
             [
-              0,
-              0,
-              0
+              1,
+              1,
+              1
             ],
             [
               0,
@@ -14182,7 +14499,16 @@
           "winner": 0,
           "draw": false,
           "moves": 62,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 25,
+              "place": "grey"
+            },
+            "reason": "filled",
+            "captures": 3
+          }
         },
         "expected_view_of_other": {
           "drops": [],
@@ -14205,14 +14531,14 @@
             0,
             0,
             0,
-            1,
-            1,
             0,
             0,
             0,
             0,
             0,
-            1,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -14244,14 +14570,14 @@
             0,
             0,
             0,
-            1,
-            3,
             0,
             0,
             0,
             0,
             0,
-            2,
+            0,
+            0,
+            0,
             0,
             0,
             0,
@@ -14271,9 +14597,9 @@
           ],
           "captured": [
             [
-              0,
-              0,
-              0
+              1,
+              1,
+              1
             ],
             [
               0,
@@ -14286,7 +14612,16 @@
           "winner": 0,
           "draw": false,
           "moves": 62,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 0,
+            "move": {
+              "at": 25,
+              "place": "grey"
+            },
+            "reason": "filled",
+            "captures": 3
+          }
         },
         "images": [
           {
@@ -16426,7 +16761,16 @@
           "to_move": 1,
           "winner": null,
           "draw": true,
-          "moves": 300
+          "moves": 300,
+          "last_action": {
+            "seat": 1,
+            "move": {
+              "at": 18,
+              "place": "white",
+              "remove": 0
+            },
+            "captures": 0
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -16535,7 +16879,16 @@
           "winner": null,
           "draw": true,
           "moves": 300,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 1,
+            "move": {
+              "at": 18,
+              "place": "white",
+              "remove": 0
+            },
+            "captures": 0
+          }
         },
         "expected_view_of_other": {
           "drops": [],
@@ -16639,7 +16992,16 @@
           "winner": null,
           "draw": true,
           "moves": 300,
-          "jumps": []
+          "jumps": [],
+          "last_action": {
+            "seat": 1,
+            "move": {
+              "at": 18,
+              "place": "white",
+              "remove": 0
+            },
+            "captures": 0
+          }
         },
         "images": [
           {
@@ -16691,7 +17053,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 400\"><rect width=\"640\" height=\"400\" fill=\"#1a3a28\"/><circle cx=\"269\" cy=\"112\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"303\" cy=\"112\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"337\" cy=\"112\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"371\" cy=\"112\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"252\" cy=\"141\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"286\" cy=\"141\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"320\" cy=\"141\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"354\" cy=\"141\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"388\" cy=\"141\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"235\" cy=\"171\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"269\" cy=\"171\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"303\" cy=\"171\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"337\" cy=\"171\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"371\" cy=\"171\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"405\" cy=\"171\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"218\" cy=\"200\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"252\" cy=\"200\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"286\" cy=\"200\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"320\" cy=\"200\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"354\" cy=\"200\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"388\" cy=\"200\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"422\" cy=\"200\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"235\" cy=\"229\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"269\" cy=\"229\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"303\" cy=\"229\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"337\" cy=\"229\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"371\" cy=\"229\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"405\" cy=\"229\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"252\" cy=\"259\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"286\" cy=\"259\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"320\" cy=\"259\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"354\" cy=\"259\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"388\" cy=\"259\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"269\" cy=\"288\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"303\" cy=\"288\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"337\" cy=\"288\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/><circle cx=\"371\" cy=\"288\" r=\"15\" fill=\"#0e2417\" stroke=\"#d8cfc0\" stroke-width=\"3.5\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Zertz server code (v2 Game API).\n// Zertz (ZÈRTZ), the ring game by Kris Burm (GIPF project).\n// Rules: Wikipedia \"Zèrtz\" and the official rules it links\n// (gipf.com/zertz/rules/rules.html). Fixed variant used here —\n// the current STANDARD game (not the Blitz variant):\n//   * Board: 37 rings forming a hexagon of side 4. Rings use\n//     axial coordinates (q, r) with s = -q - r; a ring exists\n//     exactly when max(|q|, |r|, |s|) <= 3, which gives rows\n//     (constant r) of 4, 5, 6, 7, 6, 5, 4 rings. Rings are\n//     numbered row by row from the top row (r = -3) to the\n//     bottom (r = 3), q ascending inside a row.\n//   * Marbles: one shared pool of 6 white, 8 grey and 10 black\n//     marbles. Marbles on the board belong to nobody.\n//   * A turn is either a capture or a placement:\n//     - Capture (compulsory): if any marble can jump over an\n//       adjacent marble onto the vacant ring directly beyond it\n//       (any of the 6 directions), the player MUST capture\n//       instead of placing. The jumped marble goes into the\n//       capturer's captured pile. If the marble that landed can\n//       jump again it MUST keep jumping — the chain is a\n//       sequence of single-jump moves by the same player, the\n//       turn does not pass until the chain marble has no jump\n//       left. There is no obligation to take the longest chain\n//       and no voluntary stop mid-chain. No ring is removed on\n//       a capture turn.\n//     - Placement (only when no capture exists): put a marble of\n//       any colour from the pool on a vacant ring, then remove\n//       one FREE ring. A free ring is a vacant ring that can be\n//       slid away from the board without disturbing the others;\n//       geometrically (on this lattice) a vacant ring is free\n//       exactly when two cyclically neighbouring directions\n//       both have no ring next to it. If no ring is free after\n//       the placement, no ring is removed. Rings holding a\n//       marble are never removed.\n//   * Isolation: when a move leaves a group of rings\n//     disconnected from the main part of the board (the largest\n//     connected group; ties go to the group containing the\n//     lowest-numbered ring) and every ring of that group holds\n//     a marble, the mover claims the group: its rings leave the\n//     board and its marbles go into the mover's captured pile.\n//     This covers both official cases — filling the last vacant\n//     ring of an already isolated group, and cutting a full\n//     group off by removing the ring that connected it.\n//   * Winning: a player wins at once when, after a capture or\n//     a claim, their captured pile holds 4 white OR 5 grey OR\n//     6 black OR 3 of each colour. A player who places a marble\n//     on the last vacant ring of the whole board also wins at\n//     once (they claim everything). Win checks happen after\n//     every single jump, so a chain can end mid-way by winning.\n//   * Empty pool: when the pool is entirely empty, a placement\n//     uses one of the player's OWN captured marbles instead\n//     (official rule). While any marble remains in the pool,\n//     placements come from the pool only.\n//   * Endings: the official rules call a repeated position a\n//     tie; this package replaces that with a documented safety\n//     cap — 300 moves with no winner is a draw. A player who\n//     starts a turn with no legal move at all (no capture, and\n//     nothing they may place) loses; this is essentially\n//     unreachable in normal play and only guarantees that\n//     every match ends.\n//   * Settling: this game itself stakes no tokens; if there is\n//     a pot, the winner, if human, takes it; if the winner is\n//     a computer, the pot is split between the humans; a drawn\n//     game splits the pot between the humans.\n// The opening position is fixed (full board, no marbles), so\n// newMatch needs no randomness and never calls ctx.random().\n// No Set/Map with numeric keys anywhere: the portal's QuickJS\n// can make Set.has miss numeric keys, so only arrays and plain\n// objects with string keys are used.\n\nconst NCELLS = 37;\nconst COLOURS = [\"white\", \"grey\", \"black\"];\nconst COLOUR_INDEX = { white: 0, grey: 1, black: 2 };\nconst POOL_START = [6, 8, 10];\nconst COLOUR_VALUE = [5, 4, 3]; // scarcity value of a captured marble\nconst MOVE_CAP = 300;\n\n// --- Board geometry (axial coordinates, see the header) ---\nconst CELLS = []; // {q, r} in ring-index order\nconst GRID = []; // GRID[q + 3][r + 3] -> ring index, or -1\nfor (let i = 0; i < 7; i++) {\n  const col = [];\n  for (let j = 0; j < 7; j++) col.push(-1);\n  GRID.push(col);\n}\nfor (let r = -3; r <= 3; r++) {\n  for (let q = -3; q <= 3; q++) {\n    const s = -q - r;\n    if (Math.max(Math.abs(q), Math.abs(r), Math.abs(s)) > 3) continue;\n    GRID[q + 3][r + 3] = CELLS.length;\n    CELLS.push({ q: q, r: r });\n  }\n}\nfunction idxAt(q, r) {\n  if (q < -3 || q > 3 || r < -3 || r > 3) return -1;\n  return GRID[q + 3][r + 3];\n}\n// The six lattice directions in cyclic (angular) order.\nconst DIRS = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];\nconst NEIGHBORS = CELLS.map(function (c) {\n  const out = [];\n  for (const d of DIRS) {\n    const j = idxAt(c.q + d[0], c.r + d[1]);\n    if (j >= 0) out.push(j);\n  }\n  return out;\n});\n\nfunction cloneState(state) {\n  return {\n    rings: state.rings.slice(),\n    board: state.board.slice(),\n    pool: state.pool.slice(),\n    captured: [state.captured[0].slice(), state.captured[1].slice()],\n    chain: state.chain,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction isCell(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NCELLS;\n}\n// All jumps of the marble on ring `from`: [{from, over, to}].\nfunction jumpsFrom(state, from) {\n  const out = [];\n  if (!state.rings[from] || state.board[from] === 0) return out;\n  const c = CELLS[from];\n  for (const d of DIRS) {\n    const over = idxAt(c.q + d[0], c.r + d[1]);\n    const to = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n    if (over < 0 || to < 0) continue;\n    if (!state.rings[over] || !state.rings[to]) continue;\n    if (state.board[over] === 0 || state.board[to] !== 0) continue;\n    out.push({ from: from, over: over, to: to });\n  }\n  return out;\n}\nfunction allJumps(state) {\n  const out = [];\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.board[i] !== 0) {\n      const js = jumpsFrom(state, i);\n      for (const j of js) out.push(j);\n    }\n  }\n  return out;\n}\n// Vacant rings that can be slid out of the board: a vacant ring\n// is free exactly when two cyclically neighbouring directions\n// both have no neighbouring ring (the ring slides out through\n// that open wedge without displacing any other ring).\nfunction freeRings(state) {\n  const out = [];\n  for (let i = 0; i < NCELLS; i++) {\n    if (!state.rings[i] || state.board[i] !== 0) continue;\n    const c = CELLS[i];\n    let free = false;\n    for (let d = 0; d < 6; d++) {\n      const a = idxAt(c.q + DIRS[d][0], c.r + DIRS[d][1]);\n      const b = idxAt(c.q + DIRS[(d + 1) % 6][0], c.r + DIRS[(d + 1) % 6][1]);\n      const aGone = a < 0 || !state.rings[a];\n      const bGone = b < 0 || !state.rings[b];\n      if (aGone && bGone) { free = true; break; }\n    }\n    if (free) out.push(i);\n  }\n  return out;\n}\n// Connected groups of present rings (6-connectivity). Each\n// group's cells are listed starting from its lowest index.\nfunction components(state) {\n  const seen = [];\n  for (let i = 0; i < NCELLS; i++) seen.push(false);\n  const comps = [];\n  for (let i = 0; i < NCELLS; i++) {\n    if (!state.rings[i] || seen[i]) continue;\n    const comp = [];\n    const queue = [i];\n    seen[i] = true;\n    while (queue.length > 0) {\n      const cell = queue.pop();\n      comp.push(cell);\n      for (const nb of NEIGHBORS[cell]) {\n        if (state.rings[nb] && !seen[nb]) { seen[nb] = true; queue.push(nb); }\n      }\n    }\n    comps.push(comp);\n  }\n  return comps;\n}\n// Claim every fully occupied group that is not the main part of\n// the board (the largest group; ties to the lowest first cell).\nfunction claimIslands(state, seat) {\n  const comps = components(state);\n  if (comps.length <= 1) return;\n  let main = comps[0];\n  for (const comp of comps) {\n    if (comp.length > main.length\n      || (comp.length === main.length && comp[0] < main[0])) main = comp;\n  }\n  for (const comp of comps) {\n    if (comp === main) continue;\n    let full = true;\n    for (const cell of comp) if (state.board[cell] === 0) { full = false; break; }\n    if (!full) continue;\n    for (const cell of comp) {\n      state.captured[seat][state.board[cell] - 1] += 1;\n      state.board[cell] = 0;\n      state.rings[cell] = 0;\n    }\n  }\n}\nfunction hasWinSet(cap) {\n  return cap[0] >= 4 || cap[1] >= 5 || cap[2] >= 6\n    || (cap[0] >= 3 && cap[1] >= 3 && cap[2] >= 3);\n}\nfunction allOccupied(state) {\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.rings[i] && state.board[i] === 0) return false;\n  }\n  return true;\n}\n// Colours `seat` may place right now: from the pool while the\n// pool has any marble at all, otherwise from their own captured\n// pile (the official empty-pool rule).\nfunction availableColours(state, seat) {\n  const poolTotal = state.pool[0] + state.pool[1] + state.pool[2];\n  const out = [];\n  for (let c = 0; c < 3; c++) {\n    if (poolTotal > 0 ? state.pool[c] > 0 : state.captured[seat][c] > 0) out.push(c);\n  }\n  return out;\n}\nfunction hasLegalMove(state, seat) {\n  if (allJumps(state).length > 0) return true;\n  if (availableColours(state, seat).length === 0) return false;\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.rings[i] && state.board[i] === 0) return true;\n  }\n  return false;\n}\n// One legal placement move for (colour, at): the move with no\n// removal when the placement fills the board or no ring is\n// free, otherwise the move removing freePick (an index into\n// the free-ring list of the post-placement position).\nfunction dropMoveFor(state, colour, at, freePick) {\n  const trial = cloneState(state);\n  trial.board[at] = colour + 1;\n  const mv = { place: COLOURS[colour], at: at };\n  if (allOccupied(trial)) return mv;\n  const free = freeRings(trial);\n  if (free.length === 0) return mv;\n  mv.remove = free[Math.min(freePick, free.length - 1)];\n  return mv;\n}\n// Apply a move (assumed legal) to a fresh copy of the state.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  if (move.from !== undefined) {\n    const c = CELLS[move.from];\n    let over = -1;\n    for (const d of DIRS) {\n      const mid = idxAt(c.q + d[0], c.r + d[1]);\n      const to = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n      if (to === move.to) { over = mid; break; }\n    }\n    const colour = next.board[over];\n    next.board[move.to] = next.board[move.from];\n    next.board[move.from] = 0;\n    next.board[over] = 0;\n    next.captured[seat][colour - 1] += 1;\n    next.chain = -1;\n    if (hasWinSet(next.captured[seat])) { next.winner = seat; return next; }\n    if (next.moves >= MOVE_CAP) { next.draw = true; return next; }\n    if (jumpsFrom(next, move.to).length > 0) {\n      next.chain = move.to; // the same player must keep jumping\n      return next;\n    }\n    next.to_move = 1 - seat;\n    if (!hasLegalMove(next, next.to_move)) next.winner = seat;\n    return next;\n  }\n  // A placement.\n  const ci = COLOUR_INDEX[move.place];\n  if (next.pool[0] + next.pool[1] + next.pool[2] > 0) next.pool[ci] -= 1;\n  else next.captured[seat][ci] -= 1;\n  next.board[move.at] = ci + 1;\n  next.chain = -1;\n  if (allOccupied(next)) { next.winner = seat; return next; }\n  if (move.remove !== undefined) next.rings[move.remove] = 0;\n  claimIslands(next, seat);\n  if (hasWinSet(next.captured[seat])) { next.winner = seat; return next; }\n  if (next.moves >= MOVE_CAP) { next.draw = true; return next; }\n  next.to_move = 1 - seat;\n  if (!hasLegalMove(next, next.to_move)) next.winner = seat;\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n// The value of the best capture a placement hands to the\n// opponent: a capture created by placing on `at` must involve\n// `at` as the jumping, jumped or landing ring, so only the six\n// lines through `at` need checking. (The drop branch of\n// computerMove runs only when the position has no capture, so\n// every capture in the trial position is one the placement\n// creates.) `state` is the position BEFORE the placement.\nfunction feedValue(state, at, colourIdx) {\n  let feed = 0;\n  const c = CELLS[at];\n  for (const d of DIRS) {\n    const n1 = idxAt(c.q + d[0], c.r + d[1]);\n    const n2 = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n    const m1 = idxAt(c.q - d[0], c.r - d[1]);\n    const m2 = idxAt(c.q - 2 * d[0], c.r - 2 * d[1]);\n    // The placed marble is jumped over (jumper n1, landing m1).\n    if (n1 >= 0 && m1 >= 0 && state.board[n1] !== 0\n      && state.rings[m1] && state.board[m1] === 0) {\n      feed = Math.max(feed, COLOUR_VALUE[colourIdx]);\n    }\n    // The placed marble is the jumper (over n1, landing n2).\n    if (n1 >= 0 && n2 >= 0 && state.board[n1] !== 0\n      && state.rings[n2] && state.board[n2] === 0) {\n      feed = Math.max(feed, COLOUR_VALUE[state.board[n1] - 1]);\n    }\n    // The placed marble is the landing (jumper m2, over m1).\n    if (m1 >= 0 && m2 >= 0 && state.board[m1] !== 0 && state.board[m2] !== 0) {\n      feed = Math.max(feed, COLOUR_VALUE[state.board[m1] - 1]);\n    }\n  }\n  return feed;\n}\nfunction winProgress(cap) {\n  return cap[0] / 4 + cap[1] / 5 + cap[2] / 6\n    + Math.min(cap[0], cap[1], cap[2]) / 3;\n}\n// Heuristic value of a placement move, by simulation.\nfunction dropScore(state, seat, move) {\n  const next = applyUnchecked(state, seat, move);\n  if (next.winner === seat) return 1000000;\n  if (next.winner !== null || next.draw) return -1000000;\n  let score = 0;\n  let gained = 0;\n  for (let c = 0; c < 3; c++) {\n    gained += (next.captured[seat][c] - state.captured[seat][c]) * COLOUR_VALUE[c];\n  }\n  score += gained * 1000; // an island claim is the big prize\n  score += winProgress(next.captured[seat]) * 100;\n  // Do not hand the opponent a capture for free.\n  let feed = 0;\n  const oppJumps = allJumps(next);\n  for (const j of oppJumps) {\n    feed = Math.max(feed, COLOUR_VALUE[next.board[j.over] - 1]);\n  }\n  score -= feed * 120;\n  score += (2 - COLOUR_INDEX[move.place]) * 3; // spend black first\n  score += NEIGHBORS[move.at].length;\n  return score;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const rings = [];\n    const board = [];\n    for (let i = 0; i < NCELLS; i++) { rings.push(1); board.push(0); }\n    const state = {\n      rings: rings,\n      board: board,\n      pool: POOL_START.slice(),\n      captured: [[0, 0, 0], [0, 0, 0]],\n      chain: -1,\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a placement or a capture\");\n    }\n    const keys = Object.keys(move);\n    const isJump = keys.length === 2\n      && keys.indexOf(\"from\") >= 0 && keys.indexOf(\"to\") >= 0;\n    const isDrop = (keys.length === 2 || keys.length === 3)\n      && keys.indexOf(\"place\") >= 0 && keys.indexOf(\"at\") >= 0\n      && keys.every(function (k) { return k === \"place\" || k === \"at\" || k === \"remove\"; });\n    if (!isJump && !isDrop) {\n      throw new InvalidMove(\"send a placement or a capture\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isDrop) {\n      if (typeof move.place !== \"string\" || COLOUR_INDEX[move.place] === undefined) {\n        throw new InvalidMove(\"unknown marble colour\");\n      }\n      if (state.chain >= 0) {\n        throw new InvalidMove(\"you must keep capturing with the same marble\");\n      }\n      if (allJumps(state).length > 0) {\n        throw new InvalidMove(\"you must capture when a capture is possible\");\n      }\n      if (!isCell(move.at) || !state.rings[move.at]) {\n        throw new InvalidMove(\"that ring is not on the board\");\n      }\n      if (state.board[move.at] !== 0) {\n        throw new InvalidMove(\"that ring already has a marble\");\n      }\n      const ci = COLOUR_INDEX[move.place];\n      const poolTotal = state.pool[0] + state.pool[1] + state.pool[2];\n      if (poolTotal > 0) {\n        if (state.pool[ci] === 0) {\n          throw new InvalidMove(\"no marbles of that colour are left in the pool\");\n        }\n      } else if (state.captured[seat][ci] === 0) {\n        throw new InvalidMove(\"you have no captured marble of that colour to play\");\n      }\n      const trial = cloneState(state);\n      trial.board[move.at] = ci + 1;\n      const free = allOccupied(trial) ? [] : freeRings(trial);\n      if (move.remove === undefined) {\n        if (free.length > 0) {\n          throw new InvalidMove(\"you must remove a free ring after placing a marble\");\n        }\n      } else {\n        if (free.length === 0) {\n          throw new InvalidMove(\"no ring can be removed after that placement\");\n        }\n        if (!isCell(move.remove) || !state.rings[move.remove]) {\n          throw new InvalidMove(\"that ring is not on the board\");\n        }\n        if (trial.board[move.remove] !== 0) {\n          throw new InvalidMove(\"that ring holds a marble and cannot be removed\");\n        }\n        if (free.indexOf(move.remove) < 0) {\n          throw new InvalidMove(\"that ring cannot slide out of the board\");\n        }\n      }\n    } else {\n      if (!isCell(move.from) || !state.rings[move.from]) {\n        throw new InvalidMove(\"that ring is not on the board\");\n      }\n      if (state.board[move.from] === 0) {\n        throw new InvalidMove(\"there is no marble on that ring\");\n      }\n      if (state.chain >= 0 && move.from !== state.chain) {\n        throw new InvalidMove(\"you must keep capturing with the same marble\");\n      }\n      if (!isCell(move.to) || !state.rings[move.to]) {\n        throw new InvalidMove(\"that ring is not on the board\");\n      }\n      if (state.board[move.to] !== 0) {\n        throw new InvalidMove(\"the landing ring must be empty\");\n      }\n      const c = CELLS[move.from];\n      let over = -1;\n      let aligned = false;\n      for (const d of DIRS) {\n        const mid = idxAt(c.q + d[0], c.r + d[1]);\n        const to = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n        if (to === move.to) { aligned = true; over = mid; break; }\n      }\n      if (!aligned || over < 0 || !state.rings[over]) {\n        throw new InvalidMove(\"a capture jumps over a marble to the ring beyond\");\n      }\n      if (state.board[over] === 0) {\n        throw new InvalidMove(\"there is no marble to jump over\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const jumps = state.chain >= 0 ? jumpsFrom(state, state.chain) : allJumps(state);\n    if (jumps.length > 0) {\n      // Captures: take the most valuable marble, prefer wins\n      // and jumps that keep the chain going.\n      let best = { from: jumps[0].from, to: jumps[0].to }, bestScore = -Infinity;\n      for (const j of jumps) {\n        const mv = { from: j.from, to: j.to };\n        const next = applyUnchecked(state, seat, mv);\n        let score = COLOUR_VALUE[state.board[j.over] - 1] * 100;\n        if (next.winner === seat) score += 1000000;\n        if (next.chain === mv.to) score += 60;\n        score += winProgress(next.captured[seat]) * 10;\n        if (score > bestScore) { bestScore = score; best = mv; }\n      }\n      return best;\n    }\n    // Placements. Cheap-score every (colour, ring) pair, then\n    // fully simulate only the finalists and their removals.\n    const poolEmpty = state.pool[0] + state.pool[1] + state.pool[2] === 0;\n    let colours = availableColours(state, seat);\n    if (!poolEmpty) {\n      const pref = colours.filter(function (c) { return c !== 0; });\n      if (pref.length > 0) colours = pref; // keep whites in the pool\n    }\n    const comps = components(state);\n    let main = comps[0];\n    for (const comp of comps) {\n      if (comp.length > main.length\n        || (comp.length === main.length && comp[0] < main[0])) main = comp;\n    }\n    const islandCell = [];\n    for (let i = 0; i < NCELLS; i++) islandCell.push(0);\n    for (const comp of comps) {\n      if (comp === main) continue;\n      let vacant = 0, lastVacant = -1;\n      for (const cell of comp) {\n        if (state.board[cell] === 0) { vacant++; lastVacant = cell; }\n      }\n      if (vacant === 1) islandCell[lastVacant] = 1;\n    }\n    const finals = [];\n    for (const c of colours) {\n      for (let at = 0; at < NCELLS; at++) {\n        if (!state.rings[at] || state.board[at] !== 0) continue;\n        let score = (2 - c) * 3 + NEIGHBORS[at].length;\n        if (islandCell[at]) score += 500;\n        score -= feedValue(state, at, c) * 120;\n        finals.push({ score: score, colour: c, at: at });\n      }\n    }\n    finals.sort(function (a, b) { return b.score - a.score; });\n    let best = null, bestScore = -Infinity;\n    const top = Math.min(finals.length, 5);\n    for (let k = 0; k < top; k++) {\n      const f = finals[k];\n      const trial = cloneState(state);\n      trial.board[f.at] = f.colour + 1;\n      let variants;\n      if (allOccupied(trial)) {\n        variants = [{ place: COLOURS[f.colour], at: f.at }];\n      } else {\n        const free = freeRings(trial);\n        if (free.length === 0) {\n          variants = [{ place: COLOURS[f.colour], at: f.at }];\n        } else {\n          const cand = [free[0]];\n          for (const fr of free) {\n            if (cand.length >= 4) break;\n            if (cand.indexOf(fr) >= 0) continue;\n            let near = false;\n            for (const nb of NEIGHBORS[fr]) {\n              if (trial.board[nb] !== 0) { near = true; break; }\n            }\n            if (near) cand.push(fr);\n          }\n          variants = cand.map(function (rem) {\n            return { place: COLOURS[f.colour], at: f.at, remove: rem };\n          });\n        }\n      }\n      for (const mv of variants) {\n        const s = dropScore(state, seat, mv);\n        if (s > bestScore) { bestScore = s; best = mv; }\n      }\n    }\n    if (best !== null) return best;\n    // Defensive fallback (unreachable on a live position).\n    const anyColour = availableColours(state, seat);\n    for (let at = 0; at < NCELLS; at++) {\n      if (state.rings[at] && state.board[at] === 0 && anyColour.length > 0) {\n        return dropMoveFor(state, anyColour[0], at, 0);\n      }\n    }\n    return { place: COLOURS[anyColour.length > 0 ? anyColour[0] : 2], at: 0 };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const jumps = state.chain >= 0 ? jumpsFrom(state, state.chain) : allJumps(state);\n    if (jumps.length > 0) {\n      const j = jumps[Math.floor(ctx.random() * jumps.length)];\n      return { from: j.from, to: j.to };\n    }\n    // Sample a placement directly instead of enumerating every\n    // (colour, ring, removal) triple: colour, then ring, then\n    // the removal among that placement's free rings.\n    const colours = availableColours(state, seat);\n    const colour = colours[Math.floor(ctx.random() * colours.length)];\n    const vacant = [];\n    for (let i = 0; i < NCELLS; i++) {\n      if (state.rings[i] && state.board[i] === 0) vacant.push(i);\n    }\n    const at = vacant[Math.floor(ctx.random() * vacant.length)];\n    return dropMoveFor(state, colour, at, Math.floor(ctx.random() * 64));\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole position is public: every viewer, including a\n    // spectator, sees the same view. `jumps` lists the captures\n    // the player to move must choose from (empty when a\n    // placement is due, or mid-chain the chain marble's jumps).\n    const jumps = state.chain >= 0\n      ? jumpsFrom(state, state.chain)\n      : allJumps(state);\n    const drops = state.winner !== null || state.draw || jumps.length ? [] :\n      state.rings.flatMap((ring, at) => {\n        if (!ring || state.board[at] !== 0) return [];\n        const trial = cloneState(state);\n        trial.board[at] = 1;\n        return [{at, remove: allOccupied(trial) ? [] : freeRings(trial)}];\n      });\n    return {\n      drops,\n      rings: state.rings.slice(),\n      board: state.board.slice(),\n      pool: state.pool.slice(),\n      captured: [state.captured[0].slice(), state.captured[1].slice()],\n      chain: state.chain,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      jumps: jumps.map(function (j) { return [j.from, j.to]; })\n    };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Zertz server code (v2 Game API).\n// Zertz (ZÈRTZ), the ring game by Kris Burm (GIPF project).\n// Rules: Wikipedia \"Zèrtz\" and the official rules it links\n// (gipf.com/zertz/rules/rules.html). Fixed variant used here —\n// the current STANDARD game (not the Blitz variant):\n//   * Board: 37 rings forming a hexagon of side 4. Rings use\n//     axial coordinates (q, r) with s = -q - r; a ring exists\n//     exactly when max(|q|, |r|, |s|) <= 3, which gives rows\n//     (constant r) of 4, 5, 6, 7, 6, 5, 4 rings. Rings are\n//     numbered row by row from the top row (r = -3) to the\n//     bottom (r = 3), q ascending inside a row.\n//   * Marbles: one shared pool of 6 white, 8 grey and 10 black\n//     marbles. Marbles on the board belong to nobody.\n//   * A turn is either a capture or a placement:\n//     - Capture (compulsory): if any marble can jump over an\n//       adjacent marble onto the vacant ring directly beyond it\n//       (any of the 6 directions), the player MUST capture\n//       instead of placing. The jumped marble goes into the\n//       capturer's captured pile. If the marble that landed can\n//       jump again it MUST keep jumping — the chain is a\n//       sequence of single-jump moves by the same player, the\n//       turn does not pass until the chain marble has no jump\n//       left. There is no obligation to take the longest chain\n//       and no voluntary stop mid-chain. No ring is removed on\n//       a capture turn.\n//     - Placement (only when no capture exists): put a marble of\n//       any colour from the pool on a vacant ring, then remove\n//       one FREE ring. A free ring is a vacant ring that can be\n//       slid away from the board without disturbing the others;\n//       geometrically (on this lattice) a vacant ring is free\n//       exactly when two cyclically neighbouring directions\n//       both have no ring next to it. If no ring is free after\n//       the placement, no ring is removed. Rings holding a\n//       marble are never removed.\n//   * Isolation: when a move leaves a group of rings\n//     disconnected from the main part of the board (the largest\n//     connected group; ties go to the group containing the\n//     lowest-numbered ring) and every ring of that group holds\n//     a marble, the mover claims the group: its rings leave the\n//     board and its marbles go into the mover's captured pile.\n//     This covers both official cases — filling the last vacant\n//     ring of an already isolated group, and cutting a full\n//     group off by removing the ring that connected it.\n//   * Winning: a player wins at once when, after a capture or\n//     a claim, their captured pile holds 4 white OR 5 grey OR\n//     6 black OR 3 of each colour. A player who places a marble\n//     on the last vacant ring of the whole board also wins at\n//     once (they claim everything). Win checks happen after\n//     every single jump, so a chain can end mid-way by winning.\n//   * Empty pool: when the pool is entirely empty, a placement\n//     uses one of the player's OWN captured marbles instead\n//     (official rule). While any marble remains in the pool,\n//     placements come from the pool only.\n//   * Endings: the official rules call a repeated position a\n//     tie; this package replaces that with a documented safety\n//     cap — 300 moves with no winner is a draw. A player who\n//     starts a turn with no legal move at all (no capture, and\n//     nothing they may place) loses; this is essentially\n//     unreachable in normal play and only guarantees that\n//     every match ends.\n//   * Settling: this game itself stakes no tokens; if there is\n//     a pot, the winner, if human, takes it; if the winner is\n//     a computer, the pot is split between the humans; a drawn\n//     game splits the pot between the humans.\n// The opening position is fixed (full board, no marbles), so\n// newMatch needs no randomness and never calls ctx.random().\n// No Set/Map with numeric keys anywhere: the portal's QuickJS\n// can make Set.has miss numeric keys, so only arrays and plain\n// objects with string keys are used.\n\nconst NCELLS = 37;\nconst COLOURS = [\"white\", \"grey\", \"black\"];\nconst COLOUR_INDEX = { white: 0, grey: 1, black: 2 };\nconst POOL_START = [6, 8, 10];\nconst COLOUR_VALUE = [5, 4, 3]; // scarcity value of a captured marble\nconst MOVE_CAP = 300;\n\n// --- Board geometry (axial coordinates, see the header) ---\nconst CELLS = []; // {q, r} in ring-index order\nconst GRID = []; // GRID[q + 3][r + 3] -> ring index, or -1\nfor (let i = 0; i < 7; i++) {\n  const col = [];\n  for (let j = 0; j < 7; j++) col.push(-1);\n  GRID.push(col);\n}\nfor (let r = -3; r <= 3; r++) {\n  for (let q = -3; q <= 3; q++) {\n    const s = -q - r;\n    if (Math.max(Math.abs(q), Math.abs(r), Math.abs(s)) > 3) continue;\n    GRID[q + 3][r + 3] = CELLS.length;\n    CELLS.push({ q: q, r: r });\n  }\n}\nfunction idxAt(q, r) {\n  if (q < -3 || q > 3 || r < -3 || r > 3) return -1;\n  return GRID[q + 3][r + 3];\n}\n// The six lattice directions in cyclic (angular) order.\nconst DIRS = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];\nconst NEIGHBORS = CELLS.map(function (c) {\n  const out = [];\n  for (const d of DIRS) {\n    const j = idxAt(c.q + d[0], c.r + d[1]);\n    if (j >= 0) out.push(j);\n  }\n  return out;\n});\n\nfunction cloneState(state) {\n  return {\n    rings: state.rings.slice(),\n    board: state.board.slice(),\n    pool: state.pool.slice(),\n    captured: [state.captured[0].slice(), state.captured[1].slice()],\n    chain: state.chain,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction isCell(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NCELLS;\n}\n// All jumps of the marble on ring `from`: [{from, over, to}].\nfunction jumpsFrom(state, from) {\n  const out = [];\n  if (!state.rings[from] || state.board[from] === 0) return out;\n  const c = CELLS[from];\n  for (const d of DIRS) {\n    const over = idxAt(c.q + d[0], c.r + d[1]);\n    const to = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n    if (over < 0 || to < 0) continue;\n    if (!state.rings[over] || !state.rings[to]) continue;\n    if (state.board[over] === 0 || state.board[to] !== 0) continue;\n    out.push({ from: from, over: over, to: to });\n  }\n  return out;\n}\nfunction allJumps(state) {\n  const out = [];\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.board[i] !== 0) {\n      const js = jumpsFrom(state, i);\n      for (const j of js) out.push(j);\n    }\n  }\n  return out;\n}\n// Vacant rings that can be slid out of the board: a vacant ring\n// is free exactly when two cyclically neighbouring directions\n// both have no neighbouring ring (the ring slides out through\n// that open wedge without displacing any other ring).\nfunction freeRings(state) {\n  const out = [];\n  for (let i = 0; i < NCELLS; i++) {\n    if (!state.rings[i] || state.board[i] !== 0) continue;\n    const c = CELLS[i];\n    let free = false;\n    for (let d = 0; d < 6; d++) {\n      const a = idxAt(c.q + DIRS[d][0], c.r + DIRS[d][1]);\n      const b = idxAt(c.q + DIRS[(d + 1) % 6][0], c.r + DIRS[(d + 1) % 6][1]);\n      const aGone = a < 0 || !state.rings[a];\n      const bGone = b < 0 || !state.rings[b];\n      if (aGone && bGone) { free = true; break; }\n    }\n    if (free) out.push(i);\n  }\n  return out;\n}\n// Connected groups of present rings (6-connectivity). Each\n// group's cells are listed starting from its lowest index.\nfunction components(state) {\n  const seen = [];\n  for (let i = 0; i < NCELLS; i++) seen.push(false);\n  const comps = [];\n  for (let i = 0; i < NCELLS; i++) {\n    if (!state.rings[i] || seen[i]) continue;\n    const comp = [];\n    const queue = [i];\n    seen[i] = true;\n    while (queue.length > 0) {\n      const cell = queue.pop();\n      comp.push(cell);\n      for (const nb of NEIGHBORS[cell]) {\n        if (state.rings[nb] && !seen[nb]) { seen[nb] = true; queue.push(nb); }\n      }\n    }\n    comps.push(comp);\n  }\n  return comps;\n}\n// Claim every fully occupied group that is not the main part of\n// the board (the largest group; ties to the lowest first cell).\nfunction claimIslands(state, seat) {\n  const comps = components(state);\n  if (comps.length <= 1) return;\n  let main = comps[0];\n  for (const comp of comps) {\n    if (comp.length > main.length\n      || (comp.length === main.length && comp[0] < main[0])) main = comp;\n  }\n  for (const comp of comps) {\n    if (comp === main) continue;\n    let full = true;\n    for (const cell of comp) if (state.board[cell] === 0) { full = false; break; }\n    if (!full) continue;\n    claimRings(state, seat, comp);\n  }\n}\nfunction claimRings(state, seat, cells) {\n  for (const cell of cells) {\n    state.captured[seat][state.board[cell] - 1] += 1;\n    state.board[cell] = 0;\n    state.rings[cell] = 0;\n  }\n}\nfunction hasWinSet(cap) {\n  return cap[0] >= 4 || cap[1] >= 5 || cap[2] >= 6\n    || (cap[0] >= 3 && cap[1] >= 3 && cap[2] >= 3);\n}\nfunction allOccupied(state) {\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.rings[i] && state.board[i] === 0) return false;\n  }\n  return true;\n}\n// Colours `seat` may place right now: from the pool while the\n// pool has any marble at all, otherwise from their own captured\n// pile (the official empty-pool rule).\nfunction availableColours(state, seat) {\n  const poolTotal = state.pool[0] + state.pool[1] + state.pool[2];\n  const out = [];\n  for (let c = 0; c < 3; c++) {\n    if (poolTotal > 0 ? state.pool[c] > 0 : state.captured[seat][c] > 0) out.push(c);\n  }\n  return out;\n}\nfunction hasLegalMove(state, seat) {\n  if (allJumps(state).length > 0) return true;\n  if (availableColours(state, seat).length === 0) return false;\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.rings[i] && state.board[i] === 0) return true;\n  }\n  return false;\n}\n// One legal placement move for (colour, at): the move with no\n// removal when the placement fills the board or no ring is\n// free, otherwise the move removing freePick (an index into\n// the free-ring list of the post-placement position).\nfunction dropMoveFor(state, colour, at, freePick) {\n  const trial = cloneState(state);\n  trial.board[at] = colour + 1;\n  const mv = { place: COLOURS[colour], at: at };\n  if (allOccupied(trial)) return mv;\n  const free = freeRings(trial);\n  if (free.length === 0) return mv;\n  mv.remove = free[Math.min(freePick, free.length - 1)];\n  return mv;\n}\n// Apply a move (assumed legal) to a fresh copy of the state.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  if (move.from !== undefined) {\n    const c = CELLS[move.from];\n    let over = -1;\n    for (const d of DIRS) {\n      const mid = idxAt(c.q + d[0], c.r + d[1]);\n      const to = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n      if (to === move.to) { over = mid; break; }\n    }\n    const colour = next.board[over];\n    next.board[move.to] = next.board[move.from];\n    next.board[move.from] = 0;\n    next.board[over] = 0;\n    next.captured[seat][colour - 1] += 1;\n    next.chain = -1;\n    if (hasWinSet(next.captured[seat])) { next.winner = seat; return next; }\n    if (next.moves >= MOVE_CAP) { next.draw = true; return next; }\n    if (jumpsFrom(next, move.to).length > 0) {\n      next.chain = move.to; // the same player must keep jumping\n      return next;\n    }\n    next.to_move = 1 - seat;\n    if (!hasLegalMove(next, next.to_move)) next.winner = seat;\n    return next;\n  }\n  // A placement.\n  const ci = COLOUR_INDEX[move.place];\n  if (next.pool[0] + next.pool[1] + next.pool[2] > 0) next.pool[ci] -= 1;\n  else next.captured[seat][ci] -= 1;\n  next.board[move.at] = ci + 1;\n  next.chain = -1;\n  if (allOccupied(next)) {\n    claimRings(next, seat, CELLS.flatMap((_, i) => next.rings[i] ? [i] : []));\n    next.winner = seat;\n    return next;\n  }\n  if (move.remove !== undefined) next.rings[move.remove] = 0;\n  claimIslands(next, seat);\n  if (hasWinSet(next.captured[seat])) { next.winner = seat; return next; }\n  if (next.moves >= MOVE_CAP) { next.draw = true; return next; }\n  next.to_move = 1 - seat;\n  if (!hasLegalMove(next, next.to_move)) next.winner = seat;\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n// The value of the best capture a placement hands to the\n// opponent: a capture created by placing on `at` must involve\n// `at` as the jumping, jumped or landing ring, so only the six\n// lines through `at` need checking. (The drop branch of\n// computerMove runs only when the position has no capture, so\n// every capture in the trial position is one the placement\n// creates.) `state` is the position BEFORE the placement.\nfunction feedValue(state, at, colourIdx) {\n  let feed = 0;\n  const c = CELLS[at];\n  for (const d of DIRS) {\n    const n1 = idxAt(c.q + d[0], c.r + d[1]);\n    const n2 = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n    const m1 = idxAt(c.q - d[0], c.r - d[1]);\n    const m2 = idxAt(c.q - 2 * d[0], c.r - 2 * d[1]);\n    // The placed marble is jumped over (jumper n1, landing m1).\n    if (n1 >= 0 && m1 >= 0 && state.board[n1] !== 0\n      && state.rings[m1] && state.board[m1] === 0) {\n      feed = Math.max(feed, COLOUR_VALUE[colourIdx]);\n    }\n    // The placed marble is the jumper (over n1, landing n2).\n    if (n1 >= 0 && n2 >= 0 && state.board[n1] !== 0\n      && state.rings[n2] && state.board[n2] === 0) {\n      feed = Math.max(feed, COLOUR_VALUE[state.board[n1] - 1]);\n    }\n    // The placed marble is the landing (jumper m2, over m1).\n    if (m1 >= 0 && m2 >= 0 && state.board[m1] !== 0 && state.board[m2] !== 0) {\n      feed = Math.max(feed, COLOUR_VALUE[state.board[m1] - 1]);\n    }\n  }\n  return feed;\n}\nfunction winProgress(cap) {\n  return cap[0] / 4 + cap[1] / 5 + cap[2] / 6\n    + Math.min(cap[0], cap[1], cap[2]) / 3;\n}\n// Heuristic value of a placement move, by simulation.\nfunction dropScore(state, seat, move) {\n  const next = applyUnchecked(state, seat, move);\n  if (next.winner === seat) return 1000000;\n  if (next.winner !== null || next.draw) return -1000000;\n  let score = 0;\n  let gained = 0;\n  for (let c = 0; c < 3; c++) {\n    gained += (next.captured[seat][c] - state.captured[seat][c]) * COLOUR_VALUE[c];\n  }\n  score += gained * 1000; // an island claim is the big prize\n  score += winProgress(next.captured[seat]) * 100;\n  // Do not hand the opponent a capture for free.\n  let feed = 0;\n  const oppJumps = allJumps(next);\n  for (const j of oppJumps) {\n    feed = Math.max(feed, COLOUR_VALUE[next.board[j.over] - 1]);\n  }\n  score -= feed * 120;\n  score += (2 - COLOUR_INDEX[move.place]) * 3; // spend black first\n  score += NEIGHBORS[move.at].length;\n  return score;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const rings = [];\n    const board = [];\n    for (let i = 0; i < NCELLS; i++) { rings.push(1); board.push(0); }\n    const state = {\n      rings: rings,\n      board: board,\n      pool: POOL_START.slice(),\n      captured: [[0, 0, 0], [0, 0, 0]],\n      chain: -1,\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a placement or a capture\");\n    }\n    const keys = Object.keys(move);\n    const isJump = keys.length === 2\n      && keys.indexOf(\"from\") >= 0 && keys.indexOf(\"to\") >= 0;\n    const isDrop = (keys.length === 2 || keys.length === 3)\n      && keys.indexOf(\"place\") >= 0 && keys.indexOf(\"at\") >= 0\n      && keys.every(function (k) { return k === \"place\" || k === \"at\" || k === \"remove\"; });\n    if (!isJump && !isDrop) {\n      throw new InvalidMove(\"send a placement or a capture\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isDrop) {\n      if (!COLOURS.includes(move.place)) {\n        throw new InvalidMove(\"unknown marble colour\");\n      }\n      if (state.chain >= 0) {\n        throw new InvalidMove(\"you must keep capturing with the same marble\");\n      }\n      if (allJumps(state).length > 0) {\n        throw new InvalidMove(\"you must capture when a capture is possible\");\n      }\n      if (!isCell(move.at) || !state.rings[move.at]) {\n        throw new InvalidMove(\"that ring is not on the board\");\n      }\n      if (state.board[move.at] !== 0) {\n        throw new InvalidMove(\"that ring already has a marble\");\n      }\n      const ci = COLOUR_INDEX[move.place];\n      const poolTotal = state.pool[0] + state.pool[1] + state.pool[2];\n      if (poolTotal > 0) {\n        if (state.pool[ci] === 0) {\n          throw new InvalidMove(\"no marbles of that colour are left in the pool\");\n        }\n      } else if (state.captured[seat][ci] === 0) {\n        throw new InvalidMove(\"you have no captured marble of that colour to play\");\n      }\n      const trial = cloneState(state);\n      trial.board[move.at] = ci + 1;\n      const free = allOccupied(trial) ? [] : freeRings(trial);\n      if (move.remove === undefined) {\n        if (free.length > 0) {\n          throw new InvalidMove(\"you must remove a free ring after placing a marble\");\n        }\n      } else {\n        if (free.length === 0) {\n          throw new InvalidMove(\"no ring can be removed after that placement\");\n        }\n        if (!isCell(move.remove) || !state.rings[move.remove]) {\n          throw new InvalidMove(\"that ring is not on the board\");\n        }\n        if (trial.board[move.remove] !== 0) {\n          throw new InvalidMove(\"that ring holds a marble and cannot be removed\");\n        }\n        if (free.indexOf(move.remove) < 0) {\n          throw new InvalidMove(\"that ring cannot slide out of the board\");\n        }\n      }\n    } else {\n      if (!isCell(move.from) || !state.rings[move.from]) {\n        throw new InvalidMove(\"that ring is not on the board\");\n      }\n      if (state.board[move.from] === 0) {\n        throw new InvalidMove(\"there is no marble on that ring\");\n      }\n      if (state.chain >= 0 && move.from !== state.chain) {\n        throw new InvalidMove(\"you must keep capturing with the same marble\");\n      }\n      if (!isCell(move.to) || !state.rings[move.to]) {\n        throw new InvalidMove(\"that ring is not on the board\");\n      }\n      if (state.board[move.to] !== 0) {\n        throw new InvalidMove(\"the landing ring must be empty\");\n      }\n      const c = CELLS[move.from];\n      let over = -1;\n      let aligned = false;\n      for (const d of DIRS) {\n        const mid = idxAt(c.q + d[0], c.r + d[1]);\n        const to = idxAt(c.q + 2 * d[0], c.r + 2 * d[1]);\n        if (to === move.to) { aligned = true; over = mid; break; }\n      }\n      if (!aligned || over < 0 || !state.rings[over]) {\n        throw new InvalidMove(\"a capture jumps over a marble to the ring beyond\");\n      }\n      if (state.board[over] === 0) {\n        throw new InvalidMove(\"there is no marble to jump over\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    const spent = isDrop && state.pool.every(count => count === 0) ? 1 : 0;\n    const captures = next.captured[seat].reduce(\n      (total, count, i) => total + count - state.captured[seat][i], spent\n    );\n    next.last_action = {seat, move: {...move}, captures};\n    if (next.winner !== null) {\n      if (next.rings.every(ring => ring === 0)) next.last_action.reason = \"filled\";\n      else if (!hasWinSet(next.captured[seat])) next.last_action.reason = \"blocked\";\n    }\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const jumps = state.chain >= 0 ? jumpsFrom(state, state.chain) : allJumps(state);\n    if (jumps.length > 0) {\n      // Captures: take the most valuable marble, prefer wins\n      // and jumps that keep the chain going.\n      let best = { from: jumps[0].from, to: jumps[0].to }, bestScore = -Infinity;\n      for (const j of jumps) {\n        const mv = { from: j.from, to: j.to };\n        const next = applyUnchecked(state, seat, mv);\n        let score = COLOUR_VALUE[state.board[j.over] - 1] * 100;\n        if (next.winner === seat) score += 1000000;\n        if (next.chain === mv.to) score += 60;\n        score += winProgress(next.captured[seat]) * 10;\n        if (score > bestScore) { bestScore = score; best = mv; }\n      }\n      return best;\n    }\n    // Placements. Cheap-score every (colour, ring) pair, then\n    // fully simulate only the finalists and their removals.\n    const poolEmpty = state.pool[0] + state.pool[1] + state.pool[2] === 0;\n    let colours = availableColours(state, seat);\n    if (!poolEmpty) {\n      const pref = colours.filter(function (c) { return c !== 0; });\n      if (pref.length > 0) colours = pref; // keep whites in the pool\n    }\n    const comps = components(state);\n    let main = comps[0];\n    for (const comp of comps) {\n      if (comp.length > main.length\n        || (comp.length === main.length && comp[0] < main[0])) main = comp;\n    }\n    const islandCell = [];\n    for (let i = 0; i < NCELLS; i++) islandCell.push(0);\n    for (const comp of comps) {\n      if (comp === main) continue;\n      let vacant = 0, lastVacant = -1;\n      for (const cell of comp) {\n        if (state.board[cell] === 0) { vacant++; lastVacant = cell; }\n      }\n      if (vacant === 1) islandCell[lastVacant] = 1;\n    }\n    const finals = [];\n    for (const c of colours) {\n      for (let at = 0; at < NCELLS; at++) {\n        if (!state.rings[at] || state.board[at] !== 0) continue;\n        let score = (2 - c) * 3 + NEIGHBORS[at].length;\n        if (islandCell[at]) score += 500;\n        score -= feedValue(state, at, c) * 120;\n        finals.push({ score: score, colour: c, at: at });\n      }\n    }\n    finals.sort(function (a, b) { return b.score - a.score; });\n    let best = null, bestScore = -Infinity;\n    const top = Math.min(finals.length, 5);\n    for (let k = 0; k < top; k++) {\n      const f = finals[k];\n      const trial = cloneState(state);\n      trial.board[f.at] = f.colour + 1;\n      let variants;\n      if (allOccupied(trial)) {\n        variants = [{ place: COLOURS[f.colour], at: f.at }];\n      } else {\n        const free = freeRings(trial);\n        if (free.length === 0) {\n          variants = [{ place: COLOURS[f.colour], at: f.at }];\n        } else {\n          const cand = [free[0]];\n          for (const fr of free) {\n            if (cand.length >= 4) break;\n            if (cand.indexOf(fr) >= 0) continue;\n            let near = false;\n            for (const nb of NEIGHBORS[fr]) {\n              if (trial.board[nb] !== 0) { near = true; break; }\n            }\n            if (near) cand.push(fr);\n          }\n          variants = cand.map(function (rem) {\n            return { place: COLOURS[f.colour], at: f.at, remove: rem };\n          });\n        }\n      }\n      for (const mv of variants) {\n        const s = dropScore(state, seat, mv);\n        if (s > bestScore) { bestScore = s; best = mv; }\n      }\n    }\n    if (best !== null) return best;\n    // Defensive fallback (unreachable on a live position).\n    const anyColour = availableColours(state, seat);\n    for (let at = 0; at < NCELLS; at++) {\n      if (state.rings[at] && state.board[at] === 0 && anyColour.length > 0) {\n        return dropMoveFor(state, anyColour[0], at, 0);\n      }\n    }\n    return { place: COLOURS[anyColour.length > 0 ? anyColour[0] : 2], at: 0 };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const jumps = state.chain >= 0 ? jumpsFrom(state, state.chain) : allJumps(state);\n    if (jumps.length > 0) {\n      const j = jumps[Math.floor(ctx.random() * jumps.length)];\n      return { from: j.from, to: j.to };\n    }\n    // Sample a placement directly instead of enumerating every\n    // (colour, ring, removal) triple: colour, then ring, then\n    // the removal among that placement's free rings.\n    const colours = availableColours(state, seat);\n    const colour = colours[Math.floor(ctx.random() * colours.length)];\n    const vacant = [];\n    for (let i = 0; i < NCELLS; i++) {\n      if (state.rings[i] && state.board[i] === 0) vacant.push(i);\n    }\n    const at = vacant[Math.floor(ctx.random() * vacant.length)];\n    return dropMoveFor(state, colour, at, Math.floor(ctx.random() * 64));\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole position is public: every viewer, including a\n    // spectator, sees the same view. `jumps` lists the captures\n    // the player to move must choose from (empty when a\n    // placement is due, or mid-chain the chain marble's jumps).\n    const jumps = state.chain >= 0\n      ? jumpsFrom(state, state.chain)\n      : allJumps(state);\n    const drops = state.winner !== null || state.draw || jumps.length ? [] :\n      state.rings.flatMap((ring, at) => {\n        if (!ring || state.board[at] !== 0) return [];\n        const trial = cloneState(state);\n        trial.board[at] = 1;\n        return [{at, remove: allOccupied(trial) ? [] : freeRings(trial)}];\n      });\n    return {\n      drops,\n      ...(state.last_action ? {last_action: state.last_action} : {}),\n      rings: state.rings.slice(),\n      board: state.board.slice(),\n      pool: state.pool.slice(),\n      captured: [state.captured[0].slice(), state.captured[1].slice()],\n      chain: state.chain,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      jumps: jumps.map(function (j) { return [j.from, j.to]; })\n    };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "es": {
       "display_name": "Zertz",
@@ -16761,7 +17123,26 @@
         "board_draw": "Empate",
         "push_direction": "Empujar en dirección {arrow}",
         "select_stack": "Seleccionar pila {n}",
-        "clear_selection": "Borrar selección"
+        "clear_selection": "Borrar selección",
+        "seat_name": "Jugador {n}",
+        "zertz_replay": "Repetición · Jugada {n}",
+        "zertz_limit": "Tablas tras 300 jugadas.",
+        "zertz_filled": "Último aro lleno. Se capturan todas las canicas.",
+        "zertz_blocked": "El otro jugador no tiene jugadas legales.",
+        "zertz_choose_jump": "Captura obligatoria. Elige una canica marcada.",
+        "zertz_chain": "Sigue saltando con la misma canica.",
+        "zertz_land": "Toca un aro de destino marcado.",
+        "zertz_remove": "Toca un aro con × para quitarlo.",
+        "zertz_place": "Toca un aro vacío.",
+        "zertz_colour": "Elige una canica aquí abajo.",
+        "zertz_reserve": "Reserva capturada",
+        "zertz_pool": "Reserva común",
+        "zertz_capture": "{name} capturó {n}.",
+        "zertz_placed": "{name} colocó una canica.",
+        "zertz_shrank": "{name} colocó una canica y quitó un aro.",
+        "zertz_captured": "Capturas",
+        "zertz_count": "{n} · {colour}",
+        "zertz_goal": "Gana con 4 blancas, 5 grises, 6 negras o 3 de cada."
       }
     },
     "fr": {
@@ -16832,7 +17213,26 @@
         "board_draw": "Match nul",
         "push_direction": "Pousser dans la direction {arrow}",
         "select_stack": "Sélectionner la pile {n}",
-        "clear_selection": "Effacer la sélection"
+        "clear_selection": "Effacer la sélection",
+        "seat_name": "Joueur {n}",
+        "zertz_replay": "Relecture · Coup {n}",
+        "zertz_limit": "Nul après 300 coups.",
+        "zertz_filled": "Dernier anneau rempli. Toutes les billes sont prises.",
+        "zertz_blocked": "L’autre joueur ne peut plus jouer.",
+        "zertz_choose_jump": "Prise obligatoire. Choisis une bille éclairée.",
+        "zertz_chain": "Continue de sauter avec la même bille.",
+        "zertz_land": "Touche un anneau d’arrivée éclairé.",
+        "zertz_remove": "Touche un anneau marqué × pour le retirer.",
+        "zertz_place": "Touche un anneau vide.",
+        "zertz_colour": "Choisis une bille ci-dessous.",
+        "zertz_reserve": "Réserve de prises",
+        "zertz_pool": "Réserve commune",
+        "zertz_capture": "{name} a pris {n}.",
+        "zertz_placed": "{name} a posé une bille.",
+        "zertz_shrank": "{name} a posé une bille et retiré un anneau.",
+        "zertz_captured": "Prises",
+        "zertz_count": "{n} · {colour}",
+        "zertz_goal": "Gagne avec 4 blanches, 5 grises, 6 noires ou 3 de chaque."
       }
     },
     "de": {
@@ -16903,7 +17303,26 @@
         "board_draw": "Unentschieden",
         "push_direction": "In Richtung {arrow} schieben",
         "select_stack": "Stapel {n} auswählen",
-        "clear_selection": "Auswahl aufheben"
+        "clear_selection": "Auswahl aufheben",
+        "seat_name": "Spieler {n}",
+        "zertz_replay": "Wiedergabe · Zug {n}",
+        "zertz_limit": "Remis nach 300 Zügen.",
+        "zertz_filled": "Letzter Ring belegt. Alle Kugeln wurden erbeutet.",
+        "zertz_blocked": "Der andere Spieler kann nicht ziehen.",
+        "zertz_choose_jump": "Sprungpflicht. Wähle eine markierte Kugel.",
+        "zertz_chain": "Spring mit derselben Kugel weiter.",
+        "zertz_land": "Tippe auf einen markierten Zielring.",
+        "zertz_remove": "Tippe auf einen ×-Ring, um ihn zu entfernen.",
+        "zertz_place": "Tippe auf einen leeren Ring.",
+        "zertz_colour": "Wähle unten eine Kugel.",
+        "zertz_reserve": "Erbeuteter Vorrat",
+        "zertz_pool": "Gemeinsamer Vorrat",
+        "zertz_capture": "{name} erbeutete {n}.",
+        "zertz_placed": "{name} setzte eine Kugel.",
+        "zertz_shrank": "{name} setzte eine Kugel und entfernte einen Ring.",
+        "zertz_captured": "Erbeutet",
+        "zertz_count": "{n} · {colour}",
+        "zertz_goal": "Sieg: 4 weiße, 5 graue, 6 schwarze oder je 3 Kugeln."
       }
     },
     "pt": {
@@ -16974,7 +17393,26 @@
         "board_draw": "Empate",
         "push_direction": "Empurrar na direção {arrow}",
         "select_stack": "Selecionar pilha {n}",
-        "clear_selection": "Limpar seleção"
+        "clear_selection": "Limpar seleção",
+        "seat_name": "Jogador {n}",
+        "zertz_replay": "Repetição · Jogada {n}",
+        "zertz_limit": "Empate após 300 jogadas.",
+        "zertz_filled": "Último anel preenchido. Todas as bolinhas capturadas.",
+        "zertz_blocked": "O outro jogador não tem jogada válida.",
+        "zertz_choose_jump": "Captura obrigatória. Escolhe uma bolinha marcada.",
+        "zertz_chain": "Continua a saltar com a mesma bolinha.",
+        "zertz_land": "Toca num anel de destino marcado.",
+        "zertz_remove": "Toca num anel com × para o retirar.",
+        "zertz_place": "Toca num anel vazio.",
+        "zertz_colour": "Escolhe uma bolinha abaixo.",
+        "zertz_reserve": "Reserva capturada",
+        "zertz_pool": "Reserva comum",
+        "zertz_capture": "{name} capturou {n}.",
+        "zertz_placed": "{name} colocou uma bolinha.",
+        "zertz_shrank": "{name} colocou uma bolinha e retirou um anel.",
+        "zertz_captured": "Capturas",
+        "zertz_count": "{n} · {colour}",
+        "zertz_goal": "Vence com 4 brancas, 5 cinzentas, 6 pretas ou 3 de cada."
       }
     },
     "zh": {
@@ -17045,7 +17483,26 @@
         "board_draw": "平局",
         "push_direction": "向 {arrow} 推入",
         "select_stack": "选择棋叠 {n}",
-        "clear_selection": "取消选择"
+        "clear_selection": "取消选择",
+        "seat_name": "玩家 {n}",
+        "zertz_replay": "回放 · 第 {n} 步",
+        "zertz_limit": "300 步后和棋。",
+        "zertz_filled": "最后一环已填满，收走所有弹珠。",
+        "zertz_blocked": "对手已无合法走法。",
+        "zertz_choose_jump": "必须吃子。请选择高亮的弹珠。",
+        "zertz_chain": "用同一颗弹珠继续跳。",
+        "zertz_land": "点击高亮的落点环。",
+        "zertz_remove": "点击带 × 的环将其移除。",
+        "zertz_place": "点击一个空环。",
+        "zertz_colour": "在下方选择一颗弹珠。",
+        "zertz_reserve": "已捕获的储备",
+        "zertz_pool": "公共储备",
+        "zertz_capture": "{name} 捕获了 {n} 颗。",
+        "zertz_placed": "{name} 放置了一颗弹珠。",
+        "zertz_shrank": "{name} 放置弹珠并移除了一个环。",
+        "zertz_captured": "已捕获",
+        "zertz_count": "{n} 颗{colour}",
+        "zertz_goal": "获胜：4 白、5 灰、6 黑，或每色 3 颗。"
       }
     },
     "hi": {
@@ -17116,7 +17573,26 @@
         "board_draw": "बराबरी",
         "push_direction": "{arrow} दिशा में धकेलें",
         "select_stack": "ढेर {n} चुनें",
-        "clear_selection": "चयन हटाएँ"
+        "clear_selection": "चयन हटाएँ",
+        "seat_name": "खिलाड़ी {n}",
+        "zertz_replay": "रीप्ले · चाल {n}",
+        "zertz_limit": "300 चालों के बाद ड्रॉ।",
+        "zertz_filled": "आखिरी छल्ला भर गया। सभी गोलियाँ ले ली गईं।",
+        "zertz_blocked": "दूसरे खिलाड़ी के पास कोई वैध चाल नहीं है।",
+        "zertz_choose_jump": "गोटी लेना ज़रूरी है। चमकीली गोली चुनें।",
+        "zertz_chain": "उसी गोली से कूदते रहें।",
+        "zertz_land": "चमकीला गंतव्य छल्ला चुनें।",
+        "zertz_remove": "× वाला छल्ला हटाने के लिए छुएँ।",
+        "zertz_place": "खाली छल्ला छुएँ।",
+        "zertz_colour": "नीचे से एक गोली चुनें।",
+        "zertz_reserve": "ली गई गोलियों का भंडार",
+        "zertz_pool": "साझा भंडार",
+        "zertz_capture": "{name} ने {n} लीं।",
+        "zertz_placed": "{name} ने एक गोली रखी।",
+        "zertz_shrank": "{name} ने गोली रखी और छल्ला हटाया।",
+        "zertz_captured": "ली गई गोलियाँ",
+        "zertz_count": "{n} · {colour}",
+        "zertz_goal": "जीत: 4 सफ़ेद, 5 धूसर, 6 काली या हर रंग की 3।"
       }
     },
     "ar": {
@@ -17187,7 +17663,26 @@
         "board_draw": "تعادل",
         "push_direction": "ادفع في اتجاه {arrow}",
         "select_stack": "اختر الكومة {n}",
-        "clear_selection": "امسح التحديد"
+        "clear_selection": "امسح التحديد",
+        "seat_name": "اللاعب {n}",
+        "zertz_replay": "إعادة العرض · النقلة {n}",
+        "zertz_limit": "تعادل بعد 300 نقلة.",
+        "zertz_filled": "امتلأت الحلقة الأخيرة. أُخذت كل الكرات.",
+        "zertz_blocked": "لا يملك اللاعب الآخر نقلة قانونية.",
+        "zertz_choose_jump": "الأخذ إجباري. اختر كرة مميزة.",
+        "zertz_chain": "واصل القفز بالكرة نفسها.",
+        "zertz_land": "اضغط على حلقة وصول مميزة.",
+        "zertz_remove": "اضغط على حلقة تحمل × لإزالتها.",
+        "zertz_place": "اضغط على حلقة فارغة.",
+        "zertz_colour": "اختر كرة من الأسفل.",
+        "zertz_reserve": "مخزون الكرات المأخوذة",
+        "zertz_pool": "المخزون المشترك",
+        "zertz_capture": "أخذ {name} عدد {n}.",
+        "zertz_placed": "وضع {name} كرة.",
+        "zertz_shrank": "وضع {name} كرة وأزال حلقة.",
+        "zertz_captured": "الكرات المأخوذة",
+        "zertz_count": "{n} · {colour}",
+        "zertz_goal": "الفوز: 4 بيضاء أو 5 رمادية أو 6 سوداء أو 3 من كل لون."
       }
     }
   },
@@ -17196,8 +17691,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 618,
-      "height": 569
+      "width": 420,
+      "height": 671
     },
     "boards": [
       {
@@ -17205,390 +17700,433 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 618,
-        "height": 569,
-        "color": "#223c3a",
-        "line_color": "#3b5c57"
+        "width": 420,
+        "height": 671,
+        "color": "#182c30",
+        "line_color": "#182c30"
       },
       {
         "id": "main",
         "kind": "hex",
         "x": 0,
-        "y": 115,
-        "width": 618,
-        "height": 384,
+        "y": 146,
+        "width": 420,
+        "height": 366,
         "columns": 10,
         "rows": 7,
-        "color": "#294641",
-        "line_color": "#5f8579",
+        "color": "#203a3c",
+        "line_color": "#203a3c",
         "cells": [
           {
             "id": "0",
-            "x": 222.0,
-            "y": 42,
-            "color": "#31534f"
+            "x": 123.0,
+            "y": 33,
+            "color": "#203a3c"
           },
           {
             "id": "1",
-            "x": 280.0,
-            "y": 42,
-            "color": "#31534f"
+            "x": 181.0,
+            "y": 33,
+            "color": "#203a3c"
           },
           {
             "id": "2",
-            "x": 338.0,
-            "y": 42,
-            "color": "#31534f"
+            "x": 239.0,
+            "y": 33,
+            "color": "#203a3c"
           },
           {
             "id": "3",
-            "x": 396.0,
-            "y": 42,
-            "color": "#31534f"
+            "x": 297.0,
+            "y": 33,
+            "color": "#203a3c"
           },
           {
             "id": "4",
-            "x": 193.0,
-            "y": 92,
-            "color": "#31534f"
+            "x": 94.0,
+            "y": 83,
+            "color": "#203a3c"
           },
           {
             "id": "5",
-            "x": 251.0,
-            "y": 92,
-            "color": "#31534f"
+            "x": 152.0,
+            "y": 83,
+            "color": "#203a3c"
           },
           {
             "id": "6",
-            "x": 309.0,
-            "y": 92,
-            "color": "#31534f"
+            "x": 210.0,
+            "y": 83,
+            "color": "#203a3c"
           },
           {
             "id": "7",
-            "x": 367.0,
-            "y": 92,
-            "color": "#31534f"
+            "x": 268.0,
+            "y": 83,
+            "color": "#203a3c"
           },
           {
             "id": "8",
-            "x": 425.0,
-            "y": 92,
-            "color": "#31534f"
+            "x": 326.0,
+            "y": 83,
+            "color": "#203a3c"
           },
           {
             "id": "9",
-            "x": 164.0,
-            "y": 142,
-            "color": "#31534f"
+            "x": 65.0,
+            "y": 133,
+            "color": "#203a3c"
           },
           {
             "id": "10",
-            "x": 222.0,
-            "y": 142,
-            "color": "#31534f"
+            "x": 123.0,
+            "y": 133,
+            "color": "#203a3c"
           },
           {
             "id": "11",
-            "x": 280.0,
-            "y": 142,
-            "color": "#31534f"
+            "x": 181.0,
+            "y": 133,
+            "color": "#203a3c"
           },
           {
             "id": "12",
-            "x": 338.0,
-            "y": 142,
-            "color": "#31534f"
+            "x": 239.0,
+            "y": 133,
+            "color": "#203a3c"
           },
           {
             "id": "13",
-            "x": 396.0,
-            "y": 142,
-            "color": "#31534f"
+            "x": 297.0,
+            "y": 133,
+            "color": "#203a3c"
           },
           {
             "id": "14",
-            "x": 454.0,
-            "y": 142,
-            "color": "#31534f"
+            "x": 355.0,
+            "y": 133,
+            "color": "#203a3c"
           },
           {
             "id": "15",
-            "x": 135.0,
-            "y": 192,
-            "color": "#31534f"
+            "x": 36.0,
+            "y": 183,
+            "color": "#203a3c"
           },
           {
             "id": "16",
-            "x": 193.0,
-            "y": 192,
-            "color": "#31534f"
+            "x": 94.0,
+            "y": 183,
+            "color": "#203a3c"
           },
           {
             "id": "17",
-            "x": 251.0,
-            "y": 192,
-            "color": "#31534f"
+            "x": 152.0,
+            "y": 183,
+            "color": "#203a3c"
           },
           {
             "id": "18",
-            "x": 309.0,
-            "y": 192,
-            "color": "#31534f"
+            "x": 210.0,
+            "y": 183,
+            "color": "#203a3c"
           },
           {
             "id": "19",
-            "x": 367.0,
-            "y": 192,
-            "color": "#31534f"
+            "x": 268.0,
+            "y": 183,
+            "color": "#203a3c"
           },
           {
             "id": "20",
-            "x": 425.0,
-            "y": 192,
-            "color": "#31534f"
+            "x": 326.0,
+            "y": 183,
+            "color": "#203a3c"
           },
           {
             "id": "21",
-            "x": 483.0,
-            "y": 192,
-            "color": "#31534f"
+            "x": 384.0,
+            "y": 183,
+            "color": "#203a3c"
           },
           {
             "id": "22",
-            "x": 164.0,
-            "y": 242,
-            "color": "#31534f"
+            "x": 65.0,
+            "y": 233,
+            "color": "#203a3c"
           },
           {
             "id": "23",
-            "x": 222.0,
-            "y": 242,
-            "color": "#31534f"
+            "x": 123.0,
+            "y": 233,
+            "color": "#203a3c"
           },
           {
             "id": "24",
-            "x": 280.0,
-            "y": 242,
-            "color": "#31534f"
+            "x": 181.0,
+            "y": 233,
+            "color": "#203a3c"
           },
           {
             "id": "25",
-            "x": 338.0,
-            "y": 242,
-            "color": "#31534f"
+            "x": 239.0,
+            "y": 233,
+            "color": "#203a3c"
           },
           {
             "id": "26",
-            "x": 396.0,
-            "y": 242,
-            "color": "#31534f"
+            "x": 297.0,
+            "y": 233,
+            "color": "#203a3c"
           },
           {
             "id": "27",
-            "x": 454.0,
-            "y": 242,
-            "color": "#31534f"
+            "x": 355.0,
+            "y": 233,
+            "color": "#203a3c"
           },
           {
             "id": "28",
-            "x": 193.0,
-            "y": 292,
-            "color": "#31534f"
+            "x": 94.0,
+            "y": 283,
+            "color": "#203a3c"
           },
           {
             "id": "29",
-            "x": 251.0,
-            "y": 292,
-            "color": "#31534f"
+            "x": 152.0,
+            "y": 283,
+            "color": "#203a3c"
           },
           {
             "id": "30",
-            "x": 309.0,
-            "y": 292,
-            "color": "#31534f"
+            "x": 210.0,
+            "y": 283,
+            "color": "#203a3c"
           },
           {
             "id": "31",
-            "x": 367.0,
-            "y": 292,
-            "color": "#31534f"
+            "x": 268.0,
+            "y": 283,
+            "color": "#203a3c"
           },
           {
             "id": "32",
-            "x": 425.0,
-            "y": 292,
-            "color": "#31534f"
+            "x": 326.0,
+            "y": 283,
+            "color": "#203a3c"
           },
           {
             "id": "33",
-            "x": 222.0,
-            "y": 342,
-            "color": "#31534f"
+            "x": 123.0,
+            "y": 333,
+            "color": "#203a3c"
           },
           {
             "id": "34",
-            "x": 280.0,
-            "y": 342,
-            "color": "#31534f"
+            "x": 181.0,
+            "y": 333,
+            "color": "#203a3c"
           },
           {
             "id": "35",
-            "x": 338.0,
-            "y": 342,
-            "color": "#31534f"
+            "x": 239.0,
+            "y": 333,
+            "color": "#203a3c"
           },
           {
             "id": "36",
-            "x": 396.0,
-            "y": 342,
-            "color": "#31534f"
+            "x": 297.0,
+            "y": 333,
+            "color": "#203a3c"
           }
         ]
       }
     ],
     "piece_types": {
-      "stone_0": {
-        "shape": "circle",
-        "width": 42,
-        "height": 42,
-        "color": "#edca8c",
-        "font_size": 25,
-        "text_color": "#283b34"
-      },
-      "stone_1": {
-        "shape": "circle",
-        "width": 42,
-        "height": 42,
-        "color": "#a2d4de",
-        "font_size": 25,
-        "text_color": "#283b34"
-      },
-      "stone_2": {
-        "shape": "circle",
-        "width": 42,
-        "height": 42,
-        "color": "#d67672",
-        "font_size": 25,
-        "text_color": "#fff0e6"
-      },
-      "anchor": {
-        "shape": "circle",
-        "width": 13,
-        "height": 13,
-        "color": "#e98b87",
-        "font_size": 8,
-        "text_color": "#fff0e6"
-      },
-      "arrow": {
-        "shape": "circle",
-        "width": 24,
-        "height": 24,
-        "color": "#f6dc8b",
-        "font_size": 14,
-        "text_color": "#304943"
-      },
       "ring": {
         "shape": "circle",
         "width": 48,
         "height": 48,
-        "color": "#4f7670",
+        "color": "#315354",
         "font_size": 28,
         "text_color": "#231f27",
-        "border_color": "#8ab7a6"
-      },
-      "hole": {
-        "shape": "hex",
-        "width": 49,
-        "height": 49,
-        "color": "#203b39",
-        "font_size": 29,
-        "text_color": "#231f27"
+        "border_color": "#83a6a3"
       },
       "marble_1": {
         "shape": "circle",
         "width": 35,
         "height": 35,
-        "color": "#fbf1cc",
+        "color": "#f6eedb",
         "font_size": 21,
         "text_color": "#231f27",
-        "border_color": "#a9875f"
+        "border_color": "#eee3c7"
       },
       "marble_2": {
         "shape": "circle",
         "width": 35,
         "height": 35,
-        "color": "#a6bcc1",
+        "color": "#9eafb2",
         "font_size": 21,
         "text_color": "#231f27",
-        "border_color": "#405d64"
+        "border_color": "#c9d5d6"
       },
       "marble_3": {
         "shape": "circle",
         "width": 35,
         "height": 35,
-        "color": "#354552",
+        "color": "#242c35",
         "font_size": 21,
         "text_color": "#231f27",
-        "border_color": "#688f9a"
+        "border_color": "#a0b3b9"
+      },
+      "supply_white": {
+        "border_color": "#eee3c7",
+        "color": "#f6eedb",
+        "font_size": 19,
+        "height": 34,
+        "shape": "circle",
+        "text_color": "#242b2c",
+        "width": 34
+      },
+      "supply_grey": {
+        "border_color": "#c9d5d6",
+        "color": "#9eafb2",
+        "font_size": 19,
+        "height": 34,
+        "shape": "circle",
+        "text_color": "#142628",
+        "width": 34
+      },
+      "supply_black": {
+        "border_color": "#a0b3b9",
+        "color": "#242c35",
+        "font_size": 19,
+        "height": 34,
+        "shape": "circle",
+        "text_color": "#ffffff",
+        "width": 34
+      },
+      "legal_ring": {
+        "border_color": "#ffdc92",
+        "color": "#00000000",
+        "font_size": 28,
+        "height": 48,
+        "shape": "circle",
+        "text_color": "#a7f5e9",
+        "width": 48
+      },
+      "selected_ring": {
+        "border_color": "#ffe1a4",
+        "color": "#756136",
+        "font_size": 28,
+        "height": 48,
+        "shape": "circle",
+        "text_color": "#a7f5e9",
+        "width": 48
+      },
+      "recent_ring": {
+        "border_color": "#a7f5e9",
+        "color": "#335e60",
+        "font_size": 28,
+        "height": 48,
+        "shape": "circle",
+        "text_color": "#a7f5e9",
+        "width": 48
+      },
+      "remove_mark": {
+        "border_color": "#00000000",
+        "color": "#00000000",
+        "font_size": 28,
+        "height": 48,
+        "shape": "circle",
+        "text_color": "#ffdc92",
+        "width": 48
+      },
+      "removed": {
+        "border_color": "#00000000",
+        "color": "#00000000",
+        "font_size": 28,
+        "height": 48,
+        "shape": "circle",
+        "text_color": "#a7f5e9",
+        "width": 48
       }
     },
     "strings": {
-      "title": "Zertz",
-      "waiting_platform": "Waiting for the platform…",
-      "replay": "Viewing move {index} of {total} · read only",
-      "your_move": "Your move, {name}.",
-      "waiting_for": "Waiting for {names}.",
-      "wins": "{name} wins!",
-      "draw": "The game is a draw.",
-      "over": "The match is over.",
-      "spectating": "You are spectating.",
+      "board_draw": "Draw",
       "board_label": "Board",
-      "player_captured": "{name} · captured {white} white, {grey} grey, {black} black",
-      "pool_line": "Pool · {white} white, {grey} grey, {black} black",
       "captured_line": "Pool empty · captured marbles in play · {white} white, {grey} grey, {black} black",
-      "moves_count": "Move {count}",
-      "phase_capture": "Capture: jumping is compulsory",
-      "phase_chain": "Chain capture: keep jumping",
-      "phase_place": "Place a marble, remove a free ring",
+      "clear_selection": "Clear selection",
+      "colour_black": "black",
+      "colour_grey": "grey",
+      "colour_white": "white",
+      "draw": "The game is a draw.",
+      "empty_ring": "Empty ring {ring}",
+      "hint_capture": "Choose a marble that can jump, then its landing ring.",
+      "hint_chain": "The same marble must keep jumping: choose its landing ring.",
       "hint_colour": "Choose a marble colour, then an empty ring.",
       "hint_place": "Choose an empty ring for the marble.",
       "hint_remove": "Now remove one highlighted free ring.",
-      "hint_capture": "Choose a marble that can jump, then its landing ring.",
-      "hint_chain": "The same marble must keep jumping: choose its landing ring.",
-      "colour_white": "white",
-      "colour_grey": "grey",
-      "colour_black": "black",
-      "play_colour": "Play a {colour} marble, {count} available",
-      "empty_ring": "Empty ring {ring}",
-      "marble_here": "{colour} marble on ring {ring}",
-      "place_here": "Place a marble on ring {ring}",
-      "remove_this": "Remove ring {ring}",
       "jump_from": "Jump with the marble on ring {ring}",
       "jump_to": "Jump to ring {ring}",
-      "server_send_a_placement_or_a_capture": "send a placement or a capture",
-      "server_the_game_is_over": "the game is over",
-      "server_it_is_not_your_turn": "it is not your turn",
-      "server_unknown_marble_colour": "unknown marble colour",
-      "server_you_must_keep_capturing_with_the_same_marble": "you must keep capturing with the same marble",
-      "server_you_must_capture_when_a_capture_is_possible": "you must capture when a capture is possible",
-      "server_that_ring_is_not_on_the_board": "that ring is not on the board",
-      "server_that_ring_already_has_a_marble": "that ring already has a marble",
-      "server_no_marbles_of_that_colour_are_left_in_the_pool": "no marbles of that colour are left in the pool",
-      "server_you_have_no_captured_marble_of_that_colour_to_play": "you have no captured marble of that colour to play",
-      "server_you_must_remove_a_free_ring_after_placing_a_marble": "you must remove a free ring after placing a marble",
-      "server_no_ring_can_be_removed_after_that_placement": "no ring can be removed after that placement",
-      "server_that_ring_holds_a_marble_and_cannot_be_removed": "that ring holds a marble and cannot be removed",
-      "server_that_ring_cannot_slide_out_of_the_board": "that ring cannot slide out of the board",
-      "server_there_is_no_marble_on_that_ring": "there is no marble on that ring",
-      "server_the_landing_ring_must_be_empty": "the landing ring must be empty",
-      "server_a_capture_jumps_over_a_marble_to_the_ring_beyond": "a capture jumps over a marble to the ring beyond",
-      "server_there_is_no_marble_to_jump_over": "there is no marble to jump over",
-      "board_draw": "Draw",
+      "marble_here": "{colour} marble on ring {ring}",
+      "moves_count": "Move {count}",
+      "over": "The match is over.",
+      "phase_capture": "Capture: jumping is compulsory",
+      "phase_chain": "Chain capture: keep jumping",
+      "phase_place": "Place a marble, remove a free ring",
+      "place_here": "Place a marble on ring {ring}",
+      "play_colour": "Play a {colour} marble, {count} available",
+      "player_captured": "{name} · captured {white} white, {grey} grey, {black} black",
+      "pool_line": "Pool · {white} white, {grey} grey, {black} black",
       "push_direction": "Push in direction {arrow}",
+      "remove_this": "Remove ring {ring}",
+      "replay": "Viewing move {index} of {total} · read only",
       "select_stack": "Select stack {n}",
-      "clear_selection": "Clear selection"
+      "server_a_capture_jumps_over_a_marble_to_the_ring_beyond": "a capture jumps over a marble to the ring beyond",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_no_marbles_of_that_colour_are_left_in_the_pool": "no marbles of that colour are left in the pool",
+      "server_no_ring_can_be_removed_after_that_placement": "no ring can be removed after that placement",
+      "server_send_a_placement_or_a_capture": "send a placement or a capture",
+      "server_that_ring_already_has_a_marble": "that ring already has a marble",
+      "server_that_ring_cannot_slide_out_of_the_board": "that ring cannot slide out of the board",
+      "server_that_ring_holds_a_marble_and_cannot_be_removed": "that ring holds a marble and cannot be removed",
+      "server_that_ring_is_not_on_the_board": "that ring is not on the board",
+      "server_the_game_is_over": "the game is over",
+      "server_the_landing_ring_must_be_empty": "the landing ring must be empty",
+      "server_there_is_no_marble_on_that_ring": "there is no marble on that ring",
+      "server_there_is_no_marble_to_jump_over": "there is no marble to jump over",
+      "server_unknown_marble_colour": "unknown marble colour",
+      "server_you_have_no_captured_marble_of_that_colour_to_play": "you have no captured marble of that colour to play",
+      "server_you_must_capture_when_a_capture_is_possible": "you must capture when a capture is possible",
+      "server_you_must_keep_capturing_with_the_same_marble": "you must keep capturing with the same marble",
+      "server_you_must_remove_a_free_ring_after_placing_a_marble": "you must remove a free ring after placing a marble",
+      "spectating": "You are spectating.",
+      "title": "Zertz",
+      "waiting_for": "Waiting for {names}.",
+      "waiting_platform": "Waiting for the platform…",
+      "wins": "{name} wins!",
+      "your_move": "Your move, {name}.",
+      "seat_name": "Player {n}",
+      "zertz_replay": "Replay · Move {n}",
+      "zertz_limit": "Draw after 300 moves.",
+      "zertz_filled": "Final ring filled. All marbles claimed.",
+      "zertz_blocked": "No legal move for the other player.",
+      "zertz_choose_jump": "Capture required. Pick a lit marble.",
+      "zertz_chain": "Keep jumping with the same marble.",
+      "zertz_land": "Tap a lit landing ring.",
+      "zertz_remove": "Tap an × ring to remove it.",
+      "zertz_place": "Tap an empty ring.",
+      "zertz_colour": "Choose a marble below.",
+      "zertz_reserve": "Captured reserve",
+      "zertz_pool": "Shared pool",
+      "zertz_capture": "{name} captured {n}.",
+      "zertz_placed": "{name} placed a marble.",
+      "zertz_shrank": "{name} placed and removed a ring.",
+      "zertz_captured": "Captured",
+      "zertz_count": "{n} {colour}",
+      "zertz_goal": "Win with 4 white, 5 grey, 6 black or 3 of each."
     },
-    "ui_code": "const BOARD = {\"mode\": \"zertz\", \"height\": 569, \"points\": [{\"x\": 222.0, \"y\": 42}, {\"x\": 280.0, \"y\": 42}, {\"x\": 338.0, \"y\": 42}, {\"x\": 396.0, \"y\": 42}, {\"x\": 193.0, \"y\": 92}, {\"x\": 251.0, \"y\": 92}, {\"x\": 309.0, \"y\": 92}, {\"x\": 367.0, \"y\": 92}, {\"x\": 425.0, \"y\": 92}, {\"x\": 164.0, \"y\": 142}, {\"x\": 222.0, \"y\": 142}, {\"x\": 280.0, \"y\": 142}, {\"x\": 338.0, \"y\": 142}, {\"x\": 396.0, \"y\": 142}, {\"x\": 454.0, \"y\": 142}, {\"x\": 135.0, \"y\": 192}, {\"x\": 193.0, \"y\": 192}, {\"x\": 251.0, \"y\": 192}, {\"x\": 309.0, \"y\": 192}, {\"x\": 367.0, \"y\": 192}, {\"x\": 425.0, \"y\": 192}, {\"x\": 483.0, \"y\": 192}, {\"x\": 164.0, \"y\": 242}, {\"x\": 222.0, \"y\": 242}, {\"x\": 280.0, \"y\": 242}, {\"x\": 338.0, \"y\": 242}, {\"x\": 396.0, \"y\": 242}, {\"x\": 454.0, \"y\": 242}, {\"x\": 193.0, \"y\": 292}, {\"x\": 251.0, \"y\": 292}, {\"x\": 309.0, \"y\": 292}, {\"x\": 367.0, \"y\": 292}, {\"x\": 425.0, \"y\": 292}, {\"x\": 222.0, \"y\": 342}, {\"x\": 280.0, \"y\": 342}, {\"x\": 338.0, \"y\": 342}, {\"x\": 396.0, \"y\": 342}], \"neighbors\": [[1, -1, 5, -1, -1, 4], [2, 0, 6, -1, -1, 5], [3, 1, 7, -1, -1, 6], [-1, 2, 8, -1, -1, 7], [5, -1, 10, -1, 0, 9], [6, 4, 11, 0, 1, 10], [7, 5, 12, 1, 2, 11], [8, 6, 13, 2, 3, 12], [-1, 7, 14, 3, -1, 13], [10, -1, 16, -1, 4, 15], [11, 9, 17, 4, 5, 16], [12, 10, 18, 5, 6, 17], [13, 11, 19, 6, 7, 18], [14, 12, 20, 7, 8, 19], [-1, 13, 21, 8, -1, 20], [16, -1, 22, -1, 9, -1], [17, 15, 23, 9, 10, 22], [18, 16, 24, 10, 11, 23], [19, 17, 25, 11, 12, 24], [20, 18, 26, 12, 13, 25], [21, 19, 27, 13, 14, 26], [-1, 20, -1, 14, -1, 27], [23, -1, 28, 15, 16, -1], [24, 22, 29, 16, 17, 28], [25, 23, 30, 17, 18, 29], [26, 24, 31, 18, 19, 30], [27, 25, 32, 19, 20, 31], [-1, 26, -1, 20, 21, 32], [29, -1, 33, 22, 23, -1], [30, 28, 34, 23, 24, 33], [31, 29, 35, 24, 25, 34], [32, 30, 36, 25, 26, 35], [-1, 31, -1, 26, 27, 36], [34, -1, -1, 28, 29, -1], [35, 33, -1, 29, 30, -1], [36, 34, -1, 30, 31, -1], [-1, 35, -1, 31, 32, -1]]};\nconst WORDS = {\"title\": \"Zertz\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Board\", \"player_captured\": \"{name} · captured {white} white, {grey} grey, {black} black\", \"pool_line\": \"Pool · {white} white, {grey} grey, {black} black\", \"captured_line\": \"Pool empty · captured marbles in play · {white} white, {grey} grey, {black} black\", \"moves_count\": \"Move {count}\", \"phase_capture\": \"Capture: jumping is compulsory\", \"phase_chain\": \"Chain capture: keep jumping\", \"phase_place\": \"Place a marble, remove a free ring\", \"hint_colour\": \"Choose a marble colour, then an empty ring.\", \"hint_place\": \"Choose an empty ring for the marble.\", \"hint_remove\": \"Now remove one highlighted free ring.\", \"hint_capture\": \"Choose a marble that can jump, then its landing ring.\", \"hint_chain\": \"The same marble must keep jumping: choose its landing ring.\", \"colour_white\": \"white\", \"colour_grey\": \"grey\", \"colour_black\": \"black\", \"play_colour\": \"Play a {colour} marble, {count} available\", \"empty_ring\": \"Empty ring {ring}\", \"marble_here\": \"{colour} marble on ring {ring}\", \"place_here\": \"Place a marble on ring {ring}\", \"remove_this\": \"Remove ring {ring}\", \"jump_from\": \"Jump with the marble on ring {ring}\", \"jump_to\": \"Jump to ring {ring}\", \"server_send_a_placement_or_a_capture\": \"send a placement or a capture\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_unknown_marble_colour\": \"unknown marble colour\", \"server_you_must_keep_capturing_with_the_same_marble\": \"you must keep capturing with the same marble\", \"server_you_must_capture_when_a_capture_is_possible\": \"you must capture when a capture is possible\", \"server_that_ring_is_not_on_the_board\": \"that ring is not on the board\", \"server_that_ring_already_has_a_marble\": \"that ring already has a marble\", \"server_no_marbles_of_that_colour_are_left_in_the_pool\": \"no marbles of that colour are left in the pool\", \"server_you_have_no_captured_marble_of_that_colour_to_play\": \"you have no captured marble of that colour to play\", \"server_you_must_remove_a_free_ring_after_placing_a_marble\": \"you must remove a free ring after placing a marble\", \"server_no_ring_can_be_removed_after_that_placement\": \"no ring can be removed after that placement\", \"server_that_ring_holds_a_marble_and_cannot_be_removed\": \"that ring holds a marble and cannot be removed\", \"server_that_ring_cannot_slide_out_of_the_board\": \"that ring cannot slide out of the board\", \"server_there_is_no_marble_on_that_ring\": \"there is no marble on that ring\", \"server_the_landing_ring_must_be_empty\": \"the landing ring must be empty\", \"server_a_capture_jumps_over_a_marble_to_the_ring_beyond\": \"a capture jumps over a marble to the ring beyond\", \"server_there_is_no_marble_to_jump_over\": \"there is no marble to jump over\", \"board_draw\": \"Draw\", \"push_direction\": \"Push in direction {arrow}\", \"select_stack\": \"Select stack {n}\", \"clear_selection\": \"Clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const marbles = mode === 'zertz';\n    const insert = mode === 'gipf';\n    const types = mode === 'tzaar';\n    const seat = view.to_move ?? view.seat;\n    const over = state.status === 'over' || view.over || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && seat === state.acting_for_player_index;\n    const key = state.move_count + ':' + seat;\n    let from = active && key === previous?.key ? previous.from : null;\n    let at = active && key === previous?.key ? previous.at : null;\n    let color = active && key === previous?.key ? previous.color : null;\n    const source = /^from_(\\d+)$/.exec(event);\n    if (active && source) {\n      const cell = Number(source[1]);\n      from = from === cell ? null : cell;\n    }\n    const colors = ['white','grey','black'];\n    const colorTap = /^color_(white|grey|black)$/.exec(event);\n    if (active && colorTap) {\n      color = colorTap[1];\n      at = null;\n    }\n    const place = /^place_(\\d+)$/.exec(event);\n    const drop = active && marbles && place ? view.drops.find(move => move.at === Number(place[1])) : null;\n    if (drop?.remove.length) at = drop.at;\n    if (event === 'cancel') {\n      at = null;\n      from = null;\n      color = null;\n    }\n\n    const w = {...WORDS, ...state.strings};\n    const t = (key,args={}) => w[key].replace(/\\{(\\w+)\\}/g, (_,name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6e8d7') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id,type,position,extra) => scene.pieces.push({id,type,board:'main',position,...extra});\n    const pos = i => ({cell:String(i)});\n    const point = i => BOARD.points[i];\n    const target = (id,position,aria_label,move,size=38,visible=true) => {\n      scene.targets.push({id,board:'main',position,aria_label,color:visible ? '#f9d88ba0' : '#00000000',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const button = (id,label,move) => {\n      scene.controls.push({id,label,kind:'button'});\n      if (move) moves.set(id,move);\n    };\n    const namesFor = {name:names[seat],names:names[seat]};\n    const winnerName = {name:names[view.winner]};\n    const won = types ? view.reason === 'blocked' ? 'blocked_win' : view.reason ? 'type_win' : 'wins' : 'wins';\n    const status = over ? (view.winner != null ? t(won,winnerName) : t('board_draw')) :\n      active ? t(types ? 'your_turn' : 'your_move',namesFor) : t(types ? 'waiting' : 'waiting_for',namesFor);\n    label('title',t('title'),24,16,31);\n    label('status',status,24,53,18,'#b7d9cd');\n    let move;\n    if (marbles) {\n      const counts = ([white,grey,black]) => ({white,grey,black});\n      const jumps = view.jumps.map(([from,to]) => ({from,to}));\n      const jumping = jumps.length > 0;\n      if (view.chain >= 0) from = view.chain;\n      const pool = view.pool.some(Boolean) ? view.pool : view.captured[seat];\n      const help = jumping ? (view.chain >= 0 ? 'hint_chain' : 'hint_capture') :\n        at !== null ? 'hint_remove' : color ? 'hint_place' : 'hint_colour';\n      if (active) label('hint',t(help),24,81,17,'#e8cc91');\n      label('pool',t(view.pool.some(Boolean) ? 'pool_line' : 'captured_line',counts(pool)),\n        24,BOARD.height-64,16,'#b7d9cd');\n      view.captured.forEach((taken,i) => label('captured_'+i,\n        t('player_captured',{name:names[i],...counts(taken)}),24+i*301,BOARD.height-37,15));\n      view.rings.forEach((ring,i) => {\n        if (!ring) {\n          piece('empty_' + i,'hole',pos(i));\n          return;\n        }\n        piece('ring_' + i,'ring',pos(i));\n        const value = at === i && color ? colors.indexOf(color)+1 : view.board[i];\n        if (value) piece('marble_' + i,'marble_' + value,pos(i),{selected:i === from || i === at,\n          aria_label:t('marble_here',{colour:t('colour_'+colors[value-1]),ring:i+1})});\n      });\n      if (active && jumping) {\n        const origins = [...new Set(jumps.map(jump=>jump.from))];\n        for (const i of origins) if (i !== from) target('from_'+i,pos(i),t('jump_from',{ring:i+1}),null);\n        for (const jump of jumps) if (jump.from === from) {\n          target('to_'+jump.to,pos(jump.to),t('jump_to',{ring:jump.to+1}),{from:jump.from,to:jump.to});\n        }\n      } else if (active && !jumping) {\n        for (const [i,name] of colors.entries()) {\n          if (pool[i] > 0) button('color_'+name,t('play_colour',{colour:t('colour_'+name),count:pool[i]}));\n        }\n        if (color && at === null) {\n          for (const placement of view.drops) target('place_'+placement.at,pos(placement.at),\n            t('place_here',{ring:placement.at+1}),null);\n          if (drop && !drop.remove.length) move = {place:color,at:drop.at};\n        } else if (color && at !== null) {\n          const placement = view.drops.find(item=>item.at===at);\n          for (const remove of placement?.remove ?? []) target('remove_'+remove,pos(remove),\n            t('remove_this',{ring:remove+1}),{place:color,at,remove});\n        }\n      }\n    } else if (insert) {\n      label('stock',t('reserve_label',{a:view.reserve[0],b:view.reserve[1]}),24,82,17,'#e8cc91');\n      view.cells.forEach((value,i) => {\n        if (value) piece('stone_'+i,'stone_'+((value-1)%2),pos(i),{text:value > 2 ? '◆' : '',selected:from === i});\n      });\n      if (active) {\n        for (const cell of new Set(view.options.map(move=>move.at))) {\n          if (cell !== from) target('from_'+cell,pos(cell),t('enter_label',{cell:cell+1}),null,30);\n        }\n        for (const option of view.options) {\n          if (option.at !== from) continue;\n          const next = BOARD.neighbors[from][option.dir];\n          const a = point(from), b = point(next);\n          const position = {x:(a.x + b.x)/2,y:(a.y + b.y)/2};\n          const arrow = ['→','←','↘','↖','↗','↙'][option.dir];\n          piece('arrow_'+option.dir,'arrow',position,{text:arrow});\n          target('dir_'+option.dir,position,t('push_direction',{arrow}),option,24,false);\n        }\n      }\n    } else {\n      const board = types ? view.board : view.cells;\n      const options = !active ? [] : types ? view.legal_moves.map(([from,to])=>({type:'move',from,to})) : view.options;\n      if (types) {\n        label('phase',t(view.phase === 'choice' ? 'choice_phase' : 'capture_phase'),24,82,17,'#e8cc91');\n        view.top_counts.forEach(([tzaar,tzarra,tott],i) =>\n          label('score_'+i,names[i]+' · '+t('counts',{tzaar,tzarra,tott}),24+i*301,BOARD.height-34,15));\n      } else label('score',t('stacks_label',{a:view.score[0],b:view.score[1]}),24,82,17,'#e8cc91');\n      const symbols = ['✦','◆','●'];\n      for (const [i, stack] of board.entries()) {\n        if (!stack.length) continue;\n        const top = stack[stack.length-1];\n        const owner = types ? Math.floor(top/3) : 'abx'.indexOf(top);\n        piece('stack_'+i,'stone_'+owner,pos(i),{\n          text:types ? symbols[top%3]+stack.length : String(stack.length),selected:i===from,\n        });\n        if (!types && stack.includes('x') && top !== 'x') {\n          const {x,y} = point(i);\n          piece('anchor_'+i,'anchor',{x:x+15,y:y-14});\n        }\n      }\n      for (const i of new Set(options.filter(move=>move.from>=0).map(move=>move.from))) {\n        if (i !== from) target('from_'+i,pos(i),t('select_stack',{n:i+1}),null);\n      }\n      for (const option of options) if (option.from === from) {\n        const targetName = types ? t(Math.floor(board[option.to][board[option.to].length - 1]/3) === seat ? 'stack_move' : 'capture_move',\n          {from:from+1,to:option.to+1}) : t('move_label',{from:from+1,to:option.to+1});\n        target('to_'+option.to,pos(option.to),targetName,option);\n      }\n      const pass = types && active && view.can_pass ? {type:'pass'} : options.find(move=>move.pass);\n      if (pass) button('pass',t(types ? 'pass' : 'pass_word'),pass);\n    }\n    if (active && (at !== null || from !== null && (!marbles || view.chain < 0))) button('cancel',t('clear_selection'));\n    move = active ? move ?? moves.get(event) : null;\n    return {scene,local_state:{key,from,at,color},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_label\": \"Board\", \"captured_line\": \"Pool empty · captured marbles in play · {white} white, {grey} grey, {black} black\", \"clear_selection\": \"Clear selection\", \"colour_black\": \"black\", \"colour_grey\": \"grey\", \"colour_white\": \"white\", \"draw\": \"The game is a draw.\", \"empty_ring\": \"Empty ring {ring}\", \"hint_capture\": \"Choose a marble that can jump, then its landing ring.\", \"hint_chain\": \"The same marble must keep jumping: choose its landing ring.\", \"hint_colour\": \"Choose a marble colour, then an empty ring.\", \"hint_place\": \"Choose an empty ring for the marble.\", \"hint_remove\": \"Now remove one highlighted free ring.\", \"jump_from\": \"Jump with the marble on ring {ring}\", \"jump_to\": \"Jump to ring {ring}\", \"marble_here\": \"{colour} marble on ring {ring}\", \"moves_count\": \"Move {count}\", \"over\": \"The match is over.\", \"phase_capture\": \"Capture: jumping is compulsory\", \"phase_chain\": \"Chain capture: keep jumping\", \"phase_place\": \"Place a marble, remove a free ring\", \"place_here\": \"Place a marble on ring {ring}\", \"play_colour\": \"Play a {colour} marble, {count} available\", \"player_captured\": \"{name} · captured {white} white, {grey} grey, {black} black\", \"pool_line\": \"Pool · {white} white, {grey} grey, {black} black\", \"push_direction\": \"Push in direction {arrow}\", \"remove_this\": \"Remove ring {ring}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"select_stack\": \"Select stack {n}\", \"server_a_capture_jumps_over_a_marble_to_the_ring_beyond\": \"a capture jumps over a marble to the ring beyond\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_no_marbles_of_that_colour_are_left_in_the_pool\": \"no marbles of that colour are left in the pool\", \"server_no_ring_can_be_removed_after_that_placement\": \"no ring can be removed after that placement\", \"server_send_a_placement_or_a_capture\": \"send a placement or a capture\", \"server_that_ring_already_has_a_marble\": \"that ring already has a marble\", \"server_that_ring_cannot_slide_out_of_the_board\": \"that ring cannot slide out of the board\", \"server_that_ring_holds_a_marble_and_cannot_be_removed\": \"that ring holds a marble and cannot be removed\", \"server_that_ring_is_not_on_the_board\": \"that ring is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_the_landing_ring_must_be_empty\": \"the landing ring must be empty\", \"server_there_is_no_marble_on_that_ring\": \"there is no marble on that ring\", \"server_there_is_no_marble_to_jump_over\": \"there is no marble to jump over\", \"server_unknown_marble_colour\": \"unknown marble colour\", \"server_you_have_no_captured_marble_of_that_colour_to_play\": \"you have no captured marble of that colour to play\", \"server_you_must_capture_when_a_capture_is_possible\": \"you must capture when a capture is possible\", \"server_you_must_keep_capturing_with_the_same_marble\": \"you must keep capturing with the same marble\", \"server_you_must_remove_a_free_ring_after_placing_a_marble\": \"you must remove a free ring after placing a marble\", \"spectating\": \"You are spectating.\", \"title\": \"Zertz\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\", \"seat_name\": \"Player {n}\", \"zertz_replay\": \"Replay · Move {n}\", \"zertz_limit\": \"Draw after 300 moves.\", \"zertz_filled\": \"Final ring filled. All marbles claimed.\", \"zertz_blocked\": \"No legal move for the other player.\", \"zertz_choose_jump\": \"Capture required. Pick a lit marble.\", \"zertz_chain\": \"Keep jumping with the same marble.\", \"zertz_land\": \"Tap a lit landing ring.\", \"zertz_remove\": \"Tap an × ring to remove it.\", \"zertz_place\": \"Tap an empty ring.\", \"zertz_colour\": \"Choose a marble below.\", \"zertz_reserve\": \"Captured reserve\", \"zertz_pool\": \"Shared pool\", \"zertz_capture\": \"{name} captured {n}.\", \"zertz_placed\": \"{name} placed a marble.\", \"zertz_shrank\": \"{name} placed and removed a ring.\", \"zertz_captured\": \"Captured\", \"zertz_count\": \"{n} {colour}\", \"zertz_goal\": \"Win with 4 white, 5 grey, 6 black or 3 of each.\"};\n\nconst COLORS = ['white', 'grey', 'black'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const scene = {labels: [], pieces: [], targets: [], controls: [], paths: []};\n    if (!Array.isArray(view?.rings)) return {scene};\n\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, field) => args[field] ?? '');\n    const name = (seat) => {\n      const full = state.players?.[seat]?.name || t('seat_name', {n: seat + 1});\n      const chars = Array.from(full);\n      return chars.length > 14 ? chars.slice(0, 13).join('') + '…' : full;\n    };\n    const label = (id, text, x, y, font_size = 18, color = '#f6f4e8') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, actions: [], ...extra});\n    const actions = new Map();\n    const target = (id, board, position, aria_label, action, marker = '#ffdc92a0') => {\n      scene.targets.push({id, board, position, aria_label, color: marker,\n        hit_area: {x: -24, y: -24, width: 48, height: 48}});\n      actions.set(id, action);\n    };\n    const cell = i => ({cell: String(i)});\n    const seat = view.to_move;\n    const over = view.winner != null || view.draw || state.status === 'over';\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      seat === state.acting_for_player_index;\n    const key = state.move_count + ':' + seat;\n    const saved = active && previous?.key === key ? previous : {};\n    let color = saved.color ?? null;\n    let at = saved.at ?? null;\n    let from = view.chain >= 0 ? view.chain : saved.from ?? null;\n    const event = message.event?.type === 'tap' ? message.event.id : null;\n    const jumping = view.jumps.length > 0;\n    const poolEmpty = !view.pool.some(Boolean);\n    const supply = poolEmpty ? view.captured[seat] : view.pool;\n    let move;\n\n    if (active && event === 'cancel') {\n      color = at = from = null;\n    }\n    if (active && jumping && view.chain < 0 && view.jumps.some(([i]) => event === 'from_' + i)) {\n      const source = Number(event.slice(5));\n      from = from === source ? null : source;\n    }\n    if (active && !jumping) {\n      const nextColor = COLORS.find((c, i) => event === 'color_' + c && supply[i] > 0);\n      if (nextColor) {\n        color = nextColor;\n        at = null;\n      }\n      if (color && at === null) {\n        const drop = view.drops.find(({at: i}) => event === 'place_' + i);\n        if (drop?.remove.length) at = drop.at;\n        else if (drop) move = {place: color, at: drop.at};\n      }\n    }\n\n    const last = view.last_action;\n    const status = view.winner != null ? t('wins', {name: name(view.winner)}) :\n      view.draw ? t('board_draw') : over ? t('over') :\n      state.replay ? t('zertz_replay', {n: state.replay.index}) :\n      active ? t('your_move', {name: name(seat)}) : t('waiting_for', {names: name(seat)});\n    label('status', status, 16, 12, 22, '#ffe1a4');\n\n    const prompt = view.draw ? 'zertz_limit' : last?.reason === 'filled' ? 'zertz_filled' :\n      last?.reason === 'blocked' ? 'zertz_blocked' : !active ? null :\n      jumping ? (from === null ? 'zertz_choose_jump' : view.chain >= 0 ? 'zertz_chain' : 'zertz_land') :\n      at !== null ? 'zertz_remove' : color ? 'zertz_place' : 'zertz_colour';\n    if (prompt) label('prompt', t(prompt), 16, 45, 17, '#c4e3d7');\n\n    if (!over) {\n      label('supply', t(poolEmpty ? 'zertz_reserve' : 'zertz_pool'), 16, 99, 17);\n      COLORS.forEach((c, index) => {\n        const position = {x: 245 + 63 * index, y: 110};\n        const legal = active && !jumping && supply[index] > 0;\n        const aria = t('play_colour', {colour: t('colour_' + c), count: supply[index]});\n        if (legal || color === c) {\n          piece('supply_frame_' + c, color === c ? 'selected_ring' : 'legal_ring', 'background', position);\n        }\n        piece('supply_' + c, 'supply_' + c, 'background', position, {\n          text: String(supply[index]), aria_label: aria, opacity: supply[index] > 0 ? 1 : 0.55,\n        });\n        if (legal) target('color_' + c, 'background', position, aria, null, '#00000000');\n      });\n    }\n\n    view.rings.forEach((ring, i) => {\n      const position = cell(i);\n      if (!ring) {\n        if (i === last?.move.remove) piece('last_removed', 'removed', 'main', position, {text: '×'});\n        return;\n      }\n      const selected = i === at || i === from;\n      const recent = i === last?.move.at || i === last?.move.to || i === last?.move.from;\n      piece('ring_' + i, selected ? 'selected_ring' : recent ? 'recent_ring' : 'ring', 'main', position);\n      const value = i === at && color ? COLORS.indexOf(color) + 1 : view.board[i];\n      if (value) {\n        piece('marble_' + i, 'marble_' + value, 'main', position, {\n          aria_label: t('marble_here', {colour: t('colour_' + COLORS[value - 1]), ring: i + 1}),\n        });\n      }\n    });\n\n    if (active && jumping) {\n      const origins = [...new Set(view.jumps.map(([i]) => i))];\n      if (view.chain < 0) {\n        for (const i of origins) {\n          if (i === from) continue;\n          piece('can_jump_' + i, 'legal_ring', 'main', cell(i));\n          target('from_' + i, 'main', cell(i), t('jump_from', {ring: i + 1}), null, '#00000000');\n        }\n      }\n      for (const [i, to] of view.jumps) {\n        if (i !== from) continue;\n        target('to_' + to, 'main', cell(to), t('jump_to', {ring: to + 1}), {from: i, to});\n      }\n    } else if (active && color && at === null) {\n      for (const drop of view.drops) {\n        target('place_' + drop.at, 'main', cell(drop.at), t('place_here', {ring: drop.at + 1}), null);\n      }\n    } else if (active && color) {\n      const placement = view.drops.find(drop => drop.at === at);\n      for (const remove of placement?.remove ?? []) {\n        target('remove_' + remove, 'main', cell(remove), t('remove_this', {ring: remove + 1}),\n          {place: color, at, remove});\n        piece('remove_mark_' + remove, 'remove_mark', 'main', cell(remove), {text: '×'});\n      }\n    }\n\n    if (active && (color || (from !== null && view.chain < 0))) {\n      scene.controls.push({id: 'cancel', label: t('clear_selection'), kind: 'button'});\n    }\n    if (last) {\n      const args = {name: name(last.seat), n: last.captures};\n      const key = last.captures > 0 ? 'zertz_capture' :\n        last.move.remove === undefined ? 'zertz_placed' : 'zertz_shrank';\n      label('last_action', t(key, args), 16, 516, 17, '#b5ddd7');\n    }\n    label('captured', t('zertz_captured'), 16, 549, 16, '#c4e3d7');\n    view.captured.forEach((taken, i) => {\n      const x = 16 + i * 208;\n      label('captured_by_' + i, name(i), x, 572, 17,\n        i === (over ? view.winner : seat) ? '#ffe1a4' : '#f6f4e8');\n      taken.forEach((count, j) => {\n        const c = COLORS[j];\n        piece('captured_' + i + '_' + c, 'supply_' + c, 'background', {x: x + 21 + j * 56, y: 615}, {\n          text: String(count), aria_label: t('zertz_count', {colour: t('colour_' + c), n: count}),\n        });\n      });\n    });\n    label('goal', t('zertz_goal'), 16, 646, 15, '#c4e3d7');\n\n    move = active ? move ?? actions.get(event) : null;\n    return {scene, local_state: {key, color, at, from}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }
