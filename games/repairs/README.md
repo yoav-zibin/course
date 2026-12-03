@@ -2151,3 +2151,25 @@ Clue Master Detective v7 separates the wrapped Room notes from the seat rows
 and recent suggestions. Apply
 [clue-master-detective-v6-notes.patch](clue-master-detective-v6-notes.patch) to
 the published v6 `ui.js` and `viewport.json` exports.
+
+### Bulls and Cows v4
+
+Export the [pinned v3 authoring package][bulls-and-cows-v3]. Write
+`declarative_ui.ui_code` to `ui.js`. Write the rest of `declarative_ui`
+and the seven authored translations to `presentation.json` and
+`translations.json` in sorted, two-space UTF-8 JSON. End each file with a
+newline and apply `bulls-and-cows-v3.patch` with `patch -p1`.
+
+The keypad and draft sit above the guess history. The history shows numeric
+bull and cow counts and highlights the latest guess. The board names whose
+turn it is, explains the final chance to tie, and reveals both codes on a
+played-out duel. External match endings have their own status. BuildPlay
+uses distinct digits, including leading zero, and gives each seat ten
+guesses at a house-generated code. In a duel, the second seat gets one
+chance to tie after the first seat cracks its code. See the [Maplesoft game
+rules][bulls-and-cows-maple] and the [ACM contest rules][bulls-and-cows-acm]
+for the underlying scoring.
+
+[bulls-and-cows-v3]: https://buildplay.fun/games/83e1f741-be5a-4951-943d-818a019bbb5d/versions/3
+[bulls-and-cows-maple]: https://www.maplesoft.com/support/help/Maple/view.aspx?path=MathApps/BullsAndCows
+[bulls-and-cows-acm]: https://codeforces.com/gym/101411/attachments/download/5632/20092010-acmicpc-neerc-western-subregional-contest-en.pdf#page=2
