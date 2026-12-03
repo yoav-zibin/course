@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Mystery of the Abbey v2, export the [pinned v1 authoring package][abbey-v1].
+Write the rules engine, board reducer and UI instructions to `server.js`, `ui.js`
+and `ui_instructions.txt`. Serialize the declarative UI without `ui_code`, the
+seven authored translations and the existing approved examples with their
+schemas to `presentation.json`, `translations.json` and `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and one trailing newline per file.
+Apply `mystery-of-the-abbey-v1.patch` with `patch -p1`.
+
+The board highlights adjacent rooms and available questions, keeps all three
+deduction traits visible, and confirms accusations. It distinguishes a correct
+accusation, elimination and the round limit. Thin and fat now match the
+authoritative traits, and computer players take a shortest route to an
+unquestioned monk. BuildPlay uses six rooms, eight suspects, public evidence,
+three strikes and a twenty-round move budget for two to four seats. The
+[Days of Wonder rulebook][abbey-rules] documents the tabletop edition.
+
+[abbey-v1]: https://buildplay.fun/games/669f4a79-14e8-492f-ae13-30ee4885ce53/versions/1
+[abbey-rules]: https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/ma_rules_en.pdf
+
 For XCOM: The Board Game v3, export [pinned v2][xcom-v2]. Serialize
 `declarative_ui` without `ui_code` to `presentation.json` using sorted
 two-space UTF-8 JSON with one trailing newline. Apply
