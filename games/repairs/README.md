@@ -4482,3 +4482,26 @@ BuildPlay uses the two-player Khet 2.0 Classic opening, automatic firing, the
 marked-square rule for both pieces in a swap, and a 400-turn draw cap. The
 board shows the actual mirror planes, the current player, legal destinations
 and rotations, and the latest shot and result. [Innovention Toys rulebook](https://www.jeux-abstraits.fr/wp-content/uploads/2026/01/The_Laser_Game_-_Khet_2.0_Instructions.pdf)
+
+### Mensch ärgere Dich nicht v2
+
+Export [pinned v1][mensch-v1] as `server.js`, `ui.js`, `presentation.json`
+without `ui_code`, `rules.txt`, `ui_instructions.txt`, and
+`translations.json` without synthesized English. Take `unit_tests.json`
+from the [original authored package][mensch-original]. Use sorted two-space
+UTF-8 JSON, LF endings, and one trailing newline per file. Apply
+[mensch_argere_dich_nicht-v1.patch](mensch_argere_dich_nicht-v1.patch) with
+`patch -p1`. The [maintained package](../declarative/mensch_argere_dich_nicht.json)
+embeds the [board reducer](../declarative/mensch_argere_dich_nicht_ui.js).
+
+BuildPlay uses a two-piece sprint for two to four players on a shared
+18-square track. Both pieces start together, friendly pieces may share a
+square, and any roll that reaches or passes 18 finishes a piece. Captures
+send rivals back to Start, and a six earns another roll. [Schmidt Spiele's
+rulebook][mensch-rules] describes the original four-piece game. The digital
+board shows the die, the current player's legal moves, captures, each
+player's finished pieces, and the winner.
+
+[mensch-v1]: https://buildplay.fun/games/55c54db2-3baa-4da4-8879-3d065169571c/versions/1
+[mensch-original]: https://github.com/yoav-zibin/course/blob/c7a5827363ab85ad26d929e333b6c0b5d4575ab5/games/declarative/mensch_argere_dich_nicht.json
+[mensch-rules]: https://www.schmidtspiele.de/files/Produkte/5/51204%20-%20Mensch%20%C3%84rgere%20Dich%20nicht%C2%AE/51204_Maedn_DE.pdf
