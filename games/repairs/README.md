@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Tablanette v2
+
+Export [pinned v1](https://buildplay.fun/games/e1a59d5f-1461-4ad9-86f9-098c16f91c8e/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Export the original approved examples and schemas as
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and final newlines.
+Apply [tablanette-v1.patch](tablanette-v1.patch) with `patch -p1` and reassemble
+with the other original import fields. Regenerate the checked-in presentation
+with `python3 tools/build_archived_pile_games.py tablanette`.
+
+[Parlett's rules](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=573)
+describe the historical jack sweep and club-jack scoring. BuildPlay plays one
+deal with automatic captures, and the repair keeps its capture and scoring
+rules. It centers card targets and displays prospective captures, last-play
+feedback, and running and final scores.
+
 ### Buraco v2
 
 Export [pinned v1](https://buildplay.fun/games/29b0a27f-bb27-458e-8a2a-e25fd04a907b/versions/1)

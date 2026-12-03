@@ -51,6 +51,9 @@ def capture_helpers(code, kind):
 def rebuild(kind, package, source):
     mode, wild = GAMES[kind]
     english = package["declarative_ui"]["strings"]
+    if kind == "tablanette":
+        package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source
+        return
     for i, locale in enumerate(LOCALES):
         strings = english if locale == "en" else package["translations"][locale]["client_strings"]
         strings.update({key: entries[i] for key, entries in TEXT.items()})
@@ -94,7 +97,10 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"
+        if kind == "tablanette":
+            renderer = "tablanette_ui.js"
+        else:
+            renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"
         rebuild(kind, package, (PACKAGES / renderer).read_text(encoding="utf-8"))
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
