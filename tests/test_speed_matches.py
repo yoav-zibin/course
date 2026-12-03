@@ -374,13 +374,14 @@ def _balances(world: World) -> dict[str, int]:
     }
 
 
-def test_a_timeout_pays_the_pot_to_the_players_without_the_turn() -> None:
+@pytest.mark.parametrize("stake", [1, 2])
+def test_a_timeout_pays_the_pot_to_the_players_without_the_turn(stake: int) -> None:
     world = World()
     for uid in (world.ann, world.bob, world.cy):
         user = world.platform._store.get_user(uid)
         world.platform._store.put_user(replace(user, token_balance=10))
     match = world.platform.create_match(
-        caller_id=world.ann, game_id=world.game, bet_per_player=2, turn_seconds=60
+        caller_id=world.ann, game_id=world.game, bet_per_player=stake, turn_seconds=60
     )
     world.platform.join_match(caller_id=world.bob, match_id=match.id)
     world.platform.join_match(caller_id=world.cy, match_id=match.id)
@@ -390,12 +391,15 @@ def test_a_timeout_pays_the_pot_to_the_players_without_the_turn() -> None:
     world.clock.advance(61)
     match = world.get(match.id)
     assert match.end_reason == "timed_out"
-    # Ann gets nothing; Bob and Cy split the 6-token pot.
-    assert match.token_payouts == {1: 3, 2: 3}
+    # Bob and Cy have the same result even when the first seat gets a remainder token.
+    share, remainder = divmod(3 * stake, 2)
+    assert match.token_payouts == {1: share + remainder, 2: share}
     after = _balances(world)
     assert after[world.ann] == before[world.ann]
-    assert after[world.bob] == before[world.bob] + 3
-    assert after[world.cy] == before[world.cy] + 3
+    assert after[world.bob] == before[world.bob] + share + remainder
+    assert after[world.cy] == before[world.cy] + share
+    assert [world.platform.get_user(uid).game_ratings[world.game]
+            for uid in (world.ann, world.bob, world.cy)] == [1484, 1508, 1508]
 
 
 def test_a_timeout_refunds_evenly_when_everyone_held_the_turn() -> None:
@@ -567,6 +571,8 @@ def test_repeated_timeout_reads_do_not_notify_twice() -> None:
     world.clock.advance(61)
     assert world.get(mid).status == "over"
     assert len(world.notifier.messages) == count
+    assert world.platform.get_user(world.ann).game_ratings[world.game] == 1484
+    assert world.platform.get_user(world.bob).game_ratings[world.game] == 1516
 
 
 # The API

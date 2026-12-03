@@ -1,6 +1,6 @@
 import httpx
 
-from game_platform.tests.helpers import Api, TEST_GAME_SECRET, error
+from game_platform.tests.helpers import Api, ECHO_SERVER_CODE, TEST_GAME_SECRET, error
 
 
 def test_create_a_human_match(api: Api) -> None:
@@ -28,7 +28,8 @@ def test_create_a_human_match(api: Api) -> None:
         "end_reason": None,
         "outcome": None,
         "players": [
-            {"player_index": 0, "kind": "human", "user_id": alice, "id": alice, "active": True},
+            {"player_index": 0, "kind": "human", "user_id": alice, "id": alice, "active": True,
+             "rating": 1500},
         ],
         "turn_of_player_indices": None,
         "state": None,
@@ -51,6 +52,44 @@ def test_create_a_human_match(api: Api) -> None:
         "timeouts": [],
         "server_time": "2026-01-01T00:04:00Z",
     }
+
+
+def test_elo_uses_outcome_before_payout_and_tracks_each_game(api: Api) -> None:
+    alice = api.new_user("alice", tokens=20)
+    bob = api.new_user("bob", tokens=20)
+    code = ECHO_SERVER_CODE.replace(
+        "    if (m.payouts)",
+        '    if (m.draw) result.outcome = {kind: "draw"};\n'
+        '    else if (turn === null) result.outcome = {kind: "win", winner_ids: [playerId]};\n'
+        "    if (m.payouts)",
+    )
+    game = api.create_game({
+        "name": "Outcome fixture", "allowed_player_counts": [2, 3],
+        "code": "<div></div>", "server_code": code,
+    }, alice)["id"]
+    match = api.ok("POST", "/matches", as_user=alice, json={"game_id": game, "max_loss": 5})
+    path = f"/matches/{match['id']}"
+    api.ok("POST", path + "/join", as_user=bob)
+    started = api.ok("POST", path + "/start", as_user=alice)
+    assert [p["rating"] for p in started["players"]] == [1500, 1500]
+    result = api.ok("POST", path + "/moves", as_user=alice, json={
+        "move": {"turn_indices": None, "payouts": {bob: 10}},
+    })
+    assert result["token_payouts"] == {"1": 10}
+    assert [p["rating"] for p in result["players"]] == [1516, 1484]
+    assert [p["rating"] for p in api.ok("GET", path)["players"]] == [1516, 1484]
+
+    other_game = api.new_game(owner=alice)
+    other_match = api.new_match(game_id=other_game, owner=alice, joiners=[bob], start=True)
+    assert [p["rating"] for p in api.ok("GET", f"/matches/{other_match}")["players"]] == [1500, 1500]
+
+    drawn_match = api.new_match(game_id=game, owner=alice, joiners=[bob], start=True)
+    draw = api.ok("POST", f"/matches/{drawn_match}/moves", as_user=alice, json={
+        "move": {"turn_indices": None, "draw": True},
+    })
+    assert [p["rating"] for p in draw["players"]] == [1515, 1485]
+    # Finished match details show the current rating in the match's game.
+    assert [p["rating"] for p in api.ok("GET", path)["players"]] == [1515, 1485]
 
 
 def test_free_rematch_starts_with_original_roster_and_pinned_game_version(

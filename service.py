@@ -6,7 +6,7 @@ matters, and raises a subclass of [PlatformError] when a request can't be honore
 
 import collections
 from game_platform.move_history import append_move, history_prefix
-from game_platform import conversion_funnel, recruitment_history
+from game_platform import conversion_funnel, ratings, recruitment_history
 import datetime as dt
 import hashlib
 import hmac
@@ -19,6 +19,7 @@ import time
 import uuid
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
+from fractions import Fraction
 from typing import Any, Final, Literal
 from urllib.parse import parse_qs, urlsplit
 
@@ -1765,6 +1766,7 @@ class GamePlatform:
             ))[:100],
             linked_accounts=(*into.linked_accounts, *moved),
             token_balance=into.token_balance + source.token_balance,
+            game_ratings=ratings.merge_ratings(into.game_ratings, source.game_ratings),
             verified_login_bonus_granted=(
                 into.verified_login_bonus_granted or source.verified_login_bonus_granted
             ),
@@ -1811,6 +1813,7 @@ class GamePlatform:
                     old,
                     replaced_by_user_id=into_user_id,
                     token_balance=0,
+                    game_ratings={},
                     notifications=(),
                     linked_accounts=(),
                     replaced_user_ids=(),
@@ -3707,6 +3710,7 @@ class GamePlatform:
         move: JsonValue,
         made_by_user_id: str,
         leaving: bool = False,
+        payout_order: dict[int, int | Fraction] | None = None,
     ) -> Match:
         """Saves the match a logic result describes: the new state, the move
         that produced it, the next turn, and — when the match ends — the
@@ -3746,7 +3750,8 @@ class GamePlatform:
                 token_payouts=payouts_by_index,
                 pending_leave=None,
                 turn_started_at=now if turn_indices is not None and match.turn_seconds else None,
-            )
+            ),
+            payout_order=payout_order,
         )
 
     @staticmethod
@@ -4277,7 +4282,8 @@ class GamePlatform:
         match and what leaving applies, so a confirmed leave pays exactly
         what was previewed. A game bug is recorded and answered 500; a
         game refusing the leave with InvalidMove is answered 400."""
-        if self._has_logic_function(game, match, "playerLeft"):
+        has_leave_hook = self._has_logic_function(game, match, "playerLeft")
+        if has_leave_hook:
             try:
                 result = self._call_logic(
                     game,
@@ -4305,6 +4311,7 @@ class GamePlatform:
             "state": result.get("state"),
             "turn": result.get("turn"),
             **({"outcome": result["outcome"]} if "outcome" in result else {}),
+            **({} if has_leave_hook else {"equal_split": True}),
             "move_count": len(match.moves),
         }
 
@@ -4332,9 +4339,14 @@ class GamePlatform:
         turn = self._turn_indices(match, result)
         if turn is not None and (seat.player_index in turn or len(match.active_human_user_ids) < 3):
             raise PlatformError("playerLeft must exclude the leaver and end when fewer than two humans remain")
+        payout_order = None
+        if preview.get("equal_split"):
+            payout_order = ratings.split_payout_order(match, {
+                s.player_index for s in match.seats if s.kind == "human" and s.active
+            })
         saved = self._apply_logic_result(
             match, result=result, mover_seat=seat, made_by_user_id=caller_id,
-            move={"type": "player_left"}, leaving=True,
+            move={"type": "player_left"}, leaving=True, payout_order=payout_order,
         )
         self._notify_leave(saved, caller_id=caller_id)
         return saved
@@ -5801,13 +5813,17 @@ class GamePlatform:
         humans = [s for s in updated.seats if s.kind == "human" and s.active]
         late_indices = {seat.player_index for seat in late}
         waiting = [s for s in humans if s.player_index not in late_indices]
+        recipients = waiting or humans
         payouts = self._settle_pot(
             updated.token_pot, dict(updated.token_payouts or {}),
-            recipients=waiting if waiting else humans, match_id=updated.id)
+            recipients=recipients, match_id=updated.id)
+        payout_order = ratings.split_payout_order(
+            updated, {seat.player_index for seat in recipients}, rank_without_tokens=bool(waiting),
+        ) if recipients else None
         updated = replace(self._ended_by_timeout(updated), token_pot=0,
                           token_payouts=payouts if updated.token_pot else updated.token_payouts,
                           pending_leave=None)
-        saved = self._save(updated)
+        saved = self._save(updated, payout_order=payout_order)
         self._notify_match_event(
             "notify.match_over", match=saved,
             recipient_ids=[*saved.human_user_ids, *(t.user_id for t in saved.timeouts)],
@@ -5855,11 +5871,43 @@ class GamePlatform:
             return (*match.seats, new_seat)
         raise ConflictError("the match is full")
 
-    def _save(self, match: Match) -> Match:
+    def _update_match_ratings(
+        self, match: Match, payout_order: dict[int, int | Fraction] | None,
+    ) -> None:
+        order = ratings.result_order(match, payout_order)
+        if order is None:
+            return
+        players: dict[int, User] = {}
+        seen: set[str] = set()
+        for seat in match.seats:
+            if seat.kind != "human" or not seat.user_id or seat.user_id in seen:
+                continue
+            user = self._store.get_user(seat.user_id)
+            if user is not None and user.replaced_by_user_id is None and user.deletion_started_at is None:
+                players[seat.player_index] = user
+                seen.add(user.id)
+        if len(players) < 2:
+            return
+        before = {
+            index: user.game_ratings.get(match.game_id, ratings.INITIAL_RATING)
+            for index, user in players.items()
+        }
+        for index, rating in ratings.updated_ratings(before, order).items():
+            user = players[index]
+            if rating != before[index] or match.game_id not in user.game_ratings:
+                self._store.put_user(replace(
+                    user, game_ratings={**user.game_ratings, match.game_id: rating},
+                ))
+
+    def _save(
+        self, match: Match, *, payout_order: dict[int, int | Fraction] | None = None,
+    ) -> Match:
         previous = None
         if match.effective_match_kind == "multiplayer" and (match.invite_code or match.end_reason != "rematch_declined"):
             previous = self._store.get_match(match.id)
         if match.effective_match_kind == "multiplayer" and match.end_reason != "rematch_declined":
+            if match.status == "over" and (previous is None or previous.status != "over"):
+                self._update_match_ratings(match, payout_order)
             common = {"match_id": match.id, "owner_user_id": match.owner_user_id,
                       "participant_user_ids": list(match.human_user_ids),
                       "invite_allocation_id": self._allocation_for_token(match.invite_code)}

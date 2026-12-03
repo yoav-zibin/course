@@ -180,7 +180,14 @@ export class PortalStore {
   private decorate(match: Match | null): Match | null {
     if (!match) return null;
     const local = this.data.local[match.id];
-    return {...match, ...(local || {}), ...(local ? {match_kind: singlePlayerKind(local)!, cloud_pending: needsCloudSave(local), saving_on_device:this.repository.deviceTurns(this.identity())?.isSaving(local.id)??false, awaitingHandoff: this.awaitingLocalHandoff(local)} : {cloud_pending:!!this.data.creations?.[match.id]}),
+    const cloud: Match | undefined = local ? this.data.responses[`/matches/${encodeURIComponent(match.id)}`] : undefined;
+    const cloudPlayers = cloud?.players;
+    const players = local && Array.isArray(cloudPlayers) ? local.players.map(player => {
+      if (!player.user_id) return player;
+      const rating = cloudPlayers.find(seat => seat.user_id === player.user_id)?.rating;
+      return rating == null ? player : {...player, rating};
+    }) : (local || match).players;
+    return {...match, ...(local || {}), players, ...(local ? {match_kind: singlePlayerKind(local)!, cloud_pending: needsCloudSave(local), saving_on_device:this.repository.deviceTurns(this.identity())?.isSaving(local.id)??false, awaitingHandoff: this.awaitingLocalHandoff(local)} : {cloud_pending:!!this.data.creations?.[match.id]}),
       pending: this.data.queues[match.id]?.length || 0, conflict: this.data.conflicts[match.id] || this.unknownOnlineMoves.get(match.id) || null};
   }
   private publishData(data: AccountData) {

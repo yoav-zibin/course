@@ -6,13 +6,14 @@
   "allowed_player_counts": [
     1
   ],
-  "server_code": "\"use strict\";\nfunction cwShuffle(d,ctx){for(let i=d.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}\nfunction cwHigh(c){return c%13===0?14:c%13+1;}\nconst game={\n newMatch(ctx){const state={round:0,playerWins:0,dealerWins:0,ties:0,phase:'deal',turn:0,deck:[],playerCard:null,dealerCard:null,last_move:null};return {state,turn:[ctx.players[0].id]};},\n applyMove(s,pid,move,ctx){\n  if(s.phase==='over')throw new InvalidMove('game over');\n  if(pid!==ctx.players[0].id)throw new InvalidMove('not your turn');\n  if(!move||move.kind!==(s.phase==='deal'?'deal':'next'))throw new InvalidMove('deal next hand');\n  s={...s,round:s.round+1,deck:cwShuffle(Array.from({length:52},(_,i)=>i),ctx)};\n  s.playerCard=s.deck.pop();s.dealerCard=s.deck.pop();\n  const a=cwHigh(s.playerCard),b=cwHigh(s.dealerCard);\n  if(a>b)s.playerWins++;else if(b>a)s.dealerWins++;else s.ties++;\n  s.last_move={round:s.round,playerCard:s.playerCard,dealerCard:s.dealerCard};s.phase=s.round===10?'over':'result';\n  return s.phase==='over'?{state:s,turn:null,payouts:{[ctx.players[0].id]:ctx.pot||0}}:{state:s,turn:[ctx.players[0].id]};\n },\n computerMove(s){return {kind:s.phase==='deal'?'deal':'next'};},randomMove(s){return {kind:s.phase==='deal'?'deal':'next'};},\n viewFor(s){return {phase:s.phase,round:s.round,playerWins:s.playerWins,dealerWins:s.dealerWins,ties:s.ties,playerCard:s.playerCard===null?null:{rank:s.playerCard%13+1,suit:Math.floor(s.playerCard/13)},dealerCard:s.dealerCard===null?null:{rank:s.dealerCard%13+1,suit:Math.floor(s.dealerCard/13)},deckCount:s.deck.length,turn:0,winner:s.phase==='over'&&s.playerWins>s.dealerWins?0:null,last_move:s.last_move};}\n};\n",
+  "server_code": "\"use strict\";\nfunction cwShuffle(d,ctx){for(let i=d.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}\nfunction cwHigh(c){return c%13===0?14:c%13+1;}\nconst game={\n newMatch(ctx){const state={round:0,playerWins:0,dealerWins:0,ties:0,phase:'deal',turn:0,deck:[],playerCard:null,dealerCard:null,last_move:null};return {state,turn:[ctx.players[0].id]};},\n applyMove(s,pid,move,ctx){\n  if(s.phase==='over')throw new InvalidMove('game over');\n  if(pid!==ctx.players[0].id)throw new InvalidMove('not your turn');\n  if(!move||move.kind!==(s.phase==='deal'?'deal':'next'))throw new InvalidMove('deal next hand');\n  s={...s,round:s.round+1,deck:cwShuffle(Array.from({length:52},(_,i)=>i),ctx)};\n  s.playerCard=s.deck.pop();s.dealerCard=s.deck.pop();\n  const a=cwHigh(s.playerCard),b=cwHigh(s.dealerCard);\n  if(a>b)s.playerWins++;else if(b>a)s.dealerWins++;else s.ties++;\n  s.last_move={round:s.round,playerCard:s.playerCard,dealerCard:s.dealerCard};s.phase=s.round===10?'over':'result';\n  if (s.phase !== 'over') return {state:s, turn:[pid]};\n  const outcome = s.playerWins === s.dealerWins ? {kind:'draw'} :\n    s.playerWins > s.dealerWins ? {kind:'win', winner_ids:[pid]} : {kind:'loss'};\n  return {state:s, turn:null, payouts:{[pid]:ctx.pot||0}, outcome};\n },\n computerMove(s){return {kind:s.phase==='deal'?'deal':'next'};},randomMove(s){return {kind:s.phase==='deal'?'deal':'next'};},\n viewFor(s){return {phase:s.phase,round:s.round,playerWins:s.playerWins,dealerWins:s.dealerWins,ties:s.ties,playerCard:s.playerCard===null?null:{rank:s.playerCard%13+1,suit:Math.floor(s.playerCard/13)},dealerCard:s.dealerCard===null?null:{rank:s.dealerCard%13+1,suit:Math.floor(s.dealerCard/13)},deckCount:s.deck.length,turn:0,winner:s.phase==='over'&&s.playerWins>s.dealerWins?0:null,last_move:s.last_move};}\n};\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 600,
-      "height": 740
+      "width": 420,
+      "height": 320,
+      "camera_enabled": false
     },
     "motion": {
       "move_ms": 650,
@@ -25,8 +26,8 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 600,
-        "height": 740,
+        "width": 420,
+        "height": 320,
         "color": "#164b3d",
         "line_color": "#a58a55"
       }
@@ -34,157 +35,39 @@
     "piece_types": {
       "card": {
         "shape": "image",
-        "width": 80,
-        "height": 110,
+        "width": 94,
+        "height": 129,
         "back_asset": "card_back"
-      },
-      "red-card": {
-        "shape": "image",
-        "width": 80,
-        "height": 110,
-        "back_asset": "card_back"
-      },
-      "black-card": {
-        "shape": "image",
-        "width": 80,
-        "height": 110,
-        "back_asset": "card_back"
-      },
-      "back": {
-        "shape": "image",
-        "width": 80,
-        "height": 110,
-        "back_asset": "card_back"
-      },
-      "stock": {
-        "shape": "card_pile",
-        "width": 80,
-        "height": 110
-      },
-      "text-centered": {
-        "shape": "text",
-        "width": 570,
-        "height": 36,
-        "font_size": 18,
-        "text_color": "#dce9df",
-        "action_outline": "none"
-      },
-      "text-narrow": {
-        "shape": "text",
-        "width": 230,
-        "height": 36,
-        "font_size": 18,
-        "text_color": "#dce9df",
-        "action_outline": "none"
-      },
-      "txt-28-fff0d0-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 28,
-        "text_color": "#fff0d0",
-        "action_outline": "none"
-      },
-      "txt-18-dbe8df-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 18,
-        "text_color": "#dbe8df",
-        "action_outline": "none"
-      },
-      "txt-16-ffdc84-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 16,
-        "text_color": "#ffdc84",
-        "action_outline": "none"
-      },
-      "txt-18-ffdc84-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 18,
-        "text_color": "#ffdc84",
-        "action_outline": "none"
-      },
-      "txt-19-ffdc84-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 19,
-        "text_color": "#ffdc84",
-        "action_outline": "none"
-      },
-      "txt-16-dbe8df-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 16,
-        "text_color": "#dbe8df",
-        "action_outline": "none"
-      },
-      "txt-20-a4e6ce-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 20,
-        "text_color": "#a4e6ce",
-        "action_outline": "none"
-      },
-      "txt-20-dbe8df-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 20,
-        "text_color": "#dbe8df",
-        "action_outline": "none"
-      },
-      "txt-23-ffdc84-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 23,
-        "text_color": "#ffdc84",
-        "action_outline": "none"
-      },
-      "txt-15-dbe8df-570": {
-        "shape": "text",
-        "width": 570,
-        "height": 40,
-        "font_size": 15,
-        "text_color": "#dbe8df",
-        "action_outline": "none"
-      },
-      "txt-18-a2e7ca-210": {
-        "shape": "text",
-        "width": 210,
-        "height": 40,
-        "font_size": 18,
-        "text_color": "#a2e7ca",
-        "action_outline": "none"
-      },
-      "txt-18-dbe8df-210": {
-        "shape": "text",
-        "width": 210,
-        "height": 40,
-        "font_size": 18,
-        "text_color": "#dbe8df",
-        "action_outline": "none"
-      },
-      "txt-15-dbe8df-210": {
-        "shape": "text",
-        "width": 210,
-        "height": 40,
-        "font_size": 15,
-        "text_color": "#dbe8df",
-        "action_outline": "none"
       },
       "deck-art": {
         "shape": "image",
-        "width": 92,
-        "height": 124
+        "width": 86,
+        "height": 116,
+        "action_outline": "rect"
+      },
+      "heading": {
+        "shape": "text",
+        "width": 400,
+        "height": 34,
+        "font_size": 23,
+        "text_color": "#fff0d0",
+        "action_outline": "none"
+      },
+      "column": {
+        "shape": "text",
+        "width": 115,
+        "height": 34,
+        "font_size": 18,
+        "text_color": "#dbe8df",
+        "action_outline": "none"
+      },
+      "feedback": {
+        "shape": "text",
+        "width": 400,
+        "height": 34,
+        "font_size": 20,
+        "text_color": "#ffdc84",
+        "action_outline": "none"
       }
     },
     "assets": {
@@ -575,12 +458,30 @@
       "server_message_4": "dealer flip",
       "server_message_5": "next hand",
       "server_message_6": "game over",
-      "server_deal_next_hand": "deal next hand"
+      "server_deal_next_hand": "deal next hand",
+      "hand": "Hand {count} of 10",
+      "your_turn": "Your turn",
+      "waiting": "Waiting to deal",
+      "replay": "Replay",
+      "you": "You",
+      "dealer": "Dealer",
+      "deal": "Deal first hand",
+      "next": "Deal next hand",
+      "deck": "Deck",
+      "wins": "Wins: {count}",
+      "ties": "Ties: {count}",
+      "ace_high": "Higher card wins · aces high",
+      "hand_win": "You win this hand",
+      "hand_loss": "Dealer wins this hand",
+      "hand_tie": "Hand tied",
+      "match_win": "You win the match",
+      "match_loss": "Dealer wins the match",
+      "match_draw": "Match drawn"
     },
-    "ui_code": "function casinoAsset(c){return 'face-'+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+'-'+[0,1,3,2][c.suit];}\nvar gameUI={reduce(message){\n const m=message.type==='ui_event'?message.state_changed:message,v=m.view||m.state||{},e=message.event||{},active=m.status==='ongoing'&&!m.replay&&Number.isInteger(m.acting_for_player_index),pieces=[],targets=[],controls=[];\n const label=(id,text,y,size=18,color='#dbe8df',x=300)=>pieces.push({id,type:'txt-'+size+'-'+color.slice(1)+'-570',board:'table',position:{x,y},text,actions:[]});\n label('title','Casino War',34,28,'#fff0d0');label('round','Hand '+Math.max(1,v.round||0)+' of 10',77,18);label('score','You '+(v.playerWins||0)+' · Dealer '+(v.dealerWins||0)+' · Ties '+(v.ties||0),116,19,'#ffdc84');\n pieces.push({id:'stock',type:'deck-art',asset:'deck-stack',board:'table',position:{x:300,y:235},actions:active?['tap']:[],aria_label:active?'Flip your card and reveal dealer':'Deck'});\n label('stock-label',active?(v.round?'Tap deck · next hand':'Tap deck · flip your card'):'Ten hands complete',315,16);\n label('you','You',355,20,'#a4e6ce',170);label('dealer','Automatic dealer',355,20,'#dbe8df',430);\n for(const [who,c,x] of [['player',v.playerCard,170],['dealer',v.dealerCard,430]])if(c)pieces.push({id:who+'-'+v.round,type:'card',asset:casinoAsset(c),board:'table',position:{x,y:660},opacity:0,actions:[],aria_label:who+' '+['A','2','3','4','5','6','7','8','9','10','J','Q','K'][c.rank-1]+' '+['Clubs','Diamonds','Spades','Hearts'][c.suit]});\n else pieces.push({id:who+'-empty',type:'back',asset:'card_back',board:'table',position:{x,y:440},opacity:.25,actions:[]});\n const high=c=>c.rank===1?14:c.rank;\n let result='Higher card wins · aces high';\n if(v.playerCard&&v.dealerCard)result=high(v.playerCard)>high(v.dealerCard)?'You win this hand':high(v.playerCard)<high(v.dealerCard)?'Dealer wins this hand':'Tie · no hand win';\n if(m.status==='over')result=v.playerWins>v.dealerWins?'You win the match!':v.playerWins<v.dealerWins?'Dealer wins the match':'Match tied';\n label('result',result,560,23,'#ffdc84');label('hint','One tap per hand · dealer reveals automatically',615,15);\n const out={scene:{pieces,targets,controls,labels:[]},local_state:{}};\n if(active&&e.type==='tap'&&e.id==='stock')out.make_move={kind:v.phase==='deal'?'deal':'next'};\n if(message.type==='state_changed'&&v.last_move){\n  const steps=[];\n  steps.push([{piece_id:'player-'+v.round,from:{position:{x:300,y:235},opacity:0,scale:.92},to:{position:{x:170,y:440},opacity:1},duration_ms:550}]);\n  steps.push([{piece_id:'dealer-'+v.round,from:{position:{x:300,y:235},opacity:0,scale:.92},to:{position:{x:430,y:440},opacity:1},duration_ms:550}]);\n  steps.push([{piece_id:'result',from:{opacity:0},duration_ms:220},{piece_id:'score',from:{opacity:0},duration_ms:220}]);\n  steps.push(['player','dealer'].map(w=>({piece_id:w+'-'+v.round,to:{position:{x:w==='player'?170:430,y:440},opacity:1},duration_ms:1000})));\n  steps.push(['player','dealer'].map(w=>({piece_id:w+'-'+v.round,duration_ms:400})));\n  out.timeline={key:'casino-hand-'+v.round,steps};\n }\n return out;\n},getLastMoveAnimations(){return [];}};\n"
+    "ui_code": "const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];\nconst assetSuits = [0, 1, 3, 2];\nconst high = card => card.rank === 1 ? 14 : card.rank;\n\nvar gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = state.strings;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === 0 && view.phase !== 'over';\n    const opening = view.phase === 'deal';\n    const finished = view.phase === 'over';\n    const action = opening ? strings.deal : strings.next;\n    const pieces = [];\n    const controls = active ? [{id: 'deal-hand', kind: 'button', label: action}] : [];\n    const label = (id, type, text, x, y) => pieces.push({\n      id, type, board: 'table', position: {x, y}, text, actions: []\n    });\n    const textCount = (key, count) => strings[key].replace('{count}', String(count));\n\n    label('round', 'heading', textCount('hand', Math.max(1, view.round)), 210, 25);\n    let status = strings.waiting;\n    if (finished) {\n      status = view.playerWins > view.dealerWins ? strings.match_win :\n        view.playerWins < view.dealerWins ? strings.match_loss : strings.match_draw;\n    } else if (state.replay) {\n      status = strings.replay;\n    } else if (active) {\n      status = strings.your_turn;\n    }\n    label('status', 'heading', status, 210, 58);\n    label('player-label', 'column', strings.you, 90, 96);\n    label('dealer-label', 'column', strings.dealer, 330, 96);\n\n    if (!finished) {\n      pieces.push({\n        id: 'stock', type: 'deck-art', asset: 'deck-stack', board: 'table',\n        position: {x: 210, y: 177}, actions: active ? ['tap'] : [],\n        aria_label: active ? action : strings.deck\n      });\n    }\n    const cards = [['player', view.playerCard, 90], ['dealer', view.dealerCard, 330]];\n    for (const [seat, card, x] of cards) {\n      pieces.push({\n        id: seat + '-' + view.round, type: 'card', board: 'table',\n        asset: card ? 'face-' + ranks[card.rank - 1] + '-' + assetSuits[card.suit] : 'card_back',\n        position: {x, y: 177}, opacity: card ? 1 : 0.35, actions: []\n      });\n    }\n\n    label('player-score', 'column', textCount('wins', view.playerWins), 90, 260);\n    label('tie-score', 'column', textCount('ties', view.ties), 210, 260);\n    label('dealer-score', 'column', textCount('wins', view.dealerWins), 330, 260);\n\n    let result = strings.ace_high;\n    if (view.playerCard && view.dealerCard) {\n      const player = high(view.playerCard);\n      const dealer = high(view.dealerCard);\n      result = player > dealer ? strings.hand_win : player < dealer ? strings.hand_loss : strings.hand_tie;\n    }\n    label('result', 'feedback', result, 210, 297);\n\n    const out = {scene: {pieces, controls}};\n    if (active && event?.type === 'tap' && (event.id === 'stock' || event.id === 'deal-hand')) {\n      out.make_move = {kind: opening ? 'deal' : 'next'};\n    }\n    if (message.type === 'state_changed' && view.last_move) {\n      const reveal = ([seat]) => [{\n        piece_id: seat + '-' + view.round,\n        from: {position: {x: 210, y: 177}, opacity: 0},\n        duration_ms: 260\n      }];\n      const feedback = ['result', 'player-score', 'dealer-score', 'tie-score'];\n      if (finished) feedback.push('status');\n      out.timeline = {\n        key: 'casino-hand-' + view.round,\n        steps: [...cards.map(reveal), feedback.map(piece_id => ({\n          piece_id, from: {opacity: 0}, duration_ms: 140\n        }))]\n      };\n    }\n    return out;\n  },\n  getLastMoveAnimations() {\n    return [];\n  }\n};\n"
   },
   "rules": "Solo Casino War: play ten hands against an automatic dealer. Each hand uses a freshly shuffled standard 52-card deck. Compare one card each, ace high; the higher rank earns one hand win and equal ranks count as a tie. Most hand wins after ten hands wins; equal totals are a draw. There are no bets or wagering decisions. Tap once to flip your card; the dealer reveal and result follow automatically.",
-  "ui_instructions": "One player against an automatic dealer. Tap the highlighted stock once per hand. Animate your card from the deck, then reveal the dealer card, then display the result and updated score. No separate dealer or result-confirmation click. Use equal card and rank sizes.",
+  "ui_instructions": "Tap the deck or select Deal first hand. Your card appears first and the dealer’s follows automatically. The table shows the hand result and running score. Select Deal next hand or tap the deck again to continue. After hand ten the final result and both cards stay on the table.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><p>Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.</p>",
     "text": "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game."
@@ -1361,6 +1262,9 @@
         },
         "expected_payouts": {
           "player-0": 0
+        },
+        "expected_outcome": {
+          "kind": "loss"
         }
       }
     ]
@@ -1370,7 +1274,7 @@
       "display_name": "Guerra de casino",
       "short_description": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después.",
       "game_logic_rules": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después.",
-      "game_ui_rules": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después.",
+      "game_ui_rules": "Toca el mazo o selecciona Repartir primera mano. Aparece tu carta y luego la del crupier automáticamente. La mesa muestra el resultado de la mano y el marcador. Selecciona Repartir siguiente mano o vuelve a tocar el mazo. Tras la décima mano, el resultado final y ambas cartas quedan en la mesa.",
       "tutorial_strings": {
         "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Juega en solitario diez manos contra un crupier automático. Cada mano usa una baraja estándar de 52 cartas recién mezclada. La carta más alta gana; el as es la más alta y los valores iguales empatan. Gana quien tenga más manos ganadas tras diez manos. No hay apuestas. Toca el mazo una vez por mano: tu carta aparece primero y la del crupier se revela automáticamente después."
       },
@@ -1382,14 +1286,32 @@
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
         "server_message_6": "game over",
-        "server_deal_next_hand": "reparte la siguiente mano"
+        "server_deal_next_hand": "reparte la siguiente mano",
+        "hand": "Mano {count} de 10",
+        "your_turn": "Tu turno",
+        "waiting": "En espera del reparto",
+        "replay": "Repetición",
+        "you": "Tú",
+        "dealer": "Crupier",
+        "deal": "Repartir primera mano",
+        "next": "Repartir siguiente mano",
+        "deck": "Mazo",
+        "wins": "Victorias: {count}",
+        "ties": "Empates: {count}",
+        "ace_high": "Gana la carta más alta · as alto",
+        "hand_win": "Ganas la mano",
+        "hand_loss": "El crupier gana la mano",
+        "hand_tie": "Mano empatada",
+        "match_win": "Ganas la partida",
+        "match_loss": "El crupier gana la partida",
+        "match_draw": "Partida empatada"
       }
     },
     "fr": {
       "display_name": "Guerre de casino",
       "short_description": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement.",
       "game_logic_rules": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement.",
-      "game_ui_rules": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement.",
+      "game_ui_rules": "Touchez la pioche ou sélectionnez Distribuer la 1re manche. Votre carte apparaît, suivie automatiquement de celle du croupier. La table indique le résultat de la manche et le score. Sélectionnez Distribuer la manche suivante ou touchez à nouveau la pioche. Après la dixième manche, le résultat final et les deux cartes restent visibles.",
       "tutorial_strings": {
         "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Jouez seul dix manches contre un croupier automatique. Chaque manche utilise un jeu standard de 52 cartes fraîchement mélangé. La carte la plus haute gagne, avec les as en tête ; les rangs identiques font égalité. Le plus de manches gagnées après dix manches remporte la partie. Il n’y a pas de mises. Touchez la pioche une fois par manche : votre carte apparaît, puis celle du croupier se révèle automatiquement."
       },
@@ -1401,14 +1323,32 @@
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
         "server_message_6": "game over",
-        "server_deal_next_hand": "distribuez la prochaine manche"
+        "server_deal_next_hand": "distribuez la prochaine manche",
+        "hand": "Manche {count} sur 10",
+        "your_turn": "À vous de jouer",
+        "waiting": "En attente de la donne",
+        "replay": "Relecture",
+        "you": "Vous",
+        "dealer": "Croupier",
+        "deal": "Distribuer la 1re manche",
+        "next": "Distribuer la manche suivante",
+        "deck": "Pioche",
+        "wins": "Victoires : {count}",
+        "ties": "Égalités : {count}",
+        "ace_high": "La carte la plus forte gagne · as haut",
+        "hand_win": "Vous gagnez la manche",
+        "hand_loss": "Le croupier gagne la manche",
+        "hand_tie": "Manche nulle",
+        "match_win": "Vous gagnez la partie",
+        "match_loss": "Le croupier gagne la partie",
+        "match_draw": "Partie nulle"
       }
     },
     "de": {
       "display_name": "Casino War",
       "short_description": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt.",
       "game_logic_rules": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt.",
-      "game_ui_rules": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt.",
+      "game_ui_rules": "Tippe auf den Stapel oder wähle Erste Runde austeilen. Deine Karte erscheint zuerst, dann automatisch die Karte des Dealers. Der Tisch zeigt das Rundenergebnis und den Spielstand. Wähle Nächste Runde austeilen oder tippe erneut auf den Stapel. Nach Runde zehn bleiben Endergebnis und beide Karten sichtbar.",
       "tutorial_strings": {
         "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Spiele allein zehn Runden gegen einen automatischen Dealer. Jede Runde verwendet ein frisch gemischtes Standarddeck mit 52 Karten. Die höhere Karte gewinnt; Asse sind am höchsten, gleiche Werte ergeben ein Unentschieden. Wer nach zehn Runden mehr Rundensiege hat, gewinnt. Es gibt keine Einsätze. Tippe einmal pro Runde auf den Stapel: Deine Karte erscheint zuerst, dann wird die Dealerkarte automatisch aufgedeckt."
       },
@@ -1420,14 +1360,32 @@
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
         "server_message_6": "game over",
-        "server_deal_next_hand": "nächste Runde austeilen"
+        "server_deal_next_hand": "nächste Runde austeilen",
+        "hand": "Runde {count} von 10",
+        "your_turn": "Du bist dran",
+        "waiting": "Warten auf die Ausgabe",
+        "replay": "Wiedergabe",
+        "you": "Du",
+        "dealer": "Dealer",
+        "deal": "Erste Runde austeilen",
+        "next": "Nächste Runde austeilen",
+        "deck": "Stapel",
+        "wins": "Siege: {count}",
+        "ties": "Gleichstand: {count}",
+        "ace_high": "Höhere Karte gewinnt · Ass ist hoch",
+        "hand_win": "Du gewinnst die Runde",
+        "hand_loss": "Dealer gewinnt die Runde",
+        "hand_tie": "Runde unentschieden",
+        "match_win": "Du gewinnst das Spiel",
+        "match_loss": "Dealer gewinnt das Spiel",
+        "match_draw": "Spiel unentschieden"
       }
     },
     "pt": {
       "display_name": "Guerra de cassino",
       "short_description": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois.",
       "game_logic_rules": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois.",
-      "game_ui_rules": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois.",
+      "game_ui_rules": "Toque no baralho ou selecione Distribuir primeira mão. Sua carta aparece primeiro, e a do crupiê é revelada automaticamente. A mesa mostra o resultado da mão e o placar. Selecione Distribuir próxima mão ou toque no baralho novamente para continuar. Após a décima mão, o resultado final e as duas cartas permanecem na mesa.",
       "tutorial_strings": {
         "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "Jogue sozinho dez rodadas contra um dealer automático. Cada rodada usa um baralho padrão de 52 cartas recém-embaralhado. A carta mais alta vence; o ás é a mais alta e valores iguais empatam. Quem ganhar mais rodadas após dez rodadas vence a partida. Não há apostas. Toque no monte uma vez por rodada: sua carta aparece primeiro e a do dealer é revelada automaticamente depois."
       },
@@ -1439,14 +1397,32 @@
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
         "server_message_6": "game over",
-        "server_deal_next_hand": "distribua a próxima rodada"
+        "server_deal_next_hand": "distribua a próxima rodada",
+        "hand": "Mão {count} de 10",
+        "your_turn": "Sua vez",
+        "waiting": "Aguardando a distribuição",
+        "replay": "Repetição",
+        "you": "Você",
+        "dealer": "Crupiê",
+        "deal": "Distribuir primeira mão",
+        "next": "Distribuir próxima mão",
+        "deck": "Baralho",
+        "wins": "Vitórias: {count}",
+        "ties": "Empates: {count}",
+        "ace_high": "A carta mais alta vence · ás alto",
+        "hand_win": "Você vence a mão",
+        "hand_loss": "O crupiê vence a mão",
+        "hand_tie": "Mão empatada",
+        "match_win": "Você vence a partida",
+        "match_loss": "O crupiê vence a partida",
+        "match_draw": "Partida empatada"
       }
     },
     "zh": {
       "display_name": "赌场战争",
       "short_description": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。",
       "game_logic_rules": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。",
-      "game_ui_rules": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。",
+      "game_ui_rules": "点击牌堆或选择「发第一手牌」。先翻开你的牌，再自动翻开庄家的牌。牌桌会显示本手结果和当前比分。选择「发下一手牌」或再次点击牌堆继续。第十手结束后，最终结果和两张牌会留在牌桌上。",
       "tutorial_strings": {
         "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "单人进行十局，与自动庄家比牌。每局使用一副重新洗好的标准52张牌。点数较大的牌获胜，A最大，相同点数为平局。十局后赢得局数较多的一方获胜，局数相同则整场平局。本游戏没有下注。每局点击牌堆一次：先翻开你的牌，再自动翻开庄家的牌。"
       },
@@ -1458,14 +1434,32 @@
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
         "server_message_6": "game over",
-        "server_deal_next_hand": "发下一局的牌"
+        "server_deal_next_hand": "发下一局的牌",
+        "hand": "第 {count} 手，共 10 手",
+        "your_turn": "轮到你",
+        "waiting": "等待发牌",
+        "replay": "回放",
+        "you": "你",
+        "dealer": "庄家",
+        "deal": "发第一手牌",
+        "next": "发下一手牌",
+        "deck": "牌堆",
+        "wins": "胜：{count}",
+        "ties": "平：{count}",
+        "ace_high": "点数较高者胜，A 最大",
+        "hand_win": "你赢了这一手",
+        "hand_loss": "庄家赢了这一手",
+        "hand_tie": "这一手平局",
+        "match_win": "你赢了整局",
+        "match_loss": "庄家赢了整局",
+        "match_draw": "整局平局"
       }
     },
     "hi": {
       "display_name": "कैसीनो वॉर",
       "short_description": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।",
       "game_logic_rules": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।",
-      "game_ui_rules": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।",
+      "game_ui_rules": "गड्डी पर टैप करें या पहला हाथ बाँटें चुनें। पहले आपका पत्ता खुलेगा, फिर डीलर का पत्ता अपने आप खुलेगा। मेज़ पर हाथ का नतीजा और स्कोर दिखेंगे। आगे बढ़ने के लिए अगला हाथ बाँटें चुनें या गड्डी पर फिर टैप करें। दसवें हाथ के बाद अंतिम नतीजा और दोनों पत्ते मेज़ पर दिखते रहेंगे।",
       "tutorial_strings": {
         "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "स्वचालित डीलर के विरुद्ध अकेले दस हाथ खेलें। हर हाथ में 52 पत्तों की नई फेंटी हुई मानक गड्डी होती है। ऊँचे दर्जे का पत्ता जीतता है; इक्का सबसे ऊँचा है और बराबर दर्जे पर टाई होती है। दस हाथों के बाद अधिक हाथ जीतने वाला मैच जीतता है। कोई दाँव नहीं है। हर हाथ में गड्डी पर एक बार टैप करें: पहले आपका पत्ता खुलता है, फिर डीलर का पत्ता अपने आप खुलता है।"
       },
@@ -1477,14 +1471,32 @@
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
         "server_message_6": "game over",
-        "server_deal_next_hand": "अगला हाथ बाँटें"
+        "server_deal_next_hand": "अगला हाथ बाँटें",
+        "hand": "10 में से हाथ {count}",
+        "your_turn": "आपकी बारी",
+        "waiting": "पत्ते बाँटने का इंतज़ार",
+        "replay": "रीप्ले",
+        "you": "आप",
+        "dealer": "डीलर",
+        "deal": "पहला हाथ बाँटें",
+        "next": "अगला हाथ बाँटें",
+        "deck": "गड्डी",
+        "wins": "जीत: {count}",
+        "ties": "बराबरी: {count}",
+        "ace_high": "बड़ा पत्ता जीतता है · इक्का सबसे बड़ा",
+        "hand_win": "आपने यह हाथ जीता",
+        "hand_loss": "डीलर ने यह हाथ जीता",
+        "hand_tie": "यह हाथ बराबर रहा",
+        "match_win": "आपने मैच जीता",
+        "match_loss": "डीलर ने मैच जीता",
+        "match_draw": "मैच बराबर रहा"
       }
     },
     "ar": {
       "display_name": "حرب الكازينو",
       "short_description": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً.",
       "game_logic_rules": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً.",
-      "game_ui_rules": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً.",
+      "game_ui_rules": "اضغط على الرزمة أو اختر وزّع أوراق الجولة الأولى. تظهر ورقتك أولًا ثم تظهر ورقة الموزّع تلقائيًا. تعرض الطاولة نتيجة الجولة والنتيجة الإجمالية. اختر وزّع أوراق الجولة التالية أو اضغط على الرزمة مجددًا للمتابعة. بعد الجولة العاشرة تبقى النتيجة النهائية والورقتان ظاهرة على الطاولة.",
       "tutorial_strings": {
         "Tap the deck to flip your card. The dealer reveals automatically. Higher rank wins, with aces high. Tap the deck again for the next hand. Most wins over ten hands wins the game.": "العب بمفردك عشر جولات ضد موزّع آلي. تستخدم كل جولة مجموعة قياسية من 52 ورقة مخلوطة من جديد. تفوز الورقة الأعلى، والآس هو الأعلى، والرتب المتساوية تعادل. يفوز بالمباراة من يربح جولات أكثر بعد عشر جولات. لا توجد رهانات. اضغط على الرزمة مرة واحدة لكل جولة: تظهر ورقتك أولاً ثم تنكشف ورقة الموزّع تلقائياً."
       },
@@ -1496,7 +1508,25 @@
         "server_message_4": "dealer flip",
         "server_message_5": "next hand",
         "server_message_6": "game over",
-        "server_deal_next_hand": "وزّع الجولة التالية"
+        "server_deal_next_hand": "وزّع الجولة التالية",
+        "hand": "الجولة {count} من 10",
+        "your_turn": "دورك",
+        "waiting": "في انتظار توزيع الأوراق",
+        "replay": "إعادة العرض",
+        "you": "أنت",
+        "dealer": "الموزّع",
+        "deal": "وزّع أوراق الجولة الأولى",
+        "next": "وزّع أوراق الجولة التالية",
+        "deck": "الرزمة",
+        "wins": "الفوز: {count}",
+        "ties": "التعادل: {count}",
+        "ace_high": "الورقة الأعلى تفوز · الآس هو الأعلى",
+        "hand_win": "فزت بهذه الجولة",
+        "hand_loss": "فاز الموزّع بهذه الجولة",
+        "hand_tie": "تعادل في الجولة",
+        "match_win": "فزت بالمباراة",
+        "match_loss": "فاز الموزّع بالمباراة",
+        "match_draw": "انتهت المباراة بالتعادل"
       }
     }
   },

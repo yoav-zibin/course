@@ -22,12 +22,14 @@ def test_leave_uses_game_distribution_and_pays_exactly_once(api):
     preview = api.ok("POST", f"/matches/{match_id}/maybeLeave", as_user=bob)
     assert preview["pending_leave_payout"] == 3
     assert preview["pending_leave_ends_match"] is True
+    assert [p["rating"] for p in preview["players"]] == [1500, 1500]
     assert _balance(api, bob) == _balance(api, alice) == 0
     result = api.ok("POST", f"/matches/{match_id}/playerLeft", as_user=bob)
     assert result["status"] == "over"
     assert result["state"]["ended"] is True
     assert result["token_pot"] == 0
     assert result["token_payouts"] == {"0": 17, "1": 3}
+    assert [p["rating"] for p in result["players"]] == [1516, 1484]
     assert [p["kind"] for p in result["players"]] == ["human", "human"]
     assert result["players"][1]["active"] is False
     assert result["move_count"] == 1

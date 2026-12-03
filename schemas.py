@@ -703,6 +703,7 @@ class PlayerOut(BaseModel):
     # [Match.player_id_of]). Empty only for a seat-less construction.
     id: str = ""
     active: bool = True
+    rating: int | None = None
 
     @classmethod
     def of(cls, seat: Seat, player_id: str = "") -> "PlayerOut":

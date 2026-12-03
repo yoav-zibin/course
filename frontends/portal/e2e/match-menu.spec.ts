@@ -152,6 +152,7 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
     await page.getByTestId('match-menu-button').click();await expect(matchMenu(page)).toBeVisible();
     await expect(matchMenu(page).getByTestId('match-details').getByText(host.display_name,{exact:true})).toBeVisible();
     await expect(matchMenu(page).getByTestId('match-details').getByText(guest.display_name,{exact:true})).toBeVisible();
+    await expect(matchMenu(page).getByTestId('match-details').getByText('1500 Elo',{exact:true})).toHaveCount(2);
     await expect(matchMenu(page).getByRole('button',{name:'Games',exact:true})).toBeVisible();
     await expect(matchMenu(page).getByRole('button',{name:'Matches',exact:true})).toBeVisible();
     await matchMenu(page).getByRole('button',{name:'Leave match',exact:true}).click();

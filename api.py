@@ -31,7 +31,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter
 
 from game_platform.invariants import InvariantRequest, InvariantReport, check_invariants
-from game_platform import i18n, observability
+from game_platform import i18n, observability, ratings
 from game_platform.game_input_metrics import game_input_metrics
 from game_platform.models import Match, MatchStatus, User
 from game_platform.schemas import (
@@ -478,7 +478,8 @@ def campaign_link(platform: Platform, campaign_code: str) -> RedirectResponse:
 
 
 def _match_out(
-    platform: GamePlatform, match: Match, caller_id: str | None = None
+    platform: GamePlatform, match: Match, caller_id: str | None = None, *,
+    include_ratings: bool = True,
 ) -> MatchOut:
     """A match for the API, stamped with the platform's time (for speed-match
     countdowns). Multiplayer returns the caller's viewFor projection. Private
@@ -491,6 +492,19 @@ def _match_out(
         replace(match, state=platform.view_state(match, caller_id), single_player_state=snapshot),
         now=platform.now(),
     )
+    if include_ratings:
+        by_user = {}
+        for player in result.players:
+            user_id = player.user_id
+            if user_id is None:
+                continue
+            if user_id not in by_user:
+                try:
+                    user = platform.get_user(user_id)
+                    by_user[user_id] = user.game_ratings.get(match.game_id, ratings.INITIAL_RATING)
+                except NotFoundError:
+                    by_user[user_id] = None
+            player.rating = by_user[user_id]
     result.can_respond_to_rematch = (
         match.awaiting_rematch_confirmation and caller_id != match.owner_user_id
         and caller_id in match.reserved_for_user_ids

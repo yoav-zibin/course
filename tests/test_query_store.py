@@ -481,16 +481,15 @@ def test_list_matches_for_game_returns_only_that_games_matches(store):
 
 
 def test_idempotent_move_does_not_append_or_pay_twice(store):
+    from game_platform.tests.test_match_pot_refunds import paid_match
+
     api = api_for(store)
-    alice, bob = api.new_user("alice"), api.new_user("bob")
-    match = api.new_match(
-        owner=alice, game_id=api.new_game(owner=alice), joiners=[bob], start=True
-    )
+    match, alice, bob = paid_match(api)
     platform = api.client.app.state.platform
     args = dict(
         caller_id=alice,
         match_id=match,
-        move={"state": {"n": 1}, "turn_indices": [1]},
+        move={"turn_indices": None, "payouts": {alice: 10}},
         expected_move_count=0,
         request_id="first",
     )
@@ -500,6 +499,10 @@ def test_idempotent_move_does_not_append_or_pay_twice(store):
     with pytest.raises(ConflictError):
         platform.make_move(**{**args, "move": {"state": {"n": 2}, "turn_indices": [1]}})
     assert store.counts()["moves_total"] == 1
+    for user_id, balance, rating in ((alice, 15, 1516), (bob, 5, 1484)):
+        user = store.get_user(user_id)
+        assert user.token_balance == balance
+        assert user.game_ratings == {first.game_id: rating}
 
 
 def test_paginated_http_api_does_not_return_source_or_other_users_matches(store):
@@ -1155,11 +1158,13 @@ def test_merge_job_resumes_and_rewrites_everything(store):
         api.move(match, as_user=alice, next_turn=1, state={"pot": 1}).status_code == 201
     )
     source = store.get_user(alice)
-    store.put_user(replace(store.get_user(bob), token_balance=11))
+    store.put_user(replace(store.get_user(bob), token_balance=11,
+                           game_ratings={game: 1600, "other": 1620}))
     store.put_user(
         replace(
             source,
             token_balance=17,
+            game_ratings={game: 1616, "other": 1400},
             invited_by_user_id=carol,
             invited_via_match_id="carol-recruitment-match",
             linked_accounts=(
@@ -1195,7 +1200,9 @@ def test_merge_job_resumes_and_rewrites_everything(store):
     assert store.get_user(alice).linked_accounts == ()
     survivor = store.get_user(bob)
     assert survivor.token_balance == 28
+    assert survivor.game_ratings == {game: 1616, "other": 1620}
     assert store.get_user(alice).token_balance == 0
+    assert store.get_user(alice).game_ratings == {}
     assert [a.identifier for a in survivor.linked_accounts] == ["alice@example.com"]
     assert survivor.invited_by_user_id == carol
     assert store.find_linked_account("email", "alice@example.com").id == bob

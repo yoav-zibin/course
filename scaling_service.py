@@ -418,8 +418,8 @@ class ScalablePlatform(GamePlatform):
     def _schedule_computer_moves(self, match):
         self._schedule_match(match)
 
-    def _save(self, match):
-        saved = super()._save(match)
+    def _save(self, match, *, payout_order=None):
+        saved = super()._save(match, payout_order=payout_order)
         self._schedule_match(saved)
         return saved
 

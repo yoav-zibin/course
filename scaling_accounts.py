@@ -42,6 +42,7 @@ from dataclasses import replace
 from game_platform.move_history import MoveHistory
 from game_platform.models import TokenMovement
 from game_platform.query_store import MOVE_ADAPTER
+from game_platform.ratings import merge_ratings
 
 MERGE_STAGES = (
     "check_matches",
@@ -467,6 +468,7 @@ def _merge_finalize(store, job):
             key=lambda item: (item.created_at, item.id), reverse=True,
         ))[:100],
         token_balance=into.token_balance + source.token_balance,
+        game_ratings=merge_ratings(into.game_ratings, source.game_ratings),
         verified_login_bonus_granted=(
             into.verified_login_bonus_granted or source.verified_login_bonus_granted
         ),
@@ -501,6 +503,7 @@ def _merge_finalize(store, job):
                 linked_accounts=(),
                 replaced_user_ids=(),
                 token_balance=0,
+                game_ratings={},
                 notifications=(),
                 updated_at=_now(),
             )

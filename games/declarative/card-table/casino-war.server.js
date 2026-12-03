@@ -12,7 +12,10 @@ const game={
   const a=cwHigh(s.playerCard),b=cwHigh(s.dealerCard);
   if(a>b)s.playerWins++;else if(b>a)s.dealerWins++;else s.ties++;
   s.last_move={round:s.round,playerCard:s.playerCard,dealerCard:s.dealerCard};s.phase=s.round===10?'over':'result';
-  return s.phase==='over'?{state:s,turn:null,payouts:{[ctx.players[0].id]:ctx.pot||0}}:{state:s,turn:[ctx.players[0].id]};
+  if (s.phase !== 'over') return {state:s, turn:[pid]};
+  const outcome = s.playerWins === s.dealerWins ? {kind:'draw'} :
+    s.playerWins > s.dealerWins ? {kind:'win', winner_ids:[pid]} : {kind:'loss'};
+  return {state:s, turn:null, payouts:{[pid]:ctx.pot||0}, outcome};
  },
  computerMove(s){return {kind:s.phase==='deal'?'deal':'next'};},randomMove(s){return {kind:s.phase==='deal'?'deal':'next'};},
  viewFor(s){return {phase:s.phase,round:s.round,playerWins:s.playerWins,dealerWins:s.dealerWins,ties:s.ties,playerCard:s.playerCard===null?null:{rank:s.playerCard%13+1,suit:Math.floor(s.playerCard/13)},dealerCard:s.dealerCard===null?null:{rank:s.dealerCard%13+1,suit:Math.floor(s.dealerCard/13)},deckCount:s.deck.length,turn:0,winner:s.phase==='over'&&s.playerWins>s.dealerWins?0:null,last_move:s.last_move};}

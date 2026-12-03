@@ -3,6 +3,80 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Mehen v13, apply `mehen-v12.patch` to the authoring package pinned at
+v12 (`da9757af-4ab4-4e8e-88ae-eb06f1cec5b5`). Extract the server and UI code
+and UI instructions as `server.js`, `ui.js` and `ui_instructions.txt`.
+Serialize the UI's boards, piece types, strings and viewport, the approved
+examples and schemas (`unit_tests.json`), and the seven authored translations
+as sorted, two-space UTF-8 JSON. End each file with a newline and apply
+`patch -p1`.
+
+Both player rows show each piece's location and progress. Highlighted cards
+show the destination and play that move in one tap. The coil marks the last
+landing, with capture and bounce feedback. Finished pieces stay safe at the
+head and the safeguard settles on the 150th accepted move. The two-player
+three-piece race, bounce rule and automatic casting are the existing BuildPlay
+variant. The [publisher's simple reconstruction][mehen-simple] also races to
+the head; the [Egypt Exploration Society][mehen-ees] presents a reconstruction
+with a return journey and lions. Neither source establishes the ancient rules.
+
+[mehen-simple]: https://c.tabletopia.com/games/hyena/rules/mehen-eng/en
+[mehen-ees]: https://www.ees.ac.uk/resource/games-in-ancient-egypt.html
+
+For Gomoku v8, apply `gomoku-v7.patch` to the authoring package pinned
+at v7 (`da303ede-4a34-4176-a2a6-6bd4ba444a96`). Extract `server.js`,
+`ui.js` (the package's `ui_code`), `rules.txt`, and `ui_instructions.txt`
+as text. Serialize boards, piece types, strings, viewport, approved examples
+and schemas (`unit_tests.json`), and the seven authored translations as
+sorted, two-space UTF-8 JSON. End each file with a newline and apply
+`patch -p1`. Add the resulting `motion.json` to the UI package.
+
+The 9×9 board marks legal intersections, the active color, the latest stone
+and every stone on each winning line formed by the final move. Coral starts.
+Either side wins with five or more in a row in any direction along a row,
+column or diagonal. A filled board without a winner is a draw.
+[Gomocup freestyle rules](https://gomocup.org/detail-information/) ·
+[Allis et al., Go-Moku and Threat-Space Search](https://renju.se/rif/proof/Go-Moku.pdf)
+
+For Reversi v7, apply `reversi-v6.patch` to the authoring package pinned
+at v6 (`d8f87443-1508-4696-9aef-3d2ff285bbe9`). Extract the server code and
+UI code as `server.js` and `ui.js`, and the UI instructions as
+`ui_instructions.txt` with a trailing newline. Serialize boards, piece types,
+strings, viewport, unit tests and the seven authored translations as sorted,
+two-space UTF-8 JSON with a trailing newline. Add the new motion settings
+from `motion.json` to the UI package. The square board marks legal placements,
+the last disc and its flips. It shows both scores, the active color, forced
+passes and the final result. The [World Othello Federation rules][reversi-rules]
+match BuildPlay's fixed opening, automatic forced pass and disc-count
+outcome, with Coral and Mint as the two seat colors.
+
+[reversi-rules]: https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english
+
+For Toguz Korgool v8, apply `toguz-korgool-v7.patch` to the authoring
+package pinned at v7 (`81721e8f-747f-4815-9d9f-d86d224b2892`). Extract
+`server.js`, `ui.js` and `ui_instructions.txt` as text. Serialize the UI's
+assets, boards, piece types, strings and viewport, plus the approved examples
+and schemas, seven authored translations and public-state flag, as sorted,
+two-space UTF-8 JSON. The board identifies both kazans and the active seat,
+previews the last drop and records the last sow, capture and result.
+Pass-and-play opens directly on the public board. The computer accounts for
+the final sweep when choosing a move. The 600-move limit and sweep remain
+as specified by the published BuildPlay rules.
+Apply `toguz-korgool-v8-tutorial.patch` afterward to the sorted two-space
+UTF-8 `tutorial.json` and `translations.json`. This metadata update explains
+the single-ball move, tuz restrictions, end-of-game sweep and draw.
+
+For Guess Who v13, apply `guess-who-v12.patch` to the authoring package pinned
+at v12 (`3edeeff4-d411-4ed6-b6f3-4f38ae235492`). Extract the server and UI code,
+rules and UI instructions as text. Serialize the boards, piece types, strings,
+viewport, approved examples and schemas, and seven authored translations as
+sorted, two-space UTF-8 JSON. Decode the face assets to
+`portraits/face_<index>.svg` and add line breaks between adjacent SVG tags.
+After applying the patch, remove those line breaks and re-encode the SVGs into
+their original asset entries. The repair keeps each seat’s latest clue on
+its board, clarifies legal guesses and reveals the target at the end. The
+rules report the winner or draw separately from token settlement.
+
 For Kings in the Corner v4, export the pinned authoring package. Extract
 `server.js`, `ui.js`, `rules.txt` and `ui_instructions.txt` as text. Serialize
 the boards, piece types, viewport, strings, approved examples and schemas
@@ -44,6 +118,36 @@ the full-board draw and BuildPlay's 40-turn capture-free draw.
 For v9, apply `twelve-men-s-morris-v8.patch` to v8's `all_state_public.json`.
 The board, reserves, turn and move history are public to both players, so
 pass-and-play starts directly on the board and skips privacy handoffs.
+
+For Mastermind v6, apply `mastermind-v5.patch` to the authoring package
+pinned at v5 (`71f8e799-e946-4c85-9c0f-ab113778da95`). Extract the UI code
+as `ui.js` and instructions as `ui_instructions.txt`. Serialize the UI's
+boards, piece types, strings and viewport, plus the seven authored
+translations, as sorted, two-space UTF-8 JSON. The board offers four empty
+editable slots, a numbered palette, separate feedback counts, and a named
+turn and winner. The [publisher's rules][mastermind-rules] describe the
+four-peg, six-color code with repeats and two kinds of feedback. BuildPlay
+plays one round with fixed roles, automatic black/white feedback, and a
+ten-guess limit.
+
+For Mastermind v7, apply `mastermind-v6.patch` to v6's `ui.js`. Only the
+draft slots and palette colors accept board taps. The secret row, guess
+history and feedback counts remain available as display elements.
+
+[mastermind-rules]: https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2
+
+For Conquian v7, apply `conquian-v6.patch` to the authoring package pinned
+at v6 (`830f4b4e-7a8e-4600-ad9e-06866c125f9b`). Extract `server.js`,
+`ui.js`, `rules.txt` and `ui_instructions.txt` as text. Serialize boards,
+piece types, strings, viewport, approved examples and schemas
+(`unit_tests.json`), and the seven authored translations as sorted,
+two-space UTF-8 JSON. The repair shows both players’ melds and progress,
+highlights legal card actions, and reports the last play and result.
+Deals use the match seed. Runs use a low Ace and put Jack after 7.
+The existing offer-and-pass flow and fixed meld groups are preserved.
+
+For Conquian v8, apply `conquian-v7.patch` to v7’s `ui.js` to keep the
+seat panels, stock and empty slot read-only.
 
 The [match outcome catalog](match-outcomes.json) records the pinned source and
 terminal result rule for each candidate. `tools/update_game_outcomes.py`
@@ -1181,3 +1285,240 @@ pot. BuildPlay retains a single deal for two players with French suits and
 traditional four-suit primiera scoring.
 [Modiano rules](https://www.modiano.it/en/game/scopa/) ·
 [IELLO rulebook](https://iellogames.com/wp-content/uploads/2025/03/Scopa_Rulebook_EN_V06.pdf)
+
+For Lantern Quay v4 (`5ee31421-4059-4a2c-83f8-54deeb5cd5cb`), export the
+pinned v3 authoring package. Extract `server.js`, `ui.js` (the package's
+`ui_code`) and `ui_instructions.txt` as text. Serialize boards, piece types,
+strings, viewport, the approved examples and schemas (`unit_tests.json`),
+and the seven authored translations as sorted two-space UTF-8 JSON. Decode the
+`bg` and `ring` assets to SVG files and add line breaks between adjacent tags.
+End each file with a newline, apply `lantern-quay-v3.patch` with `patch -p1`,
+and encode the resulting SVG files as data URIs for their original asset entries.
+
+The board shows legal claims as marked berths and numbered buttons, identifies
+the active captain and berth, and shows cash, berth values, action feedback and
+the final result. The rules retain the amount of a failed dispatch payment so
+the result can show the unpaid bill. Lantern Quay is BuildPlay's 24-space
+harbor variant, with one die, mandatory purchases, paired-berth fees, dispatches,
+customs passes, and a cash-first result at the first unpaid bill.
+[Published Lantern Quay v3](https://buildplay.fun/games/5ee31421-4059-4a2c-83f8-54deeb5cd5cb/versions/3) ·
+[Hasbro's Monopoly rules](https://www.hasbro.com/common/documents/dad288661c4311ddbd0b0800200c9a66/8A23D51B5056900B10D5D32DB7705A7D.pdf#page=3)
+
+For Chase the Ace v3 (`bcac053c-a452-49e7-8736-899302470e31`), export the
+pinned authoring package. Extract `server.js`, `ui.js` (the package's
+`ui_code`), `rules.txt`, and `ui_instructions.txt` as text. Serialize
+`boards.json`, `piece_types.json`, `strings.json`, `viewport.json`, the
+approved examples and schemas (`unit_tests.json`), and the seven authored
+translations (`translations.json`) as sorted two-space UTF-8 JSON. End each
+file with a newline and apply `chase-the-ace-v3.patch` with `patch -p1` to
+build v4.
+
+The shorter table shows the active seat, named actions, lives, the previous
+showdown, and both cards at the end. King-block feedback survives the end of
+the round. New deals use the platform's match randomness to keep other
+players' cards private. BuildPlay gives two players three lives, alternates
+the opener, allows either player to swap with the other, and declares a
+draw if both lose their last life on the same round.
+[Published Chase the Ace v3](https://buildplay.fun/games/bcac053c-a452-49e7-8736-899302470e31/versions/3) ·
+[Pagat's Cuckoo rules and tie variants](https://www.pagat.com/cuckoo/cuckoo.html)
+
+For Laser Reflection v2, apply `laser-reflection-v1.patch` to the authoring
+package pinned at v1 (`98088c5e-94f1-4509-b591-e49ab5811b2b`). Extract the UI
+code as `ui.js` and the instructions as `ui_instructions.txt`. Serialize the
+boards, piece types, strings, viewport and seven authored translations as
+sorted, two-space UTF-8 JSON. The board highlights legal edits, marks matching
+clues with checks, and traces beams through to their exits. Players can review
+their own locked puzzle. The published two-player, fixed-stock rules and
+200-edit cutoff are preserved. See [Board Game Arena's Reflection guide] for
+the underlying optics and clue meanings.
+
+[Board Game Arena's Reflection guide]: https://en.doc.boardgamearena.com/Gamehelplaserreflection
+
+For Casino War v5, use the [current Casino War source](../declarative/card-table/casino-war.json)
+or apply `casino-war-v4.patch` with `patch -p1` to the v4 authoring package.
+Extract `server.js`, `ui.js` and `ui_instructions.txt` as text. Serialize
+the boards, viewport, piece types, strings, existing approved examples and
+schemas (`unit_tests.json`), and seven authored translations as sorted, two-space
+UTF-8 JSON. End each file with a newline.
+
+The solo game shows whose turn it is, labels the deal action, and keeps both
+cards, the hand result and the scoreboard visible through match end and replay.
+The server reports a win, loss or draw at hand ten. BuildPlay uses a fresh
+52-card deck per hand and counts equal ranks as tied hands.
+[Published BuildPlay variant](https://buildplay.fun/games/31cf7a90-88fd-4ace-94f5-099337eea572/versions/4)
+· [New York State Gaming Commission Casino War rules](https://gaming.ny.gov/subchapter-b-casino-gaming-parts-5300-5330#page=352)
+
+For Bo Bing v5 (`17611851-ae1f-4420-b479-fda58a057b08`), export the pinned
+v4 authoring package. Extract `ui.js` (the package's `ui_code`) and
+`ui_instructions.txt` as text. Serialize the boards, piece types, strings,
+viewport and seven authored translations as sorted two-space UTF-8 JSON.
+End each file with a newline and apply `bo-bing-v4.patch` with `patch -p1`.
+
+The compact bowl shows six dice in two rows. The scoreboard names the
+active player, and the last roll shows who rolled, the combination and the
+points it added. The final roll and winner stay visible in replay. BuildPlay
+uses the existing two-player race to 30 with one six-dice roll per turn
+and a fixed scoring table headed by four 4s and two 1s.
+[Published BuildPlay variant](https://buildplay.fun/games/17611851-ae1f-4420-b479-fda58a057b08/versions/4) ·
+[Licheng District traditional rules](https://www.qzlc.gov.cn/zwgk/qzbm/wtly/whly/mjms/201401/t20140121_1340869.htm) ·
+[Gold Cup Games scorecard](https://www.goldcup.games/bo-bing-bobng-mooncakes-game-bangyan-poah-ching-goan-pian-poah-tiong-chhiu/)
+
+For Mangala v9 (`e7cb30e7-649f-4ea8-be24-5e45e1d71ecd`), export the
+authoring package pinned at v8. Extract `server.js`, `ui.js` (the package's
+`ui_code`), and `ui_instructions.txt` as text. Serialize the boards, viewport,
+piece types, strings, approved examples and schemas (`unit_tests.json`),
+and seven authored translations as sorted two-space UTF-8 JSON. End each file
+with a newline and apply `mangala-v8.patch` with `patch -p1`.
+
+The compact board identifies the active player, legal pits, and row scores.
+Tapping a marked pit sows its stones. The final drop and captured pits stay
+marked through replay and the result. The rules report a winner on departure.
+BuildPlay uses 48 stones, alternating turns, and classic two-or-four backward
+chain captures on either side, with row scoring when the next side is empty
+or the 400-move limit is reached.
+[Published v8](https://buildplay.fun/games/e7cb30e7-649f-4ea8-be24-5e45e1d71ecd/versions/8)
+· [Digital Ludeme Project's historical record](https://ludii.games/data.php?keyword=Turkey)
+· [Turkish Traditional Sports Federation tournament rules](https://shgm.gsb.gov.tr/Public/images/SGM/Federasyon/22116mangala.pdf#page=6)
+
+For Tidepool Atlas v4, use the [current source](../declarative/tidepool_atlas.json)
+or export the v3 authoring package pinned at
+`2b51928a-f21c-44eb-b47e-9faef2016dca`. Extract `ui.js` and
+`ui_instructions.txt` as text. Serialize the UI assets, boards, piece types,
+strings and viewport, plus the seven authored translations, as sorted
+two-space UTF-8 JSON using the field names as filenames. End each file with
+a newline and apply `tidepool-atlas-v3.patch` with `patch -p1`.
+
+The chart shows the current surveyor, flag, points and blank samples.
+Tile placement previews cover both habitats, and marked rings show how many
+edges match. Deep Vents keeps inspected faces private and marks the selected
+sample before drawing the second. The seven-survey, 2–4 player reef variant
+retains its scoring and optional Deep Vents rules.
+[Published v3](https://buildplay.fun/games/2b51928a-f21c-44eb-b47e-9faef2016dca/versions/3)
+· [Blue Orange's Dragomino rulebook](https://blueorangegames.eu/wp-content/uploads/2020/04/Dragomino-Rules-EN.pdf)
+
+For Beacon Blackout v4 (`775281a7-70ca-4314-bf37-4a6ea12fdd33`), export
+the pinned v3 authoring package. Extract `server.js` and `ui.js` as stored
+and write `ui_instructions.txt` with a trailing newline. Serialize the boards,
+piece types, strings, viewport and seven authored translations as sorted,
+two-space UTF-8 JSON with a trailing newline. Decode the `bg` and `ring`
+assets as SVG, add a newline between adjacent tags and at the end of each
+file, and apply `beacon-blackout-v3.patch` with `patch -p1`. Re-encode the
+four SVGs without the added newlines as base64 `image/svg+xml` data URIs
+under their filename stems in the UI's assets. Restore the text and JSON
+fields to the package, removing the trailing newline from the instructions.
+
+Setup and each turn show the active engineer and the next available action.
+The board distinguishes reachable fresh stations, held sensors, selected
+profiles and profiles that can be ruled out. The end screen identifies the
+faulty relay. Inspections require a face-down profile. Computer teammates
+identify the fault when the team's signals leave one possible relay.
+BuildPlay retains its cooperative relay theme, three storm speeds, movement
+within the sensor total and memory-based signal review.
+[Published v3](https://buildplay.fun/games/775281a7-70ca-4314-bf37-4a6ea12fdd33/versions/3)
+· [Gamewright's Outfoxed! rules](https://gamewright.com/pdfs/Rules/OutFoxed-Rules-English.pdf)
+
+For Nine Stars v5 (`ec8c2782-50aa-4f5d-a345-784ae7b3ce70`), export the
+authoring package pinned at v4. Extract the UI code as `ui.js`. Serialize
+the boards, piece types, strings, viewport, public-state flag and seven
+authored translations as sorted, two-space UTF-8 JSON with trailing
+newlines. Apply `nine-stars-v4.patch` with `patch -p1` and restore those
+fields to the authoring package.
+
+The compact board highlights selectable stars, shows whose turn it is,
+and previews the star value and line bonus before confirmation. Gold and
+Blue have distinct symbols. The scoreboard separates the line bonus from
+the total, and an early ending has its own status. The two players claim
+all nine weighted stars and earn +2 per completed line.
+[Published v4 rules](https://buildplay.fun/games/ec8c2782-50aa-4f5d-a345-784ae7b3ce70/versions/4)
+· [AtCoder's related Weighted Tic-Tac-Toe rules](https://atcoder.jp/contests/abc349/tasks/abc349_e?lang=en)
+
+For Tidepool Atlas v5, apply `tidepool-atlas-v4.patch` to the pinned v4
+authoring package using the same extracted files. The marked ring places
+the tile in one tap. Its arrow points toward the second habitat, and the
+number shows how many edges match.
+
+For Aurora Stations v9, export the pinned v8 authoring package for
+`ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f`. Write the UI code to `ui.js`
+and serialize the piece types, strings and seven authored translations as
+sorted two-space UTF-8 JSON. Apply `aurora-stations-v8.patch` with `patch -p1`
+and restore the four files to their package fields.
+
+The board gives the opening roll its own button, enlarges the build and storm
+targets, shows material changes alongside crew inventories and explains forced
+storm moves and free builds. Numbered exchange slots distinguish offers with
+the same material. The result shows the winning crew and seven completed
+stations. BuildPlay uses orbital maps for two to four crews, a storm, linked
+relays and stations, and the research leader's observatory bonus.
+[Published v8](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/8)
+· [CATAN Junior publisher rules](https://www.catan.com/sites/default/files/2026-03/catan_junior_rules_2ndEd_2600316.pdf)
+
+For Cablecar Couriers v4 (`7ce0ab88-dd8c-42bc-992d-6859e1efebd0`), export
+the authoring package pinned at v3. Write the UI code to `ui.js`. Serialize
+the UI assets, piece types and strings plus the top-level translations and
+UI instructions to `assets.json`, `piece_types.json`, `strings.json`,
+`translations.json` and `ui_instructions.json`. Use sorted two-space UTF-8
+JSON with trailing newlines. Apply `cablecar-couriers-v3.patch` with
+`patch -p1` and restore those fields to the authoring package.
+
+Setup identifies both the active crew and the chosen starter. Players tap
+legal couriers or select the shelter or trolley to see its destinations.
+The board identifies the start and summit, shows the last route and credits
+each winning crew. BuildPlay keeps its short and long lines for two to four
+crews, the shelter-assisted finishes and shared victories.
+[Published v3](https://buildplay.fun/games/7ce0ab88-dd8c-42bc-992d-6859e1efebd0/versions/3)
+· [Zoch’s Spinderella rules](https://cdn.simba-dickie-group.de/downloads/601105077/601105077_Spinderella_Regel-online_DE-EN-FR-IT.pdf)
+
+For Thirty-one v9 (`0b35477f-4419-409d-b20e-328ecd839b02`), export the v8
+authoring package. Write its server code, UI code and UI instructions to
+`server.js`, `ui.js` and `ui_instructions.txt`. Serialize the boards, piece
+types, strings, viewport, approved examples and schemas (`unit_tests.json`),
+and seven authored translations as sorted two-space UTF-8 JSON. End each
+file with a newline, apply `thirty-one-v8.patch` with `patch -p1` and restore
+the fields to the package.
+
+The compact table identifies the active player, labels legal draw sources,
+marks the drawn card, distinguishes the best possible four-card score from
+the three-card hand score, and reveals both scores at showdown. New deals
+use the platform's seeded randomness and report a winner for an opening
+blitz. BuildPlay plays one two-player Scat round with 30.5 for three of a
+kind, a stand option after a knock, a showdown on stock exhaustion and a
+draw on equal scores.
+[Published v8](https://buildplay.fun/games/0b35477f-4419-409d-b20e-328ecd839b02/versions/8)
+· [Pagat's draw-and-discard Scat rules](https://www.pagat.com/draw/scat.html)
+· [Bicycle's widow variant](https://bicyclecards.com/how-to-play/thirty-one/)
+
+For SOS v5 (`fe2ca717-19c3-4ab0-be80-4c11d869f1ff`), export the v4
+authoring package. Write the server code, UI code and UI instructions to
+`server.js`, `ui.js` and `ui_instructions.txt`. Serialize the UI's boards,
+piece types, strings and viewport, plus the approved examples and schemas
+(`unit_tests.json`) and the seven authored translations, as sorted two-space
+UTF-8 JSON. End each file with a newline and apply `sos-v4.patch` with
+`patch -p1`. Restore the changed fields and add `assets.json` as the UI's
+assets.
+
+The board shows whose turn it is, offers S and O above the legal cells, and
+marks the latest placement, newly scored lines, and both final scores. The
+computer avoids creating immediate scoring opportunities for its opponent
+when it has a safer non-scoring move. BuildPlay plays two-player General SOS
+on a fixed 7×7 board. Every completed SOS scores a point and earns another
+turn if a square remains. High score wins and equal scores draw.
+[Published v4](https://buildplay.fun/games/fe2ca717-19c3-4ab0-be80-4c11d869f1ff/versions/4)
+· [Just Paper Games' General SOS rules](https://justpapergames.com/games/sos/)
+· [Museums Victoria's archive of a traditional SOS variant](https://museumsvictoria.com.au/media/3794/australian-childrens-folklore-issue13-nov1987.pdf#page=7)
+
+For Mancala (Kalah) v8 (`96189029-0cf8-401e-8320-50e08458cfe9`), export
+the pinned v7 authoring package. Write `server.js`, `ui.js`, `rules.txt`
+and `ui_instructions.txt` as text. Serialize the boards, piece types, strings,
+viewport, approved examples and schemas (`unit_tests.json`), and seven
+authored translations as sorted two-space UTF-8 JSON. End each file with a
+newline, apply `mancala-kalah-v7.patch` with `patch -p1`, and restore the
+fields to the package.
+
+The compact board names the active player, highlights selectable pits, shows
+sowing direction, marks the start and landing of the last move, and identifies
+captures, bonus turns and final store totals. The four-stone Kalah rules keep
+Player 1 as the starter, require stones opposite for capture, and immediately
+sweep stones to their owners when either row empties.
+[Published v7](https://buildplay.fun/games/96189029-0cf8-401e-8320-50e08458cfe9/versions/7)
+· [Jaques of London’s Kalah rules](https://www.jaqueslondon.co.uk/blogs/posts/how-to-play-mancala-rules-setup-history)
+· [Kalah Online’s capture and sweep rules](https://kalahonline.com/)
