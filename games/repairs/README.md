@@ -5729,3 +5729,22 @@ A king next to the castle requires three attackers. A corner escape resolves
 captures on the winning move, and a blockade takes precedence over the draw
 cap. The board shows the active side, playable pieces, centered destinations,
 the last slide and captures, and the reason for the result.
+
+### The Fox in the Forest v2
+
+Export [pinned v1](https://buildplay.fun/games/16f8faec-a6f1-4313-aaae-b34321c78c16/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `examples.json` from
+the authoring `unit_tests`. Use LF endings, sorted two-space UTF-8 JSON, and
+final newlines. Apply [fox-in-the-forest-v1.patch](fox-in-the-forest-v1.patch)
+with `patch -p1` and reassemble with the original import fields. Regenerate the
+authored reducer with `python3 tools/build_archived_trick_games.py fox_in_the_forest`.
+
+The [Foxtrot Games rulebook and tutorial](https://foxtrotgames.com/forest/tutorial/)
+and [publisher FAQ](https://foxtrotgames.com/forest/faq/) explain follow-suit,
+the odd-rank abilities, and when a new decree takes effect. BuildPlay keeps
+its fixed three-round, two-seat match and final-round points tiebreak.
+The board highlights legal cards, distinguishes the three suits, explains
+the current decision, and carries the last trick and points across a redeal.
+A Fox played from an emptying hand advances play immediately because there
+is no card to exchange.
