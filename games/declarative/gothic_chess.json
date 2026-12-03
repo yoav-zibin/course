@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.",
+  "rules": "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.</p>",
-    "text": "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw."
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.</p>",
+    "text": "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight."
   },
   "images": [
     {
@@ -145,13 +145,18 @@
           ],
           "ep": 50,
           "history": [
-            "-4,-2,-3,-5,-7,-6,-8,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,4,2,3,5,7,6,8,3,2,4/1/15/50"
+            "-4,-2,-3,-5,-7,-6,-8,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,4,2,3,5,7,6,8,3,2,4/1/15/-1"
           ],
           "over": false,
           "quiet": 0,
           "rights": 15,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 60,
+            "promote": 0,
+            "to": 40
+          }
         },
         "expected_turn": [
           "u2"
@@ -242,7 +247,12 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 60,
+            "promote": 0,
+            "to": 40
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -471,7 +481,12 @@
             }
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 60,
+            "promote": 0,
+            "to": 40
+          }
         },
         "images": [
           {
@@ -1027,7 +1042,12 @@
           "quiet": 0,
           "rights": 11,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 44,
+            "promote": 0,
+            "to": 34
+          }
         },
         "expected_turn": [
           "u2"
@@ -1118,7 +1138,12 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 44,
+            "promote": 0,
+            "to": 34
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1337,7 +1362,12 @@
             }
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 44,
+            "promote": 0,
+            "to": 34
+          }
         },
         "images": [
           {
@@ -2011,7 +2041,13 @@
           "quiet": 8,
           "rights": 11,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 31,
+            "promote": 0,
+            "to": 10
+          },
+          "result": "repetition"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2100,7 +2136,13 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 31,
+            "promote": 0,
+            "to": 10
+          },
+          "result": "repetition"
         },
         "expected_view_of_other": {
           "board": [
@@ -2188,7 +2230,13 @@
           "check": false,
           "legal": [],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "from": 31,
+            "promote": 0,
+            "to": 10
+          },
+          "result": "repetition"
         },
         "images": [
           {
@@ -2866,6 +2914,43 @@
           },
           "maxItems": 2,
           "type": "array"
+        },
+        "lastMove": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promote": {
+              "maximum": 8,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "promote"
+          ],
+          "type": "object"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "checkmate",
+            "stalemate",
+            "fifty_move",
+            "move_limit",
+            "repetition",
+            "material"
+          ]
         }
       },
       "required": [
@@ -2938,6 +3023,43 @@
           },
           "maxItems": 2,
           "type": "array"
+        },
+        "lastMove": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promote": {
+              "maximum": 8,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "promote"
+          ],
+          "type": "object"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "checkmate",
+            "stalemate",
+            "fifty_move",
+            "move_limit",
+            "repetition",
+            "material"
+          ]
         }
       },
       "required": [
@@ -2950,13 +3072,13 @@
       "type": "object"
     }
   },
-  "server_code": "const gothic=\"gothic\"===\"gothic\";\nconst N=gothic?10:9, H=gothic?8:9;\nconst home=gothic?[4,2,3,5,7,6,8,3,2,4]:[4,2,3,5,6,7,3,2,4];\nconst kingFile=home.indexOf(6);\nconst castleDist=gothic?3:2;\nconst side=p=>p>0?0:1;\nfunction attacks(board,from,to){\n  const p=board[from], kind=Math.abs(p);\n  const dx=to%N-from%N,dy=Math.floor(to/N)-Math.floor(from/N);\n  const x=Math.abs(dx),y=Math.abs(dy);\n  if(!x&&!y)return false;\n  if(kind===1)return x===1&&dy===(p>0?-1:1);\n  if(kind===2)return x*y===2;\n  if(kind>=7&&x*y===2)return true;\n  if(kind===6)return x<=1&&y<=1;\n  if((kind===3||kind===8)&&x!==y||(kind===4||kind===7)&&x&&y||kind===5&&x&&y&&x!==y)return false;\n  const step=Math.sign(dx)+N*Math.sign(dy);\n  for(let i=from+step;i!==to;i+=step)if(board[i])return false;\n  return true;\n}\nfunction checked(board,seat){\n  const king=board.indexOf(seat===0?6:-6);\n  return board.some((p,i)=>p&&side(p)!==seat&&attacks(board,i,king));\n}\nfunction changed(board,move,ep){\n  const next=[...board],p=next[move.from];\n  next[move.to]=move.promote?Math.sign(p)*move.promote:p;\n  next[move.from]=0;\n  if(Math.abs(p)===1&&move.to===ep&&!board[move.to])next[move.to+Math.sign(p)*N]=0;\n  if(Math.abs(p)===6&&Math.abs(move.to-move.from)===castleDist){\n    const direction=Math.sign(move.to-move.from);\n    const rook=Math.floor(move.from/N)*N+(direction>0?N-1:0);\n    next[move.to-direction]=next[rook];\n    next[rook]=0;\n  }\n  return next;\n}\nfunction legal(board,seat,rights,ep){\n  const moves=[],direction=seat===0?-N:N;\n  for(let from=0;from<N*H;from++){\n    const p=board[from];\n    if(!p||side(p)!==seat)continue;\n    for(let to=0;to<N*H;to++){\n      const dest=board[to];\n      if(dest&&(side(dest)===seat||Math.abs(dest)===6))continue;\n      const pawn=Math.abs(p)===1, file=from%N, row=Math.floor(from/N);\n      let ok=pawn&&!dest&&to!==ep?to===from+direction||\n        row===(seat===0?H-2:1)&&to===from+2*direction&&!board[from+direction]:attacks(board,from,to);\n      if(!ok&&Math.abs(p)===6&&row===(seat===0?H-1:0)&&file===kingFile&&\n        Math.abs(to-from)===castleDist&&!dest){\n        const dx=Math.sign(to-from),rookFile=dx>0?N-1:0,rook=row*N+rookFile;\n        const flag=1<<(seat*2+Number(dx>0));\n        ok=Boolean(rights&flag)&&board[rook]===Math.sign(p)*4&&!checked(board,seat);\n        for(let i=from+dx;ok&&i!==rook;i+=dx){\n          if(board[i])ok=false;\n          if(Math.abs(i-from)<castleDist){\n            const step=[...board];step[from]=0;step[i]=p;\n            if(checked(step,seat))ok=false;\n          }\n        }\n      }\n      if(!ok)continue;\n      const promotions=pawn&&Math.floor(to/N)===(seat===0?0:H-1)?\n        (gothic?[5,4,3,2,7,8]:[5,4,3,2,7]):[0];\n      for(const promote of promotions){\n        const move={from,to,promote};\n        if(!checked(changed(board,move,ep),seat))moves.push(move);\n      }\n    }\n  }\n  return moves;\n}\nfunction finish(state,ctx){\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const state={board:[...home.map(p=>-p),...Array(N).fill(-1),...Array(N*(H-4)).fill(0),...Array(N).fill(1),...home],\n      seat:0,rights:15,ep:-1,quiet:0,history:[],winners:[],over:false};\n    state.history.push([state.board.join(\",\"),0,15,-1].join(\"/\"));\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==3||s.over||ctx.players[s.seat].id!==id||\n      !legal(s.board,s.seat,s.rights,s.ep).some(move=>move.from===m.from&&move.to===m.to&&move.promote===m.promote))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const board=changed(s.board,m,s.ep),seat=1-s.seat,piece=Math.abs(s.board[m.from]);\n    let rights=s.rights;\n    if(piece===6)rights&=~(3<<(s.seat*2));\n    for(const [i,square] of [(H-1)*N,H*N-1,0,N-1].entries()){\n      if(m.from===square||m.to===square)rights&=~(1<<i);\n    }\n    const ep=piece===1&&Math.abs(m.from-m.to)===2*N?(m.from+m.to)/2:-1;\n    const quiet=s.board[m.to]||Math.abs(s.board[m.from])===1?0:s.quiet+1;\n    const position=[board.join(\",\"),seat,rights,ep].join(\"/\");\n    const history=[...(quiet?s.history:[]),position];\n    const state={board,seat,rights,ep,quiet,history,winners:[],over:false};\n    if(!legal(board,seat,rights,ep).length){\n      state.over=true;\n      if(checked(board,seat))state.winners=[s.seat];\n    }else if(quiet>=100||ctx.move_count>=159||history.filter(key=>key===position).length>=3||\n      board.filter(p=>p&&Math.abs(p)!==6).length===0){\n      state.over=true;\n    }\n    return state.over?finish(state,ctx):{state,turn:[ctx.players[seat].id]};\n  },\n  viewFor(s,id,ctx){\n    return {board:s.board,seat:s.seat,winners:s.winners,check:checked(s.board,s.seat),\n      legal:!s.over&&ctx.players[s.seat].id===id?legal(s.board,s.seat,s.rights,s.ep):[]};\n  },\n  computerMove(s){\n    const values=[0,10,31,33,50,90,0,83,68];\n    const points=m=>{\n      const next=changed(s.board,m,s.ep);\n      return values[Math.abs(s.board[m.to])]+values[m.promote]-\n        (next.some((piece,index)=>piece&&side(piece)!==s.seat&&attacks(next,index,m.to))?values[Math.abs(next[m.to])]:0)+\n        Number(checked(next,1-s.seat))*2;\n    };\n    return legal(s.board,s.seat,s.rights,s.ep).map(m=>[m,points(m)]).sort((a,b)=>b[1]-a[1])[0][0];\n  },\n  randomMove(s,id,ctx){\n    const moves=legal(s.board,s.seat,s.rights,s.ep);\n    return moves[Math.floor(ctx.random()*moves.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const N=10, H=8;\nconst home=[4,2,3,5,7,6,8,3,2,4];\nconst kingFile=home.indexOf(6);\nconst castleDist=3;\nconst side=p=>p>0?0:1;\nfunction attacks(board,from,to){\n  const p=board[from], kind=Math.abs(p);\n  const dx=to%N-from%N,dy=Math.floor(to/N)-Math.floor(from/N);\n  const x=Math.abs(dx),y=Math.abs(dy);\n  if(!x&&!y)return false;\n  if(kind===1)return x===1&&dy===(p>0?-1:1);\n  if(kind===2)return x*y===2;\n  if(kind>=7&&x*y===2)return true;\n  if(kind===6)return x<=1&&y<=1;\n  if((kind===3||kind===8)&&x!==y||(kind===4||kind===7)&&x&&y||kind===5&&x&&y&&x!==y)return false;\n  const step=Math.sign(dx)+N*Math.sign(dy);\n  for(let i=from+step;i!==to;i+=step)if(board[i])return false;\n  return true;\n}\nfunction checked(board,seat){\n  const king=board.indexOf(seat===0?6:-6);\n  return board.some((p,i)=>p&&side(p)!==seat&&attacks(board,i,king));\n}\nfunction changed(board,move,ep){\n  const next=[...board],p=next[move.from];\n  next[move.to]=move.promote?Math.sign(p)*move.promote:p;\n  next[move.from]=0;\n  if(Math.abs(p)===1&&move.to===ep&&!board[move.to])next[move.to+Math.sign(p)*N]=0;\n  if(Math.abs(p)===6&&Math.abs(move.to-move.from)===castleDist){\n    const direction=Math.sign(move.to-move.from);\n    const rook=Math.floor(move.from/N)*N+(direction>0?N-1:0);\n    next[move.to-direction]=next[rook];\n    next[rook]=0;\n  }\n  return next;\n}\nfunction legal(board,seat,rights,ep){\n  const moves=[],direction=seat===0?-N:N;\n  for(let from=0;from<N*H;from++){\n    const p=board[from];\n    if(!p||side(p)!==seat)continue;\n    for(let to=0;to<N*H;to++){\n      const dest=board[to];\n      if(dest&&(side(dest)===seat||Math.abs(dest)===6))continue;\n      const pawn=Math.abs(p)===1, file=from%N, row=Math.floor(from/N);\n      let ok=pawn&&!dest&&to!==ep?to===from+direction||\n        row===(seat===0?H-2:1)&&to===from+2*direction&&!board[from+direction]:attacks(board,from,to);\n      if(!ok&&Math.abs(p)===6&&row===(seat===0?H-1:0)&&file===kingFile&&\n        Math.abs(to-from)===castleDist&&!dest){\n        const dx=Math.sign(to-from),rookFile=dx>0?N-1:0,rook=row*N+rookFile;\n        const flag=1<<(seat*2+Number(dx>0));\n        ok=Boolean(rights&flag)&&board[rook]===Math.sign(p)*4&&!checked(board,seat);\n        for(let i=from+dx;ok&&i!==rook;i+=dx){\n          if(board[i])ok=false;\n          if(Math.abs(i-from)<castleDist){\n            const step=[...board];step[from]=0;step[i]=p;\n            if(checked(step,seat))ok=false;\n          }\n        }\n      }\n      if(!ok)continue;\n      const promotions=pawn&&Math.floor(to/N)===(seat===0?0:H-1)?\n        [5,4,3,2,7,8]:[0];\n      for(const promote of promotions){\n        const move={from,to,promote};\n        if(!checked(changed(board,move,ep),seat))moves.push(move);\n      }\n    }\n  }\n  return moves;\n}\nfunction finish(state,ctx){\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const state={board:[...home.map(p=>-p),...Array(N).fill(-1),...Array(N*(H-4)).fill(0),...Array(N).fill(1),...home],\n      seat:0,rights:15,ep:-1,quiet:0,history:[],winners:[],over:false};\n    state.history.push([state.board.join(\",\"),0,15,-1].join(\"/\"));\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==3||s.over||ctx.players[s.seat].id!==id||\n      !legal(s.board,s.seat,s.rights,s.ep).some(move=>move.from===m.from&&move.to===m.to&&move.promote===m.promote))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const board=changed(s.board,m,s.ep),seat=1-s.seat,piece=Math.abs(s.board[m.from]);\n    let rights=s.rights;\n    if(piece===6)rights&=~(3<<(s.seat*2));\n    for(const [i,square] of [(H-1)*N,H*N-1,0,N-1].entries()){\n      if(m.from===square||m.to===square)rights&=~(1<<i);\n    }\n    const ep=piece===1&&Math.abs(m.from-m.to)===2*N?(m.from+m.to)/2:-1;\n    const quiet=s.board[m.to]||Math.abs(s.board[m.from])===1?0:s.quiet+1;\n    const replies=legal(board,seat,rights,ep);\n    // A position differs because of en passant only if the capture is legal.\n    const effectiveEp=ep>=0&&replies.some(move=>move.to===ep&&\n      Math.abs(board[move.from])===1&&move.from%N!==ep%N)?ep:-1;\n    const position=[board.join(\",\"),seat,rights,effectiveEp].join(\"/\");\n    const history=[...(quiet?s.history:[]),position];\n    const state={board,seat,rights,ep,quiet,history,winners:[],over:false,lastMove:m};\n    if(!replies.length){\n      state.result=checked(board,seat)?\"checkmate\":\"stalemate\";\n      if(state.result===\"checkmate\")state.winners=[s.seat];\n    }else if(quiet>=100){\n      state.result=\"fifty_move\";\n    }else if(ctx.move_count>=159){\n      state.result=\"move_limit\";\n    }else if(history.filter(key=>key===position).length>=3){\n      state.result=\"repetition\";\n    }else{\n      const pieces=board.filter(p=>p&&Math.abs(p)!==6);\n      if(!pieces.length||pieces.length===1&&[2,3].includes(Math.abs(pieces[0]))){\n        state.result=\"material\";\n      }\n    }\n    state.over=Boolean(state.result);\n    return state.over?finish(state,ctx):{state,turn:[ctx.players[seat].id]};\n  },\n  viewFor(s,id,ctx){\n    return {board:s.board,seat:s.seat,winners:s.winners,check:checked(s.board,s.seat),\n      ...(s.lastMove?{lastMove:s.lastMove}:{}),...(s.result?{result:s.result}:{}),\n      legal:!s.over&&ctx.players[s.seat].id===id?legal(s.board,s.seat,s.rights,s.ep):[]};\n  },\n  computerMove(s){\n    const values=[0,10,31,33,50,90,0,83,68];\n    const points=m=>{\n      const next=changed(s.board,m,s.ep);\n      return values[Math.abs(s.board[m.to])]+values[m.promote]-\n        (next.some((piece,index)=>piece&&side(piece)!==s.seat&&attacks(next,index,m.to))?values[Math.abs(next[m.to])]:0)+\n        Number(checked(next,1-s.seat))*2;\n    };\n    return legal(s.board,s.seat,s.rights,s.ep).map(m=>[m,points(m)]).sort((a,b)=>b[1]-a[1])[0][0];\n  },\n  randomMove(s,id,ctx){\n    const moves=legal(s.board,s.seat,s.rights,s.ep);\n    return moves[Math.floor(ctx.random()*moves.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 598,
-      "height": 591,
+      "height": 605,
       "camera_controls": true
     },
     "boards": [
@@ -2966,7 +3088,7 @@
         "x": 0,
         "y": 0,
         "width": 598,
-        "height": 591,
+        "height": 605,
         "color": "#26313b",
         "line_color": "#26313b"
       },
@@ -2974,7 +3096,7 @@
         "id": "board_0",
         "kind": "grid",
         "x": 25,
-        "y": 95,
+        "y": 76,
         "width": 550,
         "height": 440,
         "rows": 8,
@@ -2987,43 +3109,15 @@
     "piece_types": {
       "selected": {
         "shape": "rect",
-        "width": 53,
-        "height": 53,
-        "color": "#f2ce76",
-        "font_size": 31,
-        "text_color": "#231f27"
+        "width": 55,
+        "height": 55,
+        "color": "#f2ce76"
       },
       "hint": {
         "shape": "circle",
-        "width": 39.6,
-        "height": 39.6,
-        "color": "#adcab8",
-        "font_size": 23,
-        "text_color": "#231f27"
-      },
-      "void": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#26313b",
-        "font_size": 32,
-        "text_color": "#231f27"
-      },
-      "light_man": {
-        "shape": "circle",
-        "width": 40.15,
-        "height": 40.15,
-        "color": "#f7dba2",
-        "font_size": 24,
-        "text_color": "#3d2d2e"
-      },
-      "dark_man": {
-        "shape": "circle",
-        "width": 40.15,
-        "height": 40.15,
-        "color": "#352e42",
-        "font_size": 24,
-        "text_color": "#f7e1ad"
+        "width": 17,
+        "height": 17,
+        "color": "#102e36"
       },
       "white_fairy": {
         "shape": "circle",
@@ -3043,8 +3137,38 @@
       },
       "chess_piece": {
         "shape": "image",
-        "width": 50.6,
-        "height": 50.6
+        "width": 43,
+        "height": 43
+      },
+      "capture": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#e8a063"
+      },
+      "last": {
+        "shape": "rect",
+        "width": 54,
+        "height": 54,
+        "color": "#8bb9bf"
+      },
+      "check": {
+        "shape": "rect",
+        "width": 55,
+        "height": 55,
+        "color": "#ec8e7b"
+      },
+      "ready": {
+        "shape": "circle",
+        "width": 8,
+        "height": 8,
+        "color": "#fff5d8"
+      },
+      "ready_border": {
+        "shape": "circle",
+        "width": 13,
+        "height": 13,
+        "color": "#142527"
       }
     },
     "assets": {
@@ -3123,20 +3247,42 @@
     },
     "strings": {
       "server_illegal": "Choose a legal move on your turn.",
-      "title": "Gothic chess",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
       "board_draw": "Draw",
-      "board_finished": "Game over",
-      "chess_origin": "Select piece on {square}",
       "chess_destination": "Move to {square}",
       "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
+      "chess_reset": "Clear selection",
+      "white": "White",
+      "black": "Black",
+      "your_side": "{side} · Your move",
+      "side_to_move": "{side} to move",
+      "side_wins": "{side} wins",
+      "choose_piece": "Choose a marked piece.",
+      "choose_destination": "Choose a highlighted square.",
+      "choose_promotion": "Choose a promotion piece.",
+      "in_check": "Check",
+      "escape_check": "Choose a square to escape check.",
+      "last_move": "Last move {from} → {to}",
+      "legend": "C Chancellor · A Archbishop",
+      "pick_piece": "Select {piece} on {square}",
+      "take_at": "Capture on {square}",
+      "pawn": "Pawn",
+      "knight": "Knight",
+      "bishop": "Bishop",
+      "rook": "Rook",
+      "queen": "Queen",
+      "king": "King",
+      "chancellor": "Chancellor",
+      "archbishop": "Archbishop",
+      "checkmate": "Checkmate",
+      "stalemate": "Stalemate",
+      "repetition": "Threefold repetition",
+      "move_limit": "160-move limit",
+      "fifty_move": "50 moves per side without a pawn move or capture",
+      "material": "Insufficient mating material",
+      "board_finished": "Game over",
+      "timed_out": "Time expired"
     },
-    "ui_code": "const BOARD = {\"mode\": \"numeric\", \"columns\": 10, \"rows\": 8, \"unit\": 55, \"reverseRanks\": false, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 591};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Gothic chess\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const local = {count: state.move_count, seat, board: 0, path: []};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => ({x: (point % columns + 0.5) * unit,\n      y: ((reverseRanks ? rows - 1 - Math.floor(point / columns) : Math.floor(point / columns)) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % columns) +\n      (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const boardState = boards[boardIndex] || [];\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        const pos = position(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.') {\n          if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"board_draw\": \"Draw\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_reset\": \"Clear selection\", \"white\": \"White\", \"black\": \"Black\", \"your_side\": \"{side} · Your move\", \"side_to_move\": \"{side} to move\", \"side_wins\": \"{side} wins\", \"choose_piece\": \"Choose a marked piece.\", \"choose_destination\": \"Choose a highlighted square.\", \"choose_promotion\": \"Choose a promotion piece.\", \"in_check\": \"Check\", \"escape_check\": \"Choose a square to escape check.\", \"last_move\": \"Last move {from} → {to}\", \"legend\": \"C Chancellor · A Archbishop\", \"pick_piece\": \"Select {piece} on {square}\", \"take_at\": \"Capture on {square}\", \"pawn\": \"Pawn\", \"knight\": \"Knight\", \"bishop\": \"Bishop\", \"rook\": \"Rook\", \"queen\": \"Queen\", \"king\": \"King\", \"chancellor\": \"Chancellor\", \"archbishop\": \"Archbishop\", \"checkmate\": \"Checkmate\", \"stalemate\": \"Stalemate\", \"repetition\": \"Threefold repetition\", \"move_limit\": \"160-move limit\", \"fifty_move\": \"50 moves per side without a pawn move or capture\", \"material\": \"Insufficient mating material\", \"board_finished\": \"Game over\", \"timed_out\": \"Time expired\"};\n\nconst FILES = 'abcdefghij';\nconst UNIT = 55;\nconst PIECES = ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king', 'chancellor', 'archbishop'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const moves = active ? (view.legal || []) : [];\n    const origins = new Set(moves.map(move => move.from));\n    const text = (key, args = {}) => (state.strings?.[key] || WORDS[key])\n      .replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const coordinate = cell => FILES[cell % 10] + (8 - Math.floor(cell / 10));\n    const position = cell => ({\n      x: (cell % 10 + 0.5) * UNIT,\n      y: (Math.floor(cell / 10) + 0.5) * UNIT,\n    });\n\n    const local = {count: state.move_count, seat, from: null, to: null};\n    if (previous?.count === local.count && previous.seat === seat && origins.has(previous.from)) {\n      local.from = previous.from;\n      if (moves.some(move => move.from === local.from && move.to === previous.to && move.promote)) {\n        local.to = previous.to;\n      }\n    }\n\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const square = /^(from|to)_0_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    if (event === 'reset') {\n      local.from = null;\n      local.to = null;\n    } else if (local.to !== null && promotion) {\n      makeMove = moves.find(move => move.from === local.from && move.to === local.to &&\n        move.promote === Number(promotion[1]));\n    } else if (square && local.to === null) {\n      const point = Number(square[2]);\n      if (square[1] === 'from' && origins.has(point)) {\n        local.from = local.from === point ? null : point;\n      } else if (square[1] === 'to') {\n        const choices = moves.filter(move => move.from === local.from && move.to === point);\n        if (choices.length === 1) makeMove = choices[0];\n        if (choices.length > 1) local.to = point;\n      }\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f3eedf') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, pos, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board_0', position: pos, ...extra});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const colorName = index => text(index === 0 ? 'white' : 'black');\n    const result = view.result;\n    if (state.status === 'over') {\n      const winner = view.winners?.[0];\n      label('status', winner === undefined ? text(result ? 'board_draw' : 'board_finished') :\n        text('side_wins', {side: colorName(winner)}), 25, 8, 29);\n      if (result || state.end_reason === 'timed_out') {\n        label('guide', text(result || 'timed_out'), 25, 43, 20);\n      }\n    } else if (view.seat === 0 || view.seat === 1) {\n      label('status', text(active ? 'your_side' : 'side_to_move', {side: colorName(view.seat)}),\n        25, 8, 29);\n      const guide = local.to !== null ? 'choose_promotion' :\n        view.check ? (local.from === null ? 'in_check' : 'escape_check') :\n        local.from !== null ? 'choose_destination' : active ? 'choose_piece' : null;\n      if (guide) label('guide', text(guide), 25, 43, 20, view.check ? '#ffbfad' : '#f3eedf');\n    }\n\n    for (let col = 0; col < 10; col++) {\n      label('file_' + col, FILES[col], 25 + (col + 0.5) * UNIT - 5, 521, 17);\n    }\n    for (let row = 0; row < 8; row++) {\n      label('rank_' + row, String(8 - row), 7, 76 + (row + 0.5) * UNIT - 9, 17);\n    }\n    if (view.lastMove) {\n      label('last_move', text('last_move', {\n        from: coordinate(view.lastMove.from), to: coordinate(view.lastMove.to),\n      }), 25, 549, 20, '#d0e9ec');\n    }\n    label('legend', text('legend'), 25, 576, 19);\n\n    const destinations = new Set(moves.filter(move => move.from === local.from).map(move => move.to));\n    const checkedKing = view.seat === 0 ? 6 : -6;\n    for (const [cell, value] of board.entries()) {\n      const pos = position(cell);\n      const selecting = local.to === null;\n      const destination = selecting && destinations.has(cell);\n      const source = selecting && origins.has(cell);\n      const isCapture = Boolean(value) || (Math.abs(board[local.from]) === 1 &&\n        cell % 10 !== local.from % 10);\n      if (view.lastMove?.from === cell || view.lastMove?.to === cell) piece('last_' + cell, 'last', pos);\n      if (cell === local.from || cell === local.to) piece('selected_' + cell, 'selected', pos);\n      if (view.check && value === checkedKing) piece('check_' + cell, 'check', pos);\n      if (destination) piece('hint_' + cell, isCapture ? 'capture' : 'hint', pos);\n      const kind = Math.abs(value);\n      if (kind) {\n        const color = value > 0 ? 'white' : 'black';\n        if (kind <= 6) piece('man_' + cell, 'chess_piece', pos, {asset: color + '_' + kind});\n        else piece('man_' + cell, color + '_fairy', pos, {text: kind === 7 ? 'C' : 'A'});\n      }\n      if (source && local.from === null) {\n        const marker = {x: pos.x + 17, y: pos.y + 17};\n        piece('ready_border_' + cell, 'ready_border', marker);\n        piece('ready_' + cell, 'ready', marker);\n      }\n      if (!source && !destination) continue;\n      const action = destination ? (isCapture ? 'take_at' : 'chess_destination') : 'pick_piece';\n      scene.targets.push({\n        id: (destination ? 'to' : 'from') + '_0_' + cell,\n        board: 'board_0', position: pos, hit_area: {x: 0, y: 0, width: UNIT, height: UNIT},\n        color: '#00000000',\n        aria_label: text(action, {square: coordinate(cell), piece: kind ? text(PIECES[kind]) : ''}),\n      });\n    }\n\n    if (local.to !== null) {\n      for (const move of moves.filter(move => move.from === local.from && move.to === local.to)) {\n        control('choose_' + move.promote, text('chess_promote', {piece: text(PIECES[move.promote])}));\n      }\n    }\n    if (local.from !== null) control('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
@@ -3146,169 +3292,323 @@
     "ar": {
       "display_name": "Gothic chess",
       "short_description": "العب الشطرنج على رقعة عشرة في ثمانية. يجمع المستشار حركة القلعة والحصان، ورئيس الأساقفة الفيل والحصان. يتحرك الملك ثلاثة مربعات في التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
-      "game_logic_rules": "العب الشطرنج على رقعة عشرة في ثمانية. يجمع المستشار حركة القلعة والحصان، ورئيس الأساقفة الفيل والحصان. يتحرك الملك ثلاثة مربعات في التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل.",
+      "game_logic_rules": "العب الشطرنج على رقعة عشرة في ثمانية. يجمع المستشار حركة القلعة والحصان، ورئيس الأساقفة الفيل والحصان. يتحرك الملك ثلاثة مربعات في التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل. يحدث التعادل أيضًا إذا لم يبق سوى الملكين، أو الملكين مع فيل أو حصان واحد.",
       "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
       "tutorial_strings": {
-        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "العب الشطرنج على رقعة عشرة في ثمانية. يجمع المستشار حركة القلعة والحصان، ورئيس الأساقفة الفيل والحصان. يتحرك الملك ثلاثة مربعات في التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل."
+        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "العب الشطرنج على رقعة عشرة في ثمانية. يجمع المستشار حركة القلعة والحصان، ورئيس الأساقفة الفيل والحصان. يتحرك الملك ثلاثة مربعات في التبييت. كش مات يفوز. الجمود أو التكرار أو خمسون نقلة هادئة لكل طرف أو 160 نقلة تعادل. يحدث التعادل أيضًا إذا لم يبق سوى الملكين، أو الملكين مع فيل أو حصان واحد."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Gothic chess",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "chess_origin": "حدد القطعة على {square}",
         "chess_destination": "انتقل إلى {square}",
         "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "chess_reset": "امسح التحديد",
+        "white": "الأبيض",
+        "black": "الأسود",
+        "your_side": "{side} · دورك",
+        "side_to_move": "دور {side}",
+        "side_wins": "فوز {side}",
+        "choose_piece": "اختر قطعة عليها علامة.",
+        "choose_destination": "اختر مربعًا مميزًا.",
+        "choose_promotion": "اختر قطعة للترقية.",
+        "in_check": "كش",
+        "escape_check": "اختر مربعًا للتخلص من الكش.",
+        "last_move": "النقلة الأخيرة {from} ← {to}",
+        "legend": "C المستشار · A رئيس الأساقفة",
+        "pick_piece": "اختر {piece} في {square}",
+        "take_at": "أسر في {square}",
+        "pawn": "بيدق",
+        "knight": "حصان",
+        "bishop": "فيل",
+        "rook": "رخ",
+        "queen": "وزير",
+        "king": "ملك",
+        "chancellor": "مستشار",
+        "archbishop": "رئيس الأساقفة",
+        "checkmate": "كش مات",
+        "stalemate": "ردب",
+        "repetition": "تكرار الوضع ثلاث مرات",
+        "move_limit": "بلوغ حد 160 نقلة",
+        "fifty_move": "50 نقلة لكل طرف بلا تحريك بيدق أو أسر",
+        "material": "قطع غير كافية لتحقيق كش مات",
+        "board_finished": "انتهت المباراة",
+        "timed_out": "انتهى الوقت"
       }
     },
     "de": {
       "display_name": "Gothic chess",
       "short_description": "Schach auf 10 mal 8. Kanzler vereint Turm und Springer, Erzbischof Läufer und Springer. Bei der Rochade zieht der König drei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
-      "game_logic_rules": "Schach auf 10 mal 8. Kanzler vereint Turm und Springer, Erzbischof Läufer und Springer. Bei der Rochade zieht der König drei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis.",
+      "game_logic_rules": "Schach auf 10 mal 8. Kanzler vereint Turm und Springer, Erzbischof Läufer und Springer. Bei der Rochade zieht der König drei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis. Remis ist auch die Stellung mit nur zwei Königen oder zwei Königen und einem einzelnen Läufer oder Springer.",
       "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
       "tutorial_strings": {
-        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Schach auf 10 mal 8. Kanzler vereint Turm und Springer, Erzbischof Läufer und Springer. Bei der Rochade zieht der König drei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis."
+        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Schach auf 10 mal 8. Kanzler vereint Turm und Springer, Erzbischof Läufer und Springer. Bei der Rochade zieht der König drei Felder. Matt gewinnt. Patt, Wiederholung, fünfzig ruhige Züge je Seite oder 160 Züge ergeben Remis. Remis ist auch die Stellung mit nur zwei Königen oder zwei Königen und einem einzelnen Läufer oder Springer."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Gothic chess",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "chess_origin": "Figur auf {square} auswählen",
         "chess_destination": "Nach {square} ziehen",
         "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "chess_reset": "Auswahl aufheben",
+        "white": "Weiß",
+        "black": "Schwarz",
+        "your_side": "{side} · Du bist am Zug",
+        "side_to_move": "{side} am Zug",
+        "side_wins": "{side} gewinnt",
+        "choose_piece": "Wähle eine markierte Figur.",
+        "choose_destination": "Wähle ein markiertes Feld.",
+        "choose_promotion": "Wähle eine Umwandlungsfigur.",
+        "in_check": "Schach",
+        "escape_check": "Wähle ein Feld, um das Schach abzuwenden.",
+        "last_move": "Letzter Zug {from} → {to}",
+        "legend": "C Kanzler · A Erzbischof",
+        "pick_piece": "{piece} auf {square} auswählen",
+        "take_at": "Auf {square} schlagen",
+        "pawn": "Bauer",
+        "knight": "Springer",
+        "bishop": "Läufer",
+        "rook": "Turm",
+        "queen": "Dame",
+        "king": "König",
+        "chancellor": "Kanzler",
+        "archbishop": "Erzbischof",
+        "checkmate": "Schachmatt",
+        "stalemate": "Patt",
+        "repetition": "Dreifache Stellungswiederholung",
+        "move_limit": "Limit von 160 Halbzügen",
+        "fifty_move": "50 Züge pro Seite ohne Bauernzug oder Schlagen",
+        "material": "Ungenügendes Mattmaterial",
+        "board_finished": "Partie beendet",
+        "timed_out": "Zeit abgelaufen"
       }
     },
     "es": {
       "display_name": "Gothic chess",
       "short_description": "Ajedrez en 10 por 8. El canciller combina torre y caballo, y el arzobispo alfil y caballo. El enroque mueve el rey tres casillas. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas.",
-      "game_logic_rules": "Ajedrez en 10 por 8. El canciller combina torre y caballo, y el arzobispo alfil y caballo. El enroque mueve el rey tres casillas. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas.",
+      "game_logic_rules": "Ajedrez en 10 por 8. El canciller combina torre y caballo, y el arzobispo alfil y caballo. El enroque mueve el rey tres casillas. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas. También hay tablas si quedan solo los reyes, o los reyes y un único alfil o caballo.",
       "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
       "tutorial_strings": {
-        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Ajedrez en 10 por 8. El canciller combina torre y caballo, y el arzobispo alfil y caballo. El enroque mueve el rey tres casillas. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas."
+        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Ajedrez en 10 por 8. El canciller combina torre y caballo, y el arzobispo alfil y caballo. El enroque mueve el rey tres casillas. Gana el mate. Ahogado, repetición, cincuenta jugadas tranquilas por bando o 160 turnos son tablas. También hay tablas si quedan solo los reyes, o los reyes y un único alfil o caballo."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Gothic chess",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "chess_origin": "Seleccionar pieza en {square}",
         "chess_destination": "Mover a {square}",
         "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "chess_reset": "Borrar selección",
+        "white": "Blancas",
+        "black": "Negras",
+        "your_side": "{side} · Tu turno",
+        "side_to_move": "Turno de {side}",
+        "side_wins": "Ganan las {side}",
+        "choose_piece": "Elige una pieza marcada.",
+        "choose_destination": "Elige una casilla resaltada.",
+        "choose_promotion": "Elige una pieza para coronar.",
+        "in_check": "Jaque",
+        "escape_check": "Elige una casilla para salir del jaque.",
+        "last_move": "Última jugada {from} → {to}",
+        "legend": "C Canciller · A Arzobispo",
+        "pick_piece": "Elige {piece} en {square}",
+        "take_at": "Capturar en {square}",
+        "pawn": "peón",
+        "knight": "caballo",
+        "bishop": "alfil",
+        "rook": "torre",
+        "queen": "dama",
+        "king": "rey",
+        "chancellor": "canciller",
+        "archbishop": "arzobispo",
+        "checkmate": "Jaque mate",
+        "stalemate": "Rey ahogado",
+        "repetition": "Triple repetición de posición",
+        "move_limit": "Límite de 160 jugadas",
+        "fifty_move": "50 jugadas por bando sin mover peón ni capturar",
+        "material": "Material insuficiente para dar mate",
+        "board_finished": "Partida terminada",
+        "timed_out": "Tiempo agotado"
       }
     },
     "fr": {
       "display_name": "Gothic chess",
       "short_description": "Échecs sur 10 par 8. Le chancelier combine tour et cavalier, l’archevêque fou et cavalier. Le roi avance de trois cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
-      "game_logic_rules": "Échecs sur 10 par 8. Le chancelier combine tour et cavalier, l’archevêque fou et cavalier. Le roi avance de trois cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle.",
+      "game_logic_rules": "Échecs sur 10 par 8. Le chancelier combine tour et cavalier, l’archevêque fou et cavalier. Le roi avance de trois cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle. La partie est aussi nulle s’il ne reste que les rois, ou les rois et un seul fou ou cavalier.",
       "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
-        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Échecs sur 10 par 8. Le chancelier combine tour et cavalier, l’archevêque fou et cavalier. Le roi avance de trois cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle."
+        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Échecs sur 10 par 8. Le chancelier combine tour et cavalier, l’archevêque fou et cavalier. Le roi avance de trois cases au roque. Le mat gagne. Pat, répétition, cinquante coups tranquilles par camp ou 160 tours donnent la nulle. La partie est aussi nulle s’il ne reste que les rois, ou les rois et un seul fou ou cavalier."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Gothic chess",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "chess_origin": "Choisir la pièce en {square}",
         "chess_destination": "Déplacer en {square}",
         "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "chess_reset": "Effacer la sélection",
+        "white": "Blancs",
+        "black": "Noirs",
+        "your_side": "{side} · À vous",
+        "side_to_move": "{side} au trait",
+        "side_wins": "{side} gagnent",
+        "choose_piece": "Choisissez une pièce marquée.",
+        "choose_destination": "Choisissez une case en surbrillance.",
+        "choose_promotion": "Choisissez une pièce de promotion.",
+        "in_check": "Échec",
+        "escape_check": "Choisissez une case pour parer l’échec.",
+        "last_move": "Dernier coup {from} → {to}",
+        "legend": "C Chancelier · A Archevêque",
+        "pick_piece": "Choisir {piece} en {square}",
+        "take_at": "Prendre en {square}",
+        "pawn": "pion",
+        "knight": "cavalier",
+        "bishop": "fou",
+        "rook": "tour",
+        "queen": "dame",
+        "king": "roi",
+        "chancellor": "chancelier",
+        "archbishop": "archevêque",
+        "checkmate": "Échec et mat",
+        "stalemate": "Pat",
+        "repetition": "Triple répétition de la position",
+        "move_limit": "Limite de 160 demi-coups",
+        "fifty_move": "50 coups par camp sans mouvement de pion ni prise",
+        "material": "Matériel insuffisant pour mater",
+        "board_finished": "Partie terminée",
+        "timed_out": "Temps écoulé"
       }
     },
     "hi": {
       "display_name": "Gothic chess",
       "short_description": "10 गुणा 8 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा, आर्चबिशप ऊँट और घोड़े जैसा चलता है। कैसलिंग में राजा तीन घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी।",
-      "game_logic_rules": "10 गुणा 8 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा, आर्चबिशप ऊँट और घोड़े जैसा चलता है। कैसलिंग में राजा तीन घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी।",
+      "game_logic_rules": "10 गुणा 8 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा, आर्चबिशप ऊँट और घोड़े जैसा चलता है। कैसलिंग में राजा तीन घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी। केवल दोनों राजा, या दोनों राजा और एक ऊँट या घोड़ा बचने पर भी खेल बराबर होता है।",
       "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
       "tutorial_strings": {
-        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "10 गुणा 8 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा, आर्चबिशप ऊँट और घोड़े जैसा चलता है। कैसलिंग में राजा तीन घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी।"
+        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "10 गुणा 8 पर शतरंज खेलें। चांसलर हाथी और घोड़े जैसा, आर्चबिशप ऊँट और घोड़े जैसा चलता है। कैसलिंग में राजा तीन घर चलता है। मात से जीतें। गतिरोध, दोहराव, दोनों तरफ पचास शांत चाल या कुल 160 चाल पर बराबरी। केवल दोनों राजा, या दोनों राजा और एक ऊँट या घोड़ा बचने पर भी खेल बराबर होता है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Gothic chess",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "chess_origin": "{square} की गोटी चुनें",
         "chess_destination": "{square} पर चलें",
         "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "chess_reset": "चयन हटाएँ",
+        "white": "सफ़ेद",
+        "black": "काला",
+        "your_side": "{side} · आपकी चाल",
+        "side_to_move": "{side} की चाल",
+        "side_wins": "{side} की जीत",
+        "choose_piece": "निशान वाला मोहरा चुनें।",
+        "choose_destination": "हाइलाइट किया गया खाना चुनें।",
+        "choose_promotion": "पदोन्नति के लिए मोहरा चुनें।",
+        "in_check": "शह",
+        "escape_check": "शह से बचने के लिए खाना चुनें।",
+        "last_move": "पिछली चाल {from} → {to}",
+        "legend": "C चांसलर · A आर्चबिशप",
+        "pick_piece": "{square} पर {piece} चुनें",
+        "take_at": "{square} पर मारें",
+        "pawn": "प्यादा",
+        "knight": "घोड़ा",
+        "bishop": "ऊँट",
+        "rook": "हाथी",
+        "queen": "वज़ीर",
+        "king": "राजा",
+        "chancellor": "चांसलर",
+        "archbishop": "आर्चबिशप",
+        "checkmate": "शह-मात",
+        "stalemate": "गतिरोध",
+        "repetition": "स्थिति तीन बार दोहराई गई",
+        "move_limit": "160 चालों की सीमा",
+        "fifty_move": "प्यादा चले या कोई मोहरा मरे बिना हर पक्ष की 50 चालें",
+        "material": "मात के लिए पर्याप्त मोहरे नहीं",
+        "board_finished": "खेल समाप्त",
+        "timed_out": "समय समाप्त"
       }
     },
     "pt": {
       "display_name": "Gothic chess",
       "short_description": "Xadrez em 10 por 8. O chanceler combina torre e cavalo, e o arcebispo bispo e cavalo. No roque o rei move três casas. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
-      "game_logic_rules": "Xadrez em 10 por 8. O chanceler combina torre e cavalo, e o arcebispo bispo e cavalo. No roque o rei move três casas. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam.",
+      "game_logic_rules": "Xadrez em 10 por 8. O chanceler combina torre e cavalo, e o arcebispo bispo e cavalo. No roque o rei move três casas. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam. Também há empate quando restam apenas os reis, ou os reis e um único bispo ou cavalo.",
       "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
       "tutorial_strings": {
-        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "Xadrez em 10 por 8. O chanceler combina torre e cavalo, e o arcebispo bispo e cavalo. No roque o rei move três casas. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam."
+        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "Xadrez em 10 por 8. O chanceler combina torre e cavalo, e o arcebispo bispo e cavalo. No roque o rei move três casas. Xeque-mate vence. Afogamento, repetição, cinquenta lances tranquilos por lado ou 160 turnos empatam. Também há empate quando restam apenas os reis, ou os reis e um único bispo ou cavalo."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Gothic chess",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "chess_origin": "Selecionar peça em {square}",
         "chess_destination": "Mover para {square}",
         "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "chess_reset": "Limpar seleção",
+        "white": "Brancas",
+        "black": "Pretas",
+        "your_side": "{side} · Sua vez",
+        "side_to_move": "Vez das {side}",
+        "side_wins": "Vitória das {side}",
+        "choose_piece": "Escolha uma peça marcada.",
+        "choose_destination": "Escolha uma casa destacada.",
+        "choose_promotion": "Escolha uma peça para a promoção.",
+        "in_check": "Xeque",
+        "escape_check": "Escolha uma casa para sair do xeque.",
+        "last_move": "Último lance {from} → {to}",
+        "legend": "C Chanceler · A Arcebispo",
+        "pick_piece": "Escolher {piece} em {square}",
+        "take_at": "Capturar em {square}",
+        "pawn": "peão",
+        "knight": "cavalo",
+        "bishop": "bispo",
+        "rook": "torre",
+        "queen": "dama",
+        "king": "rei",
+        "chancellor": "chanceler",
+        "archbishop": "arcebispo",
+        "checkmate": "Xeque-mate",
+        "stalemate": "Afogamento",
+        "repetition": "Tripla repetição de posição",
+        "move_limit": "Limite de 160 lances",
+        "fifty_move": "50 lances por lado sem avanço de peão nem captura",
+        "material": "Material insuficiente para dar mate",
+        "board_finished": "Fim da partida",
+        "timed_out": "Tempo esgotado"
       }
     },
     "zh": {
       "display_name": "Gothic chess",
       "short_description": "在 10×8 棋盘上下棋。大臣可像车或马走，主教骑士可像象或马走。易位时王移动三格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。",
-      "game_logic_rules": "在 10×8 棋盘上下棋。大臣可像车或马走，主教骑士可像象或马走。易位时王移动三格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。",
+      "game_logic_rules": "在 10×8 棋盘上下棋。大臣可像车或马走，主教骑士可像象或马走。易位时王移动三格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。 棋盘上只剩双王，或双王和一个象或马时，也判和。",
       "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
       "tutorial_strings": {
-        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw.": "在 10×8 棋盘上下棋。大臣可像车或马走，主教骑士可像象或马走。易位时王移动三格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。"
+        "Play chess on a 10 by 8 board. The chancellor combines rook and knight, and the archbishop combines bishop and knight. Castling moves the king three squares. Checkmate wins. Stalemate, repetition, fifty quiet moves each, or 160 total turns draw. A draw also occurs with only the kings, or only the kings and one bishop or knight.": "在 10×8 棋盘上下棋。大臣可像车或马走，主教骑士可像象或马走。易位时王移动三格。将死获胜。逼和、重复局面、双方各五十步安静走子或总计 160 步则和棋。 棋盘上只剩双王，或双王和一个象或马时，也判和。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Gothic chess",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "chess_origin": "选择 {square} 上的棋子",
         "chess_destination": "移到 {square}",
         "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "chess_reset": "清除选择",
+        "white": "白方",
+        "black": "黑方",
+        "your_side": "{side} · 轮到你",
+        "side_to_move": "轮到{side}",
+        "side_wins": "{side}获胜",
+        "choose_piece": "选择带标记的棋子。",
+        "choose_destination": "选择高亮的格子。",
+        "choose_promotion": "选择升变后的棋子。",
+        "in_check": "将军",
+        "escape_check": "选择可以解将的格子。",
+        "last_move": "上一步 {from} → {to}",
+        "legend": "C 宰相 · A 大主教",
+        "pick_piece": "选择{square}的{piece}",
+        "take_at": "在{square}吃子",
+        "pawn": "兵",
+        "knight": "马",
+        "bishop": "象",
+        "rook": "车",
+        "queen": "后",
+        "king": "王",
+        "chancellor": "宰相",
+        "archbishop": "大主教",
+        "checkmate": "将死",
+        "stalemate": "逼和",
+        "repetition": "三次重复局面",
+        "move_limit": "达到160步上限",
+        "fifty_move": "双方各走50步，无兵移动或吃子",
+        "material": "子力不足，无法将死",
+        "board_finished": "对局结束",
+        "timed_out": "时间已到"
       }
     }
   },

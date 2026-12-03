@@ -3122,3 +3122,26 @@ velocity caps, recovery move and 120-turn distance fallback.
 [racetrack-v1-source]: https://github.com/yoav-zibin/course/blob/c0c3a591a7b10f4f0794d5273e7223d1b95593a6/games/declarative/racetrack.json
 [racetrack-gardner]: https://www.scientificamerican.com/article/mathematical-games-1973-01/
 [racetrack-fun]: https://doi.org/10.4230/LIPIcs.FUN.2016.6
+
+### Gothic chess v3
+
+Export the [pinned v1 game][gothic-chess-v1] server and reducer as
+`server.js` and `ui.js`, keeping their original line endings. Save the English
+rules as `rules.txt` and the remaining declarative UI fields as
+`presentation.json` with sorted top-level keys. Use the original Gothic chess
+package for `tutorial.json`, `translations.json`, and `unit_tests.json`.
+Use two-space UTF-8 JSON with trailing newlines and apply
+[gothic-chess-v1.patch](gothic-chess-v1.patch) with `patch -p1`.
+
+The [maintained package](../declarative/gothic_chess.json) keeps Trice’s 10×8
+setup, the chancellor and archbishop, six promotion choices, symmetric
+three-square castling, and BuildPlay’s 160-move draw limit. The board marks
+movable pieces, destinations, captures, check, and the last move. It names
+checkmate, each board draw, and a match timeout. Repetition counts positions
+with the same legal en passant rights. The game draws when only the kings or
+the kings plus a single bishop or knight remain. See [Trice’s patent][gothic-chess-patent] and the
+[Green Chess rules][gothic-chess-green].
+
+[gothic-chess-v1]: https://buildplay.fun/games/e83fa756-4183-493e-996b-bac0b5302fe2/versions/1
+[gothic-chess-patent]: https://patentimages.storage.googleapis.com/b6/57/df/b38bda9e434608/US6481716.pdf
+[gothic-chess-green]: https://greenchess.net/rules.php?v=gothic
