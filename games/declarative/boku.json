@@ -1,6 +1,6 @@
 {
   "name": "Boku",
-  "description": "Rob Nelson's marble connection game on an 80-hole hexagon: race to five in a row, and trap pairs of enemy marbles in sandwiches to remove them.",
+  "description": "Rob Nelson’s two-player marble game on an 80-hole hexagonal board. Line up five or more marbles and trap opposing pairs to remove one marble at a time.",
   "language": "en",
   "allowed_player_counts": [
     2
@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Boku is a two-player connection game by Rob Nelson, played with marbles on a perforated hexagonal board of 80 holes (rules: Wikipedia, 'Boku (game)', and the official rules it cites). The board is a hexagon on a triangular lattice: 11 rows of 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5 holes, with lines running in three directions. Each player has 36 marbles; seat 0 plays the black marbles and places first, and the players alternate placing one marble on an empty hole. The first player to hold five or more of their marbles in an unbroken straight row, in any of the three directions, wins at once. Sandwich rule: if a placement completes a straight pattern of exactly four holes — your marble, two enemy marbles, your marble — the two enemy marbles are sandwiched, and the mover must then remove exactly one of them, of their choice, as a second move before the turn passes. Trapping only one marble, or three or more, captures nothing, and the four holes must be consecutive with no gap. One placement can complete two sandwiches at once (a double sandwich); even then only one marble is removed, chosen from all the sandwiched marbles. If the placement also completes five in a row, the game is won at once and no marble is removed. Ko rule: the hole a marble was just removed from is closed to the victim for their next move only — they may not put a marble straight back into it. Draws: following the official rules' suggestion, a player who must place but has all 36 marbles on the board, or has no open hole they may use, draws the game; and if 200 moves are played with no winner, the game is a draw (a safety cap so every match ends). Against the computer, the marbles take a win at once, block your five, strike sandwiches that break your longest lines, and build toward five of their own.",
-  "ui_instructions": "Show the hexagonal Boku board as a warm wooden hexagon with pale grooves along the three line directions and 80 round holes, each a tappable spot of at least 30 px where the board size allows. Seat 0's marbles are glossy black, seat 1's are glossy white. At the top show both players' names with the number of marbles they have on the board, whose turn it is, the phase (placing or removing), and the move number. While placing, tapping an empty hole places a marble there; the hole a marble was just taken from is shown crossed out and closed to the victim for one move. After a sandwich, the sandwiched enemy marbles are ringed in orange and tapping one removes it. The last placed marble carries a gold ring. Holes are numbered 1 to 80 for screen readers.",
+  "ui_instructions": "Tap a highlighted empty hole to place a marble. When you sandwich two opposing marbles, tap one of the orange-ringed marbles to remove it. A × marks the hole closed for the next turn. A gold dot marks the latest placement, and green rings show the winning line.",
   "tutorial": {
     "text": "Place marbles on the hexagon, be first to five in a row — and trap pairs of enemy marbles in sandwiches to remove them.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.</p><p>Sandwich rule: if your placement traps exactly two enemy marbles between two of yours in a straight line, you must remove one of those two marbles. One placement can trap two pairs at once, but you still remove only one marble.</p><p>The hole a marble was taken from is closed to your opponent for their next move only. If you run out of marbles the game is a draw, and after 200 moves the game is also a draw.</p>"
@@ -7775,9 +7775,9 @@
   "translations": {
     "es": {
       "display_name": "Boku",
-      "short_description": "El juego de conexión con canicas de Rob Nelson en un hexágono de 80 agujeros: corre hacia el cinco en fila y atrapa parejas de canicas rivales en sándwiches para retirarlas.",
+      "short_description": "Juego de canicas de Rob Nelson para dos personas, en un tablero hexagonal de 80 agujeros. Alinea cinco canicas o más y atrapa parejas rivales para retirar una canica por vez.",
       "game_logic_rules": "Boku es un juego de conexión para dos jugadores de Rob Nelson, que se juega con canicas en un tablero hexagonal perforado de 80 agujeros (reglas: Wikipedia, «Boku (game)», y las reglas oficiales que cita). El tablero es un hexágono sobre una retícula triangular: 11 filas de 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5 agujeros, con líneas en tres direcciones. Cada jugador tiene 36 canicas; el asiento 0 juega con las canicas negras y coloca primero, y los jugadores se alternan colocando una canica en un agujero vacío. El primer jugador que tenga cinco o más de sus canicas en una fila recta ininterrumpida, en cualquiera de las tres direcciones, gana de inmediato. Regla del sándwich: si una colocación completa un patrón recto de exactamente cuatro agujeros — tu canica, dos canicas rivales, tu canica — las dos canicas rivales quedan atrapadas en un sándwich, y quien mueve debe retirar entonces exactamente una de ellas, a su elección, como segunda jugada antes de que pase el turno. Atrapar una sola canica, o tres o más, no captura nada, y los cuatro agujeros deben ser consecutivos y sin huecos. Una colocación puede completar dos sándwiches a la vez (un sándwich doble); aun así solo se retira una canica, elegida entre todas las atrapadas. Si la colocación también completa cinco en fila, la partida se gana de inmediato y no se retira ninguna canica. Regla del ko: el agujero del que se acaba de retirar una canica queda cerrado para la víctima solo en su siguiente jugada: no puede volver a poner una canica directamente en él. Empates: siguiendo la sugerencia de las reglas oficiales, un jugador que debe colocar pero tiene sus 36 canicas en el tablero, o no tiene ningún agujero abierto que pueda usar, empata la partida; y si se juegan 200 jugadas sin ganador, la partida es empate (un límite de seguridad para que cada partida termine). Contra el ordenador, las canicas aprovechan una victoria inmediata, bloquean tu cinco, golpean con sándwiches que rompen tus líneas más largas y construyen hacia su propio cinco.",
-      "game_ui_rules": "Muestra el tablero hexagonal de Boku como un hexágono de madera cálida con ranuras pálidas a lo largo de las tres direcciones de las líneas y 80 agujeros redondos, cada uno un punto tocable de al menos 30 px donde el tamaño del tablero lo permita. Las canicas del asiento 0 son negras brillantes, las del asiento 1 blancas brillantes. En la parte superior muestra los nombres de ambos jugadores con el número de canicas que tienen en el tablero, de quién es el turno, la fase (colocación o retirada) y el número de jugada. Mientras se coloca, tocar un agujero vacío coloca allí una canica; el agujero del que se acaba de retirar una canica se muestra tachado y cerrado para la víctima durante una jugada. Tras un sándwich, las canicas rivales atrapadas se rodean de naranja y tocar una la retira. La última canica colocada lleva un anillo dorado. Los agujeros están numerados del 1 al 80 para los lectores de pantalla.",
+      "game_ui_rules": "Toca un agujero vacío resaltado para colocar una canica. Cuando atrapes dos canicas rivales, toca una de las marcadas con un aro naranja para retirarla. Una × marca el agujero cerrado durante el siguiente turno. Un punto dorado marca la última colocación y los aros verdes indican la línea ganadora.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Colocad por turnos una canica en cualquier agujero vacío del hexágono de 80 agujeros. Empiezan las negras. El primer jugador que alinee cinco o más canicas en fila recta — en cualquiera de las tres direcciones de las líneas — gana.",
@@ -7799,9 +7799,9 @@
         "phase_place": "Coloca una canica",
         "phase_remove": "Retira una canica atrapada",
         "moves_count": "Jugada {count}",
-        "place_hint": "Elige un agujero vacío para tu canica.",
+        "place_hint": "Coloca una canica · Cinco en línea ganan",
         "remove_hint": "Tu colocación atrapó canicas rivales en un sándwich. Elige una para retirarla.",
-        "ko_hint": "El agujero marcado con rayas está cerrado para ti en esta jugada.",
+        "ko_hint": "× Cerrado durante este turno",
         "empty_hole": "Agujero vacío {hole}",
         "place_on_hole": "Colocar una canica en el agujero {hole}",
         "remove_marble": "Retirar la canica del agujero {hole}",
@@ -7818,14 +7818,15 @@
         "server_that_hole_is_not_empty": "ese agujero no está vacío",
         "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "no puedes volver a llenar el agujero del que se retiró la canica",
         "server_you_have_no_marbles_left_to_place": "no te quedan canicas para colocar",
-        "server_you_can_only_remove_a_sandwiched_marble": "solo puedes retirar una canica atrapada"
+        "server_you_can_only_remove_a_sandwiched_marble": "solo puedes retirar una canica atrapada",
+        "on_board": "{count} en el tablero"
       }
     },
     "fr": {
       "display_name": "Boku",
-      "short_description": "Le jeu de connexion à billes de Rob Nelson sur un hexagone de 80 trous : foncez vers les cinq alignées et prenez des paires de billes adverses en sandwich pour les retirer.",
+      "short_description": "Le jeu de billes à deux de Rob Nelson, sur un plateau hexagonal de 80 trous. Alignez cinq billes ou plus et encadrez des paires adverses pour retirer une bille à la fois.",
       "game_logic_rules": "Boku est un jeu de connexion pour deux joueurs de Rob Nelson, joué avec des billes sur un plateau hexagonal perforé de 80 trous (règles : Wikipédia, « Boku (game) », et les règles officielles qu'il cite). Le plateau est un hexagone sur un réseau triangulaire : 11 rangées de 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5 trous, avec des lignes dans trois directions. Chaque joueur a 36 billes ; le siège 0 joue les billes noires et place en premier, et les joueurs placent à tour de rôle une bille dans un trou vide. Le premier joueur qui tient cinq de ses billes ou plus dans une rangée droite ininterrompue, dans l'une des trois directions, gagne aussitôt. Règle du sandwich : si un placement complète un motif droit d'exactement quatre trous — votre bille, deux billes adverses, votre bille — les deux billes adverses sont prises en sandwich, et le joueur doit alors retirer exactement l'une d'elles, à son choix, comme second coup avant que le tour ne passe. Piéger une seule bille, ou trois ou plus, ne capture rien, et les quatre trous doivent être consécutifs sans aucun vide. Un placement peut compléter deux sandwiches à la fois (un double sandwich) ; même alors, une seule bille est retirée, choisie parmi toutes les billes prises en sandwich. Si le placement complète aussi cinq alignées, la partie est gagnée aussitôt et aucune bille n'est retirée. Règle du ko : le trou d'où une bille vient d'être retirée est fermé à la victime pour son prochain coup seulement — elle ne peut pas y remettre une bille directement. Parties nulles : suivant la suggestion des règles officielles, un joueur qui doit placer mais a ses 36 billes sur le plateau, ou n'a aucun trou ouvert qu'il puisse utiliser, rend la partie nulle ; et si 200 coups sont joués sans vainqueur, la partie est nulle (un plafond de sécurité pour que chaque partie se termine). Contre l'ordinateur, les billes saisissent une victoire immédiate, bloquent votre cinq, frappent par des sandwiches qui brisent vos lignes les plus longues et construisent vers leur propre cinq.",
-      "game_ui_rules": "Affichez le plateau hexagonal de Boku comme un hexagone en bois chaud avec des rainures pâles le long des trois directions de lignes et 80 trous ronds, chacun un point tappable d'au moins 30 px là où la taille du plateau le permet. Les billes du siège 0 sont noires brillantes, celles du siège 1 blanches brillantes. En haut, affichez les noms des deux joueurs avec le nombre de billes qu'ils ont sur le plateau, à qui est le tour, la phase (placement ou retrait) et le numéro du coup. Pendant le placement, toucher un trou vide y place une bille ; le trou d'où une bille vient d'être retirée est affiché barré et fermé à la victime pour un coup. Après un sandwich, les billes adverses prises sont cerclées d'orange et en toucher une la retire. La dernière bille placée porte un anneau doré. Les trous sont numérotés de 1 à 80 pour les lecteurs d'écran.",
+      "game_ui_rules": "Touchez un trou vide mis en évidence pour poser une bille. Lorsque vous encadrez deux billes adverses, touchez une bille entourée d’orange pour la retirer. Une × indique le trou fermé pour le tour suivant. Un point doré marque la dernière pose et les anneaux verts indiquent la ligne gagnante.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Placez à tour de rôle une bille dans n'importe quel trou vide de l'hexagone de 80 trous. Les Noirs commencent. Le premier joueur qui aligne cinq billes ou plus en ligne droite — dans l'une des trois directions — gagne.",
@@ -7847,9 +7848,9 @@
         "phase_place": "Placez une bille",
         "phase_remove": "Retirez une bille prise en sandwich",
         "moves_count": "Coup {count}",
-        "place_hint": "Choisissez un trou vide pour votre bille.",
+        "place_hint": "Posez une bille · Alignez-en cinq pour gagner",
         "remove_hint": "Votre placement a pris des billes adverses en sandwich. Choisissez-en une à retirer.",
-        "ko_hint": "Le trou hachuré vous est fermé pour ce coup.",
+        "ko_hint": "× Fermé pour ce tour",
         "empty_hole": "Trou vide {hole}",
         "place_on_hole": "Placer une bille dans le trou {hole}",
         "remove_marble": "Retirer la bille du trou {hole}",
@@ -7866,14 +7867,15 @@
         "server_that_hole_is_not_empty": "ce trou n'est pas vide",
         "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "vous ne pouvez pas remplir le trou d'où la bille a été retirée",
         "server_you_have_no_marbles_left_to_place": "il ne vous reste aucune bille à placer",
-        "server_you_can_only_remove_a_sandwiched_marble": "vous ne pouvez retirer qu'une bille prise en sandwich"
+        "server_you_can_only_remove_a_sandwiched_marble": "vous ne pouvez retirer qu'une bille prise en sandwich",
+        "on_board": "{count} sur le plateau"
       }
     },
     "de": {
       "display_name": "Boku",
-      "short_description": "Rob Nelsons Murmel-Verbindungsspiel auf einem Sechseck mit 80 Löchern: Rase auf fünf in einer Reihe zu und klemme Paare gegnerischer Murmeln in Sandwiches ein, um sie zu entfernen.",
+      "short_description": "Rob Nelsons Murmelspiel für zwei Personen auf einem sechseckigen Brett mit 80 Löchern. Bilde eine Reihe aus mindestens fünf Murmeln und schließe gegnerische Paare ein, um jeweils eine Murmel zu entfernen.",
       "game_logic_rules": "Boku ist ein Verbindungsspiel für zwei Spieler von Rob Nelson, gespielt mit Murmeln auf einem perforierten Sechseckbrett mit 80 Löchern (Regeln: Wikipedia, „Boku (game)', und die dort zitierten offiziellen Regeln). Das Brett ist ein Sechseck auf einem Dreiecksgitter: 11 Reihen mit 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5 Löchern, mit Linien in drei Richtungen. Jeder Spieler hat 36 Murmeln; Sitz 0 spielt die schwarzen Murmeln und setzt zuerst, und die Spieler setzen abwechselnd eine Murmel in ein leeres Loch. Der erste Spieler, der fünf oder mehr seiner Murmeln in einer ununterbrochenen geraden Reihe hält, in einer der drei Richtungen, gewinnt sofort. Sandwich-Regel: Vervollständigt ein Setzen ein gerades Muster aus genau vier Löchern — deine Murmel, zwei gegnerische Murmeln, deine Murmel — sind die beiden gegnerischen Murmeln eingeklemmt, und der Spieler muss dann genau eine von ihnen, nach seiner Wahl, als zweiten Zug entfernen, bevor der Zug weitergeht. Nur eine Murmel oder drei oder mehr einzuklemmen fängt nichts, und die vier Löcher müssen ohne Lücke aufeinanderfolgen. Ein Setzen kann zwei Sandwiches zugleich vervollständigen (ein Doppelsandwich); selbst dann wird nur eine Murmel entfernt, gewählt aus allen eingeklemmten Murmeln. Vervollständigt das Setzen auch fünf in einer Reihe, ist das Spiel sofort gewonnen und keine Murmel wird entfernt. Ko-Regel: Das Loch, aus dem gerade eine Murmel entfernt wurde, ist für das Opfer nur in seinem nächsten Zug geschlossen — es darf keine Murmel direkt wieder dort hineinsetzen. Unentschieden: Der Anregung der offiziellen Regeln folgend macht ein Spieler, der setzen muss, aber alle 36 Murmeln auf dem Brett hat oder kein offenes Loch benutzen kann, das Spiel unentschieden; und werden 200 Züge ohne Sieger gespielt, ist das Spiel unentschieden (eine Sicherheitsgrenze, damit jede Partie endet). Gegen den Computer nehmen die Murmeln einen sofortigen Sieg, blockieren deine Fünf, schlagen Sandwiches, die deine längsten Reihen brechen, und bauen auf ihre eigene Fünf hin.",
-      "game_ui_rules": "Zeige das sechseckige Boku-Brett als warmes Holzsechseck mit blassen Rillen entlang der drei Linienrichtungen und 80 runden Löchern, jedes ein tippbarer Punkt von mindestens 30 px, wo die Brettgröße es erlaubt. Die Murmeln von Sitz 0 sind glänzend schwarz, die von Sitz 1 glänzend weiß. Zeige oben die Namen beider Spieler mit der Zahl ihrer Murmeln auf dem Brett, wer dran ist, die Phase (Setzen oder Entfernen) und die Zugnummer. Während des Setzens setzt das Tippen auf ein leeres Loch eine Murmel dorthin; das Loch, aus dem gerade eine Murmel entfernt wurde, wird durchgestrichen gezeigt und ist für das Opfer einen Zug lang geschlossen. Nach einem Sandwich sind die eingeklemmten gegnerischen Murmeln orange umringt, und das Tippen auf eine entfernt sie. Die zuletzt gesetzte Murmel trägt einen goldenen Ring. Die Löcher sind für Screenreader von 1 bis 80 nummeriert.",
+      "game_ui_rules": "Tippe auf ein markiertes freies Loch, um eine Murmel zu setzen. Wenn du zwei gegnerische Murmeln einschließt, tippe auf eine der orange umrandeten Murmeln, um sie zu entfernen. Ein × markiert das für den nächsten Zug gesperrte Loch. Ein goldener Punkt markiert die letzte gesetzte Murmel, grüne Ringe die Gewinnreihe.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Setzt abwechselnd eine Murmel in ein beliebiges leeres Loch des Sechsecks mit 80 Löchern. Schwarz beginnt. Wer zuerst fünf oder mehr Murmeln in einer geraden Reihe ausrichtet — in einer der drei Linienrichtungen — gewinnt.",
@@ -7895,9 +7897,9 @@
         "phase_place": "Setze eine Murmel",
         "phase_remove": "Entferne eine eingeklemmte Murmel",
         "moves_count": "Zug {count}",
-        "place_hint": "Wähle ein leeres Loch für deine Murmel.",
+        "place_hint": "Setze eine Murmel · Fünf in einer Reihe gewinnen",
         "remove_hint": "Dein Setzen hat gegnerische Murmeln eingeklemmt. Wähle eine zum Entfernen.",
-        "ko_hint": "Das gestrichelte Loch ist in diesem Zug für dich geschlossen.",
+        "ko_hint": "× Für diesen Zug gesperrt",
         "empty_hole": "Leeres Loch {hole}",
         "place_on_hole": "Eine Murmel in Loch {hole} setzen",
         "remove_marble": "Die Murmel aus Loch {hole} entfernen",
@@ -7914,14 +7916,15 @@
         "server_that_hole_is_not_empty": "dieses Loch ist nicht leer",
         "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "du kannst das Loch, aus dem die Murmel entfernt wurde, nicht wieder füllen",
         "server_you_have_no_marbles_left_to_place": "du hast keine Murmeln mehr zum Setzen",
-        "server_you_can_only_remove_a_sandwiched_marble": "du kannst nur eine eingeklemmte Murmel entfernen"
+        "server_you_can_only_remove_a_sandwiched_marble": "du kannst nur eine eingeklemmte Murmel entfernen",
+        "on_board": "{count} auf dem Brett"
       }
     },
     "pt": {
       "display_name": "Boku",
-      "short_description": "O jogo de conexão com bolas de Rob Nelson em um hexágono de 80 buracos: corra para o cinco em fila e ensanduiche pares de bolas adversárias para removê-las.",
+      "short_description": "Jogo de bolas de gude de Rob Nelson para duas pessoas, num tabuleiro hexagonal com 80 buracos. Alinhe cinco bolas ou mais e cerque pares adversários para retirar uma bola de cada vez.",
       "game_logic_rules": "Boku é um jogo de conexão para dois jogadores de Rob Nelson, jogado com bolas em um tabuleiro hexagonal perfurado de 80 buracos (regras: Wikipedia, «Boku (game)», e as regras oficiais que ela cita). O tabuleiro é um hexágono sobre uma grade triangular: 11 fileiras de 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5 buracos, com linhas em três direções. Cada jogador tem 36 bolas; o assento 0 joga com as bolas pretas e coloca primeiro, e os jogadores se alternam colocando uma bola em um buraco vazio. O primeiro jogador a ter cinco ou mais de suas bolas em uma fila reta ininterrupta, em qualquer uma das três direções, vence de imediato. Regra do sanduíche: se uma colocação completa um padrão reto de exatamente quatro buracos — sua bola, duas bolas adversárias, sua bola — as duas bolas adversárias ficam ensanduichadas, e quem jogou deve então remover exatamente uma delas, à sua escolha, como segunda jogada antes de o turno passar. Prender apenas uma bola, ou três ou mais, não captura nada, e os quatro buracos devem ser consecutivos, sem lacunas. Uma colocação pode completar dois sanduíches ao mesmo tempo (um sanduíche duplo); mesmo assim, apenas uma bola é removida, escolhida entre todas as ensanduichadas. Se a colocação também completar cinco em fila, o jogo é vencido de imediato e nenhuma bola é removida. Regra do ko: o buraco de onde uma bola acabou de ser removida fica fechado para a vítima apenas na próxima jogada dela — ela não pode colocar uma bola diretamente de volta nele. Empates: seguindo a sugestão das regras oficiais, um jogador que deve colocar, mas tem todas as suas 36 bolas no tabuleiro, ou não tem nenhum buraco aberto que possa usar, empata o jogo; e se 200 jogadas forem feitas sem vencedor, o jogo é empate (um limite de segurança para que cada partida termine). Contra o computador, as bolas aproveitam uma vitória imediata, bloqueiam o seu cinco, atacam com sanduíches que quebram suas linhas mais longas e constroem rumo ao seu próprio cinco.",
-      "game_ui_rules": "Mostre o tabuleiro hexagonal de Boku como um hexágono de madeira quente com sulcos claros ao longo das três direções das linhas e 80 buracos redondos, cada um um ponto tocável de pelo menos 30 px onde o tamanho do tabuleiro permitir. As bolas do assento 0 são pretas brilhantes, as do assento 1 brancas brilhantes. No topo, mostre os nomes dos dois jogadores com o número de bolas que eles têm no tabuleiro, de quem é a vez, a fase (colocação ou remoção) e o número da jogada. Durante a colocação, tocar em um buraco vazio coloca uma bola ali; o buraco de onde uma bola acabou de ser removida é mostrado riscado e fechado para a vítima por uma jogada. Após um sanduíche, as bolas adversárias presas são circuladas em laranja e tocar em uma a remove. A última bola colocada carrega um anel dourado. Os buracos são numerados de 1 a 80 para leitores de tela.",
+      "game_ui_rules": "Toque num buraco vazio destacado para colocar uma bola. Ao cercar duas bolas adversárias, toque numa das bolas com aro laranja para removê-la. Um × marca o buraco fechado para a próxima jogada. Um ponto dourado mostra a última colocação e os aros verdes indicam a linha vencedora.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "Coloquem, em turnos alternados, uma bola em qualquer buraco vazio do hexágono de 80 buracos. As pretas começam. O primeiro jogador a alinhar cinco ou mais bolas em fila reta — em qualquer uma das três direções das linhas — vence.",
@@ -7943,9 +7946,9 @@
         "phase_place": "Coloque uma bola",
         "phase_remove": "Remova uma bola ensanduichada",
         "moves_count": "Jogada {count}",
-        "place_hint": "Escolha um buraco vazio para a sua bola.",
+        "place_hint": "Coloque uma bola · Cinco em linha vencem",
         "remove_hint": "Sua colocação ensanduichou bolas adversárias. Escolha uma para remover.",
-        "ko_hint": "O buraco tracejado está fechado para você nesta jogada.",
+        "ko_hint": "× Fechado nesta jogada",
         "empty_hole": "Buraco vazio {hole}",
         "place_on_hole": "Colocar uma bola no buraco {hole}",
         "remove_marble": "Remover a bola do buraco {hole}",
@@ -7962,14 +7965,15 @@
         "server_that_hole_is_not_empty": "esse buraco não está vazio",
         "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "você não pode preencher de novo o buraco de onde a bola foi retirada",
         "server_you_have_no_marbles_left_to_place": "não restam bolas para você colocar",
-        "server_you_can_only_remove_a_sandwiched_marble": "você só pode remover uma bola ensanduichada"
+        "server_you_can_only_remove_a_sandwiched_marble": "você só pode remover uma bola ensanduichada",
+        "on_board": "{count} no tabuleiro"
       }
     },
     "zh": {
       "display_name": "Boku",
-      "short_description": "罗布·纳尔逊的弹珠连接游戏，在有 80 个洞的六边形棋盘上进行：抢先连成五子，并用三明治夹住成对的对方弹珠将其移除。",
+      "short_description": "罗布·纳尔逊设计的双人弹珠游戏，使用有 80 个孔的六边形棋盘。连成五颗或更多弹珠即可获胜；夹住对手的一对弹珠可移除其中一颗。",
       "game_logic_rules": "Boku 是罗布·纳尔逊设计的一款双人连接游戏，用弹珠在有 80 个洞的穿孔六边形棋盘上进行（规则：维基百科“Boku (game)”条目及其引用的官方规则）。 棋盘是三角格上的六边形：11 排，每排 5、6、7、8、9、10、9、8、7、6、5 个洞，线条沿三个方向延伸。每位玩家有 36 颗弹珠；0 号座位执黑并先行，玩家轮流把一颗弹珠放到一个空洞中。第一位在三个方向中任意一个方向上以不间断直线连起五颗或更多自己弹珠的玩家立即获胜。三明治规则：如果一次落子补全了一个恰好四个洞的直线图案——你的弹珠、两颗对方弹珠、你的弹珠——那两颗对方弹珠就被夹住了，落子方必须在回合传递之前再走一步，从中恰好移除一颗（由其选择）。只夹住一颗、或三颗或更多，都不能捕获任何弹珠，且四个洞必须连续无间隔。一次落子可以同时补全两个三明治（双三明治）；即便如此也只移除一颗，从所有被夹的弹珠中选择。如果这次落子同时连成五子，则立即获胜，不移除任何弹珠。劫争规则：刚被取走弹珠的洞只对受害方在其下一步关闭——他们不能把弹珠直接放回那个洞。平局：依照官方规则的建议，一位必须落子但 36 颗弹珠全在棋盘上、或没有可用空洞的玩家使本局平局；如果打满 200 步仍无胜者，本局也平局（这是让每局都能结束的安全上限）。对阵电脑时，弹珠会立即取胜、封堵你的五连、用三明治打断你最长的线，并构建自己的五连。",
-      "game_ui_rules": "将 Boku 六边形棋盘显示为一个温暖的木制六边形，沿三条线方向有浅色凹槽和 80 个圆洞，在棋盘大小允许的地方，每个洞都是至少 30 像素的可点击点。0 号座位的弹珠是亮黑色，1 号座位的是亮白色。在顶部显示两位玩家的姓名及他们在棋盘上的弹珠数、轮到谁、当前阶段（放置或移除）和步数。放置时，点击空洞即可在那里放一颗弹珠；刚被取走弹珠的洞会显示为划掉，并对受害方关闭一步。三明治之后，被夹住的对方弹珠会用橙色圈出，点击其中一颗即可移除。最后放置的弹珠带有金色环。洞按 1 到 80 编号，供屏幕阅读器使用。",
+      "game_ui_rules": "点击高亮的空洞放置弹珠。夹住两颗对手的弹珠时，点击其中一颗带橙色圆环的弹珠将其移除。× 表示对手下一回合不能使用的洞。金点标记最近放置的弹珠，绿环标记获胜连线。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "轮流把一颗弹珠放到 80 洞六边形的任意空洞中。黑方先行。第一个沿三条线方向中任意一条连成五颗或更多弹珠直线的玩家获胜。",
@@ -7991,9 +7995,9 @@
         "phase_place": "放置一颗弹珠",
         "phase_remove": "移除一颗被夹住的弹珠",
         "moves_count": "第 {count} 步",
-        "place_hint": "为你的弹珠选择一个空洞。",
+        "place_hint": "放置弹珠 · 五珠连线即获胜",
         "remove_hint": "你的落子把对方弹珠夹住了。选择一颗移除。",
-        "ko_hint": "虚线标出的洞在本步对你关闭。",
+        "ko_hint": "× 本回合不可落子",
         "empty_hole": "空洞 {hole}",
         "place_on_hole": "在洞 {hole} 放置一颗弹珠",
         "remove_marble": "移除洞 {hole} 中的弹珠",
@@ -8010,14 +8014,15 @@
         "server_that_hole_is_not_empty": "该洞不为空",
         "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "你不能把弹珠放回刚被取走弹珠的洞",
         "server_you_have_no_marbles_left_to_place": "你没有可放置的弹珠了",
-        "server_you_can_only_remove_a_sandwiched_marble": "你只能移除一颗被夹住的弹珠"
+        "server_you_can_only_remove_a_sandwiched_marble": "你只能移除一颗被夹住的弹珠",
+        "on_board": "盘面上有 {count} 颗"
       }
     },
     "hi": {
       "display_name": "Boku",
-      "short_description": "रॉब नेल्सन का गोली-जोड़ खेल 80 छेद वाले षट्भुज पर: पाँच की पंक्ति की ओर दौड़ें और विरोधी गोलियों के जोड़ों को सैंडविच में फँसाकर हटाएँ।",
+      "short_description": "रॉब नेल्सन का दो खिलाड़ियों वाला खेल, जिसमें 80 छेदों वाला षट्कोणीय बोर्ड है। पाँच या अधिक गोलियाँ एक कतार में लगाएँ और विरोधी की दो गोलियाँ घेरकर उनमें से एक हटाएँ।",
       "game_logic_rules": "Boku रॉब नेल्सन का दो खिलाड़ियों वाला जोड़ खेल है, जो 80 छेद वाले छिद्रित षट्भुज बोर्ड पर गोलियों से खेला जाता है (नियम: विकिपीडिया, «Boku (game)», और उसके द्वारा उद्धृत आधिकारिक नियम)। बोर्ड त्रिकोणीय जाली पर एक षट्भुज है: 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5 छेद वाली 11 पंक्तियाँ, जिनमें रेखाएँ तीन दिशाओं में चलती हैं। प्रत्येक खिलाड़ी के पास 36 गोलियाँ हैं; सीट 0 काली गोलियाँ खेलती है और पहले रखती है, और खिलाड़ी बारी-बारी से एक खाली छेद में एक गोली रखते हैं। जो खिलाड़ी सबसे पहले तीनों दिशाओं में से किसी एक में अटूट सीधी पंक्ति में अपनी पाँच या अधिक गोलियाँ रखता है, वह तुरंत जीतता है। सैंडविच नियम: यदि कोई रखाव ठीक चार छेद का सीधा पैटर्न पूरा करता है — आपकी गोली, दो विरोधी गोलियाँ, आपकी गोली — तो दोनों विरोधी गोलियाँ फँस जाती हैं, और रखने वाले को बारी आगे बढ़ने से पहले दूसरी चाल के रूप में उनमें से ठीक एक को, अपनी पसंद से, हटाना होगा। केवल एक गोली, या तीन या अधिक को फँसाने से कुछ भी नहीं पकड़ा जाता, और चारों छेद बिना किसी अंतर के लगातार होने चाहिए। एक रखाव एक साथ दो सैंडविच पूरे कर सकता है (दोहरा सैंडविच); फिर भी केवल एक गोली हटाई जाती है, जो सभी फँसी हुई गोलियों में से चुनी जाती है। यदि रखाव पाँच की पंक्ति भी पूरी कर दे, तो खेल तुरंत जीत लिया जाता है और कोई गोली नहीं हटाई जाती। को नियम: जिस छेद से गोली अभी-अभी हटाई गई थी, वह पीड़ित के लिए केवल उसकी अगली चाल तक बंद रहता है — वह सीधे उसमें गोली वापस नहीं रख सकता। बराबरी: आधिकारिक नियमों के सुझाव के अनुसार, जिस खिलाड़ी को रखना है लेकिन उसकी सभी 36 गोलियाँ बोर्ड पर हैं, या उसके पास उपयोग करने योग्य कोई खुला छेद नहीं है, वह खेल को बराबर करता है; और यदि 200 चालें बिना किसी विजेता के खेली जाएँ, तो खेल बराबरी पर रहता है (एक सुरक्षा सीमा ताकि हर मैच समाप्त हो)। कंप्यूटर के विरुद्ध, गोलियाँ तुरंत जीत का फायदा उठाती हैं, आपकी पाँच को रोकती हैं, आपकी सबसे लंबी पंक्तियों को तोड़ने वाले सैंडविच मारती हैं, और अपनी पाँच की ओर बढ़ती हैं।",
-      "game_ui_rules": "Boku षट्भुज बोर्ड को एक गर्म लकड़ी के षट्भुज के रूप में दिखाएँ, जिसमें तीन रेखा-दिशाओं के साथ हल्की नालियाँ और 80 गोल छेद हों, हर छेद एक छूने योग्य स्थान हो जो बोर्ड के आकार की अनुमति होने पर कम से कम 30 पिक्सेल का हो। सीट 0 की गोलियाँ चमकदार काली हैं, सीट 1 की चमकदार सफेद। ऊपर दोनों खिलाड़ियों के नाम बोर्ड पर उनकी गोलियों की संख्या के साथ दिखाएँ, किसकी बारी है, चरण (रखना या हटाना) और चाल संख्या। रखते समय, खाली छेद पर छूने से वहाँ एक गोली रखी जाती है; जिस छेद से गोली अभी-अभी हटाई गई थी, वह काटकर दिखाया जाता है और पीड़ित के लिए एक चाल तक बंद रहता है। सैंडविच के बाद, फँसी हुई विरोधी गोलियाँ नारंगी घेरे में होती हैं और उनमें से एक को छूने से वह हट जाती है। आखिरी रखी गई गोली पर सुनहरा घेरा होता है। स्क्रीन रीडर के लिए छेद 1 से 80 तक क्रमांकित हैं।",
+      "game_ui_rules": "गोली रखने के लिए चमकते खाली छेद पर टैप करें। जब आप विरोधी की दो गोलियाँ घेर लें, तो नारंगी घेरे वाली किसी एक गोली को हटाने के लिए उस पर टैप करें। × अगले मौके के लिए बंद छेद दिखाता है। सुनहरा बिंदु पिछली रखी हुई गोली और हरे घेरे जीत की कतार दिखाते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "80-छेद वाले षट्भुज के किसी खाली छेद में बारी-बारी से एक गोली रखें। काला शुरू करता है। जो खिलाड़ी सबसे पहले तीन रेखा-दिशाओं में से किसी एक में सीधी पंक्ति में पाँच या अधिक गोलियाँ लगाता है, वह जीतता है।",
@@ -8039,9 +8044,9 @@
         "phase_place": "एक गोली रखें",
         "phase_remove": "फँसी हुई एक गोली हटाएँ",
         "moves_count": "चाल {count}",
-        "place_hint": "अपनी गोली के लिए कोई खाली छेद चुनें।",
+        "place_hint": "गोली रखें · लगातार पाँच से जीतें",
         "remove_hint": "आपके रखने से विरोधी गोलियाँ फँस गईं। हटाने के लिए एक चुनें।",
-        "ko_hint": "धारीदार छेद इस चाल में आपके लिए बंद है।",
+        "ko_hint": "× इस चाल में बंद",
         "empty_hole": "खाली छेद {hole}",
         "place_on_hole": "छेद {hole} में गोली रखें",
         "remove_marble": "छेद {hole} की गोली हटाएँ",
@@ -8058,14 +8063,15 @@
         "server_that_hole_is_not_empty": "वह छेद खाली नहीं है",
         "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "आप उस छेद को फिर नहीं भर सकते जिससे गोली हटाई गई थी",
         "server_you_have_no_marbles_left_to_place": "आपके पास रखने के लिए कोई गोली नहीं बची",
-        "server_you_can_only_remove_a_sandwiched_marble": "आप केवल फँसी हुई गोली ही हटा सकते हैं"
+        "server_you_can_only_remove_a_sandwiched_marble": "आप केवल फँसी हुई गोली ही हटा सकते हैं",
+        "on_board": "बोर्ड पर {count}"
       }
     },
     "ar": {
       "display_name": "بوكو",
-      "short_description": "لعبة ربط الكرات لروب نيلسون على سداسي من 80 ثقبًا: اسبق إلى خمس في صف واحد واحصر أزواج كرات الخصم في شطائر لإزالتها.",
+      "short_description": "لعبة كرات زجاجية للاعبين من تصميم روب نيلسون على لوح سداسي فيه 80 حفرة. اصنع صفًا من خمس كرات أو أكثر وحاصر أزواجًا من كرات الخصم لإزالة كرة واحدة في كل مرة.",
       "game_logic_rules": "بوكو هي لعبة ربط للاعبين اثنين من تصميم روب نيلسون، تُلعب بالكرات على لوحة سداسية مثقبة من 80 ثقبًا (القواعد: ويكيبيديا، «Boku (game)»، والقواعد الرسمية التي تستشهد بها). اللوحة سداسي على شبكة مثلثة: 11 صفًا من 5 و6 و7 و8 و9 و10 و9 و8 و7 و6 و5 ثقوب، بخطوط تمتد في ثلاثة اتجاهات. لدى كل لاعب 36 كرة؛ يلعب المقعد 0 بالكرات السوداء ويضع أولًا، ويتناوب اللاعبان على وضع كرة واحدة في ثقب فارغ. أول لاعب يحمل خمسًا أو أكثر من كراته في صف مستقيم غير منقطع، في أي اتجاه من الاتجاهات الثلاثة، يفوز فورًا. قاعدة الشطيرة: إذا أكمل وضعٌ نمطًا مستقيمًا من أربعة ثقوب بالضبط — كرتك، كرتان للخصم، كرتك — فإن كرتي الخصم تُحصران، ويجب على من قام بالوضع عندئذ أن يزيل واحدة منهما بالضبط، من اختياره، كحركة ثانية قبل أن ينتقل الدور. حصر كرة واحدة فقط، أو ثلاث أو أكثر، لا يأسر شيئًا، ويجب أن تكون الثقوب الأربعة متتالية بلا فجوة. يمكن لوضع واحد أن يكمل شطيرتين في آن واحد (شطيرة مزدوجة)؛ وحتى عندئذ تُزال كرة واحدة فقط، تُختار من بين كل الكرات المحصورة. إذا أكمل الوضع أيضًا خمسًا في صف، تُفاز اللعبة فورًا ولا تُزال أي كرة. قاعدة الكو: الثقب الذي أُزيلت منه كرة للتو يبقى مغلقًا أمام الضحية في حركتها التالية فقط — لا يمكنها إعادة وضع كرة فيه مباشرة. التعادل: اتباعًا لاقتراح القواعد الرسمية، فإن اللاعب الذي يجب أن يضع لكن كراته الست والثلاثين كلها على اللوحة، أو ليس لديه ثقب مفتوح يمكنه استخدامه، يجعل اللعبة تعادلًا؛ وإذا لُعبت 200 حركة دون فائز، تكون اللعبة تعادلًا (حد أمان حتى تنتهي كل مباراة). ضد الحاسوب، تستغل الكرات الفوز الفوري، وتمنع خمسك، وتضرب بشطائر تكسر أطول صفوفك، وتبني نحو خمسها الخاص.",
-      "game_ui_rules": "اعرض لوحة بوكو السداسية كسداسي خشبي دافئ بأخاديد باهتة على طول اتجاهات الخطوط الثلاثة و80 ثقبًا دائريًا، كل منها نقطة قابلة للمس لا تقل عن 30 بكسل حيثما يسمح حجم اللوحة. كرات المقعد 0 سوداء لامعة، وكرات المقعد 1 بيضاء لامعة. في الأعلى اعرض اسمي اللاعبين مع عدد الكرات التي لديهما على اللوحة، ودور من، والمرحلة (الوضع أو الإزالة)، ورقم الحركة. أثناء الوضع، يؤدي لمس ثقب فارغ إلى وضع كرة هناك؛ ويُعرض الثقب الذي أُزيلت منه كرة للتو مشطوبًا ومغلقًا أمام الضحية لحركة واحدة. بعد شطيرة، تُحاط كرات الخصم المحصورة بالبرتقالي ولمس واحدة منها يزيلها. تحمل آخر كرة وُضعت حلقة ذهبية. تُرقَّم الثقوب من 1 إلى 80 لقارئات الشاشة.",
+      "game_ui_rules": "اضغط على حفرة فارغة مميزة لوضع كرة. عندما تحاصر كرتين للخصم، اضغط على إحدى الكرتين المحاطتين بحلقة برتقالية لإزالتها. تشير علامة × إلى الحفرة المغلقة في الحركة التالية. تميز النقطة الذهبية آخر كرة وُضعت، وتبيّن الحلقات الخضراء الصف الفائز.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Take turns placing one marble on any empty hole of the 80-hole hexagon. Black starts. The first player to line up five or more marbles in a straight row — along any of the three line directions — wins.": "ضعا بالتناوب كرة واحدة في أي ثقب فارغ من السداسي ذي الثمانين ثقبًا. يبدأ الأسود. أول لاعب يصفّ خمس كرات أو أكثر في خط مستقيم — في أي اتجاه من اتجاهات الخطوط الثلاثة — يفوز.",
@@ -8087,9 +8093,9 @@
         "phase_place": "ضع كرة",
         "phase_remove": "أزل كرة محصورة",
         "moves_count": "الحركة {count}",
-        "place_hint": "اختر ثقبًا فارغًا لكرتك.",
+        "place_hint": "ضع كرة · خمس كرات متتالية تحقق الفوز",
         "remove_hint": "وضعك حصر كرات الخصم. اختر واحدة لإزالتها.",
-        "ko_hint": "الثقب المخطط مغلق أمامك في هذه الحركة.",
+        "ko_hint": "× مغلق في هذه الحركة",
         "empty_hole": "ثقب فارغ {hole}",
         "place_on_hole": "ضع كرة في الثقب {hole}",
         "remove_marble": "أزل الكرة من الثقب {hole}",
@@ -8106,7 +8112,8 @@
         "server_that_hole_is_not_empty": "ذلك الثقب ليس فارغًا",
         "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "لا يمكنك إعادة ملء الثقب الذي أُزيلت منه الكرة",
         "server_you_have_no_marbles_left_to_place": "لم يتبقَّ لديك كرات لتضعها",
-        "server_you_can_only_remove_a_sandwiched_marble": "يمكنك فقط إزالة كرة محصورة"
+        "server_you_can_only_remove_a_sandwiched_marble": "يمكنك فقط إزالة كرة محصورة",
+        "on_board": "{count} على اللوح"
       }
     }
   },
@@ -8114,119 +8121,134 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 601,
-      "height": 704,
+      "width": 496,
+      "height": 582,
       "camera_controls": true
     },
     "boards": [
       {
-        "id": "backdrop",
+        "id": "play",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 601,
-        "height": 704,
-        "color": "#333042",
-        "line_color": "#333042"
-      },
-      {
-        "id": "play",
-        "kind": "free",
-        "x": 22,
-        "y": 126,
-        "width": 557,
-        "height": 557,
-        "color": "#745359",
-        "line_color": "#d7bd8f"
+        "width": 496,
+        "height": 582,
+        "color": "#4f362a",
+        "line_color": "#4f362a"
       }
     ],
     "piece_types": {
-      "tile": {
-        "shape": "hex",
-        "width": 48,
-        "height": 48,
-        "color": "#836c79",
-        "font_size": 28,
-        "text_color": "#b18c8c"
+      "hole": {
+        "shape": "circle",
+        "width": 27,
+        "height": 27,
+        "color": "#36251e",
+        "font_size": 16,
+        "text_color": "#fff1d3",
+        "border_color": "#9e7555"
       },
-      "blocked": {
-        "shape": "hex",
-        "width": 48,
-        "height": 48,
-        "color": "#493b50",
-        "font_size": 28,
-        "text_color": "#e6aa9b"
+      "legal_hole": {
+        "shape": "circle",
+        "width": 30,
+        "height": 30,
+        "color": "#36251e",
+        "font_size": 18,
+        "text_color": "#fff1d3",
+        "border_color": "#ebc490"
       },
       "first": {
         "shape": "circle",
-        "width": 39.36,
-        "height": 39.36,
-        "color": "#f6d796",
-        "font_size": 23,
-        "text_color": "#50404a"
+        "width": 35,
+        "height": 35,
+        "color": "#18191d",
+        "font_size": 21,
+        "text_color": "#fff1d3",
+        "border_color": "#85828a"
       },
       "second": {
         "shape": "circle",
-        "width": 39.36,
-        "height": 39.36,
-        "color": "#c66c66",
-        "font_size": 23,
-        "text_color": "#704952"
+        "width": 35,
+        "height": 35,
+        "color": "#fff3dd",
+        "font_size": 21,
+        "text_color": "#fff1d3",
+        "border_color": "#bca58b"
+      },
+      "blocked": {
+        "shape": "circle",
+        "width": 30,
+        "height": 30,
+        "color": "#6e3a36",
+        "font_size": 18,
+        "text_color": "#fff1d3",
+        "border_color": "#ffaf9f"
       },
       "last": {
         "shape": "circle",
-        "width": 12.0,
-        "height": 12.0,
-        "color": "#bd8d4e",
-        "font_size": 7,
-        "text_color": "#231f27"
+        "width": 10,
+        "height": 10,
+        "color": "#f8be52",
+        "font_size": 6,
+        "text_color": "#fff1d3",
+        "border_color": "#33261b"
       },
-      "remove": {
+      "capture_ring": {
         "shape": "circle",
-        "width": 43.2,
-        "height": 43.2,
+        "width": 42,
+        "height": 42,
         "color": "#00000000",
         "font_size": 25,
-        "text_color": "#ffe5a3"
+        "text_color": "#fff1d3",
+        "border_color": "#ffae60"
+      },
+      "winning_ring": {
+        "shape": "circle",
+        "width": 42,
+        "height": 42,
+        "color": "#00000000",
+        "font_size": 25,
+        "text_color": "#fff1d3",
+        "border_color": "#b6ef9d"
       }
     },
     "strings": {
-      "title": "Boku",
-      "waiting_platform": "Waiting for the platform…",
-      "replay": "Viewing move {index} of {total} · read only",
-      "your_move": "Your move, {name}.",
-      "waiting_for": "Waiting for {names}.",
-      "wins": "{name} wins!",
-      "draw": "The game is a draw.",
-      "over": "The match is over.",
-      "spectating": "You are spectating.",
       "board_label": "Board",
-      "player_marbles": "{name} · {count} marbles",
+      "closed_hole": "Hole {hole} is closed for this move",
+      "draw": "The game is a draw.",
+      "empty_hole": "Empty hole {hole}",
+      "enemy_marble": "Opposing marble on hole {hole}",
+      "ko_hint": "× Closed for this turn",
+      "marble_on_hole": "Marble on hole {hole}",
+      "moves_count": "Move {count}",
+      "over": "The match is over.",
       "phase_place": "Place a marble",
       "phase_remove": "Remove one sandwiched marble",
-      "moves_count": "Move {count}",
-      "place_hint": "Choose an empty hole for your marble.",
-      "remove_hint": "Your placement sandwiched enemy marbles. Choose one to remove.",
-      "ko_hint": "The dashed hole is closed to you for this move.",
-      "empty_hole": "Empty hole {hole}",
+      "place_hint": "Place a marble · Five in a row wins",
       "place_on_hole": "Place a marble on hole {hole}",
+      "player_marbles": "{name} · {count} marbles",
+      "remove_hint": "Your placement sandwiched enemy marbles. Choose one to remove.",
       "remove_marble": "Remove the marble on hole {hole}",
-      "your_marble": "Your marble on hole {hole}",
-      "enemy_marble": "Opposing marble on hole {hole}",
-      "marble_on_hole": "Marble on hole {hole}",
-      "closed_hole": "Hole {hole} is closed for this move",
-      "server_send_a_placement_or_a_removal": "send a placement or a removal",
-      "server_the_game_is_over": "the game is over",
+      "replay": "Viewing move {index} of {total} · read only",
       "server_it_is_not_your_turn": "it is not your turn",
-      "server_you_must_remove_a_sandwiched_marble_first": "you must remove a sandwiched marble first",
-      "server_there_is_no_sandwiched_marble_to_remove": "there is no sandwiched marble to remove",
-      "server_that_hole_is_not_on_the_board": "that hole is not on the board",
+      "server_send_a_placement_or_a_removal": "send a placement or a removal",
       "server_that_hole_is_not_empty": "that hole is not empty",
+      "server_that_hole_is_not_on_the_board": "that hole is not on the board",
+      "server_the_game_is_over": "the game is over",
+      "server_there_is_no_sandwiched_marble_to_remove": "there is no sandwiched marble to remove",
+      "server_you_can_only_remove_a_sandwiched_marble": "you can only remove a sandwiched marble",
       "server_you_cannot_refill_the_hole_the_marble_was_taken_from": "you cannot refill the hole the marble was taken from",
       "server_you_have_no_marbles_left_to_place": "you have no marbles left to place",
-      "server_you_can_only_remove_a_sandwiched_marble": "you can only remove a sandwiched marble"
+      "server_you_must_remove_a_sandwiched_marble_first": "you must remove a sandwiched marble first",
+      "spectating": "You are spectating.",
+      "title": "Boku",
+      "waiting_for": "Waiting for {names}.",
+      "waiting_platform": "Waiting for the platform…",
+      "wins": "{name} wins!",
+      "your_marble": "Your marble on hole {hole}",
+      "your_move": "Your move, {name}.",
+      "on_board": "{count} on board"
     },
-    "ui_code": "const BOARD = {\"kind\": \"boku\", \"unit\": 48, \"columns\": 10, \"cells\": [{\"x\": 150.0, \"y\": 53.599999999999994}, {\"x\": 198.0, \"y\": 53.599999999999994}, {\"x\": 246.0, \"y\": 53.599999999999994}, {\"x\": 294.0, \"y\": 53.599999999999994}, {\"x\": 342.0, \"y\": 53.599999999999994}, {\"x\": 126.0, \"y\": 94.88}, {\"x\": 174.0, \"y\": 94.88}, {\"x\": 222.0, \"y\": 94.88}, {\"x\": 270.0, \"y\": 94.88}, {\"x\": 318.0, \"y\": 94.88}, {\"x\": 366.0, \"y\": 94.88}, {\"x\": 102.0, \"y\": 136.16}, {\"x\": 150.0, \"y\": 136.16}, {\"x\": 198.0, \"y\": 136.16}, {\"x\": 246.0, \"y\": 136.16}, {\"x\": 294.0, \"y\": 136.16}, {\"x\": 342.0, \"y\": 136.16}, {\"x\": 390.0, \"y\": 136.16}, {\"x\": 78.0, \"y\": 177.44}, {\"x\": 126.0, \"y\": 177.44}, {\"x\": 174.0, \"y\": 177.44}, {\"x\": 222.0, \"y\": 177.44}, {\"x\": 270.0, \"y\": 177.44}, {\"x\": 318.0, \"y\": 177.44}, {\"x\": 366.0, \"y\": 177.44}, {\"x\": 414.0, \"y\": 177.44}, {\"x\": 54.0, \"y\": 218.72}, {\"x\": 102.0, \"y\": 218.72}, {\"x\": 150.0, \"y\": 218.72}, {\"x\": 198.0, \"y\": 218.72}, {\"x\": 246.0, \"y\": 218.72}, {\"x\": 294.0, \"y\": 218.72}, {\"x\": 342.0, \"y\": 218.72}, {\"x\": 390.0, \"y\": 218.72}, {\"x\": 438.0, \"y\": 218.72}, {\"x\": 30.0, \"y\": 260.0}, {\"x\": 78.0, \"y\": 260.0}, {\"x\": 126.0, \"y\": 260.0}, {\"x\": 174.0, \"y\": 260.0}, {\"x\": 222.0, \"y\": 260.0}, {\"x\": 270.0, \"y\": 260.0}, {\"x\": 318.0, \"y\": 260.0}, {\"x\": 366.0, \"y\": 260.0}, {\"x\": 414.0, \"y\": 260.0}, {\"x\": 462.0, \"y\": 260.0}, {\"x\": 54.0, \"y\": 301.28}, {\"x\": 102.0, \"y\": 301.28}, {\"x\": 150.0, \"y\": 301.28}, {\"x\": 198.0, \"y\": 301.28}, {\"x\": 246.0, \"y\": 301.28}, {\"x\": 294.0, \"y\": 301.28}, {\"x\": 342.0, \"y\": 301.28}, {\"x\": 390.0, \"y\": 301.28}, {\"x\": 438.0, \"y\": 301.28}, {\"x\": 78.0, \"y\": 342.56}, {\"x\": 126.0, \"y\": 342.56}, {\"x\": 174.0, \"y\": 342.56}, {\"x\": 222.0, \"y\": 342.56}, {\"x\": 270.0, \"y\": 342.56}, {\"x\": 318.0, \"y\": 342.56}, {\"x\": 366.0, \"y\": 342.56}, {\"x\": 414.0, \"y\": 342.56}, {\"x\": 102.0, \"y\": 383.84000000000003}, {\"x\": 150.0, \"y\": 383.84000000000003}, {\"x\": 198.0, \"y\": 383.84000000000003}, {\"x\": 246.0, \"y\": 383.84000000000003}, {\"x\": 294.0, \"y\": 383.84000000000003}, {\"x\": 342.0, \"y\": 383.84000000000003}, {\"x\": 390.0, \"y\": 383.84000000000003}, {\"x\": 126.0, \"y\": 425.12}, {\"x\": 174.0, \"y\": 425.12}, {\"x\": 222.0, \"y\": 425.12}, {\"x\": 270.0, \"y\": 425.12}, {\"x\": 318.0, \"y\": 425.12}, {\"x\": 366.0, \"y\": 425.12}, {\"x\": 150.0, \"y\": 466.4}, {\"x\": 198.0, \"y\": 466.4}, {\"x\": 246.0, \"y\": 466.4}, {\"x\": 294.0, \"y\": 466.4}, {\"x\": 342.0, \"y\": 466.4}], \"left\": 22, \"top\": 126};\nconst WORDS = {\"title\": \"Boku\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Board\", \"player_marbles\": \"{name} · {count} marbles\", \"phase_place\": \"Place a marble\", \"phase_remove\": \"Remove one sandwiched marble\", \"moves_count\": \"Move {count}\", \"place_hint\": \"Choose an empty hole for your marble.\", \"remove_hint\": \"Your placement sandwiched enemy marbles. Choose one to remove.\", \"ko_hint\": \"The dashed hole is closed to you for this move.\", \"empty_hole\": \"Empty hole {hole}\", \"place_on_hole\": \"Place a marble on hole {hole}\", \"remove_marble\": \"Remove the marble on hole {hole}\", \"your_marble\": \"Your marble on hole {hole}\", \"enemy_marble\": \"Opposing marble on hole {hole}\", \"marble_on_hole\": \"Marble on hole {hole}\", \"closed_hole\": \"Hole {hole} is closed for this move\", \"server_send_a_placement_or_a_removal\": \"send a placement or a removal\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_you_must_remove_a_sandwiched_marble_first\": \"you must remove a sandwiched marble first\", \"server_there_is_no_sandwiched_marble_to_remove\": \"there is no sandwiched marble to remove\", \"server_that_hole_is_not_on_the_board\": \"that hole is not on the board\", \"server_that_hole_is_not_empty\": \"that hole is not empty\", \"server_you_cannot_refill_the_hole_the_marble_was_taken_from\": \"you cannot refill the hole the marble was taken from\", \"server_you_have_no_marbles_left_to_place\": \"you have no marbles left to place\", \"server_you_can_only_remove_a_sandwiched_marble\": \"you can only remove a sandwiched marble\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, x, y, font_size, color = '#fbebd0') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position) => scene.pieces.push({id, type, board: 'play', position});\n    const options = new Map((active ? view.options || [] : []).map(move => [move.at ?? move.remove, move]));\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    const winner = state.players?.[view.winner]?.name;\n    const boku = BOARD.kind === 'boku';\n    const board = view.board || [];\n    label('title', text('title'), 24, 16, 31);\n    const status = state.status === 'over' ? winner ? text('wins', {name: winner}) : text('draw')\n      : active && boku ? text(view.phase === 'remove' ? 'phase_remove' : 'phase_place')\n      : active ? text('your_move', {name}) : name ? text('waiting_for', {names: name}) : '';\n    if (status) label('status', status, 25, 58, 22);\n\n    if (boku) {\n      const supply = [1, 2].map(color => 36 - board.filter(value => color === value).length);\n      for (const [i, player] of (state.players || []).entries()) {\n        label('supply_' + i, text('player_marbles', {name: player.name, count: supply[i]}),\n          25 + 282 * i, 93, 16, i ? '#eaa68b' : '#f9dea2');\n      }\n    } else {\n      label('captures', text('captures_count', {black: view.cap_b || 0, white: view.cap_w || 0}),\n        25, 93, 17, '#f2ce89');\n      const {cells, columns: n} = BOARD;\n      const point = index => ({x: cells[index].x + BOARD.left, y: cells[index].y + BOARD.top});\n      for (let i = 0; i < n; i++) {\n        const color = i === 0 || i === n - 1 ? '#fbe39d' : '#60493d';\n        const width = i === 0 || i === n - 1 ? 3 : 1;\n        scene.paths.push({id: 'rank_' + i, points: [point(i * n), point(i * n + n - 1)], color, width},\n          {id: 'file_' + i, points: [point(i), point((n - 1) * n + i)], color, width});\n      }\n    }\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    for (const [index, position] of BOARD.cells.entries()) {\n      const value = Number(board[index] || 0);\n      const move = options.get(index);\n      if (boku) piece('tile_' + index, index === view.blocked ? 'blocked' : 'tile', position);\n      if (value) piece('stone_' + index, value === 1 ? 'first' : 'second', position);\n      if (index === view.last && value) piece('last_' + index, 'last', position);\n      if (move) {\n        if (move.remove !== undefined) piece('take_hint_' + index, 'remove', position);\n        const id = `at_${index}`;\n        const aria = boku ? text(move.remove === undefined ? 'place_on_hole' : 'remove_marble', {hole: index + 1})\n          : text('place_on_point', {point: String.fromCharCode(65 + index % BOARD.columns) +\n            (BOARD.columns - Math.floor(index / BOARD.columns))});\n        scene.targets.push({id, board: 'play', position, color: '#00000000', aria_label: aria,\n          hit_area: {x: 0, y: 0, width: BOARD.unit - 2, height: BOARD.unit - 2}});\n        if (event === id) makeMove = move;\n      }\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const BOARD = {\"cells\": [{\"x\": 152.0, \"y\": 143.16000000000003}, {\"x\": 200.0, \"y\": 143.16000000000003}, {\"x\": 248.0, \"y\": 143.16000000000003}, {\"x\": 296.0, \"y\": 143.16000000000003}, {\"x\": 344.0, \"y\": 143.16000000000003}, {\"x\": 128.0, \"y\": 184.728}, {\"x\": 176.0, \"y\": 184.728}, {\"x\": 224.0, \"y\": 184.728}, {\"x\": 272.0, \"y\": 184.728}, {\"x\": 320.0, \"y\": 184.728}, {\"x\": 368.0, \"y\": 184.728}, {\"x\": 104.0, \"y\": 226.296}, {\"x\": 152.0, \"y\": 226.296}, {\"x\": 200.0, \"y\": 226.296}, {\"x\": 248.0, \"y\": 226.296}, {\"x\": 296.0, \"y\": 226.296}, {\"x\": 344.0, \"y\": 226.296}, {\"x\": 392.0, \"y\": 226.296}, {\"x\": 80.0, \"y\": 267.86400000000003}, {\"x\": 128.0, \"y\": 267.86400000000003}, {\"x\": 176.0, \"y\": 267.86400000000003}, {\"x\": 224.0, \"y\": 267.86400000000003}, {\"x\": 272.0, \"y\": 267.86400000000003}, {\"x\": 320.0, \"y\": 267.86400000000003}, {\"x\": 368.0, \"y\": 267.86400000000003}, {\"x\": 416.0, \"y\": 267.86400000000003}, {\"x\": 56.0, \"y\": 309.432}, {\"x\": 104.0, \"y\": 309.432}, {\"x\": 152.0, \"y\": 309.432}, {\"x\": 200.0, \"y\": 309.432}, {\"x\": 248.0, \"y\": 309.432}, {\"x\": 296.0, \"y\": 309.432}, {\"x\": 344.0, \"y\": 309.432}, {\"x\": 392.0, \"y\": 309.432}, {\"x\": 440.0, \"y\": 309.432}, {\"x\": 32.0, \"y\": 351.0}, {\"x\": 80.0, \"y\": 351.0}, {\"x\": 128.0, \"y\": 351.0}, {\"x\": 176.0, \"y\": 351.0}, {\"x\": 224.0, \"y\": 351.0}, {\"x\": 272.0, \"y\": 351.0}, {\"x\": 320.0, \"y\": 351.0}, {\"x\": 368.0, \"y\": 351.0}, {\"x\": 416.0, \"y\": 351.0}, {\"x\": 464.0, \"y\": 351.0}, {\"x\": 56.0, \"y\": 392.568}, {\"x\": 104.0, \"y\": 392.568}, {\"x\": 152.0, \"y\": 392.568}, {\"x\": 200.0, \"y\": 392.568}, {\"x\": 248.0, \"y\": 392.568}, {\"x\": 296.0, \"y\": 392.568}, {\"x\": 344.0, \"y\": 392.568}, {\"x\": 392.0, \"y\": 392.568}, {\"x\": 440.0, \"y\": 392.568}, {\"x\": 80.0, \"y\": 434.13599999999997}, {\"x\": 128.0, \"y\": 434.13599999999997}, {\"x\": 176.0, \"y\": 434.13599999999997}, {\"x\": 224.0, \"y\": 434.13599999999997}, {\"x\": 272.0, \"y\": 434.13599999999997}, {\"x\": 320.0, \"y\": 434.13599999999997}, {\"x\": 368.0, \"y\": 434.13599999999997}, {\"x\": 416.0, \"y\": 434.13599999999997}, {\"x\": 104.0, \"y\": 475.704}, {\"x\": 152.0, \"y\": 475.704}, {\"x\": 200.0, \"y\": 475.704}, {\"x\": 248.0, \"y\": 475.704}, {\"x\": 296.0, \"y\": 475.704}, {\"x\": 344.0, \"y\": 475.704}, {\"x\": 392.0, \"y\": 475.704}, {\"x\": 128.0, \"y\": 517.2719999999999}, {\"x\": 176.0, \"y\": 517.2719999999999}, {\"x\": 224.0, \"y\": 517.2719999999999}, {\"x\": 272.0, \"y\": 517.2719999999999}, {\"x\": 320.0, \"y\": 517.2719999999999}, {\"x\": 368.0, \"y\": 517.2719999999999}, {\"x\": 152.0, \"y\": 558.8399999999999}, {\"x\": 200.0, \"y\": 558.8399999999999}, {\"x\": 248.0, \"y\": 558.8399999999999}, {\"x\": 296.0, \"y\": 558.8399999999999}, {\"x\": 344.0, \"y\": 558.8399999999999}], \"lines\": [[0, 1, 2, 3, 4], [5, 6, 7, 8, 9, 10], [11, 12, 13, 14, 15, 16, 17], [18, 19, 20, 21, 22, 23, 24, 25], [26, 27, 28, 29, 30, 31, 32, 33, 34], [35, 36, 37, 38, 39, 40, 41, 42, 43, 44], [45, 46, 47, 48, 49, 50, 51, 52, 53], [54, 55, 56, 57, 58, 59, 60, 61], [62, 63, 64, 65, 66, 67, 68], [69, 70, 71, 72, 73, 74], [75, 76, 77, 78, 79], [0, 6, 13, 21, 30, 40, 50, 59, 67, 74], [1, 7, 14, 22, 31, 41, 51, 60, 68], [2, 8, 15, 23, 32, 42, 52, 61], [3, 9, 16, 24, 33, 43, 53], [4, 10, 17, 25, 34, 44], [5, 12, 20, 29, 39, 49, 58, 66, 73, 79], [11, 19, 28, 38, 48, 57, 65, 72, 78], [18, 27, 37, 47, 56, 64, 71, 77], [26, 36, 46, 55, 63, 70, 76], [35, 45, 54, 62, 69, 75], [0, 5, 11, 18, 26, 35], [1, 6, 12, 19, 27, 36, 45], [2, 7, 13, 20, 28, 37, 46, 54], [3, 8, 14, 21, 29, 38, 47, 55, 62], [4, 9, 15, 22, 30, 39, 48, 56, 63, 69], [10, 16, 23, 31, 40, 49, 57, 64, 70, 75], [17, 24, 32, 41, 50, 58, 65, 71, 76], [25, 33, 42, 51, 59, 66, 72, 77], [34, 43, 52, 60, 67, 73, 78], [44, 53, 61, 68, 74, 79]]};\nconst WORDS = {\"board_label\": \"Board\", \"closed_hole\": \"Hole {hole} is closed for this move\", \"draw\": \"The game is a draw.\", \"empty_hole\": \"Empty hole {hole}\", \"enemy_marble\": \"Opposing marble on hole {hole}\", \"ko_hint\": \"× Closed for this turn\", \"marble_on_hole\": \"Marble on hole {hole}\", \"moves_count\": \"Move {count}\", \"over\": \"The match is over.\", \"phase_place\": \"Place a marble\", \"phase_remove\": \"Remove one sandwiched marble\", \"place_hint\": \"Place a marble · Five in a row wins\", \"place_on_hole\": \"Place a marble on hole {hole}\", \"player_marbles\": \"{name} · {count} marbles\", \"remove_hint\": \"Your placement sandwiched enemy marbles. Choose one to remove.\", \"remove_marble\": \"Remove the marble on hole {hole}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_placement_or_a_removal\": \"send a placement or a removal\", \"server_that_hole_is_not_empty\": \"that hole is not empty\", \"server_that_hole_is_not_on_the_board\": \"that hole is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_sandwiched_marble_to_remove\": \"there is no sandwiched marble to remove\", \"server_you_can_only_remove_a_sandwiched_marble\": \"you can only remove a sandwiched marble\", \"server_you_cannot_refill_the_hole_the_marble_was_taken_from\": \"you cannot refill the hole the marble was taken from\", \"server_you_have_no_marbles_left_to_place\": \"you have no marbles left to place\", \"server_you_must_remove_a_sandwiched_marble_first\": \"you must remove a sandwiched marble first\", \"spectating\": \"You are spectating.\", \"title\": \"Boku\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_marble\": \"Your marble on hole {hole}\", \"your_move\": \"Your move, {name}.\", \"on_board\": \"{count} on board\"};\n\nfunction winningHoles(board, last, winner) {\n  const holes = new Set();\n  for (const line of BOARD.lines) {\n    const index = line.indexOf(last);\n    if (index < 0) continue;\n    let first = index;\n    let end = index;\n    while (first > 0 && board[line[first - 1]] === winner + 1) first--;\n    while (end + 1 < line.length && board[line[end + 1]] === winner + 1) end++;\n    if (end - first + 1 >= 5) {\n      for (const hole of line.slice(first, end + 1)) holes.add(hole);\n    }\n  }\n  return holes;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const players = state.players || [];\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      turn != null && turn === state.acting_for_player_index;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, x, y, size, color = '#fff0da') => {\n      scene.labels.push({id, text: value, x, y, font_size: size, color});\n    };\n    const piece = (id, type, position, extra = {}) => {\n      scene.pieces.push({id, type, board: 'play', position, ...extra});\n    };\n    const shortName = name => {\n      const chars = Array.from(name || '');\n      return chars.length > 16 ? chars.slice(0, 15).join('') + '…' : chars.join('');\n    };\n    const name = shortName(players[turn]?.name);\n    const winner = shortName(players[view.winner]?.name);\n    const finished = state.status === 'over' || view.phase === 'over';\n    const status = finished ? winner ? text('wins', {name: winner}) : text(view.draw ? 'draw' : 'over')\n      : state.replay ? text('replay', {index: state.replay.index, total: state.replay.total})\n      : name ? text(active ? 'your_move' : 'waiting_for', {name, names: name}) : text('waiting_platform');\n    label('status', status, 16, 9, 25);\n    if (!finished && !state.replay && turn != null) {\n      const hint = view.phase === 'remove' ? 'phase_remove'\n        : view.blocked >= 0 ? 'ko_hint' : view.moves === 0 ? 'place_hint' : 'phase_place';\n      label('action', text(hint), 16, 43, 19, '#f3d5aa');\n    }\n\n    for (const [seat, player] of players.entries()) {\n      const x = 25 + 244 * seat;\n      const count = board.filter(value => value === seat + 1).length;\n      piece('swatch_' + seat, seat === 0 ? 'first' : 'second', {x, y: 88}, {scale: .47});\n      label('player_' + seat, shortName(player.name), x + 17, 70, 17);\n      label('marbles_' + seat, text('on_board', {count}), x + 17, 92, 14, '#f3d5aa');\n    }\n\n    for (const [index, line] of BOARD.lines.entries()) {\n      if (line.length < 2) continue;\n      scene.paths.push({id: 'groove_' + index, points: [BOARD.cells[line[0]], BOARD.cells[line[line.length - 1]]],\n        color: '#84644d', width: 2});\n    }\n    const won = finished && Number.isInteger(view.winner)\n      ? winningHoles(board, view.last, view.winner) : new Set();\n    const options = new Map((active && !finished ? view.options || [] : []).map(move => [move.at ?? move.remove, move]));\n    const pending = new Set(view.phase === 'remove' ? view.pending : []);\n    const event = message.event?.type === 'tap' ? message.event.id : null;\n    let makeMove;\n    for (const [index, position] of BOARD.cells.entries()) {\n      const stone = board[index];\n      const move = options.get(index);\n      if (stone) {\n        piece('stone_' + index, stone === 1 ? 'first' : 'second', position);\n        if (won.has(index)) piece('won_' + index, 'winning_ring', position);\n        if (pending.has(index)) piece('capture_' + index, 'capture_ring', position);\n        if (index === view.last) piece('last_' + index, 'last', position);\n      } else if (index === view.blocked) {\n        piece('blocked_' + index, 'blocked', position, {text: '×'});\n      } else {\n        piece('hole_' + index, move ? 'legal_hole' : 'hole', position);\n      }\n      if (!move) continue;\n      const id = 'at_' + index;\n      const aria = text(move.remove === undefined ? 'place_on_hole' : 'remove_marble', {hole: index + 1});\n      scene.targets.push({id, board: 'play', position, color: '#00000000', aria_label: aria,\n        hit_area: {x: -22.5, y: -19.5, width: 45, height: 39}});\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
     "motion": {
       "move_ms": 180
     }

@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Boku v2
+
+Export [pinned v1](https://buildplay.fun/games/cbf6eaff-5899-4552-959c-09f1ca70e443/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Save `description` as `description.txt` and
+`game_ui_rules` as `ui-instructions.txt`. Use LF endings, sorted
+two-space UTF-8 JSON and final newlines. Apply [boku-v1.patch](boku-v1.patch)
+with `patch -p1` and retain the other authoring fields from the catalog.
+Regenerate the [authored UI](../declarative/boku_ui.js) with
+`python3 tools/build_archived_stone_games.py boku`.
+
+[Rob Nelson’s credited rules summary](https://jpneto.github.io/world_abstract_games/boku.htm)
+and [Rules of Bōku](https://boku.bandoodle.co.uk/rules.html) describe five or
+more in a row, one marble removed per sandwich move, and the one-turn
+refill restriction. The repair centers tap areas, identifies the actor
+and legal actions, marks captures and the winning line, and shows a draw
+only when the game reports one. BuildPlay retains its 36-marble supply,
+simultaneous-win precedence, and 200-action draw cap.
+
 ### Pinochle v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/b3e41b89-4c88-4a50-829e-17a84b658284/versions/1)

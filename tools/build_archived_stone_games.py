@@ -8,24 +8,62 @@ from build_y_presentation import rebuild_y
 GAMES = ("gonnect", "boku", "twixt", "y")
 
 
+def rebuild_boku(package):
+    unit = 48
+    width, height = 496, 582
+    # Match the server's axial coordinates and row-major hole order.
+    axial = [(q, r) for r in range(-5, 6) for q in range(-5, 5) if -4 <= -q - r <= 5]
+    cells = [{"x": width / 2 + unit * (q + r / 2 + .5),
+              "y": 351 + unit * .866 * r} for q, r in axial]
+    lines = []
+    for axis in (lambda q, r: r, lambda q, r: q, lambda q, r: q + r):
+        groups = {}
+        for index, (q, r) in enumerate(axial):
+            groups.setdefault(axis(q, r), []).append(index)
+        lines.extend(groups.values())
+
+    def marble(size, fill, border, text_color="#fff1d3"):
+        return {**piece("circle", size, fill, text_color), "border_color": border}
+
+    strings = package["declarative_ui"]["strings"]
+    source = (PACKAGES / "boku_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [{"id": "play", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+                    "color": "#4f362a", "line_color": "#4f362a"}],
+        "piece_types": {
+            "hole": marble(27, "#36251e", "#9e7555"),
+            "legal_hole": marble(30, "#36251e", "#ebc490"),
+            "first": marble(35, "#18191d", "#85828a"),
+            "second": marble(35, "#fff3dd", "#bca58b"),
+            "blocked": marble(30, "#6e3a36", "#ffaf9f"),
+            "last": marble(10, "#f8be52", "#33261b"),
+            "capture_ring": marble(42, "#00000000", "#ffae60"),
+            "winning_ring": marble(42, "#00000000", "#b6ef9d"),
+        },
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(dict(cells=cells, lines=lines))};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 180},
+    }
+
+
 def rebuild(kind, package, source):
+    if kind == "boku":
+        rebuild_boku(package)
+        return
     if kind == "y":
         rebuild_y(package)
         return
 
-    boku = kind == "boku"
     gonnect = kind == "gonnect"
-    unit, columns = {"boku": (48, 10), "gonnect": (42, 13), "twixt": (46, 12)}[kind]
-    surface = {"boku": "#745359", "gonnect": "#b79063", "twixt": "#4b564f"}[kind]
+    unit, columns = {"gonnect": (42, 13), "twixt": (46, 12)}[kind]
+    surface = {"gonnect": "#b79063", "twixt": "#4b564f"}[kind]
     left, top = 22, 126
-    if boku:
-        # Canonical hole order is row-major over the archived axial coordinates.
-        cells = [{"x": 270 + unit * (q + r / 2), "y": 260 + unit * .86 * r}
-                 for r in range(-5, 6) for q in range(-5, 5) if -4 <= -q-r <= 5]
-    else:
-        padding = (557 - columns * unit) / 2
-        cells = [{"x": padding + (i % columns + .5) * unit, "y": padding + (i // columns + .5) * unit}
-                 for i in range(columns ** 2)]
+    padding = (557 - columns * unit) / 2
+    cells = [{"x": padding + (i % columns + .5) * unit, "y": padding + (i // columns + .5) * unit}
+             for i in range(columns ** 2)]
     board = {"kind": kind, "unit": unit, "columns": columns, "cells": cells, "left": left, "top": top}
     strings = package["declarative_ui"]["strings"]
     package["declarative_ui"] = {
@@ -33,7 +71,7 @@ def rebuild(kind, package, source):
         "viewport": {"width": 601, "height": 704, "camera_controls": True},
         "boards": [
             {"id": "backdrop", "kind": "free", "x": 0, "y": 0, "width": 601, "height": 704,
-             "color": "#333042" if boku else "#282d33", "line_color": "#333042"},
+             "color": "#282d33", "line_color": "#333042"},
             {"id": "play", "kind": "free", "x": left, "y": top, "width": 557, "height": 557,
              "color": surface, "line_color": "#d7bd8f"},
         ],
@@ -43,7 +81,7 @@ def rebuild(kind, package, source):
             "first": piece("circle", unit * .82, "#35333e" if gonnect else "#f6d796", "#50404a"),
             "second": piece("circle", unit * .82, "#faf0d7" if gonnect else "#c66c66", "#704952"),
             "hole": piece("circle", unit * .26, "#65736c", "#a0a691"),
-            "last": piece("circle", unit * .25, "#bd8d4e" if boku else "#cb934b"),
+            "last": piece("circle", unit * .25, "#cb934b"),
             "remove": piece("circle", unit * .90, "#00000000", "#ffe5a3"),
         },
         "strings": strings,
