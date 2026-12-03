@@ -30,7 +30,7 @@ const gameUI = {
       scene.labels.push({id, text: value, x, y, font_size: size, color});
     };
     const piece = (id, type, position, extra = {}) => {
-      scene.pieces.push({id, type, board: 'play', position, ...extra});
+      scene.pieces.push({id, type, board: 'play', position, actions: [], ...extra});
     };
     const shortName = name => {
       const chars = Array.from(name || '');

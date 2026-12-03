@@ -3,7 +3,7 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
-### Boku v2
+### Boku v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/cbf6eaff-5899-4552-959c-09f1ca70e443/versions/1)
 as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
@@ -21,6 +21,11 @@ refill restriction. The repair centers tap areas, identifies the actor
 and legal actions, marks captures and the winning line, and shows a draw
 only when the game reports one. BuildPlay retains its 36-marble supply,
 simultaneous-win precedence, and 200-action draw cap.
+
+For v3, export `ui.js` from
+[pinned v2](https://buildplay.fun/games/cbf6eaff-5899-4552-959c-09f1ca70e443/versions/2)
+and apply [boku-v2.patch](boku-v2.patch). Board artwork and seat markers
+are passive so the legal destinations handle taps.
 
 ### Pinochle v2 and v3
 
