@@ -3,6 +3,12 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+For Ludus Latrunculorum v10, apply `latrunculi-v9.patch` to the pinned v9
+package's `ui.js` and `ui_instructions.txt`, and its boards, piece types,
+strings, viewport and translations as sorted two-space UTF-8 JSON with
+trailing newlines. Tap a highlighted soldier and then a marked square to
+play the slide. Tap the selected soldier to clear the selection.
+
 For Ludus Latrunculorum v9, apply `latrunculi-v8.patch` to the pinned v8
 authoring package's `ui.js` and sorted two-space UTF-8 `piece_types.json`.
 Movable soldiers have a dark green outline. Purple distinguishes the selected
