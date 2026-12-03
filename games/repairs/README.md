@@ -2319,3 +2319,23 @@ outcomes and settle ties among eligible human winners. [Blue Orange rulebook][ki
 
 [kingdomino-v1]: https://buildplay.fun/games/41e87142-1640-4de7-9bc2-2b8ca33d038c/versions/1
 [kingdomino-rules]: https://blueorangegames.eu/wp-content/uploads/2023/04/Kingdomino-Rules-EN.pdf
+
+### Beetle v2
+
+Export the [pinned v1 authoring package][beetle-v1]. Write the UI code to
+`ui.js`. Serialize the rest of the declarative UI and the seven authored
+translations as `presentation.json` and `translations.json`. Use sorted
+two-space UTF-8 JSON and one trailing newline per file. Apply
+`beetle-v1.patch` with `patch -p1` and restore the changed fields.
+
+The board names the active player and last roller, gives the reason a roll
+couldn't add a part, and highlights the new part when identified. A compact
+dice guide and part totals show what each beetle still needs. The finished
+board distinguishes completing a beetle from an external match ending.
+BuildPlay plays one two-person race with a single roll per turn and automatic
+placement under the 14-part winged Beetle Drive rules. [Buglife rules][beetle-buglife]
+· [Worcestershire Wildlife Trust rules][beetle-wildlife]
+
+[beetle-v1]: https://buildplay.fun/games/872da4b4-8d18-45e6-92d9-002cadd67f26/versions/1
+[beetle-buglife]: https://cdn.buglife.org.uk/2022/09/BeetleDrive.pdf
+[beetle-wildlife]: https://www.worcswildlifetrust.co.uk/sites/default/files/2020-04/Beetle%20drive.pdf
