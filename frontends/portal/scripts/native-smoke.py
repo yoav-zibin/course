@@ -212,7 +212,7 @@ class NativeSmoke:
             arguments.extend(["-a", "android.intent.action.VIEW", "-d", "buildplay://portal#local"])
         self.command(*arguments)
 
-    def assert_bug_control(self, stage: str, *, clear_navigation: bool = False):
+    def assert_bug_control(self, stage: str, *, clear_navigation: bool = False, docked: bool = False):
         node = self.wait(self.BUG_BUTTON, clickable=True, scroll=False)
         box = bounds(node)
         if box is None or box[0] < 0 or box[1] < 0 or box[2] > self.width or box[3] > self.height:
@@ -226,6 +226,10 @@ class NativeSmoke:
                 raise RuntimeError("Bug control covers the Games navigation")
             if navigation_box[1] >= box[3]:
                 raise RuntimeError("Bug control still reserves a separate header row")
+        elif docked:
+            menu_box = bounds(self.wait("Match menu", clickable=True, scroll=False))
+            if menu_box is None or abs(menu_box[1] - box[1]) > self.height * .01 or box[2] > menu_box[0]:
+                raise RuntimeError("Bug control is not in the match dock")
         elif getattr(self, "bug_drag_origin", None) is not None and abs(box[0] - self.bug_drag_origin[0]) < self.width * .05:
             raise RuntimeError(f"Chosen bug control position was reset during {stage}")
         self.events.append({"assertion": "bug-control-visible-in-screen", "stage": stage, "bounds": box})
@@ -402,9 +406,12 @@ class NativeSmoke:
         self.wait("Single-player matches")
         self.bug_report_from_account()
         self.tap("Pass and play")
-        self.wait("Match menu")
-        self.assert_bug_control("game-board-only")
-        self.capture("bug-04-board-only")
+        self.assert_bug_control("game-dock", docked=True)
+        self.tap("Full screen", scroll=False)
+        self.wait("Exit full screen", clickable=True, scroll=False)
+        self.assert_bug_control("game-full-screen")
+        self.capture("bug-04-full-screen")
+        self.tap("Exit full screen", scroll=False)
         self.open_match_menu()
         self.wait("0 moves", contains=True, scroll=True, dialog=True)
         self.close_match_menu()

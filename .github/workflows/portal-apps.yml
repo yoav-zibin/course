@@ -395,7 +395,7 @@ jobs:
           ipa=$(python3 -c 'import glob, os; paths = glob.glob(os.environ["GITHUB_WORKSPACE"] + "/export/*.ipa"); assert len(paths) == 1; print(paths[0])')
           destination=$(mktemp -d)
           unzip -q "$ipa" -d "$destination"
-          codesign -d --entitlements - "$destination/Payload/BuildPlay.app" > "$destination/entitlements.plist"
+          codesign -d --entitlements - --xml "$destination/Payload/BuildPlay.app" > "$destination/entitlements.plist"
           python3 - "$destination/entitlements.plist" "$GITHUB_WORKSPACE/static/app-links/apple-app-site-association" <<'PYTHON'
           import json, plistlib, sys
           from pathlib import Path
