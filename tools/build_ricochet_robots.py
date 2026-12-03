@@ -16,19 +16,20 @@ def rebuild(package, source):
     movement = movement.removesuffix("function manhattan(")
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 598, "height": 762},
+        "viewport": {"width": 568, "height": 780},
         "boards": [
-            {"id": "backdrop", "kind": "free", "x": 0, "y": 0, "width": 598, "height": 762,
+            {"id": "backdrop", "kind": "free", "x": 0, "y": 0, "width": 568, "height": 780,
              "color": "#2d3b4b", "line_color": "#2d3b4b"},
-            {"id": "floor", "kind": "grid", "x": 35, "y": 144, "width": 528, "height": 528, "rows": 8, "columns": 8,
+            {"id": "floor", "kind": "grid", "x": 20, "y": 140, "width": 528, "height": 528, "rows": 8, "columns": 8,
              "color": "#d6c29c", "alternate_color": "#bead96", "line_color": "#687575"},
         ],
         "piece_types": {
-            **{f"robot_{index}": {**piece("rect", 43, color, "#35424c"), "font_size": 20}
+            **{f"robot_{index}": {**piece("rect", 43, color, "#202a32"), "font_size": 20}
                for index, color in enumerate(COLORS)},
-            **{f"goal_{index}": piece("rect", 61, color, "#f0e1bf") for index, color in enumerate(COLORS)},
-            "selected": piece("rect", 54, "#f2d28b"),
-            "landing": piece("circle", 31, "#a7d7bb", "#334950"),
+            **{f"goal_{index}": {**piece("circle", 61, color, "#202a32"), "font_size": 26} for index, color in enumerate(COLORS)},
+            "available": piece("rect", 51, "#f9ebcc", "#45545e"),
+            "selected": piece("rect", 55, "#fff2af", "#473d17"),
+            "landing": {**piece("circle", 42, "#a7d7bb", "#1e614a"), "font_size": 26},
         },
         "strings": english,
         "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\nconst SIZE = 8;\n"

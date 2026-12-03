@@ -3311,3 +3311,25 @@ describes the traditional exchange and trick rules.
 [mouche-v1]: https://buildplay.fun/games/67c765e0-32f5-4b5c-a000-7a4cffc7ac79/versions/1
 [mouche-academie]: https://upload.wikimedia.org/wikipedia/commons/a/a4/Acad%C3%A9mie_des_jeux-_contenant_les_principaux_jeux_de_cartes_et_de_combinaisons_%28IA_acadmiedesjeuxc00philgoog%29.pdf#page=108
 [mouche-salon]: https://salondesjeux.fr/mouche.htm
+
+### Ricochet Robots v2
+
+Export [pinned v1][ricochet-robots-v1] as `server.js` and `ui.js`, the
+remaining declarative UI as `presentation.json`, the seven authored locales
+as `translations.json`, and the English rules and instructions as
+`rules.txt` and `ui_instructions.txt`. Use the original authored examples
+and schemas as `unit_tests.json`. Use sorted two-space UTF-8 JSON and one
+final newline in each file. Apply [ricochet-robots-v1.patch](ricochet-robots-v1.patch)
+with `patch -p1`. To regenerate the presentation of the
+[maintained package](../declarative/ricochet_robots.json), run
+`python3 tools/build_ricochet_robots.py`.
+
+Failed attempts reset robot positions. Successful attempts carry positions
+forward. The board marks legal stops, numbers the targets, identifies the
+active player and reports the last action and the match result. The 2–4
+player BuildPlay variant keeps the fixed 8×8 board, eight targets and eight
+slides per attempt. [The publisher’s rules][ricochet-robots-rules] describe
+sliding, target matching and resetting failed attempts.
+
+[ricochet-robots-v1]: https://buildplay.fun/games/3be0e069-956d-4320-94fe-c78549a354da/versions/1
+[ricochet-robots-rules]: https://www.riograndegames.com/wp-content/uploads/2013/02/RicochetRobots.pdf
