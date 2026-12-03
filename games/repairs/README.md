@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Nine Men's Morris v5
+
+Export [pinned v4](https://buildplay.fun/games/981859e6-a0e8-48e2-9814-bcbe0ca3806f/versions/4)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`examples.json` from the authoring `unit_tests`, and `translations.json`
+without synthesized English. Use LF endings, sorted two-space UTF-8 JSON,
+and one trailing newline per file. Apply
+[nine-mens-morris-v4.patch](nine-mens-morris-v4.patch) with `patch -p1`.
+Reassemble with the original import fields.
+
+The [Little Golem rules](https://docs.littlegolem.net/games/morris/) and
+[FlyOrDie rules](https://www.flyordie.com/mill/rules) describe the 24-point
+board, placement before movement, flying at three pieces, and protected
+mills. BuildPlay keeps one capture per turn, a 100-quiet-turn draw after
+placement, and a 600-turn total cap. The quiet count starts after placement
+and a blockade wins at the limit. Larger points and pieces clarify legal
+actions, a mill previews before the capture is committed, and markers show
+the last move and captured point.
+
 ### Casino Hold’em v3
 
 Export [pinned v2](https://buildplay.fun/games/d3112588-d856-4862-ac1b-59502af7bddc/versions/2)
