@@ -76,6 +76,27 @@ thirds of a traditional card point. The table shows the bid/exchange choices,
 discard progress, current player, point target, last trick and its winner, and
 the defenders' result. Red-suit pip labels now match Tarock ranks.
 
+### Doom: The Board Game v2
+
+Export [pinned v1](https://buildplay.fun/games/c5916642-edaa-4cbd-8c5d-bb6282dc6803/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/1184da1/games/declarative/doom_the_board_game.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[doom-the-board-game-v1.patch](doom-the-board-game-v1.patch) with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/doom_the_board_game.json)
+embeds the localization table before the [board reducer](../declarative/doom_the_board_game_ui.js).
+
+BuildPlay's 2–3-player cooperative variant uses a shared health pool, an
+automatic threat strike, a 12-progress target and an eight-round limit.
+The [2004 rulebook](https://images-cdn.fantasyflightgames.com/ffg_content/Doom/doomrules.pdf#page=4)
+and [2016 Learn to Play guide](https://images-cdn.fantasyflightgames.com/filer_public/9b/97/9b97bebd-2951-42b9-bf7b-fa89f254edc7/zx01_learn_to_play_engcompressed.pdf#page=2)
+describe editions with a human invader. The portal board shows the current
+player, action effects, shared meters, the last action and any immediate
+strike, and the reason the mission ended. Health stops at zero, and defeat
+shows the round that just ended.
+
 ### Bar Dice v2
 
 Export [pinned v1](https://buildplay.fun/games/9c691eb7-51cb-4050-9399-7ce6550973b1/versions/1)
