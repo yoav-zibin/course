@@ -3,6 +3,22 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Catan: Cities & Knights v2
+
+Export [version 1](https://buildplay.fun/games/05c3a0f8-45e4-4de4-b150-eec40ddbb5c3/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` from `game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`,
+`translations.json` without synthesized English, and `unit_tests.json` from
+the stored import package. Use sorted two-space UTF-8 JSON and one final LF.
+Apply [catan-cities-and-knights-v1.patch](catan-cities-and-knights-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+The fixed ring, one action per turn, scoring, and 50-turn limit remain part
+of the BuildPlay variant. A building blocks an opponent's road extension.
+The board marks legal placements and shows the latest action and final result.
+[CATAN's expansion rules](https://www.catan.com/cities-knights) ·
+[CATAN's road FAQ](https://www.catan.com/faq/catan)
+
 ### Chickenfoot, Nine Men's Morris, Sebastopol, Bid Euchre
 
 - **Chickenfoot v14.** Export [version 13](https://buildplay.fun/games/bd04e481-919c-4a25-8f17-81921e5d5fbf/versions/13) as `strings.json`, `translations.json`, `ui.js`.
