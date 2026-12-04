@@ -10782,3 +10782,11 @@ turn and 18 cards. The
 [Czech Games Edition Code of Laws](https://manuals.plus/m/95f4964bdb255f89c5414f521d06bab76984e9edf7323ed5769d22ea919c9ebc)
 documents the tabletop game's separate age decks, card row, action
 budgets and culture scoring.
+
+### King of New York v8
+
+Export [pinned v7](https://buildplay.fun/games/62abade0-90f9-4e59-9673-9c3db6f60a3f/versions/7)
+as `ui.js` with a final LF. Apply [the repair](king-of-new-york-v7-map-edges.patch) with
+`patch -p1 --fuzz=0`.
+
+Borough connections use the map origin in viewport space, so they align with the boroughs and stay clear of the header.
