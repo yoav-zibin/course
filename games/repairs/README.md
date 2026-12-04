@@ -7055,3 +7055,19 @@ A sweep of all ten tricks ends the match. The table gives each legal card
 a centered tap zone and shows team scores, the led suit, and the last trick
 and deal results. [Azambuja tournament rules](https://www.cm-azambuja.pt/images/pdfs/Desporto/2025/Regulamento%20Sueca%202025%20concelhio.pdf)
 · [Suecaria rules](https://suecaria.com/sueca/regras)
+
+### The Resistance v2
+
+Export [pinned v1](https://buildplay.fun/games/7f848a02-a886-4ef1-924d-b36d15595ce6/versions/1)
+as `server.js`, `ui.js`, `presentation.json` with the remaining declarative UI
+fields, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and one final LF per file. Apply [the-resistance-v1.patch](the-resistance-v1.patch)
+with `patch -p1`. Regenerate the [authoring package](../declarative/the_resistance.json)
+with `python3 tools/build_archived_roles.py the_resistance`.
+
+The [publisher's rulebook](https://cdn.1j1ju.com/medias/1e/da/43-the-resistance-rulebook.pdf)
+reveals the team ballots together. BuildPlay keeps its four-player format
+with one Spy, mission team sizes of 2, 2, 3, 3 and 3, and a mission loss
+after five rejected teams. The board shows phase and turn, the current team
+and legal picks, revealed ballots, anonymous mission results, and the winner.

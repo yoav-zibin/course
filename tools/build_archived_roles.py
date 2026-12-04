@@ -16,6 +16,9 @@ TEXT={
 
 
 def rebuild(package,mode,source):
+    if mode == "resistance":
+        rebuild_resistance(package)
+        return
     height=582 if mode=="codenames" else 528
     english=package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
@@ -41,6 +44,30 @@ def rebuild(package,mode,source):
         "ui_code":f"const BOARD = {json.dumps({'mode':mode})};\n"
                   f"const WORDS = {json.dumps(english,ensure_ascii=False)};\n\n"+source,
     }
+
+
+def rebuild_resistance(package):
+    spec = package["declarative_ui"]
+    spec.update(
+        viewport={"width": 460, "height": 430, "camera_enabled": False},
+        boards=[{"id": "main", "kind": "free", "x": 0, "y": 0,
+                 "width": 460, "height": 430, "color": "#1c2e40"}],
+        piece_types={
+            "seat": resistance_piece(200, 51, "#263d52"),
+            "eligible": resistance_piece(200, 51, "#345b72"),
+            "team": resistance_piece(200, 51, "#28574f"),
+            "passed": resistance_piece(68, 36, "#28574f"),
+            "failed": resistance_piece(68, 36, "#793c43"),
+            "current": resistance_piece(68, 36, "#795329"),
+            "pending": resistance_piece(68, 36, "#263d52"),
+        },
+        ui_code=f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n"
+                + (PACKAGES / "the_resistance_ui.js").read_text(encoding="utf-8"),
+    )
+
+
+def resistance_piece(width, height, color):
+    return {**piece("rect", width, color, "#edf2f6"), "height": height, "font_size": 20}
 
 
 if __name__=="__main__":
