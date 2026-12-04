@@ -6620,3 +6620,26 @@ the diceless variant, single-step pawns, and its documented win and draw
 conditions. The board shows whose turn it is, keeps the latest move visible,
 and supports moving a selected piece with a tap or drag. The computer scores
 moves using the promoted piece and any remaining king leap.
+
+### Rithmomachy v2
+
+Export [pinned v1](https://buildplay.fun/games/1e92320b-712d-4736-ae41-e72c1dabfd77/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` from `game_logic_rules`, and `ui-instructions.txt` from
+`game_ui_rules`. Export `translations.json` without synthesized English
+and `unit-tests.json` from the original authoring package. Use sorted
+two-space UTF-8 JSON and one final LF in each file. Apply
+[rithmomachy-v1.patch](rithmomachy-v1.patch) with `patch -p1`. The
+[authoring package](../declarative/rithmomachy.json) includes the repair.
+Regenerate its presentation with
+`python3 tools/build_archived_strategy_boards.py rithmomachy`.
+
+BuildPlay uses an 8×12 board, symmetric fifteen-piece armies, fixed leaping
+strides, four capture methods, and short victories by captured value or count.
+The [1563 Lever and Fulke rules](https://jducoeur.org/game-hist/fulke.html)
+describe different forms of arithmetic capture and short victories by bodies
+and goods. The [Durnil and Guardia rules proposal](https://doi.org/10.54104/em.v2i2.1470)
+documents other historical setups and victory conditions. The repair keeps
+BuildPlay's move and capture rules. It marks legal choices, shows both armies'
+capture totals, and records the last move and captures for the board and replay.
+The rules now document the existing win when the opposing army cannot move.

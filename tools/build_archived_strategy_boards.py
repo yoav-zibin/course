@@ -5,7 +5,7 @@ import json
 from build_archived_abstract_games import PACKAGES
 from build_archived_tactical_cards import tile
 
-GAMES = {"rithmomachy": ("#3e3447", 799),
+GAMES = {"rithmomachy": ("#2c2234", 816),
          "punct": ("#142731", 805)}
 
 
@@ -32,21 +32,25 @@ def rebuild(package, kind, source):
         }
     else:
         types = {
-            "square_light": tile(56, 48, "#c0a994", 16),
-            "square_dark": tile(56, 48, "#887886", 16),
-            "destination": tile(52, 44, "#b9cfa7", 16),
-            "capture": tile(54, 46, "#e1a191", 16),
-            "selected": tile(54, 46, "#ffe09c", 16),
-            "faction_0": tile(38, 38, "#f8d4ab", 21, "circle"),
-            "faction_1": tile(38, 38, "#b6c8f2", 21, "circle"),
+            "square_light": tile(56, 48, "#ead6bd", 16),
+            "square_dark": tile(56, 48, "#b69ba7", 16),
+            "destination": tile(20, 20, "#1f6d5e", 16, "circle"),
+            "capture": tile(54, 46, "#aa3d38", 16),
+            "selected": tile(54, 46, "#16826d", 16),
+            "last_square": tile(54, 46, "#edbf68", 16),
+            "origin": tile(10, 10, "#694322", 16, "circle"),
+            "turn_panel": tile(232, 62, "#4e3850", 16),
+            "ready": tile(9, 9, "#196351", 16, "circle"),
+            "faction_0": tile(42, 38, "#ffd292", 23, "circle"),
+            "faction_1": {**tile(42, 38, "#c2daff", 23), "shape": "rect"},
         }
-    viewport = {"width": 680, "height": height}
+    viewport = {"width": 504 if kind == "rithmomachy" else 680, "height": height}
     if kind == "punct":
         viewport["camera_controls"] = True
     return {
         "format": "buildplay-ui", "version": 1,
         "viewport": viewport,
-        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": 680, "height": height,
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": viewport["width"], "height": height,
                     "color": color, "line_color": color}],
         "piece_types": types,
         "strings": strings,
