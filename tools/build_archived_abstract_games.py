@@ -1297,6 +1297,35 @@ def build_pong_hau_ki(package):
     }
 
 
+def build_teeko(package):
+    width, height = 466, 582
+    background = "#382b43"
+    strings = package["declarative_ui"]["strings"]
+    source = (PACKAGES / "teeko_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [{
+            "id": "board", "kind": "free", "x": 0, "y": 0,
+            "width": width, "height": height, "color": background, "line_color": background,
+        }],
+        "piece_types": {
+            "cell": piece("rect", 75, "#54415d"),
+            "socket": piece("circle", 9, "#ad97b3"),
+            "destination": piece("circle", 30, "#d6f4b5"),
+            "first": piece("circle", 54, "#e9c4e6"),
+            "second": piece("circle", 54, "#cde7a7"),
+            "source": piece("rect", 64, "#b3a0bd"),
+            "selected": piece("rect", 73, "#ffe191"),
+            "win": piece("rect", 73, "#ffe191"),
+            "last": piece("circle", 12, "#ffd098"),
+        },
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -1328,6 +1357,8 @@ def main():
             build_petteia(package)
         elif kind == "pong_hau_ki":
             build_pong_hau_ki(package)
+        elif kind == "teeko":
+            build_teeko(package)
         elif kind == "tsoro_yematatu":
             build_tsoro(package)
         elif kind == "breakthrough":

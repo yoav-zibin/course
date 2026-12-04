@@ -9089,3 +9089,21 @@ Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/d63
 as `ui.js`. Apply [epaminondas-v2.patch](epaminondas-v2.patch) with
 `patch -p1 --fuzz=0`. The artwork is inert so the renderer sends taps to
 the centered legal-action targets.
+
+### Teeko v2
+
+Export [pinned v1](https://buildplay.fun/games/bc33b70f-19a2-40db-8073-4ce1865fb3f0/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the v1 authoring
+package. Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [teeko-v1.patch](teeko-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the board in [teeko.json](../declarative/teeko.json) with
+`python3 tools/build_archived_abstract_games.py teeko`.
+
+The board centers taps on marked cells, names the active player, explains
+placement and sliding, and shows the last action and the winning stones.
+The computer checks every legal slide for an immediate win. BuildPlay uses
+Scarne's standard drop, adjacent slides and 44 winning patterns, with a draw
+on the third occurrence of the same board and side to move.
+[John Scarne Games rules](https://gamecatalog.org/game/34108/rules#standard-rules-for-playing-teeko)
