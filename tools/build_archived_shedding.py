@@ -57,10 +57,10 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind == "paskahousu":
+        if kind in {"paskahousu", "tien_len"}:
             ui = package["declarative_ui"]
             strings = json.dumps(ui["strings"], ensure_ascii=False)
-            source = (PACKAGES / "paskahousu_ui.js").read_text(encoding="utf-8")
+            source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
             ui["ui_code"] = f"const WORDS = {strings};\n\n" + source
         else:
             source = reducer

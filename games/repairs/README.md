@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Tiến lên v2
+
+Export [pinned v1](https://buildplay.fun/games/a6388ef7-b498-48f7-bbef-bbdf6112f2ed/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules` as
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON, LF endings and a final LF.
+Apply [tien-len-v1.patch](tien-len-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/tien_len.json) embeds the reducer with
+`python3 tools/build_archived_shedding.py tien_len`.
+
+The compact table shows the active seat, passes, the top play and all four
+places. The hand highlights legal continuations, and the buttons show when
+the selection can be played or passed. Computer players compare all possible
+highest suits for sequences and rank bombs by the published strength order.
+BuildPlay keeps its four-player Southern-style variant with a mandatory 3♠
+opening, bomb re-entry after passing, and play through third place.
+[Pagat rules](https://www.pagat.com/climbing/thirteen.html) ·
+[play.cards rules](https://play.cards/rules/tienlen).
+
 ### Capablanca Chess v3
 
 Export `declarative_ui.ui_code` from
