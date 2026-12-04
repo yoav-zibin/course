@@ -2658,6 +2658,19 @@ When present, `rules.json` and `tutorial.json` are the authoring package's
 `rules` and `tutorial` fields.
 For Catan v12 onward, sort JSON object keys, use the authored translations without
 English, and extract the rules and UI instructions as plain text.
+For [Catan: Traders & Barbarians v1](https://buildplay.fun/games/ddf64729-967d-43a0-999c-a21a8dec0e2a/versions/1),
+export `server.js`, `ui.js` and `ui_instructions.txt` as text. Serialize
+`boards`, `piece_types`, `strings`, `viewport`, the existing approved examples
+and schemas (`unit_tests.json`), and the seven authored translations as sorted,
+two-space-indented UTF-8 JSON. End each file with a newline and apply
+[`catan-traders-and-barbarians-v1.patch`](catan-traders-and-barbarians-v1.patch)
+with `patch -p1` to build v2. The BuildPlay variant keeps its two to four seats,
+ring board, instant wagon deliveries, barbarian raids on 7, and 10-point goal
+with a 50-turn cap. Bank trades now end the turn, and wins and ties are reported
+to the platform. The board highlights affordable placements, shows the trade
+sequence, and labels production and player scores.
+[CATAN's expansion overview](https://www.catan.com/traders-barbarians) describes
+the tabletop campaign and its wagon delivery scenario.
 For the Sergeant Major patches, sort JSON object keys and extract the rules and UI
 instructions as plain text. The complete current source is [Sergeant Major](../declarative/sergeant_major.json).
 For the Ingenious patches, sort JSON keys and omit synthesized English from
