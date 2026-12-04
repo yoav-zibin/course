@@ -119,15 +119,20 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
 
     translations = {}
     existing_translations = live.get("translations") or {}
+    ui_strings = source["declarative_ui"].get("strings") or {}
     for locale in sorted(required_locales):
         template = copy.deepcopy(source_translations[locale])
         existing = existing_translations.get(locale) or {}
         # Keep current translated copy for text that already exists, and use the
         # reviewed package's translation for any newly introduced UI strings.
         template["client_strings"] = {
-            key: (existing.get("client_strings") or {}).get(key, value)
-            for key, value in template["client_strings"].items()
+            key: (existing.get("client_strings") or {}).get(
+                key, template["client_strings"].get(key, value)
+            )
+            for key, value in ui_strings.items()
         }
+        if set(template["client_strings"]) != set(ui_strings):
+            raise RuntimeError(f"The reviewed translation map for {locale} does not match the updated UI")
         translations[locale] = template
 
     package = {
