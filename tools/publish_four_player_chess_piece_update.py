@@ -282,7 +282,11 @@ def publish(config_path: Path, marker: Path) -> None:
 
     updated = api_request(
         f"/games/{quote(GAME_ID, safe='')}",
-        {"game_addition_request_id_and_secret": secret, "declarative_ui": new_ui},
+        {
+            "game_addition_request_id_and_secret": secret,
+            "declarative_ui": new_ui,
+            "translations": {locale: item.model_dump() for locale, item in body.translations.items()},
+        },
         method="PATCH",
     )
     require_expected_game(updated)
