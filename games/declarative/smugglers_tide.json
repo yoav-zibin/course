@@ -13,7 +13,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Smugglers' Tide is for 2 to 5 players. Each player has 6 smugglers of their color; all start in the sea cave. The tunnel between the cave and the boat has 36 squares: 6 sections, each with the same 6 symbols (anchor, compass, lantern, shell, star, wave) in its own random order.\nThe deck has 102 cards, 17 of each symbol. Each player gets 6 cards; the rest is a face-down draw pile. Cards in hand are secret; everyone sees how many each player holds.\nPlayers take turns in seat order, starting with the first seat. A turn is 1, 2 or 3 moves, chosen from:\nForward: play a card and move one of your smugglers to the next square ahead with that symbol that has no smuggler on it. If there is none, the smuggler goes into the boat. The card is discarded.\nBack: move one of your smugglers back to the closest square behind it that holds 1 or 2 smugglers (of any color), and draw that many cards. A smuggler can never move back into the cave or onto an empty or full (3 smugglers) square; if there is no such square, it cannot move back.\nAfter at least one move you may end your turn early. If you cannot make any move at all (no cards and no smuggler that can move back), you pass and draw 1 card. When the draw pile runs out, the discards are shuffled into a new draw pile.\nThe first player to get all 6 smugglers into the boat wins at once.",
-  "ui_instructions": "The tunnel is a grid of 36 sand-colored squares that winds row by row from the sea cave at the top to the boat at the bottom; each square shows its symbol and colored dots for the smugglers on it. Chips at the top show every player's color, how many smugglers are in the boat and how many cards they hold; the player to move is outlined in gold. On your turn, your rearmost smuggler that can move is already selected (gold outline); tap another of your smugglers (blue outline) to switch, then tap a card in your hand to move it forward, or the blue button to move it back and draw. Squares the smuggler can reach are outlined in gold and the last moves are marked in pink. The yellow button ends your turn after at least one move.",
+  "ui_instructions": "Follow the numbered tunnel from the cave to the boat. A blue space contains a stack you can move. Tap another blue space to change the selected stack. Choose a card and tap the gold destination, or use the back button to retreat to the marked green space and draw cards. End your turn after at least one move, or pass and draw if you cannot move. The top of the board shows the current player, crew progress, card counts and the last action.",
   "unit_tests": {
     "state_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -148,16 +148,23 @@
               "kind": {
                 "enum": [
                   "forward",
-                  "back"
+                  "back",
+                  "pass"
                 ]
               },
               "from": {
-                "type": "integer",
+                "type": [
+                  "integer",
+                  "null"
+                ],
                 "minimum": -1,
                 "maximum": 36
               },
               "to": {
-                "type": "integer",
+                "type": [
+                  "integer",
+                  "null"
+                ],
                 "minimum": -1,
                 "maximum": 36
               },
@@ -175,6 +182,11 @@
                   "T",
                   "W"
                 ]
+              },
+              "draw": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
               }
             }
           }
@@ -301,16 +313,23 @@
               "kind": {
                 "enum": [
                   "forward",
-                  "back"
+                  "back",
+                  "pass"
                 ]
               },
               "from": {
-                "type": "integer",
+                "type": [
+                  "integer",
+                  "null"
+                ],
                 "minimum": -1,
                 "maximum": 36
               },
               "to": {
-                "type": "integer",
+                "type": [
+                  "integer",
+                  "null"
+                ],
                 "minimum": -1,
                 "maximum": 36
               },
@@ -328,6 +347,11 @@
                   "T",
                   "W"
                 ]
+              },
+              "draw": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
               }
             }
           }
@@ -2178,7 +2202,8 @@
               "kind": "back",
               "from": 20,
               "to": 9,
-              "card": null
+              "card": null,
+              "draw": 1
             }
           ]
         },
@@ -2268,7 +2293,8 @@
               "kind": "back",
               "from": 20,
               "to": 9,
-              "card": null
+              "card": null,
+              "draw": 1
             }
           ],
           "my_seat": 0,
@@ -2405,7 +2431,8 @@
               "kind": "back",
               "from": 20,
               "to": 9,
-              "card": null
+              "card": null,
+              "draw": 1
             }
           ],
           "my_seat": 1,
@@ -3440,7 +3467,16 @@
           "to_move": 2,
           "actions": 0,
           "winner": null,
-          "last": []
+          "last": [
+            {
+              "seat": 1,
+              "kind": "pass",
+              "from": null,
+              "to": null,
+              "card": null,
+              "draw": 1
+            }
+          ]
         },
         "expected_turn": [
           "u2"
@@ -3523,7 +3559,16 @@
           "to_move": 2,
           "actions": 0,
           "winner": null,
-          "last": [],
+          "last": [
+            {
+              "seat": 1,
+              "kind": "pass",
+              "from": null,
+              "to": null,
+              "card": null,
+              "draw": 1
+            }
+          ],
           "my_seat": 1,
           "moves": []
         },
@@ -3605,7 +3650,16 @@
           "to_move": 2,
           "actions": 0,
           "winner": null,
-          "last": [],
+          "last": [
+            {
+              "seat": 1,
+              "kind": "pass",
+              "from": null,
+              "to": null,
+              "card": null,
+              "draw": 1
+            }
+          ],
           "my_seat": 2,
           "moves": [
             {
@@ -4286,13 +4340,13 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 675\"><rect width=\"1200\" height=\"675\" fill=\"#0d2b3e\"/><text x=\"40\" y=\"80\" font-size=\"46\" font-weight=\"700\" fill=\"#ffd166\">Winning</text><text x=\"40\" y=\"150\" font-size=\"34\" fill=\"#f2f7fa\">Up to 3 moves per turn.</text><text x=\"40\" y=\"210\" font-size=\"34\" fill=\"#f2f7fa\">First to get all 6 smugglers</text><text x=\"40\" y=\"270\" font-size=\"34\" fill=\"#f2f7fa\">into the boat wins.</text></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Smugglers' Tide: an original game with the mechanics of Cartagena (Leo Colovini, 2000).\n// Rules: en.wikipedia.org/wiki/Cartagena_(board_game). 2-5 players, 6 smugglers each, start\n// in the cave; the tunnel is 6 sections of the same 6 symbols, each section in its own order\n// (shuffled at the start); 102 cards (17 of each symbol), 6 dealt to each player, the rest a\n// face-down draw pile. A turn is 1 to 3 moves. Forward: play a card and move one smuggler to the\n// next unoccupied square with that symbol, or into the boat if there is none. Back: move one\n// smuggler back to the closest square holding 1 or 2 smugglers and draw 1 or 2 cards (never\n// back into the cave). The first player with all 6 smugglers in the boat wins.\n// Choices where the page is silent: an empty draw pile is refilled by shuffling the discards;\n// a smuggler with no such square behind it cannot move back; the boat has no limit; a player\n// who can make no move at all (no cards and no smuggler able to move back) passes and draws\n// 1 card, so the game can never freeze.\n\nconst SYMBOLS = [\"A\", \"C\", \"L\", \"S\", \"T\", \"W\"]; // anchor, compass, lantern, shell, star, wave\nconst SQUARES = 36;\nconst CAVE = -1, BOAT = SQUARES;\nconst PIECES = 6, HAND = 6, MAX_ACTIONS = 3;\n\nfunction shuffle(list, rng) {\n  const a = [...list];\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    [a[i], a[j]] = [a[j], a[i]];\n  }\n  return a;\n}\n\nconst sortHand = (hand) => [...hand].sort((x, y) => SYMBOLS.indexOf(x) - SYMBOLS.indexOf(y));\n\nfunction newState(n, rng) {\n  const track = [];\n  for (let s = 0; s < 6; s++) track.push(...shuffle(SYMBOLS, rng));\n  let deck = shuffle(SYMBOLS.flatMap((s) => Array(17).fill(s)), rng);\n  const hands = [];\n  for (let p = 0; p < n; p++) { hands.push(sortHand(deck.slice(0, HAND))); deck = deck.slice(HAND); }\n  return {\n    track, pieces: Array.from({ length: n }, () => Array(PIECES).fill(CAVE)), hands, deck, discard: [],\n    to_move: 0, actions: 0, winner: null, last: [],\n  };\n}\n\nconst occupants = (state, square) => state.pieces.reduce((n, list) => n + list.filter((p) => p === square).length, 0);\n\n/** Where a forward move with [card] from [from] lands: the next unoccupied square with that symbol, else the boat. */\nfunction forwardTarget(state, from, card) {\n  for (let q = from + 1; q < SQUARES; q++) if (state.track[q] === card && occupants(state, q) === 0) return q;\n  return BOAT;\n}\n\n/** Where a backward move from [from] lands (closest square behind with 1 or 2 smugglers), or null. */\nfunction backTarget(state, from) {\n  if (from <= 0 || from >= BOAT) return null;\n  for (let q = from - 1; q >= 0; q--) {\n    const n = occupants(state, q);\n    if (n === 1 || n === 2) return q;\n  }\n  return null;\n}\n\n/** Every legal move for the player to move (pieces on the same square are interchangeable). */\nfunction legalMoves(state) {\n  if (state.winner !== null) return [];\n  const seat = state.to_move;\n  const froms = [...new Set(state.pieces[seat].filter((p) => p !== BOAT))].sort((a, b) => a - b);\n  const moves = [];\n  if (state.actions < MAX_ACTIONS) {\n    const cards = [...new Set(state.hands[seat])];\n    for (const from of froms) {\n      for (const card of cards) moves.push({ kind: \"forward\", from, card, to: forwardTarget(state, from, card) });\n      const back = backTarget(state, from);\n      if (back !== null) moves.push({ kind: \"back\", from, to: back, draw: occupants(state, back) });\n    }\n  }\n  if (state.actions > 0 || moves.length === 0) moves.push({ kind: \"end\" });\n  return moves;\n}\n\nfunction draw(state, count, rng) {\n  let deck = state.deck, discard = state.discard;\n  const drawn = [];\n  for (let i = 0; i < count; i++) {\n    if (!deck.length && discard.length) { deck = shuffle(discard, rng); discard = []; }\n    if (!deck.length) break;\n    drawn.push(deck[0]);\n    deck = deck.slice(1);\n  }\n  return { drawn, deck, discard };\n}\n\nfunction endTurn(state) {\n  return { ...state, to_move: (state.to_move + 1) % state.pieces.length, actions: 0, last: [] };\n}\n\nfunction apply(state, move, rng) {\n  if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n  const seat = state.to_move;\n  if (move.kind === \"end\") {\n    if (state.actions === 0 && legalMoves(state).length > 1) throw new InvalidMove(\"make at least one move before ending your turn\");\n    if (state.actions === 0) {\n      // A pass: nothing else was possible, so the player draws 1 card.\n      const got = draw(state, 1, rng);\n      const hands = state.hands.map((h, s) => (s === seat ? sortHand([...h, ...got.drawn]) : h));\n      return endTurn({ ...state, hands, deck: got.deck, discard: got.discard });\n    }\n    return endTurn(state);\n  }\n  if (state.actions >= MAX_ACTIONS) throw new InvalidMove(\"you have used all three moves\");\n  const pieceAt = state.pieces[seat].indexOf(move.from);\n  if (move.from === BOAT || pieceAt < 0) throw new InvalidMove(\"you have no smuggler there\");\n  let next;\n  if (move.kind === \"forward\") {\n    const hand = state.hands[seat];\n    const c = hand.indexOf(move.card);\n    if (c < 0) throw new InvalidMove(\"you do not have that card\");\n    const to = forwardTarget(state, move.from, move.card);\n    const hands = state.hands.map((h, s) => (s === seat ? h.filter((_, i) => i !== c) : h));\n    const pieces = state.pieces.map((list, s) => (s === seat ? list.map((p, i) => (i === pieceAt ? to : p)).sort((a, b) => a - b) : list));\n    next = { ...state, hands, pieces, discard: [...state.discard, move.card],\n             last: [...state.last, { seat, kind: \"forward\", from: move.from, to, card: move.card }] };\n  } else {\n    const to = backTarget(state, move.from);\n    if (to === null) throw new InvalidMove(\"there is no square to move back to\");\n    const got = draw(state, occupants(state, to), rng);\n    const hands = state.hands.map((h, s) => (s === seat ? sortHand([...h, ...got.drawn]) : h));\n    const pieces = state.pieces.map((list, s) => (s === seat ? list.map((p, i) => (i === pieceAt ? to : p)).sort((a, b) => a - b) : list));\n    next = { ...state, hands, pieces, deck: got.deck, discard: got.discard,\n             last: [...state.last, { seat, kind: \"back\", from: move.from, to, card: null }] };\n  }\n  next.actions = state.actions + 1;\n  if (next.pieces[seat].every((p) => p === BOAT)) return { ...next, winner: seat };\n  if (next.actions >= MAX_ACTIONS) return endTurn(next);\n  return next;\n}\n\nfunction validateMove(move) {\n  const ok = move && typeof move === \"object\" && !Array.isArray(move) && (\n    (move.kind === \"end\" && Object.keys(move).length === 1) ||\n    (move.kind === \"back\" && Object.keys(move).length === 2 && Number.isInteger(move.from)) ||\n    (move.kind === \"forward\" && Object.keys(move).length === 3 && Number.isInteger(move.from) && SYMBOLS.includes(move.card)));\n  if (!ok) throw new InvalidMove(\"send a forward move, a back move or end your turn\");\n}\n\nfunction seatOf(ctx, playerId) { return ctx.players.findIndex((p) => p.id === playerId); }\n\nfunction endPayouts(winner, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (!humans.length) return {};\n  const payouts = Object.fromEntries(humans.map((h) => [h.id, 0]));\n  const champion = ctx.players[winner];\n  if (champion && champion.kind === \"human\") { payouts[champion.id] = ctx.pot; return payouts; }\n  const share = Math.floor(ctx.pot / humans.length);\n  humans.forEach((h, i) => { payouts[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return payouts;\n}\n\n/** A greedy player: big jumps for the hindmost smugglers; moves back to refill a small hand. */\nfunction chooseMove(state) {\n  const moves = legalMoves(state);\n  const hand = state.hands[state.to_move];\n  let best = moves[moves.length - 1], bestScore = 0.5; // ending the turn scores 0.5\n  for (const m of moves) {\n    let score;\n    if (m.kind === \"forward\") score = (m.to - m.from) + (m.from === CAVE ? 3 : 0) - (hand.length <= 1 ? 4 : 0);\n    else if (m.kind === \"back\") score = hand.length <= 1 || m.draw === 2 ? m.draw * 3 - (m.from - m.to) + (hand.length <= 1 ? 6 : 0) : -1;\n    else continue;\n    if (score > bestScore) { best = m; bestScore = score; }\n  }\n  if (best.kind === \"end\" && state.actions === 0) best = moves[0];\n  return best.kind === \"forward\" ? { kind: \"forward\", from: best.from, card: best.card }\n    : best.kind === \"back\" ? { kind: \"back\", from: best.from } : { kind: \"end\" };\n}\n\nconst toMove = (m) => (m.kind === \"forward\" ? { kind: \"forward\", from: m.from, card: m.card } : m.kind === \"back\" ? { kind: \"back\", from: m.from } : { kind: \"end\" });\n\nconst game = {\n  newMatch(ctx) {\n    const state = newState(ctx.players.length, () => ctx.random());\n    return { state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    validateMove(move);\n    if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n    if (seatOf(ctx, playerId) !== state.to_move) throw new InvalidMove(\"it is not your turn\");\n    const next = apply(state, move, () => ctx.random());\n    if (next.winner !== null) return { state: next, turn: null, payouts: endPayouts(next.winner, ctx) };\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) { return chooseMove(state); },\n\n  randomMove(state, playerId, ctx) {\n    const moves = legalMoves(state);\n    return toMove(moves[Math.floor(ctx.random() * moves.length)]);\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : seatOf(ctx, playerId);\n    const mine = seat >= 0 && seat === state.to_move && state.winner === null;\n    return {\n      track: state.track, pieces: state.pieces,\n      hand: seat >= 0 ? state.hands[seat] : [],\n      hand_counts: state.hands.map((h) => h.length),\n      deck_count: state.deck.length, discard_count: state.discard.length,\n      to_move: state.to_move, actions: state.actions, winner: state.winner, last: state.last,\n      my_seat: seat >= 0 ? seat : null,\n      moves: mine ? legalMoves(state) : [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Smugglers' Tide: an original game with the mechanics of Cartagena (Leo Colovini, 2000).\n// Rules: en.wikipedia.org/wiki/Cartagena_(board_game). 2-5 players, 6 smugglers each, start\n// in the cave; the tunnel is 6 sections of the same 6 symbols, each section in its own order\n// (shuffled at the start); 102 cards (17 of each symbol), 6 dealt to each player, the rest a\n// face-down draw pile. A turn is 1 to 3 moves. Forward: play a card and move one smuggler to the\n// next unoccupied square with that symbol, or into the boat if there is none. Back: move one\n// smuggler back to the closest square holding 1 or 2 smugglers and draw 1 or 2 cards (never\n// back into the cave). The first player with all 6 smugglers in the boat wins.\n// Choices where the page is silent: an empty draw pile is refilled by shuffling the discards;\n// a smuggler with no such square behind it cannot move back; the boat has no limit; a player\n// who can make no move at all (no cards and no smuggler able to move back) passes and draws\n// 1 card, so the game can never freeze.\n\nconst SYMBOLS = [\"A\", \"C\", \"L\", \"S\", \"T\", \"W\"]; // anchor, compass, lantern, shell, star, wave\nconst SQUARES = 36;\nconst CAVE = -1, BOAT = SQUARES;\nconst PIECES = 6, HAND = 6, MAX_ACTIONS = 3;\n\nfunction shuffle(list, rng) {\n  const a = [...list];\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    [a[i], a[j]] = [a[j], a[i]];\n  }\n  return a;\n}\n\nconst sortHand = (hand) => [...hand].sort((x, y) => SYMBOLS.indexOf(x) - SYMBOLS.indexOf(y));\n\nfunction newState(n, rng) {\n  const track = [];\n  for (let s = 0; s < 6; s++) track.push(...shuffle(SYMBOLS, rng));\n  let deck = shuffle(SYMBOLS.flatMap((s) => Array(17).fill(s)), rng);\n  const hands = [];\n  for (let p = 0; p < n; p++) { hands.push(sortHand(deck.slice(0, HAND))); deck = deck.slice(HAND); }\n  return {\n    track, pieces: Array.from({ length: n }, () => Array(PIECES).fill(CAVE)), hands, deck, discard: [],\n    to_move: 0, actions: 0, winner: null, last: [],\n  };\n}\n\nconst occupants = (state, square) => state.pieces.reduce((n, list) => n + list.filter((p) => p === square).length, 0);\n\n/** Where a forward move with [card] from [from] lands: the next unoccupied square with that symbol, else the boat. */\nfunction forwardTarget(state, from, card) {\n  for (let q = from + 1; q < SQUARES; q++) if (state.track[q] === card && occupants(state, q) === 0) return q;\n  return BOAT;\n}\n\n/** Where a backward move from [from] lands (closest square behind with 1 or 2 smugglers), or null. */\nfunction backTarget(state, from) {\n  if (from <= 0 || from >= BOAT) return null;\n  for (let q = from - 1; q >= 0; q--) {\n    const n = occupants(state, q);\n    if (n === 1 || n === 2) return q;\n  }\n  return null;\n}\n\n/** Every legal move for the player to move (pieces on the same square are interchangeable). */\nfunction legalMoves(state) {\n  if (state.winner !== null) return [];\n  const seat = state.to_move;\n  const froms = [...new Set(state.pieces[seat].filter((p) => p !== BOAT))].sort((a, b) => a - b);\n  const moves = [];\n  if (state.actions < MAX_ACTIONS) {\n    const cards = [...new Set(state.hands[seat])];\n    for (const from of froms) {\n      for (const card of cards) moves.push({ kind: \"forward\", from, card, to: forwardTarget(state, from, card) });\n      const back = backTarget(state, from);\n      if (back !== null) moves.push({ kind: \"back\", from, to: back, draw: occupants(state, back) });\n    }\n  }\n  if (state.actions > 0 || moves.length === 0) moves.push({ kind: \"end\" });\n  return moves;\n}\n\nfunction draw(state, count, rng) {\n  let deck = state.deck, discard = state.discard;\n  const drawn = [];\n  for (let i = 0; i < count; i++) {\n    if (!deck.length && discard.length) { deck = shuffle(discard, rng); discard = []; }\n    if (!deck.length) break;\n    drawn.push(deck[0]);\n    deck = deck.slice(1);\n  }\n  return { drawn, deck, discard };\n}\n\nfunction endTurn(state) {\n  return { ...state, to_move: (state.to_move + 1) % state.pieces.length, actions: 0 };\n}\n\nfunction apply(state, move, rng) {\n  if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n  const seat = state.to_move;\n  if (move.kind === \"end\") {\n    if (state.actions === 0 && legalMoves(state).length > 1) throw new InvalidMove(\"make at least one move before ending your turn\");\n    if (state.actions === 0) {\n      // A pass: nothing else was possible, so the player draws 1 card.\n      const got = draw(state, 1, rng);\n      const hands = state.hands.map((h, s) => (s === seat ? sortHand([...h, ...got.drawn]) : h));\n      return endTurn({ ...state, hands, deck: got.deck, discard: got.discard,\n        last: [{ seat, kind: \"pass\", from: null, to: null, card: null, draw: got.drawn.length }] });\n    }\n    return endTurn(state);\n  }\n  if (state.actions >= MAX_ACTIONS) throw new InvalidMove(\"you have used all three moves\");\n  const pieceAt = state.pieces[seat].indexOf(move.from);\n  if (move.from === BOAT || pieceAt < 0) throw new InvalidMove(\"you have no smuggler there\");\n  let next;\n  if (move.kind === \"forward\") {\n    const hand = state.hands[seat];\n    const c = hand.indexOf(move.card);\n    if (c < 0) throw new InvalidMove(\"you do not have that card\");\n    const to = forwardTarget(state, move.from, move.card);\n    const hands = state.hands.map((h, s) => (s === seat ? h.filter((_, i) => i !== c) : h));\n    const pieces = state.pieces.map((list, s) => (s === seat ? list.map((p, i) => (i === pieceAt ? to : p)).sort((a, b) => a - b) : list));\n    next = { ...state, hands, pieces, discard: [...state.discard, move.card],\n             last: [...(state.actions ? state.last : []), { seat, kind: \"forward\", from: move.from, to, card: move.card }] };\n  } else {\n    const to = backTarget(state, move.from);\n    if (to === null) throw new InvalidMove(\"there is no square to move back to\");\n    const got = draw(state, occupants(state, to), rng);\n    const hands = state.hands.map((h, s) => (s === seat ? sortHand([...h, ...got.drawn]) : h));\n    const pieces = state.pieces.map((list, s) => (s === seat ? list.map((p, i) => (i === pieceAt ? to : p)).sort((a, b) => a - b) : list));\n    next = { ...state, hands, pieces, deck: got.deck, discard: got.discard,\n             last: [...(state.actions ? state.last : []), { seat, kind: \"back\", from: move.from, to, card: null, draw: got.drawn.length }] };\n  }\n  next.actions = state.actions + 1;\n  if (next.pieces[seat].every((p) => p === BOAT)) return { ...next, winner: seat };\n  if (next.actions >= MAX_ACTIONS) return endTurn(next);\n  return next;\n}\n\nfunction validateMove(move) {\n  const ok = move && typeof move === \"object\" && !Array.isArray(move) && (\n    (move.kind === \"end\" && Object.keys(move).length === 1) ||\n    (move.kind === \"back\" && Object.keys(move).length === 2 && Number.isInteger(move.from)) ||\n    (move.kind === \"forward\" && Object.keys(move).length === 3 && Number.isInteger(move.from) && SYMBOLS.includes(move.card)));\n  if (!ok) throw new InvalidMove(\"send a forward move, a back move or end your turn\");\n}\n\nfunction seatOf(ctx, playerId) { return ctx.players.findIndex((p) => p.id === playerId); }\n\nfunction endPayouts(winner, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (!humans.length) return {};\n  const payouts = Object.fromEntries(humans.map((h) => [h.id, 0]));\n  const champion = ctx.players[winner];\n  if (champion && champion.kind === \"human\") { payouts[champion.id] = ctx.pot; return payouts; }\n  const share = Math.floor(ctx.pot / humans.length);\n  humans.forEach((h, i) => { payouts[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return payouts;\n}\n\n/** A greedy player: big jumps for the hindmost smugglers; moves back to refill a small hand. */\nfunction chooseMove(state) {\n  const moves = legalMoves(state);\n  const hand = state.hands[state.to_move];\n  let best = moves[moves.length - 1], bestScore = 0.5; // ending the turn scores 0.5\n  for (const m of moves) {\n    let score;\n    if (m.kind === \"forward\") score = (m.to - m.from) + (m.from === CAVE ? 3 : 0) - (hand.length <= 1 ? 4 : 0);\n    else if (m.kind === \"back\") score = hand.length <= 1 || m.draw === 2 ? m.draw * 3 - (m.from - m.to) + (hand.length <= 1 ? 6 : 0) : -1;\n    else continue;\n    if (score > bestScore) { best = m; bestScore = score; }\n  }\n  if (best.kind === \"end\" && state.actions === 0) best = moves[0];\n  return best.kind === \"forward\" ? { kind: \"forward\", from: best.from, card: best.card }\n    : best.kind === \"back\" ? { kind: \"back\", from: best.from } : { kind: \"end\" };\n}\n\nconst toMove = (m) => (m.kind === \"forward\" ? { kind: \"forward\", from: m.from, card: m.card } : m.kind === \"back\" ? { kind: \"back\", from: m.from } : { kind: \"end\" });\n\nconst game = {\n  newMatch(ctx) {\n    const state = newState(ctx.players.length, () => ctx.random());\n    return { state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    validateMove(move);\n    if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n    if (seatOf(ctx, playerId) !== state.to_move) throw new InvalidMove(\"it is not your turn\");\n    const next = apply(state, move, () => ctx.random());\n    if (next.winner !== null) return { state: next, turn: null, payouts: endPayouts(next.winner, ctx) };\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) { return chooseMove(state); },\n\n  randomMove(state, playerId, ctx) {\n    const moves = legalMoves(state);\n    return toMove(moves[Math.floor(ctx.random() * moves.length)]);\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : seatOf(ctx, playerId);\n    const mine = seat >= 0 && seat === state.to_move && state.winner === null;\n    return {\n      track: state.track, pieces: state.pieces,\n      hand: seat >= 0 ? state.hands[seat] : [],\n      hand_counts: state.hands.map((h) => h.length),\n      deck_count: state.deck.length, discard_count: state.discard.length,\n      to_move: state.to_move, actions: state.actions, winner: state.winner, last: state.last,\n      my_seat: seat >= 0 ? seat : null,\n      moves: mine ? legalMoves(state) : [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "es": {
       "display_name": "Marea de Contrabandistas",
       "short_description": "Lleva a seis contrabandistas desde una cueva marina por un túnel de símbolos hasta el bote: juega cartas para avanzar, retrocede para robar más y sé el primero en subir a todos a bordo.",
       "game_logic_rules": "Marea de Contrabandistas es para 2 a 5 jugadores. Cada jugador tiene 6 contrabandistas de su color; todos empiezan en la cueva marina. El túnel entre la cueva y el bote tiene 36 casillas: 6 secciones, cada una con los mismos 6 símbolos (ancla, brújula, farol, concha, estrella, ola) en su propio orden aleatorio.\nEl mazo tiene 102 cartas, 17 de cada símbolo. Cada jugador recibe 6 cartas; el resto forma un mazo de robo boca abajo. Las cartas en la mano son secretas; todos ven cuántas tiene cada jugador.\nLos jugadores juegan por turnos en orden de asiento, empezando por el primer asiento. Un turno consta de 1, 2 o 3 movimientos, a elegir entre:\nAvanzar: juega una carta y mueve uno de tus contrabandistas a la siguiente casilla hacia delante con ese símbolo que no tenga ningún contrabandista. Si no hay ninguna, el contrabandista sube al bote. La carta se descarta.\nRetroceder: mueve uno de tus contrabandistas a la casilla más cercana detrás de él que tenga 1 o 2 contrabandistas (de cualquier color) y roba esa cantidad de cartas. Un contrabandista nunca puede volver a la cueva ni a una casilla vacía o llena (3 contrabandistas); si no hay tal casilla, no puede retroceder.\nTras al menos un movimiento puedes terminar tu turno antes. Si no puedes hacer ningún movimiento (sin cartas y sin contrabandistas que puedan retroceder), pasas y robas 1 carta. Cuando se acaba el mazo de robo, los descartes se barajan para formar uno nuevo.\nEl primer jugador que sube a sus 6 contrabandistas al bote gana en el acto.",
-      "game_ui_rules": "El túnel es una cuadrícula de 36 casillas color arena que serpentea fila a fila desde la cueva marina, arriba, hasta el bote, abajo; cada casilla muestra su símbolo y puntos de color por los contrabandistas que hay en ella. Las fichas de arriba muestran el color de cada jugador, cuántos contrabandistas tiene en el bote y cuántas cartas tiene; el jugador al que le toca está rodeado en dorado. En tu turno ya está seleccionado tu contrabandista más atrasado que puede moverse (borde dorado); toca otro de tus contrabandistas (borde azul) para cambiar y luego toca una carta de tu mano para avanzarlo, o el botón azul para retrocederlo y robar. Las casillas a las que puede llegar tienen borde dorado y los últimos movimientos se marcan en rosa. El botón amarillo termina tu turno tras al menos un movimiento.",
+      "game_ui_rules": "Sigue el túnel numerado desde la cueva hasta el barco. Las casillas azules contienen fichas que puedes mover. Toca otra casilla azul para cambiar de selección. Elige una carta y toca la casilla dorada, o usa el botón de retroceso para ir a la casilla verde y robar cartas. Termina el turno tras al menos un movimiento, o pasa y roba si no puedes mover. Arriba verás a quién le toca, las fichas a bordo, las cartas en mano y la última acción.",
       "tutorial_strings": {
         "How to play Smugglers' Tide": "Cómo jugar a Marea de Contrabandistas",
         "Get all six of your smugglers from the sea cave, through the tunnel, into the boat.": "Lleva a tus seis contrabandistas desde la cueva marina, por el túnel, hasta el bote.",
@@ -4306,47 +4360,51 @@
         "The first player with all six smugglers in the boat wins.": "Gana el primer jugador con sus seis contrabandistas en el bote."
       },
       "client_strings": {
-        "title": "Marea de Contrabandistas",
-        "cave": "Cueva marina",
         "boat": "Bote",
+        "cave": "Cueva marina",
+        "deck": "Mazo de robo: {count}",
+        "end_turn": "Terminar turno",
+        "no_move": "No te quedan movimientos: termina tu turno.",
+        "no_move_pass": "No puedes moverte: pasa y roba 1 carta.",
+        "pass_draw": "Pasar y robar 1 carta",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_make_at_least_one_move_before_ending_your_turn": "haz al menos un movimiento antes de terminar tu turno",
+        "server_send_a_forward_move_a_back_move_or_end_your_turn": "envía un avance, un retroceso o termina tu turno",
+        "server_the_game_is_over": "la partida ha terminado",
+        "server_there_is_no_square_to_move_back_to": "no hay ninguna casilla a la que retroceder",
+        "server_you_do_not_have_that_card": "no tienes esa carta",
+        "server_you_have_no_smuggler_there": "no tienes ningún contrabandista ahí",
+        "server_you_have_used_all_three_moves": "ya has usado los tres movimientos",
+        "square_label": "Casilla {number}, {symbol}, contrabandistas aquí: {count}",
         "sym_A": "ancla",
         "sym_C": "brújula",
         "sym_L": "farol",
         "sym_S": "concha",
         "sym_T": "estrella",
         "sym_W": "ola",
-        "player_line": "{name}: {boat} de 6 en el bote, {cards} cartas",
-        "deck": "Mazo de robo: {count}",
-        "your_hand": "Tus cartas",
-        "pick_smuggler": "Tu turno: juega una carta para mover el contrabandista seleccionado, o toca antes otro contrabandista.",
-        "pick_more": "Movimientos restantes en este turno: {left}. Haz otro movimiento o termina tu turno.",
-        "no_move": "No te quedan movimientos: termina tu turno.",
-        "no_move_pass": "No puedes moverte: pasa y roba 1 carta.",
-        "back_1": "Retroceder y robar 1 carta",
-        "back_2": "Retroceder y robar 2 cartas",
-        "end_turn": "Terminar turno",
-        "pass_draw": "Pasar y robar 1 carta",
-        "waiting_for": "Esperando a {name}.",
-        "you_win": "¡Ganas: tus seis contrabandistas llegaron al bote!",
-        "player_wins": "¡{name} gana: sus seis contrabandistas llegaron al bote!",
+        "title": "Marea de Contrabandistas",
         "watching": "Estás viendo esta partida.",
-        "card_label": "Carta de {symbol}",
-        "square_label": "Casilla {number}, {symbol}, contrabandistas aquí: {count}",
-        "server_the_game_is_over": "la partida ha terminado",
-        "server_make_at_least_one_move_before_ending_your_turn": "haz al menos un movimiento antes de terminar tu turno",
-        "server_you_have_used_all_three_moves": "ya has usado los tres movimientos",
-        "server_you_have_no_smuggler_there": "no tienes ningún contrabandista ahí",
-        "server_you_do_not_have_that_card": "no tienes esa carta",
-        "server_there_is_no_square_to_move_back_to": "no hay ninguna casilla a la que retroceder",
-        "server_send_a_forward_move_a_back_move_or_end_your_turn": "envía un avance, un retroceso o termina tu turno",
-        "server_it_is_not_your_turn": "no es tu turno"
+        "your_hand": "Tus cartas",
+        "turn_status": "{name} · Movimientos restantes: {left}",
+        "card_hint": "Elige una carta u otra pila azul.",
+        "destination_hint": "Toca la casilla dorada para mover.",
+        "back_hint": "Retrocede para robar cartas.",
+        "forward_to": "Jugar {symbol} → {place}",
+        "back_to": "Volver a {place} · Robar {draw}",
+        "latest": "Última: {name} · {action}",
+        "last_back": "Retrocedió · Robó {draw}",
+        "last_pass": "Pasó · Robó {draw}",
+        "match_ended": "Partida terminada",
+        "winner": "Gana {name}",
+        "won": "¡Ganaste!",
+        "finish_reason": "Los seis contrabandistas llegaron al barco."
       }
     },
     "fr": {
       "display_name": "La Marée des Contrebandiers",
       "short_description": "Menez six contrebandiers d'une grotte marine à travers un tunnel de symboles jusqu'à la barque : jouez des cartes pour avancer, reculez pour en piocher et soyez le premier à faire monter tout le monde à bord.",
       "game_logic_rules": "La Marée des Contrebandiers se joue de 2 à 5 joueurs. Chaque joueur a 6 contrebandiers de sa couleur ; tous commencent dans la grotte marine. Le tunnel entre la grotte et la barque compte 36 cases : 6 sections, chacune avec les mêmes 6 symboles (ancre, boussole, lanterne, coquillage, étoile, vague) dans son propre ordre aléatoire.\nLe paquet compte 102 cartes, 17 de chaque symbole. Chaque joueur reçoit 6 cartes ; le reste forme une pioche face cachée. Les cartes en main sont secrètes ; tout le monde voit combien chaque joueur en a.\nLes joueurs jouent à tour de rôle dans l'ordre des places, en commençant par la première place. Un tour comprend 1, 2 ou 3 actions, au choix :\nAvancer : jouez une carte et déplacez un de vos contrebandiers jusqu'à la prochaine case devant lui portant ce symbole et sans aucun contrebandier. S'il n'y en a pas, le contrebandier monte dans la barque. La carte est défaussée.\nReculer : ramenez un de vos contrebandiers sur la case la plus proche derrière lui qui contient 1 ou 2 contrebandiers (de n'importe quelle couleur), et piochez autant de cartes. Un contrebandier ne peut jamais retourner dans la grotte ni sur une case vide ou pleine (3 contrebandiers) ; s'il n'existe pas de telle case, il ne peut pas reculer.\nAprès au moins une action, vous pouvez finir votre tour plus tôt. Si vous ne pouvez faire aucune action (pas de cartes et aucun contrebandier capable de reculer), vous passez et piochez 1 carte. Quand la pioche est vide, la défausse est mélangée pour former une nouvelle pioche.\nLe premier joueur qui fait monter ses 6 contrebandiers dans la barque gagne aussitôt.",
-      "game_ui_rules": "Le tunnel est une grille de 36 cases couleur sable qui serpente rangée par rangée depuis la grotte marine, en haut, jusqu'à la barque, en bas ; chaque case montre son symbole et des points de couleur pour les contrebandiers qui s'y trouvent. Les pastilles du haut montrent la couleur de chaque joueur, le nombre de ses contrebandiers dans la barque et le nombre de ses cartes ; le joueur dont c'est le tour est entouré d'or. À votre tour, votre contrebandier le plus en arrière pouvant bouger est déjà sélectionné (bord doré) ; touchez un autre de vos contrebandiers (bord bleu) pour changer, puis une carte de votre main pour le faire avancer, ou le bouton bleu pour le faire reculer et piocher. Les cases qu'il peut atteindre sont bordées d'or et les dernières actions sont marquées en rose. Le bouton jaune termine votre tour après au moins une action.",
+      "game_ui_rules": "Suivez le tunnel numéroté de la grotte au bateau. Une case bleue contient des pions que vous pouvez déplacer. Touchez une autre case bleue pour changer de sélection. Choisissez une carte puis touchez la case dorée, ou utilisez le bouton de recul pour rejoindre la case verte et piocher. Terminez votre tour après au moins une action, ou passez et piochez si vous ne pouvez pas jouer. En haut figurent le joueur actif, les pions embarqués, le nombre de cartes et la dernière action.",
       "tutorial_strings": {
         "How to play Smugglers' Tide": "Comment jouer à La Marée des Contrebandiers",
         "Get all six of your smugglers from the sea cave, through the tunnel, into the boat.": "Faites passer vos six contrebandiers de la grotte marine, par le tunnel, jusqu'à la barque.",
@@ -4360,47 +4418,51 @@
         "The first player with all six smugglers in the boat wins.": "Le premier joueur avec ses six contrebandiers dans la barque gagne."
       },
       "client_strings": {
-        "title": "La Marée des Contrebandiers",
-        "cave": "Grotte marine",
         "boat": "Barque",
+        "cave": "Grotte marine",
+        "deck": "Pioche : {count}",
+        "end_turn": "Finir le tour",
+        "no_move": "Vous n'avez plus d'action possible : finissez votre tour.",
+        "no_move_pass": "Vous ne pouvez pas bouger : passez et piochez 1 carte.",
+        "pass_draw": "Passer et piocher 1 carte",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_make_at_least_one_move_before_ending_your_turn": "faites au moins une action avant de finir votre tour",
+        "server_send_a_forward_move_a_back_move_or_end_your_turn": "envoyez une avancée, un recul ou finissez votre tour",
+        "server_the_game_is_over": "la partie est terminée",
+        "server_there_is_no_square_to_move_back_to": "il n'y a aucune case où reculer",
+        "server_you_do_not_have_that_card": "vous n'avez pas cette carte",
+        "server_you_have_no_smuggler_there": "vous n'avez pas de contrebandier ici",
+        "server_you_have_used_all_three_moves": "vous avez déjà utilisé vos trois actions",
+        "square_label": "Case {number}, {symbol}, contrebandiers ici : {count}",
         "sym_A": "ancre",
         "sym_C": "boussole",
         "sym_L": "lanterne",
         "sym_S": "coquillage",
         "sym_T": "étoile",
         "sym_W": "vague",
-        "player_line": "{name} : {boat} sur 6 dans la barque, {cards} cartes",
-        "deck": "Pioche : {count}",
-        "your_hand": "Vos cartes",
-        "pick_smuggler": "À vous : jouez une carte pour déplacer le contrebandier sélectionné, ou touchez d'abord un autre contrebandier.",
-        "pick_more": "Actions restantes ce tour : {left}. Faites une autre action ou finissez votre tour.",
-        "no_move": "Vous n'avez plus d'action possible : finissez votre tour.",
-        "no_move_pass": "Vous ne pouvez pas bouger : passez et piochez 1 carte.",
-        "back_1": "Reculer et piocher 1 carte",
-        "back_2": "Reculer et piocher 2 cartes",
-        "end_turn": "Finir le tour",
-        "pass_draw": "Passer et piocher 1 carte",
-        "waiting_for": "En attente de {name}.",
-        "you_win": "Vous gagnez : vos six contrebandiers sont dans la barque !",
-        "player_wins": "{name} gagne : ses six contrebandiers sont dans la barque !",
+        "title": "La Marée des Contrebandiers",
         "watching": "Vous regardez cette partie.",
-        "card_label": "Carte {symbol}",
-        "square_label": "Case {number}, {symbol}, contrebandiers ici : {count}",
-        "server_the_game_is_over": "la partie est terminée",
-        "server_make_at_least_one_move_before_ending_your_turn": "faites au moins une action avant de finir votre tour",
-        "server_you_have_used_all_three_moves": "vous avez déjà utilisé vos trois actions",
-        "server_you_have_no_smuggler_there": "vous n'avez pas de contrebandier ici",
-        "server_you_do_not_have_that_card": "vous n'avez pas cette carte",
-        "server_there_is_no_square_to_move_back_to": "il n'y a aucune case où reculer",
-        "server_send_a_forward_move_a_back_move_or_end_your_turn": "envoyez une avancée, un recul ou finissez votre tour",
-        "server_it_is_not_your_turn": "ce n'est pas votre tour"
+        "your_hand": "Vos cartes",
+        "turn_status": "{name} · Actions restantes : {left}",
+        "card_hint": "Choisissez une carte ou une autre pile bleue.",
+        "destination_hint": "Touchez la case dorée pour avancer.",
+        "back_hint": "Reculez pour piocher des cartes.",
+        "forward_to": "Jouer {symbol} → {place}",
+        "back_to": "Reculer vers {place} · Piocher {draw}",
+        "latest": "Dernière : {name} · {action}",
+        "last_back": "Recul · Pioche : {draw}",
+        "last_pass": "Passe · Pioche : {draw}",
+        "match_ended": "Partie terminée",
+        "winner": "{name} gagne",
+        "won": "Vous gagnez !",
+        "finish_reason": "Les six contrebandiers ont rejoint le bateau."
       }
     },
     "de": {
       "display_name": "Schmugglerflut",
       "short_description": "Führe sechs Schmuggler aus einer Meereshöhle durch einen Tunnel voller Symbole zum wartenden Boot: Spiele Karten, um vorzuspringen, gehe zurück, um neue zu ziehen, und bring als Erster alle an Bord.",
       "game_logic_rules": "Schmugglerflut ist für 2 bis 5 Spieler. Jeder Spieler hat 6 Schmuggler seiner Farbe; alle beginnen in der Meereshöhle. Der Tunnel zwischen Höhle und Boot hat 36 Felder: 6 Abschnitte mit jeweils denselben 6 Symbolen (Anker, Kompass, Laterne, Muschel, Stern, Welle) in eigener zufälliger Reihenfolge.\nDas Deck hat 102 Karten, 17 von jedem Symbol. Jeder Spieler erhält 6 Karten; der Rest bildet einen verdeckten Nachziehstapel. Handkarten sind geheim; alle sehen, wie viele jeder Spieler hat.\nDie Spieler sind reihum in Sitzreihenfolge dran, beginnend mit dem ersten Platz. Ein Zug besteht aus 1, 2 oder 3 Aktionen, jeweils eine davon:\nVorwärts: Spiele eine Karte und ziehe einen deiner Schmuggler auf das nächste Feld vor ihm mit diesem Symbol, auf dem kein Schmuggler steht. Gibt es keins, geht der Schmuggler ins Boot. Die Karte wird abgelegt.\nZurück: Ziehe einen deiner Schmuggler zurück auf das nächste Feld hinter ihm, auf dem 1 oder 2 Schmuggler (beliebiger Farbe) stehen, und ziehe so viele Karten. Ein Schmuggler darf nie zurück in die Höhle oder auf ein leeres oder volles Feld (3 Schmuggler); gibt es kein solches Feld, kann er nicht zurück.\nNach mindestens einer Aktion darfst du deinen Zug vorzeitig beenden. Kannst du gar keine Aktion machen (keine Karten und kein Schmuggler kann zurück), passt du und ziehst 1 Karte. Ist der Nachziehstapel leer, wird der Ablagestapel zu einem neuen gemischt.\nWer zuerst alle 6 Schmuggler im Boot hat, gewinnt sofort.",
-      "game_ui_rules": "Der Tunnel ist ein Raster aus 36 sandfarbenen Feldern, das sich Reihe für Reihe von der Meereshöhle oben bis zum Boot unten schlängelt; jedes Feld zeigt sein Symbol und farbige Punkte für die Schmuggler darauf. Die Chips oben zeigen die Farbe jedes Spielers, wie viele Schmuggler im Boot sind und wie viele Karten er hält; der Spieler am Zug ist golden umrandet. In deinem Zug ist dein hinterster beweglicher Schmuggler schon gewählt (goldener Rand); tippe auf einen anderen deiner Schmuggler (blauer Rand), um zu wechseln, und dann auf eine Handkarte, um ihn vorwärts zu ziehen, oder auf die blaue Taste, um ihn zurückzuziehen und Karten zu ziehen. Erreichbare Felder sind golden umrandet, die letzten Aktionen rosa markiert. Die gelbe Taste beendet deinen Zug nach mindestens einer Aktion.",
+      "game_ui_rules": "Folge dem nummerierten Tunnel von der Höhle zum Boot. Auf blauen Feldern stehen Figuren, die du bewegen kannst. Tippe auf ein anderes blaues Feld, um die Auswahl zu wechseln. Wähle eine Karte und tippe auf das goldene Zielfeld. Mit der Zurück-Schaltfläche ziehst du zum grünen Feld zurück und ziehst Karten. Beende deinen Zug nach mindestens einer Aktion. Wenn kein Zug möglich ist, passe und ziehe eine Karte. Oben siehst du den aktiven Spieler, die Figuren an Bord, die Kartenanzahl und die letzte Aktion.",
       "tutorial_strings": {
         "How to play Smugglers' Tide": "So spielst du Schmugglerflut",
         "Get all six of your smugglers from the sea cave, through the tunnel, into the boat.": "Bring alle sechs Schmuggler aus der Meereshöhle durch den Tunnel ins Boot.",
@@ -4414,47 +4476,51 @@
         "The first player with all six smugglers in the boat wins.": "Wer zuerst alle sechs Schmuggler im Boot hat, gewinnt."
       },
       "client_strings": {
-        "title": "Schmugglerflut",
-        "cave": "Meereshöhle",
         "boat": "Boot",
+        "cave": "Meereshöhle",
+        "deck": "Nachziehstapel: {count}",
+        "end_turn": "Zug beenden",
+        "no_move": "Du hast keine Aktion mehr: Beende deinen Zug.",
+        "no_move_pass": "Du kannst dich nicht bewegen: Passe und ziehe 1 Karte.",
+        "pass_draw": "Passen und 1 Karte ziehen",
+        "server_it_is_not_your_turn": "du bist nicht am Zug",
+        "server_make_at_least_one_move_before_ending_your_turn": "mach mindestens eine Aktion, bevor du deinen Zug beendest",
+        "server_send_a_forward_move_a_back_move_or_end_your_turn": "sende einen Vorwärtszug, einen Rückzug oder beende deinen Zug",
+        "server_the_game_is_over": "die Partie ist vorbei",
+        "server_there_is_no_square_to_move_back_to": "es gibt kein Feld zum Zurückziehen",
+        "server_you_do_not_have_that_card": "du hast diese Karte nicht",
+        "server_you_have_no_smuggler_there": "du hast dort keinen Schmuggler",
+        "server_you_have_used_all_three_moves": "du hast alle drei Aktionen verbraucht",
+        "square_label": "Feld {number}, {symbol}, Schmuggler hier: {count}",
         "sym_A": "Anker",
         "sym_C": "Kompass",
         "sym_L": "Laterne",
         "sym_S": "Muschel",
         "sym_T": "Stern",
         "sym_W": "Welle",
-        "player_line": "{name}: {boat} von 6 im Boot, {cards} Karten",
-        "deck": "Nachziehstapel: {count}",
-        "your_hand": "Deine Karten",
-        "pick_smuggler": "Du bist dran: Spiele eine Karte, um den gewählten Schmuggler zu bewegen, oder tippe zuerst auf einen anderen.",
-        "pick_more": "Verbleibende Aktionen in diesem Zug: {left}. Mach eine weitere Aktion oder beende deinen Zug.",
-        "no_move": "Du hast keine Aktion mehr: Beende deinen Zug.",
-        "no_move_pass": "Du kannst dich nicht bewegen: Passe und ziehe 1 Karte.",
-        "back_1": "Zurück und 1 Karte ziehen",
-        "back_2": "Zurück und 2 Karten ziehen",
-        "end_turn": "Zug beenden",
-        "pass_draw": "Passen und 1 Karte ziehen",
-        "waiting_for": "Warte auf {name}.",
-        "you_win": "Du gewinnst: Alle sechs Schmuggler sind im Boot!",
-        "player_wins": "{name} gewinnt: Alle sechs Schmuggler sind im Boot!",
+        "title": "Schmugglerflut",
         "watching": "Du schaust dieser Partie zu.",
-        "card_label": "Karte {symbol}",
-        "square_label": "Feld {number}, {symbol}, Schmuggler hier: {count}",
-        "server_the_game_is_over": "die Partie ist vorbei",
-        "server_make_at_least_one_move_before_ending_your_turn": "mach mindestens eine Aktion, bevor du deinen Zug beendest",
-        "server_you_have_used_all_three_moves": "du hast alle drei Aktionen verbraucht",
-        "server_you_have_no_smuggler_there": "du hast dort keinen Schmuggler",
-        "server_you_do_not_have_that_card": "du hast diese Karte nicht",
-        "server_there_is_no_square_to_move_back_to": "es gibt kein Feld zum Zurückziehen",
-        "server_send_a_forward_move_a_back_move_or_end_your_turn": "sende einen Vorwärtszug, einen Rückzug oder beende deinen Zug",
-        "server_it_is_not_your_turn": "du bist nicht am Zug"
+        "your_hand": "Deine Karten",
+        "turn_status": "{name} · Übrige Züge: {left}",
+        "card_hint": "Wähle eine Karte oder einen anderen blauen Stapel.",
+        "destination_hint": "Tippe auf das goldene Feld, um vorzurücken.",
+        "back_hint": "Gehe zurück, um Karten zu ziehen.",
+        "forward_to": "{symbol} spielen → {place}",
+        "back_to": "Zurück zu {place} · Ziehen: {draw}",
+        "latest": "Zuletzt: {name} · {action}",
+        "last_back": "Zurück · Gezogene Karten: {draw}",
+        "last_pass": "Gepasst · Gezogene Karten: {draw}",
+        "match_ended": "Partie beendet",
+        "winner": "{name} gewinnt",
+        "won": "Du gewinnst!",
+        "finish_reason": "Alle sechs Schmuggler sind an Bord."
       }
     },
     "pt": {
       "display_name": "Maré dos Contrabandistas",
       "short_description": "Leve seis contrabandistas de uma gruta marinha por um túnel de símbolos até o barco: jogue cartas para avançar, recue para comprar mais e seja o primeiro a pôr todos a bordo.",
       "game_logic_rules": "Maré dos Contrabandistas é para 2 a 5 jogadores. Cada jogador tem 6 contrabandistas da sua cor; todos começam na gruta marinha. O túnel entre a gruta e o barco tem 36 casas: 6 seções, cada uma com os mesmos 6 símbolos (âncora, bússola, lanterna, concha, estrela, onda) na sua própria ordem aleatória.\nO baralho tem 102 cartas, 17 de cada símbolo. Cada jogador recebe 6 cartas; o resto forma um monte de compra virado para baixo. As cartas na mão são secretas; todos veem quantas cada jogador tem.\nOs jogadores jogam por turnos na ordem dos lugares, começando pelo primeiro lugar. Um turno tem 1, 2 ou 3 jogadas, à escolha entre:\nAvançar: jogue uma carta e mova um dos seus contrabandistas para a próxima casa à frente com esse símbolo que não tenha nenhum contrabandista. Se não houver nenhuma, o contrabandista entra no barco. A carta é descartada.\nRecuar: mova um dos seus contrabandistas para a casa mais próxima atrás dele que tenha 1 ou 2 contrabandistas (de qualquer cor) e compre esse número de cartas. Um contrabandista nunca pode voltar à gruta nem ir para uma casa vazia ou cheia (3 contrabandistas); se não houver tal casa, ele não pode recuar.\nDepois de pelo menos uma jogada, você pode terminar o turno antes. Se não puder fazer nenhuma jogada (sem cartas e sem contrabandista que possa recuar), você passa e compra 1 carta. Quando o monte de compra acaba, os descartes são embaralhados para formar um novo.\nO primeiro jogador a pôr os 6 contrabandistas no barco vence na hora.",
-      "game_ui_rules": "O túnel é uma grade de 36 casas cor de areia que serpenteia fileira por fileira desde a gruta marinha, em cima, até o barco, embaixo; cada casa mostra seu símbolo e pontos coloridos para os contrabandistas nela. As fichas no topo mostram a cor de cada jogador, quantos contrabandistas estão no barco e quantas cartas ele tem; o jogador da vez tem contorno dourado. Na sua vez, seu contrabandista mais atrasado que pode se mover já vem selecionado (contorno dourado); toque em outro dos seus contrabandistas (contorno azul) para trocar e depois em uma carta da sua mão para avançá-lo, ou no botão azul para recuá-lo e comprar. As casas que ele pode alcançar têm contorno dourado e as últimas jogadas ficam marcadas em rosa. O botão amarelo termina o turno depois de pelo menos uma jogada.",
+      "game_ui_rules": "Siga o túnel numerado da caverna até o barco. Uma casa azul contém peças que você pode mover. Toque em outra casa azul para mudar a seleção. Escolha uma carta e toque na casa dourada, ou use o botão de recuo para ir à casa verde e comprar cartas. Encerre seu turno após pelo menos uma jogada, ou passe e compre se não puder jogar. No topo aparecem o jogador da vez, as peças no barco, as cartas na mão e a última ação.",
       "tutorial_strings": {
         "How to play Smugglers' Tide": "Como jogar Maré dos Contrabandistas",
         "Get all six of your smugglers from the sea cave, through the tunnel, into the boat.": "Leve seus seis contrabandistas da gruta marinha, pelo túnel, até o barco.",
@@ -4468,47 +4534,51 @@
         "The first player with all six smugglers in the boat wins.": "Vence o primeiro jogador com os seis contrabandistas no barco."
       },
       "client_strings": {
-        "title": "Maré dos Contrabandistas",
-        "cave": "Gruta marinha",
         "boat": "Barco",
+        "cave": "Gruta marinha",
+        "deck": "Monte de compra: {count}",
+        "end_turn": "Terminar turno",
+        "no_move": "Você não tem mais jogadas: termine o turno.",
+        "no_move_pass": "Você não pode se mover: passe e compre 1 carta.",
+        "pass_draw": "Passar e comprar 1 carta",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_make_at_least_one_move_before_ending_your_turn": "faça pelo menos uma jogada antes de terminar o turno",
+        "server_send_a_forward_move_a_back_move_or_end_your_turn": "envie um avanço, um recuo ou termine o turno",
+        "server_the_game_is_over": "a partida terminou",
+        "server_there_is_no_square_to_move_back_to": "não há casa para onde recuar",
+        "server_you_do_not_have_that_card": "você não tem essa carta",
+        "server_you_have_no_smuggler_there": "você não tem contrabandista aí",
+        "server_you_have_used_all_three_moves": "você já usou as três jogadas",
+        "square_label": "Casa {number}, {symbol}, contrabandistas aqui: {count}",
         "sym_A": "âncora",
         "sym_C": "bússola",
         "sym_L": "lanterna",
         "sym_S": "concha",
         "sym_T": "estrela",
         "sym_W": "onda",
-        "player_line": "{name}: {boat} de 6 no barco, {cards} cartas",
-        "deck": "Monte de compra: {count}",
-        "your_hand": "Suas cartas",
-        "pick_smuggler": "Sua vez: jogue uma carta para mover o contrabandista selecionado, ou toque antes em outro contrabandista.",
-        "pick_more": "Jogadas restantes neste turno: {left}. Faça outra jogada ou termine o turno.",
-        "no_move": "Você não tem mais jogadas: termine o turno.",
-        "no_move_pass": "Você não pode se mover: passe e compre 1 carta.",
-        "back_1": "Recuar e comprar 1 carta",
-        "back_2": "Recuar e comprar 2 cartas",
-        "end_turn": "Terminar turno",
-        "pass_draw": "Passar e comprar 1 carta",
-        "waiting_for": "Aguardando {name}.",
-        "you_win": "Você venceu: seus seis contrabandistas chegaram ao barco!",
-        "player_wins": "{name} venceu: os seis contrabandistas chegaram ao barco!",
+        "title": "Maré dos Contrabandistas",
         "watching": "Você está assistindo a esta partida.",
-        "card_label": "Carta de {symbol}",
-        "square_label": "Casa {number}, {symbol}, contrabandistas aqui: {count}",
-        "server_the_game_is_over": "a partida terminou",
-        "server_make_at_least_one_move_before_ending_your_turn": "faça pelo menos uma jogada antes de terminar o turno",
-        "server_you_have_used_all_three_moves": "você já usou as três jogadas",
-        "server_you_have_no_smuggler_there": "você não tem contrabandista aí",
-        "server_you_do_not_have_that_card": "você não tem essa carta",
-        "server_there_is_no_square_to_move_back_to": "não há casa para onde recuar",
-        "server_send_a_forward_move_a_back_move_or_end_your_turn": "envie um avanço, um recuo ou termine o turno",
-        "server_it_is_not_your_turn": "não é a sua vez"
+        "your_hand": "Suas cartas",
+        "turn_status": "{name} · Jogadas restantes: {left}",
+        "card_hint": "Escolha uma carta ou outra pilha azul.",
+        "destination_hint": "Toque na casa dourada para avançar.",
+        "back_hint": "Recue para comprar cartas.",
+        "forward_to": "Jogar {symbol} → {place}",
+        "back_to": "Voltar a {place} · Comprar {draw}",
+        "latest": "Última: {name} · {action}",
+        "last_back": "Recuou · Comprou {draw}",
+        "last_pass": "Passou · Comprou {draw}",
+        "match_ended": "Partida encerrada",
+        "winner": "{name} venceu",
+        "won": "Você venceu!",
+        "finish_reason": "Os seis contrabandistas chegaram ao barco."
       }
     },
     "zh": {
       "display_name": "走私者之潮",
       "short_description": "带领六名走私者从海蚀洞穿过布满符号的隧道，登上等候的小船：出牌向前跃进，后退以抽更多牌，率先让所有人登船。",
       "game_logic_rules": "走私者之潮供 2 至 5 名玩家游玩。每名玩家有 6 名自己颜色的走私者，全部从海蚀洞出发。洞穴与小船之间的隧道有 36 格：分为 6 段，每段都有同样的 6 种符号（锚、罗盘、灯笼、贝壳、星星、海浪），各段顺序随机。\n牌堆共 102 张牌，每种符号 17 张。每名玩家拿 6 张牌，其余背面朝上作为抽牌堆。手牌保密；所有人都能看到每名玩家的手牌数量。\n玩家按座位顺序轮流行动，从第一个座位开始。每回合进行 1、2 或 3 次行动，每次从以下两种中选择：\n前进：打出一张牌，把你的一名走私者移到前方下一个有该符号且没有任何走私者的格子。如果没有这样的格子，走私者就登上小船。打出的牌进入弃牌堆。\n后退：把你的一名走私者移回身后最近的、有 1 或 2 名走私者（任何颜色）的格子，并抽取相同数量的牌。走私者不能退回洞穴，也不能退到空格或满格（3 名走私者）；如果没有这样的格子，就不能后退。\n至少行动一次后，你可以提前结束回合。如果你完全无法行动（没有手牌，也没有能后退的走私者），你就跳过并抽 1 张牌。抽牌堆用完时，把弃牌堆洗混成新的抽牌堆。\n最先让 6 名走私者全部登船的玩家立即获胜。",
-      "game_ui_rules": "隧道是由 36 个沙色格子组成的网格，从上方的海蚀洞逐行蜿蜒到下方的小船；每格显示其符号，并以彩色圆点表示格上的走私者。顶部的标签显示每名玩家的颜色、已登船的走私者数和手牌数；当前行动的玩家有金色边框。轮到你时，你最靠后且能移动的走私者已被选中（金色边框）；点你的另一名走私者（蓝色边框）可切换，再点一张手牌让它前进，或点蓝色按钮让它后退并抽牌。它能到达的格子有金色边框，最近的行动以粉色标出。至少行动一次后，黄色按钮可结束回合。",
+      "game_ui_rules": "沿编号隧道从海洞走向船只。蓝色格子上有可移动的棋子。点击另一个蓝色格子即可切换选中的棋子。选牌后点击金色目标格，或用后退按钮退到绿色格子并抽牌。至少行动一次后可以结束回合；如果无法移动，则跳过并抽牌。棋盘顶部显示当前玩家、登船人数、手牌数和上一步行动。",
       "tutorial_strings": {
         "How to play Smugglers' Tide": "走私者之潮玩法",
         "Get all six of your smugglers from the sea cave, through the tunnel, into the boat.": "把你的六名走私者从海蚀洞经隧道全部送上小船。",
@@ -4522,47 +4592,51 @@
         "The first player with all six smugglers in the boat wins.": "最先让六名走私者全部登船的玩家获胜。"
       },
       "client_strings": {
-        "title": "走私者之潮",
-        "cave": "海蚀洞",
         "boat": "小船",
+        "cave": "海蚀洞",
+        "deck": "抽牌堆：{count}",
+        "end_turn": "结束回合",
+        "no_move": "你已无法行动：请结束回合。",
+        "no_move_pass": "你无法移动：跳过并抽 1 张牌。",
+        "pass_draw": "跳过并抽 1 张牌",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_make_at_least_one_move_before_ending_your_turn": "结束回合前至少要行动一次",
+        "server_send_a_forward_move_a_back_move_or_end_your_turn": "请发送前进、后退或结束回合",
+        "server_the_game_is_over": "对局已结束",
+        "server_there_is_no_square_to_move_back_to": "没有可以后退到的格子",
+        "server_you_do_not_have_that_card": "你没有那张牌",
+        "server_you_have_no_smuggler_there": "你在那里没有走私者",
+        "server_you_have_used_all_three_moves": "你已用完三次行动",
+        "square_label": "第 {number} 格，{symbol}，此处走私者：{count}",
         "sym_A": "锚",
         "sym_C": "罗盘",
         "sym_L": "灯笼",
         "sym_S": "贝壳",
         "sym_T": "星星",
         "sym_W": "海浪",
-        "player_line": "{name}：{boat}/6 已登船，{cards} 张牌",
-        "deck": "抽牌堆：{count}",
-        "your_hand": "你的手牌",
-        "pick_smuggler": "轮到你：打出一张牌移动选中的走私者，或先点另一名走私者。",
-        "pick_more": "本回合剩余行动：{left}。再行动一次或结束回合。",
-        "no_move": "你已无法行动：请结束回合。",
-        "no_move_pass": "你无法移动：跳过并抽 1 张牌。",
-        "back_1": "后退并抽 1 张牌",
-        "back_2": "后退并抽 2 张牌",
-        "end_turn": "结束回合",
-        "pass_draw": "跳过并抽 1 张牌",
-        "waiting_for": "等待 {name}。",
-        "you_win": "你赢了：六名走私者全部登船！",
-        "player_wins": "{name} 获胜：六名走私者全部登船！",
+        "title": "走私者之潮",
         "watching": "你正在观看这场对局。",
-        "card_label": "{symbol}牌",
-        "square_label": "第 {number} 格，{symbol}，此处走私者：{count}",
-        "server_the_game_is_over": "对局已结束",
-        "server_make_at_least_one_move_before_ending_your_turn": "结束回合前至少要行动一次",
-        "server_you_have_used_all_three_moves": "你已用完三次行动",
-        "server_you_have_no_smuggler_there": "你在那里没有走私者",
-        "server_you_do_not_have_that_card": "你没有那张牌",
-        "server_there_is_no_square_to_move_back_to": "没有可以后退到的格子",
-        "server_send_a_forward_move_a_back_move_or_end_your_turn": "请发送前进、后退或结束回合",
-        "server_it_is_not_your_turn": "还没轮到你"
+        "your_hand": "你的手牌",
+        "turn_status": "{name} · 剩余行动：{left}",
+        "card_hint": "选择一张牌，或改选另一组蓝色棋子。",
+        "destination_hint": "点击金色格子前进。",
+        "back_hint": "后退以抽牌。",
+        "forward_to": "打出{symbol} → {place}",
+        "back_to": "退至{place} · 抽牌数：{draw}",
+        "latest": "上一步：{name} · {action}",
+        "last_back": "后退 · 抽牌数：{draw}",
+        "last_pass": "跳过 · 抽牌数：{draw}",
+        "match_ended": "对局已结束",
+        "winner": "{name}获胜",
+        "won": "你赢了！",
+        "finish_reason": "六名走私者均已登船。"
       }
     },
     "hi": {
       "display_name": "तस्करों का ज्वार",
       "short_description": "छह तस्करों को समुद्री गुफा से प्रतीकों वाली सुरंग से होकर इंतज़ार करती नाव तक ले जाइए: आगे कूदने के लिए पत्ते चलिए, और पत्ते लेने के लिए पीछे हटिए, और सबसे पहले सबको नाव पर चढ़ाइए।",
       "game_logic_rules": "तस्करों का ज्वार 2 से 5 खिलाड़ियों के लिए है। हर खिलाड़ी के पास अपने रंग के 6 तस्कर होते हैं; सभी समुद्री गुफा से शुरू करते हैं। गुफा और नाव के बीच सुरंग में 36 खाने हैं: 6 हिस्से, हर हिस्से में वही 6 प्रतीक (लंगर, कंपास, लालटेन, सीप, तारा, लहर) अपने अलग बेतरतीब क्रम में।\nगड्डी में 102 पत्ते हैं, हर प्रतीक के 17। हर खिलाड़ी को 6 पत्ते मिलते हैं; बाकी उल्टी रखी उठाने की गड्डी बनती है। हाथ के पत्ते गुप्त रहते हैं; सब देख सकते हैं कि किसके पास कितने पत्ते हैं।\nखिलाड़ी सीट के क्रम में बारी-बारी से खेलते हैं, पहली सीट से शुरू करके। एक बारी में 1, 2 या 3 चालें होती हैं, इनमें से चुनकर:\nआगे: एक पत्ता चलिए और अपने एक तस्कर को आगे उस प्रतीक वाले अगले ऐसे खाने पर ले जाइए जिस पर कोई तस्कर न हो। अगर ऐसा कोई खाना न हो, तो तस्कर नाव पर चढ़ जाता है। पत्ता फेंक दिया जाता है।\nपीछे: अपने एक तस्कर को पीछे उस सबसे नज़दीकी खाने पर ले जाइए जिस पर 1 या 2 तस्कर (किसी भी रंग के) हों, और उतने पत्ते उठाइए। तस्कर कभी गुफा में या खाली या भरे (3 तस्कर) खाने पर वापस नहीं जा सकता; ऐसा खाना न हो तो वह पीछे नहीं जा सकता।\nकम से कम एक चाल के बाद आप अपनी बारी जल्दी खत्म कर सकते हैं। अगर आप कोई भी चाल नहीं चल सकते (पत्ते नहीं और कोई तस्कर पीछे नहीं जा सकता), तो आप पास करते हैं और 1 पत्ता उठाते हैं। उठाने की गड्डी खत्म होने पर फेंके गए पत्ते फेंटकर नई गड्डी बनाई जाती है।\nजो खिलाड़ी सबसे पहले अपने सभी 6 तस्कर नाव पर पहुँचा दे, वह तुरंत जीतता है।",
-      "game_ui_rules": "सुरंग 36 रेतीले रंग के खानों की ग्रिड है जो ऊपर समुद्री गुफा से नीचे नाव तक पंक्ति-दर-पंक्ति घूमती है; हर खाने पर उसका प्रतीक और उस पर मौजूद तस्करों के लिए रंगीन बिंदु दिखते हैं। ऊपर के चिप हर खिलाड़ी का रंग, नाव में कितने तस्कर हैं और कितने पत्ते हैं, दिखाते हैं; जिसकी बारी है उसके चारों ओर सुनहरा घेरा होता है। अपनी बारी में आपका सबसे पीछे वाला चल सकने वाला तस्कर पहले से चुना होता है (सुनहरा किनारा); बदलने के लिए अपने किसी दूसरे तस्कर (नीला किनारा) पर टैप कीजिए, फिर उसे आगे ले जाने के लिए हाथ के किसी पत्ते पर, या पीछे जाकर पत्ते उठाने के लिए नीले बटन पर टैप कीजिए। जहाँ वह पहुँच सकता है उन खानों का किनारा सुनहरा होता है और पिछली चालें गुलाबी रंग में दिखती हैं। पीला बटन कम से कम एक चाल के बाद बारी खत्म करता है।",
+      "game_ui_rules": "गुफा से नाव तक जाने वाली क्रमांकित सुरंग का अनुसरण करें। नीले खाने में वे मोहरे हैं जिन्हें आप चला सकते हैं। चयन बदलने के लिए दूसरे नीले खाने पर टैप करें। एक पत्ता चुनकर सुनहरे खाने पर टैप करें, या पीछे जाने वाले बटन से हरे खाने पर जाएँ और पत्ते लें। कम से कम एक चाल के बाद बारी समाप्त करें। कोई चाल न हो तो बारी छोड़कर एक पत्ता लें। ऊपर वर्तमान खिलाड़ी, नाव पर पहुँचे मोहरे, पत्तों की संख्या और पिछली चाल दिखती है।",
       "tutorial_strings": {
         "How to play Smugglers' Tide": "तस्करों का ज्वार कैसे खेलें",
         "Get all six of your smugglers from the sea cave, through the tunnel, into the boat.": "अपने छहों तस्करों को समुद्री गुफा से सुरंग होते हुए नाव तक पहुँचाइए।",
@@ -4576,47 +4650,51 @@
         "The first player with all six smugglers in the boat wins.": "जिसके छहों तस्कर सबसे पहले नाव में हों, वह जीतता है।"
       },
       "client_strings": {
-        "title": "तस्करों का ज्वार",
-        "cave": "समुद्री गुफा",
         "boat": "नाव",
+        "cave": "समुद्री गुफा",
+        "deck": "उठाने की गड्डी: {count}",
+        "end_turn": "बारी खत्म करें",
+        "no_move": "आपके पास कोई चाल नहीं बची: बारी खत्म कीजिए।",
+        "no_move_pass": "आप चल नहीं सकते: पास करके 1 पत्ता उठाइए।",
+        "pass_draw": "पास करें और 1 पत्ता उठाएँ",
+        "server_it_is_not_your_turn": "आपकी बारी नहीं है",
+        "server_make_at_least_one_move_before_ending_your_turn": "बारी खत्म करने से पहले कम से कम एक चाल चलिए",
+        "server_send_a_forward_move_a_back_move_or_end_your_turn": "आगे या पीछे की चाल भेजिए, या बारी खत्म कीजिए",
+        "server_the_game_is_over": "खेल खत्म हो चुका है",
+        "server_there_is_no_square_to_move_back_to": "पीछे जाने के लिए कोई खाना नहीं है",
+        "server_you_do_not_have_that_card": "आपके पास वह पत्ता नहीं है",
+        "server_you_have_no_smuggler_there": "वहाँ आपका कोई तस्कर नहीं है",
+        "server_you_have_used_all_three_moves": "आप तीनों चालें चल चुके हैं",
+        "square_label": "खाना {number}, {symbol}, यहाँ तस्कर: {count}",
         "sym_A": "लंगर",
         "sym_C": "कंपास",
         "sym_L": "लालटेन",
         "sym_S": "सीप",
         "sym_T": "तारा",
         "sym_W": "लहर",
-        "player_line": "{name}: नाव में 6 में से {boat}, {cards} पत्ते",
-        "deck": "उठाने की गड्डी: {count}",
-        "your_hand": "आपके पत्ते",
-        "pick_smuggler": "आपकी बारी: चुने गए तस्कर को चलाने के लिए पत्ता चलिए, या पहले किसी दूसरे तस्कर पर टैप कीजिए।",
-        "pick_more": "इस बारी में बची चालें: {left}। एक और चाल चलिए या बारी खत्म कीजिए।",
-        "no_move": "आपके पास कोई चाल नहीं बची: बारी खत्म कीजिए।",
-        "no_move_pass": "आप चल नहीं सकते: पास करके 1 पत्ता उठाइए।",
-        "back_1": "पीछे जाएँ और 1 पत्ता उठाएँ",
-        "back_2": "पीछे जाएँ और 2 पत्ते उठाएँ",
-        "end_turn": "बारी खत्म करें",
-        "pass_draw": "पास करें और 1 पत्ता उठाएँ",
-        "waiting_for": "{name} का इंतज़ार।",
-        "you_win": "आप जीत गए: छहों तस्कर नाव पर पहुँच गए!",
-        "player_wins": "{name} जीत गए: छहों तस्कर नाव पर पहुँच गए!",
+        "title": "तस्करों का ज्वार",
         "watching": "आप यह मैच देख रहे हैं।",
-        "card_label": "{symbol} पत्ता",
-        "square_label": "खाना {number}, {symbol}, यहाँ तस्कर: {count}",
-        "server_the_game_is_over": "खेल खत्म हो चुका है",
-        "server_make_at_least_one_move_before_ending_your_turn": "बारी खत्म करने से पहले कम से कम एक चाल चलिए",
-        "server_you_have_used_all_three_moves": "आप तीनों चालें चल चुके हैं",
-        "server_you_have_no_smuggler_there": "वहाँ आपका कोई तस्कर नहीं है",
-        "server_you_do_not_have_that_card": "आपके पास वह पत्ता नहीं है",
-        "server_there_is_no_square_to_move_back_to": "पीछे जाने के लिए कोई खाना नहीं है",
-        "server_send_a_forward_move_a_back_move_or_end_your_turn": "आगे या पीछे की चाल भेजिए, या बारी खत्म कीजिए",
-        "server_it_is_not_your_turn": "आपकी बारी नहीं है"
+        "your_hand": "आपके पत्ते",
+        "turn_status": "{name} · बाकी चालें: {left}",
+        "card_hint": "एक पत्ता या नीले रंग का दूसरा ढेर चुनें।",
+        "destination_hint": "आगे बढ़ने के लिए सुनहरे खाने पर टैप करें।",
+        "back_hint": "पत्ते लेने के लिए पीछे जाएँ।",
+        "forward_to": "{symbol} खेलें → {place}",
+        "back_to": "{place} पर लौटें · पत्ते लें: {draw}",
+        "latest": "पिछली चाल: {name} · {action}",
+        "last_back": "पीछे गए · पत्ते लिए: {draw}",
+        "last_pass": "चाल छोड़ी · पत्ते लिए: {draw}",
+        "match_ended": "मैच समाप्त",
+        "winner": "{name} की जीत",
+        "won": "आप जीत गए!",
+        "finish_reason": "सभी छह तस्कर नाव तक पहुँच गए।"
       }
     },
     "ar": {
       "display_name": "مدّ المهرّبين",
       "short_description": "قُد ستة مهرّبين من كهف بحري عبر نفق من الرموز إلى القارب المنتظر: العب الأوراق لتقفز إلى الأمام، وتراجع لتسحب المزيد، وكن أول من يُصعد الجميع إلى القارب.",
       "game_logic_rules": "مدّ المهرّبين لعبة من 2 إلى 5 لاعبين. لكل لاعب 6 مهرّبين بلونه، ويبدؤون جميعًا في الكهف البحري. في النفق بين الكهف والقارب 36 خانة: 6 أقسام، في كل منها الرموز الستة نفسها (مرساة، بوصلة، فانوس، صدفة، نجمة، موجة) بترتيب عشوائي خاص به.\nفي المجموعة 102 ورقة، 17 من كل رمز. يحصل كل لاعب على 6 أوراق، والباقي كومة سحب مقلوبة. الأوراق في اليد سرية، والجميع يرى عدد أوراق كل لاعب.\nيلعب اللاعبون بالدور حسب ترتيب المقاعد، بدءًا من المقعد الأول. يتكون الدور من حركة أو اثنتين أو ثلاث، يُختار كل منها من:\nالتقدّم: العب ورقة وحرّك أحد مهرّبيك إلى الخانة التالية أمامه التي تحمل ذلك الرمز ولا يقف عليها أي مهرّب. إن لم توجد، يصعد المهرّب إلى القارب. تُرمى الورقة.\nالتراجع: أعِد أحد مهرّبيك إلى أقرب خانة خلفه عليها مهرّب أو اثنان (من أي لون)، واسحب العدد نفسه من الأوراق. لا يمكن للمهرّب أبدًا العودة إلى الكهف ولا إلى خانة فارغة أو ممتلئة (3 مهرّبين)؛ وإن لم توجد مثل هذه الخانة فلا يمكنه التراجع.\nبعد حركة واحدة على الأقل يمكنك إنهاء دورك مبكرًا. إن لم تستطع القيام بأي حركة (لا أوراق ولا مهرّب يستطيع التراجع)، تتخطّى دورك وتسحب ورقة واحدة. عندما تنفد كومة السحب، تُخلط الأوراق المرمية لتكوين كومة جديدة.\nأول لاعب يُصعد مهرّبيه الستة إلى القارب يفوز فورًا.",
-      "game_ui_rules": "النفق شبكة من 36 خانة بلون الرمل تتعرّج صفًا بعد صف من الكهف البحري في الأعلى إلى القارب في الأسفل؛ تُظهر كل خانة رمزها ونقاطًا ملونة للمهرّبين الذين عليها. تُظهر الشارات في الأعلى لون كل لاعب وعدد مهرّبيه في القارب وعدد أوراقه، ويُحاط اللاعب صاحب الدور بإطار ذهبي. في دورك يكون أكثر مهرّبيك تأخرًا ممن يستطيعون الحركة محددًا مسبقًا (إطار ذهبي)؛ المس مهرّبًا آخر من مهرّبيك (إطار أزرق) للتبديل، ثم المس ورقة من يدك لتقدّمه، أو الزر الأزرق لتعيده وتسحب. الخانات التي يمكنه بلوغها لها إطار ذهبي، وتُعلَّم آخر الحركات باللون الوردي. الزر الأصفر ينهي دورك بعد حركة واحدة على الأقل.",
+      "game_ui_rules": "اتبع النفق المرقّم من الكهف إلى القارب. تضم الخانات الزرقاء قطعًا يمكنك تحريكها. اضغط على خانة زرقاء أخرى لتغيير اختيارك. اختر بطاقة واضغط على الخانة الذهبية، أو استخدم زر التراجع للانتقال إلى الخانة الخضراء وسحب بطاقات. أنهِ دورك بعد حركة واحدة على الأقل، أو مرّر واسحب بطاقة إذا تعذرت الحركة. يظهر في الأعلى اللاعب صاحب الدور وعدد القطع على القارب وعدد البطاقات وآخر حركة.",
       "tutorial_strings": {
         "How to play Smugglers' Tide": "طريقة لعب مدّ المهرّبين",
         "Get all six of your smugglers from the sea cave, through the tunnel, into the boat.": "أوصل مهرّبيك الستة من الكهف البحري عبر النفق إلى القارب.",
@@ -4630,40 +4708,44 @@
         "The first player with all six smugglers in the boat wins.": "يفوز أول لاعب يصل مهرّبوه الستة إلى القارب."
       },
       "client_strings": {
-        "title": "مدّ المهرّبين",
-        "cave": "الكهف البحري",
         "boat": "القارب",
+        "cave": "الكهف البحري",
+        "deck": "كومة السحب: {count}",
+        "end_turn": "إنهاء الدور",
+        "no_move": "لم تعد لديك أي حركة: أنهِ دورك.",
+        "no_move_pass": "لا يمكنك الحركة: تخطَّ واسحب ورقة واحدة.",
+        "pass_draw": "تخطَّ واسحب ورقة واحدة",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_make_at_least_one_move_before_ending_your_turn": "قم بحركة واحدة على الأقل قبل إنهاء دورك",
+        "server_send_a_forward_move_a_back_move_or_end_your_turn": "أرسل حركة تقدّم أو تراجع أو أنهِ دورك",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "server_there_is_no_square_to_move_back_to": "لا توجد خانة للتراجع إليها",
+        "server_you_do_not_have_that_card": "ليست لديك تلك الورقة",
+        "server_you_have_no_smuggler_there": "ليس لديك مهرّب هناك",
+        "server_you_have_used_all_three_moves": "لقد استخدمت الحركات الثلاث",
+        "square_label": "الخانة {number}، {symbol}، المهرّبون هنا: {count}",
         "sym_A": "مرساة",
         "sym_C": "بوصلة",
         "sym_L": "فانوس",
         "sym_S": "صدفة",
         "sym_T": "نجمة",
         "sym_W": "موجة",
-        "player_line": "{name}: {boat} من 6 في القارب، {cards} أوراق",
-        "deck": "كومة السحب: {count}",
-        "your_hand": "أوراقك",
-        "pick_smuggler": "دورك: العب ورقة لتحريك المهرّب المحدد، أو المس مهرّبًا آخر أولًا.",
-        "pick_more": "الحركات المتبقية في هذا الدور: {left}. قم بحركة أخرى أو أنهِ دورك.",
-        "no_move": "لم تعد لديك أي حركة: أنهِ دورك.",
-        "no_move_pass": "لا يمكنك الحركة: تخطَّ واسحب ورقة واحدة.",
-        "back_1": "تراجع واسحب ورقة واحدة",
-        "back_2": "تراجع واسحب ورقتين",
-        "end_turn": "إنهاء الدور",
-        "pass_draw": "تخطَّ واسحب ورقة واحدة",
-        "waiting_for": "بانتظار {name}.",
-        "you_win": "فزت: وصل مهرّبوك الستة إلى القارب!",
-        "player_wins": "فاز {name}: وصل مهرّبوه الستة إلى القارب!",
+        "title": "مدّ المهرّبين",
         "watching": "أنت تشاهد هذه المباراة.",
-        "card_label": "ورقة {symbol}",
-        "square_label": "الخانة {number}، {symbol}، المهرّبون هنا: {count}",
-        "server_the_game_is_over": "انتهت اللعبة",
-        "server_make_at_least_one_move_before_ending_your_turn": "قم بحركة واحدة على الأقل قبل إنهاء دورك",
-        "server_you_have_used_all_three_moves": "لقد استخدمت الحركات الثلاث",
-        "server_you_have_no_smuggler_there": "ليس لديك مهرّب هناك",
-        "server_you_do_not_have_that_card": "ليست لديك تلك الورقة",
-        "server_there_is_no_square_to_move_back_to": "لا توجد خانة للتراجع إليها",
-        "server_send_a_forward_move_a_back_move_or_end_your_turn": "أرسل حركة تقدّم أو تراجع أو أنهِ دورك",
-        "server_it_is_not_your_turn": "ليس دورك"
+        "your_hand": "أوراقك",
+        "turn_status": "{name} · الحركات المتبقية: {left}",
+        "card_hint": "اختر بطاقة أو مجموعة زرقاء أخرى.",
+        "destination_hint": "اضغط على الخانة الذهبية للتقدم.",
+        "back_hint": "تراجع لتسحب بطاقات.",
+        "forward_to": "العب {symbol} ← {place}",
+        "back_to": "تراجع إلى {place} · اسحب {draw}",
+        "latest": "الأخيرة: {name} · {action}",
+        "last_back": "تراجع · سحب {draw}",
+        "last_pass": "مرّر · سحب {draw}",
+        "match_ended": "انتهت المباراة",
+        "winner": "فاز {name}",
+        "won": "لقد فزت!",
+        "finish_reason": "وصل المهربون الستة إلى القارب."
       }
     }
   },
@@ -4672,8 +4754,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 680,
-      "height": 884
+      "width": 600,
+      "height": 784,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -4681,165 +4764,69 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 680,
-        "height": 884,
+        "width": 600,
+        "height": 784,
         "color": "#293f49",
         "line_color": "#293f49"
       },
       {
         "id": "field",
         "kind": "zone",
-        "x": 13,
-        "y": 151,
-        "width": 654,
-        "height": 505,
+        "x": 6,
+        "y": 152,
+        "width": 588,
+        "height": 519,
         "color": "#365e68",
         "line_color": "#a38e72"
       }
     ],
     "piece_types": {
-      "stone": {
-        "shape": "rect",
-        "width": 85,
-        "height": 76,
-        "color": "#554d5a",
-        "font_size": 18,
-        "text_color": "#2c3544"
-      },
-      "path_light": {
-        "shape": "rect",
-        "width": 85,
-        "height": 76,
-        "color": "#b99d8b",
-        "font_size": 18,
-        "text_color": "#2c3544"
-      },
-      "path_dark": {
-        "shape": "rect",
-        "width": 85,
-        "height": 76,
-        "color": "#958596",
-        "font_size": 18,
-        "text_color": "#2c3544"
-      },
-      "path_active": {
-        "shape": "rect",
-        "width": 85,
-        "height": 76,
-        "color": "#a2c3b3",
-        "font_size": 18,
-        "text_color": "#2c3544"
-      },
-      "loot": {
-        "shape": "circle",
-        "width": 28,
-        "height": 28,
-        "color": "#f5d686",
-        "font_size": 16,
-        "text_color": "#2c3544"
-      },
-      "monster": {
-        "shape": "circle",
-        "width": 36,
-        "height": 36,
-        "color": "#bd8fa8",
-        "font_size": 22,
-        "text_color": "#2c3544"
-      },
       "track_light": {
         "shape": "rect",
-        "width": 64,
-        "height": 56,
+        "width": 88,
+        "height": 58,
         "color": "#c0ac86",
-        "font_size": 23,
+        "font_size": 26,
         "text_color": "#2c3544"
       },
       "track_dark": {
         "shape": "rect",
-        "width": 64,
-        "height": 56,
+        "width": 88,
+        "height": 58,
         "color": "#ad9278",
-        "font_size": 23,
+        "font_size": 26,
         "text_color": "#2c3544"
       },
-      "track_active": {
+      "harbor": {
         "shape": "rect",
-        "width": 64,
-        "height": 56,
-        "color": "#a8cfae",
-        "font_size": 23,
-        "text_color": "#2c3544"
-      },
-      "finish_line": {
-        "shape": "rect",
-        "width": 64,
-        "height": 56,
-        "color": "#efd496",
-        "font_size": 20,
-        "text_color": "#2c3544"
-      },
-      "box": {
-        "shape": "rect",
-        "width": 64,
-        "height": 56,
-        "color": "#c9add6",
-        "font_size": 20,
+        "width": 88,
+        "height": 58,
+        "color": "#efce92",
+        "font_size": 26,
         "text_color": "#2c3544"
       },
       "card": {
         "shape": "rect",
-        "width": 60,
-        "height": 66,
+        "width": 88,
+        "height": 60,
         "color": "#f4e8cd",
-        "font_size": 25,
+        "font_size": 26,
         "text_color": "#2c3544"
       },
       "card_selected": {
         "shape": "rect",
-        "width": 64,
-        "height": 70,
+        "width": 88,
+        "height": 60,
         "color": "#f6d690",
-        "font_size": 25,
+        "font_size": 26,
         "text_color": "#2c3544"
       },
       "card_disabled": {
         "shape": "rect",
-        "width": 60,
-        "height": 66,
+        "width": 88,
+        "height": 60,
         "color": "#9e9c9b",
-        "font_size": 23,
-        "text_color": "#2c3544"
-      },
-      "harbor": {
-        "shape": "circle",
-        "width": 58,
-        "height": 58,
-        "color": "#efce92",
-        "font_size": 24,
-        "text_color": "#2c3544"
-      },
-      "water": {
-        "shape": "circle",
-        "width": 52,
-        "height": 52,
-        "color": "#9bc9d4",
-        "font_size": 24,
-        "text_color": "#2c3544"
-      },
-      "water_active": {
-        "shape": "circle",
-        "width": 55,
-        "height": 55,
-        "color": "#b8dec2",
-        "font_size": 24,
-        "text_color": "#2c3544"
-      },
-      "falls": {
-        "shape": "circle",
-        "width": 52,
-        "height": 52,
-        "color": "#d4e2d9",
-        "font_size": 23,
+        "font_size": 26,
         "text_color": "#2c3544"
       },
       "team_0": {
@@ -4882,91 +4869,87 @@
         "font_size": 14,
         "text_color": "#2c3544"
       },
-      "team_5": {
-        "shape": "circle",
-        "width": 24,
-        "height": 24,
-        "color": "#e8b892",
-        "font_size": 14,
+      "origin": {
+        "shape": "rect",
+        "width": 88,
+        "height": 58,
+        "color": "#9fc7d8",
+        "font_size": 26,
         "text_color": "#2c3544"
       },
-      "gem_0": {
-        "shape": "circle",
-        "width": 14,
-        "height": 14,
-        "color": "#cca8e1",
-        "font_size": 11,
+      "origin_selected": {
+        "shape": "rect",
+        "width": 88,
+        "height": 58,
+        "color": "#7fbfe2",
+        "font_size": 26,
         "text_color": "#2c3544"
       },
-      "gem_1": {
-        "shape": "circle",
-        "width": 14,
-        "height": 14,
-        "color": "#ebdfc9",
-        "font_size": 11,
+      "destination": {
+        "shape": "rect",
+        "width": 88,
+        "height": 58,
+        "color": "#ffe097",
+        "font_size": 26,
         "text_color": "#2c3544"
       },
-      "gem_2": {
-        "shape": "circle",
-        "width": 14,
-        "height": 14,
-        "color": "#ecd174",
-        "font_size": 11,
+      "retreat": {
+        "shape": "rect",
+        "width": 88,
+        "height": 58,
+        "color": "#acd7b3",
+        "font_size": 26,
         "text_color": "#2c3544"
       },
-      "gem_3": {
+      "last_marker": {
         "shape": "circle",
-        "width": 14,
-        "height": 14,
-        "color": "#a4c5ea",
-        "font_size": 11,
-        "text_color": "#2c3544"
-      },
-      "gem_4": {
-        "shape": "circle",
-        "width": 14,
-        "height": 14,
-        "color": "#e99e8f",
-        "font_size": 11,
+        "width": 16,
+        "height": 16,
+        "color": "#ffc1ae",
+        "font_size": 10,
         "text_color": "#2c3544"
       }
     },
     "strings": {
-      "title": "Smugglers' Tide",
-      "cave": "Sea cave",
       "boat": "Boat",
+      "cave": "Sea cave",
+      "deck": "Draw pile: {count}",
+      "end_turn": "End turn",
+      "no_move": "You have no move left: end your turn.",
+      "no_move_pass": "You cannot move: pass and draw 1 card.",
+      "pass_draw": "Pass and draw 1 card",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_make_at_least_one_move_before_ending_your_turn": "make at least one move before ending your turn",
+      "server_send_a_forward_move_a_back_move_or_end_your_turn": "send a forward move, a back move or end your turn",
+      "server_the_game_is_over": "the game is over",
+      "server_there_is_no_square_to_move_back_to": "there is no square to move back to",
+      "server_you_do_not_have_that_card": "you do not have that card",
+      "server_you_have_no_smuggler_there": "you have no smuggler there",
+      "server_you_have_used_all_three_moves": "you have used all three moves",
+      "square_label": "Square {number}, {symbol}, smugglers here: {count}",
       "sym_A": "anchor",
       "sym_C": "compass",
       "sym_L": "lantern",
       "sym_S": "shell",
       "sym_T": "star",
       "sym_W": "wave",
-      "player_line": "{name}: {boat} of 6 in the boat, {cards} cards",
-      "deck": "Draw pile: {count}",
-      "your_hand": "Your cards",
-      "pick_smuggler": "Your turn: play a card to move the selected smuggler, or tap another smuggler first.",
-      "pick_more": "Moves left this turn: {left}. Make another move or end your turn.",
-      "no_move": "You have no move left: end your turn.",
-      "no_move_pass": "You cannot move: pass and draw 1 card.",
-      "back_1": "Move back and draw 1 card",
-      "back_2": "Move back and draw 2 cards",
-      "end_turn": "End turn",
-      "pass_draw": "Pass and draw 1 card",
-      "waiting_for": "Waiting for {name}.",
-      "you_win": "You win: all six smugglers reached the boat!",
-      "player_wins": "{name} wins: all six smugglers reached the boat!",
+      "title": "Smugglers' Tide",
       "watching": "You are watching this match.",
-      "card_label": "{symbol} card",
-      "square_label": "Square {number}, {symbol}, smugglers here: {count}",
-      "server_the_game_is_over": "the game is over",
-      "server_make_at_least_one_move_before_ending_your_turn": "make at least one move before ending your turn",
-      "server_you_have_used_all_three_moves": "you have used all three moves",
-      "server_you_have_no_smuggler_there": "you have no smuggler there",
-      "server_you_do_not_have_that_card": "you do not have that card",
-      "server_there_is_no_square_to_move_back_to": "there is no square to move back to",
-      "server_send_a_forward_move_a_back_move_or_end_your_turn": "send a forward move, a back move or end your turn",
-      "server_it_is_not_your_turn": "it is not your turn"
+      "your_hand": "Your cards",
+      "turn_status": "{name} · Moves left: {left}",
+      "card_hint": "Choose a card or switch to another blue stack.",
+      "destination_hint": "Tap the gold space to move.",
+      "back_hint": "Move back to draw cards.",
+      "forward_to": "Play {symbol} → {place}",
+      "back_to": "Back to {place} · Draw {draw}",
+      "latest": "Last: {name} · {action}",
+      "last_back": "Back · Drew {draw}",
+      "last_pass": "Passed · Drew {draw}",
+      "match_ended": "Match ended",
+      "winner": "{name} wins",
+      "won": "You win!",
+      "finish_reason": "All six smugglers reached the boat."
     },
-    "ui_code": "const BOARD = {\"kind\": \"smugglers_tide\"};\nconst WORDS = {\"title\": \"Smugglers' Tide\", \"cave\": \"Sea cave\", \"boat\": \"Boat\", \"sym_A\": \"anchor\", \"sym_C\": \"compass\", \"sym_L\": \"lantern\", \"sym_S\": \"shell\", \"sym_T\": \"star\", \"sym_W\": \"wave\", \"player_line\": \"{name}: {boat} of 6 in the boat, {cards} cards\", \"deck\": \"Draw pile: {count}\", \"your_hand\": \"Your cards\", \"pick_smuggler\": \"Your turn: play a card to move the selected smuggler, or tap another smuggler first.\", \"pick_more\": \"Moves left this turn: {left}. Make another move or end your turn.\", \"no_move\": \"You have no move left: end your turn.\", \"no_move_pass\": \"You cannot move: pass and draw 1 card.\", \"back_1\": \"Move back and draw 1 card\", \"back_2\": \"Move back and draw 2 cards\", \"end_turn\": \"End turn\", \"pass_draw\": \"Pass and draw 1 card\", \"waiting_for\": \"Waiting for {name}.\", \"you_win\": \"You win: all six smugglers reached the boat!\", \"player_wins\": \"{name} wins: all six smugglers reached the boat!\", \"watching\": \"You are watching this match.\", \"card_label\": \"{symbol} card\", \"square_label\": \"Square {number}, {symbol}, smugglers here: {count}\", \"server_the_game_is_over\": \"the game is over\", \"server_make_at_least_one_move_before_ending_your_turn\": \"make at least one move before ending your turn\", \"server_you_have_used_all_three_moves\": \"you have used all three moves\", \"server_you_have_no_smuggler_there\": \"you have no smuggler there\", \"server_you_do_not_have_that_card\": \"you do not have that card\", \"server_there_is_no_square_to_move_back_to\": \"there is no square to move back to\", \"server_send_a_forward_move_a_back_move_or_end_your_turn\": \"send a forward move, a back move or end your turn\", \"server_it_is_not_your_turn\": \"it is not your turn\"};\n\nconst MARKS={A:'⚓',C:'✥',L:'◈',S:'◓',T:'★',W:'≋'};\nconst GEMS=['purple','white','yellow','blue','red'];\nconst GOLD={4:10,11:15,17:10,24:15,29:10,34:20};\n\nfunction quest({v,t,names,active,label,piece,hit}){\n  const choices=new Set(active?v.options.map(move=>move.to):[]);\n  const walls=new Set([8,14,15,21,27]);\n  label('distance',t('allowance',{n:v.allow}),25,103,21);\n  for(let i=0;i<36;i++){\n    const x=110+i%6*89,y=206+Math.floor(i/6)*80;\n    const wall=walls.has(i);\n    const options=choices.has(i);\n    const gold=GOLD[i]&&!v.gone.includes(i)?GOLD[i]:0;\n    piece('floor_'+i,wall?'stone':options?'path_active':i%2?'path_light':'path_dark',x,y);\n    if(gold)piece('gold_'+i,'loot',x+21,y-19,String(gold));\n    if(i===35)label('exit',t('exit'),x-24,y+24,15,'#2c3f4a');\n    if(v.monster===i)piece('monster','monster',x,y,'✦');\n    const pawns=v.pos.flatMap((pos,n)=>pos===i?[n]:[]);\n    pawns.forEach((n,j)=>piece('hero_'+n,'team_'+n,x+(j-(pawns.length-1)/2)*19,y,String(n+1)));\n    if(options)hit('to_'+i,x,y,84,76,t('go_label',{n:i+1}),{to:i});\n  }\n  for(const [i,name] of names.entries()){\n    label('gold_total_'+i,(i+1)+' · '+t('gold_label',{name,n:v.gold[i]}),25+(i%2)*330,682+Math.floor(i/2)*35,18);\n  }\n}\n\nfunction chariots({v,t,names,active,actor,tap,local,label,piece,hit,button}){\n  const wrist=/^race_card_(\\d+)$/.exec(tap);\n  const car=v.cars[actor??v.my_seat];\n  if(active&&wrist&&v.moves.some(m=>m.card===+wrist[1])){\n    const card=+wrist[1];\n    local.card=card===local.card?null:card;\n  }\n  const choices=active?v.moves.filter(m=>m.card===local.card):[];\n  const unitX=49,unitY=46;\n  const col=p=>((p%24)+24)%24;\n  const xy=(p,l)=>{\n    const c=col(p),last=c>=12;\n    return [70+(last?23-c:c)*unitX,209+(last?275:0)+l*unitY];\n  };\n  label('round',t('meta',{round:v.round,laps:v.laps}),24,105,21);\n  for(let c=0;c<24;c++){\n    for(let l=0;l<4;l++){\n      const [x,y]=xy(c,l);\n      const open=l<3?Boolean((v.open[c]>>l)&1):v.box.includes(c);\n      if(!open)continue;\n      const choice=choices.find(m=>m.to>=0&&m.to<72&&col(m.to)===c&&m.lane===l);\n      const type=choice?'track_active':l===3?'box':c===0?'finish_line':c%2?'track_light':'track_dark';\n      piece('track_'+c+'_'+l,type,x,y,l===0?String(c+1):undefined);\n      if(choice)hit('race_lane_'+l,x,y,47,45,t('square',{col:c+1,lane:l+1}),{card:choice.card,lane:l});\n    }\n  }\n  for(const [i,u] of v.cars.entries()){\n    if(u.status==='racing'){\n      const [x,y]=xy(u.progress,u.lane);\n      piece('car_'+i,'team_'+i,x+(Math.floor(Math.max(0,u.progress)/24)-1)*9,y,String(i+1));\n    }\n    const category=u.status==='racing'?u.saluted?'chip_saluted':'chip':u.status==='finished'?'chip_finished':'chip_out';\n    label('standing_'+i,(i+1)+' · '+t(category,{name:names[i],lap:Math.min(3,Math.floor(Math.max(0,u.progress)/24)+1),cards:u.cards_left}),\n      24+i%2*328,670+Math.floor(i/2)*26,16);\n  }\n  if(car?.hand?.length){\n    label('hand',t('hand_label'),24,766,19);\n    car.hand.forEach((value,i)=>{\n      const x=57+i*73;\n      piece('race_hand_'+i,v.moves.some(m=>m.card===value)?local.card===value?'card_selected':'card':'card_disabled',x,831,String(value));\n    });\n  }\n  if(active){\n    for(const value of new Set(v.moves.map(m=>m.card))){\n      const x=57+car.hand.indexOf(value)*73;\n      hit('race_card_'+value,x,831,67,72,String(value));\n    }\n    for(const m of choices.filter(m=>m.to>=72)){\n      button('race_lane_'+m.lane,t('finish_move')+' '+(m.lane+1),{card:m.card,lane:m.lane});\n    }\n    if(!v.moves.length)button('pass',t('pass'),{pass:true});\n    label('hint',t(v.moves.length?(local.card?'pick_square':'salute_hint'):'no_move'),24,723,17);\n  }\n}\n\nfunction smugglers({v,t,names,actor,active,tap,local,label,piece,hit,button}){\n  const choices=active?v.moves:[];\n  const sources=new Set(choices.flatMap(m=>m.from==null?[]:[m.from]));\n  const picked=/^smuggle_from_(-?\\d+)$/.exec(tap);\n  const origin=picked&&sources.has(+picked[1])?+picked[1]:local.from!=null&&sources.has(local.from)?local.from:[...sources][0];\n  local.from=origin??null;\n  const moves=choices.filter(m=>m.from===origin);\n  const xy=n=>{\n    if(n===-1)return [49,210];\n    if(n===36)return [618,610];\n    const row=Math.floor(n/6),column=n%6;\n    return [105+(row%2?5-column:column)*87,230+row*66];\n  };\n  label('stock',t('deck',{count:v.deck_count}),24,107,20);\n  const nm=v.pieces.map(list=>list.filter(p=>p===36).length);\n  v.pieces.forEach((_,i)=>label('crew_'+i,(i+1)+' · '+t('player_line',{name:names[i],boat:nm[i],cards:v.hand_counts[i]}),\n    24+i%2*326,138+Math.floor(i/2)*24,15));\n  for(let i=-1;i<=36;i++){\n    const [x,y]=xy(i), sym=v.track[i];\n    const special=i===-1||i===36;\n    const selectable=active&&sources.has(i);\n    piece('island_'+i,special?'harbor':origin===i?'track_active':i%2?'track_light':'track_dark',x,y,\n      special?i===-1?'◒':'⛵':MARKS[sym]);\n    if(special)label('harbor_'+i,t(i===-1?'cave':'boat'),x-34,y+37,15);\n    const participants=[];\n    v.pieces.forEach((list,seat)=>{\n      const count=list.filter(p=>p===i).length;\n      if(count)participants.push([seat,count]);\n    });\n    participants.forEach(([seat,count],j)=>piece('token_'+i+'_'+seat,'team_'+seat,x+(j-(participants.length-1)/2)*15,y+17,String(count)));\n    if(selectable){\n      const name=special?t('cave'):t('square_label',{number:i+1,symbol:t('sym_'+sym),count:participants.reduce((n,[,num])=>n+num,0)});\n      hit('smuggle_from_'+i,x,y,51,54,name);\n    }\n  }\n  const back=moves.find(m=>m.kind==='back');\n  if(back)button('smuggle_back',t('back_'+back.draw),{kind:'back',from:origin});\n  if(choices.some(m=>m.kind==='end'))button('smuggle_end',t(v.actions?'end_turn':'pass_draw'),{kind:'end'});\n  if(v.hand.length)label('hand',t('your_hand'),24,678,20);\n  [...new Set(v.hand)].forEach((value,i)=>{\n    const x=51+i%9*71,y=742+Math.floor(i/9)*70;\n    const move=moves.find(m=>m.kind==='forward'&&m.card===value);\n    const count=v.hand.filter(card=>card===value).length;\n    piece('smuggle_card_'+i,move?'card':'card_disabled',x,y,MARKS[value]+(count>1?' ×'+count:''));\n    if(move)hit('smuggle_play_'+value,x,y,67,72,t('card_label',{symbol:t('sym_'+value)}),\n      {kind:'forward',from:origin,card:value});\n  });\n  if(active)label('hint',t(v.actions?'pick_more':'pick_smuggler',{left:3-v.actions}),24,856,17);\n}\n\nfunction niagara({v,t,names,actor,active,tap,local,label,piece,hit,button,scene}){\n  const spots=[[99,282],[175,282],[248,282],[323,282],[400,282],[477,282],[555,213],[628,167],[555,349],[628,398]];\n  const links=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[5,8],[8,9]];\n  const moves=active?v.options.map((value,i)=>({command:JSON.parse(value),move:v.legal[i],index:i})):[];\n  const forBoat=entry=>entry.command.type==='start'?entry.command.play:entry.command;\n  const isCanoe=entry=>forBoat(entry).type==='canoe';\n  const o=/^niagara_(boat|to)_(\\d+)$/.exec(tap);\n  if(active&&o){\n    if(o[1]==='boat'){local.boat=+o[2];local.destination=null;}\n    else local.destination=+o[2];\n    local.page=0;\n  }\n  if(tap==='niagara_cancel'){local.boat=null;local.destination=null;local.page=0;}\n  const selection=moves.filter(entry=>isCanoe(entry)&&forBoat(entry).boat===local.boat);\n  const finalists=selection.filter(entry=>forBoat(entry).to===local.destination);\n  const lastPage=Math.max(0,Math.ceil(finalists.length/11)-1);\n  if(tap==='niagara_previous')local.page=Math.max(0,local.page-1);\n  if(tap==='niagara_next')local.page=Math.min(lastPage,local.page+1);\n  const nameGem=i=>t(GEMS[i]);\n  const op=m=>m.kind==='none'?'—':t(m.kind,{gem:m.gem>=0?nameGem(m.gem):''});\n  const place=p=>p<0?t('fallen'):p===0?t('jetty'):t('space',{n:p});\n  function caption(m){\n    if(m.type==='start')return t('reveal_and',{action:caption(m.play)});\n    if(m.type==='buy')return t('buy',{boat:m.boat+1,gem:nameGem(m.gem)});\n    if(m.type==='commit')return t('commit',{card:m.card||t('cloud')});\n    if(m.type==='weather')return t(m.delta<0?'weather_down':'weather_up');\n    if(m.type!=='canoe')return t(m.type);\n    return t(m.victim<0?'canoe_move':'canoe_steal',{\n      boat:m.boat+1,direction:t(m.direction==='up'?'upstream':'downstream'),\n      place:place(m.to),pre:op(m.pre),post:op(m.post),victim:1+Math.floor(m.victim/2),\n    });\n  }\n  label('round',t('round',{n:v.round})+'  ·  '+t('phase_'+v.phase),24,103,20);\n  label('weather',t('weather_label')+' '+(v.weather>0?'+':'')+v.weather,24,140,16);\n  label('flow',t('last_flow',{n:v.last_flow}),434,141,16);\n  for(const [a,b] of links){\n    const [x,y]=spots[a], [u,w]=spots[b];\n    scene.paths.push({id:'river_'+a+'_'+b,points:[{x,y},{x:u,y:w}],color:'#6da5bc',width:23});\n  }\n  for(const [i,[x,y]] of spots.entries()){\n    const open=selection.some(m=>forBoat(m).to===i);\n    piece('river_space_'+i,open?'water_active':i===0?'harbor':i===7||i===9?'falls':'water',x,y,i===0?'⚓':String(i));\n    if(open)hit('niagara_to_'+i,x,y,61,59,place(i));\n    let seen=0;\n    v.boats.forEach((list,seat)=>list.forEach((boat,k)=>{\n      if(boat.p!==i)return;\n      const cx=x-25+(seen%4)*15,cy=y+26+Math.floor(seen/4)*17;\n      piece('canoe_'+seat+'_'+k,'team_'+seat,cx,cy,String(k+1));\n      if(boat.g>=0)piece('boat_cargo_'+seat+'_'+k,'gem_'+boat.g,cx+8,cy-8);\n      seen++;\n    }));\n  }\n  v.areas.forEach((list,i)=>{\n    const sum=list.reduce((n,q)=>n+q,0);\n    const x=133+i*116,y=446;\n    piece('stock_color_'+i,'gem_'+i,x-20,y);\n    label('stock_'+i,nameGem(i)+' '+sum,x-8,y-8,14);\n  });\n  v.bank.forEach((list,i)=>{\n    const x=25+(i%2)*325,y=492+Math.floor(i/2)*62;\n    const publicCard=v.cards[i];\n    const playerState=publicCard>=0?t('played',{card:publicCard||t('cloud')}):v.committed[i]?t('committed'):t('choosing');\n    label('niagara_seat_'+i,names[i]+' · '+playerState,x,y,16);\n    list.forEach((n,j)=>{\n      piece('bank_color_'+i+'_'+j,'gem_'+j,x+7+j*55,y+26);\n      label('bank_value_'+i+'_'+j,String(n),x+19+j*55,y+17,15);\n    });\n  });\n  if(v.own_choice>=0)label('own',t('your_choice',{card:v.own_choice||t('cloud')}),24,700,19);\n  if(!active)return;\n  if(!selection.length){\n    for(const boat of new Set(moves.filter(isCanoe).map(entry=>forBoat(entry).boat))){\n      const p=v.boats[actor][boat].p;\n      button('niagara_boat_'+boat,'◆ '+(boat+1)+' · '+place(p));\n    }\n  }\n  if(local.boat!=null)button('niagara_cancel','×');\n  for(const choice of moves.filter(entry=>!isCanoe(entry))){\n    button('niagara_action_'+choice.index,caption(choice.command),choice.move);\n  }\n  const page=local.page*11;\n  finalists.slice(page,page+11).forEach(entry=>button('niagara_action_'+entry.index,caption(entry.command),entry.move));\n  if(local.page>0)button('niagara_previous','‹');\n  if(local.page<lastPage)button('niagara_next','›');\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const names=state.players.map(p=>Array.from(p.name).slice(0,13).join(''));\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,arg)=>args[arg]??'');\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,card:null,from:null,boat:null,destination:null,page:0};\n    const scene={pieces:[],targets:[],controls:[],labels:[],paths:[]},moves=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fbebd3')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,position:{x,y},board:'main',actions:[]});\n    const hit=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)moves.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,kind:'button',label});\n      if(move)moves.set(id,move);\n    };\n    const game=BOARD.kind,winner=v.winner;\n    const terminal=game==='niagara'?t('winners',{names:v.winners.map(i=>names[i]).join(' · ')}):\n      game==='heroquest'?(winner==null?t('draw'):t('wins',{name:names[winner]})):\n      winner==null?t('nobody'):t('player_wins',{name:names[winner]});\n    const activeKey={heroquest:'your_move',laurel_chariots:'your_turn',smugglers_tide:'pick_smuggler',niagara:'actor'}[game];\n    const waitKey=game==='laurel_chariots'||game==='niagara'?'waiting':'waiting_for';\n    label('title',t('title'),24,14,35);\n    label('status',state.status==='over'?terminal:t(active?activeKey:waitKey,{name:names[turn]}),24,62,20,'#efd193');\n    const render={heroquest:quest,laurel_chariots:chariots,smugglers_tide:smugglers,niagara};\n    render[game]({v,state,t,names,actor,active,tap,local,scene,label,piece,hit,button});\n    const move=active?moves.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"boat\": \"Boat\", \"cave\": \"Sea cave\", \"deck\": \"Draw pile: {count}\", \"end_turn\": \"End turn\", \"no_move\": \"You have no move left: end your turn.\", \"no_move_pass\": \"You cannot move: pass and draw 1 card.\", \"pass_draw\": \"Pass and draw 1 card\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_make_at_least_one_move_before_ending_your_turn\": \"make at least one move before ending your turn\", \"server_send_a_forward_move_a_back_move_or_end_your_turn\": \"send a forward move, a back move or end your turn\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_square_to_move_back_to\": \"there is no square to move back to\", \"server_you_do_not_have_that_card\": \"you do not have that card\", \"server_you_have_no_smuggler_there\": \"you have no smuggler there\", \"server_you_have_used_all_three_moves\": \"you have used all three moves\", \"square_label\": \"Square {number}, {symbol}, smugglers here: {count}\", \"sym_A\": \"anchor\", \"sym_C\": \"compass\", \"sym_L\": \"lantern\", \"sym_S\": \"shell\", \"sym_T\": \"star\", \"sym_W\": \"wave\", \"title\": \"Smugglers' Tide\", \"watching\": \"You are watching this match.\", \"your_hand\": \"Your cards\", \"turn_status\": \"{name} · Moves left: {left}\", \"card_hint\": \"Choose a card or switch to another blue stack.\", \"destination_hint\": \"Tap the gold space to move.\", \"back_hint\": \"Move back to draw cards.\", \"forward_to\": \"Play {symbol} → {place}\", \"back_to\": \"Back to {place} · Draw {draw}\", \"latest\": \"Last: {name} · {action}\", \"last_back\": \"Back · Drew {draw}\", \"last_pass\": \"Passed · Drew {draw}\", \"match_ended\": \"Match ended\", \"winner\": \"{name} wins\", \"won\": \"You win!\", \"finish_reason\": \"All six smugglers reached the boat.\"};\n\nconst MARKS = {A:'⚓', C:'✥', L:'◈', S:'◓', T:'★', W:'≋'};\nconst CAVE = -1, BOAT = 36;\nconst COLORS = ['#a7bbeb', '#e09f94', '#eac979', '#a0ccb0', '#d1b2da'];\n\nfunction trackPosition(square) {\n  if (square === CAVE) return {x:55, y:186};\n  if (square === BOAT) return {x:55, y:641};\n  const row = Math.floor(square / 6), col = square % 6;\n  return {x:55 + (row % 2 ? 5 - col : col) * 98, y:249 + row * 66};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const turn = state.turn_of_player_indices?.[0];\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && actor != null && actor === turn;\n    const names = state.players.map(p => Array.from(p.name).slice(0, 18).join(''));\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const place = square => square === CAVE ? t('cave') : square === BOAT ? t('boat') : '#' + (square + 1);\n    const tap = event?.type === 'tap' ? event.id : '';\n    const key = state.move_count + ':' + (active ? actor : '-');\n    const local = previous?.key === key ? {...previous} : {key, from:null, card:null};\n    const choices = active ? v.moves : [];\n    const origins = new Set(choices.flatMap(move => move.from == null ? [] : [move.from]));\n    const pickedOrigin = /^smuggle_from_(-?\\d+)$/.exec(tap);\n    if (pickedOrigin && origins.has(+pickedOrigin[1])) {\n      local.from = +pickedOrigin[1];\n      local.card = null;\n    }\n    if (!origins.has(local.from)) local.from = origins.values().next().value ?? null;\n    const moves = choices.filter(move => move.from === local.from);\n    const forwards = moves.filter(move => move.kind === 'forward');\n    const back = moves.find(move => move.kind === 'back');\n    const pickedCard = /^smuggle_card_([ACLSTW])$/.exec(tap);\n    if (pickedCard && forwards.some(move => move.card === pickedCard[1])) {\n      local.card = local.card === pickedCard[1] ? null : pickedCard[1];\n    }\n    const preview = forwards.filter(move => !local.card || move.card === local.card);\n    const last = v.last[v.last.length - 1];\n\n    const scene = {pieces:[], targets:[], controls:[], labels:[], paths:[]};\n    const intents = new Map();\n    const label = (id, text, x, y, font_size, color = '#f5eedf') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, z) =>\n      scene.pieces.push({id, type, board:'main', position:{x, y}, text, z, actions:[]});\n    const hit = (id, x, y, width, height, aria_label, move) => {\n      scene.targets.push({id, board:'main', position:{x, y}, aria_label, color:'#00000000',\n        hit_area:{x:-width/2, y:-height/2, width, height}});\n      if (move) intents.set(id, move);\n    };\n    const button = (id, label, move) => {\n      scene.controls.push({id, kind:'button', label});\n      intents.set(id, move);\n    };\n\n    const over = state.status === 'over';\n    let status = t('watching');\n    if (over) {\n      status = v.winner == null ? t('match_ended') :\n        v.winner === v.my_seat ? t('won') : t('winner', {name:names[v.winner]});\n    } else if (turn != null) {\n      status = t('turn_status', {name:names[turn], left:3-v.actions});\n    }\n    label('status', status, 15, 10, 22, COLORS[turn ?? v.winner] ?? '#f5eedf');\n    if (over && v.winner != null) label('finish_reason', t('finish_reason'), 15, 43, 19);\n    if (active) {\n      const hint = origins.size === 0 ? (v.actions ? 'no_move' : 'no_move_pass') :\n        forwards.length === 0 ? 'back_hint' : local.card ? 'destination_hint' : 'card_hint';\n      label('hint', t(hint), 15, 43, 19);\n    }\n    if (last) {\n      const action = last.kind === 'pass' ? t('last_pass', {draw:last.draw}) :\n        last.kind === 'back' ? t('last_back', {draw:last.draw ?? 0}) : MARKS[last.card];\n      const route = last.kind === 'pass' ? '' : ' · ' + place(last.from) + ' → ' + place(last.to);\n      label('latest', t('latest', {name:names[last.seat], action}) + route, 15, 71, 18, '#ffc1ae');\n    }\n    v.pieces.forEach((list, seat) => {\n      const x = 16 + seat % 3 * 195, y = 110 + Math.floor(seat / 3) * 29;\n      const progress = list.filter(square => square === BOAT).length;\n      const name = Array.from(names[seat]).slice(0, 8).join('');\n      piece('crew_badge_' + seat, 'team_' + seat, x + 11, y + 10, String(seat + 1), 2);\n      label('crew_' + seat, (seat === turn && !over ? '▸ ' : '') +\n        name + '  ' + progress + '/6  ▤' + v.hand_counts[seat], x + 26, y, 17, COLORS[seat]);\n    });\n    label('stock', t('deck', {count:v.deck_count}), 335, 174, 18);\n\n    scene.paths.push({id:'tunnel', points:Array.from({length:38}, (_, i) => trackPosition(i - 1)),\n      color:'#779ba2', width:11});\n    for (let square = CAVE; square <= BOAT; square++) {\n      const {x, y} = trackPosition(square);\n      const special = square === CAVE || square === BOAT;\n      const symbol = v.track[square];\n      const candidates = preview.filter(move => move.to === square);\n      const retreat = !local.card && back?.to === square;\n      const marked = square === local.from ? 'origin_selected' : candidates.length ? 'destination' :\n        retreat ? 'retreat' : origins.has(square) ? 'origin' : null;\n      const type = marked ?? (special ? 'harbor' : square % 2 ? 'track_light' : 'track_dark');\n      piece('island_' + square, type, x, y, special ? undefined : MARKS[symbol], 1);\n      if (special) label('harbor_' + square, place(square), x + 54, y - 12, 21);\n      else label('number_' + square, String(square + 1), x - 34, y - 22, 13, '#203742');\n\n      const counts = v.pieces.map(list => list.filter(p => p === square).length);\n      const crews = counts.flatMap((count, seat) => count ? [{seat, count}] : []);\n      crews.forEach(({seat, count}, i) => {\n        const tokenX = special ? x - 40 + i * 20 : x + (i - (crews.length - 1) / 2) * 22;\n        piece('token_' + square + '_' + seat, 'team_' + seat, tokenX,\n          y + (special ? 0 : 20), String(count), 2);\n      });\n      if (last?.to === square) piece('last_landing', 'last_marker', x + 33, y - 16, '●', 3);\n      if (origins.has(square)) {\n        const name = special ? place(square) :\n          t('square_label', {number:square+1, symbol:t('sym_' + symbol), count:counts.reduce((a,b) => a+b, 0)});\n        hit('smuggle_from_' + square, x, y, 88, 58, name);\n      }\n      if (candidates.length === 1) {\n        const move = candidates[0];\n        hit('smuggle_to_' + square, x, y, 88, 58,\n          t('forward_to', {symbol:t('sym_' + move.card), place:place(square)}),\n          {kind:'forward', from:move.from, card:move.card});\n      }\n    }\n\n    if (back) button('smuggle_back', t('back_to', {place:place(back.to), draw:back.draw}),\n      {kind:'back', from:back.from});\n    if (choices.some(move => move.kind === 'end')) {\n      button('smuggle_end', t(v.actions ? 'end_turn' : 'pass_draw'), {kind:'end'});\n    }\n    if (v.hand.length) label('hand', t('your_hand'), 15, 689, 19);\n    [...new Set(v.hand)].forEach((card, i) => {\n      const x = 55 + i * 98, y = 747;\n      const move = forwards.find(move => move.card === card);\n      const count = v.hand.filter(value => value === card).length;\n      piece('hand_' + card, move ? local.card === card ? 'card_selected' : 'card' : 'card_disabled',\n        x, y, MARKS[card] + (count > 1 ? ' ×' + count : ''), 1);\n      if (move) hit('smuggle_card_' + card, x, y, 88, 60,\n        t('forward_to', {symbol:t('sym_' + card), place:place(move.to)}));\n    });\n\n    const move = intents.get(tap);\n    return {scene, local_state:local, ...(move ? {make_move:move} : {})};\n  },\n};\n"
   }
 }

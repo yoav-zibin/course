@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Smugglers’ Tide v2
+
+Export [pinned v1](https://buildplay.fun/games/2638335a-1a83-435b-89c1-0fd064ab75fb/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/smugglers_tide.json).
+Write sorted two-space UTF-8 JSON and end files with LF. Apply
+[smugglers-tide-v1.patch](smugglers-tide-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [authoring package](../declarative/smugglers_tide.json) with
+`python3 tools/build_archived_race_adventures.py --game smugglers_tide`.
+
+The board shows the current player, numbered route, legal stacks and
+destinations, cards drawn, and the result. The last action remains visible
+through the turn handoff and in history. BuildPlay keeps its hidden hands,
+one to three actions per turn, forced pass when no move is available, and
+smugglers who remain aboard once they reach the boat.
+[Rio Grande Games’ Cartagena rules](https://www.riograndegames.com/wp-content/uploads/2017/04/Cartagena-2nd-Rules.pdf#page=2)
+
 ### Atomic Chess
 
 - **Atomic Chess v2.** Export [version 1](https://buildplay.fun/games/e5549d5d-ab7a-4f31-aed4-3396c1bea2de/versions/1) as `ui.js`.

@@ -1,4 +1,5 @@
 """Build dungeon, chariot, island, and river boards for archived races."""
+import argparse
 import json
 
 from build_archived_abstract_games import PACKAGES
@@ -6,7 +7,7 @@ from build_archived_tactical_cards import tile
 
 GAMES = {"heroquest": ("#353340", "#524a58", 760),
          "laurel_chariots": ("#473c39", "#625044", 887),
-         "smugglers_tide": ("#293f49", "#365e68", 884),
+         "smugglers_tide": ("#293f49", "#365e68", 784),
          "niagara": ("#2d4345", "#426462", 738)}
 
 
@@ -39,7 +40,7 @@ def rebuild(package, kind, source):
         ("#a7bbeb", "#e09f94", "#eac979", "#a0ccb0", "#d1b2da", "#e8b892"))})
     types.update({f"gem_{i}": tile(14, 14, accent, 11, "circle") for i, accent in enumerate(
         ("#cca8e1", "#ebdfc9", "#ecd174", "#a4c5ea", "#e99e8f"))})
-    return {
+    presentation = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 680, "height": height},
         "boards": [
@@ -52,11 +53,36 @@ def rebuild(package, kind, source):
         "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
                    f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
     }
+    if kind == "smugglers_tide":
+        width = 600
+        presentation["viewport"].update(width=width, camera_controls=True)
+        presentation["boards"][0]["width"] = width
+        presentation["boards"][1].update(x=6, y=152, width=588, height=519)
+        common_types = ("track_light", "track_dark", "harbor", "card", "card_selected", "card_disabled")
+        types = {key: types[key] for key in common_types + tuple(f"team_{i}" for i in range(5))}
+        types.update({
+            "origin": tile(88, 58, "#9fc7d8", 26),
+            "origin_selected": tile(88, 58, "#7fbfe2", 26),
+            "destination": tile(88, 58, "#ffe097", 26),
+            "retreat": tile(88, 58, "#acd7b3", 26),
+            "last_marker": tile(16, 16, "#ffc1ae", 10, "circle"),
+        })
+        for key in ("track_light", "track_dark", "harbor"):
+            types[key].update(shape="rect", width=88, height=58, font_size=26)
+        for key in ("card", "card_selected", "card_disabled"):
+            types[key].update(width=88, height=60, font_size=26)
+        presentation["piece_types"] = types
+        game_source = (PACKAGES / "smugglers_tide_ui.js").read_text(encoding="utf-8")
+        presentation["ui_code"] = f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + game_source
+    return presentation
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game", choices=tuple(GAMES))
+    args = parser.parse_args()
     source = (PACKAGES / "archived_race_adventures_ui.js").read_text(encoding="utf-8")
-    for kind in GAMES:
+    for kind in (args.game,) if args.game else GAMES:
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, source)
