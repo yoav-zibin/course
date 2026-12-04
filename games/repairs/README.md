@@ -7505,3 +7505,22 @@ layout, and low-score scoring. The repair skips empty hands after a layout
 pass, reports the final result independently of stakes, and shows the
 current contract, legal cards, trick winner, and deal score changes on a
 compact table.
+
+### Libertalia v2
+
+Export [pinned v1](https://buildplay.fun/games/db0db947-6947-4e8c-a6bb-3f9060ec469a/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and a final LF on every file. Apply [libertalia-v1.patch](libertalia-v1.patch)
+with `patch -p1 --fuzz=0`. The
+[authoring package](../declarative/libertalia.json) embeds the English strings
+followed by the [board reducer](../declarative/libertalia_ui.js).
+
+The [Marabunta rulebook](https://cdn.1j1ju.com/medias/b7/66/2e-libertalia-rulebook.pdf)
+describes ranked character cards and loot across three campaigns. BuildPlay
+uses its existing five-round worker-placement variant for two to four
+players. The board keeps resources, actions and scores on one page, marks
+occupied and unaffordable spots, and shows the latest action and final totals.
+The rules now explicitly state that Build and Trade each accept one worker
+per round.
