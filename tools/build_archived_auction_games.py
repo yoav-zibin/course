@@ -135,6 +135,35 @@ def rebuild_high_society(package):
     }
 
 
+def rebuild_no_thanks(package):
+    source = PACKAGES / "no_thanks"
+    localized = json.loads((source / "strings.json").read_text(encoding="utf-8"))
+    keep = ("activity_turn", "chips", "chips_on_card", "deck_left", "server_illegal", "winner")
+    previous = package["declarative_ui"]["strings"]
+    english = {key: previous[key] for key in keep}
+    english.update({key: phrases[0] for key, phrases in localized.items()})
+    for i, locale in enumerate(LOCALES[1:], start=1):
+        translation = package["translations"][locale]
+        old = translation["client_strings"]
+        translation["client_strings"] = {key: old[key] for key in keep}
+        translation["client_strings"].update({key: phrases[i] for key, phrases in localized.items()})
+    reducer = (source / "ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 420, "height": 493},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 420, "height": 493,
+             "color": "#213e39", "line_color": "#436d5f"},
+            {"id": "collections", "kind": "zone", "x": 6, "y": 141, "width": 408, "height": 345,
+             "color": "#2d5147", "line_color": "#446f61"},
+        ],
+        "piece_types": {
+            "lot_card": {**piece("rect", 64, "#f2d09a"), "height": 78, "font_size": 38},
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
@@ -149,6 +178,8 @@ if __name__ == "__main__":
             rebuild_modern_art(package)
         elif GAMES[kind] == "society":
             rebuild_high_society(package)
+        elif GAMES[kind] == "thanks":
+            rebuild_no_thanks(package)
         else:
             rebuild(package, GAMES[kind], reducer)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

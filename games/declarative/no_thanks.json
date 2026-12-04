@@ -89,7 +89,13 @@
           ],
           "offer": 1,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "choice": "pass",
+            "card": 4,
+            "offer": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -109,7 +115,13 @@
           "left": 24,
           "offer": 1,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "choice": "pass",
+            "card": 4,
+            "offer": 0
+          }
         },
         "expected_view_of_other": {
           "card": 4,
@@ -126,7 +138,13 @@
           "left": 24,
           "offer": 1,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "choice": "pass",
+            "card": 4,
+            "offer": 0
+          }
         },
         "images": [
           {
@@ -283,7 +301,13 @@
           ],
           "offer": 0,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 1,
+            "choice": "take",
+            "card": 12,
+            "offer": 1
+          }
         },
         "expected_turn": [
           "u2"
@@ -308,7 +332,13 @@
           "left": 1,
           "offer": 0,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 1,
+            "choice": "take",
+            "card": 12,
+            "offer": 1
+          }
         },
         "expected_view_of_other": {
           "card": 22,
@@ -330,7 +360,13 @@
           "left": 1,
           "offer": 0,
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 1,
+            "choice": "take",
+            "card": 12,
+            "offer": 1
+          }
         },
         "images": [
           {
@@ -484,7 +520,13 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "last": {
+            "seat": 1,
+            "choice": "take",
+            "card": 12,
+            "offer": 1
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -512,7 +554,13 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "last": {
+            "seat": 1,
+            "choice": "take",
+            "card": 12,
+            "offer": 1
+          }
         },
         "expected_view_of_other": {
           "card": 0,
@@ -539,7 +587,13 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "last": {
+            "seat": 1,
+            "choice": "take",
+            "card": 12,
+            "offer": 1
+          }
         },
         "images": [
           {
@@ -637,7 +691,11 @@
           "winners": []
         },
         "expected_outcome": {
-          "kind": "draw"
+          "kind": "win",
+          "winner_ids": [
+            "u1",
+            "u2"
+          ]
         }
       }
     ],
@@ -689,6 +747,39 @@
           },
           "maxItems": 24,
           "type": "array"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "choice": {
+              "enum": [
+                "take",
+                "pass"
+              ]
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 35
+            },
+            "offer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 55
+            }
+          },
+          "required": [
+            "seat",
+            "choice",
+            "card",
+            "offer"
+          ]
         },
         "offer": {
           "maximum": 55,
@@ -750,6 +841,39 @@
           "maxItems": 7,
           "type": "array"
         },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "choice": {
+              "enum": [
+                "take",
+                "pass"
+              ]
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 35
+            },
+            "offer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 55
+            }
+          },
+          "required": [
+            "seat",
+            "choice",
+            "card",
+            "offer"
+          ]
+        },
         "left": {
           "maximum": 24,
           "minimum": 0,
@@ -809,7 +933,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#33264f\"/><rect x=\"126\" y=\"42\" width=\"68\" height=\"96\" rx=\"10\" fill=\"#efe5cf\"/><text x=\"140\" y=\"102\" fill=\"#33264f\" font-size=\"30\">35</text></svg>"
     }
   ],
-  "server_code": "const invalid = \"Choose a legal move on your turn.\";\nfunction points(cards) {\n  return cards.reduce((sum, value) => sum + (cards.includes(value - 1) ? 0 : value), 0);\n}\nconst game = {\n  newMatch(ctx) {\n    const deck = Array.from({length:33}, (_, index) => index + 3);\n    for (let index = deck.length - 1; index > 0; index--) {\n      const other = Math.floor(ctx.random() * (index + 1));\n      [deck[index], deck[other]] = [deck[other], deck[index]];\n    }\n    const state = {deck:deck.slice(0,24),seat:0,chips:ctx.players.map(() => ctx.players.length < 6 ? 11 : ctx.players.length === 6 ? 9 : 7),\n      cards:ctx.players.map(() => []),offer:0,winners:[]};\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(state,id,move,ctx) {\n    if (!state.deck.length || id !== ctx.players[state.seat].id || !move ||\n        Object.keys(move).length !== 1 || ![\"take\",\"pass\"].includes(move.choice) ||\n        (move.choice === \"pass\" && !state.chips[state.seat])) throw new InvalidMove(invalid);\n    const next = {...state,chips:[...state.chips],cards:state.cards.map(cards=>[...cards])};\n    if (move.choice === \"pass\") {\n      next.chips[state.seat]--;\n      next.offer++;\n      next.seat = (state.seat + 1) % ctx.players.length;\n    } else {\n      next.cards[state.seat].push(state.deck[0]);\n      next.cards[state.seat].sort((a,b)=>a-b);\n      next.chips[state.seat] += state.offer;\n      next.offer = 0;\n      next.deck = state.deck.slice(1);\n    }\n    if (next.deck.length) return {state:next,turn:[ctx.players[next.seat].id]};\n    const scores = next.cards.map((cards,i)=>points(cards)-next.chips[i]);\n    next.winners = scores.flatMap((score,i)=>score===Math.min(...scores)?[i]:[]);\n    const humans = ctx.players.filter(p=>p.kind===\"human\" && p.active!==false);\n    const winners = humans.filter(p=>next.winners.includes(ctx.players.indexOf(p)));\n    const recipients = winners.length ? winners : humans;\n    const payouts = Object.fromEntries(recipients.map((p,i)=>[p.id,Math.floor(ctx.pot/recipients.length)+(i<ctx.pot%recipients.length?1:0)]));\n    return {state:next,turn:null,payouts};\n  },\n  viewFor(state,id,ctx) {\n    const {deck,chips,...view}=state;\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,card:deck[0]??0,left:deck.length,chips:chips.map((value,i)=>seat===i||!deck.length?value:-1)};\n  },\n  computerMove(state) {\n    const cards=state.cards[state.seat];\n    const cost=points([...cards,state.deck[0]])-points(cards);\n    return {choice:!state.chips[state.seat]||cost-state.offer<=7?\"take\":\"pass\"};\n  },\n  randomMove(state,id,ctx) {\n    return {choice:state.chips[state.seat]&&ctx.random()<.5?\"pass\":\"take\"};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const invalid = \"Choose a legal move on your turn.\";\nfunction points(cards) {\n  return cards.reduce((sum, value) => sum + (cards.includes(value - 1) ? 0 : value), 0);\n}\nconst game = {\n  newMatch(ctx) {\n    const deck = Array.from({length:33}, (_, index) => index + 3);\n    for (let index = deck.length - 1; index > 0; index--) {\n      const other = Math.floor(ctx.random() * (index + 1));\n      [deck[index], deck[other]] = [deck[other], deck[index]];\n    }\n    const state = {deck:deck.slice(0,24),seat:0,chips:ctx.players.map(() => ctx.players.length < 6 ? 11 : ctx.players.length === 6 ? 9 : 7),\n      cards:ctx.players.map(() => []),offer:0,winners:[]};\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(state,id,move,ctx) {\n    if (!state.deck.length || id !== ctx.players[state.seat].id || !move ||\n        Object.keys(move).length !== 1 || ![\"take\",\"pass\"].includes(move.choice) ||\n        (move.choice === \"pass\" && !state.chips[state.seat])) throw new InvalidMove(invalid);\n    const next = {...state,chips:[...state.chips],cards:state.cards.map(cards=>[...cards]),\n      last:{seat:state.seat,choice:move.choice,card:state.deck[0],offer:state.offer}};\n    if (move.choice === \"pass\") {\n      next.chips[state.seat]--;\n      next.offer++;\n      next.seat = (state.seat + 1) % ctx.players.length;\n    } else {\n      next.cards[state.seat].push(state.deck[0]);\n      next.cards[state.seat].sort((a,b)=>a-b);\n      next.chips[state.seat] += state.offer;\n      next.offer = 0;\n      next.deck = state.deck.slice(1);\n    }\n    if (next.deck.length) return {state:next,turn:[ctx.players[next.seat].id]};\n    const scores = next.cards.map((cards,i)=>points(cards)-next.chips[i]);\n    const best = Math.min(...scores);\n    next.winners = scores.flatMap((score,i)=>score===best?[i]:[]);\n    const humans = ctx.players.filter(p=>p.kind===\"human\" && p.active!==false);\n    const winners = humans.filter(p=>next.winners.includes(ctx.players.indexOf(p)));\n    const recipients = winners.length ? winners : humans;\n    const payouts = Object.fromEntries(recipients.map((p,i)=>[p.id,Math.floor(ctx.pot/recipients.length)+(i<ctx.pot%recipients.length?1:0)]));\n    const outcome = {kind:\"win\",winner_ids:next.winners.map(seat=>ctx.players[seat].id)};\n    return {state:next,turn:null,payouts,outcome};\n  },\n  viewFor(state,id,ctx) {\n    const {deck,chips,...view}=state;\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,card:deck[0]??0,left:deck.length,chips:chips.map((value,i)=>seat===i||!deck.length?value:-1)};\n  },\n  computerMove(state) {\n    const cards=state.cards[state.seat];\n    const cost=points([...cards,state.deck[0]])-points(cards);\n    return {choice:!state.chips[state.seat]||cost-state.offer<=7?\"take\":\"pass\"};\n  },\n  randomMove(state,id,ctx) {\n    return {choice:state.chips[state.seat]&&ctx.random()<.5?\"pass\":\"take\"};\n  }\n};\n",
   "translations": {
     "ar": {
       "display_name": "No Thanks!",
@@ -820,33 +944,26 @@
         "Pay one chip to pass or take the card and all chips on it. The player who takes a card gets the next offer. Only the lowest card in each consecutive run scores. Each chip subtracts one point. Lowest total wins.": "ادفع رقاقة للتمرير أو خذ البطاقة ورقاقاتها. من يأخذ البطاقة يتلقى العرض التالي. تحسب أصغر بطاقة في كل تسلسل. تخصم كل رقاقة نقطة. يفوز أقل مجموع."
       },
       "client_strings": {
-        "hand": "{name}: {cards}",
-        "offer": "البطاقة: {card} · رقاقات العرض: {offer} · رقاقاتك: {chips}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "skip": "مرر",
-        "take": "خذ",
-        "title": "No Thanks!",
-        "winner": "الفائز: {names}",
-        "board_draw": "تعادل",
         "activity_turn": "دور {name}",
         "chips": "الرقائق {n}",
-        "points": "النقاط {n}",
-        "balance": "الرصيد {n}",
-        "offer_amount": "المزايدة {n}",
-        "choose_bid": "اختر مبلغ المزايدة",
-        "minimum_bid": "أقل زيادة · {n}",
-        "choose_note": "اختر ورقة النقد {n}",
         "chips_on_card": "الرقائق على البطاقة · {n}",
         "deck_left": "المتبقي · {n}",
-        "row_label": "الصف {n}",
-        "final_round": "الجولة الأخيرة",
-        "property_sale": "العقارات المعروضة في المزاد",
-        "property_checks": "الشيكات المتاحة",
-        "own_cards": "أوراقك",
-        "discard_luxury": "اختر بطاقة رفاهية للتخلص منها",
-        "discard_card": "تخلص من البطاقة {n}",
-        "day": "الجولة {n}",
-        "offer_art": "اعرض اللوحة {card}"
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "winner": "الفائز: {names}",
+        "take": "خذ البطاقة",
+        "skip": "مرّر · رقاقة واحدة",
+        "your_turn": "دورك",
+        "waiting": "في انتظار بدء اللعب",
+        "take_again": "خذ البطاقة والعب مجددًا",
+        "must_take": "نفدت رقائقك · خذ البطاقة",
+        "last_pass": "دفع {name} رقاقة لتمرير {card}",
+        "last_take": "أخذ {name} البطاقة {card}",
+        "last_take_chips": "أخذ {name} البطاقة {card} · الرقائق +{n}",
+        "card_points": "نقاط البطاقات {n}",
+        "final_score": "المجموع {n}",
+        "shared_win": "فوز مشترك",
+        "match_ended": "انتهت المباراة",
+        "lowest_score": "يفوز صاحب أقل مجموع"
       }
     },
     "de": {
@@ -858,33 +975,26 @@
         "Pay one chip to pass or take the card and all chips on it. The player who takes a card gets the next offer. Only the lowest card in each consecutive run scores. Each chip subtracts one point. Lowest total wins.": "Zahle einen Chip zum Passen oder nimm die Karte samt Chips. Wer nimmt, erhält das nächste Angebot. Nur die niedrigste Karte jeder Zahlenfolge zählt. Jeder Chip zieht einen Punkt ab. Die niedrigste Summe gewinnt."
       },
       "client_strings": {
-        "hand": "{name}: {cards}",
-        "offer": "Karte: {card} · Einsatz: {offer} · Deine Chips: {chips}",
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "skip": "Passen",
-        "take": "Nehmen",
-        "title": "No Thanks!",
-        "winner": "Gewonnen: {names}",
-        "board_draw": "Unentschieden",
         "activity_turn": "{name} ist am Zug",
         "chips": "Chips {n}",
-        "points": "Punkte {n}",
-        "balance": "Guthaben {n}",
-        "offer_amount": "Gebot {n}",
-        "choose_bid": "Wähle die Gebotshöhe",
-        "minimum_bid": "Mindesterhöhung · {n}",
-        "choose_note": "Schein {n} wählen",
         "chips_on_card": "Chips auf der Karte · {n}",
         "deck_left": "Übrig · {n}",
-        "row_label": "Reihe {n}",
-        "final_round": "Letzte Runde",
-        "property_sale": "Immobilien zur Auktion",
-        "property_checks": "Ausliegende Schecks",
-        "own_cards": "Deine Karten",
-        "discard_luxury": "Wähle einen Luxus zum Ablegen",
-        "discard_card": "Karte {n} ablegen",
-        "day": "Runde {n}",
-        "offer_art": "Gemälde {card} anbieten"
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "winner": "Gewonnen: {names}",
+        "take": "Karte nehmen",
+        "skip": "Passen · 1 Chip",
+        "your_turn": "Du bist am Zug",
+        "waiting": "Warten auf Spielbeginn",
+        "take_again": "Nimm und spiele weiter",
+        "must_take": "Keine Chips übrig · nimm die Karte",
+        "last_pass": "{name} gab 1 Chip ab und passte bei {card}",
+        "last_take": "{name} nahm die {card}",
+        "last_take_chips": "{name} nahm die {card} · Chips +{n}",
+        "card_points": "Karten: {n} Pkt.",
+        "final_score": "Ergebnis: {n}",
+        "shared_win": "Geteilter Sieg",
+        "match_ended": "Spiel beendet",
+        "lowest_score": "Die niedrigste Punktzahl gewinnt"
       }
     },
     "es": {
@@ -896,33 +1006,26 @@
         "Pay one chip to pass or take the card and all chips on it. The player who takes a card gets the next offer. Only the lowest card in each consecutive run scores. Each chip subtracts one point. Lowest total wins.": "Paga una ficha para pasar o toma la carta y sus fichas. Quien toma la carta recibe la siguiente oferta. Solo cuenta la carta menor de cada serie consecutiva. Cada ficha resta un punto. Gana el total más bajo."
       },
       "client_strings": {
-        "hand": "{name}: {cards}",
-        "offer": "Carta: {card} · Fichas en juego: {offer} · Tus fichas: {chips}",
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "skip": "Pasar",
-        "take": "Tomar",
-        "title": "No Thanks!",
-        "winner": "Gana: {names}",
-        "board_draw": "Empate",
         "activity_turn": "Turno de {name}",
         "chips": "Fichas {n}",
-        "points": "Puntos {n}",
-        "balance": "Saldo {n}",
-        "offer_amount": "Puja {n}",
-        "choose_bid": "Elige el importe de la puja",
-        "minimum_bid": "Subida mínima · {n}",
-        "choose_note": "Seleccionar billete {n}",
         "chips_on_card": "Fichas en la carta · {n}",
         "deck_left": "Restantes · {n}",
-        "row_label": "Fila {n}",
-        "final_round": "Última ronda",
-        "property_sale": "Propiedades en subasta",
-        "property_checks": "Cheques en juego",
-        "own_cards": "Tus cartas",
-        "discard_luxury": "Elige un lujo para descartar",
-        "discard_card": "Descartar carta {n}",
-        "day": "Ronda {n}",
-        "offer_art": "Ofrecer cuadro {card}"
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "winner": "Gana: {names}",
+        "take": "Tomar carta",
+        "skip": "Pasar · 1 ficha",
+        "your_turn": "Tu turno",
+        "waiting": "Esperando el inicio",
+        "take_again": "Toma y vuelve a jugar",
+        "must_take": "Sin fichas · toma la carta",
+        "last_pass": "{name} pagó 1 ficha para pasar el {card}",
+        "last_take": "{name} tomó el {card}",
+        "last_take_chips": "{name} tomó el {card} · fichas +{n}",
+        "card_points": "Cartas: {n} pts",
+        "final_score": "Total: {n}",
+        "shared_win": "Victoria compartida",
+        "match_ended": "Partida terminada",
+        "lowest_score": "Gana el total más bajo"
       }
     },
     "fr": {
@@ -934,33 +1037,26 @@
         "Pay one chip to pass or take the card and all chips on it. The player who takes a card gets the next offer. Only the lowest card in each consecutive run scores. Each chip subtracts one point. Lowest total wins.": "Payez un jeton pour passer ou prenez la carte et ses jetons. Qui prend la carte reçoit la suivante. Seule la carte la plus basse de chaque suite compte. Chaque jeton retire un point. Le plus petit total gagne."
       },
       "client_strings": {
-        "hand": "{name}: {cards}",
-        "offer": "Carte : {card} · Jetons en jeu : {offer} · Vos jetons : {chips}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "skip": "Passer",
-        "take": "Prendre",
-        "title": "No Thanks!",
-        "winner": "Victoire : {names}",
-        "board_draw": "Match nul",
         "activity_turn": "À {name} de jouer",
         "chips": "Jetons {n}",
-        "points": "Points {n}",
-        "balance": "Solde {n}",
-        "offer_amount": "Offre {n}",
-        "choose_bid": "Choisissez le montant de l’offre",
-        "minimum_bid": "Relance minimale · {n}",
-        "choose_note": "Sélectionner le billet {n}",
         "chips_on_card": "Jetons sur la carte · {n}",
         "deck_left": "Restants · {n}",
-        "row_label": "Rangée {n}",
-        "final_round": "Dernière manche",
-        "property_sale": "Biens aux enchères",
-        "property_checks": "Chèques à gagner",
-        "own_cards": "Vos cartes",
-        "discard_luxury": "Choisissez un luxe à défausser",
-        "discard_card": "Défausser la carte {n}",
-        "day": "Manche {n}",
-        "offer_art": "Mettre en vente le tableau {card}"
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "winner": "Victoire : {names}",
+        "take": "Prendre la carte",
+        "skip": "Passer · 1 jeton",
+        "your_turn": "À vous de jouer",
+        "waiting": "En attente du début",
+        "take_again": "Prenez et rejouez",
+        "must_take": "Plus de jetons · prenez la carte",
+        "last_pass": "{name} a payé 1 jeton pour refuser le {card}",
+        "last_take": "{name} a pris le {card}",
+        "last_take_chips": "{name} a pris le {card} · jetons +{n}",
+        "card_points": "Cartes : {n} pts",
+        "final_score": "Total : {n}",
+        "shared_win": "Victoire partagée",
+        "match_ended": "Partie terminée",
+        "lowest_score": "Le total le plus bas gagne"
       }
     },
     "hi": {
@@ -972,33 +1068,26 @@
         "Pay one chip to pass or take the card and all chips on it. The player who takes a card gets the next offer. Only the lowest card in each consecutive run scores. Each chip subtracts one point. Lowest total wins.": "पास करने के लिए एक चिप दें या कार्ड और उसकी चिप लें। कार्ड लेने वाले को अगला प्रस्ताव मिलता है। हर क्रम में केवल सबसे छोटा कार्ड गिनें। हर चिप एक अंक घटाती है। सबसे कम कुल जीतता है।"
       },
       "client_strings": {
-        "hand": "{name}: {cards}",
-        "offer": "कार्ड: {card} · रखी चिप: {offer} · आपकी चिप: {chips}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "skip": "पास",
-        "take": "लें",
-        "title": "No Thanks!",
-        "winner": "विजेता: {names}",
-        "board_draw": "बराबरी",
         "activity_turn": "{name} की बारी",
         "chips": "चिप {n}",
-        "points": "अंक {n}",
-        "balance": "शेष {n}",
-        "offer_amount": "बोली {n}",
-        "choose_bid": "बोली की राशि चुनें",
-        "minimum_bid": "न्यूनतम बढ़ोतरी · {n}",
-        "choose_note": "{n} का नोट चुनें",
         "chips_on_card": "पत्ते पर चिप · {n}",
         "deck_left": "शेष · {n}",
-        "row_label": "पंक्ति {n}",
-        "final_round": "अंतिम दौर",
-        "property_sale": "नीलामी में संपत्तियाँ",
-        "property_checks": "उपलब्ध चेक",
-        "own_cards": "आपके पत्ते",
-        "discard_luxury": "त्यागने के लिए विलासिता चुनें",
-        "discard_card": "पत्ता {n} त्यागें",
-        "day": "दौर {n}",
-        "offer_art": "चित्र {card} पेश करें"
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "winner": "विजेता: {names}",
+        "take": "पत्ता लें",
+        "skip": "पास · 1 चिप",
+        "your_turn": "आपकी बारी",
+        "waiting": "खेल शुरू होने का इंतज़ार",
+        "take_again": "पत्ता लेकर फिर खेलें",
+        "must_take": "चिप नहीं बची · पत्ता लें",
+        "last_pass": "{name} ने 1 चिप देकर {card} छोड़ा",
+        "last_take": "{name} ने {card} लिया",
+        "last_take_chips": "{name} ने {card} लिया · चिप +{n}",
+        "card_points": "पत्ते: {n} अंक",
+        "final_score": "कुल: {n}",
+        "shared_win": "साझा जीत",
+        "match_ended": "खेल समाप्त",
+        "lowest_score": "सबसे कम कुल अंक जीतते हैं"
       }
     },
     "pt": {
@@ -1010,33 +1099,26 @@
         "Pay one chip to pass or take the card and all chips on it. The player who takes a card gets the next offer. Only the lowest card in each consecutive run scores. Each chip subtracts one point. Lowest total wins.": "Paga uma ficha para passar ou recolhe a carta e as fichas. Quem recolhe recebe a oferta seguinte. Só conta a carta mais baixa de cada sequência. Cada ficha subtrai um ponto. Vence o menor total."
       },
       "client_strings": {
-        "hand": "{name}: {cards}",
-        "offer": "Carta: {card} · Fichas na mesa: {offer} · Tuas fichas: {chips}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "skip": "Passar",
-        "take": "Recolher",
-        "title": "No Thanks!",
-        "winner": "Vitória: {names}",
-        "board_draw": "Empate",
         "activity_turn": "Vez de {name}",
         "chips": "Fichas {n}",
-        "points": "Pontos {n}",
-        "balance": "Saldo {n}",
-        "offer_amount": "Lance {n}",
-        "choose_bid": "Escolha o valor do lance",
-        "minimum_bid": "Aumento mínimo · {n}",
-        "choose_note": "Selecionar nota {n}",
         "chips_on_card": "Fichas na carta · {n}",
         "deck_left": "Restantes · {n}",
-        "row_label": "Fila {n}",
-        "final_round": "Última rodada",
-        "property_sale": "Imóveis em leilão",
-        "property_checks": "Cheques em jogo",
-        "own_cards": "Suas cartas",
-        "discard_luxury": "Escolha um luxo para descartar",
-        "discard_card": "Descartar carta {n}",
-        "day": "Rodada {n}",
-        "offer_art": "Oferecer quadro {card}"
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "winner": "Vitória: {names}",
+        "take": "Pegar carta",
+        "skip": "Passar · 1 ficha",
+        "your_turn": "Sua vez",
+        "waiting": "Aguardando o início",
+        "take_again": "Pegue e jogue de novo",
+        "must_take": "Sem fichas · pegue a carta",
+        "last_pass": "{name} pagou 1 ficha para passar o {card}",
+        "last_take": "{name} pegou o {card}",
+        "last_take_chips": "{name} pegou o {card} · fichas +{n}",
+        "card_points": "Cartas: {n} pts",
+        "final_score": "Total: {n}",
+        "shared_win": "Vitória compartilhada",
+        "match_ended": "Partida encerrada",
+        "lowest_score": "O menor total vence"
       }
     },
     "zh": {
@@ -1048,33 +1130,26 @@
         "Pay one chip to pass or take the card and all chips on it. The player who takes a card gets the next offer. Only the lowest card in each consecutive run scores. Each chip subtracts one point. Lowest total wins.": "付一枚筹码跳过，或拿走牌和牌上所有筹码。拿牌的人先决定是否要下一张。连续数字只计最小的一张。每枚筹码抵扣一分，最低分获胜。"
       },
       "client_strings": {
-        "hand": "{name}: {cards}",
-        "offer": "当前牌：{card} · 桌面筹码：{offer} · 你的筹码：{chips}",
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "skip": "跳过",
-        "take": "拿牌",
-        "title": "No Thanks!",
-        "winner": "获胜：{names}",
-        "board_draw": "平局",
         "activity_turn": "轮到 {name}",
         "chips": "筹码 {n}",
-        "points": "分数 {n}",
-        "balance": "余额 {n}",
-        "offer_amount": "出价 {n}",
-        "choose_bid": "选择出价金额",
-        "minimum_bid": "最低加价 · {n}",
-        "choose_note": "选择面额 {n}",
         "chips_on_card": "牌上筹码 · {n}",
         "deck_left": "剩余 · {n}",
-        "row_label": "第 {n} 行",
-        "final_round": "最后一轮",
-        "property_sale": "待拍卖房产",
-        "property_checks": "待争夺支票",
-        "own_cards": "你的手牌",
-        "discard_luxury": "选择要弃掉的奢侈品",
-        "discard_card": "弃掉第 {n} 张牌",
-        "day": "第 {n} 轮",
-        "offer_art": "拍卖画作 {card}"
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "winner": "获胜：{names}",
+        "take": "拿牌",
+        "skip": "跳过 · 1 枚筹码",
+        "your_turn": "轮到你了",
+        "waiting": "等待开局",
+        "take_again": "拿牌后继续行动",
+        "must_take": "筹码用完 · 必须拿牌",
+        "last_pass": "{name} 花 1 枚筹码跳过了 {card}",
+        "last_take": "{name} 拿走了 {card}",
+        "last_take_chips": "{name} 拿走了 {card} · 筹码 +{n}",
+        "card_points": "牌面分 {n}",
+        "final_score": "总分 {n}",
+        "shared_win": "并列获胜",
+        "match_ended": "对局结束",
+        "lowest_score": "总分最低者获胜"
       }
     }
   },
@@ -1083,8 +1158,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 650,
-      "height": 658
+      "width": 420,
+      "height": 493
     },
     "boards": [
       {
@@ -1092,221 +1167,54 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 650,
-        "height": 658,
+        "width": 420,
+        "height": 493,
         "color": "#213e39",
         "line_color": "#436d5f"
       },
       {
-        "id": "scoreboard",
+        "id": "collections",
         "kind": "zone",
-        "x": 13,
-        "y": 98,
-        "width": 624,
-        "height": 154,
+        "x": 6,
+        "y": 141,
+        "width": 408,
+        "height": 345,
         "color": "#2d5147",
         "line_color": "#446f61"
       }
     ],
     "piece_types": {
-      "color_0": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#e4b881",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_1": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#a2d5c9",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_2": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#eda2a0",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_3": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#c5aff2",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_4": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#88cce4",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_5": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#e6db8e",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_6": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#b7d290",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_7": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#e8cbe0",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_8": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#eff4eb",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "small_color_0": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#e4b881",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_1": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#a2d5c9",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_2": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#eda2a0",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_3": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#c5aff2",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_4": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#88cce4",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_5": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#e6db8e",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_6": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#b7d290",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_7": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#e8cbe0",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_8": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#eff4eb",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "card": {
-        "shape": "rect",
-        "width": 48,
-        "height": 55,
-        "color": "#f2d9af",
-        "font_size": 28,
-        "text_color": "#231f27"
-      },
-      "note": {
-        "shape": "rect",
-        "width": 47,
-        "height": 46,
-        "color": "#c6dec0",
-        "font_size": 28,
-        "text_color": "#231f27"
-      },
       "lot_card": {
         "shape": "rect",
-        "width": 102,
-        "height": 126,
+        "width": 64,
+        "height": 78,
         "color": "#f2d09a",
-        "font_size": 60,
+        "font_size": 38,
         "text_color": "#231f27"
       }
     },
     "strings": {
-      "title": "No Thanks!",
-      "take": "Take",
-      "skip": "Pass",
-      "offer": "Card: {card} · Chips on card: {offer} · Your chips: {chips}",
-      "winner": "Winner: {names}",
-      "server_illegal": "Choose a legal move on your turn.",
-      "hand": "{name}: {cards}",
-      "board_draw": "Draw",
       "activity_turn": "{name} to act",
       "chips": "Chips {n}",
-      "points": "Points {n}",
-      "balance": "Balance {n}",
-      "offer_amount": "Bid {n}",
-      "choose_bid": "Choose bid amount",
-      "minimum_bid": "Minimum raise · {n}",
-      "choose_note": "Select note {n}",
       "chips_on_card": "Chips on card · {n}",
       "deck_left": "Remaining · {n}",
-      "row_label": "Row {n}",
-      "final_round": "Final round",
-      "property_sale": "Properties up for auction",
-      "property_checks": "Checks up for grabs",
-      "own_cards": "Your cards",
-      "discard_luxury": "Choose a luxury to discard",
-      "discard_card": "Discard card {n}",
-      "day": "Round {n}",
-      "offer_art": "Offer painting {card}"
+      "server_illegal": "Choose a legal move on your turn.",
+      "winner": "Winner: {names}",
+      "take": "Take card",
+      "skip": "Pass · 1 chip",
+      "your_turn": "Your turn",
+      "waiting": "Waiting to start",
+      "take_again": "Take to play again",
+      "must_take": "No chips left · take the card",
+      "last_pass": "{name} paid 1 chip to pass on {card}",
+      "last_take": "{name} took {card}",
+      "last_take_chips": "{name} took {card} · chips +{n}",
+      "card_points": "Cards: {n} pts",
+      "final_score": "Score: {n}",
+      "shared_win": "Shared win",
+      "match_ended": "Match ended",
+      "lowest_score": "Lowest score wins"
     },
-    "ui_code": "const BOARD = {\"mode\": \"thanks\", \"notes\": [1, 2, 3, 4, 6, 8, 10, 12, 15, 20, 25], \"symbols\": [\"◆\", \"●\", \"▲\", \"■\", \"✦\", \"⬟\", \"✚\", \"+2\", \"★\"]};\nconst WORDS = {\"title\": \"No Thanks!\", \"take\": \"Take\", \"skip\": \"Pass\", \"offer\": \"Card: {card} · Chips on card: {offer} · Your chips: {chips}\", \"winner\": \"Winner: {names}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"hand\": \"{name}: {cards}\", \"board_draw\": \"Draw\", \"activity_turn\": \"{name} to act\", \"chips\": \"Chips {n}\", \"points\": \"Points {n}\", \"balance\": \"Balance {n}\", \"offer_amount\": \"Bid {n}\", \"choose_bid\": \"Choose bid amount\", \"minimum_bid\": \"Minimum raise · {n}\", \"choose_note\": \"Select note {n}\", \"chips_on_card\": \"Chips on card · {n}\", \"deck_left\": \"Remaining · {n}\", \"row_label\": \"Row {n}\", \"final_round\": \"Final round\", \"property_sale\": \"Properties up for auction\", \"property_checks\": \"Checks up for grabs\", \"own_cards\": \"Your cards\", \"discard_luxury\": \"Choose a luxury to discard\", \"discard_card\": \"Discard card {n}\", \"day\": \"Round {n}\", \"offer_art\": \"Offer painting {card}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const noThanks = mode === 'thanks';\n    const color = mode === 'colors';\n    const property = mode === 'property';\n    const society = mode === 'society';\n    const cargo = mode === 'cargo';\n    const art = mode === 'art';\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selection = key === previous?.key ? previous.selection : 0;\n    let bid = key === previous?.key ? previous.bid : null;\n    if (event?.type === 'change' && event.id === 'bid') bid = Number(event.value);\n    if (active && society && /^note_\\d+$/.test(tap)) selection ^= 1 << Number(tap.slice(5));\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color = '#f7ead5') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,selected = false) =>\n      scene.pieces.push({id,type,board:'table',position:{x,y},text,selected});\n    const control = (id,label,move,disabled = false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const cardTarget = (id,x,y,aria_label,move,width = 45) => {\n      scene.targets.push({id,board:'table',position:{x,y},color:'#fde6a364',aria_label,\n        hit_area:{x:-width/2,y:-28,width,height:56}});\n      if (move) moves.set(id,move);\n    };\n    const winnerNames = view.winners.map(i => names[i]).join(' · ');\n    label('heading',t('title'),25,17,33);\n    label('turn_status',over ? (winnerNames ? t(noThanks ? 'winner' : 'winners',{names:winnerNames}) : t('board_draw')) :\n      t('activity_turn',{name:names[view.seat]}),25,62,19,'#bce0c9');\n    const totals = noThanks ? view.chips : color ? view.scores : property ? view.coins : view.cash;\n    names.forEach((name,i) => {\n      const x = 25 + (i%3)*210, y = 110 + Math.floor(i/3)*51;\n      const total = totals[i];\n      const extra = view.offers?.[i] ?? 0;\n      label('player_' + i,name,x,y,16,i === view.seat && !over ? '#ffd58e' : '#e8deca');\n      const balance = total == null || total < 0 ? '' : t(noThanks ? 'chips' : color ? 'points' : 'balance',{n:total});\n      label('total_' + i,[balance,extra ? t('offer_amount',{n:extra}) : ''].filter(Boolean).join(' · '),x,y+20,14,'#bce0c9');\n    });\n    const cards = (items,id,y,format,start = 64,step = 60) => items.forEach((card,i) => {\n      const style = format(card);\n      tile(id + '_' + i,style.type ?? 'card',start+(i%9)*step,y+Math.floor(i/9)*58,style.text);\n    });\n    const numericBid = (min,max) => {\n      if (!active || min > max) return;\n      const offer = Number.isInteger(bid) && bid >= min && bid <= max ? bid : min;\n      scene.controls.push({id:'bid',kind:'number',min,max,step:1,label:t('choose_bid'),value:offer});\n      control('submit_bid',t('bid',{number:offer}),{bid:offer});\n    };\n\n    if (noThanks) {\n      const amount = view.card;\n      if (amount) {\n        tile('lot','lot_card',311,360,String(amount));\n        label('lot_offer',t('chips_on_card',{n:view.offer}),25,288,18,'#ffe0a3');\n        label('reserve',t('deck_left',{n:view.left}),25,321,16,'#bce0c9');\n      }\n      view.cards.forEach((group,i) => {\n        const values = group.slice().sort((a,b)=>a-b).join(', ');\n        label('collection_' + i,names[i]+' · '+(values || '—'),25,483+i*23,15);\n      });\n      if (active) {\n        control('take',t('take'),{choice:'take'});\n        control('pass',t('skip'),{choice:'pass'},view.chips[view.seat] <= 0);\n      }\n    } else if (color) {\n      if (view.pending !== null) tile('picked','color_' + view.pending,576,278,BOARD.symbols[view.pending]);\n      label('reserve',t('deck_left',{n:view.remaining}),25,276,17,'#bce0c9');\n      if (view.final && !over) label('final',t('final_round'),264,276,16,'#ffd58e');\n      view.rows.forEach((row,i) => {\n        const y = 337+i*59;\n        label('row_' + i,t('row_label',{n:i+1}),26,y-11,16);\n        if (row === null) return;\n        cards(row,'row_card_'+i,y,card => ({type:'color_'+card,text:BOARD.symbols[card]}),230,62);\n        const option = active && view.choices.find(move => move.place === i || move.take === i);\n        if (option) control('row_action_' + i,t('place' in option ? 'placeCard':'takeRow',{number:i+1}),option);\n      });\n      if (active && view.choices.some(move => move.draw)) control('draw',t('drawCard'),{draw:true});\n    } else if (property) {\n      label('lot_heading',t(view.phase === 0 ? 'property_sale' : 'property_checks'),25,286,20,'#ffe0a3');\n      cards(view.market,'market',354,card=>({text:String(card)}));\n      if (view.hand.length) {\n        label('own_heading',t('own_cards'),25,417,19,'#ffe0a3');\n        cards(view.hand,'own',476,card=>({text:String(card)}));\n      }\n      if (view.phase === 0) {\n        numericBid(Math.max(...view.offers)+1,view.coins[view.seat]);\n        if (active) control('pass',t('pass'),{pass:true});\n      } else if (active) view.hand.forEach((card,i) =>\n        cardTarget('sell_'+card,64+i%9*60,476+Math.floor(i/9)*58,t('sell',{number:card}),{sell:card}));\n    } else if (society) {\n      if (view.faux) label('discard_label',t('discard_luxury'),25,276,18,'#ffe0a3');\n      else {\n        const luxury = view.card <= 10 ? String(view.card) : ['×2','×2','×2','÷2','−5','×'][view.card-11];\n        tile('lot','lot_card',319,341,luxury ?? '·');\n        label('high',t('offer_amount',{n:view.high}),25,281,18,'#ffe0a3');\n      }\n      const show = view.faux ? view.owned[view.seat].filter(card => card >= 1 && card <= 10) : view.hand;\n      show.forEach((card,i) => {\n        const index = BOARD.notes.indexOf(card);\n        const x = 43 + i*53, y = 477;\n        const id = view.faux ? 'discard_' + card : 'note_' + index;\n        tile('held_' + i,'note',x,y,String(card),!!(selection & (1<<index)) && !view.faux);\n        if (active) cardTarget(id,x,y,t(view.faux ? 'discard_card' : 'choose_note',{n:card}),\n          view.faux ? {discard:card} : null,46);\n      });\n      if (active && !view.faux) {\n        const sum = bits => BOARD.notes.reduce((total,n,i)=>bits & (1<<i) ? total+n : total,0);\n        const total = view.bid + sum(selection);\n        const available = view.hand.reduce((mask,n)=>mask | 1<<BOARD.notes.indexOf(n),0);\n        let best = null;\n        for (let bits = available; bits; bits = (bits-1)&available) {\n          const offer = view.bid + sum(bits);\n          if (offer > view.high && (best === null || offer < best.offer)) best = {bits,offer};\n        }\n        control('submit_notes',t('bid',{number:total}),{bid:selection},total <= view.high);\n        if (best !== null) control('minimum_bid',t('minimum_bid',{n:best.offer}),{bid:best.bits});\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (cargo) {\n      const format = card => ({type:'color_'+Math.floor(card/7),text:card === 35 ? '10' : String(Math.min(5,card%7))});\n      label('day',t('day',{n:view.day+1}),25,238,18,'#ffe0a3');\n      label('reserve',t('deck_left',{n:view.remaining}),194,238,16,'#bce0c9');\n      cards(view.lot,'lot',319,format);\n      view.ships.forEach((ship,i) => {\n        const y = 390+i*39;\n        label('ship_name_'+i,names[i],25,y-10,15);\n        ship.forEach((card,j) => tile('ship_'+i+'_'+j,'small_'+format(card).type,220+j*57,y,format(card).text));\n      });\n      if (view.phase === 0 && active) {\n        if (view.remaining && view.lot.length < view.maxLot) control('draw',t('drawCargo'),{draw:true});\n        if (view.lot.length) control('auction',t('auctionCargo'),{sell:true});\n      } else if (active) {\n        if (view.ships[view.seat].length+view.lot.length<=5) numericBid(view.bid+1,view.cash[view.seat]);\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (art) {\n      const format = card => ({type:'color_'+card%5,text:BOARD.symbols[card%5]+(1+Math.floor(card/5)%3)});\n      label('round',t('day',{n:view.round+1}),25,239,18,'#ffe0a3');\n      if (view.lot >= 0 && view.phase === 2) cards([view.lot],'lot',315,format);\n      view.pop.forEach((n,i) => label('artist_'+i,BOARD.symbols[i]+' '+n+' · '+view.market[i],28+i*120,366,17));\n      if (view.hand.length) cards(view.hand,'hand',461,format);\n      if (active) for (const option of view.choices) {\n        if (option.card !== undefined) {\n          const i = view.hand.indexOf(option.card);\n          if (i >= 0) cardTarget('card_'+option.card,64+i*60,461,t('offer_art',{card:format(option.card).text}),option);\n        } else if (option.bid !== undefined) control('bid_'+option.bid,t('bid',{number:option.bid}),option);\n        else if (option.pass) control('pass',t('pass'),option);\n      }\n    }\n    const move = active ? moves.get(tap) : null;\n    return {scene,local_state:{key,bid,selection},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"activity_turn\": \"{name} to act\", \"chips\": \"Chips {n}\", \"chips_on_card\": \"Chips on card · {n}\", \"deck_left\": \"Remaining · {n}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"winner\": \"Winner: {names}\", \"take\": \"Take card\", \"skip\": \"Pass · 1 chip\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting to start\", \"take_again\": \"Take to play again\", \"must_take\": \"No chips left · take the card\", \"last_pass\": \"{name} paid 1 chip to pass on {card}\", \"last_take\": \"{name} took {card}\", \"last_take_chips\": \"{name} took {card} · chips +{n}\", \"card_points\": \"Cards: {n} pts\", \"final_score\": \"Score: {n}\", \"shared_win\": \"Shared win\", \"match_ended\": \"Match ended\", \"lowest_score\": \"Lowest score wins\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const {players, view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = players.map(({name}) => {\n      const letters = Array.from(name);\n      return letters.length > 12 ? letters.slice(0, 11).join('') + '…' : name;\n    });\n    const over = state.status === 'over' || view.left === 0;\n    const ongoing = state.status === 'ongoing' && !over;\n    const active = ongoing && !state.replay && state.acting_for_player_index === view.seat;\n    const canPass = active && view.chips[view.seat] > 0;\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const ink = '#f7ead5';\n    const mint = '#bce0c9';\n    const gold = '#ffdb94';\n    const label = (id, text, x, y, font_size, color = ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n\n    let status = t('waiting');\n    if (over) {\n      if (view.winners.length > 1) status = t('shared_win');\n      else if (view.winners.length === 1) status = t('winner', {names: names[view.winners[0]]});\n      else status = t('match_ended');\n    } else if (ongoing) {\n      status = active ? t('your_turn') : t('activity_turn', {name: names[view.seat]});\n    }\n    label('turn_status', status, 14, 10, 24, gold);\n\n    if (view.card) {\n      scene.pieces.push({id: 'lot', type: 'lot_card', board: 'table', position: {x: 47, y: 72},\n        text: String(view.card), actions: []});\n      label('lot_offer', t('chips_on_card', {n: view.offer}), 93, 42, 19);\n      label('reserve', t('deck_left', {n: view.left}), 93, 64, 17, mint);\n      if (active) label('turn_help', t(canPass ? 'take_again' : 'must_take'), 93, 86, 16, gold);\n    } else if (over) {\n      label('scoring', t('lowest_score'), 14, 56, 18, mint);\n    }\n\n    if (view.last) {\n      const {seat, choice, card, offer} = view.last;\n      const key = choice === 'pass' ? 'last_pass' : offer ? 'last_take_chips' : 'last_take';\n      label('last_move', t(key, {name: names[seat], card, n: offer}), 14, 118, 17, mint);\n    }\n\n    view.cards.forEach((cards, seat) => {\n      const y = 147 + seat * 49;\n      const winner = over && view.winners.includes(seat);\n      const current = ongoing && view.seat === seat;\n      const chips = view.chips[seat];\n      const cardPoints = cards.reduce((total, card) => total + (cards.includes(card - 1) ? 0 : card), 0);\n      label('player_' + seat, (winner ? '★ ' : current ? '▸ ' : '') + names[seat],\n        14, y, 17, winner || current ? gold : ink);\n      if (!over || chips >= 0) {\n        label('points_' + seat, t(over ? 'final_score' : 'card_points', {n: over ? cardPoints - chips : cardPoints}),\n          190, y, 16, winner ? gold : ink);\n      }\n      if (chips >= 0) label('chips_' + seat, t('chips', {n: chips}), 312, y, 16, mint);\n      label('cards_' + seat, cards.slice(0, 12).join('  ') || '—', 14, y + 17, 16);\n      if (cards.length > 12) label('more_cards_' + seat, cards.slice(12).join('  '), 14, y + 32, 16);\n    });\n\n    if (active) {\n      scene.controls.push({id: 'take', kind: 'button', label: t('take')});\n      scene.controls.push({id: 'pass', kind: 'button', label: t('skip'), disabled: !canPass});\n    }\n    const tap = message.event?.type === 'tap' && message.event.id;\n    const choice = active && tap === 'take' ? 'take' : canPass && tap === 'pass' ? 'pass' : null;\n    return {scene, ...(choice ? {make_move: {choice}} : {})};\n  },\n};\n"
   }
 }

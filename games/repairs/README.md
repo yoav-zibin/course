@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### No Thanks! v2
+
+Export [pinned v1](https://buildplay.fun/games/c6544daa-49e9-4dab-91a1-7bf726630cdb/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `unit_tests.json`
+from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/c48cb0e/games/declarative/no_thanks.json).
+Write sorted two-space UTF-8 JSON and a final LF. Apply
+[no-thanks-v1.patch](no-thanks-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the board in the [authoring package](../declarative/no_thanks.json)
+with `python3 tools/build_archived_auction_games.py no_thanks`.
+
+The base game has three to seven seats, nine cards set aside, private chips,
+and an immediate repeat turn after taking a card. BuildPlay starts with the
+first seat. Equal lowest scores share the win. The board shows the price
+of passing, the previous move, and each player's final score on a compact
+table. [AMIGO rulebook](https://blog.amigo-spiele.de/content/ap/rule/02455-GB-AmigoRule.pdf)
+
 ### Dragon Dice v2
 
 Export [pinned v1](https://buildplay.fun/games/170b7b49-67c7-45a9-9eef-7a1710715a36/versions/1)
