@@ -11251,3 +11251,21 @@ even when a player can announce an ending or play a boat pair. BuildPlay keeps
 its two-seat, 40-point variant with one duo per turn, ordinary mermaid scoring,
 draws on equal totals and a 40-round cap.
 [Bombyx rulebook](https://studiobombyx.com/assets/SSAP_rulebook_EN-3.pdf).
+
+### Labyrinth v2
+
+Export [pinned v1](https://buildplay.fun/games/dc2e55be-db64-437f-aadc-b1a16e3efe4d/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules`
+as `ui_instructions.txt`. Use sorted two-space UTF-8 JSON, LF endings,
+and a final LF. Apply [labyrinth-v1.patch](labyrinth-v1.patch) with
+`patch -p1 --fuzz=0`. Rebuild the authoring package with
+`python3 tools/build_labyrinth.py`.
+
+The corridors render above the tile faces. Passive artwork leaves the
+insertion and walking targets available to the player. The board groups
+the spare tile and its rotation control, marks the blocked entrance and
+reachable tiles, and shows the active player, last action, and winner.
+BuildPlay uses the standard 7×7, 2–4-player, private ordered treasure race
+with numbered treasures, fixed starting seats, and a return-home finish.
+[Ravensburger rulebook](https://product-files.ravensburger.cloud/manuals/664586.pdf).
