@@ -3,6 +3,14 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Azul
+
+- **Azul v4.** Export [version 3](https://buildplay.fun/games/881012c7-c713-4dba-a617-0f7d9b82a48f/versions/3) as `piece_types.json`, `ui.js`, `viewport.json`.
+  Apply [azul-v3-player-repair.patch](azul-v3-player-repair.patch). Keep tile colors and marks readable in factories and on empty wall guides.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Dobutsu Shogi
 
 - **Dobutsu Shogi v5.** Export [version 4](https://buildplay.fun/games/2c52e88d-f9e7-4210-bb35-233c9d08ef64/versions/4) as `strings.json`, `translations.json`, `ui.js`.
