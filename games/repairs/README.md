@@ -9195,3 +9195,21 @@ JSON, LF endings and one final LF per file. Apply
 Waiting players, spectators and replay viewers see the current phase without
 instructions to act. The final replay frame shows the winner or draw alongside
 the move counter.
+
+### Relative Insanity v2
+
+Export [pinned v1](https://buildplay.fun/games/aa26b638-6c5c-40a2-b2e7-dac73d6b66e8/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from
+`declarative_ui` without `ui_code`, `translations.json` without synthesized
+English, `rules.txt` from `game_logic_rules`, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON and one final LF per
+file. Apply [relative-insanity-v1.patch](relative-insanity-v1.patch) with
+`patch -p1 --fuzz=0`. The complete authoring package is
+[relative_insanity.json](../declarative/relative_insanity.json).
+
+BuildPlay's three- or four-player variant uses six rounds of secret voting.
+The group with fewer votes scores when both choices receive votes and their
+counts differ. [PlayMonster's game](https://playmonster.com/wp-content/uploads/2018/06/RelativeInsanityRules.pdf)
+uses setup cards, punchlines, and a rotating judge. The board puts both legal
+vote cards next to the question, names the active player, confirms private
+votes, and explains scoring after each reveal.
