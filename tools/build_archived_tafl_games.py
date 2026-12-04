@@ -215,6 +215,18 @@ ALEA_TEXT = {
 }
 
 
+ARD_RI_INSTRUCTIONS = (
+    "Pick a ringed piece, then tap a legal dot or drag the selected piece there. The dark attackers move first. The king escapes at a gold corner.",
+    "Elige una pieza con un aro. Toca un punto permitido o arrastra la pieza seleccionada hasta él. Los atacantes oscuros empiezan. El rey escapa por una esquina dorada.",
+    "Choisissez une pièce cerclée, puis touchez un point autorisé ou glissez-y la pièce choisie. Les attaquants foncés commencent. Le roi s’échappe par un coin doré.",
+    "Wähle eine umringte Figur und tippe auf einen erlaubten Punkt oder ziehe die Figur dorthin. Die dunklen Angreifer beginnen. Der König entkommt über eine goldene Ecke.",
+    "Escolha uma peça com aro, depois toque num ponto válido ou arraste a peça selecionada até lá. Os atacantes escuros começam. O rei escapa por um canto dourado.",
+    "选择带圆环的棋子，再点击合法落点或将选中的棋子拖到该处。深色进攻方先行。国王抵达金色角格即可逃脱。",
+    "घेरे वाली गोटी चुनें, फिर वैध बिंदु पर टैप करें या चुनी हुई गोटी वहाँ खींचें। गहरे रंग के आक्रमणकारी पहले चलते हैं। राजा सुनहरे कोने से निकलता है।",
+    "اختر قطعة محاطة بحلقة، ثم اضغط على نقطة متاحة أو اسحب القطعة المحددة إليها. يبدأ المهاجمون ذوو القطع الداكنة. يهرب الملك عبر ركن ذهبي.",
+)
+
+
 def escapes(size, mode):
     if mode in {"dux", "knights"}:
         return []
@@ -233,16 +245,19 @@ def build(kind, package, source):
     settings = {"size": size, "unit": unit, "marked": escapes(size, mode),
                 "throne": None if mode == "dux" else size * size // 2}
     gwyddbwyll = kind == "gwyddbwyll"
-    compact_tafl = kind in {"brandubh", "fidchell"}
+    ard_ri = kind == "ard_ri"
+    compact_tafl = kind in {"brandubh", "fidchell", "ard_ri"}
     alea = kind == "alea_evangelii"
     custom = gwyddbwyll or compact_tafl or alea
     text = TEXT
     if custom:
-        source_kind = "brandubh" if compact_tafl else kind
+        source_kind = "brandubh" if compact_tafl and not ard_ri else kind
         source = (PACKAGES / f"{source_kind}_ui.js").read_text(encoding="utf-8")
         text = {**{key: TEXT[key] for key in ("board_draw", "board_finished", "tafl_from", "tafl_to")},
                 **(ALEA_TEXT if alea else BRANDUBH_TEXT if compact_tafl else GWYDDBWYLL_TEXT)}
-        width, height = size * unit + 56, size * unit + 174
+        if ard_ri:
+            text["board_waiting"] = GWYDDBWYLL_TEXT["board_waiting"]
+        width, height = size * unit + 56, size * unit + (192 if ard_ri else 174)
     if mode in {"dux", "knights"}:
         settings["preset"] = mode
     selector = package["declarative_ui"]["strings"]
@@ -259,9 +274,14 @@ def build(kind, package, source):
                 package["translations"][loc]["game_ui_rules"] = INSTRUCTIONS[i]
     if not custom and mode not in {"dux", "knights"}:
         package["ui_instructions"] = INSTRUCTIONS[0]
+    if ard_ri:
+        package["ui_instructions"] = ARD_RI_INSTRUCTIONS[0]
+        for loc, instructions in zip(LOCALES[1:], ARD_RI_INSTRUCTIONS[1:]):
+            package["translations"][loc]["game_ui_rules"] = instructions
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": width, "height": height, "camera_controls": compact_tafl or size >= 11},
+        "viewport": {"width": width, "height": height, "camera_controls": compact_tafl or size >= 11,
+                     **({"camera_enabled": True} if ard_ri else {})},
         "boards": [
             {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": "#332e32", "line_color": "#332e32"},

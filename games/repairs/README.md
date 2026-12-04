@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Ard Ri v2
+
+Export [pinned v1](https://buildplay.fun/games/00e49502-f229-494d-85a6-14f4680a3f8e/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export translations without synthesized English as `translations.json`,
+the stored examples and schemas as `unit_tests.json`, and the published
+instructions as `ui_instructions.txt`. Use sorted two-space UTF-8 JSON,
+LF line endings and one final LF per file. Apply
+[ard-ri-v1.patch](ard-ri-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/ard_ri.json) with
+`python3 tools/build_archived_tafl_games.py ard_ri`.
+
+BuildPlay uses 16 attackers against eight defenders and their king, rook-like
+slides, corner escape, and capture of the surrounded king, with the board edge
+counting as one blocked side. [Chess & Tafl](https://afrochess.co.za/hnefatafl/ard-ri/rules/)
+documents a one-step corner-escape reconstruction with the same opening.
+The [World Tafl Federation](https://aagenielsen.dk/TaflRulesEnglish.pdf#page=1)
+documents a throneless edge-escape edition.
+
+The board shows eligible pieces and their destinations, last move and captures,
+and the reason play ended. A side out of legal moves loses even on move 160.
+
 ### Risk Legacy v2
 
 Export [pinned v1](https://buildplay.fun/games/9aedcd07-873f-486d-b9f6-0f582645eb46/versions/1)
