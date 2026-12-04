@@ -45,6 +45,22 @@ def test_finished_offline_save_syncs_a_computer_winner(api: Api):
     assert api.ok("GET", "/matches", as_user=owner)[0]["outcome"] == value["outcome"]
 
 
+def test_resigned_computer_save_preserves_moves_and_stays_finished(api: Api):
+    owner = api.new_user("Owner")
+    original = snapshot(owner, "bundled-tictactoe", kind="computer", turns=2)
+    saved = sync(api, owner, original)
+    assert saved.status_code == 200, saved.text
+    result = {**original, "status": "over", "turn_of_player_indices": None,
+              "end_reason": "player_left", "outcome": {"kind": "loss"}}
+    reply = sync(api, owner, result, saved.json()["cloud_revision"])
+    assert reply.status_code == 200, reply.text
+    assert reply.json()["end_reason"] == "player_left"
+    assert reply.json()["outcome"] == {"kind": "loss"}
+    assert reply.json()["single_player_state"]["moves"] == original["moves"]
+    assert sync(api, owner, result, saved.json()["cloud_revision"]).status_code == 200
+    assert sync(api, owner, original, reply.json()["cloud_revision"]).status_code == 409
+
+
 @pytest.mark.parametrize("kind", ["computer", "pass_and_play"])
 def test_private_offline_turns_save_and_restore_only_for_owner(api: Api, kind):
     owner, other = api.new_user("Owner"), api.new_user("Other")

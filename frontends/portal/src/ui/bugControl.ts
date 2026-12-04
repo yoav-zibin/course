@@ -3,6 +3,8 @@ import {setBugPosition} from './bugPosition';
 import type {MatchHistoryControls} from './matchHistory';
 export type BugButtonProps={
   onMenuPress?:()=>void;
+  onBack?:()=>void;
+  alignHeader?:boolean;
   menuExpanded?:boolean;
   history?:MatchHistoryControls;
   matchStatus?:string;

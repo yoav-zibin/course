@@ -67,7 +67,7 @@ function AppLoginHandoff({session, accountName, onLogin, complete}: {
   </Card>;
 }
 
-function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,history}: {p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController}) {
+function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,history,backAction}: {p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController;backAction:React.RefObject<()=>void>}) {
   const {width,height} = useWindowDimensions();
   const fittedBoard=boardVisible&&!p.selectedMatch?.awaitingHandoff;
   const backgammonStage=fittedBoard&&p.selectedMatch?.game_id===BACKGAMMON_GAME_ID;
@@ -117,6 +117,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   };
   const clearInvite = () => {navigation.current++; acceptingInvite.current=''; setPendingInvite(''); setInvitePreview(null);};
   const navigate = (next: Screen) => {onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
+  backAction.current=()=>navigate('matches');
   const openGame = async (id: string) => {clearInvite();setScreen('games');writeRoute(`game=${encodeURIComponent(id)}`);await p.actions.selectGame(id);};
   const showSelectedMatch = (id:string,randomOpponent=false) => {clearInvite();setScreen('matches');writeRoute(randomOpponent?'matches':`match=${encodeURIComponent(id)}`);};
   const openMatch = async (id: string) => {
@@ -381,11 +382,19 @@ export default function App() {
     return()=>{active=false;resume.remove();clearInterval(timer);};
   },[localOnly,p.ready,p.network,p.baseUrl,p.account?.id,p.account?.password,p.accounts,p.locale]);
   const history=useMatchHistory(p);
+  const backAction=useRef<()=>void>(()=>{});
   const [menuMatch,setMenuMatch]=useState<string|null>(null);
   const [focusedMatch,setFocusedMatch]=useState<string|null>(null);
   const match=p.selectedMatch;
   const boardVisible=Boolean(p.ready&&match&&match.status!=='waiting_for_players'&&match.end_reason!=='rematch_declined');
   const matchKey=JSON.stringify([p.baseUrl,p.account?.id,match?.id]);
+  const [paintedTurn,setPaintedTurn]=useState<{key:string; seats:number[]|null}|null>(null);
+  const onScene=useCallback<MatchHistoryController['onScene']>((scene,applied)=>{
+    history.onScene(scene,applied);
+    if(applied.replay)return;
+    const seats=applied.turn_of_player_indices??null;
+    setPaintedTurn(previous=>previous?.key===matchKey&&String(previous.seats)===String(seats)?previous:{key:matchKey,seats});
+  },[history.onScene,matchKey]);
   const matchMenuOpen=boardVisible&&menuMatch===matchKey;
   const matchFocused=boardVisible&&focusedMatch===matchKey;
   useEffect(()=>{setMenuMatch(null);setFocusedMatch(null);},[matchKey]);
@@ -395,8 +404,9 @@ export default function App() {
     setFocusedMatch(matchFocused?null:matchKey);
     recordDiagnosticEvent('match_focus',{expanded:!matchFocused});
   },[history.stopPlayback,matchFocused,matchKey]);
-  const turnNames=match?.turn_of_player_indices?.map(index=>{
-    const player=match.players.find(seat=>seat.player_index===index);
+  const turnSeats=paintedTurn?.key===matchKey?paintedTurn.seats:match?.turn_of_player_indices;
+  const turnNames=turnSeats?.map(index=>{
+    const player=match?.players.find(seat=>seat.player_index===index);
     return player?.name||(player?.user_id?p.profiles[player.user_id]?.display_name:undefined)||
       copyText(player?.kind==='computer'?'Computer {v0}':'Player {v0}',{v0:index+1});
   })?.join(', ');
@@ -408,10 +418,11 @@ export default function App() {
     <SafeAreaProvider>
       <ErrorBoundary>
         {EmbeddedGameHost&&embedded?<EmbeddedGameHost spec={JSON.parse(embedded.textContent||'null')}/>:
-          <PortalApp p={p} boardVisible={boardVisible} matchFocused={matchFocused} matchMenuOpen={matchMenuOpen} onCloseMatchMenu={()=>setMenuMatch(null)} history={history}/>}
+          <PortalApp p={p} boardVisible={boardVisible} matchFocused={matchFocused} matchMenuOpen={matchMenuOpen} onCloseMatchMenu={()=>setMenuMatch(null)} history={{...history,onScene}} backAction={backAction}/>}
       </ErrorBoundary>
       <BugReporter key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
-      <BugButton onMenuPress={boardVisible&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
+      <BugButton alignHeader={!boardVisible&&!embedded} onMenuPress={boardVisible&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
+        onBack={boardVisible&&!embedded?()=>backAction.current():undefined}
         focused={matchFocused} matchStatus={matchStatus} onToggleFocus={boardVisible&&!embedded?toggleMatchFocus:undefined}
         history={boardVisible&&!embedded?{...history.controls,disabled:history.controls.disabled||matchMenuOpen}:undefined}/>
     </SafeAreaProvider>

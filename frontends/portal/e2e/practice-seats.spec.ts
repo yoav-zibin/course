@@ -136,6 +136,9 @@ test('clicking a scene action submits edits made in browser text fields',async({
   await page.getByRole('textbox',{name:'Second answer'}).fill('beta');
   await page.getByRole('button',{name:'Send answers'}).click();
   await expect.poll(async()=> (await savedMatch(page,id))?.move_count).toBe(1);
+  await page.getByTestId('match-back-button').click();
+  await expect(page).toHaveURL(/#matches$/);
+  expect((await savedMatch(page,id))?.move_count).toBe(1);
 });
 
 test('fixed-count and solo games skip the selector and mixed games default above one',async({page})=>{
@@ -186,6 +189,7 @@ test('computer batch playback keeps the full host queue outside the twelve-entry
     new MutationObserver(()=>{const labels=[...document.querySelectorAll('[data-testid="game-stage"] svg text')];const n=Number(labels.find(node=>node.textContent?.startsWith('Accepted step '))?.textContent?.slice(14)),history=Number(labels.find(node=>node.textContent?.startsWith('Reducer history '))?.textContent?.slice(16)),seen=(window as any).__batchPaint;if(Number.isInteger(n)&&n!==seen.at(-1)?.n)seen.push({n,history});}).observe(document.body,{subtree:true,childList:true,characterData:true});
   });
   await page.getByRole('button',{name:'Advance',exact:true}).click();
+  await expect(page.getByTestId('history-status')).toHaveText(/Current turn · Computer 2/);
   // Every accepted frame includes the package's settle/turn pause, so the
   // complete ordered batch can outlast the usual five-second UI assertion.
   await expect(page.getByText('Accepted step 13',{exact:true})).toBeVisible({timeout:20000});
@@ -194,6 +198,10 @@ test('computer batch playback keeps the full host queue outside the twelve-entry
   expect(frames.every(frame=>frame.history<=12)).toBe(true);
   const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
   expect((await savedMatch(page,id)).moves).toHaveLength(13);
+  await ensureMatchMenuOpen(page);
+  await page.getByRole('button',{name:'Resign',exact:true}).click();
+  await page.getByRole('dialog',{name:'Resign this match?'}).getByRole('button',{name:'Resign',exact:true}).click();
+  await expect.poll(()=>savedMatch(page,id)).toMatchObject({status:'over',outcome:{kind:'loss'},turn_of_player_indices:null,move_count:13});
 });
 
 test('pass-and-play replay keeps each private hand attributed to its frame viewer after reload',async({page,isMobile},info)=>{

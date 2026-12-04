@@ -82,7 +82,7 @@ export function Dialog({visible,title,children,onClose,onDismiss,wide,reporting,
           <DialogContent title={title} onClose={onClose} wide={wide} avoidKeyboard={reporting} bottomClearance={bottomClearance}>{children}</DialogContent>
         </View>
         {Platform.OS!=='web'&&report&&!reporting&&<View style={[StyleSheet.absoluteFill,{zIndex:2147483646,elevation:99}]}>{report.content}</View>}
-        {Platform.OS!=='web'&&<BugButton/>}
+        {Platform.OS!=='web'&&!reporting&&!report&&<BugButton/>}
       </View>
     </NativeGestureRoot>
   </Modal>;

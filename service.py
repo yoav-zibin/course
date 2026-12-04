@@ -2985,6 +2985,8 @@ class GamePlatform:
                     raise ConflictError("single-player cloud revision changed; preserve and resolve the local branch")
                 if previous.single_player_state is not None:
                     old = previous.single_player_state
+                    if old.get("end_reason") == "player_left":
+                        raise ConflictError("a resigned computer match cannot change")
                     if (old["players"] != snapshot["players"]
                             or old["created_at"] != snapshot["created_at"]
                             or snapshot["moves"][:len(old["moves"])] != old["moves"]):
@@ -3008,7 +3010,8 @@ class GamePlatform:
                                              frozenset(snapshot["initialTurn"])),
                 turn_of_player_indices=(None if snapshot["turn_of_player_indices"] is None else
                                          frozenset(snapshot["turn_of_player_indices"])),
-                end_reason="finished" if snapshot["status"] == "over" else None,
+                end_reason=("player_left" if snapshot.get("end_reason") == "player_left"
+                            else "finished" if snapshot["status"] == "over" else None),
                 outcome=snapshot.get("outcome"),
                 moves=save_moves(snapshot, caller_id, created),
                 hidden_for_user_ids=frozenset(), created_at=created, updated_at=self._clock(),

@@ -135,7 +135,11 @@ def validate_save(value, owner, game):
                 or not 0 <= move["player_index"] < len(players)):
             raise ValueError("invalid move history")
         turn(move.get("next_turn_player_indices"))
-    if history and history[-1].get("next_turn_player_indices") != value.get("turn_of_player_indices"):
+    resigned = value.get("end_reason") == "player_left"
+    if resigned and (kind != "computer" or status != "over" or outcome != {"kind": "loss"}):
+        raise ValueError("resignation requires a finished computer match with a loss")
+    if (history and history[-1].get("next_turn_player_indices") != value.get("turn_of_player_indices")
+            and not resigned):
         raise ValueError("last recorded move and current turn disagree")
     seed = value.get("practiceSeed")
     if type(seed) is not int or not 0 <= seed <= 0xffffffff:

@@ -12,9 +12,10 @@ import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 /** A manual popover participates in the browser top layer. A z-index alone
  * cannot rise above fullscreen content or a modal dialog. */
-export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,focused=false,onToggleFocus}:BugButtonProps={}){
   const [host,setHost]=useState<HTMLDivElement|null>(null);
   const [modalOpen,setModalOpen]=useState(false);
+  const [reportOpen,setReportOpen]=useState(false);
   const insets=useSafeAreaInsets(),saved=useBugPosition();
   const viewport=()=>({width:Math.min(window.visualViewport?.width??window.innerWidth,document.documentElement.clientWidth||window.innerWidth),height:window.visualViewport?.height??window.innerHeight,
     x:window.visualViewport?.offsetLeft??0,y:window.visualViewport?.offsetTop??0});
@@ -24,7 +25,8 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
   const size=docked?matchDockSize(screen.width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
   const bounds=bugBounds(screen.width,screen.height,insets,screen,size);
-  const point=resolveBugPoint(docked?null:saved,bounds);
+  const defaultHeaderPoint={x:bounds.left,y:Math.min(bounds.bottom,bounds.top+14)};
+  const point=alignHeader&&!grouped&&!saved?defaultHeaderPoint:resolveBugPoint(docked?null:saved,bounds);
   const buttons=docked&&history?historyButtons({...history,disabled:history.disabled||modalOpen}):[];
   const current=useRef({bounds,point});current.current={bounds,point};
   const drag=useRef<{id:number;start:BugPoint;origin:BugPoint;next?:BugPoint}|null>(null),suppressClick=useRef(false);
@@ -41,7 +43,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
   }
   useLayoutEffect(()=>{
     if(!drag.current?.next)moveControl(point);
-  },[host,point.x,point.y]);
+  },[host,point.x,point.y,reportOpen]);
   useEffect(()=>()=>dragFrames.finish('cancelled'),[dragFrames]);
   useEffect(()=>{
     const resized=()=>setScreen(viewport());
@@ -53,6 +55,7 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
     Object.assign(node.style,{position:'fixed',inset:'0',width:'100%',height:'100%',margin:'0',padding:'0',border:'0',background:'transparent',pointerEvents:'none',zIndex:'2147483647',overflow:'visible'});
     const place=(promote=false)=>{
       const modals=Array.from(document.querySelectorAll('dialog[open]')).filter(dialog=>{try{return dialog.matches(':modal');}catch{return true;}});
+      setReportOpen(modals.some(dialog=>dialog.hasAttribute('data-bug-report-dialog')));
       setModalOpen(modals.length>0||Boolean(document.querySelector('[role="dialog"][aria-modal="true"]')));
       // Modal dialogs make outside descendants inert, so the control must move
       // inside the active modal as well as rise in the browser top layer.
@@ -115,13 +118,14 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
     },
     onClick:(event:React.MouseEvent<HTMLButtonElement>)=>{if(disabled||suppressClick.current&&event.detail!==0){suppressClick.current=false;event.preventDefault();event.stopPropagation();return;}activate();},
   });
-  const slotWidth=matchDockButtonWidth(controlWidth,buttons.length+2+Number(Boolean(onMenuPress)));
+  const slotWidth=matchDockButtonWidth(controlWidth,buttons.length+2+Number(Boolean(onMenuPress))+Number(Boolean(onBack)));
   const buttonStyle:React.CSSProperties={flex:docked?'0 0 auto':1,width:docked?slotWidth:undefined,minWidth:0,height:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
-  return host?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
+  return host&&!reportOpen?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
     style={{position:'absolute',top:0,left:0,width:controlWidth,height:controlHeight,boxSizing:'border-box',display:'flex',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto',zIndex:2147483647}}>
     <button type="button" data-testid="bug-report-button" aria-label={bugButtonLabel()} title={bugButtonLabel()} {...pointerHandlers(openBugReport)} style={buttonStyle}><BugGlyph/></button>
     {onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(()=>toggleFocusFromButton(focused,onToggleFocus))} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
     {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
+    {docked&&onBack&&<button type="button" data-testid="match-back-button" aria-label={copyText('Back to matches')} title={copyText('Back to matches')} disabled={modalOpen} {...pointerHandlers(onBack,modalOpen)} style={buttonStyle}><span aria-hidden="true" style={{fontSize:22,color:'#d7e0ed'}}>‹</span></button>}
     {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}><HistoryGlyph kind={control.kind}/></button>)}
     {docked&&matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,fontSize:13,lineHeight:'16px',textAlign:'right',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{matchStatus}</span>}

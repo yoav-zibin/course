@@ -216,7 +216,7 @@ export function presentationSteps(previous: StateMessage | null, next: StateMess
   if (!previous || previous.replay || next.replay || !Number.isSafeInteger(previous.move_count)
     || !Number.isSafeInteger(next.move_count) || next.move_count! <= previous.move_count! + 1
     || !Array.isArray(next.presentation_history)) return [];
-  const observations = next.presentation_history as {view: unknown; move_count: number; last_move_player_index?: number | null}[];
+  const observations = next.presentation_history as {view: unknown; move_count: number; last_move_player_index?: number | null; turn_of_player_indices?: number[] | null}[];
   const ordered = observations.filter(item => item && Number.isSafeInteger(item.move_count)
     && item.move_count > previous.move_count! && item.move_count < next.move_count!)
     // A local turn can contain the human action plus up to 200 computer moves.
@@ -224,5 +224,7 @@ export function presentationSteps(previous: StateMessage | null, next: StateMess
   if (ordered.length !== next.move_count!-previous.move_count!-1 || ordered.some((item,index)=>item.move_count!==previous.move_count!+index+1))return [];
   return ordered.map(item=>({...next,view:item.view as StateMessage['view'],state:item.view as StateMessage['state'],
     move_count:item.move_count,last_move_player_index:item.last_move_player_index,acting_for_player_index:null,status:'ongoing',
+    turn_of_player_indices:item.turn_of_player_indices??next.turn_of_player_indices,
+    turn_of_player_index:item.turn_of_player_indices?.[0]??next.turn_of_player_index,
     presentation_history:observations.filter(observation=>observation.move_count<=item.move_count).slice(-12)}));
 }

@@ -1340,6 +1340,7 @@ export class PortalStore {
   private observePracticeTurn(next:LocalMatch) {
     if(next.localMode==='computer')this.observations.set(next.id,(next.moves||[]).slice(-(LOCAL_COMPUTER_MOVE_LIMIT+1)).map(move=>({
       view:move.new_state,move_count:move.move_number,last_move_player_index:move.player_index,
+      turn_of_player_indices:move.next_turn_player_indices,
     })));
   }
   private async saveDeviceTurns(repository:AccountRepository,owner:string) {
@@ -1443,6 +1444,24 @@ export class PortalStore {
     if(!this.localOnly&&this.state.account&&isOnline())void this.sync().catch(()=>{});
   }
   async revealLocal() { if (this.currentLocalTurnFeedback()) return; const id = this.state.selectedMatch?.id; if (!id) return; await this.repository.mutate(this.identity(), data => { if (data.local[id]) {data.local[id].awaitingHandoff = false;data.local[id].local_revision = localRevision(data.local[id])+1;data.local[id].cloud_pending=true;} }); await this.reloadData(); if (!this.localOnly && this.state.account && isOnline()) void this.sync().catch(() => {}); }
+  async resignPractice(id: string) {
+    const guard=this.capture(),owner=this.identity(),selection=this.selection;
+    await this.flushDeviceTurns();
+    guard();
+    const data=await this.repository.mutate(owner,data=>{
+      guard();
+      const match=data.local[id];
+      if (selection!==this.selection||this.state.selectedMatch?.id!==id||
+          !match||singlePlayerKind(match)!=='computer'||match.status!=='ongoing')
+        throw new Error(copyText('Choose an ongoing match against the computer.'));
+      data.local[id]={...match,status:'over',outcome:{kind:'loss'},end_reason:'player_left',
+        turn_of_player_indices:null,local_revision:localRevision(match)+1,cloud_pending:true};
+      return data;
+    });
+    guard();
+    this.publishData(data);
+    if (!this.localOnly&&this.state.account&&isOnline()) void this.sync().catch(()=>{});
+  }
   async removeSavedMatch(id: string, expected: Match) {
     const guard=this.capture(),owner=this.identity(),token=this.selection;
     await this.repository.mutate(owner,data=>{
@@ -1582,7 +1601,7 @@ export class PortalStore {
     matchAction: (action: 'join' | 'start' | 'leave' | 'rematch' | 'decline-rematch' | 'maybeLeave' | 'playerLeft' | 'invite-opponent', body?: any) => this.perform(() => this.matchAction(action, body)), removePlayer: (id: string) => this.perform(() => this.removePlayer(id)),
     leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)),
     startPractice: (id: string, options?: PracticeOptions) => this.perform(() => this.startPractice(id, options)), practiceMove: (move:any,options?:{waitForSave?:boolean}) => this.perform(() => this.practiceMove(move,options),false), localTurnFeedback: () => this.currentLocalTurnFeedback(), dismissLocalTurnFeedback: () => this.dismissLocalTurnFeedback(),
-    revealLocal: () => this.perform(() => this.revealLocal()), deleteLocal: (id: string) => this.perform(() => this.deleteSinglePlayer(id)), removeSavedMatch: (id: string, expected: Match) => this.perform(() => this.removeSavedMatch(id,expected)),
+    revealLocal: () => this.perform(() => this.revealLocal()), resignPractice: (id: string) => this.perform(() => this.resignPractice(id)), deleteLocal: (id: string) => this.perform(() => this.deleteSinglePlayer(id)), removeSavedMatch: (id: string, expected: Match) => this.perform(() => this.removeSavedMatch(id,expected)),
     loadHistory: () => this.perform(() => this.loadHistory()), replay: (index: number | null) => this.perform(() => this.replay(index), false), presentationMessage: () => this.presentationMessage(), presentationHistory: () => this.presentationHistory(),
     saveGame: (id: string, saved: boolean) => this.perform(async () => { await this.request(saved ? 'PUT' : 'DELETE', `${this.paginated ? '/v2' : ''}/users/me/saved-games/${encodeURIComponent(id)}`); await this.list('savedGames'); }),
     openInvite: (token: string) => this.perform(() => this.openInvite(token)),

@@ -14,19 +14,20 @@ import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,matchControlsSize,matchDock
 import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
 import {protectBugControlGesture} from '../platform/legacy';
 import {createBugGestureProtection} from './bugGestureProtection';
-export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,focused=false,onToggleFocus}:BugButtonProps={}){
   const insets=useSafeAreaInsets(),{width,height}=useWindowDimensions(),saved=useBugPosition();
   const grouped=Boolean(onToggleFocus),docked=grouped&&!focused,compact=matchControlsSize(width,insets);
   const size=docked?matchDockSize(width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
   const bounds=bugBounds(width,height,insets,undefined,size);
-  const point=resolveBugPoint(docked?null:saved,bounds);
+  const defaultHeaderPoint={x:bounds.left,y:Math.min(bounds.bottom,bounds.top+14)};
+  const point=alignHeader&&!grouped&&!saved?defaultHeaderPoint:resolveBugPoint(docked?null:saved,bounds);
   const translation=useSharedValue(point);
   const limits=useSharedValue(bounds);
   const origin=useSharedValue(point);
   const dragging=useSharedValue(false);
   const buttons=docked&&history?historyButtons(history):[];
-  const fixedSlots=grouped?2+Number(docked&&Boolean(onMenuPress)):1;
+  const fixedSlots=grouped?2+Number(docked&&Boolean(onMenuPress))+Number(docked&&Boolean(onBack)):1;
   const slots=fixedSlots+buttons.length;
   const slotWidth=docked?matchDockButtonWidth(controlWidth,slots):(controlWidth-2)/slots;
   const buttonHeight=controlHeight-2;
@@ -138,6 +139,9 @@ export function BugButton({onMenuPress,menuExpanded=false,history,matchStatus,fo
       onPress={()=>toggleFocusFromButton(focused,onToggleFocus)} style={buttonStyle} testID="match-focus-button"><FocusGlyph focused={focused}/></Pressable>}
     {docked&&onMenuPress&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={copyText('Match menu')} accessibilityState={{expanded:menuExpanded}}
       onPress={onMenuPress} style={buttonStyle} testID="match-menu-button"><MenuGlyph/></Pressable>}
+    {docked&&onBack&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={copyText('Back to matches')} onPress={onBack} style={buttonStyle} testID="match-back-button">
+      <Text accessible={false} style={{fontSize:22,color:'#d7e0ed'}}>‹</Text>
+    </Pressable>}
     {buttons.map(control=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled}} disabled={control.disabled}
       onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),control.disabled&&styles.disabled]} testID={control.id}><HistoryGlyph kind={control.kind}/></Pressable>)}
     {docked&&matchStatus&&<Text testID="history-status" pointerEvents="none" accessibilityLiveRegion="polite" numberOfLines={2} style={styles.historyStatus}>{matchStatus}</Text>}
