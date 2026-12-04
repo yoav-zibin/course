@@ -3,6 +3,20 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Patolli v11, Riichi Mahjong v14, Hong Kong Mahjong v15, and Biriba v2
+
+- Export [version 10](https://buildplay.fun/games/b3ed58bc-d084-409d-b8d7-1a8a905fd222/versions/10) as `server.js`.
+  Apply [patolli-v10-rules.patch](patolli-v10-rules.patch). Randomize the opening toss using the match seed.
+- Export [version 13](https://buildplay.fun/games/e370e114-3822-4aa3-b760-f84b89f651f5/versions/13) as `server.js`.
+  Apply [riichi-mahjong-v13-rules.patch](riichi-mahjong-v13-rules.patch). Use the correct tile wall, dora and fu, and prioritize winning claims.
+- Export [version 14](https://buildplay.fun/games/db333716-cdc9-442f-aa4d-6e2f3899ffbd/versions/14) as `server.js` and `unit_tests.json`.
+  Apply [hong-kong-mahjong-v14-rules.patch](hong-kong-mahjong-v14-rules.patch). Prioritize claims and complete four hands.
+- Export [version 1](https://buildplay.fun/games/0724bf6d-aa80-4dcb-a94d-c1492c9476c4/versions/1) as `server.js` and `unit_tests.json`.
+  Apply [biriba-v1-rules.patch](biriba-v1-rules.patch). Keep a finished draw terminal.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
+each patch with `patch -p1` in its own export directory.
+
 ### Continental Rummy v2
 
 Export [pinned v1](https://buildplay.fun/games/afe65585-b7ec-4943-bce8-607fe6505a4a/versions/1)
