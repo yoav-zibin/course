@@ -3,6 +3,20 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Chickenfoot, Nine Men's Morris, Sebastopol, Bid Euchre
+
+- **Chickenfoot v14.** Export [version 13](https://buildplay.fun/games/bd04e481-919c-4a25-8f17-81921e5d5fbf/versions/13) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [chickenfoot-v13-player-repair.patch](chickenfoot-v13-player-repair.patch). Show eligible ends and explain the opening restriction before drawing or passing.
+- **Nine Men's Morris v6.** Export [version 5](https://buildplay.fun/games/981859e6-a0e8-48e2-9814-bcbe0ca3806f/versions/5) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [nine-mens-morris-v5-player-repair.patch](nine-mens-morris-v5-player-repair.patch). Name the mill capture and its board point in live play and history.
+- **Sebastopol v9.** Export [version 8](https://buildplay.fun/games/f06011b5-3444-4a20-af9d-83eac8d9de25/versions/8) as `server.js`, `strings.json`, `translations.json`, `ui.js`, `unit_tests.json`.
+  Apply [sebastopol-v8-player-repair.patch](sebastopol-v8-player-repair.patch). Record and display the last public play or pass, including seat and arm.
+- **Bid Euchre v5.** Export [version 4](https://buildplay.fun/games/991a0540-4850-4a21-a0af-f2b822cc7663/versions/4) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [bid-euchre-v4-player-repair.patch](bid-euchre-v4-player-repair.patch). Give the bidder and contract separate lines so both remain readable.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Dead Man's Draw v2
 
 Export [pinned v1](https://buildplay.fun/games/62779de1-98dc-4497-95dd-ffa0cbbe1364/versions/1)
