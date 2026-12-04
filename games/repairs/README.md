@@ -8979,3 +8979,23 @@ the active player sees their available coins. The compact board groups equal
 cards, marks available buys and gains, and shows the latest action and final
 score breakdown. [Dominion Second Edition rulebook](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf) ·
 [Empires expansion rulebook](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-Empires.pdf)
+
+### Calabresella v2
+
+Export [pinned v1](https://buildplay.fun/games/a81c0177-aaec-40c2-b132-ef96b0bde9ea/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, `rules.txt`
+from `game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Export `translations.json` without synthesized English and `tutorial.json`
+with `html` and `text` from the published tutorial. Export `unit_tests.json`
+from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/calabresella.json).
+Use sorted, two-space UTF-8 JSON and one final LF per file. Apply
+[calabresella-v1.patch](calabresella-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the authored UI with `python3 tools/build_archived_trick_games.py calabresella`.
+
+BuildPlay starts directly at the four-card monte exchange with a fixed soloist
+and two defenders. The board explains discards and following suit, groups and
+ranks the hand, shows actual card points for each side, and preserves the latest
+completed trick for review. The computer keeps stronger cards when discarding.
+The deal, legal plays, scoring, and settlement retain the one-deal Solo
+variant. [Pagat rules](https://www.pagat.com/tressette/calabresella.html)
+· [Treccani historical rules](https://www.treccani.it/enciclopedia/giuoco_%28Enciclopedia-Italiana%29/)
