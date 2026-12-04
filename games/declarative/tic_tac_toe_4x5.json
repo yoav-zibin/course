@@ -1,309 +1,482 @@
 {
-  "name": "Tic-tac-toe (4×5)",
-  "description": "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.",
-  "rules": "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.",
-  "ui_instructions": "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.",
-  "language": "en",
-  "allows_join_mid_match": false,
-  "allows_leave_mid_match": false,
   "all_state_public": true,
   "allowed_player_counts": [
     2
   ],
-  "alternative_names": [
-    "4x5 tictactoe"
-  ],
-  "server_code": "const game = {\n  ROWS: 4, COLS: 5, WINLEN: 4,\n  checkWinner(board) {\n    const ROWS = 4, COLS = 5, WINLEN = 4;\n    const dirs = [[0,1],[1,0],[1,1],[1,-1]];\n    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {\n      const p = board[r*COLS+c];\n      if (p === null || p === undefined) continue;\n      for (const [dr,dc] of dirs) {\n        let ok = true;\n        const line = [];\n        for (let k = 0; k < WINLEN; k++) {\n          const rr = r+dr*k, cc = c+dc*k;\n          if (rr<0||rr>=ROWS||cc<0||cc>=COLS||board[rr*COLS+cc]!==p) { ok=false; break; }\n          line.push(rr*COLS+cc);\n        }\n        if (ok) return { winner: p, line };\n      }\n    }\n    if (board.every(v => v !== null && v !== undefined)) return { winner: 'draw', line: null };\n    return { winner: null, line: null };\n  },\n  emptyCells(board) {\n    const out = [];\n    for (let i=0;i<board.length;i++) if (board[i]===null||board[i]===undefined) out.push(i);\n    return out;\n  },\n  payoutsForEnd(winner, ctx) {\n    const humans = ctx.players.filter(p => p.kind === 'human' && p.active !== false);\n    const payouts = {};\n    if (ctx.pot <= 0 || humans.length === 0) return payouts;\n    if (winner === 'draw') {\n      const share = Math.floor(ctx.pot / humans.length);\n      let rem = ctx.pot - share*humans.length;\n      for (const h of humans) {\n        let a = share;\n        if (rem > 0) { a++; rem--; }\n        payouts[h.id] = a;\n      }\n      return payouts;\n    }\n    const w = ctx.players[winner];\n    if (w && w.kind === 'human' && w.active !== false) {\n      for (const h of humans) payouts[h.id] = (h.id === w.id) ? ctx.pot : 0;\n      return payouts;\n    }\n    const share = Math.floor(ctx.pot / humans.length);\n    let rem = ctx.pot - share*humans.length;\n    for (const h of humans) {\n      let a = share;\n      if (rem > 0) { a++; rem--; }\n      payouts[h.id] = a;\n    }\n    return payouts;\n  },\n  newMatch(ctx) {\n    const state = { board: Array(20).fill(null), winner: null, winningLine: null, lastMove: null, toMove: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const idx = ctx.players.findIndex(p => p.id === playerId);\n    if (idx < 0) throw new InvalidMove(\"Illegal move\");\n    if (state.winner !== null) throw new InvalidMove(\"Illegal move\");\n    if (idx !== state.toMove) throw new InvalidMove(\"Illegal move\");\n    if (!move || typeof move.cell !== 'number' || !Number.isInteger(move.cell) || move.cell < 0 || move.cell >= 20) throw new InvalidMove(\"Illegal move\");\n    if (state.board[move.cell] !== null && state.board[move.cell] !== undefined) throw new InvalidMove(\"Illegal move\");\n    const board = state.board.slice();\n    board[move.cell] = idx;\n    const res = game.checkWinner(board);\n    const nstate = { board, winner: res.winner, winningLine: res.line, lastMove: move.cell, toMove: state.toMove };\n    if (res.winner !== null) {\n      return { state: nstate, turn: null, payouts: game.payoutsForEnd(res.winner, ctx) };\n    }\n    const next = (idx + 1) % ctx.players.length;\n    nstate.toMove = next;\n    return { state: nstate, turn: [ctx.players[next].id] };\n  },\n  maxRunThrough(board, cell, player) {\n    const COLS = 5, ROWS = 4, WINLEN = 4;\n    const r = Math.floor(cell/COLS), c = cell%COLS;\n    const dirs = [[0,1],[1,0],[1,1],[1,-1]];\n    let best = 1;\n    for (const [dr,dc] of dirs) {\n      let count = 1;\n      for (let s=1;s<WINLEN;s++){ const rr=r+dr*s,cc=c+dc*s; if(rr<0||rr>=ROWS||cc<0||cc>=COLS) break; if(board[rr*COLS+cc]===player) count++; else break; }\n      for (let s=1;s<WINLEN;s++){ const rr=r-dr*s,cc=c-dc*s; if(rr<0||rr>=ROWS||cc<0||cc>=COLS) break; if(board[rr*COLS+cc]===player) count++; else break; }\n      if (count>best) best=count;\n    }\n    return best;\n  },\n  computerMove(state, playerId, ctx) {\n    const me = ctx.players.findIndex(p => p.id === playerId);\n    const opp = (me+1) % ctx.players.length;\n    const empty = game.emptyCells(state.board);\n    for (const i of empty) { const b = state.board.slice(); b[i]=me; if (game.checkWinner(b).winner===me) return { cell: i }; }\n    const blocks = [];\n    for (const i of empty) { const b = state.board.slice(); b[i]=opp; if (game.checkWinner(b).winner===opp) blocks.push(i); }\n    if (blocks.length) return { cell: blocks[Math.floor(ctx.random()*blocks.length)] };\n    const threes = [];\n    for (const i of empty) { const b = state.board.slice(); b[i]=me; if (game.maxRunThrough(b,i,me)>=3) threes.push(i); }\n    if (threes.length) return { cell: threes[Math.floor(ctx.random()*threes.length)] };\n    const cr = 1.5, cc = 2;\n    let best = empty[0], bestScore = 1e9;\n    for (const i of empty) {\n      const r = Math.floor(i/5), c = i%5;\n      const d = Math.abs(r-cr)+Math.abs(c-cc)*0.8 + ctx.random()*1.2;\n      if (d<bestScore){bestScore=d;best=i;}\n    }\n    return { cell: best };\n  },\n  randomMove(state, playerId, ctx) {\n    const empty = game.emptyCells(state.board);\n    return { cell: empty[Math.floor(ctx.random()*empty.length)] };\n  },\n  viewFor(state, playerId, ctx) {\n    return { board: state.board.slice(), winner: state.winner, winningLine: state.winningLine ? state.winningLine.slice() : null, lastMove: state.lastMove, toMove: state.toMove };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "alternative_names": [],
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 595,
-      "height": 521,
-      "camera_controls": false
-    },
     "boards": [
       {
-        "id": "background",
-        "kind": "free",
-        "x": 0,
-        "y": 0,
-        "height": 521,
-        "width": 595,
-        "color": "#253038",
-        "line_color": "#253038"
-      },
-      {
-        "id": "play",
-        "kind": "grid",
-        "x": 50,
-        "y": 95,
-        "width": 495,
-        "height": 396,
-        "rows": 4,
+        "alternate_color": "#2e4c59",
+        "color": "#264350",
         "columns": 5,
-        "color": "#906b4c",
-        "alternate_color": "#a27e57",
-        "line_color": "#564238"
+        "height": 400,
+        "id": "main",
+        "kind": "grid",
+        "line_color": "#112733",
+        "rows": 4,
+        "width": 500,
+        "x": 20,
+        "y": 86
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
-      "first": {
+      "last_dot": {
+        "border_color": "#19313b",
+        "color": "#ffffff",
+        "height": 14,
         "shape": "circle",
-        "width": 75.24,
-        "height": 75.24,
-        "color": "#e9c78c",
-        "font_size": 44,
-        "text_color": "#28242d"
+        "width": 14
       },
-      "second": {
-        "shape": "circle",
-        "width": 75.24,
-        "height": 75.24,
-        "color": "#70bfb7",
-        "font_size": 44,
-        "text_color": "#18262f"
-      },
-      "pin": {
-        "shape": "circle",
-        "width": 38,
-        "height": 54,
-        "color": "#e2c696",
-        "font_size": 22,
-        "text_color": "#231f27"
-      },
-      "selected": {
-        "shape": "circle",
-        "width": 42,
-        "height": 58,
-        "color": "#f5dc83",
-        "font_size": 25,
-        "text_color": "#231f27"
-      },
-      "winner": {
+      "last_square": {
+        "border_color": "#93deea",
+        "color": "#3a6975",
+        "height": 92,
         "shape": "rect",
-        "width": 94,
-        "height": 94,
-        "color": "#f5d882",
-        "font_size": 55,
-        "text_color": "#231f27"
+        "width": 92
+      },
+      "mark_o": {
+        "color": "#ffd3ae",
+        "font_size": 49,
+        "height": 68,
+        "shape": "circle",
+        "text_color": "#532b1a",
+        "width": 68
+      },
+      "mark_x": {
+        "color": "#bfdfff",
+        "font_size": 49,
+        "height": 68,
+        "shape": "circle",
+        "text_color": "#102b48",
+        "width": 68
+      },
+      "winning_square": {
+        "border_color": "#fff0b0",
+        "color": "#e8b65f",
+        "height": 92,
+        "shape": "rect",
+        "width": 92
       }
     },
     "strings": {
-      "title": "Tic-tac-toe (4×5)",
-      "server_illegal_move": "Illegal move",
+      "board_action": "Place {mark} at row {row}, column {col}",
       "board_draw": "Draw",
-      "board_finished": "Game over",
-      "board_position": "Play at position {n}",
-      "board_select": "Select position {n}",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins"
+      "board_finished": "Match ended",
+      "board_full": "Board full, no line of four.",
+      "board_goal": "Make four in a row.",
+      "board_last": "Last move: {mark} · row {row}, column {col}",
+      "board_occupied": "{mark} at row {row}, column {col}",
+      "board_place": "Tap an empty square.",
+      "board_replay": "Match replay",
+      "board_turn": "{mark} to play",
+      "board_win": "{mark} wins",
+      "board_your_turn": "Your turn · {mark}",
+      "server_cell_taken": "cell taken",
+      "server_game_is_over": "game is over",
+      "server_not_your_turn": "not your turn",
+      "server_pick_a_cell_0_19": "pick a cell 0-19",
+      "server_unknown_player": "unknown player",
+      "title": "4x5 tictactoe (Declarative)"
     },
-    "ui_code": "const BOARD = {\"mode\": \"tictactoe\", \"columns\": 5, \"cell\": 99, \"top\": 95, \"offset\": 50};\nconst WORDS = {\"title\": \"Tic-tac-toe (4×5)\", \"server_illegal_move\": \"Illegal move\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g,\n      (_, arg) => String(values[arg] ?? ''));\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const moves = new Map();\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null;\n    const turn = state.turn_of_player_indices?.[0];\n    const names = state.players.map(player => Array.from(player.name).slice(0, 21).join(''));\n    const id = state.move_count ?? 0;\n    let letter = previous?.id === id ? previous.letter : 'S';\n    let pin = previous?.id === id ? previous.pin : null;\n    const label = (id, text, x, y, font_size, color = '#fff0d7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    label('title', t('title'), 20, 15, 26);\n    label('status', over ? view.winner >= 0 && view.winner != null ? t('board_wins', {name: names[view.winner]}) :\n      t(view.draw || view.winner === -1 || view.winner === 'draw' ? 'board_draw' : 'board_finished') :\n      active ? t('board_turn') : t('board_wait', {name: names[turn]}), 20, 53, 19, '#b6ded2');\n    if (view.scores) view.scores.forEach((score, seat) =>\n      label('score_' + seat, names[seat] + ' · ' + score, 20 + seat * 270, 82, 17));\n    if (active && BOARD.mode === 'sos' && event?.type === 'tap' && ['letter_s', 'letter_o'].includes(event.id)) {\n      letter = event.id === 'letter_s' ? 'S' : 'O';\n    }\n    if (active && BOARD.mode === 'kayles' && event?.type === 'tap' && /^pin_\\d+$/.test(event.id)) {\n      const at = Number(event.id.slice(4));\n      if (view.actions.some(action => action.b === at)) pin = pin === at ? null : at;\n    }\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const boardCells = BOARD.columns * (BOARD.rows ?? 1);\n    const localCell = point => BOARD.layers ? point % boardCells : point;\n    const layer = point => BOARD.layers ? Math.floor(point / boardCells) : 0;\n    const boardId = point => BOARD.layers ? 'level_' + layer(point) : 'play';\n    const locate = point => ({x: (localCell(point) % BOARD.columns + 0.5) * BOARD.cell,\n      y: (Math.floor(localCell(point) / BOARD.columns) + 0.5) * BOARD.cell});\n    const piece = (id, point, type, text) =>\n      scene.pieces.push({id, type, board: boardId(point), position: locate(point), text, actions: []});\n    const target = (id, point, name) => {\n      scene.targets.push({id, board: boardId(point), position: locate(point), aria_label: name,\n        color: '#f1cc81', hit_area: {x: 0, y: 0, width: BOARD.cell - 2, height: BOARD.cell - 2}});\n    };\n    if (BOARD.mode === 'kayles') {\n      view.board.forEach((standing, point) => {\n        if (!standing) return;\n        piece('peg_' + point, point, point === pin ? 'selected' : 'pin');\n        if (active) target('pin_' + point, point, t('board_select', {n: point + 1}));\n      });\n      if (active && pin != null) {\n        for (const action of view.actions.filter(move => move.b === pin)) {\n          const id = 'remove_' + action.c;\n          control(id, t(action.c === 1 ? 'line_remove_one' : 'line_remove_pair'));\n          moves.set(id, action);\n        }\n      }\n    } else if (BOARD.layers) {\n      BOARD.layers.forEach((level, i) => label('level_' + i, t('line_level', {n: i + 1}),\n        level.x, level.y - 25, 17, '#efd298'));\n      const winning = new Set(over && view.winner >= 0 && view.winner != null ?\n        BOARD.lines.filter(line => line.every(point => view.board[point] === view.winner + 1)).flat() : []);\n      view.board.forEach((value, point) => {\n        if (winning.has(point)) piece('winning_' + point, point, 'winner');\n        if (value) piece('stone_' + point, point, value === 1 ? 'first' : 'second');\n      });\n      if (active) view.actions.forEach(move => {\n        const id = 'cell_' + move.b;\n        target(id, move.b, t('line_level_position', {level: layer(move.b) + 1, n: localCell(move.b) + 1}));\n        moves.set(id, move);\n      });\n    } else {\n      view.board.forEach((value, point) => {\n        const marks = BOARD.mode === 'tictactoe';\n        const empty = marks ? value === null : !value;\n        if (active && empty) {\n          const id = 'cell_' + point;\n          target(id, point, t('board_position', {n: point + 1}));\n          moves.set(id, BOARD.mode === 'sos' ? {idx: point, letter} : {cell: point});\n        }\n        if (empty) return;\n        const first = marks ? value === 0 : value === 1 || value === 'S';\n        const text = marks ? first ? '×' : '○' : typeof value === 'string' ? value : '';\n        piece('tile_' + point, point, first ? 'first' : 'second', text);\n      });\n      if (active && BOARD.mode === 'sos') {\n        control('letter_s', letter === 'S' ? '✓ S' : 'S');\n        control('letter_o', letter === 'O' ? '✓ O' : 'O');\n      }\n      const winning = view.winLine ?? view.winningLine;\n      const lines = view.lines || (winning?.length ? [winning] : []);\n      for (const [i, line] of lines.entries()) {\n        const points = line.map(point => {\n          const at = locate(point);\n          return {x: BOARD.offset + at.x, y: BOARD.top + at.y};\n        });\n        scene.paths.push({id: 'line_' + i, points, color: '#ffca7b', width: 6});\n      }\n    }\n    const selected = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, local_state: {id, letter, pin}, ...(selected ? {make_move: selected} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"server_cell_taken\":\"cell taken\",\"server_game_is_over\":\"game is over\",\"server_not_your_turn\":\"not your turn\",\"server_pick_a_cell_0_19\":\"pick a cell 0-19\",\"server_unknown_player\":\"unknown player\",\"title\":\"4x5 tictactoe (Declarative)\",\"board_goal\":\"Make four in a row.\",\"board_place\":\"Tap an empty square.\",\"board_your_turn\":\"Your turn · {mark}\",\"board_turn\":\"{mark} to play\",\"board_win\":\"{mark} wins\",\"board_draw\":\"Draw\",\"board_full\":\"Board full, no line of four.\",\"board_finished\":\"Match ended\",\"board_replay\":\"Match replay\",\"board_last\":\"Last move: {mark} · row {row}, column {col}\",\"board_action\":\"Place {mark} at row {row}, column {col}\",\"board_occupied\":\"{mark} at row {row}, column {col}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const match = event ? message.state_changed : message;\n    const view = match.view || match.state || {};\n    const board = view.board || Array(20).fill(null);\n    const strings = {...WORDS, ...match.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const mark = seat => seat === 0 ? 'X' : 'O';\n    const coordinates = cell => ({row: Math.floor(cell / 5) + 1, col: cell % 5 + 1});\n    const position = cell => ({cell: String(cell)});\n    const seat = match.turn_of_player_indices?.[0];\n    const acting = match.status === 'ongoing' && !match.replay && view.winner == null &&\n      Number.isInteger(seat) && match.acting_for_player_index === seat;\n    const scene = {labels: [], pieces: [], targets: []};\n    const label = (id, value, y, size, color = '#f0f7fa') => {\n      scene.labels.push({id, text: value, x: 20, y, font_size: size, color});\n    };\n\n    if (view.winner === -1) {\n      label('status', text('board_draw'), 12, 31);\n      label('instruction', text('board_full'), 51, 25);\n    } else if (view.winner === 0 || view.winner === 1) {\n      label('status', text('board_win', {mark: mark(view.winner)}), 12, 31);\n    } else if (match.status === 'over') {\n      label('status', text('board_finished'), 12, 31);\n    } else if (match.replay) {\n      label('status', text('board_replay'), 12, 31);\n    } else if (Number.isInteger(seat)) {\n      label('status', text(acting ? 'board_your_turn' : 'board_turn', {mark: mark(seat)}), 12, 31);\n      label('instruction', text(acting ? 'board_place' : 'board_goal'), 51, 25);\n    } else {\n      label('status', text('board_goal'), 12, 31);\n    }\n\n    const winningLine = new Set(view.winningLine || []);\n    for (const [cell, owner] of board.entries()) {\n      if (owner == null) {\n        if (acting) {\n          scene.targets.push({\n            id: 'cell_' + cell, board: 'main', position: position(cell),\n            hit_area: {x: -48, y: -48, width: 96, height: 96},\n            color: '#52777f',\n            aria_label: text('board_action', {mark: mark(seat), ...coordinates(cell)}),\n          });\n        }\n        continue;\n      }\n\n      const last = cell === view.lastMove;\n      if (last || winningLine.has(cell)) {\n        scene.pieces.push({\n          id: 'highlight_' + cell, type: winningLine.has(cell) ? 'winning_square' : 'last_square',\n          board: 'main', position: position(cell), actions: [],\n        });\n      }\n      scene.pieces.push({\n        id: 'mark_' + cell, type: owner === 0 ? 'mark_x' : 'mark_o',\n        board: 'main', position: position(cell), text: mark(owner), actions: [],\n        aria_label: text('board_occupied', {mark: mark(owner), ...coordinates(cell)}),\n        ...(last ? {animation: {kind: 'pulse', key: 'placement_' + cell}} : {}),\n      });\n    }\n\n    if (Number.isInteger(view.lastMove)) {\n      const cell = view.lastMove;\n      const {row, col} = coordinates(cell);\n      scene.pieces.push({\n        id: 'latest', type: 'last_dot', board: 'main',\n        position: {x: (col - 0.5) * 100 + 37, y: (row - 0.5) * 100 - 37}, actions: [],\n      });\n      label('last_move', text('board_last', {mark: mark(board[cell]), ...coordinates(cell)}), 497, 24, '#c5dee6');\n    }\n\n    const tapped = event?.type === 'tap' && scene.targets.find(target => target.id === event.id);\n    return tapped ? {scene, make_move: {cell: Number(tapped.position.cell)}} : {scene};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "camera_controls": true,
+      "height": 537,
+      "width": 540
+    }
   },
-  "game_addition_request_id_and_secret": "unpublished-example-tic_tac_toe_4x5",
-  "tutorial": {
-    "text": "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.",
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><p>Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.</p>"
-  },
+  "description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+  "game_addition_request_id_and_secret": "example-tic-tac-toe-4x5-change-me",
   "images": [
     {
       "caption": "Cover",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M120 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M151 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"96\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"127\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><rect width=\"1600\" height=\"900\" fill=\"#17324f\"/><circle cx=\"800\" cy=\"450\" r=\"230\" fill=\"#dbeafe\"/><circle cx=\"800\" cy=\"450\" r=\"150\" fill=\"#56c9b4\"/><path d=\"M520 450h560M800 170v560\" stroke=\"#ffffff\" stroke-width=\"28\" opacity=\".75\"/></svg>"
     },
     {
-      "caption": "After, mover",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/></svg>"
+      "caption": "Initial board",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
     },
     {
-      "caption": "After, mover",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
+      "caption": "Playable choices",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#56c9b4\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#ffbf66\" stroke-width=\"26\"/></svg>"
     },
     {
-      "caption": "After, mover",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M120 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M151 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"96\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"127\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
+      "caption": "Game in progress",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#ffbf66\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#17324f\" stroke-width=\"26\"/></svg>"
     }
   ],
+  "language": "en",
+  "name": "4x5 tictactoe (Declarative)",
+  "rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+  "server_code": "const game = {\n  ROWS: 4, COLS: 5, WINLEN: 4,\n  checkWinner(board) {\n    const ROWS = 4, COLS = 5, WINLEN = 4;\n    const dirs = [[0,1],[1,0],[1,1],[1,-1]];\n    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {\n      const p = board[r*COLS+c];\n      if (p === null || p === undefined) continue;\n      for (const [dr,dc] of dirs) {\n        let ok = true;\n        const line = [];\n        for (let k = 0; k < WINLEN; k++) {\n          const rr = r+dr*k, cc = c+dc*k;\n          if (rr<0||rr>=ROWS||cc<0||cc>=COLS||board[rr*COLS+cc]!==p) { ok=false; break; }\n          line.push(rr*COLS+cc);\n        }\n        if (ok) return { winner: p, line };\n      }\n    }\n    if (board.every(v => v !== null && v !== undefined)) return { winner: -1, line: null };\n    return { winner: null, line: null };\n  },\n  emptyCells(board) {\n    const out = [];\n    for (let i=0;i<board.length;i++) if (board[i]===null||board[i]===undefined) out.push(i);\n    return out;\n  },\n  payoutsForEnd(winner, ctx) {\n    const humans = ctx.players.filter(p => p.kind === 'human');\n    const payouts = {};\n    if (ctx.pot <= 0 || humans.length === 0) return payouts;\n    if (winner === -1) {\n      const share = Math.floor(ctx.pot / humans.length);\n      let rem = ctx.pot - share*humans.length;\n      for (const h of humans) {\n        let a = share;\n        if (rem > 0) { a++; rem--; }\n        payouts[h.id] = a;\n      }\n      return payouts;\n    }\n    const w = ctx.players[winner];\n    if (w && w.kind === 'human') {\n      for (const h of humans) payouts[h.id] = (h.id === w.id) ? ctx.pot : 0;\n      return payouts;\n    }\n    const share = Math.floor(ctx.pot / humans.length);\n    let rem = ctx.pot - share*humans.length;\n    for (const h of humans) {\n      let a = share;\n      if (rem > 0) { a++; rem--; }\n      payouts[h.id] = a;\n    }\n    return payouts;\n  },\n  newMatch(ctx) {\n    const state = { board: Array(20).fill(null), winner: null, winningLine: null, lastMove: null, toMove: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const idx = ctx.players.findIndex(p => p.id === playerId);\n    if (idx < 0) throw new InvalidMove('unknown player');\n    if (state.winner !== null) throw new InvalidMove('game is over');\n    if (idx !== state.toMove) throw new InvalidMove('not your turn');\n    if (!move || typeof move.cell !== 'number' || !Number.isInteger(move.cell) || move.cell < 0 || move.cell >= 20) throw new InvalidMove('pick a cell 0-19');\n    if (state.board[move.cell] !== null && state.board[move.cell] !== undefined) throw new InvalidMove('cell taken');\n    const board = state.board.slice();\n    board[move.cell] = idx;\n    const res = game.checkWinner(board);\n    const nstate = { board, winner: res.winner, winningLine: res.line, lastMove: move.cell, toMove: state.toMove };\n    if (res.winner !== null) {\n      const outcome = res.winner === -1\n        ? { kind: 'draw' }\n        : { kind: 'win', winner_ids: [ctx.players[res.winner].id] };\n      return { state: nstate, turn: null, payouts: game.payoutsForEnd(res.winner, ctx), outcome };\n    }\n    const next = (idx + 1) % ctx.players.length;\n    nstate.toMove = next;\n    return { state: nstate, turn: [ctx.players[next].id] };\n  },\n  maxRunThrough(board, cell, player) {\n    const COLS = 5, ROWS = 4, WINLEN = 4;\n    const r = Math.floor(cell/COLS), c = cell%COLS;\n    const dirs = [[0,1],[1,0],[1,1],[1,-1]];\n    let best = 1;\n    for (const [dr,dc] of dirs) {\n      let count = 1;\n      for (let s=1;s<WINLEN;s++){ const rr=r+dr*s,cc=c+dc*s; if(rr<0||rr>=ROWS||cc<0||cc>=COLS) break; if(board[rr*COLS+cc]===player) count++; else break; }\n      for (let s=1;s<WINLEN;s++){ const rr=r-dr*s,cc=c-dc*s; if(rr<0||rr>=ROWS||cc<0||cc>=COLS) break; if(board[rr*COLS+cc]===player) count++; else break; }\n      if (count>best) best=count;\n    }\n    return best;\n  },\n  computerMove(state, playerId, ctx) {\n    const me = ctx.players.findIndex(p => p.id === playerId);\n    const opp = (me+1) % ctx.players.length;\n    const empty = game.emptyCells(state.board);\n    for (const i of empty) { const b = state.board.slice(); b[i]=me; if (game.checkWinner(b).winner===me) return { cell: i }; }\n    const blocks = [];\n    for (const i of empty) { const b = state.board.slice(); b[i]=opp; if (game.checkWinner(b).winner===opp) blocks.push(i); }\n    if (blocks.length) return { cell: blocks[Math.floor(ctx.random()*blocks.length)] };\n    const threes = [];\n    for (const i of empty) { const b = state.board.slice(); b[i]=me; if (game.maxRunThrough(b,i,me)>=3) threes.push(i); }\n    if (threes.length) return { cell: threes[Math.floor(ctx.random()*threes.length)] };\n    const cr = 1.5, cc = 2;\n    let best = empty[0], bestScore = 1e9;\n    for (const i of empty) {\n      const r = Math.floor(i/5), c = i%5;\n      const d = Math.abs(r-cr)+Math.abs(c-cc)*0.8 + ctx.random()*1.2;\n      if (d<bestScore){bestScore=d;best=i;}\n    }\n    return { cell: best };\n  },\n  randomMove(state, playerId, ctx) {\n    const empty = game.emptyCells(state.board);\n    return { cell: empty[Math.floor(ctx.random()*empty.length)] };\n  },\n  viewFor(state, playerId, ctx) {\n    return { board: state.board.slice(), winner: state.winner, winningLine: state.winningLine ? state.winningLine.slice() : null, lastMove: state.lastMove, toMove: state.toMove };\n  }\n};",
+  "translations": {
+    "ar": {
+      "client_strings": {
+        "board_action": "ضع {mark} في الصف {row}، العمود {col}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت المباراة",
+        "board_full": "امتلأت اللوحة دون صف من أربع علامات.",
+        "board_goal": "كوّن صفًا من أربع علامات.",
+        "board_last": "آخر نقلة: {mark} · الصف {row}، العمود {col}",
+        "board_occupied": "{mark} في الصف {row}، العمود {col}",
+        "board_place": "اضغط على مربع فارغ.",
+        "board_replay": "إعادة عرض المباراة",
+        "board_turn": "الدور على {mark}",
+        "board_win": "فاز {mark}",
+        "board_your_turn": "دورك · {mark}",
+        "server_cell_taken": "cell taken",
+        "server_game_is_over": "game is over",
+        "server_not_your_turn": "not your turn",
+        "server_pick_a_cell_0_19": "pick a cell 0-19",
+        "server_unknown_player": "unknown player",
+        "title": "4x5 tictactoe (Declarative)"
+      },
+      "display_name": "4x5 tictactoe (Declarative)",
+      "game_logic_rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "game_ui_rules": "يبدأ X. اضغط على مربع فارغ مميز لوضع علامتك. تشير النقطة إلى آخر نقلة ويبرز اللون الذهبي صف الفوز.",
+      "short_description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "tutorial_strings": {
+        "4x5 tictactoe (Declarative)": "4x5 tictactoe (Declarative)",
+        "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.": "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown."
+      }
+    },
+    "de": {
+      "client_strings": {
+        "board_action": "Setze {mark} in Reihe {row}, Spalte {col}",
+        "board_draw": "Unentschieden",
+        "board_finished": "Partie beendet",
+        "board_full": "Brett voll, keine Viererreihe.",
+        "board_goal": "Bilde eine Viererreihe.",
+        "board_last": "Letzter Zug: {mark} · Reihe {row}, Spalte {col}",
+        "board_occupied": "{mark} in Reihe {row}, Spalte {col}",
+        "board_place": "Tippe auf ein freies Feld.",
+        "board_replay": "Partiewiederholung",
+        "board_turn": "{mark} ist am Zug",
+        "board_win": "{mark} gewinnt",
+        "board_your_turn": "Du bist dran · {mark}",
+        "server_cell_taken": "cell taken",
+        "server_game_is_over": "game is over",
+        "server_not_your_turn": "not your turn",
+        "server_pick_a_cell_0_19": "pick a cell 0-19",
+        "server_unknown_player": "unknown player",
+        "title": "4x5 tictactoe (Declarative)"
+      },
+      "display_name": "4x5 tictactoe (Declarative)",
+      "game_logic_rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "game_ui_rules": "X beginnt. Tippe auf ein hervorgehobenes freies Feld, um dein Zeichen zu setzen. Ein Punkt markiert den letzten Zug, Gold die Siegerreihe.",
+      "short_description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "tutorial_strings": {
+        "4x5 tictactoe (Declarative)": "4x5 tictactoe (Declarative)",
+        "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.": "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown."
+      }
+    },
+    "es": {
+      "client_strings": {
+        "board_action": "Coloca {mark} en la fila {row}, columna {col}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_full": "Tablero lleno, sin cuatro en línea.",
+        "board_goal": "Haz cuatro en línea.",
+        "board_last": "Última jugada: {mark} · fila {row}, columna {col}",
+        "board_occupied": "{mark} en la fila {row}, columna {col}",
+        "board_place": "Toca una casilla vacía.",
+        "board_replay": "Repetición de la partida",
+        "board_turn": "Juega {mark}",
+        "board_win": "Gana {mark}",
+        "board_your_turn": "Tu turno · {mark}",
+        "server_cell_taken": "cell taken",
+        "server_game_is_over": "game is over",
+        "server_not_your_turn": "not your turn",
+        "server_pick_a_cell_0_19": "pick a cell 0-19",
+        "server_unknown_player": "unknown player",
+        "title": "4x5 tictactoe (Declarative)"
+      },
+      "display_name": "4x5 tictactoe (Declarative)",
+      "game_logic_rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "game_ui_rules": "X empieza. Toca una casilla vacía resaltada para colocar tu símbolo. Un punto señala la última jugada y el dorado destaca la línea ganadora.",
+      "short_description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "tutorial_strings": {
+        "4x5 tictactoe (Declarative)": "4x5 tictactoe (Declarative)",
+        "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.": "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown."
+      }
+    },
+    "fr": {
+      "client_strings": {
+        "board_action": "Posez {mark} à la ligne {row}, colonne {col}",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_full": "Grille pleine, aucun alignement de quatre.",
+        "board_goal": "Alignez quatre symboles.",
+        "board_last": "Dernier coup : {mark} · ligne {row}, colonne {col}",
+        "board_occupied": "{mark} à la ligne {row}, colonne {col}",
+        "board_place": "Touchez une case vide.",
+        "board_replay": "Relecture de la partie",
+        "board_turn": "Au tour de {mark}",
+        "board_win": "{mark} gagne",
+        "board_your_turn": "À vous · {mark}",
+        "server_cell_taken": "cell taken",
+        "server_game_is_over": "game is over",
+        "server_not_your_turn": "not your turn",
+        "server_pick_a_cell_0_19": "pick a cell 0-19",
+        "server_unknown_player": "unknown player",
+        "title": "4x5 tictactoe (Declarative)"
+      },
+      "display_name": "4x5 tictactoe (Declarative)",
+      "game_logic_rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "game_ui_rules": "X commence. Touchez une case vide en surbrillance pour poser votre symbole. Un point indique le dernier coup et la ligne gagnante apparaît en doré.",
+      "short_description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "tutorial_strings": {
+        "4x5 tictactoe (Declarative)": "4x5 tictactoe (Declarative)",
+        "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.": "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown."
+      }
+    },
+    "hi": {
+      "client_strings": {
+        "board_action": "पंक्ति {row}, स्तंभ {col} में {mark} रखें",
+        "board_draw": "बराबरी",
+        "board_finished": "मैच समाप्त",
+        "board_full": "बोर्ड भर गया, चार की कोई कतार नहीं बनी।",
+        "board_goal": "चार निशान एक कतार में लगाएँ।",
+        "board_last": "पिछली चाल: {mark} · पंक्ति {row}, स्तंभ {col}",
+        "board_occupied": "पंक्ति {row}, स्तंभ {col} में {mark}",
+        "board_place": "किसी खाली खाने पर टैप करें।",
+        "board_replay": "मैच की पुनरावृत्ति",
+        "board_turn": "{mark} की बारी",
+        "board_win": "{mark} की जीत",
+        "board_your_turn": "आपकी बारी · {mark}",
+        "server_cell_taken": "cell taken",
+        "server_game_is_over": "game is over",
+        "server_not_your_turn": "not your turn",
+        "server_pick_a_cell_0_19": "pick a cell 0-19",
+        "server_unknown_player": "unknown player",
+        "title": "4x5 tictactoe (Declarative)"
+      },
+      "display_name": "4x5 tictactoe (Declarative)",
+      "game_logic_rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "game_ui_rules": "X पहले चलता है। अपना निशान लगाने के लिए किसी हाइलाइट किए गए खाली खाने पर टैप करें। बिंदी पिछली चाल और सुनहरा रंग जीत की कतार दिखाता है।",
+      "short_description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "tutorial_strings": {
+        "4x5 tictactoe (Declarative)": "4x5 tictactoe (Declarative)",
+        "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.": "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown."
+      }
+    },
+    "pt": {
+      "client_strings": {
+        "board_action": "Coloque {mark} na linha {row}, coluna {col}",
+        "board_draw": "Empate",
+        "board_finished": "Partida encerrada",
+        "board_full": "Tabuleiro cheio, sem quatro em linha.",
+        "board_goal": "Faça quatro em linha.",
+        "board_last": "Última jogada: {mark} · linha {row}, coluna {col}",
+        "board_occupied": "{mark} na linha {row}, coluna {col}",
+        "board_place": "Toque numa casa vazia.",
+        "board_replay": "Repetição da partida",
+        "board_turn": "Vez de {mark}",
+        "board_win": "{mark} vence",
+        "board_your_turn": "Sua vez · {mark}",
+        "server_cell_taken": "cell taken",
+        "server_game_is_over": "game is over",
+        "server_not_your_turn": "not your turn",
+        "server_pick_a_cell_0_19": "pick a cell 0-19",
+        "server_unknown_player": "unknown player",
+        "title": "4x5 tictactoe (Declarative)"
+      },
+      "display_name": "4x5 tictactoe (Declarative)",
+      "game_logic_rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "game_ui_rules": "X começa. Toque numa casa vazia destacada para colocar a sua marca. Um ponto indica a última jogada e o dourado destaca a linha vencedora.",
+      "short_description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "tutorial_strings": {
+        "4x5 tictactoe (Declarative)": "4x5 tictactoe (Declarative)",
+        "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.": "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown."
+      }
+    },
+    "zh": {
+      "client_strings": {
+        "board_action": "在第 {row} 行、第 {col} 列放置 {mark}",
+        "board_draw": "平局",
+        "board_finished": "对局结束",
+        "board_full": "棋盘已满，无四子连线。",
+        "board_goal": "连成四子一线。",
+        "board_last": "上一步：{mark} · 第 {row} 行，第 {col} 列",
+        "board_occupied": "第 {row} 行、第 {col} 列是 {mark}",
+        "board_place": "点按一个空格。",
+        "board_replay": "对局回放",
+        "board_turn": "轮到 {mark} 落子",
+        "board_win": "{mark} 获胜",
+        "board_your_turn": "轮到你了 · {mark}",
+        "server_cell_taken": "cell taken",
+        "server_game_is_over": "game is over",
+        "server_not_your_turn": "not your turn",
+        "server_pick_a_cell_0_19": "pick a cell 0-19",
+        "server_unknown_player": "unknown player",
+        "title": "4x5 tictactoe (Declarative)"
+      },
+      "display_name": "4x5 tictactoe (Declarative)",
+      "game_logic_rules": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "game_ui_rules": "X 先下。点按高亮空格放置棋子。圆点标出上一步，金色标出获胜连线。",
+      "short_description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+      "tutorial_strings": {
+        "4x5 tictactoe (Declarative)": "4x5 tictactoe (Declarative)",
+        "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.": "Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown."
+      }
+    }
+  },
+  "tutorial": {
+    "html": "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><main><h1>4x5 tictactoe (Declarative)</h1><p>Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.</p><p>Tap an empty cell to place your X or O. The 4-by-5 board, last move, and winning line are shown.</p></main>",
+    "text": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw."
+  },
+  "ui_instructions": "X starts. Tap a highlighted empty square to place a mark. A dot marks the latest move and gold highlights the winning line.",
   "unit_tests": {
-    "state_schema": {
-      "type": "object",
-      "properties": {
-        "board": {
-          "type": "array",
-          "minItems": 20,
-          "maxItems": 20,
-          "items": {
-            "enum": [
-              null,
-              0,
-              1
-            ]
-          }
-        },
-        "winner": {
-          "enum": [
-            null,
-            0,
-            1,
-            "draw"
-          ]
-        },
-        "winningLine": {
-          "oneOf": [
-            {
-              "type": "null"
-            },
-            {
-              "type": "array",
-              "minItems": 4,
-              "maxItems": 4,
-              "items": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 19
-              }
-            }
-          ]
-        },
-        "lastMove": {
-          "oneOf": [
-            {
-              "type": "null"
-            },
-            {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 19
-            }
-          ]
-        },
-        "toMove": {
-          "enum": [
-            0,
-            1
-          ]
-        }
-      },
-      "required": [
-        "board",
-        "winner",
-        "winningLine",
-        "lastMove",
-        "toMove"
-      ],
-      "additionalProperties": false
-    },
-    "view_schema": {
-      "type": "object",
-      "properties": {
-        "board": {
-          "type": "array",
-          "minItems": 20,
-          "maxItems": 20,
-          "items": {
-            "enum": [
-              null,
-              0,
-              1
-            ]
-          }
-        },
-        "winner": {
-          "enum": [
-            null,
-            0,
-            1,
-            "draw"
-          ]
-        },
-        "winningLine": {
-          "oneOf": [
-            {
-              "type": "null"
-            },
-            {
-              "type": "array",
-              "minItems": 4,
-              "maxItems": 4,
-              "items": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 19
-              }
-            }
-          ]
-        },
-        "lastMove": {
-          "oneOf": [
-            {
-              "type": "null"
-            },
-            {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 19
-            }
-          ]
-        },
-        "toMove": {
-          "enum": [
-            0,
-            1
-          ]
-        }
-      },
-      "required": [
-        "board",
-        "winner",
-        "winningLine",
-        "lastMove",
-        "toMove"
-      ],
-      "additionalProperties": false
-    },
-    "move_schema": {
-      "type": "object",
-      "properties": {
-        "cell": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 19
-        }
-      },
-      "required": [
-        "cell"
-      ],
-      "additionalProperties": false
-    },
     "cases": [
       {
-        "name": "Initial mark",
-        "description": "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.",
-        "kind": "initial",
         "ctx": {
-          "players": [
-            {
-              "id": "u1",
-              "kind": "human",
-              "display_name": "Alice",
-              "picture_url": "",
-              "active": true,
-              "max_loss": 0
-            },
-            {
-              "id": "u2",
-              "kind": "human",
-              "display_name": "Bob",
-              "picture_url": "",
-              "active": true,
-              "max_loss": 0
-            }
-          ],
-          "pot": 0,
           "move_count": 0,
-          "seed": 7
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 11
         },
+        "description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "expected_state": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 12,
+          "toMove": 1,
+          "winner": null,
+          "winningLine": null
+        },
+        "expected_turn": [
+          "u2"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 12,
+          "toMove": 1,
+          "winner": null,
+          "winningLine": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 12,
+          "toMove": 1,
+          "winner": null,
+          "winningLine": null
+        },
+        "images": [
+          {
+            "caption": "Before: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          },
+          {
+            "caption": "After: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          }
+        ],
+        "kind": "initial",
+        "move": {
+          "cell": 12
+        },
+        "name": "Opening move",
+        "other_player_id": null,
+        "player_id": "u1",
         "state": {
           "board": [
             null,
@@ -327,47 +500,11 @@
             null,
             null
           ],
-          "winner": null,
-          "winningLine": null,
           "lastMove": null,
-          "toMove": 0
-        },
-        "move": {
-          "cell": 0
-        },
-        "player_id": "u1",
-        "other_player_id": null,
-        "expected_state": {
-          "board": [
-            0,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
+          "toMove": 0,
           "winner": null,
-          "winningLine": null,
-          "lastMove": 0,
-          "toMove": 1
+          "winningLine": null
         },
-        "expected_turn": [
-          "u2"
-        ],
         "view_of_mover": {
           "board": [
             null,
@@ -391,10 +528,10 @@
             null,
             null
           ],
-          "winner": null,
-          "winningLine": null,
           "lastMove": null,
-          "toMove": 0
+          "toMove": 0,
+          "winner": null,
+          "winningLine": null
         },
         "view_of_other": {
           "board": [
@@ -419,26 +556,52 @@
             null,
             null
           ],
-          "winner": null,
-          "winningLine": null,
           "lastMove": null,
-          "toMove": 0
+          "toMove": 0,
+          "winner": null,
+          "winningLine": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 1,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 29
         },
-        "expected_view_of_mover": {
+        "description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
+        "expected_state": {
           "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            null,
+            null,
+            null,
+            null,
             0,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -447,26 +610,57 @@
             null,
             null
           ],
+          "lastMove": 7,
+          "toMove": 0,
           "winner": null,
-          "winningLine": null,
-          "lastMove": 0,
-          "toMove": 1
+          "winningLine": null
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            null,
+            null,
+            null,
+            null,
+            0,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 7,
+          "toMove": 0,
+          "winner": null,
+          "winningLine": null
         },
         "expected_view_of_other": {
           "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            null,
+            null,
+            null,
+            null,
             0,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -475,72 +669,51 @@
             null,
             null
           ],
+          "lastMove": 7,
+          "toMove": 0,
           "winner": null,
-          "winningLine": null,
-          "lastMove": 0,
-          "toMove": 1
+          "winningLine": null
         },
         "images": [
           {
-            "caption": "Before, mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/></svg>"
+            "caption": "Before: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
           },
           {
-            "caption": "Before, spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/></svg>"
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
           },
           {
-            "caption": "After, mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/></svg>"
+            "caption": "After: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
           },
           {
-            "caption": "After, spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/></svg>"
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
           }
-        ]
-      },
-      {
-        "name": "Intermediate mark",
-        "description": "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.",
+        ],
         "kind": "intermediate",
-        "ctx": {
-          "players": [
-            {
-              "id": "u1",
-              "kind": "human",
-              "display_name": "Alice",
-              "picture_url": "",
-              "active": true,
-              "max_loss": 0
-            },
-            {
-              "id": "u2",
-              "kind": "human",
-              "display_name": "Bob",
-              "picture_url": "",
-              "active": true,
-              "max_loss": 0
-            }
-          ],
-          "pot": 0,
-          "move_count": 2,
-          "seed": 7
+        "move": {
+          "cell": 7
         },
+        "name": "Intermediate move",
+        "other_player_id": null,
+        "player_id": "u2",
         "state": {
           "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
             0,
-            null,
-            null,
-            null,
-            null,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -549,62 +722,26 @@
             null,
             null
           ],
+          "lastMove": 12,
+          "toMove": 1,
           "winner": null,
-          "winningLine": null,
-          "lastMove": 5,
-          "toMove": 0
+          "winningLine": null
         },
-        "move": {
-          "cell": 1
-        },
-        "player_id": "u1",
-        "other_player_id": null,
-        "expected_state": {
-          "board": [
-            0,
-            0,
-            null,
-            null,
-            null,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": null,
-          "winningLine": null,
-          "lastMove": 1,
-          "toMove": 1
-        },
-        "expected_turn": [
-          "u2"
-        ],
         "view_of_mover": {
           "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
             0,
-            null,
-            null,
-            null,
-            null,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -613,26 +750,26 @@
             null,
             null
           ],
+          "lastMove": 12,
+          "toMove": 1,
           "winner": null,
-          "winningLine": null,
-          "lastMove": 5,
-          "toMove": 0
+          "winningLine": null
         },
         "view_of_other": {
           "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
             0,
-            null,
-            null,
-            null,
-            null,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
             null,
             null,
             null,
@@ -641,470 +778,574 @@
             null,
             null
           ],
+          "lastMove": 12,
+          "toMove": 1,
           "winner": null,
-          "winningLine": null,
-          "lastMove": 5,
-          "toMove": 0
-        },
-        "expected_view_of_mover": {
-          "board": [
-            0,
-            0,
-            null,
-            null,
-            null,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": null,
-          "winningLine": null,
-          "lastMove": 1,
-          "toMove": 1
-        },
-        "expected_view_of_other": {
-          "board": [
-            0,
-            0,
-            null,
-            null,
-            null,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": null,
-          "winningLine": null,
-          "lastMove": 1,
-          "toMove": 1
-        },
-        "images": [
-          {
-            "caption": "Before, mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          },
-          {
-            "caption": "Before, spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          },
-          {
-            "caption": "After, mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          },
-          {
-            "caption": "After, spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          }
-        ]
+          "winningLine": null
+        }
       },
       {
-        "name": "Terminal mark",
-        "description": "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.",
-        "kind": "terminal",
         "ctx": {
+          "move_count": 6,
           "players": [
             {
+              "active": true,
+              "display_name": "Alice",
               "id": "u1",
               "kind": "human",
-              "display_name": "Alice",
-              "picture_url": "",
-              "active": true,
-              "max_loss": 0
+              "max_loss": 0,
+              "picture_url": ""
             },
             {
+              "active": true,
+              "display_name": "Bob",
               "id": "u2",
               "kind": "human",
-              "display_name": "Bob",
-              "picture_url": "",
-              "active": true,
-              "max_loss": 0
+              "max_loss": 0,
+              "picture_url": ""
             }
           ],
           "pot": 0,
-          "move_count": 6,
-          "seed": 7
+          "seed": 107
         },
-        "state": {
-          "board": [
-            0,
-            0,
-            0,
-            null,
-            null,
-            1,
-            1,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": null,
-          "winningLine": null,
-          "lastMove": 7,
-          "toMove": 0
-        },
-        "move": {
-          "cell": 3
-        },
-        "player_id": "u1",
-        "other_player_id": null,
-        "expected_state": {
-          "board": [
-            0,
-            0,
-            0,
-            0,
-            null,
-            1,
-            1,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": 0,
-          "winningLine": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "lastMove": 3,
-          "toMove": 0
-        },
-        "expected_turn": null,
-        "view_of_mover": {
-          "board": [
-            0,
-            0,
-            0,
-            null,
-            null,
-            1,
-            1,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": null,
-          "winningLine": null,
-          "lastMove": 7,
-          "toMove": 0
-        },
-        "view_of_other": {
-          "board": [
-            0,
-            0,
-            0,
-            null,
-            null,
-            1,
-            1,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": null,
-          "winningLine": null,
-          "lastMove": 7,
-          "toMove": 0
-        },
-        "expected_view_of_mover": {
-          "board": [
-            0,
-            0,
-            0,
-            0,
-            null,
-            1,
-            1,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": 0,
-          "winningLine": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "lastMove": 3,
-          "toMove": 0
-        },
-        "expected_view_of_other": {
-          "board": [
-            0,
-            0,
-            0,
-            0,
-            null,
-            1,
-            1,
-            1,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "winner": 0,
-          "winningLine": [
-            0,
-            1,
-            2,
-            3
-          ],
-          "lastMove": 3,
-          "toMove": 0
-        },
-        "images": [
-          {
-            "caption": "Before, mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M120 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"96\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"127\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          },
-          {
-            "caption": "Before, spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M120 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"96\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"127\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          },
-          {
-            "caption": "After, mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M120 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M151 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"96\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"127\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          },
-          {
-            "caption": "After, spectator",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 144\"><rect width=\"256\" height=\"144\" fill=\"#253038\"/><rect x=\"50\" y=\"15\" width=\"155\" height=\"112\" fill=\"#956e4f\"/><path stroke=\"#58463e\" stroke-width=\"1\" d=\"M81 15v112m31 -112v112m31 -112v112m31 -112v112M50 43h155m-155 28h155m-155 28h155\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M58 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M89 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M120 22l14 14m0 -14l-14 14\"/><path stroke=\"#e6c78a\" stroke-width=\"4\" d=\"M151 22l14 14m0 -14l-14 14\"/><circle cx=\"65\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"96\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/><circle cx=\"127\" cy=\"57\" r=\"8\" fill=\"none\" stroke=\"#79c6ba\" stroke-width=\"4\"/></svg>"
-          }
-        ],
-        "expected_payouts": {},
+        "description": "Take turns marking a 4-by-5 board. Connect four marks horizontally, vertically, or diagonally to win; a full board with no line is a draw.",
         "expected_outcome": {
           "kind": "win",
           "winner_ids": [
             "u1"
           ]
+        },
+        "expected_payouts": {},
+        "expected_state": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            1,
+            null,
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 5,
+          "toMove": 0,
+          "winner": 0,
+          "winningLine": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            1,
+            null,
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 5,
+          "toMove": 0,
+          "winner": 0,
+          "winningLine": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "expected_view_of_other": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            1,
+            null,
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 5,
+          "toMove": 0,
+          "winner": 0,
+          "winningLine": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          },
+          {
+            "caption": "Before: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          },
+          {
+            "caption": "After: player",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          },
+          {
+            "caption": "After: spectator",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 600\"><rect width=\"800\" height=\"600\" rx=\"24\" fill=\"#2770a8\"/><circle cx=\"400\" cy=\"300\" r=\"150\" fill=\"#ffffff\" opacity=\".86\"/><path d=\"M280 300h240M400 180v240\" stroke=\"#56c9b4\" stroke-width=\"26\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "cell": 5
+        },
+        "name": "Finishing move",
+        "other_player_id": null,
+        "player_id": "u1",
+        "state": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            1,
+            null,
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 9,
+          "toMove": 0,
+          "winner": null,
+          "winningLine": null
+        },
+        "view_of_mover": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            1,
+            null,
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 9,
+          "toMove": 0,
+          "winner": null,
+          "winningLine": null
+        },
+        "view_of_other": {
+          "board": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            1,
+            null,
+            1,
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "lastMove": 9,
+          "toMove": 0,
+          "winner": null,
+          "winningLine": null
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 19,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 107
+        },
+        "description": "O fills the final square and neither mark has four in a row.",
+        "expected_outcome": {
+          "kind": "draw"
+        },
+        "expected_payouts": {},
+        "expected_state": {
+          "board": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "lastMove": 19,
+          "toMove": 1,
+          "winner": -1,
+          "winningLine": null
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "board": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "lastMove": 19,
+          "toMove": 1,
+          "winner": -1,
+          "winningLine": null
+        },
+        "expected_view_of_other": {
+          "board": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "lastMove": 19,
+          "toMove": 1,
+          "winner": -1,
+          "winningLine": null
+        },
+        "images": [
+          {
+            "caption": "Before: O",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 400\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"450\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"1\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/></svg>"
+          },
+          {
+            "caption": "Before: X",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 400\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"450\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"1\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/></svg>"
+          },
+          {
+            "caption": "After: O",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 400\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"450\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"1\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"450\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/></svg>"
+          },
+          {
+            "caption": "After: X",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 400\"><rect x=\"1\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"50\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"1\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 32l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 132l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"101\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"450\" cy=\"150\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"1\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M32 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"101\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M132 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"201\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"250\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"301\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"350\" cy=\"250\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"401\" y=\"201\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M432 232l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"1\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"50\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"101\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"150\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/><rect x=\"201\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M232 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"301\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><path d=\"M332 332l36 36m-36 0 36 -36\" stroke=\"#bfdfff\" stroke-width=\"9\"/><rect x=\"401\" y=\"301\" width=\"98\" height=\"98\" rx=\"6\" fill=\"#264350\"/><circle cx=\"450\" cy=\"350\" r=\"23\" fill=\"none\" stroke=\"#ffd3ae\" stroke-width=\"9\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "cell": 19
+        },
+        "name": "Full board draw",
+        "other_player_id": "u1",
+        "player_id": "u2",
+        "state": {
+          "board": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            null
+          ],
+          "lastMove": 18,
+          "toMove": 1,
+          "winner": null,
+          "winningLine": null
+        },
+        "view_of_mover": {
+          "board": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            null
+          ],
+          "lastMove": 18,
+          "toMove": 1,
+          "winner": null,
+          "winningLine": null
+        },
+        "view_of_other": {
+          "board": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            null
+          ],
+          "lastMove": 18,
+          "toMove": 1,
+          "winner": null,
+          "winningLine": null
         }
       }
-    ]
-  },
-  "translations": {
-    "es": {
-      "display_name": "Tres en raya (4×5)",
-      "short_description": "Por turnos, marca una casilla vacía en un tablero de cuatro filas y cinco columnas. Gana quien alinee cuatro.",
-      "game_logic_rules": "Por turnos, marca una casilla vacía en un tablero de cuatro filas y cinco columnas. Gana quien alinee cuatro.",
-      "game_ui_rules": "Por turnos, marca una casilla vacía en un tablero de cuatro filas y cinco columnas. Gana quien alinee cuatro.",
-      "tutorial_strings": {
-        "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.": "Por turnos, marca una casilla vacía en un tablero de cuatro filas y cinco columnas. Gana quien alinee cuatro."
+    ],
+    "move_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": true,
+      "properties": {
+        "cell": {
+          "type": [
+            "null",
+            "number"
+          ]
+        }
       },
-      "client_strings": {
-        "title": "Tres en raya (4×5)",
-        "server_illegal_move": "Jugada no válida",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "board_position": "Juega en la posición {n}",
-        "board_select": "Selecciona la posición {n}",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}"
-      }
+      "type": [
+        "object",
+        "null"
+      ]
     },
-    "fr": {
-      "display_name": "Morpion (4×5)",
-      "short_description": "Marquez à tour de rôle une case libre sur un plateau de quatre lignes et cinq colonnes. Quatre marques alignées gagnent.",
-      "game_logic_rules": "Marquez à tour de rôle une case libre sur un plateau de quatre lignes et cinq colonnes. Quatre marques alignées gagnent.",
-      "game_ui_rules": "Marquez à tour de rôle une case libre sur un plateau de quatre lignes et cinq colonnes. Quatre marques alignées gagnent.",
-      "tutorial_strings": {
-        "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.": "Marquez à tour de rôle une case libre sur un plateau de quatre lignes et cinq colonnes. Quatre marques alignées gagnent."
+    "state_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": true,
+      "properties": {
+        "board": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "lastMove": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "toMove": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "winner": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "winningLine": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
       },
-      "client_strings": {
-        "title": "Morpion (4×5)",
-        "server_illegal_move": "Coup non valide",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "board_position": "Jouer en position {n}",
-        "board_select": "Choisir la position {n}",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne"
-      }
+      "type": [
+        "object",
+        "null"
+      ]
     },
-    "de": {
-      "display_name": "Tic-Tac-Toe (4×5)",
-      "short_description": "Markiere abwechselnd ein freies Feld auf einem Brett mit vier Zeilen und fünf Spalten. Vier in einer Reihe gewinnen.",
-      "game_logic_rules": "Markiere abwechselnd ein freies Feld auf einem Brett mit vier Zeilen und fünf Spalten. Vier in einer Reihe gewinnen.",
-      "game_ui_rules": "Markiere abwechselnd ein freies Feld auf einem Brett mit vier Zeilen und fünf Spalten. Vier in einer Reihe gewinnen.",
-      "tutorial_strings": {
-        "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.": "Markiere abwechselnd ein freies Feld auf einem Brett mit vier Zeilen und fünf Spalten. Vier in einer Reihe gewinnen."
+    "view_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": true,
+      "properties": {
+        "board": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "lastMove": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "toMove": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "winner": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "winningLine": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
       },
-      "client_strings": {
-        "title": "Tic-Tac-Toe (4×5)",
-        "server_illegal_move": "Ungültiger Zug",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "board_position": "Auf Feld {n} spielen",
-        "board_select": "Feld {n} auswählen",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt"
-      }
-    },
-    "pt": {
-      "display_name": "Jogo da velha (4×5)",
-      "short_description": "Marque uma casa vazia por turno num tabuleiro de quatro linhas e cinco colunas. Quatro em linha vencem.",
-      "game_logic_rules": "Marque uma casa vazia por turno num tabuleiro de quatro linhas e cinco colunas. Quatro em linha vencem.",
-      "game_ui_rules": "Marque uma casa vazia por turno num tabuleiro de quatro linhas e cinco colunas. Quatro em linha vencem.",
-      "tutorial_strings": {
-        "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.": "Marque uma casa vazia por turno num tabuleiro de quatro linhas e cinco colunas. Quatro em linha vencem."
-      },
-      "client_strings": {
-        "title": "Jogo da velha (4×5)",
-        "server_illegal_move": "Jogada inválida",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "board_position": "Jogar na posição {n}",
-        "board_select": "Selecionar a posição {n}",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu"
-      }
-    },
-    "zh": {
-      "display_name": "井字棋（4×5）",
-      "short_description": "轮流在四行五列棋盘的空格中落子。率先连成四子直线者获胜。",
-      "game_logic_rules": "轮流在四行五列棋盘的空格中落子。率先连成四子直线者获胜。",
-      "game_ui_rules": "轮流在四行五列棋盘的空格中落子。率先连成四子直线者获胜。",
-      "tutorial_strings": {
-        "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.": "轮流在四行五列棋盘的空格中落子。率先连成四子直线者获胜。"
-      },
-      "client_strings": {
-        "title": "井字棋（4×5）",
-        "server_illegal_move": "无效走法",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "board_position": "在位置 {n} 落子",
-        "board_select": "选择位置 {n}",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜"
-      }
-    },
-    "hi": {
-      "display_name": "टिक-टैक-टो (4×5)",
-      "short_description": "चार पंक्तियों और पाँच स्तंभों वाले बोर्ड में बारी से खाली खाना भरें। सीधी रेखा में चार निशान बनाने वाला जीतता है।",
-      "game_logic_rules": "चार पंक्तियों और पाँच स्तंभों वाले बोर्ड में बारी से खाली खाना भरें। सीधी रेखा में चार निशान बनाने वाला जीतता है।",
-      "game_ui_rules": "चार पंक्तियों और पाँच स्तंभों वाले बोर्ड में बारी से खाली खाना भरें। सीधी रेखा में चार निशान बनाने वाला जीतता है।",
-      "tutorial_strings": {
-        "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.": "चार पंक्तियों और पाँच स्तंभों वाले बोर्ड में बारी से खाली खाना भरें। सीधी रेखा में चार निशान बनाने वाला जीतता है।"
-      },
-      "client_strings": {
-        "title": "टिक-टैक-टो (4×5)",
-        "server_illegal_move": "अमान्य चाल",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "board_position": "स्थान {n} पर खेलें",
-        "board_select": "स्थान {n} चुनें",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत"
-      }
-    },
-    "ar": {
-      "display_name": "إكس أو (4×5)",
-      "short_description": "ضع علامة في مربع فارغ بالتناوب على لوحة من أربعة صفوف وخمسة أعمدة. من يصنع خطًا من أربع علامات يفوز.",
-      "game_logic_rules": "ضع علامة في مربع فارغ بالتناوب على لوحة من أربعة صفوف وخمسة أعمدة. من يصنع خطًا من أربع علامات يفوز.",
-      "game_ui_rules": "ضع علامة في مربع فارغ بالتناوب على لوحة من أربعة صفوف وخمسة أعمدة. من يصنع خطًا من أربع علامات يفوز.",
-      "tutorial_strings": {
-        "Take turns marking an empty square on a four-row, five-column board. Four in a straight line wins.": "ضع علامة في مربع فارغ بالتناوب على لوحة من أربعة صفوف وخمسة أعمدة. من يصنع خطًا من أربع علامات يفوز."
-      },
-      "client_strings": {
-        "title": "إكس أو (4×5)",
-        "server_illegal_move": "حركة غير صالحة",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "board_position": "العب في الموضع {n}",
-        "board_select": "حدد الموضع {n}",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}"
-      }
+      "type": [
+        "object",
+        "null"
+      ]
     }
   }
 }

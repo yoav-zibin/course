@@ -5,7 +5,6 @@ import json
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 LAYOUTS = {
-    "tic_tac_toe_4x5": ("tictactoe", 5, 4, 99),
     "kayles_13": ("kayles", 7, 2, 72),
 }
 # Score Four and six-by-six SOS keep their own presentations.
