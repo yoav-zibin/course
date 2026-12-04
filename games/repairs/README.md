@@ -7225,3 +7225,25 @@ and the crew's result. A destroyed ship ends at zero hull with no further
 threats shown. The catalog's legacy search alias points to
 [Space Alert](https://www.czechgames.com/games/space-alert), Czech Games
 Edition's real-time cooperative game.
+
+### Super Mastermind v2
+
+Export [pinned v1](https://buildplay.fun/games/c98a34bf-f725-469d-afc3-7f53ea7b7a79/versions/1)
+as `server.js` and `ui.js` verbatim. Export the remaining declarative
+presentation as `presentation.json`, translations without synthesized English as
+`translations.json`, and the published tutorial HTML and text as `html` and
+`text` in `tutorial.json`. Use sorted two-space UTF-8 JSON and a trailing LF.
+Export `game_logic_rules` as `rules.txt` and `game_ui_rules` as
+`ui_instructions.txt`, each with a trailing LF. Apply
+[super-mastermind-v1.patch](super-mastermind-v1.patch) with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/super_mastermind.json)
+embeds the [board reducer](../declarative/super_mastermind_ui.js) after its English strings.
+
+BuildPlay uses one shared hidden code with five pegs, eight colors, repeats,
+and twelve guesses per seat. The first player to solve it wins. Exhaustion is
+a loss in solo play and a draw with multiple players. The board makes
+submission explicit, shows the two kinds of feedback beside each guess, and
+reveals the code and result at the end. Opening generated guesses skip all
+five setup draws when the host reuses the setup seed.
+[Parker's printed Super Master Mind rules](https://www.ludism.fr/regles_files/fr/Super_Master_Mind_-_R%C3%A8gle_de_jeu_%28Parker_1975%29.pdf#page=1)
+describe the original codemaker and codebreaker format.
