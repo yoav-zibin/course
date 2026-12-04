@@ -24,6 +24,7 @@ const gameUI = {
         hit_area: {x: -width / 2, y: -height / 2, width, height}});
     const point = index => ({row: Math.floor(index / 5) + 1, column: index % 5 + 1});
     const evidence = value => value < 0 ? -1 : Math.floor(value / 3);
+    const evidenceMark = value => ['≡', '⋮', '◆'][evidence(value)] + ' ' + (value % 3 + 1);
     const cellText = (index, value) => t(
       ['cell_row_clue', 'cell_col_clue', 'cell_answer', 'cell_empty'][evidence(value)] ?? 'cell_unsearched',
       {...point(index), question: value % 3 + 1});
@@ -52,7 +53,8 @@ const gameUI = {
     }
 
     const name = Array.from(state.players[turn]?.name ?? '').slice(0, 20).join('');
-    const terminal = view.winners.length ? 'case_solved' : view.strikes >= 3 ? 'failed_strikes' : 'failed_searches';
+    const terminal = view.winners.length ? 'case_solved' : view.strikes >= 3 ? 'failed_strikes' :
+      view.searchesLeft === 0 ? 'failed_searches' : 'case_failed';
     const status = over ? t(terminal) : state.replay ? t('replay', state.replay) :
       t(active ? 'your_move' : 'waiting_for', {name, names: name});
     label('status', status, 18, 17, 24, '#ffe0a1');
@@ -73,8 +75,9 @@ const gameUI = {
 
     const last = view.last_action;
     if (last) {
+      const found = view.grid[last.location];
       const feedback = last.kind === 'search'
-        ? cellText(last.location, view.grid[last.location])
+        ? t('block_position', point(last.location)) + ' · ' + (found === 9 ? t('legend_empty') : evidenceMark(found))
         : t(last.kind === 'correct' ? 'answer_correct' : 'answer_wrong', point(last.location));
       label('feedback', feedback, 18, active ? 141 : 101, 19, '#ffe0a1');
     }
@@ -102,7 +105,7 @@ const gameUI = {
       const type = group >= 0 ? ['evidence_0', 'evidence_1', 'evidence_2', 'empty'][group] :
         selectable ? (local.mode === 'answer' ? 'answer_tile' : 'search_tile') : 'idle_tile';
       const aria_label = cellText(index, value);
-      const text = group >= 0 && group < 3 ? ['≡', '⋮', '◆'][group] + ' ' + (value % 3 + 1) :
+      const text = group >= 0 && group < 3 ? evidenceMark(value) :
         group === 3 ? '·' : selectable ? '?' : '';
       piece('cell_' + index, type, x, y, {text, aria_label, selected: local.selected === index});
       if (leads) piece('lead_' + index, 'lead', x - 29, y - 29);

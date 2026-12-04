@@ -22,6 +22,11 @@ action. The board explains both ways a case can fail. BuildPlay's grid
 variant has three questions, 20 searches, three strikes and rotating
 turns for 2–4 investigators. See [Edition Spielwiese's tabletop rules](https://edition-spielwiese.de/en/spiel/micromacro-crime-city/).
 
+For v3, export `ui.js`, `presentation.json` and `translations.json` in the
+same format from [pinned v2](https://buildplay.fun/games/3cfb1d0a-f0d5-4458-ab62-7b9ed50bdf83/versions/2).
+Apply [micromacro-v2.patch](micromacro-v2.patch) with `patch -p1 --fuzz=0`
+for shorter localized counters and search feedback.
+
 ### Chowka Bhara v2
 
 Export [pinned v1](https://buildplay.fun/games/0cb6f4aa-a23a-40d8-9953-1b86451380de/versions/1)
