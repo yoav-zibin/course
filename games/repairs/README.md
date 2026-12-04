@@ -21,6 +21,14 @@ and displays the latest move, the end condition, and everyone's score.
 [Rio Grande Games' Seaside rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Dominion-Seaside-Rules.pdf) ·
 [Dominion base rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf)
 
+### Hi Ho! Cherry-O v3
+
+Export `declarative_ui.ui_code` verbatim as `ui.js` from
+[pinned v2](https://buildplay.fun/games/d5597f8b-93a5-4a07-b805-369fb4779184/versions/2)
+and apply [hi-ho-cherry-o-v2.patch](hi-ho-cherry-o-v2.patch) with
+`patch -p1 --fuzz=0`. The bucket and cherry markers are decorative. Spin is
+the only interactive control on the game board.
+
 ### Hi Ho! Cherry-O v2
 
 Export [pinned v1](https://buildplay.fun/games/d5597f8b-93a5-4a07-b805-369fb4779184/versions/1)

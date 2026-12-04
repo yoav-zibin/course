@@ -16,7 +16,7 @@ const gameUI = {
     const label = (id, text, x, y, font_size, color = '#fff6e2') =>
       scene.labels.push({id, text, x, y, font_size, color});
     const piece = (id, type, x, y) =>
-      scene.pieces.push({id, type, board: 'table', position: {x, y}});
+      scene.pieces.push({id, type, board: 'table', position: {x, y}, actions: []});
 
     let status = t('cherry_turn', {name: names[view.seat]});
     if (view.winner != null) status = t('wins', {name: names[view.winner]});
