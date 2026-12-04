@@ -3,6 +3,15 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Terrace v3
+
+Export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/5359c204-ad97-479a-a009-9b6951772685/versions/2)
+as `ui.js` with LF endings and a final LF. Apply
+[terrace-v2.patch](terrace-v2.patch) with `patch -p1 --fuzz=0`.
+Tap a selected piece again to clear the board's selection and legal highlights
+together.
+
 ### Terrace v2
 
 Export [pinned v1](https://buildplay.fun/games/5359c204-ad97-479a-a009-9b6951772685/versions/1)

@@ -38,7 +38,6 @@ const gameUI = {
       const source = options.find(move => pieceId(move.from) === event.id)?.from;
       if (destination) makeMove = destination;
       else if (source !== undefined) selected = selected === source ? null : source;
-      else if (event.id === 'clear' || options.some(move => targetId(move.to) === event.id)) selected = null;
     } else if (event?.type === 'drop' && event.id === event.piece_id) {
       makeMove = options.find(move => pieceId(move.from) === event.piece_id && targetId(move.to) === event.target_id);
     }
@@ -82,7 +81,6 @@ const gameUI = {
 
     const selectedTargets = new Set(selectedMoves.map(move => move.to));
     const targets = new Set(options.map(move => move.to));
-    if (selected !== null) scene.controls.push({id: 'clear', label: text('chess_reset'), kind: 'button'});
     for (let i = 0; i < 8; i++) {
       label('file_' + i, String.fromCharCode(97 + i), ORIGIN.x + (i + 0.5) * CELL - 5, 656, 18);
       label('rank_' + i, String(8 - i), 8, ORIGIN.y + (i + 0.5) * CELL - 11, 18);
