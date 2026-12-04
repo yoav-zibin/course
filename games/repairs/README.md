@@ -7453,3 +7453,10 @@ BuildPlay keeps an eight-card deal, the starter's printed suit, a one-card
 draw that ends the turn, and a blocked result based on hand size. The board
 labels the current player, eligible cards and suit choices, shows the last
 action, and explains blocked results.
+
+### Clue Jr. v4
+
+Export [Clue Jr. v3](https://buildplay.fun/games/9e450462-0dff-4a1e-b8e2-287957c79fed/versions/3)
+as `ui.js` and apply [clue-jr-v3-piece-actions.patch](clue-jr-v3-piece-actions.patch)
+with `patch -p1`. Pawns, the house route and notebook artwork have no actions
+of their own. The scene's labeled notebook targets and buttons handle input.
