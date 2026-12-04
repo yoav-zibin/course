@@ -3,6 +3,22 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Ghost, Anagrams, Dordle, Shiritori, Lingo
+
+- **Ghost v3.** Export [version 2](https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/2) as `server.js`.
+  Apply [ghost-v2-player-repair.patch](ghost-v2-player-repair.patch). Include SOUGH and its inflections in the dictionary, and decode only the relevant initial-letter bucket.
+- **Anagrams v2.** Export [version 1](https://buildplay.fun/games/803d10a8-be41-4d08-a70b-ea14c355fae3/versions/1) as `server.js`.
+  Apply [anagrams-v1-player-repair.patch](anagrams-v1-player-repair.patch). Use the [English Speller Database](https://wordlist.aspell.net/) to accept more words made from the shared rack. The license is included.
+- **Dordle v2.** Export [version 1](https://buildplay.fun/games/8a4d1761-2f39-43d9-ae9d-43ef77c0d73a/versions/1) as `server.js`.
+  Apply [dordle-v1-player-repair.patch](dordle-v1-player-repair.patch). Use the [English Speller Database](https://wordlist.aspell.net/) to expand legal guesses without changing the answer or computer pools. The license is included.
+- **Shiritori v2.** Export [version 1](https://buildplay.fun/games/0d8c5c97-68e7-4fe3-b7fc-ba308820435a/versions/1) as `server.js`, `ui.js`, `unit_tests.json`.
+  Apply [shiritori-v1-player-repair.patch](shiritori-v1-player-repair.patch). Keep suggestions visible while typing and accept more kana chains, including safe continuations at ず.
+- **Lingo v2.** Export [version 1](https://buildplay.fun/games/2b153861-650a-4c26-af5c-36d5efcfe27d/versions/1) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [lingo-v1-player-repair.patch](lingo-v1-player-repair.patch). Show the latest ball and the number of marked squares on each card.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Azul
 
 - **Azul v4.** Export [version 3](https://buildplay.fun/games/881012c7-c713-4dba-a617-0f7d9b82a48f/versions/3) as `piece_types.json`, `ui.js`, `viewport.json`.
