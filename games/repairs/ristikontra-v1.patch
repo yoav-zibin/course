@@ -17,7 +17,7 @@
 -const TABLE = {"suits": "CDHS", "deck": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], "team": false, "shared_outcome": true};
 -const WORDS = {"server_illegal": "Choose a legal move on your turn.", "title": "Ristikontra", "board_turn": "Your move", "board_wait": "Waiting for {name}", "board_wins": "{name} wins", "board_draw": "Draw", "board_finished": "Game over", "table_player": "Player {n}", "table_play": "Play {card}", "table_hand": "Your hand", "table_trump": "Trump {suit}", "table_trick": "Trick {n}", "table_bid": "Bid {n}", "table_accept": "Accept trump", "table_pass": "Pass", "table_discard_selection": "Keep hand / exchange {n}", "table_dark": "Play a face-down draw"};
 +const WORDS = {"board_draw": "Draw", "board_finished": "Game over", "board_turn": "Your move", "board_wait": "Waiting for {name}", "last_trick": "Last trick", "lead_rank": "Lead rank · {rank}", "lead_rule": "Lead a different rank if possible.", "opening_trick": "Opening trick", "server_illegal": "Choose a legal move on your turn.", "stock_count": "Stock · {n}", "table_dark": "Play the top stock card", "table_play": "Play {card}", "table_player": "Player {n}", "team_a": "Team A", "team_b": "Team B", "team_hand": "Your hand · {team}", "team_score": "{team} · {n}", "team_wins": "{team} wins", "trick_leader": "Taking the trick · {name}", "trick_result": "{name} took {n} pts"};
- 
+
 -// The reducer only sees the viewer's hand and server-authorized actions.
 +const RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 +const SUITS = ['♣', '♦', '♥', '♠'];
@@ -91,7 +91,7 @@
 +      const suit = Math.floor(card / 13);
 +      piece('card_' + card, suit === 1 || suit === 2 ? 'red_card' : 'black_card', position, face(card));
      };
- 
+
 -    label('title', text('title'), 23, 16, 31);
 -    const acting = state.turn_of_player_indices?.[0];
 -    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);
@@ -118,7 +118,7 @@
 +      label('score_' + index, text('team_score', {team: team(index), n: view.scores?.[index] ?? 0}), x, 57, 20, color);
 +      label('roster_' + index, name(index, 9) + ' / ' + name(index + 2, 9), x, 86, 16);
      }
- 
+
 -    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :
 -      view.scores || view.points || view.tricks || view.deal_points || [];
 -    (state.players || []).forEach((_, i) => {

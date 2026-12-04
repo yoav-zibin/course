@@ -3,7 +3,7 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
-### Ristikontra v2
+### Ristikontra v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/24c6d58d-22e0-40dd-80b1-4cefd958a872/versions/1)
 as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
@@ -21,6 +21,12 @@ documents the traditional matching-rank tricks, blind stock play,
 consecutive-lead rule, and multi-deal scoring. The compact table shows each
 partnership's score, the lead rank, the last trick's points, and the winning
 team. The rules engine retains the completed trick for the table and replay.
+
+For v3, export the reducer from
+[pinned v2](https://buildplay.fun/games/24c6d58d-22e0-40dd-80b1-4cefd958a872/versions/2)
+as `ui.js` and apply [ristikontra-v2.patch](ristikontra-v2.patch) with
+`patch -p1 --fuzz=0`. Legal hand cards declare their own tap action, and
+played cards and highlights are passive.
 
 ### War (Flip Duel) v2
 
