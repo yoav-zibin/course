@@ -735,6 +735,20 @@
           "up": 42,
           "winners": [
             0
+          ],
+          "lastTrick": [
+            {
+              "card": 47,
+              "seat": 0
+            },
+            {
+              "card": 26,
+              "seat": 1
+            },
+            {
+              "seat": 2,
+              "card": 24
+            }
           ]
         },
         "expected_turn": null,
@@ -759,6 +773,20 @@
           "up": 42,
           "winners": [
             0
+          ],
+          "lastTrick": [
+            {
+              "card": 47,
+              "seat": 0
+            },
+            {
+              "card": 26,
+              "seat": 1
+            },
+            {
+              "seat": 2,
+              "card": 24
+            }
           ]
         },
         "expected_view_of_other": {
@@ -782,6 +810,20 @@
           "up": 42,
           "winners": [
             0
+          ],
+          "lastTrick": [
+            {
+              "card": 47,
+              "seat": 0
+            },
+            {
+              "card": 26,
+              "seat": 1
+            },
+            {
+              "seat": 2,
+              "card": 24
+            }
           ]
         },
         "images": [
@@ -1090,6 +1132,30 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "lastTrick": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 51,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "type": "array"
         }
       },
       "required": [
@@ -1200,6 +1266,30 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "lastTrick": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "card": {
+                "maximum": 51,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "seat": {
+                "maximum": 5,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "seat",
+              "card"
+            ],
+            "type": "object"
+          },
+          "maxItems": 5,
+          "type": "array"
         }
       },
       "required": [
@@ -1240,7 +1330,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
     }
   ],
-  "server_code": "const suit=c=>Math.floor(c/13), rank=c=>c%13;\nfunction strength(c,trump,lead){\n  return rank(c)+(suit(c)===trump?40:suit(c)===lead?20:0);\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  if(!s.trick.length)return hand;\n  const lead=suit(s.trick[0].card);\n  const follow=hand.filter(c=>suit(c)===lead);\n  const trumps=hand.filter(c=>suit(c)===s.trump);\n  const allowed=follow.length?follow:trumps.length?trumps:hand;\n  const high=Math.max(...s.trick.map(p=>strength(p.card,s.trump,lead)));\n  const beating=allowed.filter(c=>strength(c,s.trump,lead)>high);\n  return beating.length?beating:allowed;\n}\nfunction finish(s,ctx){\n  const best=Math.max(...s.scores);\n  s.winners=s.active.filter(i=>s.scores[i]===best);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){\n    const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const state={hands:Array.from({length:n},(_,i)=>deck.slice(i*5,i*5+5)),stock:deck.slice(n*5),\n    up:deck[n*5-1],trump:suit(deck[n*5-1]),seat:0,phase:0,active:[],scores:Array(n).fill(0),trick:[],winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],active:[...s.active],\n    scores:[...s.scores],trick:[...s.trick]};\n  if(s.phase===0){\n   if(m.fold===true){\n     if(i===n-1&&!s.active.length)fail();\n   }else{\n     if(!Array.isArray(m.discard)||new Set(m.discard).size!==m.discard.length||\n        !m.discard.every(c=>s.hands[i].includes(c)))fail();\n     state.active.push(i);\n     state.hands[i]=s.hands[i].filter(c=>!m.discard.includes(c)).concat(state.stock.splice(0,m.discard.length));\n   }\n   state.seat++;\n   if(state.seat===n){\n     state.phase=1;state.seat=state.active[0];\n     if(state.active.length===1)return finish(state,ctx);\n   }\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.trick.push({seat:i,card:m.card});\n   if(state.trick.length===s.active.length){\n     const lead=suit(state.trick[0].card);\n     const power=c=>strength(c,s.trump,lead);\n     state.seat=state.trick.reduce((a,b)=>power(b.card)>power(a.card)?b:a).seat;\n     state.scores[state.seat]++;state.trick=[];\n     if(state.scores.reduce((a,b)=>a+b,0)===5)return finish(state,ctx);\n   }else state.seat=s.active[(s.active.indexOf(i)+1)%s.active.length];\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n   const {hands,stock,...visible}=s;\n   const i=ctx.players.findIndex(p=>p.id===id);\n   return {...visible,hand:hands[i]??[],canFold:s.seat<hands.length-1||s.active.length>0,\n     legal:s.phase===1&&i===s.seat?legal(s):[]};\n },\n computerMove(s){\n   if(s.phase===0)return {discard:s.hands[s.seat].filter(c=>suit(c)!==s.trump&&rank(c)<10)};\n   return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n   if(s.phase===0)return this.computerMove(s);\n   const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const suit=c=>Math.floor(c/13), rank=c=>c%13;\nfunction strength(c,trump,lead){\n  return rank(c)+(suit(c)===trump?40:suit(c)===lead?20:0);\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  if(!s.trick.length)return hand;\n  const lead=suit(s.trick[0].card);\n  const follow=hand.filter(c=>suit(c)===lead);\n  const trumps=hand.filter(c=>suit(c)===s.trump);\n  const allowed=follow.length?follow:trumps.length?trumps:hand;\n  const high=Math.max(...s.trick.map(p=>strength(p.card,s.trump,lead)));\n  const beating=allowed.filter(c=>strength(c,s.trump,lead)>high);\n  return beating.length?beating:allowed;\n}\nfunction finish(s,ctx){\n  const best=Math.max(...s.scores);\n  s.winners=s.active.filter(i=>s.scores[i]===best);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){\n    const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const state={hands:Array.from({length:n},(_,i)=>deck.slice(i*5,i*5+5)),stock:deck.slice(n*5),\n    up:deck[n*5-1],trump:suit(deck[n*5-1]),seat:0,phase:0,active:[],scores:Array(n).fill(0),trick:[],winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],active:[...s.active],\n    scores:[...s.scores],trick:[...s.trick]};\n  if(s.phase===0){\n   if(m.fold===true){\n     if(i===n-1&&!s.active.length)fail();\n   }else{\n     if(!Array.isArray(m.discard)||new Set(m.discard).size!==m.discard.length||\n        !m.discard.every(c=>s.hands[i].includes(c)))fail();\n     state.active.push(i);\n     state.hands[i]=s.hands[i].filter(c=>!m.discard.includes(c)).concat(state.stock.splice(0,m.discard.length));\n   }\n   state.seat++;\n   if(state.seat===n){\n     state.phase=1;state.seat=state.active[0];\n     if(state.active.length===1){\n       state.scores[state.seat]=5;\n       return finish(state,ctx);\n     }\n   }\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.trick.push({seat:i,card:m.card});\n   if(state.trick.length===s.active.length){\n     const lead=suit(state.trick[0].card);\n     const power=c=>strength(c,s.trump,lead);\n     state.seat=state.trick.reduce((a,b)=>power(b.card)>power(a.card)?b:a).seat;\n     state.scores[state.seat]++;\n     state.lastTrick=state.trick;\n     state.trick=[];\n     if(state.scores.reduce((a,b)=>a+b,0)===5)return finish(state,ctx);\n   }else state.seat=s.active[(s.active.indexOf(i)+1)%s.active.length];\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n   const {hands,stock,...visible}=s;\n   const i=ctx.players.findIndex(p=>p.id===id);\n   return {...visible,hand:hands[i]??[],canFold:s.seat<hands.length-1||s.active.length>0,\n     legal:s.phase===1&&!s.winners.length&&i===s.seat?legal(s):[]};\n },\n computerMove(s){\n   if(s.phase===0)return {discard:s.hands[s.seat].filter(c=>suit(c)!==s.trump&&rank(c)<10)};\n   return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n   if(s.phase===0)return this.computerMove(s);\n   const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Bourré",
@@ -1261,16 +1351,31 @@
         "table_player": "اللاعب {n}",
         "table_play": "العب {card}",
         "table_hand": "أوراقك",
-        "table_trump": "الحكم {suit}",
+        "table_trump": "بطاقة الحكم المكشوفة {suit}",
         "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
-        "table_pass": "مرّر",
         "table_discard": "استبعد {card}",
-        "table_no_trump": "بلا حكم",
         "table_fold": "انسحب",
-        "table_discard_selection": "احتفظ بالأوراق / بدّل {n}",
-        "table_dark": "العب ورقة مسحوبة مقلوبة"
+        "scores_heading": "عدد اللمات لكل لاعب",
+        "solo_win": "فاز {name} تلقائيًا",
+        "solo_detail": "اللاعب الوحيد الذي بقي يفوز باللمات الخمس.",
+        "folded": "انسحب",
+        "in_play": "مستمر",
+        "deciding": "يقرر",
+        "previous_trick": "فاز {name} باللمة {n}",
+        "exchange_heading": "قرر إن كنت ستواصل اللعب",
+        "exchange_hint": "اضغط على البطاقات التي تريد تبديلها.",
+        "keep_hint": "احتفظ بيدك لتلعب بهذه البطاقات الخمس.",
+        "forced_stay": "عليك اللعب إذا انسحب الجميع.",
+        "selected": "البطاقات المحددة: {n}",
+        "lead_choice": "ابدأ بأي بطاقة",
+        "beat_card": "العب بطاقة تتغلب على {card}",
+        "follow_suit": "اتبع النوع: {suit}",
+        "play_trump": "العب ورقة حكم: {suit}",
+        "any_card": "العب أي بطاقة",
+        "keep_card": "احتفظ بـ{card}",
+        "folded_viewer": "انسحبت من هذه الجولة.",
+        "exchange_cards": "بدّل {n}",
+        "keep_hand": "احتفظ بيدك"
       }
     },
     "de": {
@@ -1292,16 +1397,31 @@
         "table_player": "Spieler {n}",
         "table_play": "{card} spielen",
         "table_hand": "Deine Hand",
-        "table_trump": "Trumpf {suit}",
+        "table_trump": "Trumpfkarte {suit}",
         "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
-        "table_pass": "Passen",
         "table_discard": "{card} abwerfen",
-        "table_no_trump": "Ohne Trumpf",
         "table_fold": "Aussteigen",
-        "table_discard_selection": "Hand behalten / {n} tauschen",
-        "table_dark": "Eine verdeckt gezogene Karte spielen"
+        "scores_heading": "Stiche pro Person",
+        "solo_win": "{name} gewinnt kampflos",
+        "solo_detail": "Wer allein dabeibleibt, erhält alle fünf Stiche.",
+        "folded": "Gepasst",
+        "in_play": "Dabei",
+        "deciding": "Entscheidet",
+        "previous_trick": "Stich {n} geht an {name}",
+        "exchange_heading": "Entscheide, ob du mitspielst",
+        "exchange_hint": "Tippe auf Karten, die du tauschen willst.",
+        "keep_hint": "Behalte deine Hand und spiele diese fünf Karten.",
+        "forced_stay": "Du musst mitspielen, wenn alle anderen passen.",
+        "selected": "Ausgewählte Karten: {n}",
+        "lead_choice": "Spiele eine beliebige Karte aus",
+        "beat_card": "Spiele eine Karte, die {card} schlägt",
+        "follow_suit": "Bediene die Farbe: {suit}",
+        "play_trump": "Spiele einen Trumpf: {suit}",
+        "any_card": "Spiele eine beliebige Karte",
+        "keep_card": "{card} behalten",
+        "folded_viewer": "Du hast in dieser Runde gepasst.",
+        "exchange_cards": "{n} tauschen",
+        "keep_hand": "Hand behalten"
       }
     },
     "es": {
@@ -1323,16 +1443,31 @@
         "table_player": "Jugador {n}",
         "table_play": "Jugar {card}",
         "table_hand": "Tu mano",
-        "table_trump": "Triunfo {suit}",
+        "table_trump": "Carta de triunfo {suit}",
         "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
-        "table_pass": "Pasar",
         "table_discard": "Descartar {card}",
-        "table_no_trump": "Sin triunfo",
         "table_fold": "Retirarse",
-        "table_discard_selection": "Conservar mano / cambiar {n}",
-        "table_dark": "Jugar una carta robada boca abajo"
+        "scores_heading": "Bazas por jugador",
+        "solo_win": "{name} gana por defecto",
+        "solo_detail": "El único jugador que sigue se lleva las cinco bazas.",
+        "folded": "Se retiró",
+        "in_play": "Sigue",
+        "deciding": "Decidiendo",
+        "previous_trick": "{name} ganó la baza {n}",
+        "exchange_heading": "Decide si sigues jugando",
+        "exchange_hint": "Toca las cartas que quieras cambiar.",
+        "keep_hint": "Conserva tu mano para jugar estas cinco cartas.",
+        "forced_stay": "Debes seguir si los demás se retiran.",
+        "selected": "Cartas seleccionadas: {n}",
+        "lead_choice": "Abre con cualquier carta",
+        "beat_card": "Juega una carta que supere a {card}",
+        "follow_suit": "Sigue el palo: {suit}",
+        "play_trump": "Juega un triunfo: {suit}",
+        "any_card": "Juega cualquier carta",
+        "keep_card": "Conservar {card}",
+        "folded_viewer": "Te retiraste de esta mano.",
+        "exchange_cards": "Cambiar {n}",
+        "keep_hand": "Conservar mano"
       }
     },
     "fr": {
@@ -1354,16 +1489,31 @@
         "table_player": "Joueur {n}",
         "table_play": "Jouer {card}",
         "table_hand": "Votre main",
-        "table_trump": "Atout {suit}",
+        "table_trump": "Carte d’atout {suit}",
         "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
-        "table_pass": "Passer",
         "table_discard": "Écarter {card}",
-        "table_no_trump": "Sans atout",
         "table_fold": "Se coucher",
-        "table_discard_selection": "Garder la main / échanger {n}",
-        "table_dark": "Jouer une carte piochée face cachée"
+        "scores_heading": "Plis par joueur",
+        "solo_win": "{name} gagne par défaut",
+        "solo_detail": "Le seul joueur en lice remporte les cinq plis.",
+        "folded": "Couché",
+        "in_play": "En lice",
+        "deciding": "Décide",
+        "previous_trick": "{name} remporte le pli {n}",
+        "exchange_heading": "Décidez si vous restez en jeu",
+        "exchange_hint": "Touchez les cartes à échanger.",
+        "keep_hint": "Gardez votre main pour jouer ces cinq cartes.",
+        "forced_stay": "Vous devez jouer si les autres se couchent.",
+        "selected": "Cartes choisies : {n}",
+        "lead_choice": "Entamez avec la carte de votre choix",
+        "beat_card": "Jouez une carte qui bat {card}",
+        "follow_suit": "Fournissez à la couleur : {suit}",
+        "play_trump": "Jouez un atout : {suit}",
+        "any_card": "Jouez la carte de votre choix",
+        "keep_card": "Garder {card}",
+        "folded_viewer": "Vous vous êtes couché pour cette donne.",
+        "exchange_cards": "Échanger {n}",
+        "keep_hand": "Garder la main"
       }
     },
     "hi": {
@@ -1385,16 +1535,31 @@
         "table_player": "खिलाड़ी {n}",
         "table_play": "{card} खेलें",
         "table_hand": "आपके पत्ते",
-        "table_trump": "तुरुप {suit}",
+        "table_trump": "खुला तुरुप {suit}",
         "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
-        "table_pass": "पास",
         "table_discard": "{card} छोड़ें",
-        "table_no_trump": "बिना तुरुप",
         "table_fold": "हाथ छोड़ें",
-        "table_discard_selection": "पत्ते रखें / {n} बदलें",
-        "table_dark": "ढका हुआ पत्ता खींचकर खेलें"
+        "scores_heading": "हर खिलाड़ी की जीती चालें",
+        "solo_win": "{name} बिना खेले जीतते हैं",
+        "solo_detail": "हाथ में बने रहने वाले अकेले खिलाड़ी को पाँचों चालें मिलती हैं।",
+        "folded": "हाथ छोड़ा",
+        "in_play": "खेल में",
+        "deciding": "फ़ैसला जारी",
+        "previous_trick": "चाल {n} में {name} जीते",
+        "exchange_heading": "तय करें कि खेलना है या नहीं",
+        "exchange_hint": "बदलने के लिए पत्तों पर टैप करें।",
+        "keep_hint": "इन्हीं पाँच पत्तों से खेलने के लिए हाथ रखें।",
+        "forced_stay": "बाकी सभी हाथ छोड़ें तो आपको खेलना होगा।",
+        "selected": "चुने गए पत्ते: {n}",
+        "lead_choice": "किसी भी पत्ते से शुरू करें",
+        "beat_card": "ऐसा पत्ता चलें जो {card} को हराए",
+        "follow_suit": "इसी सूट का पत्ता चलें: {suit}",
+        "play_trump": "तुरुप चलें: {suit}",
+        "any_card": "कोई भी पत्ता चलें",
+        "keep_card": "{card} रखें",
+        "folded_viewer": "आपने यह हाथ छोड़ दिया।",
+        "exchange_cards": "{n} पत्ते बदलें",
+        "keep_hand": "हाथ रखें"
       }
     },
     "pt": {
@@ -1416,16 +1581,31 @@
         "table_player": "Jogador {n}",
         "table_play": "Jogar {card}",
         "table_hand": "Sua mão",
-        "table_trump": "Trunfo {suit}",
+        "table_trump": "Carta de trunfo {suit}",
         "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
-        "table_pass": "Passar",
         "table_discard": "Descartar {card}",
-        "table_no_trump": "Sem trunfo",
         "table_fold": "Desistir",
-        "table_discard_selection": "Manter mão / trocar {n}",
-        "table_dark": "Jogar uma carta comprada virada para baixo"
+        "scores_heading": "Vazas por jogador",
+        "solo_win": "{name} vence por desistência",
+        "solo_detail": "Quem fica sozinho leva as cinco vazas.",
+        "folded": "Desistiu",
+        "in_play": "Em jogo",
+        "deciding": "A decidir",
+        "previous_trick": "{name} ganhou a vaza {n}",
+        "exchange_heading": "Decide se queres continuar",
+        "exchange_hint": "Toca nas cartas que queres trocar.",
+        "keep_hint": "Mantém a mão para jogar estas cinco cartas.",
+        "forced_stay": "Tens de jogar se todos os outros desistirem.",
+        "selected": "Cartas selecionadas: {n}",
+        "lead_choice": "Abre com qualquer carta",
+        "beat_card": "Joga uma carta que vença {card}",
+        "follow_suit": "Segue o naipe: {suit}",
+        "play_trump": "Joga um trunfo: {suit}",
+        "any_card": "Joga qualquer carta",
+        "keep_card": "Manter {card}",
+        "folded_viewer": "Desististe desta mão.",
+        "exchange_cards": "Trocar {n}",
+        "keep_hand": "Manter mão"
       }
     },
     "zh": {
@@ -1447,16 +1627,31 @@
         "table_player": "玩家 {n}",
         "table_play": "打出 {card}",
         "table_hand": "你的手牌",
-        "table_trump": "主牌 {suit}",
+        "table_trump": "翻出的主牌{suit}",
         "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
-        "table_pass": "跳过",
         "table_discard": "弃掉 {card}",
-        "table_no_trump": "无主",
         "table_fold": "弃权",
-        "table_discard_selection": "保留手牌 / 交换 {n} 张",
-        "table_dark": "从牌堆暗抽一张打出"
+        "scores_heading": "各玩家赢墩数",
+        "solo_win": "{name}不战而胜",
+        "solo_detail": "唯一留在牌局中的玩家赢得全部五墩。",
+        "folded": "已弃牌",
+        "in_play": "留局",
+        "deciding": "选择中",
+        "previous_trick": "{name}赢得第{n}墩",
+        "exchange_heading": "选择是否留局",
+        "exchange_hint": "点选你想换掉的牌。",
+        "keep_hint": "保留手牌即可用这五张牌继续。",
+        "forced_stay": "如果其他玩家都弃牌，你必须留局。",
+        "selected": "已选{n}张",
+        "lead_choice": "领出任意一张牌",
+        "beat_card": "打出能压过{card}的牌",
+        "follow_suit": "跟出{suit}花色",
+        "play_trump": "打出{suit}主牌",
+        "any_card": "打出任意一张牌",
+        "keep_card": "保留{card}",
+        "folded_viewer": "你已放弃本局。",
+        "exchange_cards": "换{n}张",
+        "keep_hand": "保留手牌"
       }
     }
   },
@@ -1465,8 +1660,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 590
+      "height": 527,
+      "width": 540
     },
     "boards": [
       {
@@ -1474,18 +1669,18 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 590,
+        "width": 540,
+        "height": 527,
         "color": "#162f2e",
         "line_color": "#162f2e"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
+        "x": 12,
+        "y": 209,
+        "width": 516,
+        "height": 180,
         "color": "#29473d",
         "line_color": "#8d7650"
       }
@@ -1493,25 +1688,41 @@
     "piece_types": {
       "red_card": {
         "shape": "card",
-        "width": 68,
+        "width": 80,
         "height": 83,
-        "font_size": 25,
+        "font_size": 28,
         "color": "#fff5df",
         "text_color": "#902934"
       },
       "black_card": {
         "shape": "card",
-        "width": 68,
+        "width": 80,
         "height": 83,
-        "font_size": 25,
+        "font_size": 28,
         "color": "#fff5df",
         "text_color": "#233137"
       },
       "halo": {
         "shape": "rect",
-        "width": 76,
+        "width": 88,
         "height": 91,
-        "color": "#c9a962"
+        "color": "#f5d17d"
+      },
+      "muted_red_card": {
+        "shape": "card",
+        "width": 80,
+        "height": 83,
+        "font_size": 28,
+        "color": "#b4c5bd",
+        "text_color": "#902934"
+      },
+      "muted_black_card": {
+        "shape": "card",
+        "width": 80,
+        "height": 83,
+        "font_size": 28,
+        "color": "#b4c5bd",
+        "text_color": "#233137"
       }
     },
     "strings": {
@@ -1525,18 +1736,33 @@
       "table_player": "Player {n}",
       "table_play": "Play {card}",
       "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
+      "table_trump": "Trump upcard {suit}",
       "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass",
       "table_discard": "Discard {card}",
-      "table_no_trump": "No trump",
       "table_fold": "Fold",
-      "table_discard_selection": "Keep hand / exchange {n}",
-      "table_dark": "Play a face-down draw"
+      "scores_heading": "Tricks by player",
+      "solo_win": "{name} wins by default",
+      "solo_detail": "The only player who stayed in takes all five tricks.",
+      "folded": "Folded",
+      "in_play": "In",
+      "deciding": "Deciding",
+      "previous_trick": "Trick {n} went to {name}",
+      "exchange_heading": "Choose whether to stay in",
+      "exchange_hint": "Tap cards to mark them for exchange.",
+      "keep_hint": "Keep your hand to play these five cards.",
+      "forced_stay": "You must stay in when everyone else folds.",
+      "selected": "Cards selected: {n}",
+      "lead_choice": "Lead with any card",
+      "beat_card": "Play a card that beats {card}",
+      "follow_suit": "Follow suit: {suit}",
+      "play_trump": "Play a trump: {suit}",
+      "any_card": "Play any card",
+      "keep_card": "Keep {card}",
+      "folded_viewer": "You folded this deal.",
+      "exchange_cards": "Exchange {n}",
+      "keep_hand": "Keep hand"
     },
-    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false, \"exchange\": \"bourre\"};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Bourré\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\", \"table_discard\": \"Discard {card}\", \"table_no_trump\": \"No trump\", \"table_fold\": \"Fold\", \"table_discard_selection\": \"Keep hand / exchange {n}\", \"table_dark\": \"Play a face-down draw\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (TABLE.choice_table ? view.choices : view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const exchange = TABLE.exchange && view.phase === 0;\n    const selecting = active && (TABLE.multi_discard && view.phase < 3 ||\n      exchange && (TABLE.exchange !== 'rams' || view.canSwap));\n    const key = state.move_count + ':' + seat + ':' + view.phase;\n    let picked = selecting && previous?.key === key ? previous.picked : [];\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const handCard = move => move.card ?? move.discard ?? (TABLE.contract ? move.swap : undefined);\n    const permitted = new Map(options.filter(move => handCard(move) !== undefined)\n      .map(move => [handCard(move), move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        const option = permitted.get(value);\n        const action = option?.swap !== undefined ? 'table_swap' :\n          selecting || option?.discard !== undefined ? 'table_discard' : 'table_play';\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text(action, {card: face})});\n        playable.set(target, selecting ? {select: value} : permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.choice_table && TABLE.team && winners.length === 1 ?\n        state.players.flatMap((_, i) => i % 2 === winners[0] ? [i] : []) :\n        TABLE.team && !TABLE.contract ? [] : winners;\n      const tied = TABLE.shared_outcome || TABLE.auction || TABLE.contract ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw')\n          : (TABLE.contract || TABLE.choice_table) && winning.length ? text('table_team_wins', {names: winning.map(shortName).join(' · ')})\n            : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      (TABLE.contract === 'rook' ? view.totals : view.scores) || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      const j = TABLE.team_scores ? i % 2 : i;\n      if (typeof score[j] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[j]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    const bidLabel = bid => TABLE.bid_names?.[bid] || text('table_bid', {n: bid});\n    const currentBid = view.high_bid ?? view.bid ?? view.contract?.bid;\n    if (currentBid > 0) label('bid', bidLabel(currentBid), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n    if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {\n      const [rank, symbol] = cardFace(value);\n      label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');\n    });\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\\d+)$/.exec(message.event.id) : null;\n    if (selectionId) {\n      const value = cards[Number(selectionId[1])];\n      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];\n    }\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, selecting || permitted.has(value));\n    });\n    if ((selecting || active && exchange) &&\n        (TABLE.exchange !== 'rams' || picked.length === 0 || picked.length === cards.length)) {\n      control('discard_selection', text('table_discard_selection', {n: picked.length}),\n        {discard: cards.filter(value => picked.includes(value))});\n    }\n    if (active && exchange && view.canFold) control('fold', text('table_fold'), {fold: true});\n    for (const [index, move] of options.entries()) {\n      if (handCard(move) !== undefined) continue;\n      const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :\n        typeof move.bid === 'number' ? bidLabel(move.bid) :\n          TABLE.contract === 'swedish_whist' && typeof move.bid === 'string' ? text(move.bid) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(TABLE.multi_discard || TABLE.exchange ? {local_state: {key, picked}} : {}),\n      ...(move && move.select === undefined ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Bourré\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump upcard {suit}\", \"table_trick\": \"Trick {n}\", \"table_discard\": \"Discard {card}\", \"table_fold\": \"Fold\", \"scores_heading\": \"Tricks by player\", \"solo_win\": \"{name} wins by default\", \"solo_detail\": \"The only player who stayed in takes all five tricks.\", \"folded\": \"Folded\", \"in_play\": \"In\", \"deciding\": \"Deciding\", \"previous_trick\": \"Trick {n} went to {name}\", \"exchange_heading\": \"Choose whether to stay in\", \"exchange_hint\": \"Tap cards to mark them for exchange.\", \"keep_hint\": \"Keep your hand to play these five cards.\", \"forced_stay\": \"You must stay in when everyone else folds.\", \"selected\": \"Cards selected: {n}\", \"lead_choice\": \"Lead with any card\", \"beat_card\": \"Play a card that beats {card}\", \"follow_suit\": \"Follow suit: {suit}\", \"play_trump\": \"Play a trump: {suit}\", \"any_card\": \"Play any card\", \"keep_card\": \"Keep {card}\", \"folded_viewer\": \"You folded this deal.\", \"exchange_cards\": \"Exchange {n}\", \"keep_hand\": \"Keep hand\"};\n\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst RANKS = '2 3 4 5 6 7 8 9 10 J Q K A'.split(' ');\nconst suitOf = card => Math.floor(card / 13);\nconst face = card => RANKS[card % 13] + SUITS[suitOf(card)];\n\nfunction leadingCard(trick, trump) {\n  const lead = suitOf(trick[0].card);\n  const strength = ({card}) => card % 13 + (suitOf(card) === trump ? 40 : suitOf(card) === lead ? 20 : 0);\n  return trick.reduce((best, entry) => strength(entry) > strength(best) ? entry : best);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const players = state.players || [];\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(seat) && state.turn_of_player_indices?.includes(seat);\n    const exchange = view.phase === 0;\n    const selecting = active && exchange;\n    const hand = (view.hand || []).slice().sort((a, b) => a - b);\n    const legal = new Set(active && !exchange ? view.legal : []);\n    const key = state.move_count + ':' + seat + ':' + view.phase;\n    let picked = selecting && previous?.key === key\n      ? previous.picked.filter(card => hand.includes(card)) : [];\n    const tapped = message.event?.type === 'tap' ? message.event.id : null;\n    const selection = selecting && /^hand_\\d+$/.test(tapped || '') ? Number(tapped.slice(5)) : null;\n    if (hand.includes(selection)) {\n      picked = picked.includes(selection) ? picked.filter(card => card !== selection) : [...picked, selection];\n    }\n\n    const text = (key, args = {}) =>\n      (state.strings?.[key] || WORDS[key]).replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const name = (i, limit = 18) => {\n      const chars = Array.from(players[i]?.name || text('table_player', {n: i + 1}));\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : chars.join('');\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const moves = new Map();\n    const gold = '#f5d17d';\n    const muted = '#c2d8ce';\n    const label = (id, content, x, y, font_size = 21, color = '#fcf5e6') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const piece = (id, type, x, y, content) =>\n      scene.pieces.push({id, board: 'table', type, position: {x, y}, ...(content ? {text: content} : {})});\n    const card = (id, value, x, y, highlighted, dimmed = false) => {\n      const color = suitOf(value) === 1 || suitOf(value) === 2 ? 'red' : 'black';\n      if (highlighted) piece(id + '_halo', 'halo', x, y);\n      piece(id, (dimmed ? 'muted_' : '') + color + '_card', x, y, face(value));\n    };\n    const control = (id, key, move, args) => {\n      scene.controls.push({id, label: text(key, args), kind: 'button'});\n      moves.set(id, move);\n    };\n\n    label('title', text('title'), 20, 13, 30);\n    if (Number.isInteger(view.up)) {\n      label('trump', text('table_trump', {suit: face(view.up)}), 342, 19, 21, gold);\n    }\n    const winners = view.winners || [];\n    const inPlay = view.active || [];\n    const played = (view.scores || []).reduce((sum, score) => sum + score, 0);\n    const solo = over && inPlay.length === 1;\n    const status = over\n      ? solo ? text('solo_win', {name: name(winners[0])})\n        : winners.length > 1 ? text('board_draw') : text('board_wins', {name: name(winners[0])})\n      : active ? text('board_turn')\n        : Number.isInteger(turn) ? text('board_wait', {name: name(turn)}) : '';\n    label('status', status, 20, 52, 25, gold);\n    label('scores_heading', text('scores_heading'), 20, 90, 17, muted);\n    players.forEach((_, i) => {\n      const x = 20 + (i % 3) * 173;\n      const y = 115 + Math.floor(i / 3) * 49;\n      const highlighted = over ? winners.includes(i) : turn === i;\n      const folded = (over || !exchange || i < view.seat) && !inPlay.includes(i);\n      const detail = folded ? text('folded') :\n        exchange ? (inPlay.includes(i) ? text('in_play') : turn === i ? text('deciding') : '—') :\n          String(view.scores?.[i] ?? 0);\n      label('seat_' + i, (highlighted ? '▸ ' : '') + (i + 1) + ' · ' + name(i, 9), x, y, 19,\n        highlighted ? gold : '#fcf5e6');\n      label('score_' + i, detail, x, y + 23, 17, folded ? muted : '#fcf5e6');\n    });\n\n    const current = view.trick || [];\n    const last = view.lastTrick || [];\n    const table = current.length ? current : last;\n    const leader = table.length ? leadingCard(table, view.trump) : null;\n    const lastWinner = last.length ? leadingCard(last, view.trump).seat : null;\n    let heading;\n    if (exchange) heading = text('exchange_heading');\n    else if (solo) heading = text('solo_detail');\n    else if (table.length && !current.length) heading = text('previous_trick', {n: played, name: name(leader.seat, 12)});\n    else if (over) heading = text('board_finished');\n    else heading = text('table_trick', {n: played + 1});\n    label('table_heading', heading, 20, 218, 22);\n    if (selecting) {\n      label('exchange_hint', text('exchange_hint'), 20, 258, 21);\n      label('keep_hint', text('keep_hint'), 20, 291, 21, muted);\n      if (selecting && !view.canFold) label('forced_stay', text('forced_stay'), 20, 324, 20, gold);\n    } else if (table.length) {\n      table.forEach((entry, i) => {\n        const x = 270 + (i - (table.length - 1) / 2) * 96;\n        card('trick_' + i, entry.card, x, 293, entry === leader);\n        label('played_' + i, String(entry.seat + 1), x - 6, 340, 17, muted);\n      });\n      if (current.length && lastWinner !== null) {\n        label('last_winner', text('previous_trick', {n: played, name: name(lastWinner, 12)}), 20, 366, 19, muted);\n      }\n    }\n\n    const foldedViewer = Number.isInteger(seat) && !exchange && !inPlay.includes(seat);\n    if (!over && !foldedViewer && hand.length) {\n      let hint = text('table_hand');\n      if (selecting) {\n        hint = text('selected', {n: picked.length});\n      } else if (active) {\n        if (!current.length) hint = text('lead_choice');\n        else {\n          const lead = suitOf(current[0].card);\n          const winner = leadingCard(current, view.trump).card;\n          const following = hand.some(value => suitOf(value) === lead);\n          const trumping = !following && hand.some(value => suitOf(value) === view.trump);\n          const beats = value => suitOf(value) === suitOf(winner)\n            ? value > winner : suitOf(value) === view.trump;\n          if ((following || trumping) && [...legal].some(beats)) hint = text('beat_card', {card: face(winner)});\n          else if (following) hint = text('follow_suit', {suit: SUITS[lead]});\n          else if (trumping) hint = text('play_trump', {suit: SUITS[view.trump]});\n          else hint = text('any_card');\n        }\n      }\n      label('hand', hint, 20, 394, 22, gold);\n      hand.forEach((value, i) => {\n        const selected = picked.includes(value);\n        const allowed = selecting || legal.has(value);\n        const x = 270 + (i - (hand.length - 1) / 2) * 96;\n        const y = selected ? 459 : 470;\n        const id = 'hand_' + value;\n        card(id + '_card', value, x, y, selected || legal.has(value), active && !allowed);\n        if (allowed) {\n          scene.targets.push({id, board: 'table', position: {x, y},\n            hit_area: {x: -44, y: -45.5, width: 88, height: 91}, color: '#00000000',\n            aria_label: text(selecting ? (selected ? 'keep_card' : 'table_discard') : 'table_play', {card: face(value)})});\n          if (!selecting) moves.set(id, {card: value});\n        }\n      });\n    }\n    if (foldedViewer && !over) label('folded_viewer', text('folded_viewer'), 20, 394, 21, muted);\n    if (selecting) {\n      control('discard_selection', picked.length ? 'exchange_cards' : 'keep_hand',\n        {discard: view.hand.filter(value => picked.includes(value))}, {n: picked.length});\n      if (view.canFold) control('fold', 'table_fold', {fold: true});\n    }\n    const move = moves.get(tapped);\n    return {scene, local_state: {key, picked}, ...(move ? {make_move: move} : {})};\n  }\n};\n",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
