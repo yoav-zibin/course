@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hero Realms v2
+
+Export [pinned v1](https://buildplay.fun/games/77966bda-b2cc-443c-acf7-1e2c22a33f88/versions/1)
+as verbatim `server.js` and `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit_tests.json` from
+the stored import package, and `ui_instructions.txt` from `game_ui_rules`
+with a trailing newline. Write JSON as sorted two-space UTF-8 with one
+final newline. Apply [hero-realms-v1.patch](hero-realms-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+BuildPlay uses a simplified two- to four-player free-for-all with five-card
+hands, a four-slot market, one purchase per turn, and a 30-turn limit.
+The board marks attack targets and affordable purchases, reports the latest
+action, and shows the final standing. The server reports wins and draws
+independently of stakes.
+[Wise Wizard Games base rules](https://www.herorealms.com/base-game-rules) ·
+[Multiplayer rules](https://www.herorealms.com/multiplayer)
+
 ### Catan: Cities & Knights v2
 
 Export [version 1](https://buildplay.fun/games/05c3a0f8-45e4-4de4-b150-eec40ddbb5c3/versions/1)
