@@ -10654,6 +10654,25 @@ as `ui.js` with a final LF. Apply [the repair](king-of-the-hill-v1-centered-targ
 The legal origin and destination targets are centered on the board cells.
 Decorative artwork passes taps through to the legal targets.
 
+### King of the Hill v3
+
+Export [pinned v2](https://buildplay.fun/games/449079b8-48c7-4e1a-b843-d94427561957/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_logic_rules`
+and `game_ui_rules` as `rules.txt` and `ui_instructions.txt`. Take
+`unit_tests.json` from the v2 authoring package. Use sorted two-space UTF-8
+JSON, LF line endings, and one final LF per file. Apply
+[the repair](king-of-the-hill-v2.patch) with `patch -p1 --fuzz=0`.
+The complete package is [king_of_the_hill.json](../declarative/king_of_the_hill.json).
+
+The board marks the hill and legal actions, identifies the side to move and
+check, names promotion choices, and shows the last move and result. Two lone
+kings can still win by reaching the center. The
+[Lichess variant rules](https://lichess.org/variant/kingOfTheHill) and
+[implementation](https://github.com/lichess-org/scalachess/blob/master/core/src/main/scala/variant/KingOfTheHill.scala)
+document the hill win and continued play with only kings. BuildPlay's
+300-half-move draw limit remains in effect.
+
 ### Cucumber v2
 
 Export [pinned v1](https://buildplay.fun/games/80e7c0db-e015-4ad4-9bf3-de5c1aacc1fb/versions/1)
