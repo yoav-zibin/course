@@ -190,7 +190,29 @@ def rebuild_bizingo(package):
                        f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer)
 
 
+def rebuild_extinction_chess(package):
+    presentation = package["declarative_ui"]
+    presentation["viewport"]["height"] = 736
+    presentation["boards"][0]["height"] = 736
+    presentation["boards"][1]["y"] = 122
+    types = presentation["piece_types"]
+    presentation["piece_types"] = {
+        "chess_piece": types["chess_piece"],
+        "selected": piece("rect", 67, "#f2ce76"),
+        "movable": piece("rect", 65, "#75bdae"),
+        "last_square": piece("rect", 65, "#cc9d52"),
+        "capture": piece("rect", 67, "#a63b39"),
+        "hint": piece("circle", 23, "#203a35"),
+    }
+    words = json.dumps(presentation["strings"], ensure_ascii=False, sort_keys=True)
+    source = (PACKAGES / "extinction_chess_ui.js").read_text(encoding="utf-8")
+    presentation["ui_code"] = f"const WORDS = {words};\n\n" + source
+
+
 def rebuild(kind, package, source, assets):
+    if kind == "extinction_chess":
+        rebuild_extinction_chess(package)
+        return
     if kind == "chess960":
         spec = package["declarative_ui"]
         package["server_code"] = (PACKAGES / "chess960_server.js").read_text(encoding="utf-8")
