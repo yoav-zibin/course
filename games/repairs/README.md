@@ -10382,3 +10382,19 @@ structured feedback.
 describe the tabletop challenges and slap patterns. BuildPlay uses 2–7
 players, 54 cards, one-card false-slap penalties, and seat priority for
 slaps. A player with no cards can still claim a pile on their slap turn.
+
+### Snakes and Ladders (catalog ID `1da58a86-f2b6-41a4-b582-d8e9ee37c7f3`) v2
+
+Export the reducer from
+[pinned v1](https://buildplay.fun/games/1da58a86-f2b6-41a4-b582-d8e9ee37c7f3/versions/1)
+as `ui.js` and the rest of `declarative_ui` as `presentation.json`. Use sorted,
+two-space UTF-8 JSON and a final LF. Apply
+[the repair](snakes-and-ladders-catalog-v1.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`.
+
+The spinner and token choices sit above the board. The header shows opening
+spins, the first racer, and the last spin and its effect even when a player
+wins. Highlighted squares identify the start of a jump and the final landing.
+BuildPlay uses 2–4 players, descending opening spins with ties in seat order,
+and reverse-order token selection. An exact spin or the ladder from square 80
+can reach 100, as in the [Hasbro Retro rules](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/9993cf54-5c86-40a4-b386-c0194b98bb9a/B77420920_Retro_Chutes_and_Ladders_INST_15_FAR.pdf#page=1).
