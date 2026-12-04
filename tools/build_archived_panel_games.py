@@ -58,9 +58,13 @@ def main():
     for kind in args.games:
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        ui_code = package["declarative_ui"]["ui_code"]
-        settings = json.loads(ui_code.removeprefix("const BOARD = ").split(";\n", 1)[0])
-        rebuild(package, source, settings)
+        ui = package["declarative_ui"]
+        if kind == "a_house_divided":
+            map_source = path.with_name("a_house_divided_ui.js").read_text(encoding="utf-8")
+            ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + map_source
+        else:
+            settings = json.loads(ui["ui_code"].removeprefix("const BOARD = ").split(";\n", 1)[0])
+            rebuild(package, source, settings)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

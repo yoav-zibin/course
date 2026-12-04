@@ -10155,3 +10155,26 @@ player per round, fixed seat order, and shared first place for tied leaders.
 The [publisher's rulebook](https://cdn.svc.asmodee.net/production-zman/uploads/2024/10/ultimate_railroads_rulebook-v2_en.pdf#page=7)
 documents the tabletop worker-placement system that inspired the simplified
 resource variant.
+
+### A House Divided v2
+
+Export [pinned v1](https://buildplay.fun/games/9a054693-75db-4fab-93be-c1c23215ba5c/versions/1)
+as `server.js`, `ui.js`, `presentation.json` with the remaining portable
+UI fields, `translations.json` without synthesized English, `rules.txt`
+from `game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Use sorted two-space UTF-8 JSON and a trailing LF. Apply
+[a-house-divided-v1.patch](a-house-divided-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the authoring renderer with
+`python3 tools/build_archived_panel_games.py a_house_divided`.
+
+The seven-region BuildPlay variant shows connections, ownership, reserves,
+points, round and active player together. Attack selection uses the
+authoritative source and destination pairs. The map shows the last action
+and the two combat totals. A repelled attack costs the attacker exactly
+one unit. The defender keeps the region at full strength. The existing
+capture, defender-wins-ties, and nine-actions-per-player rules govern play.
+
+[GMT Games' Designer Edition](https://www.gmtgames.com/p-1124-a-house-divided-designer-edition.aspx)
+and its [draft rules](https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/AHouseDivided/AHD3_Rules.pdf)
+describe the published campaign used as a reference. BuildPlay uses its own
+compact map, combat and scoring.
