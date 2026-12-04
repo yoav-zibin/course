@@ -55,6 +55,24 @@ wins when everyone passes, with equal lowest hands tying.
 [British Council word-chain activity](https://www.britishcouncil.com.sn/sites/default/files/k177_toolkit_for_english_connects_final_web.pdf#page=20)
 · [Draw Dominoes variants](https://www.pagat.com/domino/line/draw.html)
 
+### Binokel v2
+
+Export [pinned v1](https://buildplay.fun/games/29d5395d-aabc-41be-acb6-eddfc6bf0fd6/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, and `ui_instructions.txt` from `game_ui_rules`.
+Write sorted two-space UTF-8 JSON and end each file with LF. Apply
+[binokel-v1.patch](binokel-v1.patch) with `patch -p1 --fuzz=0`. The complete
+authoring package is [binokel.json](../declarative/binokel.json).
+
+The board shows the full hand, the named turn, the dabb and trump, and the
+legal cards with a lead, follow, beat, trump, or discard prompt. The score
+display identifies the previous trick winner, the final scores and the bid
+result. The single-deal two-player variant keeps 48 cards, a four-card dabb,
+and 22 tricks. Compare the bidding and trick rules in
+[TSV Gussenstadt's tournament rules](https://tsvgussenstadt.de/wp-content/uploads/2025/05/Spielregeln-TSV-Binokelturnier-2025.pdf)
+and [Pagat's Swabian rules](https://www.pagat.com/marriage/binokel.html), and
+the separate [ASS Altenburger two-player variant](https://www.spielkarten.com/wp-content/uploads/2019/07/0_Binokel.pdf).
+
 ### Hungarian Tarokk v3
 
 Export [pinned v2](https://buildplay.fun/games/47dd71a8-15be-4640-af59-adbf27621214/versions/2)
