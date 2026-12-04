@@ -3,6 +3,14 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Atomic Chess
+
+- **Atomic Chess v2.** Export [version 1](https://buildplay.fun/games/e5549d5d-ab7a-4f31-aed4-3396c1bea2de/versions/1) as `ui.js`.
+  Apply [atomic-chess-v1-player-repair.patch](atomic-chess-v1-player-repair.patch). Center the source and destination tap areas on the visible squares.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Boggle
 
 - **Boggle v6.** Export [version 5](https://buildplay.fun/games/7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae/versions/5) as `server.js`, `ui.js`.
