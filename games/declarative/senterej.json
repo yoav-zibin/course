@@ -1,0 +1,2646 @@
+{
+  "name": "Senterej",
+  "alternative_names": [
+    "Säntäräj",
+    "Santaraj",
+    "Sentherej",
+    "Ethiopian chess"
+  ],
+  "description": "Develop both armies during Wärära, then alternate turns after the first capture in Ethiopian chess.",
+  "rules": "During the historical Wärära both sides could move freely. This digital table gives one side control at a time. It may make successive legal moves or yield control voluntarily. After the first capture, the opponent moves next and turns alternate. Pawns advance one square, capture diagonally, and become counselors on the far rank. Horses jump as chess knights. The Säbä leaps exactly two squares diagonally. Castles slide straight, counselors step diagonally, and the Negus moves one square in any direction. Checkmate wins. If a side loses its last officer other than its Negus and pawns without checkmate, or moves its last officer seven times, the game draws.",
+  "ui_instructions": "Choose a marked piece, then select an available square. A ring marks a capture. Use Yield opening to let the other side develop before the first capture, or keep moving the current side. Use the camera controls to inspect the cloth board.",
+  "language": "en",
+  "allowed_player_counts": [
+    2
+  ],
+  "allows_join_mid_match": false,
+  "allows_leave_mid_match": false,
+  "all_state_public": true,
+  "category": "chess-variants",
+  "server_code": "const KING = 6;\nconst diagonals = [[1, 1], [1, -1], [-1, 1], [-1, -1]];\nconst straights = [[1, 0], [-1, 0], [0, 1], [0, -1]];\nconst jumps = [[1, 2], [1, -2], [-1, 2], [-1, -2], [2, 1], [2, -1], [-2, 1], [-2, -1]];\nconst back = [4, 2, 3, 5, KING, 3, 2, 4];\n\nfunction movesFor(board, square, attacks) {\n  const piece = board[square];\n  const side = Math.sign(piece);\n  const row = square >> 3;\n  const column = square & 7;\n  const moves = [];\n  const add = (dr, dc, captureOnly = false, vacantOnly = false) => {\n    const r = row + dr;\n    const c = column + dc;\n    if (r < 0 || r > 7 || c < 0 || c > 7) return false;\n    const to = r * 8 + c;\n    const occupant = board[to];\n    if (Math.sign(occupant) === side || (!attacks && Math.abs(occupant) === KING)) return false;\n    if ((!captureOnly || occupant) && (!vacantOnly || !occupant)) moves.push({ from: square, to });\n    return !occupant;\n  };\n  switch (Math.abs(piece)) {\n    case 1:\n      add(-side, 1, true);\n      add(-side, -1, true);\n      if (!attacks) add(-side, 0, false, true);\n      break;\n    case 2:\n      for (const [r, c] of jumps) add(r, c);\n      break;\n    case 3:\n      for (const [r, c] of diagonals) add(r * 2, c * 2);\n      break;\n    case 4:\n      for (const [r, c] of straights) for (let step = 1; add(r * step, c * step); step++);\n      break;\n    case 5:\n      for (const [r, c] of diagonals) add(r, c);\n      break;\n    case KING:\n      for (const [r, c] of [...diagonals, ...straights]) add(r, c);\n      break;\n  }\n  return moves;\n}\n\nfunction movePiece(board, { from, to }) {\n  const copy = board.slice();\n  const piece = copy[from];\n  copy[from] = 0;\n  copy[to] = Math.abs(piece) === 1 && (to >> 3) === (piece > 0 ? 0 : 7) ? piece * 5 : piece;\n  return copy;\n}\n\nfunction inCheck(board, side) {\n  const king = board.indexOf(side * KING);\n  return board.some((piece, square) => Math.sign(piece) === -side &&\n    movesFor(board, square, true).some(({ to }) => to === king));\n}\n\nfunction legalMoves(board, side) {\n  return board.flatMap((piece, square) => Math.sign(piece) === side\n    ? movesFor(board, square, false).filter(move => !inCheck(movePiece(board, move), side))\n    : []);\n}\n\nfunction officers(board, side) {\n  return board.filter(piece => Math.sign(piece) === side && Math.abs(piece) > 1 && Math.abs(piece) < KING).length;\n}\n\nfunction eligible(state, seat) {\n  return seat >= 0 && state.winner === null && state.seat === seat;\n}\n\nfunction choose(state, id, ctx) {\n  const seat = ctx.players.findIndex(player => player.id === id);\n  if (!eligible(state, seat)) return { resign: true };\n  const side = seat === 0 ? 1 : -1;\n  const choices = legalMoves(state.board, side);\n  if (!choices.length) return state.opening ? { yield: true } : { resign: true };\n  const captures = choices.filter(move => state.board[move.to]);\n  if (captures.length) return captures[Math.floor(ctx.random() * captures.length)];\n  const index = Math.floor(ctx.random() * (state.opening ? choices.length + Math.max(1, Math.floor(choices.length / 2)) : choices.length));\n  return choices[index] ?? { yield: true };\n}\n\nconst game = {\n  newMatch(ctx) {\n    if (ctx.players.length !== 2) throw new InvalidMove('Senterej needs two players.');\n    const board = [...back.map(piece => -piece), ...Array(8).fill(-1),\n      ...Array(32).fill(0), ...Array(8).fill(1), ...back];\n    const state = { board, opening: true, seat: 0, officerMoves: [0, 0], winner: null, lastMove: null };\n    return { state, turn: [ctx.players[0].id], payouts: {} };\n  },\n  applyMove(state, id, move, ctx) {\n    const seat = ctx.players.findIndex(player => player.id === id);\n    if (!eligible(state, seat)) throw new InvalidMove('Wait for your turn.');\n    const side = seat === 0 ? 1 : -1;\n    const opponent = 1 - seat;\n    if (state.opening && move && move.yield === true && Object.keys(move).length === 1) {\n      return { state: { ...state, seat: opponent }, turn: [ctx.players[opponent].id], payouts: {} };\n    }\n    const transition = { ...state };\n    if (move && move.resign === true && Object.keys(move).length === 1) {\n      transition.winner = opponent;\n    } else {\n      const legal = move && Object.keys(move).length === 2 &&\n        legalMoves(state.board, side).find(({ from, to }) => move.from === from && move.to === to);\n      if (!legal) throw new InvalidMove('Choose an available destination.');\n      const { from, to } = legal;\n      const board = movePiece(state.board, legal);\n      transition.board = board;\n      transition.lastMove = { from, to };\n      transition.opening = state.opening && state.board[to] === 0;\n      transition.seat = transition.opening ? seat : opponent;\n      transition.officerMoves = state.officerMoves.slice();\n      if (officers(state.board, side) === 1 && Math.abs(state.board[from]) > 1 && Math.abs(state.board[from]) < KING) {\n        transition.officerMoves[seat]++;\n      }\n      if (!transition.opening && !legalMoves(board, -side).length) {\n        transition.winner = inCheck(board, -side) ? seat : -1;\n      } else if (!officers(board, -side) || transition.officerMoves[seat] >= 7) {\n        transition.winner = -1;\n      }\n    }\n    if (transition.winner === null) {\n      const turn = [ctx.players[transition.seat].id];\n      return { state: transition, turn, payouts: {} };\n    }\n    const humans = ctx.players.map((player, index) => ({ player, index })).filter(({ player }) => player.kind === 'human');\n    const eligibleHumans = humans.filter(({ index }) => index === transition.winner);\n    const recipients = eligibleHumans.length ? eligibleHumans : humans;\n    const payouts = Object.fromEntries(recipients.map(({ player }, i) => [\n      player.id, Math.floor(ctx.pot / recipients.length) + Number(i < ctx.pot % recipients.length),\n    ]));\n    return { state: transition, turn: null, payouts };\n  },\n  viewFor(state, id, ctx) {\n    const seat = ctx.players.findIndex(player => player.id === id);\n    return { ...state, legalMoves: eligible(state, seat) ? legalMoves(state.board, seat === 0 ? 1 : -1) : [] };\n  },\n  randomMove: choose,\n  computerMove: choose,\n};\n",
+  "declarative_ui": {
+    "format": "buildplay-ui",
+    "version": 1,
+    "viewport": {
+      "width": 580,
+      "height": 718,
+      "camera_enabled": true,
+      "camera_controls": true
+    },
+    "boards": [
+      {
+        "id": "cloth",
+        "kind": "zone",
+        "x": 0,
+        "y": 0,
+        "width": 580,
+        "height": 718,
+        "background_asset": "cloth"
+      }
+    ],
+    "piece_types": {
+      "token": {
+        "shape": "image",
+        "width": 59,
+        "height": 59
+      },
+      "trail": {
+        "shape": "rect",
+        "width": 67,
+        "height": 67,
+        "color": "#d17f53",
+        "border_color": "#edaf75"
+      },
+      "focus": {
+        "shape": "rect",
+        "width": 68,
+        "height": 68,
+        "color": "#5e7070",
+        "border_color": "#fff2c4"
+      },
+      "pin": {
+        "shape": "circle",
+        "width": 9,
+        "height": 9,
+        "color": "#ffe39d",
+        "border_color": "#603727"
+      },
+      "landing": {
+        "shape": "circle",
+        "width": 18,
+        "height": 18,
+        "color": "#fff2c4",
+        "border_color": "#2f6768"
+      },
+      "capture": {
+        "shape": "circle",
+        "width": 66,
+        "height": 66,
+        "color": "#00000000",
+        "border_color": "#ffcd67"
+      }
+    },
+    "assets": {
+      "cloth": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1ODAiIGhlaWdodD0iNzE4IiB2aWV3Qm94PSIwIDAgNTgwIDcxOCI+PHJlY3Qgd2lkdGg9IjU4MCIgaGVpZ2h0PSI3MTgiIHJ4PSIxOSIgZmlsbD0iIzY1MmMzYiIvPgo8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iNTY0IiBoZWlnaHQ9IjcwMiIgcng9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNkYzk4NmEiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNMTAgOTJoNTYwdjU2MEgxMHoiIGZpbGw9IiNhNjRmNTAiLz48cGF0aCBkPSJNMTQgMTJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMjBoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMjhoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMzZoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNDRoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNTJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNjBoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNjhoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNzZoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgODRoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgOTJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMTAwaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDEwOGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAxMTZoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMTI0aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDEzMmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAxNDBoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMTQ4aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDE1Nmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAxNjRoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMTcyaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDE4MGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAxODhoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMTk2aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDIwNGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAyMTJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMjIwaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDIyOGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAyMzZoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMjQ0aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDI1Mmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAyNjBoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMjY4aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDI3Nmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAyODRoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMjkyaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDMwMGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAzMDhoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMzE2aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDMyNGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAzMzJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMzQwaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDM0OGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAzNTZoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMzY0aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDM3Mmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCAzODBoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgMzg4aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDM5Nmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA0MDRoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNDEyaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDQyMGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA0MjhoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNDM2aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDQ0NGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA0NTJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNDYwaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDQ2OGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA0NzZoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNDg0aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDQ5Mmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA1MDBoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNTA4aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDUxNmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA1MjRoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNTMyaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDU0MGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA1NDhoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNTU2aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDU2NGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA1NzJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNTgwaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDU4OGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA1OTZoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNjA0aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDYxMmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA2MjBoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNjI4aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDYzNmg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA2NDRoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNjUyaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDY2MGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA2NjhoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNjc2aDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTE0IDY4NGg1NTIiIHN0cm9rZT0iI2Y0YjE5MiIgb3BhY2l0eT0iLjA3NSIvPjxwYXRoIGQ9Ik0xNCA2OTJoNTUyIiBzdHJva2U9IiNmNGIxOTIiIG9wYWNpdHk9Ii4wNzUiLz48cGF0aCBkPSJNMTQgNzAwaDU1MiIgc3Ryb2tlPSIjZjRiMTkyIiBvcGFjaXR5PSIuMDc1Ii8+PHBhdGggZD0iTTEwIDkydjU2ME0xMCA5Mmg1NjAiIHN0cm9rZT0iIzNhMjEzMCIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjxwYXRoIGQ9Ik04MCA5MnY1NjBNMTAgMTYyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHBhdGggZD0iTTE1MCA5MnY1NjBNMTAgMjMyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHBhdGggZD0iTTIyMCA5MnY1NjBNMTAgMzAyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHBhdGggZD0iTTI5MCA5MnY1NjBNMTAgMzcyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHBhdGggZD0iTTM2MCA5MnY1NjBNMTAgNDQyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHBhdGggZD0iTTQzMCA5MnY1NjBNMTAgNTEyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHBhdGggZD0iTTUwMCA5MnY1NjBNMTAgNTgyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHBhdGggZD0iTTU3MCA5MnY1NjBNMTAgNjUyaDU2MCIgc3Ryb2tlPSIjM2EyMTMwIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+CjxwYXRoIGQ9Ik0xOCA5M2g1NDRNMTggNjUxaDU0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjViYjhlIi8+CjxwYXRoIGQ9Ik00NTEgMjhoODhtLTcyIDExaDU2bS00MCAxMWgyNCIgc3Ryb2tlPSIjZWRhYzdkIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii42MSIvPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 580,
+        "height": 718
+      },
+      "horn1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjMjcxZDJmIiBzdHJva2U9IiNkOTkwNzEiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5MDcxIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iI2ZmZDVhYiIgc3Ryb2tlPSIjZmZkNWFiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjIxIiByPSI3Ii8+PHBhdGggZD0iTTIzIDQwaDE0bC00LTEyaC02eiIvPjwvZz48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "horn2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjMjcxZDJmIiBzdHJva2U9IiNkOTkwNzEiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5MDcxIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iI2ZmZDVhYiIgc3Ryb2tlPSIjZmZkNWFiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgNDBoMjRMMzggMTVsLTcgNy04IDItNyAxMiAxMy0yeiIvPjxwYXRoIGQ9Ik0zMSAyNmgzIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "horn3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjMjcxZDJmIiBzdHJva2U9IiNkOTkwNzEiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5MDcxIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iI2ZmZDVhYiIgc3Ryb2tlPSIjZmZkNWFiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMzAgMTEgNDQgMjkgMzAgNDYgMTYgMjl6Ii8+PHBhdGggZD0iTTI0IDI5aDEyTTMwIDIzdjEyIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "horn4": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjMjcxZDJmIiBzdHJva2U9IiNkOTkwNzEiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5MDcxIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iI2ZmZDVhYiIgc3Ryb2tlPSIjZmZkNWFiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTUgMTdoOHY4aDE0di04aDh2MTNsLTUgMnYxMUgyMFYzMmwtNS0yeiIvPjwvZz48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "horn5": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjMjcxZDJmIiBzdHJva2U9IiNkOTkwNzEiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5MDcxIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iI2ZmZDVhYiIgc3Ryb2tlPSIjZmZkNWFiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMzAgMTEgNDUgMjQgMzggNDNIMjJsLTctMTl6Ii8+PHBhdGggZD0iTTIzIDI5aDE0IiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "horn6": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjMjcxZDJmIiBzdHJva2U9IiNkOTkwNzEiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDk5MDcxIiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iI2ZmZDVhYiIgc3Ryb2tlPSIjZmZkNWFiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTcgMzloMjZsLTQtMTktOSA3LTktN3oiLz48cGF0aCBkPSJNMzAgOXYxNG0tNi04aDEyIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "ivory1": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjZmZlNGI2IiBzdHJva2U9IiNmZmYwZDQiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMGQ0IiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iIzU2MmIzOCIgc3Ryb2tlPSIjNTYyYjM4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIzMCIgY3k9IjIxIiByPSI3Ii8+PHBhdGggZD0iTTIzIDQwaDE0bC00LTEyaC02eiIvPjwvZz48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "ivory2": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjZmZlNGI2IiBzdHJva2U9IiNmZmYwZDQiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMGQ0IiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iIzU2MmIzOCIgc3Ryb2tlPSIjNTYyYjM4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTkgNDBoMjRMMzggMTVsLTcgNy04IDItNyAxMiAxMy0yeiIvPjxwYXRoIGQ9Ik0zMSAyNmgzIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "ivory3": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjZmZlNGI2IiBzdHJva2U9IiNmZmYwZDQiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMGQ0IiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iIzU2MmIzOCIgc3Ryb2tlPSIjNTYyYjM4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMzAgMTEgNDQgMjkgMzAgNDYgMTYgMjl6Ii8+PHBhdGggZD0iTTI0IDI5aDEyTTMwIDIzdjEyIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "ivory4": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjZmZlNGI2IiBzdHJva2U9IiNmZmYwZDQiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMGQ0IiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iIzU2MmIzOCIgc3Ryb2tlPSIjNTYyYjM4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTUgMTdoOHY4aDE0di04aDh2MTNsLTUgMnYxMUgyMFYzMmwtNS0yeiIvPjwvZz48L3N2Zz4=",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "ivory5": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjZmZlNGI2IiBzdHJva2U9IiNmZmYwZDQiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMGQ0IiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iIzU2MmIzOCIgc3Ryb2tlPSIjNTYyYjM4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMzAgMTEgNDUgMjQgMzggNDNIMjJsLTctMTl6Ii8+PHBhdGggZD0iTTIzIDI5aDE0IiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      },
+      "ivory6": {
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZWxsaXBzZSBjeD0iMzAiIGN5PSI1NSIgcng9IjIxIiByeT0iMyIgZmlsbD0iIzM1MTUyYiIgb3BhY2l0eT0iLjQ5Ii8+CjxjaXJjbGUgY3g9IjMwIiBjeT0iMzAiIHI9IjI1IiBmaWxsPSIjZmZlNGI2IiBzdHJva2U9IiNmZmYwZDQiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIzMCIgY3k9IjMwIiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmMGQ0IiBvcGFjaXR5PSIuNTUiLz4KPGcgZmlsbD0iIzU2MmIzOCIgc3Ryb2tlPSIjNTYyYjM4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTcgMzloMjZsLTQtMTktOSA3LTktN3oiLz48cGF0aCBkPSJNMzAgOXYxNG0tNi04aDEyIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==",
+        "media_type": "image/svg+xml",
+        "width": 60,
+        "height": 60
+      }
+    },
+    "strings": {
+      "title": "Senterej",
+      "horn": "Horn",
+      "ivory": "Ivory",
+      "draw": "Draw",
+      "win": "{side} wins",
+      "opening": "Wärära",
+      "turn": "{side} to move",
+      "opening_hint": "The first capture starts alternating turns.",
+      "select": "Choose a marked piece.",
+      "destination": "Choose a square for {square}.",
+      "piece": "{side} {name} on {square}",
+      "move": "Move to {square}",
+      "take": "Capture on {square}",
+      "piece_1": "Pawn",
+      "piece_2": "Horse",
+      "piece_3": "Säbä",
+      "piece_4": "Castle",
+      "piece_5": "Counselor",
+      "piece_6": "Negus",
+      "server_players": "Senterej needs two players.",
+      "server_wait": "Wait for your turn.",
+      "server_destination": "Choose an available destination.",
+      "yield": "Yield opening"
+    },
+    "ui_code": "const WORDS = {\"title\":\"Senterej\",\"horn\":\"Horn\",\"ivory\":\"Ivory\",\"draw\":\"Draw\",\"win\":\"{side} wins\",\"opening\":\"Wärära\",\"turn\":\"{side} to move\",\"opening_hint\":\"The first capture starts alternating turns.\",\"select\":\"Choose a marked piece.\",\"destination\":\"Choose a square for {square}.\",\"piece\":\"{side} {name} on {square}\",\"move\":\"Move to {square}\",\"take\":\"Capture on {square}\",\"piece_1\":\"Pawn\",\"piece_2\":\"Horse\",\"piece_3\":\"Säbä\",\"piece_4\":\"Castle\",\"piece_5\":\"Counselor\",\"piece_6\":\"Negus\",\"server_players\":\"Senterej needs two players.\",\"server_wait\":\"Wait for your turn.\",\"server_destination\":\"Choose an available destination.\",\"yield\":\"Yield opening\"};\nconst file = \"abcdefgh\";\nconst at = spot => file[spot & 7] + (8 - (spot >> 3));\nconst coordinate = spot => ({ x: 45 + (spot & 7) * 70, y: 127 + (spot >> 3) * 70 });\n\nconst gameUI = {\n  reduce(message, prior) {\n    const frame = message.state_changed || message;\n    const view = frame.view || frame.state;\n    const words = { ...WORDS, ...(frame.strings || {}) };\n    const text = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, token) => args[token] ?? \"\");\n    const seat = frame.acting_for_player_index;\n    const enabled = Number.isInteger(seat) && frame.status === \"ongoing\" && !frame.replay;\n    const playable = enabled ? view.legalMoves : [];\n    const stamp = frame.move_count ?? 0;\n    const sources = new Set(playable.map(move => move.from));\n    let picked = prior?.stamp === stamp && prior?.seat === seat && sources.has(prior.picked) ? prior.picked : null;\n    const event = message.event?.type === \"tap\" ? message.event.id : null;\n    const squareMatch = /^square-(\\d+)$/.exec(event || \"\");\n    const square = squareMatch ? Number(squareMatch[1]) : null;\n    const makeMove = event === \"yield\" && enabled && view.opening ? { yield: true } :\n      square === null ? null : playable.find(move => move.from === picked && move.to === square);\n    if (square !== null && !makeMove) picked = sources.has(square) && picked !== square ? square : null;\n    const scene = { pieces: [], targets: [], labels: [], controls: [] };\n    if (enabled && view.opening) scene.controls.push({ id: \"yield\", kind: \"button\", label: text(\"yield\") });\n    const sideName = index => text(index ? \"horn\" : \"ivory\");\n    const label = (id, value, x, y, font_size, color = \"#fff0c2\") =>\n      scene.labels.push({ id, text: value, x, y, font_size, color });\n    const piece = (id, type, cell, detail = {}) =>\n      scene.pieces.push({ id, type, board: \"cloth\", position: coordinate(cell), actions: [], ...detail });\n    const target = (cell, name) => scene.targets.push({\n      id: \"square-\" + cell, board: \"cloth\", position: coordinate(cell), color: \"#00000000\",\n      aria_label: name, hit_area: { x: -32, y: -32, width: 64, height: 64 },\n    });\n    label(\"title\", text(\"title\"), 21, 16, 39);\n    const summary = view.winner === -1 ? text(\"draw\") : view.winner !== null ? text(\"win\", { side: sideName(view.winner) }) :\n      view.opening ? text(\"opening\") + \" · \" + sideName(view.seat) : text(\"turn\", { side: sideName(view.seat) });\n    label(\"phase\", summary, 23, 60, 27, \"#ffcc91\");\n    if (view.lastMove) {\n      piece(\"previous-from\", \"trail\", view.lastMove.from);\n      piece(\"previous-to\", \"trail\", view.lastMove.to);\n    }\n    if (picked !== null) piece(\"selected\", \"focus\", picked);\n    view.board.forEach((occupant, cell) => {\n      if (!occupant) return;\n      const kind = Math.abs(occupant);\n      const side = occupant > 0 ? 0 : 1;\n      const name = text(\"piece\", { side: sideName(side), name: text(\"piece_\" + kind), square: at(cell) });\n      piece(\"piece-\" + cell, \"token\", cell, { asset: (side ? \"horn\" : \"ivory\") + kind, aria_label: name });\n      if (sources.has(cell) && !makeMove) {\n        piece(\"ready-\" + cell, \"pin\", cell, { position: { x: coordinate(cell).x - 23, y: coordinate(cell).y - 23 } });\n        target(cell, name);\n      }\n    });\n    if (picked !== null && !makeMove) {\n      for (const choice of playable.filter(move => move.from === picked)) {\n        piece(\"path-\" + choice.to, view.board[choice.to] ? \"capture\" : \"landing\", choice.to, { z: 4 });\n        target(choice.to, text(view.board[choice.to] ? \"take\" : \"move\", { square: at(choice.to) }));\n      }\n    }\n    const prompt = picked !== null ? text(\"destination\", { square: at(picked) }) :\n      view.opening ? text(\"opening_hint\") : text(\"select\");\n    label(\"help\", prompt, 23, 667, Math.min(26, 1020 / prompt.length));\n    const local_state = { stamp, seat: seat ?? null, picked: makeMove ? null : picked };\n    return makeMove ? { scene, local_state, make_move: makeMove } : { scene, local_state };\n  },\n};\n"
+  },
+  "translations": {
+    "de": {
+      "display_name": "Senterej",
+      "short_description": "Äthiopisches Schach mit freier Aufstellung bis zum ersten Schlag.",
+      "game_logic_rules": "Bis zum ersten Schlag dürfen beide Seiten mehrmals ziehen. Danach zieht die Gegenseite und die Züge wechseln. Bauern ziehen gerade vorwärts, schlagen diagonal und werden auf der letzten Reihe zu Beratern. Pferde springen wie Springer. Säbä springen zwei Felder diagonal. Türme ziehen gerade, Berater ein Feld diagonal und der Negus ein Feld in jede Richtung. Matt gewinnt. Verliert eine Seite ihren letzten Offizier ohne Matt oder zieht dieser siebenmal, endet die Partie remis.",
+      "game_ui_rules": "Wähle eine markierte Figur. Aufstellung abgeben. Nach dem ersten Schlag wird abwechselnd gezogen.",
+      "tutorial_strings": {
+        "The first capture starts alternating turns.": "Nach dem ersten Schlag wird abwechselnd gezogen."
+      },
+      "client_strings": {
+        "title": "Senterej",
+        "horn": "Horn",
+        "ivory": "Elfenbein",
+        "draw": "Remis",
+        "win": "{side} gewinnt",
+        "opening": "Wärära",
+        "turn": "{side} ist am Zug",
+        "opening_hint": "Nach dem ersten Schlag wird abwechselnd gezogen.",
+        "select": "Wähle eine markierte Figur.",
+        "destination": "Wähle ein Ziel für {square}.",
+        "piece": "{side}: {name} auf {square}",
+        "move": "Ziehe nach {square}",
+        "take": "Schlage auf {square}",
+        "piece_1": "Bauer",
+        "piece_2": "Pferd",
+        "piece_3": "Säbä",
+        "piece_4": "Turm",
+        "piece_5": "Berater",
+        "piece_6": "Negus",
+        "server_players": "Senterej braucht zwei Spieler.",
+        "server_wait": "Warte, bis du am Zug bist.",
+        "server_destination": "Wähle ein verfügbares Ziel.",
+        "yield": "Aufstellung abgeben"
+      }
+    },
+    "es": {
+      "display_name": "Senterej",
+      "short_description": "Ajedrez etíope con movimientos libres para ambos bandos hasta la primera captura.",
+      "game_logic_rules": "Ambos bandos pueden mover varias veces hasta la primera captura. Después juega el contrario y se alternan los turnos. Los peones avanzan recto, capturan en diagonal y llegan a consejeros en la última fila. El caballo salta como en ajedrez y el Säbä salta dos casillas diagonales. La torre desliza en línea recta, el consejero da un paso diagonal y el Negus un paso en cualquier dirección. Gana el mate. Hay tablas si un bando pierde su último oficial sin mate o lo mueve siete veces.",
+      "game_ui_rules": "Elige una pieza marcada. Ceder la apertura. Tras la primera captura, se alternan los turnos.",
+      "tutorial_strings": {
+        "The first capture starts alternating turns.": "Tras la primera captura, se alternan los turnos."
+      },
+      "client_strings": {
+        "title": "Senterej",
+        "horn": "Cuerno",
+        "ivory": "Marfil",
+        "draw": "Tablas",
+        "win": "Gana {side}",
+        "opening": "Wärära",
+        "turn": "Juega {side}",
+        "opening_hint": "Tras la primera captura, se alternan los turnos.",
+        "select": "Elige una pieza marcada.",
+        "destination": "Elige destino para {square}.",
+        "piece": "{name} de {side} en {square}",
+        "move": "Mover a {square}",
+        "take": "Capturar en {square}",
+        "piece_1": "Peón",
+        "piece_2": "Caballo",
+        "piece_3": "Säbä",
+        "piece_4": "Torre",
+        "piece_5": "Consejero",
+        "piece_6": "Negus",
+        "server_players": "Senterej requiere dos jugadores.",
+        "server_wait": "Espera tu turno.",
+        "server_destination": "Elige un destino disponible.",
+        "yield": "Ceder la apertura"
+      }
+    },
+    "fr": {
+      "display_name": "Senterej",
+      "short_description": "Échecs éthiopiens où les deux camps jouent librement jusqu'à la première prise.",
+      "game_logic_rules": "Avant la première prise, chaque camp peut jouer plusieurs coups. Puis le camp adverse joue et les tours alternent. Le pion avance droit, prend en diagonale et devient conseiller sur la dernière rangée. Le cheval saute comme un cavalier et le Säbä saute deux cases en diagonale. La tour glisse droit, le conseiller avance d'une case en diagonale et le Negus d'une case dans toute direction. Le mat gagne. La perte du dernier officier sans mat ou ses sept déplacements donnent la nulle.",
+      "game_ui_rules": "Choisissez une pièce marquée. Céder l’ouverture. Après la première prise, les tours alternent.",
+      "tutorial_strings": {
+        "The first capture starts alternating turns.": "Après la première prise, les tours alternent."
+      },
+      "client_strings": {
+        "title": "Senterej",
+        "horn": "Corne",
+        "ivory": "Ivoire",
+        "draw": "Nulle",
+        "win": "{side} gagne",
+        "opening": "Wärära",
+        "turn": "À {side} de jouer",
+        "opening_hint": "Après la première prise, les tours alternent.",
+        "select": "Choisissez une pièce marquée.",
+        "destination": "Choisissez une case pour {square}.",
+        "piece": "{name} de {side} en {square}",
+        "move": "Aller en {square}",
+        "take": "Prendre en {square}",
+        "piece_1": "Pion",
+        "piece_2": "Cheval",
+        "piece_3": "Säbä",
+        "piece_4": "Tour",
+        "piece_5": "Conseiller",
+        "piece_6": "Negus",
+        "server_players": "Le senterej se joue à deux.",
+        "server_wait": "Attendez votre tour.",
+        "server_destination": "Choisissez une destination légale.",
+        "yield": "Céder l’ouverture"
+      }
+    },
+    "pt": {
+      "display_name": "Senterej",
+      "short_description": "Xadrez etíope com movimentos livres para os dois lados até a primeira captura.",
+      "game_logic_rules": "Os dois lados podem jogar várias vezes até a primeira captura. Depois o adversário joga e os turnos se alternam. Peões avançam em frente, capturam na diagonal e viram conselheiros na última fileira. O cavalo salta como no xadrez e o Säbä salta duas casas na diagonal. A torre desliza em linha reta, o conselheiro dá um passo diagonal e o Negus um passo em qualquer direção. Xeque-mate vence. Perder o último oficial sem mate ou movê-lo sete vezes resulta em empate.",
+      "game_ui_rules": "Escolha uma peça marcada. Ceder a abertura. Após a primeira captura, os turnos se alternam.",
+      "tutorial_strings": {
+        "The first capture starts alternating turns.": "Após a primeira captura, os turnos se alternam."
+      },
+      "client_strings": {
+        "title": "Senterej",
+        "horn": "Chifre",
+        "ivory": "Marfim",
+        "draw": "Empate",
+        "win": "{side} vence",
+        "opening": "Wärära",
+        "turn": "Vez de {side}",
+        "opening_hint": "Após a primeira captura, os turnos se alternam.",
+        "select": "Escolha uma peça marcada.",
+        "destination": "Escolha a casa para {square}.",
+        "piece": "{name} de {side} em {square}",
+        "move": "Ir para {square}",
+        "take": "Capturar em {square}",
+        "piece_1": "Peão",
+        "piece_2": "Cavalo",
+        "piece_3": "Säbä",
+        "piece_4": "Torre",
+        "piece_5": "Conselheiro",
+        "piece_6": "Negus",
+        "server_players": "Senterej precisa de dois jogadores.",
+        "server_wait": "Espere a sua vez.",
+        "server_destination": "Escolha um destino permitido.",
+        "yield": "Ceder a abertura"
+      }
+    },
+    "ar": {
+      "display_name": "Senterej",
+      "short_description": "شطرنج إثيوبي يتحرك فيه الطرفان بحرية حتى أول أسر.",
+      "game_logic_rules": "يمكن للطرفين التحرك عدة مرات قبل أول أسر. بعدها يتحرك الخصم ويتناوب الطرفان. يتقدم البيدق للأمام ويأسر قطرياً ويترقى إلى مستشار في الصف الأخير. يقفز الحصان كحصان الشطرنج، ويقفز سابا مربعين قطرياً. تسير القلعة باستقامة، ويتحرك المستشار مربعاً قطرياً، والنجوس مربعاً في أي اتجاه. كش مات يفوز. إن فقد طرف آخر ضابط دون مات، أو حرّكه سبع مرات، تنتهي المباراة بالتعادل.",
+      "game_ui_rules": "اختر قطعة معلّمة. سلّم دور الافتتاح. يتناوب الطرفان بعد أول أسر.",
+      "tutorial_strings": {
+        "The first capture starts alternating turns.": "يتناوب الطرفان بعد أول أسر."
+      },
+      "client_strings": {
+        "title": "Senterej",
+        "horn": "قرن",
+        "ivory": "عاج",
+        "draw": "تعادل",
+        "win": "يفوز {side}",
+        "opening": "Wärära",
+        "turn": "دور {side}",
+        "opening_hint": "يتناوب الطرفان بعد أول أسر.",
+        "select": "اختر قطعة معلّمة.",
+        "destination": "اختر وجهة لـ {square}.",
+        "piece": "{side} {name} على {square}",
+        "move": "انتقل إلى {square}",
+        "take": "أسر على {square}",
+        "piece_1": "بيدق",
+        "piece_2": "حصان",
+        "piece_3": "سابا",
+        "piece_4": "قلعة",
+        "piece_5": "مستشار",
+        "piece_6": "نجوس",
+        "server_players": "تحتاج اللعبة إلى لاعبين.",
+        "server_wait": "انتظر دورك.",
+        "server_destination": "اختر وجهة متاحة.",
+        "yield": "سلّم دور الافتتاح"
+      }
+    },
+    "hi": {
+      "display_name": "Senterej",
+      "short_description": "इथियोपियाई शतरंज में पहली काट तक दोनों पक्ष स्वतंत्र रूप से चलते हैं।",
+      "game_logic_rules": "पहली काट से पहले दोनों पक्ष कई चाल चल सकते हैं। फिर दूसरा पक्ष चलता है और बारी बदलती रहती है। प्यादा सीधे चलता है, तिरछा काटता है और अंतिम पंक्ति में सलाहकार बनता है। घोड़ा शतरंज की तरह और साबा दो खाने तिरछे कूदता है। किला सीधा चलता है। सलाहकार एक खाना तिरछा और नेगुस किसी भी दिशा में एक खाना चलता है। मात से जीत होती है। आखिरी अधिकारी के बिना मात लिए कटने पर या उस अधिकारी की सात चालों के बाद ड्रॉ होता है।",
+      "game_ui_rules": "चिह्नित मोहरा चुनें। आरंभ की बारी दें. पहली काट के बाद बारी बदलती है।",
+      "tutorial_strings": {
+        "The first capture starts alternating turns.": "पहली काट के बाद बारी बदलती है।"
+      },
+      "client_strings": {
+        "title": "Senterej",
+        "horn": "सींग",
+        "ivory": "हाथीदाँत",
+        "draw": "ड्रा",
+        "win": "{side} जीता",
+        "opening": "Wärära",
+        "turn": "{side} की चाल",
+        "opening_hint": "पहली काट के बाद बारी बदलती है।",
+        "select": "चिह्नित मोहरा चुनें।",
+        "destination": "{square} का लक्ष्य चुनें।",
+        "piece": "{side} का {name} {square} पर",
+        "move": "{square} पर जाएँ",
+        "take": "{square} पर काटें",
+        "piece_1": "प्यादा",
+        "piece_2": "घोड़ा",
+        "piece_3": "साबा",
+        "piece_4": "किला",
+        "piece_5": "सलाहकार",
+        "piece_6": "नेगुस",
+        "server_players": "सेंटेरेज में दो खिलाड़ी चाहिए।",
+        "server_wait": "अपनी बारी की प्रतीक्षा करें।",
+        "server_destination": "कोई उपलब्ध लक्ष्य चुनें।",
+        "yield": "आरंभ की बारी दें"
+      }
+    },
+    "zh": {
+      "display_name": "Senterej",
+      "short_description": "埃塞俄比亚象棋，首次吃子前双方都可自由走棋。",
+      "game_logic_rules": "首次吃子之前，双方都可连续走棋。随后由对方走棋，并轮流行动。兵直进、斜吃，到底线升为顾问。马按国际象棋的规则跳跃，萨巴斜跳两格。车沿直线移动，顾问斜行一格，尼古斯可向任意方向走一格。将死获胜。一方失去最后一枚非兵将领且未被将死，或最后一枚将领走满七次时，判为和棋。",
+      "game_ui_rules": "选择标记的棋子。 交出开局行动权. 首次吃子后双方轮流走棋。",
+      "tutorial_strings": {
+        "The first capture starts alternating turns.": "首次吃子后双方轮流走棋。"
+      },
+      "client_strings": {
+        "title": "Senterej",
+        "horn": "角棋",
+        "ivory": "牙棋",
+        "draw": "和棋",
+        "win": "{side}获胜",
+        "opening": "Wärära",
+        "turn": "轮到{side}",
+        "opening_hint": "首次吃子后双方轮流走棋。",
+        "select": "选择标记的棋子。",
+        "destination": "选择{square}棋子的目标格。",
+        "piece": "{side}的{name}位于{square}",
+        "move": "移至{square}",
+        "take": "吃{square}上的棋子",
+        "piece_1": "兵",
+        "piece_2": "马",
+        "piece_3": "萨巴",
+        "piece_4": "车",
+        "piece_5": "顾问",
+        "piece_6": "尼古斯",
+        "server_players": "需要两位玩家。",
+        "server_wait": "请等待你的回合。",
+        "server_destination": "选择可用的目标格。",
+        "yield": "交出开局行动权"
+      }
+    }
+  },
+  "tutorial": {
+    "text": "The first capture starts alternating turns.",
+    "html": "<meta name='viewport' content='width=device-width,initial-scale=1'><p>The first capture starts alternating turns.</p>"
+  },
+  "images": [
+    {
+      "caption": "Carved pieces on the stitched board",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"270\" viewBox=\"0 0 480 270\"><rect width=\"480\" height=\"270\" rx=\"24\" fill=\"#652c3b\"/><rect x=\"63\" y=\"14\" width=\"354\" height=\"242\" rx=\"12\" fill=\"#ad5553\" stroke=\"#edaa84\" stroke-width=\"3\"/><path d=\"M110 14v242m60-242v242m60-242v242m60-242v242m60-242v242m-287-204h354m-354 54h354m-354 54h354m-354 54h354\" stroke=\"#482531\" stroke-width=\"3\" stroke-dasharray=\"4 4\"/><circle cx=\"169\" cy=\"113\" r=\"35\" fill=\"#fce0ae\"/><circle cx=\"302\" cy=\"167\" r=\"35\" fill=\"#2b2230\" stroke=\"#efd1ad\" stroke-width=\"4\"/><path d=\"M145 123l7-24 17 10 17-10 7 24zm135 54h44l-6-24-16 12-16-12z\" fill=\"#a05052\"/></svg>"
+    },
+    {
+      "caption": "Red cloth and stitched grid",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"580\" height=\"718\" viewBox=\"0 0 580 718\"><rect width=\"580\" height=\"718\" rx=\"19\" fill=\"#652c3b\"/>\n<rect x=\"8\" y=\"8\" width=\"564\" height=\"702\" rx=\"14\" fill=\"none\" stroke=\"#dc986a\" stroke-width=\"2\"/>\n<path d=\"M10 92h560v560H10z\" fill=\"#a64f50\"/><path d=\"M14 12h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 20h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 28h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 36h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 44h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 52h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 60h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 68h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 76h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 84h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 92h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 100h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 108h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 116h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 124h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 132h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 140h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 148h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 156h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 164h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 172h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 180h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 188h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 196h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 204h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 212h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 220h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 228h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 236h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 244h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 252h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 260h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 268h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 276h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 284h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 292h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 300h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 308h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 316h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 324h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 332h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 340h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 348h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 356h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 364h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 372h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 380h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 388h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 396h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 404h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 412h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 420h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 428h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 436h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 444h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 452h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 460h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 468h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 476h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 484h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 492h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 500h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 508h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 516h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 524h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 532h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 540h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 548h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 556h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 564h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 572h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 580h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 588h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 596h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 604h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 612h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 620h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 628h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 636h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 644h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 652h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 660h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 668h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 676h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 684h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 692h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M14 700h552\" stroke=\"#f4b192\" opacity=\".075\"/><path d=\"M10 92v560M10 92h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M80 92v560M10 162h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M150 92v560M10 232h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M220 92v560M10 302h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M290 92v560M10 372h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M360 92v560M10 442h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M430 92v560M10 512h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M500 92v560M10 582h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/><path d=\"M570 92v560M10 652h560\" stroke=\"#3a2130\" stroke-width=\"2.6\" stroke-dasharray=\"3 4\"/>\n<path d=\"M18 93h544M18 651h544\" fill=\"none\" stroke=\"#f5bb8e\"/>\n<path d=\"M451 28h88m-72 11h56m-40 11h24\" stroke=\"#edac7d\" stroke-width=\"2\" opacity=\".61\"/></svg>"
+    },
+    {
+      "caption": "Horn Negus",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"60\" height=\"60\" viewBox=\"0 0 60 60\"><ellipse cx=\"30\" cy=\"55\" rx=\"21\" ry=\"3\" fill=\"#35152b\" opacity=\".49\"/>\n<circle cx=\"30\" cy=\"30\" r=\"25\" fill=\"#271d2f\" stroke=\"#d99071\" stroke-width=\"2\"/>\n<circle cx=\"30\" cy=\"30\" r=\"21\" fill=\"none\" stroke=\"#d99071\" opacity=\".55\"/>\n<g fill=\"#ffd5ab\" stroke=\"#ffd5ab\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 39h26l-4-19-9 7-9-7z\"/><path d=\"M30 9v14m-6-8h12\" fill=\"none\"/></g></svg>"
+    },
+    {
+      "caption": "Ivory horse",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"60\" height=\"60\" viewBox=\"0 0 60 60\"><ellipse cx=\"30\" cy=\"55\" rx=\"21\" ry=\"3\" fill=\"#35152b\" opacity=\".49\"/>\n<circle cx=\"30\" cy=\"30\" r=\"25\" fill=\"#ffe4b6\" stroke=\"#fff0d4\" stroke-width=\"2\"/>\n<circle cx=\"30\" cy=\"30\" r=\"21\" fill=\"none\" stroke=\"#fff0d4\" opacity=\".55\"/>\n<g fill=\"#562b38\" stroke=\"#562b38\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 40h24L38 15l-7 7-8 2-7 12 13-2z\"/><path d=\"M31 26h3\" fill=\"none\"/></g></svg>"
+    }
+  ],
+  "unit_tests": {
+    "state_schema": {
+      "type": "object",
+      "properties": {
+        "board": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -6,
+            "maximum": 6
+          },
+          "minItems": 64,
+          "maxItems": 64
+        },
+        "opening": {
+          "type": "boolean"
+        },
+        "seat": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "officerMoves": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastMove": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "board",
+        "opening",
+        "seat",
+        "officerMoves",
+        "winner",
+        "lastMove"
+      ],
+      "additionalProperties": false
+    },
+    "view_schema": {
+      "type": "object",
+      "properties": {
+        "board": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -6,
+            "maximum": 6
+          },
+          "minItems": 64,
+          "maxItems": 64
+        },
+        "opening": {
+          "type": "boolean"
+        },
+        "seat": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "officerMoves": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "winner": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lastMove": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legalMoves": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "board",
+        "opening",
+        "seat",
+        "officerMoves",
+        "winner",
+        "lastMove",
+        "legalMoves"
+      ],
+      "additionalProperties": false
+    },
+    "move_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "resign": {
+              "const": true
+            }
+          },
+          "required": [
+            "resign"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "yield": {
+              "const": true
+            }
+          },
+          "required": [
+            "yield"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "cases": [
+      {
+        "kind": "initial",
+        "name": "First free opening move",
+        "description": "Ivory advances a pawn and keeps control.",
+        "ctx": {
+          "seed": 17,
+          "pot": 0,
+          "move_count": 0,
+          "players": [
+            {
+              "id": "ivory",
+              "kind": "human",
+              "display_name": "ivory",
+              "picture_url": "",
+              "max_loss": 0
+            },
+            {
+              "id": "horn",
+              "kind": "human",
+              "display_name": "horn",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ]
+        },
+        "state": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": null
+        },
+        "player_id": "ivory",
+        "other_player_id": "horn",
+        "move": {
+          "from": 52,
+          "to": 44
+        },
+        "expected_state": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 52,
+            "to": 44
+          }
+        },
+        "expected_turn": [
+          "ivory"
+        ],
+        "view_of_mover": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": null,
+          "legalMoves": [
+            {
+              "from": 48,
+              "to": 40
+            },
+            {
+              "from": 49,
+              "to": 41
+            },
+            {
+              "from": 50,
+              "to": 42
+            },
+            {
+              "from": 51,
+              "to": 43
+            },
+            {
+              "from": 52,
+              "to": 44
+            },
+            {
+              "from": 53,
+              "to": 45
+            },
+            {
+              "from": 54,
+              "to": 46
+            },
+            {
+              "from": 55,
+              "to": 47
+            },
+            {
+              "from": 57,
+              "to": 42
+            },
+            {
+              "from": 57,
+              "to": 40
+            },
+            {
+              "from": 58,
+              "to": 44
+            },
+            {
+              "from": 58,
+              "to": 40
+            },
+            {
+              "from": 61,
+              "to": 47
+            },
+            {
+              "from": 61,
+              "to": 43
+            },
+            {
+              "from": 62,
+              "to": 47
+            },
+            {
+              "from": 62,
+              "to": 45
+            }
+          ]
+        },
+        "view_of_other": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": null,
+          "legalMoves": []
+        },
+        "expected_view_of_mover": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 52,
+            "to": 44
+          },
+          "legalMoves": [
+            {
+              "from": 44,
+              "to": 36
+            },
+            {
+              "from": 48,
+              "to": 40
+            },
+            {
+              "from": 49,
+              "to": 41
+            },
+            {
+              "from": 50,
+              "to": 42
+            },
+            {
+              "from": 51,
+              "to": 43
+            },
+            {
+              "from": 53,
+              "to": 45
+            },
+            {
+              "from": 54,
+              "to": 46
+            },
+            {
+              "from": 55,
+              "to": 47
+            },
+            {
+              "from": 57,
+              "to": 42
+            },
+            {
+              "from": 57,
+              "to": 40
+            },
+            {
+              "from": 58,
+              "to": 40
+            },
+            {
+              "from": 59,
+              "to": 52
+            },
+            {
+              "from": 60,
+              "to": 52
+            },
+            {
+              "from": 61,
+              "to": 47
+            },
+            {
+              "from": 61,
+              "to": 43
+            },
+            {
+              "from": 62,
+              "to": 52
+            },
+            {
+              "from": 62,
+              "to": 47
+            },
+            {
+              "from": 62,
+              "to": 45
+            }
+          ]
+        },
+        "expected_view_of_other": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 52,
+            "to": 44
+          },
+          "legalMoves": []
+        },
+        "images": [
+          {
+            "caption": "Before move, mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "Before move, other seat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "After move, mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"156\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "After move, other seat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"156\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          }
+        ]
+      },
+      {
+        "kind": "intermediate",
+        "name": "First capture ends Wärära",
+        "description": "Ivory captures the pawn at d5. Horn alone can move next.",
+        "ctx": {
+          "seed": 17,
+          "pot": 0,
+          "move_count": 6,
+          "players": [
+            {
+              "id": "ivory",
+              "kind": "human",
+              "display_name": "ivory",
+              "picture_url": "",
+              "max_loss": 0
+            },
+            {
+              "id": "horn",
+              "kind": "human",
+              "display_name": "horn",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ]
+        },
+        "state": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 19,
+            "to": 27
+          }
+        },
+        "player_id": "ivory",
+        "other_player_id": "horn",
+        "move": {
+          "from": 36,
+          "to": 27
+        },
+        "expected_state": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          }
+        },
+        "expected_turn": [
+          "horn"
+        ],
+        "view_of_mover": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 19,
+            "to": 27
+          },
+          "legalMoves": [
+            {
+              "from": 36,
+              "to": 27
+            },
+            {
+              "from": 36,
+              "to": 28
+            },
+            {
+              "from": 48,
+              "to": 40
+            },
+            {
+              "from": 49,
+              "to": 41
+            },
+            {
+              "from": 50,
+              "to": 42
+            },
+            {
+              "from": 51,
+              "to": 43
+            },
+            {
+              "from": 53,
+              "to": 45
+            },
+            {
+              "from": 54,
+              "to": 46
+            },
+            {
+              "from": 55,
+              "to": 47
+            },
+            {
+              "from": 57,
+              "to": 42
+            },
+            {
+              "from": 57,
+              "to": 40
+            },
+            {
+              "from": 58,
+              "to": 44
+            },
+            {
+              "from": 58,
+              "to": 40
+            },
+            {
+              "from": 59,
+              "to": 52
+            },
+            {
+              "from": 60,
+              "to": 52
+            },
+            {
+              "from": 61,
+              "to": 47
+            },
+            {
+              "from": 61,
+              "to": 43
+            },
+            {
+              "from": 62,
+              "to": 52
+            },
+            {
+              "from": 62,
+              "to": 47
+            },
+            {
+              "from": 62,
+              "to": 45
+            }
+          ]
+        },
+        "view_of_other": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": true,
+          "seat": 0,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 19,
+            "to": 27
+          },
+          "legalMoves": []
+        },
+        "expected_view_of_mover": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          },
+          "legalMoves": []
+        },
+        "expected_view_of_other": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          },
+          "legalMoves": [
+            {
+              "from": 1,
+              "to": 11
+            },
+            {
+              "from": 1,
+              "to": 18
+            },
+            {
+              "from": 1,
+              "to": 16
+            },
+            {
+              "from": 2,
+              "to": 20
+            },
+            {
+              "from": 2,
+              "to": 16
+            },
+            {
+              "from": 4,
+              "to": 11
+            },
+            {
+              "from": 5,
+              "to": 23
+            },
+            {
+              "from": 5,
+              "to": 19
+            },
+            {
+              "from": 6,
+              "to": 23
+            },
+            {
+              "from": 6,
+              "to": 21
+            },
+            {
+              "from": 8,
+              "to": 16
+            },
+            {
+              "from": 9,
+              "to": 17
+            },
+            {
+              "from": 10,
+              "to": 18
+            },
+            {
+              "from": 12,
+              "to": 20
+            },
+            {
+              "from": 13,
+              "to": 21
+            },
+            {
+              "from": 14,
+              "to": 22
+            },
+            {
+              "from": 15,
+              "to": 23
+            }
+          ]
+        },
+        "images": [
+          {
+            "caption": "Before move, mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"130\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "Before move, other seat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"130\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "After move, mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "After move, other seat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          }
+        ]
+      },
+      {
+        "kind": "terminal",
+        "name": "Player resigns after the opening",
+        "description": "A resignation awards a win to the other side.",
+        "ctx": {
+          "seed": 17,
+          "pot": 0,
+          "move_count": 7,
+          "players": [
+            {
+              "id": "ivory",
+              "kind": "human",
+              "display_name": "ivory",
+              "picture_url": "",
+              "max_loss": 0
+            },
+            {
+              "id": "horn",
+              "kind": "human",
+              "display_name": "horn",
+              "picture_url": "",
+              "max_loss": 0
+            }
+          ]
+        },
+        "state": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          }
+        },
+        "player_id": "horn",
+        "other_player_id": "ivory",
+        "move": {
+          "resign": true
+        },
+        "expected_state": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": 0,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          }
+        },
+        "expected_turn": null,
+        "view_of_mover": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          },
+          "legalMoves": [
+            {
+              "from": 1,
+              "to": 11
+            },
+            {
+              "from": 1,
+              "to": 18
+            },
+            {
+              "from": 1,
+              "to": 16
+            },
+            {
+              "from": 2,
+              "to": 20
+            },
+            {
+              "from": 2,
+              "to": 16
+            },
+            {
+              "from": 4,
+              "to": 11
+            },
+            {
+              "from": 5,
+              "to": 23
+            },
+            {
+              "from": 5,
+              "to": 19
+            },
+            {
+              "from": 6,
+              "to": 23
+            },
+            {
+              "from": 6,
+              "to": 21
+            },
+            {
+              "from": 8,
+              "to": 16
+            },
+            {
+              "from": 9,
+              "to": 17
+            },
+            {
+              "from": 10,
+              "to": 18
+            },
+            {
+              "from": 12,
+              "to": 20
+            },
+            {
+              "from": 13,
+              "to": 21
+            },
+            {
+              "from": 14,
+              "to": 22
+            },
+            {
+              "from": 15,
+              "to": 23
+            }
+          ]
+        },
+        "view_of_other": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": null,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          },
+          "legalMoves": []
+        },
+        "expected_view_of_mover": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": 0,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          },
+          "legalMoves": []
+        },
+        "expected_view_of_other": {
+          "board": [
+            -4,
+            -2,
+            -3,
+            -5,
+            -6,
+            -3,
+            -2,
+            -4,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            4,
+            2,
+            3,
+            5,
+            6,
+            3,
+            2,
+            4
+          ],
+          "opening": false,
+          "seat": 1,
+          "officerMoves": [
+            0,
+            0
+          ],
+          "winner": 0,
+          "lastMove": {
+            "from": 36,
+            "to": 27
+          },
+          "legalMoves": []
+        },
+        "expected_payouts": {
+          "ivory": 0
+        },
+        "images": [
+          {
+            "caption": "Before move, mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "Before move, other seat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "After move, mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          },
+          {
+            "caption": "After move, other seat",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"232\" height=\"232\" viewBox=\"0 0 232 232\"><rect width=\"232\" height=\"232\" rx=\"11\" fill=\"#9a4d4e\"/><circle cx=\"26\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"26\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"52\" r=\"10\" fill=\"#2b2230\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"104\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"182\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"26\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"52\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"78\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"104\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"130\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"156\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"182\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/><circle cx=\"208\" cy=\"208\" r=\"10\" fill=\"#fce0ae\" stroke=\"#e5ac80\"/></svg>"
+          }
+        ]
+      }
+    ]
+  }
+}
