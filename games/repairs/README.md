@@ -12,8 +12,13 @@ as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
 Export `unit_tests.json` from the v1
 [authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/dreiertarock.json).
 Use sorted two-space UTF-8 JSON and one final LF per file. Apply
-[dreiertarock-v1.patch](dreiertarock-v1.patch) with `patch -p1`. The current
-[authoring package](../declarative/dreiertarock.json) includes the repair.
+[dreiertarock-v1.patch](dreiertarock-v1.patch) with `patch -p1`.
+
+For v3, use `presentation.json` and `translations.json` from
+[pinned v2](https://buildplay.fun/games/e3ef73dd-34e5-4b7f-9260-7150554be03d/versions/2)
+and apply [dreiertarock-v2.patch](dreiertarock-v2.patch). V3 restores the
+localized declarer-win label. The current
+[authoring package](../declarative/dreiertarock.json) includes both repairs.
 
 [The 54-card rules summarized from Mayr and Sedlaczek](https://en.wikipedia.org/wiki/Dreiertarock#Rules)
 describe Austrian Dreiertarock's auction, play, and scoring.

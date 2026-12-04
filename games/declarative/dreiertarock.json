@@ -1774,7 +1774,8 @@
       "defenders_win": "Defenders win",
       "board_finished": "Match ended",
       "board_turn": "Your turn",
-      "board_wait": "{name} to act"
+      "board_wait": "{name} to act",
+      "board_wins": "{name} wins"
     },
     "ui_code": "const gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const acting = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(acting) && acting === state.acting_for_player_index;\n    const options = active ? (view.options || []) : [];\n    const strings = state.strings || {};\n    const text = (key, args = {}) => (strings[key] || '').replace(/\\{(\\w+)\\}/g,\n      (token, name) => args[name] ?? token);\n    const name = (seat, limit = 16) => {\n      const player = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      const chars = Array.from(player);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : player;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const ink = '#f5eedc', gold = '#f6d581', muted = '#c5ddd4';\n    const label = (id, content, x, y, font_size = 24, color = ink) =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const actions = new Map();\n    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)\n      .map(move => [move.card ?? move.discard, move]));\n\n    function showCard(value, x, y, move) {\n      const suit = Math.floor(value / 8);\n      const red = suit === 1 || suit === 2;\n      const ranks = red ? ['4', '3', '2', '1', 'J', 'C', 'Q', 'K'] : ['7', '8', '9', '10', 'J', 'C', 'Q', 'K'];\n      const face = value === 53 ? 'Sküs' : value >= 32 ? (value - 31) + '◆'\n        : ranks[value % 8] + ['♣', '♦', '♥', '♠'][suit];\n      const position = {x, y};\n      if (move) scene.pieces.push({id: 'halo_' + value, board: 'table', type: 'halo', position});\n      scene.pieces.push({id: 'face_' + value, board: 'table', position, text: face,\n        type: value >= 32 ? 'tarock' : red ? 'red_card' : 'black_card'});\n      if (move) {\n        const id = (move.discard === undefined ? 'card_' : 'discard_') + value;\n        scene.targets.push({id, board: 'table', position,\n          hit_area: {x: -42, y: -42, width: 84, height: 84}, color: '#00000000',\n          aria_label: text(move.discard === undefined ? 'table_play' : 'table_discard', {card: face})});\n        actions.set(id, move);\n      }\n    }\n\n    const completed = (view.tricks || []).reduce((total, count) => total + count, 0);\n    const bid = view.bid || 0;\n    const bidding = view.phase === 0;\n    const discarding = view.phase === 3;\n    const winners = view.winners || [];\n    if (over) {\n      const outcome = winners.length === 2 ? text('defenders_win') : winners.length === 1\n        ? text('board_wins', {name: name(winners[0])}) : text('board_finished');\n      label('status', outcome, 23, 13, 32, gold);\n    } else if (Number.isInteger(acting)) {\n      label('status', text(active ? 'board_turn' : 'board_wait', {name: name(acting)}), 23, 13, 32, gold);\n    }\n    if (bidding) {\n      label('phase', text('bidding'), 23, 55);\n    } else if (Number.isInteger(view.solo)) {\n      label('phase', text('declarer', {name: name(view.solo), bid}), 23, 55);\n    }\n    if (!over && bidding) {\n      label('bid_hint', text(bid ? 'highest_bid' : 'bid_hint', {bid}), 23, 90, 22, muted);\n    } else if (Number.isInteger(view.solo)) {\n      label('goal', text('point_goal'), 23, 90, 22, muted);\n    }\n\n    (view.points || []).forEach((points, seat) => {\n      const x = 23 + seat * 197;\n      const color = acting === seat && !over || winners.includes(seat) ? gold : ink;\n      label('player_' + seat, name(seat, 8), x, 131, 23, color);\n      label('points_' + seat, text('points', {n: points}), x, 158, 20, color);\n    });\n\n    if (bidding && !over) {\n      label('exchange_hint', text('exchange_hint'), 23, 203, 23);\n      for (const move of options) {\n        const id = move.pass ? 'pass' : 'bid_' + move.bid;\n        const caption = move.pass ? text('table_pass') :\n          text('exchange_bid', {bid: move.bid, n: 4 - move.bid});\n        scene.controls.push({id, label: caption, kind: 'button'});\n        actions.set(id, move);\n      }\n    } else if (discarding && !over) {\n      label('discard_hint', text(active ? 'discard_count' : 'discard_phase',\n        {n: (view.hand || []).length - 16}), 23, 203, 24, gold);\n      label('discard_rule', text('discard_rule'), 23, 240, 22, muted);\n    } else {\n      const current = view.table || [];\n      const previous = view.last_trick;\n      const cards = current.length ? current : previous?.cards || [];\n      if (!over) label('trick', text('current_trick', {n: completed + 1}), 23, 197, 23);\n      if (previous) label('last_winner', text('last_winner', {name: name(previous.winner)}),\n        23, over ? 197 : 225, 22, muted);\n      for (const [index, entry] of cards.entries()) {\n        const x = 112 + index * 198;\n        showCard(entry.card, x, 284);\n        label('played_' + index, name(entry.seat, 8), x - 62, 322, 20);\n      }\n      if (!cards.length && !over && !bidding) {\n        label('lead', text('first_lead', {name: name(view.solo)}), 23, 255, 22, muted);\n      }\n    }\n\n    const hand = [...(view.hand || [])].sort((a, b) => a - b);\n    if (hand.length) {\n      const hint = active && !bidding ? (discarding ? 'highlighted_discards' : 'highlighted_plays') : 'table_hand';\n      label('hand', text(hint), 23, 359, 24, active && !bidding ? gold : muted);\n      hand.forEach((value, i) => {\n        const row = Math.floor(i / 7);\n        const columns = Math.min(7, hand.length - row * 7);\n        const x = 310 + (i % 7 - (columns - 1) / 2) * 86;\n        showCard(value, x, 427 + row * 86, permitted.get(value));\n      });\n    }\n    const move = message.event?.type === 'tap' ? actions.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
     "motion": {
@@ -1817,7 +1818,8 @@
         "defenders_win": "فاز المدافعان",
         "board_finished": "انتهت المباراة",
         "board_turn": "دورك",
-        "board_wait": "دور {name}"
+        "board_wait": "دور {name}",
+        "board_wins": "فاز {name}"
       }
     },
     "de": {
@@ -1854,7 +1856,8 @@
         "defenders_win": "Die Gegner gewinnen",
         "board_finished": "Spiel beendet",
         "board_turn": "Du bist dran",
-        "board_wait": "{name} ist dran"
+        "board_wait": "{name} ist dran",
+        "board_wins": "{name} gewinnt"
       }
     },
     "es": {
@@ -1891,7 +1894,8 @@
         "defenders_win": "Ganan los defensores",
         "board_finished": "Partida terminada",
         "board_turn": "Tu turno",
-        "board_wait": "Turno de {name}"
+        "board_wait": "Turno de {name}",
+        "board_wins": "Gana {name}"
       }
     },
     "fr": {
@@ -1928,7 +1932,8 @@
         "defenders_win": "La défense gagne",
         "board_finished": "Partie terminée",
         "board_turn": "À vous de jouer",
-        "board_wait": "Tour de {name}"
+        "board_wait": "Tour de {name}",
+        "board_wins": "{name} gagne"
       }
     },
     "hi": {
@@ -1965,7 +1970,8 @@
         "defenders_win": "रक्षक जीते",
         "board_finished": "मैच समाप्त",
         "board_turn": "आपकी बारी",
-        "board_wait": "{name} की बारी"
+        "board_wait": "{name} की बारी",
+        "board_wins": "{name} की जीत"
       }
     },
     "pt": {
@@ -2002,7 +2008,8 @@
         "defenders_win": "A defesa vence",
         "board_finished": "Partida encerrada",
         "board_turn": "Sua vez",
-        "board_wait": "Vez de {name}"
+        "board_wait": "Vez de {name}",
+        "board_wins": "{name} venceu"
       }
     },
     "zh": {
@@ -2039,7 +2046,8 @@
         "defenders_win": "防守方获胜",
         "board_finished": "对局结束",
         "board_turn": "轮到你",
-        "board_wait": "轮到 {name}"
+        "board_wait": "轮到 {name}",
+        "board_wins": "{name} 获胜"
       }
     }
   },
