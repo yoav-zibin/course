@@ -9872,3 +9872,19 @@ its shared eight-object tray, readiness gate, 24 choices, and one point per
 correct pick for 2–10 players. The compact tray gives each available object
 its own tap action and accessible name, shows whose turn it is, and reveals
 the original tray and final scores after recall.
+
+### Dominion: Alchemy v2
+
+Export [pinned v1](https://buildplay.fun/games/58af0def-640f-45b4-ba1f-a80a8c99d597/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit_tests.json` from the
+retained authoring package, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted, two-space UTF-8 JSON
+and a final LF on every file. Apply [dominion-alchemy-v1.patch](dominion-alchemy-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+The board groups duplicate cards and shows coin and potion prices, legal plays
+and buys, and the accepted move. Terminal play reports the winner or draw and
+the reason for ending. BuildPlay uses nine fixed piles, automatic treasure, an
+extra card in the next Alchemist hand, and a 30-turn-per-player cap. See
+[Rio Grande Games’ Alchemy rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/Dominion-Alchemy-Rules.pdf).
