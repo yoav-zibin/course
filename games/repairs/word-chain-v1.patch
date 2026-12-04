@@ -4,7 +4,7 @@
 -const BOARD = {"height": 599, "max_cols": 4, "team": false, "palette": "indigo"};
 -const WORDS = {"title": "Word Chain", "waiting_platform": "Waiting for the platform…", "replay": "Viewing move {index} of {total} · read only", "your_turn": "Your turn: tap a highlighted item or a button.", "waiting_for": "Waiting for {names}.", "over_wins": "{name} wins!", "over_draw": "It is a draw: {names}.", "over_none": "The match is over.", "player_plain": "{name}", "player_you": "{name} (you)", "player_score": "{name}: {score}", "player_you_score": "{name} (you): {score}", "draw": "Draw", "pass": "Pass", "cards_count": "{count} cards", "deck_count": "Draw pile: {count}", "chain_end": "Last tile in the chain", "your_tiles": "Your tiles", "server_the_game_is_over": "the game is over", "server_it_is_not_your_turn": "it is not your turn", "server_that_move_is_not_allowed": "that move is not allowed", "panel_previous": "Previous page", "panel_next": "Next page", "panel_select": "Choose this option", "panel_team_wins": "{names} win together!"};
 +const WORDS = {"title": "Word Chain", "waiting_platform": "Waiting for the platform…", "replay": "Viewing move {index} of {total} · read only", "your_turn": "Your turn: tap a highlighted item or a button.", "waiting_for": "Waiting for {names}.", "over_wins": "{name} wins!", "over_draw": "It is a draw: {names}.", "over_none": "The match is over.", "player_plain": "{name}", "player_you": "{name} (you)", "player_score": "{name}: {score}", "player_you_score": "{name} (you): {score}", "draw": "Draw", "pass": "Pass", "cards_count": "{count} cards", "deck_count": "Draw pile: {count}", "chain_end": "Last tile in the chain", "your_tiles": "Your tiles", "server_the_game_is_over": "the game is over", "server_it_is_not_your_turn": "it is not your turn", "server_that_move_is_not_allowed": "that move is not allowed", "panel_previous": "Previous page", "panel_next": "Next page", "panel_select": "Choose this option", "panel_team_wins": "{names} win together!", "chain_your_turn": "Your turn", "chain_turn": "{name} to move", "play_hint": "Tap a highlighted tile starting with {letter}.", "draw_hint": "No match. Draw one tile to end your turn.", "pass_hint": "No match and the pile is empty. Pass your turn.", "last_play": "{name} played {tile}.", "last_draw": "{name} drew a tile.", "last_pass": "{name} passed.", "blocked_ending": "Everyone passed. Fewest tiles left wins.", "empty_ending": "The winner played their last tile.", "tied_for_fewest": "Tie for fewest tiles", "tile_count": "{name} · Tiles: {count}", "next_letter": "Next tile starts with {letter}", "play_tile": "Play {tile}", "draw_one": "Draw one tile"};
- 
+
 -const MARGIN = 24;
 -const WIDTH = 620;
 -const BODY_WIDTH = WIDTH - 2 * MARGIN;
@@ -62,7 +62,7 @@
 +const LEFT = 24;
 +const TILE_WIDTH = 134;
 +const TILE_HEIGHT = 58;
- 
+
  const gameUI = {
 -  reduce(message, previous) {
 -    const event = message.type === 'ui_event' ? message.event : null;
@@ -124,7 +124,7 @@
 +        actions.set(target, move);
 +      }
      }
- 
+
 -    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};
 -    const moves = new Map();
 -    const control = (id, label, move) => {
@@ -153,7 +153,7 @@
 +      const prompt = fallback ? fallback.k === 'draw' ? 'draw_hint' : 'pass_hint' : 'play_hint';
 +      label('guide', t(prompt, {letter}), LEFT, 77, 19);
 +    }
- 
+
 -    lines('title', t('title'), MARGIN, 15, 25, 45, 2, '#fff3d9');
 -    const done = view.over || state.status === 'over';
 -    const winners = view.winners.map(seat => names[seat]).join(', ');
@@ -187,7 +187,7 @@
      });
 -    scene.paths.push({id: 'separator', points: [{x: MARGIN, y: START - 4}, {x: WIDTH - MARGIN, y: START - 4}],
 -      width: 2, color: '#686a88'});
- 
+
 -    const attached = new Map();
 -    legal.forEach((entry, index) => {
 -      const location = entry.at?.join(':');
