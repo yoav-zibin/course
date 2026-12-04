@@ -3,6 +3,16 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dawson's Chess, Chess960
+
+- **Dawson's Chess v2.** Export [version 1](https://buildplay.fun/games/0fd38a18-64d0-4c90-8ab7-9d46c709332f/versions/1) as `ui.js`.
+  Apply [dawsons-chess-v1-player-repair.patch](dawsons-chess-v1-player-repair.patch). Align the tap targets with the visible pawn squares.
+- **Chess960 v3.** Export [version 2](https://buildplay.fun/games/d79ef4ac-ee55-4e88-98fe-bcfb4a59efae/versions/2) as `ui.js`.
+  Apply [chess960-v2-player-repair.patch](chess960-v2-player-repair.patch). Align source and destination tap targets with the visible squares.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Straight Face Studio v3
 
 Export [pinned v2](https://buildplay.fun/games/197b2b06-b321-47d0-b24b-137ffe276f4e/versions/2)
