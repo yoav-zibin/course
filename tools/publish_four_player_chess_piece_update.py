@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import secrets
@@ -77,59 +78,81 @@ def require_expected_game(game: dict) -> None:
         raise RuntimeError("The production game no longer matches the reviewed four-player chess target")
 
 
-def candidate_package(source: dict, game: dict, secret: str) -> dict:
-    """Prepare full test inputs while retaining the live game's current metadata and rules."""
-    package = dict(source)
-    package.update({
+def read_live_package(config_path: Path):
+    """Read the exact published package from its production Firestore namespace."""
+    from google.cloud import firestore
+    from game_platform.config import load_config
+    from game_platform.query_store import QueryStore
+
+    config = load_config(config_path)
+    if not config.firestore.enabled:
+        raise RuntimeError("Production Firestore is not enabled in the server configuration")
+    store = QueryStore(
+        firestore.Client(
+            project=config.firestore.project_id or None,
+            database=config.firestore.database,
+        ),
+        namespace=config.firestore.namespace,
+    )
+    try:
+        game = store.get_game(GAME_ID)
+        if game is None or not isinstance(game.import_package, dict):
+            raise RuntimeError("The published four-player chess package is unavailable in Firestore")
+        return game, copy.deepcopy(game.import_package)
+    finally:
+        store.close()
+
+
+def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
+    """Update the artwork while using the exact published rules, cases and metadata."""
+    from game_platform.agent_import import LANGUAGES
+
+    language = live.get("language")
+    if not isinstance(language, str):
+        language = next((locale for locale, item in live.get("translations", {}).items()
+                         if item.get("display_name") == game.name
+                         and item.get("short_description") == game.description), "en")
+    required_locales = set(LANGUAGES) - {language}
+    source_translations = source.get("translations") or {}
+    if set(source_translations) != required_locales:
+        raise RuntimeError("The reviewed presentation translations do not cover the supported languages")
+
+    translations = {}
+    existing_translations = live.get("translations") or {}
+    for locale in sorted(required_locales):
+        template = copy.deepcopy(source_translations[locale])
+        existing = existing_translations.get(locale) or {}
+        # Keep current translated copy for text that already exists, and use the
+        # reviewed package's translation for any newly introduced UI strings.
+        template["client_strings"] = {
+            key: (existing.get("client_strings") or {}).get(key, value)
+            for key, value in template["client_strings"].items()
+        }
+        translations[locale] = template
+
+    package = {
         "game_id": GAME_ID,
         "game_addition_request_id_and_secret": secret,
-        "name": game["name"],
-        "description": game["description"],
-        "alternative_names": game.get("alternative_names", []),
-        "hidden_alternative_names": game.get("hidden_alternative_names", []),
-        "allowed_player_counts": game["allowed_player_counts"],
-        "allows_leave_mid_match": game["allows_leave_mid_match"],
-        "allows_join_mid_match": game["allows_join_mid_match"],
-        "all_state_public": game.get("all_state_public", False),
-        "server_code": game["server_code"],
-        "rules": game.get("game_logic_rules") or source["rules"],
-        "ui_instructions": game.get("game_ui_rules") or source["ui_instructions"],
-    })
-    if game.get("category"):
-        package["category"] = game["category"]
-    else:
-        package.pop("category", None)
-
-    schemas = game.get("game_schemas") or {}
-    for key in ("state", "move", "view"):
-        if key in schemas:
-            package["unit_tests"][key + "_schema"] = schemas[key]
-
-    live_translations = game.get("translations")
-    if isinstance(live_translations, dict):
-        merged = {}
-        for locale, template in package.get("translations", {}).items():
-            live = live_translations.get(locale)
-            translated = dict(template)
-            if isinstance(live, dict):
-                for field in ("display_name", "short_description", "game_logic_rules", "game_ui_rules"):
-                    if isinstance(live.get(field), str) and live[field]:
-                        translated[field] = live[field]
-            # Keep the new, exact string-key coverage required by this UI package.
-            merged[locale] = translated
-        if set(merged) == set(package.get("translations", {})):
-            package["translations"] = merged
-
-    cover_url = game.get("cover_url")
-    if cover_url:
-        try:
-            with urlopen(BASE_URL + cover_url, timeout=60) as response:
-                cover_svg = response.read(1_000_001).decode("utf-8")
-        except (HTTPError, URLError, TimeoutError, UnicodeDecodeError):
-            raise RuntimeError("Could not preserve the existing four-player chess cover") from None
-        if len(cover_svg.encode("utf-8")) > 1_000_000 or "<svg" not in cover_svg[:1000]:
-            raise RuntimeError("The existing four-player chess cover is not a valid SVG")
-        package["images"][0] = {"caption": "Cover", "svg": cover_svg}
+        "name": game.name,
+        "description": game.description,
+        "alternative_names": list(game.alternative_names),
+        "hidden_alternative_names": list(game.hidden_alternative_names),
+        "allowed_player_counts": list(game.rules.allowed_player_counts),
+        "allows_leave_mid_match": game.rules.allows_leave_mid_match,
+        "allows_join_mid_match": game.rules.allows_join_mid_match,
+        "all_state_public": game.all_state_public,
+        "server_code": game.server_code,
+        "language": language,
+        "rules": live.get("rules_text", ""),
+        "ui_instructions": live.get("ui_text", ""),
+        "tutorial": copy.deepcopy(live.get("tutorial")),
+        "images": copy.deepcopy(live.get("images")),
+        "unit_tests": copy.deepcopy(live.get("unit_tests")),
+        "translations": translations,
+        "declarative_ui": source["declarative_ui"],
+    }
+    if game.category:
+        package["category"] = game.category
     return package
 
 
@@ -197,7 +220,11 @@ def publish(config_path: Path, marker: Path) -> None:
 
     repository = Path(__file__).resolve().parents[1]
     source = json.loads((repository / "games" / "declarative" / f"{KIND}.json").read_text())
-    package = candidate_package(source, current, secret)
+    live_game, live_package = read_live_package(config_path)
+    if (live_game.id != GAME_ID or live_game.version != current.get("version")
+            or live_game.name != current.get("name") or live_game.server_code != current.get("server_code")):
+        raise RuntimeError("The live game changed while its Firestore package was being read")
+    package = candidate_package(source, live_game, live_package, secret)
     body = GameImport.model_validate(package)
     new_ui = body.declarative_ui
     submission = api_request(
