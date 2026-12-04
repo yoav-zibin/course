@@ -11,6 +11,25 @@ changed source for games whose full packages are maintained in the catalog.
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Bester Bube v2
+
+Export [pinned v1](https://buildplay.fun/games/97697359-6eff-4506-b724-b196eea693eb/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/b3c88d03f2d8e361635e5edff64e47b1670dedd6/games/declarative/bester_bube.json).
+Use sorted two-space UTF-8 JSON and one trailing LF per file. Apply
+[bester-bube-v1.patch](bester-bube-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [game package](../declarative/bester_bube.json) with
+`python3 tools/build_archived_trick_games.py bester_bube`.
+
+BuildPlay keeps the compulsory five-trick deal for 3–5 players, with
+follow-suit and compulsory trumping. [Parlett's account](https://www.rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=168)
+documents the 32-card pack, five-card hands and the two highest trumps.
+The table makes each legal card tappable, identifies the current requirement
+and keeps the last completed trick in the public view. New matches use the
+platform's seeded shuffle.
+
 ### Boggle
 
 - **Boggle v6.** Export [version 5](https://buildplay.fun/games/7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae/versions/5) as `server.js`, `ui.js`.

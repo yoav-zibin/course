@@ -12,10 +12,10 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.",
-  "ui_instructions": "Tap a highlighted card to play it.",
+  "ui_instructions": "Tap a highlighted card on your turn. The table shows the suit to follow and the winner of the last trick. Both jacks listed as highest trumps count as trump suit.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.</p>",
-    "text": "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins."
+    "text": "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.</p>"
   },
   "images": [
     {
@@ -71,138 +71,138 @@
         },
         "description": "Apply the selected legal card move.",
         "expected_state": {
+          "hands": [
+            [
+              18,
+              45,
+              51,
+              11
+            ],
+            [
+              24,
+              23,
+              32,
+              21,
+              50
+            ],
+            [
+              31,
+              8,
+              19,
+              10,
+              6
+            ]
+          ],
+          "stock": [
+            44,
+            34,
+            9,
+            46,
+            7,
+            36,
+            38,
+            37,
+            20,
+            33,
+            49,
+            12,
+            47,
+            48,
+            25,
+            5,
+            35
+          ],
+          "up": 44,
+          "trump": 3,
+          "seat": 1,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "hands": [
-            [
-              31,
-              5,
-              10,
-              24
-            ],
-            [
-              36,
-              20,
-              32,
-              23,
-              22
-            ],
-            [
-              33,
-              47,
-              6,
-              19,
-              44
-            ]
-          ],
-          "phase": 1,
           "scores": [
             0,
             0,
             0
           ],
-          "seat": 1,
-          "stock": [
-            37,
-            11,
-            48,
-            9,
-            46,
-            18,
-            49,
-            34,
-            51,
-            35,
-            25,
-            38,
-            50,
-            45,
-            21,
-            12,
-            8
-          ],
           "trick": [
             {
-              "card": 7,
-              "seat": 0
+              "seat": 0,
+              "card": 22
             }
           ],
-          "trump": 2,
-          "up": 37,
           "winners": []
         },
         "expected_turn": [
           "u2"
         ],
         "expected_view_of_mover": {
+          "up": 44,
+          "trump": 3,
+          "seat": 1,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            31,
-            5,
-            10,
-            24
-          ],
-          "legal": [],
-          "phase": 1,
           "scores": [
             0,
             0,
             0
           ],
-          "seat": 1,
           "trick": [
             {
-              "card": 7,
-              "seat": 0
+              "seat": 0,
+              "card": 22
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "hand": [
+            18,
+            45,
+            51,
+            11
+          ],
+          "canFold": false,
+          "legal": []
         },
         "expected_view_of_other": {
+          "up": 44,
+          "trump": 3,
+          "seat": 1,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            36,
-            20,
-            32,
-            23,
-            22
-          ],
-          "legal": [
-            36,
-            32,
-            22
-          ],
-          "phase": 1,
           "scores": [
             0,
             0,
             0
           ],
-          "seat": 1,
           "trick": [
             {
-              "card": 7,
-              "seat": 0
+              "seat": 0,
+              "card": 22
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "hand": [
+            24,
+            23,
+            32,
+            21,
+            50
+          ],
+          "canFold": false,
+          "legal": [
+            24,
+            23,
+            21
+          ]
         },
         "images": [
           {
@@ -224,130 +224,130 @@
         ],
         "kind": "initial",
         "move": {
-          "card": 7
+          "card": 22
         },
         "name": "initial move",
         "other_player_id": "u2",
         "player_id": "u1",
         "state": {
+          "hands": [
+            [
+              22,
+              18,
+              45,
+              51,
+              11
+            ],
+            [
+              24,
+              23,
+              32,
+              21,
+              50
+            ],
+            [
+              31,
+              8,
+              19,
+              10,
+              6
+            ]
+          ],
+          "stock": [
+            44,
+            34,
+            9,
+            46,
+            7,
+            36,
+            38,
+            37,
+            20,
+            33,
+            49,
+            12,
+            47,
+            48,
+            25,
+            5,
+            35
+          ],
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "hands": [
-            [
-              7,
-              31,
-              5,
-              10,
-              24
-            ],
-            [
-              36,
-              20,
-              32,
-              23,
-              22
-            ],
-            [
-              33,
-              47,
-              6,
-              19,
-              44
-            ]
-          ],
-          "phase": 1,
           "scores": [
             0,
             0,
             0
           ],
-          "seat": 0,
-          "stock": [
-            37,
-            11,
-            48,
-            9,
-            46,
-            18,
-            49,
-            34,
-            51,
-            35,
-            25,
-            38,
-            50,
-            45,
-            21,
-            12,
-            8
-          ],
           "trick": [],
-          "trump": 2,
-          "up": 37,
           "winners": []
         },
         "view_of_mover": {
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            7,
-            31,
-            5,
-            10,
-            24
-          ],
-          "legal": [
-            7,
-            31,
-            5,
-            10,
-            24
-          ],
-          "phase": 1,
           "scores": [
             0,
             0,
             0
           ],
-          "seat": 0,
           "trick": [],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "hand": [
+            22,
+            18,
+            45,
+            51,
+            11
+          ],
+          "canFold": false,
+          "legal": [
+            22,
+            18,
+            45,
+            51,
+            11
+          ]
         },
         "view_of_other": {
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            36,
-            20,
-            32,
-            23,
-            22
-          ],
-          "legal": [],
-          "phase": 1,
           "scores": [
             0,
             0,
             0
           ],
-          "seat": 0,
           "trick": [],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "hand": [
+            24,
+            23,
+            32,
+            21,
+            50
+          ],
+          "canFold": false,
+          "legal": []
         }
       },
       {
@@ -384,134 +384,189 @@
         },
         "description": "Apply the selected legal card move.",
         "expected_state": {
-          "active": [
-            0,
-            1,
-            2
-          ],
           "hands": [
             [
-              5,
-              10
+              45,
+              51,
+              11
             ],
             [
-              23,
-              22
+              21,
+              50
             ],
             [
-              33,
-              47,
-              44
+              10,
+              6
             ]
           ],
-          "phase": 1,
-          "scores": [
-            1,
-            1,
-            0
-          ],
-          "seat": 2,
           "stock": [
-            37,
-            11,
-            48,
+            44,
+            34,
             9,
             46,
-            18,
-            49,
-            34,
-            51,
-            35,
-            25,
+            7,
+            36,
             38,
-            50,
-            45,
-            21,
+            37,
+            20,
+            33,
+            49,
             12,
-            8
+            47,
+            48,
+            25,
+            5,
+            35
+          ],
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
+          "active": [
+            0,
+            1,
+            2
+          ],
+          "scores": [
+            0,
+            2,
+            0
           ],
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 1,
+              "card": 32
             },
             {
-              "card": 32,
-              "seat": 1
+              "seat": 2,
+              "card": 8
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 1,
+                "card": 23
+              },
+              {
+                "seat": 2,
+                "card": 31
+              },
+              {
+                "seat": 0,
+                "card": 18
+              }
+            ],
+            "winner": 1
+          }
         },
         "expected_turn": [
-          "u3"
+          "u1"
         ],
         "expected_view_of_mover": {
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            23,
-            22
-          ],
-          "legal": [],
-          "phase": 1,
           "scores": [
-            1,
-            1,
+            0,
+            2,
             0
           ],
-          "seat": 2,
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 1,
+              "card": 32
             },
             {
-              "card": 32,
-              "seat": 1
+              "seat": 2,
+              "card": 8
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 1,
+                "card": 23
+              },
+              {
+                "seat": 2,
+                "card": 31
+              },
+              {
+                "seat": 0,
+                "card": 18
+              }
+            ],
+            "winner": 1
+          },
+          "hand": [
+            10,
+            6
+          ],
+          "canFold": false,
+          "legal": []
         },
         "expected_view_of_other": {
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            5,
-            10
-          ],
-          "legal": [],
-          "phase": 1,
           "scores": [
-            1,
-            1,
+            0,
+            2,
             0
           ],
-          "seat": 2,
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 1,
+              "card": 32
             },
             {
-              "card": 32,
-              "seat": 1
+              "seat": 2,
+              "card": 8
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 1,
+                "card": 23
+              },
+              {
+                "seat": 2,
+                "card": 31
+              },
+              {
+                "seat": 0,
+                "card": 18
+              }
+            ],
+            "winner": 1
+          },
+          "hand": [
+            45,
+            51,
+            11
+          ],
+          "canFold": false,
+          "legal": [
+            45,
+            51
+          ]
         },
         "images": [
           {
@@ -533,130 +588,183 @@
         ],
         "kind": "intermediate",
         "move": {
-          "card": 32
+          "card": 8
         },
         "name": "intermediate move",
         "other_player_id": "u1",
-        "player_id": "u2",
+        "player_id": "u3",
         "state": {
-          "active": [
-            0,
-            1,
-            2
-          ],
           "hands": [
             [
-              5,
-              10
+              45,
+              51,
+              11
             ],
             [
-              32,
-              23,
-              22
+              21,
+              50
             ],
             [
-              33,
-              47,
-              44
+              8,
+              10,
+              6
             ]
           ],
-          "phase": 1,
-          "scores": [
-            1,
-            1,
-            0
-          ],
-          "seat": 1,
           "stock": [
-            37,
-            11,
-            48,
+            44,
+            34,
             9,
             46,
-            18,
-            49,
-            34,
-            51,
-            35,
-            25,
+            7,
+            36,
             38,
-            50,
-            45,
-            21,
+            37,
+            20,
+            33,
+            49,
             12,
-            8
+            47,
+            48,
+            25,
+            5,
+            35
+          ],
+          "up": 44,
+          "trump": 3,
+          "seat": 2,
+          "phase": 1,
+          "active": [
+            0,
+            1,
+            2
+          ],
+          "scores": [
+            0,
+            2,
+            0
           ],
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 1,
+              "card": 32
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 1,
+                "card": 23
+              },
+              {
+                "seat": 2,
+                "card": 31
+              },
+              {
+                "seat": 0,
+                "card": 18
+              }
+            ],
+            "winner": 1
+          }
         },
         "view_of_mover": {
+          "up": 44,
+          "trump": 3,
+          "seat": 2,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            32,
-            23,
-            22
-          ],
-          "legal": [
-            32,
-            22
-          ],
-          "phase": 1,
           "scores": [
-            1,
-            1,
+            0,
+            2,
             0
           ],
-          "seat": 1,
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 1,
+              "card": 32
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 1,
+                "card": 23
+              },
+              {
+                "seat": 2,
+                "card": 31
+              },
+              {
+                "seat": 0,
+                "card": 18
+              }
+            ],
+            "winner": 1
+          },
+          "hand": [
+            8,
+            10,
+            6
+          ],
+          "canFold": false,
+          "legal": [
+            8,
+            10,
+            6
+          ]
         },
         "view_of_other": {
+          "up": 44,
+          "trump": 3,
+          "seat": 2,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            5,
-            10
-          ],
-          "legal": [],
-          "phase": 1,
           "scores": [
-            1,
-            1,
+            0,
+            2,
             0
           ],
-          "seat": 1,
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 1,
+              "card": 32
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 1,
+                "card": 23
+              },
+              {
+                "seat": 2,
+                "card": 31
+              },
+              {
+                "seat": 0,
+                "card": 18
+              }
+            ],
+            "winner": 1
+          },
+          "hand": [
+            45,
+            51,
+            11
+          ],
+          "canFold": false,
+          "legal": []
         }
       },
       {
@@ -693,98 +801,149 @@
         },
         "description": "Apply the selected legal card move.",
         "expected_payouts": {
-          "u2": 0
+          "u1": 0
         },
         "expected_state": {
-          "active": [
-            0,
-            1,
-            2
-          ],
           "hands": [
             [],
             [],
             []
           ],
-          "phase": 1,
-          "scores": [
-            1,
-            3,
-            1
-          ],
-          "seat": 1,
           "stock": [
-            37,
-            11,
-            48,
+            44,
+            34,
             9,
             46,
-            18,
-            49,
-            34,
-            51,
-            35,
-            25,
+            7,
+            36,
             38,
-            50,
-            45,
-            21,
+            37,
+            20,
+            33,
+            49,
             12,
-            8
+            47,
+            48,
+            25,
+            5,
+            35
+          ],
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
+          "active": [
+            0,
+            1,
+            2
+          ],
+          "scores": [
+            3,
+            2,
+            0
           ],
           "trick": [],
-          "trump": 2,
-          "up": 37,
           "winners": [
-            1
-          ]
+            0
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 11
+              },
+              {
+                "seat": 1,
+                "card": 21
+              },
+              {
+                "seat": 2,
+                "card": 6
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [],
-          "legal": [],
-          "phase": 1,
           "scores": [
-            1,
             3,
-            1
+            2,
+            0
           ],
-          "seat": 1,
           "trick": [],
-          "trump": 2,
-          "up": 37,
           "winners": [
-            1
-          ]
+            0
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 11
+              },
+              {
+                "seat": 1,
+                "card": 21
+              },
+              {
+                "seat": 2,
+                "card": 6
+              }
+            ],
+            "winner": 0
+          },
+          "hand": [],
+          "canFold": false,
+          "legal": []
         },
         "expected_view_of_other": {
+          "up": 44,
+          "trump": 3,
+          "seat": 0,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [],
-          "legal": [],
-          "phase": 1,
           "scores": [
-            1,
             3,
-            1
+            2,
+            0
           ],
-          "seat": 1,
           "trick": [],
-          "trump": 2,
-          "up": 37,
           "winners": [
-            1
-          ]
+            0
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 11
+              },
+              {
+                "seat": 1,
+                "card": 21
+              },
+              {
+                "seat": 2,
+                "card": 6
+              }
+            ],
+            "winner": 0
+          },
+          "hand": [],
+          "canFold": false,
+          "legal": []
         },
         "images": [
           {
@@ -806,127 +965,184 @@
         ],
         "kind": "terminal",
         "move": {
-          "card": 10
+          "card": 6
         },
         "name": "terminal move",
         "other_player_id": "u2",
-        "player_id": "u1",
+        "player_id": "u3",
         "state": {
-          "active": [
-            0,
-            1,
-            2
-          ],
           "hands": [
-            [
-              10
-            ],
             [],
-            []
+            [],
+            [
+              6
+            ]
           ],
-          "phase": 1,
-          "scores": [
-            1,
-            2,
-            1
-          ],
-          "seat": 0,
           "stock": [
-            37,
-            11,
-            48,
+            44,
+            34,
             9,
             46,
-            18,
-            49,
-            34,
-            51,
-            35,
-            25,
+            7,
+            36,
             38,
-            50,
-            45,
-            21,
+            37,
+            20,
+            33,
+            49,
             12,
-            8
+            47,
+            48,
+            25,
+            5,
+            35
+          ],
+          "up": 44,
+          "trump": 3,
+          "seat": 2,
+          "phase": 1,
+          "active": [
+            0,
+            1,
+            2
+          ],
+          "scores": [
+            2,
+            2,
+            0
           ],
           "trick": [
             {
-              "card": 23,
-              "seat": 1
+              "seat": 0,
+              "card": 11
             },
             {
-              "card": 44,
-              "seat": 2
+              "seat": 1,
+              "card": 21
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 51
+              },
+              {
+                "seat": 1,
+                "card": 50
+              },
+              {
+                "seat": 2,
+                "card": 10
+              }
+            ],
+            "winner": 0
+          }
         },
         "view_of_mover": {
+          "up": 44,
+          "trump": 3,
+          "seat": 2,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [
-            10
-          ],
-          "legal": [
-            10
-          ],
-          "phase": 1,
           "scores": [
-            1,
             2,
-            1
+            2,
+            0
           ],
-          "seat": 0,
           "trick": [
             {
-              "card": 23,
-              "seat": 1
+              "seat": 0,
+              "card": 11
             },
             {
-              "card": 44,
-              "seat": 2
+              "seat": 1,
+              "card": 21
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 51
+              },
+              {
+                "seat": 1,
+                "card": 50
+              },
+              {
+                "seat": 2,
+                "card": 10
+              }
+            ],
+            "winner": 0
+          },
+          "hand": [
+            6
+          ],
+          "canFold": false,
+          "legal": [
+            6
+          ]
         },
         "view_of_other": {
+          "up": 44,
+          "trump": 3,
+          "seat": 2,
+          "phase": 1,
           "active": [
             0,
             1,
             2
           ],
-          "canFold": true,
-          "hand": [],
-          "legal": [],
-          "phase": 1,
           "scores": [
-            1,
             2,
-            1
+            2,
+            0
           ],
-          "seat": 0,
           "trick": [
             {
-              "card": 23,
-              "seat": 1
+              "seat": 0,
+              "card": 11
             },
             {
-              "card": 44,
-              "seat": 2
+              "seat": 1,
+              "card": 21
             }
           ],
-          "trump": 2,
-          "up": 37,
-          "winners": []
+          "winners": [],
+          "last_trick": {
+            "cards": [
+              {
+                "seat": 0,
+                "card": 51
+              },
+              {
+                "seat": 1,
+                "card": 50
+              },
+              {
+                "seat": 2,
+                "card": 10
+              }
+            ],
+            "winner": 0
+          },
+          "hand": [],
+          "canFold": false,
+          "legal": []
+        },
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
         }
       }
     ],
@@ -1073,6 +1289,45 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "last_trick": {
+          "type": "object",
+          "required": [
+            "cards",
+            "winner"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "winner": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
         }
       },
       "required": [
@@ -1183,6 +1438,45 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "last_trick": {
+          "type": "object",
+          "required": [
+            "cards",
+            "winner"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 5,
+              "type": "array"
+            },
+            "winner": {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
         }
       },
       "required": [
@@ -1201,81 +1495,87 @@
       "type": "object"
     }
   },
-  "server_code": "const suit=c=>Math.floor(c/13), rank=c=>c%13;\nfunction color(c,trump){\n  return rank(c)===9&&suit(c)===[3,2,1,0][trump]?trump:suit(c);\n}\nfunction strength(c,trump,lead){\n  const effective=color(c,trump);\n  const value=effective===trump&&rank(c)===9?(suit(c)===trump?15:14):rank(c);\n  return value+(effective===trump?40:effective===lead?20:0);\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  if(!s.trick.length)return hand;\n  const lead=color(s.trick[0].card,s.trump);\n  const follow=hand.filter(c=>color(c,s.trump)===lead);\n  const trumps=hand.filter(c=>color(c,s.trump)===s.trump);\n  return follow.length?follow:trumps.length?trumps:hand;\n}\nfunction finish(s,ctx){\n  const best=Math.max(...s.scores);\n  s.winners=s.active.filter(i=>s.scores[i]===best);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  let seed=2166136261;\n  for(const p of ctx.players)for(const c of p.id)seed=Math.imul(seed^c.charCodeAt(0),16777619);\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>rank(c)>=5);\n  for(let i=31;i>0;i--){\n    seed=(Math.imul(seed,1664525)+1013904223)>>>0;\n    const j=seed%(i+1);[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const state={hands:Array.from({length:n},(_,i)=>deck.slice(i*5,i*5+5)),stock:deck.slice(n*5),\n    up:deck[n*5],trump:suit(deck[n*5]),seat:0,phase:1,active:ctx.players.map((_,i)=>i),scores:Array(n).fill(0),trick:[],winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],active:[...s.active],\n    scores:[...s.scores],trick:[...s.trick]};\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.trick.push({seat:i,card:m.card});\n   if(state.trick.length===s.active.length){\n     const lead=color(state.trick[0].card,s.trump);\n     const power=c=>strength(c,s.trump,lead);\n     state.seat=state.trick.reduce((a,b)=>power(b.card)>power(a.card)?b:a).seat;\n     state.scores[state.seat]++;state.trick=[];\n     if(state.scores.reduce((a,b)=>a+b,0)===5)return finish(state,ctx);\n   }else state.seat=s.active[(s.active.indexOf(i)+1)%s.active.length];\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n   const {hands,stock,...visible}=s;\n   const i=ctx.players.findIndex(p=>p.id===id);\n   return {...visible,hand:hands[i]??[],canFold:s.seat<hands.length-1||s.active.length>0,\n     legal:s.phase===1&&i===s.seat?legal(s):[]};\n },\n computerMove(s){\n   return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n   const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const suit=c=>Math.floor(c/13), rank=c=>c%13;\nfunction color(c,trump){\n  return rank(c)===9&&suit(c)===[3,2,1,0][trump]?trump:suit(c);\n}\nfunction strength(c,trump,lead){\n  const effective=color(c,trump);\n  const value=effective===trump&&rank(c)===9?(suit(c)===trump?15:14):rank(c);\n  return value+(effective===trump?40:effective===lead?20:0);\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  if(!s.trick.length)return hand;\n  const lead=color(s.trick[0].card,s.trump);\n  const follow=hand.filter(c=>color(c,s.trump)===lead);\n  const trumps=hand.filter(c=>color(c,s.trump)===s.trump);\n  return follow.length?follow:trumps.length?trumps:hand;\n}\nfunction finish(s,ctx){\n  const best=Math.max(...s.scores);\n  s.winners=s.active.filter(i=>s.scores[i]===best);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>rank(c)>=5);\n  for(let i=31;i>0;i--){\n    const j=Math.floor(ctx.random()*(i+1));\n    [deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const state={hands:Array.from({length:n},(_,i)=>deck.slice(i*5,i*5+5)),stock:deck.slice(n*5),\n    up:deck[n*5],trump:suit(deck[n*5]),seat:0,phase:1,active:ctx.players.map((_,i)=>i),scores:Array(n).fill(0),trick:[],winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],active:[...s.active],\n    scores:[...s.scores],trick:[...s.trick]};\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.trick.push({seat:i,card:m.card});\n   if(state.trick.length===s.active.length){\n     const lead=color(state.trick[0].card,s.trump);\n     const power=c=>strength(c,s.trump,lead);\n     state.seat=state.trick.reduce((a,b)=>power(b.card)>power(a.card)?b:a).seat;\n     state.last_trick={cards:state.trick,winner:state.seat};\n     state.scores[state.seat]++;\n     state.trick=[];\n     if(state.scores.reduce((a,b)=>a+b,0)===5)return finish(state,ctx);\n   }else state.seat=s.active[(s.active.indexOf(i)+1)%s.active.length];\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n   const {hands,stock,...visible}=s;\n   const i=ctx.players.findIndex(p=>p.id===id);\n   return {...visible,hand:hands[i]??[],canFold:false,\n     legal:!s.winners.length&&i===s.seat?legal(s):[]};\n },\n computerMove(s){\n   return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n   const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 620,
-      "height": 590
-    },
     "boards": [
       {
+        "color": "#162f2e",
+        "height": 530,
         "id": "table",
         "kind": "free",
+        "line_color": "#162f2e",
+        "width": 440,
         "x": 0,
-        "y": 0,
-        "width": 620,
-        "height": 590,
-        "color": "#162f2e",
-        "line_color": "#162f2e"
+        "y": 0
       },
       {
+        "color": "#29473d",
+        "height": 143,
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
-        "color": "#29473d",
-        "line_color": "#8d7650"
+        "line_color": "#8d7650",
+        "width": 420,
+        "x": 10,
+        "y": 210
       }
     ],
-    "piece_types": {
-      "red_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#902934"
-      },
-      "black_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#233137"
-      },
-      "halo": {
-        "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
-      }
-    },
-    "strings": {
-      "server_illegal": "Choose a legal move on your turn.",
-      "title": "Bester Bube",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "table_player": "Player {n}",
-      "table_play": "Play {card}",
-      "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
-      "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass"
-    },
-    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Bester Bube\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined).map(move => [move.card, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text('table_play', {card: face})});\n        playable.set(target, permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || (Array.isArray(view.winners) && winners.length > 1) ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, permitted.has(value));\n    });\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined) continue;\n      const label = move.trump !== undefined ? text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "format": "buildplay-ui",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
+    },
+    "piece_types": {
+      "black_card": {
+        "color": "#fff5df",
+        "font_size": 25,
+        "height": 83,
+        "shape": "card",
+        "text_color": "#233137",
+        "width": 70,
+        "action_outline": "none"
+      },
+      "halo": {
+        "color": "#f4d48c",
+        "height": 91,
+        "shape": "rect",
+        "width": 76
+      },
+      "red_card": {
+        "color": "#fff5df",
+        "font_size": 25,
+        "height": 83,
+        "shape": "card",
+        "text_color": "#902934",
+        "width": 70,
+        "action_outline": "none"
+      }
+    },
+    "strings": {
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "table_hand": "Your hand",
+      "table_play": "Play {card}",
+      "table_player": "Player {n}",
+      "table_trick": "Trick {n}",
+      "table_trump": "Trump {suit}",
+      "title": "Bester Bube",
+      "score_heading": "Tricks won",
+      "top_trumps": "Highest trumps: {first}, {second}",
+      "trick_taken": "{name} took trick {n}",
+      "lead_card": "Lead any highlighted card",
+      "follow_suit": "Follow {suit}",
+      "must_trump": "Play a trump {suit}",
+      "discard_card": "Play any highlighted card"
+    },
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"discard_card\": \"Play any highlighted card\", \"follow_suit\": \"Follow {suit}\", \"lead_card\": \"Lead any highlighted card\", \"must_trump\": \"Play a trump {suit}\", \"score_heading\": \"Tricks won\", \"server_illegal\": \"Choose a legal move on your turn.\", \"table_hand\": \"Your hand\", \"table_play\": \"Play {card}\", \"table_player\": \"Player {n}\", \"table_trick\": \"Trick {n}\", \"table_trump\": \"Trump {suit}\", \"title\": \"Bester Bube\", \"top_trumps\": \"Highest trumps: {first}, {second}\", \"trick_taken\": \"{name} took trick {n}\"};\n\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\nconst suitOf = card => Math.floor(card / 13);\nconst faceOf = card => RANKS[card % 13] + SUITS[suitOf(card)];\nconst effectiveSuit = (card, trump) => card % 13 === 9 && suitOf(card) === 3 - trump\n  ? trump : suitOf(card);\nconst GOLD = '#f4d48c';\nconst MUTED = '#b7d4c9';\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay && Number.isInteger(turn) &&\n      turn === state.acting_for_player_index;\n    const legal = new Set(active ? view.legal : []);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const player = seat => state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n    const shortName = (seat, limit = 20) => {\n      const letters = Array.from(player(seat));\n      return letters.length > limit ? letters.slice(0, limit - 1).join('') + '…' : letters.join('');\n    };\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const label = (id, content, x, y, font_size, color = '#fff5df') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const card = (value, x, y, {enabled = false, highlight = false, dim = false} = {}) => {\n      const position = {x, y};\n      const id = `card_${value}`;\n      if (enabled || highlight) scene.pieces.push({\n        id: `halo_${value}`, board: 'table', type: 'halo', position, z: -1,\n      });\n      const suit = suitOf(value);\n      scene.pieces.push({\n        id, board: 'table', position, text: faceOf(value), opacity: dim ? 0.55 : 1,\n        type: suit === 1 || suit === 2 ? 'red_card' : 'black_card',\n        actions: enabled ? ['tap'] : [],\n        aria_label: enabled ? text('table_play', {card: faceOf(value)}) : faceOf(value),\n      });\n    };\n\n    const winners = view.winners || [];\n    if (over) {\n      const outcome = winners.length === 1 ? text('board_wins', {name: shortName(winners[0])})\n        : winners.length > 1 ? text('board_draw') : text('board_finished');\n      label('status', outcome, 20, 32, 25, GOLD);\n    } else if (Number.isInteger(turn)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(turn)}),\n        20, 32, 25, active ? GOLD : '#fff5df');\n    }\n\n    label('scores', text('score_heading'), 20, 72, 16, MUTED);\n    const scores = view.scores || [];\n    scores.forEach((score, seat) => label(`score_${seat}`,\n      `${shortName(seat, 13)} · ${score}`,\n      20 + (seat % 2) * 209, 94 + Math.floor(seat / 2) * 22, 18,\n      seat === turn || winners.includes(seat) ? GOLD : '#fff5df'));\n\n    if (Number.isInteger(view.trump)) {\n      const trump = view.trump;\n      label('trump', text('table_trump', {suit: SUITS[trump]}), 20, 165, 21, GOLD);\n      label('bowers', text('top_trumps', {first: faceOf(trump * 13 + 9), second: faceOf((3 - trump) * 13 + 9)}),\n        20, 190, 17, MUTED);\n    }\n\n    const current = view.trick || [];\n    const previous = view.last_trick;\n    const showingPrevious = current.length === 0 && previous;\n    const played = showingPrevious ? previous.cards : current;\n    const completed = scores.reduce((sum, score) => sum + score, 0);\n    const center = (index, count) => 220 + (index - (count - 1) / 2) * 79;\n    const n = showingPrevious || over ? completed : completed + 1;\n    const next = text('table_trick', {n});\n    const trickHeading = showingPrevious ? text('trick_taken', {name: shortName(previous.winner), n}) : next;\n    label('trick', trickHeading, 20, 226, 21, showingPrevious ? GOLD : '#fff5df');\n    played.forEach(({card: value, seat}, index) => {\n      const x = center(index, played.length);\n      card(value, x, 290, {highlight: showingPrevious && seat === previous.winner});\n      label(`played_${seat}`, shortName(seat, 7), x - 33, 337, 15);\n    });\n    if (current.length && previous) {\n      label('last_trick', text('trick_taken', {\n        name: shortName(previous.winner), n: completed,\n      }), 20, 363, 17, MUTED);\n    }\n\n    const hand = view.hand || [];\n    if (hand.length) {\n      label('hand', text('table_hand'), 20, 392, 19, MUTED);\n      if (active) {\n        const lead = current.length ? effectiveSuit(current[0].card, view.trump) : null;\n        let hint = text('lead_card');\n        if (lead !== null) {\n          if (hand.some(value => effectiveSuit(value, view.trump) === lead)) {\n            hint = text('follow_suit', {suit: SUITS[lead]});\n          } else if (hand.some(value => effectiveSuit(value, view.trump) === view.trump)) {\n            hint = text('must_trump', {suit: SUITS[view.trump]});\n          } else {\n            hint = text('discard_card');\n          }\n        }\n        label('hint', hint, 20, 419, 20, GOLD);\n      }\n      hand.forEach((value, index) => card(value, center(index, hand.length), 475, {\n        enabled: legal.has(value), dim: active && !legal.has(value),\n      }));\n    }\n    const event = message.event;\n    const value = event?.type === 'tap' && /^card_\\d+$/.test(event.id) ? Number(event.id.slice(5)) : -1;\n    return {scene, ...(legal.has(value) ? {make_move: {card: value}} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 440,
+      "height": 530
     }
   },
   "translations": {
@@ -1283,182 +1583,210 @@
       "display_name": "Bester Bube",
       "short_description": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات.",
       "game_logic_rules": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
+      "game_ui_rules": "اضغط على ورقة مميزة عندما يحين دورك. تعرض الطاولة النوع المطلوب والفائز بآخر أكلة. يُحسب الولدان المعروضان كأعلى أوراق الحكم ضمن نوع الحكم.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "العب جولة إلزامية. اتبع النوع أو العب حكماً إن تعذر ذلك. ولد الحكم الأقوى يليه ولد النوع الآخر من اللون نفسه. يفوز من يأخذ أكثر اللفات."
       },
       "client_strings": {
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Bester Bube",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
         "board_turn": "دورك",
         "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "table_player": "اللاعب {n}",
-        "table_play": "العب {card}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
         "table_hand": "أوراقك",
-        "table_trump": "الحكم {suit}",
+        "table_play": "العب {card}",
+        "table_player": "اللاعب {n}",
         "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
-        "table_pass": "مرّر"
+        "table_trump": "الحكم {suit}",
+        "title": "Bester Bube",
+        "score_heading": "الأكلات المكسوبة",
+        "top_trumps": "أعلى أوراق الحكم: {first}، {second}",
+        "trick_taken": "فاز {name} بالأكلة {n}",
+        "lead_card": "ابدأ بأي ورقة مميزة",
+        "follow_suit": "العب من نوع {suit}",
+        "must_trump": "العب ورقة حكم {suit}",
+        "discard_card": "العب أي ورقة مميزة"
       }
     },
     "de": {
       "display_name": "Bester Bube",
       "short_description": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen.",
       "game_logic_rules": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
+      "game_ui_rules": "Tippe in deinem Zug auf eine markierte Karte. Der Tisch zeigt die zu bedienende Farbe und wer den letzten Stich gewann. Beide als höchste Trümpfe angezeigten Buben zählen zur Trumpffarbe.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Spiele eine Pflichtrunde. Bediene die Farbe oder trumpfe, wenn du nicht bedienen kannst. Trumpfbube und gleichfarbiger Nebenbube sind die höchsten Karten. Die meisten Stiche gewinnen."
       },
       "client_strings": {
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Bester Bube",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
         "board_turn": "Du bist am Zug",
         "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "table_player": "Spieler {n}",
-        "table_play": "{card} spielen",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
         "table_hand": "Deine Hand",
-        "table_trump": "Trumpf {suit}",
+        "table_play": "{card} spielen",
+        "table_player": "Spieler {n}",
         "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
-        "table_pass": "Passen"
+        "table_trump": "Trumpf {suit}",
+        "title": "Bester Bube",
+        "score_heading": "Gewonnene Stiche",
+        "top_trumps": "Höchste Trümpfe: {first}, {second}",
+        "trick_taken": "{name} gewinnt Stich {n}",
+        "lead_card": "Spiele eine markierte Karte aus",
+        "follow_suit": "Bediene {suit}",
+        "must_trump": "Spiele einen Trumpf {suit}",
+        "discard_card": "Spiele eine beliebige markierte Karte"
       }
     },
     "es": {
       "display_name": "Bester Bube",
       "short_description": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas.",
       "game_logic_rules": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla.",
+      "game_ui_rules": "Toca una carta resaltada en tu turno. La mesa indica el palo que debes seguir y quién ganó la última baza. Las dos jotas indicadas como triunfos mayores pertenecen al palo de triunfo.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Juega una mano obligatoria. Sigue el palo o juega triunfo si no puedes seguir. La jota de triunfo es la mayor, seguida de la jota del otro palo del mismo color. Gana quien tome más bazas."
       },
       "client_strings": {
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Bester Bube",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
         "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "table_player": "Jugador {n}",
-        "table_play": "Jugar {card}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
         "table_hand": "Tu mano",
-        "table_trump": "Triunfo {suit}",
+        "table_play": "Jugar {card}",
+        "table_player": "Jugador {n}",
         "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
-        "table_pass": "Pasar"
+        "table_trump": "Triunfo {suit}",
+        "title": "Bester Bube",
+        "score_heading": "Bazas ganadas",
+        "top_trumps": "Triunfos mayores: {first}, {second}",
+        "trick_taken": "{name} ganó la baza {n}",
+        "lead_card": "Abre con una carta resaltada",
+        "follow_suit": "Sigue el palo {suit}",
+        "must_trump": "Juega un triunfo {suit}",
+        "discard_card": "Juega cualquier carta resaltada"
       }
     },
     "fr": {
       "display_name": "Bester Bube",
       "short_description": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne.",
       "game_logic_rules": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
+      "game_ui_rules": "À votre tour, touchez une carte surlignée. La table indique la couleur à fournir et le gagnant du dernier pli. Les deux valets indiqués comme atouts maîtres font partie de la couleur d’atout.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Jouez une donne obligatoire. Fournissez ou coupez si vous ne pouvez fournir. Le valet d’atout est le plus fort, suivi du valet de l’autre couleur de même teinte. Le plus de plis gagne."
       },
       "client_strings": {
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Bester Bube",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
         "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "table_player": "Joueur {n}",
-        "table_play": "Jouer {card}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
         "table_hand": "Votre main",
-        "table_trump": "Atout {suit}",
+        "table_play": "Jouer {card}",
+        "table_player": "Joueur {n}",
         "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
-        "table_pass": "Passer"
+        "table_trump": "Atout {suit}",
+        "title": "Bester Bube",
+        "score_heading": "Plis remportés",
+        "top_trumps": "Atouts maîtres : {first}, {second}",
+        "trick_taken": "{name} remporte le pli {n}",
+        "lead_card": "Entamez avec une carte surlignée",
+        "follow_suit": "Fournissez du {suit}",
+        "must_trump": "Jouez un atout {suit}",
+        "discard_card": "Jouez une carte surlignée"
       }
     },
     "hi": {
       "display_name": "Bester Bube",
       "short_description": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।",
       "game_logic_rules": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
+      "game_ui_rules": "अपनी बारी में चमकते पत्ते पर टैप करें। मेज़ पर चाल का सूट और पिछली चाल का विजेता दिखता है। सबसे बड़े तुरुप के रूप में दिखाए गए दोनों जैक तुरुप के सूट में गिने जाते हैं।",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "एक अनिवार्य दौर खेलें। सूट का पालन करें या सूट न हो तो तुरुप चलें। तुरुप का गुलाम सबसे बड़ा है, फिर उसी रंग के दूसरे सूट का गुलाम। सबसे अधिक चालें जीतती हैं।"
       },
       "client_strings": {
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Bester Bube",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
         "board_turn": "आपकी बारी",
         "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "table_player": "खिलाड़ी {n}",
-        "table_play": "{card} खेलें",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
         "table_hand": "आपके पत्ते",
-        "table_trump": "तुरुप {suit}",
+        "table_play": "{card} खेलें",
+        "table_player": "खिलाड़ी {n}",
         "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
-        "table_pass": "पास"
+        "table_trump": "तुरुप {suit}",
+        "title": "Bester Bube",
+        "score_heading": "जीती गई चालें",
+        "top_trumps": "सबसे बड़े तुरुप: {first}, {second}",
+        "trick_taken": "{name} ने चाल {n} जीती",
+        "lead_card": "किसी भी चमकते पत्ते से शुरू करें",
+        "follow_suit": "{suit} की चाल चलें",
+        "must_trump": "तुरुप {suit} खेलें",
+        "discard_card": "कोई भी चमकता पत्ता खेलें"
       }
     },
     "pt": {
       "display_name": "Bester Bube",
       "short_description": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas.",
       "game_logic_rules": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
+      "game_ui_rules": "Na tua vez, toca numa carta destacada. A mesa indica o naipe a seguir e quem ganhou a última vaza. Os dois valetes indicados como trunfos mais altos pertencem ao naipe de trunfo.",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "Joga uma mão obrigatória. Segue o naipe ou joga trunfo se não puderes. O valete de trunfo é o maior, seguido do valete do outro naipe da mesma cor. Vence quem fizer mais vazas."
       },
       "client_strings": {
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Bester Bube",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
         "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "table_player": "Jogador {n}",
-        "table_play": "Jogar {card}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
         "table_hand": "Sua mão",
-        "table_trump": "Trunfo {suit}",
+        "table_play": "Jogar {card}",
+        "table_player": "Jogador {n}",
         "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
-        "table_pass": "Passar"
+        "table_trump": "Trunfo {suit}",
+        "title": "Bester Bube",
+        "score_heading": "Vazas ganhas",
+        "top_trumps": "Trunfos mais altos: {first}, {second}",
+        "trick_taken": "{name} ganhou a vaza {n}",
+        "lead_card": "Abre com uma carta destacada",
+        "follow_suit": "Segue o naipe {suit}",
+        "must_trump": "Joga um trunfo {suit}",
+        "discard_card": "Joga qualquer carta destacada"
       }
     },
     "zh": {
       "display_name": "Bester Bube",
       "short_description": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。",
       "game_logic_rules": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。",
+      "game_ui_rules": "轮到你时，点击高亮的牌。牌桌会显示要跟出的花色以及上一墩的赢家。标为最大主牌的两张 J 都属于主牌花色。",
       "tutorial_strings": {
         "Play one compulsory deal. Follow suit or trump if you cannot follow. The trump jack is strongest, followed by the jack of the other suit of the same color. The most tricks wins.": "打一局必须参加的牌局。能跟花色就跟，不能跟就出主牌。主花色的 J 最大，同色另一花色的 J 第二。赢墩最多者获胜。"
       },
       "client_strings": {
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Bester Bube",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
         "board_turn": "轮到你了",
         "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "table_player": "玩家 {n}",
-        "table_play": "打出 {card}",
+        "server_illegal": "请在自己的回合选择合法走法。",
         "table_hand": "你的手牌",
-        "table_trump": "主牌 {suit}",
+        "table_play": "打出 {card}",
+        "table_player": "玩家 {n}",
         "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
-        "table_pass": "跳过"
+        "table_trump": "主牌 {suit}",
+        "title": "Bester Bube",
+        "score_heading": "已赢墩数",
+        "top_trumps": "最大的主牌：{first}、{second}",
+        "trick_taken": "{name} 赢得第 {n} 墩",
+        "lead_card": "打出任意一张高亮牌领牌",
+        "follow_suit": "跟出 {suit}",
+        "must_trump": "打出主牌 {suit}",
+        "discard_card": "打出任意一张高亮牌"
       }
     }
   },
