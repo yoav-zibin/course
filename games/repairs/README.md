@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Terrace v2
+
+Export [pinned v1](https://buildplay.fun/games/5359c204-ad97-479a-a009-9b6951772685/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules` as
+`ui_instructions.txt`. Take `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/0529145/games/declarative/terrace.json).
+Use sorted two-space UTF-8 JSON, LF endings, and a final LF. Apply
+[terrace-v1.patch](terrace-v1.patch) with `patch -p1 --fuzz=0` and restore
+`ui.js` to `declarative_ui.ui_code`. The
+[authoring package](../declarative/terrace.json) embeds its reducer with
+`python3 tools/build_archived_chess_family.py terrace`.
+
+The board marks movable pieces, empty landings, downhill captures, and each
+T's destination. The public last-move record supports board feedback and
+replay. The game retains the two-player 8×8 setup, own-piece captures, and
+400-move draw. [Terrace rules overview](https://playterrace.com/) ·
+[Original publisher's description](https://pied.nu/dragon/files/Drmg192.pdf#page=103).
+
 ### Embassy chess v2
 
 Export [pinned v1](https://buildplay.fun/games/d3dc9e42-9d48-4142-89ea-3ea2b54ea6c2/versions/1)

@@ -96,7 +96,6 @@ PLACEMENT_TEXT = {
                       "Escolha mais uma peça adversária", "再选择一枚对方棋子吃掉",
                       "पकड़ने के लिए विरोधी की एक और गोटी चुनें", "اختر قطعة أخرى للخصم لتأخذها"),
 }
-TERRACE_PALETTE = ("#606b65", "#75857c", "#8a9a85", "#a4a889", "#bbba94", "#c6bd9a", "#d6c9a4", "#e2d4ae")
 RESIGN = ("Confirm resignation", "Confirmar abandono", "Confirmer l’abandon", "Aufgabe bestätigen", "Confirmar desistência", "确认认输", "हार मानने की पुष्टि करें", "أكّد الاستسلام")
 THREE_CHECK_TEXT = {
     "white_turn": ("White to move", "Juegan las blancas", "Trait aux blancs", "Weiß am Zug", "Brancas jogam", "白方走棋", "सफ़ेद की चाल", "دور الأبيض"),
@@ -236,6 +235,11 @@ def rebuild(kind, package, source, assets):
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
         return
+    if kind == "terrace":
+        spec = package["declarative_ui"]
+        reducer = (PACKAGES / "terrace_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + reducer
+        return
     if kind == "embassy_chess":
         spec = package["declarative_ui"]
         reducer = (PACKAGES / "embassy_chess_ui.js").read_text(encoding="utf-8")
@@ -266,8 +270,6 @@ def rebuild(kind, package, source, assets):
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "letters")
     if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo", "khet"}:
         mode = kind
-    elif kind == "terrace":
-        mode = "terrace"
     geometry = GEOMETRY.get(kind)
     unit = 39 if geometry == "ring" else min(72, 552 // columns)
     board_width = 552 if geometry == "ring" else columns * unit
@@ -287,9 +289,9 @@ def rebuild(kind, package, source, assets):
     boards = [
         {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
          "color": "#26313b", "line_color": "#26313b"},
-        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "terrace", "focus", "fox_and_geese", "bagh_bandi", "bizingo"} else "grid", **table,
+        *({"id": f"board_{i}", "kind": "free" if geometry or mode in {"lattice", "focus", "fox_and_geese", "bagh_bandi", "bizingo"} else "grid", **table,
            "width": board_width, "height": board_height,
-           **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode in {"terrace", "focus", "bizingo"} else
+           **({"color": "#26313b", "line_color": "#26313b"} if geometry or mode in {"focus", "bizingo"} else
               {"color": "#c6ab83", "line_color": "#735e54"} if mode in {"lattice", "fox_and_geese", "bagh_bandi"} else
               {"rows": rows, "columns": columns, "color": colors[0], "alternate_color": colors[1],
                "line_color": "#405150"})} for i, table in enumerate(tables)),
@@ -346,11 +348,6 @@ def rebuild(kind, package, source, assets):
         })
     if mode == "focus":
         types.update({"focus_light": piece("rect", unit, "#d8bf99"), "focus_dark": piece("rect", unit, "#778973")})
-    if mode == "terrace":
-        types.update({f"terrace_{i}": piece("rect", unit, color) for i, color in enumerate(TERRACE_PALETTE)})
-        for prefix, color, outline in (("ivory", "#f9e5b8", "#443b45"), ("slate", "#34434f", "#f3dcaa")):
-            types.update({f"{prefix}_{size}": piece("circle", unit * (0.30 + size * 0.12), color, outline)
-                          for size in range(1, 5)})
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind == "three_minute_chess" or mode in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
     if kind == "three_check_chess":
