@@ -9432,3 +9432,22 @@ randomly dealt box and each may risk a four-atom guess on their turn. The board
 distinguishes usable ports, labels hits and reflections, pairs detour endpoints,
 and highlights the latest result. It explains correct guesses, wrong guesses,
 and the 32-shot draw before showing the hidden atoms.
+
+### Axis & Allies: Guadalcanal v2
+
+Export [pinned v1](https://buildplay.fun/games/b4bb523e-274e-45db-be3d-a6ebecf15728/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the remaining declarative fields, `translations.json`
+without synthesized English, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Export `unit_tests.json` from the
+stored authoring package. Use sorted two-space UTF-8 JSON and one final LF per
+file. Apply [axis-allies-guadalcanal-v1.patch](axis-allies-guadalcanal-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+The BuildPlay campaign uses ten zones, IPC purchases, and deterministic combat.
+The first Japan turn allows attacks on neutral zones and defers Japan's
+Guadalcanal victory until the USA's first turn is complete. The map shows
+selectable zones, attack strength, income, the last move and the deciding
+criterion at the end. The server reports wins and draws independently of
+token payouts. The [Renegade tabletop rulebook](https://renegadegamestudios.com/content/File%20Storage%20for%20site/Axis%20%26%20Allies%20Guadalcanal/A%26A_Guadalcanal_Rulebook_P2_WEB.pdf#page=3)
+describes the 15-point tabletop objective and dice-based combat.
