@@ -7340,3 +7340,24 @@ play wagers of five or fifteen chips, and ante bonuses without side wagers.
 The table shows the active seat, wager costs, the player's best four, the
 dealer's settled hand, and chip changes. The rules report a winner or draw
 from the final standings, including in free matches.
+
+### Bulls and Cows (Notebook) v2
+
+Export [pinned v1](https://buildplay.fun/games/1640b2b8-6a0f-40e9-b0b3-1030ca1fd082/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `tutorial.json` with
+`html` and `text`, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8
+JSON and one trailing LF per file. Apply
+[bulls-and-cows-notebook-v1.patch](bulls-and-cows-notebook-v1.patch) with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/bulls_and_cows_notebook.json)
+embeds the [notebook reducer](../declarative/bulls_and_cows_notebook_ui.js)
+after its English strings.
+
+The [two-player worksheet](https://www.bullsandcowsgame.com/printable-grid.pdf)
+uses four different digits and ends on the first four-bull guess.
+BuildPlay allows a leading zero, randomly picks the first guesser, and
+allows repeated guesses without a guess limit. The keypad guides private
+setup and guessing, and the notebook shows the latest clue and the outcome.
+The first computer secret skips the draw that selected the first guesser
+when the host reuses the opening seed.
