@@ -9,6 +9,23 @@ Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/b0d
 as `ui.js` and apply [goita-v2.patch](goita-v2.patch) with `patch -p1 --fuzz=0`.
 The tile artwork is passive. The corresponding legal target receives the tap.
 
+### Balloon Cup v2
+
+Export [pinned v1](https://buildplay.fun/games/647191df-3e67-4531-8906-007a96b95687/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Export `ui_instructions.txt` from `game_ui_rules`.
+Normalize line endings to LF, write sorted two-space UTF-8 JSON, and end each
+file with one LF. Apply [balloon-cup-v1.patch](balloon-cup-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is
+[balloon_cup.json](../declarative/balloon_cup.json).
+
+The portrait board shows playable cards, exact color slots on each side of
+every hop, terrain scoring, trophy costs and holdings, and the reason the
+match ended. BuildPlay uses optional trophy claims and fallback scoring when
+all hops close or no available card can fill an open slot. The
+[Kosmos / Rio Grande Games rulebook](https://www.themindcafe.sg/wp-content/uploads/1970/01/Balloon-Cup.pdf)
+covers placement on either side, terrain scoring, and the trophy race.
+
 ### Goita v2
 
 Export [pinned v1](https://buildplay.fun/games/b0d6e69b-00c5-4df6-ab87-9c83d241d87d/versions/1)
