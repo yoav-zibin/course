@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dreierles v2
+
+Export [pinned v1](https://buildplay.fun/games/0f0b6cd5-d0f8-4e9a-a768-3ee097a6ba44/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126a6898c77bb24a18f3b9dd452eb641cc0d/games/declarative/dreierles.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[dreierles-v1.patch](dreierles-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/dreierles.json) includes this repair.
+
+[The Steinmauern field rules](https://www.pagat.com/tarot/dreierles.html)
+and the [Alte Schmiede Malsch rules](https://www.alte-schmiede-malsch.de/termine-veranstaltungen/dreierles-spiele-in-der-schmiede/)
+describe the three-player Cego-deck game. BuildPlay uses a single deal,
+one bidding round, a Dreier contract from the first seat after three passes,
+and a win threshold of more than 105 out of 210 card points. Suit discards
+below kings take priority. A declarer who runs out of suit discards can
+finish the exchange with ordinary trumps. The board identifies the
+contract and active player, shows the latest completed trick and its winner,
+and includes the leftover blind in the defenders’ final total.
+
 ### Jotto v2
 
 Export [pinned v1](https://buildplay.fun/games/47dbdbfc-184c-4510-bc75-a16538343524/versions/1)
