@@ -196,5 +196,8 @@ jobs:
             (cd .. && .venv/bin/python -m game_platform.tools.game_alternative_names --config config.json &&
               touch release-state/game-alternative-names-v1)
           fi
+          if [ -f tools/publish_four_player_chess_piece_update.py ]; then
+            (cd .. && .venv/bin/python -m game_platform.tools.publish_four_player_chess_piece_update --config config.json)
+          fi
           rm -rf "$staging"
           REMOTE
