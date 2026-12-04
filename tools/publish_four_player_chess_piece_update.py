@@ -120,13 +120,6 @@ def candidate_package(source: dict, game: dict, secret: str) -> dict:
         if set(merged) == set(package.get("translations", {})):
             package["translations"] = merged
 
-    tutorial = dict(package.get("tutorial", {}))
-    if game.get("tutorial_text"):
-        tutorial["text"] = game["tutorial_text"]
-    if game.get("tutorial_html"):
-        tutorial["html"] = game["tutorial_html"]
-    package["tutorial"] = tutorial
-
     cover_url = game.get("cover_url")
     if cover_url:
         try:
