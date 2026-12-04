@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dominion: Seaside v2
+
+Export [pinned v1](https://buildplay.fun/games/e9748f6a-df2a-4ba8-9694-d2ac733bf333/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` from `game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`,
+and `translations.json` without synthesized English. Export `unit_tests.json`
+from the stored authoring package. Use sorted two-space UTF-8 JSON and one
+final newline per file. Apply [dominion-seaside-v1.patch](dominion-seaside-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+The two- to four-player BuildPlay variant uses a fixed eight-pile supply,
+automatic treasure, custom Fishing Village effects, immediate pile endings,
+a 30-turn cap per player, and shared ties. Wharf's bonus draw now happens at
+the start of the next turn. The board groups copies, shows cost and stock,
+and displays the latest move, the end condition, and everyone's score.
+[Rio Grande Games' Seaside rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Dominion-Seaside-Rules.pdf) ·
+[Dominion base rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf)
+
 ### Hi Ho! Cherry-O v2
 
 Export [pinned v1](https://buildplay.fun/games/d5597f8b-93a5-4a07-b805-369fb4779184/versions/1)
