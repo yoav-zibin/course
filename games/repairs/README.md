@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Pool Checkers v2
+
+Export [pinned v1](https://buildplay.fun/games/ae79c75b-a026-401d-a9b1-e577cde31a05/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui_instructions.txt` from `game_ui_rules`, and `translations.json` without
+synthesized English. Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/1737dc9b670f463b33e1a659f847467a1bb6605f/games/declarative/pool_checkers.json).
+Use sorted two-space UTF-8 JSON and one final newline per file. Apply
+[pool-checkers-v1.patch](pool-checkers-v1.patch) with `patch -p1 --fuzz=0`.
+The [complete updated import](../declarative/pool_checkers.json) includes the
+same changes.
+
+BuildPlay uses American Pool with automatic draw adjudication. Dark moves
+first. Captures are compulsory, and men can jump backward and crown only
+if they finish on the far rank. The setup move for a counted king ending
+starts its counter at zero. The board marks legal pieces and landings,
+previews each jump, and shows the last accepted route and result.
+[APCA tournament rules](https://web.archive.org/web/20210614152121/http://americanpoolcheckers.us/index.php/history/apca-tournament-rules-of-play) ·
+[FMJD variant survey](https://www.fmjd.org/downloads/variants/Checkers_families_and_rules_28-9-2018.pdf#page=12)
+
 ### Auction Whist v2
 
 Export [pinned v1](https://buildplay.fun/games/5445e658-3052-4e91-b273-6b7e713bce21/versions/1)

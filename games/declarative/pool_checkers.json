@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Two players each start with 12 men on the dark squares in their nearest three rows of an 8 by 8 board; the dark side moves first. Kings slide any distance along an empty diagonal and may land on any empty square beyond a captured enemy, before the next occupied square. Every capture sequence must finish; a captured piece blocks its square until the sequence ends and cannot be captured twice. Men step one square diagonally forward and capture by leaping over an enemy piece onto the empty square just beyond it, forward or backward; a capture can chain into a sequence, and captured pieces are removed when the move ends. Capturing is compulsory, with any capture allowed. A man that ends its move on the far rank becomes a flying king. You win when the other side has no pieces left or no legal move. Digital draw adjudication automatically replaces referee claims: the same board with the same side to move three times is a draw. A three-kings-versus-one ending is drawn after the lone king makes 13 moves; if the lone king controls the long diagonal, the count is five. With no capture or promotion, the automatic count is 30 moves by each side, or 20 after the latest capture or promotion. Captures and promotions restart that count. These automatic counts are the platform adaptation of APCA rules 24–28; tournament clocks, touch-move penalties and discretionary referee decisions are not used. There is no fixed total-move cutoff. A draw splits the pot.",
-  "ui_instructions": "Tap a piece, then follow the highlighted landings. A capture sequence is played together after the last landing.",
+  "ui_instructions": "Select a marked piece, then a marked landing square. If another jump is available, keep choosing landings with the same piece. The entire sequence is played after the final landing. A diamond marks a king.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Leap to capture, chain your jumps, and crown a king on the far rank.</p>",
     "text": "Leap to capture, chain your jumps, and crown a king on the far rank."
@@ -137,7 +137,15 @@
           ],
           "quiet_plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "path": [
+              40,
+              33
+            ],
+            "captures": 0,
+            "promoted": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -259,7 +267,15 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "path": [
+              40,
+              33
+            ],
+            "captures": 0,
+            "promoted": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -378,7 +394,15 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "path": [
+              40,
+              33
+            ],
+            "captures": 0,
+            "promoted": false
+          }
         },
         "images": [
           {
@@ -830,7 +854,15 @@
           ],
           "quiet_plies": 0,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "path": [
+              42,
+              28
+            ],
+            "captures": 1,
+            "promoted": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -922,7 +954,15 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "path": [
+              42,
+              28
+            ],
+            "captures": 1,
+            "promoted": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1011,7 +1051,15 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "path": [
+              42,
+              28
+            ],
+            "captures": 1,
+            "promoted": false
+          }
         },
         "images": [
           {
@@ -1391,7 +1439,16 @@
           ],
           "quiet_plies": 0,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "path": [
+              42,
+              28,
+              14
+            ],
+            "captures": 2,
+            "promoted": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -1483,7 +1540,16 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "path": [
+              42,
+              28,
+              14
+            ],
+            "captures": 2,
+            "promoted": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1572,7 +1638,16 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "path": [
+              42,
+              28,
+              14
+            ],
+            "captures": 2,
+            "promoted": false
+          }
         },
         "images": [
           {
@@ -1959,7 +2034,15 @@
           ],
           "quiet_plies": 0,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last_move": {
+            "path": [
+              42,
+              28
+            ],
+            "captures": 1,
+            "promoted": false
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2036,7 +2119,15 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "path": [
+              42,
+              28
+            ],
+            "captures": 1,
+            "promoted": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2112,7 +2203,15 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "path": [
+              42,
+              28
+            ],
+            "captures": 1,
+            "promoted": false
+          }
         },
         "images": [
           {
@@ -2502,7 +2601,15 @@
           ],
           "quiet_plies": 60,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "path": [
+              40,
+              33
+            ],
+            "captures": 0,
+            "promoted": false
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2579,7 +2686,15 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "path": [
+              40,
+              33
+            ],
+            "captures": 0,
+            "promoted": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2655,7 +2770,15 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "path": [
+              40,
+              33
+            ],
+            "captures": 0,
+            "promoted": false
+          }
         },
         "images": [
           {
@@ -3100,6 +3223,35 @@
             "integer",
             "null"
           ]
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "items": {
+                "maximum": 63,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 64,
+              "minItems": 2,
+              "type": "array"
+            },
+            "captures": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "promoted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "path",
+            "captures",
+            "promoted"
+          ]
         }
       },
       "required": [
@@ -3187,6 +3339,35 @@
           "maximum": 1,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "items": {
+                "maximum": 63,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 64,
+              "minItems": 2,
+              "type": "array"
+            },
+            "captures": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "promoted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "path",
+            "captures",
+            "promoted"
+          ]
         }
       },
       "required": [
@@ -3203,13 +3384,13 @@
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst N = 8, HOME = 3;\nconst MEN_BACK = true, KING_MODE = \"fly\", MAX_RULE = null;\nconst PROMO = \"stay\", MEN_CAPTURE_KINGS = true;\nconst KING_PRIORITY = false, MEN_8DIR = false;\nconst START = [0, 3, 0, 3, 0, 3, 0, 3, 3, 0, 3, 0, 3, 0, 3, 0, 0, 3, 0, 3, 0, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst DIAG = [[-1, -1], [-1, 1], [1, -1], [1, 1]];\nconst ORTHO = [[-1, 0], [1, 0], [0, -1], [0, 1]];\nfunction owner(v) { return v === 0 ? -1 : (v <= 2 ? 0 : 1); }\nfunction isKing(v) { return v === 2 || v === 4; }\nfunction fwd(seat) { return seat === 0 ? -1 : 1; }\nfunction promoRow(seat) { return seat === 0 ? 0 : N - 1; }\nfunction inside(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }\n\nfunction captureOptions(board, pos, origin, kind, seat, captured) {\n  const out = [];\n  const r = (pos / N) | 0, c = pos % N;\n  const occ = (i) => board[i] !== 0 && i !== origin && i !== pos;\n  if (kind === \"man\" || KING_MODE === \"step\") {\n    let dirs;\n    if (kind === \"king\") dirs = DIAG;\n    else if (MEN_8DIR) dirs = DIAG.concat(ORTHO);\n    else if (MEN_BACK) dirs = DIAG;\n    else dirs = DIAG.filter(([dr]) => dr === fwd(seat));\n    for (const [dr, dc] of dirs) {\n      const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;\n      if (!inside(r2, c2)) continue;\n      const vi = r1 * N + c1, li = r2 * N + c2;\n      const v = board[vi];\n      if (v === 0 || owner(v) === seat || captured.has(vi)) continue;\n      if (kind === \"man\" && isKing(v) && !MEN_CAPTURE_KINGS) continue;\n      if (occ(li)) continue;\n      out.push({ victim: vi, land: li });\n    }\n  } else {\n    for (const [dr, dc] of DIAG) {\n      let r1 = r + dr, c1 = c + dc;\n      while (inside(r1, c1) && !occ(r1 * N + c1)) { r1 += dr; c1 += dc; }\n      if (!inside(r1, c1)) continue;\n      const vi = r1 * N + c1;\n      const v = board[vi];\n      if (owner(v) === seat || captured.has(vi)) continue;\n      let r2 = r1 + dr, c2 = c1 + dc;\n      while (inside(r2, c2) && !occ(r2 * N + c2)) {\n        out.push({ victim: vi, land: r2 * N + c2 });\n        r2 += dr; c2 += dc;\n      }\n    }\n  }\n  return out;\n}\nfunction extendCaptures(board, origin, pos, kind, seat, captured, path, out) {\n  const opts = captureOptions(board, pos, origin, kind, seat, captured);\n  if (opts.length === 0) {\n    if (path.length > 1) out.push({ path: path.slice(), captured: Array.from(captured) });\n    return;\n  }\n  for (const o of opts) {\n    captured.add(o.victim);\n    path.push(o.land);\n    let k2 = kind;\n    if (kind === \"man\" && PROMO === \"king\" && ((o.land / N) | 0) === promoRow(seat)) k2 = \"king\";\n    extendCaptures(board, origin, o.land, k2, seat, captured, path, out);\n    path.pop();\n    captured.delete(o.victim);\n  }\n}\nfunction allCaptures(state) {\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (owner(board[i]) !== seat) continue;\n    extendCaptures(board, i, i, isKing(board[i]) ? \"king\" : \"man\", seat, new Set(), [i], out);\n  }\n  if (out.length === 0) return [];\n  let seqs = out;\n  if (KING_PRIORITY) {\n    const ks = seqs.filter((s) => isKing(board[s.path[0]]));\n    if (ks.length) seqs = ks;\n  }\n  if (MAX_RULE === \"count\" || MAX_RULE === \"count_kings\") {\n    const mx = Math.max.apply(null, seqs.map((s) => s.captured.length));\n    seqs = seqs.filter((s) => s.captured.length === mx);\n    if (MAX_RULE === \"count_kings\") {\n      const kc = (s) => s.captured.filter((ci) => isKing(board[ci])).length;\n      const mk = Math.max.apply(null, seqs.map(kc));\n      seqs = seqs.filter((s) => kc(s) === mk);\n    }\n  } else if (MAX_RULE === \"value\") {\n    const val = (s) => s.captured.reduce((a, ci) => a + (isKing(board[ci]) ? 3 : 1), 0);\n    const mx = Math.max.apply(null, seqs.map(val));\n    seqs = seqs.filter((s) => val(s) === mx);\n  }\n  return seqs.map((s) => ({ path: s.path }));\n}\nfunction quietMoves(state) {\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (owner(board[i]) !== seat) continue;\n    const r = (i / N) | 0, c = i % N, v = board[i];\n    if (!isKing(v)) {\n      for (const [dr, dc] of DIAG) {\n        if (dr !== fwd(seat)) continue;\n        const r1 = r + dr, c1 = c + dc;\n        if (inside(r1, c1) && board[r1 * N + c1] === 0) out.push({ path: [i, r1 * N + c1] });\n      }\n    } else if (KING_MODE === \"step\") {\n      for (const [dr, dc] of DIAG) {\n        const r1 = r + dr, c1 = c + dc;\n        if (inside(r1, c1) && board[r1 * N + c1] === 0) out.push({ path: [i, r1 * N + c1] });\n      }\n    } else {\n      for (const [dr, dc] of DIAG) {\n        let r1 = r + dr, c1 = c + dc;\n        while (inside(r1, c1) && board[r1 * N + c1] === 0) {\n          out.push({ path: [i, r1 * N + c1] });\n          r1 += dr; c1 += dc;\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const caps = allCaptures(state);\n  return caps.length ? caps : quietMoves(state);\n}\nfunction samePath(a, b) {\n  return Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]);\n}\n// Digital adjudication applies APCA endgame counts automatically, without a referee.\nfunction positionKey(board, seat) { return board.join(\"\") + \":\" + seat; }\nfunction loneKingSeat(board) {\n  const pieces = board.filter((p) => p !== 0);\n  if (pieces.length !== 4 || pieces.some((p) => !isKing(p))) return -1;\n  const count0 = pieces.filter((p) => owner(p) === 0).length;\n  return count0 === 1 ? 0 : count0 === 3 ? 1 : -1;\n}\nfunction onLongLine(board, seat) {\n  const pos = board.findIndex((p) => p !== 0 && owner(p) === seat);\n  return pos >= 0 && ((pos / N) | 0) + pos % N === 7;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0, quiet_plies: 0, draw_limit: 60, king_count: 0, king_side: -1, long_count: 0, positions: [positionKey(START, 0)] }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || !Array.isArray(move.path)) throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) => samePath(m.path, move.path));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const path = found.path;\n    const board = state.board.slice();\n    const piece = board[path[0]];\n    board[path[0]] = 0;\n    for (let s = 0; s + 1 < path.length; s++) {\n      const a = path[s], b = path[s + 1];\n      const ar = (a / N) | 0, ac = a % N, br = (b / N) | 0, bc = b % N;\n      const dr = Math.sign(br - ar), dc = Math.sign(bc - ac);\n      let r = ar + dr, c = ac + dc;\n      while (r !== br || c !== bc) {\n        const i = r * N + c;\n        if (board[i] !== 0 && owner(board[i]) !== seat) board[i] = 0;\n        r += dr; c += dc;\n      }\n    }\n    let newPiece = piece;\n    if (!isKing(piece)) {\n      let promoted = false;\n      if (PROMO === \"king\") promoted = path.slice(1).some((sq) => ((sq / N) | 0) === promoRow(seat));\n      else promoted = ((path[path.length - 1] / N) | 0) === promoRow(seat);\n      if (promoted) newPiece = seat === 0 ? 2 : 4;\n    }\n    board[path[path.length - 1]] = newPiece;\n    const plies = state.plies + 1;\n    const captures = state.board.filter((p) => p !== 0).length - board.filter((p) => p !== 0).length;\n    const progress = captures > 0 || newPiece !== piece;\n    const quiet_plies = progress ? 0 : state.quiet_plies + 1;\n    const draw_limit = progress ? 40 : state.draw_limit;\n    const key = positionKey(board, 1 - seat);\n    // A capture, promotion or forward man move cannot recur; retain only the reversible segment.\n    const positions = (captures > 0 || !isKing(piece) ? [] : state.positions).concat([key]);\n    const king_side = loneKingSeat(board);\n    const continuous = king_side >= 0 && state.king_side === king_side;\n    const king_count = king_side < 0 ? 0 : (continuous ? state.king_count : 0) + (seat === king_side ? 1 : 0);\n    const long_count = king_side < 0 || !onLongLine(board, king_side) ? 0\n      : (continuous && onLongLine(state.board, king_side) ? state.long_count : 0) + (seat === king_side ? 1 : 0);\n    const next = { board, seat: 1 - seat, winner: null, over: false, draw: false, plies,\n      quiet_plies, draw_limit, king_count, king_side, long_count, positions };\n    if (legalMoves(next).length === 0) {\n      next.over = true; next.winner = seat;\n      return { state: next, turn: null, payouts: settle(playerId, ctx) };\n    }\n    if (quiet_plies >= draw_limit || positions.filter((p) => p === key).length >= 3 || king_count >= 13 || long_count >= 5) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      let score = hashStr(JSON.stringify(m.path) + \"|\" + playerId) % 13 + (m.path.length - 2) * 100;\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: Math.max(0, state.draw_limit - state.quiet_plies),\n      options: legalMoves(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst N = 8, HOME = 3;\nconst MEN_BACK = true, KING_MODE = \"fly\", MAX_RULE = null;\nconst PROMO = \"stay\", MEN_CAPTURE_KINGS = true;\nconst KING_PRIORITY = false, MEN_8DIR = false;\nconst START = [0, 3, 0, 3, 0, 3, 0, 3, 3, 0, 3, 0, 3, 0, 3, 0, 0, 3, 0, 3, 0, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst DIAG = [[-1, -1], [-1, 1], [1, -1], [1, 1]];\nconst ORTHO = [[-1, 0], [1, 0], [0, -1], [0, 1]];\nfunction owner(v) { return v === 0 ? -1 : (v <= 2 ? 0 : 1); }\nfunction isKing(v) { return v === 2 || v === 4; }\nfunction fwd(seat) { return seat === 0 ? -1 : 1; }\nfunction promoRow(seat) { return seat === 0 ? 0 : N - 1; }\nfunction inside(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }\n\nfunction captureOptions(board, pos, origin, kind, seat, captured) {\n  const out = [];\n  const r = (pos / N) | 0, c = pos % N;\n  const occ = (i) => board[i] !== 0 && i !== origin && i !== pos;\n  if (kind === \"man\" || KING_MODE === \"step\") {\n    let dirs;\n    if (kind === \"king\") dirs = DIAG;\n    else if (MEN_8DIR) dirs = DIAG.concat(ORTHO);\n    else if (MEN_BACK) dirs = DIAG;\n    else dirs = DIAG.filter(([dr]) => dr === fwd(seat));\n    for (const [dr, dc] of dirs) {\n      const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;\n      if (!inside(r2, c2)) continue;\n      const vi = r1 * N + c1, li = r2 * N + c2;\n      const v = board[vi];\n      if (v === 0 || owner(v) === seat || captured.has(vi)) continue;\n      if (kind === \"man\" && isKing(v) && !MEN_CAPTURE_KINGS) continue;\n      if (occ(li)) continue;\n      out.push({ victim: vi, land: li });\n    }\n  } else {\n    for (const [dr, dc] of DIAG) {\n      let r1 = r + dr, c1 = c + dc;\n      while (inside(r1, c1) && !occ(r1 * N + c1)) { r1 += dr; c1 += dc; }\n      if (!inside(r1, c1)) continue;\n      const vi = r1 * N + c1;\n      const v = board[vi];\n      if (owner(v) === seat || captured.has(vi)) continue;\n      let r2 = r1 + dr, c2 = c1 + dc;\n      while (inside(r2, c2) && !occ(r2 * N + c2)) {\n        out.push({ victim: vi, land: r2 * N + c2 });\n        r2 += dr; c2 += dc;\n      }\n    }\n  }\n  return out;\n}\nfunction extendCaptures(board, origin, pos, kind, seat, captured, path, out) {\n  const opts = captureOptions(board, pos, origin, kind, seat, captured);\n  if (opts.length === 0) {\n    if (path.length > 1) out.push({ path: path.slice(), captured: Array.from(captured) });\n    return;\n  }\n  for (const o of opts) {\n    captured.add(o.victim);\n    path.push(o.land);\n    let k2 = kind;\n    if (kind === \"man\" && PROMO === \"king\" && ((o.land / N) | 0) === promoRow(seat)) k2 = \"king\";\n    extendCaptures(board, origin, o.land, k2, seat, captured, path, out);\n    path.pop();\n    captured.delete(o.victim);\n  }\n}\nfunction allCaptures(state) {\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (owner(board[i]) !== seat) continue;\n    extendCaptures(board, i, i, isKing(board[i]) ? \"king\" : \"man\", seat, new Set(), [i], out);\n  }\n  if (out.length === 0) return [];\n  let seqs = out;\n  if (KING_PRIORITY) {\n    const ks = seqs.filter((s) => isKing(board[s.path[0]]));\n    if (ks.length) seqs = ks;\n  }\n  if (MAX_RULE === \"count\" || MAX_RULE === \"count_kings\") {\n    const mx = Math.max.apply(null, seqs.map((s) => s.captured.length));\n    seqs = seqs.filter((s) => s.captured.length === mx);\n    if (MAX_RULE === \"count_kings\") {\n      const kc = (s) => s.captured.filter((ci) => isKing(board[ci])).length;\n      const mk = Math.max.apply(null, seqs.map(kc));\n      seqs = seqs.filter((s) => kc(s) === mk);\n    }\n  } else if (MAX_RULE === \"value\") {\n    const val = (s) => s.captured.reduce((a, ci) => a + (isKing(board[ci]) ? 3 : 1), 0);\n    const mx = Math.max.apply(null, seqs.map(val));\n    seqs = seqs.filter((s) => val(s) === mx);\n  }\n  return seqs.map((s) => ({ path: s.path }));\n}\nfunction quietMoves(state) {\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (owner(board[i]) !== seat) continue;\n    const r = (i / N) | 0, c = i % N, v = board[i];\n    if (!isKing(v)) {\n      for (const [dr, dc] of DIAG) {\n        if (dr !== fwd(seat)) continue;\n        const r1 = r + dr, c1 = c + dc;\n        if (inside(r1, c1) && board[r1 * N + c1] === 0) out.push({ path: [i, r1 * N + c1] });\n      }\n    } else if (KING_MODE === \"step\") {\n      for (const [dr, dc] of DIAG) {\n        const r1 = r + dr, c1 = c + dc;\n        if (inside(r1, c1) && board[r1 * N + c1] === 0) out.push({ path: [i, r1 * N + c1] });\n      }\n    } else {\n      for (const [dr, dc] of DIAG) {\n        let r1 = r + dr, c1 = c + dc;\n        while (inside(r1, c1) && board[r1 * N + c1] === 0) {\n          out.push({ path: [i, r1 * N + c1] });\n          r1 += dr; c1 += dc;\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const caps = allCaptures(state);\n  return caps.length ? caps : quietMoves(state);\n}\nfunction samePath(a, b) {\n  return Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]);\n}\n// Digital adjudication applies APCA endgame counts automatically, without a referee.\nfunction positionKey(board, seat) { return board.join(\"\") + \":\" + seat; }\nfunction loneKingSeat(board) {\n  const pieces = board.filter((p) => p !== 0);\n  if (pieces.length !== 4 || pieces.some((p) => !isKing(p))) return -1;\n  const count0 = pieces.filter((p) => owner(p) === 0).length;\n  return count0 === 1 ? 0 : count0 === 3 ? 1 : -1;\n}\nfunction onLongLine(board, seat) {\n  const pos = board.findIndex((p) => p !== 0 && owner(p) === seat);\n  return pos >= 0 && ((pos / N) | 0) + pos % N === 7;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0, quiet_plies: 0, draw_limit: 60, king_count: 0, king_side: -1, long_count: 0, positions: [positionKey(START, 0)] }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || !Array.isArray(move.path)) throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) => samePath(m.path, move.path));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const path = found.path;\n    const board = state.board.slice();\n    const piece = board[path[0]];\n    board[path[0]] = 0;\n    for (let s = 0; s + 1 < path.length; s++) {\n      const a = path[s], b = path[s + 1];\n      const ar = (a / N) | 0, ac = a % N, br = (b / N) | 0, bc = b % N;\n      const dr = Math.sign(br - ar), dc = Math.sign(bc - ac);\n      let r = ar + dr, c = ac + dc;\n      while (r !== br || c !== bc) {\n        const i = r * N + c;\n        if (board[i] !== 0 && owner(board[i]) !== seat) board[i] = 0;\n        r += dr; c += dc;\n      }\n    }\n    let newPiece = piece;\n    if (!isKing(piece)) {\n      let promoted = false;\n      if (PROMO === \"king\") promoted = path.slice(1).some((sq) => ((sq / N) | 0) === promoRow(seat));\n      else promoted = ((path[path.length - 1] / N) | 0) === promoRow(seat);\n      if (promoted) newPiece = seat === 0 ? 2 : 4;\n    }\n    board[path[path.length - 1]] = newPiece;\n    const plies = state.plies + 1;\n    const captures = state.board.filter((p) => p !== 0).length - board.filter((p) => p !== 0).length;\n    const progress = captures > 0 || newPiece !== piece;\n    const quiet_plies = progress ? 0 : state.quiet_plies + 1;\n    const draw_limit = progress ? 40 : state.draw_limit;\n    const key = positionKey(board, 1 - seat);\n    // A capture, promotion or forward man move cannot recur; retain only the reversible segment.\n    const positions = (captures > 0 || !isKing(piece) ? [] : state.positions).concat([key]);\n    const king_side = loneKingSeat(board);\n    const continuous = king_side >= 0 && state.king_side === king_side;\n    // Count only turns played within the ending. The move establishing it starts the count at zero.\n    const countTurn = seat === king_side ? 1 : 0;\n    const king_count = continuous ? state.king_count + countTurn : 0;\n    const heldLongLine = continuous && onLongLine(state.board, king_side) && onLongLine(board, king_side);\n    const long_count = heldLongLine ? state.long_count + countTurn : 0;\n    const last_move = { path, captures, promoted: newPiece !== piece };\n    const next = { board, seat: 1 - seat, winner: null, over: false, draw: false, plies,\n      quiet_plies, draw_limit, king_count, king_side, long_count, positions, last_move };\n    if (legalMoves(next).length === 0) {\n      next.over = true; next.winner = seat;\n      return { state: next, turn: null, payouts: settle(playerId, ctx) };\n    }\n    if (quiet_plies >= draw_limit || positions.filter((p) => p === key).length >= 3 || king_count >= 13 || long_count >= 5) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      let score = hashStr(JSON.stringify(m.path) + \"|\" + playerId) % 13 + (m.path.length - 2) * 100;\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: Math.max(0, state.draw_limit - state.quiet_plies),\n      options: legalMoves(state),\n      ...(state.last_move ? {last_move: state.last_move} : {}),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 600,
-      "height": 703,
+      "height": 701,
       "camera_controls": false
     },
     "boards": [
@@ -3219,7 +3400,7 @@
         "x": 0,
         "y": 0,
         "width": 600,
-        "height": 703,
+        "height": 701,
         "color": "#26313b",
         "line_color": "#26313b"
       },
@@ -3239,20 +3420,16 @@
     ],
     "piece_types": {
       "selected": {
-        "shape": "rect",
-        "width": 67,
-        "height": 67,
-        "color": "#f2ce76",
-        "font_size": 40,
-        "text_color": "#231f27"
+        "shape": "circle",
+        "width": 64,
+        "height": 64,
+        "color": "#fbd579"
       },
       "hint": {
         "shape": "circle",
-        "width": 49.68,
-        "height": 49.68,
-        "color": "#adcab8",
-        "font_size": 29,
-        "text_color": "#231f27"
+        "width": 29,
+        "height": 29,
+        "color": "#c0f3d1"
       },
       "void": {
         "shape": "rect",
@@ -3298,6 +3475,12 @@
         "shape": "image",
         "width": 63.480000000000004,
         "height": 63.480000000000004
+      },
+      "source": {
+        "shape": "circle",
+        "width": 61,
+        "height": 61,
+        "color": "#c0f3d1"
       }
     },
     "assets": {},
@@ -3316,9 +3499,17 @@
       "chess_promote": "Promote to {piece}",
       "chess_play": "Play move",
       "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
+      "chess_reset": "Clear selection",
+      "pool_turn": "{name} to move",
+      "pool_pick": "Select a marked piece",
+      "pool_capture": "Capture required · select a marked piece",
+      "pool_land": "Choose a marked landing",
+      "pool_playing": "Playing move…",
+      "pool_last": "Last move: {from} → {to}",
+      "pool_captured": "Captured: {count} · {from} → {to}",
+      "pool_crowned": "King crowned on {to}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"draughts\", \"columns\": 8, \"rows\": 8, \"unit\": 69, \"reverseRanks\": false, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 703};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Pool Checkers\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const local = {count: state.move_count, seat, board: 0, path: []};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => ({x: (point % columns + 0.5) * unit,\n      y: ((reverseRanks ? rows - 1 - Math.floor(point / columns) : Math.floor(point / columns)) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % columns) +\n      (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const boardState = boards[boardIndex] || [];\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        const pos = position(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.') {\n          if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const BOARD = 'board_0';\nconst UNIT = 69;\nconst ORIGIN = {x: 25, y: 95};\nconst position = point => ({x: (point % 8 + 0.5) * UNIT, y: (Math.floor(point / 8) + 0.5) * UNIT});\nconst square = point => String.fromCharCode(97 + point % 8) + (8 - Math.floor(point / 8));\nconst pieceType = value => value <= 2 ? 'dark_man' : 'light_man';\nconst nameFor = (state, seat) => {\n  const name = state.players?.[seat]?.name;\n  if (!name) return '';\n  const chars = Array.from(name);\n  return chars.length > 22 ? chars.slice(0, 21).join('') + '…' : name;\n};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && turn != null && turn === seat;\n    const options = active ? view.options || [] : [];\n    const text = (key, args = {}) => state.strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const matching = prefix => options.filter(move => prefix.every((point, i) => move.path[i] === point));\n    const local = {count: state.move_count, seat, path: []};\n    if (active && previous?.count === local.count && previous.seat === seat &&\n        (!previous.submitted || message.type === 'ui_event') && matching(previous.path).length) {\n      local.path = previous.path.slice();\n      if (message.type === 'ui_event' && previous.submitted) local.submitted = true;\n    }\n\n    const event = active && !local.submitted && message.event?.type === 'tap' ? message.event.id : '';\n    const target = /^(from|to)_0_(\\d+)$/.exec(event);\n    let makeMove;\n    if (event === 'reset') {\n      local.path = [];\n    } else if (target) {\n      const point = Number(target[2]);\n      if (target[1] === 'from' && local.path.length < 2 && matching([point]).length) {\n        local.path = local.path[0] === point ? [] : [point];\n      } else if (target[1] === 'to' && local.path.length) {\n        const path = [...local.path, point];\n        const routes = matching(path);\n        if (routes.length) {\n          local.path = path;\n          if (routes[0].path.length === path.length) {\n            makeMove = routes[0];\n            local.submitted = true;\n          }\n        }\n      }\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7f2e8') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const badge = (id, type, point) =>\n      scene.pieces.push({id, type, board: BOARD, position: position(point)});\n    const route = (id, points, color, width) => scene.paths.push({id, color, width,\n      points: points.map(point => {\n        const pos = position(point);\n        return {x: ORIGIN.x + pos.x, y: ORIGIN.y + pos.y};\n      }),\n    });\n    const pending = local.path.length > 1;\n    const selected = local.path[0];\n    const current = pending ? local.path[local.path.length - 1] : selected;\n    const sources = new Set(options.map(move => move.path[0]));\n    const destinations = new Set(local.path.length && !local.submitted\n      ? matching(local.path).map(move => move.path[local.path.length]).filter(Number.isInteger) : []);\n    // Every legal route is a capture when any one route jumps over an occupied square.\n    const first = options[0]?.path;\n    let capture = false;\n    if (first) {\n      const [from, to] = first;\n      const step = 8 * Math.sign(Math.floor(to / 8) - Math.floor(from / 8)) + Math.sign(to % 8 - from % 8);\n      for (let point = from + step; point !== to; point += step) {\n        if (board[point]) { capture = true; break; }\n      }\n    }\n\n    const finished = state.status === 'over';\n    const winner = view.winner;\n    const who = nameFor(state, finished ? winner : turn);\n    if (finished) {\n      label('status', who ? text('board_wins', {name: who}) :\n        text(view.draw ? 'board_draw' : 'board_finished'), 25, 13, 27);\n    } else if (turn != null) {\n      scene.pieces.push({id: 'turn_side', type: pieceType(turn === 0 ? 1 : 3),\n        board: 'background', position: {x: 42, y: 30}, scale: 0.65});\n      label('status', who ? text('pool_turn', {name: who}) : text('board_turn'), 68, 13, 27);\n      if (active) {\n        const prompt = local.submitted ? 'pool_playing' : pending ? 'chess_continue' :\n          local.path.length ? 'pool_land' : capture ? 'pool_capture' : 'pool_pick';\n        label('prompt', text(prompt), 25, 50, 24, '#dbe9db');\n      }\n    }\n\n    if (pending) route('route', local.path, '#fbd579', 6);\n    else if (view.last_move) route('last_route', view.last_move.path, '#93ddd1', 6);\n    for (let col = 0; col < 8; col++) {\n      label('file_' + col, String.fromCharCode(97 + col), ORIGIN.x + col * UNIT + 29, 650, 16);\n    }\n    for (let row = 0; row < 8; row++) {\n      label('rank_' + row, String(8 - row), 7, ORIGIN.y + row * UNIT + 24, 16);\n    }\n    for (const [point, value] of board.entries()) {\n      const isSource = !pending && sources.has(point);\n      const isDestination = destinations.has(point);\n      if (point === current) badge('selected_' + point, 'selected', point);\n      else if (isSource) badge('source_' + point, 'source', point);\n      if (isDestination) badge('hint_' + point, 'hint', point);\n      if (value && (!pending || point !== selected)) {\n        scene.pieces.push({id: 'man_' + point, type: pieceType(value), board: BOARD,\n          position: position(point), ...(value % 2 === 0 ? {text: '◆'} : {})});\n      }\n      if (isDestination || isSource) {\n        scene.targets.push({id: (isDestination ? 'to_0_' : 'from_0_') + point,\n          board: BOARD, position: position(point), hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1},\n          color: '#00000000', aria_label: text(isDestination ? 'chess_destination' : 'chess_origin', {square: square(point)})});\n      }\n    }\n    if (pending) {\n      const value = board[selected];\n      scene.pieces.push({id: 'moving_piece', type: pieceType(value), board: BOARD,\n        position: position(current), ...(value % 2 === 0 ? {text: '◆'} : {})});\n    }\n    if (local.path.length && !local.submitted) {\n      scene.controls.push({id: 'reset', label: text('chess_reset'), kind: 'button'});\n    }\n    if (view.last_move) {\n      const last = view.last_move;\n      const key = last.promoted ? 'pool_crowned' : last.captures ? 'pool_captured' : 'pool_last';\n      label('last_move', text(key, {count: last.captures, from: square(last.path[0]),\n        to: square(last.path[last.path.length - 1])}), 25, 673, 21, '#aeddd6');\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const path = view.last_move?.path;\n    if (!path) return [];\n    return [{piece_id: 'man_' + path[path.length - 1], duration_ms: Math.min(360 * (path.length - 1), 1800),\n      path: path.map(point => ({board: BOARD, position: position(point)}))}];\n  },\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
@@ -3329,7 +3520,7 @@
       "display_name": "بول تشيكرز",
       "short_description": "بول تشيكرز هي اللعبة الأمريكية الحيوية ذات الملوك الطائرين والأسر في الاتجاهين. يتقدم لاعبان بقطعهما على الخانات الداكنة في لوحة 8 في 8، ويأسران بالقفز، حتى لا يبقى لدى طرف قطع أو حركات.",
       "game_logic_rules": "يبدأ لاعبان باثنتي عشرة قطعة عادية لكل منهما على الخانات الداكنة في أقرب ثلاثة صفوف من لوحة 8 في 8؛ ويتحرك الطرف الداكن أولًا. يتحرك الملك أي مسافة على قطر فارغ، ويمكنه الهبوط على أي خانة فارغة خلف قطعة مأسورة وقبل الخانة المشغولة التالية. يجب إكمال كل تسلسل أسر؛ وتظل القطعة المأسورة حاجزًا في خانتها حتى انتهاء التسلسل ولا يجوز أسرها مرتين. يتقدم الجنود خانة واحدة قطريًا إلى الأمام ويأسرون بالقفز فوق قطعة عدو إلى الخانة الفارغة خلفها مباشرة، إلى الأمام أو الخلف؛ ويمكن أن يتواصل الأسر في تسلسل، وتُزال القطع المأسورة عند انتهاء الحركة. الأسر إلزامي، وأي أسر مسموح به. الجندي الذي ينهي حركته على الصف الأخير يصبح ملكًا طائرًا. تفوز عندما لا يبقى لدى الطرف الآخر قطع أو حركة قانونية. يُحكم بالتعادل تلقائيًا عند تكرار الوضع نفسه مع الدور نفسه ثلاث مرات. في نهاية ثلاثة ملوك ضد ملك واحد، يحل التعادل بعد 13 حركة للملك المنفرد، أو خمس حركات إذا سيطر على القطر الطويل. دون أسر أو ترقية، الحد 30 حركة لكل طرف، أو 20 بعد آخر أسر أو ترقية؛ ويُعاد العد عندهما. هذه أحكام رقمية تلقائية بدل مطالبات الحكم وفق قواعد APCA رقم 24–28؛ لا تُطبق ساعات البطولة أو عقوبات لمس القطع أو القرارات التقديرية للحكم. لا يوجد حد إجمالي ثابت للحركات. تُقسّم الجائزة عند التعادل.",
-      "game_ui_rules": "اضغط على قطعة ثم اتبع مربعات الهبوط المميزة. تُنفذ سلسلة الأسر بعد الهبوط الأخير.",
+      "game_ui_rules": "اختر قطعة مميزة ثم خانة وصول مميزة. إذا أمكن القفز مجدداً فاختر خانة أخرى للقطعة نفسها. تُلعب السلسلة كاملة بعد القفزة الأخيرة. تشير علامة المعيّن إلى الملك.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "اقفز للأسر، وسلسل قفزاتك، وتوّج ملكًا على الصف الأخير."
@@ -3349,14 +3540,22 @@
         "chess_promote": "رقِّ إلى {piece}",
         "chess_play": "العب النقلة",
         "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "chess_reset": "امسح التحديد",
+        "pool_turn": "دور {name}",
+        "pool_pick": "اختر قطعة مميزة",
+        "pool_capture": "الأسر إلزامي · اختر قطعة مميزة",
+        "pool_land": "اختر خانة وصول مميزة",
+        "pool_playing": "جارٍ إرسال النقلة…",
+        "pool_last": "النقلة الأخيرة: {from} ← {to}",
+        "pool_captured": "القطع المأسورة: {count} · {from} ← {to}",
+        "pool_crowned": "تُوّج ملك في {to}"
       }
     },
     "de": {
       "display_name": "Pool Checkers",
       "short_description": "Pool Checkers ist das lebhafte amerikanische Spiel mit fliegenden Königen und Schlagen in beide Richtungen. Zwei Spieler führen ihre Steine über die dunklen Felder eines 8-mal-8-Bretts und schlagen durch Springen, bis eine Seite keine Steine oder Züge mehr hat.",
       "game_logic_rules": "Zwei Spieler beginnen mit je 12 Steinen auf den dunklen Feldern ihrer nächsten drei Reihen eines 8-mal-8-Bretts; die dunkle Seite beginnt. Könige ziehen beliebig weit auf einer freien Diagonale und dürfen nach einem geschlagenen Gegner auf jedem freien Feld vor dem nächsten besetzten Feld landen. Jede Schlagfolge muss beendet werden; ein geschlagener Stein blockiert sein Feld bis zum Ende der Folge und darf nicht zweimal geschlagen werden. Männer ziehen ein Feld diagonal vorwärts und schlagen, indem sie über einen Gegner auf das leere Feld direkt dahinter springen, vorwärts oder rückwärts; ein Schlag kann sich zu einer Folge verketten, und geschlagene Steine werden am Zugende entfernt. Schlagen ist Pflicht, jeder Schlagzug ist erlaubt. Ein Mann, der seinen Zug auf der letzten Reihe beendet, wird ein fliegender König. Du gewinnst, wenn die andere Seite keine Steine oder keinen legalen Zug mehr hat. Die digitale Entscheidung ersetzt Schiedsrichteranträge automatisch: Dreimal dieselbe Stellung mit derselben Seite am Zug ist remis. Bei drei Königen gegen einen ist nach 13 Zügen des einzelnen Königs remis, oder nach fünf, wenn er die lange Diagonale kontrolliert. Ohne Schlag oder Umwandlung beträgt die Frist 30 Züge je Seite, nach dem letzten Schlag oder der letzten Umwandlung 20. Beide Ereignisse starten die Frist neu. Dies ist die automatische Plattformanpassung der APCA-Regeln 24–28; Turnieruhren, Berührt-geführt-Strafen und Ermessensentscheidungen gelten nicht. Es gibt keine feste Gesamtzuggrenze. Bei Remis wird der Pot geteilt.",
-      "game_ui_rules": "Tippe auf einen Stein und folge den markierten Landefeldern. Die Schlagfolge wird nach dem letzten Feld gespielt.",
+      "game_ui_rules": "Wähle einen markierten Stein und dann ein markiertes Zielfeld. Ist ein weiterer Sprung möglich, springe mit demselben Stein weiter. Die Zugfolge wird nach dem letzten Sprung gespielt. Eine Raute kennzeichnet eine Dame.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Springe zum Schlagen, verkette deine Sprünge und kröne einen König auf der letzten Reihe."
@@ -3376,14 +3575,22 @@
         "chess_promote": "In {piece} umwandeln",
         "chess_play": "Zug spielen",
         "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "chess_reset": "Auswahl aufheben",
+        "pool_turn": "{name} ist am Zug",
+        "pool_pick": "Wähle einen markierten Stein",
+        "pool_capture": "Schlagzwang · wähle einen Stein",
+        "pool_land": "Wähle ein markiertes Zielfeld",
+        "pool_playing": "Zug wird gespielt…",
+        "pool_last": "Letzter Zug: {from} → {to}",
+        "pool_captured": "Geschlagen: {count} · {from} → {to}",
+        "pool_crowned": "Dame auf {to}"
       }
     },
     "es": {
       "display_name": "Pool checkers",
       "short_description": "El pool checkers es el animado juego americano con damas voladoras y capturas en ambas direcciones. Dos jugadores avanzan sus piezas por las casillas oscuras de un tablero de 8 por 8, capturando con saltos, hasta que un bando se queda sin piezas o sin movimientos.",
       "game_logic_rules": "Dos jugadores comienzan con 12 peones cada uno en las casillas oscuras de sus tres filas más cercanas de un tablero de 8 por 8; el bando oscuro mueve primero. Las damas se deslizan cualquier distancia por una diagonal vacía y pueden aterrizar en cualquier casilla vacía detrás de una pieza capturada, antes de la siguiente casilla ocupada. Todo recorrido de captura debe completarse; cada pieza capturada bloquea su casilla hasta que termine el recorrido y no puede capturarse dos veces. Los peones avanzan una casilla en diagonal hacia adelante y capturan saltando sobre una pieza enemiga hasta la casilla vacía justo detrás, hacia adelante o hacia atrás; una captura puede encadenarse en una secuencia, y las piezas capturadas se retiran al final del movimiento. Capturar es obligatorio, y vale cualquier captura. Un peón que termina su movimiento en la última fila se convierte en dama voladora. Ganas cuando el otro bando se queda sin piezas o sin movimientos legales. La adjudicación digital sustituye automáticamente las reclamaciones al árbitro: repetir tres veces el mismo tablero con el mismo turno es tablas. Con tres damas contra una, son tablas tras 13 movimientos de la dama solitaria, o cinco si controla la diagonal larga. Sin captura ni coronación, el límite es de 30 movimientos por bando, o 20 después de la última captura o coronación; ambas reinician la cuenta. Esta adaptación automática sigue las reglas APCA 24–28; no aplica relojes de torneo, penalizaciones por tocar piezas ni decisiones discrecionales del árbitro. No hay límite fijo de movimientos totales. En tablas se reparte el bote.",
-      "game_ui_rules": "Toca una ficha y sigue las casillas resaltadas. La secuencia de capturas se juega al llegar a la última casilla.",
+      "game_ui_rules": "Elige una ficha marcada y luego una casilla marcada. Si hay otro salto, sigue eligiendo casillas con la misma ficha. La secuencia se juega al completar el último salto. Un rombo indica una dama.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salta para capturar, encadena tus saltos y corona una dama en la última fila."
@@ -3403,14 +3610,22 @@
         "chess_promote": "Coronar a {piece}",
         "chess_play": "Jugar movimiento",
         "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "chess_reset": "Borrar selección",
+        "pool_turn": "Turno de {name}",
+        "pool_pick": "Elige una ficha marcada",
+        "pool_capture": "Captura obligatoria · elige una ficha",
+        "pool_land": "Elige una casilla marcada",
+        "pool_playing": "Enviando jugada…",
+        "pool_last": "Última jugada: {from} → {to}",
+        "pool_captured": "Capturas: {count} · {from} → {to}",
+        "pool_crowned": "Dama coronada en {to}"
       }
     },
     "fr": {
       "display_name": "Pool checkers",
       "short_description": "Le pool checkers est le jeu américain animé, avec dames volantes et prises dans les deux sens. Deux joueurs font avancer leurs pièces sur les cases sombres d'un plateau de 8 sur 8, capturant par sauts, jusqu'à ce qu'un camp n'ait plus ni pièces ni coups.",
       "game_logic_rules": "Deux joueurs commencent avec 12 pions chacun sur les cases sombres des trois rangées les plus proches d’un plateau de 8 sur 8 ; le camp sombre joue en premier. Les dames glissent de toute distance sur une diagonale vide et peuvent atterrir sur toute case vide derrière une pièce capturée, avant la prochaine case occupée. Toute séquence de prises doit être terminée ; chaque pièce capturée bloque sa case jusqu’à la fin de la séquence et ne peut pas être capturée deux fois. Les pions avancent d'une case en diagonale vers l'avant et capturent en sautant par-dessus une pièce ennemie jusqu'à la case vide juste derrière, vers l'avant ou l'arrière ; une prise peut s'enchaîner en séquence, et les pièces capturées sont retirées à la fin du coup. La prise est obligatoire, et toute prise est permise. Un pion qui termine son coup sur la dernière rangée devient une dame volante. Vous gagnez quand l'autre camp n'a plus de pièces ou plus de coup légal. L’arbitrage numérique remplace automatiquement les demandes à l’arbitre : trois répétitions du même plateau avec le même camp au trait font nulle. Avec trois dames contre une, la nulle survient après 13 coups de la dame seule, ou cinq si elle contrôle la grande diagonale. Sans prise ni promotion, le délai est de 30 coups par camp, ou 20 après la dernière prise ou promotion ; ces événements relancent le compte. Cette adaptation automatique suit les règles APCA 24–28 ; les pendules, pénalités de pièce touchée et décisions discrétionnaires sont exclues. Il n’y a pas de limite totale fixe. En cas de nulle, le pot est partagé.",
-      "game_ui_rules": "Touchez un pion, puis suivez les cases en surbrillance. La séquence de prises est jouée à la dernière case.",
+      "game_ui_rules": "Sélectionnez une pièce marquée, puis une case marquée. Si une autre prise est possible, continuez avec la même pièce. La séquence est jouée après le dernier saut. Un losange indique une dame.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Sautez pour capturer, enchaînez vos sauts et couronnez une dame sur la dernière rangée."
@@ -3430,14 +3645,22 @@
         "chess_promote": "Promouvoir en {piece}",
         "chess_play": "Jouer le coup",
         "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "chess_reset": "Effacer la sélection",
+        "pool_turn": "À {name} de jouer",
+        "pool_pick": "Choisissez un pion marqué",
+        "pool_capture": "Prise obligatoire · choisissez un pion",
+        "pool_land": "Choisissez une case marquée",
+        "pool_playing": "Envoi du coup…",
+        "pool_last": "Dernier coup : {from} → {to}",
+        "pool_captured": "Prises : {count} · {from} → {to}",
+        "pool_crowned": "Dame couronnée en {to}"
       }
     },
     "hi": {
       "display_name": "पूल चेकर्स",
       "short_description": "पूल चेकर्स उड़ने वाले राजाओं और दोनों दिशाओं में मार के साथ जीवंत अमेरिकी खेल है। दो खिलाड़ी 8 गुणा 8 बोर्ड के गहरे घरों पर अपने मोहरे आगे बढ़ाते हैं और छलांग लगाकर मारते हैं, जब तक एक दल के पास न मोहरे बचें न चाल।",
       "game_logic_rules": "दो खिलाड़ी 8 गुणा 8 बोर्ड की अपनी निकटतम तीन पंक्तियों के गहरे घरों पर 12-12 मोहरों से शुरू करते हैं; गहरा पक्ष पहले चलता है। राजा खाली विकर्ण पर कितनी भी दूरी चल सकता है और पकड़े गए शत्रु के पीछे, अगले भरे घर से पहले किसी भी खाली घर पर उतर सकता है। मारने का पूरा क्रम समाप्त करना आवश्यक है; पकड़ा गया मोहरा क्रम के अंत तक अपना घर रोकता है और उसे दो बार नहीं मारा जा सकता। मोहरे तिरछे एक घर आगे बढ़ते हैं और शत्रु मोहरे के ऊपर से ठीक पीछे के खाली घर पर छलांग लगाकर मारते हैं, आगे या पीछे; मार एक शृंखला में जारी रह सकती है, और पकड़े गए मोहरे चाल के अंत में हटाए जाते हैं। मारना अनिवार्य है, कोई भी मार चल सकती है। जो मोहरा अपनी चाल अंतिम पंक्ति पर समाप्त करता है, वह उड़ने वाला राजा बन जाता है। आप तब जीतते हैं जब दूसरे दल के पास न मोहरे बचें न वैध चाल। डिजिटल निर्णय में रेफरी से दावा करने की जगह गिनती अपने आप लागू होती है: उसी पक्ष की बारी के साथ वही स्थिति तीन बार आने पर बराबरी होती है। तीन राजाओं के विरुद्ध एक राजा हो तो अकेले राजा की 13 चालों के बाद, या लंबे विकर्ण पर उसका नियंत्रण होने पर पाँच चालों के बाद बराबरी होती है। बिना मार या पदोन्नति के हर पक्ष की 30 चालों का, या आखिरी मार या पदोन्नति के बाद 20 चालों का नियम है; दोनों घटनाएँ गिनती फिर शुरू करती हैं। यह APCA नियम 24–28 का स्वचालित प्लेटफ़ॉर्म रूप है; प्रतियोगिता की घड़ियाँ, छुई गई गोटी के दंड और रेफरी के विवेकाधीन फैसले लागू नहीं हैं। कुल चालों की तय सीमा नहीं है। बराबरी पर पॉट बँटता है।",
-      "game_ui_rules": "गोटी पर टैप करके चमकते उतरने के खानों का अनुसरण करें। आखिरी खाने पर पूरी पकड़-श्रृंखला खेली जाती है।",
+      "game_ui_rules": "निशान लगी गोटी और फिर निशान लगा खाना चुनें। अगर एक और छलाँग संभव हो तो उसी गोटी के लिए अगला खाना चुनें। आखिरी छलाँग के बाद पूरी चाल खेली जाती है। हीरे का निशान राजा को दर्शाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "मारने के लिए छलांग लगाएँ, अपनी छलांगें जोड़ें, और अंतिम पंक्ति पर राजा बनाएँ।"
@@ -3457,14 +3680,22 @@
         "chess_promote": "{piece} में पदोन्नति",
         "chess_play": "चाल चलें",
         "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "chess_reset": "चयन हटाएँ",
+        "pool_turn": "{name} की बारी",
+        "pool_pick": "निशान लगी गोटी चुनें",
+        "pool_capture": "गोटी लेना ज़रूरी है · गोटी चुनें",
+        "pool_land": "निशान लगा खाना चुनें",
+        "pool_playing": "चाल भेजी जा रही है…",
+        "pool_last": "पिछली चाल: {from} → {to}",
+        "pool_captured": "ली गई गोटियाँ: {count} · {from} → {to}",
+        "pool_crowned": "{to} पर गोटी राजा बनी"
       }
     },
     "pt": {
       "display_name": "Pool checkers",
       "short_description": "O pool checkers é o animado jogo americano com reis voadores e capturas nas duas direções. Dois jogadores avançam as suas peças pelas casas escuras de um tabuleiro de 8 por 8, capturando com saltos, até um lado ficar sem peças ou sem jogadas.",
       "game_logic_rules": "Dois jogadores começam com 12 peões cada um nas casas escuras das suas três filas mais próximas num tabuleiro de 8 por 8; o lado escuro joga primeiro. Os reis deslizam qualquer distância numa diagonal vazia e podem parar em qualquer casa vazia depois de uma peça capturada, antes da próxima casa ocupada. Toda sequência de capturas deve ser concluída; cada peça capturada bloqueia a sua casa até ao fim da sequência e não pode ser capturada duas vezes. Os peões avançam uma casa na diagonal para a frente e capturam saltando sobre uma peça inimiga para a casa vazia logo atrás, para a frente ou para trás; uma captura pode encadear-se numa sequência, e as peças capturadas são retiradas no fim da jogada. Capturar é obrigatório, e qualquer captura é válida. Um peão que termina a jogada na última fila torna-se um rei voador. Vence quando o outro lado ficar sem peças ou sem jogada legal. A decisão digital substitui automaticamente os pedidos ao árbitro: a mesma posição com o mesmo lado a jogar três vezes dá empate. Com três reis contra um, empata após 13 jogadas do rei solitário, ou cinco se controlar a diagonal longa. Sem captura ou promoção, o limite é 30 jogadas por lado, ou 20 após a última captura ou promoção; ambas reiniciam a contagem. Esta adaptação automática segue as regras APCA 24–28; não usa relógios de torneio, penalidades por tocar peças ou decisões discricionárias. Não há limite total fixo de jogadas. O empate divide o pote.",
-      "game_ui_rules": "Toque numa peça e siga as casas destacadas. A sequência de capturas é jogada após a última casa.",
+      "game_ui_rules": "Selecione uma peça marcada e depois uma casa marcada. Se houver outro salto, continue escolhendo casas com a mesma peça. A sequência é jogada após o último salto. Um losango indica uma dama.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "Salte para capturar, encadeie os saltos e coroe um rei na última fila."
@@ -3484,14 +3715,22 @@
         "chess_promote": "Promover a {piece}",
         "chess_play": "Jogar lance",
         "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "chess_reset": "Limpar seleção",
+        "pool_turn": "Vez de {name}",
+        "pool_pick": "Escolha uma peça marcada",
+        "pool_capture": "Captura obrigatória · escolha uma peça",
+        "pool_land": "Escolha uma casa marcada",
+        "pool_playing": "Jogada em envio…",
+        "pool_last": "Última jogada: {from} → {to}",
+        "pool_captured": "Capturas: {count} · {from} → {to}",
+        "pool_crowned": "Dama coroada em {to}"
       }
     },
     "zh": {
       "display_name": "美式跳棋",
       "short_description": "美式跳棋生动活泼,王可以飞行,棋子可以向前和向后吃子。 两名玩家在 8 乘 8 棋盘的深色格上推进棋子,通过跳跃吃子,直到一方无子可走或无路可走。",
       "game_logic_rules": "两名玩家各有12枚普通棋子，放在8乘8棋盘上最靠近自己的三行深色格内，深色方先行。王可沿空对角线移动任意距离，吃子后可落在被吃棋子后方、下一个有棋子格之前的任一空格。每次连吃都必须完成；被吃棋子在整次连吃结束前仍阻挡其所在格，不能被重复吃掉。 普通棋子沿对角线向前走一格,通过跳过敌子落到其后空格来吃子,可向前或向后;吃子可以连环进行,被吃的棋子在回合结束时移除。吃子是强制的,任选一种吃法即可。棋子在回合结束时到达底线则升为飞行王。 当对方无子或无合法走法时你获胜。 数字裁定自动代替向裁判申请：相同棋盘、相同行棋方出现三次即和棋。三王对单王时，单王行棋13次即和棋；若单王控制大对角线，则计5次。无吃子或升王时，每方限30步；最近一次吃子或升王后改为20步，并重新计数。这是APCA第24至28条的自动平台版本，不采用比赛时钟、触子处罚或裁判酌情判断。没有总步数上限。和棋平分奖池。",
-      "game_ui_rules": "点击己方棋子，再依次点击高亮落点。到达最后一格后会一次完成整段连吃。",
+      "game_ui_rules": "先选择有标记的棋子，再选择有标记的落点。如果还能继续跳吃，请用同一枚棋子选择下一个落点。最后一跳完成后会提交整步走法。菱形标记代表王棋。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Leap to capture, chain your jumps, and crown a king on the far rank.": "跳跃吃子,连续跳吃,在底线升王。"
@@ -3511,7 +3750,15 @@
         "chess_promote": "升变为 {piece}",
         "chess_play": "落子",
         "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "chess_reset": "清除选择",
+        "pool_turn": "轮到 {name}",
+        "pool_pick": "选择有标记的棋子",
+        "pool_capture": "必须吃子 · 选择有标记的棋子",
+        "pool_land": "选择有标记的落点",
+        "pool_playing": "正在提交走法…",
+        "pool_last": "上一步：{from} → {to}",
+        "pool_captured": "吃子：{count} · {from} → {to}",
+        "pool_crowned": "在 {to} 升为王棋"
       }
     }
   },
