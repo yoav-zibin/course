@@ -6747,3 +6747,21 @@ with LF and one final newline. Apply
 [for-the-queen-v2.patch](for-the-queen-v2.patch) with `patch -p1`.
 Score totals and round points have their own columns so long names cannot
 displace them.
+
+
+### Twixt v2
+
+Export [pinned v1](https://buildplay.fun/games/bbca21aa-9bf6-4a52-afc3-5d994a822f3b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or `assets`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Preserve the server line endings. Use sorted two-space
+UTF-8 JSON and one final LF for the UI, JSON, and instructions. Apply
+[twixt-v1.patch](twixt-v1.patch) with `patch -p1`. The
+[authoring package](../declarative/twixt.json) also updates the existing
+view schema and examples to include the latest peg.
+
+The [Kosmos rulebook](https://www.spiele4us.de/wp-content/uploads/2022/10/twixt-kosmos-gebraucht-g002402890.pdf#page=2)
+documents the goal edges, knight's-move bridges, crossing prohibition, opening
+swap, and bridge removal. BuildPlay uses a 12×12 board with automatic permanent
+bridges, fixed sides, and an 80-move draw. The board highlights available holes,
+marks the latest peg, and traces the winning connection.
