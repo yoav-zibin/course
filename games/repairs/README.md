@@ -9107,3 +9107,20 @@ The computer checks every legal slide for an immediate win. BuildPlay uses
 Scarne's standard drop, adjacent slides and 44 winning patterns, with a draw
 on the third occurrence of the same board and side to move.
 [John Scarne Games rules](https://gamecatalog.org/game/34108/rules#standard-rules-for-playing-teeko)
+
+### Dayakattai v3
+
+Export [pinned v2](https://buildplay.fun/games/5fdd8c19-41f1-4d44-82e6-7a4e813faf4e/versions/2)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON, LF line endings,
+and one final LF per file. Apply [dayakattai-v2.patch](dayakattai-v2.patch)
+with `patch -p1 --fuzz=0`. The complete authoring package is
+[dayakattai.json](../declarative/dayakattai.json).
+
+The board names the active seat, explains the opening and tied throws, and
+separates the last throw from the last counter move. Choosing a counter now
+reveals its legal destinations before committing. Tap or drag to a destination
+or use a step button. BuildPlay keeps the two-player 98-square cloth board,
+six counters per side, and its draw when neither side can make the cut needed
+to finish. [Thamizh Koodam's cloth-board rules](https://thamizh-koodam.com/tamil-traditional-games/dhayam/rules/)
+· [School Games and Activity Development Foundation](https://sgadf.com/games/moredetails/dhayakattai--66919)
