@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Barnyard Relay v3
+
+Export [pinned v2](https://buildplay.fun/games/42d54dbe-8543-431c-8c8c-ed2268b904d0/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the
+[v2 authoring package](https://github.com/yoav-zibin/course/blob/5550c38/games/declarative/barnyard_relay.json).
+Write sorted two-space UTF-8 JSON and end each file with LF. Apply
+[barnyard-relay-v2.patch](barnyard-relay-v2.patch) with `patch -p1 --fuzz=0`.
+The [regenerated authoring package](../declarative/barnyard_relay.json)
+includes the patched fields. Keep the published cover and gallery when merging
+the PATCH candidate.
+
+BuildPlay's original cooperative game uses three or four seats, a seven-symbol
+trail that may repeat symbols, and four chances. Each reveal adds exactly one
+symbol, and an explicit hide action starts recall. A wrong guess costs one
+chance and leaves the team at the same symbol. The board shows the current
+turn, the last guess, and the team result. Hasbro's Simon uses the related
+mechanic of repeating a sequence in order. [Hasbro's Simon rules](https://instructions.hasbro.com/en-us/instruction/simon-game)
+
 ### Pool Checkers v2
 
 Export [pinned v1](https://buildplay.fun/games/ae79c75b-a026-401d-a9b1-e577cde31a05/versions/1)

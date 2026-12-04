@@ -73,7 +73,7 @@ def artwork(view, title, colors, motif):
     return {"caption": title, "svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' + "".join(parts) + "</svg>"}
 
 
-def examples(code, game_schemas, counts, colors, motif):
+def examples(code, game_schemas, counts, colors, motif, middle):
     logic = GameLogic(code, game_schemas=game_schemas)
     seed = 31
     roster = [{"id": f"p{i}", "display_name": name, "kind": "human", "picture_url": "", "max_loss": 2}
@@ -92,8 +92,8 @@ def examples(code, game_schemas, counts, colors, motif):
             kind, title = "initial", "Apply the first available action"
         elif result["turn"] is None:
             kind, title = "terminal", "Resolve the final action"
-        elif ctx["move_count"] in (1, 3):
-            kind, title = "intermediate", f"Advance the game at action {ctx['move_count']+1}"
+        elif ctx["move_count"] in middle:
+            kind, title = "intermediate", middle[ctx["move_count"]]
         else:
             continue
         def view(state, player):
@@ -179,7 +179,16 @@ def build(record, motif):
             latest={"type": ["integer", "null"], "minimum": 0, "maximum": 12},
         )
         view_schema["required"].append("archive")
-    cases = examples(code, game_schemas, player_counts, colors, motif)
+    middle = {i: f"Advance the game at action {i+1}" for i in (1, 3)}
+    if key == "barnyard_relay":
+        view_schema = game_schemas["view"]
+        view_schema["properties"]["relay"] = obj(
+            recalled=integer(0, 7), chances=integer(0, 4),
+            last_guess={"anyOf": [obj(symbol=string(4), correct={"type": "boolean"}), {"type": "null"}]},
+        )
+        view_schema["required"].append("relay")
+        middle = {6: "Reveal the seventh symbol", 7: "Hide the full trail"}
+    cases = examples(code, game_schemas, player_counts, colors, motif, middle)
     case_images = [case["images"][2] for case in cases[:3]]
     bg, accent = colors
     card = {"shape": "rect", "width": 140, "height": 45, "color": accent, "text_color": bg, "font_size": 16}
@@ -355,6 +364,30 @@ def build(record, motif):
             strings=words["en"],
             ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
                     + (HERE / "crossroads_journal_ui.js").read_text(),
+        )
+    if key == "barnyard_relay":
+        localized = json.loads((HERE / "barnyard_relay_strings.json").read_text())
+        words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                        **localized[lang]} for lang in LOCALES}
+        for lang, entry in translations.items():
+            entry.update(game_ui_rules=words[lang]["instructions"], client_strings=words[lang])
+        package["ui_instructions"] = words["en"]["instructions"]
+        tile = {"shape": "rect", "width": 72, "height": 48, "font_size": 25}
+        bg = "#243524"
+        package["declarative_ui"].update(
+            viewport={"width": 360, "height": 300},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 360, "height": 300,
+                     "color": bg, "line_color": bg}],
+            piece_types={
+                "empty": {**tile, "color": "#374b34", "text_color": "#e1ead5", "font_size": 17},
+                "revealed": {**tile, "color": "#e5efce", "text_color": bg},
+                "latest": {**tile, "color": "#ffdc83", "text_color": bg},
+                "choice": {**tile, "width": 104, "color": "#cce898", "text_color": bg},
+                "waiting": {**tile, "width": 104, "color": "#43583d", "text_color": "#edf6e3"},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "barnyard_relay_ui.js").read_text(),
         )
     if key == "four_seasons_commons":
         localized = json.loads((HERE / "four_seasons_commons_strings.json").read_text())

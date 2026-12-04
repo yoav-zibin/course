@@ -327,18 +327,32 @@ const impossible_postcards = {
 const barnyard_relay = {
   cooperative:true, limit:21,
   setup:(n,R) => ({route:range(7).map(()=>Math.floor(R()*6)),known:[],gate:0,tries:4}),
-  options:s => s.step===0 || s.data.known.length<s.data.route.length ? [option("▶",0)] : picks(ICONS),
-  board:s => ({board:s.data.known.length<s.data.route.length?s.data.route.slice(0,s.data.known.length+1).map(i=>ICONS[i]):
-    ["⚑ "+s.data.gate+"/7","♡ "+s.data.tries],hint:s.data.known.length<s.data.route.length?"remember":"choose"}),
+  options:s => s.step <= s.data.route.length ? [option("▶",0)] : picks(ICONS),
+  board(s) {
+    const d = s.data;
+    const studying = s.step <= d.route.length;
+    return {
+      board:studying ? d.known.map(i => ICONS[i]) : [],
+      hint:studying ? "remember" : "choose",
+      relay:{
+        recalled:d.gate, chances:d.tries,
+        last_guess:d.lastCorrect === undefined ? null : {
+          symbol:s.last.label, correct:d.lastCorrect,
+        },
+      },
+    };
+  },
   move(s,i) {
-    const d=s.data;
-    if (d.known.length<d.route.length) { d.known.push(d.route[d.known.length]); return; }
-    if (i===d.route[d.gate]) { d.gate++; s.scores[s.seat]++; }
+    const d = s.data;
+    if (s.step <= d.route.length) { d.known.push(d.route[d.known.length]); return; }
+    if (s.step === d.route.length + 1) return;
+    d.lastCorrect = i === d.route[d.gate];
+    if (d.lastCorrect) { d.gate++; s.scores[s.seat]++; }
     else d.tries--;
     if (d.gate===d.route.length) return {finish:true,winners:range(s.scores.length)};
     if (!d.tries) return {finish:true,winners:null};
   },
-  ai:(s,options)=>options[s.data.known.length<s.data.route.length?0:s.data.route[s.data.gate]],
+  ai:(s,options)=>options[s.step <= s.data.route.length ? 0 : s.data.route[s.data.gate]],
 };
 
 const four_seasons_commons = {
