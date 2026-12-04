@@ -1297,6 +1297,44 @@ def build_pong_hau_ki(package):
     }
 
 
+def build_adugo(package):
+    width, height = 400, 614
+    background, panel = "#382d25", "#503c2c"
+    positions, edges = graph_geometry("adugo", package, 5, 7)
+    points = [{"x": 40 + 80*x, "y": 90 + 72*y} for x, y in positions]
+    strings = package["declarative_ui"]["strings"]
+
+    def disc(size, color, **style):
+        return dict(shape="circle", width=size, height=size, color=color, **style)
+
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "width": 392, "height": 503,
+             "x": 4, "y": 55, "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "socket": disc(9, "#d3bf9f"),
+            "jaguar": disc(54, "#ffd58d", font_size=30, text_color="#3d2616"),
+            "dog": disc(54, "#c6d9b0", font_size=27, text_color="#263629"),
+            "selectable": disc(63, "#769976"),
+            "selected": disc(66, "#fff0ae"),
+            "last_point": disc(68, "#77c7d0"),
+            "capture": disc(36, "#ffc471", font_size=27, text_color="#38271d"),
+            "destination": disc(24, "#e2f0ca", border_color="#788e63"),
+        },
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+        "strings": strings,
+        "ui_code": f"const POINTS = {json.dumps(points)};\n"
+                   f"const EDGES = {json.dumps(edges)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n"
+                   + (PACKAGES / "adugo_ui.js").read_text(),
+    }
+
+
 def build_dawsons_chess(package):
     width, height = 532, 322
     background = "#19232e"
@@ -1366,7 +1404,9 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text())
-        if kind == "achi":
+        if kind == "adugo":
+            build_adugo(package)
+        elif kind == "achi":
             build_achi(package)
         elif kind == "chomp":
             build_chomp(package)

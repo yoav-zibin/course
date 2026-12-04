@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Adugo v2
+
+Export [pinned v1](https://buildplay.fun/games/6de59849-e102-4c56-ba46-cdd55ffe08c8/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the rest
+of `declarative_ui`, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and one final LF per file. Apply [adugo-v1.patch](adugo-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the [authoring package](../declarative/adugo.json)
+with `python3 tools/build_archived_abstract_games.py adugo`.
+
+The board centers taps on the intersections, identifies whose turn it is,
+marks capture jumps with ×, and shows the last move and the ending reason.
+The [UFMG mathematics museum](https://www.mat.ufmg.br/museu/wp-content/uploads/2021/12/Jogos_de_Tabuleiro.pdf#page=27)
+describes the five-capture and trapping goals. [UC Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/games.php?game=adugo)
+describes optional capture chains in its six-capture edition. BuildPlay
+keeps its dogs-first, five-capture variant and the existing draw conditions.
+
 ### Fidchell v2
 
 Export [pinned v1](https://buildplay.fun/games/a5e2c628-5ab1-4847-ad62-d421b29b8e31/versions/1)
