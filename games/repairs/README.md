@@ -8756,3 +8756,22 @@ round points, the most recent round result and the final score.
 The [NSV Würfelland rules](https://www.nsv.de/infocenter/wuerfelland/) and
 [Kidultgame Diceland rulebook](https://tesera.ru/images/items/646547/Rules.pdf)
 describe separate tabletop games.
+
+### Pass the Pigs v2
+
+Export [pinned v1](https://buildplay.fun/games/f8ef8d77-9cb9-4f62-b19c-54dad02e55fa/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `rules.txt`,
+`ui_instructions.txt`, and `description.txt` from the corresponding published
+text. Join `tutorial_html` and `tutorial_text` into `tutorial.json` with keys
+`html` and `text`. Use the v1 authoring package for `unit_tests.json`.
+Normalize line endings to LF, write sorted two-space UTF-8 JSON, and end
+each file with one LF. Apply [pass-the-pigs-v1.patch](pass-the-pigs-v1.patch)
+with `patch -p1 --fuzz=0`. The complete package is
+[pass_the_pigs.json](../declarative/pass_the_pigs.json).
+
+The two-player digital variant keeps its pose frequencies, rare contact
+events, and 100-point banked goal. The board shows banked and at-risk
+points, legal toss and bank actions, pose names, and named scoring and
+penalty results. The [Winning Moves rules](https://winning-moves.com/images/PTP_Rule_2023.pdf#page=2)
+describe the base game and optional Hog Call rules.
