@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Twelve treasures are hidden, one under each of the twelve treasure trees along the path — the trees at spaces 2, 4, 6 and so on up to 24 — and the king announces which treasure he seeks. On your turn, roll and move that many spaces toward the castle at space 25; a roll that would carry you past the castle leaves you where you are. Land on a tree and you privately learn which treasure lies under it. Reach the castle and on your turn you may, instead of rolling, announce a tree: if the treasure the king seeks is under it, you win at once; if not, you are sent back to the village at space 0. If 400 turns pass, the game is drawn.",
-  "ui_instructions": "The board shows everyone's space, the treasure the king seeks, and the trees you have peeked under — only you see your own finds. At the castle, buttons let you name a tree.",
+  "ui_instructions": "On your turn, use Roll to follow the numbered trail. Land on a tree to see its private treasure symbol. At the castle, tap a highlighted tree to guess, or choose Pass. Match the king’s treasure to win.",
   "unit_tests": {
     "cases": [
       {
@@ -51,7 +51,13 @@
             [],
             []
           ],
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "kind": "advance",
+            "space": 1,
+            "roll": 1
+          }
         },
         "expected_turn": [
           "u2"
@@ -70,7 +76,13 @@
           "target": 4,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last": {
+            "seat": 0,
+            "kind": "advance",
+            "space": 1,
+            "roll": 1
+          }
         },
         "expected_view_of_other": {
           "draw": false,
@@ -91,7 +103,13 @@
           "target": 4,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last": {
+            "seat": 0,
+            "kind": "advance",
+            "space": 1,
+            "roll": 1
+          }
         },
         "images": [
           {
@@ -213,7 +231,13 @@
             ],
             []
           ],
-          "winner": null
+          "winner": null,
+          "last": {
+            "seat": 0,
+            "kind": "castle",
+            "space": 25,
+            "roll": 1
+          }
         },
         "expected_turn": [
           "u2"
@@ -237,7 +261,13 @@
           "target": 4,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last": {
+            "seat": 0,
+            "kind": "castle",
+            "space": 25,
+            "roll": 1
+          }
         },
         "expected_view_of_other": {
           "draw": false,
@@ -258,7 +288,13 @@
           "target": 4,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last": {
+            "seat": 0,
+            "kind": "castle",
+            "space": 25,
+            "roll": 1
+          }
         },
         "images": [
           {
@@ -394,7 +430,13 @@
             ],
             []
           ],
-          "winner": 0
+          "winner": 0,
+          "last": {
+            "seat": 0,
+            "kind": "correct",
+            "space": 12,
+            "roll": 0
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -416,7 +458,13 @@
           "target": 4,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "your_seat": 0,
+          "last": {
+            "seat": 0,
+            "kind": "correct",
+            "space": 12,
+            "roll": 0
+          }
         },
         "expected_view_of_other": {
           "draw": false,
@@ -432,7 +480,13 @@
           "target": 4,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "your_seat": 1,
+          "last": {
+            "seat": 0,
+            "kind": "correct",
+            "space": 12,
+            "roll": 0
+          }
         },
         "images": [
           {
@@ -679,6 +733,44 @@
               }
             }
           }
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "kind",
+            "space",
+            "roll"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "kind": {
+              "enum": [
+                "advance",
+                "peek",
+                "castle",
+                "overshoot",
+                "pass",
+                "wrong",
+                "correct"
+              ]
+            },
+            "space": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 25
+            },
+            "roll": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          }
         }
       },
       "required": [
@@ -780,6 +872,44 @@
           "maximum": 3,
           "minimum": -1,
           "type": "integer"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "kind",
+            "space",
+            "roll"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "kind": {
+              "enum": [
+                "advance",
+                "peek",
+                "castle",
+                "overshoot",
+                "pass",
+                "wrong",
+                "correct"
+              ]
+            },
+            "space": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 25
+            },
+            "roll": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          }
         }
       },
       "required": [
@@ -820,13 +950,13 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef3ea\"/><path d=\"M0 190 Q 100 140 200 190 T 400 190 V 240 H 0 Z\" opacity=\"0.5\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
     }
   ],
-  "server_code": "\nconst BUDGET = 400;\nconst TREES = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24];\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction shuffled(n, seedText) {\n  let seed = hashStr(seedText);\n  const ids = [];\n  for (let i = 0; i < n; i++) ids.push(i);\n  const next = () => {\n    seed = (seed + 0x6D2B79F5) >>> 0;\n    let t = seed;\n    t = Math.imul(t ^ (t >>> 15), t | 1);\n    t ^= (t + Math.imul(t ^ (t >>> 7), t | 61)) >>> 0;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;\n  }\n  return ids;\n}\nfunction setup(ctx, state) {\n  if (state.layout) return state.layout;\n  const base = ctx.players.map((p) => p.id).join(\"|\");\n  const perm = shuffled(12, base + \"|trees\");\n  const treasures = {};\n  TREES.forEach((t, k) => { treasures[t] = perm[k]; });\n  return { treasures, target: hashStr(base + \"|target\") % 12 };\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [{ go: true, announce: -1 }];\n  if (state.pos[state.seat] === 25) {\n    for (const t of TREES) moves.push({ go: false, announce: t });\n  }\n  return moves;\n}\nfunction sameMove(a, b) { return a.go === b.go && a.announce === b.announce; }\nconst game = {\n  newMatch(ctx) {\n    const permutation = Array.from({length: TREES.length}, (_, i) => i);\n    for (let i = permutation.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [permutation[i], permutation[j]] = [permutation[j], permutation[i]];\n    }\n    const treasures = Object.fromEntries(TREES.map((tree, index) => [tree, permutation[index]]));\n    const layout = {treasures, target: Math.floor(ctx.random() * TREES.length)};\n    return { state: { layout, pos: ctx.players.map(() => 0), seen: ctx.players.map(() => []), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    const { target } = setup(ctx, state);\n    return {\n      pos: state.pos, seen: yourSeat >= 0 ? state.seen[yourSeat] : [], target,\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const { treasures, target } = setup(ctx, state);\n    const st = JSON.parse(JSON.stringify(state));\n    const dieRoll = 1 + (state.layout ? Math.floor(ctx.random()*6) : spin(state, ctx, \"|forest\", 6));\n    st.plies = state.plies + 1;\n    if (!move.go) {\n      if (treasures[move.announce] === target) {\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n      st.pos[seat] = 0;\n    } else {\n      const landed = st.pos[seat] + dieRoll;\n      if (landed <= 25) st.pos[seat] = landed;\n      if (Object.prototype.hasOwnProperty.call(treasures, st.pos[seat])) {\n        const pair = [st.pos[seat], treasures[st.pos[seat]]];\n        if (!st.seen[seat].some((pr) => pr[0] === pair[0] && pr[1] === pair[1])) {\n          st.seen[seat].push(pair);\n          st.seen[seat].sort((a, b) => a[0] - b[0]);\n        }\n      }\n    }\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const {target} = setup(ctx, state);\n    const seen = new Map(state.seen[state.seat]);\n    const known = opts.find(move => !move.go && seen.get(move.announce) === target);\n    if (known) return known;\n    const guesses = opts.filter(move => !move.go && !seen.has(move.announce));\n    return guesses.length ? guesses[Math.floor(ctx.random()*guesses.length)] : opts[0];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst BUDGET = 400;\nconst TREES = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24];\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction shuffled(n, seedText) {\n  let seed = hashStr(seedText);\n  const ids = [];\n  for (let i = 0; i < n; i++) ids.push(i);\n  const next = () => {\n    seed = (seed + 0x6D2B79F5) >>> 0;\n    let t = seed;\n    t = Math.imul(t ^ (t >>> 15), t | 1);\n    t ^= (t + Math.imul(t ^ (t >>> 7), t | 61)) >>> 0;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;\n  }\n  return ids;\n}\nfunction setup(ctx, state) {\n  if (state.layout) return state.layout;\n  const base = ctx.players.map((p) => p.id).join(\"|\");\n  const perm = shuffled(12, base + \"|trees\");\n  const treasures = {};\n  TREES.forEach((t, k) => { treasures[t] = perm[k]; });\n  return { treasures, target: hashStr(base + \"|target\") % 12 };\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [{ go: true, announce: -1 }];\n  if (state.pos[state.seat] === 25) {\n    for (const t of TREES) moves.push({ go: false, announce: t });\n  }\n  return moves;\n}\nfunction sameMove(a, b) { return a.go === b.go && a.announce === b.announce; }\nconst game = {\n  newMatch(ctx) {\n    const permutation = Array.from({length: TREES.length}, (_, i) => i);\n    for (let i = permutation.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [permutation[i], permutation[j]] = [permutation[j], permutation[i]];\n    }\n    const treasures = Object.fromEntries(TREES.map((tree, index) => [tree, permutation[index]]));\n    const layout = {treasures, target: Math.floor(ctx.random() * TREES.length)};\n    return { state: { layout, pos: ctx.players.map(() => 0), seen: ctx.players.map(() => []), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    const { target } = setup(ctx, state);\n    return {\n      pos: state.pos, seen: yourSeat >= 0 ? state.seen[yourSeat] : [], target,\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      ...(state.last ? { last: state.last } : {}),\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const { treasures, target } = setup(ctx, state);\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    const from = state.pos[seat];\n    if (!move.go) {\n      if (treasures[move.announce] === target) {\n        st.last = { seat, kind: \"correct\", space: move.announce, roll: 0 };\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n      st.pos[seat] = 0;\n      st.last = { seat, kind: \"wrong\", space: 0, roll: 0 };\n    } else if (from === 25) {\n      st.last = { seat, kind: \"pass\", space: from, roll: 0 };\n    } else {\n      const roll = 1 + (state.layout ? Math.floor(ctx.random() * 6) : spin(state, ctx, \"|forest\", 6));\n      const landed = from + roll;\n      if (landed > 25) {\n        st.last = { seat, kind: \"overshoot\", space: from, roll };\n      } else {\n        st.pos[seat] = landed;\n        const tree = Object.prototype.hasOwnProperty.call(treasures, landed);\n        const kind = tree ? \"peek\" : landed === 25 ? \"castle\" : \"advance\";\n        st.last = { seat, kind, space: landed, roll };\n        if (tree && !st.seen[seat].some(([space]) => space === landed)) {\n          st.seen[seat].push([landed, treasures[landed]]);\n          st.seen[seat].sort((a, b) => a[0] - b[0]);\n        }\n      }\n    }\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    const {target} = setup(ctx, state);\n    const seen = new Map(state.seen[state.seat]);\n    const known = opts.find(move => !move.go && seen.get(move.announce) === target);\n    if (known) return known;\n    const guesses = opts.filter(move => !move.go && !seen.has(move.announce));\n    return guesses.length ? guesses[Math.floor(ctx.random()*guesses.length)] : opts[0];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "الغابة المسحورة",
       "short_description": "الغابة المسحورة: تجوّل في درب الغابة، والقِ نظرة تحت أشجار الكنوز، وكن أول من يخبر الملك أين يختبئ كنزه.",
       "game_logic_rules": "اثنا عشر كنزاً مخبأة، واحد تحت كل من أشجار الكنوز الاثنتي عشرة على الدرب — الأشجار عند المربعات 2 و4 و6 وهكذا حتى 24 — والملك يعلن أي كنز يبحث عنه. في دورك، ارمِ وتحرّك بذلك العدد من المربعات نحو القلعة عند المربع 25؛ ورمية تحملك إلى ما بعد القلعة تتركك حيث أنت. فإذا نزلت على شجرة تعلّمت سراً أي كنز يرقد تحتها. وبلوغك القلعة يتيح لك في دورك، بدل الرمي، أن تعلن شجرة: فإذا كان الكنز الذي يبحث عنه الملك تحتها، فزت فوراً؛ وإلا أُعدت إلى القرية عند المربع 0. وإن مرّت 400 دور، تعادلت المباراة.",
-      "game_ui_rules": "يُظهر اللوح مربع كل شخص، والكنز الذي يبحث عنه الملك، والأشجار التي ألقيت نظرة تحتها — وحدك ترى ما وجدته. وعند القلعة تتيح لك الأزرار تسمية شجرة.",
+      "game_ui_rules": "في دورك، ارمِ النرد واتبع المسار المرقّم. قف عند شجرة لترى رمز كنزها سرًا. في القصر، اضغط شجرة مميزة لتخمين موقع الكنز أو اختر التمرير. اعثر على كنز الملك لتفوز.",
       "tutorial_strings": {
         "A wrong announcement at the castle walks you all the way home.": "الإعلان الخاطئ عند القلعة يعيدك سيراً إلى البيت.",
         "How to play": "كيفية اللعب"
@@ -842,17 +972,31 @@
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "target_label": "الملك يبحث عن {thing}",
-        "title": "الغابة المسحورة",
         "waiting_for": "في انتظار {name}.",
         "wins": "{name} يفوز!",
-        "your_move": "دورك."
+        "active_turn": "دورك · {name}",
+        "roll_forward": "ارمِ النرد لاستكشاف الطريق.",
+        "choose_tree": "اضغط شجرة مميزة لتخمين موقع الكنز.",
+        "pass_turn": "تمرير",
+        "village": "القرية",
+        "castle": "القصر",
+        "tree_number": "الشجرة {n}",
+        "space_number": "الخانة {n}",
+        "last_advance": "رمى {name} النرد فظهر {roll} ووصل إلى الخانة {n}.",
+        "last_peek": "رمى {name} النرد فظهر {roll} ووصل إلى الشجرة {n}.",
+        "last_castle": "رمى {name} النرد فظهر {roll} ووصل إلى القصر.",
+        "last_overshoot": "رمى {name} النرد فظهر {roll} وبقي في الخانة {n}.",
+        "last_pass": "مرّر {name} دوره في القصر.",
+        "last_wrong": "أخطأ {name} وعاد إلى القرية.",
+        "last_correct": "عُثر على الكنز تحت الشجرة {n}!",
+        "turn_limit": "تعادل · انتهت 400 دورة."
       }
     },
     "de": {
       "display_name": "Enchanted Forest",
       "short_description": "Enchanted Forest: Wandere den Waldweg entlang, schaue unter die Schatzbäume und sage dem König als Erster, wo sein Schatz sich versteckt.",
       "game_logic_rules": "Zwölf Schätze sind versteckt, einer unter jedem der zwölf Schatzbäume am Weg — den Bäumen auf den Feldern 2, 4, 6 und so weiter bis 24 — und der König verkündet, welchen Schatz er sucht. Würfle in deinem Zug und ziehe so viele Felder zum Schloss auf Feld 25; ein Wurf, der dich über das Schloss hinaus trüge, lässt dich, wo du bist. Landest du auf einem Baum, erfährst du privat, welcher Schatz darunter liegt. Erreiche das Schloss, und du darfst in deinem Zug statt zu würfeln einen Baum ansagen: Liegt der Schatz, den der König sucht, darunter, gewinnst du sofort; wenn nicht, wirst du ins Dorf auf Feld 0 zurückgeschickt. Vergehen 400 Züge, ist die Partie unentschieden.",
-      "game_ui_rules": "Das Brett zeigt das Feld jedes Spielers, den Schatz, den der König sucht, und die Bäume, unter die du geschaut hast — nur du siehst deine Funde. Am Schloss lassen dich Knöpfe einen Baum nennen.",
+      "game_ui_rules": "Würfle in deinem Zug und folge dem nummerierten Weg. Landest du auf einem Baum, siehst nur du sein Schatzsymbol. Tippe am Schloss auf einen markierten Baum oder wähle Passen. Finde den gesuchten Schatz des Königs, um zu gewinnen.",
       "tutorial_strings": {
         "A wrong announcement at the castle walks you all the way home.": "Eine falsche Ansage am Schloss schickt dich zu Fuß den ganzen Weg nach Hause.",
         "How to play": "So wird gespielt"
@@ -868,17 +1012,31 @@
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "target_label": "Der König sucht {thing}",
-        "title": "Enchanted Forest",
         "waiting_for": "Warten auf {name}.",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist dran."
+        "active_turn": "Du bist dran · {name}",
+        "roll_forward": "Würfle, um den Weg zu erkunden.",
+        "choose_tree": "Tippe auf einen markierten Baum.",
+        "pass_turn": "Passen",
+        "village": "Dorf",
+        "castle": "Schloss",
+        "tree_number": "Baum {n}",
+        "space_number": "Feld {n}",
+        "last_advance": "{name} würfelt {roll} → Feld {n}.",
+        "last_peek": "{name} würfelt {roll} → Baum {n}.",
+        "last_castle": "{name} würfelt {roll} und erreicht das Schloss.",
+        "last_overshoot": "{name} würfelt {roll} und bleibt auf {n}.",
+        "last_pass": "{name} passt am Schloss.",
+        "last_wrong": "{name} rät falsch und kehrt ins Dorf zurück.",
+        "last_correct": "Schatz unter Baum {n} gefunden!",
+        "turn_limit": "Unentschieden · 400 Züge gespielt."
       }
     },
     "es": {
       "display_name": "Enchanted Forest",
       "short_description": "Enchanted Forest: recorre el sendero del bosque, mira bajo los árboles del tesoro, y sé el primero en decirle al rey dónde se esconde su tesoro.",
       "game_logic_rules": "Doce tesoros están escondidos, uno bajo cada uno de los doce árboles del tesoro del sendero — los árboles en las casillas 2, 4, 6 y así hasta la 24 — y el rey anuncia qué tesoro busca. En tu turno, tira y avanza tantas casillas hacia el castillo en la casilla 25; una tirada que te llevara más allá del castillo te deja donde estás. Si caes en un árbol, aprendes en privado qué tesoro yace bajo él. Llega al castillo y en tu turno puedes, en vez de tirar, anunciar un árbol: si el tesoro que el rey busca está bajo él, ganas al instante; si no, te envían de vuelta a la aldea en la casilla 0. Si pasan 400 turnos, la partida es tablas.",
-      "game_ui_rules": "El tablero muestra la casilla de cada uno, el tesoro que busca el rey, y los árboles que has mirado — solo tú ves tus hallazgos. En el castillo, los botones te dejan nombrar un árbol.",
+      "game_ui_rules": "En tu turno, tira el dado para seguir el sendero numerado. Cae en un árbol para ver su símbolo de tesoro en privado. En el castillo, toca un árbol resaltado para responder o elige Pasar. Encuentra el tesoro del rey para ganar.",
       "tutorial_strings": {
         "A wrong announcement at the castle walks you all the way home.": "Un anuncio equivocado en el castillo te hace volver a casa andando.",
         "How to play": "Cómo jugar"
@@ -894,17 +1052,31 @@
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
         "target_label": "El rey busca {thing}",
-        "title": "Enchanted Forest",
         "waiting_for": "Esperando a {name}.",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno."
+        "active_turn": "Tu turno · {name}",
+        "roll_forward": "Tira el dado para explorar.",
+        "choose_tree": "Toca un árbol resaltado para responder.",
+        "pass_turn": "Pasar",
+        "village": "Aldea",
+        "castle": "Castillo",
+        "tree_number": "Árbol {n}",
+        "space_number": "Casilla {n}",
+        "last_advance": "{name} sacó {roll} → casilla {n}.",
+        "last_peek": "{name} sacó {roll} → árbol {n}.",
+        "last_castle": "{name} sacó {roll} y llegó al castillo.",
+        "last_overshoot": "{name} sacó {roll} y se quedó en {n}.",
+        "last_pass": "{name} pasó en el castillo.",
+        "last_wrong": "{name} falló y volvió a la aldea.",
+        "last_correct": "¡Tesoro encontrado bajo el árbol {n}!",
+        "turn_limit": "Empate · 400 turnos jugados."
       }
     },
     "fr": {
       "display_name": "Enchanted Forest",
       "short_description": "Enchanted Forest : parcourez le sentier de la forêt, regardez sous les arbres aux trésors, et soyez le premier à dire au roi où se cache son trésor.",
       "game_logic_rules": "Douze trésors sont cachés, un sous chacun des douze arbres aux trésors du sentier — les arbres aux cases 2, 4, 6 et ainsi de suite jusqu'à 24 — et le roi annonce quel trésor il cherche. À votre tour, lancez et avancez d'autant de cases vers le château à la case 25 ; un lancer qui vous emmènerait au-delà du château vous laisse où vous êtes. Atterrissez sur un arbre et vous apprenez en privé quel trésor gît dessous. Atteignez le château et à votre tour vous pouvez, au lieu de lancer, annoncer un arbre : si le trésor que cherche le roi est dessous, vous gagnez aussitôt ; sinon, vous êtes renvoyé au village à la case 0. Si 400 tours passent, la partie est nulle.",
-      "game_ui_rules": "Le plateau montre la case de chacun, le trésor que cherche le roi, et les arbres que vous avez regardés — vous seul voyez vos trouvailles. Au château, des boutons vous laissent nommer un arbre.",
+      "game_ui_rules": "À votre tour, lancez le dé pour suivre le chemin numéroté. Arrêtez-vous sur un arbre pour découvrir son symbole en privé. Au château, touchez un arbre surligné pour répondre ou choisissez Passer. Trouvez le trésor du roi pour gagner.",
       "tutorial_strings": {
         "A wrong announcement at the castle walks you all the way home.": "Une mauvaise annonce au château vous ramène à pied jusqu'à la maison.",
         "How to play": "Comment jouer"
@@ -920,17 +1092,31 @@
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
         "target_label": "Le roi cherche {thing}",
-        "title": "Enchanted Forest",
         "waiting_for": "En attente de {name}.",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer."
+        "active_turn": "À vous · {name}",
+        "roll_forward": "Lancez le dé pour explorer.",
+        "choose_tree": "Touchez un arbre surligné pour répondre.",
+        "pass_turn": "Passer",
+        "village": "Village",
+        "castle": "Château",
+        "tree_number": "Arbre {n}",
+        "space_number": "Case {n}",
+        "last_advance": "{name} fait {roll} → case {n}.",
+        "last_peek": "{name} fait {roll} → arbre {n}.",
+        "last_castle": "{name} fait {roll} et atteint le château.",
+        "last_overshoot": "{name} fait {roll} et reste en {n}.",
+        "last_pass": "{name} passe son tour au château.",
+        "last_wrong": "{name} se trompe et retourne au village.",
+        "last_correct": "Trésor trouvé sous l’arbre {n} !",
+        "turn_limit": "Égalité · 400 tours joués."
       }
     },
     "hi": {
       "display_name": "जादुई वन",
       "short_description": "जादुई वन: जंगल के रास्ते पर घूमें, खज़ाने वाले पेड़ों के नीचे झाँकें, और सबसे पहले राजा को बताएँ कि उनका खज़ाना कहाँ छिपा है।",
       "game_logic_rules": "बारह खज़ाने छिपे हैं, रास्ते के बारह खज़ाने वाले पेड़ों में से हर एक के नीचे एक — पेड़ खाने 2, 4, 6 और इसी तरह 24 तक — और राजा घोषणा करते हैं कि वे कौन-सा खज़ाना खोज रहे हैं। अपनी बारी पर पासा फेंकें और खाने 25 पर स्थित महल की ओर उतने खाने बढ़ें; ऐसा फेंक जो आपको महल से आगे ले जाए, आपको वहीं छोड़ देता है। किसी पेड़ पर उतरने पर आपको निजी तौर पर पता चलता है कि उसके नीचे कौन-सा खज़ाना है। महल पहुँचें और अपनी बारी पर आप फेंकने के बजाय किसी पेड़ की घोषणा कर सकते हैं: यदि राजा जो खज़ाना खोज रहे हैं वह उसके नीचे हो, तो आप तुरंत जीतते हैं; यदि नहीं, तो आपको खाने 0 पर गाँव वापस भेज दिया जाता है। यदि 400 बारी बीत जाएँ, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "बोर्ड हर किसी का खाना, राजा जो खज़ाना खोज रहे हैं, और वे पेड़ दिखाता है जिनके नीचे आपने झाँका है — केवल आप अपनी खोजें देखते हैं। महल पर बटन आपको एक पेड़ का नाम लेने देते हैं।",
+      "game_ui_rules": "अपनी बारी में पासा फेंकें और क्रमांकित रास्ते पर बढ़ें। किसी पेड़ पर पहुँचकर उसका ख़ज़ाने का निशान निजी तौर पर देखें। महल में चिह्नित पेड़ चुनकर अनुमान लगाएँ या बारी छोड़ें। राजा का ख़ज़ाना खोजकर जीतें।",
       "tutorial_strings": {
         "A wrong announcement at the castle walks you all the way home.": "महल पर गलत घोषणा आपको पैदल घर तक ले जाती है।",
         "How to play": "कैसे खेलें"
@@ -946,17 +1132,31 @@
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "target_label": "राजा {thing} खोज रहे हैं",
-        "title": "जादुई वन",
         "waiting_for": "{name} की प्रतीक्षा है।",
         "wins": "{name} जीता!",
-        "your_move": "आपकी बारी।"
+        "active_turn": "आपकी बारी · {name}",
+        "roll_forward": "रास्ता खोजने के लिए पासा फेंकें।",
+        "choose_tree": "अनुमान लगाने के लिए चिह्नित पेड़ चुनें।",
+        "pass_turn": "बारी छोड़ें",
+        "village": "गाँव",
+        "castle": "महल",
+        "tree_number": "पेड़ {n}",
+        "space_number": "खाना {n}",
+        "last_advance": "{name} ने {roll} फेंका → खाना {n}।",
+        "last_peek": "{name} ने {roll} फेंका → पेड़ {n}।",
+        "last_castle": "{name} ने {roll} फेंका और महल पहुँचा।",
+        "last_overshoot": "{name} ने {roll} फेंका और {n} पर रहा।",
+        "last_pass": "{name} ने महल में बारी छोड़ी।",
+        "last_wrong": "{name} का अनुमान गलत था। वापस गाँव।",
+        "last_correct": "पेड़ {n} के नीचे ख़ज़ाना मिला!",
+        "turn_limit": "ड्रॉ · 400 बारियाँ पूरी हुईं।"
       }
     },
     "pt": {
       "display_name": "Enchanted Forest",
       "short_description": "Enchanted Forest: percorra o caminho da floresta, espreite sob as árvores do tesouro, e seja o primeiro a dizer ao rei onde o seu tesouro se esconde.",
       "game_logic_rules": "Doze tesouros estão escondidos, um sob cada uma das doze árvores do tesouro do caminho — as árvores nas casas 2, 4, 6 e assim por diante até à 24 — e o rei anuncia que tesouro procura. Na sua vez, role e avance esse número de casas em direção ao castelo na casa 25; uma rolagem que o levasse além do castelo deixa-o onde está. Se cair numa árvore, aprende em privado que tesouro jaz sob ela. Chegue ao castelo e, na sua vez, pode, em vez de rolar, anunciar uma árvore: se o tesoro que o rei procura estiver sob ela, vence de imediato; se não, é enviado de volta à aldeia na casa 0. Se passarem 400 turnos, o jogo é empate.",
-      "game_ui_rules": "O tabuleiro mostra a casa de cada um, o tesouro que o rei procura, e as árvores que espreitou — só você vê os seus achados. No castelo, os botões deixam-no nomear uma árvore.",
+      "game_ui_rules": "Na sua vez, role o dado para seguir a trilha numerada. Pare numa árvore para ver em segredo o símbolo do tesouro. No castelo, toque numa árvore destacada para responder ou escolha Passar. Encontre o tesouro do rei para vencer.",
       "tutorial_strings": {
         "A wrong announcement at the castle walks you all the way home.": "Um anúncio errado no castelo fá-lo voltar a pé para casa.",
         "How to play": "Como jogar"
@@ -972,17 +1172,31 @@
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
         "target_label": "O rei procura {thing}",
-        "title": "Enchanted Forest",
         "waiting_for": "Aguardando {name}.",
         "wins": "{name} vence!",
-        "your_move": "Sua vez."
+        "active_turn": "Sua vez · {name}",
+        "roll_forward": "Role o dado para explorar.",
+        "choose_tree": "Toque numa árvore destacada para responder.",
+        "pass_turn": "Passar",
+        "village": "Vila",
+        "castle": "Castelo",
+        "tree_number": "Árvore {n}",
+        "space_number": "Casa {n}",
+        "last_advance": "{name} tirou {roll} → casa {n}.",
+        "last_peek": "{name} tirou {roll} → árvore {n}.",
+        "last_castle": "{name} tirou {roll} e chegou ao castelo.",
+        "last_overshoot": "{name} tirou {roll} e ficou na casa {n}.",
+        "last_pass": "{name} passou a vez no castelo.",
+        "last_wrong": "{name} errou e voltou à vila.",
+        "last_correct": "Tesouro encontrado sob a árvore {n}!",
+        "turn_limit": "Empate · 400 turnos jogados."
       }
     },
     "zh": {
       "display_name": "魔法森林",
       "short_description": "魔法森林：沿着林间小路前行，偷看宝藏树下的东西，率先告诉国王他的宝藏藏在哪里。",
       "game_logic_rules": "十二件宝藏被藏了起来，沿途十二棵宝藏树下各藏一件——宝藏树位于第 2、4、6 格，以此类推直到第 24 格——国王会宣布他要寻找哪件宝藏。轮到你时，掷骰子并朝位于第 25 格的城堡前进相应格数；若掷出的点数会让你越过城堡，你就留在原地。落在树上，你就能私下得知树下藏的是哪件宝藏。到达城堡后，在你的回合中可以不掷骰子，转而宣布一棵树：如果国王寻找的宝藏就在那棵树下，你立即获胜；如果不在，你会被送回位于第 0 格的村庄。若 400 个回合过去，则平局。",
-      "game_ui_rules": "棋盘显示每个人的位置、国王寻找的宝藏，以及你偷看过的树——只有你能看到自己的发现。在城堡处，按钮可以让你说出一棵树。",
+      "game_ui_rules": "轮到你时，掷骰子沿编号小路前进。停在树上时，只有你能看到它的宝藏图案。在城堡，点按高亮的树来猜测，或选择跳过。找到国王要的宝藏即可获胜。",
       "tutorial_strings": {
         "A wrong announcement at the castle walks you all the way home.": "在城堡宣布错误，你就得一路走回家。",
         "How to play": "玩法"
@@ -998,10 +1212,24 @@
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
         "target_label": "国王在寻找{thing}",
-        "title": "魔法森林",
         "waiting_for": "等待{name}。",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了。"
+        "active_turn": "轮到你了 · {name}",
+        "roll_forward": "掷骰子探索小路。",
+        "choose_tree": "点按一棵高亮的树来猜测。",
+        "pass_turn": "跳过",
+        "village": "村庄",
+        "castle": "城堡",
+        "tree_number": "{n} 号树",
+        "space_number": "{n} 号格",
+        "last_advance": "{name} 掷出 {roll} 点，走到 {n} 号格。",
+        "last_peek": "{name} 掷出 {roll} 点，走到 {n} 号树。",
+        "last_castle": "{name} 掷出 {roll} 点，到达城堡。",
+        "last_overshoot": "{name} 掷出 {roll} 点，留在 {n} 号格。",
+        "last_pass": "{name} 在城堡跳过了回合。",
+        "last_wrong": "{name} 猜错了，返回村庄。",
+        "last_correct": "在 {n} 号树下找到了宝藏！",
+        "turn_limit": "平局 · 已进行 400 回合。"
       }
     }
   },
@@ -1010,8 +1238,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 635,
-      "height": 795
+      "width": 560,
+      "height": 650
     },
     "boards": [
       {
@@ -1019,145 +1247,95 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 635,
-        "height": 795,
-        "color": "#29483e",
-        "line_color": "#57778c"
+        "width": 560,
+        "height": 650,
+        "color": "#213f35",
+        "line_color": "#a6b698"
       }
     ],
     "piece_types": {
-      "glyph": {
-        "shape": "rect",
-        "width": 51,
-        "height": 51,
-        "color": "#e4c89b",
-        "font_size": 30,
-        "text_color": "#293548"
-      },
-      "keyboard": {
-        "shape": "rect",
-        "width": 47,
-        "height": 47,
-        "color": "#b7cfe0",
-        "font_size": 28,
-        "text_color": "#293548"
-      },
-      "object": {
-        "shape": "rect",
-        "width": 66,
-        "height": 66,
-        "color": "#e4d4ab",
-        "font_size": 39,
-        "text_color": "#293548"
-      },
       "waypoint": {
         "shape": "circle",
-        "width": 36,
+        "width": 34,
         "height": 36,
-        "color": "#a8b7a4",
-        "font_size": 21,
-        "text_color": "#263138"
+        "color": "#adc0a9",
+        "text_color": "#1c3127",
+        "font_size": 21
       },
       "tree": {
-        "shape": "circle",
-        "width": 46,
+        "shape": "rect",
+        "width": 64,
         "height": 46,
-        "color": "#48755f",
-        "font_size": 27,
-        "text_color": "#fce4b6"
+        "color": "#447560",
+        "text_color": "#fff6dd",
+        "font_size": 26
       },
-      "castle": {
+      "guess_tree": {
         "shape": "rect",
-        "width": 46,
-        "height": 46,
-        "color": "#d3b384",
-        "font_size": 27,
-        "text_color": "#293548"
+        "width": 70,
+        "height": 52,
+        "color": "#ffdb8f",
+        "text_color": "#241a0f",
+        "font_size": 27
       },
-      "slot_a": {
+      "winning_tree": {
         "shape": "rect",
-        "width": 49,
-        "height": 49,
-        "color": "#43596e",
-        "font_size": 29,
-        "text_color": "#231f27"
+        "width": 70,
+        "height": 52,
+        "color": "#bce7a0",
+        "text_color": "#20350d",
+        "font_size": 27
       },
-      "slot_b": {
+      "landmark": {
         "shape": "rect",
-        "width": 49,
-        "height": 49,
-        "color": "#3a5065",
-        "font_size": 29,
-        "text_color": "#231f27"
+        "width": 54,
+        "height": 48,
+        "color": "#c9a778",
+        "text_color": "#2e2015",
+        "font_size": 25
       },
-      "atom": {
-        "shape": "rect",
-        "width": 49,
-        "height": 49,
-        "color": "#dd917e",
-        "font_size": 29,
-        "text_color": "#233140"
-      },
-      "mark": {
-        "shape": "rect",
-        "width": 49,
-        "height": 49,
-        "color": "#efd1a0",
-        "font_size": 29,
-        "text_color": "#233140"
-      },
-      "edge": {
+      "treasure": {
         "shape": "circle",
-        "width": 32,
-        "height": 32,
-        "color": "#6d8a9f",
-        "font_size": 19,
-        "text_color": "#202d38"
-      },
-      "observed": {
-        "shape": "circle",
-        "width": 33,
-        "height": 33,
-        "color": "#e4cf99",
-        "font_size": 19,
-        "text_color": "#233140"
+        "width": 34,
+        "height": 34,
+        "color": "#fff1cb",
+        "text_color": "#2e2015",
+        "font_size": 23
       },
       "pawn_0": {
         "shape": "circle",
-        "width": 21,
+        "width": 19,
         "height": 21,
         "color": "#f5bd7c",
-        "font_size": 12,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "font_size": 13
       },
       "pawn_1": {
         "shape": "circle",
-        "width": 21,
+        "width": 19,
         "height": 21,
         "color": "#92cbe2",
-        "font_size": 12,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "font_size": 13
       },
       "pawn_2": {
         "shape": "circle",
-        "width": 21,
+        "width": 19,
         "height": 21,
-        "color": "#b8aae0",
-        "font_size": 12,
-        "text_color": "#231f27"
+        "color": "#d8c2ff",
+        "text_color": "#231f27",
+        "font_size": 13
       },
       "pawn_3": {
         "shape": "circle",
-        "width": 21,
+        "width": 19,
         "height": 21,
-        "color": "#d7908a",
-        "font_size": 12,
-        "text_color": "#231f27"
+        "color": "#ffafa5",
+        "text_color": "#231f27",
+        "font_size": 13
       }
     },
     "strings": {
-      "title": "Enchanted Forest",
-      "your_move": "Your move.",
       "waiting_for": "Waiting for {name}.",
       "wins": "{name} wins!",
       "go_word": "Roll",
@@ -1169,8 +1347,24 @@
       "draw": "It's a draw.",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed"
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "active_turn": "Your turn · {name}",
+      "roll_forward": "Roll to explore the trail.",
+      "choose_tree": "Tap a highlighted tree to guess.",
+      "pass_turn": "Pass",
+      "village": "Village",
+      "castle": "Castle",
+      "tree_number": "Tree {n}",
+      "space_number": "Space {n}",
+      "last_advance": "{name} rolled {roll} → space {n}.",
+      "last_peek": "{name} rolled {roll} → tree {n}.",
+      "last_castle": "{name} rolled {roll} and reached the castle.",
+      "last_overshoot": "{name} rolled {roll} and stayed at {n}.",
+      "last_pass": "{name} passed at the castle.",
+      "last_wrong": "{name} guessed wrong and returned to the village.",
+      "last_correct": "Treasure found under tree {n}!",
+      "turn_limit": "Draw · 400 turns played."
     },
-    "ui_code": "const BOARD = {\"mode\": \"forest\", \"items\": [\"🍎\", \"⚽\", \"🧤\", \"🔑\", \"📕\", \"✏️\", \"🧸\", \"☂️\", \"🥄\", \"🧦\", \"🧢\", \"🪥\", \"🍋\", \"🍌\", \"🎸\", \"📎\", \"🧲\", \"🥕\", \"🔔\", \"🎲\", \"🪁\", \"🪮\", \"🧵\", \"🖍\"], \"treasures\": [\"♛\", \"♜\", \"◇\", \"⚿\", \"♫\", \"◉\", \"◆\", \"⚔\", \"♟\", \"▤\", \"♪\", \"✦\"]};\nconst WORDS = {\"title\": \"Enchanted Forest\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"pos_label\": \"{name}: {n}\", \"item_names\": \"the crown|the goblet|the ring|the key|the harp|the mirror|the jewel|the sword|the bell|the book|the flute|the wand\", \"target_label\": \"The king seeks {thing}\", \"saw_label\": \"Under the tree at {n}: {thing}\", \"announce_label\": \"Announce the tree at {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const ghost = mode === 'ghost';\n    const memory = mode === 'memory';\n    const forest = mode === 'forest';\n    const seat = view.to_move ?? view.seat;\n    const active = state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const over = state.status === 'over' || view.over || view.winner != null || view.draw || view.winners?.length;\n    const key = state.move_count + ':' + seat;\n    let selected = active && previous?.key === key ? previous.selected : [];\n    let guessing = active && previous?.key === key ? previous.guessing : false;\n    let answer = active && previous?.key === key ? previous.answer : '';\n    if (active && input?.type === 'change' && input.id === 'word') answer = String(input.value).slice(0,30);\n    if (active && event === 'guess_mode') guessing = true;\n    if (event === 'cancel_guess') {\n      guessing = false;\n      selected = [];\n    }\n    const pick = /^(?:guess_cell|recall)_(\\d+)$/.exec(event);\n    if (active && pick && (memory || guessing)) {\n      const index = Number(pick[1]);\n      if (selected.includes(index)) selected = selected.filter(item=>item!==index);\n      else if (selected.length < (memory ? 8 : 4)) selected = [...selected,index];\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_, name)=>args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0,14).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f2e9df') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id,type,x,y,text,chosen=false,aria_label) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,...(aria_label ? {aria_label} : {}),\n    });\n    const target = (id,x,y,aria_label,move,size=44) => {\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#eedfa466',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    label('heading',t('title'),24,18,32);\n    if (ghost) {\n      const puzzle = view.challenge;\n      const status = over ? t('player_wins',{name:names[view.winner]}) :\n        puzzle ? active ? t('challenged',{name:names[puzzle.by]}) : t('waiting_answer',{name:names[seat]}) :\n          active ? t(view.fragment ? 'your_turn':'your_turn_first') : t('waiting',{name:names[seat]});\n      label('status',status,24,60,17,'#c8d8ef');\n      label('round',t('meta',{round:view.round}),24,96,16,'#ecce96');\n      view.letters.forEach((amount,i)=>{\n        const x = 27 + (i%3)*208, y=134+Math.floor(i/3)*52;\n        label('player_'+i,names[i],x,y,16,i===seat ? '#f7d99c':'#d1e1e7');\n        label('tally_'+i,'GHOST'.slice(0,amount).padEnd(5,'·'),x,y+22,19,amount===5 ? '#e99b91':'#bdcedb');\n      });\n      const word = view.fragment.toUpperCase();\n      if (word.length) {\n        const visible = word.length > 20 ? '…' + word.slice(-19) : word;\n        Array.from(visible).forEach((chr,i)=>piece('fragment_'+i,'glyph',\n          42+(i%10)*60,285+Math.floor(i/10)*58,chr));\n      } else label('empty',t('empty_fragment'),25,272,18,'#c8d8ef');\n      if (view.last) {\n        const last = view.last;\n        label('last',t('last_'+last.reason,{name:names[last.loser],word:last.word}),24,397,16,'#ecce96');\n      }\n      if (active && !over && puzzle) {\n        scene.controls.push({id:'word',kind:'text',label:t('word_placeholder'),value:answer});\n        control('answer',t('answer'),{word:answer.trim()},!/^[a-z]{1,30}$/i.test(answer.trim()));\n        control('give_up',t('give_up'),{give_up:true});\n      } else if (active && !over) {\n        Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ').forEach((chr,i)=>{\n          const x=46+(i%9)*67, y=455+Math.floor(i/9)*54;\n          piece('letter_'+chr,'keyboard',x,y,chr);\n          target('write_'+chr.toLowerCase(),x,y,chr,{letter:chr.toLowerCase()});\n        });\n        if (word.length) control('challenge',t('challenge'),{challenge:true});\n      }\n    } else if (memory) {\n      const showing = view.tray.length > 0;\n      const winners = view.winners.map(i=>names[i]).join(' · ');\n      const status = over ? t('winners',{names:winners}) : showing ?\n        t('memorize') : active ? t('recall_prompt') : t('turn',{name:names[seat]});\n      label('status',status,24,62,19,'#c8d8ef');\n      view.scores.forEach((score,i)=>{\n        const x=25+(i%4)*154, y=110+47*Math.floor(i/4);\n        label('player_'+i,names[i],x,y,15,i===seat ? '#f7d99c':'#d1e1e7');\n        if (score>=0) label('points_'+i,t('points',{n:score}),x,y+18,14,'#c8d8ef');\n      });\n      if (showing) {\n        view.tray.forEach((item,i)=>piece('object_'+i,'object',82+(i%4)*151,310+Math.floor(i/4)*100,BOARD.items[item]));\n        if (active && !over) control('ready',t('ready'),{ready:true});\n      } else if (active && !over) {\n        BOARD.items.forEach((icon,i)=>{\n          const x=70+(i%6)*102, y=282+Math.floor(i/6)*83;\n          piece('object_'+i,'object',x,y,icon,selected.includes(i));\n          target('recall_'+i,x,y,icon,null,62);\n        });\n        label('selected',t('memory_count',{n:selected.length}),25,590,17,'#ecce96');\n        control('recall_submit',t('recall'),{recall:selected});\n      }\n    } else if (forest) {\n      const items = t('item_names').split('|');\n      const symbols = BOARD.treasures;\n      const known = new Map(view.seen);\n      const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n        active ? t('your_move') : t('waiting_for',{name:names[seat]});\n      label('status',status,24,60,19,'#c8d8ef');\n      label('target',t('target_label',{thing:items[view.target]}),24,98,19,'#f0d294');\n      const coords = i => [73+(Math.floor(i/6)%2 ? 5-i%6 : i%6)*98,175+Math.floor(i/6)*96];\n      scene.paths.push({id:'trail',points:Array.from({length:26},(_,i)=>{\n        const [x,y] = coords(i); return {x,y};\n      }),width:6,color:'#a5aa7a'});\n      for (let i=0;i<26;i++){\n        const [x,y]=coords(i);\n        const tree = i>=2 && i<=24 && i%2===0;\n        piece('step_'+i,tree?'tree':i===25?'castle':'waypoint',x,y,\n          known.has(i) ? symbols[known.get(i)] : tree ? '♠' : i===25 ? '♜' : String(i));\n      }\n      view.pos.forEach((cell,i)=>{\n        const [x,y]=coords(cell);\n        piece('pawn_'+i,'pawn_'+i,x-19+i*12,y+24,String(i+1));\n      });\n      if (active && !over) for (const move of view.options) {\n        if (move.go) control('roll',t('go_word'),move);\n        else {\n          const [x,y]=coords(move.announce);\n          target('tree_'+move.announce,x,y,t('announce_label',{n:move.announce}),move);\n        }\n      }\n      const clues = [...known.entries()];\n      clues.forEach(([cell,treasure],i)=>label('clue_'+cell,t('saw_label',{n:cell,thing:items[treasure]}),\n        24+(i%2)*311,645+Math.floor(i/2)*22,14,'#e2e2c1'));\n    } else {\n      const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n        active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n      label('status',status,24,61,18,'#c8d8ef');\n      label('hint',t(guessing ? 'guess_hint':'fire_hint'),24,92,15,'#ecce96');\n      label('ray_count',t('rays_count',{count:view.history.length}),24,124,16,'#c8d8ef');\n      const name = i => 'ABCDEFGH'[i%8]+(8-Math.floor(i/8));\n      for (let i=0;i<64;i++){\n        const x=131+i%8*52, y=218+Math.floor(i/8)*52;\n        const atom = view.atoms?.includes(i);\n        const picked = selected.includes(i);\n        piece('square_'+i,atom ? 'atom' : picked ? 'mark' : (i+Math.floor(i/8))%2?'slot_a':'slot_b',\n          x,y,atom ? '✦' : picked ? '×' : '',picked,t(atom ? 'atom_revealed':'square',{name:name(i)}));\n        if (active && !over && guessing) target('guess_cell_'+i,x,y,t('guess_pick',{name:name(i)}),null,43);\n      }\n      const observed = new Map();\n      const pairs = new Map();\n      for (const shot of view.history) {\n        const {entry,outcome} = shot;\n        if (outcome.kind==='exit') {\n          const link = [entry,outcome.exit].sort((a,b)=>a-b).join(':');\n          if (!pairs.has(link)) pairs.set(link,String(pairs.size+1));\n          const tag = pairs.get(link);\n          observed.set(entry,tag);\n          observed.set(outcome.exit,tag);\n        } else observed.set(entry,outcome.kind==='hit'?'×':'↶');\n      }\n      const fired = view.history.map(shot=>shot.entry);\n      for (let i=0;i<32;i++){\n        const offset=(i%8)*52, side=Math.floor(i/8);\n        const [x,y]=[[131+offset,163],[548,218+offset],[131+offset,634],[76,218+offset]][side];\n        piece('edge_'+i,observed.has(i)?'observed':'edge',x,y,observed.get(i)??['↓','←','↑','→'][side]);\n        if (active && !over && !guessing && !fired.includes(i))\n          target('fire_'+i,x,y,t('fire_entry',{entry:i+1}),{fire:i},34);\n      }\n      if (active && !over && !guessing) control('guess_mode',t('guess_button'));\n      if (active && !over && guessing) {\n        control('confirm_guess',t('confirm_guess',{count:selected.length}),{guess:selected},selected.length!==4);\n        control('cancel_guess',t('cancel'));\n      }\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene,local_state:{key,selected,guessing,answer},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"pos_label\": \"{name}: {n}\", \"item_names\": \"the crown|the goblet|the ring|the key|the harp|the mirror|the jewel|the sword|the bell|the book|the flute|the wand\", \"target_label\": \"The king seeks {thing}\", \"saw_label\": \"Under the tree at {n}: {thing}\", \"announce_label\": \"Announce the tree at {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"active_turn\": \"Your turn · {name}\", \"roll_forward\": \"Roll to explore the trail.\", \"choose_tree\": \"Tap a highlighted tree to guess.\", \"pass_turn\": \"Pass\", \"village\": \"Village\", \"castle\": \"Castle\", \"tree_number\": \"Tree {n}\", \"space_number\": \"Space {n}\", \"last_advance\": \"{name} rolled {roll} → space {n}.\", \"last_peek\": \"{name} rolled {roll} → tree {n}.\", \"last_castle\": \"{name} rolled {roll} and reached the castle.\", \"last_overshoot\": \"{name} rolled {roll} and stayed at {n}.\", \"last_pass\": \"{name} passed at the castle.\", \"last_wrong\": \"{name} guessed wrong and returned to the village.\", \"last_correct\": \"Treasure found under tree {n}!\", \"turn_limit\": \"Draw · 400 turns played.\"};\n\nconst TREASURE_ICONS = [\"👑\", \"🏆\", \"💍\", \"🔑\", \"♫\", \"🪞\", \"💎\", \"⚔\", \"🔔\", \"📖\", \"♪\", \"✦\"];\nconst PAWN_COLORS = [\"#f5bd7c\", \"#92cbe2\", \"#d8c2ff\", \"#ffafa5\"];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const { view } = state;\n    const t = (key, args = {}) => (state.strings?.[key] ?? WORDS[key])\n      .replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 13).join(''));\n    const seat = view.seat;\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === seat;\n    const options = active ? view.options : [];\n    const guesses = new Map(options.filter(move => !move.go).map(move => [move.announce, move]));\n    const roll = options.find(move => move.go);\n    const known = new Map(view.seen);\n    const items = t('item_names').split('|');\n    const scene = { labels: [], pieces: [], controls: [], paths: [] };\n    const label = (id, text, x, y, font_size, color = '#fff6dd') =>\n      scene.labels.push({ id, text, x, y, font_size, color });\n    const piece = (id, type, x, y, props = {}) =>\n      scene.pieces.push({ id, type, board: 'main', position: { x, y }, ...props });\n    const coords = space => {\n      const row = Math.floor(space / 6);\n      const column = space % 6;\n      return [55 + (row % 2 ? 5 - column : column) * 90, 205 + row * 82];\n    };\n\n    const winner = view.winner ?? state.outcome?.winner_indices?.[0];\n    const turnName = { name: names[seat] };\n    const status = over\n      ? winner != null ? t('wins', { name: names[winner] }) : t(view.draw ? 'turn_limit' : 'draw')\n      : t(active ? 'active_turn' : 'waiting_for', turnName);\n    label('status', status, 24, 17, 30);\n    piece('treasure_to_find', 'treasure', 45, 73, { text: TREASURE_ICONS[view.target] });\n    label('request', t('target_label', { thing: items[view.target] }), 76, 59, 24, '#f9da96');\n    if (active) {\n      label('prompt', t(guesses.size ? 'choose_tree' : 'roll_forward'), 24, 94, 21);\n    }\n\n    const last = view.last;\n    const correctTree = last?.kind === 'correct' ? last.space : null;\n    if (last) {\n      const args = { name: names[last.seat], roll: last.roll, n: last.space };\n      label('last_move', t('last_' + last.kind, args), 24, 123, 19, '#d3e9df');\n      if (last.kind === 'peek' && last.seat === view.your_seat && known.has(last.space)) {\n        label('private_clue', t('saw_label', { n: last.space, thing: items[known.get(last.space)] }),\n          24, 150, 19, '#f9da96');\n      }\n    }\n\n    scene.paths.push({\n      id: 'trail',\n      points: Array.from({ length: 26 }, (_, space) => {\n        const [x, y] = coords(space);\n        return { x, y };\n      }),\n      width: 6,\n      color: '#a6b698',\n    });\n    for (let space = 0; space <= 25; space++) {\n      const [x, y] = coords(space);\n      const tree = space > 0 && space % 2 === 0;\n      const clue = space === correctTree ? view.target : known.get(space);\n      const type = guesses.has(space) ? 'guess_tree' : space === correctTree ? 'winning_tree'\n        : tree ? 'tree' : space === 0 || space === 25 ? 'landmark' : 'waypoint';\n      const ariaLabel = t(space === 0 ? 'village' : space === 25 ? 'castle' : tree\n        ? guesses.has(space) ? 'announce_label' : 'tree_number' : 'space_number', { n: space });\n      piece('step_' + space, type, x, y, {\n        text: String(space),\n        aria_label: clue === undefined ? ariaLabel : ariaLabel + ' · ' + items[clue],\n        ...(guesses.has(space) ? { actions: ['tap'] } : {}),\n      });\n      if (clue !== undefined) {\n        piece('find_' + space, 'treasure', x + 24, y - 17, { text: TREASURE_ICONS[clue] });\n      }\n    }\n    label('start', t('village'), 22, 171, 17);\n    label('destination', t('castle'), 194, 525, 17);\n\n    view.pos.forEach((space, i) => {\n      const [x, y] = coords(space);\n      const row = 591 + Math.floor(i / 2) * 32;\n      const column = 42 + (i % 2) * 262;\n      piece('pawn_' + i, 'pawn_' + i, x - 30 + i * 20, y + 32, {\n        text: String(i + 1), selected: !over && seat === i,\n        aria_label: t('pos_label', { name: names[i], n: space }),\n      });\n      piece('legend_' + i, 'pawn_' + i, column, row + 11, { text: String(i + 1) });\n      label('player_' + i, names[i], column + 18, row, 20, PAWN_COLORS[i]);\n    });\n\n    if (roll) {\n      scene.controls.push({ id: 'roll', kind: 'button', label: t(guesses.size ? 'pass_turn' : 'go_word') });\n    }\n    const id = message.event?.type === 'tap' ? message.event.id : '';\n    const tree = /^step_(\\d+)$/.exec(id);\n    const move = id === 'roll' ? roll : tree ? guesses.get(Number(tree[1])) : undefined;\n    return { scene, ...(move ? { make_move: move } : {}) };\n  },\n};\n"
   }
 }

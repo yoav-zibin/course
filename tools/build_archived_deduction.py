@@ -151,7 +151,13 @@ def rebuild(package, mode, reducer):
     if mode == "ghost":
         rebuild_ghost(package)
         return
-    height = {"memory":626, "forest":795, "box":677}[mode]
+    if mode == "forest":
+        presentation = package["declarative_ui"]
+        words = json.dumps(presentation["strings"], ensure_ascii=False)
+        source = (PACKAGES / "enchanted_forest_ui.js").read_text(encoding="utf-8")
+        presentation["ui_code"] = f"const WORDS = {words};\n\n" + source
+        return
+    height = {"memory":626, "box":677}[mode]
     english = package["declarative_ui"]["strings"]
     if mode == "memory":
         for i, locale in enumerate(LOCALES):
@@ -176,7 +182,7 @@ def rebuild(package, mode, reducer):
     }
     colors = ("#f5bd7c", "#92cbe2", "#b8aae0", "#d7908a")
     types.update({f"pawn_{i}": piece("circle", 21, color) for i,color in enumerate(colors)})
-    base = "#29483e" if mode == "forest" else "#26394d"
+    base = "#26394d"
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1, "viewport": {"width": 635, "height": height},
         "boards": [{"id":"main","kind":"free","x":0,"y":0,"width":635,"height":height,

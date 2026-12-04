@@ -8830,3 +8830,23 @@ unavailable actions, and shows the resource bonus in the final totals.
 Tied leaders share the win in the official match result.
 [Ravensburger's tabletop rules, hosted by Rio Grande Games](https://www.riograndegames.com/wp-content/uploads/2013/02/Asara-Rules-RB.pdf#page=1)
 describe the four-year game with buyer cards and tower sections.
+
+### Enchanted Forest v2
+
+Export [pinned v1](https://buildplay.fun/games/8f88d427-679c-4b31-8f6c-507a9064b644/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from
+[the v1 authoring package](https://github.com/yoav-zibin/course/blob/c61a36790be5584f2ef957332d51636f86be38e6/games/declarative/enchanted_forest.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[enchanted-forest-v1.patch](enchanted-forest-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the UI in the [authoring package](../declarative/enchanted_forest.json)
+with `python3 tools/build_archived_deduction.py enchanted_forest`.
+
+BuildPlay's two- to four-player variant uses one forward-only die, twelve
+trees, exact arrival at the castle, one correct guess to win, and a 400-turn
+draw. The board shows whose turn it is, the king's target, numbered trees,
+private finds, castle actions, and the last move. Overshoots leave the pawn
+and private discoveries in place. A wrong guess sends the pawn home without
+revealing the tree. [Ravensburger’s Enchanted Forest rulebook](https://product-files.ravensburger.cloud/manuals/663422.pdf)
+· [Ravensburger’s Sagaland rulebook](https://product-files.ravensburger.cloud/manuals/664387.pdf)
