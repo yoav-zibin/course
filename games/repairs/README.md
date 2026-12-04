@@ -3,6 +3,20 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### 4 player chess, Ninety-Nine, Sniff, Bergen
+
+- **4 player chess v8.** Export [version 7](https://buildplay.fun/games/9ec4c247-3a06-4099-a529-7912e53f31fa/versions/7) as `server.js`, `unit_tests.json`.
+  Apply [four-player-chess-v7-player-repair.patch](four-player-chess-v7-player-repair.patch). Persist and enforce the acting seat in each match.
+- **Ninety-Nine v2.** Export [version 1](https://buildplay.fun/games/9679551f-f640-43fe-8a08-d7a7116e4404/versions/1) as `ui.js`.
+  Apply [ninety-nine-trick-v1-player-repair.patch](ninety-nine-trick-v1-player-repair.patch). Explain the three-card bid on the opening board and confirm the selected cards.
+- **Sniff v8.** Export [version 7](https://buildplay.fun/games/caf68880-25a8-45b7-b109-19426ebec7b0/versions/7) as `boards.json`, `server.js`, `ui.js`, `unit_tests.json`, `viewport.json`.
+  Apply [sniff-v7-player-repair.patch](sniff-v7-player-repair.patch). Display the main domino line and sniff side tiles, and move Cancel clear of the prompt.
+- **Bergen v10.** Export [version 9](https://buildplay.fun/games/b78abbca-59bd-444e-8d5c-034b4432d402/versions/9) as `ui.js`.
+  Apply [bergen-v9-player-repair.patch](bergen-v9-player-repair.patch). Distinguish total stock from drawable tiles, keeping the two reserves visible in the count.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Trouble Ledger v3
 
 Export [pinned v2](https://buildplay.fun/games/356fad5b-442f-446b-a924-0832ebdc8348/versions/2)
