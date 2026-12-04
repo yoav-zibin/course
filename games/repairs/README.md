@@ -34,6 +34,24 @@ shuffles the discard pile before drawing. The board highlights mandatory
 card choices, marks choices that cause a bust, and shows each bank's points
 and card count. [Mayday Games rulebook](https://cdn.shopify.com/s/files/1/1098/0948/files/DMD_Rulebook.pdf?14247438916855222815=)
 
+### Dominion: Dark Ages v2
+
+Export [version 1](https://buildplay.fun/games/2dbee60c-cf14-4d97-a5d7-b475455ee65f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` from `game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`,
+`translations.json` without synthesized English, and `unit_tests.json` from
+the version’s stored import package. Use sorted two-space UTF-8 JSON and one
+trailing newline per file. Apply [dominion-dark-ages-v1.patch](dominion-dark-ages-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+BuildPlay keeps its fixed eight-pile supply, Shelter starts, automatic
+treasure accounting, simplified action effects, and 30-turn limit per player.
+Played action cards stay in play through cleanup. The board groups identical
+cards, highlights authoritative purchases, and shows the last accepted move
+and the final scores. [Rio Grande Games’ Dominion rulebook](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf)
+and [Dark Ages rulebook](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-DarkAges.pdf)
+describe the tabletop game.
+
 ### Dominion: Adventures v2
 
 Export [version 1](https://buildplay.fun/games/ccc9d64a-91f6-4f35-ad19-c3f1a7f120d4/versions/1)
