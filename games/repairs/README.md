@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hanamikoji v4
+
+Export [pinned v3](https://buildplay.fun/games/e7d619e6-42fa-4822-b237-fb379a74301e/versions/3)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON and one final LF per file. Apply
+[hanamikoji-portal-v3.patch](hanamikoji-portal-v3.patch) with `patch -p1 --fuzz=0`.
+Restore `ui.js` as `declarative_ui.ui_code` in the merged package.
+
+This record uses seat one to open, gives the next opening to the seat with
+fewer charm points (alternating on ties), and caps the match at 20 rounds.
+The four actions, persistent favor and victory thresholds come from
+[EmperorS4's Hanamikoji](https://en.emperors4.com/game/hanamikoji).
+The compact table shows gift counts by seat and item, favor holders, legal
+hand selections, pair membership and the final scoring reason. The rules
+reject malformed two-pair submissions through the normal invalid-move path.
+
 ### Ristikontra v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/24c6d58d-22e0-40dd-80b1-4cefd958a872/versions/1)
