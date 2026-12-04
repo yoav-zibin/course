@@ -364,6 +364,34 @@ def test_a_player_deletes_a_match_for_everyone(api: Api) -> None:
     assert api.ok("GET", "/matches", as_user=bob) == []
 
 
+def test_bulk_remove_keeps_match_specific_permissions_and_rejects_stale_selections(api: Api) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game_id = api.new_game(owner=alice)
+    hosted = api.new_match(owner=alice, game_id=game_id)
+    joined = api.new_match(owner=bob, game_id=game_id, joiners=[alice])
+    outsider = api.new_match(owner=bob, game_id=game_id)
+    ongoing = api.new_match(owner=alice, game_id=game_id, joiners=[bob], start=True)
+    finished = api.new_match(owner=bob, game_id=game_id, joiners=[alice], start=True)
+    api.move(finished, as_user=bob, next_turn=None)
+    ids = [hosted, joined, outsider, ongoing, finished]
+    matches = [{"id": i, "updated_at": api.ok("GET", f"/matches/{i}")["updated_at"]} for i in ids]
+    stale = {"id": hosted, "updated_at": "2000-01-01T00:00:00Z"}
+    assert api.ok("POST", "/matches/bulk-remove", as_user=alice, json={"matches": [stale]}) == [
+        {"id": hosted, "removed": False, "hide_permanently": False},
+    ]
+    rows = api.ok("POST", "/matches/bulk-remove", as_user=alice, json={"matches": matches})
+    assert [(r["id"], r["removed"], r["hide_permanently"]) for r in rows] == [
+        (hosted, True, True), (joined, True, False), (outsider, False, False),
+        (ongoing, False, False), (finished, True, True),
+    ]
+    assert api.request("GET", f"/matches/{hosted}").status_code == 404
+    assert api.ok("GET", f"/matches/{ongoing}")["status"] == "ongoing"
+    assert {row["id"] for row in api.ok("GET", "/matches", as_user=bob)} == {
+        joined, outsider, ongoing, finished,
+    }
+    assert {row["id"] for row in api.ok("GET", "/matches", as_user=alice)} == {ongoing}
+
+
 def test_only_players_delete_and_players_only_hide_an_ended_match(api: Api) -> None:
     alice, bob, carol = (
         api.new_user("alice"),

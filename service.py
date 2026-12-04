@@ -4771,6 +4771,25 @@ class GamePlatform:
         self._schedule_computer_moves(saved)
         return self._store.get_match(match.id) or saved
 
+    def remove_confirmed_match(self, *, caller_id: str, match_id: str,
+                               updated_at: dt.datetime) -> bool:
+        """Remove an unchanged selection, returning whether to hide it locally."""
+        with self._lock:
+            match = self._get_match(match_id)
+            self._check_match_viewer(match, caller_id)
+            if match.updated_at != updated_at:
+                raise ConflictError("the match changed after selection")
+            if match.effective_match_kind != "multiplayer" or match.status == "over":
+                self.delete_match(caller_id=caller_id, match_id=match_id)
+                return True
+            if match.status != "waiting_for_players":
+                raise ConflictError("ongoing multiplayer matches require the normal leave action")
+            if match.matchmaking_elo_floor is None and match.owner_user_id == caller_id:
+                self.delete_match(caller_id=caller_id, match_id=match_id)
+                return True
+            self.leave_match(caller_id=caller_id, match_id=match_id)
+            return False
+
     def delete_match(self, *, caller_id: str, match_id: str) -> None:
         """A player may cancel a waiting or free match. Paid ongoing games
         use normal leaving/settlement, so deletion cannot bypass their payout

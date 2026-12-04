@@ -1147,13 +1147,16 @@ export class PortalStore {
   private async requestMatchAction(match: Match, action: string, body?: any) { const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&!match.can_accept_opponent_invite&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
   async matchAction(action: string, body?: any) { const match = this.state.selectedMatch; if (!match) throw new Error('Choose a match first'); return this.requestMatchAction(match,action,body); }
   async removePlayer(userId: string) { const match = this.state.selectedMatch; if (!match) return; const token = this.selection; const result = await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}/players/${encodeURIComponent(userId)}`); await this.cache(`/matches/${result.id}`, result); if (token === this.selection) this.patch({ selectedMatch: this.decorate(result) }); }
-  async archiveMatch(id: string, { deleted = false, hidePermanently = true, onlySynced = false }: { deleted?: boolean; hidePermanently?: boolean; onlySynced?: boolean } = {}) {
+  async archiveMatch(id: string, { deleted = false, hidePermanently = true, onlySynced = false, cloudOnly = false }: { deleted?: boolean; hidePermanently?: boolean; onlySynced?: boolean; cloudOnly?: boolean } = {}) {
     const guard = this.capture(), owner = this.identity(), token = this.selection;
     const archived=await this.repository.mutate(owner, data => {
       guard();
       // A turn may have been saved while the deletion-check GET was in flight.
       // Recheck under the storage lock before retiring a clean cloud mirror.
       if(onlySynced && (!data.local[id] || needsCloudSave(data.local[id]) || data.conflicts[id] || data.queues[id]?.length))return false;
+      if (cloudOnly && (data.local[id] || data.conflicts[id] || data.queues[id]?.length)) {
+        throw new Error(copyText('Sync or resolve pending actions before hiding this match.'));
+      }
       if (!deleted && !data.local[id] && (data.queues[id]?.length || data.conflicts[id] || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before hiding this match.'));
       const archives = hidePermanently ? data.archivedMatches : data.archives;
       archives.push({ id, match: data.local[id] || data.responses[`/matches/${id}`], moves: data.queues[id] || [], savedAt: new Date().toISOString() });
@@ -1172,13 +1175,46 @@ export class PortalStore {
     const progress = {done:0,total:targets.length,deleted:0,failures:0,running:true};
     this.patch({matchDeletion:progress});
     try {
-      const result = await deleteMatchesBulk(targets, {
+      const cloud = targets.filter(({match,local}) => typeof match.updated_at === 'string' &&
+        (local || match.status !== 'ongoing') &&
+        !this.data.local[match.id] && !this.data.queues[match.id]?.length && !this.data.conflicts[match.id]);
+      let serverProcessed = 0, serverDeleted = 0;
+      const handled = new Set<string>();
+      for (let offset=0;offset<cloud.length;offset+=12) {
+        const matches = cloud.slice(offset,offset+12)
+          .filter(({match})=>!this.data.local[match.id] && !this.data.queues[match.id]?.length && !this.data.conflicts[match.id])
+          .map(({match})=>({id:match.id,updated_at:match.updated_at}));
+        if (!matches.length) continue;
+        guard();
+        let results: {id:string;removed:boolean;hide_permanently:boolean}[];
+        try {
+          results = await this.request('POST','/matches/bulk-remove',{matches});
+        } catch (error) {
+          if (error instanceof ApiError && (error.status === 404 || error.status === 405)) break;
+          throw error;
+        }
+        guard();
+        const byId = new Map(results.map(row=>[row.id,row]));
+        for (const {id} of matches) {
+          handled.add(id);
+          serverProcessed++;
+          const result = byId.get(id);
+          if (!result?.removed) continue;
+          ++this.matchIndexRevision;
+          await this.archiveMatch(id,{deleted:true,hidePermanently:result.hide_permanently,cloudOnly:true});
+          guard();
+          serverDeleted++;
+        }
+        this.patch({matchDeletion:{...progress,done:serverProcessed}});
+      }
+      const result = await deleteMatchesBulk(targets.filter(({match})=>!handled.has(match.id)), {
         deleteLocal:id=>{guard();return this.deleteSinglePlayer(id);},
         leaveMatch:id=>{guard();return this.leaveMatch(id);},
-      }, (done,total)=>{guard();this.patch({matchDeletion:{...progress,done,total}});});
+      }, done=>{guard();this.patch({matchDeletion:{...progress,done:serverProcessed+done}});});
       guard();
-      this.patch({matchDeletion:{...progress,done:targets.length,deleted:result.deletedIds.length,
-        failures:result.failures.length,running:false}});
+      const deleted = serverDeleted + result.deletedIds.length;
+      this.patch({matchDeletion:{...progress,done:targets.length,deleted,
+        failures:targets.length-deleted,running:false}});
       await this.refresh(); guard();
     } catch (error) {
       guard();

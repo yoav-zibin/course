@@ -641,6 +641,21 @@ class RandomOpponentMatch(_Request):
     request_id: Annotated[str, Field(min_length=1, max_length=128)] | None = None
 
 
+class MatchRemovalTarget(_Request):
+    id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,128}$")]
+    updated_at: dt.datetime
+
+
+class MatchRemovalBatch(_Request):
+    matches: Annotated[list[MatchRemovalTarget], Field(min_length=1, max_length=12)]
+
+
+class MatchRemovalResult(BaseModel):
+    id: str
+    removed: bool
+    hide_permanently: bool = False
+
+
 class MatchCreate(_Request):
     model_config = _example({"game_id": ""})
 

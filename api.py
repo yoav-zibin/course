@@ -64,6 +64,8 @@ from game_platform.schemas import (
     InviteOut,
     InviteViewOut,
     MatchCreate,
+    MatchRemovalBatch,
+    MatchRemovalResult,
     SinglePlayerSync,
     FeedbackCreate,
     FeedbackOut,
@@ -1280,6 +1282,24 @@ def get_match_game(platform: Platform, match_id: str, caller_id: OptionalCallerI
 @router.delete("/matches/{match_id}", status_code=HTTPStatus.NO_CONTENT)
 def delete_match(platform: Platform, caller_id: CallerId, match_id: str) -> None:
     platform.delete_match(caller_id=caller_id, match_id=match_id)
+
+
+@router.post("/matches/bulk-remove")
+def remove_matches(platform: Platform, caller_id: CallerId,
+                   body: MatchRemovalBatch) -> list[MatchRemovalResult]:
+    results = []
+    unique = {target.id: target for target in body.matches}
+    # Commit each independently so a stale or unauthorized match does not
+    # roll back the rest of the player's confirmed selection.
+    for target in unique.values():
+        try:
+            hide = platform.remove_confirmed_match(
+                caller_id=caller_id, match_id=target.id, updated_at=target.updated_at)
+        except (ForbiddenError, NotFoundError, ConflictError, InvalidRequestError):
+            results.append(MatchRemovalResult(id=target.id, removed=False))
+        else:
+            results.append(MatchRemovalResult(id=target.id, removed=True, hide_permanently=hide))
+    return results
 
 
 @router.post("/matches/{match_id}/share", status_code=HTTPStatus.NO_CONTENT)
