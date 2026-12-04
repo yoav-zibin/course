@@ -41,6 +41,8 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+    outputs:
+      apk-artifact-id: ${{ steps.upload-apk.outputs.artifact-id }}
     env:
       BUILDPLAY_VARIANT: debug
       EXPO_PUBLIC_API_URL: https://buildplay.fun
@@ -84,7 +86,6 @@ jobs:
           BUILDPLAY_PERF_INPUT: ${{ github.workspace }}/BuildPlay.apk
         run: node --test "$GITHUB_WORKSPACE/tests/performance/release-size.test.mjs"
       - name: Enable emulator acceleration
-        id: android-kvm
         run: sudo chmod a+rw /dev/kvm
       - name: Test native file storage and launch standalone app
         uses: reactivecircus/android-emulator-runner@v2
@@ -102,26 +103,6 @@ jobs:
             adb shell svc data disable
             python3 scripts/native-smoke.py fun.buildplay.debug "$GITHUB_WORKSPACE/android-test-results"
             if [ -n "${BUILDPLAY_GOOGLE_SERVICES_FILE:-}" ]; then bash scripts/verify-native-analytics.sh android "$GITHUB_WORKSPACE/BuildPlay.apk" "${ANDROID_SERIAL:-emulator-5554}" "$GITHUB_WORKSPACE/android-test-results/analytics.json"; fi
-      - name: Check Android cold first draw
-        if: ${{ !cancelled() && steps.android-kvm.outcome == 'success' }}
-        env:
-          BUILDPLAY_PERF_PLATFORM: android
-          BUILDPLAY_PERF_INPUT: ${{ github.workspace }}/android-test-results/first-draw.json
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          # The fixed first-draw baseline was measured on API 35 x86_64.
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          avd-name: first-draw
-          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
-          script: |
-            mkdir -p "$(dirname "$BUILDPLAY_PERF_INPUT")"
-            serial="${ANDROID_SERIAL:-emulator-5554}"
-            adb -s "$serial" install --no-streaming "$GITHUB_WORKSPACE/BuildPlay.apk"
-            python3 "$GITHUB_WORKSPACE/tests/performance/measure-android-first-draw.py" --serial "$serial" "$BUILDPLAY_PERF_INPUT"
-            node --test "$GITHUB_WORKSPACE/tests/performance/cold-startup.test.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -138,15 +119,63 @@ jobs:
           path: buildplay-build.log
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
+        id: upload-apk
         if: always()
         with:
           name: BuildPlay-android-apk
           path: BuildPlay.apk
           if-no-files-found: warn
           retention-days: 90
+  android-first-draw:
+    name: BuildPlay Android (cold first draw)
+    needs: android-portal
+    if: ${{ !cancelled() && needs.android-portal.outputs.apk-artifact-id != '' }}
+    # On ubuntu-latest, both the older release APK and current APK missed the
+    # fixed budget on an idle emulator. Both passed on Ubuntu 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: BuildPlay-android-apk
+      - name: Enable emulator acceleration
+        run: sudo chmod a+rw /dev/kvm
+      - name: Check Android cold first draw
+        env:
+          BUILDPLAY_PERF_PLATFORM: android
+          BUILDPLAY_PERF_INPUT: ${{ github.workspace }}/android-test-results/first-draw.json
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          # The fixed first-draw baseline was measured on API 35 x86_64.
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          avd-name: first-draw
+          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -noaudio -no-boot-anim
+          script: |
+            mkdir -p "$(dirname "$BUILDPLAY_PERF_INPUT")"
+            adb -s "${ANDROID_SERIAL:-emulator-5554}" install --no-streaming "$GITHUB_WORKSPACE/BuildPlay.apk"
+            python3 "$GITHUB_WORKSPACE/tests/performance/wait-for-android-emulator-idle.py" --serial "${ANDROID_SERIAL:-emulator-5554}"
+            python3 "$GITHUB_WORKSPACE/tests/performance/measure-android-first-draw.py" --serial "${ANDROID_SERIAL:-emulator-5554}" "$BUILDPLAY_PERF_INPUT"
+            node --test "$GITHUB_WORKSPACE/tests/performance/cold-startup.test.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BuildPlay-android-first-draw
+          path: android-test-results/first-draw.json
+          if-no-files-found: warn
+          retention-days: 14
+
   android-publish:
     name: Update rolling APK download
-    needs: android-portal
+    needs: [android-portal, android-first-draw]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
