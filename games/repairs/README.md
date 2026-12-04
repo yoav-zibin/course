@@ -6463,3 +6463,23 @@ asymmetric arrangement and same-color movement. BuildPlay keeps its fixed
 Light-first setup, self-capture convention and 400-move draw. The board shows
 the two triangle colors, movable pieces, legal destinations, and the last move
 and its captures in live play and replay.
+
+### Vinci v2
+
+Export [pinned v1](https://buildplay.fun/games/494ac5c9-39e4-46cf-ae23-89297f8f806d/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` from `game_logic_rules` and `ui-instructions.txt` from
+`game_ui_rules`. Export `translations.json` without synthesized English
+and `unit-tests.json` from the original authoring package. Use sorted
+two-space UTF-8 JSON and put one final LF in each file. Preserve internal
+line endings in the server source. Apply [vinci-v1.patch](vinci-v1.patch)
+with `patch -p1`. The [authoring package](../declarative/vinci.json)
+embeds the [map reducer](../declarative/vinci_ui.js) after its sorted
+English `WORDS` object.
+
+The [Descartes rules in Italian](https://www.goblins.net/files/downloads/Vinci_Regolamento.PDF)
+describe province conquest, civilization traits and decline. BuildPlay's
+short variant has two or three players, one action per turn, dice combat
+and a fixed scoring round. The repair shows the legal routes on the map
+and applies one casualty to the losing side. Surviving defenders from a
+captured region return to reserve.
