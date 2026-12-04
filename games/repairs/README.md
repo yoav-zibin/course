@@ -8192,3 +8192,22 @@ leading bid, auction result, tile counts and epoch scoring. The rules
 offer one bid action per distinct value while retaining duplicate disks.
 [25th Century Games rules](https://bghub.org/r/ra.pdf) ·
 [Asmodee rulebook](https://images-cdn.asmodee.us/filer_public/4b/69/4b694353-dfc0-47c1-aca1-68c18597145a/kn27_ra_rulebook_eng.pdf)
+
+### Senterej v3
+
+Export [pinned v2](https://buildplay.fun/games/5eb8db35-a0dc-44b3-9640-259e712f8941/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui_instructions.txt` from `game_ui_rules`, and `translations.json` without
+synthesized English. Export `unit_tests.json` from the
+[v2 authoring package](https://github.com/yoav-zibin/course/blob/e805defbdeb7322da815f3d1e85bd454ecded018/games/declarative/senterej.json).
+Use sorted two-space UTF-8 JSON and one final newline per file. Apply
+[senterej-v2.patch](senterej-v2.patch) with `patch -p1 --fuzz=0`.
+
+The two-seat BuildPlay variant gives one side control during Wärära until
+that side hands over or captures. The board labels the active side, marks
+legal sources and destinations, and shows check and the reason the game
+ended. Checkmate can end the opening, and promotion restarts the
+seven-move count when the side next drops to one officer. Wins and draws
+are explicit in free matches.
+[Richard Pankhurst, History and Principles of Ethiopian Chess](https://senterej.com/about/) ·
+[Senterej rules](https://senterej.com/rules/)
