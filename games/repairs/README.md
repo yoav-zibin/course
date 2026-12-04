@@ -9056,3 +9056,10 @@ and shows numbered choices on the moving group when multiple sizes fit.
 Accepted moves retain their route and capture count for history. A win
 by immobilization takes precedence over the 600-move draw. BuildPlay keeps
 its file-mirror rule and delayed crossing win. [Nestorgames rulebook](https://www.nestorgames.com/rulebooks/EPAMINONDAS_EN.pdf)
+
+### Epaminondas v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/d63b512a-e81f-4f6d-b6ec-3bbbab2ace18/versions/2)
+as `ui.js`. Apply [epaminondas-v2.patch](epaminondas-v2.patch) with
+`patch -p1 --fuzz=0`. The artwork is inert so the renderer sends taps to
+the centered legal-action targets.

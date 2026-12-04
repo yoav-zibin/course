@@ -58,7 +58,7 @@ const gameUI = {
     const label = (id, value, x, y, font_size = 21, color = '#eeeada') =>
       scene.labels.push({id, text: value, x, y, font_size, color});
     const piece = (id, type, cell, extra = {}) =>
-      scene.pieces.push({id, type, board: BOARD, position: point(cell), ...extra});
+      scene.pieces.push({id, type, board: BOARD, position: point(cell), actions: [], ...extra});
     const target = (id, cell, aria_label) =>
       scene.targets.push({id, board: BOARD, position: point(cell), aria_label,
         color: '#00000000', hit_area: {x: -20, y: -20, width: UNIT, height: UNIT}});
