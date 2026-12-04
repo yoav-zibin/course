@@ -22,6 +22,24 @@ and the server reports wins and draws independently of the token pot.
 [FMJD rules](https://www.fmjd.org/downloads/64cb/Official_Rules_of_the_game_in_64_classic_draughts.pdf#page=3) ·
 [Brazilian confederation rules](https://midiasstoragesec.blob.core.windows.net/001/2019/04/cbjd-regras-damas-010113.pdf#page=3)
 
+### Sedma v2
+
+Export [pinned v1](https://buildplay.fun/games/294a33ac-3a7b-42ff-941e-4a43596bd308/versions/1)
+as verbatim `server.js` and `ui.js`, `presentation.json` without `ui_code`,
+and `translations.json` without synthesized English. Export
+`unit_tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/c8cdf06b270d1ae81b4ef894d5fef5eef50e628d/games/declarative/sedma.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[sedma-v1.patch](sedma-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/sedma.json) with
+`python3 tools/build_archived_trick_games.py sedma`.
+
+BuildPlay uses two players, three deals, two cards per trick, wild sevens,
+and 90 points per deal including the 10-point last trick. New matches
+shuffle from the platform's seeded randomness. The board shows legal
+cards, replies that take the trick, deal points and match totals, and the
+final trick of each deal.
+[Pagat's Sedma rules](https://www.pagat.com/sedma/sedma.html)
+
 ### Coloretto v3
 
 Export [version 1](https://buildplay.fun/games/d8f4cdc3-d640-4c7d-bb81-8526d65b3a5b/versions/1)
