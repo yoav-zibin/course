@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Baccarat v2
+
+Export [pinned v1](https://buildplay.fun/games/1e67074e-5219-45f3-9c6c-d9da1df4fd88/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt` from `game_ui_rules`. Use sorted
+two-space UTF-8 JSON, LF endings, and a final LF. Apply
+[baccarat-v1.patch](baccarat-v1.patch) with `patch -p1 --fuzz=0` and restore
+`ui.js` to `declarative_ui.ui_code`. The [authoring package](../declarative/baccarat.json)
+uses `python3 tools/build_archived_card_tables.py baccarat` to embed the reducer.
+
+The compact table highlights the active bettor and keeps only the bet buttons
+actionable. It records the two bets
+and shows each hand’s total and third-card decision. The result names the hand
+that won the deal and shows which bets matched it, including shared wins and pushes.
+BuildPlay uses the [Punto Banco drawing table](https://www.gra.gov.sg/docs/default-source/game-rules/mbs/baccarat-games/mbs-baccarat-game-rules-ver-7.pdf)
+with a fresh single deck, two sequential bettors, and one deal with shared-pot settlement.
+
 ### Ashtapada v2
 
 Export [pinned v1](https://buildplay.fun/games/1f47440e-992e-44e4-8d0f-19298a13a3cc/versions/1)

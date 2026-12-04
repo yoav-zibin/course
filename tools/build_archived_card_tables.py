@@ -16,10 +16,10 @@ DEALER_CONFIRM = ("Reveal and resolve", "Revelar y resolver", "Révéler et rés
 
 def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
-    if kind == "five_card_draw":
+    if kind in {"baccarat", "five_card_draw"}:
         spec = package["declarative_ui"]
         spec["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + (
-            PACKAGES / "five_card_draw_ui.js"
+            PACKAGES / f"{kind}_ui.js"
         ).read_text(encoding="utf-8")
         return
     if kind in {"faro", "guts", "red_dog", "sette_e_mezzo_single_deal", "trente_et_quarante"}:
