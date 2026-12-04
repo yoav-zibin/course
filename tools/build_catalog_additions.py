@@ -171,10 +171,10 @@ def presentation(kind, table, background):
             types[name]['action_outline'] = 'none'
         mechanics, ui = ('words-layout',), 'words-ui'
     else:
-        width, height = 480, 393
-        boards = [board('rack', 18, 181, 440, 58, color='#eae1d0'),
-                  board('last', 18, 309, 440, 58, color='#eae1d0')]
-        types = {f'color{i}': tile('counter', 45, 53, color) for i, color in enumerate(TILE_COLORS)}
+        width, height = 386, 445
+        boards = [board('rack', 12, 189, 362, 108, color='#eae1d0'),
+                  board('last', 12, 333, 362, 54, color='#eae1d0')]
+        types = {f'color{i}': tile('counter', 63, 44, color) for i, color in enumerate(TILE_COLORS)}
         mechanics, ui = ('melds-layout',), 'melds-ui'
     return {'format': 'buildplay-ui', 'version': 1, 'viewport': {'width': width, 'height': height},
             'boards': boards, 'assets': assets, 'piece_types': types, 'strings': table,
