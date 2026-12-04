@@ -8630,3 +8630,23 @@ landings, marks the last slide, and reports a skipped turn or the reason
 for a win. The documented defensive move cap remains in the single-round
 BuildPlay package.
 [HUCH! rulebook, page 2](https://www.zpag.net/Jeux/Kamisado_RULES_ENG.pdf#page=2)
+
+### Bête v2
+
+Export [pinned v1](https://buildplay.fun/games/65f3dd6f-d586-4bca-a78a-25d71140533b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` from
+`game_logic_rules`. Export `tutorial.json` as `{html, text}` and take
+`unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/bete.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[bete-v1.patch](bete-v1.patch) with `patch -p1 --fuzz=0`.
+The complete authoring package is [bete.json](../declarative/bete.json).
+
+The board shows the exposed trump card, whose turn it is, the led suit,
+playable cards, and each trick winner through the final result. New matches
+shuffle from the platform match seed. BuildPlay plays a single five-card
+hand with 3–6 players, kings high and aces low, and permits any discard when
+void in the led suit. The highest trick count wins, with a draw for tied
+leaders. [Cotton-based rules reconstruction](https://jducoeur.org/game-hist/game-recon-bete.html)
+· [Seymour’s 1734 rules, adapted by Cape May Living History Association](https://cmlha.com/wp-content/uploads/2023/11/card-games-handout.pdf#page=1)
