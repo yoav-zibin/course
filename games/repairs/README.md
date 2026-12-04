@@ -10045,3 +10045,13 @@ tabletop two-player game. The tray shows playable shapes. Players can
 rotate or flip a shape and choose any legal placement. The board shows
 the active player, latest action, scores, and result. Passing requires every
 color controlled by the active player to be blocked.
+
+### Blokus (Declarative) v3
+
+Export `ui.js`, `presentation.json`, `translations.json`, `tutorial.json`,
+and `ui_instructions.txt` from
+[pinned v2](https://buildplay.fun/games/d07f20a3-91b9-4dc7-8639-7ae7a54ed056/versions/2)
+using the same format. Apply [the repair](blokus-declarative-v2.patch)
+with `patch -p1 --fuzz=0`. Selecting a shape focuses the board on its legal
+placements. Players can change the shape, or use the placement button
+when only one square fits the chosen orientation.
