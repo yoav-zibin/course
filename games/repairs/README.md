@@ -9180,6 +9180,28 @@ hands, check, the last move, and the result.
 [FESA laws](https://fesa.thelifesux.com/wp-content/uploads/2024/06/FESA-rules.pdf) ·
 [Judkins variant rules](https://en.wikipedia.org/wiki/Judkins_shogi)
 
+### Fox and Geese (Declarative) v2
+
+Export [pinned v1](https://buildplay.fun/games/cd3db89f-1623-4669-bf1f-5d19244481f1/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` and `ui_instructions.txt` from the published rules and instructions,
+`translations.json` without synthesized English, and `tutorial.json` with
+the published tutorial text and HTML. Use sorted two-space UTF-8 JSON and
+one final LF per file. Apply [fox-and-geese-declarative-v1.patch](fox-and-geese-declarative-v1.patch)
+with `patch -p1 --fuzz=0`. Use the approved examples and schemas from
+the [orthogonal authoring package](https://github.com/yoav-zibin/course/blob/3e51a12dbc1f42c0a87ee9ad836480790fa66e54/games/declarative/fox_and_geese_orthogonal.json).
+
+The [Historic Arkansas Museum rules](https://www.arkansasheritage.com/docs/default-source/historic-arkansas-museum-documents/family-learning-resources/fox-and-geese18e7c9cc-62de-4e86-87ab-9d4004fffe88.pdf#page=2)
+document thirteen geese, forward and sideways goose movement on the
+orthogonal board, and chained captures. BuildPlay starts with geese and
+lets the fox stop after any jump. The fox wins at four geese remaining
+or when the geese are blocked. The geese win by trapping the fox.
+
+The board highlights movable geese and legal landing points, marks
+captures and the last move, and explains each result. The 60-move
+draw is checked after positional wins. Terminal moves report an outcome
+in free matches as well as matches with a pot.
+
 ### Fox and Geese (Orthogonal) v2
 
 Export [pinned v1](https://buildplay.fun/games/02a9476e-0cbd-4f87-a70b-4e37399c7dd9/versions/1)
