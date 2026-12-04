@@ -74,8 +74,8 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"brisca", "brusquembille", "zwikken"}:
-        if kind in {"brusquembille", "zwikken"}:
+    if kind in {"brisca", "brusquembille", "coinche", "zwikken"}:
+        if kind in {"brusquembille", "coinche", "zwikken"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=True)

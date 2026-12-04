@@ -7623,3 +7623,25 @@ and `unit_tests.json` from the v2 authoring package. Use sorted, two-space
 UTF-8 JSON and one final LF. The rules preserve the last completed trick
 in state and the public view so the table can keep showing its cards and
 winner. The existing ending example covers the added field.
+
+### Coinche v2
+
+Export [pinned v1](https://buildplay.fun/games/131bf90e-3707-408c-8a01-bbbba28a4701/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `server.js`, the seven
+supplied translations in `translations.json`, and the stored examples and
+schemas in `unit_tests.json`. Also export `description.txt`, `rules.txt`,
+`ui_instructions.txt`, and `tutorial.json` with the tutorial text and HTML.
+Use sorted two-space JSON, UTF-8, and a final LF on each file. Apply
+[coinche-v1.patch](coinche-v1.patch) with `patch -p1 --fuzz=0`. The
+[authoring package](../declarative/coinche.json) is rebuilt with
+`python3 tools/build_archived_trick_games.py coinche`.
+
+The [Fédération Française de Belote](https://www.ffbelote.org/regles-coinche/)
+documents following suit, the partner-winning exception, and card values.
+[Pagat](https://www.pagat.com/jass/coinche.html#variations) documents variation
+in forced undertrumping. BuildPlay keeps the single four-player deal, one bid
+or pass per seat, 80–160 contracts, the first-seat 80 contract after four
+passes, and compulsory undertrumping against an opposing trump. The bidding
+pair wins by reaching its target. The repair restores the partner-winning
+exception and makes the teams, legal cards, last trick and contract result
+visible on a narrower table.
