@@ -9183,3 +9183,15 @@ as `ui.js` with LF endings and one final LF. Apply
 [demon-dice-v2.patch](demon-dice-v2.patch) with `patch -p1 --fuzz=0`.
 The marked die keeps its gold face and visible numeral beneath the tap
 target's transparent fill and visible outline.
+
+### Demon Dice v4
+
+Export [pinned v3](https://buildplay.fun/games/86c66702-27eb-4780-b05a-01cec67250b3/versions/3)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON, LF endings and one final LF per file. Apply
+[demon-dice-v3.patch](demon-dice-v3.patch) with `patch -p1 --fuzz=0`.
+
+Waiting players, spectators and replay viewers see the current phase without
+instructions to act. The final replay frame shows the winner or draw alongside
+the move counter.
