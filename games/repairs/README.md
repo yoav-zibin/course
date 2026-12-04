@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Trex v3
+
+Export [pinned v2](https://buildplay.fun/games/77524a32-8381-4b28-9500-43a4d28d763c/versions/2)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`. Use
+the stored authoring package for `unit_tests.json`, `tutorial.json`,
+`translations.json` without synthesized English, `rules.txt`, and
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and LF line endings
+with one final LF per file. Apply [trex-v2.patch](trex-v2.patch) with
+`patch -p1 --fuzz=0`. Restore the changed fields in the versioned package
+and let the server generate the compatibility client from the UI.
+
+BuildPlay rotates the chooser across five deals and uses reversed scoring
+with the lowest total winning. [Jawaker](https://blog.jawaker.com/en/trix-rules-en/)
+documents the five contracts and the traditional four-kingdom format.
+[Pagat](https://www.pagat.com/compendium/trex.html) documents reversed
+scoring, unrestricted heart leads, and play without doubling.
+
+The table shows each contract's scoring, legal cards, the current suit and
+Trex runs, and the latest result. A forced pass skips seats that have already
+emptied their hands. Final totals carry an explicit win or draw outcome.
+
 ### Ard Ri v2
 
 Export [pinned v1](https://buildplay.fun/games/00e49502-f229-494d-85a6-14f4680a3f8e/versions/1)
