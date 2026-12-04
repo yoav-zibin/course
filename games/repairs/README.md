@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hungarian Tarokk v3
+
+Export [pinned v2](https://buildplay.fun/games/47dd71a8-15be-4640-af59-adbf27621214/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or `assets`,
+and `translations.json` without synthesized English. Write sorted two-space
+UTF-8 JSON and end each file with LF. Apply
+[hungarian-tarokk-v2.patch](hungarian-tarokk-v2.patch) with
+`patch -p1 --fuzz=0` and rejoin the card assets. The complete source is in
+[tarokk.json](../declarative/tarokk.json).
+
+The four-deal Paskievics table applies the compulsory Kontra when the
+declarer finishes speaking after calling a trump another player discarded.
+The board shows the resulting multiplier and solo contract, counts talon
+cards on larger bid buttons, and names trick winners and tied match winners.
+[Paskievics rules](https://www.pagat.com/tarot/xx-hivas.html) ·
+[Tarokk Cup rules](https://tarokk.hu/T_tajekoztatok/Pasvievics_versenyszabalyzat_2018_mod2c.pdf)
+
 ### Lords of Waterdeep: Scoundrels of Skullport v2
 
 Export [pinned v1](https://buildplay.fun/games/fd489e37-b789-4b14-8ad7-7e45a743f2ba/versions/1)
