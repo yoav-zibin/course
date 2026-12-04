@@ -108,7 +108,7 @@ HIDDEN_FIXTURES.update({
     "quartermaster_general", "ramsch", "relative_insanity", "reversis",
     "ristikontra", "russian_railroads", "san_marco", "schafkopf", "science_trivia",
     "scissors", "scruples", "sedma", "shogun", "sic_bo", "soccer_city",
-    "space_alert", "squeak_piggy_squeak", "stock_ticker", "sueca",
+    "space_alert", "squeak_piggy_squeak", "sueca",
     "super_mastermind", "take_it_easy", "tarneeb",
     "the_extraordinary_adventures_of_baron_munchausen", "the_farmer_in_the_dell",
     "the_magic_labyrinth", "the_quiet_year",
