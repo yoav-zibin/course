@@ -10799,3 +10799,23 @@ as `ui.js` with a final LF. Apply [the repair](king-of-new-york-v7-map-edges.pat
 `patch -p1 --fuzz=0`.
 
 Borough connections use the map origin in viewport space, so they align with the boroughs and stay clear of the header.
+
+### Manhattan v2
+
+Export [pinned v1](https://buildplay.fun/games/0e02654c-d0ab-4900-b9a6-bfd939f14557/versions/1)
+as `server.js`, `ui.js`, `presentation.json` with the remaining portable UI
+fields, `translations.json` without synthesized English, and `rules.txt` and
+`ui_instructions.txt` from the corresponding game detail fields. Use the
+[v1 authoring package](../declarative/manhattan.json) from commit `5c8ac55`
+for `unit_tests.json`. Use sorted two-space UTF-8 JSON, LF endings and a
+final LF per file. Apply [the repair](manhattan-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the renderer from
+[its source](../declarative/manhattan_ui.js) with
+`python3 tools/build_archived_panel_games.py manhattan`.
+
+BuildPlay’s territory variant uses a connected three-by-three map, one action
+per turn, and eight turns per player. The board shows legal placements and
+attacks, the current player, scores, reserves, and the last action. A repelled
+attack costs its source one unit. A successful attack keeps the existing
+occupation rule. The [FoxMind rulebook](https://foxmind.com/wp-content/uploads/2019/10/Manhattan_Rules_Web.pdf)
+describes the tabletop game with placement cards and skyscrapers.
