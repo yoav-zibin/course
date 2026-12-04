@@ -231,6 +231,18 @@ def publish(config_path: Path, marker: Path) -> None:
         raise RuntimeError("The live game changed while its Firestore package was being read")
     package = candidate_package(source, live_game, live_package, secret)
     body = GameImport.model_validate(package)
+    from game_platform.game_text import extract_strings
+    runtime_strings = extract_strings(body.client_code) or {}
+    expected_keys = set(runtime_strings)
+    for locale, translation in body.translations.items():
+        supplied_keys = set(translation.client_strings)
+        if supplied_keys != expected_keys:
+            missing = sorted(expected_keys - supplied_keys)
+            extra = sorted(supplied_keys - expected_keys)
+            raise RuntimeError(
+                f"Updated UI translation keys for {locale} do not match its generated client: "
+                f"{len(missing)} missing {missing[:8]}, {len(extra)} extra {extra[:8]}"
+            )
     new_ui = body.declarative_ui
     submission = api_request(
         "/game-test/submissions",
