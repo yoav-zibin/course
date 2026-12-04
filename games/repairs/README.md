@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Embassy chess v2
+
+Export [pinned v1](https://buildplay.fun/games/d3dc9e42-9d48-4142-89ea-3ea2b54ea6c2/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space
+UTF-8 JSON, LF endings and a final LF. Apply
+[embassy-chess-v1.patch](embassy-chess-v1.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`. The
+[authoring package](../declarative/embassy_chess.json) embeds the reducer
+with `python3 tools/build_archived_chess_family.py embassy_chess`.
+
+The board marks playable pieces and legal destinations, names promotions,
+and shows the active color, check, the last move and the result. Castling
+highlights both pieces, and en passant uses the capture marker. The draw
+offer control starts on Black's first turn, when an offer can reach a player
+eligible to accept it. The game follows Kevin Hill's 10×8 setup, with a marshal
+on f, a cardinal on g, three-square castling and six promotion choices.
+[BrainKing variant rules](https://brainking.com/en/GameRules?tp=41) ·
+[EvoChess variant rules](https://www.evochess.com/chess-variant/embassy) ·
+[FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023).
+
 ### Tiến lên v2
 
 Export [pinned v1](https://buildplay.fun/games/a6388ef7-b498-48f7-bbef-bbdf6112f2ed/versions/1)

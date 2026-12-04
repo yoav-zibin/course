@@ -3549,7 +3549,7 @@
     "version": 1,
     "viewport": {
       "width": 598,
-      "height": 591,
+      "height": 637,
       "camera_controls": true
     },
     "boards": [
@@ -3559,7 +3559,7 @@
         "x": 0,
         "y": 0,
         "width": 598,
-        "height": 591,
+        "height": 637,
         "color": "#26313b",
         "line_color": "#26313b"
       },
@@ -3567,7 +3567,7 @@
         "id": "board_0",
         "kind": "grid",
         "x": 25,
-        "y": 95,
+        "y": 81,
         "width": 550,
         "height": 440,
         "rows": 8,
@@ -3578,45 +3578,11 @@
       }
     ],
     "piece_types": {
-      "selected": {
-        "shape": "rect",
-        "width": 53,
-        "height": 53,
-        "color": "#f2ce76",
-        "font_size": 31,
-        "text_color": "#231f27"
-      },
       "hint": {
+        "color": "#92f8dd",
+        "height": 15,
         "shape": "circle",
-        "width": 39.6,
-        "height": 39.6,
-        "color": "#adcab8",
-        "font_size": 23,
-        "text_color": "#231f27"
-      },
-      "void": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#26313b",
-        "font_size": 32,
-        "text_color": "#231f27"
-      },
-      "light_man": {
-        "shape": "circle",
-        "width": 40.15,
-        "height": 40.15,
-        "color": "#f7dba2",
-        "font_size": 24,
-        "text_color": "#3d2d2e"
-      },
-      "dark_man": {
-        "shape": "circle",
-        "width": 40.15,
-        "height": 40.15,
-        "color": "#352e42",
-        "font_size": 24,
-        "text_color": "#f7e1ad"
+        "width": 15
       },
       "white_fairy": {
         "shape": "circle",
@@ -3638,6 +3604,12 @@
         "shape": "image",
         "width": 50.6,
         "height": 50.6
+      },
+      "available": {
+        "color": "#92f8dd",
+        "height": 10,
+        "shape": "circle",
+        "width": 10
       }
     },
     "assets": {
@@ -3784,9 +3756,24 @@
       "chess_play": "Play move",
       "chess_continue": "Choose the next landing square",
       "chess_reset": "Clear selection",
-      "chess_resign_confirm": "Confirm resignation"
+      "chess_resign_confirm": "Confirm resignation",
+      "embassy_turn": "{side} to move",
+      "embassy_turn_check": "{side} to move · Check",
+      "embassy_select": "Select a marked piece",
+      "embassy_destination": "Select a marked square",
+      "embassy_promotion": "Choose a promotion piece",
+      "embassy_last": "Last move · {move}",
+      "embassy_marshal": "M · Marshal moves as rook or knight",
+      "embassy_cardinal": "C · Cardinal moves as bishop or knight",
+      "embassy_piece": "{side} {piece} on {square}",
+      "embassy_choose_piece": "Select {piece}",
+      "embassy_capture": "Capture on {square}",
+      "embassy_castle": "Castle {castle} to {square}",
+      "embassy_claim_promotion": "Claim after {from} → {to} ({piece})",
+      "embassy_cancel_offer": "Cancel pending draw offer",
+      "embassy_keep_playing": "Keep playing"
     },
-    "ui_code": "const BOARD = {\"mode\": \"letters\", \"columns\": 10, \"rows\": 8, \"unit\": 55, \"reverseRanks\": true, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 591, \"drawControls\": \"embassy\"};\nconst WORDS = {\"accept\": \"Accept draw\", \"agreement\": \"Agreement\", \"all_moves\": \"All legal moves\", \"bishop\": \"Bishop\", \"black\": \"Black\", \"board_hint\": \"Ten files · eight ranks · board scrolls on small screens\", \"cardinal\": \"Cardinal\", \"castle_rules\": \"The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.\", \"castle_title\": \"Castling and promotion\", \"check_status\": \"Check · {name}, {side} to move\", \"checkmate\": \"Checkmate\", \"choose_hint\": \"Each move button completes a legal move.\", \"claim\": \"Claim a draw\", \"claim_after\": \"Claim after {from} → {to}\", \"compound_rules\": \"The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.\", \"controls_rules\": \"The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.\", \"controls_title\": \"Using the board\", \"dead\": \"Dead position\", \"draw_result\": \"Draw · {reason}\", \"draw_rules\": \"Checkmate wins; stalemate or a dead position draws. You may claim a draw at three identical positions or after 50 moves by each side without pawn moves or captures, including by announcing a qualifying legal move. Five identical positions or 75 such moves draw automatically; checkmate takes priority. Identical positions require the same side, pieces, castling rights and legal en passant. A draw offer accompanies a move; the opponent may accept or play on. You may resign.\", \"draw_title\": \"Draws and the end of the game\", \"empty\": \"Empty\", \"eyebrow\": \"Two crowns · ten files\", \"fifty\": \"Fifty-move claim\", \"filter_label\": \"Filter legal moves\", \"finished\": \"Match complete\", \"fivefold\": \"Fivefold repetition\", \"king\": \"King\", \"knight\": \"Knight\", \"marshal\": \"Marshal\", \"move_count\": \"Move {n} · quiet half-moves {half}\", \"move_label\": \"{piece} {from} → {to}\", \"move_status\": \"{name} · {side} to move\", \"offer_draw\": \"Offer a draw with this move\", \"pawn\": \"Pawn\", \"piece_filter\": \"{piece} · {square}\", \"pieces_title\": \"The two compound pieces\", \"promote_move\": \"{piece} {from} → {to} · {promotion}\", \"queen\": \"Queen\", \"read_only\": \"Read only · waiting for the active player.\", \"recommended\": \"Suggested by the game engine\", \"replay\": \"Replay {index}/{total} · read only\", \"resign\": \"Resign\", \"resigned\": \"Resignation\", \"rook\": \"Rook\", \"server_claim\": \"This draw claim is not valid.\", \"server_move\": \"Choose a legal move.\", \"server_offer\": \"No draw offer is available.\", \"server_over\": \"The game is over.\", \"server_wait\": \"Wait for your turn.\", \"seventyfive\": \"Seventy-five moves\", \"square_label\": \"{square}: {piece}\", \"stalemate\": \"Stalemate\", \"threefold\": \"Threefold repetition\", \"title\": \"Embassy chess\", \"waiting_platform\": \"Waiting for the platform…\", \"white\": \"White\", \"winner\": \"{name} wins · {reason}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"chess_resign_confirm\": \"Confirm resignation\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    const local = {count: state.move_count, seat, board: 0, path: [],\n      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (BOARD.drawControls && event === 'offer_draw') {\n      local.offer = !local.offer;\n    } else if (BOARD.drawControls && event === 'confirm_resign') {\n      local.resign = !local.resign;\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => {\n      if (geometry === 'ring') {\n        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);\n        const radius = 93 + 45 * (point % 4);\n        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};\n      }\n      const row = Math.floor(point / columns);\n      if (geometry === 'hex') {\n        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,\n          y: (1 + (rows - 1 - row) * 0.85) * unit};\n      }\n      return {x: (point % columns + 0.5) * unit,\n        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};\n    };\n    const coordinate = point => geometry === 'ring' ? `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}` :\n      String.fromCharCode(97 + point % columns) +\n        (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const rawBoard = boards[boardIndex] || [];\n      const boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; !geometry && col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; !geometry && row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        if (geometry && value === '#') continue;\n        const pos = position(point);\n        if (geometry) {\n          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :\n            (point + Math.floor(point / 4)) % 2;\n          piece(`surface_${point}`, 'surface_' + tone, board, pos);\n        }\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.' && value !== '_') {\n          if (mode === 'tower') {\n            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,\n              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});\n          } else if (mode === 'runners') {\n            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);\n          } else if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (typeof move.promote === 'string' ? move.promote :\n          move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    if (active && BOARD.drawControls) {\n      const drawActions = [];\n      const variant = BOARD.drawControls;\n      const type = (type, action) => variant === 'three' ? {action} : {type};\n      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;\n      if (variant === 'three') {\n        for (const claim of view.claims) {\n          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;\n          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);\n        }\n      } else {\n        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);\n        for (const entry of view.claim_moves) {\n          const move = variant === 'embassy' ? view.moves[entry] : entry;\n          if (!move) continue;\n          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};\n          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;\n          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);\n        }\n      }\n      const plies = view.ply ?? 300 - view.plies_left;\n      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {\n        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);\n      }\n      if (local.resign) {\n        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);\n        control('confirm_resign', text('chess_reset'));\n      } else control('confirm_resign', text('resign'));\n      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));\n      drawActions.forEach(([label, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, label);\n        if (event === id) makeMove = move;\n      });\n      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {\n        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"accept\": \"Accept draw\", \"agreement\": \"Agreement\", \"all_moves\": \"All legal moves\", \"bishop\": \"Bishop\", \"black\": \"Black\", \"board_hint\": \"Ten files · eight ranks · board scrolls on small screens\", \"cardinal\": \"Cardinal\", \"castle_rules\": \"The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.\", \"castle_title\": \"Castling and promotion\", \"check_status\": \"Check · {name}, {side} to move\", \"checkmate\": \"Checkmate\", \"choose_hint\": \"Each move button completes a legal move.\", \"claim\": \"Claim a draw\", \"claim_after\": \"Claim after {from} → {to}\", \"compound_rules\": \"The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.\", \"controls_rules\": \"The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.\", \"controls_title\": \"Using the board\", \"dead\": \"Dead position\", \"draw_result\": \"Draw · {reason}\", \"draw_rules\": \"Checkmate wins; stalemate or a dead position draws. You may claim a draw at three identical positions or after 50 moves by each side without pawn moves or captures, including by announcing a qualifying legal move. Five identical positions or 75 such moves draw automatically; checkmate takes priority. Identical positions require the same side, pieces, castling rights and legal en passant. A draw offer accompanies a move; the opponent may accept or play on. You may resign.\", \"draw_title\": \"Draws and the end of the game\", \"empty\": \"Empty\", \"eyebrow\": \"Two crowns · ten files\", \"fifty\": \"Fifty-move claim\", \"filter_label\": \"Filter legal moves\", \"finished\": \"Match complete\", \"fivefold\": \"Fivefold repetition\", \"king\": \"King\", \"knight\": \"Knight\", \"marshal\": \"Marshal\", \"move_count\": \"Move {n} · quiet half-moves {half}\", \"move_label\": \"{piece} {from} → {to}\", \"move_status\": \"{name} · {side} to move\", \"offer_draw\": \"Offer a draw with this move\", \"pawn\": \"Pawn\", \"piece_filter\": \"{piece} · {square}\", \"pieces_title\": \"The two compound pieces\", \"promote_move\": \"{piece} {from} → {to} · {promotion}\", \"queen\": \"Queen\", \"read_only\": \"Read only · waiting for the active player.\", \"recommended\": \"Suggested by the game engine\", \"replay\": \"Replay {index}/{total} · read only\", \"resign\": \"Resign\", \"resigned\": \"Resignation\", \"rook\": \"Rook\", \"server_claim\": \"This draw claim is not valid.\", \"server_move\": \"Choose a legal move.\", \"server_offer\": \"No draw offer is available.\", \"server_over\": \"The game is over.\", \"server_wait\": \"Wait for your turn.\", \"seventyfive\": \"Seventy-five moves\", \"square_label\": \"{square}: {piece}\", \"stalemate\": \"Stalemate\", \"threefold\": \"Threefold repetition\", \"title\": \"Embassy chess\", \"waiting_platform\": \"Waiting for the platform…\", \"white\": \"White\", \"winner\": \"{name} wins · {reason}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"chess_resign_confirm\": \"Confirm resignation\", \"embassy_turn\": \"{side} to move\", \"embassy_turn_check\": \"{side} to move · Check\", \"embassy_select\": \"Select a marked piece\", \"embassy_destination\": \"Select a marked square\", \"embassy_promotion\": \"Choose a promotion piece\", \"embassy_last\": \"Last move · {move}\", \"embassy_marshal\": \"M · Marshal moves as rook or knight\", \"embassy_cardinal\": \"C · Cardinal moves as bishop or knight\", \"embassy_piece\": \"{side} {piece} on {square}\", \"embassy_choose_piece\": \"Select {piece}\", \"embassy_capture\": \"Capture on {square}\", \"embassy_castle\": \"Castle {castle} to {square}\", \"embassy_claim_promotion\": \"Claim after {from} → {to} ({piece})\", \"embassy_cancel_offer\": \"Cancel pending draw offer\", \"embassy_keep_playing\": \"Keep playing\"};\n\nconst BOARD = 'board_0';\nconst UNIT = 55;\nconst LEFT = 25;\nconst TOP = 81;\nconst FILES = 'abcdefghij';\nconst STANDARD = '.PNBRQK';\nconst NAMES = {P: 'pawn', N: 'knight', B: 'bishop', R: 'rook', Q: 'queen',\n  K: 'king', M: 'marshal', C: 'cardinal'};\n\nconst position = square => ({\n  x: (square % 10 + .5) * UNIT,\n  y: (7.5 - Math.floor(square / 10)) * UNIT,\n});\nconst coordinate = square => FILES[square % 10] + (Math.floor(square / 10) + 1);\nconst pieceId = square => 'man_0_' + square;\nconst castle = move => move.to > move.from ? '0-0' : '0-0-0';\nconst rookSquares = (from, to) => to > from ? [from + 5, to - 1] : [from - 4, to + 1];\n\nfunction outline(id, square, color, width, inset) {\n  const pos = position(square);\n  const x = LEFT + pos.x, y = TOP + pos.y, r = UNIT / 2 - inset;\n  return {id, color, width, points: [\n    {x: x - r, y: y - r}, {x: x + r, y: y - r},\n    {x: x + r, y: y + r}, {x: x - r, y: y + r},\n    {x: x - r, y: y - r},\n  ]};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || '';\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && turn != null && seat === turn;\n    const words = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const side = index => text(index === 0 ? 'white' : 'black');\n    const pieceName = token => text(NAMES[token.toUpperCase()]);\n    const isCastle = move => board[move.from]?.toUpperCase() === 'K' && Math.abs(move.to - move.from) === 3;\n    const isCapture = move => board[move.to] !== '_' ||\n      (board[move.from]?.toUpperCase() === 'P' && move.to === view.ep && move.from % 10 !== move.to % 10);\n    const sources = new Map();\n    for (const move of active ? view.moves : []) {\n      if (!sources.has(move.from)) sources.set(move.from, []);\n      sources.get(move.from).push(move);\n    }\n\n    const sameTurn = active && previous?.count === state.move_count && previous?.seat === seat;\n    let selected = sameTurn && sources.has(previous.selected) ? previous.selected : null;\n    let destination = selected != null ? previous.destination : null;\n    let offer = sameTurn && previous.offer === true;\n    let resign = sameTurn && previous.resign === true;\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const squareEvent = /^(from|to)_0_(\\d+)$/.exec(event);\n    const choicesAt = square => sources.get(selected)?.filter(move => move.to === square) || [];\n    if (event === 'reset') {\n      selected = null;\n      destination = null;\n    } else if (squareEvent && destination == null) {\n      const square = Number(squareEvent[2]);\n      if (squareEvent[1] === 'from' && sources.has(square)) {\n        selected = selected === square ? null : square;\n      } else if (squareEvent[1] === 'to') {\n        const choices = choicesAt(square);\n        if (choices.length === 1) makeMove = choices[0];\n        else if (choices.length) destination = square;\n      }\n    } else if (/^choose_\\d+$/.test(event) && destination != null) {\n      makeMove = choicesAt(destination)[Number(event.slice(7))];\n    } else if (event === 'offer_draw' && view.ply > 0) {\n      offer = !offer;\n    } else if (event === 'confirm_resign') {\n      resign = !resign;\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7f2e7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const last = view.last;\n    const [from, to] = last || [-1, -1];\n    const lastCastle = from >= 0 && board[to]?.toUpperCase() === 'K' && Math.abs(to - from) === 3;\n\n    if (view.result || state.status === 'over') {\n      label('status', view.winner >= 0 ? text('board_wins', {name: side(view.winner)}) :\n        text(view.result ? 'board_draw' : 'board_finished'), LEFT, 8, 31);\n      if (view.result) label('guide', text(view.result === 'resign' ? 'resigned' : view.result), LEFT, 47, 23, '#ffdf9a');\n    } else if (view.active != null) {\n      label('status', text(view.check ? 'embassy_turn_check' : 'embassy_turn', {side: side(view.active)}), LEFT, 8, 31);\n      if (active) {\n        const guide = destination != null ? 'embassy_promotion' : selected == null ? 'embassy_select' : 'embassy_destination';\n        label('guide', text(guide), LEFT, 47, 23, '#ffdf9a');\n      }\n    }\n\n    for (let i = 0; i < 10; i++) {\n      label('file_' + i, FILES[i], LEFT + (i + .5) * UNIT - 5, TOP + 8 * UNIT + 2, 19);\n    }\n    for (let i = 0; i < 8; i++) {\n      label('rank_' + i, String(8 - i), 6, TOP + (i + .5) * UNIT - 10, 18);\n    }\n    if (from >= 0) {\n      const squares = lastCastle ? [from, to, ...rookSquares(from, to)] : [from, to];\n      for (const square of squares) scene.paths.push(outline('last_' + square, square, '#ffd770', 3, 3));\n      const move = lastCastle ? castle({from, to}) : coordinate(from) + ' → ' + coordinate(to);\n      label('last', text('embassy_last', {move}), LEFT, 550, 22);\n    }\n    label('marshal', text('embassy_marshal'), LEFT, 580, 21);\n    label('cardinal', text('embassy_cardinal'), LEFT, 604, 21);\n    if (view.check && (!view.result || view.result === 'checkmate')) {\n      const king = board.indexOf(view.active === 0 ? 'K' : 'k');\n      if (king >= 0) scene.paths.push(outline('check', king, '#ff7769', 5, 6));\n    }\n\n    const targets = new Map((sources.get(selected) || []).map(move => [move.to, move]));\n    for (const [square, value] of Array.from(board).entries()) {\n      const pos = position(square);\n      const move = destination == null ? targets.get(square) : undefined;\n      const source = destination == null && sources.has(square);\n      let pieceLabel;\n      if (value !== '_') {\n        const token = value.toUpperCase();\n        const white = value === token;\n        const color = white ? 'white' : 'black';\n        const standard = STANDARD.indexOf(token);\n        pieceLabel = text('embassy_piece', {side: side(white ? 0 : 1), piece: pieceName(token), square: coordinate(square)});\n        scene.pieces.push({id: pieceId(square), board: BOARD, position: pos,\n          actions: [], aria_label: pieceLabel, type: standard > 0 ? 'chess_piece' : color + '_fairy',\n          ...(standard > 0 ? {asset: color + '_' + standard} : {text: token})});\n      }\n      if (square === selected || square === destination) {\n        scene.paths.push(outline('selection_' + square, square, '#fff2a4', 5, 7));\n      } else if (move && (isCapture(move) || isCastle(move))) {\n        scene.paths.push(outline('target_' + square, square, '#92f8dd', 5, 7));\n      } else if (move) {\n        scene.pieces.push({id: 'hint_' + square, type: 'hint', board: BOARD, position: pos, actions: []});\n      } else if (source) {\n        scene.pieces.push({id: 'available_' + square, type: 'available', board: BOARD,\n          position: {x: pos.x + 19, y: pos.y + 19}, z: 1, actions: []});\n      }\n      if (!move && !source) continue;\n      const targetLabel = move ? isCastle(move) ? 'embassy_castle' : isCapture(move)\n        ? 'embassy_capture' : 'chess_destination' : 'embassy_choose_piece';\n      scene.targets.push({\n        id: (move ? 'to' : 'from') + '_0_' + square, board: BOARD, position: pos,\n        hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1}, color: '#00000000',\n        aria_label: text(targetLabel, {square: coordinate(square), castle: move ? castle(move) : '', piece: pieceLabel}),\n      });\n    }\n    if (destination != null) {\n      choicesAt(destination).forEach((move, i) =>\n        control('choose_' + i, text('chess_promote', {piece: pieceName(move.promote)})));\n    }\n    if (selected != null) control('reset', text('chess_reset'));\n    if (active) {\n      const actions = [];\n      if (view.claim_now) actions.push([text('claim'), {type: 'claim'}]);\n      for (const index of view.claim_moves) {\n        const {from, to, promote} = view.moves[index];\n        const args = {from: coordinate(from), to: coordinate(to)};\n        const description = promote ? text('embassy_claim_promotion', {...args, piece: pieceName(promote)}) :\n          text('claim_after', args);\n        actions.push([description, {type: 'claim', from, to, promote}]);\n      }\n      if (view.offer === 1 - seat && view.ply >= 2) actions.push([text('accept'), {type: 'accept'}]);\n      if (view.ply > 0) control('offer_draw', text(offer ? 'embassy_cancel_offer' : 'offer_draw'));\n      control('confirm_resign', text(resign ? 'embassy_keep_playing' : 'resign'));\n      if (resign) actions.push([text('chess_resign_confirm'), {type: 'resign'}]);\n      actions.forEach(([description, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, description);\n        if (event === id) makeMove = move;\n      });\n    }\n    if (makeMove) {\n      if (offer && !makeMove.type) makeMove = {...makeMove, offer: true};\n      selected = null;\n      destination = null;\n      offer = false;\n      resign = false;\n    }\n    return {scene, local_state: {count: state.move_count, seat, selected, destination, offer, resign},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const [from, to] = view.last || [-1, -1];\n    if (from < 0) return [];\n    const moves = [[from, to]];\n    if (view.board[to]?.toUpperCase() === 'K' && Math.abs(to - from) === 3) moves.push(rookSquares(from, to));\n    return moves.map(([start, end]) => ({\n      piece_id: pieceId(end),\n      path: [start, end].map(square => ({board: BOARD, position: position(square)})),\n    }));\n  },\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
@@ -3874,7 +3861,22 @@
         "chess_play": "العب النقلة",
         "chess_continue": "اختر مربع الهبوط التالي",
         "chess_reset": "امسح التحديد",
-        "chess_resign_confirm": "أكّد الاستسلام"
+        "chess_resign_confirm": "أكّد الاستسلام",
+        "embassy_turn": "دور {side}",
+        "embassy_turn_check": "دور {side} · كش",
+        "embassy_select": "اختر قطعة عليها علامة",
+        "embassy_destination": "اختر مربعًا عليه علامة",
+        "embassy_promotion": "اختر قطعة الترقية",
+        "embassy_last": "النقلة الأخيرة · {move}",
+        "embassy_marshal": "M · المارشال يتحرك كالرخ أو الحصان",
+        "embassy_cardinal": "C · الكاردينال يتحرك كالفيل أو الحصان",
+        "embassy_piece": "{piece} ({side}) على {square}",
+        "embassy_choose_piece": "اختر {piece}",
+        "embassy_capture": "خذ على {square}",
+        "embassy_castle": "التبييت {castle} إلى {square}",
+        "embassy_claim_promotion": "اطلب التعادل بعد {from} → {to} ({piece})",
+        "embassy_cancel_offer": "ألغِ عرض التعادل المعلّق",
+        "embassy_keep_playing": "تابع اللعب"
       }
     },
     "de": {
@@ -3958,7 +3960,22 @@
         "chess_play": "Zug spielen",
         "chess_continue": "Wähle das nächste Landefeld",
         "chess_reset": "Auswahl aufheben",
-        "chess_resign_confirm": "Aufgabe bestätigen"
+        "chess_resign_confirm": "Aufgabe bestätigen",
+        "embassy_turn": "{side} am Zug",
+        "embassy_turn_check": "{side} am Zug · Schach",
+        "embassy_select": "Wähle eine markierte Figur",
+        "embassy_destination": "Wähle ein markiertes Feld",
+        "embassy_promotion": "Wähle die Umwandlungsfigur",
+        "embassy_last": "Letzter Zug · {move}",
+        "embassy_marshal": "M · Marschall: Turm oder Springer",
+        "embassy_cardinal": "C · Kardinal: Läufer oder Springer",
+        "embassy_piece": "{piece} ({side}) auf {square}",
+        "embassy_choose_piece": "{piece} auswählen",
+        "embassy_capture": "Auf {square} schlagen",
+        "embassy_castle": "{castle} nach {square} rochieren",
+        "embassy_claim_promotion": "Remis beanspruchen nach {from} → {to} ({piece})",
+        "embassy_cancel_offer": "Remisangebot zurücknehmen",
+        "embassy_keep_playing": "Weiterspielen"
       }
     },
     "es": {
@@ -4033,7 +4050,7 @@
         "winner": "Gana {name} · {reason}",
         "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
+        "board_wins": "{name} ganan",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "chess_origin": "Seleccionar pieza en {square}",
@@ -4042,7 +4059,22 @@
         "chess_play": "Jugar movimiento",
         "chess_continue": "Elige la siguiente casilla de llegada",
         "chess_reset": "Borrar selección",
-        "chess_resign_confirm": "Confirmar abandono"
+        "chess_resign_confirm": "Confirmar abandono",
+        "embassy_turn": "Turno de {side}",
+        "embassy_turn_check": "Turno de {side} · Jaque",
+        "embassy_select": "Elige una pieza marcada",
+        "embassy_destination": "Elige una casilla marcada",
+        "embassy_promotion": "Elige la pieza de promoción",
+        "embassy_last": "Última jugada · {move}",
+        "embassy_marshal": "M · Mariscal: torre o caballo",
+        "embassy_cardinal": "C · Cardenal: alfil o caballo",
+        "embassy_piece": "{piece} ({side}) en {square}",
+        "embassy_choose_piece": "Seleccionar {piece}",
+        "embassy_capture": "Capturar en {square}",
+        "embassy_castle": "Enrocar {castle} a {square}",
+        "embassy_claim_promotion": "Reclamar tablas tras {from} → {to} ({piece})",
+        "embassy_cancel_offer": "Cancelar la oferta de tablas",
+        "embassy_keep_playing": "Seguir jugando"
       }
     },
     "fr": {
@@ -4117,7 +4149,7 @@
         "winner": "{name} gagne · {reason}",
         "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
+        "board_wins": "Victoire · {name}",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "chess_origin": "Choisir la pièce en {square}",
@@ -4126,7 +4158,22 @@
         "chess_play": "Jouer le coup",
         "chess_continue": "Choisissez la prochaine case d’arrivée",
         "chess_reset": "Effacer la sélection",
-        "chess_resign_confirm": "Confirmer l’abandon"
+        "chess_resign_confirm": "Confirmer l’abandon",
+        "embassy_turn": "Tour : {side}",
+        "embassy_turn_check": "Tour : {side} · Échec",
+        "embassy_select": "Choisissez une pièce marquée",
+        "embassy_destination": "Choisissez une case marquée",
+        "embassy_promotion": "Choisissez la pièce de promotion",
+        "embassy_last": "Dernier coup · {move}",
+        "embassy_marshal": "M · Maréchal : tour ou cavalier",
+        "embassy_cardinal": "C · Cardinal : fou ou cavalier",
+        "embassy_piece": "{piece} ({side}) en {square}",
+        "embassy_choose_piece": "Choisir {piece}",
+        "embassy_capture": "Prendre en {square}",
+        "embassy_castle": "Roquer {castle} en {square}",
+        "embassy_claim_promotion": "Réclamer la nulle après {from} → {to} ({piece})",
+        "embassy_cancel_offer": "Annuler l’offre de nulle",
+        "embassy_keep_playing": "Continuer à jouer"
       }
     },
     "hi": {
@@ -4210,7 +4257,22 @@
         "chess_play": "चाल चलें",
         "chess_continue": "अगला उतरने का खाना चुनें",
         "chess_reset": "चयन हटाएँ",
-        "chess_resign_confirm": "हार मानने की पुष्टि करें"
+        "chess_resign_confirm": "हार मानने की पुष्टि करें",
+        "embassy_turn": "{side} की चाल",
+        "embassy_turn_check": "{side} की चाल · शह",
+        "embassy_select": "निशान लगी गोटी चुनें",
+        "embassy_destination": "निशान लगा खाना चुनें",
+        "embassy_promotion": "पदोन्नति की गोटी चुनें",
+        "embassy_last": "पिछली चाल · {move}",
+        "embassy_marshal": "M · मार्शल हाथी या घोड़े की चाल चलता है",
+        "embassy_cardinal": "C · कार्डिनल ऊँट या घोड़े की चाल चलता है",
+        "embassy_piece": "{square} पर {side} {piece}",
+        "embassy_choose_piece": "{piece} चुनें",
+        "embassy_capture": "{square} पर गोटी मारें",
+        "embassy_castle": "कैसलिंग {castle} करके {square} पर जाएँ",
+        "embassy_claim_promotion": "{from} → {to} ({piece}) पर ड्रॉ का दावा करें",
+        "embassy_cancel_offer": "लंबित ड्रॉ प्रस्ताव रद्द करें",
+        "embassy_keep_playing": "खेलते रहें"
       }
     },
     "pt": {
@@ -4285,7 +4347,7 @@
         "winner": "{name} vence · {reason}",
         "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
+        "board_wins": "{name} vencem",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "chess_origin": "Selecionar peça em {square}",
@@ -4294,7 +4356,22 @@
         "chess_play": "Jogar lance",
         "chess_continue": "Escolha a próxima casa de chegada",
         "chess_reset": "Limpar seleção",
-        "chess_resign_confirm": "Confirmar desistência"
+        "chess_resign_confirm": "Confirmar desistência",
+        "embassy_turn": "Vez de {side}",
+        "embassy_turn_check": "Vez de {side} · Xeque",
+        "embassy_select": "Escolha uma peça marcada",
+        "embassy_destination": "Escolha uma casa marcada",
+        "embassy_promotion": "Escolha a peça de promoção",
+        "embassy_last": "Último lance · {move}",
+        "embassy_marshal": "M · Marechal: torre ou cavalo",
+        "embassy_cardinal": "C · Cardeal: bispo ou cavalo",
+        "embassy_piece": "{piece} ({side}) em {square}",
+        "embassy_choose_piece": "Selecionar {piece}",
+        "embassy_capture": "Capturar em {square}",
+        "embassy_castle": "Fazer roque {castle} para {square}",
+        "embassy_claim_promotion": "Reivindicar empate após {from} → {to} ({piece})",
+        "embassy_cancel_offer": "Cancelar a oferta de empate",
+        "embassy_keep_playing": "Continuar a jogar"
       }
     },
     "zh": {
@@ -4378,7 +4455,22 @@
         "chess_play": "落子",
         "chess_continue": "选择下一个落点",
         "chess_reset": "清除选择",
-        "chess_resign_confirm": "确认认输"
+        "chess_resign_confirm": "确认认输",
+        "embassy_turn": "{side}走棋",
+        "embassy_turn_check": "{side}走棋 · 将军",
+        "embassy_select": "选择带标记的棋子",
+        "embassy_destination": "选择带标记的格子",
+        "embassy_promotion": "选择升变棋子",
+        "embassy_last": "上一步 · {move}",
+        "embassy_marshal": "M · 元帅可走车或马的步法",
+        "embassy_cardinal": "C · 枢机主教可走象或马的步法",
+        "embassy_piece": "{square} 上的{side}{piece}",
+        "embassy_choose_piece": "选择{piece}",
+        "embassy_capture": "吃到 {square}",
+        "embassy_castle": "王车易位 {castle} 至 {square}",
+        "embassy_claim_promotion": "以 {from} → {to}（{piece}）申请和棋",
+        "embassy_cancel_offer": "取消待发送的和棋提议",
+        "embassy_keep_playing": "继续下棋"
       }
     }
   },

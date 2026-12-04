@@ -36,7 +36,7 @@ OTHER_BOARDS = {
     "focus": (8, 8), "yote": (6, 5), "ploy": (9, 9), "agon": (11, 11),
     "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "fox_and_geese_orthogonal": (7, 7), "kamisado": (8, 8), "bizingo": (13, 12), "khet": (10, 8),
 }
-DRAW_CONTROLS = {"embassy_chess": "embassy", "los_alamos_chess": "los", "three_check_chess": "three"}
+DRAW_CONTROLS = {"los_alamos_chess": "los", "three_check_chess": "three"}
 GEOMETRY = {"circular_chess": "ring", "hexagonal_chess": "hex", "agon": "hex"}
 GAMES = {**DRAUGHTS, **LETTER_CHESS, **NUMERIC_CHESS, **OTHER_BOARDS}
 TEXT = {
@@ -234,6 +234,11 @@ def rebuild(kind, package, source, assets):
         spec = package["declarative_ui"]
         package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
+        return
+    if kind == "embassy_chess":
+        spec = package["declarative_ui"]
+        reducer = (PACKAGES / "embassy_chess_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
         return
     if kind == "bizingo":
