@@ -3,6 +3,14 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Boggle
+
+- **Boggle v6.** Export [version 5](https://buildplay.fun/games/7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae/versions/5) as `server.js`, `ui.js`.
+  Apply [boggle-v5-player-repair.patch](boggle-v5-player-repair.patch). Accept verified dictionary entries in both validation lists.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Dawson's Chess, Chess960
 
 - **Dawson's Chess v2.** Export [version 1](https://buildplay.fun/games/0fd38a18-64d0-4c90-8ab7-9d46c709332f/versions/1) as `ui.js`.
