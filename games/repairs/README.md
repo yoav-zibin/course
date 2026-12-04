@@ -9793,3 +9793,11 @@ complete capture route, immediate removal, promotion that ends the turn, and a
 200-turn draw limit. The board highlights eligible checkers and the chosen
 checker’s legal landings. Stable checker IDs and the retained route let the
 board show an accepted move and replay its jumps.
+
+### Dameo v3
+
+Export the reducer from
+[pinned v2](https://buildplay.fun/games/6f0f1855-d32b-4fc1-b232-5453ba081a3c/versions/2)
+as `ui.js` and apply [dameo-v2.patch](dameo-v2.patch) with `patch -p1 --fuzz=0`.
+It centers each landing hitbox on its highlighted square and names the active
+player during pass-and-play.
