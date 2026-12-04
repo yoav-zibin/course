@@ -9757,3 +9757,20 @@ and the outcome. The authoritative views hide face-down passes and discards
 from other seats. An exhausted stock is replenished by shuffling the discard
 pile. See [Bicycle Cards](https://bicyclecards.com/how-to-play/spoons) and
 [Pagat](https://www.pagat.com/passing/pig.html#spoons) for tabletop rules.
+
+### Anagrams v3
+
+Export [pinned v2](https://buildplay.fun/games/803d10a8-be41-4d08-a70b-ea14c355fae3/versions/2)
+as `server.js` and `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `unit_tests.json` from
+the retained authoring package. Use sorted two-space UTF-8 JSON and one final
+LF per file. Apply [anagrams-v2-rack-play.patch](anagrams-v2-rack-play.patch)
+with `patch -p1 --fuzz=0`. Regenerate the embedded reducer with
+`python3 tools/build_archived_word_games.py anagrams`.
+
+The shared eight-letter rack supports typing and tapping. The board shows
+the turn, claim feedback, pass streak, word counts, and final scores. At ten
+claims, the player can pass. The rack pool and dictionary use PAINTING in
+place of the misspelled entry. BuildPlay's turn order, scoring, and end
+conditions follow its pinned rules. [Nintendo's Crosswords DS manual](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Crosswords_DS?_a=DATC1RAAZAA0#page=12)
+describes the related fixed-rack word hunt.

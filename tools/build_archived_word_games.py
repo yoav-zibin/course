@@ -64,7 +64,12 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind == "geography":
+        if kind == "anagrams":
+            spec = package["declarative_ui"]
+            words = json.dumps(spec["strings"], ensure_ascii=False, sort_keys=True)
+            anagrams_source = (PACKAGES / "anagrams_ui.js").read_text(encoding="utf-8")
+            spec["ui_code"] = f"const WORDS = {words};\n\n" + anagrams_source
+        elif kind == "geography":
             spec = package["declarative_ui"]
             geography_source = (PACKAGES / "geography_ui.js").read_text(encoding="utf-8")
             words = json.dumps(spec["strings"], ensure_ascii=False, sort_keys=True)
