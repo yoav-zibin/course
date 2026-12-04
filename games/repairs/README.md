@@ -8129,3 +8129,21 @@ Export [pinned v2](https://buildplay.fun/games/4f166cfc-c08a-419d-9edb-270cbdda6
 using the same format and apply [dominion-plunder-v2.patch](dominion-plunder-v2.patch)
 with `patch -p1 --fuzz=0`. The board gives the fourth score line room and
 fits long card names and the French Wharf hint in their tiles.
+
+### Circular Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/6db36315-8263-4e9c-85f2-410da698bb59/versions/1)
+as verbatim `server.js` and `ui.js`, and the remaining UI fields as
+`presentation.json`. Export `rules.txt` and `ui_instructions.txt` from the
+published game text. Export `translations.json` without synthesized English
+and `unit_tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/circular_chess.json).
+Write JSON with sorted keys, two-space UTF-8 indentation and a final newline.
+Apply [circular-chess-v1.patch](circular-chess-v1.patch) with
+`patch -p1 --fuzz=0`. The updated import is [circular_chess.json](../declarative/circular_chess.json).
+
+BuildPlay uses four rings, sixteen segments and one pawn front per side.
+White promotes on j and Black on a. The board shows the active side,
+legal selections, capture hints, check, the last move and the ending reason.
+The rules engine lists each destination once when both paths around the ring
+are open. [British Chess Variants Society](https://www.jsbeasley.co.uk/vchess/vc31.pdf#page=1) ·
+[FIDE Laws of Chess](https://handbook.fide.com/chapter/e012023)
