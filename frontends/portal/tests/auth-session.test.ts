@@ -61,16 +61,23 @@ test('logging out stays signed out after restart while other credentials and bot
     const bobMatch=store.getSnapshot().selectedMatch!.id;
     await store.actions.switchAccount('alice');
     const repository=new AccountRepository(base),aliceKey=repository.key('alice'),bobKey=repository.key('bob');
-    const aliceBefore=f.saved[aliceKey],bobBefore=f.saved[bobKey];
+    const savedAccount=(key:string)=>{
+      const data=JSON.parse(f.saved[key]);
+      // An in-flight cache read can finish recording access time during logout.
+      delete data.responseRecency;
+      delete data.cacheClock;
+      return data;
+    };
+    const aliceBefore=savedAccount(aliceKey),bobBefore=savedAccount(bobKey);
     const unrelatedBefore=JSON.parse(f.saved['game-platform.accounts.v1']).filter((item:Account)=>item.id!=='alice');
     await store.actions.logout();
     assert.equal(store.getSnapshot().account,null);
     assert.deepEqual(JSON.parse(f.saved['game-platform.accounts.v1']),unrelatedBefore);
-    assert.equal(f.saved[aliceKey],aliceBefore);assert.equal(f.saved[bobKey],bobBefore);
+    assert.deepEqual(savedAccount(aliceKey),aliceBefore);assert.deepEqual(savedAccount(bobKey),bobBefore);
     const restarted=new PortalStore(runtime);await restarted.bootstrap(base);
     assert.equal(restarted.getSnapshot().account,null);
     assert.deepEqual(restarted.getSnapshot().accounts,unrelatedBefore);
-    assert.equal(f.saved[aliceKey],aliceBefore);assert.equal(f.saved[bobKey],bobBefore);
+    assert.deepEqual(savedAccount(aliceKey),aliceBefore);assert.deepEqual(savedAccount(bobKey),bobBefore);
     assert.ok(JSON.parse(f.saved[aliceKey]).local[aliceMatch]);
     assert.ok(JSON.parse(f.saved[bobKey]).local[bobMatch]);
     // A remembered login is still usable through a later explicit selection.
