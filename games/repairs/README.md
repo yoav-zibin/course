@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Boston v2
+
+Export [pinned v1](https://buildplay.fun/games/c82cdbb8-8116-4b29-ab7c-de4f23753882/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_logic_rules` as
+`rules.txt` with a final LF. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/boston.json).
+Use sorted two-space UTF-8 JSON and preserve the JavaScript line endings.
+Apply [boston-v1.patch](boston-v1.patch) with `patch -p1 --fuzz=0`, then
+restore `ui.js` to `declarative_ui.ui_code`. Rebuild the reducer in the
+[authoring package](../declarative/boston.json) with
+`python3 tools/build_archived_trick_games.py boston`.
+
+The table offers compact bidding and trump controls, sorts the hand by suit,
+shows legal cards, and retains the latest completed trick and its winner.
+It identifies the soloist, tracks the contract and names the winning side.
+BuildPlay keeps the four-player single deal, a single auction circuit from 5
+to 13, and the first seat's five-trick contract if everyone passes.
+[Foster’s Complete Hoyle](https://www.gutenberg.org/cache/epub/53881/pg53881-images.html#:~:text=OBJECTS%20OF%20THE%20GAME.%20In%20Boston) ·
+[The American Hoyle](https://upload.wikimedia.org/wikipedia/commons/b/bc/The_American_Hoyle%2C_or%2C_Gentleman%27s_hand-book_of_games_%28Brisbane%2C_1864%29_%28americanhoyleorg00dick%29.pdf#page=195).
+
 ### Spirit Island: Jagged Earth v2
 
 Export [pinned v1](https://buildplay.fun/games/06b77a61-919a-447e-9cf6-f8bc18f0b171/versions/1)
