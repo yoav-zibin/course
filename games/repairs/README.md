@@ -10595,3 +10595,27 @@ with `patch -p1 --fuzz=0`.
 
 The live putt shows a dotted aim arrow above the course artwork. The guide
 uses the current angle and power and leaves the existing shot rules in place.
+
+### Chapaev v2
+
+Export the [pinned v1](https://buildplay.fun/games/6c897ef0-d2b5-4024-9db7-5a3729581192/versions/1)
+reducer to `ui.js`, the other declarative fields to `presentation.json`,
+and the translations excluding synthesized English to `translations.json`.
+Export `game_ui_rules` as `ui_instructions.txt` and `all_state_public`
+as `all_state_public.json`. Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [chapaev-v1.patch](chapaev-v1.patch) with `patch -p1 --fuzz=0`.
+
+The [publisher's rule booklet](https://www.10kor.ru/Pravila/04920-50-%D0%B8%D0%B3%D1%80-%D0%9F%D0%A0%D0%90%D0%92%D0%98%D0%9B%D0%90.pdf#page=4)
+describes eight checkers per side, knockoffs and extra flicks. The
+[Chuvash National Museum tournament rules](https://chnmuseum.ru/news/в-чебоксарах-пройдет-турнир-по-игре-шашки-чапаева/)
+describe moving the round winner's row forward. BuildPlay uses eight directions
+and a four-square range, with one knock per shot. A knock from at least two
+squares away gives another shot. Rows meeting wins the match. Thirty quiet
+shots draw a round, and three drawn rounds draw the match.
+
+The board identifies the active color, the last shot and round results. Aim
+markers distinguish a slide, knock, extra shot and lost checker. Direction
+buttons cover shots with no target square, including immediate board exits
+and shots blocked by an adjacent friendly checker. Selection clears after an
+accepted move. Both players see the full board, so the package enables public
+state for pass-and-play.
