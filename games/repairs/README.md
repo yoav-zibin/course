@@ -6765,3 +6765,19 @@ documents the goal edges, knight's-move bridges, crossing prohibition, opening
 swap, and bridge removal. BuildPlay uses a 12×12 board with automatic permanent
 bridges, fixed sides, and an 80-move draw. The board highlights available holes,
 marks the latest peg, and traces the winning connection.
+
+### Bottom of the 9th v2
+
+Export [pinned v1](https://buildplay.fun/games/b8f396d8-4442-4303-af93-c37cd29138d7/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `rules.txt` and `ui_instructions.txt` from
+`game_logic_rules` and `game_ui_rules`. Use sorted two-space UTF-8 JSON and one
+final LF per file. Apply [bottom-of-the-9th-v1.patch](bottom-of-the-9th-v1.patch)
+with `patch -p1`. The [authoring package](../declarative/bottom_of_the_9th.json)
+includes the same fields.
+
+The [Dice Hate Me Games rulebook](https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Bottom%20of%20the%209th.pdf)
+documents a pitcher-versus-batter game. BuildPlay uses a two-player variant with
+six alternating plays per player and fixed scoring odds. The board shows the
+active player, each play's odds and reward, remaining plays, scores, and who
+scored or missed. Equal scores after twelve plays produce a draw.
