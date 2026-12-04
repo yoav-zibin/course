@@ -1,5 +1,7 @@
 # Runtime dependency ranges. CI resolves current compatible releases.
 fastapi>=0.115,<1
+# FastAPI 0.165.1 currently passes its logger provider positionally.
+opentelemetry-api>=1.44,<1.46
 pydantic>=2.9,<3
 jsonschema>=4.23,<5
 referencing>=0.36,<1
