@@ -5923,7 +5923,7 @@
         "server_legal_move": "اختر حركة قانونية.",
         "your_turn": "دورك · {name}",
         "board_piece": "{piece} من فريق {side} على {square}",
-        "last_capture": "{from} ← {to} · أُخذت قطعة {piece}",
+        "last_capture": "{from} → {to} · أُخذت قطعة {piece}",
         "ended": "انتهت المباراة",
         "replay": "إعادة عرض المباراة"
       }

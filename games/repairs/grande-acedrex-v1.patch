@@ -127,7 +127,7 @@
        "hint_U": "قفزة حصان ثم امتداد قطري للخارج.",
        "indigo": "النيلي",
        "last": "آخر حركة  {from} → {to}",
-+      "last_capture": "{from} ← {to} · أُخذت قطعة {piece}",
++      "last_capture": "{from} → {to} · أُخذت قطعة {piece}",
        "madder": "الفوّي",
        "mate": "يفوز {name} بالمات",
        "move_at": "تحرك إلى {square}",
