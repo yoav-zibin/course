@@ -3,6 +3,18 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Balut v9, Shut the Box v13, and Three-card Monte v2
+
+- Export [version 8](https://buildplay.fun/games/42bd63dd-baad-43b8-a354-c6d9b5d2e0be/versions/8) as `piece_types.json`, `ui.js`.
+  Apply [balut-v8-player-repair.patch](balut-v8-player-repair.patch). Separate Roll and Reroll from the fifth die.
+- Export [version 12](https://buildplay.fun/games/6f5251ee-c77b-4273-9c96-3768895698ee/versions/12) as `boards.json`, `ui.js`, `viewport.json`.
+  Apply [shut-the-box-v12-player-repair.patch](shut-the-box-v12-player-repair.patch). Give instructions a clear band below the player panel.
+- Export [version 1](https://buildplay.fun/games/f135e20e-5a32-4eb7-91a6-a7e2e3a55801/versions/1) as `server.js`.
+  Apply [three-card-monte-v1-player-repair.patch](three-card-monte-v1-player-repair.patch). Report the final win or draw independently of payouts.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Vira v2
 
 Export the presentation from [pinned v1](https://buildplay.fun/games/7b62b628-83fe-4af2-a34d-6260697af804/versions/1)
