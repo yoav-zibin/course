@@ -233,8 +233,10 @@ def setup_logging(level: str, log_format: Literal["text", "json"], log_file: str
     if log_file:
         try:
             Path(log_file).parent.mkdir(parents=True, exist_ok=True)
+            # Keep the watchdog's hourly failure window during request bursts.
+            # The active file and 15 backups cap local retention at about 800 MB.
             file_handler = logging.handlers.RotatingFileHandler(
-                log_file, maxBytes=50_000_000, backupCount=5, encoding="utf-8"
+                log_file, maxBytes=50_000_000, backupCount=15, encoding="utf-8"
             )
             file_handler.setFormatter(JsonFormatter())
             root.addHandler(file_handler)
