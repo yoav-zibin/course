@@ -7559,3 +7559,11 @@ players. The board keeps resources, actions and scores on one page, marks
 occupied and unaffordable spots, and shows the latest action and final totals.
 The rules now explicitly state that Build and Trade each accept one worker
 per round.
+
+### Barbu v4
+
+Apply [barbu-v3-piece-actions.patch](barbu-v3-piece-actions.patch) to the
+`ui.js` from [pinned v3](https://buildplay.fun/games/78dcc436-11c4-4d49-8c30-3a4e7d7d13c0/versions/3)
+with `patch -p1 --fuzz=0`. Only the scene's card-play targets handle input.
+The artwork and seat markers explicitly declare no actions so they cannot
+intercept a tap intended to play a card.
