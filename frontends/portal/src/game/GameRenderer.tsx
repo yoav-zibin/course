@@ -776,20 +776,26 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   const controls=display.scene.controls?.length ? <View style={styles.controls}>
     {display.scene.controls.map(control=><SceneControl key={control.id} control={control} enabled={active&&!control.disabled} dispatch={dispatch}/>)}
   </View> : null;
+  const cameraControlsEnabled=spec.viewport.camera_controls===true&&spec.viewport.camera_enabled!==false;
+  const fittedBoardWidth=Math.min(width,height*bounds.width/bounds.height);
+  const showSideCameraControls=!showToolbar&&cameraControlsEnabled&&framed&&width>height&&
+    height>=170&&(width-fittedBoardWidth)/2>=64;
+  const cameraTools=(vertical=false)=><View style={vertical?styles.cameraColumn:styles.row}>
+    <Tool label={copyText("Zoom out")} text="−" disabled={camera.zoom<=.25} onPress={()=>zoomTo(camera.zoom/1.5)}/>
+    <Tool label={copyText("Reset board view")} text="1:1" onPress={()=>setSafeCamera({zoom:1,x:0,y:0})}/>
+    <Tool label={copyText("Zoom in")} text="+" disabled={camera.zoom>=6} onPress={()=>zoomTo(camera.zoom*1.5)}/>
+  </View>;
   return <View ref={surface} style={[styles.container,framed&&{height:frameHeight,minHeight:0}]}>
     {showToolbar&&<View style={styles.toolbar}>
       <Text style={styles.status} accessibilityLiveRegion="polite">{message.replay?copyText("Reviewing match"):busy?copyText("Sending move…"):message.status!=='ongoing'?copyText("Game finished"):active?copyText("Your turn"):copyText("Waiting for a move")}</Text>
-      {spec.viewport.camera_controls===true&&spec.viewport.camera_enabled!==false&&<View style={styles.row}>
-        <Tool label={copyText("Zoom out")} text="−" disabled={camera.zoom<=.25} onPress={()=>zoomTo(camera.zoom/1.5)}/>
-        <Tool label={copyText("Reset board view")} text="1:1" onPress={()=>setSafeCamera({zoom:1,x:0,y:0})}/>
-        <Tool label={copyText("Zoom in")} text="+" disabled={camera.zoom>=6} onPress={()=>zoomTo(camera.zoom*1.5)}/>
-      </View>}
+      {cameraControlsEnabled&&cameraTools()}
     </View>}
     {!ready&&<ActivityIndicator accessibilityLabel={copyText("Loading game board")} color="#91d7c4" style={styles.loading}/>}
     {!!error&&<Text accessibilityRole="alert" style={styles.error}>{playerText(error)}</Text>}
     {!boardPresentation?.controlsBelowBoard&&controls}
     {boardInput.wrapCanvas?boardInput.wrapCanvas(boardCanvas):boardCanvas}
     {boardPresentation?.controlsBelowBoard&&controls}
+    {showSideCameraControls&&cameraTools(true)}
   </View>;
 }
 
@@ -1007,6 +1013,7 @@ const styles=StyleSheet.create({
   container:{width:'100%',minWidth:0,gap:8},toolbar:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:10,flexWrap:'wrap'},row:{flexDirection:'row',alignItems:'center',gap:6,flexWrap:'wrap'},
   status:{color:'#b7ced9',fontSize:13},canvas:{width:'100%',backgroundColor:'#0a1924',overflow:'hidden'},
   loading:{padding:20},error:{color:'#ffc8b9',backgroundColor:'#4a2527',padding:12,borderRadius:8},
+  cameraColumn:{position:"absolute",top:8,right:8,zIndex:10,gap:6},
   tool:{minWidth:44,minHeight:44,maxWidth:'100%',flexShrink:1,paddingHorizontal:12,paddingVertical:11,borderRadius:10,borderWidth:1,borderColor:'#355469',backgroundColor:'#172f40',alignItems:'center',justifyContent:'center'},
   toolText:{color:'#eff8fc',fontSize:14,fontWeight:'600',flexShrink:1,minWidth:0,maxWidth:'100%'},disabled:{opacity:.4},pressed:{backgroundColor:'#2a5365'},chosen:{borderColor:'#a7e6ba',backgroundColor:'#225247'},
   controls:{flexDirection:'row',flexWrap:'wrap',justifyContent:'center',alignItems:'center',gap:10,minWidth:0,maxWidth:'100%'},
