@@ -68,6 +68,39 @@ def rebuild_speed(package):
     }
 
 
+def rebuild_elfer_raus(package):
+    strings = package["declarative_ui"]["strings"]
+    reducer = (PACKAGES / "elfer_raus_ui.js").read_text(encoding="utf-8")
+    colors = {
+        "R": ("#8b3542", "#f1b4bc"),
+        "Y": ("#79561b", "#ffe39e"),
+        "G": ("#28634e", "#b0e4c5"),
+        "B": ("#305b89", "#badbf8"),
+    }
+    types = {
+        "next": type_for(47, 27, "#57717b", font_size=16, text_color="#f7efdb"),
+        "recent": type_for(52, 33, "#ffe19c"),
+        "legal": type_for(61, 58, "#ffe19c"),
+    }
+    for hue, (ink, paper) in colors.items():
+        types[f"hand_{hue}"] = type_for(53, 50, paper, font_size=20, text_color="#202c37")
+        types[f"row_{hue}"] = type_for(46, 27, ink, font_size=18, text_color="#fff5e4")
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 414, "height": 468, "camera_enabled": False},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 414, "height": 468,
+             "color": "#233744", "line_color": "#465f6a"},
+            {"id": "stage", "kind": "zone", "x": 8, "y": 99, "width": 398, "height": 155,
+             "color": "#304954", "line_color": "#4a626e"},
+        ],
+        "piece_types": types,
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=GAMES)
@@ -78,7 +111,10 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        package["declarative_ui"] = (
-            rebuild_speed(package) if kind == "speed" else rebuild(package, kind, source)
-        )
+        if kind == "speed":
+            package["declarative_ui"] = rebuild_speed(package)
+        elif kind == "elfer_raus":
+            package["declarative_ui"] = rebuild_elfer_raus(package)
+        else:
+            package["declarative_ui"] = rebuild(package, kind, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

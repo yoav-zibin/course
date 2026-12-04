@@ -6857,3 +6857,23 @@ race for one to four players. The board puts the draft above the history, shows
 the two feedback counts on every row, and reveals the solution at the end.
 Opening computer and random moves skip all six draws used to generate the code
 because setup and the first move share a seed.
+
+### Elfer Raus v2
+
+Export [pinned v1](https://buildplay.fun/games/5f5c054b-3c99-44f9-849a-1846cb302717/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `tutorial.json` with its HTML
+and text, and `rules.txt` and `ui_instructions.txt` from `game_logic_rules`
+and `game_ui_rules`. Export `unit_tests.json` from the authored v1 package at
+`1b52bf1f372c74695ae459ab813908d29967e9da`. Use sorted two-space UTF-8 JSON
+and one final LF per file. Apply [elfer-raus-v1.patch](elfer-raus-v1.patch)
+with `patch -p1 --fuzz=0`. The [authoring package](../declarative/elfer_raus.json)
+includes the same changes.
+
+The [Ravensburger rulebook](https://product-files.ravensburger.cloud/manuals/663212.pdf#page=3)
+sets the first 11 by color priority. BuildPlay keeps its two-player 80-card
+variant with mandatory 11s, optional draws after the opening card, continued
+play on the opening turn, and one-round blocked scoring. The first move is
+now the priority 11. A player who has yet to play must play a fitting card
+if the stock is empty. The compact table keeps playable cards on the first
+hand page and shows the next number slots, last action, and result.
