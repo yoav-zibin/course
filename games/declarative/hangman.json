@@ -1,6 +1,6 @@
 {
   "name": "Hangman",
-  "description": "2 players take turns guessing letters of a hidden word; guess the word before the drawing is complete to win.",
+  "description": "Two players take turns guessing letters in a shared English word. Reveal the final letter or win when your opponent reaches six misses.",
   "language": "en",
   "allowed_player_counts": [
     2
@@ -1015,7 +1015,7 @@
   "translations": {
     "ar": {
       "display_name": "لعبة المشنقة",
-      "short_description": "يتناوب لاعبان على تخمين حروف كلمة مخفية؛ خمّن الكلمة قبل اكتمال الرسم لتفوز.",
+      "short_description": "يتناوب لاعبان على تخمين حروف كلمة إنجليزية مشتركة. تفوز عند كشف الحرف الأخير أو عندما يصل خصمك إلى ستة تخمينات خاطئة.",
       "game_logic_rules": "لعبة المشنقة لعبة تخمين كلمات للاعبين. تُختار كلمة مخفية من أربعة إلى عشرة أحرف عند بدء المباراة. يتناوب اللاعبان على تخمين حرف صغير واحد. يُكشف الحرف الصحيح في كل موضع يظهر فيه في الكلمة. يُحتسب التخمين الخاطئ على اللاعب الذي قام به فقط. ويفوز اللاعب الذي يخمّن الحرف الذي يكشف آخر حرف مخفي. إذا أخطأ أحد اللاعبين ست مرات، يفوز اللاعب الآخر. ولا يوجد تعادل. ولا يمكن تخمين حرف سبق تخمينه مرة أخرى، ولا يمكن للاعب التخمين إلا في دوره. ولا تُعرض الكلمة المخفية لأي لاعب أو متفرج حتى تنتهي المباراة، حين تُكشف للجميع. وفي مباراة ضد الحاسوب، يخمّن الحاسوب في أدواره. ويراهن كل لاعب بشري برموز تصل إلى أقصى خسارة له عند الانضمام؛ وعند انتهاء المباراة، يذهب كامل الرهان إلى الفائز البشري، أو يعود إلى اللاعب البشري إذا فاز الحاسوب.",
       "game_ui_rules": "في دورك، اضغط على حرف لم يُختر بعد لتخمينه في الكلمة الإنجليزية المخفية. تشير علامة الصح إلى تخمين صحيح ويظهر الحرف في كل مواضعه. تشير علامة الخطأ إلى تخمين خاطئ وتضيف علامة إلى عدّادك. تفوز إذا كشفت آخر حرف مخفي أو إذا وصل خصمك إلى ستة تخمينات خاطئة. تظهر الإجابة وسبب انتهاء المباراة على اللوحة.",
       "tutorial_strings": {
@@ -1044,7 +1044,7 @@
     },
     "de": {
       "display_name": "Galgenmännchen",
-      "short_description": "2 Spieler raten abwechselnd Buchstaben eines versteckten Wortes; erratet das Wort, bevor die Zeichnung fertig ist, um zu gewinnen.",
+      "short_description": "Zwei Spieler raten abwechselnd Buchstaben eines gemeinsamen englischen Wortes. Du gewinnst, wenn du den letzten Buchstaben aufdeckst oder dein Gegenüber sechs Fehlversuche erreicht.",
       "game_logic_rules": "Galgenmännchen ist ein Wortratespiel für zwei Spieler. Zu Beginn wird ein verstecktes Wort mit vier bis zehn Buchstaben gewählt. Die Spieler raten abwechselnd einen einzelnen Kleinbuchstaben. Ein richtiger Buchstabe wird an jeder Stelle aufgedeckt, an der er im Wort vorkommt. Ein falscher Tipp zählt nur für die Person, die ihn abgegeben hat. Der Spieler, der den Buchstaben rät, der den letzten versteckten Buchstaben aufdeckt, gewinnt. Beim sechsten Fehlversuch gewinnt der andere Spieler. Es gibt kein Unentschieden. Ein bereits geratener Buchstabe kann nicht erneut geraten werden, und ein Spieler darf nur in seinem eigenen Zug raten. Das versteckte Wort wird keinem Spieler und keinem Zuschauer gezeigt, bis das Spiel vorbei ist und es allen enthüllt wird. In einem Spiel gegen den Computer rät der Computer in seinen eigenen Zügen. Jeder Mensch setzt beim Beitritt Spielsteine bis zu seinem maximalen Verlust ein; am Ende geht der gesamte Pot an den menschlichen Gewinner oder zurück an den Menschen, wenn der Computer gewonnen hat.",
       "game_ui_rules": "Wähle in deinem Zug einen noch nicht verwendeten Buchstaben für das versteckte englische Wort. Ein Häkchen zeigt einen Treffer und füllt alle passenden Lücken. Ein Kreuz zeigt einen Fehlversuch und erhöht deinen eigenen Zähler. Du gewinnst, wenn du die letzte Lücke füllst oder dein Gegenüber sechs Fehlversuche erreicht. Das Wort und der Grund für das Spielende erscheinen auf dem Spielfeld.",
       "tutorial_strings": {
@@ -1073,7 +1073,7 @@
     },
     "es": {
       "display_name": "El ahorcado",
-      "short_description": "2 jugadores se turnan para adivinar las letras de una palabra oculta; adivina la palabra antes de completar el dibujo para ganar.",
+      "short_description": "Dos jugadores se turnan para adivinar letras de una misma palabra en inglés. Ganas si revelas la última letra o si tu rival llega a seis fallos.",
       "game_logic_rules": "El ahorcado es un juego de adivinanzas para dos jugadores. Al comenzar la partida se elige una palabra oculta de cuatro a diez letras. Los jugadores se turnan para adivinar una sola letra minúscula. Una letra correcta se revela en todas las posiciones donde aparece en la palabra. Un fallo solo cuenta para quien hizo ese intento. El jugador que adivina la letra que revela la última letra oculta gana. Si se comete el sexto error, gana el otro jugador. No hay empate. Una letra ya adivinada no se puede volver a adivinar, y cada jugador solo puede adivinar en su propio turno. La palabra oculta nunca se muestra a ningún jugador ni a los espectadores hasta que termina la partida, cuando se revela a todos. En una partida contra la computadora, la computadora adivina en sus propios turnos. Cada humano apuesta fichas hasta su pérdida máxima al unirse; al terminar la partida, todo el bote va al ganador humano, o vuelve al humano si ganó la computadora.",
       "game_ui_rules": "En tu turno, toca una letra sin usar para buscarla en la palabra oculta en inglés. Una marca de verificación indica un acierto y rellena todos los espacios correspondientes. Una cruz indica un fallo y suma una marca a tu contador. Ganas si revelas la última letra oculta o si tu rival llega a seis fallos. En el tablero aparecen la respuesta y el motivo del final de la partida.",
       "tutorial_strings": {
@@ -1102,7 +1102,7 @@
     },
     "fr": {
       "display_name": "Le pendu",
-      "short_description": "2 joueurs devinent à tour de rôle les lettres d'un mot caché ; devinez le mot avant que le dessin soit terminé pour gagner.",
+      "short_description": "Deux joueurs devinent à tour de rôle les lettres d’un même mot anglais. Vous gagnez en révélant la dernière lettre ou si votre adversaire fait six erreurs.",
       "game_logic_rules": "Le pendu est un jeu de devinettes pour deux joueurs. Un mot caché de quatre à dix lettres est choisi au début de la partie. Les joueurs devinent à tour de rôle une seule lettre minuscule. Une lettre correcte est révélée partout où elle apparaît dans le mot. Une erreur ne compte que pour la personne qui a joué. Le joueur qui devine la lettre qui révèle la dernière lettre cachée gagne. À la sixième erreur, l'autre joueur gagne. Il n'y a pas de match nul. Une lettre déjà devinée ne peut pas être devinée à nouveau, et un joueur ne peut deviner qu'à son propre tour. Le mot caché n'est jamais montré aux joueurs ni aux spectateurs avant la fin de la partie, où il est révélé à tous. Dans une partie contre l'ordinateur, l'ordinateur devine à ses propres tours. Chaque humain mise des jetons jusqu'à sa perte maximale en rejoignant ; à la fin de la partie, tout le pot va au gagnant humain, ou revient à l'humain si l'ordinateur a gagné.",
       "game_ui_rules": "À votre tour, touchez une lettre inutilisée pour la chercher dans le mot anglais caché. Une coche indique une bonne réponse et remplit toutes les cases correspondantes. Une croix indique une erreur et ajoute une marque à votre compteur. Vous gagnez si vous révélez la dernière lettre cachée ou si votre adversaire fait six erreurs. Le plateau indique la réponse et la raison de la fin de la partie.",
       "tutorial_strings": {
@@ -1131,7 +1131,7 @@
     },
     "hi": {
       "display_name": "हैंगमैन",
-      "short_description": "2 खिलाड़ी बारी-बारी से एक छिपे हुए शब्द के अक्षरों का अनुमान लगाते हैं; चित्र पूरा होने से पहले शब्द का अनुमान लगाकर जीतें।",
+      "short_description": "दो खिलाड़ी एक ही अंग्रेज़ी शब्द के अक्षरों का बारी-बारी से अनुमान लगाते हैं। आखिरी अक्षर खोलने पर या प्रतिद्वंद्वी के छह गलत अनुमान लगाने पर आप जीतते हैं।",
       "game_logic_rules": "हैंगमैन दो खिलाड़ियों का शब्द-अनुमान खेल है। मैच शुरू होने पर चार से दस अक्षरों का एक छिपा हुआ शब्द चुना जाता है। खिलाड़ी बारी-बारी से एक छोटा अक्षर अनुमान लगाते हैं। सही अक्षर शब्द में जहाँ भी आता है, वहाँ प्रकट हो जाता है। गलत अनुमान केवल उसी खिलाड़ी के खाते में जाता है जिसने वह अनुमान लगाया। जो खिलाड़ी अंतिम छिपे हुए अक्षर को प्रकट करने वाला अक्षर अनुमान लगाता है, वह जीतता है। छठी गलत अनुमान पर दूसरा खिलाड़ी जीतता है। कोई ड्रॉ नहीं होता। पहले से अनुमानित अक्षर को दोबारा नहीं लगाया जा सकता, और खिलाड़ी केवल अपनी बारी में अनुमान लगा सकता है। छिपा हुआ शब्द मैच समाप्त होने तक किसी खिलाड़ी या दर्शक को नहीं दिखाया जाता, तब यह सभी को दिखाया जाता है। कंप्यूटर के विरुद्ध मैच में कंप्यूटर अपनी बारी में अनुमान लगाता है। प्रत्येक मानव खिलाड़ी जुड़ते समय अपनी अधिकतम हानि तक टोकन दांव पर लगाता है; मैच समाप्त होने पर पूरा पॉट मानव विजेता को जाता है, या कंप्यूटर के जीतने पर मानव को वापस मिलता है।",
       "game_ui_rules": "अपनी बारी में छिपे हुए अंग्रेज़ी शब्द का अनुमान लगाने के लिए ऐसा अक्षर चुनें जो पहले नहीं चुना गया हो। सही अक्षर पर सही का निशान आता है और उसकी सभी जगहें भर जाती हैं। गलत अक्षर पर क्रॉस आता है और आपके अपने खाते में एक गलती जुड़ती है। आखिरी खाली जगह भरने पर या प्रतिद्वंद्वी के छह गलत अनुमान लगाने पर आप जीतते हैं। बोर्ड पर उत्तर और खेल खत्म होने का कारण दिखता है।",
       "tutorial_strings": {
@@ -1160,7 +1160,7 @@
     },
     "pt": {
       "display_name": "Jogo da Forca",
-      "short_description": "2 jogadores adivinham, à vez, as letras de uma palavra oculta; adivinhem a palavra antes de o desenho ficar completo para ganhar.",
+      "short_description": "Dois jogadores adivinham à vez as letras da mesma palavra em inglês. Você vence se revelar a última letra ou se o adversário chegar a seis erros.",
       "game_logic_rules": "O Jogo da Forca é um jogo de adivinhação de palavras para dois jogadores. Uma palavra oculta de quatro a dez letras é escolhida quando a partida começa. Os jogadores adivinham, à vez, uma única letra minúscula. Uma letra correta é revelada em todas as posições em que aparece na palavra. Um erro só conta para quem deu o palpite. O jogador que adivinha a letra que revela a última letra oculta vence. Se for cometido o sexto erro, o outro jogador vence. Não há empate. Uma letra já adivinhada não pode ser adivinhada novamente, e cada jogador só pode adivinhar no seu próprio turno. A palavra oculta nunca é mostrada a nenhum jogador nem aos espectadores até a partida terminar, quando é revelada a todos. Numa partida contra o computador, o computador adivinha nos seus próprios turnos. Cada humano aposta fichas até à sua perda máxima ao entrar; no fim da partida, todo o pote vai para o vencedor humano, ou volta para o humano se o computador venceu.",
       "game_ui_rules": "Na sua vez, toque numa letra ainda não usada para procurá-la na palavra escondida em inglês. Um visto indica um acerto e preenche todos os espaços correspondentes. Uma cruz indica um erro e acrescenta uma marca ao seu contador. Você vence se revelar a última letra escondida ou se o adversário chegar a seis erros. O tabuleiro mostra a resposta e o motivo do fim da partida.",
       "tutorial_strings": {
@@ -1189,7 +1189,7 @@
     },
     "zh": {
       "display_name": "猜词游戏",
-      "short_description": "2 名玩家轮流猜一个隐藏单词的字母；在图画完成之前猜出单词即获胜。",
+      "short_description": "两名玩家轮流猜同一个英文单词的字母。猜出最后一个字母，或对手累计猜错六次，你就获胜。",
       "game_logic_rules": "猜词游戏是双人猜词游戏。比赛开始时选择一个 4 到 10 个字母的隐藏单词。玩家轮流猜一个小写字母。猜对的字母会在单词中出现的所有位置显示出来。猜错只记在猜错的玩家名下。猜出揭示最后一个隐藏字母的字母的玩家获胜。任一玩家累计猜错六次，另一名玩家获胜。没有平局。已经猜过的字母不能再猜，玩家只能在自己的回合猜。比赛结束前，隐藏单词绝不会向任何玩家或观众显示，结束时向所有人揭示。在与电脑对战时，电脑在自己的回合猜。每个真人玩家加入时最多下注其最大损失额；比赛结束时，全部底池归人类获胜者所有，如果电脑获胜则返还给真人玩家。",
       "game_ui_rules": "轮到你时，点击一个尚未猜过的字母，猜出隐藏的英文单词。对勾表示猜中，字母会填入所有对应的空格。叉号表示猜错，你自己的计数会增加一格。填上最后一个空格，或对手累计猜错六次，你就获胜。棋盘会显示答案和对局结束的原因。",
       "tutorial_strings": {
