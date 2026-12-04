@@ -106,6 +106,7 @@ def read_live_package(config_path: Path):
 def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
     """Update the artwork while using the exact published rules, cases and metadata."""
     from game_platform.agent_import import LANGUAGES
+    from game_platform.game_tutorial import vocabulary
 
     language = live.get("language")
     if not isinstance(language, str):
@@ -120,6 +121,7 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
     translations = {}
     existing_translations = live.get("translations") or {}
     ui_strings = source["declarative_ui"].get("strings") or {}
+    tutorial_strings = set(vocabulary((live.get("tutorial") or {}).get("html", "")))
     for locale in sorted(required_locales):
         template = copy.deepcopy(source_translations[locale])
         existing = existing_translations.get(locale) or {}
@@ -131,8 +133,16 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
             )
             for key, value in ui_strings.items()
         }
+        template["tutorial_strings"] = {
+            key: (existing.get("tutorial_strings") or {}).get(
+                key, template["tutorial_strings"].get(key, key)
+            )
+            for key in tutorial_strings
+        }
         if set(template["client_strings"]) != set(ui_strings):
             raise RuntimeError(f"The reviewed translation map for {locale} does not match the updated UI")
+        if set(template["tutorial_strings"]) != tutorial_strings:
+            raise RuntimeError(f"The reviewed translation map for {locale} does not match the live tutorial")
         translations[locale] = template
 
     package = {
@@ -232,8 +242,10 @@ def publish(config_path: Path, marker: Path) -> None:
     package = candidate_package(source, live_game, live_package, secret)
     body = GameImport.model_validate(package)
     from game_platform.game_text import extract_strings
+    from game_platform.game_tutorial import vocabulary
     runtime_strings = extract_strings(body.client_code) or {}
     expected_keys = set(runtime_strings)
+    tutorial_keys = set(vocabulary(body.tutorial.get("html", "")))
     for locale, translation in body.translations.items():
         supplied_keys = set(translation.client_strings)
         if supplied_keys != expected_keys:
@@ -241,6 +253,14 @@ def publish(config_path: Path, marker: Path) -> None:
             extra = sorted(supplied_keys - expected_keys)
             raise RuntimeError(
                 f"Updated UI translation keys for {locale} do not match its generated client: "
+                f"{len(missing)} missing {missing[:8]}, {len(extra)} extra {extra[:8]}"
+            )
+        tutorial_supplied = set(translation.tutorial_strings)
+        if tutorial_supplied != tutorial_keys:
+            missing = sorted(tutorial_keys - tutorial_supplied)
+            extra = sorted(tutorial_supplied - tutorial_keys)
+            raise RuntimeError(
+                f"Updated tutorial translation keys for {locale} do not match the live tutorial: "
                 f"{len(missing)} missing {missing[:8]}, {len(extra)} extra {extra[:8]}"
             )
     new_ui = body.declarative_ui
