@@ -10454,6 +10454,31 @@ as `ui.js` with a final LF. Apply [the repair](italian-draughts-v1-centered-targ
 
 Legal tap targets are centered on the pieces and destination squares. Decorative artwork passes taps through to the legal target.
 
+### Canadian Checkers v3
+
+Export [pinned v2](https://buildplay.fun/games/ce7e61d2-cc3f-4d5f-95ca-727fdf02852a/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules`
+as `ui_instructions.txt`. Take `unit_tests.json` from the v2 authoring
+package at commit `1aaa752`. Use sorted two-space UTF-8 JSON, LF endings
+and a final LF. Apply [the repair](canadian-checkers-v2.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` as `declarative_ui.ui_code`.
+Rebuild the checked-in presentation with
+`python3 tools/build_archived_chess_family.py canadian_checkers`.
+
+The board identifies the active side and selectable pieces. Dots show quiet
+landings, and × shows jump landings. A jump-chain preview moves the checker
+and marks pieces already jumped until the whole move is submitted. The
+public last move supports replay, capture totals and promotion feedback.
+Results distinguish a piece-out win, a blocked opponent and the move-limit draw.
+
+BuildPlay uses the 12×12, 30-piece Canadian variant with the light side
+opening, backward captures, flying kings, maximum captures with equal
+piece values, removal after the chain, and crowning only on the final
+landing. Its 200-move draw is retained.
+[FMJD variant survey](https://www.fmjd.org/downloads/variants/Checkers_families_and_rules_28-9-2018.pdf#page=11)
+· [FMJD international draughts rules](https://www.fmjd.org/docs/Annex_1.pdf).
+
 ### Canadian Checkers v2
 
 Export [pinned v1](https://buildplay.fun/games/ce7e61d2-cc3f-4d5f-95ca-727fdf02852a/versions/1)
