@@ -202,7 +202,7 @@ def rebuild(kind, package, source, assets):
         return
     if kind in {"armenian_draughts", "circe_chess", "maharajah_and_the_sepoys"}:
         package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
-    if kind in {"armenian_draughts", "khet", "kharbaga", "circe_chess", "seirawan_chess", "los_alamos_chess", "ploy", "turkish_draughts", "monochromatic_chess", "kriegspiel", "maharajah_and_the_sepoys"}:
+    if kind in {"armenian_draughts", "bagh_bandi", "khet", "kharbaga", "circe_chess", "seirawan_chess", "los_alamos_chess", "ploy", "turkish_draughts", "monochromatic_chess", "kriegspiel", "maharajah_and_the_sepoys"}:
         spec = package["declarative_ui"]
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
