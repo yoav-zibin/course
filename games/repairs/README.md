@@ -9832,3 +9832,22 @@ Export the reducer from
 as `ui.js` and apply [dameo-v2.patch](dameo-v2.patch) with `patch -p1 --fuzz=0`.
 It centers each landing hitbox on its highlighted square and names the active
 player during pass-and-play.
+
+### Kim’s Game v3
+
+Export [pinned v2](https://buildplay.fun/games/97392eea-d35d-4d42-ad65-6d4ecd995b3d/versions/2)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the remaining
+declarative fields, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+with LF endings and one final LF per file. Apply [kims-game-v2.patch](kims-game-v2.patch)
+with `patch -p1 --fuzz=0`. Regenerate the [authoring package](../declarative/kims_game.json)
+with `python3 tools/build_archived_deduction.py kims_game`.
+
+[The Scouts](https://www.scouts.org.uk/activities/play-kims-game/) describe
+studying a tray, covering it and awarding one point per remembered item.
+[Scouting America](https://www.scouting.org/cub-scout-fun-games/kims-game/)
+documents a version with a penalty for incorrect answers. BuildPlay keeps
+its shared eight-object tray, readiness gate, 24 choices, and one point per
+correct pick for 2–10 players. The compact tray gives each available object
+its own tap action and accessible name, shows whose turn it is, and reveals
+the original tray and final scores after recall.

@@ -7,18 +7,96 @@ from build_black_box_presentation import rebuild_black_box
 
 GAMES = {"ghost": "ghost", "kims_game": "memory", "enchanted_forest": "forest", "black_box": "box"}
 MEMORY = {
-    "memorize": ("Study the eight objects", "Estudia los ocho objetos", "Mémorisez les huit objets",
-                 "Präge dir die acht Gegenstände ein", "Memorize os oito objetos", "记住这八件物品",
-                 "आठ वस्तुएँ याद करें", "احفظ الأشياء الثمانية"),
-    "recall_prompt": ("Select the objects you remember", "Marca los objetos que recuerdes",
-                      "Sélectionnez les objets dont vous vous souvenez", "Wähle die Gegenstände, an die du dich erinnerst",
-                      "Selecione os objetos que lembra", "选出你记得的物品", "याद रही वस्तुएँ चुनें", "حدد الأشياء التي تتذكرها"),
-    "memory_count": ("Selected · {n} of 8", "Elegidos · {n} de 8", "Sélection · {n} sur 8",
-                     "Ausgewählt · {n} von 8", "Selecionados · {n} de 8", "已选 · {n}/8",
-                     "चुने गए · {n}/8", "المحدد · {n} من 8"),
-    "points": ("Points {n}", "Puntos {n}", "Points {n}", "Punkte {n}", "Pontos {n}",
-               "分数 {n}", "अंक {n}", "النقاط {n}"),
+    "study_phase": ("Study the tray", "Observa la bandeja", "Observez le plateau",
+                    "Schau dir das Tablett an", "Observe a bandeja", "观察托盘",
+                    "ट्रे देखें", "تأمل الصينية"),
+    "recall_phase": ("Recall the objects", "Recuerda los objetos", "Rappelez-vous les objets",
+                     "Erinnere dich an die Gegenstände", "Lembre os objetos", "回忆物品",
+                     "वस्तुएँ याद करें", "تذكّر الأشياء"),
+    "your_turn": ("Your turn · {name}", "Tu turno · {name}", "À vous · {name}",
+                  "Du bist dran · {name}", "Sua vez · {name}", "轮到你了 · {name}",
+                  "आपकी बारी · {name}", "دورك · {name}"),
+    "ready_progress": ("Ready · {n}/{total}", "Listos · {n}/{total}", "Prêts · {n}/{total}",
+                       "Bereit · {n}/{total}", "Prontos · {n}/{total}", "已就绪 · {n}/{total}",
+                       "तैयार · {n}/{total}", "جاهزون · {n}/{total}"),
+    "recall_progress": ("Answers · {n}/{total}", "Respuestas · {n}/{total}", "Réponses · {n}/{total}",
+                        "Antworten · {n}/{total}", "Respostas · {n}/{total}", "已作答 · {n}/{total}",
+                        "जवाब · {n}/{total}", "الإجابات · {n}/{total}"),
+    "hidden_tray": ("The tray is hidden", "La bandeja está oculta", "Le plateau est caché",
+                    "Das Tablett ist verdeckt", "A bandeja está coberta", "托盘已盖住",
+                    "ट्रे ढकी है", "الصينية مغطاة"),
+    "original_tray": ("The original eight objects", "Los ocho objetos originales",
+                      "Les huit objets du départ", "Die acht Gegenstände vom Anfang",
+                      "Os oito objetos originais", "托盘原有的八件物品",
+                      "ट्रे की मूल आठ वस्तुएँ", "الأشياء الثمانية الأصلية"),
+    "selected_item": ("{item}, selected", "{item}, seleccionado", "{item}, sélectionné",
+                      "{item}, ausgewählt", "{item}, selecionado", "已选中：{item}",
+                      "{item}, चुना गया", "{item}، محدد"),
+    "points": ("{n}/8", "{n}/8", "{n}/8", "{n}/8", "{n}/8", "{n}/8", "{n}/8", "{n}/8"),
+    "object_names": (
+        "Apple|Football|Glove|Key|Book|Pencil|Teddy bear|Umbrella|Spoon|Sock|Cap|Toothbrush|Lemon|Banana|Guitar|Paper clip|Magnet|Carrot|Bell|Die|Kite|Comb|Thread|Crayon",
+        "Manzana|Balón|Guante|Llave|Libro|Lápiz|Oso de peluche|Paraguas|Cuchara|Calcetín|Gorra|Cepillo de dientes|Limón|Plátano|Guitarra|Clip|Imán|Zanahoria|Campana|Dado|Cometa|Peine|Hilo|Cera",
+        "Pomme|Ballon|Gant|Clé|Livre|Crayon à papier|Ours en peluche|Parapluie|Cuillère|Chaussette|Casquette|Brosse à dents|Citron|Banane|Guitare|Trombone|Aimant|Carotte|Cloche|Dé|Cerf-volant|Peigne|Fil|Crayon de cire",
+        "Apfel|Fußball|Handschuh|Schlüssel|Buch|Bleistift|Teddybär|Regenschirm|Löffel|Socke|Mütze|Zahnbürste|Zitrone|Banane|Gitarre|Büroklammer|Magnet|Karotte|Glocke|Würfel|Drachen|Kamm|Faden|Wachsmalstift",
+        "Maçã|Bola|Luva|Chave|Livro|Lápis|Urso de pelúcia|Guarda-chuva|Colher|Meia|Boné|Escova de dentes|Limão|Banana|Guitarra|Clipe|Ímã|Cenoura|Sino|Dado|Pipa|Pente|Linha|Giz de cera",
+        "苹果|足球|手套|钥匙|书|铅笔|泰迪熊|雨伞|勺子|袜子|鸭舌帽|牙刷|柠檬|香蕉|吉他|回形针|磁铁|胡萝卜|铃铛|骰子|风筝|梳子|线团|蜡笔",
+        "सेब|फ़ुटबॉल|दस्ताना|चाबी|किताब|पेंसिल|टेडी बियर|छाता|चम्मच|मोज़ा|टोपी|टूथब्रश|नींबू|केला|गिटार|पेपर क्लिप|चुंबक|गाजर|घंटी|पासा|पतंग|कंघी|धागा|क्रेयॉन",
+        "تفاحة|كرة قدم|قفاز|مفتاح|كتاب|قلم رصاص|دب محشو|مظلة|ملعقة|جورب|قبعة|فرشاة أسنان|ليمونة|موزة|غيتار|مشبك ورق|مغناطيس|جزرة|جرس|نرد|طائرة ورقية|مشط|خيط|قلم شمعي",
+    ),
 }
+
+MEMORY_INSTRUCTIONS = (
+    "Study the eight objects and choose Ready on your turn. The tray stays visible until everyone is ready. "
+    "When it is your turn to recall, tap up to eight objects. Tap a selected object again to remove it. "
+    "You can submit an empty answer. Your score appears after you submit. The original tray returns at the end.",
+    "Observa los ocho objetos y pulsa Listo en tu turno. La bandeja permanece visible hasta que todos estén listos. "
+    "Cuando te toque recordar, toca hasta ocho objetos. Toca de nuevo un objeto marcado para quitarlo. "
+    "Puedes enviar una respuesta vacía. Tu puntuación aparece al enviarla. La bandeja original vuelve al final.",
+    "Observez les huit objets et choisissez Prêt à votre tour. Le plateau reste visible jusqu’à ce que tout le monde soit prêt. "
+    "Pour répondre, touchez jusqu’à huit objets. Touchez de nouveau un objet sélectionné pour l’enlever. "
+    "Vous pouvez envoyer une réponse vide. Votre score s’affiche ensuite. Le plateau d’origine revient à la fin.",
+    "Schau dir die acht Gegenstände an und wähle in deinem Zug Bereit. Das Tablett bleibt sichtbar, bis alle bereit sind. "
+    "Beim Erinnern kannst du bis zu acht Gegenstände antippen. Tippe erneut, um einen abzuwählen. "
+    "Du kannst auch leer abgeben. Danach erscheint deine Punktzahl. Am Ende siehst du das ursprüngliche Tablett wieder.",
+    "Observe os oito objetos e escolha Pronto na sua vez. A bandeja fica visível até todos estarem prontos. "
+    "Na sua vez de responder, toque em até oito objetos. Toque de novo em um objeto selecionado para removê-lo. "
+    "Você pode enviar uma resposta vazia. Sua pontuação aparece após o envio. A bandeja original volta no fim.",
+    "观察八件物品，轮到你时点按“准备好”。所有玩家准备好后，托盘才会隐藏。"
+    "轮到你回忆时，最多点选八件物品。再次点按已选物品可取消。可以提交空答案。"
+    "提交后显示你的得分，结束时重新显示原来的托盘。",
+    "आठ वस्तुएँ देखें और अपनी बारी पर तैयार चुनें। सबके तैयार होने तक ट्रे दिखती है। "
+    "जवाब देने की बारी पर अधिकतम आठ वस्तुओं पर टैप करें। चुनी हुई वस्तु हटाने के लिए उस पर फिर टैप करें। "
+    "आप खाली जवाब भी भेज सकते हैं। जवाब भेजते ही अंक दिखाई देते हैं। अंत में मूल ट्रे फिर दिखाई देती है।",
+    "تأمل الأشياء الثمانية واختر «جاهز» في دورك. تبقى الصينية ظاهرة حتى يجهز الجميع. "
+    "عندما يحين دورك للتذكر، اضغط ما يصل إلى ثمانية أشياء. اضغط على الشيء المحدد مرة أخرى لإلغاء تحديده. "
+    "يمكنك إرسال إجابة فارغة. تظهر نتيجتك بعد الإرسال، وتعود الصينية الأصلية في النهاية.",
+)
+
+
+def rebuild_memory(package):
+    strings = package["declarative_ui"]["strings"]
+    for index, locale in enumerate(LOCALES):
+        texts = strings if index == 0 else package["translations"][locale]["client_strings"]
+        texts.pop("cards", None)
+        texts.update({key: entries[index] for key, entries in MEMORY.items()})
+        if index == 0:
+            package["ui_instructions"] = MEMORY_INSTRUCTIONS[index]
+        else:
+            package["translations"][locale]["game_ui_rules"] = MEMORY_INSTRUCTIONS[index]
+    reducer = (PACKAGES / "kims_game_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 420, "height": 430},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": 420, "height": 430,
+                    "color": "#26394d", "line_color": "#57778c"}],
+        "piece_types": {
+            "object": {**piece("rect", 55, "#e4d4ab", "#293548"), "font_size": 31},
+            "chosen": {**piece("rect", 55, "#b9e5d6", "#293548"), "font_size": 31},
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + reducer,
+    }
 
 
 GHOST = {
@@ -148,7 +226,10 @@ def rebuild_ghost(package):
     }
 
 
-def rebuild(package, mode, reducer):
+def rebuild(package, mode):
+    if mode == "memory":
+        rebuild_memory(package)
+        return
     if mode == "box":
         rebuild_black_box(package)
         return
@@ -161,51 +242,14 @@ def rebuild(package, mode, reducer):
         source = (PACKAGES / "enchanted_forest_ui.js").read_text(encoding="utf-8")
         presentation["ui_code"] = f"const WORDS = {words};\n\n" + source
         return
-    height = 626
-    english = package["declarative_ui"]["strings"]
-    if mode == "memory":
-        for i, locale in enumerate(LOCALES):
-            strings = english if i == 0 else package["translations"][locale]["client_strings"]
-            strings.update({key:entries[i] for key,entries in MEMORY.items()})
-    settings = {"mode": mode,
-                "items": list("🍎⚽🧤🔑📕") + ["✏️", "🧸", "☂️"] + list("🥄🧦🧢🪥🍋🍌🎸📎🧲🥕🔔🎲🪁🪮🧵🖍"),
-                "treasures": list("♛♜◇⚿♫◉◆⚔♟▤♪✦")}
-    types = {
-        "glyph": piece("rect", 51, "#e4c89b", "#293548"),
-        "keyboard": piece("rect", 47, "#b7cfe0", "#293548"),
-        "object": piece("rect", 66, "#e4d4ab", "#293548"),
-        "waypoint": piece("circle", 36, "#a8b7a4", "#263138"),
-        "tree": piece("circle", 46, "#48755f", "#fce4b6"),
-        "castle": piece("rect", 46, "#d3b384", "#293548"),
-        "slot_a": piece("rect", 49, "#43596e"),
-        "slot_b": piece("rect", 49, "#3a5065"),
-        "atom": piece("rect", 49, "#dd917e", "#233140"),
-        "mark": piece("rect", 49, "#efd1a0", "#233140"),
-        "edge": piece("circle", 32, "#6d8a9f", "#202d38"),
-        "observed": piece("circle", 33, "#e4cf99", "#233140"),
-    }
-    colors = ("#f5bd7c", "#92cbe2", "#b8aae0", "#d7908a")
-    types.update({f"pawn_{i}": piece("circle", 21, color) for i,color in enumerate(colors)})
-    base = "#26394d"
-    package["declarative_ui"] = {
-        "format": "buildplay-ui", "version": 1, "viewport": {"width": 635, "height": height},
-        "boards": [{"id":"main","kind":"free","x":0,"y":0,"width":635,"height":height,
-                    "color":base,"line_color":"#57778c"}],
-        "piece_types": types, "strings": english,
-        "ui_code": f"const BOARD = {json.dumps(settings, ensure_ascii=False)};\n"
-                   f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
-    }
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
     args = parser.parse_args()
-    reducer = (PACKAGES / "archived_deduction_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
         if kind not in GAMES:
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        rebuild(package, GAMES[kind], reducer)
+        rebuild(package, GAMES[kind])
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
