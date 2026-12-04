@@ -13,6 +13,21 @@ REGION = ("Region {n}", "Región {n}", "Région {n}", "Region {n}", "Região {n}
 ARM = ("Arm {n}", "Brazo {n}", "Branche {n}", "Arm {n}", "Braço {n}",
        "枝端 {n}", "भुजा {n}", "الذراع {n}")
 
+HACKENBUSH_STRINGS = {
+    "cut_hint": ("Choose a numbered branch.", "Elige una rama numerada.",
+                 "Choisissez une branche numérotée.", "Wähle einen nummerierten Ast.",
+                 "Escolha um galho numerado.", "选择一条有编号的枝条。", "कोई क्रमांकित शाखा चुनें।",
+                 "اختر غصنًا مرقّمًا."),
+    "branch_number": ("Branch {branch}", "Rama {branch}", "Branche {branch}", "Ast {branch}",
+                      "Galho {branch}", "枝条 {branch}", "शाखा {branch}", "الغصن {branch}"),
+    "last_removed": ("Removed this turn: {count}", "Ramas retiradas este turno: {count}",
+                     "Branches retirées ce tour : {count}", "In diesem Zug entfernt: {count}",
+                     "Removidos nesta jogada: {count}", "本回合移除：{count}",
+                     "इस चाल में हटी शाखाएँ: {count}", "الأغصان المزالة في هذا الدور: {count}"),
+    "finished": ("Game over", "Partida terminada", "Partie terminée", "Spiel beendet",
+                 "Fim da partida", "游戏结束", "खेल समाप्त", "انتهت اللعبة"),
+}
+
 
 def paper_edges():
     """Order used by the archived rules for the pitch bitmap."""
@@ -65,14 +80,27 @@ def rebuild(package, mode, source):
                 types[f"{orientation}_{i}"] = {**piece("rect", 4, color), "width": length}
     elif mode == "hackenbush":
         settings["edges"] = json.loads(re.search(r"const EDGES = (\[.*?\]);", package["server_code"], re.S)[1])
-        settings["points"] = [(x, y + 102) for x, y in (
-            (60,360),(160,360),(60,260),(160,260),(110,195),(300,360),(300,290),
-            (300,220),(252,252),(348,252),(262,182),(300,140),(338,182),(480,360),
-            (480,280),(480,205),(422,240),(538,240),(480,128),(442,162),(518,162),
-            (215,360),(215,298),(395,360),(395,308),(395,262),(366,282),
+        source = (PACKAGES / "hackenbush_green_ui.js").read_text(encoding="utf-8")
+        settings["points"] = [(x, y + 26) for x, y in (
+            (38,323),(153,323),(38,218),(153,218),(95,148),(278,323),(278,253),
+            (278,183),(230,215),(326,215),(240,145),(278,103),(316,145),(458,323),
+            (458,243),(458,168),(395,205),(521,205),(458,82),(406,124),(510,124),
+            (193,323),(193,261),(373,323),(373,271),(373,225),(316,260),
         )]
-        height = 532
-        types = {"root": piece("circle", 10, "#c39467")}
+        # Keep adjacent buttons apart and move the house's diagonal buttons
+        # away from the crossing, where either branch would claim the tap.
+        settings["markers"] = [
+            .70,.70,.54,.26,.66,.26,.26, .26,.74,.26,.74,.54,.54,.54,.50,
+            .26,.66,.66,.70,.74,.38,.26,.74,.62, .26, .26,.74,.62,
+        ]
+        height = 400
+        marker = {**piece("circle", 34, "#d2f5b6"), "font_size": 19,
+                  "border_color": "#192c26", "action_outline": "ellipse"}
+        types = {
+            "root": piece("circle", 10, "#c39467"),
+            "cuttable": marker,
+            "standing": {**marker, "color": "#a7bfab"},
+        }
     else:
         height = 642
         types = {"arm": piece("rect", 31, "#e6c58c")}
@@ -82,7 +110,9 @@ def rebuild(package, mode, source):
         strings["board_draw"] = STRINGS["board_draw"][i]
         if mode == "brussels":
             strings.update(region=REGION[i], arm=ARM[i])
-    width = 424 if mode == "paper" else 650
+        if mode == "hackenbush":
+            strings.update({key: values[i] for key, values in HACKENBUSH_STRINGS.items()})
+    width = {"paper": 424, "hackenbush": 550, "brussels": 650}[mode]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": width, "height": height},

@@ -2605,14 +2605,17 @@
         "spectating": "Observando",
         "moves": "Jugadas: {count}",
         "branches_left": "Ramas restantes: {count}",
-        "cut_hint": "Toca un marcador numerado para cortar esa rama. Todo lo que sostiene cae con ella.",
+        "cut_hint": "Elige una rama numerada.",
         "cut_branch": "Cortar la rama {branch}",
         "server_send_an_edge_to_cut": "envía una rama para cortar",
         "server_the_game_is_over": "la partida ha terminado",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_edge_is_not_in_the_picture": "esa rama no está en el dibujo",
         "server_that_edge_has_already_been_cut": "esa rama ya ha sido cortada",
-        "board_draw": "Empate"
+        "board_draw": "Empate",
+        "branch_number": "Rama {branch}",
+        "last_removed": "Ramas retiradas este turno: {count}",
+        "finished": "Partida terminada"
       }
     },
     "fr": {
@@ -2638,14 +2641,17 @@
         "spectating": "Spectateur",
         "moves": "Coups : {count}",
         "branches_left": "Branches restantes : {count}",
-        "cut_hint": "Touchez un repère numéroté pour couper cette branche. Tout ce qu'elle soutient tombe avec elle.",
+        "cut_hint": "Choisissez une branche numérotée.",
         "cut_branch": "Couper la branche {branch}",
         "server_send_an_edge_to_cut": "envoyez une branche à couper",
         "server_the_game_is_over": "la partie est terminée",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_edge_is_not_in_the_picture": "cette branche n'est pas dans le dessin",
         "server_that_edge_has_already_been_cut": "cette branche a déjà été coupée",
-        "board_draw": "Match nul"
+        "board_draw": "Match nul",
+        "branch_number": "Branche {branch}",
+        "last_removed": "Branches retirées ce tour : {count}",
+        "finished": "Partie terminée"
       }
     },
     "de": {
@@ -2671,14 +2677,17 @@
         "spectating": "Zuschauen",
         "moves": "Züge: {count}",
         "branches_left": "Übrige Zweige: {count}",
-        "cut_hint": "Tippe auf eine nummerierte Markierung, um diesen Zweig abzuschneiden. Alles, was er trägt, fällt mit ihm.",
+        "cut_hint": "Wähle einen nummerierten Ast.",
         "cut_branch": "Zweig {branch} abschneiden",
         "server_send_an_edge_to_cut": "sende einen Zweig zum Abschneiden",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "server_it_is_not_your_turn": "du bist nicht am Zug",
         "server_that_edge_is_not_in_the_picture": "dieser Zweig ist nicht im Bild",
         "server_that_edge_has_already_been_cut": "dieser Zweig wurde bereits abgeschnitten",
-        "board_draw": "Unentschieden"
+        "board_draw": "Unentschieden",
+        "branch_number": "Ast {branch}",
+        "last_removed": "In diesem Zug entfernt: {count}",
+        "finished": "Spiel beendet"
       }
     },
     "pt": {
@@ -2704,14 +2713,17 @@
         "spectating": "Assistindo",
         "moves": "Jogadas: {count}",
         "branches_left": "Ramos restantes: {count}",
-        "cut_hint": "Toque em um marcador numerado para cortar esse ramo. Tudo o que ele sustenta cai com ele.",
+        "cut_hint": "Escolha um galho numerado.",
         "cut_branch": "Cortar o ramo {branch}",
         "server_send_an_edge_to_cut": "envie um ramo para cortar",
         "server_the_game_is_over": "o jogo acabou",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_edge_is_not_in_the_picture": "esse ramo não está no desenho",
         "server_that_edge_has_already_been_cut": "esse ramo já foi cortado",
-        "board_draw": "Empate"
+        "board_draw": "Empate",
+        "branch_number": "Galho {branch}",
+        "last_removed": "Removidos nesta jogada: {count}",
+        "finished": "Fim da partida"
       }
     },
     "zh": {
@@ -2737,14 +2749,17 @@
         "spectating": "观战中",
         "moves": "步数：{count}",
         "branches_left": "剩余枝条：{count}",
-        "cut_hint": "点按带编号的标记来剪断那根枝条。它所支撑的一切都会随之掉落。",
+        "cut_hint": "选择一条有编号的枝条。",
         "cut_branch": "剪断第{branch}根枝条",
         "server_send_an_edge_to_cut": "请发送要剪断的枝条",
         "server_the_game_is_over": "游戏已结束",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_edge_is_not_in_the_picture": "图中没有这根枝条",
         "server_that_edge_has_already_been_cut": "这根枝条已经被剪断了",
-        "board_draw": "平局"
+        "board_draw": "平局",
+        "branch_number": "枝条 {branch}",
+        "last_removed": "本回合移除：{count}",
+        "finished": "游戏结束"
       }
     },
     "hi": {
@@ -2770,14 +2785,17 @@
         "spectating": "देख रहे हैं",
         "moves": "चालें: {count}",
         "branches_left": "शेष शाखाएँ: {count}",
-        "cut_hint": "उस शाखा को काटने के लिए किसी क्रमांकित चिह्न को छुएँ। वह जो कुछ भी संभाले है, वह उसके साथ गिर जाएगा।",
+        "cut_hint": "कोई क्रमांकित शाखा चुनें।",
         "cut_branch": "शाखा {branch} काटें",
         "server_send_an_edge_to_cut": "काटने के लिए एक शाखा भेजें",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
         "server_that_edge_is_not_in_the_picture": "वह शाखा चित्र में नहीं है",
         "server_that_edge_has_already_been_cut": "वह शाखा पहले ही काटी जा चुकी है",
-        "board_draw": "बराबरी"
+        "board_draw": "बराबरी",
+        "branch_number": "शाखा {branch}",
+        "last_removed": "इस चाल में हटी शाखाएँ: {count}",
+        "finished": "खेल समाप्त"
       }
     },
     "ar": {
@@ -2803,14 +2821,17 @@
         "spectating": "تشاهد المباراة",
         "moves": "النقلات: {count}",
         "branches_left": "الأغصان المتبقية: {count}",
-        "cut_hint": "المس علامة مرقمة لقطع ذلك الغصن. كل ما يحمله يسقط معه.",
+        "cut_hint": "اختر غصنًا مرقّمًا.",
         "cut_branch": "اقطع الغصن {branch}",
         "server_send_an_edge_to_cut": "أرسل غصنًا لقطعه",
         "server_the_game_is_over": "انتهت المباراة",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_edge_is_not_in_the_picture": "ذلك الغصن ليس في الصورة",
         "server_that_edge_has_already_been_cut": "ذلك الغصن قُطع من قبل",
-        "board_draw": "تعادل"
+        "board_draw": "تعادل",
+        "branch_number": "الغصن {branch}",
+        "last_removed": "الأغصان المزالة في هذا الدور: {count}",
+        "finished": "انتهت اللعبة"
       }
     }
   },
@@ -2819,8 +2840,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 650,
-      "height": 532
+      "width": 550,
+      "height": 400
     },
     "boards": [
       {
@@ -2828,8 +2849,8 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 650,
-        "height": 532,
+        "width": 550,
+        "height": 400,
         "color": "#263a37",
         "line_color": "#526f63"
       }
@@ -2842,6 +2863,26 @@
         "color": "#c39467",
         "font_size": 6,
         "text_color": "#231f27"
+      },
+      "cuttable": {
+        "shape": "circle",
+        "width": 34,
+        "height": 34,
+        "color": "#d2f5b6",
+        "font_size": 19,
+        "text_color": "#231f27",
+        "border_color": "#192c26",
+        "action_outline": "ellipse"
+      },
+      "standing": {
+        "shape": "circle",
+        "width": 34,
+        "height": 34,
+        "color": "#a7bfab",
+        "font_size": 19,
+        "text_color": "#231f27",
+        "border_color": "#192c26",
+        "action_outline": "ellipse"
       }
     },
     "strings": {
@@ -2856,15 +2897,18 @@
       "spectating": "Spectating",
       "moves": "Moves: {count}",
       "branches_left": "Branches left: {count}",
-      "cut_hint": "Tap a numbered marker to cut that branch. Everything it holds up falls with it.",
+      "cut_hint": "Choose a numbered branch.",
       "cut_branch": "Cut branch {branch}",
       "server_send_an_edge_to_cut": "send an edge to cut",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_edge_is_not_in_the_picture": "that edge is not in the picture",
       "server_that_edge_has_already_been_cut": "that edge has already been cut",
-      "board_draw": "Draw"
+      "board_draw": "Draw",
+      "branch_number": "Branch {branch}",
+      "last_removed": "Removed this turn: {count}",
+      "finished": "Game over"
     },
-    "ui_code": "const BOARD = {\"mode\": \"hackenbush\", \"edges\": [[0, 2], [1, 3], [2, 3], [2, 4], [3, 4], [0, 3], [1, 2], [5, 6], [6, 7], [6, 8], [6, 9], [7, 10], [10, 11], [11, 12], [12, 7], [13, 14], [14, 15], [14, 16], [14, 17], [15, 18], [15, 19], [19, 18], [18, 20], [20, 15], [21, 22], [23, 24], [24, 25], [24, 26]], \"points\": [[60, 462], [160, 462], [60, 362], [160, 362], [110, 297], [300, 462], [300, 392], [300, 322], [252, 354], [348, 354], [262, 284], [300, 242], [338, 284], [480, 462], [480, 382], [480, 307], [422, 342], [538, 342], [480, 230], [442, 264], [518, 264], [215, 462], [215, 400], [395, 462], [395, 410], [395, 364], [366, 384]]};\nconst WORDS = {\"title\": \"Hackenbush (Green)\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting…\", \"turn_of\": \"{name} to move\", \"you_win\": \"You win!\", \"you_lose\": \"You lose.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"spectating\": \"Spectating\", \"moves\": \"Moves: {count}\", \"branches_left\": \"Branches left: {count}\", \"cut_hint\": \"Tap a numbered marker to cut that branch. Everything it holds up falls with it.\", \"cut_branch\": \"Cut branch {branch}\", \"server_send_an_edge_to_cut\": \"send an edge to cut\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_edge_is_not_in_the_picture\": \"that edge is not in the picture\", \"server_that_edge_has_already_been_cut\": \"that edge has already been cut\", \"board_draw\": \"Draw\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const paper = BOARD.mode === 'paper';\n    const hacking = BOARD.mode === 'hackenbush';\n    const brussels = BOARD.mode === 'brussels';\n    const seat = paper ? view.active : brussels ? view.seat : view.to_move;\n    const over = state.status === 'over' || view.phase === 'over' || view.winners?.length > 0;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const key = state.move_count + ':' + seat;\n    let from = active && key === previous?.key ? previous.from : null;\n    const first = /^start_(\\d+)$/.exec(event);\n    if (active && first) {\n      const cell = Number(first[1]);\n      from = from === cell ? null : cell;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, params = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => params[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const scene = {labels: [], pieces: [], targets: [], paths: [], controls: []};\n    const moves = new Map();\n    const point = ([x, y]) => ({x, y});\n    const ink = '#f3e9d8';\n    const muted = '#b3cec1';\n    const label = (id, text, x, y, font_size, color = ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const line = (id, points, color, width) =>\n      scene.paths.push({id, points: points.map(point), color, width});\n    const piece = (id, position, type, extra) =>\n      scene.pieces.push({id, board: 'main', position: point(position), type, ...extra});\n    const target = (id, position, aria_label, move, size = 35) => {\n      scene.targets.push({id, board: 'main', position: point(position), aria_label, color: '#ffe49b',\n        hit_area: {x: -size / 2, y: -size / 2, width: size, height: size}});\n      if (move) moves.set(id, move);\n    };\n    const control = (id, name, move) => {\n      scene.controls.push({id, kind: 'button', label: name});\n      moves.set(id, move);\n    };\n    const winner = brussels ? view.winners[0] : view.winner;\n    label('title', t('title'), 25, 15, 30);\n    if (paper) {\n      const colors = ['#e8be73', '#a1d9f2'];\n      const keys = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];\n      const pos = cell => [91 + (cell % 9) * 59, 123 + Math.floor(cell / 9) * 44];\n      const status = over ? t('winner', {name:names[winner]}) :\n        view.phase === 'between' ? t('point_winner', {name:names[view.pointWinner]}) :\n          view.bounce ? t('bounce_event', {name:names[seat]}) :\n            active ? t('your_turn', {name:names[seat]}) : t('waiting', {name:names[seat]});\n      label('status', status, 25, 51, 18, muted);\n      view.scores.forEach((score, i) => label('score_' + i, t('score', {name:names[i], score, n:score}),\n        26 + i * 315, 80, 17, colors[i]));\n      const outline = [[0,0],[3,0],[3,-1],[5,-1],[5,0],[8,0],[8,10],[5,10],\n        [5,11],[3,11],[3,10],[0,10],[0,0]];\n      line('rim', outline.map(([x,y]) => pos((y + 1) * 9 + x)), '#aabfaf', 3);\n      line('center', [pos(54), pos(62)], '#65887b', 2);\n      for (let r = 0; r <= 10; r++) for (let c = 0; c < 9; c++) piece('dot_' + r + '_' + c, pos((r+1)*9+c), 'dot');\n      for (const [i, value] of Array.from(view.lines).entries()) {\n        if (value === '.') continue;\n        const [a, b] = BOARD.edges[i].map(pos);\n        const dx = b[0] - a[0], dy = b[1] - a[1];\n        const length = dx && dy ? 'diagonal' : dx ? 'horizontal' : 'vertical';\n        piece('trail_' + i, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], length + '_' + value,\n          {rotation: Math.atan2(dy, dx) * 180 / Math.PI});\n      }\n      piece('ball', pos(view.ball), 'ball', {text:'⚽', z:5});\n      if (active && view.phase === 'between') control('next_pitch', t('next'), {type:'next'});\n      if (active && view.phase === 'play') for (const direction of view.legal) {\n        target('kick_' + direction, pos(view.destinations[direction]), t(keys[direction]), {type:'kick',direction}, 39);\n      }\n    } else if (hacking) {\n      const status = over ? (winner == null ? t('draw') : t('wins', {name:names[winner]})) :\n        active ? t('your_turn') : t('turn_of', {name:names[seat]});\n      label('status', status, 25, 53, 18, muted);\n      label('cut_hint', t('cut_hint'), 25, 79, 16, muted);\n      label('branches', t('branches_left', {count:view.edges.filter(Boolean).length}), 25, 499, 17, muted);\n      line('ground', [[16,462],[630,462]], '#c39467', 7);\n      BOARD.points.forEach((position, i) => {\n        if (position[1] === 462) piece('root_' + i, position, 'root');\n      });\n      for (const [i, alive] of view.edges.entries()) {\n        if (!alive) continue;\n        const [a, b] = BOARD.edges[i].map(node => BOARD.points[node]);\n        line('branch_' + i, [a, b], '#8bd39e', 6);\n        if (!active) continue;\n        const dx = b[0] - a[0], dy = b[1] - a[1];\n        const trim = .33;\n        const id = 'cut_' + i;\n        scene.targets.push({id, board:'main', position:point([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]),\n          aria_label:t('cut_branch', {branch:i+1}), color:'#d1ffbf58',\n          hit_shape:{kind:'line',from:point([-dx*trim,-dy*trim]),to:point([dx*trim,dy*trim]),width:18}});\n        moves.set(id,{edge:i});\n      }\n    } else {\n      const options = active ? (brussels ? view.choices : view.options) : [];\n      const status = over ? (winner == null ? t('board_draw') : t(brussels ? 'winners' : 'wins',\n        {names:names[winner],name:names[winner]})) :\n        brussels ? t('turn', {name:names[seat]}) :\n          active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n      const origins = new Set(options.flatMap(move => [move.a, move.b]));\n      const viable = origins.has(from) ? from : null;\n      const other = new Map(options.filter(move => move.a === viable || move.b === viable)\n        .map(move => [move.a === viable ? move.b : move.a,move]));\n      label('status', status, 25, 55, 18, muted);\n      if (!brussels) {\n        if (active) label('hint', t(viable === null ? 'select_first' : 'select_second'), 25, 84, 16, muted);\n        const links = new Map();\n        for (const [a,b] of view.halves) {\n          const id = Math.min(a,b) + '_' + Math.max(a,b);\n          const seen = links.get(id);\n          links.set(id,{a,b,loop:!!seen});\n        }\n        for (const [id, edge] of links) {\n          const a = BOARD.points[view.spots[edge.a]], b = BOARD.points[view.spots[edge.b]];\n          if (!edge.loop) line('curve_' + id, [a,b], '#bbdec2', 3);\n          else {\n            const dx = b[0]-a[0], dy = b[1]-a[1], x = (a[0]+b[0])/2, y = (a[1]+b[1])/2;\n            line('loop_' + id, [a,[x-dy*.26,y+dx*.26],b,[x+dy*.26,y-dx*.26],a], '#bbdec2', 3);\n          }\n        }\n        for (const [i, cell] of view.spots.entries()) {\n          const position = BOARD.points[cell];\n          const lives = 3 - view.deg[i];\n          const name = t(lives ? 'spot_aria' : 'spot_dead', {point:i+1,count:lives});\n          piece('spot_' + cell, position, lives ? 'sprout' : 'dead', {text:String(lives),selected:viable===cell,aria_label:name});\n          if (other.has(cell) && viable !== cell) target('join_' + cell, position, name, other.get(cell));\n          else if (origins.has(cell)) target('start_' + cell, position, name, null);\n        }\n        if (other.has(viable)) control('loop', t('loop_button'), other.get(viable));\n      } else {\n        const heights = [];\n        view.regions.forEach((region, r) => {\n          const row = Math.floor(r/2);\n          heights[row] = Math.max(heights[row] ?? 0, 55 + region.length * 38);\n        });\n        for (const [r, region] of view.regions.entries()) {\n          const y = 116 + heights.slice(0,Math.floor(r/2)).reduce((a,b) => a+b,0);\n          const left = 26 + (r % 2) * 315;\n          label('region_' + r, t('region', {n:r+1}), left, y, 17, muted);\n          for (const [row, cycle] of region.entries()) {\n            const space = Math.min(35, 260 / Math.max(1, cycle.length - 1));\n            for (const [i, arm] of cycle.entries()) {\n              const position = [left + 13 + space*i, y+47+row*38];\n              piece('arm_' + arm, position, 'arm', {text:String(arm+1),selected:viable===arm});\n              const name = t('arm', {n:arm+1});\n              if (other.has(arm)) target('join_' + arm, position, name, other.get(arm), 32);\n              else if (origins.has(arm)) target('start_' + arm, position, name, null, 32);\n            }\n          }\n        }\n      }\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene, local_state:{key,from}, ...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"mode\": \"hackenbush\", \"edges\": [[0, 2], [1, 3], [2, 3], [2, 4], [3, 4], [0, 3], [1, 2], [5, 6], [6, 7], [6, 8], [6, 9], [7, 10], [10, 11], [11, 12], [12, 7], [13, 14], [14, 15], [14, 16], [14, 17], [15, 18], [15, 19], [19, 18], [18, 20], [20, 15], [21, 22], [23, 24], [24, 25], [24, 26]], \"points\": [[38, 349], [153, 349], [38, 244], [153, 244], [95, 174], [278, 349], [278, 279], [278, 209], [230, 241], [326, 241], [240, 171], [278, 129], [316, 171], [458, 349], [458, 269], [458, 194], [395, 231], [521, 231], [458, 108], [406, 150], [510, 150], [193, 349], [193, 287], [373, 349], [373, 297], [373, 251], [316, 286]], \"markers\": [0.7, 0.7, 0.54, 0.26, 0.66, 0.26, 0.26, 0.26, 0.74, 0.26, 0.74, 0.54, 0.54, 0.54, 0.5, 0.26, 0.66, 0.66, 0.7, 0.74, 0.38, 0.26, 0.74, 0.62, 0.26, 0.26, 0.74, 0.62]};\nconst WORDS = {\"title\": \"Hackenbush (Green)\", \"your_turn\": \"Your turn\", \"waiting\": \"Waiting…\", \"turn_of\": \"{name} to move\", \"you_win\": \"You win!\", \"you_lose\": \"You lose.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"spectating\": \"Spectating\", \"moves\": \"Moves: {count}\", \"branches_left\": \"Branches left: {count}\", \"cut_hint\": \"Choose a numbered branch.\", \"cut_branch\": \"Cut branch {branch}\", \"server_send_an_edge_to_cut\": \"send an edge to cut\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_edge_is_not_in_the_picture\": \"that edge is not in the picture\", \"server_that_edge_has_already_been_cut\": \"that edge has already been cut\", \"board_draw\": \"Draw\", \"branch_number\": \"Branch {branch}\", \"last_removed\": \"Removed this turn: {count}\", \"finished\": \"Game over\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, params = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => params[name]);\n    const name = seat => Array.from(state.players.find(player => player.player_index === seat)?.name || '')\n      .slice(0, 18).join('');\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.to_move;\n    const scene = {labels: [], pieces: [], paths: []};\n    const label = (id, text, x, y, font_size, color) => scene.labels.push({id, text, x, y, font_size, color});\n    const point = ([x, y]) => ({x, y});\n    const line = (id, a, b, color, width) => scene.paths.push({id, points: [point(a), point(b)], color, width});\n    const along = (a, b, fraction) => a.map((value, axis) => value + (b[axis] - value) * fraction);\n\n    // Only compare consecutive accepted positions. During replay a reducer can\n    // also run with history from a later turn or without any local memory.\n    const prior = (state.presentation_history || []).find(item =>\n      item.move_count === state.move_count - 1 && item.view?.moves === view.moves - 1);\n    const before = prior?.view.edges ||\n      (previous?.moves === view.moves - 1 ? previous.edges : null);\n    const removed = before ? view.edges.map((edge, i) => !edge && Boolean(before[i])) :\n      previous?.moves === view.moves ? previous.removed : [];\n    const removedCount = removed.filter(Boolean).length;\n\n    const status = over\n      ? view.winner != null ? t('wins', {name: name(view.winner)}) : t(view.draw ? 'draw' : 'finished')\n      : state.status === 'ongoing' ? t('turn_of', {name: name(view.to_move)}) : t('waiting');\n    label('status', status, 20, 12, 29, active || over ? '#ffdf95' : '#edf6ee');\n    if (active) label('cut_hint', t('cut_hint'), 20, 47, 23, '#edf6ee');\n    if (removedCount) label('last_removed', t('last_removed', {count: removedCount}),\n      20, active ? 76 : 47, 22, '#f1b398');\n\n    const ground = BOARD.points[0][1];\n    line('ground', [20, ground], [532, ground], '#bf8e5d', 7);\n    BOARD.points.forEach((position, i) => {\n      if (position[1] === ground) {\n        scene.pieces.push({id: 'root_' + i, board: 'main', position: point(position), type: 'root'});\n      }\n    });\n\n    let move;\n    const event = message.type === 'ui_event' && message.event.type === 'tap' ? message.event.id : null;\n    for (const [i, alive] of view.edges.entries()) {\n      const [a, b] = BOARD.edges[i].map(node => BOARD.points[node]);\n      if (!alive) {\n        if (removed[i]) line('fallen_' + i, along(a, b, .14), along(a, b, .86), '#a07567', 3);\n        continue;\n      }\n      line('branch_' + i, a, b, '#8bd39e', 6);\n      const id = 'cut_' + i;\n      scene.pieces.push({\n        id, board: 'main', type: active ? 'cuttable' : 'standing',\n        position: point(along(a, b, BOARD.markers[i])),\n        text: String(i + 1), aria_label: t(active ? 'cut_branch' : 'branch_number', {branch: i + 1}),\n        actions: active ? ['tap'] : [],\n      });\n      if (active && event === id) move = {edge: i};\n    }\n    label('branches', t('branches_left', {count: view.edges.filter(Boolean).length}), 20, 365, 22, '#d3e6dc');\n    label('moves', t('moves', {count: view.moves}), 347, 365, 22, '#d3e6dc');\n    return {scene, local_state: {moves: view.moves, edges: view.edges, removed}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }

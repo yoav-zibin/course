@@ -7900,3 +7900,17 @@ scoring. The BuildPlay board groups panes by color and symbol, shows the
 available destinations with fit and overflow counts, and displays the last
 draft and the ending scores. The rules return explicit wins and draws,
 including in free matches.
+
+### Hackenbush (Green) v2
+
+Export [pinned v1](https://buildplay.fun/games/feefeb75-ed42-4c50-a253-57875a54d5b2/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON and one final
+newline per file. Apply [hackenbush-green-v1.patch](hackenbush-green-v1.patch)
+with `patch -p1 --fuzz=0`. Regenerate the tracked package with
+`python3 tools/build_archived_drawn_games.py hackenbush_green`.
+
+Either player can cut any standing branch. Disconnected branches fall and the
+last cut wins. The fixed 28-branch garden uses numbered cut markers and shows
+which branches the most recent turn removed.
+[Thomas S. Ferguson, Green Hackenbush](https://imath.nku.edu/course/files/impartialGamesFerguson.pdf#page=40)
