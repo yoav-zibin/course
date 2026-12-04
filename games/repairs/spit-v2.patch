@@ -462,18 +462,18 @@
 -const BOARD = {"kind": "spit"};
 -const WORDS = {"title": "Spit", "pass": "Pass", "cards": "Cards: {cards}", "pile": "Pile: {cards}", "turn": "Player {name}'s turn", "winners": "{names} wins", "server_illegal": "Choose a legal move on your turn.", "fast_wins": "{name} wins", "fast_draw": "Draw", "fast_move": "Your turn", "fast_wait": "Waiting for {name}", "fast_place": "Play on pile {n}", "fast_card": "Select {card}", "fast_stock": "Stock · {count}", "fast_center": "Center piles", "fast_pick_pile": "Choose a highlighted pile", "fast_hand": "Your cards", "fast_back": "Previous cards", "fast_more": "More cards", "fast_draw_card": "Draw", "fast_end": "End turn", "fast_pass": "Pass"};
 +const WORDS = {"cards": "Cards: {cards}", "fast_back": "Previous cards", "fast_card": "Select {card}", "fast_center": "Center piles", "fast_draw": "Draw", "fast_draw_card": "Draw", "fast_end": "End turn", "fast_hand": "Your cards", "fast_more": "More cards", "fast_move": "Your turn", "fast_pass": "Pass", "fast_pick_pile": "Choose a highlighted pile", "fast_place": "Play on pile {n}", "fast_stock": "Stock · {count}", "fast_wait": "Waiting for {name}", "fast_wins": "{name} wins", "pass": "Pass", "pile": "Pile: {cards}", "server_illegal": "Choose a legal move on your turn.", "title": "Spit", "turn": "Player {name}'s turn", "winners": "{names} wins", "spit_finished": "Match finished", "spit_run": "Card {n} of up to 3", "spit_remaining": "{count} cards left", "spit_rank": "One rank up or down · K–A–2", "spit_played": "{name} played {card} on pile {n}", "spit_refresh": "Two passes · new center cards", "spit_passed": "{name} passed", "spit_pile": "Pile {n}", "spit_row": "Your stockpiles", "spit_replay": "Viewing move history", "spit_cleared": "Winner cleared all five piles", "spit_scored": "Result decided by cards left", "spit_blocked": "No legal card. Pass to continue.", "spit_flip": "Pass to flip new center cards", "spit_last_pass": "Pass to end the deal", "spit_pick": "Choose a highlighted card", "spit_empty": "Empty stockpile"};
- 
+
 -const SUIT = '♣♦♥♠';
 -const COLORS = {R:'row_red', Y:'row_yellow', G:'row_green', B:'row_blue'};
 +const SUITS = '♣♦♥♠';
- 
+
  function face(card) {
 -  if (typeof card === 'string') return card.slice(1);
    const rank = card % 13 + 2;
 -  return (({11:'J',12:'Q',13:'K',14:'A'}[rank]) || rank) + SUIT[Math.floor(card / 13)];
 +  return (({11: 'J', 12: 'Q', 13: 'K', 14: 'A'}[rank]) || rank) + SUITS[Math.floor(card / 13)];
  }
- 
+
  const gameUI = {
    reduce(message, previous) {
      const event = message.type === 'ui_event' ? message.event : null;
