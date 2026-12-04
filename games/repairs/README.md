@@ -55,7 +55,7 @@ wins when everyone passes, with equal lowest hands tying.
 [British Council word-chain activity](https://www.britishcouncil.com.sn/sites/default/files/k177_toolkit_for_english_connects_final_web.pdf#page=20)
 · [Draw Dominoes variants](https://www.pagat.com/domino/line/draw.html)
 
-### Binokel v2
+### Binokel v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/29d5395d-aabc-41be-acb6-eddfc6bf0fd6/versions/1)
 as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
@@ -72,6 +72,10 @@ and 22 tricks. Compare the bidding and trick rules in
 [TSV Gussenstadt's tournament rules](https://tsvgussenstadt.de/wp-content/uploads/2025/05/Spielregeln-TSV-Binokelturnier-2025.pdf)
 and [Pagat's Swabian rules](https://www.pagat.com/marriage/binokel.html), and
 the separate [ASS Altenburger two-player variant](https://www.spielkarten.com/wp-content/uploads/2019/07/0_Binokel.pdf).
+
+Apply [binokel-v2.patch](binokel-v2.patch) to the same export of pinned v2
+for v3. It makes painted cards and highlights passive so the only offered
+card actions are the legal targets.
 
 ### Hungarian Tarokk v3
 
