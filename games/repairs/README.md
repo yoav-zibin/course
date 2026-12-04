@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Lords of Waterdeep: Scoundrels of Skullport v2
+
+Export [pinned v1](https://buildplay.fun/games/fd489e37-b789-4b14-8ad7-7e45a743f2ba/versions/1)
+as `server.js`, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Normalize line endings to LF and
+write sorted two-space UTF-8 JSON with a final LF. Apply
+[scoundrels-of-skullport-v1.patch](scoundrels-of-skullport-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+The game reports wins and draws to the Portal at the end of round eight.
+Computer players account for empty decks and immediate score changes when
+picking buildings and can use Blackmail to take a single gold. The translated
+instructions explain setup, target selection, consecutive passes, and scoring
+for BuildPlay's simplified variant.
+[Base rules](https://media.wizards.com/downloads/dnd/DnD_LOW_Rulebook_EN.pdf)
+· [Expansion rules](https://media.wizards.com/downloads/dnd/SOS_Rulebook.pdf)
+
 ### Jaipur v3
 
 Export [pinned v2](https://buildplay.fun/games/71a55e91-f9cf-48bd-a53a-ba6a64d6c759/versions/2)
