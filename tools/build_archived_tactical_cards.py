@@ -69,6 +69,15 @@ def rebuild(package, kind, source):
             "bust_choice": tile(118, 42, "#f0bb9e", 16),
         })
         field_y, field_height = 229, 412
+    if kind == "sea_salt_and_paper":
+        width = 480
+        field_x, field_y, field_height = 8, 187, 92
+        types = {name: tile(106, 56, color, 20) for name, color in COLORS.items()}
+        types.update({
+            "available": tile(114, 64, "#79beb0", 20),
+            "selected": tile(114, 64, "#ffd279", 20),
+        })
+        source = (PACKAGES / "sea_salt_and_paper_ui.js").read_text(encoding="utf-8")
     if kind == "hanamikoji":
         width = 470
         field_x, field_y, field_height = 10, 172, 168

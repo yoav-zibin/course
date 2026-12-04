@@ -11159,3 +11159,24 @@ to the Dealer. The single-deck, single-hand duel keeps its separate reveal
 confirmation, automatic dealer draws below 17, and shared pot settlement.
 [Bicycle Blackjack](https://bicyclecards.com/how-to-play/blackjack/) ·
 [Massachusetts Gaming Commission rules](https://massgaming.com/wp-content/uploads/RULES-Blackjack-4-9-26.pdf).
+
+### Sea Salt & Paper v2
+
+Export [pinned v1](https://buildplay.fun/games/a403180c-f37c-44ca-a504-e0fcc494aec1/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules` as
+`ui_instructions.txt` and take `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/3f3260d/games/declarative/sea_salt_and_paper.json).
+Use sorted two-space UTF-8 JSON, LF endings, and a final LF. Apply
+[the repair](sea-salt-and-paper-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/sea_salt_and_paper.json)
+from [the table reducer](../declarative/sea_salt_and_paper_ui.js) with
+`python3 tools/build_archived_tactical_cards.py sea_salt_and_paper`.
+
+The table names cards, highlights legal actions and shows round gains.
+Players can review played pairs, the revealed Last Chance hand, and the cards
+scored in the last round. An exhausted deck closes the round for zero points
+even when a player can announce an ending or play a boat pair. BuildPlay keeps
+its two-seat, 40-point variant with one duo per turn, ordinary mermaid scoring,
+draws on equal totals and a 40-round cap.
+[Bombyx rulebook](https://studiobombyx.com/assets/SSAP_rulebook_EN-3.pdf).
