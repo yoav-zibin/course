@@ -49,7 +49,7 @@ HIDDEN_FIXTURES.update({
     "president_duel", "president_rounds", "tien_len", "vandtia",
     "egyptian_rat_screw", "spoons", "war_open_battle",
     "bierkopf", "bisca", "briscan", "gaigel", "koenigrufen", "put", "triomphe", "watten",
-    "binokel", "bura", "julepe", "mouche", "ninety_nine_trick", "ruff_and_honours", "tarocchi",
+    "binokel", "bura", "julepe", "mouche", "ninety_nine_trick", "ruff_and_honours", "tarocchi", "vira",
     "cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch",
     "yaniv", "tonk", "chinchon", "phom",
     "balloon_cup", "dead_mans_draw", "hanamikoji", "sea_salt_and_paper",
