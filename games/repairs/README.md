@@ -7403,3 +7403,21 @@ allows repeated guesses without a guess limit. The keypad guides private
 setup and guessing, and the notebook shows the latest clue and the outcome.
 The first computer secret skips the draw that selected the first guesser
 when the host reuses the opening seed.
+
+### Wythoff’s Game v2
+
+Export [pinned v1](https://buildplay.fun/games/fe48ade8-a476-44f4-9c2b-6895107f4331/versions/1)
+as verbatim `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `ui_instructions.txt`
+from `game_ui_rules` with a trailing LF and `tutorial.json` as
+`{html, text}` from `tutorial_html` and `tutorial_text`. Write JSON as sorted
+two-space UTF-8 with a trailing LF. Apply [wythoff-v1.patch](wythoff-v1.patch)
+with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/wythoff.json) with
+`python3 tools/build_archived_abstract_games.py wythoff`.
+
+[Wythoff’s rules](https://doi.org/10.1017/9781108641999.003) allow a positive
+removal from one pile or equal removals from both, with the last counter
+winning. BuildPlay keeps its fixed 7-and-11 opening. The board centers tap
+areas, labels moves with the direction and amount removed, identifies whose
+turn it is, and reports the last removal and winner.

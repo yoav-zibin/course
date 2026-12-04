@@ -47,14 +47,6 @@ INSTRUCTIONS = {
                     "点击高亮方格放置叉号。沿连接线查看每行末尾的转向。",
                     "क्रॉस रखने के लिए चमकते खाने पर टैप करें। हर पंक्ति के अंत में मुड़ती रेखा देखें।",
                     "اضغط على خانة مميزة لوضع علامة. اتبع الخط المتصل الذي ينعطف عند نهاية كل صف."),
-    "wythoff": ("The diamond marks the current pile sizes. Tap a highlighted point to leave the number of counters shown on each axis.",
-                "El rombo indica el tamaño de las pilas. Toca un punto resaltado para dejar las cantidades indicadas en los ejes.",
-                "Le losange indique la taille des piles. Touchez un point en surbrillance pour conserver les quantités indiquées sur les axes.",
-                "Die Raute zeigt die Stapelgrößen. Tippe auf einen markierten Punkt, um die an den Achsen angegebenen Mengen übrig zu lassen.",
-                "O losango indica o tamanho dos montes. Toque num ponto destacado para deixar as quantidades indicadas nos eixos.",
-                "菱形代表当前两堆的数量。点击高亮点，让两堆分别剩下坐标轴所示数量。",
-                "हीरा दोनों ढेरों का मौजूदा आकार दिखाता है। अक्षों पर दिखी संख्या छोड़ने के लिए चमकते बिंदु पर टैप करें।",
-                "تشير الماسة إلى حجمي الكومتين. اضغط على نقطة مميزة لإبقاء العدد الموضح على كل محور."),
 }
 
 
@@ -72,8 +64,6 @@ def build(kind, package, source):
     translation_keys = {
         key for key in package["declarative_ui"]["strings"] if key.startswith("server_")
     } | {"title"}
-    if kind == "wythoff":
-        translation_keys.update(("take_a", "take_b", "take_both"))
     new_strings = {key: values for key, values in STRINGS.items()
                    if key != "board_poison"}
     localizations = {"en": package["declarative_ui"]["strings"]}
@@ -1112,6 +1102,83 @@ def build_felli(package):
     }
 
 
+WYTHOFF_STRINGS = {
+    "player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
+    "board_wait": ("{name} to move", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug", "Vez de {name}", "轮到{name}", "{name} की बारी", "دور {name}"),
+    "piles": ("Pile A: {a}    Pile B: {b}", "Pila A: {a}    Pila B: {b}", "Pile A : {a}    Pile B : {b}", "Stapel A: {a}    Stapel B: {b}", "Pilha A: {a}    Pilha B: {b}", "A 堆：{a}    B 堆：{b}", "ढेर A: {a}    ढेर B: {b}", "الكومة A: ‏{a}    الكومة B: ‏{b}"),
+    "goal": ("Take the last counter to win.", "Gana quien retire la última ficha.", "Prenez le dernier jeton pour gagner.", "Wer den letzten Stein nimmt, gewinnt.", "Ganha quem tirar a última peça.", "拿走最后一枚棋子即获胜。", "आखिरी गोटी लेने वाला जीतता है।", "يفوز من يأخذ آخر قطعة."),
+    "prompt": ("Tap an amount. ↙ takes from both.", "Toca una cantidad. ↙ retira de ambas.", "Touchez une quantité. ↙ prend dans les deux piles.", "Tippe eine Anzahl an. ↙ nimmt von beiden Stapeln.", "Toque num valor. ↙ retira das duas pilhas.", "点击数字取子。↙ 从两堆取子。", "संख्या पर टैप करें। ↙ दोनों ढेरों से लेता है।", "اضغط على كمية. ↙ يأخذ من الكومتين."),
+    "destination": ("{action}. Leaves A: {a}, B: {b}.", "{action}. Quedan A: {a}, B: {b}.", "{action}. Il reste A : {a}, B : {b}.", "{action}. Übrig bleiben A: {a}, B: {b}.", "{action}. Restam A: {a}, B: {b}.", "{action}。剩余 A：{a}，B：{b}。", "{action}। बचेंगे A: {a}, B: {b}।", "{action}. يتبقى A: ‏{a} وB: ‏{b}."),
+    "last": ("Last move: {take}", "Última jugada: {take}", "Dernier coup : {take}", "Letzter Zug: {take}", "Última jogada: {take}", "上一步：{take}", "पिछली चाल: {take}", "آخر نقلة: {take}"),
+}
+WYTHOFF_INSTRUCTIONS = (
+    "The diamond shows the current pile sizes. Tap a highlighted amount: left removes from A, down from B, and down-left removes that amount from each pile.",
+    "El rombo indica el tamaño actual de las pilas. Toca una cantidad resaltada: a la izquierda se retira de A, hacia abajo de B y en diagonal abajo a la izquierda de ambas por igual.",
+    "Le losange indique la taille des piles. Touchez une quantité en surbrillance : à gauche pour la pile A, en bas pour la pile B et en diagonale vers le bas à gauche pour les deux piles à la fois.",
+    "Die Raute zeigt die aktuellen Stapelgrößen. Tippe eine markierte Anzahl an: nach links nimmst du von A, nach unten von B und diagonal nach links unten gleich viele von beiden.",
+    "O losango indica o tamanho das pilhas. Toque num valor realçado: à esquerda retira de A, para baixo retira de B e, na diagonal para baixo e à esquerda, retira o mesmo número das duas pilhas.",
+    "菱形表示两堆当前的数量。点击高亮数字：向左从 A 堆取，向下从 B 堆取，向左下方则从两堆各取相同数量。",
+    "हीरा दोनों ढेरों की मौजूदा संख्या दिखाता है। चमकती संख्या पर टैप करें: बाईं ओर से A, नीचे से B और तिरछे बाएँ-नीचे से दोनों ढेरों से उतनी ही गोटियाँ हटती हैं।",
+    "توضح الماسة حجم الكومتين. اضغط على رقم مميز: إلى اليسار تأخذ من A، وإلى الأسفل من B، وقطريًا إلى أسفل اليسار تأخذ الكمية نفسها من كل كومة.",
+)
+WYTHOFF_TIP = (
+    "Take the last counter to win. Leaving your opponent with piles of 1 and 2 guarantees a win if you play perfectly.",
+    "Gana quien retire la última ficha. Si dejas a tu rival pilas de 1 y 2 fichas, puedes asegurar la victoria con un juego perfecto.",
+    "Prenez le dernier jeton pour gagner. Si vous laissez à votre adversaire des piles de 1 et 2 jetons, un jeu parfait vous garantit la victoire.",
+    "Wer den letzten Stein nimmt, gewinnt. Lässt du deinem Gegner Stapel mit 1 und 2 Steinen, gewinnst du bei perfektem Spiel.",
+    "Ganha quem tirar a última peça. Se deixar pilhas de 1 e 2 para o adversário, pode garantir a vitória jogando perfeitamente.",
+    "拿走最后一枚棋子即获胜。把数量为 1 和 2 的两堆留给对手，只要应对正确，就一定能获胜。",
+    "आखिरी गोटी लेने वाला जीतता है। विरोधी के लिए 1 और 2 गोटियों के ढेर छोड़ने पर सही चालों से जीत पक्की है।",
+    "يفوز من يأخذ آخر قطعة. إذا تركت لخصمك كومتين فيهما قطعة وقطعتان، فستضمن الفوز إذا لعبت بلا أخطاء.",
+)
+
+
+def build_wythoff(package):
+    old_strings = package["declarative_ui"]["strings"]
+    unused = {"title", "board_turn", "board_position", "board_select"}
+    strings = {key: value for key, value in old_strings.items() if key not in unused}
+    strings.update({key: values[0] for key, values in WYTHOFF_STRINGS.items()})
+    for index, locale in enumerate(LOCALES[1:], start=1):
+        translated = package["translations"][locale]
+        table = {key: value for key, value in translated["client_strings"].items() if key not in unused}
+        table.update({key: values[index] for key, values in WYTHOFF_STRINGS.items()})
+        translated["client_strings"] = table
+        translated["game_ui_rules"] = WYTHOFF_INSTRUCTIONS[index]
+        translated["tutorial_strings"] = {
+            "How to play": translated["tutorial_strings"]["How to play"],
+            WYTHOFF_TIP[0]: WYTHOFF_TIP[index],
+        }
+    package["ui_instructions"] = WYTHOFF_INSTRUCTIONS[0]
+    package["tutorial"] = {
+        "text": WYTHOFF_TIP[0],
+        "html": '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                f'<h1>How to play</h1><p>{WYTHOFF_TIP[0]}</p>',
+    }
+    width, height = 440, 738
+    background, panel = "#192f31", "#253f40"
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "width": 392, "height": 568,
+             "x": 37, "y": 135, "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "goal": piece("circle", 34, "#315854", "#ecf4dd"),
+            "current": piece("circle", 39, "#f4d696"),
+            "take_a": {**piece("rect", 42, "#9ee0bf"), "font_size": 20},
+            "take_b": {**piece("rect", 42, "#b6d8f1"), "font_size": 20},
+            "take_both": {**piece("rect", 42, "#ddc9f4"), "font_size": 20},
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n"
+                   + (PACKAGES / "wythoff_ui.js").read_text(),
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -1133,6 +1200,8 @@ def main():
             build_snort(package)
         elif kind == "toads_and_frogs":
             build_toads_and_frogs(package)
+        elif kind == "wythoff":
+            build_wythoff(package)
         elif kind == "felli":
             build_felli(package)
         elif kind == "picaria":
