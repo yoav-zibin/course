@@ -1898,6 +1898,15 @@ and the [Confa tournament rules](https://confa.co/wp-content/uploads/2025/05/Par
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Six-Card Golf v10
+
+Export the [pinned v9](https://buildplay.fun/games/916e927b-0e8a-4831-b248-6a2a91208370/versions/9) rules as `server.js` and apply
+[the repair](six-card-golf-v9-public-discard.patch) with `patch -p1 --fuzz=0`.
+Cards taken from the face-up discard pile remain face-up while the player
+chooses where to put them. Only the drawing player can see the rank and suit
+of a card taken from the face-down stock.
+[Bicycle's Six-Card Golf rules](https://lb.bicyclecards.com/how-to-play/six-card-golf).
+
 ### Balut v9, Shut the Box v13, and Three-card Monte v2
 
 - Export [version 8](https://buildplay.fun/games/42bd63dd-baad-43b8-a354-c6d9b5d2e0be/versions/8) as `piece_types.json`, `ui.js`.
