@@ -27,6 +27,27 @@ same format from [pinned v2](https://buildplay.fun/games/3cfb1d0a-f0d5-4458-ab62
 Apply [micromacro-v2.patch](micromacro-v2.patch) with `patch -p1 --fuzz=0`
 for shorter localized counters and search feedback.
 
+### Trappola v2
+
+Export [pinned v1](https://buildplay.fun/games/4711a186-48ce-45bd-b975-bf6f8cb8e69d/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Take `unit_tests.json` from
+the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/trappola.json).
+Use sorted two-space UTF-8 JSON and retain the original JavaScript line endings.
+Apply [trappola-v1.patch](trappola-v1.patch) with `patch -p1 --fuzz=0`, then
+restore `ui.js` to `declarative_ui.ui_code`. Regenerate the embedded reducer in
+the [authoring package](../declarative/trappola.json) with
+`python3 tools/build_archived_trick_games.py trappola`.
+
+The table highlights legal cards, explains the lead and follow-suit options,
+and shows the most recent trick winner and deal score breakdown. Exchanged
+cards are public for the rest of the deal. The last trick of deal one stays
+visible when the second deal starts. The BuildPlay variant uses a 36-card
+pack with French suits, two deals, no trumps, and automatic combinations.
+[Pagat](https://www.pagat.com/trappola/) ·
+[Shire Games two-player rules](https://www.knauer.org/mike/sca/classes/trappola.html) ·
+[International Playing-Card Society historical research](https://www.i-p-c-s.org/wp/wp-content/uploads/2024/08/Trappola-English.pdf).
+
 ### Chowka Bhara v2
 
 Export [pinned v1](https://buildplay.fun/games/0cb6f4aa-a23a-40d8-9953-1b86451380de/versions/1)

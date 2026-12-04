@@ -75,6 +75,13 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
+    if kind == "trappola":
+        ui = package["declarative_ui"]
+        words = json.dumps(ui["strings"], ensure_ascii=False)
+        authored_ui = (PACKAGES / "trappola_ui.js").read_text(encoding="utf-8")
+        ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
+        return
+
     if kind in AUTHORED_TABLE_GAMES:
         if kind in {"cucumber", "one_thousand_one"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
