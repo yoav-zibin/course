@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Players take turns facing one question each and type their answer. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. A right answer scores 10 points. Each player faces 8 questions; the highest score wins, and a tie for first place is a draw. The correct answer is revealed after every question. Questions are in English.",
-  "ui_instructions": "On your turn, read the question and type your answer in the box. Scores and all past answers stay on screen.",
+  "ui_instructions": "On your turn, type an answer and select Answer. The quiz shows the correct answer after each turn and keeps a running score.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Read the question on your turn and type the answer before your rivals outscore you.</p>",
     "text": "Players take turns facing one question each and type their answer. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. A right answer scores 10 points. Each player faces 8 questions; the highest score wins, and a tie for first place is a draw. The correct answer is revealed after every question. Questions are in English."
@@ -126,7 +126,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "handoff_notice": {
+            "key": "handoff_right",
+            "values": {
+              "from": 0,
+              "answer": "Arendelle"
+            }
+          }
         },
         "expected_view_of_other": {
           "draw": false,
@@ -153,7 +160,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "handoff_notice": {
+            "key": "handoff_right",
+            "values": {
+              "from": 0,
+              "answer": "Arendelle"
+            }
+          }
         },
         "images": [
           {
@@ -380,7 +394,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "handoff_notice": {
+            "key": "handoff_wrong",
+            "values": {
+              "from": 1,
+              "answer": "Batman"
+            }
+          }
         },
         "expected_view_of_other": {
           "draw": false,
@@ -428,7 +449,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "handoff_notice": {
+            "key": "handoff_wrong",
+            "values": {
+              "from": 1,
+              "answer": "Batman"
+            }
+          }
         },
         "images": [
           {
@@ -546,7 +574,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "handoff_notice": {
+            "key": "handoff_right",
+            "values": {
+              "from": 0,
+              "answer": "Heath Ledger"
+            }
+          }
         },
         "view_of_other": {
           "draw": false,
@@ -587,7 +622,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "handoff_notice": {
+            "key": "handoff_right",
+            "values": {
+              "from": 0,
+              "answer": "Heath Ledger"
+            }
+          }
         }
       },
       {
@@ -1309,7 +1351,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "handoff_notice": {
+            "key": "handoff_right",
+            "values": {
+              "from": 0,
+              "answer": "Casablanca"
+            }
+          }
         },
         "view_of_other": {
           "draw": false,
@@ -1434,7 +1483,14 @@
           "total": 16,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "handoff_notice": {
+            "key": "handoff_right",
+            "values": {
+              "from": 0,
+              "answer": "Casablanca"
+            }
+          }
         },
         "expected_outcome": {
           "kind": "win",
@@ -1656,6 +1712,40 @@
           "maximum": 3,
           "minimum": -1,
           "type": "integer"
+        },
+        "handoff_notice": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "enum": [
+                "handoff_right",
+                "handoff_wrong"
+              ]
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "from",
+                "answer"
+              ]
+            }
+          },
+          "required": [
+            "key",
+            "values"
+          ]
         }
       },
       "required": [
@@ -1677,13 +1767,14 @@
       "type": "object"
     }
   },
-  "server_code": "\n\n\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nconst BANK = [[\"Who directed Jaws and E.T.?\", \"Steven Spielberg\", [\"spielberg\"]], [\"Which 1997 film about a famous ship won 11 Oscars?\", \"Titanic\", []], [\"What is the name of the space ranger in Toy Story?\", \"Buzz Lightyear\", [\"buzz\"]], [\"Which film series is set in a galaxy far, far away?\", \"Star Wars\", []], [\"Who played Jack in Titanic?\", \"Leonardo DiCaprio\", [\"dicaprio\", \"leonardo dicaprio\"]], [\"Which animated film features a snowman named Olaf?\", \"Frozen\", []], [\"What is the name of Harry Potter's school?\", \"Hogwarts\", [\"hogwarts school\"]], [\"Which film features a great white shark terrorizing Amity Island?\", \"Jaws\", []], [\"What is the superhero alter ego of Bruce Wayne?\", \"Batman\", [\"the batman\"]], [\"Which actor played Forrest Gump?\", \"Tom Hanks\", [\"hanks\"]], [\"In The Lion King, what is the young lion's name?\", \"Simba\", []], [\"Which movie features a DeLorean time machine?\", \"Back to the Future\", []], [\"Which color pill does Neo take in The Matrix?\", \"Red\", [\"the red pill\", \"red pill\"]], [\"Which Pixar film is about a rat who wants to cook?\", \"Ratatouille\", []], [\"Who played the Joker in The Dark Knight?\", \"Heath Ledger\", [\"ledger\"]], [\"Which film has Indiana Jones searching for the Ark of the Covenant?\", \"Raiders of the Lost Ark\", [\"raiders of the lost ark\", \"indiana jones\"]], [\"What is the name of the kingdom in Frozen?\", \"Arendelle\", []], [\"Which actress played Hermione Granger?\", \"Emma Watson\", [\"watson\"]], [\"In Finding Nemo, what kind of fish is Nemo?\", \"Clownfish\", [\"a clownfish\", \"clown fish\"]], [\"Which 1972 crime film is often called the greatest movie ever made?\", \"The Godfather\", [\"godfather\"]], [\"Who directed Pulp Fiction?\", \"Quentin Tarantino\", [\"tarantino\"]], [\"Which movie clones dinosaurs in a theme park?\", \"Jurassic Park\", []], [\"Which superhero team includes Iron Man and Thor?\", \"Avengers\", [\"the avengers\"]], [\"What is the code name of James Bond's boss?\", \"M\", []], [\"What is the name of Captain Jack Sparrow's ship?\", \"Black Pearl\", [\"the black pearl\"]], [\"Who voiced Buzz Lightyear in Toy Story?\", \"Tim Allen\", [\"allen\"]], [\"Which Korean film won the Best Picture Oscar for 2019?\", \"Parasite\", []], [\"What planet is Superman from?\", \"Krypton\", []], [\"Which classic film ends with the line 'Here's looking at you, kid'?\", \"Casablanca\", []], [\"In Shrek, what kind of creature is Shrek?\", \"Ogre\", [\"an ogre\"]], [\"Who played Captain Jack Sparrow?\", \"Johnny Depp\", [\"depp\"]], [\"Which film trilogy features the character Gollum?\", \"The Lord of the Rings\", [\"lord of the rings\", \"lotr\"]], [\"Which film is the highest-grossing of all time worldwide?\", \"Avatar\", []], [\"Which Disney film is about a wooden puppet who wants to be a real boy?\", \"Pinocchio\", []], [\"In the film's title, what does E.T. stand for?\", \"Extra Terrestrial\", [\"extra-terrestrial\", \"extraterrestrial\"]], [\"Which film features the character Hannibal Lecter?\", \"The Silence of the Lambs\", [\"silence of the lambs\"]], [\"Who starred as the Terminator?\", \"Arnold Schwarzenegger\", [\"schwarzenegger\"]], [\"Which 1994 film shows a man with a box of chocolates waiting at a bus stop?\", \"Forrest Gump\", []], [\"What is the name of the cowboy in Toy Story?\", \"Woody\", []], [\"Which film series features a boy wizard with a lightning scar?\", \"Harry Potter\", []]];\nconst ROUNDS = 8, POINTS = 10;\n\nfunction shuffledOrder(ctx) {\n  const idx = BANK.map((_, i) => i);\n  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }\n  return idx.slice(0, ROUNDS * ctx.players.length);\n}\nfunction norm(s) {\n  let v = String(s).normalize(\"NFKD\").replace(/\\p{Mark}/gu, \"\").toLowerCase().trim().replace(/[^a-z0-9 ]/g, \" \").replace(/\\s+/g, \" \").trim();\n  for (const art of [\"the \", \"a \", \"an \"]) { if (v.startsWith(art)) { v = v.slice(art.length); break; } }\n  return v;\n}\nfunction isCorrect(text, q) {\n  const v = norm(text);\n  if (!v) return false;\n  if (v === norm(q[1])) return true;\n  return (q[2] || []).some((a) => norm(a) === v);\n}\nconst game = {\n  newMatch(ctx) {\n    const state = { order: shuffledOrder(ctx), scores: ctx.players.map(() => 0), history: [], seat: 0, over: false, winner: null, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move.answer !== \"string\" || !move.answer.trim() || Array.from(move.answer).length > 240) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    const q = BANK[s.order[s.plies]];\n    const ok = isCorrect(move.answer, q);\n    s.history.push({ seat, q: s.order[s.plies], answer: move.answer.trim(), right: q[1], correct: ok });\n    if (ok) s.scores[seat] += POINTS;\n    s.plies += 1;\n    if (s.plies >= s.order.length) {\n      s.over = true;\n      const best = Math.max(...s.scores);\n      const tops = s.scores.filter((x) => x === best).length;\n      if (tops === 1) { s.winner = s.scores.indexOf(best); return { state: s, turn: null, payouts: settle(ctx.players[s.winner].id, ctx) }; }\n      s.draw = true;\n      return { state: s, turn: null, payouts: settle(null, ctx) };\n    }\n    s.seat = (seat + 1) % ctx.players.length;\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const q = BANK[state.order[state.plies]];\n    if (ctx.random() < 0.55) return { answer: q[1] };\n    const other = BANK[Math.floor(ctx.random() * BANK.length)];\n    return { answer: other[1] };\n  },\n  randomMove(state, playerId, ctx) {\n    const q = BANK[state.order[state.plies]];\n    if (ctx.random() < 0.4) return { answer: q[1] };\n    const other = BANK[Math.floor(ctx.random() * BANK.length)];\n    return { answer: other[1] };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      question: over ? null : BANK[state.order[state.plies]][0],\n      q_number: Math.min(state.plies + 1, state.order.length),\n      total: state.order.length,\n      scores: state.scores,\n      history: state.history,\n      over,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      draw: state.draw,\n      options: [],\n      text_entry: !over && seat === state.seat,\n      rounds: ROUNDS,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\n\n\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nconst BANK = [\n  [\"Who directed Jaws and E.T.?\", \"Steven Spielberg\", [\"spielberg\"]],\n  [\"Which 1997 film about a famous ship won 11 Oscars?\", \"Titanic\", []],\n  [\"What is the name of the space ranger in Toy Story?\", \"Buzz Lightyear\", [\"buzz\"]],\n  [\"Which film series is set in a galaxy far, far away?\", \"Star Wars\", []],\n  [\"Who played Jack in Titanic?\", \"Leonardo DiCaprio\", [\"dicaprio\", \"leonardo dicaprio\"]],\n  [\"Which animated film features a snowman named Olaf?\", \"Frozen\", []],\n  [\"What is the name of Harry Potter's school?\", \"Hogwarts\", [\"hogwarts school\", \"hogwarts school of witchcraft and wizardry\"]],\n  [\"Which film features a great white shark terrorizing Amity Island?\", \"Jaws\", []],\n  [\"What is the superhero alter ego of Bruce Wayne?\", \"Batman\", [\"the batman\"]],\n  [\"Which actor played Forrest Gump?\", \"Tom Hanks\", [\"hanks\"]],\n  [\"In The Lion King, what is the young lion's name?\", \"Simba\", []],\n  [\"In which 1985 film does Marty McFly travel to 1955 in a DeLorean?\", \"Back to the Future\", []],\n  [\"Which color pill does Neo take in The Matrix?\", \"Red\", [\"the red pill\", \"red pill\"]],\n  [\"Which Pixar film is about a rat who wants to cook?\", \"Ratatouille\", []],\n  [\"Who played the Joker in The Dark Knight?\", \"Heath Ledger\", [\"ledger\"]],\n  [\"Which film has Indiana Jones searching for the Ark of the Covenant?\", \"Raiders of the Lost Ark\", [\"raiders\", \"indiana jones and the raiders of the lost ark\"]],\n  [\"What is the name of the kingdom in Frozen?\", \"Arendelle\", []],\n  [\"Which actress played Hermione Granger?\", \"Emma Watson\", [\"watson\"]],\n  [\"In Finding Nemo, what kind of fish is Nemo?\", \"Clownfish\", [\"a clownfish\", \"clown fish\"]],\n  [\"Which 1972 film about the Corleone family won Best Picture?\", \"The Godfather\", [\"godfather\"]],\n  [\"Who directed Pulp Fiction?\", \"Quentin Tarantino\", [\"tarantino\"]],\n  [\"Which movie clones dinosaurs in a theme park?\", \"Jurassic Park\", []],\n  [\"Which superhero team includes Iron Man and Thor?\", \"Avengers\", [\"the avengers\"]],\n  [\"What is the code name of James Bond's boss?\", \"M\", []],\n  [\"What is the name of Captain Jack Sparrow's ship?\", \"Black Pearl\", [\"the black pearl\"]],\n  [\"Who voiced Buzz Lightyear in Toy Story?\", \"Tim Allen\", [\"allen\"]],\n  [\"Which Korean film won the Best Picture Oscar for 2019?\", \"Parasite\", []],\n  [\"What planet is Superman from?\", \"Krypton\", []],\n  [\"In which film does Rick say, “Here's looking at you, kid”?\", \"Casablanca\", []],\n  [\"In Shrek, what kind of creature is Shrek?\", \"Ogre\", [\"an ogre\"]],\n  [\"Who played Captain Jack Sparrow?\", \"Johnny Depp\", [\"depp\"]],\n  [\"Which film trilogy features the character Gollum?\", \"The Lord of the Rings\", [\"lord of the rings\", \"lotr\"]],\n  [\"Which 2009 James Cameron film sends Jake Sully to Pandora?\", \"Avatar\", []],\n  [\"Which Disney film is about a wooden puppet who wants to be a real boy?\", \"Pinocchio\", []],\n  [\"In the film's title, what does E.T. stand for?\", \"Extra Terrestrial\", [\"extra-terrestrial\", \"extraterrestrial\"]],\n  [\"Which Best Picture winner features Anthony Hopkins as Hannibal Lecter?\", \"The Silence of the Lambs\", [\"silence of the lambs\"]],\n  [\"Who starred as the Terminator?\", \"Arnold Schwarzenegger\", [\"schwarzenegger\"]],\n  [\"Which 1994 film shows a man with a box of chocolates waiting at a bus stop?\", \"Forrest Gump\", []],\n  [\"What is the name of the cowboy in Toy Story?\", \"Woody\", [\"sheriff woody\"]],\n  [\"Which film series features a boy wizard with a lightning scar?\", \"Harry Potter\", []]\n];\nconst ROUNDS = 8, POINTS = 10;\n\nfunction shuffledOrder(ctx) {\n  const idx = BANK.map((_, i) => i);\n  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(ctx.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }\n  return idx.slice(0, ROUNDS * ctx.players.length);\n}\nfunction norm(s) {\n  let v = String(s).normalize(\"NFKD\").replace(/\\p{Mark}/gu, \"\").toLowerCase().trim().replace(/[^a-z0-9 ]/g, \" \").replace(/\\s+/g, \" \").trim();\n  for (const art of [\"the \", \"a \", \"an \"]) { if (v.startsWith(art)) { v = v.slice(art.length); break; } }\n  return v;\n}\nfunction isCorrect(text, q) {\n  const v = norm(text);\n  if (!v) return false;\n  if (v === norm(q[1])) return true;\n  return (q[2] || []).some((a) => norm(a) === v);\n}\nconst game = {\n  newMatch(ctx) {\n    const state = { order: shuffledOrder(ctx), scores: ctx.players.map(() => 0), history: [], seat: 0, over: false, winner: null, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move.answer !== \"string\" || !move.answer.trim() || Array.from(move.answer).length > 240) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    const q = BANK[s.order[s.plies]];\n    const ok = isCorrect(move.answer, q);\n    s.history.push({ seat, q: s.order[s.plies], answer: move.answer.trim(), right: q[1], correct: ok });\n    if (ok) s.scores[seat] += POINTS;\n    s.plies += 1;\n    if (s.plies >= s.order.length) {\n      s.over = true;\n      const best = Math.max(...s.scores);\n      const tops = s.scores.filter((x) => x === best).length;\n      if (tops === 1) { s.winner = s.scores.indexOf(best); return { state: s, turn: null, payouts: settle(ctx.players[s.winner].id, ctx) }; }\n      s.draw = true;\n      return { state: s, turn: null, payouts: settle(null, ctx) };\n    }\n    s.seat = (seat + 1) % ctx.players.length;\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const q = BANK[state.order[state.plies]];\n    if (ctx.random() < 0.55) return { answer: q[1] };\n    const other = BANK[Math.floor(ctx.random() * BANK.length)];\n    return { answer: other[1] };\n  },\n  randomMove(state, playerId, ctx) {\n    const q = BANK[state.order[state.plies]];\n    if (ctx.random() < 0.4) return { answer: q[1] };\n    const other = BANK[Math.floor(ctx.random() * BANK.length)];\n    return { answer: other[1] };\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    const last = state.history[state.history.length - 1];\n    const handoff = last && !over ? {\n      handoff_notice: {\n        key: last.correct ? 'handoff_right' : 'handoff_wrong',\n        values: {from: last.seat, answer: last.right},\n      },\n    } : {};\n    return {\n      ...handoff,\n      your_seat: seat,\n      seat: state.seat,\n      question: over ? null : BANK[state.order[state.plies]][0],\n      q_number: Math.min(state.plies + 1, state.order.length),\n      total: state.order.length,\n      scores: state.scores,\n      history: state.history,\n      over,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      draw: state.draw,\n      options: [],\n      text_entry: !over && seat === state.seat,\n      rounds: ROUNDS,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 600,
-      "height": 458
+      "width": 480,
+      "height": 432,
+      "camera_enabled": false
     },
     "boards": [
       {
@@ -1691,28 +1782,28 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 600,
-        "height": 458,
+        "width": 480,
+        "height": 432,
         "color": "#19243a",
         "line_color": "#19243a"
       },
       {
         "id": "question_card",
         "kind": "zone",
-        "x": 23,
-        "y": 88,
-        "width": 554,
-        "height": 175,
+        "x": 14,
+        "y": 72,
+        "width": 452,
+        "height": 144,
         "color": "#2d3a59",
         "line_color": "#647597"
       },
       {
         "id": "score_card",
         "kind": "zone",
-        "x": 23,
-        "y": 278,
-        "width": 554,
-        "height": 82,
+        "x": 14,
+        "y": 228,
+        "width": 452,
+        "height": 84,
         "color": "#23324a",
         "line_color": "#465b77"
       }
@@ -1736,7 +1827,6 @@
       }
     },
     "strings": {
-      "title": "Movie Trivia",
       "your_turn": "Your turn. Answer the question.",
       "waiting": "{name} is answering.",
       "won": "{name} wins the quiz!",
@@ -1744,196 +1834,213 @@
       "question_label": "Question {n} of {total}",
       "placeholder": "Type your answer",
       "submit": "Answer",
-      "hist_right": "{name} answered {answer}: correct! The answer was {right}.",
-      "hist_wrong": "{name} answered {answer}: wrong. The answer was {right}.",
-      "scores": "Scores: {scores}",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed"
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "correct": "{name} was correct. +10 points",
+      "incorrect": "{name} was incorrect.",
+      "revealed": "Correct answer: {answer}",
+      "handoff_right": "{from} was correct. +10 points. Answer: {answer}",
+      "handoff_wrong": "{from} was incorrect. Answer: {answer}",
+      "ended": "Quiz ended early"
     },
-    "ui_code": "const WORDS = {\"title\": \"Movie Trivia\", \"your_turn\": \"Your turn. Answer the question.\", \"waiting\": \"{name} is answering.\", \"won\": \"{name} wins the quiz!\", \"draw\": \"The quiz ends in a tie.\", \"question_label\": \"Question {n} of {total}\", \"placeholder\": \"Type your answer\", \"submit\": \"Answer\", \"hist_right\": \"{name} answered {answer}: correct! The answer was {right}.\", \"hist_wrong\": \"{name} answered {answer}: wrong. The answer was {right}.\", \"scores\": \"Scores: {scores}\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\"};\n\nfunction fill(text, values) {\n  return text.replace(/\\{(\\w+)\\}/g, (_, key) => String(values[key] ?? ''));\n}\n\nfunction wrap(text, width, limit) {\n  const lines = [];\n  let line = '';\n  for (const word of text.split(/\\s+/)) {\n    if (line && line.length + 1 + word.length > width) {\n      lines.push(line);\n      line = '';\n    }\n    const clipped = word.length > width ? word.slice(0, width - 1) + '…' : word;\n    line = line ? line + ' ' + clipped : clipped;\n  }\n  if (line) lines.push(line);\n  if (lines.length > limit) lines[limit - 1] = lines[limit - 1].slice(0, width - 1) + '…';\n  return lines.slice(0, limit);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const m = event ? message.state_changed : message;\n    const view = m.view;\n    const s = Object.assign({}, WORDS, m.strings);\n    const over = view.over || m.status === 'over';\n    const names = view.scores.map((_, seat) => Array.from(m.players[seat]?.name || String(seat + 1)).slice(0, 16).join(''));\n    const active = !over && !m.replay && m.status === 'ongoing' &&\n      m.acting_for_player_index === view.seat && view.text_entry;\n    const key = view.q_number + ':' + view.seat;\n    let draft = active && previous?.key === key ? previous.draft : '';\n    if (active && event?.type === 'change' && event.id === 'answer' && typeof event.value === 'string') {\n      draft = Array.from(event.value).slice(0, 240).join('');\n    }\n    const submit = active && event?.type === 'tap' && event.id === 'submit' && draft.trim();\n    const labels = [];\n    const pieces = [];\n    const label = (id, text, x, y, font_size, color) => labels.push({id, text, x, y, font_size, color});\n    const status = over ? view.draw || view.winner == null ? s.draw : fill(s.won, {name: names[view.winner]})\n      : active ? s.your_turn : fill(s.waiting, {name: names[view.seat]});\n    label('title', s.title, 28, 20, 26, '#fff5de');\n    label('status', status, 28, 54, 17, '#97d5ce');\n    if (!over && view.question) {\n      label('progress', fill(s.question_label, {n: view.q_number, total: view.total}), 40, 101, 16, '#f4cd83');\n      wrap(view.question, 39, 4).forEach((line, i) => label('question_' + i, line, 40, 131 + 30 * i, 23, '#fff5de'));\n    }\n    view.scores.forEach((score, seat) => {\n      const x = 38 + (seat % 2) * 264;\n      const y = 294 + Math.floor(seat / 2) * 33;\n      label('player_' + seat, names[seat], x, y, 16, '#e5eaf2');\n      label('score_' + seat, String(score), x + 193, y, 20, '#f4cd83');\n    });\n    const last = view.history[view.history.length - 1];\n    if (last) {\n      pieces.push({id: 'result', type: last.correct ? 'right' : 'wrong', board: 'background',\n        position: {x: 49, y: 393}, text: last.correct ? '✓' : '×', actions: []});\n      const text = fill(last.correct ? s.hist_right : s.hist_wrong, {\n        name: names[last.seat], answer: Array.from(last.answer).slice(0, 38).join(''), right: last.right,\n      });\n      wrap(text, 52, 3).forEach((line, i) =>\n        label('feedback_' + i, line, 73, 382 + 20 * i, 16, last.correct ? '#9adec5' : '#ffc2aa'));\n    }\n    const controls = active ? [\n      {id: 'answer', kind: 'text', label: s.placeholder, value: draft},\n      {id: 'submit', kind: 'button', label: s.submit},\n    ] : [];\n    const output = {scene: {pieces, labels, controls}, local_state: {key, draft}};\n    if (submit) output.make_move = {answer: draft.trim()};\n    return output;\n  },\n};\n"
+    "ui_code": "const WORDS = {\"your_turn\": \"Your turn. Answer the question.\", \"waiting\": \"{name} is answering.\", \"won\": \"{name} wins the quiz!\", \"draw\": \"The quiz ends in a tie.\", \"question_label\": \"Question {n} of {total}\", \"placeholder\": \"Type your answer\", \"submit\": \"Answer\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"correct\": \"{name} was correct. +10 points\", \"incorrect\": \"{name} was incorrect.\", \"revealed\": \"Correct answer: {answer}\", \"handoff_right\": \"{from} was correct. +10 points. Answer: {answer}\", \"handoff_wrong\": \"{from} was incorrect. Answer: {answer}\", \"ended\": \"Quiz ended early\"};\n\nfunction fill(text, values) {\n  return text.replace(/\\{(\\w+)\\}/g, (_, key) => String(values[key] ?? ''));\n}\n\nfunction shorten(text, length) {\n  const letters = Array.from(text);\n  return letters.length > length ? letters.slice(0, length - 1).join('') + '…' : text;\n}\n\nfunction wrap(text, width) {\n  const lines = [];\n  let line = '';\n  for (const word of text.split(/\\s+/)) {\n    if (line && line.length + 1 + word.length > width) {\n      lines.push(line);\n      line = '';\n    }\n    line = line ? line + ' ' + word : word;\n  }\n  if (line) lines.push(line);\n  return lines;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const m = event ? message.state_changed : message;\n    const view = m.view;\n    const s = {...WORDS, ...m.strings};\n    const over = view.over || m.status === 'over';\n    const names = view.scores.map((_, seat) => shorten(m.players[seat]?.name || String(seat + 1), 16));\n    const active = !over && !m.replay && m.status === 'ongoing' &&\n      m.acting_for_player_index === view.seat && view.text_entry;\n    const key = view.q_number + ':' + view.seat;\n    let draft = active && previous?.key === key ? previous.draft : '';\n    if (active && event?.type === 'change' && event.id === 'answer' && typeof event.value === 'string') {\n      draft = Array.from(event.value).slice(0, 240).join('');\n    }\n    const ready = Boolean(draft.trim());\n    const labels = [];\n    const pieces = [];\n    const label = (id, text, x, y, font_size, color) => labels.push({id, text, x, y, font_size, color});\n    const gold = '#f4cd83';\n    const ivory = '#fff5de';\n    const muted = '#b9c8dd';\n    const turn = !over && m.status === 'ongoing';\n    const status = over ? (!view.over ? s.ended\n      : view.draw ? s.draw : fill(s.won, {name: names[view.winner]}))\n      : active ? s.your_turn : fill(s.waiting, {name: names[view.seat]});\n    wrap(status, 34).slice(0, 2).forEach((line, i) =>\n      label('status_' + i, line, 24, 15 + 26 * i, 22, active || over ? gold : ivory));\n\n    if (!over && view.question) {\n      const round = Math.floor((view.q_number - 1) / view.scores.length) + 1;\n      label('progress', fill(s.question_label, {n: round, total: view.rounds}), 30, 87, 19, gold);\n      wrap(view.question, 30).forEach((line, i) =>\n        label('question_' + i, line, 30, 118 + 27 * i, 23, ivory));\n    }\n\n    view.scores.forEach((score, seat) => {\n      const x = 29 + (seat % 2) * 220;\n      const y = 242 + Math.floor(seat / 2) * 35;\n      const highlighted = turn && seat === view.seat || over && seat === view.winner;\n      label('player_' + seat, shorten(names[seat], 12), x, y, 18, highlighted ? gold : muted);\n      label('score_' + seat, String(score), x + 164, y - 2, 22, ivory);\n    });\n\n    const humans = m.players.filter(player => player.kind === 'human');\n    const history = humans.length === 1 && !m.replay\n      ? view.history.filter(entry => entry.seat === humans[0].player_index)\n      : view.history;\n    const last = history[history.length - 1];\n    if (last) {\n      const y = over ? 98 : 337;\n      pieces.push({id: 'result', type: last.correct ? 'right' : 'wrong', board: 'background',\n        position: {x: 37, y: y + 10}, text: last.correct ? '✓' : '×', actions: []});\n      const verdict = fill(last.correct ? s.correct : s.incorrect, {name: names[last.seat]});\n      const verdictLines = wrap(verdict, 35);\n      verdictLines.forEach((line, i) =>\n        label('feedback_' + i, line, 59, y + 23 * i, 19, last.correct ? '#9adec5' : '#ffc2aa'));\n      wrap(fill(s.revealed, {answer: last.right}), 35).forEach((line, i) =>\n        label('solution_' + i, line, 59, y + 8 + 23 * (i + verdictLines.length), 19, ivory));\n    }\n\n    const controls = active ? [\n      {id: 'answer', kind: 'text', label: s.placeholder, value: draft},\n      {id: 'submit', kind: 'button', label: s.submit, disabled: !ready},\n    ] : [];\n    const output = {scene: {labels, pieces, controls}, local_state: {key, draft}};\n    if (active && ready && event?.type === 'tap' && event.id === 'submit') {\n      output.make_move = {answer: draft.trim()};\n    }\n    return output;\n  },\n};\n"
   },
   "translations": {
     "ar": {
       "display_name": "مسابقة الأفلام",
       "short_description": "مسابقة الأفلام: مسابقة بإجابات مكتوبة. ثمانية أسئلة لكل لاعب؛ عشر نقاط لكل إجابة صحيحة.",
       "game_logic_rules": "يواجه اللاعبون بالتناوب سؤالًا واحدًا لكل منهم ويكتبون إجابتهم. تُقيّم الإجابات بتساهل: لا تهم حالة الأحرف ولا علامات الترقيم ولا الفروق الصغيرة في الصياغة، وتُقبل الإجابات البديلة الشائعة. الإجابة الصحيحة تمنح 10 نقاط. يواجه كل لاعب 8 أسئلة؛ وأعلى نتيجة تفوز، والتعادل على القمة تعادل. تُكشف الإجابة الصحيحة بعد كل سؤال. الأسئلة بالإنجليزية.",
-      "game_ui_rules": "في دورك، اقرأ السؤال واكتب إجابتك في المربع. تبقى النقاط وكل الإجابات السابقة على الشاشة.",
+      "game_ui_rules": "عندما يحين دورك، اكتب إجابتك واختر «إجابة». يعرض الاختبار الإجابة الصحيحة بعد كل دور ويحدّث النقاط.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Read the question on your turn and type the answer before your rivals outscore you.": "اقرأ السؤال في دورك واكتب الإجابة قبل أن يتفوق عليك منافسوك."
       },
       "client_strings": {
         "draw": "تنتهي المسابقة بالتعادل.",
-        "hist_right": "أجاب {name} بـ{answer}: صحيح! كانت الإجابة {right}.",
-        "hist_wrong": "أجاب {name} بـ{answer}: خطأ. كانت الإجابة {right}.",
         "placeholder": "اكتب إجابتك",
         "question_label": "السؤال {n} من {total}",
-        "scores": "النقاط: {scores}",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "submit": "أجب",
-        "title": "مسابقة الأفلام",
         "waiting": "{name} يجيب.",
         "won": "فاز {name} بالمسابقة!",
-        "your_turn": "دورك. أجب عن السؤال."
+        "your_turn": "دورك. أجب عن السؤال.",
+        "correct": "أجاب {name} إجابة صحيحة. +10 نقاط",
+        "incorrect": "إجابة {name} خاطئة.",
+        "revealed": "الإجابة الصحيحة: {answer}",
+        "handoff_right": "أجاب {from} إجابة صحيحة. +10 نقاط. الإجابة: {answer}",
+        "handoff_wrong": "إجابة {from} خاطئة. الإجابة: {answer}",
+        "ended": "انتهى الاختبار مبكرًا"
       }
     },
     "de": {
       "display_name": "Film-Quiz",
       "short_description": "Film-Quiz: ein Quiz mit getippten Antworten. Acht Fragen pro Spieler; zehn Punkte für jede richtige Antwort.",
       "game_logic_rules": "Reihum bekommt jeder Spieler eine Frage und tippt seine Antwort. Antworten werden großzügig bewertet: Großschreibung, Satzzeichen und kleine Formulierungsunterschiede zählen nicht, und übliche Alternativantworten gelten. Eine richtige Antwort gibt 10 Punkte. Jeder Spieler bekommt 8 Fragen; die höchste Punktzahl gewinnt, und Gleichstand an der Spitze ist ein Unentschieden. Nach jeder Frage wird die richtige Antwort gezeigt. Die Fragen sind auf Englisch.",
-      "game_ui_rules": "Lies in deinem Zug die Frage und tippe deine Antwort in das Feld. Punkte und alle bisherigen Antworten bleiben sichtbar.",
+      "game_ui_rules": "Wenn du am Zug bist, gib eine Antwort ein und wähle Antworten. Nach jedem Zug zeigt das Quiz die richtige Antwort und den aktuellen Punktestand.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Read the question on your turn and type the answer before your rivals outscore you.": "Lies die Frage in deinem Zug und tippe die Antwort, bevor deine Rivalen dich überholen."
       },
       "client_strings": {
         "draw": "Das Quiz endet unentschieden.",
-        "hist_right": "{name} antwortete {answer}: richtig! Die Antwort war {right}.",
-        "hist_wrong": "{name} antwortete {answer}: falsch. Die Antwort war {right}.",
         "placeholder": "Antwort eingeben",
         "question_label": "Frage {n} von {total}",
-        "scores": "Punkte: {scores}",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "submit": "Antworten",
-        "title": "Film-Quiz",
         "waiting": "{name} antwortet.",
         "won": "{name} gewinnt das Quiz!",
-        "your_turn": "Du bist dran. Beantworte die Frage."
+        "your_turn": "Du bist dran. Beantworte die Frage.",
+        "correct": "{name} lag richtig. +10 Punkte",
+        "incorrect": "{name} lag falsch.",
+        "revealed": "Richtige Antwort: {answer}",
+        "handoff_right": "{from} lag richtig. +10 Punkte. Antwort: {answer}",
+        "handoff_wrong": "{from} lag falsch. Antwort: {answer}",
+        "ended": "Quiz vorzeitig beendet"
       }
     },
     "es": {
       "display_name": "Trivia de Cine",
       "short_description": "Trivia de Cine: un concurso de respuestas escritas. Ocho preguntas por jugador; diez puntos por acierto.",
       "game_logic_rules": "Por turnos, cada jugador afronta una pregunta y escribe su respuesta. Las respuestas se juzgan con flexibilidad: las mayúsculas, la puntuación y pequeñas diferencias de redacción no importan, y las respuestas alternativas habituales cuentan. Cada acierto vale 10 puntos. Cada jugador afronta 8 preguntas; gana la puntuación más alta y un empate en el primer puesto es un empate. La respuesta correcta se revela tras cada pregunta. Las preguntas están en inglés.",
-      "game_ui_rules": "En tu turno, lee la pregunta y escribe tu respuesta en la casilla. Los puntos y las respuestas anteriores quedan en pantalla.",
+      "game_ui_rules": "En tu turno, escribe una respuesta y selecciona Responder. El juego muestra la respuesta correcta después de cada turno y lleva la puntuación.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Read the question on your turn and type the answer before your rivals outscore you.": "Lee la pregunta en tu turno y escribe la respuesta antes de que tus rivales te superen."
       },
       "client_strings": {
         "draw": "El concurso termina en empate.",
-        "hist_right": "{name} respondió {answer}: ¡correcto! La respuesta era {right}.",
-        "hist_wrong": "{name} respondió {answer}: incorrecto. La respuesta era {right}.",
         "placeholder": "Escribe tu respuesta",
         "question_label": "Pregunta {n} de {total}",
-        "scores": "Puntos: {scores}",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida ha terminado",
         "submit": "Responder",
-        "title": "Trivia de Cine",
         "waiting": "{name} está respondiendo.",
         "won": "¡{name} gana el concurso!",
-        "your_turn": "Tu turno. Responde la pregunta."
+        "your_turn": "Tu turno. Responde la pregunta.",
+        "correct": "{name} acertó. +10 puntos",
+        "incorrect": "{name} no acertó.",
+        "revealed": "Respuesta correcta: {answer}",
+        "handoff_right": "{from} acertó. +10 puntos. Respuesta: {answer}",
+        "handoff_wrong": "{from} no acertó. Respuesta: {answer}",
+        "ended": "El juego terminó antes de tiempo"
       }
     },
     "fr": {
       "display_name": "Quiz de Cinéma",
       "short_description": "Quiz de Cinéma : un quiz à réponses tapées. Huit questions chacun ; dix points par bonne réponse.",
       "game_logic_rules": "À tour de rôle, chaque joueur affronte une question et tape sa réponse. Les réponses sont jugées avec souplesse : la casse, la ponctuation et les petites différences de formulation ne comptent pas, et les réponses alternatives courantes sont acceptées. Une bonne réponse vaut 10 points. Chaque joueur affronte 8 questions ; le meilleur score gagne, et une égalité en tête est un match nul. La bonne réponse est révélée après chaque question. Les questions sont en anglais.",
-      "game_ui_rules": "À votre tour, lisez la question et tapez votre réponse dans la case. Les scores et les réponses passées restent affichés.",
+      "game_ui_rules": "À votre tour, saisissez une réponse et choisissez Répondre. Le jeu affiche la bonne réponse après chaque tour et tient le score.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Read the question on your turn and type the answer before your rivals outscore you.": "Lisez la question à votre tour et tapez la réponse avant que vos rivaux ne vous dépassent."
       },
       "client_strings": {
         "draw": "Le quiz se termine à égalité.",
-        "hist_right": "{name} a répondu {answer} : correct ! La réponse était {right}.",
-        "hist_wrong": "{name} a répondu {answer} : faux. La réponse était {right}.",
         "placeholder": "Tapez votre réponse",
         "question_label": "Question {n} sur {total}",
-        "scores": "Scores : {scores}",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
         "submit": "Répondre",
-        "title": "Quiz de Cinéma",
         "waiting": "{name} répond.",
         "won": "{name} gagne le quiz !",
-        "your_turn": "À vous. Répondez à la question."
+        "your_turn": "À vous. Répondez à la question.",
+        "correct": "{name} a trouvé. +10 points",
+        "incorrect": "{name} s’est trompé.",
+        "revealed": "Bonne réponse : {answer}",
+        "handoff_right": "{from} a trouvé. +10 points. Réponse : {answer}",
+        "handoff_wrong": "{from} s’est trompé. Réponse : {answer}",
+        "ended": "Partie terminée avant la fin"
       }
     },
     "hi": {
       "display_name": "फिल्म क्विज़",
       "short_description": "फिल्म क्विज़: लिखकर जवाब देने वाला क्विज़। हर खिलाड़ी के लिए आठ सवाल; हर सही जवाब पर दस अंक।",
       "game_logic_rules": "खिलाड़ी बारी-बारी से एक सवाल का सामना करते हैं और अपना जवाब लिखते हैं। जवाब नरमी से जाँचे जाते हैं: बड़े-छोटे अक्षर, विराम चिह्न और छोटी शब्दावली के अंतर मायने नहीं रखते, और आम वैकल्पिक जवाब भी चलते हैं। सही जवाब पर 10 अंक मिलते हैं। हर खिलाड़ी को 8 सवाल मिलते हैं; सबसे ज़्यादा स्कोर जीतता है, और शीर्ष पर बराबरी ड्रॉ होती है। हर सवाल के बाद सही जवाब दिखाया जाता है। सवाल अंग्रेज़ी में हैं।",
-      "game_ui_rules": "अपनी बारी पर सवाल पढ़ें और बॉक्स में जवाब लिखें। स्कोर और सभी पिछले जवाब स्क्रीन पर रहते हैं।",
+      "game_ui_rules": "अपनी बारी पर जवाब टाइप करें और “जवाब दें” चुनें। हर बारी के बाद सही जवाब और अब तक के अंक दिखाई देते हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Read the question on your turn and type the answer before your rivals outscore you.": "अपनी बारी पर सवाल पढ़ें और प्रतिद्वंद्वियों से आगे रहने के लिए जवाब लिखें।"
       },
       "client_strings": {
         "draw": "क्विज़ बराबरी पर खत्म हुआ।",
-        "hist_right": "{name} ने {answer} जवाब दिया: सही! जवाब था {right}।",
-        "hist_wrong": "{name} ने {answer} जवाब दिया: गलत। जवाब था {right}।",
         "placeholder": "अपना जवाब लिखें",
         "question_label": "सवाल {n} / {total}",
-        "scores": "स्कोर: {scores}",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमति नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "submit": "जवाब दें",
-        "title": "फिल्म क्विज़",
         "waiting": "{name} जवाब दे रहा है।",
         "won": "{name} ने क्विज़ जीत लिया!",
-        "your_turn": "आपकी बारी। सवाल का जवाब दें।"
+        "your_turn": "आपकी बारी। सवाल का जवाब दें।",
+        "correct": "{name} का जवाब सही है। +10 अंक",
+        "incorrect": "{name} का जवाब गलत है।",
+        "revealed": "सही जवाब: {answer}",
+        "handoff_right": "{from} का जवाब सही है। +10 अंक। जवाब: {answer}",
+        "handoff_wrong": "{from} का जवाब गलत है। जवाब: {answer}",
+        "ended": "क्विज़ समय से पहले खत्म हुई"
       }
     },
     "pt": {
       "display_name": "Trivia de Cinema",
       "short_description": "Trivia de Cinema: um quiz de respostas digitadas. Oito perguntas para cada um; dez pontos por acerto.",
       "game_logic_rules": "Em turnos, cada jogador enfrenta uma pergunta e digita sua resposta. As respostas são julgadas com flexibilidade: maiúsculas, pontuação e pequenas diferenças de redação não importam, e respostas alternativas comuns contam. Cada acerto vale 10 pontos. Cada jogador enfrenta 8 perguntas; a maior pontuação vence, e um empate na liderança é um empate. A resposta correta é revelada após cada pergunta. As perguntas estão em inglês.",
-      "game_ui_rules": "Na sua vez, leia a pergunta e digite sua resposta na caixa. Pontos e respostas anteriores ficam na tela.",
+      "game_ui_rules": "Na sua vez, digite uma resposta e selecione Responder. O jogo mostra a resposta correta após cada turno e registra a pontuação.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Read the question on your turn and type the answer before your rivals outscore you.": "Leia a pergunta na sua vez e digite a resposta antes que os rivais passem você."
       },
       "client_strings": {
         "draw": "O quiz termina empatado.",
-        "hist_right": "{name} respondeu {answer}: correto! A resposta era {right}.",
-        "hist_wrong": "{name} respondeu {answer}: errado. A resposta era {right}.",
         "placeholder": "Digite sua resposta",
         "question_label": "Pergunta {n} de {total}",
-        "scores": "Pontos: {scores}",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse lance não é permitido",
         "server_the_game_is_over": "o jogo acabou",
         "submit": "Responder",
-        "title": "Trivia de Cinema",
         "waiting": "{name} está respondendo.",
         "won": "{name} vence o quiz!",
-        "your_turn": "Sua vez. Responda à pergunta."
+        "your_turn": "Sua vez. Responda à pergunta.",
+        "correct": "{name} acertou. +10 pontos",
+        "incorrect": "{name} errou.",
+        "revealed": "Resposta correta: {answer}",
+        "handoff_right": "{from} acertou. +10 pontos. Resposta: {answer}",
+        "handoff_wrong": "{from} errou. Resposta: {answer}",
+        "ended": "O jogo terminou mais cedo"
       }
     },
     "zh": {
       "display_name": "电影问答",
       "short_description": "电影问答：输入答案的问答游戏。每人八道题，答对一题得十分。",
       "game_logic_rules": "玩家轮流面对一道题并输入答案。评判很宽容：大小写、标点和细微措辞差异都不影响，常见的其他正确答案也算对。答对一题得 10 分。每位玩家共答 8 道题；最高分获胜，第一名并列则为平局。每道题后都会公布正确答案。题目为英文。",
-      "game_ui_rules": "轮到你时，阅读题目并在输入框中输入答案。分数和所有过往答案都会留在屏幕上。",
+      "game_ui_rules": "轮到你时，输入答案并选择“回答”。每轮结束后会显示正确答案，并更新分数。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Read the question on your turn and type the answer before your rivals outscore you.": "在你的回合阅读题目并输入答案，别让对手超过你。"
       },
       "client_strings": {
         "draw": "问答以平局结束。",
-        "hist_right": "{name} 回答 {answer}：正确！答案是 {right}。",
-        "hist_wrong": "{name} 回答 {answer}：错误。答案是 {right}。",
         "placeholder": "输入你的答案",
         "question_label": "第 {n} 题，共 {total} 题",
-        "scores": "分数：{scores}",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "这一步不允许",
         "server_the_game_is_over": "游戏已结束",
         "submit": "回答",
-        "title": "电影问答",
         "waiting": "{name} 正在回答。",
         "won": "{name} 赢得了问答！",
-        "your_turn": "轮到你了，回答问题。"
+        "your_turn": "轮到你了，回答问题。",
+        "correct": "{name}答对了，得 10 分",
+        "incorrect": "{name}答错了。",
+        "revealed": "正确答案：{answer}",
+        "handoff_right": "{from}答对了，得 10 分。答案：{answer}",
+        "handoff_wrong": "{from}答错了。答案：{answer}",
+        "ended": "答题提前结束"
       }
     }
   },

@@ -9124,3 +9124,32 @@ or use a step button. BuildPlay keeps the two-player 98-square cloth board,
 six counters per side, and its draw when neither side can make the cut needed
 to finish. [Thamizh Koodam's cloth-board rules](https://thamizh-koodam.com/tamil-traditional-games/dhayam/rules/)
 · [School Games and Activity Development Foundation](https://sgadf.com/games/moredetails/dhayakattai--66919)
+
+### Movie Trivia v2
+
+Export [pinned v1](https://buildplay.fun/games/86ab5011-3a8b-4240-9c46-074bf9eb4e44/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/0b8a652aa6c50a5e3b2300072a51d132e5415fac/games/declarative/movie_trivia.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[movie-trivia-v1.patch](movie-trivia-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the reducer in the [authoring package](../declarative/movie_trivia.json)
+with `python3 tools/build_archived_quiz_games.py movie_trivia`.
+
+BuildPlay's house quiz gives 2–4 players eight English-language questions each.
+Correct answers earn ten points, with a draw for equal high scores. The board
+shows the active player, the current question out of eight, the score and the
+answer verdict. The verdict appears before pass-and-play handoff and stays
+visible after computer replies. [Outset's U.S. Movies Trivia rule sheet](https://assets.unilogcorp.com/187/ITEM/DOC/OUTSET_102426897_Instruction_Installation_Manual.pdf#page=1)
+documents a separate category-based game.
+
+The revised questions use the
+[AFI film catalog](https://catalog.afi.com/Film/27175-CASABLANCA),
+[Academy Award records for 1973](https://www.oscars.org/oscars/ceremonies/1973/U--Z)
+and [The Silence of the Lambs](https://www.oscars.org/collection-highlights/silence-lambs),
+[Universal](https://www.universalpicturesathome.com/movies/back-to-the-future), and
+[20th Century Studios](https://www.20thcenturystudios.com/movies/avatar).
+The alias list uses names from [Lucasfilm](https://www.lucasfilm.com/productions/raiders-of-the-lost-ark/),
+[Wizarding World](https://www.harrypotter.com/features/how-to-pick-the-perfect-wizard-school-for-you),
+and [Disney](https://characters.disney.com/toy-story/woody).
