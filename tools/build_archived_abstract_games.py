@@ -1218,6 +1218,85 @@ def build_petteia(package):
     }
 
 
+PONG_STRINGS = {
+    "player": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}",
+               "Jogador {n}", "玩家{n}", "खिलाड़ी {n}", "اللاعب {n}"),
+    "turn": ("{mark} {name} to move", "Turno de {mark} {name}", "À {mark} {name} de jouer",
+             "{mark} {name} ist am Zug", "Vez de {mark} {name}", "轮到 {mark} {name}",
+             "{mark} {name} की बारी", "دور {mark} {name}"),
+    "choose": ("Tap or drag a highlighted stone", "Toca o arrastra una ficha marcada",
+               "Touchez ou glissez une pierre marquée", "Markierten Stein antippen oder ziehen",
+               "Toque ou arraste uma peça marcada", "点击或拖动高亮的棋子",
+               "चमकती गोटी पर टैप करें या उसे खींचें", "المس قطعة مميزة أو اسحبها"),
+    "slide": ("Tap the highlighted empty point", "Toca el punto vacío marcado",
+              "Touchez le point libre marqué", "Auf den markierten freien Punkt tippen",
+              "Toque no ponto vazio marcado", "点击高亮的空点",
+              "चमकते खाली बिंदु पर टैप करें", "المس النقطة الفارغة المميزة"),
+    "blocked": ("The other player is blocked", "El rival se quedó sin jugadas",
+                "L'adversaire est bloqué", "Die Gegenseite hat keinen Zug",
+                "O adversário ficou sem jogadas", "对手无棋可走",
+                "दूसरे खिलाड़ी की कोई चाल नहीं बची", "اللاعب الآخر بلا حركة"),
+    "repeated": ("Same position three times", "La misma posición tres veces",
+                 "Même position trois fois", "Dreimal dieselbe Stellung",
+                 "A mesma posição três vezes", "同一局面出现三次",
+                 "वही स्थिति तीन बार आई", "تكرر الوضع نفسه ثلاث مرات"),
+    "last_slide": ("Last slide", "Último movimiento", "Dernier déplacement", "Letzter Zug",
+                   "Última jogada", "上一步", "पिछली चाल", "آخر حركة"),
+    "stone": ("{name}'s stone at point {n}", "Ficha de {name} en el punto {n}",
+              "Pierre de {name} au point {n}", "Stein von {name} auf Punkt {n}",
+              "Peça de {name} no ponto {n}", "{name} 的棋子，位于第 {n} 点",
+              "{name} की गोटी, बिंदु {n} पर", "قطعة {name} عند النقطة {n}"),
+}
+PONG_INSTRUCTIONS = (
+    "Drag a highlighted stone to the empty point, or tap the stone and then that point. The board marks the last slide.",
+    "Arrastra una ficha marcada al punto vacío, o toca la ficha y después ese punto. El tablero marca la última jugada.",
+    "Glissez une pierre marquée vers le point libre, ou touchez la pierre puis ce point. Le plateau indique le dernier déplacement.",
+    "Ziehe einen markierten Stein auf den freien Punkt oder tippe erst den Stein und dann den Punkt an. Das Brett markiert den letzten Zug.",
+    "Arraste uma peça marcada até o ponto vazio ou toque na peça e depois nesse ponto. O tabuleiro marca a última jogada.",
+    "将高亮的棋子拖到空点，或先点击棋子再点击空点。棋盘会标出上一步。",
+    "चमकती गोटी को खाली बिंदु तक खींचें या पहले गोटी और फिर उस बिंदु पर टैप करें। बोर्ड पिछली चाल दिखाता है।",
+    "اسحب قطعة مميزة إلى النقطة الفارغة، أو المس القطعة ثم النقطة. يوضح اللوح آخر حركة.",
+)
+
+
+def build_pong_hau_ki(package):
+    locales = {language: package["translations"][language]["client_strings"] for language in LOCALES[1:]}
+    locales["en"] = package["declarative_ui"]["strings"]
+    shared = ("board_wins", "board_draw", "board_finished", "board_position")
+    for index, language in enumerate(LOCALES):
+        strings = {key: value for key, value in locales[language].items()
+                   if key == "title" or key.startswith("server_")}
+        strings.update({key: STRINGS[key][index] for key in shared})
+        strings.update({key: values[index] for key, values in PONG_STRINGS.items()})
+        locales[language] = strings
+        if language != "en":
+            package["translations"][language]["client_strings"] = strings
+            package["translations"][language]["game_ui_rules"] = PONG_INSTRUCTIONS[index]
+    package["ui_instructions"] = PONG_INSTRUCTIONS[0]
+    config = json.loads(package["server_code"].splitlines()[0].removeprefix("const CFG=").rstrip(";"))
+    points = [{"x": 81 + x * 129, "y": 132 + y * 75} for x, y in config["positions"]]
+    source = (PACKAGES / "pong_hau_ki_ui.js").read_text()
+    width, height, background = 420, 405, "#27372e"
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "boards": [{"id": "board", "kind": "free", "width": width, "height": height,
+                    "x": 0, "y": 0, "color": background, "line_color": background}],
+        "piece_types": {
+            "stone_0": piece("circle", 72, "#f7d9a1"),
+            "stone_1": piece("circle", 72, "#b3e5d1"),
+            "socket": piece("circle", 23, "#27372e"),
+            "legal": piece("circle", 84, "#a3bc87"),
+            "selected": piece("circle", 88, "#f8eea4"),
+            "last": piece("circle", 94, "#dbad7b"),
+        },
+        "strings": locales["en"],
+        "ui_code": f"const POINTS = {json.dumps(points)};\n"
+                   f"const EDGES = {json.dumps(config['edges'])};\n"
+                   f"const WORDS = {json.dumps(locales['en'], ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 240, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -1247,6 +1326,8 @@ def main():
             build_picaria(package)
         elif kind == "petteia":
             build_petteia(package)
+        elif kind == "pong_hau_ki":
+            build_pong_hau_ki(package)
         elif kind == "tsoro_yematatu":
             build_tsoro(package)
         elif kind == "breakthrough":

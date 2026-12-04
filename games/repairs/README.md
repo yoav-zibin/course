@@ -21,6 +21,27 @@ describes the judging mechanic that inspired the variant. The repair names the
 writer and judge, shows entry progress, labels submit and judging choices,
 reports round awards and final scores, and rejects invisible-only entries.
 
+### Pong Hau K'i v2
+
+Export [pinned v1](https://buildplay.fun/games/26a5518f-f1b9-48fb-ac0c-4c68015ce51e/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `ui_instructions.txt`
+from `game_ui_rules` and `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/7a06e286ef114b412cd8318fda442fbd981bfb5d/games/declarative/pong_hau_ki.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[pong-hau-ki-v1.patch](pong-hau-ki-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the presentation in [pong_hau_ki.json](../declarative/pong_hau_ki.json)
+with `python3 tools/build_archived_abstract_games.py pong_hau_ki`.
+
+UC Berkeley's [GamesCrafters rules](https://gamescrafters.berkeley.edu/games.php?game=ponghauki)
+describe seven links, one-step slides to the vacancy, and a win by blocking.
+Culin's [1895 account](https://ignca.gov.in/Asi_data/11531.pdf#page=180) documents
+a Canton board with six links. BuildPlay uses a seven-link board open on the
+left, with Player 1 on the left, Player 2 on the right, and a draw on the third
+occurrence with the same side to move. The opening now counts as the first
+occurrence. The board centers tap and drag input on the legal stones and
+vacancy, identifies the active player, and shows the last slide and result.
+
 ### Aadu Puli Attam v3
 
 Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/6c5f4697-1ed7-4d52-a2e2-ce8349c9614a/versions/2)
