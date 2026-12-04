@@ -10914,3 +10914,22 @@ or betting board. The last player to complete a run can lead any suit.
 [Bicycle's Michigan rules](https://bicyclecards.com/how-to-play/michigan) and
 [Pagat's rules and variants](https://www.pagat.com/stops/michigan.html) describe
 the traditional stops mechanic and the differences between variants.
+
+### Axis & Allies: D-Day v2
+
+Export [pinned v1](https://buildplay.fun/games/67a7ea56-3f99-4c75-b323-57c9730b6cd8/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`. Export
+`game_logic_rules` as `rules.txt` and `game_ui_rules` as `ui_instructions.txt`.
+Use the v1 authoring contract for `unit_tests.json` and export `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON, LF endings, and
+a final LF. Apply [axis-allies-d-day-v1.patch](axis-allies-d-day-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+
+The compact map shows legal purchase sites, movement destinations, a combat
+preview and the last accepted action. Allied landings are available on neutral
+beaches. An Allied player reinforcing an owned beach pays the normal purchase
+price. The server records wins and draws for free and staked matches.
+BuildPlay's ten-zone, eight-round variant retains its IPC economy, deterministic
+combat and immediate five-city victory.
+[Publisher overview](https://renegadegamestudios.com/axis-allies-d-day/) ·
+[Avalon Hill rulebook](https://www.axisandallies.org/wp-content/uploads/2011/12/Axis-Allies-D-Day.pdf).
