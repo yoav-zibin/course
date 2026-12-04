@@ -106,12 +106,19 @@ def candidate_package(source: dict, game: dict, secret: str) -> dict:
             package["unit_tests"][key + "_schema"] = schemas[key]
 
     live_translations = game.get("translations")
-    language = package.get("language", "en")
     if isinstance(live_translations, dict):
-        retained = {locale: value for locale, value in live_translations.items()
-                    if locale != language}
-        if set(retained) == set(package.get("translations", {})):
-            package["translations"] = retained
+        merged = {}
+        for locale, template in package.get("translations", {}).items():
+            live = live_translations.get(locale)
+            translated = dict(template)
+            if isinstance(live, dict):
+                for field in ("display_name", "short_description", "game_logic_rules", "game_ui_rules"):
+                    if isinstance(live.get(field), str) and live[field]:
+                        translated[field] = live[field]
+            # Keep the new, exact string-key coverage required by this UI package.
+            merged[locale] = translated
+        if set(merged) == set(package.get("translations", {})):
+            package["translations"] = merged
 
     tutorial = dict(package.get("tutorial", {}))
     if game.get("tutorial_text"):
