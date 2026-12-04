@@ -84,7 +84,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
 });
 
-test('a timed match shows its live countdown in the dock and hides it during replay',async({page,request})=>{
+test('a timed match shows its countdown in live play and explains when time expires',async({page,request})=>{
   const owner=await createUser(request,uniqueName('Timed match owner'));
   const guest=await createUser(request,uniqueName('Timed match guest'));
   const gameId=await createGame(request,uniqueName('Timed match game'));
@@ -114,6 +114,18 @@ test('a timed match shows its live countdown in the dock and hides it during rep
   await expect(clock).toHaveCount(0);
   await group.getByTestId('history-end').click();
   await expect(clock).toBeVisible();
+  const matchEndpoint=(url:URL)=>url.pathname===`/matches/${id}`;
+  await page.route(matchEndpoint,async route=>{
+    const response=await route.fetch();
+    const match=await response.json();
+    await route.fulfill({response,json:{
+      ...match,status:'over',end_reason:'timed_out',turn_deadline:null,turn_of_player_indices:null,
+    }});
+  });
+  await expect(group.getByTestId('history-status')).toHaveText('Time expired');
+  await expect(clock).toHaveCount(0);
+  await page.getByTestId('match-menu-button').click();
+  await expect(matchMenu(page).getByTestId('match-outcome')).toHaveText('Time expired');
 });
 
 test('floating history remote disables empty history, seeks frames and returns to live after playback',async({page,request})=>{

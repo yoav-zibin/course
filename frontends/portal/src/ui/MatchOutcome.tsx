@@ -1,6 +1,7 @@
 import React from 'react';
 import {matchOutcome} from '../core/results';
 import type {Match} from '../core/types';
+import {copyText} from '../platform/i18n';
 import {Copy,colors} from './components';
 import {text,useApp} from './context';
 import {matchKind} from './match-kind';
@@ -20,7 +21,8 @@ export function MatchOutcome({match}:{match:Match}) {
     return player?.name||(player?.user_id?p.profiles[player.user_id]?.display_name:null)||text(p,'ui.match.player_n','Player {number}',{number:index+1});
   });
   const name=names.join(', ');
-  let label=text(p,key,fallback,{name});
+  let label=outcome.kind==='early'&&match.end_reason==='timed_out'
+    ?copyText('Time expired'):text(p,key,fallback,{name});
   if(match.outcome?.kind==='win'&&outcome.kind==='loss')label+=' · '+text(p,'ui.match.won','{name} won',{name});
   if(match.pending||match.conflict)label+=' · '+text(p,'ui.match.awaiting_sync','awaiting sync');
   return <Copy testID="match-outcome" accessibilityLiveRegion="polite" style={{fontWeight:'700',color:outcome.kind==='win'?colors.accent:outcome.kind==='loss'||outcome.kind==='defeat'?colors.error:outcome.kind==='draw'?colors.purple:colors.muted}}>{label}</Copy>;
