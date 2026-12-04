@@ -43,9 +43,13 @@ const gameUI = {
       if (enabled && move) moves.set(id, move);
     };
 
-    const status = over
-      ? (view.winner == null ? t('draw_game') : t('wins', {name: names[view.winner]}))
-      : active ? t('fast_move') : t('fast_wait', {name: names[turn]});
+    let status;
+    if (over) {
+      status = view.winner != null ? t('wins', {name: names[view.winner]}) :
+        view.drawn_game ? t('draw_game') : t('over');
+    } else {
+      status = active ? t('fast_move') : t('fast_wait', {name: names[turn]});
+    }
     label('status', status, 14, 9, 27, '#ffe19c');
 
     const action = view.last_action;

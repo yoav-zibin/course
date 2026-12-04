@@ -58,7 +58,7 @@
 +    const maxPage = Math.max(0, Math.ceil(hand.length / pageSize) - 1);
 +    const key = state.move_count + ':' + seat + ':' + active;
 +    let page = previous?.key === key ? previous.page : 0;
-@@ -39,13 +33,13 @@
+@@ -39,25 +33,13 @@
 -    const maxPage = Math.max(0,Math.ceil(hand.length/14)-1);
 -    if (tap === 'cards_back') page = Math.max(0,page-1);
 -    if (tap === 'cards_more') page = Math.min(maxPage,page+1);
@@ -72,6 +72,18 @@
 -    const button = (id,label,action) => {
 -      scene.controls.push({id,label,kind:'button'});
 -      if (action) commandFor.set(id,action);
+-    };
+-    const card = (id,value,x,y,on,labelText,action,chosen=false) => {
+-      const hidden = value == null || value === -1;
+-      if (on || chosen) piece('edge_'+id,chosen?'selected':'edge',x,y);
+-      const name = hidden ? '' : face(value);
+-      const color = typeof value === 'string' ? value[0] : name.endsWith('♦') || name.endsWith('♥')?'warm':'cool';
+-      piece('body_'+id,hidden?'empty':'card_'+color,x,y,hidden?'◇':name);
+-      if (on) {
+-        scene.targets.push({id,board:'main',position:{x,y},color:'#00000000',aria_label:labelText,
+-          hit_area:{x:-38,y:-42,width:76,height:84}});
+-        if (action) commandFor.set(id,action);
+-      }
 +    if (tap === 'cards_back') page -= 1;
 +    if (tap === 'cards_more') page += 1;
 +    page = Math.max(0, Math.min(maxPage, page));
@@ -85,21 +97,46 @@
 +    const button = (id, text, enabled, move) => {
 +      scene.controls.push({id, label: text, kind: 'button', disabled: !enabled});
 +      if (enabled && move) moves.set(id, move);
-@@ -53,10 +47,37 @@
--    const card = (id,value,x,y,on,labelText,action,chosen=false) => {
--      const hidden = value == null || value === -1;
--      if (on || chosen) piece('edge_'+id,chosen?'selected':'edge',x,y);
--      const name = hidden ? '' : face(value);
--      const color = typeof value === 'string' ? value[0] : name.endsWith('♦') || name.endsWith('♥')?'warm':'cool';
--      piece('body_'+id,hidden?'empty':'card_'+color,x,y,hidden?'◇':name);
--      if (on) {
--        scene.targets.push({id,board:'main',position:{x,y},color:'#00000000',aria_label:labelText,
--          hit_area:{x:-38,y:-42,width:76,height:84}});
--        if (action) commandFor.set(id,action);
+@@ -65,17 +47,5 @@
+-    label('title',t('title'),24,15,31);
+-    const status = state.status === 'over' ?
+-      winners.length === 1?t('fast_wins',{name:names[winners[0]]}):t('fast_draw') :
+-      active?t('fast_move'):t('fast_wait',{name:names[turn]});
+-    label('status',status,24,55,21,'#b7d8cf');
+-    (v.counts ?? v.hand_counts).forEach((count,i)=>label('count_'+i,names[i]+' · '+count,24+i*296,96,17,
+-      i===turn?'#ffcf83':'#f9eddf'));
+-    if (rowGame) {
+-      Object.keys(COLORS).forEach((color,i)=>{
+-        const y=165+51*i;
+-        const row=v.rows[color];
+-        for (let rank=1; rank<=20; rank++) {
+-          const placed = row && rank >= row[0] && rank <= row[1];
+-          if (placed || rank===11) piece('row_'+color+'_'+rank,placed?'row_'+color:'starter',43+(rank-1)*28,y,String(rank));
+-        }
+-      });
+-      label('stock',t('fast_stock',{count:v.stock_count}),24,350,17,'#f3d09a');
 +
-+    const status = over
-+      ? (view.winner == null ? t('draw_game') : t('wins', {name: names[view.winner]}))
-+      : active ? t('fast_move') : t('fast_wait', {name: names[turn]});
++    let status;
++    if (over) {
++      status = view.winner != null ? t('wins', {name: names[view.winner]}) :
++        view.drawn_game ? t('draw_game') : t('over');
+@@ -83,14 +53,26 @@
+-      label('center',t('fast_center'),24,142,19,'#f3d09a');
+-      v.tops.forEach((value,i)=>{
+-        const action=picked==null?null:available.find(o=>matches(o,picked)&&(o.p ?? o.to)===i);
+-        card('pile_'+i,value,209+i*210,238,Boolean(action),t('fast_place',{n:i+1}),action);
+-      });
+-      if (picked!=null) label('place',t('fast_pick_pile'),24,309,18,'#f3d09a');
+-    }
+-    if (hand.length) label('hand',t('fast_hand'),24,391,20,'#b7d8cf');
+-    hand.slice(page*14,(page+1)*14).forEach((value,i)=>{
+-      const index=page*14+i;
+-      const action=available.find(o=>matches(o,identity(index)));
+-      const description = rowGame ? t(COLORS[value[0]])+' '+face(value) : value===-1?'':face(value);
+-      card('hand_'+index,value,65+(i%7)*83,456+Math.floor(i/7)*94,Boolean(action),
+-        t('fast_card',{card:description}),rowGame?{type:'play',card:value}:null,picked===identity(index));
++      status = active ? t('fast_move') : t('fast_wait', {name: names[turn]});
++    }
 +    label('status', status, 14, 9, 27, '#ffe19c');
 +
 +    const action = view.last_action;
@@ -124,7 +161,15 @@
 +    view.hand_counts.forEach((count, index) => {
 +      label('count_' + index, names[index] + ' · ' + count, 14 + index * 204, 72, 17,
 +        ongoing && index === turn ? '#ffe19c' : '#f7efdb');
-+    });
+@@ -98,8 +80,65 @@
+-    if (page>0) button('cards_back',t('fast_back'));
+-    if (page<maxPage) button('cards_more',t('fast_more'));
+-    if (rowGame) {
+-      if (active && v.can_draw) button('draw',t('fast_draw_card'),{type:'draw'});
+-      if (active && v.can_end) button('end',t('fast_end'),{type:'end'});
+-    } else if (active && (available.length===0 || available[0].pass)) button('pass',t('fast_pass'),{pass:true});
+-    const move=active?commandFor.get(tap):null;
+-    return {scene,local_state:{key,page,picked},...(move?{make_move:move}:{})};
 +
 +    Object.entries(COLORS).forEach(([color, {name, mark}], index) => {
 +      const y = 119 + index * 38;
@@ -133,32 +178,7 @@
 +      if (!row) {
 +        piece('next_' + color + '11', 'next', 251, y, '11');
 +        return;
-@@ -64,25 +85,25 @@
--    };
--    label('title',t('title'),24,15,31);
--    const status = state.status === 'over' ?
--      winners.length === 1?t('fast_wins',{name:names[winners[0]]}):t('fast_draw') :
--      active?t('fast_move'):t('fast_wait',{name:names[turn]});
--    label('status',status,24,55,21,'#b7d8cf');
--    (v.counts ?? v.hand_counts).forEach((count,i)=>label('count_'+i,names[i]+' · '+count,24+i*296,96,17,
--      i===turn?'#ffcf83':'#f9eddf'));
--    if (rowGame) {
--      Object.keys(COLORS).forEach((color,i)=>{
--        const y=165+51*i;
--        const row=v.rows[color];
--        for (let rank=1; rank<=20; rank++) {
--          const placed = row && rank >= row[0] && rank <= row[1];
--          if (placed || rank===11) piece('row_'+color+'_'+rank,placed?'row_'+color:'starter',43+(rank-1)*28,y,String(rank));
--        }
--      });
--      label('stock',t('fast_stock',{count:v.stock_count}),24,350,17,'#f3d09a');
--    } else {
--      label('center',t('fast_center'),24,142,19,'#f3d09a');
--      v.tops.forEach((value,i)=>{
--        const action=picked==null?null:available.find(o=>matches(o,picked)&&(o.p ?? o.to)===i);
--        card('pile_'+i,value,209+i*210,238,Boolean(action),t('fast_place',{n:i+1}),action);
--      });
--      if (picked!=null) label('place',t('fast_pick_pile'),24,309,18,'#f3d09a');
++      }
 +      const [low, high] = row;
 +      const rackCard = (rank, x) => {
 +        const card = color + rank;
@@ -184,14 +204,7 @@
 +      label('hint', hint, 14, 290, 17, '#ffe19c');
 +    } else if (state.replay) {
 +      label('hint', t('replay', {index: state.replay.index, total: state.replay.total}), 14, 290, 17);
-@@ -90,7 +111,19 @@
--    if (hand.length) label('hand',t('fast_hand'),24,391,20,'#b7d8cf');
--    hand.slice(page*14,(page+1)*14).forEach((value,i)=>{
--      const index=page*14+i;
--      const action=available.find(o=>matches(o,identity(index)));
--      const description = rowGame ? t(COLORS[value[0]])+' '+face(value) : value===-1?'':face(value);
--      card('hand_'+index,value,65+(i%7)*83,456+Math.floor(i/7)*94,Boolean(action),
--        t('fast_card',{card:description}),rowGame?{type:'play',card:value}:null,picked===identity(index));
++    }
 +
 +    if (hand.length) {
 +      const suffix = maxPage ? ' · ' + (page + 1) + '/' + (maxPage + 1) : '';
@@ -211,15 +224,7 @@
 +        moves.set(id, {type: 'play', card});
 +      }
 +      piece('card_' + card, 'hand_' + card[0], x, y, mark + ' ' + rank);
-@@ -98,8 +131,10 @@
--    if (page>0) button('cards_back',t('fast_back'));
--    if (page<maxPage) button('cards_more',t('fast_more'));
--    if (rowGame) {
--      if (active && v.can_draw) button('draw',t('fast_draw_card'),{type:'draw'});
--      if (active && v.can_end) button('end',t('fast_end'),{type:'end'});
--    } else if (active && (available.length===0 || available[0].pass)) button('pass',t('fast_pass'),{pass:true});
--    const move=active?commandFor.get(tap):null;
--    return {scene,local_state:{key,page,picked},...(move?{make_move:move}:{})};
++    });
 +    if (active) {
 +      button('draw', t('draw_button'), view.can_draw, {type: 'draw'});
 +      button('end', t('end_button'), view.can_end, {type: 'end'});
