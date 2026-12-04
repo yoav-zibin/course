@@ -15,19 +15,24 @@ def rebuild(package, source):
     strings = package["declarative_ui"]["strings"]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 600, "height": 669, "camera_controls": True},
+        "viewport": {"width": 532, "height": 788, "camera_controls": True},
         "boards": [
-            {"id": "background", "kind": "free", "x": 0, "y": 0, "width": 600, "height": 669,
+            {"id": "background", "kind": "free", "x": 0, "y": 0, "width": 532, "height": 788,
              "color": "#293a36", "line_color": "#293a36"},
-            {"id": "track", "kind": "free", "x": 25, "y": 162, "width": 550, "height": 385,
+            {"id": "track", "kind": "free", "x": 14, "y": 119, "width": 504, "height": 448,
              "color": "#49564a", "line_color": "#ba9b69"},
         ],
         "piece_types": {
-            **{f"tile_{k}": {**piece("rect", 45, color, "#2e4039"), "text_color": text, "font_size": 20}
+            **{f"tile_{k}": {**piece("rect", 49, color, "#2e4039"), "text_color": text, "font_size": 20}
                for k, (color, text) in TILES.items()},
-            **{f"hare_{i}": {**piece("circle", 17, color, "#303633"), "font_size": 10}
+            **{f"tile_{k}_legal": piece("rect", 50, "#ffe69c")
+               for k in TILES},
+            "kind": {**piece("rect", 36, "#293a36", "#293a36"), "height": 16,
+                     "text_color": "#f7ead3", "font_size": 15},
+            "turn_ring": piece("circle", 22, "#ffe69c", "#ffe69c"),
+            **{f"hare_{i}": {**piece("circle", 15, color, "#303633"), "font_size": 10}
                for i, color in enumerate(HARE_COLORS)},
-            "cost": {**piece("rect", 40, "#f3df9a", "#433f2e"), "height": 20, "font_size": 13},
+            "cost": {**piece("rect", 43, "#f3df9a", "#433f2e"), "height": 22, "font_size": 18},
         },
         "strings": strings,
         "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,

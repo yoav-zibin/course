@@ -13,7 +13,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Carrot Dash is for 3 to 6 players. Each hare starts with 68 carrots (98 with 5 or 6 players) and 3 salads to eat; your carrots and salads are hidden from the others. The track has 63 squares between the start and the finish; only one hare may stand on each square.\nOn your turn choose one move. Hop forward any number of squares N, paying 1+2+...+N carrots (1, 3, 6, 10, 15...): you may not land on a tortoise square or an occupied square, and you may land on a salad square only if you still have a salad to eat. Or go back to the nearest free tortoise square behind you and earn 10 carrots per square moved back. Or, if you are on a carrot square, stay there and take 10 carrots or give 10 back.\nSquares: on a salad square you spend your next turn eating: one salad less, and you earn 10 carrots times your place in the race. If you start your turn on a number square equal to your place in the race (1 = leading), you earn 10 times that number. Landing on a hare square draws a hare card: move up to just past the hare ahead, drop back to just behind the hare behind, one more salad to eat, one salad less, play again, or miss your next turn (two of each).\nTo finish you need no salads left and at most 10 carrots after paying for the hop (20 for a second finisher, and so on). If you cannot make any move you go back to the nearest free tortoise square, or pass if there is none.\nThe first hare to cross the finish wins the race.",
-  "ui_instructions": "The track runs in rows from Start to Finish; each square shows its kind (carrot, hare, tortoise, salad or a place number) and colored dots for the hares on it. Chips at the top show every hare's square and place in the race; the hare to move is outlined in gold. On your turn the squares you may move to are outlined in gold with their price (−) or reward (+) in carrots; tap one to move there. Buttons let you stay on a carrot square and take or give back 10 carrots. The panel shows your own carrots and salads, what you need to finish, and what happened last turn.",
+  "ui_instructions": "Follow the trail from ▶ Start to ⚑ Finish. Match the numbered hare tokens to the standings below the board. Gold squares are legal destinations. Tap a square to move, or use an available stay or pass button. A minus sign shows the carrot cost and a plus sign shows the reward. Your own supplies, the finish condition and the latest turn events appear beside the trail.",
   "tutorial": {
     "text": "Hop forward paying 1+2+...+N carrots, go back to a tortoise square to earn carrots, eat your 3 salads, and finish first with at most 10 carrots left.",
     "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{margin:0;padding:20px;max-width:640px;font:17px/1.5 system-ui,sans-serif;background:#e9f3d6;color:#2c2a1e}h1{font-size:24px}h2{font-size:19px;color:#4f7a2b;margin-top:22px}svg{display:block;margin:12px 0;max-width:100%;height:auto}</style></head><body>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\" role=\"presentation\"><rect width=\"320\" height=\"100\" fill=\"#e9f3d6\"/><rect x=\"20\" y=\"25\" width=\"50\" height=\"50\" rx=\"8\" fill=\"#ffe6cf\"/><rect x=\"90\" y=\"25\" width=\"50\" height=\"50\" rx=\"8\" fill=\"#cfe3b5\"/><rect x=\"160\" y=\"25\" width=\"50\" height=\"50\" rx=\"8\" fill=\"#c7ecc2\"/><path d=\"M250 80 L262 20 L274 80Z\" fill=\"#ef7d2b\"/></svg>\n<h1>How to play Carrot Dash</h1>\n<p>There are no dice: you choose how far to hop, and pay for it in carrots.</p>\n<h2>Hopping costs carrots</h2>\n<p>One square costs 1 carrot, two squares 3, three squares 6, four squares 10, five squares 15, and so on.</p>\n<h2>Getting carrots back</h2>\n<p>Go back to the nearest free tortoise square to earn 10 carrots per square, or stay on a carrot square and take 10.</p>\n<p>Number squares pay you when the number equals your place in the race. Salad squares pay you for eating.</p>\n<h2>Finishing</h2>\n<p>Eat all three salads first, then hop onto the finish with at most 10 carrots left. The first hare home wins.</p>\n</body></html>"
@@ -2100,13 +2100,13 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Carrot Dash: an original game with the mechanics of Hare and Tortoise (David Parlett, 1974).\n// Rules: fr.wikipedia.org/wiki/Le_Lièvre_et_la_Tortue_(jeu) (the English page has too little).\n// 3 to 6 hares race along 63 squares from the start to the finish. Moving forward N squares costs\n// 1+2+...+N carrots; you may not land on a tortoise square or an occupied square. Moving back to\n// the nearest free tortoise square behind you earns 10 carrots per square. On a carrot square you\n// may stay and take or give back 10 carrots. Starting a turn on a number square that equals your\n// place in the race earns 10 x that number. Each hare must eat 3 salads: landing on a salad square\n// costs your next turn, eats a salad and earns carrots. A hare square draws a hare card. To finish\n// you need no salads left and at most 10 carrots (20 for the second finisher, and so on).\n// Starting carrots: 68 (3-4 players) or 98 (5-6).\n// Choices where the page is silent: our own board; a salad earns 10 x your place; the 12 hare cards\n// are two each of the six effects the page lists (move up past the hare ahead, drop back behind the\n// hare behind, one more salad to eat, one salad less, play again, miss a turn); the first hare to\n// finish wins and ends the race; a hare with no legal move moves back to the nearest free tortoise\n// square or, if there is none, passes. The two-player variant (two hares each) is not included.\n\n// Index 0 is the start, 64 the finish. C carrot, H hare, T tortoise, S salad, 1-4 place squares.\nconst BOARD = \"B\" + \"HC3H4CHT24S3CTH123CT4H2SCT13H4CT2H3SCT41H2TC3HSCT241CHT3C4SH2CT\" + \"F\";\nconst FINISH = BOARD.length - 1;\nconst CARDS = [\"ahead\", \"ahead\", \"behind\", \"behind\", \"salad_more\", \"salad_more\", \"salad_less\", \"salad_less\",\n               \"again\", \"again\", \"miss\", \"miss\"];\n\nconst cost = (n) => (n * (n + 1)) / 2;\n\nfunction shuffle(list, rng) {\n  const a = [...list];\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    [a[i], a[j]] = [a[j], a[i]];\n  }\n  return a;\n}\n\nconst occupied = (state, square, except) => square > 0 && square < FINISH && state.pos.some((p, s) => s !== except && p === square);\n\n/** Place in the race (1 = leading): finished hares and hares further ahead come first. */\nfunction place(state, seat) {\n  return 1 + state.pos.filter((p, s) => s !== seat && p > state.pos[seat]).length;\n}\n\nfunction nearestTortoiseBehind(state, seat) {\n  for (let q = state.pos[seat] - 1; q > 0; q--) if (BOARD[q] === \"T\" && !occupied(state, q, seat)) return q;\n  return null;\n}\n\n/** Every legal move for [seat] now: {to}, {stay: \"take\"|\"give\"} or {pass: true}. */\nfunction legalMoves(state, seat) {\n  const here = state.pos[seat];\n  const carrots = state.carrots[seat];\n  const out = [];\n  for (let to = here + 1; to <= FINISH; to++) {\n    const c = cost(to - here);\n    if (c > carrots) break;\n    if (to === FINISH) {\n      if (state.salads[seat] === 0 && carrots - c <= 10 * (state.finished.length + 1)) out.push({ to });\n      continue;\n    }\n    if (BOARD[to] === \"T\" || occupied(state, to, seat)) continue;\n    if (BOARD[to] === \"S\" && state.salads[seat] === 0) continue;\n    out.push({ to });\n  }\n  const back = nearestTortoiseBehind(state, seat);\n  if (back !== null) out.push({ to: back });\n  if (BOARD[here] === \"C\") {\n    out.push({ stay: \"take\" });\n    if (carrots >= 10) out.push({ stay: \"give\" });\n  }\n  if (!out.length) out.push({ pass: true });\n  return out;\n}\n\nconst sameMove = (a, b) => JSON.stringify(a) === JSON.stringify(b);\n\n/** Start-of-turn effects for whoever is to move; skips hares that must miss a turn or eat a salad. */\nfunction startTurn(state) {\n  let s = state;\n  for (let guard = 0; guard < 20; guard++) {\n    const seat = s.to_move;\n    const here = s.pos[seat];\n    if (s.skip[seat] > 0) {\n      s = { ...s, skip: s.skip.map((v, i) => (i === seat ? v - 1 : v)), log: [...s.log, { seat, event: \"missed\" }] };\n      s = { ...s, to_move: (seat + 1) % s.pos.length };\n      continue;\n    }\n    if (s.eating[seat]) {\n      const gain = 10 * place(s, seat);\n      s = { ...s, eating: s.eating.map((v, i) => (i === seat ? false : v)),\n            salads: s.salads.map((v, i) => (i === seat ? Math.max(0, v - 1) : v)),\n            carrots: s.carrots.map((v, i) => (i === seat ? v + gain : v)),\n            log: [...s.log, { seat, event: \"salad\", carrots: gain }], to_move: (seat + 1) % s.pos.length };\n      continue;\n    }\n    if (\"1234\".includes(BOARD[here]) && Number(BOARD[here]) === place(s, seat)) {\n      const gain = 10 * Number(BOARD[here]);\n      s = { ...s, carrots: s.carrots.map((v, i) => (i === seat ? v + gain : v)), log: [...s.log, { seat, event: \"place\", carrots: gain }] };\n    }\n    return s;\n  }\n  return s;\n}\n\nfunction drawCard(state, seat, rng) {\n  let deck = state.deck;\n  if (!deck.length) deck = shuffle(CARDS, rng);\n  const card = deck[0];\n  let s = { ...state, deck: deck.slice(1), log: [...state.log, { seat, event: \"card\", card }] };\n  const set = (key, fn) => ({ ...s, [key]: s[key].map((v, i) => (i === seat ? fn(v) : v)) });\n  if (card === \"ahead\") {\n    const ahead = s.pos.filter((p, i) => i !== seat && p > s.pos[seat] && p < FINISH).sort((a, b) => a - b)[0];\n    if (ahead !== undefined) {\n      for (let q = ahead + 1; q < FINISH; q++) if (!occupied(s, q, seat) && !\"TS\".includes(BOARD[q])) { s = set(\"pos\", () => q); break; }\n    }\n  } else if (card === \"behind\") {\n    const behind = s.pos.filter((p, i) => i !== seat && p < s.pos[seat] && p > 0).sort((a, b) => b - a)[0];\n    if (behind !== undefined) {\n      for (let q = behind - 1; q > 0; q--) if (!occupied(s, q, seat) && !\"TS\".includes(BOARD[q])) { s = set(\"pos\", () => q); break; }\n    }\n  } else if (card === \"salad_more\") s = set(\"salads\", (v) => v + 1);\n  else if (card === \"salad_less\") s = set(\"salads\", (v) => Math.max(0, v - 1));\n  else if (card === \"miss\") s = set(\"skip\", (v) => v + 1);\n  return { state: s, again: card === \"again\" };\n}\n\nfunction apply(state, seat, move, rng) {\n  if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n  if (seat !== state.to_move) throw new InvalidMove(\"it is not your turn\");\n  const legal = legalMoves(state, seat);\n  if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n  let s = { ...state, log: [] };\n  let again = false;\n  if (\"to\" in move) {\n    const from = s.pos[seat];\n    const forward = move.to > from;\n    const delta = forward ? -cost(move.to - from) : 10 * (from - move.to);\n    s = { ...s, pos: s.pos.map((p, i) => (i === seat ? move.to : p)), carrots: s.carrots.map((v, i) => (i === seat ? v + delta : v)),\n          log: [...s.log, { seat, event: forward ? \"forward\" : \"back\", from, to: move.to, carrots: delta }] };\n    if (move.to === FINISH) {\n      const finished = [...s.finished, seat];\n      return { ...s, finished, winner: seat };\n    }\n    if (BOARD[move.to] === \"S\") s = { ...s, eating: s.eating.map((v, i) => (i === seat ? true : v)) };\n    if (BOARD[move.to] === \"H\" && forward) {\n      const r = drawCard(s, seat, rng);\n      s = r.state;\n      again = r.again;\n    }\n  } else if (\"stay\" in move) {\n    const delta = move.stay === \"take\" ? 10 : -10;\n    s = { ...s, carrots: s.carrots.map((v, i) => (i === seat ? v + delta : v)), log: [...s.log, { seat, event: \"stay\", carrots: delta }] };\n  } else {\n    s = { ...s, log: [...s.log, { seat, event: \"pass\" }] };\n  }\n  if (!again) s = { ...s, to_move: (seat + 1) % s.pos.length };\n  return startTurn(s);\n}\n\nfunction validateMove(move) {\n  const keys = move && typeof move === \"object\" && !Array.isArray(move) ? Object.keys(move) : [];\n  const ok = keys.length === 1 && (\n    (keys[0] === \"to\" && Number.isInteger(move.to) && move.to >= 0 && move.to <= FINISH) ||\n    (keys[0] === \"stay\" && (move.stay === \"take\" || move.stay === \"give\")) ||\n    (keys[0] === \"pass\" && move.pass === true));\n  if (!ok) throw new InvalidMove(\"send a square to move to, stay, or pass\");\n}\n\nconst seatOf = (ctx, playerId) => ctx.players.findIndex((p) => p.id === playerId);\n\nfunction payouts(winner, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (!humans.length) return {};\n  const out = Object.fromEntries(humans.map((h) => [h.id, 0]));\n  const champ = ctx.players[winner];\n  if (champ.kind === \"human\") { out[champ.id] = ctx.pot; return out; }\n  const share = Math.floor(ctx.pot / humans.length);\n  humans.forEach((h, i) => { out[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return out;\n}\n\n/** Carrots needed, roughly, to cover [squares] in even hops of at most 5, landing with about 5. */\nfunction need(squares) {\n  if (squares <= 0) return 0;\n  const hops = Math.ceil(squares / 5);\n  const base = Math.floor(squares / hops), extra = squares % hops;\n  return extra * cost(base + 1) + (hops - extra) * cost(base) + 5;\n}\n\n/** A sensible hare: finish when possible, eat salads on the way, and keep its carrots near what the rest of the race costs. */\nfunction chooseMove(state, seat) {\n  const moves = legalMoves(state, seat);\n  const here = state.pos[seat];\n  const carrots = state.carrots[seat];\n  const fin = moves.find((m) => m.to === FINISH);\n  if (fin) return fin;\n  // Still hungry with no salad square ahead: head back towards one.\n  const saladAhead = BOARD.slice(here + 1).includes(\"S\");\n  const hungryBehind = state.salads[seat] > 0 && !saladAhead;\n  // Too many carrots hurts more than too few: a hare cannot finish with more than 10.\n  const miss = (after, left) => { const d = after - need(left); return d > 0 ? d / 5 : -d / 12; };\n  let best = moves[0], bestScore = -Infinity;\n  for (const m of moves) {\n    let score;\n    if (\"to\" in m) {\n      const after = m.to > here ? carrots - cost(m.to - here) : carrots + 10 * (here - m.to);\n      score = (m.to - here) - miss(after, FINISH - m.to);\n      if (BOARD[m.to] === \"S\" && state.salads[seat] > 0) score += 8;\n      if (BOARD[m.to] === \"H\") score -= 1;\n      if (hungryBehind && m.to < here) score += 100;\n    } else if (\"stay\" in m) {\n      const after = carrots + (m.stay === \"take\" ? 10 : -10);\n      score = -miss(after, FINISH - here) + 0.5 - (hungryBehind ? 100 : 0);\n    } else score = -50;\n    if (score > bestScore) { best = m; bestScore = score; }\n  }\n  return best;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const n = ctx.players.length;\n    const start = n >= 5 ? 98 : 68;\n    const state = { pos: Array(n).fill(0), carrots: Array(n).fill(start), salads: Array(n).fill(3), skip: Array(n).fill(0),\n                    eating: Array(n).fill(false), finished: [], to_move: 0, deck: shuffle(CARDS, () => ctx.random()), log: [], winner: null };\n    return { state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    validateMove(move);\n    const next = apply(state, seatOf(ctx, playerId), move, () => ctx.random());\n    if (next.winner !== null) return { state: next, turn: null, payouts: payouts(next.winner, ctx) };\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) { return chooseMove(state, seatOf(ctx, playerId)); },\n\n  randomMove(state, playerId, ctx) {\n    const moves = legalMoves(state, seatOf(ctx, playerId));\n    return moves[Math.floor(ctx.random() * moves.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : seatOf(ctx, playerId);\n    const mine = seat >= 0 && seat === state.to_move && state.winner === null;\n    return {\n      // Carrot and salad cards are kept hidden: each hare sees only its own.\n      board: BOARD, pos: state.pos, skip: state.skip, eating: state.eating,\n      carrots: state.carrots.map((v, s) => (s === seat || state.winner !== null ? v : null)),\n      salads: state.salads.map((v, s) => (s === seat || state.winner !== null ? v : null)),\n      places: state.pos.map((_, s) => place(state, s)), to_move: state.to_move, log: state.log, winner: state.winner,\n      deck_count: state.deck.length, my_seat: seat >= 0 ? seat : null,\n      moves: mine ? legalMoves(state, seat) : [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Carrot Dash: an original game with the mechanics of Hare and Tortoise (David Parlett, 1974).\n// Reference: David Parlett’s Hare & Tortoise rules and the Ravensburger Hase und Igel rulebook.\n// The custom track, economy, hare deck, retreat and passing rules below define the Carrot Dash variant.\n// 3 to 6 hares race along 63 squares from the start to the finish. Moving forward N squares costs\n// 1+2+...+N carrots; you may not land on a tortoise square or an occupied square. Moving back to\n// the nearest free tortoise square behind you earns 10 carrots per square. On a carrot square you\n// may stay and take or give back 10 carrots. Starting a turn on a number square that equals your\n// place in the race earns 10 x that number. Each hare must eat 3 salads: landing on a salad square\n// costs your next turn, eats a salad and earns carrots. A hare square draws a hare card. To finish\n// you need no salads left and at most 10 carrots (20 for the second finisher, and so on).\n// Starting carrots: 68 (3-4 players) or 98 (5-6).\n// Choices where the page is silent: our own board; a salad earns 10 x your place; the 12 hare cards\n// are two each of the six effects the page lists (move up past the hare ahead, drop back behind the\n// hare behind, one more salad to eat, one salad less, play again, miss a turn); the first hare to\n// finish wins and ends the race; a hare with no legal move moves back to the nearest free tortoise\n// square or, if there is none, passes. The two-player variant (two hares each) is not included.\n\n// Index 0 is the start, 64 the finish. C carrot, H hare, T tortoise, S salad, 1-4 place squares.\nconst BOARD = \"B\" + \"HC3H4CHT24S3CTH123CT4H2SCT13H4CT2H3SCT41H2TC3HSCT241CHT3C4SH2CT\" + \"F\";\nconst FINISH = BOARD.length - 1;\nconst CARDS = [\"ahead\", \"ahead\", \"behind\", \"behind\", \"salad_more\", \"salad_more\", \"salad_less\", \"salad_less\",\n               \"again\", \"again\", \"miss\", \"miss\"];\n\nconst cost = (n) => (n * (n + 1)) / 2;\n\nfunction shuffle(list, rng) {\n  const a = [...list];\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = Math.floor(rng() * (i + 1));\n    [a[i], a[j]] = [a[j], a[i]];\n  }\n  return a;\n}\n\nconst occupied = (state, square, except) => square > 0 && square < FINISH && state.pos.some((p, s) => s !== except && p === square);\n\n/** Place in the race (1 = leading): finished hares and hares further ahead come first. */\nfunction place(state, seat) {\n  return 1 + state.pos.filter((p, s) => s !== seat && p > state.pos[seat]).length;\n}\n\nfunction nearestTortoiseBehind(state, seat) {\n  for (let q = state.pos[seat] - 1; q > 0; q--) if (BOARD[q] === \"T\" && !occupied(state, q, seat)) return q;\n  return null;\n}\n\nconst canFinish = (state, seat, payment) =>\n  state.salads[seat] === 0 && state.carrots[seat] - payment <= 10;\n\n// A hare card can take the runner beyond the next hare without charging for the extra hop.\nfunction overtake(state, seat) {\n  const ahead = Math.min(...state.pos.filter((p, i) => i !== seat && p > state.pos[seat]));\n  for (let q = ahead + 1; q <= FINISH; q++) {\n    if (q === FINISH) return canFinish(state, seat, 0) ? q : null;\n    if (BOARD[q] === \"T\" || occupied(state, q, seat)) continue;\n    if (BOARD[q] === \"S\" && state.salads[seat] === 0) continue;\n    return q;\n  }\n  return null;\n}\n\nfunction finish(state, seat) {\n  return { ...state, finished: [...state.finished, seat], winner: seat };\n}\n\n/** Every legal move for [seat] now: {to}, {stay: \"take\"|\"give\"} or {pass: true}. */\nfunction legalMoves(state, seat) {\n  const here = state.pos[seat];\n  const carrots = state.carrots[seat];\n  const out = [];\n  for (let to = here + 1; to <= FINISH; to++) {\n    const c = cost(to - here);\n    if (c > carrots) break;\n    if (to === FINISH) {\n      if (canFinish(state, seat, c)) out.push({ to });\n      continue;\n    }\n    if (BOARD[to] === \"T\" || occupied(state, to, seat)) continue;\n    if (BOARD[to] === \"S\" && state.salads[seat] === 0) continue;\n    out.push({ to });\n  }\n  const back = nearestTortoiseBehind(state, seat);\n  if (back !== null) out.push({ to: back });\n  if (BOARD[here] === \"C\") {\n    out.push({ stay: \"take\" });\n    if (carrots >= 10) out.push({ stay: \"give\" });\n  }\n  if (!out.length) out.push({ pass: true });\n  return out;\n}\n\nconst sameMove = (a, b) => JSON.stringify(a) === JSON.stringify(b);\n\n/** Start-of-turn effects for whoever is to move; skips hares that must miss a turn or eat a salad. */\nfunction startTurn(state) {\n  let s = state;\n  for (let guard = 0; guard < 20; guard++) {\n    const seat = s.to_move;\n    const here = s.pos[seat];\n    if (s.skip[seat] > 0) {\n      s = { ...s, skip: s.skip.map((v, i) => (i === seat ? v - 1 : v)), log: [...s.log, { seat, event: \"missed\" }] };\n      s = { ...s, to_move: (seat + 1) % s.pos.length };\n      continue;\n    }\n    if (s.eating[seat]) {\n      const gain = 10 * place(s, seat);\n      s = { ...s, eating: s.eating.map((v, i) => (i === seat ? false : v)),\n            salads: s.salads.map((v, i) => (i === seat ? Math.max(0, v - 1) : v)),\n            carrots: s.carrots.map((v, i) => (i === seat ? v + gain : v)),\n            log: [...s.log, { seat, event: \"salad\", carrots: gain }], to_move: (seat + 1) % s.pos.length };\n      continue;\n    }\n    if (\"1234\".includes(BOARD[here]) && Number(BOARD[here]) === place(s, seat)) {\n      const gain = 10 * Number(BOARD[here]);\n      s = { ...s, carrots: s.carrots.map((v, i) => (i === seat ? v + gain : v)), log: [...s.log, { seat, event: \"place\", carrots: gain }] };\n    }\n    return s;\n  }\n  return s;\n}\n\nfunction drawCard(state, seat, rng) {\n  let deck = state.deck;\n  if (!deck.length) deck = shuffle(CARDS, rng);\n  const card = deck[0];\n  let s = { ...state, deck: deck.slice(1), log: [...state.log, { seat, event: \"card\", card }] };\n  const set = (key, fn) => ({ ...s, [key]: s[key].map((v, i) => (i === seat ? fn(v) : v)) });\n  if (card === \"ahead\") {\n    const to = overtake(s, seat);\n    if (to !== null) {\n      s = set(\"pos\", () => to);\n      if (to === FINISH) s = finish(s, seat);\n      if (BOARD[to] === \"S\") s = set(\"eating\", () => true);\n    }\n  } else if (card === \"behind\") {\n    const behind = s.pos.filter((p, i) => i !== seat && p < s.pos[seat] && p > 0).sort((a, b) => b - a)[0];\n    if (behind !== undefined) {\n      for (let q = behind - 1; q > 0; q--) if (!occupied(s, q, seat) && !\"TS\".includes(BOARD[q])) { s = set(\"pos\", () => q); break; }\n    }\n  } else if (card === \"salad_more\") s = set(\"salads\", (v) => v + 1);\n  else if (card === \"salad_less\") s = set(\"salads\", (v) => Math.max(0, v - 1));\n  else if (card === \"miss\") s = set(\"skip\", (v) => v + 1);\n  return { state: s, again: card === \"again\" };\n}\n\nfunction apply(state, seat, move, rng) {\n  if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n  if (seat !== state.to_move) throw new InvalidMove(\"it is not your turn\");\n  const legal = legalMoves(state, seat);\n  if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n  let s = { ...state, log: [] };\n  let again = false;\n  if (\"to\" in move) {\n    const from = s.pos[seat];\n    const forward = move.to > from;\n    const delta = forward ? -cost(move.to - from) : 10 * (from - move.to);\n    s = { ...s, pos: s.pos.map((p, i) => (i === seat ? move.to : p)), carrots: s.carrots.map((v, i) => (i === seat ? v + delta : v)),\n          log: [...s.log, { seat, event: forward ? \"forward\" : \"back\", from, to: move.to, carrots: delta }] };\n    if (move.to === FINISH) return finish(s, seat);\n    if (BOARD[move.to] === \"S\") s = { ...s, eating: s.eating.map((v, i) => (i === seat ? true : v)) };\n    if (BOARD[move.to] === \"H\" && forward) {\n      const r = drawCard(s, seat, rng);\n      s = r.state;\n      if (s.winner !== null) return s;\n      again = r.again;\n    }\n  } else if (\"stay\" in move) {\n    const delta = move.stay === \"take\" ? 10 : -10;\n    s = { ...s, carrots: s.carrots.map((v, i) => (i === seat ? v + delta : v)), log: [...s.log, { seat, event: \"stay\", carrots: delta }] };\n  } else {\n    s = { ...s, log: [...s.log, { seat, event: \"pass\" }] };\n  }\n  if (!again) s = { ...s, to_move: (seat + 1) % s.pos.length };\n  return startTurn(s);\n}\n\nfunction validateMove(move) {\n  const keys = move && typeof move === \"object\" && !Array.isArray(move) ? Object.keys(move) : [];\n  const ok = keys.length === 1 && (\n    (keys[0] === \"to\" && Number.isInteger(move.to) && move.to >= 0 && move.to <= FINISH) ||\n    (keys[0] === \"stay\" && (move.stay === \"take\" || move.stay === \"give\")) ||\n    (keys[0] === \"pass\" && move.pass === true));\n  if (!ok) throw new InvalidMove(\"send a square to move to, stay, or pass\");\n}\n\nconst seatOf = (ctx, playerId) => ctx.players.findIndex((p) => p.id === playerId);\n\nfunction payouts(winner, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (!humans.length) return {};\n  const out = Object.fromEntries(humans.map((h) => [h.id, 0]));\n  const champ = ctx.players[winner];\n  if (champ.kind === \"human\") { out[champ.id] = ctx.pot; return out; }\n  const share = Math.floor(ctx.pot / humans.length);\n  humans.forEach((h, i) => { out[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return out;\n}\n\n/** Carrots needed, roughly, to cover [squares] in even hops of at most 5, landing with about 5. */\nfunction need(squares) {\n  if (squares <= 0) return 0;\n  const hops = Math.ceil(squares / 5);\n  const base = Math.floor(squares / hops), extra = squares % hops;\n  return extra * cost(base + 1) + (hops - extra) * cost(base) + 5;\n}\n\n/** A sensible hare: finish when possible, eat salads on the way, and keep its carrots near what the rest of the race costs. */\nfunction chooseMove(state, seat) {\n  const moves = legalMoves(state, seat);\n  const here = state.pos[seat];\n  const carrots = state.carrots[seat];\n  const fin = moves.find((m) => m.to === FINISH);\n  if (fin) return fin;\n  // Still hungry with no salad square ahead: head back towards one.\n  const saladAhead = BOARD.slice(here + 1).includes(\"S\");\n  const hungryBehind = state.salads[seat] > 0 && !saladAhead;\n  // Too many carrots hurts more than too few: a hare cannot finish with more than 10.\n  const miss = (after, left) => { const d = after - need(left); return d > 0 ? d / 5 : -d / 12; };\n  let best = moves[0], bestScore = -Infinity;\n  for (const m of moves) {\n    let score;\n    if (\"to\" in m) {\n      const after = m.to > here ? carrots - cost(m.to - here) : carrots + 10 * (here - m.to);\n      score = (m.to - here) - miss(after, FINISH - m.to);\n      if (BOARD[m.to] === \"S\" && state.salads[seat] > 0) score += 8;\n      if (BOARD[m.to] === \"H\") score -= 1;\n      if (hungryBehind && m.to < here) score += 100;\n    } else if (\"stay\" in m) {\n      const after = carrots + (m.stay === \"take\" ? 10 : -10);\n      score = -miss(after, FINISH - here) + 0.5 - (hungryBehind ? 100 : 0);\n    } else score = -50;\n    if (score > bestScore) { best = m; bestScore = score; }\n  }\n  return best;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const n = ctx.players.length;\n    const start = n >= 5 ? 98 : 68;\n    const state = { pos: Array(n).fill(0), carrots: Array(n).fill(start), salads: Array(n).fill(3), skip: Array(n).fill(0),\n                    eating: Array(n).fill(false), finished: [], to_move: 0, deck: shuffle(CARDS, () => ctx.random()), log: [], winner: null };\n    return { state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    validateMove(move);\n    const next = apply(state, seatOf(ctx, playerId), move, () => ctx.random());\n    if (next.winner !== null) return { state: next, turn: null, payouts: payouts(next.winner, ctx) };\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) { return chooseMove(state, seatOf(ctx, playerId)); },\n\n  randomMove(state, playerId, ctx) {\n    const moves = legalMoves(state, seatOf(ctx, playerId));\n    return moves[Math.floor(ctx.random() * moves.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    const seat = playerId === null ? -1 : seatOf(ctx, playerId);\n    const mine = seat >= 0 && seat === state.to_move && state.winner === null;\n    return {\n      // Carrot and salad cards are kept hidden: each hare sees only its own.\n      board: BOARD, pos: state.pos, skip: state.skip, eating: state.eating,\n      carrots: state.carrots.map((v, s) => (s === seat || state.winner !== null ? v : null)),\n      salads: state.salads.map((v, s) => (s === seat || state.winner !== null ? v : null)),\n      places: state.pos.map((_, s) => place(state, s)), to_move: state.to_move, log: state.log, winner: state.winner,\n      deck_count: state.deck.length, my_seat: seat >= 0 ? seat : null,\n      moves: mine ? legalMoves(state, seat) : [],\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "es": {
       "display_name": "Carrera de Zanahorias",
       "short_description": "Una carrera sin dados para 3 a 6 liebres: cada salto cuesta más zanahorias cuanto más lejos vas, así que planifica, cómete tus tres lechugas y cruza la meta casi sin zanahorias.",
       "game_logic_rules": "Carrera de Zanahorias es para 3 a 6 jugadores. Cada liebre empieza con 68 zanahorias (98 con 5 o 6 jugadores) y 3 lechugas que comer; tus zanahorias y lechugas están ocultas para los demás. La pista tiene 63 casillas entre la salida y la meta; en cada casilla solo cabe una liebre.\nEn tu turno elige un movimiento. Salta hacia delante N casillas pagando 1+2+...+N zanahorias (1, 3, 6, 10, 15...): no puedes caer en una casilla tortuga ni en una ocupada, y solo puedes caer en una casilla lechuga si aún te queda una lechuga por comer. O retrocede a la casilla tortuga libre más cercana detrás de ti y gana 10 zanahorias por casilla retrocedida. O, si estás en una casilla zanahoria, quédate y toma 10 zanahorias o devuelve 10.\nCasillas: en una casilla lechuga pasas tu siguiente turno comiendo: una lechuga menos, y ganas 10 zanahorias por tu puesto en la carrera. Si empiezas tu turno en una casilla con número igual a tu puesto en la carrera (1 = en cabeza), ganas 10 veces ese número. Caer en una casilla liebre te hace robar una carta liebre: adelantarte justo por delante de la liebre que va delante, retroceder justo por detrás de la liebre que va detrás, una lechuga más que comer, una lechuga menos, volver a jugar o perder tu siguiente turno (dos de cada).\nPara llegar a la meta no debe quedarte ninguna lechuga y como máximo 10 zanahorias después de pagar el salto (20 para un segundo en llegar, y así sucesivamente). Si no puedes hacer ningún movimiento, retrocedes a la casilla tortuga libre más cercana, o pasas si no hay ninguna.\nLa primera liebre que cruza la meta gana la carrera.",
-      "game_ui_rules": "La pista va en filas de la Salida a la Meta; cada casilla muestra su tipo (zanahoria, liebre, tortuga, lechuga o un número de puesto) y puntos de color por las liebres que hay en ella. Las fichas de arriba muestran la casilla y el puesto de cada liebre; la liebre a la que le toca tiene borde dorado. En tu turno, las casillas a las que puedes ir tienen borde dorado con su precio (−) o premio (+) en zanahorias; toca una para ir allí. Los botones te permiten quedarte en una casilla zanahoria y tomar o devolver 10 zanahorias. El panel muestra tus zanahorias y lechugas, lo que necesitas para llegar a la meta y lo que pasó en el último turno.",
+      "game_ui_rules": "Sigue el camino desde ▶ Salida hasta ⚑ Meta. Relaciona las liebres numeradas con la clasificación bajo el tablero. Toca una casilla dorada para mover, o usa un botón disponible para quedarte o pasar. El signo menos indica el coste en zanahorias y el más, la recompensa. Junto al camino se muestran tus reservas, la condición para llegar a la meta y lo ocurrido en el último turno.",
       "tutorial_strings": {
         "How to play Carrot Dash": "Cómo jugar a Carrera de Zanahorias",
         "There are no dice: you choose how far to hop, and pay for it in carrots.": "No hay dados: tú eliges cuánto saltar y lo pagas en zanahorias.",
@@ -2159,14 +2159,24 @@
         "server_the_game_is_over": "la partida ha terminado",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
-        "server_send_a_square_to_move_to_stay_or_pass": "envía una casilla a la que ir, quédate o pasa"
+        "server_send_a_square_to_move_to_stay_or_pass": "envía una casilla a la que ir, quédate o pasa",
+        "hare_name": "Liebre {n}",
+        "history": "Historial de la carrera",
+        "race_ended": "Carrera terminada",
+        "your_hare_turn": "{name}, te toca",
+        "move_hint": "Toca una casilla dorada. − gastas · + ganas zanahorias.",
+        "pay_to": "{square}, paga {n} zanahorias",
+        "earn_to": "{square}, gana {n} zanahorias",
+        "ev_take": "{name} se quedó y tomó {carrots} zanahorias.",
+        "ev_give": "{name} se quedó y devolvió {carrots} zanahorias.",
+        "card_no_shift": "{name} robó una carta de liebre, pero no había una casilla válida para el salto adicional."
       }
     },
     "fr": {
       "display_name": "Course aux Carottes",
       "short_description": "Une course sans dés pour 3 à 6 lièvres : chaque saut coûte d'autant plus de carottes qu'il est long, alors planifiez, mangez vos trois salades et franchissez l'arrivée presque sans carottes.",
       "game_logic_rules": "Course aux Carottes se joue de 3 à 6 joueurs. Chaque lièvre commence avec 68 carottes (98 à 5 ou 6 joueurs) et 3 salades à manger ; vos carottes et vos salades sont cachées aux autres. La piste compte 63 cases entre le départ et l'arrivée ; un seul lièvre par case.\nÀ votre tour, choisissez un mouvement. Sautez de N cases en avant en payant 1+2+...+N carottes (1, 3, 6, 10, 15...) : vous ne pouvez pas vous arrêter sur une case tortue ni sur une case occupée, et sur une case salade seulement s'il vous reste une salade à manger. Ou reculez jusqu'à la case tortue libre la plus proche derrière vous et gagnez 10 carottes par case reculée. Ou, si vous êtes sur une case carottes, restez-y et prenez 10 carottes ou rendez-en 10.\nCases : sur une case salade, vous passez votre tour suivant à manger : une salade de moins, et vous gagnez 10 carottes fois votre place dans la course. Si vous commencez votre tour sur une case numérotée égale à votre place dans la course (1 = en tête), vous gagnez 10 fois ce nombre. S'arrêter sur une case lièvre fait tirer une carte lièvre : avancer juste devant le lièvre qui vous précède, reculer juste derrière le lièvre qui vous suit, une salade de plus à manger, une salade de moins, rejouer ou passer votre prochain tour (deux de chaque).\nPour arriver, il ne doit vous rester aucune salade et au plus 10 carottes après avoir payé le saut (20 pour un deuxième arrivant, etc.). Si vous ne pouvez faire aucun mouvement, vous reculez jusqu'à la case tortue libre la plus proche, ou passez s'il n'y en a pas.\nLe premier lièvre qui franchit l'arrivée gagne la course.",
-      "game_ui_rules": "La piste va en rangées du Départ à l'Arrivée ; chaque case montre son type (carottes, lièvre, tortue, salade ou numéro de place) et des points de couleur pour les lièvres qui s'y trouvent. Les pastilles du haut montrent la case et la place de chaque lièvre ; le lièvre dont c'est le tour est entouré d'or. À votre tour, les cases accessibles sont entourées d'or avec leur prix (−) ou leur gain (+) en carottes ; touchez-en une pour y aller. Des boutons permettent de rester sur une case carottes et de prendre ou rendre 10 carottes. Le panneau montre vos carottes et salades, ce qu'il faut pour arriver et ce qui s'est passé au dernier tour.",
+      "game_ui_rules": "Suivez le parcours de ▶ Départ à ⚑ Arrivée. Les lièvres numérotés correspondent au classement sous le plateau. Touchez une case dorée pour avancer ou reculer, ou utilisez un bouton disponible pour rester ou passer. Le signe moins indique le coût en carottes et le signe plus le gain. Vos réserves, la condition d’arrivée et les derniers événements figurent près du parcours.",
       "tutorial_strings": {
         "How to play Carrot Dash": "Comment jouer à Course aux Carottes",
         "There are no dice: you choose how far to hop, and pay for it in carrots.": "Il n'y a pas de dés : vous choisissez la longueur du saut et la payez en carottes.",
@@ -2219,14 +2229,24 @@
         "server_the_game_is_over": "la partie est terminée",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce mouvement n'est pas autorisé",
-        "server_send_a_square_to_move_to_stay_or_pass": "envoyez une case où aller, restez ou passez"
+        "server_send_a_square_to_move_to_stay_or_pass": "envoyez une case où aller, restez ou passez",
+        "hare_name": "Lièvre {n}",
+        "history": "Historique de la course",
+        "race_ended": "Course terminée",
+        "your_hare_turn": "À vous, {name}",
+        "move_hint": "Touchez une case dorée. − dépense · + gain de carottes.",
+        "pay_to": "{square}, payez {n} carottes",
+        "earn_to": "{square}, gagnez {n} carottes",
+        "ev_take": "{name} est resté sur place et a pris {carrots} carottes.",
+        "ev_give": "{name} est resté sur place et a rendu {carrots} carottes.",
+        "card_no_shift": "{name} a tiré une carte Lièvre, mais aucune case n’était accessible pour le saut supplémentaire."
       }
     },
     "de": {
       "display_name": "Karottenhatz",
       "short_description": "Ein Rennen ohne Würfel für 3 bis 6 Hasen: Jeder Sprung kostet umso mehr Karotten, je weiter er geht – also plane, friss deine drei Salate und erreiche das Ziel fast ohne Karotten.",
       "game_logic_rules": "Karottenhatz ist für 3 bis 6 Spieler. Jeder Hase beginnt mit 68 Karotten (98 bei 5 oder 6 Spielern) und 3 Salaten, die er fressen muss; deine Karotten und Salate sind für die anderen verdeckt. Die Strecke hat 63 Felder zwischen Start und Ziel; auf jedem Feld darf nur ein Hase stehen.\nWähle in deinem Zug eine Bewegung. Springe beliebig viele Felder N vorwärts und zahle 1+2+...+N Karotten (1, 3, 6, 10, 15...): Du darfst nicht auf einem Igelfeld oder einem besetzten Feld landen, und auf einem Salatfeld nur, wenn du noch einen Salat fressen musst. Oder gehe zurück auf das nächste freie Igelfeld hinter dir und bekomme 10 Karotten pro Feld zurück. Oder bleibe auf einem Karottenfeld stehen und nimm 10 Karotten oder gib 10 ab.\nFelder: Auf einem Salatfeld verbringst du deinen nächsten Zug mit Fressen: ein Salat weniger, und du bekommst 10 Karotten mal deinen Platz im Rennen. Beginnst du deinen Zug auf einem Zahlenfeld, das deinem Platz im Rennen entspricht (1 = vorne), bekommst du das Zehnfache dieser Zahl. Auf einem Hasenfeld ziehst du eine Hasenkarte: vor den Hasen vor dir rücken, hinter den Hasen hinter dir zurückfallen, ein Salat mehr, ein Salat weniger, noch einmal ziehen oder den nächsten Zug aussetzen (je zweimal).\nIns Ziel darfst du nur ohne Salat und mit höchstens 10 Karotten nach dem Sprung (20 für den Zweiten, und so weiter). Kannst du gar nicht ziehen, gehst du zurück auf das nächste freie Igelfeld oder setzt aus, wenn es keines gibt.\nDer erste Hase im Ziel gewinnt das Rennen.",
-      "game_ui_rules": "Die Strecke läuft in Reihen vom Start zum Ziel; jedes Feld zeigt seine Art (Karotte, Hase, Igel, Salat oder eine Platzzahl) und farbige Punkte für die Hasen darauf. Die Chips oben zeigen Feld und Platz jedes Hasen; der Hase am Zug ist golden umrandet. In deinem Zug sind erreichbare Felder golden umrandet, mit Preis (−) oder Gewinn (+) in Karotten; tippe eines an, um dorthin zu ziehen. Mit Tasten bleibst du auf einem Karottenfeld und nimmst oder gibst 10 Karotten. Das Feld unten zeigt deine Karotten und Salate, was du fürs Ziel brauchst und was im letzten Zug passiert ist.",
+      "game_ui_rules": "Folge dem Weg von ▶ Start bis ⚑ Ziel. Die nummerierten Hasen passen zur Rangliste unter dem Spielplan. Tippe auf ein goldenes Feld, um zu ziehen, oder nutze eine verfügbare Schaltfläche zum Bleiben oder Passen. Das Minus zeigt die Karottenkosten, das Plus den Gewinn. Deine Vorräte, die Zielbedingung und die letzten Ereignisse stehen neben der Strecke.",
       "tutorial_strings": {
         "How to play Carrot Dash": "So spielst du Karottenhatz",
         "There are no dice: you choose how far to hop, and pay for it in carrots.": "Es gibt keine Würfel: Du wählst, wie weit du springst, und zahlst mit Karotten.",
@@ -2279,14 +2299,24 @@
         "server_the_game_is_over": "die Partie ist vorbei",
         "server_it_is_not_your_turn": "du bist nicht am Zug",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
-        "server_send_a_square_to_move_to_stay_or_pass": "sende ein Zielfeld, bleib stehen oder setze aus"
+        "server_send_a_square_to_move_to_stay_or_pass": "sende ein Zielfeld, bleib stehen oder setze aus",
+        "hare_name": "Hase {n}",
+        "history": "Rennverlauf",
+        "race_ended": "Rennen beendet",
+        "your_hare_turn": "{name}, du bist dran",
+        "move_hint": "Tippe auf ein goldenes Feld. − kostet · + bringt Karotten.",
+        "pay_to": "{square}, zahle {n} Karotten",
+        "earn_to": "{square}, erhalte {n} Karotten",
+        "ev_take": "{name} blieb stehen und nahm {carrots} Karotten.",
+        "ev_give": "{name} blieb stehen und gab {carrots} Karotten ab.",
+        "card_no_shift": "{name} zog eine Hasenkarte, aber es gab kein erlaubtes Feld für den zusätzlichen Sprung."
       }
     },
     "pt": {
       "display_name": "Corrida das Cenouras",
       "short_description": "Uma corrida sem dados para 3 a 6 lebres: cada pulo custa mais cenouras quanto mais longe você vai, então planeje, coma suas três alfaces e cruze a chegada quase sem cenouras.",
       "game_logic_rules": "Corrida das Cenouras é para 3 a 6 jogadores. Cada lebre começa com 68 cenouras (98 com 5 ou 6 jogadores) e 3 alfaces para comer; suas cenouras e alfaces ficam escondidas dos outros. A pista tem 63 casas entre a largada e a chegada; só cabe uma lebre em cada casa.\nNa sua vez, escolha um movimento. Pule N casas para a frente pagando 1+2+...+N cenouras (1, 3, 6, 10, 15...): você não pode parar em uma casa tartaruga nem em uma casa ocupada, e só pode parar em uma casa alface se ainda tiver alface para comer. Ou volte para a casa tartaruga livre mais próxima atrás de você e ganhe 10 cenouras por casa recuada. Ou, se estiver em uma casa cenoura, fique ali e pegue 10 cenouras ou devolva 10.\nCasas: numa casa alface você passa a próxima vez comendo: uma alface a menos, e ganha 10 cenouras vezes sua posição na corrida. Se começar a vez numa casa com número igual à sua posição na corrida (1 = na frente), ganha 10 vezes esse número. Parar numa casa lebre faz tirar uma carta lebre: avançar logo à frente da lebre da frente, recuar logo atrás da lebre de trás, uma alface a mais para comer, uma alface a menos, jogar de novo ou perder a próxima vez (duas de cada).\nPara chegar, você não pode ter alface sobrando e deve ter no máximo 10 cenouras depois de pagar o pulo (20 para quem chegar em segundo, e assim por diante). Se não puder fazer nenhum movimento, você volta para a casa tartaruga livre mais próxima, ou passa se não houver nenhuma.\nA primeira lebre a cruzar a chegada vence a corrida.",
-      "game_ui_rules": "A pista vai em fileiras da Largada à Chegada; cada casa mostra seu tipo (cenoura, lebre, tartaruga, alface ou um número de posição) e pontos coloridos para as lebres nela. As fichas no topo mostram a casa e a posição de cada lebre; a lebre da vez tem contorno dourado. Na sua vez, as casas aonde você pode ir têm contorno dourado com o preço (−) ou ganho (+) em cenouras; toque em uma para ir até lá. Botões deixam você ficar numa casa cenoura e pegar ou devolver 10 cenouras. O painel mostra suas cenouras e alfaces, o que você precisa para chegar e o que aconteceu na última vez.",
+      "game_ui_rules": "Siga a pista de ▶ Largada a ⚑ Chegada. As lebres numeradas correspondem à classificação abaixo do tabuleiro. Toque numa casa dourada para mover ou use um botão disponível para ficar ou passar. O sinal de menos mostra o custo em cenouras e o de mais, a recompensa. Suas reservas, a condição de chegada e os últimos acontecimentos aparecem junto à pista.",
       "tutorial_strings": {
         "How to play Carrot Dash": "Como jogar Corrida das Cenouras",
         "There are no dice: you choose how far to hop, and pay for it in carrots.": "Não há dados: você escolhe quanto pular e paga em cenouras.",
@@ -2339,14 +2369,24 @@
         "server_the_game_is_over": "o jogo terminou",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
-        "server_send_a_square_to_move_to_stay_or_pass": "envie uma casa para onde ir, fique ou passe"
+        "server_send_a_square_to_move_to_stay_or_pass": "envie uma casa para onde ir, fique ou passe",
+        "hare_name": "Lebre {n}",
+        "history": "Histórico da corrida",
+        "race_ended": "Corrida encerrada",
+        "your_hare_turn": "{name}, é a sua vez",
+        "move_hint": "Toque numa casa dourada. − gasta · + ganha cenouras.",
+        "pay_to": "{square}, pague {n} cenouras",
+        "earn_to": "{square}, ganhe {n} cenouras",
+        "ev_take": "{name} ficou na casa e pegou {carrots} cenouras.",
+        "ev_give": "{name} ficou na casa e devolveu {carrots} cenouras.",
+        "card_no_shift": "{name} tirou uma carta de lebre, mas não havia casa válida para o pulo extra."
       }
     },
     "zh": {
       "display_name": "胡萝卜冲刺",
       "short_description": "3 至 6 只兔子的无骰子赛跑：每次跳得越远，花的胡萝卜越多。好好规划，吃掉三棵生菜，几乎不带胡萝卜冲过终点。",
       "game_logic_rules": "胡萝卜冲刺供 3 至 6 名玩家游玩。每只兔子开局有 68 根胡萝卜（5 或 6 人时为 98 根）和 3 棵要吃的生菜；你的胡萝卜和生菜对其他人隐藏。起点和终点之间有 63 格；每格只能站一只兔子。\n轮到你时选择一种行动。向前跳任意 N 格，支付 1+2+...+N 根胡萝卜（1、3、6、10、15……）：不能停在乌龟格或有人的格子上，只有还有生菜要吃时才能停在生菜格。或者退回身后最近的空乌龟格，每后退一格获得 10 根胡萝卜。或者，如果你在胡萝卜格上，可以留在原地拿 10 根胡萝卜或交回 10 根。\n格子：停在生菜格时，你的下一回合用来吃生菜：生菜少一棵，并获得 10 × 你在比赛中的名次根胡萝卜。如果你在回合开始时站在与你当前名次（1 = 领先）相同的数字格上，就获得该数字的 10 倍。停在兔子格要抽一张兔子卡：前进到前面那只兔子的正前方、后退到后面那只兔子的正后方、多吃一棵生菜、少吃一棵生菜、再行动一次或下回合停一次（每种两张）。\n到达终点需要没有剩余生菜，且支付跳跃后最多剩 10 根胡萝卜（第二个到达者为 20 根，依此类推）。如果无法做任何行动，就退回最近的空乌龟格；若没有则跳过。\n第一只冲过终点的兔子赢得比赛。",
-      "game_ui_rules": "赛道从起点到终点分行排列；每格显示其类型（胡萝卜、兔子、乌龟、生菜或名次数字），以及格上兔子的彩色圆点。顶部标签显示每只兔子所在格和名次；当前行动的兔子有金色边框。轮到你时，可以去的格子有金色边框，并标出花费（−）或收益（+）的胡萝卜数；点一下即可移动过去。按钮可让你留在胡萝卜格并拿走或交回 10 根胡萝卜。面板显示你的胡萝卜和生菜、到达终点所需的条件以及上一回合发生的事。",
+      "game_ui_rules": "沿赛道从 ▶ 起点前往 ⚑ 终点。棋盘下方的排名与带编号的野兔棋子对应。点击金色格子移动，或在按钮可用时选择留在原地或跳过回合。减号表示花费的胡萝卜，加号表示获得的胡萝卜。赛道旁显示你的资源、冲线条件和上一回合的事件。",
       "tutorial_strings": {
         "How to play Carrot Dash": "胡萝卜冲刺玩法",
         "There are no dice: you choose how far to hop, and pay for it in carrots.": "没有骰子：由你决定跳多远，并用胡萝卜付费。",
@@ -2399,14 +2439,24 @@
         "server_the_game_is_over": "游戏已结束",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样移动",
-        "server_send_a_square_to_move_to_stay_or_pass": "请发送要去的格子、留下或跳过"
+        "server_send_a_square_to_move_to_stay_or_pass": "请发送要去的格子、留下或跳过",
+        "hare_name": "野兔 {n}",
+        "history": "比赛记录",
+        "race_ended": "比赛结束",
+        "your_hare_turn": "{name}，轮到你了",
+        "move_hint": "点击金色格子。− 花费胡萝卜 · + 获得胡萝卜。",
+        "pay_to": "{square}，支付 {n} 根胡萝卜",
+        "earn_to": "{square}，获得 {n} 根胡萝卜",
+        "ev_take": "{name} 留在原地，拿了 {carrots} 根胡萝卜。",
+        "ev_give": "{name} 留在原地，交回了 {carrots} 根胡萝卜。",
+        "card_no_shift": "{name} 抽到一张野兔卡，但没有可以额外跳到的格子。"
       }
     },
     "hi": {
       "display_name": "गाजर दौड़",
       "short_description": "3 से 6 खरगोशों की बिना पासे वाली दौड़: जितनी लंबी छलाँग, उतनी ज़्यादा गाजरें लगती हैं, इसलिए योजना बनाइए, अपने तीनों सलाद खाइए और लगभग बिना गाजरों के फ़िनिश पार कीजिए।",
       "game_logic_rules": "गाजर दौड़ 3 से 6 खिलाड़ियों के लिए है। हर खरगोश 68 गाजरों (5 या 6 खिलाड़ियों में 98) और खाने के लिए 3 सलाद से शुरू करता है; आपकी गाजरें और सलाद दूसरों से छिपे रहते हैं। स्टार्ट और फ़िनिश के बीच 63 खाने हैं; हर खाने पर एक ही खरगोश रह सकता है।\nअपनी बारी में एक चाल चुनिए। आगे N खाने कूदिए और 1+2+...+N गाजरें दीजिए (1, 3, 6, 10, 15...): आप कछुआ-खाने या भरे खाने पर नहीं रुक सकते, और सलाद-खाने पर तभी रुक सकते हैं जब आपको अभी सलाद खाना हो। या अपने पीछे सबसे नज़दीकी ख़ाली कछुआ-खाने पर लौटिए और हर पीछे गए खाने के 10 गाजर पाइए। या, अगर आप गाजर-खाने पर हैं, वहीं रुककर 10 गाजरें लीजिए या 10 लौटाइए।\nखाने: सलाद-खाने पर आप अपनी अगली बारी खाने में बिताते हैं: एक सलाद कम, और दौड़ में अपने स्थान × 10 गाजरें मिलती हैं। अगर आप बारी की शुरुआत ऐसे संख्या-खाने पर करें जो दौड़ में आपके स्थान (1 = सबसे आगे) के बराबर हो, तो उस संख्या की 10 गुनी गाजरें मिलती हैं। खरगोश-खाने पर रुकने पर खरगोश कार्ड खींचना होता है: आगे वाले खरगोश के ठीक आगे बढ़ो, पीछे वाले खरगोश के ठीक पीछे हटो, एक सलाद ज़्यादा, एक सलाद कम, फिर से चलो, या अगली बारी छोड़ो (हर एक के दो)।\nफ़िनिश पर पहुँचने के लिए कोई सलाद बाकी न हो और छलाँग के बाद ज़्यादा से ज़्यादा 10 गाजरें बचें (दूसरे पहुँचने वाले के लिए 20, और इसी तरह)। अगर आप कोई चाल नहीं चल सकते, तो सबसे नज़दीकी ख़ाली कछुआ-खाने पर लौटते हैं, या कोई न हो तो बारी छोड़ते हैं।\nफ़िनिश पार करने वाला पहला खरगोश दौड़ जीतता है।",
-      "game_ui_rules": "ट्रैक पंक्तियों में स्टार्ट से फ़िनिश तक जाता है; हर खाने पर उसका प्रकार (गाजर, खरगोश, कछुआ, सलाद या स्थान-संख्या) और उस पर खड़े खरगोशों के रंगीन बिंदु दिखते हैं। ऊपर के चिप हर खरगोश का खाना और दौड़ में स्थान दिखाते हैं; जिसकी बारी है उसके चारों ओर सुनहरा घेरा है। अपनी बारी में जिन खानों पर जा सकते हैं उन पर सुनहरा घेरा और गाजरों में क़ीमत (−) या कमाई (+) दिखती है; जाने के लिए किसी पर टैप कीजिए। बटन से आप गाजर-खाने पर रुककर 10 गाजरें ले या लौटा सकते हैं। पैनल आपकी गाजरें और सलाद, फ़िनिश के लिए ज़रूरी शर्त और पिछली बारी में क्या हुआ, दिखाता है।",
+      "game_ui_rules": "▶ शुरुआत से ⚑ फ़िनिश तक पगडंडी का अनुसरण करें। नंबर वाले खरगोश बोर्ड के नीचे की दौड़ सूची से मेल खाते हैं। चलने के लिए सुनहरे खाने पर टैप करें या उपलब्ध बटन से वहीं रुकें या बारी छोड़ें। घटाव का निशान गाजर की लागत और जोड़ का निशान इनाम बताता है। आपके भंडार, फ़िनिश की शर्त और पिछली बारी के घटनाक्रम पगडंडी के पास दिखते हैं।",
       "tutorial_strings": {
         "How to play Carrot Dash": "गाजर दौड़ कैसे खेलें",
         "There are no dice: you choose how far to hop, and pay for it in carrots.": "कोई पासा नहीं: आप तय करते हैं कि कितना कूदना है, और गाजरों से भुगतान करते हैं।",
@@ -2459,14 +2509,24 @@
         "server_the_game_is_over": "खेल खत्म हो चुका है",
         "server_it_is_not_your_turn": "आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल मान्य नहीं है",
-        "server_send_a_square_to_move_to_stay_or_pass": "जाने का खाना भेजिए, रुकिए या बारी छोड़िए"
+        "server_send_a_square_to_move_to_stay_or_pass": "जाने का खाना भेजिए, रुकिए या बारी छोड़िए",
+        "hare_name": "खरगोश {n}",
+        "history": "दौड़ का इतिहास",
+        "race_ended": "दौड़ समाप्त",
+        "your_hare_turn": "{name}, आपकी बारी",
+        "move_hint": "सुनहरे खाने पर टैप करें। − गाजर खर्च · + गाजर मिलेंगी।",
+        "pay_to": "{square}, {n} गाजर दें",
+        "earn_to": "{square}, {n} गाजर पाएँ",
+        "ev_take": "{name} वहीं रहे और {carrots} गाजर लीं।",
+        "ev_give": "{name} वहीं रहे और {carrots} गाजर लौटाईं।",
+        "card_no_shift": "{name} ने खरगोश कार्ड खींचा, लेकिन अतिरिक्त छलाँग के लिए कोई मान्य खाना नहीं था।"
       }
     },
     "ar": {
       "display_name": "سباق الجزر",
       "short_description": "سباق بلا نرد من 3 إلى 6 أرانب: كل قفزة تكلّف جزرًا أكثر كلما ابتعدت، فخطّط جيدًا، وكُل خساتك الثلاث، واعبر خط النهاية وليس معك جزر تقريبًا.",
       "game_logic_rules": "سباق الجزر من 3 إلى 6 لاعبين. يبدأ كل أرنب بـ 68 جزرة (98 مع 5 أو 6 لاعبين) و3 خسّات عليه أكلها؛ جزرك وخسّك مخفية عن الآخرين. في المضمار 63 خانة بين البداية والنهاية؛ ولا يقف على كل خانة إلا أرنب واحد.\nفي دورك اختر حركة واحدة. اقفز إلى الأمام أي عدد N من الخانات وادفع 1+2+...+N جزرة (1، 3، 6، 10، 15...): لا يمكنك التوقف على خانة سلحفاة ولا على خانة مشغولة، ولا على خانة خس إلا إن بقي عليك خس تأكله. أو ارجع إلى أقرب خانة سلحفاة شاغرة خلفك واكسب 10 جزرات عن كل خانة رجعتها. أو، إن كنت على خانة جزر، ابقَ فيها وخذ 10 جزرات أو أعد 10.\nالخانات: على خانة الخس تقضي دورك التالي في الأكل: خسة أقل، وتكسب 10 جزرات مضروبة في ترتيبك في السباق. إن بدأت دورك على خانة رقم يساوي ترتيبك في السباق (1 = في المقدمة) تكسب 10 أضعاف ذلك الرقم. التوقف على خانة أرنب يسحب بطاقة أرنب: التقدم إلى ما أمام الأرنب الذي أمامك مباشرة، أو التراجع إلى ما خلف الأرنب الذي خلفك مباشرة، أو خسة إضافية تأكلها، أو خسة أقل، أو العب مجددًا، أو فوّت دورك التالي (بطاقتان من كل نوع).\nللوصول إلى النهاية يجب ألا يبقى معك خس وأن يبقى معك 10 جزرات على الأكثر بعد دفع ثمن القفزة (20 لمن يصل ثانيًا، وهكذا). إن لم تستطع القيام بأي حركة ترجع إلى أقرب خانة سلحفاة شاغرة، أو تتخطى دورك إن لم توجد.\nأول أرنب يعبر خط النهاية يفوز بالسباق.",
-      "game_ui_rules": "يمتد المضمار في صفوف من البداية إلى النهاية؛ تُظهر كل خانة نوعها (جزر، أرنب، سلحفاة، خس أو رقم ترتيب) ونقاطًا ملونة للأرانب الواقفة عليها. تُظهر الشارات في الأعلى خانة كل أرنب وترتيبه في السباق؛ ويُحاط صاحب الدور بإطار ذهبي. في دورك تُحاط الخانات التي يمكنك الانتقال إليها بإطار ذهبي مع ثمنها (−) أو مكسبها (+) بالجزر؛ المس إحداها للانتقال إليها. تتيح لك الأزرار البقاء على خانة جزر وأخذ 10 جزرات أو إعادتها. تُظهر اللوحة جزرك وخسّك وما تحتاجه للوصول وما حدث في الدور الأخير.",
+      "game_ui_rules": "اتبع المسار من ▶ البداية إلى ⚑ النهاية. تطابق أرقام الأرانب ترتيب المتسابقين أسفل اللوحة. المس خانة ذهبية للتحرك أو استخدم زر البقاء أو التمرير عند توفره. تشير علامة الطرح إلى تكلفة الجزر وعلامة الجمع إلى ما تكسبه. تظهر مؤنك وشرط الوصول وأحداث الدور الأخير بجانب المسار.",
       "tutorial_strings": {
         "How to play Carrot Dash": "طريقة لعب سباق الجزر",
         "There are no dice: you choose how far to hop, and pay for it in carrots.": "لا يوجد نرد: أنت تختار طول قفزتك وتدفع ثمنها جزرًا.",
@@ -2519,7 +2579,17 @@
         "server_the_game_is_over": "انتهت اللعبة",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
-        "server_send_a_square_to_move_to_stay_or_pass": "أرسل خانة للانتقال إليها، أو ابقَ، أو تخطَّ"
+        "server_send_a_square_to_move_to_stay_or_pass": "أرسل خانة للانتقال إليها، أو ابقَ، أو تخطَّ",
+        "hare_name": "الأرنب {n}",
+        "history": "سجل السباق",
+        "race_ended": "انتهى السباق",
+        "your_hare_turn": "{name}، حان دورك",
+        "move_hint": "المس خانة ذهبية. − تدفع الجزر · + تكسب الجزر.",
+        "pay_to": "{square}، ادفع {n} جزرة",
+        "earn_to": "{square}، اكسب {n} جزرة",
+        "ev_take": "بقي {name} في مكانه وأخذ {carrots} جزرة.",
+        "ev_give": "بقي {name} في مكانه وأعاد {carrots} جزرة.",
+        "card_no_shift": "سحب {name} بطاقة أرنب، لكن لم تكن هناك خانة صالحة للقفزة الإضافية."
       }
     }
   },
@@ -2527,8 +2597,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 600,
-      "height": 669,
+      "width": 532,
+      "height": 788,
       "camera_controls": true
     },
     "boards": [
@@ -2537,18 +2607,18 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 600,
-        "height": 669,
+        "width": 532,
+        "height": 788,
         "color": "#293a36",
         "line_color": "#293a36"
       },
       {
         "id": "track",
         "kind": "free",
-        "x": 25,
-        "y": 162,
-        "width": 550,
-        "height": 385,
+        "x": 14,
+        "y": 119,
+        "width": 504,
+        "height": 448,
         "color": "#49564a",
         "line_color": "#ba9b69"
       }
@@ -2556,114 +2626,186 @@
     "piece_types": {
       "tile_B": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
+        "width": 49,
+        "height": 49,
         "color": "#446350",
         "font_size": 20,
         "text_color": "#f1d998"
       },
       "tile_F": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
+        "width": 49,
+        "height": 49,
         "color": "#ad6748",
         "font_size": 20,
         "text_color": "#fff0c9"
       },
       "tile_C": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
+        "width": 49,
+        "height": 49,
         "color": "#af774b",
         "font_size": 20,
         "text_color": "#fff1ce"
       },
       "tile_H": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
+        "width": 49,
+        "height": 49,
         "color": "#78615a",
         "font_size": 20,
         "text_color": "#fff1ce"
       },
       "tile_T": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
+        "width": 49,
+        "height": 49,
         "color": "#5d8375",
         "font_size": 20,
         "text_color": "#fff1ce"
       },
       "tile_S": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
+        "width": 49,
+        "height": 49,
         "color": "#546849",
         "font_size": 20,
         "text_color": "#fff1ce"
       },
       "tile_N": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
+        "width": 49,
+        "height": 49,
         "color": "#7d6755",
         "font_size": 20,
         "text_color": "#fff1ce"
       },
+      "tile_B_legal": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#ffe69c",
+        "font_size": 30,
+        "text_color": "#231f27"
+      },
+      "tile_F_legal": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#ffe69c",
+        "font_size": 30,
+        "text_color": "#231f27"
+      },
+      "tile_C_legal": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#ffe69c",
+        "font_size": 30,
+        "text_color": "#231f27"
+      },
+      "tile_H_legal": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#ffe69c",
+        "font_size": 30,
+        "text_color": "#231f27"
+      },
+      "tile_T_legal": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#ffe69c",
+        "font_size": 30,
+        "text_color": "#231f27"
+      },
+      "tile_S_legal": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#ffe69c",
+        "font_size": 30,
+        "text_color": "#231f27"
+      },
+      "tile_N_legal": {
+        "shape": "rect",
+        "width": 50,
+        "height": 50,
+        "color": "#ffe69c",
+        "font_size": 30,
+        "text_color": "#231f27"
+      },
+      "kind": {
+        "shape": "rect",
+        "width": 36,
+        "height": 16,
+        "color": "#293a36",
+        "font_size": 15,
+        "text_color": "#f7ead3"
+      },
+      "turn_ring": {
+        "shape": "circle",
+        "width": 22,
+        "height": 22,
+        "color": "#ffe69c",
+        "font_size": 13,
+        "text_color": "#ffe69c"
+      },
       "hare_0": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
+        "width": 15,
+        "height": 15,
         "color": "#e9c67f",
         "font_size": 10,
         "text_color": "#303633"
       },
       "hare_1": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
+        "width": 15,
+        "height": 15,
         "color": "#aad5bc",
         "font_size": 10,
         "text_color": "#303633"
       },
       "hare_2": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
+        "width": 15,
+        "height": 15,
         "color": "#f0a497",
         "font_size": 10,
         "text_color": "#303633"
       },
       "hare_3": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
+        "width": 15,
+        "height": 15,
         "color": "#bfc4ea",
         "font_size": 10,
         "text_color": "#303633"
       },
       "hare_4": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
+        "width": 15,
+        "height": 15,
         "color": "#f5dbb5",
         "font_size": 10,
         "text_color": "#303633"
       },
       "hare_5": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
+        "width": 15,
+        "height": 15,
         "color": "#9dccdc",
         "font_size": 10,
         "text_color": "#303633"
       },
       "cost": {
         "shape": "rect",
-        "width": 40,
-        "height": 20,
+        "width": 43,
+        "height": 22,
         "color": "#f3df9a",
-        "font_size": 13,
+        "font_size": 18,
         "text_color": "#433f2e"
       }
     },
@@ -2708,9 +2850,19 @@
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
-      "server_send_a_square_to_move_to_stay_or_pass": "send a square to move to, stay, or pass"
+      "server_send_a_square_to_move_to_stay_or_pass": "send a square to move to, stay, or pass",
+      "hare_name": "Hare {n}",
+      "history": "Race history",
+      "race_ended": "Race ended",
+      "your_hare_turn": "{name}, your turn",
+      "move_hint": "Tap a gold square. − costs carrots · + earns carrots.",
+      "pay_to": "{square}, pay {n} carrots",
+      "earn_to": "{square}, earn {n} carrots",
+      "ev_take": "{name} stayed and took {carrots} carrots.",
+      "ev_give": "{name} stayed and gave back {carrots} carrots.",
+      "card_no_shift": "{name} drew a hare card, but had no legal square for the extra hop."
     },
-    "ui_code": "const WORDS = {\"title\": \"Carrot Dash\", \"meta\": \"Cost to hop: 1, 3, 6, 10, 15 … carrots\", \"price\": \"−{n}\", \"reward\": \"+{n}\", \"player_chip\": \"{name}: square {square}, place {place}\", \"player_finished\": \"{name}: finished\", \"start\": \"Start\", \"finish\": \"Finish\", \"sq_C\": \"carrot square\", \"sq_H\": \"hare square\", \"sq_T\": \"tortoise square\", \"sq_S\": \"salad square\", \"sq_N\": \"place square {number}\", \"square_label\": \"Square {number}, {kind}\", \"my_stock\": \"You have {carrots} carrots and {salads} salads still to eat.\", \"your_turn\": \"Your turn: tap a highlighted square (the number is the carrots it costs or earns).\", \"finish_hint\": \"To finish: no salads left and at most {max} carrots after the hop.\", \"waiting\": \"Waiting for {name}.\", \"watching\": \"You are watching this race.\", \"take\": \"Stay and take 10 carrots\", \"give\": \"Stay and give back 10 carrots\", \"pass\": \"Pass (no move possible)\", \"you_win\": \"You crossed the finish first: you win!\", \"player_wins\": \"{name} crossed the finish first and wins.\", \"ev_forward\": \"{name} hopped to square {to} for {carrots} carrots.\", \"ev_back\": \"{name} went back to square {to} and earned {carrots} carrots.\", \"ev_stay\": \"{name} stayed on a carrot square.\", \"ev_pass\": \"{name} could not move.\", \"ev_missed\": \"{name} missed a turn.\", \"ev_salad\": \"{name} ate a salad and earned {carrots} carrots.\", \"ev_place\": \"{name} earned {carrots} carrots on a place square.\", \"card_ahead\": \"{name}'s hare card: move up past the hare ahead.\", \"card_behind\": \"{name}'s hare card: drop back behind the hare behind.\", \"card_salad_more\": \"{name}'s hare card: one more salad to eat.\", \"card_salad_less\": \"{name}'s hare card: one salad less to eat.\", \"card_again\": \"{name}'s hare card: play again.\", \"card_miss\": \"{name}'s hare card: miss the next turn.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_send_a_square_to_move_to_stay_or_pass\": \"send a square to move to, stay, or pass\"};\n\nconst UNIT = 55;\nconst COLUMNS = 10;\nconst LEFT = 25;\nconst TOP = 162;\nconst SPECIAL = {B: '▶', F: '⚑', C: '✦', H: '✶', T: '↶', S: '❧'};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const label = (id, value, x, y, font_size, color = '#f7ead3') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'track', position, ...(text === undefined ? {} : {text})});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const point = square => {\n      const row = Math.floor(square / COLUMNS);\n      const cell = square % COLUMNS;\n      const col = row % 2 === 0 ? cell : COLUMNS - 1 - cell;\n      return {x: (col + .5) * UNIT, y: (row + .5) * UNIT};\n    };\n    const moves = active ? view.moves || [] : [];\n    const destinations = new Map(moves.filter(move => move.to !== undefined).map(move => [move.to, move]));\n    const nameOf = index => state.players?.[index]?.name;\n    const turn = nameOf(state.turn_of_player_indices?.[0]);\n    const winner = nameOf(view.winner);\n    label('title', text('title'), 24, 15, 31);\n    label('status', winner ? text('player_wins', {name: winner}) :\n      active ? text('your_turn') : turn ? text('waiting', {name: turn}) : text('watching'), 24, 58, 18);\n    if (view.my_seat != null && state.status !== 'over') {\n      label('stock', text('my_stock', {carrots: view.carrots[view.my_seat], salads: view.salads[view.my_seat]}),\n        24, 91, 18, '#eccc91');\n    }\n    const last = (view.log || []).slice().reverse().find(item => strings['ev_' + item.event]);\n    if (last) label('event', text('ev_' + last.event, {...last, carrots: Math.abs(last.carrots || 0), name: nameOf(last.seat)}),\n      24, 120, 15, '#b9d6bd');\n\n    const board = view.board || '';\n    const pos = view.pos || [];\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    if (board.length) {\n      const points = Array.from({length: board.length}, (_, index) => {\n        const {x, y} = point(index);\n        return {x: LEFT + x, y: TOP + y};\n      });\n      scene.paths.push({id: 'route', color: '#bea66d', width: 5, points});\n    }\n    for (let index = 0; index < board.length; index++) {\n      const type = board[index];\n      const position = point(index);\n      piece('tile_' + index, 'tile_' + (SPECIAL[type] ? type : 'N'), position, SPECIAL[type] || type);\n      const move = destinations.get(index);\n      if (move) {\n        const here = pos[seat];\n        const steps = Math.abs(index - here);\n        const delta = index > here ? text('price', {n: steps * (steps + 1) / 2}) : text('reward', {n: steps * 10});\n        piece('cost_' + index, 'cost', {x: position.x, y: position.y + 13}, delta);\n        const kind = type === 'B' ? text('start') : type === 'F' ? text('finish') :\n          text(SPECIAL[type] ? 'sq_' + type : 'sq_N', {number: type});\n        const id = 'to_' + index;\n        scene.targets.push({id, board: 'track', position, color: '#00000000',\n          hit_area: {x: 0, y: 0, width: UNIT - 2, height: UNIT - 2},\n          aria_label: text('square_label', {number: index, kind}) + ', ' + delta});\n        if (event === id) makeMove = move;\n      }\n      const occupants = pos.flatMap((square, i) => square === index ? [i] : []);\n      for (const [i, player] of occupants.entries()) {\n        const x = occupants.length === 1 ? 0 : 17 * (i % 3 - 1);\n        const y = occupants.length > 3 ? 17 * (Math.floor(i / 3) - .5) : 0;\n        piece('hare_' + player, 'hare_' + player, {x: position.x + x, y: position.y + y}, String(player + 1));\n      }\n    }\n    for (const [i, player] of (state.players || []).entries()) {\n      const x = 24 + 286 * (i % 2), y = 571 + 28 * Math.floor(i / 2);\n      const args = {name: `${i + 1}. ${player.name}`, square: pos[i], place: view.places?.[i]};\n      if (pos[i] !== undefined) label('player_' + i, text(pos[i] === board.length - 1 ? 'player_finished' : 'player_chip',\n        args), x, y, 15, '#ebdfc8');\n    }\n    for (const move of moves.filter(move => move.to === undefined)) {\n      const id = move.stay || 'pass';\n      control(id, text(id));\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"title\": \"Carrot Dash\", \"meta\": \"Cost to hop: 1, 3, 6, 10, 15 … carrots\", \"price\": \"−{n}\", \"reward\": \"+{n}\", \"player_chip\": \"{name}: square {square}, place {place}\", \"player_finished\": \"{name}: finished\", \"start\": \"Start\", \"finish\": \"Finish\", \"sq_C\": \"carrot square\", \"sq_H\": \"hare square\", \"sq_T\": \"tortoise square\", \"sq_S\": \"salad square\", \"sq_N\": \"place square {number}\", \"square_label\": \"Square {number}, {kind}\", \"my_stock\": \"You have {carrots} carrots and {salads} salads still to eat.\", \"your_turn\": \"Your turn: tap a highlighted square (the number is the carrots it costs or earns).\", \"finish_hint\": \"To finish: no salads left and at most {max} carrots after the hop.\", \"waiting\": \"Waiting for {name}.\", \"watching\": \"You are watching this race.\", \"take\": \"Stay and take 10 carrots\", \"give\": \"Stay and give back 10 carrots\", \"pass\": \"Pass (no move possible)\", \"you_win\": \"You crossed the finish first: you win!\", \"player_wins\": \"{name} crossed the finish first and wins.\", \"ev_forward\": \"{name} hopped to square {to} for {carrots} carrots.\", \"ev_back\": \"{name} went back to square {to} and earned {carrots} carrots.\", \"ev_stay\": \"{name} stayed on a carrot square.\", \"ev_pass\": \"{name} could not move.\", \"ev_missed\": \"{name} missed a turn.\", \"ev_salad\": \"{name} ate a salad and earned {carrots} carrots.\", \"ev_place\": \"{name} earned {carrots} carrots on a place square.\", \"card_ahead\": \"{name}'s hare card: move up past the hare ahead.\", \"card_behind\": \"{name}'s hare card: drop back behind the hare behind.\", \"card_salad_more\": \"{name}'s hare card: one more salad to eat.\", \"card_salad_less\": \"{name}'s hare card: one salad less to eat.\", \"card_again\": \"{name}'s hare card: play again.\", \"card_miss\": \"{name}'s hare card: miss the next turn.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_send_a_square_to_move_to_stay_or_pass\": \"send a square to move to, stay, or pass\", \"hare_name\": \"Hare {n}\", \"history\": \"Race history\", \"race_ended\": \"Race ended\", \"your_hare_turn\": \"{name}, your turn\", \"move_hint\": \"Tap a gold square. − costs carrots · + earns carrots.\", \"pay_to\": \"{square}, pay {n} carrots\", \"earn_to\": \"{square}, earn {n} carrots\", \"ev_take\": \"{name} stayed and took {carrots} carrots.\", \"ev_give\": \"{name} stayed and gave back {carrots} carrots.\", \"card_no_shift\": \"{name} drew a hare card, but had no legal square for the extra hop.\"};\n\nconst UNIT = 56;\nconst COLUMNS = 9;\nconst LEFT = 14;\nconst TOP = 119;\nconst SPECIAL = {B: '▶', F: '⚑', C: '✦', H: '✶', T: '↶', S: '❧'};\nconst tilePoint = square => {\n  const row = Math.floor(square / COLUMNS);\n  const cell = square % COLUMNS;\n  const col = row % 2 === 0 ? cell : COLUMNS - 1 - cell;\n  return {x: (col + .5) * UNIT, y: (row + .5) * UNIT};\n};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || '';\n    const pos = view.pos || [];\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const winner = view.winner;\n    const active = state.status === 'ongoing' && !state.replay && turn != null && turn === seat;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const label = (id, value, x, y, size, color = '#f7ead3', width = 504) =>\n      scene.labels.push({id, text: value, x, y, font_size: Math.min(size, 2 * width / (Array.from(value).length || 1)), color});\n    const piece = (id, type, position, text, z = 0) =>\n      scene.pieces.push({id, type, board: 'track', position, text, z, actions: []});\n    const moves = active ? view.moves || [] : [];\n    const destinations = new Map(moves.filter(move => move.to !== undefined).map(move => [move.to, move]));\n    const nameOf = index => state.players?.[index]?.name || text('hare_name', {n: index + 1});\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n\n    let status;\n    if (winner != null) status = text('player_wins', {name: nameOf(winner)});\n    else if (state.replay) status = text('history');\n    else if (state.status === 'over') status = text('race_ended');\n    else if (turn != null) status = active ? text('your_hare_turn', {name: nameOf(turn)}) : text('waiting', {name: nameOf(turn)});\n    else status = text('watching');\n    label('status', status, LEFT, 8, 25, '#ffe69c');\n    if (view.my_seat != null && state.status !== 'over' && view.carrots?.[view.my_seat] != null) {\n      label('stock', text('my_stock', {carrots: view.carrots[view.my_seat], salads: view.salads[view.my_seat]}),\n        LEFT, 38, 19);\n      label('finish_hint', text('finish_hint', {max: 10}), LEFT, 62, 16);\n    }\n    if (destinations.size) label('move_hint', text('move_hint'), LEFT, 89, 17);\n\n    if (board.length > 1) {\n      const points = Array.from(board, (_, index) => {\n        const {x, y} = tilePoint(index);\n        return {x: LEFT + x, y: TOP + y};\n      });\n      scene.paths.push({id: 'route', color: '#bea66d', width: 5, points});\n    }\n    for (let index = 0; index < board.length; index++) {\n      const type = board[index];\n      const position = tilePoint(index);\n      const move = destinations.get(index);\n      const tile = SPECIAL[type] ? type : 'N';\n      const marker = SPECIAL[type] || type;\n      const kind = type === 'B' ? text('start') : type === 'F' ? text('finish') :\n        text(SPECIAL[type] ? 'sq_' + type : 'sq_N', {number: type});\n      const square = text('square_label', {number: index, kind});\n      piece('tile_' + index, 'tile_' + tile + (move ? '_legal' : ''), position, move ? '' : marker);\n      if (move) {\n        const here = pos[seat];\n        const steps = Math.abs(index - here);\n        const forward = index > here;\n        const n = forward ? steps * (steps + 1) / 2 : steps * 10;\n        const delta = text(forward ? 'price' : 'reward', {n});\n        piece('kind_' + index, 'kind', {x: position.x, y: position.y - 12}, marker, 1);\n        piece('cost_' + index, 'cost', {x: position.x, y: position.y + 10}, delta, 1);\n        const id = 'to_' + index;\n        scene.targets.push({id, board: 'track', position, color: '#00000000',\n          hit_area: {x: -26, y: -26, width: 52, height: 52},\n          aria_label: text(forward ? 'pay_to' : 'earn_to', {square, n})});\n        if (event === id) makeMove = move;\n      }\n      const occupants = pos.flatMap((square, i) => square === index ? [i] : []);\n      for (const [i, player] of occupants.entries()) {\n        const x = occupants.length === 1 ? -12 : 16 * (i % 3 - 1);\n        const y = occupants.length > 3 ? 16 * (Math.floor(i / 3) - .5) : 0;\n        const at = {x: position.x + x, y: position.y + y};\n        if (player === (winner ?? turn)) piece('turn_ring', 'turn_ring', at, '', 2);\n        piece('hare_' + player, 'hare_' + player, at, String(player + 1), 3);\n      }\n    }\n\n    for (const [i, player] of (state.players || []).entries()) {\n      if (pos[i] === undefined) continue;\n      const x = LEFT + 255 * (i % 2), y = 615 + 25 * Math.floor(i / 2);\n      const args = {name: player.name, square: pos[i], place: view.places?.[i]};\n      const color = i === (winner ?? turn) ? '#ffe69c' : '#f7ead3';\n      piece('roster_' + i, 'hare_' + i, {x: x - LEFT + 9, y: y - TOP + 9}, String(i + 1), 3);\n      label('player_' + i, text(i === winner ? 'player_finished' : 'player_chip', args), x + 23, y, 15, color, 226);\n    }\n    const kindKeys = ['C', 'H', 'T', 'S'];\n    for (const [i, key] of kindKeys.entries()) {\n      label('legend_' + key, SPECIAL[key] + ' ' + text('sq_' + key), LEFT + 255 * (i % 2),\n        569 + 20 * Math.floor(i / 2), 15, '#eccc91', 235);\n    }\n\n    const log = view.log || [];\n    const feedback = log.length > 4 ? [...log.slice(0, 2), ...log.slice(-2)] : log;\n    feedback.forEach((item, index) => {\n      const name = nameOf(item.seat);\n      const carrots = Math.abs(item.carrots || 0);\n      const stayed = (item.card === 'ahead' || item.card === 'behind') && pos[item.seat] === log[0]?.to;\n      const key = item.event === 'card' ? (stayed ? 'card_no_shift' : 'card_' + item.card) :\n        item.event === 'stay' ? (item.carrots > 0 ? 'ev_take' : 'ev_give') : 'ev_' + item.event;\n      if (strings[key]) label('event_' + index, text(key, {...item, name, carrots}),\n        LEFT, 698 + 21 * index, 16, '#b9d6bd');\n    });\n    for (const move of moves.filter(move => move.to === undefined)) {\n      const id = move.stay || 'pass';\n      scene.controls.push({id, label: text(id), kind: 'button'});\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view, scene) {\n    const hop = view.log?.find(item => item.event === 'forward' || item.event === 'back');\n    if (!hop || view.pos[hop.seat] === hop.to) return null;\n    const piece = scene.pieces.find(item => item.id === 'hare_' + hop.seat);\n    if (!piece) return [];\n    const path = [tilePoint(hop.from), tilePoint(hop.to), piece.position];\n    return [{piece_id: piece.id, path: path.map(position => ({board: 'track', position})), duration_ms: 360}];\n  }\n};\n",
     "motion": {
       "move_ms": 220
     }

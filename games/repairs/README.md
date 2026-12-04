@@ -9631,3 +9631,20 @@ The table shows who is up, the contract and trump, legal cards, the trick
 winner, and changes to each player's score. Layout shows each played rank
 once and explains when to pass. The rules report the final win or draw
 independently of token payouts.
+
+## Carrot Dash
+
+Export [Carrot Dash v1](https://buildplay.fun/games/2803870f-bc76-426e-8327-c14b34d4331d/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without the synthesized English entry, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted JSON with two-space
+indentation and one final LF per file. Apply
+[carrot-dash-v1.patch](carrot-dash-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/carrot_dash.json) includes the same repair.
+Regenerate the presentation with `python3 tools/build_carrot_dash.py`.
+
+Legal destinations have centered tap targets and visible carrot costs. The
+board identifies the active hare, shows the finish requirement, and reports
+hare cards and their follow-up effects. An overtaking card now lands on the
+first available legal square, including a salad square or the finish if the
+runner qualifies.
