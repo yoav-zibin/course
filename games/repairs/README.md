@@ -7188,6 +7188,23 @@ reserve after a capture. The map shows legal routes, turn and combat feedback,
 and final standings. [GMT Games' full rules](https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnhis/HIS_RULES_2023-Final.pdf)
 describe the publisher's card-driven campaign and power-specific victory rules.
 
+### Bauernskat v2
+
+Export [pinned v1](https://buildplay.fun/games/34dda150-9231-4d6d-b534-a4b97e05d07b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use LF line endings, one trailing LF per file, and sorted
+two-space UTF-8 JSON. Apply [bauernskat-v1.patch](bauernskat-v1.patch)
+with `patch -p1 --fuzz=0`. The [authoring package](../declarative/bauernskat.json)
+embeds the [reducer](../declarative/bauernskat_ui.js) after its English strings.
+
+[Spiele Palast's Officers' Skat rules](https://www.skat-palast.de/offiziersskat/)
+describe the staged deal, jack order, trump and follow-suit rules.
+BuildPlay alternates declarers across two deals, awards a 60–60 deal to the
+defender, and uses 2, 3, or 4 game points per deal. The board enlarges card
+targets, shows when to follow suit or trump, distinguishes game points from card
+points, and retains the last trick at the start of the second deal.
+
 ### Spellbinder v2
 
 Export [pinned v1](https://buildplay.fun/games/8c060385-1b74-4865-a152-4e2b5ae49f09/versions/1)
