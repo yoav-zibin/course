@@ -21,6 +21,32 @@ a card to reveal when possible. [Bicycle](https://bicyclecards.com/how-to-play/w
 documents the base game, and [Pagat](https://www.pagat.com/war/war.html)
 documents different procedures for short decks.
 
+### Battle Dice v2
+
+Export [pinned v1](https://buildplay.fun/games/1a233bfb-9141-4fa4-a032-f13a29df87a1/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt`,
+`ui_instructions.txt`, and `unit_tests.json` from the v1 authoring package.
+Use sorted two-space UTF-8 JSON and LF line endings with one final LF per
+file. Apply [battle-dice-v1.patch](battle-dice-v1.patch) using
+`patch -p1 --fuzz=0`. The updated authoring package is
+[battle_dice.json](../declarative/battle_dice.json).
+
+BuildPlay uses a two- or three-player dice duel with three six-sided dice.
+Players may reroll their lowest die once. Triples outrank pairs, pairs
+compare the matched face then the spare die, and unmatched hands compare
+totals. A tied round gives no point. Three round points win immediately,
+and top scorers share the win after the ninth round. The
+[Oaklands dice guide](https://oaklandsinfants.org/wp-content/uploads/2020/05/Dice-Games.pdf#page=2)
+describes the related high-total game. The
+[Playmates rulebook](https://www.marvelbattledice.com/pictures/MBDRules.pdf)
+covers the licensed collectible figure game with the same title.
+
+The table groups each player's dice with their score, names the active
+seat, marks the reroll target, and keeps round results and last-action
+feedback visible. Computer players keep triples. The match records each
+top scorer's seat in a shared win.
+
 ### The Duke v3
 
 Export [pinned v2](https://buildplay.fun/games/6052458c-a65d-4c1b-973e-e78185875373/versions/2)
