@@ -10585,3 +10585,13 @@ The table names the active player, highlights the legal deck, and shows both
 decks, the pile, flip progress, and the winner or draw. The opening seat flips
 first in each comparison. A player who wins a tied reveal by exhaustion now
 collects the pile, and each terminal move reports the match outcome.
+
+### Mini Golf Duels (Declarative) v3
+
+Export [pinned v2](https://buildplay.fun/games/df547d72-4116-4a25-b3ae-44e3b4e44a7d/versions/2)
+as `ui.js` and sorted two-space UTF-8 `piece_types.json`, both with a final
+LF. Apply [the aim guide repair](mini-golf-duels-declarative-v2-aim-guide.patch)
+with `patch -p1 --fuzz=0`.
+
+The live putt shows a dotted aim arrow above the course artwork. The guide
+uses the current angle and power and leaves the existing shot rules in place.
