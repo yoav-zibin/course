@@ -10435,3 +10435,19 @@ BuildPlay retains the two-player 10×10 game, ten pieces per side, and its
 documents the setup and movement; [BrainKing's 10×10 rules](https://brainking.com/en/GameRules?tp=34)
 also describe optional jump chaining and confirm that jumped pieces stay
 on the board.
+
+### Cucù v2
+
+Export [pinned v1](https://buildplay.fun/games/637d9845-bc7f-4180-beda-507ec3a68bff/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use the v1 authoring package's `unit_tests` for
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and LF line endings with
+one final LF. Apply [cucu-v1.patch](cucu-v1.patch) with `patch -p1 --fuzz=0`.
+The complete authoring package is [cucu.json](../declarative/cucu.json).
+
+The table shows the acting player, dealer, lives, last action and public
+round reveal. The server keeps the dealer's last action through the redeal.
+BuildPlay uses the [standard-pack Cuckoo rules](https://www.pagat.com/cuckoo/cuckoo.html)
+with three seats, three lives, a redeal when all remaining players tie on
+their last life, and a 30-round limit.

@@ -7,7 +7,7 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_ST
 
 ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "briscan", "put", "koenigrufen"}
 STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche"}
-SEQUENCE_GAMES = {"cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch"}
+SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "michigan", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
 ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"one_thousand_one", "mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
 CHOICE_GAMES = ACTION_GAMES | {"auction_whist", "bid_euchre", "oh_hell", "pinochle"}
@@ -18,7 +18,8 @@ STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabr
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-GAMES = CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "sedma", "sueca", "tarocchi"}
+AUTHORED_TABLE_GAMES = {"cucu"}
+GAMES = AUTHORED_TABLE_GAMES | CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
     **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
@@ -74,6 +75,13 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
+    if kind in AUTHORED_TABLE_GAMES:
+        ui = package["declarative_ui"]
+        words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=True)
+        authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
+        ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
+        return
+
     if kind in {"bester_bube", "brisca", "brusquembille", "calabresella", "coinche", "jass", "sedma", "zwikken"}:
         if kind in {"bester_bube", "brusquembille", "coinche", "jass", "sedma", "zwikken"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
@@ -143,7 +151,7 @@ def rebuild(kind, package, source):
         settings.update(auction=True, uses_points=kind in TAROT_GAMES | {"coinche"})
     if kind == "chicago":
         settings["multi_discard"] = True
-    if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra", "cucu", "kille_varmland"}:
+    if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra", "kille_varmland"}:
         settings["shared_outcome"] = True
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if kind in ACTION_GAMES or key.startswith("server_") or key == "title")
