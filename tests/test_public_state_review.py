@@ -101,7 +101,7 @@ HIDDEN_FIXTURES.update({
     "loaded_questions", "loopin_louie", "macao", "manhattan",
     "marbles", "mastermind_duel", "masterpiece", "mensch_argere_dich_nicht",
     "mexico", "microscope", "mini_bulls_and_cows", "mini_mastermind",
-    "movie_trivia", "omega_chess", "once_upon_a_time", "panzerblitz",
+    "movie_trivia", "omega_chess", "once_upon_a_time",
     "pass_the_parcel", "pass_the_pigs", "perfection", "pick_up_sticks",
     "pin_the_tail_on_the_donkey", "pirates_cove", "poker_dice", "polignac",
     "pop_up_pirate", "preference", "psychiatrist", "quadrille",
