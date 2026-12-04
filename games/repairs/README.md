@@ -2830,6 +2830,25 @@ to the host. The board and scoring rules carry over from v2.
 [junction-words-package]: https://github.com/yoav-zibin/course/blob/592d3367bb7ea457fc1a79d6193687a6e6fb730b/games/declarative/junction_words.json
 [junction-words-hasbro]: https://www.hasbro.com/common/documents/dad2884b1c4311ddbd0b0800200c9a66/1A93F5AE19B9F369102938CC2275C388.pdf
 
+### Scrabble v2
+
+Export [pinned v1](https://buildplay.fun/games/866f8f6a-c036-43aa-9d81-27023fd7e056/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`ui_instructions.txt` from `game_ui_rules`. Export `translations.json` without
+synthesized English and take `unit_tests.json` from the retained v1 authoring
+contract. Use sorted two-space UTF-8 JSON and one final LF in every file.
+Apply [scrabble-v1.patch](scrabble-v1.patch) with `patch -p1 --fuzz=0` and
+restore the reducer to `declarative_ui.ui_code`.
+
+The board guides placement from the center star or an existing word.
+It displays draft scores, the last play, rack counts and final results.
+The rules reject gaps on the opening play and count legal zero-point plays
+toward the six-scoreless-turn ending. BuildPlay retains two to four
+players, automatic TWL06 checking for words up to eight letters, and ties
+at the highest adjusted score.
+[Hasbro Scrabble rules](https://www.hasbro.com/common/instruct/Scrabble%2CStandard.PDF) ·
+[NASPA tournament rules](https://www.scrabbleplayers.org/rules/rules-20161201.pdf).
+
 ### Cootie v2
 
 Export the [pinned v1 game][cootie-v1]. Write its rules engine, presentation
