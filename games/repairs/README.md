@@ -7145,3 +7145,23 @@ remain. If neither player can play and reserves are empty, fewer cards in the
 five stockpiles wins, with a draw on equal counts. The table labels the active
 player and legal actions, shows plays and passes in the board history, and
 explains why the match ended.
+
+### Here I Stand v2
+
+Export [pinned v1](https://buildplay.fun/games/81785c0f-4870-4d30-b900-ab6101009b5d/versions/1)
+as `server.js`, `ui.js`, `presentation.json` with the rest of the presentation,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Export `unit_tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/here_i_stand.json). Use sorted two-space
+UTF-8 JSON, normalize server code to LF, and use a single trailing LF in each
+file. Apply [here-i-stand-v1.patch](here-i-stand-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/here_i_stand.json) embeds the
+[map reducer](../declarative/here_i_stand_ui.js) after its English strings.
+
+BuildPlay uses a simplified area-control variant for 2–4 players. Each
+player starts with six reserve units and takes eight actions on an eight-region
+map. Combat uses one die per side and a defensive bonus, with ties favoring
+the defender. Only the losing side loses a unit. Surviving defenders return to
+reserve after a capture. The map shows legal routes, turn and combat feedback,
+and final standings. [GMT Games' full rules](https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnhis/HIS_RULES_2023-Final.pdf)
+describe the publisher's card-driven campaign and power-specific victory rules.
