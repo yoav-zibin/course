@@ -6,13 +6,12 @@ before pushing. Use the existing CI and deployment workflow.
 
 # BuildPlay TestFlight delivery
 
-When the task includes getting a compatible JavaScript or UI change to
-TestFlight testers, push it to `main` and check the automatic **BuildPlay
-TestFlight update** workflow before reporting delivery. Retry manually with
-`gh workflow run portal-testflight-update.yml --repo yoav-zibin/course --ref main`.
-The fast lane needs the `EXPO_TOKEN` Actions secret and a compatible
-update-enabled TestFlight build. Use **Portal apps** when the native runtime
-changes or testers need their first update-enabled build. See
+Push compatible JavaScript or UI changes to `main`. GitHub Actions automatically
+runs **BuildPlay TestFlight update** using the repository's existing credentials.
+Contributors and automated jobs can use their normal push workflow without
+supplying keys or secrets. Before reporting delivery, check that the publish step
+succeeded for that commit. A native runtime change requires a new **Portal apps**
+TestFlight build. See
 [TestFlight JavaScript updates](docs/mobile-development-on-vm.md#testflight-javascript-updates).
 
 # Tests before pushing

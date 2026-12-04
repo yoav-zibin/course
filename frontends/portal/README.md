@@ -110,11 +110,14 @@ coverage; browser tests switch all eight languages without changing saved games.
 
 ## Delivery
 
-CI builds the web artifact, backend tests and browser acceptance before deploying
-the tested web bundle to the existing VM. `Portal apps` generates both native
-projects from this source, publishes a standalone Android APK, builds an iOS
-simulator app, and retains the existing opt-in TestFlight configuration. Keep
-production credentials, database namespace and signing settings outside source.
+Push a compatible JavaScript or UI change to `main` and **BuildPlay TestFlight
+update** automatically publishes it to the existing iOS app. CI already has the
+credentials it needs. Testers with a compatible TestFlight build can open BuildPlay
+online to download the update, then fully close and reopen it to apply it.
+See [TestFlight JavaScript updates](../../docs/mobile-development-on-vm.md#testflight-javascript-updates).
+
+CI also builds and tests the web portal before deployment. **Portal apps** builds
+the Android APK and iOS app and uploads new native builds to TestFlight.
 
 ## Native push setup
 

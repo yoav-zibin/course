@@ -206,27 +206,23 @@ or upload success. Apple must process the uploaded build and grant tester access
 
 ### TestFlight JavaScript updates
 
-Install a TestFlight build uploaded by **Portal apps** after Expo Update was
-enabled. Changes to the app bundle on `main` automatically trigger **BuildPlay
-TestFlight update**. Use the Actions tab or the following command for a manual
-retry, including after provisioning the Expo credential:
+Push a compatible JavaScript or UI change to `main`. **BuildPlay TestFlight
+update** checks for an uploaded build with a matching native runtime, runs the
+shared client checks, and publishes to the Expo `testflight` channel. GitHub
+Actions already has the publishing credential. Contributors and automated jobs
+need no keys, secrets, or manual dispatch for a routine push.
 
-```sh
-gh workflow run portal-testflight-update.yml --repo yoav-zibin/course --ref main
-```
+Testers install a compatible BuildPlay build through TestFlight. Open the app
+online to download the update, then fully close and reopen it to apply it. The
+update uses the same app and TestFlight build number.
 
-The workflow runs shared client checks and publishes to the Expo `testflight`
-channel using the repository's `EXPO_TOKEN` Actions secret. Add a token with
-access to the BuildPlay Expo project under **Settings → Secrets and variables →
-Actions**. Launch the app online so it can download the update, then fully close
-and reopen it to apply the bundle. The TestFlight build number stays the same.
-
-Native dependencies, config, or build inputs change the runtime key and require
-a new TestFlight build through **Portal apps**. The update workflow verifies that
-a build for the key was uploaded. To undo a bad update, use the Expo dashboard's
-rollback for the `testflight` channel, or dispatch another update after reverting
-the fix on `main`. Archives intended for public App Store release must use a
-separate build configuration from the TestFlight update channel.
+Check the **Publish the compatible iOS update** step for the pushed commit. When
+native dependencies or build settings change the runtime, **Portal apps** uploads
+a new build for testers to install. To retry a publish after a failure, run
+`gh workflow run portal-testflight-update.yml --repo yoav-zibin/course --ref main`.
+To undo an update, revert the bundle change on `main` or roll back the
+`testflight` channel in Expo. Use a separate build configuration for archives
+intended for public App Store release.
 
 Maintainer credentials remain outside all checkouts:
 
