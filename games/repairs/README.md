@@ -9228,3 +9228,28 @@ counts, and the previous trick or pickup. Legal replies appear first in long
 hands. This keeps the two-seat adaptation of [Pagat's basic rules](https://www.pagat.com/beating/skitgubbe.html),
 including two-card tricks and the hidden trump indicator, with no separate
 two-player draw pile.
+
+### GIPF v2
+
+Export [pinned v1](https://buildplay.fun/games/6a386272-b7df-4dfe-b28a-12952b3a08e5/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/gipf.json).
+Use sorted two-space UTF-8 JSON, LF line endings, and one final LF per file.
+Apply [gipf-v1.patch](gipf-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/gipf.json) presentation with
+`python3 tools/build_archived_hex_stacks.py gipf`.
+
+BuildPlay's house variant uses three permanent GIPF stones and 24 reserve
+stones per player. Both colors recycle basic stones from lines of four or
+more. An empty reserve at the start of a turn loses, and after 200 turns the
+result depends on the number of stones on the board. The
+[Project GIPF complete rules](https://www.gipf.com/gipf/rules/rules.html)
+describe the tabletop Basic, Standard and Tournament versions, including
+capture and return of pieces.
+
+The board labels each player's reserve in their stone color. Selecting a
+rim point reveals full-size tap areas at its legal neighbors. Saved turns
+show the push path and reserve returns, including in replay. The final
+position explains the result.

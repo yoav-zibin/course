@@ -17,6 +17,42 @@ TEXT = {
 }
 
 
+def rebuild_gipf(package, coordinates, neighbors, source):
+    width, height, top = 532, 650, 128
+    colors = ["#f6d186", "#9fe2f0"]
+    points = [{"x": width / 2 + 54 * (q + r / 2), "y": 23 + (4 + r) * 48}
+              for q, r in coordinates]
+    cells = [
+        {"id": str(i), **point, "color": "#426b60" if max(abs(q), abs(r), abs(q + r)) == 4 else "#2e5149"}
+        for i, ((q, r), point) in enumerate(zip(coordinates, points, strict=True))
+    ]
+    types = {
+        f"{kind}_{seat}": piece("circle", size, color, "#21322f")
+        for seat, color in enumerate(colors)
+        for kind, size in (("stone", 35), ("gipf", 42))
+    }
+    types.update({
+        "last_entry": {**piece("circle", 45, "#00000000"), "border_color": "#c4a474"},
+        "selected_entry": {**piece("circle", 46, "#00000000"), "border_color": "#f5dc93"},
+    })
+    words = package["declarative_ui"]["strings"]
+    settings = {"top": top, "points": points, "neighbors": neighbors, "colors": colors}
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "motion": {"move_ms": 0, "turn_pause_ms": 0, "scene_transitions": False},
+        "boards": [
+            {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#182e29", "line_color": "#182e29"},
+            {"id": "main", "kind": "hex", "x": 0, "y": top, "width": width, "height": 428,
+             "columns": 10, "rows": 9, "color": "#223f38", "line_color": "#638a7b", "cells": cells},
+        ],
+        "piece_types": types, "strings": words,
+        "ui_code": f"const BOARD = {json.dumps(settings)};\n"
+                   f"const WORDS = {json.dumps(words, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(package, mode, source):
     if mode == "zertz":
         presentation = package["declarative_ui"]
@@ -33,6 +69,10 @@ def rebuild(package, mode, source):
     points = [{"x": 309 + 58*(q+r/2), "y": 42 + (radius+r)*50} for q, r in coordinates]
     neighbors = [[positions.get((q+dq,r+dr),-1) for dq,dr in ((1,0),(-1,0),(0,1),(0,-1),(1,-1),(-1,1))]
                  for q,r in coordinates]
+    if mode == "gipf":
+        rebuild_gipf(package, coordinates, neighbors, source)
+        return
+
     cells = [
         {"id": str(i), **point, "color": "#486861" if mode == "gipf" and
          max(abs(q),abs(r),abs(q+r)) == radius else "#31534f"}
@@ -79,7 +119,7 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        source_path = PACKAGES / ("zertz_ui.js" if kind == "zertz" else "archived_hex_stacks_ui.js")
+        source_path = PACKAGES / (f"{kind}_ui.js" if kind in {"gipf", "zertz"} else "archived_hex_stacks_ui.js")
         source = source_path.read_text(encoding="utf-8")
         rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
