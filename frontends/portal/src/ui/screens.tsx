@@ -147,6 +147,8 @@ export function GameDetail() {
     return ()=>cancelIdleCallback(idle);
   },[]);
   if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
+  const hasInstructions=[game.tutorial_text,game.game_logic_rules,game.game_ui_rules]
+    .some(value=>typeof value==='string'&&value.trim());
   const counts=game.allowed_player_counts;
   const multiplayerCounts=counts.filter(count=>count>1);
   const defaultPlayers=multiplayerCounts.length?Math.min(...multiplayerCounts):counts[0];
@@ -194,10 +196,12 @@ export function GameDetail() {
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Title>{game.name}</Title><Copy muted>{game.description}</Copy>
-      {(game.tutorial_text || game.game_logic_rules || game.game_ui_rules) && <>
-        <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button></Row>
-        {rulesExpanded&&<GameInstructions game={game}/>}
-      </>}
+      <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button></Row>
+      {rulesExpanded&&(hasInstructions
+        ? <GameInstructions game={game}/>
+        : <Copy muted accessibilityLiveRegion="polite">{p.selectedGameLoading
+          ? t('ui.state.loading','Loading…')
+          : copyText('Game instructions are unavailable.')}</Copy>)}
       {counts.length>1
         ? <Choices label={t('ui.match.players','Players')} value={players} options={counts.map(value=>({value,label:String(value)}))} onChange={setSelectedPlayers}/>
         : <Copy small style={{color:colors.blue}}>{counts[0]} {copyText("players")}</Copy>}

@@ -30,7 +30,7 @@ import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCa
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -880,13 +880,19 @@ export class PortalStore {
     this.repository.protectGame(owner,id);
     // Clear the previous match before any await. A restored match must never be
     // displayed with the unrelated package requested by an incoming game URL.
-    this.patch({ selectedMatch: null, selectedGameId: id, game: null, history: null, replayIndex: null });
-    // Remembering the last open view is optional. A full device must still
-    // display downloaded content without discarding saved games or moves.
-    try { await this.repository.mutate(owner, data => { guard(); if (token === this.selection) data.selectedId = null; },{optionalCache:true}); }
-    catch (error) { guard(); reportCacheFailure('selection',error); }
-    guard(); if (token !== this.selection) return;
-    const game = await this.loadSelectedGame(token,id); guard(); if (game && token === this.selection) this.patch({ selectedGameId: id, game }); return game;
+    this.patch({ selectedMatch: null, selectedGameId: id, selectedGameLoading: true, game: null, history: null, replayIndex: null });
+    try {
+      // Remembering the last open view is optional. A full device must still
+      // display downloaded content without discarding saved games or moves.
+      try { await this.repository.mutate(owner, data => { guard(); if (token === this.selection) data.selectedId = null; },{optionalCache:true}); }
+      catch (error) { guard(); reportCacheFailure('selection',error); }
+      guard(); if (token !== this.selection) return;
+      const game = await this.loadSelectedGame(token,id); guard();
+      if (game && token === this.selection) this.patch({ selectedGameId: id, game });
+      return game;
+    } finally {
+      if (token === this.selection) this.patch({ selectedGameLoading: false });
+    }
   }
   private async rememberAttribution(url:string){const target=playerLink(url,this.state.baseUrl);this.requestedLink=target&&(target.kind==='match'||target.kind==='invite')?{kind:target.kind,id:target.id}:null;await rememberUrlAttribution(url,this.state.baseUrl,this.state.accounts);}
   async openInvite(token: string) {
@@ -954,7 +960,7 @@ export class PortalStore {
     await this.loadProfiles().catch(() => {});
     if (token === this.selection) await this.recoverPresentation(match).catch(() => {});
   }
-  clearMatch() { this.requestedLink=null;this.selectedInvite = null; ++this.selection; this.patch({ selectedMatch: null, history: null, replayIndex: null }); void this.repository.mutate(this.identity(), data => { data.selectedId = null; },{optionalCache:true}).catch(error => reportCacheFailure('selection',error)); }
+  clearMatch() { this.requestedLink=null;this.selectedInvite = null; ++this.selection; this.patch({ selectedMatch: null, selectedGameLoading: false, history: null, replayIndex: null }); void this.repository.mutate(this.identity(), data => { data.selectedId = null; },{optionalCache:true}).catch(error => reportCacheFailure('selection',error)); }
   clearGame() { this.clearMatch(); this.repository.protectGame(this.identity(),null);this.patch({ selectedGameId: null, game: null }); }
   private writeSelection(id:string,guard:()=>void) {
     const write=this.accountSelectionWrites.then(async()=>{

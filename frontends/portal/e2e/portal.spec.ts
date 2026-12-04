@@ -240,6 +240,32 @@ test('the first play-mode tap works while an uncached game is downloading',async
   } finally {release();}
 });
 
+test('How to play opens from a catalog summary while the game package is downloading',async({page,request})=>{
+  const created=await game(request,uniqueName('Downloading instructions'));
+  const card={id:created.id,version:created.version,name:created.name,description:created.description,
+    allowed_player_counts:created.allowed_player_counts,renderer_type:created.renderer_type};
+  await page.setViewportSize({width:390,height:844});
+  await page.route('**/v2/games/carousels',route=>route.fulfill({json:[{id:'miscellaneous',title:'Miscellaneous'}]}));
+  await page.route('**/v2/games/carousels/miscellaneous?*',route=>route.fulfill({json:{items:[card],next_cursor:null}}));
+  let release!:()=>void;
+  const downloading=new Promise<void>(resolve=>{release=resolve;});
+  await page.route(url=>url.pathname==='/games/'+created.id,async route=>{
+    await downloading;await route.continue();
+  });
+  try {
+    await page.goto('/portal');
+    await page.getByRole('link',{name:'Play '+card.name,exact:true}).first().click();
+    const detailRules=page.getByRole('button',{name:'How to play',exact:true});
+    await expect(detailRules).toHaveAttribute('aria-expanded','false');
+    await detailRules.click();
+    await expect(detailRules).toHaveAttribute('aria-expanded','true');
+    await expect(page.getByText('Loading…',{exact:true})).toBeVisible();
+    release();
+    await expect(page.getByTestId('game-instructions')).toContainText(created.game_logic_rules);
+    await expect(detailRules).toHaveAttribute('aria-expanded','true');
+  } finally {release();}
+});
+
 test('browser Back from a local match restores its game detail screen and play controls',async({page,request})=>{
   const created=await game(request,uniqueName('History game'));await page.goto(`/portal#game=${created.id}`);
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();

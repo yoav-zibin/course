@@ -3668,6 +3668,15 @@
     "hi": "इस मैच को छोड़ने या हटाने से पहले लंबित कार्रवाइयों को सिंक करें या सुलझाएँ।",
     "ar": "زامن الإجراءات المعلقة أو عالجها قبل مغادرة هذه المباراة أو حذفها."
   },
+  "Game instructions are unavailable.": {
+    "es": "Las instrucciones del juego no están disponibles.",
+    "fr": "Les règles du jeu sont indisponibles.",
+    "de": "Die Spielanleitung ist nicht verfügbar.",
+    "pt": "As instruções do jogo não estão disponíveis.",
+    "zh": "游戏说明不可用。",
+    "hi": "खेल के निर्देश उपलब्ध नहीं हैं।",
+    "ar": "تعليمات اللعبة غير متاحة."
+  },
   "Game suggestions": {
     "es": "Sugerencias de juegos",
     "fr": "Suggestions de jeux",
