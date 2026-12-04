@@ -102,6 +102,11 @@
      };
    },
  };
+@@ -166,3 +158,4 @@
+     return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };
+   };
+ }
++
 --- a/ui.js
 +++ b/ui.js
 @@ -1,85 +1,201 @@
