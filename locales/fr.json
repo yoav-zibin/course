@@ -86,6 +86,7 @@
   "error.invalid_client_match_id": "client_match_id non valide",
   "error.single_player_save_not_supported": "cette partie ne peut pas recevoir de sauvegarde en solo",
   "error.single_player_game_kind_immutable": "le jeu et le type d’une partie sauvegardée ne peuvent pas changer",
+  "error.single_player_resigned_immutable": "Une partie abandonnée contre l’ordinateur ne peut pas être modifiée",
   "error.single_player_revision_changed": "la version cloud de la partie en solo a changé ; conservez la copie locale et résolvez le conflit",
   "error.single_player_save_missing": "la sauvegarde cloud de la partie en solo n’existe plus",
   "error.client_match_id_used": "client_match_id est déjà utilisé par une autre partie",

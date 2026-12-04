@@ -86,6 +86,7 @@
   "error.invalid_client_match_id": "client_match_id अमान्य है",
   "error.single_player_save_not_supported": "यह मैच एकल खिलाड़ी का सेव स्वीकार नहीं कर सकता",
   "error.single_player_game_kind_immutable": "सेव किए गए मैच का गेम और प्रकार बदला नहीं जा सकता",
+  "error.single_player_resigned_immutable": "हार मानने के बाद कंप्यूटर के विरुद्ध मैच बदला नहीं जा सकता",
   "error.single_player_revision_changed": "एकल खिलाड़ी मैच का क्लाउड संस्करण बदल गया है; स्थानीय प्रति सुरक्षित रखें और टकराव सुलझाएँ",
   "error.single_player_save_missing": "एकल खिलाड़ी मैच का क्लाउड सेव अब मौजूद नहीं है",
   "error.client_match_id_used": "client_match_id पहले से किसी दूसरे मैच में इस्तेमाल हो रहा है",

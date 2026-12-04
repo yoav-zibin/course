@@ -86,6 +86,7 @@
   "error.invalid_client_match_id": "client_match_id inválido",
   "error.single_player_save_not_supported": "esta partida não aceita um salvamento de um jogador",
   "error.single_player_game_kind_immutable": "não é possível alterar o jogo nem o tipo de uma partida salva",
+  "error.single_player_resigned_immutable": "Uma partida contra o computador não pode ser alterada após a desistência",
   "error.single_player_revision_changed": "a versão na nuvem da partida de um jogador mudou; preserve a cópia local e resolva o conflito",
   "error.single_player_save_missing": "o salvamento na nuvem da partida de um jogador não existe mais",
   "error.client_match_id_used": "client_match_id já está sendo usado por outra partida",

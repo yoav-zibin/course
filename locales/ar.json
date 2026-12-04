@@ -86,6 +86,7 @@
   "error.invalid_client_match_id": "قيمة client_match_id غير صالحة",
   "error.single_player_save_not_supported": "لا تقبل هذه المباراة حفظًا للاعب واحد",
   "error.single_player_game_kind_immutable": "لا يمكن تغيير اللعبة أو النوع لمباراة محفوظة",
+  "error.single_player_resigned_immutable": "لا يمكن تعديل مباراة ضد الكمبيوتر بعد الاستسلام",
   "error.single_player_revision_changed": "تغيّر إصدار مباراة اللاعب الواحد في السحابة؛ احتفظ بالنسخة المحلية وعالج التعارض",
   "error.single_player_save_missing": "لم يعد حفظ مباراة اللاعب الواحد موجودًا في السحابة",
   "error.client_match_id_used": "قيمة client_match_id مستخدمة بالفعل في مباراة أخرى",

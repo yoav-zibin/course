@@ -86,6 +86,7 @@
   "error.invalid_client_match_id": "client_match_id no válido",
   "error.single_player_save_not_supported": "esta partida no admite un guardado de un solo jugador",
   "error.single_player_game_kind_immutable": "no se pueden cambiar el juego ni el tipo de una partida guardada",
+  "error.single_player_resigned_immutable": "No se puede modificar una partida contra la computadora tras rendirse",
   "error.single_player_revision_changed": "la versión en la nube de la partida de un solo jugador cambió; conserva y resuelve la copia local",
   "error.single_player_save_missing": "el guardado en la nube de la partida de un solo jugador ya no existe",
   "error.client_match_id_used": "otra partida ya utiliza este client_match_id",

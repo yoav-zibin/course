@@ -86,6 +86,7 @@
   "error.invalid_client_match_id": "ungültige client_match_id",
   "error.single_player_save_not_supported": "diese Partie kann keinen Einzelspieler-Spielstand übernehmen",
   "error.single_player_game_kind_immutable": "Spiel und Art einer gespeicherten Partie können nicht geändert werden",
+  "error.single_player_resigned_immutable": "Eine aufgegebene Partie gegen den Computer kann nicht geändert werden",
   "error.single_player_revision_changed": "die Cloud-Version der Einzelspielerpartie hat sich geändert; bewahre die lokale Kopie und löse den Konflikt",
   "error.single_player_save_missing": "der Cloud-Spielstand der Einzelspielerpartie existiert nicht mehr",
   "error.client_match_id_used": "client_match_id wird bereits von einer anderen Partie verwendet",

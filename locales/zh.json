@@ -86,6 +86,7 @@
   "error.invalid_client_match_id": "client_match_id 无效",
   "error.single_player_save_not_supported": "此对局无法接收单人对局存档",
   "error.single_player_game_kind_immutable": "已保存对局的游戏和类型不能更改",
+  "error.single_player_resigned_immutable": "认输后无法更改与电脑的对局",
   "error.single_player_revision_changed": "单人对局的云端版本已更改，请保留本地分支并解决冲突",
   "error.single_player_save_missing": "单人对局的云端存档已不存在",
   "error.client_match_id_used": "client_match_id 已被其他对局使用",
