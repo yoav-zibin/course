@@ -10468,3 +10468,10 @@ round reveal. The server keeps the dealer's last action through the redeal.
 BuildPlay uses the [standard-pack Cuckoo rules](https://www.pagat.com/cuckoo/cuckoo.html)
 with three seats, three lives, a redeal when all remaining players tie on
 their last life, and a 30-round limit.
+
+### Cucù v3
+
+Export [pinned v2](https://buildplay.fun/games/637d9845-bc7f-4180-beda-507ec3a68bff/versions/2)
+`declarative_ui.ui_code` as `ui.js` with a final LF and apply
+[cucu-v2.patch](cucu-v2.patch) with `patch -p1 --fuzz=0`. The private card is
+display-only. The Keep and Swap buttons remain the turn actions.

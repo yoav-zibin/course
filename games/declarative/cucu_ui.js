@@ -71,7 +71,7 @@ const gameUI = {
       const red = value.endsWith('H') || value.endsWith('D');
       scene.pieces.push({id: 'card_hand', board: 'table',
         type: red ? 'red_card' : 'black_card', position: {x: 381, y: 153},
-        text: face(value), aria_label: text('card_line', {name: text('your_card'), card: face(value)})});
+        text: face(value), actions: [], aria_label: text('card_line', {name: text('your_card'), card: face(value)})});
     }
 
     const event = view.last_event;
