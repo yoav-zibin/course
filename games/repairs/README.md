@@ -7016,3 +7016,25 @@ specifies the red kangaroo, since tree-kangaroos also live in New Guinea.
 The Egypt question asks about most of the country, since the Isthmus of
 Suez connects Africa and Asia. [Australian Museum](https://australian.museum/learn/animals/mammals/red-kangaroo/)
 · [National Geographic Society](https://education.nationalgeographic.org/resource/Continent/8th-grade/)
+
+### General Knowledge Trivia v2
+
+Export [pinned v1](https://buildplay.fun/games/4e834f75-b1ec-4838-b1c8-95617489d246/versions/1)
+as `server.js`, `ui.js`, `presentation.json` with the remaining
+declarative UI fields, `translations.json` without synthesized English,
+and `ui_instructions.txt` from `game_ui_rules`. Export `unit_tests.json`
+from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/41faea5/games/declarative/general_knowledge_trivia.json).
+Use sorted two-space UTF-8 JSON and a trailing LF in each file. Apply
+[general-knowledge-trivia-v1.patch](general-knowledge-trivia-v1.patch)
+with `patch -p1`. Regenerate the
+[authoring package](../declarative/general_knowledge_trivia.json) with
+`python3 tools/build_archived_quiz_games.py general_knowledge_trivia`.
+
+BuildPlay uses rotating individual turns, eight English questions per
+player, ten points per correct answer and a draw at a tied high score.
+[University Games' Pub Trivia rules](https://fgbradleys.com/wp-content/uploads/rules/PubTrivia-rules.pdf)
+describe written answers, per-answer scoring and a high-score objective.
+The updated quiz clarifies the caterpillar and boiling-water questions and
+accepts customary Celsius notation. The board gives more room to the
+question, highlights the active player and keeps the human's answer
+feedback visible after computer turns.
