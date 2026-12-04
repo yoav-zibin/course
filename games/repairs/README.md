@@ -10544,3 +10544,25 @@ awards a trick led with an ace to the leader even if another ace is forced.
 [Pagat's Agurk and Gurka rules](https://www.pagat.com/last/cucumber.html)
 document the trick-taking and ace rules. BuildPlay uses a two-player match
 of five deals, each with seven tricks, and sums last-trick penalties.
+
+### War (Declarative) v2
+
+Export the [pinned v1](https://buildplay.fun/games/1916785e-bb93-4745-bddc-e05fb99aa465/versions/1)
+server and reducer as `server.js` and `ui.js`, the remaining declarative fields
+as `presentation.json`, and the translations excluding synthesized English as
+`translations.json`. Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [war-declarative-v1.patch](war-declarative-v1.patch) with
+`patch -p1 --fuzz=0`. It also writes `unit_tests.json` with the refreshed
+publication examples and existing schemas.
+
+The two-player game deals 26 cards each, ranks Aces high, and queues captured
+cards at the bottom after shuffling them. A war uses one card face down and
+one face up. A player with one card reveals it directly. The first to run out
+at a tied reveal loses, or both draw if they run out together.
+[Bicycle](https://bicyclecards.com/how-to-play/war/) describes the base game.
+[Pagat](https://www.pagat.com/war/war.html) describes short-deck alternatives.
+
+The table names the active player, highlights the legal deck, and shows both
+decks, the pile, flip progress, and the winner or draw. The opening seat flips
+first in each comparison. A player who wins a tied reveal by exhaustion now
+collects the pile, and each terminal move reports the match outcome.
