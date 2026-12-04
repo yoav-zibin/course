@@ -27,6 +27,10 @@ same format from [pinned v2](https://buildplay.fun/games/3cfb1d0a-f0d5-4458-ab62
 Apply [micromacro-v2.patch](micromacro-v2.patch) with `patch -p1 --fuzz=0`
 for shorter localized counters and search feedback.
 
+For v4, export `ui.js` from [pinned v3](https://buildplay.fun/games/3cfb1d0a-f0d5-4458-ab62-7b9ed50bdf83/versions/3)
+and apply [micromacro-v3.patch](micromacro-v3.patch). The rendered pieces are
+passive and the declared targets handle taps.
+
 ### Trappola v2
 
 Export [pinned v1](https://buildplay.fun/games/4711a186-48ce-45bd-b975-bf6f8cb8e69d/versions/1)
