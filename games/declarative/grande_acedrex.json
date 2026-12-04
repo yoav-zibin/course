@@ -22,7 +22,7 @@
     "text": "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.",
     "html": "<meta name='viewport' content='width=device-width,initial-scale=1'><p>Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.</p>"
   },
-  "server_code": "\"use strict\";\nconst SIZE = 12;\nconst BACK = \"RLUGCAKCGULR\";\nconst DIAG = [[1,1],[1,-1],[-1,1],[-1,-1]];\nconst ORTH = [[0,1],[0,-1],[1,0],[-1,0]];\nconst ADJ = [...DIAG, ...ORTH];\nconst GIRAFFE = DIAG.flatMap(([r,c]) => [[3*r,2*c],[2*r,3*c]]);\nconst KNIGHT = DIAG.flatMap(([r,c]) => [[2*r,c],[r,2*c]]);\nconst LION = [...ORTH.map(([r,c]) => [3*r,3*c]), ...DIAG.flatMap(([r,c]) => [[3*r,c],[r,3*c]])];\nconst cell = (row,col) => row >= 0 && row < SIZE && col >= 0 && col < SIZE ? SIZE * row + col : -1;\nconst side = code => Number(code[0]);\nconst kind = code => code[1];\nconst material = { P: 1, C: 4, R: 7, G: 3, L: 4, U: 8, A: 8, K: 0 };\n\nfunction opening() {\n  const board = Array(SIZE * SIZE).fill(\"\");\n  for (let file = 0; file < SIZE; file++) {\n    board[file] = \"1\" + BACK[file];\n    board[36+file] = \"1P\";\n    board[96+file] = \"0P\";\n    board[132+file] = \"0\" + BACK[file];\n  }\n  return { board, seat: 0, leaps: [true,true], history: [], quiet: 0, last: null, ending: null };\n}\n\n// A visitor returning true stops the scan, so attack queries need no move arrays.\nfunction visitMoves(board, from, leap, attacks, visitor) {\n  const piece = board[from];\n  const owner = side(piece);\n  const row = Math.floor(from / SIZE);\n  const col = from % SIZE;\n  function square(r,c) {\n    const to = cell(r,c);\n    if (to >= 0 && (!board[to] || side(board[to]) !== owner)) return visitor(to);\n    return false;\n  }\n  function ray(r,c,dr,dc) {\n    for (let at = cell(r,c); at >= 0; at = cell(r,c)) {\n      if (square(r,c)) return true;\n      if (board[at]) break;\n      r += dr;\n      c += dc;\n    }\n    return false;\n  }\n  switch (kind(piece)) {\n    case \"P\": {\n      const r = row + (owner ? 1 : -1);\n      if (!attacks) {\n        const forward = cell(r,col);\n        if (forward >= 0 && !board[forward] && visitor(forward)) return true;\n      }\n      return [-1,1].some(dc => {\n        const to = cell(r,col + dc);\n        return to >= 0 && (attacks || board[to] && side(board[to]) !== owner) && visitor(to);\n      });\n    }\n    case \"C\": return DIAG.some(([r,c]) => ray(row+r,col+c,r,c));\n    case \"R\": return ORTH.some(([r,c]) => ray(row+r,col+c,r,c));\n    case \"G\": return GIRAFFE.some(([r,c]) => square(row+r,col+c));\n    case \"L\": return LION.some(([r,c]) => square(row+r,col+c));\n    case \"K\": return ADJ.some(([r,c]) => square(row+r,col+c) || leap && square(row+2*r,col+2*c));\n    case \"A\": return DIAG.some(([r,c]) => {\n      const rr = row+r;\n      const cc = col+c;\n      const hinge = cell(rr,cc);\n      return square(rr,cc) || hinge >= 0 && !board[hinge] &&\n        (ray(rr+r,cc,r,0) || ray(rr,cc+c,0,c));\n    });\n    case \"U\": return KNIGHT.some(([r,c]) => {\n      const rr = row+r;\n      const cc = col+c;\n      const hinge = cell(rr,cc);\n      const dr = Math.sign(r);\n      const dc = Math.sign(c);\n      return square(rr,cc) || hinge >= 0 && !board[hinge] && ray(rr+dr,cc+dc,dr,dc);\n    });\n  }\n  return false;\n}\n\nfunction attacked(board, target, owner, leap) {\n  for (let at = 0; at < board.length; at++) {\n    if (board[at] && side(board[at]) === owner && visitMoves(board, at, leap, true, to => to === target)) return true;\n  }\n  return false;\n}\n\nfunction inCheck(state) {\n  return attacked(state.board, state.board.indexOf(state.seat + \"K\"), 1-state.seat, state.leaps[1-state.seat]);\n}\n\nfunction legalMoves(state, firstOnly = false) {\n  if (state.ending) return [];\n  const { seat, leaps } = state;\n  const board = state.board.slice();\n  const king = board.indexOf(seat + \"K\");\n  const legal = [];\n  for (let from = 0; from < board.length; from++) {\n    const piece = board[from];\n    if (!piece || side(piece) !== seat) continue;\n    const kingMove = kind(piece) === \"K\";\n    if (visitMoves(board, from, leaps[seat], false, to => {\n      const taken = board[to];\n      if (kind(taken) === \"K\") return false;\n      board[from] = \"\";\n      board[to] = piece;\n      const safe = !attacked(board, kingMove ? to : king, 1-seat, leaps[1-seat]);\n      board[to] = taken;\n      board[from] = piece;\n      if (safe) legal.push({ from, to });\n      return safe && firstOnly;\n    })) break;\n  }\n  return legal;\n}\n\nconst promotion = file => file === 5 || file === 6 ? \"A\" : BACK[file];\nconst positionKey = state => [state.seat, ...state.leaps.map(Number), ...state.board.map(piece => {\n  if (!piece) return \"-\";\n  return side(piece) === 0 ? kind(piece) : kind(piece).toLowerCase();\n})].join(\"\");\n\nfunction advance(state, move) {\n  const { from, to } = move;\n  const { seat } = state;\n  const board = state.board.slice();\n  const piece = board[from];\n  const captured = board[to];\n  const pawn = kind(piece) === \"P\";\n  const promotes = pawn && (to < SIZE || to >= SIZE * (SIZE-1));\n  const leaps = state.leaps.slice();\n  if (kind(piece) === \"K\") leaps[seat] = false;\n  board[from] = \"\";\n  board[to] = promotes ? seat + promotion(to % SIZE) : piece;\n  const irreversible = Boolean(captured) || pawn || leaps[seat] !== state.leaps[seat];\n  const next = {\n    board, seat: 1-seat, leaps, quiet: irreversible ? 0 : state.quiet + 1,\n    history: irreversible ? [] : [...state.history, positionKey(state)],\n    last: { from, to, piece, captured, promoted: promotes ? board[to] : \"\" }, ending: null,\n  };\n  if (!legalMoves(next, true).length) {\n    next.ending = { reason: inCheck(next) ? \"mate\" : \"stalemate\", winner: seat };\n  } else if (state.board.filter(code => code && side(code) === seat).length === 1) {\n    next.ending = board.filter(Boolean).length === 2 ? { reason: \"mutual\", winner: null } : { reason: \"bare\", winner: 1-seat };\n  } else if (board.filter(Boolean).length === 2) {\n    next.ending = { reason: \"mutual\", winner: null };\n  } else if (board.filter(code => code && side(code) === next.seat).length === 1) {\n    const lastRival = board.findIndex(code => code && side(code) === seat && kind(code) !== \"K\");\n    if (board.filter(Boolean).length !== 3 || !legalMoves(next).some(move => move.to === lastRival)) {\n      next.ending = { reason: \"bare\", winner: seat };\n    }\n  }\n  if (!next.ending) {\n    const key = positionKey(next);\n    if (next.history.filter(prior => prior === key).length >= 2) next.ending = { reason: \"repetition\", winner: null };\n  }\n  if (!next.ending && next.quiet >= 100) next.ending = { reason: \"quiet\", winner: null };\n  return next;\n}\n\nfunction result(state, ctx) {\n  if (!state.ending) return { state, turn: [ctx.players[state.seat].id] };\n  const { winner } = state.ending;\n  const humans = ctx.players.filter(player => player.kind === \"human\" && player.active !== false);\n  const winnerId = winner === null ? null : ctx.players[winner].id;\n  const recipients = humans.some(player => player.id === winnerId) ? [winnerId] : humans.map(player => player.id);\n  const payouts = Object.fromEntries(humans.map(player => [player.id, 0]));\n  recipients.forEach((id, index) => {\n    payouts[id] = Math.floor(ctx.pot / recipients.length) + Number(index < ctx.pot % recipients.length);\n  });\n  return { state, turn: null, payouts, outcome: winnerId === null ? { kind: \"draw\" } : { kind: \"win\", winner_ids: [winnerId] } };\n}\n\nconst game = {\n  newMatch(ctx) {\n    if (ctx.players.length !== 2) throw new InvalidMove(\"Grande Acedrex needs two players.\");\n    return result(opening(), ctx);\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.ending || ctx.players[state.seat].id !== playerId || !move || Object.keys(move).length !== 2 ||\n        !legalMoves(state).some(legal => legal.from === move.from && legal.to === move.to)) {\n      throw new InvalidMove(\"Choose a legal move.\");\n    }\n    return result(advance(state, move), ctx);\n  },\n  viewFor(state, playerId, ctx) {\n    return {\n      board: state.board, seat: state.seat, leaps: state.leaps, last: state.last,\n      ending: state.ending, check: !state.ending && inCheck(state),\n      legal: playerId === ctx.players[state.seat].id ? legalMoves(state) : [],\n    };\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal.length ? legal[Math.floor(ctx.random() * legal.length)] : null;\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const { board, seat } = state;\n    let best = null;\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const { from, to } = move;\n      const piece = board[from];\n      const target = board[to];\n      const progress = seat ? Math.floor(to / SIZE) : SIZE - 1 - Math.floor(to / SIZE);\n      const center = 11 - Math.abs(5.5 - to % SIZE) - Math.abs(5.5 - Math.floor(to / SIZE));\n      const value = material[kind(piece)];\n      board[to] = piece;\n      board[from] = \"\";\n      const exposed = attacked(board, to, 1-seat, state.leaps[1-seat]);\n      const checking = attacked(board, board.indexOf((1-seat) + \"K\"), seat, false);\n      board[from] = piece;\n      board[to] = target;\n      const score = 6 * (material[kind(target)] || 0) - (exposed ? 4 * value : 0) +\n        (kind(piece) === \"P\" ? (progress === 11 ? 40 : progress * 0.7) : center * 0.25) +\n        (checking ? 1.8 : 0) + ctx.random() * 2;\n      if (score > bestScore) {\n        best = move;\n        bestScore = score;\n      }\n    }\n    return best;\n  },\n};\r\n\r\n\r\n\r\n",
+  "server_code": "\"use strict\";\nconst SIZE = 12;\nconst BACK = \"RLUGCAKCGULR\";\nconst DIAG = [[1,1],[1,-1],[-1,1],[-1,-1]];\nconst ORTH = [[0,1],[0,-1],[1,0],[-1,0]];\nconst ADJ = [...DIAG, ...ORTH];\nconst GIRAFFE = DIAG.flatMap(([r,c]) => [[3*r,2*c],[2*r,3*c]]);\nconst KNIGHT = DIAG.flatMap(([r,c]) => [[2*r,c],[r,2*c]]);\nconst LION = [...ORTH.map(([r,c]) => [3*r,3*c]), ...DIAG.flatMap(([r,c]) => [[3*r,c],[r,3*c]])];\nconst cell = (row,col) => row >= 0 && row < SIZE && col >= 0 && col < SIZE ? SIZE * row + col : -1;\nconst side = code => Number(code[0]);\nconst kind = code => code[1];\nconst material = { P: 1, C: 4, R: 7, G: 3, L: 4, U: 8, A: 8, K: 0 };\n\nfunction opening() {\n  const board = Array(SIZE * SIZE).fill(\"\");\n  for (let file = 0; file < SIZE; file++) {\n    board[file] = \"1\" + BACK[file];\n    board[36+file] = \"1P\";\n    board[96+file] = \"0P\";\n    board[132+file] = \"0\" + BACK[file];\n  }\n  return { board, seat: 0, leaps: [true,true], history: [], quiet: 0, last: null, ending: null };\n}\n\n// A visitor returning true stops the scan, so attack queries need no move arrays.\nfunction visitMoves(board, from, leap, attacks, visitor) {\n  const piece = board[from];\n  const owner = side(piece);\n  const row = Math.floor(from / SIZE);\n  const col = from % SIZE;\n  function square(r,c) {\n    const to = cell(r,c);\n    if (to >= 0 && (!board[to] || side(board[to]) !== owner)) return visitor(to);\n    return false;\n  }\n  function ray(r,c,dr,dc) {\n    for (let at = cell(r,c); at >= 0; at = cell(r,c)) {\n      if (square(r,c)) return true;\n      if (board[at]) break;\n      r += dr;\n      c += dc;\n    }\n    return false;\n  }\n  switch (kind(piece)) {\n    case \"P\": {\n      const r = row + (owner ? 1 : -1);\n      if (!attacks) {\n        const forward = cell(r,col);\n        if (forward >= 0 && !board[forward] && visitor(forward)) return true;\n      }\n      return [-1,1].some(dc => {\n        const to = cell(r,col + dc);\n        return to >= 0 && (attacks || board[to] && side(board[to]) !== owner) && visitor(to);\n      });\n    }\n    case \"C\": return DIAG.some(([r,c]) => ray(row+r,col+c,r,c));\n    case \"R\": return ORTH.some(([r,c]) => ray(row+r,col+c,r,c));\n    case \"G\": return GIRAFFE.some(([r,c]) => square(row+r,col+c));\n    case \"L\": return LION.some(([r,c]) => square(row+r,col+c));\n    case \"K\": return ADJ.some(([r,c]) => square(row+r,col+c) || leap && square(row+2*r,col+2*c));\n    case \"A\": return DIAG.some(([r,c]) => {\n      const rr = row+r;\n      const cc = col+c;\n      const hinge = cell(rr,cc);\n      return square(rr,cc) || hinge >= 0 && !board[hinge] &&\n        (ray(rr+r,cc,r,0) || ray(rr,cc+c,0,c));\n    });\n    case \"U\": return KNIGHT.some(([r,c]) => {\n      const rr = row+r;\n      const cc = col+c;\n      const hinge = cell(rr,cc);\n      const dr = Math.sign(r);\n      const dc = Math.sign(c);\n      return square(rr,cc) || hinge >= 0 && !board[hinge] && ray(rr+dr,cc+dc,dr,dc);\n    });\n  }\n  return false;\n}\n\nfunction attacked(board, target, owner, leap) {\n  for (let at = 0; at < board.length; at++) {\n    if (board[at] && side(board[at]) === owner && visitMoves(board, at, leap, true, to => to === target)) return true;\n  }\n  return false;\n}\n\nfunction inCheck(state) {\n  return attacked(state.board, state.board.indexOf(state.seat + \"K\"), 1-state.seat, state.leaps[1-state.seat]);\n}\n\nfunction legalMoves(state, firstOnly = false) {\n  if (state.ending) return [];\n  const { seat, leaps } = state;\n  const board = state.board.slice();\n  const king = board.indexOf(seat + \"K\");\n  const legal = [];\n  for (let from = 0; from < board.length; from++) {\n    const piece = board[from];\n    if (!piece || side(piece) !== seat) continue;\n    const kingMove = kind(piece) === \"K\";\n    if (visitMoves(board, from, leaps[seat], false, to => {\n      const taken = board[to];\n      if (kind(taken) === \"K\") return false;\n      board[from] = \"\";\n      board[to] = piece;\n      const safe = !attacked(board, kingMove ? to : king, 1-seat, leaps[1-seat]);\n      board[to] = taken;\n      board[from] = piece;\n      if (safe) legal.push({ from, to });\n      return safe && firstOnly;\n    })) break;\n  }\n  return legal;\n}\n\nconst promotion = file => file === 5 || file === 6 ? \"A\" : BACK[file];\nconst promotesOn = (piece, to) => kind(piece) === \"P\" && (to < SIZE || to >= SIZE * (SIZE - 1));\nconst positionKey = state => [state.seat, ...state.leaps.map(Number), ...state.board.map(piece => {\n  if (!piece) return \"-\";\n  return side(piece) === 0 ? kind(piece) : kind(piece).toLowerCase();\n})].join(\"\");\n\nfunction advance(state, move) {\n  const { from, to } = move;\n  const { seat } = state;\n  const board = state.board.slice();\n  const piece = board[from];\n  const captured = board[to];\n  const pawn = kind(piece) === \"P\";\n  const promotes = promotesOn(piece, to);\n  const leaps = state.leaps.slice();\n  if (kind(piece) === \"K\") leaps[seat] = false;\n  board[from] = \"\";\n  board[to] = promotes ? seat + promotion(to % SIZE) : piece;\n  const irreversible = Boolean(captured) || pawn || leaps[seat] !== state.leaps[seat];\n  const next = {\n    board, seat: 1-seat, leaps, quiet: irreversible ? 0 : state.quiet + 1,\n    history: irreversible ? [] : [...state.history, positionKey(state)],\n    last: { from, to, piece, captured, promoted: promotes ? board[to] : \"\" }, ending: null,\n  };\n  if (!legalMoves(next, true).length) {\n    next.ending = { reason: inCheck(next) ? \"mate\" : \"stalemate\", winner: seat };\n  } else if (state.board.filter(code => code && side(code) === seat).length === 1) {\n    next.ending = board.filter(Boolean).length === 2 ? { reason: \"mutual\", winner: null } : { reason: \"bare\", winner: 1-seat };\n  } else if (board.filter(Boolean).length === 2) {\n    next.ending = { reason: \"mutual\", winner: null };\n  } else if (board.filter(code => code && side(code) === next.seat).length === 1) {\n    const lastRival = board.findIndex(code => code && side(code) === seat && kind(code) !== \"K\");\n    if (board.filter(Boolean).length !== 3 || !legalMoves(next).some(move => move.to === lastRival)) {\n      next.ending = { reason: \"bare\", winner: seat };\n    }\n  }\n  if (!next.ending) {\n    const key = positionKey(next);\n    if (next.history.filter(prior => prior === key).length >= 2) next.ending = { reason: \"repetition\", winner: null };\n  }\n  if (!next.ending && next.quiet >= 100) next.ending = { reason: \"quiet\", winner: null };\n  return next;\n}\n\nfunction result(state, ctx) {\n  if (!state.ending) return { state, turn: [ctx.players[state.seat].id] };\n  const { winner } = state.ending;\n  const humans = ctx.players.filter(player => player.kind === \"human\" && player.active !== false);\n  const winnerId = winner === null ? null : ctx.players[winner].id;\n  const recipients = humans.some(player => player.id === winnerId) ? [winnerId] : humans.map(player => player.id);\n  const payouts = Object.fromEntries(humans.map(player => [player.id, 0]));\n  recipients.forEach((id, index) => {\n    payouts[id] = Math.floor(ctx.pot / recipients.length) + Number(index < ctx.pot % recipients.length);\n  });\n  return { state, turn: null, payouts, outcome: winnerId === null ? { kind: \"draw\" } : { kind: \"win\", winner_ids: [winnerId] } };\n}\n\nconst game = {\n  newMatch(ctx) {\n    if (ctx.players.length !== 2) throw new InvalidMove(\"Grande Acedrex needs two players.\");\n    return result(opening(), ctx);\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.ending || ctx.players[state.seat].id !== playerId || !move || Object.keys(move).length !== 2 ||\n        !legalMoves(state).some(legal => legal.from === move.from && legal.to === move.to)) {\n      throw new InvalidMove(\"Choose a legal move.\");\n    }\n    return result(advance(state, move), ctx);\n  },\n  viewFor(state, playerId, ctx) {\n    return {\n      board: state.board, seat: state.seat, leaps: state.leaps, last: state.last,\n      ending: state.ending, check: !state.ending && inCheck(state),\n      legal: playerId === ctx.players[state.seat].id ? legalMoves(state) : [],\n    };\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal.length ? legal[Math.floor(ctx.random() * legal.length)] : null;\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const { board, seat } = state;\n    let best = null;\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const { from, to } = move;\n      const piece = board[from];\n      const target = board[to];\n      const progress = seat ? Math.floor(to / SIZE) : SIZE - 1 - Math.floor(to / SIZE);\n      const center = 11 - Math.abs(5.5 - to % SIZE) - Math.abs(5.5 - Math.floor(to / SIZE));\n      const landed = promotesOn(piece, to) ? seat + promotion(to % SIZE) : piece;\n      const value = material[kind(landed)];\n      board[to] = landed;\n      board[from] = \"\";\n      const exposed = attacked(board, to, 1-seat, state.leaps[1-seat]);\n      const checking = attacked(board, board.indexOf((1-seat) + \"K\"), seat, state.leaps[seat] && kind(piece) !== \"K\");\n      board[from] = piece;\n      board[to] = target;\n      const score = 6 * (material[kind(target)] || 0) - (exposed ? 4 * value : 0) +\n        (kind(piece) === \"P\" ? (progress === 11 ? 40 : progress * 0.7) : center * 0.25) +\n        (checking ? 1.8 : 0) + ctx.random() * 2;\n      if (score > bestScore) {\n        best = move;\n        bestScore = score;\n      }\n    }\n    return best;\n  },\n};\r\n\r\n\r\n\r\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -34,14 +34,14 @@
     },
     "boards": [
       {
+        "background_asset": "folio",
+        "color": "#f6dfb0",
+        "height": 772,
         "id": "folio",
         "kind": "zone",
-        "x": 0,
-        "y": 0,
         "width": 628,
-        "height": 772,
-        "color": "#f6dfb0",
-        "background_asset": "folio"
+        "x": 0,
+        "y": 0
       }
     ],
     "piece_types": {
@@ -83,25 +83,24 @@
         "width": 46,
         "height": 46,
         "color": "#00000000",
-        "border_color": "#fcedb3"
+        "border_color": "#ffe080"
       },
       "gem": {
         "shape": "circle",
-        "width": 11,
-        "height": 11,
-        "color": "#e8bd6d",
-        "border_color": "#433252"
+        "width": 15,
+        "height": 15,
+        "color": "#ffe080",
+        "border_color": "#34233d"
       },
       "guidePanel": {
         "shape": "rect",
         "width": 576,
-        "height": 576,
+        "height": 550,
         "color": "#f5dfb5",
         "border_color": "#924e60"
       }
     },
     "strings": {
-      "title": "Grande Acedrex",
       "indigo": "Indigo",
       "madder": "Madder",
       "turn": "{name} to move",
@@ -115,11 +114,10 @@
       "capture_at": "Capture on {square}",
       "move_at": "Move to {square}",
       "piece_at": "{piece} on {square}",
-      "choose_target": "Choose a target from {square}",
+      "choose_target": "Choose a marked square from {square}",
       "choose_piece": "Touch a marked piece to move",
       "last": "Last move  {from} → {to}",
       "promotion": "Pawn promotes to {piece}",
-      "edition": "Alfonso X · Libro de los Juegos",
       "guide": "Piece guide",
       "hide": "Close guide",
       "clear": "Clear selection",
@@ -140,7 +138,12 @@
       "hint_A": "One diagonal step, then outward straight.",
       "hint_U": "Knight leap, then outward diagonally.",
       "server_two_players": "Grande Acedrex needs two players.",
-      "server_legal_move": "Choose a legal move."
+      "server_legal_move": "Choose a legal move.",
+      "your_turn": "Your turn · {name}",
+      "board_piece": "{side} {piece} on {square}",
+      "last_capture": "{from} → {to} · took {piece}",
+      "ended": "Match ended",
+      "replay": "Match replay"
     },
     "assets": {
       "folio": {
@@ -246,7 +249,7 @@
         "height": 64
       }
     },
-    "ui_code": "const WORDS = {\"title\":\"Grande Acedrex\",\"indigo\":\"Indigo\",\"madder\":\"Madder\",\"turn\":\"{name} to move\",\"check\":\"{name} is in check\",\"mate\":\"{name} wins by checkmate\",\"stalemate\":\"{name} wins by stalemate\",\"bare\":\"{name} wins by baring the king\",\"mutual\":\"Draw · bare kings\",\"repetition\":\"Draw · threefold repetition\",\"quiet\":\"Draw · fifty-move rule\",\"capture_at\":\"Capture on {square}\",\"move_at\":\"Move to {square}\",\"piece_at\":\"{piece} on {square}\",\"choose_target\":\"Choose a target from {square}\",\"choose_piece\":\"Touch a marked piece to move\",\"last\":\"Last move  {from} → {to}\",\"promotion\":\"Pawn promotes to {piece}\",\"edition\":\"Alfonso X · Libro de los Juegos\",\"guide\":\"Piece guide\",\"hide\":\"Close guide\",\"clear\":\"Clear selection\",\"R\":\"Rook\",\"K\":\"King\",\"P\":\"Pawn\",\"L\":\"Lion\",\"G\":\"Giraffe\",\"C\":\"Cockatrice\",\"A\":\"Aanca\",\"U\":\"Unicornio\",\"hint_R\":\"Slides along ranks or files.\",\"hint_K\":\"One step. Can leap two on its first move.\",\"hint_P\":\"Step forward; capture diagonally.\",\"hint_L\":\"Leaps 3 straight or 3 by 1.\",\"hint_G\":\"Leaps 3 by 2.\",\"hint_C\":\"Slides along diagonals.\",\"hint_A\":\"One diagonal step, then outward straight.\",\"hint_U\":\"Knight leap, then outward diagonally.\",\"server_two_players\":\"Grande Acedrex needs two players.\",\"server_legal_move\":\"Choose a legal move.\"};\nconst FILES = \"abcdefghijkl\";\nconst STEP = 48;\nconst origin = { x: 26, y: 118 };\nconst nameOf = at => FILES[at % 12] + (12 - Math.floor(at / 12));\n\nconst gameUI = {\n  reduce(message, localState) {\n    const envelope = message.state_changed || message;\n    const view = envelope.view || {};\n    const strings = { ...WORDS, ...(envelope.strings || {}) };\n    const t = (key, args = {}) => (strings[key] || key).replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const active = envelope.status === \"ongoing\" && !envelope.replay && Number.isInteger(envelope.acting_for_player_index);\n    const legal = active ? view.legal || [] : [];\n    const sources = new Set(legal.map(move => move.from));\n    const stamp = envelope.move_count ?? 0;\n    const flipped = envelope.my_player_index === 1;\n    const position = at => {\n      const cell = flipped ? 143-at : at;\n      return { x: origin.x + (cell % 12 + .5) * STEP, y: origin.y + (Math.floor(cell / 12) + .5) * STEP };\n    };\n    const event = message.event?.type === \"tap\" ? String(message.event.id) : \"\";\n    let picked = localState?.stamp === stamp && sources.has(localState.picked) ? localState.picked : null;\n    let inspected = localState?.stamp === stamp ? localState.inspected : null;\n    let guide = Boolean(localState?.guide);\n    if (event === \"guide\") guide = !guide;\n    if (event === \"clear\") { picked = null; inspected = null; }\n    const tap = /^cell-(\\d+)$/.exec(event);\n    const tapped = tap ? Number(tap[1]) : null;\n    const make_move = tapped === null ? null : legal.find(move => move.from === picked && move.to === tapped);\n    if (tapped !== null && !make_move) {\n      picked = sources.has(tapped) && tapped !== picked ? tapped : null;\n      inspected = view.board?.[tapped] ? tapped : null;\n    }\n\n    const scene = { pieces: [], labels: [], targets: [], controls: [] };\n    const piece = (id, type, point, extra = {}) => scene.pieces.push({\n      id, type, position: point, board: \"folio\", actions: [], ...extra,\n    });\n    const label = (id, text, x, y, font_size, color = \"#352236\") => scene.labels.push({ id, text, x, y, font_size, color });\n    const control = (id, label) => scene.controls.push({ id, kind: \"button\", label });\n    const colors = [\"#2d4158\", \"#782a45\"];\n    const board = view.board || [];\n    const destinations = new Set(legal.filter(move => move.from === picked).map(move => move.to));\n    const movable = at => sources.has(at);\n    const selectedPiece = board[picked ?? inspected];\n    const faction = seat => t(seat === 1 ? \"madder\" : \"indigo\");\n\n    label(\"title\", t(\"title\"), 24, 18, 41);\n    let status = t(\"turn\", { name: faction(view.seat) });\n    if (view.ending) status = view.ending.winner === null ? t(view.ending.reason) :\n      t(view.ending.reason, { name: faction(view.ending.winner) });\n    else if (view.check) status = t(\"check\", { name: faction(view.seat) });\n    label(\"status\", status, 26, 62, 29, view.ending ? \"#5b2a50\" : colors[view.seat]);\n\n    for (let i = 0; i < 12; i++) {\n      label(\"file-\" + i, FILES[flipped ? 11-i : i], origin.x + i * STEP + 19, 94, 21, \"#704859\");\n      label(\"rank-\" + i, String(flipped ? i+1 : 12-i), 2, origin.y + i * STEP + 14, 18, \"#704859\");\n    }\n    for (let at = 0; at < board.length; at++) {\n      const code = board[at];\n      const point = position(at);\n      const target = destinations.has(at);\n      const selected = picked === at;\n      const checking = view.check && code === view.seat + \"K\";\n      const last = view.last && (view.last.from === at || view.last.to === at);\n      if (last || checking || selected) {\n        piece(\"ink-\" + at, selected ? \"selected\" : checking ? \"danger\" : \"trail\", point);\n      }\n      if (code) piece(\"seal-\" + at, \"seal\", point, { asset: code, aria_label: t(code[1]) });\n      if (target) piece(\"dot-\" + at, code ? \"capture\" : \"dot\", point);\n      if (code || target) {\n        const description = target ? t(code ? \"capture_at\" : \"move_at\", { square: nameOf(at) })\n          : t(\"piece_at\", { piece: t(code[1]), square: nameOf(at) });\n        scene.targets.push({\n          id: \"cell-\" + at, board: \"folio\", position: point, color: \"#ffcf7800\", aria_label: description,\n          hit_area: { x: -24, y: -24, width: 48, height: 48 },\n        });\n      }\n      if (picked === null && movable(at)) piece(\"gem-\" + at, \"gem\", { x: point.x + 17, y: point.y + 16 });\n    }\n\n    const last = view.last;\n    const footer = picked !== null ? t(\"choose_target\", { square: nameOf(picked) }) :\n      last ? t(\"last\", { from: nameOf(last.from), to: nameOf(last.to) }) : t(\"choose_piece\");\n    label(\"instruction\", footer, 25, 700, 26, \"#442643\");\n    if (selectedPiece) label(\"hint\", t(\"hint_\" + selectedPiece[1]), 25, 729, 22, \"#60364d\");\n    else if (last?.promoted) label(\"promotion\", t(\"promotion\", { piece: t(last.promoted[1]) }), 25, 729, 22, \"#60364d\");\n    else label(\"edition\", t(\"edition\"), 25, 729, 21, \"#60364d\");\n    control(\"guide\", t(guide ? \"hide\" : \"guide\"));\n    if (picked !== null || inspected !== null) control(\"clear\", t(\"clear\"));\n    if (guide) {\n      \"RKPLGCAU\".split(\"\").forEach((key, i) => {\n        const row = i % 4;\n        const col = Math.floor(i/4);\n        const x = 40 + 282*col;\n        const y = 216 + 98*row;\n        piece(\"guide-seal-\" + key, \"seal\", { x: x + 17, y: y + 17 }, { asset: \"0\" + key });\n        label(\"guide-title-\" + key, t(key), x + 48, y, 25);\n        const hint = t(\"hint_\" + key);\n        label(\"guide-hint-\" + key, hint, x, y + 43, Math.min(17, 425 / hint.length));\n      });\n      scene.targets = [];\n      scene.pieces = [ { id: \"guide-panel\", type: \"guidePanel\", board: \"folio\",\n        position: { x: 314, y: 404 }, actions: [] }, ...scene.pieces.filter(({ id }) => id.startsWith(\"guide-\")) ];\n      scene.labels = scene.labels.filter(({ id }) => id === \"title\" || id === \"status\" || id.startsWith(\"guide-\"));\n    }\n    return { scene, local_state: { stamp, picked: make_move ? null : picked, inspected, guide }, ...(make_move ? { make_move } : {}) };\n  },\n};\r\n"
+    "ui_code": "const WORDS = {\"A\":\"Aanca\",\"C\":\"Cockatrice\",\"G\":\"Giraffe\",\"K\":\"King\",\"L\":\"Lion\",\"P\":\"Pawn\",\"R\":\"Rook\",\"U\":\"Unicornio\",\"bare\":\"{name} wins by baring the king\",\"capture_at\":\"Capture on {square}\",\"check\":\"{name} is in check\",\"choose_piece\":\"Touch a marked piece to move\",\"choose_target\":\"Choose a marked square from {square}\",\"clear\":\"Clear selection\",\"guide\":\"Piece guide\",\"hide\":\"Close guide\",\"hint_A\":\"One diagonal step, then outward straight.\",\"hint_C\":\"Slides along diagonals.\",\"hint_G\":\"Leaps 3 by 2.\",\"hint_K\":\"One step. Can leap two on its first move.\",\"hint_L\":\"Leaps 3 straight or 3 by 1.\",\"hint_P\":\"Step forward; capture diagonally.\",\"hint_R\":\"Slides along ranks or files.\",\"hint_U\":\"Knight leap, then outward diagonally.\",\"indigo\":\"Indigo\",\"last\":\"Last move  {from} → {to}\",\"madder\":\"Madder\",\"mate\":\"{name} wins by checkmate\",\"move_at\":\"Move to {square}\",\"mutual\":\"Draw · bare kings\",\"piece_at\":\"{piece} on {square}\",\"promotion\":\"Pawn promotes to {piece}\",\"quiet\":\"Draw · fifty-move rule\",\"repetition\":\"Draw · threefold repetition\",\"server_legal_move\":\"Choose a legal move.\",\"server_two_players\":\"Grande Acedrex needs two players.\",\"stalemate\":\"{name} wins by stalemate\",\"turn\":\"{name} to move\",\"your_turn\":\"Your turn · {name}\",\"board_piece\":\"{side} {piece} on {square}\",\"last_capture\":\"{from} → {to} · took {piece}\",\"ended\":\"Match ended\",\"replay\":\"Match replay\"};\nconst FILES = \"abcdefghijkl\";\nconst STEP = 48;\nconst origin = { x: 26, y: 118 };\nconst nameOf = at => FILES[at % 12] + (12 - Math.floor(at / 12));\nconst squareOf = (id, prefix) => {\n  const match = new RegExp(\"^\" + prefix + \"-(\\\\d+)$\").exec(id);\n  return match ? Number(match[1]) : null;\n};\n\nconst gameUI = {\n  reduce(message, localState) {\n    const envelope = message.state_changed || message;\n    const view = envelope.view || {};\n    const strings = { ...WORDS, ...(envelope.strings || {}) };\n    const t = (key, args = {}) => (strings[key] || key).replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const active = envelope.status === \"ongoing\" && !envelope.replay &&\n      envelope.acting_for_player_index === view.seat && Number.isInteger(view.seat) && !view.ending;\n    const legal = active ? view.legal || [] : [];\n    const sources = new Set(legal.map(move => move.from));\n    const stamp = envelope.move_count ?? 0;\n    const flipped = envelope.my_player_index === 1;\n    const position = at => {\n      const cell = flipped ? 143 - at : at;\n      return { x: origin.x + (cell % 12 + .5) * STEP, y: origin.y + (Math.floor(cell / 12) + .5) * STEP };\n    };\n    const event = message.event;\n    const tap = event?.type === \"tap\" ? String(event.id) : \"\";\n    const reviewingSelection = active && localState?.stamp === stamp;\n    let picked = reviewingSelection && sources.has(localState.picked) ? localState.picked : null;\n    let inspected = reviewingSelection ? localState.inspected : null;\n    let guide = Boolean(localState?.guide);\n    let make_move = null;\n    if (tap === \"guide\") guide = !guide;\n    if (tap === \"clear\") { picked = null; inspected = null; }\n    if (active && !guide) {\n      if (event?.type === \"drop\" && squareOf(event.piece_id ?? event.id, \"seal\") === picked && picked !== null) {\n        const to = squareOf(event.target_id, \"cell\");\n        make_move = legal.find(move => move.from === picked && move.to === to);\n        picked = null;\n        inspected = null;\n      } else {\n        const from = squareOf(tap, \"seal\");\n        const to = squareOf(tap, \"cell\");\n        if (to !== null) make_move = legal.find(move => move.from === picked && move.to === to);\n        if (from !== null && view.board?.[from]) {\n          const deselect = inspected === from;\n          picked = !deselect && sources.has(from) ? from : null;\n          inspected = deselect ? null : from;\n        }\n        if (make_move) { picked = null; inspected = null; }\n      }\n    }\n\n    const scene = { pieces: [], labels: [], targets: [], controls: [] };\n    const piece = (id, type, point, extra = {}) => scene.pieces.push({\n      id, type, position: point, board: \"folio\", actions: [], ...extra,\n    });\n    const label = (id, text, x, y, size, color = \"#352236\", width = 576) => {\n      const relativeWidth = envelope.locale === \"zh\" ? 1 : .64;\n      scene.labels.push({ id, text, x, y, font_size: Math.min(size, width / (relativeWidth * text.length)), color });\n    };\n    const control = (id, label) => scene.controls.push({ id, kind: \"button\", label });\n    const colors = [\"#2d4158\", \"#782a45\"];\n    const board = view.board || [];\n    const destinations = new Set(legal.filter(move => move.from === picked).map(move => move.to));\n    const moveTargets = [...destinations].map(at => \"cell-\" + at);\n    const selectedPiece = board[picked ?? inspected];\n    const faction = seat => t(seat === 1 ? \"madder\" : \"indigo\");\n\n    let status = t(\"turn\", { name: faction(view.seat) });\n    if (view.ending) {\n      status = view.ending.winner === null ? t(view.ending.reason) :\n        t(view.ending.reason, { name: faction(view.ending.winner) });\n    } else if (envelope.replay) status = t(\"replay\");\n    else if (envelope.status !== \"ongoing\") status = t(\"ended\");\n    else if (active) status = t(\"your_turn\", { name: faction(view.seat) });\n    label(\"status\", status, 26, 17, 37, view.ending ? \"#5b2a50\" : colors[view.seat]);\n\n    const last = view.last;\n    if (last) {\n      const squares = { from: nameOf(last.from), to: nameOf(last.to) };\n      const feedback = last.captured ? t(\"last_capture\", { ...squares, piece: t(last.captured[1]) }) : t(\"last\", squares);\n      label(\"last-move\", feedback, 26, 61, 26, \"#442643\");\n    }\n\n    for (let i = 0; i < 12; i++) {\n      label(\"file-\" + i, FILES[flipped ? 11 - i : i], origin.x + i * STEP + 19, 94, 21, \"#704859\");\n      label(\"rank-\" + i, String(flipped ? i + 1 : 12 - i), 2, origin.y + i * STEP + 14, 18, \"#704859\");\n    }\n    for (let at = 0; at < board.length; at++) {\n      const code = board[at];\n      const point = position(at);\n      const target = destinations.has(at);\n      const selected = picked === at;\n      const checking = view.check && code === view.seat + \"K\";\n      const trail = last && (last.from === at || last.to === at);\n      if (trail || checking || selected || inspected === at) {\n        piece(\"ink-\" + at, checking ? \"danger\" : selected || inspected === at ? \"selected\" : \"trail\", point);\n      }\n      if (code) {\n        const name = t(\"board_piece\", { side: faction(Number(code[0])), piece: t(code[1]), square: nameOf(at) });\n        piece(\"seal-\" + at, \"seal\", point, {\n          asset: code, aria_label: name,\n          actions: selected ? [\"tap\", \"move\"] : active && !target ? [\"tap\"] : [],\n          ...(selected ? { selected: true, move_targets: moveTargets } : {}),\n        });\n      }\n      if (target) {\n        piece(\"dot-\" + at, code ? \"capture\" : \"dot\", point);\n        scene.targets.push({\n          id: \"cell-\" + at, board: \"folio\", position: point, color: \"#ffcf7800\",\n          aria_label: t(code ? \"capture_at\" : \"move_at\", { square: nameOf(at) }),\n          hit_area: { x: -24, y: -24, width: 48, height: 48 },\n        });\n      }\n      if (!selected && sources.has(at)) piece(\"gem-\" + at, \"gem\", { x: point.x + 16, y: point.y + 16 });\n    }\n\n    const footer = selectedPiece ? t(\"piece_at\", { piece: t(selectedPiece[1]), square: nameOf(picked ?? inspected) }) :\n      picked === null && active ? t(\"choose_piece\") : \"\";\n    const detail = picked !== null ? t(\"choose_target\", { square: nameOf(picked) }) :\n      selectedPiece ? t(\"hint_\" + selectedPiece[1]) : \"\";\n    if (footer) label(\"instruction\", footer, 26, 700, 27, \"#352236\", view.check ? 280 : 576);\n    if (detail) label(\"hint\", detail, 26, 732, 24);\n    if (view.check && !view.ending) label(\"check\", t(\"check\", { name: faction(view.seat) }), 320, 700, 25, \"#782a45\", 278);\n    if (last?.promoted && !detail) label(\"promotion\", t(\"promotion\", { piece: t(last.promoted[1]) }), 26, 732, 24);\n    control(\"guide\", t(guide ? \"hide\" : \"guide\"));\n    if (!guide && inspected !== null) control(\"clear\", t(\"clear\"));\n\n    if (guide) {\n      \"RKPLGCAU\".split(\"\").forEach((key, i) => {\n        const x = 42 + 282 * Math.floor(i / 4);\n        const y = 170 + 117 * (i % 4);\n        piece(\"guide-seal-\" + key, \"seal\", { x: x + 22, y: y + 22 }, { asset: \"0\" + key });\n        label(\"guide-title-\" + key, t(key), x + 52, y + 5, 27, \"#352236\", 212);\n        const words = t(\"hint_\" + key).split(\" \");\n        const cut = words.reduce((best, _, index) =>\n          Math.abs(words.slice(0, index).join(\" \").length - words.slice(index).join(\" \").length) <\n          Math.abs(words.slice(0, best).join(\" \").length - words.slice(best).join(\" \").length) ? index : best, 0);\n        const lines = cut ? [words.slice(0, cut).join(\" \"), words.slice(cut).join(\" \")] : [words.join(\" \")];\n        lines.forEach((line, j) => label(\"guide-hint-\" + key + \"-\" + j, line, x, y + 50 + j * 24, 22, \"#60364d\", 247));\n      });\n      scene.targets = [];\n      scene.pieces = [{ id: \"guide-panel\", type: \"guidePanel\", board: \"folio\",\n        position: { x: 314, y: 404 }, actions: [] }, ...scene.pieces.filter(({ id }) => id.startsWith(\"guide-\"))];\n      scene.labels = scene.labels.filter(({ id }) => id === \"status\" || id === \"last-move\" || id.startsWith(\"guide-\"));\n    }\n    return { scene, local_state: { stamp, picked, inspected, guide }, ...(make_move ? { make_move } : {}) };\n  },\n};\n"
   },
   "images": [
     {
@@ -5556,7 +5559,6 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Tippe auf eine markierte Figur und dann auf ein legales Feld. Gewinne mit Matt, Patt oder einem entblößten gegnerischen König. Die Figurenhilfe erklärt die Fabeltiere."
       },
       "client_strings": {
-        "title": "Grande Acedrex",
         "indigo": "Indigo",
         "madder": "Krapprot",
         "turn": "{name} zieht",
@@ -5570,11 +5572,10 @@
         "capture_at": "Auf {square} schlagen",
         "move_at": "Nach {square} ziehen",
         "piece_at": "{piece} auf {square}",
-        "choose_target": "Ziel für {square} wählen",
+        "choose_target": "Wähle ein markiertes Zielfeld ab {square}",
         "choose_piece": "Markierte Figur wählen",
         "last": "Letzter Zug  {from} → {to}",
         "promotion": "Bauer wird zu {piece}",
-        "edition": "Alfons X. · Libro de los Juegos",
         "guide": "Figurenhilfe",
         "hide": "Hilfe schließen",
         "clear": "Auswahl löschen",
@@ -5595,7 +5596,12 @@
         "hint_A": "Diagonal, dann gerade nach außen.",
         "hint_U": "Springer, dann diagonal nach außen.",
         "server_two_players": "Grande Acedrex benötigt zwei Spieler.",
-        "server_legal_move": "Wähle einen gültigen Zug."
+        "server_legal_move": "Wähle einen gültigen Zug.",
+        "your_turn": "Du bist am Zug · {name}",
+        "board_piece": "{side}: {piece} auf {square}",
+        "last_capture": "{from} → {to} · {piece} geschlagen",
+        "ended": "Partie beendet",
+        "replay": "Partiewiedergabe"
       }
     },
     "es": {
@@ -5607,7 +5613,6 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Toca una pieza marcada y una casilla legal. Gana por mate, ahogado o dejando solo al rey rival. Abre la guía para aprender los movimientos de las bestias."
       },
       "client_strings": {
-        "title": "Grande Acedrex",
         "indigo": "Índigo",
         "madder": "Grana",
         "turn": "Mueve {name}",
@@ -5621,11 +5626,10 @@
         "capture_at": "Capturar en {square}",
         "move_at": "Mover a {square}",
         "piece_at": "{piece} en {square}",
-        "choose_target": "Elige un destino desde {square}",
+        "choose_target": "Elige una casilla marcada desde {square}",
         "choose_piece": "Toca una pieza marcada",
         "last": "Última jugada  {from} → {to}",
         "promotion": "El peón se convierte en {piece}",
-        "edition": "Alfonso X · Libro de los Juegos",
         "guide": "Guía de piezas",
         "hide": "Cerrar guía",
         "clear": "Quitar selección",
@@ -5646,7 +5650,12 @@
         "hint_A": "Un paso diagonal; luego recto hacia fuera.",
         "hint_U": "Salto de caballo; luego diagonal.",
         "server_two_players": "Grande Acedrex necesita dos jugadores.",
-        "server_legal_move": "Elige una jugada legal."
+        "server_legal_move": "Elige una jugada legal.",
+        "your_turn": "Tu turno · {name}",
+        "board_piece": "{piece} de {side} en {square}",
+        "last_capture": "{from} → {to} · captura de {piece}",
+        "ended": "Partida terminada",
+        "replay": "Repetición de la partida"
       }
     },
     "fr": {
@@ -5658,7 +5667,6 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Touchez une pièce marquée puis une case légale. Gagnez par mat, pat ou roi adverse dépouillé. Le guide explique la marche des bêtes."
       },
       "client_strings": {
-        "title": "Grande Acedrex",
         "indigo": "Indigo",
         "madder": "Garance",
         "turn": "À {name} de jouer",
@@ -5672,11 +5680,10 @@
         "capture_at": "Prendre en {square}",
         "move_at": "Aller en {square}",
         "piece_at": "{piece} en {square}",
-        "choose_target": "Destination depuis {square}",
+        "choose_target": "Choisissez une case marquée depuis {square}",
         "choose_piece": "Touchez une pièce marquée",
         "last": "Dernier coup  {from} → {to}",
         "promotion": "Le pion devient {piece}",
-        "edition": "Alphonse X · Libro de los Juegos",
         "guide": "Guide des pièces",
         "hide": "Fermer le guide",
         "clear": "Effacer la sélection",
@@ -5697,7 +5704,12 @@
         "hint_A": "Un pas diagonal puis droit vers l’extérieur.",
         "hint_U": "Saut de cavalier puis diagonal.",
         "server_two_players": "Grande Acedrex requiert deux joueurs.",
-        "server_legal_move": "Choisissez un coup autorisé."
+        "server_legal_move": "Choisissez un coup autorisé.",
+        "your_turn": "À vous · {name}",
+        "board_piece": "{piece} du camp {side} en {square}",
+        "last_capture": "{from} → {to} · prise de {piece}",
+        "ended": "Partie terminée",
+        "replay": "Relecture de la partie"
       }
     },
     "pt": {
@@ -5709,7 +5721,6 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "Toque numa peça marcada e numa casa permitida. Vença por mate, afogamento ou deixando o rei rival sozinho. O guia explica os movimentos das feras."
       },
       "client_strings": {
-        "title": "Grande Acedrex",
         "indigo": "Índigo",
         "madder": "Garança",
         "turn": "Vez de {name}",
@@ -5723,11 +5734,10 @@
         "capture_at": "Capturar em {square}",
         "move_at": "Mover para {square}",
         "piece_at": "{piece} em {square}",
-        "choose_target": "Escolha o destino desde {square}",
+        "choose_target": "Escolha uma casa marcada a partir de {square}",
         "choose_piece": "Toque numa peça marcada",
         "last": "Última jogada  {from} → {to}",
         "promotion": "Peão vira {piece}",
-        "edition": "Afonso X · Libro de los Juegos",
         "guide": "Guia das peças",
         "hide": "Fechar guia",
         "clear": "Limpar seleção",
@@ -5748,7 +5758,12 @@
         "hint_A": "Um passo diagonal e depois reto para fora.",
         "hint_U": "Salto de cavalo e depois em diagonal.",
         "server_two_players": "Grande Acedrex precisa de dois jogadores.",
-        "server_legal_move": "Escolha uma jogada válida."
+        "server_legal_move": "Escolha uma jogada válida.",
+        "your_turn": "Sua vez · {name}",
+        "board_piece": "{piece} de {side} em {square}",
+        "last_capture": "{from} → {to} · capturou {piece}",
+        "ended": "Partida encerrada",
+        "replay": "Repetição da partida"
       }
     },
     "zh": {
@@ -5760,7 +5775,6 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "先点有金点的棋子，再点合法落点。将死、逼和或只留下对方的王即可获胜。在指南中查看异兽走法。"
       },
       "client_strings": {
-        "title": "阿方索大棋",
         "indigo": "靛蓝方",
         "madder": "茜红方",
         "turn": "轮到{name}",
@@ -5774,11 +5788,10 @@
         "capture_at": "在{square}吃子",
         "move_at": "走到{square}",
         "piece_at": "{piece}在{square}",
-        "choose_target": "选择从{square}走到哪里",
+        "choose_target": "选择从 {square} 出发的标记目标格",
         "choose_piece": "点按标记棋子",
         "last": "上一步  {from} → {to}",
         "promotion": "兵升变为{piece}",
-        "edition": "阿方索十世 · 游戏之书",
         "guide": "走法指南",
         "hide": "关闭指南",
         "clear": "取消选择",
@@ -5799,7 +5812,12 @@
         "hint_A": "斜走一格，可接着向外直走。",
         "hint_U": "先走马步，可接着向外斜走。",
         "server_two_players": "大国际象棋需要两名玩家。",
-        "server_legal_move": "请选择合法走法。"
+        "server_legal_move": "请选择合法走法。",
+        "your_turn": "轮到你了 · {name}",
+        "board_piece": "{side}方的{piece}在{square}",
+        "last_capture": "{from} → {to} · 吃掉{piece}",
+        "ended": "对局已结束",
+        "replay": "对局回放"
       }
     },
     "hi": {
@@ -5811,7 +5829,6 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "चिह्नित गोटी और फिर मान्य खाना छुएँ। मात, गतिरोध या विरोधी राजा को अकेला करके जीतें। जीवों की चाल के लिए मार्गदर्शिका खोलें।"
       },
       "client_strings": {
-        "title": "ग्रांदे असेद्रेक",
         "indigo": "नील",
         "madder": "मजीठ",
         "turn": "{name} की चाल",
@@ -5825,11 +5842,10 @@
         "capture_at": "{square} पर काटें",
         "move_at": "{square} पर जाएँ",
         "piece_at": "{square} पर {piece}",
-        "choose_target": "{square} से मंज़िल चुनें",
+        "choose_target": "{square} से कोई चिह्नित खाना चुनें",
         "choose_piece": "चिह्नित गोटी छुएँ",
         "last": "पिछली चाल  {from} → {to}",
         "promotion": "प्यादा {piece} बना",
-        "edition": "अल्फोंसो दसवें · खेलों की किताब",
         "guide": "गोटी मार्गदर्शिका",
         "hide": "मार्गदर्शिका बंद करें",
         "clear": "चयन हटाएँ",
@@ -5850,7 +5866,12 @@
         "hint_A": "एक तिरछा कदम, फिर सीधा बाहर।",
         "hint_U": "घोड़े की छलाँग, फिर तिरछा बाहर।",
         "server_two_players": "ग्रांदे असेद्रेक्स में दो खिलाड़ी चाहिए।",
-        "server_legal_move": "एक वैध चाल चुनें।"
+        "server_legal_move": "एक वैध चाल चुनें।",
+        "your_turn": "आपकी बारी · {name}",
+        "board_piece": "{square} पर {side} पक्ष का {piece}",
+        "last_capture": "{from} → {to} · {piece} मारा गया",
+        "ended": "मैच समाप्त",
+        "replay": "मैच का पुनर्प्रदर्शन"
       }
     },
     "ar": {
@@ -5862,7 +5883,6 @@
         "Touch a marked piece, then a legal square. Checkmate, stalemate, or leave the rival king alone to win. Open Piece guide to learn how the medieval beasts move.": "المس قطعة مميزة ثم خانة قانونية. فُز بالمات أو الجمود أو ترك الملك المنافس وحيداً. افتح الدليل لتتعرف إلى حركات الوحوش."
       },
       "client_strings": {
-        "title": "الشطرنج الكبير",
         "indigo": "النيلي",
         "madder": "الفوّي",
         "turn": "دور {name}",
@@ -5876,11 +5896,10 @@
         "capture_at": "أسر في {square}",
         "move_at": "تحرك إلى {square}",
         "piece_at": "{piece} في {square}",
-        "choose_target": "اختر هدفاً من {square}",
+        "choose_target": "اختر مربعًا مميزًا للانتقال إليه من {square}",
         "choose_piece": "المس قطعة مميزة",
         "last": "آخر حركة  {from} → {to}",
         "promotion": "ترقية البيدق إلى {piece}",
-        "edition": "ألفونسو العاشر · كتاب الألعاب",
         "guide": "دليل القطع",
         "hide": "أغلق الدليل",
         "clear": "ألغِ التحديد",
@@ -5901,7 +5920,12 @@
         "hint_A": "خطوة قطرية ثم امتداد مستقيم للخارج.",
         "hint_U": "قفزة حصان ثم امتداد قطري للخارج.",
         "server_two_players": "تحتاج اللعبة إلى لاعبين.",
-        "server_legal_move": "اختر حركة قانونية."
+        "server_legal_move": "اختر حركة قانونية.",
+        "your_turn": "دورك · {name}",
+        "board_piece": "{piece} من فريق {side} على {square}",
+        "last_capture": "{from} ← {to} · أُخذت قطعة {piece}",
+        "ended": "انتهت المباراة",
+        "replay": "إعادة عرض المباراة"
       }
     }
   }

@@ -6602,3 +6602,21 @@ with safe kings, a three-rank promotion zone and its existing impasse and
 fourfold repetition rules. The repair keeps legal choices visible, names
 promotion and drop options, adds last-move notation, corrects White's
 center-square animation, and shows a neutral heading for early endings.
+
+### Grande Acedrex v2
+
+Export [pinned v1](https://buildplay.fun/games/42ac312b-4777-4a33-84b3-9b34179ce735/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code` or
+`assets`. Export `translations.json` without synthesized English. Preserve
+server line endings, end `ui.js` with one LF, and write sorted two-space
+UTF-8 JSON with one final LF. Apply
+[grande-acedrex-v1.patch](grande-acedrex-v1.patch) with `patch -p1` and restore
+the existing assets. The [authoring package](../declarative/grande_acedrex.json)
+includes the repair.
+
+[Cazaux's reconstruction and Golladay's translation](http://history.chess.free.fr/acedrex.htm)
+describe the 12×12 setup and historical piece movements. BuildPlay uses
+the diceless variant, single-step pawns, and its documented win and draw
+conditions. The board shows whose turn it is, keeps the latest move visible,
+and supports moving a selected piece with a tap or drag. The computer scores
+moves using the promoted piece and any remaining king leap.
