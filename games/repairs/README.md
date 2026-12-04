@@ -3,6 +3,19 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Jaipur v3
+
+Export [pinned v2](https://buildplay.fun/games/71a55e91-f9cf-48bd-a53a-ba6a64d6c759/versions/2)
+as `server.js`, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Normalize line endings to LF and
+write sorted two-space UTF-8 JSON with a final LF. Apply
+[jaipur-v2.patch](jaipur-v2.patch) with `patch -p1 --fuzz=0`.
+
+Taking a good from an empty token pile now gets a finite computer-player
+ranking. The turn instructions explain the seven-card hand limit and the
+requirements for exchanges and premium sales in all eight locales.
+[Space Cowboys rules](https://www.spacecowboys-games.com/game/jaipur/)
+
 ### No Thanks! v2
 
 Export [pinned v1](https://buildplay.fun/games/c6544daa-49e9-4dab-91a1-7bf726630cdb/versions/1)
