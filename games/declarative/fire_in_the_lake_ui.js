@@ -121,7 +121,7 @@ const gameUI = {
         mode === 'attack' && sources.has(region) ? source === region ? 'clear_source' : 'attack_from' : null;
       if (action) scene.targets.push({id: 'region_' + region, board: 'table', position,
         aria_label: t(action, {region: access}), hit_area: TARGET,
-        color: source === region ? '#ffd789' : destinations.has(region) ? '#ef9f81' : '#bdecea'});
+        color: source === region ? '#ffd78945' : destinations.has(region) ? '#ef9f8145' : '#bdecea24'});
     });
 
     if (last) {
