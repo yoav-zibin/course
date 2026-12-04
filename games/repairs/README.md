@@ -5201,6 +5201,27 @@ threefold and 50-move draws and a 400-half-move cap. [FIDE Laws of Chess][three-
 [three-minute-chess-v1]: https://buildplay.fun/games/a2e9e477-2404-4ec1-afe0-f24940d87f61/versions/1
 [three-minute-chess-rules]: https://handbook.fide.com/chapter/E012023
 
+### 3 Minute Chess (Declarative) v2
+
+Export the import package for [pinned v1][three-minute-chess-declarative-v1].
+Write `server_code` as `server.js` and `declarative_ui.ui_code` as `ui.js`.
+Write the rest of `declarative_ui` as `presentation.json`. Export the seven
+authored locales as `translations.json`, `tutorial` as `tutorial.json` and
+`unit_tests` as `unit_tests.json`. Write `description`, `rules`, and
+`ui_instructions` to their corresponding `.txt` files. Use two-space
+indentation with sorted keys for UTF-8 JSON and one final newline in each file.
+Apply [three-minute-chess-declarative-v1.patch](three-minute-chess-declarative-v1.patch)
+with `patch -p1 --fuzz=0` and restore the changed fields to the package.
+
+This listing uses the board and localized prompts from [3 Minute Chess
+v2](../declarative/three_minute_chess.json) with its original row-and-file
+moves and board views. Its server records the outcome of free games, handles
+same-color bishop dead positions, and uses legal moves to disambiguate the
+move log. It retains 3+0 clocks, automatic draws at threefold repetition
+and 50 moves per side, and the 400-half-move cap.
+
+[three-minute-chess-declarative-v1]: https://buildplay.fun/games/0c132f65-680c-4259-a9cd-9bb148f27893/versions/1
+
 ### Tic-tac-toe 4x4 v2
 
 Export the [pinned v1 package][tic-tac-toe-4x4-v1]. Write the rules engine
