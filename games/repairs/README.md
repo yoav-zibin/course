@@ -6444,3 +6444,22 @@ card, and calls in place of drawing after the first circuit. The repair keeps
 discarded powers out of the recycled deck, completes final turns after a late
 call, and reports the outcome independently of the pot. The table groups
 players' cards, names legal actions, and shows final scores beside the hands.
+
+### Bizingo v2
+
+Export [pinned v1](https://buildplay.fun/games/24919224-c6b7-4cba-be43-7a344d91037c/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`ui-instructions.txt` from `game_ui_rules`. Export `unit-tests.json` and
+`translations.json` from the original authoring package, omitting synthesized
+English from the translations. Use sorted two-space UTF-8 JSON and one trailing
+newline per file. Apply [bizingo-v1.patch](bizingo-v1.patch) with `patch -p1`.
+Regenerate the checked-in presentation with
+`python3 tools/build_archived_chess_family.py bizingo`.
+
+The [Digital Ludeme Project](https://ludii.games/details.php?keyword=Bizingo)
+describes same-color moves, surround captures and the two-piece victory.
+[Catamount Games](https://www.thegamecrafter.com/games/bizingo) confirms the
+asymmetric arrangement and same-color movement. BuildPlay keeps its fixed
+Light-first setup, self-capture convention and 400-move draw. The board shows
+the two triangle colors, movable pieces, legal destinations, and the last move
+and its captures in live play and replay.

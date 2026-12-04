@@ -1,7 +1,8 @@
 """Rebuild chess and draughts presentations from the checked-in packages."""
 import argparse
-from collections import defaultdict
+import base64
 import json
+import math
 import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS, piece
@@ -135,58 +136,64 @@ DRAUGHTS_INSTRUCTIONS = (
 )
 
 
-def triangle_board(unit, code):
-    """Build Bizingo's trimmed lattice in the move indices used by the server."""
+def rebuild_bizingo(package):
+    unit = 42
+    altitude = unit * math.sqrt(3) / 2
+    width, height = 11 * unit, 11 * altitude
     removed = {
-        side: set(json.loads(re.search(r"^const REMOVED_" + side + r" = new Set\((.*)\);$", code, re.M)[1]))
+        side: set(json.loads(re.search(r"^const REMOVED_" + side + r" = new Set\((.*)\);$",
+                                       package["server_code"], re.M)[1]))
         for side in ("UP", "DOWN")
     }
-    edges = defaultdict(set)
-    cells = []
-
-    def position(point):
-        i, j = point
-        return {"x": round((i + j * .5) * unit, 3),
-                "y": round(8 + (13 - j) * .8660254 * unit, 3)}
-
-    for row in range(13):
-        for col in range(13 - row):
-            key = f"{col},{row}"
-            up = [(col, row), (col + 1, row), (col, row + 1)]
-            down = [(col + 1, row + 1), (col + 1, row), (col, row + 1)]
-            for side, vertices in (("UP", up), ("DOWN", down)):
-                if key in removed[side] or side == "DOWN" and sum((col, row)) > 11:
+    cells, triangles = [], []
+    for j in range(13):
+        for i in range(13 - j):
+            for up in (True, False):
+                if f"{i},{j}" in removed["UP" if up else "DOWN"] or not up and i + j > 11:
                     continue
-                cells.append(position([sum(coords) / 3 for coords in zip(*vertices)]))
-                for (a, b), (c, d) in zip(vertices, vertices[1:] + vertices[:1]):
-                    if a == c:
-                        edges["vertical", a].add(min(b, d))
-                    elif b == d:
-                        edges["horizontal", b].add(min(a, c))
-                    else:
-                        edges["diagonal", a + b].add(min(a, c))
+                x = (i + j / 2 + (.5 if up else 1) - 1) * unit
+                y = (11 - j - (1 if up else 2) / 3) * altitude
+                cells.append({"x": round(x, 3), "y": round(y, 3), "up": up})
+                sign = 1 if up else -1
+                points = (f"{x:.3f},{y - sign * altitude * 2 / 3:.3f} "
+                          f"{x - unit / 2:.3f},{y + sign * altitude / 3:.3f} "
+                          f"{x + unit / 2:.3f},{y + sign * altitude / 3:.3f}")
+                color = "#9aafba" if up else "#f2d8ab"
+                triangles.append(f'<polygon points="{points}" fill="{color}" stroke="#435963" stroke-width="1.2"/>')
     if len(cells) != 157:
-        raise ValueError("Unexpected archived triangular geometry")
-
-    def endpoints(axis, line, start, end):
-        if axis == "vertical":
-            return (line, start), (line, end)
-        if axis == "horizontal":
-            return (start, line), (end, line)
-        return (start, line - start), (end, line - end)
-
-    lines = []
-    for (axis, line), offsets in edges.items():
-        first = last = min(offsets)
-        for offset in sorted(offsets - {first}) + [99]:
-            if offset != last + 1:
-                lines.append([position(p) for p in endpoints(axis, line, first, last + 1)])
-                first = offset
-            last = offset
-    return cells, lines
+        raise ValueError("Unexpected Bizingo board size")
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">'
+           + "".join(triangles) + "</svg>")
+    spec = package["declarative_ui"]
+    spec["viewport"] = {"width": 494, "height": 558, "camera_controls": True}
+    spec["boards"] = [
+        {"id": "background", "kind": "free", "x": 0, "y": 0,
+         "width": 494, "height": 558, "color": "#22313a"},
+        {"id": "board_0", "kind": "free", "x": 16, "y": 94,
+         "width": width, "height": height, "color": "#22313a", "background_asset": "triangles"},
+    ]
+    spec["assets"] = {"triangles": {
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode(),
+        "width": width, "height": height,
+    }}
+    spec["piece_types"] = {
+        side: {"shape": "circle", "width": 25, "height": 25, "color": color,
+               "border_color": border, "font_size": 17, "text_color": star}
+        for side, color, border, star in (
+            ("light_man", "#fff4dc", "#6f492c", "#735019"),
+            ("dark_man", "#243e50", "#d3e8f4", "#ffdd8a"),
+        )
+    }
+    reducer = (PACKAGES / "bizingo_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = (f"const CELLS = {json.dumps(cells, separators=(',', ':'))};\n"
+                       f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer)
 
 
 def rebuild(kind, package, source, assets):
+    if kind == "bizingo":
+        rebuild_bizingo(package)
+        return
     if kind in {"armenian_draughts", "circe_chess", "maharajah_and_the_sepoys"}:
         package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
     if kind in {"armenian_draughts", "khet", "kharbaga", "circe_chess", "seirawan_chess", "los_alamos_chess", "ploy", "turkish_draughts", "monochromatic_chess", "kriegspiel", "maharajah_and_the_sepoys"}:
@@ -333,9 +340,6 @@ def rebuild(kind, package, source, assets):
             "C": [[0, 2, 4, 6]], "L": [[0, 1, 7], [0, 2, 6], [1, 4, 7]],
             "P": [[0, 1], [1, 7], [0, 4]], "S": [[0]],
         }
-    if mode == "bizingo":
-        settings["centers"], settings["triangle_lines"] = triangle_board(unit, package["server_code"])
-        settings["hit"] = unit * .55
     if kind == "fox_and_geese_orthogonal":
         settings["foxHunt"] = True
     if mode == "fox_and_geese":
