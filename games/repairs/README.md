@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Stock Ticker v2
+
+Export [pinned v1](https://buildplay.fun/games/4231e4ab-8645-4377-998d-59e07184dfa1/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Normalize the JavaScript line endings to LF and write
+sorted two-space UTF-8 JSON. End each file with one LF and apply
+[stock-ticker-v1.patch](stock-ticker-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/stock_ticker.json) includes the updated
+examples, runtime schemas, and public-state flag.
+
+The board shows legal trades alongside stock prices, reports the last action
+and price changes, and displays the portfolio value used to decide the winner.
+BuildPlay uses three stocks, one action per player per round, and six fixed
+rounds. The original [Copp Clark rules](https://magisterrex.wordpress.com/wp-content/uploads/2014/07/stocktickerrules.pdf)
+use a timed game with six stocks and dice-driven price changes and dividends.
+
 ### Word Chain v2
 
 Export [pinned v1](https://buildplay.fun/games/779526ec-6017-4665-9161-8162710e9e47/versions/1)
