@@ -7,17 +7,51 @@ from build_archived_abstract_games import PACKAGES, piece
 GAMES = ("hangman", "lingo")
 
 
-def rebuild(kind, package, source):
-    hangman = kind == "hangman"
+def rebuild_hangman(package):
     strings = package["declarative_ui"]["strings"]
-    height = 482 if hangman else 637
+    source = (PACKAGES / "hangman_ui.js").read_text(encoding="utf-8")
+
+    def key(color, text_color):
+        return dict(shape="rect", width=44, height=40, color=color, text_color=text_color, font_size=20)
+
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": 356, "height": 369},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 356, "height": 369,
+             "color": "#223149", "line_color": "#223149"},
+            {"id": "mat", "kind": "zone", "x": 7, "y": 129, "width": 342, "height": 61,
+             "color": "#2d3f57", "line_color": "#5d7089"},
+        ],
+        "piece_types": {
+            "blank": {**piece("rect", 30, "#475c77", "#fff3dd"), "font_size": 17},
+            "revealed": {**piece("rect", 30, "#f3d498", "#252e40"), "font_size": 20},
+            "key": key("#f3d498", "#252e40"),
+            "inactive_key": key("#42566f", "#edeced"),
+            "hit_key": key("#265744", "#d9f6e7"),
+            "miss_key": key("#703a3c", "#ffe4de"),
+            "pip": piece("circle", 12, "#65778f", "#fff3dd"),
+            "miss": piece("circle", 12, "#f49b8c", "#252e40"),
+            "turn_marker": piece("circle", 7, "#f7d58a", "#252e40"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False, sort_keys=True)};\n\n" + source,
+    }
+
+
+def rebuild(kind, package, source):
+    if kind == "hangman":
+        rebuild_hangman(package)
+        return
+    strings = package["declarative_ui"]["strings"]
+    height = 637
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 600, "height": height},
         "boards": [
             {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 600, "height": height,
              "color": "#28374b", "line_color": "#28374b"},
-            {"id": "mat", "kind": "zone", "x": 12, "y": 108, "width": 576, "height": 122 if hangman else 434,
+            {"id": "mat", "kind": "zone", "x": 12, "y": 108, "width": 576, "height": 434,
              "color": "#435269", "line_color": "#796e77"},
         ],
         "piece_types": {

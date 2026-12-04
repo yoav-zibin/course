@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Hangman is a two-player word-guessing game. One hidden word of four to ten letters is chosen when the match starts. The players take turns guessing a single lowercase letter. A correct letter is revealed in every position where it appears in the word. A wrong letter adds one part to the drawing, up to six parts. The player who guesses the letter that reveals the last hidden letter wins. If the sixth wrong guess is made, the other player wins. There is no draw. A letter that has already been guessed cannot be guessed again, and a player may only guess on their own turn. The hidden word is never shown to either player or to spectators until the match is over, when it is revealed to everyone. In a match against a computer, the computer guesses on its own turns. Each human stakes tokens up to their maximum loss when they join; when the match ends, the whole pot goes to the human winner, or back to the human if the computer won.",
-  "ui_instructions": "Show the word as blanks with revealed letters filled in, the gallows drawing with one new part per wrong guess, the list of guessed letters, and a grid of 26 letter buttons. The player whose turn it is sees their name highlighted and can tap a letter button; guessed letters are disabled. Show whose turn it is, how many wrong guesses have been made out of six, and the winner when the match ends.",
+  "rules": "Hangman is a two-player word-guessing game. One hidden word of four to ten letters is chosen when the match starts. The players take turns guessing a single lowercase letter. A correct letter is revealed in every position where it appears in the word. A wrong guess counts only against the player who made it. The player who guesses the letter that reveals the last hidden letter wins. If either player makes six wrong guesses, the other player wins. There is no draw. A letter that has already been guessed cannot be guessed again, and a player may only guess on their own turn. The hidden word is never shown to either player or to spectators until the match is over, when it is revealed to everyone. In a match against a computer, the computer guesses on its own turns. Each human stakes tokens up to their maximum loss when they join; when the match ends, the whole pot goes to the human winner, or back to the human if the computer won.",
+  "ui_instructions": "On your turn, tap an unused letter to guess it in the hidden English word. A check mark shows a hit and fills every matching blank. A cross shows a miss and adds one mark to your own counter. Reveal the final blank or let your opponent reach six misses to win. The answer and the reason the match ended appear on the board.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.</p>",
-    "text": "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.</p>",
+    "text": "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times."
   },
   "images": [
     {
@@ -66,7 +66,10 @@
           "toMove": 1,
           "winner": null,
           "word": "sunset",
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         },
         "expected_turn": [
           "u2"
@@ -79,7 +82,10 @@
           "revealed": "s__s__",
           "winner": null,
           "word": null,
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         },
         "expected_view_of_other": {
           "guessed": [
@@ -89,7 +95,10 @@
           "revealed": "s__s__",
           "winner": null,
           "word": null,
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         },
         "images": [
           {
@@ -122,7 +131,10 @@
           "toMove": 0,
           "winner": null,
           "word": "sunset",
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         },
         "view_of_mover": {
           "guessed": [],
@@ -130,7 +142,10 @@
           "revealed": "______",
           "winner": null,
           "word": null,
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         },
         "view_of_other": {
           "guessed": [],
@@ -138,7 +153,10 @@
           "revealed": "______",
           "winner": null,
           "word": null,
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         }
       },
       {
@@ -173,7 +191,10 @@
           "toMove": 0,
           "winner": null,
           "word": "apple",
-          "wrong": 1
+          "wrong": [
+            0,
+            1
+          ]
         },
         "expected_turn": [
           "u1"
@@ -187,7 +208,10 @@
           "revealed": "a____",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            0,
+            1
+          ]
         },
         "expected_view_of_other": {
           "guessed": [
@@ -198,7 +222,10 @@
           "revealed": "a____",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            0,
+            1
+          ]
         },
         "images": [
           {
@@ -233,7 +260,10 @@
           "toMove": 1,
           "winner": null,
           "word": "apple",
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         },
         "view_of_mover": {
           "guessed": [
@@ -243,7 +273,10 @@
           "revealed": "a____",
           "winner": null,
           "word": null,
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         },
         "view_of_other": {
           "guessed": [
@@ -253,7 +286,10 @@
           "revealed": "a____",
           "winner": null,
           "word": null,
-          "wrong": 0
+          "wrong": [
+            0,
+            0
+          ]
         }
       },
       {
@@ -288,7 +324,10 @@
           "toMove": 1,
           "winner": null,
           "word": "apple",
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "expected_turn": [
           "u2"
@@ -302,7 +341,10 @@
           "revealed": "app__",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "expected_view_of_other": {
           "guessed": [
@@ -313,7 +355,10 @@
           "revealed": "app__",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "images": [
           {
@@ -348,7 +393,10 @@
           "toMove": 0,
           "winner": null,
           "word": "apple",
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "view_of_mover": {
           "guessed": [
@@ -358,7 +406,10 @@
           "revealed": "a____",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "view_of_other": {
           "guessed": [
@@ -368,7 +419,10 @@
           "revealed": "a____",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         }
       },
       {
@@ -394,6 +448,12 @@
           "seed": 3
         },
         "description": "Guessing e reveals the last letter; the mover wins the pot.",
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
         "expected_payouts": {
           "u1": 20,
           "u2": 0
@@ -409,7 +469,10 @@
           "toMove": 0,
           "winner": 0,
           "word": "apple",
-          "wrong": 2
+          "wrong": [
+            2,
+            0
+          ]
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -423,7 +486,10 @@
           "revealed": "apple",
           "winner": 0,
           "word": "apple",
-          "wrong": 2
+          "wrong": [
+            2,
+            0
+          ]
         },
         "expected_view_of_other": {
           "guessed": [
@@ -436,7 +502,10 @@
           "revealed": "apple",
           "winner": 0,
           "word": "apple",
-          "wrong": 2
+          "wrong": [
+            2,
+            0
+          ]
         },
         "images": [
           {
@@ -473,7 +542,10 @@
           "toMove": 0,
           "winner": null,
           "word": "apple",
-          "wrong": 2
+          "wrong": [
+            2,
+            0
+          ]
         },
         "view_of_mover": {
           "guessed": [
@@ -485,7 +557,10 @@
           "revealed": "appl_",
           "winner": null,
           "word": null,
-          "wrong": 2
+          "wrong": [
+            2,
+            0
+          ]
         },
         "view_of_other": {
           "guessed": [
@@ -497,12 +572,9 @@
           "revealed": "appl_",
           "winner": null,
           "word": null,
-          "wrong": 2
-        },
-        "expected_outcome": {
-          "kind": "win",
-          "winner_ids": [
-            "u1"
+          "wrong": [
+            2,
+            0
           ]
         }
       },
@@ -529,6 +601,12 @@
           "seed": 4
         },
         "description": "The sixth wrong guess completes the drawing; the other player wins.",
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
         "expected_payouts": {
           "u1": 20,
           "u2": 0
@@ -546,7 +624,10 @@
           "toMove": 1,
           "winner": 0,
           "word": "apple",
-          "wrong": 6
+          "wrong": [
+            0,
+            6
+          ]
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -562,7 +643,10 @@
           "revealed": "_____",
           "winner": 0,
           "word": "apple",
-          "wrong": 6
+          "wrong": [
+            0,
+            6
+          ]
         },
         "expected_view_of_other": {
           "guessed": [
@@ -577,7 +661,10 @@
           "revealed": "_____",
           "winner": 0,
           "word": "apple",
-          "wrong": 6
+          "wrong": [
+            0,
+            6
+          ]
         },
         "images": [
           {
@@ -616,7 +703,10 @@
           "toMove": 1,
           "winner": null,
           "word": "apple",
-          "wrong": 5
+          "wrong": [
+            0,
+            5
+          ]
         },
         "view_of_mover": {
           "guessed": [
@@ -630,7 +720,10 @@
           "revealed": "_____",
           "winner": null,
           "word": null,
-          "wrong": 5
+          "wrong": [
+            0,
+            5
+          ]
         },
         "view_of_other": {
           "guessed": [
@@ -644,12 +737,9 @@
           "revealed": "_____",
           "winner": null,
           "word": null,
-          "wrong": 5
-        },
-        "expected_outcome": {
-          "kind": "win",
-          "winner_ids": [
-            "u1"
+          "wrong": [
+            0,
+            5
           ]
         }
       },
@@ -686,7 +776,10 @@
           "toMove": 0,
           "winner": null,
           "word": "apple",
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "expected_turn": [
           "u1"
@@ -700,7 +793,10 @@
           "revealed": "app__",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "expected_view_of_other": {
           "guessed": [
@@ -711,7 +807,10 @@
           "revealed": "app__",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "images": [
           {
@@ -747,7 +846,10 @@
           "toMove": 0,
           "winner": null,
           "word": "apple",
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "turn": [
           "u1"
@@ -761,7 +863,10 @@
           "revealed": "app__",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         },
         "view_of_other": {
           "guessed": [
@@ -772,7 +877,10 @@
           "revealed": "app__",
           "winner": null,
           "word": null,
-          "wrong": 1
+          "wrong": [
+            1,
+            0
+          ]
         }
       }
     ],
@@ -824,9 +932,14 @@
           "type": "string"
         },
         "wrong": {
-          "maximum": 6,
-          "minimum": 0,
-          "type": "integer"
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "minItems": 2,
+          "maxItems": 2
         }
       },
       "required": [
@@ -877,9 +990,14 @@
           ]
         },
         "wrong": {
-          "maximum": 6,
-          "minimum": 0,
-          "type": "integer"
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "minItems": 2,
+          "maxItems": 2
         }
       },
       "required": [
@@ -893,22 +1011,20 @@
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst WORDS = [\"apple\",\"banana\",\"cherry\",\"dragon\",\"elephant\",\"garden\",\"harbor\",\"island\",\"jungle\",\"kitchen\",\"lemon\",\"mountain\",\"notebook\",\"ocean\",\"pencil\",\"queen\",\"rainbow\",\"sunset\",\"tiger\",\"umbrella\",\"violin\",\"window\",\"yellow\",\"zebra\"];\nfunction hashKey(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction revealed(word, guessed) { return word.split(\"\").map((c) => (guessed.includes(c) ? c : \"_\")).join(\"\"); }\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (humans.length === 0) return {};\n  const winner = state.winner !== null ? ctx.players[state.winner] : undefined;\n  if (winner && winner.kind === \"human\") {\n    const payouts = {};\n    for (const h of humans) payouts[h.id] = 0;\n    payouts[winner.id] = ctx.pot;\n    return payouts;\n  }\n  const share = Math.floor(ctx.pot / humans.length);\n  const payouts = {};\n  humans.forEach((h, i) => { payouts[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return payouts;\n}\nconst game = {\n  newMatch(ctx) {\n    const word = WORDS[Math.floor(ctx.random() * WORDS.length)];\n    return { state: { word: word, guessed: [], wrong: 0, winner: null, over: false, toMove: 0 },\n             turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || typeof move.guessLetter !== \"string\" || !/^[a-z]$/.test(move.guessLetter)) {\n      throw new InvalidMove(\"send a single lowercase letter\");\n    }\n    if (state.over || state.winner !== null) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat < 0 || seat !== state.toMove) throw new InvalidMove(\"it is not your turn\");\n    const letter = move.guessLetter;\n    if (state.guessed.includes(letter)) throw new InvalidMove(\"that letter was already guessed\");\n    const guessed = state.guessed.concat([letter]);\n    let wrong = state.wrong;\n    let winner = null;\n    let over = false;\n    if (state.word.includes(letter)) {\n      if (state.word.split(\"\").every((c) => guessed.includes(c))) { winner = seat; over = true; }\n    } else {\n      wrong += 1;\n      if (wrong >= 6) { winner = 1 - seat; over = true; }\n    }\n    const next = { word: state.word, guessed: guessed, wrong: wrong, winner: winner, over: over, toMove: over ? seat : 1 - seat };\n    return { state: next,\n             turn: over ? null : [ctx.players[next.toMove].id],\n             ...(over ? { payouts: endPayouts(next, ctx) } : {}) };\n  },\n  computerMove(state, playerId, ctx) {\n    const order = \"etaoinshrdlcumwfgypbvkjxqz\".split(\"\");\n    for (const letter of order) { if (!state.guessed.includes(letter)) return { guessLetter: letter }; }\n    return { guessLetter: \"a\" };\n  },\n  randomMove(state, playerId, ctx) {\n    const remaining = \"abcdefghijklmnopqrstuvwxyz\".split(\"\").filter((c) => !state.guessed.includes(c));\n    if (remaining.length === 0) return { guessLetter: \"a\" };\n    return { guessLetter: remaining[Math.floor(ctx.random() * remaining.length)] };\n  },\n  viewFor(state, playerId, ctx) {\n    return { revealed: revealed(state.word, state.guessed),\n             guessed: state.guessed.slice(),\n             wrong: state.wrong,\n             winner: state.winner,\n             over: state.over,\n             word: state.over ? state.word : null };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst WORDS = [\"apple\",\"banana\",\"cherry\",\"dragon\",\"elephant\",\"garden\",\"harbor\",\"island\",\"jungle\",\"kitchen\",\"lemon\",\"mountain\",\"notebook\",\"ocean\",\"pencil\",\"queen\",\"rainbow\",\"sunset\",\"tiger\",\"umbrella\",\"violin\",\"window\",\"yellow\",\"zebra\"];\nfunction hashKey(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction revealed(word, guessed) { return word.split(\"\").map((c) => (guessed.includes(c) ? c : \"_\")).join(\"\"); }\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  if (humans.length === 0) return {};\n  const winner = state.winner !== null ? ctx.players[state.winner] : undefined;\n  if (winner && winner.kind === \"human\") {\n    const payouts = {};\n    for (const h of humans) payouts[h.id] = 0;\n    payouts[winner.id] = ctx.pot;\n    return payouts;\n  }\n  const share = Math.floor(ctx.pot / humans.length);\n  const payouts = {};\n  humans.forEach((h, i) => { payouts[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return payouts;\n}\nconst game = {\n  newMatch(ctx) {\n    const word = WORDS[Math.floor(ctx.random() * WORDS.length)];\n    return { state: { word: word, guessed: [], wrong: [0, 0], winner: null, over: false, toMove: 0 },\n             turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || typeof move.guessLetter !== \"string\" || !/^[a-z]$/.test(move.guessLetter)) {\n      throw new InvalidMove(\"send a single lowercase letter\");\n    }\n    if (state.over || state.winner !== null) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat < 0 || seat !== state.toMove) throw new InvalidMove(\"it is not your turn\");\n    const letter = move.guessLetter;\n    if (state.guessed.includes(letter)) throw new InvalidMove(\"that letter was already guessed\");\n    const guessed = state.guessed.concat([letter]);\n    const wrong = state.wrong.slice();\n    let winner = null;\n    let over = false;\n    if (state.word.includes(letter)) {\n      if (state.word.split(\"\").every((c) => guessed.includes(c))) { winner = seat; over = true; }\n    } else {\n      wrong[seat] += 1;\n      if (wrong[seat] >= 6) { winner = 1 - seat; over = true; }\n    }\n    const next = { word: state.word, guessed: guessed, wrong: wrong, winner: winner, over: over, toMove: over ? seat : 1 - seat };\n    return { state: next,\n             turn: over ? null : [ctx.players[next.toMove].id],\n             ...(over ? { payouts: endPayouts(next, ctx) } : {}) };\n  },\n  computerMove(state, playerId, ctx) {\n    const order = \"etaoinshrdlcumwfgypbvkjxqz\".split(\"\");\n    for (const letter of order) { if (!state.guessed.includes(letter)) return { guessLetter: letter }; }\n    return { guessLetter: \"a\" };\n  },\n  randomMove(state, playerId, ctx) {\n    const remaining = \"abcdefghijklmnopqrstuvwxyz\".split(\"\").filter((c) => !state.guessed.includes(c));\n    if (remaining.length === 0) return { guessLetter: \"a\" };\n    return { guessLetter: remaining[Math.floor(ctx.random() * remaining.length)] };\n  },\n  viewFor(state, playerId, ctx) {\n    return { revealed: revealed(state.word, state.guessed),\n             guessed: state.guessed.slice(),\n             wrong: state.wrong,\n             winner: state.winner,\n             over: state.over,\n             word: state.over ? state.word : null };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "لعبة المشنقة",
       "short_description": "يتناوب لاعبان على تخمين حروف كلمة مخفية؛ خمّن الكلمة قبل اكتمال الرسم لتفوز.",
-      "game_logic_rules": "لعبة المشنقة لعبة تخمين كلمات للاعبين. تُختار كلمة مخفية من أربعة إلى عشرة أحرف عند بدء المباراة. يتناوب اللاعبان على تخمين حرف صغير واحد. يُكشف الحرف الصحيح في كل موضع يظهر فيه في الكلمة. ويضيف الحرف الخاطئ جزءًا إلى الرسم، حتى ستة أجزاء. ويفوز اللاعب الذي يخمّن الحرف الذي يكشف آخر حرف مخفي. وإذا حدث الخطأ السادس، يفوز اللاعب الآخر. ولا يوجد تعادل. ولا يمكن تخمين حرف سبق تخمينه مرة أخرى، ولا يمكن للاعب التخمين إلا في دوره. ولا تُعرض الكلمة المخفية لأي لاعب أو متفرج حتى تنتهي المباراة، حين تُكشف للجميع. وفي مباراة ضد الحاسوب، يخمّن الحاسوب في أدواره. ويراهن كل لاعب بشري برموز تصل إلى أقصى خسارة له عند الانضمام؛ وعند انتهاء المباراة، يذهب كامل الرهان إلى الفائز البشري، أو يعود إلى اللاعب البشري إذا فاز الحاسوب.",
-      "game_ui_rules": "اعرض الكلمة على شكل فراغات مع الحروف المكشوفة، ورسم المشنقة مع جزء جديد لكل خطأ، وقائمة الحروف المخمَّنة، وشبكة من 26 زرًا للحروف. ويرى اللاعب الذي عليه الدور اسمه مميزًا ويمكنه النقر على زر حرف؛ والحروف المخمَّنة معطّلة. واعرض دور مَن، وعدد الأخطاء من ستة، والفائز عند النهاية.",
+      "game_logic_rules": "لعبة المشنقة لعبة تخمين كلمات للاعبين. تُختار كلمة مخفية من أربعة إلى عشرة أحرف عند بدء المباراة. يتناوب اللاعبان على تخمين حرف صغير واحد. يُكشف الحرف الصحيح في كل موضع يظهر فيه في الكلمة. يُحتسب التخمين الخاطئ على اللاعب الذي قام به فقط. ويفوز اللاعب الذي يخمّن الحرف الذي يكشف آخر حرف مخفي. إذا أخطأ أحد اللاعبين ست مرات، يفوز اللاعب الآخر. ولا يوجد تعادل. ولا يمكن تخمين حرف سبق تخمينه مرة أخرى، ولا يمكن للاعب التخمين إلا في دوره. ولا تُعرض الكلمة المخفية لأي لاعب أو متفرج حتى تنتهي المباراة، حين تُكشف للجميع. وفي مباراة ضد الحاسوب، يخمّن الحاسوب في أدواره. ويراهن كل لاعب بشري برموز تصل إلى أقصى خسارة له عند الانضمام؛ وعند انتهاء المباراة، يذهب كامل الرهان إلى الفائز البشري، أو يعود إلى اللاعب البشري إذا فاز الحاسوب.",
+      "game_ui_rules": "في دورك، اضغط على حرف لم يُختر بعد لتخمينه في الكلمة الإنجليزية المخفية. تشير علامة الصح إلى تخمين صحيح ويظهر الحرف في كل مواضعه. تشير علامة الخطأ إلى تخمين خاطئ وتضيف علامة إلى عدّادك. تفوز إذا كشفت آخر حرف مخفي أو إذا وصل خصمك إلى ستة تخمينات خاطئة. تظهر الإجابة وسبب انتهاء المباراة على اللوحة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.": "تناوبوا على تخمين حرف واحد في كل مرة. اكشفوا الكلمة كاملة قبل ستة أخطاء للفوز."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "تناوبا على تخمين الحروف. للفوز، اكشف آخر حرف مخفي أو انتظر حتى يخطئ خصمك ست مرات."
       },
       "client_strings": {
         "guess_letter": "خمّن الحرف {letter}",
-        "guessed_and_wrong": "الحروف المخمنة: {guessed} — التخمينات الخاطئة: {wrong} من 6",
         "over": "انتهت المباراة.",
-        "player_line": "{name}",
         "player_line_you": "{name} — أنت",
         "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
         "server_it_is_not_your_turn": "ليس دورك",
@@ -916,27 +1032,28 @@
         "server_that_letter_was_already_guessed": "تم تخمين هذا الحرف من قبل",
         "server_the_game_is_over": "انتهت اللعبة",
         "title": "لعبة المشنقة",
-        "waiting_for": "جارٍ انتظار {names}.",
         "waiting_platform": "جارٍ انتظار المنصة…",
         "wins": "فاز {name}!",
-        "word_is": "الكلمة: {word}",
-        "your_move": "دورك يا {name}."
+        "pick_letter": "دورك · اختر حرفًا",
+        "turn_name": "الدور: {name}",
+        "letter_hit": "الحرف {letter} موجود في الكلمة.",
+        "letter_miss": "الحرف {letter} غير موجود في الكلمة.",
+        "six_misses": "وصل {name} إلى ستة تخمينات خاطئة.",
+        "word_solved": "تم حل الكلمة."
       }
     },
     "de": {
       "display_name": "Galgenmännchen",
       "short_description": "2 Spieler raten abwechselnd Buchstaben eines versteckten Wortes; erratet das Wort, bevor die Zeichnung fertig ist, um zu gewinnen.",
-      "game_logic_rules": "Galgenmännchen ist ein Wortratespiel für zwei Spieler. Zu Beginn wird ein verstecktes Wort mit vier bis zehn Buchstaben gewählt. Die Spieler raten abwechselnd einen einzelnen Kleinbuchstaben. Ein richtiger Buchstabe wird an jeder Stelle aufgedeckt, an der er im Wort vorkommt. Ein falscher Buchstabe fügt der Zeichnung einen Teil hinzu, bis zu sechs Teilen. Der Spieler, der den Buchstaben rät, der den letzten versteckten Buchstaben aufdeckt, gewinnt. Beim sechsten Fehlversuch gewinnt der andere Spieler. Es gibt kein Unentschieden. Ein bereits geratener Buchstabe kann nicht erneut geraten werden, und ein Spieler darf nur in seinem eigenen Zug raten. Das versteckte Wort wird keinem Spieler und keinem Zuschauer gezeigt, bis das Spiel vorbei ist und es allen enthüllt wird. In einem Spiel gegen den Computer rät der Computer in seinen eigenen Zügen. Jeder Mensch setzt beim Beitritt Spielsteine bis zu seinem maximalen Verlust ein; am Ende geht der gesamte Pot an den menschlichen Gewinner oder zurück an den Menschen, wenn der Computer gewonnen hat.",
-      "game_ui_rules": "Zeigt das Wort als Lücken mit aufgedeckten Buchstaben, die Galgenzeichnung mit einem neuen Teil pro Fehlversuch, die Liste der geratenen Buchstaben und ein Raster mit 26 Buchstabenknöpfen. Der Spieler am Zug sieht seinen Namen hervorgehoben und kann einen Buchstabenknopf antippen; geratene Buchstaben sind deaktiviert. Zeigt an, wer am Zug ist, wie viele Fehlversuche von sechs gemacht wurden, und den Gewinner am Ende.",
+      "game_logic_rules": "Galgenmännchen ist ein Wortratespiel für zwei Spieler. Zu Beginn wird ein verstecktes Wort mit vier bis zehn Buchstaben gewählt. Die Spieler raten abwechselnd einen einzelnen Kleinbuchstaben. Ein richtiger Buchstabe wird an jeder Stelle aufgedeckt, an der er im Wort vorkommt. Ein falscher Tipp zählt nur für die Person, die ihn abgegeben hat. Der Spieler, der den Buchstaben rät, der den letzten versteckten Buchstaben aufdeckt, gewinnt. Beim sechsten Fehlversuch gewinnt der andere Spieler. Es gibt kein Unentschieden. Ein bereits geratener Buchstabe kann nicht erneut geraten werden, und ein Spieler darf nur in seinem eigenen Zug raten. Das versteckte Wort wird keinem Spieler und keinem Zuschauer gezeigt, bis das Spiel vorbei ist und es allen enthüllt wird. In einem Spiel gegen den Computer rät der Computer in seinen eigenen Zügen. Jeder Mensch setzt beim Beitritt Spielsteine bis zu seinem maximalen Verlust ein; am Ende geht der gesamte Pot an den menschlichen Gewinner oder zurück an den Menschen, wenn der Computer gewonnen hat.",
+      "game_ui_rules": "Wähle in deinem Zug einen noch nicht verwendeten Buchstaben für das versteckte englische Wort. Ein Häkchen zeigt einen Treffer und füllt alle passenden Lücken. Ein Kreuz zeigt einen Fehlversuch und erhöht deinen eigenen Zähler. Du gewinnst, wenn du die letzte Lücke füllst oder dein Gegenüber sechs Fehlversuche erreicht. Das Wort und der Grund für das Spielende erscheinen auf dem Spielfeld.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.": "Rat ein Buchstabe nach dem anderen abwechselnd. Deckt das ganze Wort auf, bevor ihr sechsmal falsch liegt, um zu gewinnen."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Ratet abwechselnd Buchstaben. Gewinne, indem du den letzten Buchstaben aufdeckst oder dein Gegenüber sechsmal falsch rät."
       },
       "client_strings": {
         "guess_letter": "Buchstabe {letter} raten",
-        "guessed_and_wrong": "Geratene Buchstaben: {guessed} — Falsche Versuche: {wrong} von 6",
         "over": "Das Spiel ist vorbei.",
-        "player_line": "{name}",
         "player_line_you": "{name} — du",
         "replay": "Zug {index} von {total} wird angezeigt · nur lesen",
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -944,27 +1061,28 @@
         "server_that_letter_was_already_guessed": "dieser Buchstabe wurde bereits geraten",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "title": "Galgenmännchen",
-        "waiting_for": "Warte auf {names}.",
         "waiting_platform": "Warte auf die Plattform…",
         "wins": "{name} gewinnt!",
-        "word_is": "Wort: {word}",
-        "your_move": "Du bist dran, {name}."
+        "pick_letter": "Du bist dran · Wähle einen Buchstaben",
+        "turn_name": "Am Zug: {name}",
+        "letter_hit": "{letter} kommt im Wort vor.",
+        "letter_miss": "{letter} kommt nicht im Wort vor.",
+        "six_misses": "{name} hat sechsmal falsch geraten.",
+        "word_solved": "Das Wort wurde erraten."
       }
     },
     "es": {
       "display_name": "El ahorcado",
       "short_description": "2 jugadores se turnan para adivinar las letras de una palabra oculta; adivina la palabra antes de completar el dibujo para ganar.",
-      "game_logic_rules": "El ahorcado es un juego de adivinanzas para dos jugadores. Al comenzar la partida se elige una palabra oculta de cuatro a diez letras. Los jugadores se turnan para adivinar una sola letra minúscula. Una letra correcta se revela en todas las posiciones donde aparece en la palabra. Una letra incorrecta añade una parte al dibujo, hasta seis partes. El jugador que adivina la letra que revela la última letra oculta gana. Si se comete el sexto error, gana el otro jugador. No hay empate. Una letra ya adivinada no se puede volver a adivinar, y cada jugador solo puede adivinar en su propio turno. La palabra oculta nunca se muestra a ningún jugador ni a los espectadores hasta que termina la partida, cuando se revela a todos. En una partida contra la computadora, la computadora adivina en sus propios turnos. Cada humano apuesta fichas hasta su pérdida máxima al unirse; al terminar la partida, todo el bote va al ganador humano, o vuelve al humano si ganó la computadora.",
-      "game_ui_rules": "Muestra la palabra como espacios en blanco con las letras reveladas, el dibujo de la horca con una parte nueva por cada error, la lista de letras adivinadas y una cuadrícula de 26 botones de letras. El jugador en turno ve su nombre destacado y puede tocar un botón de letra; las letras adivinadas están desactivadas. Muestra de quién es el turno, cuántos errores se han cometido de seis, y el ganador al terminar.",
+      "game_logic_rules": "El ahorcado es un juego de adivinanzas para dos jugadores. Al comenzar la partida se elige una palabra oculta de cuatro a diez letras. Los jugadores se turnan para adivinar una sola letra minúscula. Una letra correcta se revela en todas las posiciones donde aparece en la palabra. Un fallo solo cuenta para quien hizo ese intento. El jugador que adivina la letra que revela la última letra oculta gana. Si se comete el sexto error, gana el otro jugador. No hay empate. Una letra ya adivinada no se puede volver a adivinar, y cada jugador solo puede adivinar en su propio turno. La palabra oculta nunca se muestra a ningún jugador ni a los espectadores hasta que termina la partida, cuando se revela a todos. En una partida contra la computadora, la computadora adivina en sus propios turnos. Cada humano apuesta fichas hasta su pérdida máxima al unirse; al terminar la partida, todo el bote va al ganador humano, o vuelve al humano si ganó la computadora.",
+      "game_ui_rules": "En tu turno, toca una letra sin usar para buscarla en la palabra oculta en inglés. Una marca de verificación indica un acierto y rellena todos los espacios correspondientes. Una cruz indica un fallo y suma una marca a tu contador. Ganas si revelas la última letra oculta o si tu rival llega a seis fallos. En el tablero aparecen la respuesta y el motivo del final de la partida.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.": "Túrnense para adivinar una letra a la vez. Revelen toda la palabra antes de seis errores para ganar."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Turnaos para adivinar letras. Gana quien revele la última letra oculta o cuyo rival falle seis veces."
       },
       "client_strings": {
         "guess_letter": "Adivinar la letra {letter}",
-        "guessed_and_wrong": "Letras adivinadas: {guessed} — Errores: {wrong} de 6",
         "over": "La partida ha terminado.",
-        "player_line": "{name}",
         "player_line_you": "{name} — tú",
         "replay": "Viendo el movimiento {index} de {total} · solo lectura",
         "server_it_is_not_your_turn": "no es tu turno",
@@ -972,27 +1090,28 @@
         "server_that_letter_was_already_guessed": "esa letra ya se adivinó",
         "server_the_game_is_over": "el juego ha terminado",
         "title": "El ahorcado",
-        "waiting_for": "Esperando a {names}.",
         "waiting_platform": "Esperando a la plataforma…",
         "wins": "¡{name} gana!",
-        "word_is": "Palabra: {word}",
-        "your_move": "Tu turno, {name}."
+        "pick_letter": "Tu turno · Elige una letra",
+        "turn_name": "Turno: {name}",
+        "letter_hit": "La letra {letter} está en la palabra.",
+        "letter_miss": "La letra {letter} no está en la palabra.",
+        "six_misses": "{name} llegó a seis fallos.",
+        "word_solved": "Se adivinó la palabra."
       }
     },
     "fr": {
       "display_name": "Le pendu",
       "short_description": "2 joueurs devinent à tour de rôle les lettres d'un mot caché ; devinez le mot avant que le dessin soit terminé pour gagner.",
-      "game_logic_rules": "Le pendu est un jeu de devinettes pour deux joueurs. Un mot caché de quatre à dix lettres est choisi au début de la partie. Les joueurs devinent à tour de rôle une seule lettre minuscule. Une lettre correcte est révélée partout où elle apparaît dans le mot. Une lettre incorrecte ajoute une partie au dessin, jusqu'à six parties. Le joueur qui devine la lettre qui révèle la dernière lettre cachée gagne. À la sixième erreur, l'autre joueur gagne. Il n'y a pas de match nul. Une lettre déjà devinée ne peut pas être devinée à nouveau, et un joueur ne peut deviner qu'à son propre tour. Le mot caché n'est jamais montré aux joueurs ni aux spectateurs avant la fin de la partie, où il est révélé à tous. Dans une partie contre l'ordinateur, l'ordinateur devine à ses propres tours. Chaque humain mise des jetons jusqu'à sa perte maximale en rejoignant ; à la fin de la partie, tout le pot va au gagnant humain, ou revient à l'humain si l'ordinateur a gagné.",
-      "game_ui_rules": "Affichez le mot sous forme de cases vides avec les lettres révélées, le dessin de la potence avec une nouvelle partie par erreur, la liste des lettres devinées et une grille de 26 boutons de lettres. Le joueur dont c'est le tour voit son nom mis en évidence et peut toucher un bouton de lettre ; les lettres devinées sont désactivées. Affichez à qui est le tour, combien d'erreurs ont été commises sur six, et le gagnant à la fin.",
+      "game_logic_rules": "Le pendu est un jeu de devinettes pour deux joueurs. Un mot caché de quatre à dix lettres est choisi au début de la partie. Les joueurs devinent à tour de rôle une seule lettre minuscule. Une lettre correcte est révélée partout où elle apparaît dans le mot. Une erreur ne compte que pour la personne qui a joué. Le joueur qui devine la lettre qui révèle la dernière lettre cachée gagne. À la sixième erreur, l'autre joueur gagne. Il n'y a pas de match nul. Une lettre déjà devinée ne peut pas être devinée à nouveau, et un joueur ne peut deviner qu'à son propre tour. Le mot caché n'est jamais montré aux joueurs ni aux spectateurs avant la fin de la partie, où il est révélé à tous. Dans une partie contre l'ordinateur, l'ordinateur devine à ses propres tours. Chaque humain mise des jetons jusqu'à sa perte maximale en rejoignant ; à la fin de la partie, tout le pot va au gagnant humain, ou revient à l'humain si l'ordinateur a gagné.",
+      "game_ui_rules": "À votre tour, touchez une lettre inutilisée pour la chercher dans le mot anglais caché. Une coche indique une bonne réponse et remplit toutes les cases correspondantes. Une croix indique une erreur et ajoute une marque à votre compteur. Vous gagnez si vous révélez la dernière lettre cachée ou si votre adversaire fait six erreurs. Le plateau indique la réponse et la raison de la fin de la partie.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.": "Devinez une lettre à tour de rôle. Révélez tout le mot avant six erreurs pour gagner."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Devinez les lettres à tour de rôle. Gagnez en révélant la dernière lettre ou quand votre adversaire fait six erreurs."
       },
       "client_strings": {
         "guess_letter": "Deviner la lettre {letter}",
-        "guessed_and_wrong": "Lettres devinées : {guessed} — Erreurs : {wrong} sur 6",
         "over": "La partie est terminée.",
-        "player_line": "{name}",
         "player_line_you": "{name} — toi",
         "replay": "Mouvement {index} sur {total} affiché · lecture seule",
         "server_it_is_not_your_turn": "ce n'est pas ton tour",
@@ -1000,27 +1119,28 @@
         "server_that_letter_was_already_guessed": "cette lettre a déjà été devinée",
         "server_the_game_is_over": "la partie est terminée",
         "title": "Le pendu",
-        "waiting_for": "En attente de {names}.",
         "waiting_platform": "En attente de la plateforme…",
         "wins": "{name} gagne !",
-        "word_is": "Mot : {word}",
-        "your_move": "À toi de jouer, {name}."
+        "pick_letter": "À vous · Choisissez une lettre",
+        "turn_name": "Tour de {name}",
+        "letter_hit": "La lettre {letter} figure dans le mot.",
+        "letter_miss": "La lettre {letter} est absente du mot.",
+        "six_misses": "{name} a fait six erreurs.",
+        "word_solved": "Le mot a été trouvé."
       }
     },
     "hi": {
       "display_name": "हैंगमैन",
       "short_description": "2 खिलाड़ी बारी-बारी से एक छिपे हुए शब्द के अक्षरों का अनुमान लगाते हैं; चित्र पूरा होने से पहले शब्द का अनुमान लगाकर जीतें।",
-      "game_logic_rules": "हैंगमैन दो खिलाड़ियों का शब्द-अनुमान खेल है। मैच शुरू होने पर चार से दस अक्षरों का एक छिपा हुआ शब्द चुना जाता है। खिलाड़ी बारी-बारी से एक छोटा अक्षर अनुमान लगाते हैं। सही अक्षर शब्द में जहाँ भी आता है, वहाँ प्रकट हो जाता है। गलत अक्षर चित्र में एक भाग जोड़ देता है, अधिकतम छह भाग। जो खिलाड़ी अंतिम छिपे हुए अक्षर को प्रकट करने वाला अक्षर अनुमान लगाता है, वह जीतता है। छठी गलत अनुमान पर दूसरा खिलाड़ी जीतता है। कोई ड्रॉ नहीं होता। पहले से अनुमानित अक्षर को दोबारा नहीं लगाया जा सकता, और खिलाड़ी केवल अपनी बारी में अनुमान लगा सकता है। छिपा हुआ शब्द मैच समाप्त होने तक किसी खिलाड़ी या दर्शक को नहीं दिखाया जाता, तब यह सभी को दिखाया जाता है। कंप्यूटर के विरुद्ध मैच में कंप्यूटर अपनी बारी में अनुमान लगाता है। प्रत्येक मानव खिलाड़ी जुड़ते समय अपनी अधिकतम हानि तक टोकन दांव पर लगाता है; मैच समाप्त होने पर पूरा पॉट मानव विजेता को जाता है, या कंप्यूटर के जीतने पर मानव को वापस मिलता है।",
-      "game_ui_rules": "शब्द को खाली स्थानों के रूप में दिखाएँ, जिसमें प्रकट अक्षर भरे हों, हर गलत अनुमान पर चित्र में एक नया भाग, अनुमानित अक्षरों की सूची और 26 अक्षर बटनों का ग्रिड। जिसकी बारी है, उसका नाम उभरा हुआ दिखे और वह अक्षर बटन दबा सके; अनुमानित अक्षर निष्क्रिय हों। दिखाएँ कि किसकी बारी है, छह में से कितने गलत अनुमान हुए, और अंत में विजेता।",
+      "game_logic_rules": "हैंगमैन दो खिलाड़ियों का शब्द-अनुमान खेल है। मैच शुरू होने पर चार से दस अक्षरों का एक छिपा हुआ शब्द चुना जाता है। खिलाड़ी बारी-बारी से एक छोटा अक्षर अनुमान लगाते हैं। सही अक्षर शब्द में जहाँ भी आता है, वहाँ प्रकट हो जाता है। गलत अनुमान केवल उसी खिलाड़ी के खाते में जाता है जिसने वह अनुमान लगाया। जो खिलाड़ी अंतिम छिपे हुए अक्षर को प्रकट करने वाला अक्षर अनुमान लगाता है, वह जीतता है। छठी गलत अनुमान पर दूसरा खिलाड़ी जीतता है। कोई ड्रॉ नहीं होता। पहले से अनुमानित अक्षर को दोबारा नहीं लगाया जा सकता, और खिलाड़ी केवल अपनी बारी में अनुमान लगा सकता है। छिपा हुआ शब्द मैच समाप्त होने तक किसी खिलाड़ी या दर्शक को नहीं दिखाया जाता, तब यह सभी को दिखाया जाता है। कंप्यूटर के विरुद्ध मैच में कंप्यूटर अपनी बारी में अनुमान लगाता है। प्रत्येक मानव खिलाड़ी जुड़ते समय अपनी अधिकतम हानि तक टोकन दांव पर लगाता है; मैच समाप्त होने पर पूरा पॉट मानव विजेता को जाता है, या कंप्यूटर के जीतने पर मानव को वापस मिलता है।",
+      "game_ui_rules": "अपनी बारी में छिपे हुए अंग्रेज़ी शब्द का अनुमान लगाने के लिए ऐसा अक्षर चुनें जो पहले नहीं चुना गया हो। सही अक्षर पर सही का निशान आता है और उसकी सभी जगहें भर जाती हैं। गलत अक्षर पर क्रॉस आता है और आपके अपने खाते में एक गलती जुड़ती है। आखिरी खाली जगह भरने पर या प्रतिद्वंद्वी के छह गलत अनुमान लगाने पर आप जीतते हैं। बोर्ड पर उत्तर और खेल खत्म होने का कारण दिखता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.": "बारी-बारी से एक बार में एक अक्षर का अनुमान लगाएँ। जीतने के लिए छह गलत अनुमानों से पहले पूरा शब्द प्रकट करें।"
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "बारी-बारी से अक्षर का अनुमान लगाएँ। आखिरी छिपा अक्षर खोलें या दूसरे खिलाड़ी के छह गलत अनुमानों पर जीतें।"
       },
       "client_strings": {
         "guess_letter": "अक्षर {letter} का अनुमान लगाएँ",
-        "guessed_and_wrong": "अनुमानित अक्षर: {guessed} — गलत अनुमान: {wrong} / 6",
         "over": "खेल समाप्त हो गया है।",
-        "player_line": "{name}",
         "player_line_you": "{name} — आप",
         "replay": "चाल {index} / {total} देखी जा रही है · केवल पढ़ने हेतु",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -1028,27 +1148,28 @@
         "server_that_letter_was_already_guessed": "यह अक्षर पहले ही अनुमानित हो चुका है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "title": "हैंगमैन",
-        "waiting_for": "{names} की प्रतीक्षा हो रही है।",
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
         "wins": "{name} जीत गया!",
-        "word_is": "शब्द: {word}",
-        "your_move": "आपकी बारी है, {name}।"
+        "pick_letter": "आपकी बारी · एक अक्षर चुनें",
+        "turn_name": "बारी: {name}",
+        "letter_hit": "शब्द में {letter} है।",
+        "letter_miss": "शब्द में {letter} नहीं है।",
+        "six_misses": "{name} ने छह गलत अनुमान लगाए।",
+        "word_solved": "शब्द का पता चल गया।"
       }
     },
     "pt": {
       "display_name": "Jogo da Forca",
       "short_description": "2 jogadores adivinham, à vez, as letras de uma palavra oculta; adivinhem a palavra antes de o desenho ficar completo para ganhar.",
-      "game_logic_rules": "O Jogo da Forca é um jogo de adivinhação de palavras para dois jogadores. Uma palavra oculta de quatro a dez letras é escolhida quando a partida começa. Os jogadores adivinham, à vez, uma única letra minúscula. Uma letra correta é revelada em todas as posições em que aparece na palavra. Uma letra errada adiciona uma parte ao desenho, até seis partes. O jogador que adivinha a letra que revela a última letra oculta vence. Se for cometido o sexto erro, o outro jogador vence. Não há empate. Uma letra já adivinhada não pode ser adivinhada novamente, e cada jogador só pode adivinhar no seu próprio turno. A palavra oculta nunca é mostrada a nenhum jogador nem aos espectadores até a partida terminar, quando é revelada a todos. Numa partida contra o computador, o computador adivinha nos seus próprios turnos. Cada humano aposta fichas até à sua perda máxima ao entrar; no fim da partida, todo o pote vai para o vencedor humano, ou volta para o humano se o computador venceu.",
-      "game_ui_rules": "Mostra a palavra como espaços em branco com as letras reveladas, o desenho da forca com uma parte nova por cada erro, a lista de letras adivinhadas e uma grelha de 26 botões de letras. O jogador da vez vê o seu nome destacado e pode tocar num botão de letra; as letras adivinhadas estão desativadas. Mostra de quem é a vez, quantos erros foram cometidos em seis, e o vencedor no fim.",
+      "game_logic_rules": "O Jogo da Forca é um jogo de adivinhação de palavras para dois jogadores. Uma palavra oculta de quatro a dez letras é escolhida quando a partida começa. Os jogadores adivinham, à vez, uma única letra minúscula. Uma letra correta é revelada em todas as posições em que aparece na palavra. Um erro só conta para quem deu o palpite. O jogador que adivinha a letra que revela a última letra oculta vence. Se for cometido o sexto erro, o outro jogador vence. Não há empate. Uma letra já adivinhada não pode ser adivinhada novamente, e cada jogador só pode adivinhar no seu próprio turno. A palavra oculta nunca é mostrada a nenhum jogador nem aos espectadores até a partida terminar, quando é revelada a todos. Numa partida contra o computador, o computador adivinha nos seus próprios turnos. Cada humano aposta fichas até à sua perda máxima ao entrar; no fim da partida, todo o pote vai para o vencedor humano, ou volta para o humano se o computador venceu.",
+      "game_ui_rules": "Na sua vez, toque numa letra ainda não usada para procurá-la na palavra escondida em inglês. Um visto indica um acerto e preenche todos os espaços correspondentes. Uma cruz indica um erro e acrescenta uma marca ao seu contador. Você vence se revelar a última letra escondida ou se o adversário chegar a seis erros. O tabuleiro mostra a resposta e o motivo do fim da partida.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.": "Adivinhem uma letra de cada vez, à vez. Revelem a palavra toda antes de seis erros para ganhar."
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "Adivinhem letras à vez. Ganha quem revelar a última letra oculta ou quando o adversário errar seis vezes."
       },
       "client_strings": {
         "guess_letter": "Adivinhar a letra {letter}",
-        "guessed_and_wrong": "Letras adivinhadas: {guessed} — Erros: {wrong} de 6",
         "over": "A partida terminou.",
-        "player_line": "{name}",
         "player_line_you": "{name} — tu",
         "replay": "A ver o lance {index} de {total} · só leitura",
         "server_it_is_not_your_turn": "não é a tua vez",
@@ -1056,27 +1177,28 @@
         "server_that_letter_was_already_guessed": "essa letra já foi adivinhada",
         "server_the_game_is_over": "o jogo terminou",
         "title": "Jogo da Forca",
-        "waiting_for": "A aguardar {names}.",
         "waiting_platform": "A aguardar a plataforma…",
         "wins": "{name} vence!",
-        "word_is": "Palavra: {word}",
-        "your_move": "A tua vez, {name}."
+        "pick_letter": "É a sua vez · Escolha uma letra",
+        "turn_name": "Vez de {name}",
+        "letter_hit": "A letra {letter} está na palavra.",
+        "letter_miss": "A letra {letter} não está na palavra.",
+        "six_misses": "{name} chegou a seis erros.",
+        "word_solved": "A palavra foi descoberta."
       }
     },
     "zh": {
       "display_name": "猜词游戏",
       "short_description": "2 名玩家轮流猜一个隐藏单词的字母；在图画完成之前猜出单词即获胜。",
-      "game_logic_rules": "猜词游戏是双人猜词游戏。比赛开始时选择一个 4 到 10 个字母的隐藏单词。玩家轮流猜一个小写字母。猜对的字母会在单词中出现的所有位置显示出来。猜错一个字母会在图画上增加一部分，最多六部分。猜出揭示最后一个隐藏字母的字母的玩家获胜。如果第六次猜错，则另一名玩家获胜。没有平局。已经猜过的字母不能再猜，玩家只能在自己的回合猜。比赛结束前，隐藏单词绝不会向任何玩家或观众显示，结束时向所有人揭示。在与电脑对战时，电脑在自己的回合猜。每个真人玩家加入时最多下注其最大损失额；比赛结束时，全部底池归人类获胜者所有，如果电脑获胜则返还给真人玩家。",
-      "game_ui_rules": "将单词显示为空白，揭示的字母填入其中；绞刑架图画每次猜错增加一部分；显示已猜字母列表和 26 个字母按钮网格。轮到行动的玩家会看到自己的名字高亮显示，可以点按字母按钮；已猜过的字母会被禁用。显示轮到谁、六次中已经错了几次，以及结束时的获胜者。",
+      "game_logic_rules": "猜词游戏是双人猜词游戏。比赛开始时选择一个 4 到 10 个字母的隐藏单词。玩家轮流猜一个小写字母。猜对的字母会在单词中出现的所有位置显示出来。猜错只记在猜错的玩家名下。猜出揭示最后一个隐藏字母的字母的玩家获胜。任一玩家累计猜错六次，另一名玩家获胜。没有平局。已经猜过的字母不能再猜，玩家只能在自己的回合猜。比赛结束前，隐藏单词绝不会向任何玩家或观众显示，结束时向所有人揭示。在与电脑对战时，电脑在自己的回合猜。每个真人玩家加入时最多下注其最大损失额；比赛结束时，全部底池归人类获胜者所有，如果电脑获胜则返还给真人玩家。",
+      "game_ui_rules": "轮到你时，点击一个尚未猜过的字母，猜出隐藏的英文单词。对勾表示猜中，字母会填入所有对应的空格。叉号表示猜错，你自己的计数会增加一格。填上最后一个空格，或对手累计猜错六次，你就获胜。棋盘会显示答案和对局结束的原因。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Take turns guessing one letter at a time. Reveal the whole word before six wrong guesses to win.": "轮流每次猜一个字母。在六次猜错之前揭示整个单词即可获胜。"
+        "Take turns guessing letters. Reveal the last hidden letter to win, or win when the other player misses six times.": "轮流猜字母。揭开最后一个隐藏字母，或等对手猜错六次，即可获胜。"
       },
       "client_strings": {
         "guess_letter": "猜字母 {letter}",
-        "guessed_and_wrong": "已猜字母：{guessed} — 错误次数：{wrong} / 6",
         "over": "比赛结束了。",
-        "player_line": "{name}",
         "player_line_you": "{name} —— 你",
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
         "server_it_is_not_your_turn": "还没轮到你",
@@ -1084,11 +1206,14 @@
         "server_that_letter_was_already_guessed": "这个字母已经猜过了",
         "server_the_game_is_over": "游戏已结束",
         "title": "猜词游戏",
-        "waiting_for": "正在等待 {names}。",
         "waiting_platform": "正在等待平台…",
         "wins": "{name}获胜！",
-        "word_is": "单词：{word}",
-        "your_move": "轮到你了，{name}。"
+        "pick_letter": "轮到你了 · 请选择一个字母",
+        "turn_name": "轮到 {name}",
+        "letter_hit": "单词中有字母 {letter}。",
+        "letter_miss": "单词中没有字母 {letter}。",
+        "six_misses": "{name} 已猜错六次。",
+        "word_solved": "单词已猜出。"
       }
     }
   },
@@ -1096,8 +1221,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 600,
-      "height": 482
+      "width": 356,
+      "height": 369
     },
     "boards": [
       {
@@ -1105,131 +1230,117 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 600,
-        "height": 482,
-        "color": "#28374b",
-        "line_color": "#28374b"
+        "width": 356,
+        "height": 369,
+        "color": "#223149",
+        "line_color": "#223149"
       },
       {
         "id": "mat",
         "kind": "zone",
-        "x": 12,
-        "y": 108,
-        "width": 576,
-        "height": 122,
-        "color": "#435269",
-        "line_color": "#796e77"
+        "x": 7,
+        "y": 129,
+        "width": 342,
+        "height": 61,
+        "color": "#2d3f57",
+        "line_color": "#5d7089"
       }
     ],
     "piece_types": {
       "blank": {
         "shape": "rect",
-        "width": 51,
-        "height": 51,
-        "color": "#647087",
-        "font_size": 30,
-        "text_color": "#ead6b5"
+        "width": 30,
+        "height": 30,
+        "color": "#475c77",
+        "font_size": 17,
+        "text_color": "#fff3dd"
       },
-      "right": {
+      "revealed": {
         "shape": "rect",
-        "width": 51,
-        "height": 51,
+        "width": 30,
+        "height": 30,
         "color": "#f3d498",
-        "font_size": 30,
-        "text_color": "#343c50"
+        "font_size": 20,
+        "text_color": "#252e40"
       },
       "key": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
-        "color": "#ecd9b3",
-        "font_size": 27,
-        "text_color": "#343c50"
+        "width": 44,
+        "height": 40,
+        "color": "#f3d498",
+        "text_color": "#252e40",
+        "font_size": 20
       },
-      "used_key": {
+      "inactive_key": {
         "shape": "rect",
-        "width": 45,
-        "height": 45,
-        "color": "#78869c",
-        "font_size": 27,
-        "text_color": "#ecd9b3"
+        "width": 44,
+        "height": 40,
+        "color": "#42566f",
+        "text_color": "#edeced",
+        "font_size": 20
+      },
+      "hit_key": {
+        "shape": "rect",
+        "width": 44,
+        "height": 40,
+        "color": "#265744",
+        "text_color": "#d9f6e7",
+        "font_size": 20
+      },
+      "miss_key": {
+        "shape": "rect",
+        "width": 44,
+        "height": 40,
+        "color": "#703a3c",
+        "text_color": "#ffe4de",
+        "font_size": 20
       },
       "pip": {
         "shape": "circle",
-        "width": 20,
-        "height": 20,
-        "color": "#748399",
-        "font_size": 12,
-        "text_color": "#f6dbb2"
+        "width": 12,
+        "height": 12,
+        "color": "#65778f",
+        "font_size": 7,
+        "text_color": "#fff3dd"
       },
       "miss": {
         "shape": "circle",
-        "width": 20,
-        "height": 20,
-        "color": "#d28377",
-        "font_size": 12,
-        "text_color": "#f6dbb2"
+        "width": 12,
+        "height": 12,
+        "color": "#f49b8c",
+        "font_size": 7,
+        "text_color": "#252e40"
       },
-      "letter_guess": {
-        "shape": "rect",
-        "width": 43,
-        "height": 43,
-        "color": "#99a7b7",
-        "font_size": 25,
-        "text_color": "#333d55"
-      },
-      "exact_guess": {
-        "shape": "rect",
-        "width": 43,
-        "height": 43,
-        "color": "#da907f",
-        "font_size": 25,
-        "text_color": "#f9e1bd"
-      },
-      "near_guess": {
+      "turn_marker": {
         "shape": "circle",
-        "width": 43,
-        "height": 43,
-        "color": "#efd29a",
-        "font_size": 25,
-        "text_color": "#404252"
-      },
-      "number": {
-        "shape": "rect",
-        "width": 30,
-        "height": 30,
-        "color": "#d4d5c1",
-        "font_size": 15,
-        "text_color": "#231f27"
-      },
-      "number_hit": {
-        "shape": "circle",
-        "width": 30,
-        "height": 30,
-        "color": "#a1d4b6",
-        "font_size": 15,
-        "text_color": "#233b41"
+        "width": 7,
+        "height": 7,
+        "color": "#f7d58a",
+        "font_size": 4,
+        "text_color": "#252e40"
       }
     },
     "strings": {
+      "guess_letter": "Guess letter {letter}",
+      "over": "The match is over.",
+      "player_line_you": "{name} — you",
+      "replay": "Viewing move {index} of {total} · read only",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_send_a_single_lowercase_letter": "send a single lowercase letter",
+      "server_that_letter_was_already_guessed": "that letter was already guessed",
+      "server_the_game_is_over": "the game is over",
       "title": "Hangman",
       "waiting_platform": "Waiting for the platform…",
-      "replay": "Viewing move {index} of {total} · read only",
-      "your_move": "Your move, {name}.",
-      "waiting_for": "Waiting for {names}.",
       "wins": "{name} wins!",
-      "over": "The match is over.",
-      "guessed_and_wrong": "Guessed letters: {guessed} — Wrong guesses: {wrong} of 6",
-      "word_is": "Word: {word}",
-      "player_line": "{name}",
-      "player_line_you": "{name} — you",
-      "guess_letter": "Guess letter {letter}",
-      "server_the_game_is_over": "the game is over",
-      "server_send_a_single_lowercase_letter": "send a single lowercase letter",
-      "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_letter_was_already_guessed": "that letter was already guessed"
+      "pick_letter": "Your turn · choose a letter",
+      "turn_name": "Turn: {name}",
+      "letter_hit": "{letter} is in the word.",
+      "letter_miss": "{letter} is a miss.",
+      "six_misses": "{name} reached six misses.",
+      "word_solved": "The word was solved."
     },
-    "ui_code": "const BOARD = {\"mode\": \"hangman\"};\nconst WORDS = {\"title\": \"Hangman\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"over\": \"The match is over.\", \"guessed_and_wrong\": \"Guessed letters: {guessed} — Wrong guesses: {wrong} of 6\", \"word_is\": \"Word: {word}\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"guess_letter\": \"Guess letter {letter}\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_single_lowercase_letter\": \"send a single lowercase letter\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_letter_was_already_guessed\": \"that letter was already guessed\"};\n\nconst LETTERS = 'abcdefghijklmnopqrstuvwxyz';\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f8ecd7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, board: 'main', type, position: {x, y}, ...(text === undefined ? {} : {text})});\n    const tap = (id, x, y, aria_label, size) => scene.targets.push({id, board: 'main', position: {x,y}, aria_label,\n      color: '#00000000', hit_area: {x: 0, y: 0, width: size, height: size}});\n    const control = (id, key) => scene.controls.push({id, kind: 'button', label: t(key)});\n    const name = i => state.players?.[i]?.name;\n    const event = active ? message.event : null;\n    const action = event?.type === 'tap' ? event.id : '';\n    let makeMove;\n    label('title', t('title'), 24, 15, 32);\n    if (BOARD.mode === 'hangman') {\n      const winner = name(view.winner);\n      const guessed = view.guessed || [];\n      label('status', winner ? t('wins', {name: winner}) : active ? t('your_move', {name: name(turn)}) :\n        turn !== undefined ? t('waiting_for', {names: name(turn)}) : '', 24, 58, 22);\n      const word = Array.from(view.word || view.revealed || '');\n      word.forEach((letter, index) => piece('letter_' + index, letter === '_' ? 'blank' : 'right',\n        300 + (index - (word.length - 1) / 2) * 62, 143, letter === '_' ? '·' : letter.toUpperCase()));\n      for (let i = 0; i < 6; i++) piece('miss_' + i, i < (view.wrong || 0) ? 'miss' : 'pip', 225 + 30 * i, 213);\n      label('guessed', t('guessed_and_wrong', {guessed: guessed.join(' ').toUpperCase() || '–', wrong: view.wrong || 0}),\n        24, 250, 18, '#ead194');\n      if (state.status !== 'over' && view.revealed) {\n        for (const [i, letter] of Array.from(LETTERS).entries()) {\n          const x = 48 + i % 11 * 50, y = 322 + Math.floor(i / 11) * 58;\n          const used = guessed.includes(letter);\n          const id = 'guess_' + letter;\n          piece('key_' + letter, used ? 'used_key' : 'key', x, y, letter.toUpperCase());\n          if (active && !used) {\n            tap(id, x, y, t('guess_letter', {letter: letter.toUpperCase()}), 46);\n            if (action === id) makeMove = {guessLetter: letter};\n          }\n        }\n      }\n      return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n    }\n\n    const team = i => view.seats === 4 ? t('team_pair', {a: name(i), b: name(i + 2)}) : name(i);\n    const winner = view.winners?.length === 1 ? team(view.winners[0]) : null;\n    const phase = view.phase;\n    const key = state.move_count + ':' + seat;\n    let draft = key === previous?.key && active ? previous.draft : '';\n    if (event?.type === 'change' && event.id === 'guess' && typeof event.value === 'string') {\n      draft = event.value.toLowerCase().replace(/[^a-z]/g, '').slice(0,5);\n    }\n    if (state.status === 'over') label('status', winner ? t('they_win', {names: winner}) : t('tie'), 24, 56, 19);\n    else if (active) label('status', t(phase === 'draw' ? 'your_draw' : phase === 'steal' ? 'your_steal' : 'your_guess',\n      {tries: view.tries}), 24, 56, 19);\n    else if (turn !== undefined) label('status', t('waiting', {name: name(turn)}), 24, 56, 19);\n    if (view.round) label('round', t('meta', {round: view.round, word: Math.min(view.words_per_round, view.word_no + 1), total: view.words_per_round}),\n      24, 87, 17, '#e9d09a');\n    for (const [i, letter] of (view.letters || []).entries()) {\n      piece('prompt_' + i, letter ? 'right' : 'blank', 47 + 61 * i, 151, letter?.toUpperCase() || '·');\n    }\n    for (const [i, entry] of (view.guesses || []).slice(-6).entries()) {\n      for (const [j, letter] of Array.from(entry.word.slice(0,5)).entries()) {\n        const mark = entry.marks?.[j];\n        const style = mark === 2 ? 'exact_guess' : mark === 1 ? 'near_guess' : 'letter_guess';\n        piece(`guess_${i}_${j}`, style, 47 + 61 * j, 210 + 54 * i, letter.toUpperCase());\n      }\n      if (entry.marks === null) label('invalid_' + i, '×', 307, 195 + 54 * i, 22, '#f4aa9d');\n    }\n    for (const [i, card] of (view.cards || []).entries()) {\n      const start = 119 + i * 244;\n      label('team_' + i, t('team_points', {names: team(i), points: view.scores[i]}), 354, start, 15,\n        i ? '#b7e4cb' : '#eed29b');\n      card.numbers.forEach((number, j) => piece(`card_${i}_${j}`, card.covered[j] ? 'number_hit' : 'number',\n        374 + j % 5 * 44, start + 48 + Math.floor(j / 5) * 36, String(number)));\n    }\n    if (phase === 'draw') {\n      label('balls', t('draws_left', {count: view.draws_left}), 24, 567, 18, '#e9d09a');\n      if (active) control('draw', 'draw');\n      if (action === 'draw') makeMove = {draw: true};\n    } else if (active) {\n      scene.controls.push({id: 'guess', kind: 'text', label: t('guess_label'), value: draft});\n      if (draft.length === 5) control('submit_guess', 'guess');\n      if (action === 'submit_guess' && draft.length === 5) makeMove = {guess: draft};\n    }\n    if (view.last_word) label('last_word', t(view.discarded ? 'discarded' : 'last_word', {word: view.last_word}),\n      24, 609, 17, '#b7e4cb');\n    return {scene, local_state: {key, draft}, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
+    "ui_code": "const WORDS = {\"guess_letter\": \"Guess letter {letter}\", \"letter_hit\": \"{letter} is in the word.\", \"letter_miss\": \"{letter} is a miss.\", \"over\": \"The match is over.\", \"pick_letter\": \"Your turn · choose a letter\", \"player_line_you\": \"{name} — you\", \"replay\": \"Viewing move {index} of {total} · read only\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_single_lowercase_letter\": \"send a single lowercase letter\", \"server_that_letter_was_already_guessed\": \"that letter was already guessed\", \"server_the_game_is_over\": \"the game is over\", \"six_misses\": \"{name} reached six misses.\", \"title\": \"Hangman\", \"turn_name\": \"Turn: {name}\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"word_solved\": \"The word was solved.\"};\n\nconst ALPHABET = 'abcdefghijklmnopqrstuvwxyz';\nconst MISS_LIMIT = 6;\n\nfunction fitName(name) {\n  let width = 0;\n  let shown = '';\n  for (const letter of name || '') {\n    width += letter.codePointAt(0) > 0x2ff ? 2 : 1;\n    if (width > 20) return shown + '…';\n    shown += letter;\n  }\n  return shown;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const turn = state.turn_of_player_indices?.[0];\n    const finished = Boolean(view.over || state.status === 'over');\n    const active = !finished && state.status === 'ongoing' && !state.replay &&\n      turn != null && state.acting_for_player_index === turn;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, field) => args[field] ?? token);\n    const scene = {pieces: [], labels: []};\n    const ink = '#fff3dd';\n    const gold = '#f7d58a';\n    const green = '#b7eccf';\n    const red = '#ffc1b2';\n    const name = seat => fitName(state.players?.[seat]?.name);\n    const label = (id, text, x, y, font_size, color = ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, details = {}) =>\n      scene.pieces.push({id, board: 'main', type, position: {x, y}, actions: [], ...details});\n\n    label('title', t('title'), 14, 9, 22);\n    if (!view.revealed) {\n      label('status', t(finished ? 'over' : 'waiting_platform'), 14, 37, 16);\n      return {scene};\n    }\n\n    const winner = name(view.winner);\n    const status = finished ? (winner ? t('wins', {name: winner}) : t('over')) :\n      active ? t('pick_letter') : name(turn) ? t('turn_name', {name: name(turn)}) : t('waiting_platform');\n    label('status', status, 14, 37, 16, active ? gold : ink);\n\n    const word = Array.from(view.word || view.revealed);\n    word.forEach((letter, index) => {\n      const x = 178 + (index - (word.length - 1) / 2) * 33;\n      const hidden = letter === '_';\n      piece('letter_' + index, hidden ? 'blank' : 'revealed', x, 84, {text: hidden ? '–' : letter.toUpperCase()});\n    });\n\n    const guessed = view.guessed || [];\n    const last = guessed[guessed.length - 1];\n    const hit = letter => view.revealed.includes(letter);\n    const misses = Array.isArray(view.wrong) ? view.wrong : [0, 0];\n    if (finished && view.word) {\n      const exhausted = misses.findIndex(count => count >= MISS_LIMIT);\n      label('feedback', exhausted >= 0 ? t('six_misses', {name: name(exhausted)}) : t('word_solved'),\n        14, 108, 15, exhausted >= 0 ? red : green);\n    } else if (last) {\n      label('feedback', t(hit(last) ? 'letter_hit' : 'letter_miss', {letter: last.toUpperCase()}),\n        14, 108, 15, hit(last) ? green : red);\n    }\n\n    misses.forEach((count, seat) => {\n      const y = 138 + seat * 26;\n      const onTurn = !finished && seat === turn;\n      if (onTurn) piece('turn_marker', 'turn_marker', 17, y + 9);\n      const player = seat === state.my_player_index ? t('player_line_you', {name: name(seat)}) : name(seat);\n      label('player_' + seat, player, 27, y, 12, onTurn ? gold : ink);\n      label('misses_' + seat, count + '/' + MISS_LIMIT, 186, y, 14, count ? red : ink);\n      for (let i = 0; i < MISS_LIMIT; i++) {\n        piece('miss_' + seat + '_' + i, i < count ? 'miss' : 'pip', 228 + 20 * i, y + 9);\n      }\n    });\n\n    let makeMove;\n    for (const [index, letter] of Array.from(ALPHABET).entries()) {\n      const id = 'guess_' + letter;\n      const key = letter.toUpperCase();\n      const used = guessed.includes(letter);\n      const playable = active && !used;\n      const type = used ? (hit(letter) ? 'hit_key' : 'miss_key') : playable ? 'key' : 'inactive_key';\n      const text = used ? key + (hit(letter) ? '✓' : '×') : key;\n      const accessible = used ? t(hit(letter) ? 'letter_hit' : 'letter_miss', {letter: key}) :\n        playable ? t('guess_letter', {letter: key}) : key;\n      piece(id, type, 28 + index % 7 * 50, 211 + Math.floor(index / 7) * 44, {\n        text, aria_label: accessible, actions: playable ? ['tap'] : [],\n      });\n      if (playable && message.event?.type === 'tap' && message.event.id === id) makeMove = {guessLetter: letter};\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n};\n"
   },
-  "game_addition_request_id_and_secret": "unpublished-example-hangman"
+  "game_addition_request_id_and_secret": "unpublished-example-hangman",
+  "hidden_alternative_names": []
 }

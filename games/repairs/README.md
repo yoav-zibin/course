@@ -834,6 +834,29 @@ Played Actions stay out of reshuffles through cleanup. Computer opponents can
 buy a Traveller in the opening. The board groups identical cards, shows prices,
 remaining stock and the last accepted action, and guides the Lost Arts choice.
 
+### Hangman v4
+
+Export [pinned v3](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/3)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` without
+`ui_code`, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8
+JSON and one trailing LF per file. Apply
+[hangman-v3-compact-board.patch](hangman-v3-compact-board.patch) with
+`patch -p1 --fuzz=0`. Regenerate the presentation in
+[hangman.json](../declarative/hangman.json) with
+`python3 tools/build_archived_letter_puzzles.py hangman`.
+
+BuildPlay gives two players one shared English word and separate six-miss
+counters. They alternate picking unused letters. The final reveal or the
+other player's sixth miss wins the match. The
+[Milton Bradley handheld rules](https://www.hasbro.com/common/instruct/HandHeldHangman.PDF)
+describe choosing letters for a computer-selected word, filling matching
+blanks, and ending when the word or drawing is complete.
+
+The compact board enlarges letter keys on narrow screens, marks hits and
+misses with symbols, identifies the active player, and shows the winning
+word and how the match ended.
+
 ### Hangman, Oh Hell!, Bid Euchre
 
 - **Hangman v3.** Export [version 2](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/2) as `ui.js`.
