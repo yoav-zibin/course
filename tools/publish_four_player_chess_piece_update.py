@@ -1,4 +1,4 @@
-"""Publish the reviewed four-player chess presentation update once per deploy."""
+"""Publish the reviewed four-player chess logic and presentation once per deploy."""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +6,7 @@ import copy
 import json
 import os
 import secrets
+import subprocess
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, urlencode
@@ -17,11 +18,6 @@ from game_platform.tools import publish_declarative_games as flow
 BASE_URL = "https://buildplay.fun"
 GAME_ID = "9ec4c247-3a06-4099-a529-7912e53f31fa"
 KIND = "four_player_chess"
-ASSET_IDS = {
-    f"four_{seat}_{piece}"
-    for seat in range(4)
-    for piece in ("pawn", "knight", "bishop", "rook", "queen", "king")
-}
 
 
 def api_request(path: str, payload: dict | None = None, *, method: str | None = None) -> dict:
@@ -56,15 +52,14 @@ def api_request(path: str, payload: dict | None = None, *, method: str | None = 
         raise RuntimeError(f"Production API request failed: {route} (network or response error)") from None
 
 
-def has_piece_update(game: dict) -> bool:
-    ui = game.get("declarative_ui") or {}
-    assets = ui.get("assets") or {}
-    piece_types = ui.get("piece_types") or {}
+def matches_source(game: dict, source: dict) -> bool:
+    """Return true only when the production game has this exact reviewed revision."""
     return (
-        ASSET_IDS <= assets.keys()
-        and all(piece_types.get(f"seat_{seat}", {}).get("shape") == "image"
-                for seat in range(4))
-        and "getLastMoveAnimations" in ui.get("ui_code", "")
+        game.get("server_code") == source.get("server_code")
+        and game.get("declarative_ui") == source.get("declarative_ui")
+        and game.get("description") == source.get("description")
+        and game.get("game_logic_rules") == source.get("rules")
+        and game.get("game_ui_rules") == source.get("ui_instructions")
     )
 
 
@@ -104,7 +99,7 @@ def read_live_package(config_path: Path):
 
 
 def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
-    """Update the artwork while using the exact published rules, cases and metadata."""
+    """Use reviewed rules and presentation with the live game's private test package."""
     from game_platform.agent_import import LANGUAGES
     from game_platform.game_tutorial import vocabulary
 
@@ -149,17 +144,17 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
         "game_id": GAME_ID,
         "game_addition_request_id_and_secret": secret,
         "name": game.name,
-        "description": game.description,
+        "description": source["description"],
         "alternative_names": list(game.alternative_names),
         "hidden_alternative_names": list(game.hidden_alternative_names),
         "allowed_player_counts": list(game.rules.allowed_player_counts),
         "allows_leave_mid_match": game.rules.allows_leave_mid_match,
         "allows_join_mid_match": game.rules.allows_join_mid_match,
         "all_state_public": game.all_state_public,
-        "server_code": game.server_code,
+        "server_code": source["server_code"],
         "language": language,
-        "rules": live.get("rules_text", ""),
-        "ui_instructions": live.get("ui_text", ""),
+        "rules": source["rules"],
+        "ui_instructions": source["ui_instructions"],
         "tutorial": copy.deepcopy(live.get("tutorial")),
         "images": copy.deepcopy(live.get("images")),
         "unit_tests": copy.deepcopy(live.get("unit_tests")),
@@ -226,15 +221,22 @@ def publish(config_path: Path, marker: Path) -> None:
 
     current = api_request(f"/games/{quote(GAME_ID, safe='')}")
     require_expected_game(current)
-    if has_piece_update(current):
+    repository = Path(__file__).resolve().parents[1]
+    try:
+        source_text = subprocess.check_output(
+            ["git", "-C", str(repository), "show", f"origin/main:games/declarative/{KIND}.json"],
+            text=True, stderr=subprocess.DEVNULL,
+        )
+        source = json.loads(source_text)
+    except (subprocess.CalledProcessError, json.JSONDecodeError):
+        raise RuntimeError("Could not load the reviewed four-player chess package from main") from None
+    if matches_source(current, source):
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text(f"{GAME_ID} {current['version']}\n")
         os.chmod(marker, 0o600)
-        print(f"Four-player chess piece update already live at v{current['version']}.", flush=True)
+        print(f"Four-player chess logic and status update already live at v{current['version']}.", flush=True)
         return
 
-    repository = Path(__file__).resolve().parents[1]
-    source = json.loads((repository / "games" / "declarative" / f"{KIND}.json").read_text())
     live_game, live_package = read_live_package(config_path)
     if (live_game.id != GAME_ID or live_game.version != current.get("version")
             or live_game.name != current.get("name") or live_game.server_code != current.get("server_code")):
@@ -284,26 +286,30 @@ def publish(config_path: Path, marker: Path) -> None:
         f"/games/{quote(GAME_ID, safe='')}",
         {
             "game_addition_request_id_and_secret": secret,
+            "description": body.description,
+            "rules": body.rules,
+            "ui_instructions": body.ui_instructions,
+            "server_code": body.server_code,
             "declarative_ui": new_ui,
             "translations": {locale: item.model_dump() for locale, item in body.translations.items()},
         },
         method="PATCH",
     )
     require_expected_game(updated)
-    if not has_piece_update(updated):
-        raise RuntimeError("The production API did not return the new chess artwork and movement animation")
+    if not matches_source(updated, source):
+        raise RuntimeError("The production API did not return the reviewed chess logic and presentation")
 
     marker.parent.mkdir(parents=True, exist_ok=True)
     marker.write_text(f"{GAME_ID} {updated['version']}\n")
     os.chmod(marker, 0o600)
-    print(f"Verified four-player chess piece update live at v{updated['version']}.", flush=True)
+    print(f"Verified four-player chess logic and status update live at v{updated['version']}.", flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--marker", type=Path, default=Path(
-        "/opt/game-platform/release-state/four-player-chess-piece-animation-v1"))
+        "/opt/game-platform/release-state/four-player-chess-logic-status-animation-v1"))
     args = parser.parse_args()
     publish(args.config, args.marker)
 
