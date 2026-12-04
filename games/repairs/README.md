@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Cram v2
+
+Export [pinned v1](https://buildplay.fun/games/7a8ebfd1-f278-491b-bd24-03349614f459/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` with a final LF. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/65b9434/games/declarative/cram.json).
+Use sorted two-space UTF-8 JSON with a final LF and preserve the JavaScript
+line endings. Apply [cram-v1-player-repair.patch](cram-v1-player-repair.patch)
+with `patch -p1 --fuzz=0`, then restore `ui.js` to `declarative_ui.ui_code`.
+Regenerate the bundled reducer with `python3 tools/build_archived_abstract_games.py cram`.
+
+The board distinguishes legal starts and finishes, draws each domino as one
+piece, and highlights the last placement. It names the active player and
+explains the result when no adjacent empty squares remain. BuildPlay uses
+two players on a 6×6 board. Either player may place in either orientation,
+and the last legal placement wins.
+[University of Michigan rules](https://websites.umich.edu/hlm/math310/games1.pdf#page=2) ·
+[Ball State research](https://openjournals.bsu.edu/mathexchange/article/download/6157/3341#page=3).
+
 ### Zwickern v2
 
 Export [pinned v1](https://buildplay.fun/games/f2b1c524-b71a-4805-bda4-1917d639a9eb/versions/1)

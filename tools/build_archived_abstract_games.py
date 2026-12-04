@@ -12,7 +12,7 @@ LOCALES = ("en", "es", "fr", "de", "pt", "zh", "hi", "ar")
 GAMES = {
     "achi": (3, 3, 116, "#283735", "#344b43", "#f4cd83", "#8fddcc"),
     "chomp": (7, 5, 68, "#392628", "#4b3335", "#af6740", "#e7bc8c"),
-    "cram": (6, 6, 72, "#242c43", "#303d54", "#9fc3ff", "#ffba96"),
+    "cram": (6, 6, 64, "#242c43", "#303d54", "#9fc3ff", "#ffba96"),
     "hexapawn": (3, 3, 116, "#233544", "#304753", "#ffdfaa", "#8ccdda"),
     "snort": (5, 5, 82, "#243047", "#303e59", "#a4ccff", "#ffb3a5"),
     "tic_tac_toe_4x4": (4, 4, 98, "#302542", "#493750", "#ffd5a2", "#a6e2d9"),
@@ -31,14 +31,6 @@ STRINGS = {
     "board_poison": ("×  Poison square", "×  Casilla envenenada", "×  Case empoisonnée", "×  Giftfeld", "×  Casa envenenada", "×  毒块", "×  ज़हरीला खाना", "×  خانة مسمومة"),
 }
 INSTRUCTIONS = {
-    "cram": ("Tap either end of a domino, then tap a highlighted neighboring square.",
-             "Toca un extremo de la ficha y luego una casilla vecina resaltada.",
-             "Touchez une extrémité du domino, puis une case voisine en surbrillance.",
-             "Tippe auf ein Ende des Dominos und dann auf ein markiertes Nachbarfeld.",
-             "Toque numa ponta do dominó e depois numa casa vizinha destacada.",
-             "点击多米诺骨牌的一端，再点击高亮的相邻方格。",
-             "डोमिनो के एक सिरे पर टैप करें, फिर चमकते हुए बगल के खाने पर टैप करें।",
-             "اضغط على أحد طرفي الدومينو ثم على مربع مجاور مميز."),
     "treblecross": ("Tap a highlighted cell to place a cross. Follow the connected strip as it folds around each row.",
                     "Toca una casilla resaltada para colocar una cruz. Sigue la línea que gira al final de cada fila.",
                     "Touchez une case en surbrillance pour poser une croix. Suivez la ligne qui tourne au bout de chaque rangée.",
@@ -92,8 +84,8 @@ def build(kind, package, source):
         "piece_types": {
             "empty": piece("rect", unit - 16, background),
             "recess": piece("rect", unit - 16, "#2d2023"),
-            "first": piece("rect" if kind == "cram" else "circle", unit - 16, first),
-            "second": piece("rect" if kind == "cram" else "circle", unit - 16, second),
+            "first": piece("circle", unit - 16, first),
+            "second": piece("circle", unit - 16, second),
             "socket": piece("circle", 13, second),
             "poison": piece("rect", unit - 16, "#803f55", "#fff0db"),
             "legal": piece("rect", unit - 7, "#a0b99e"),
@@ -102,6 +94,78 @@ def build(kind, package, source):
         "strings": strings,
         "ui_code": f"const BOARD = {json.dumps(config)};\n"
                    f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
+CRAM_STRINGS = {
+    "seat": ("Player {n}", "Jugador {n}", "Joueur {n}", "Spieler {n}", "Jogador {n}", "玩家 {n}", "खिलाड़ी {n}", "اللاعب {n}"),
+    "board_wait": ("{name} to play", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug", "Vez de {name}", "轮到 {name}", "{name} की बारी", "دور {name}"),
+    "start_pair": ("Choose a marked square", "Elige una casilla marcada", "Choisissez une case marquée", "Wähle ein markiertes Feld", "Escolha uma casa marcada", "选择一个有标记的方格", "निशान वाला खाना चुनें", "اختر مربعًا عليه علامة"),
+    "finish_pair": ("Choose a marked neighbor", "Elige una casilla vecina marcada", "Choisissez une case voisine marquée", "Wähle ein markiertes Nachbarfeld", "Escolha uma casa vizinha marcada", "选择相邻的标记方格", "बगल का निशान वाला खाना चुनें", "اختر مربعًا مجاورًا عليه علامة"),
+    "goal": ("Place the last domino to win", "Gana quien pone la última ficha", "Posez le dernier domino pour gagner", "Der letzte Domino gewinnt", "Vence quem coloca o último dominó", "放下最后一块骨牌即获胜", "आखिरी डोमिनो रखने वाला जीतता है", "يفوز من يضع آخر قطعة دومينو"),
+    "no_pair": ("No empty pair remains", "No queda ningún par vacío", "Plus de paire de cases libres", "Kein freies Feldpaar mehr", "Não há mais pares livres", "没有相邻的空格可用", "खाली खानों की कोई जोड़ी नहीं बची", "لا يوجد زوج من المربعات الفارغة"),
+    "last_pair": ("Last domino  {a}–{b}", "Última ficha  {a}–{b}", "Dernier domino  {a}–{b}", "Letzter Domino  {a}–{b}", "Último dominó  {a}–{b}", "上一块骨牌  {a}–{b}", "आखिरी डोमिनो  {a}–{b}", "آخر قطعة دومينو  {a}–{b}"),
+    "start_at": ("Start domino at {cell}", "Empezar ficha en {cell}", "Commencer le domino en {cell}", "Domino bei {cell} beginnen", "Começar dominó em {cell}", "从 {cell} 开始放骨牌", "{cell} से डोमिनो शुरू करें", "ابدأ قطعة الدومينو عند {cell}"),
+    "place_at": ("Complete domino at {cell}", "Completar ficha en {cell}", "Terminer le domino en {cell}", "Domino bei {cell} vervollständigen", "Completar dominó em {cell}", "在 {cell} 完成摆放", "{cell} पर डोमिनो पूरा करें", "أكمل وضع الدومينو عند {cell}"),
+    "clear_selection": ("Clear selected square {cell}", "Deseleccionar {cell}", "Désélectionner {cell}", "Auswahl von {cell} aufheben", "Desmarcar {cell}", "取消选择 {cell}", "{cell} का चयन हटाएँ", "ألغ تحديد المربع {cell}"),
+}
+
+CRAM_INSTRUCTIONS = (
+    "Choose a marked empty square, then a marked neighbor to place a domino. Tap the selected square again to clear it.",
+    "Elige una casilla vacía marcada y luego una vecina marcada para colocar una ficha. Toca otra vez la casilla seleccionada para desmarcarla.",
+    "Choisissez une case libre marquée, puis une case voisine marquée pour poser un domino. Touchez de nouveau la case choisie pour la désélectionner.",
+    "Wähle ein markiertes freies Feld und dann ein markiertes Nachbarfeld, um einen Domino zu legen. Tippe erneut auf das ausgewählte Feld, um die Auswahl aufzuheben.",
+    "Escolha uma casa vazia marcada e depois uma vizinha marcada para colocar um dominó. Toque de novo na casa selecionada para desmarcá-la.",
+    "先选择一个有标记的空格，再选择一个有标记的相邻方格来放置骨牌。再次点击已选方格可取消选择。",
+    "डोमिनो रखने के लिए पहले निशान वाला खाली खाना, फिर बगल का निशान वाला खाना चुनें। चयन हटाने के लिए चुने हुए खाने पर फिर से टैप करें।",
+    "اختر مربعًا فارغًا عليه علامة ثم مربعًا مجاورًا عليه علامة لوضع الدومينو. اضغط مجددًا على المربع المحدد لإلغاء تحديده.",
+)
+
+
+def build_cram(package):
+    preserved = ("title", "server_legal", "server_over", "server_turn")
+    additions = {**CRAM_STRINGS, **{key: STRINGS[key] for key in ("board_wins", "board_finished")}}
+    strings = {}
+    for index, locale in enumerate(LOCALES):
+        translation = package["translations"].get(locale)
+        old = translation["client_strings"] if translation else package["declarative_ui"]["strings"]
+        words = {key: old[key] for key in preserved}
+        words.update({key: options[index] for key, options in additions.items()})
+        if translation:
+            translation.update(client_strings=words, game_ui_rules=CRAM_INSTRUCTIONS[index])
+        else:
+            strings = words
+    package["ui_instructions"] = CRAM_INSTRUCTIONS[0]
+    background, grid, first, second = GAMES["cram"][3:]
+    width, height = 420, 522
+    pieces = {
+        "square": piece("rect", 59, "#3b4961"),
+        "available": piece("rect", 59, "#3c5a5b"),
+        "selected": piece("rect", 59, "#f8d17f"),
+        "destination": piece("rect", 59, "#9be5bf"),
+        "start_dot": piece("circle", 12, "#d6f6e9"),
+        "destination_dot": piece("circle", 12, "#18352f"),
+    }
+    for owner, color in enumerate((first, second), 1):
+        pieces[f"p{owner}_cell"] = piece("rect", 54, color) | {"font_size": 24}
+        pieces[f"p{owner}_h"] = pieces[f"p{owner}_cell"] | {"width": 118}
+        pieces[f"p{owner}_v"] = pieces[f"p{owner}_cell"] | {"height": 118}
+    rim = piece("rect", 60, "#fff4ce")
+    pieces.update(rim_h=rim | {"width": 124}, rim_v=rim | {"height": 124})
+    source = (PACKAGES / "cram_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0,
+             "width": width, "height": height, "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "x": 16, "y": 90,
+             "width": 388, "height": 388, "color": grid, "line_color": grid},
+        ],
+        "piece_types": pieces,
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
         "motion": {"move_ms": 220, "turn_pause_ms": 0},
     }
 
@@ -1408,6 +1472,8 @@ def main():
             build_adugo(package)
         elif kind == "achi":
             build_achi(package)
+        elif kind == "cram":
+            build_cram(package)
         elif kind == "chomp":
             build_chomp(package)
         elif kind == "col":
