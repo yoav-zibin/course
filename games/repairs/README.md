@@ -24,6 +24,25 @@ uses a different route and cowrie scoring.
 [Roll the Dice rules](https://rollthedice.in/pages/how-to-play-chowka-bara-5-house) ·
 [Vidyaranya Kannada Kuta tournament rules](https://www.vidyaranyakannadakuta.org/downloads/2013/olympiadrules/Chowka_Bhara_Rules.pdf).
 
+### Gettysburg v2
+
+Export [pinned v1](https://buildplay.fun/games/eafd0454-21a9-4854-b7bc-e09217713e23/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, `ui_instructions.txt` from `game_ui_rules`, and
+`all_state_public.json`. Use sorted two-space UTF-8 JSON, LF endings, and one
+final LF. Apply [gettysburg-v1.patch](gettysburg-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code` in the
+[authoring package](../declarative/gettysburg.json). Regenerate the package
+with `python3 tools/build_gettysburg.py`.
+
+Players select units and legal destinations directly on the 4×5 board.
+Markers preview combat and the board shows the active army, remaining
+strength, last action, and result. The public-state flag removes the privacy
+handoff in pass-and-play. BuildPlay uses deterministic strength comparisons,
+elimination or a 30-action limit, and draws for tied strength.
+[Avalon Hill's edition history](https://www.vftt.co.uk/files/AH%20The%20General/The%20General%20Vol%2001%20No%202.pdf#page=1)
+· [Gettysburg ’88 rules clarifications](https://tesera.ru/images/items/332259/Illustrated_Optional_Rules_and_Clarifications_for_Gettysburg.pdf).
+
 ### Hive v4
 
 Export [pinned v3](https://buildplay.fun/games/cfe8dfd4-bf49-4317-9a91-9b95d0435d6b/versions/3)
