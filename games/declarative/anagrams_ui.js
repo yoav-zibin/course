@@ -62,6 +62,7 @@ const gameUI = {
       if (!fits) feedback = t('rack_letters_error');
       else if (word.length < 3) feedback = t('rack_length_error');
       else if (view.claims.some(claim => claim.word === word)) feedback = t('rack_duplicate');
+      else if (!RACK_WORDS.has(word)) feedback = t('rack_dictionary');
       else {
         validShape = true;
         feedback = t('rack_value', {points: POINTS[word.length]});

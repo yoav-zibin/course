@@ -26,6 +26,15 @@ TEXT = {
 }
 
 
+def build_anagrams_ui(package, source):
+    strings = json.dumps(package["declarative_ui"]["strings"], ensure_ascii=False, sort_keys=True)
+    server = package["server_code"]
+    # Reuse the authoritative dictionary and its license for local word feedback.
+    start = server.index("const DICT =")
+    end = server.index("const PREFIXES =", start)
+    return f"const WORDS = {strings};\n\n" + server[start:end] + "\n" + source
+
+
 def rebuild(kind, package, source):
     mode = GAMES[kind]
     height = 590 if mode == "categories" else 436
@@ -65,10 +74,8 @@ def main():
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         if kind == "anagrams":
-            spec = package["declarative_ui"]
-            words = json.dumps(spec["strings"], ensure_ascii=False, sort_keys=True)
             anagrams_source = (PACKAGES / "anagrams_ui.js").read_text(encoding="utf-8")
-            spec["ui_code"] = f"const WORDS = {words};\n\n" + anagrams_source
+            package["declarative_ui"]["ui_code"] = build_anagrams_ui(package, anagrams_source)
         elif kind == "geography":
             spec = package["declarative_ui"]
             geography_source = (PACKAGES / "geography_ui.js").read_text(encoding="utf-8")

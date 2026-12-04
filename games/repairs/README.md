@@ -9797,6 +9797,15 @@ place of the misspelled entry. BuildPlay's turn order, scoring, and end
 conditions follow its pinned rules. [Nintendo's Crosswords DS manual](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Crosswords_DS?_a=DATC1RAAZAA0#page=12)
 describes the related fixed-rack word hunt.
 
+### Anagrams v4
+
+Export [pinned v3](https://buildplay.fun/games/803d10a8-be41-4d08-a70b-ea14c355fae3/versions/3)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON and one final
+LF per file. Apply [anagrams-v3-dictionary-feedback.patch](anagrams-v3-dictionary-feedback.patch)
+with `patch -p1 --fuzz=0`. The board reuses the authoritative dictionary
+and gives feedback beside the rack before sending a claim.
+
 ### Dameo v2
 
 Export [pinned v1](https://buildplay.fun/games/6f0f1855-d32b-4fc1-b232-5453ba081a3c/versions/1)
