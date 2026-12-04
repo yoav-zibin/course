@@ -8952,3 +8952,23 @@ from empty inner-pit landings, and counts seeds after 360 turns if neither side
 has emptied. The repair centers the legal tap areas, identifies both players and
 the active turn, and shows the last start, landing, capture count and final
 scores. Last-move data is recorded without altering sowing or settlement.
+
+### Dominion: Empires v2
+
+Export [pinned v1](https://buildplay.fun/games/e5d8bc77-5f24-4802-acb7-fd7473060b5b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, `rules.txt`
+from `game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`, and
+`translations.json` without synthesized English. Export `tutorial.json`
+with `html` and `text` from the published tutorial, and `unit_tests.json`
+from the v1 stored authoring package. Use sorted two-space UTF-8 JSON and one
+final LF per file. Apply [dominion-empires-v1.patch](dominion-empires-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+BuildPlay keeps its 2–4 seats, fixed eight card types, Engineer / City Quarter
+split pile, automatic treasure and debt repayment, custom Orchard scoring,
+and 30-turn cap per player. Outstanding debt blocks purchases. Played actions
+stay in play through cleanup, shuffles use the platform match seed, and only
+the active player sees their available coins. The compact board groups equal
+cards, marks available buys and gains, and shows the latest action and final
+score breakdown. [Dominion Second Edition rulebook](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf) ·
+[Empires expansion rulebook](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-Empires.pdf)
