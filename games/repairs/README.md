@@ -6560,6 +6560,26 @@ result. Captured promotions return to their base type, promoted pieces
 cannot promote again, and the Drunk Elephant can step backward diagonally.
 A decisive result takes precedence over the move cap.
 
+### Heian shogi v3
+
+Export [pinned v1](https://buildplay.fun/games/1fc83356-d005-4199-a90c-f57b8a6d6a90/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui_instructions.txt` from `game_ui_rules`, and `translations.json` without
+synthesized English. Use the pinned v1 authoring package's `unit_tests` for
+`unit_tests.json`. Use sorted two-space UTF-8 JSON and LF endings. Use one
+trailing newline for JSON and instruction text, and retain the JavaScript
+as exported. Apply [heian-shogi-v1.patch](heian-shogi-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the checked-in package with
+`python3 tools/build_archived_shogi_games.py heian_shogi`.
+
+BuildPlay uses the 9×8 reconstruction with six piece types and no drops.
+Capturing the king or reducing the opponent to a bare king wins. Fourfold
+repetition and a 150-ply cap draw. The board shows the acting player, legal
+sources, capture destinations, promotion choices, and the last move.
+Version 3 centers the tap targets on their squares.
+[Japan Shogi Association history](https://www.shogi.or.jp/history/story/) ·
+[Historical reconstruction and the Nichūreki rules](https://www.jstage.jst.go.jp/article/jsiamt/10/4/10_KJ00002977591/_pdf/-char/en#page=2)
+
 ### Last Card v2
 
 Export [pinned v1](https://buildplay.fun/games/4d37e30c-ca2d-428a-99b7-54dafac49cb2/versions/1)

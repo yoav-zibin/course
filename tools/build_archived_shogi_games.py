@@ -49,9 +49,20 @@ def build_dai_shogi(package):
     package["server_code"] = server
 
 
+def build_heian_shogi(package):
+    presentation = package["declarative_ui"]
+    words = json.dumps(presentation["strings"], ensure_ascii=False, sort_keys=True)
+    ui_source = (PACKAGES / "heian_shogi_ui.js").read_text(encoding="utf-8")
+    presentation["ui_code"] = f"const WORDS = {words};\n\n" + ui_source
+    package["server_code"] = (PACKAGES / "heian_shogi_server.js").read_text(encoding="utf-8")
+
+
 def build(kind, package, source):
     if kind == "dai_shogi":
         build_dai_shogi(package)
+        return
+    if kind == "heian_shogi":
+        build_heian_shogi(package)
         return
     columns, rows, names = GAMES[kind]
     unit = min(80, 570 // columns)
