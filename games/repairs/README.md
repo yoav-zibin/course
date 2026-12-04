@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Goita v2
+
+Export [pinned v1](https://buildplay.fun/games/b0d6e69b-00c5-4df6-ab87-9c83d241d87d/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `ui_instructions.txt`
+from `game_ui_rules` and `unit_tests.json` from the v1 authoring package.
+Normalize line endings to LF. Write sorted two-space UTF-8 JSON and end each
+file with one LF. Apply [goita-v1.patch](goita-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is
+[goita.json](../declarative/goita.json).
+
+BuildPlay uses a single deal with one-tile attacks and matching defenses.
+A public play summary records the attack, defense, or attack that stood. The
+board groups partners, highlights playable tiles, and shows passes and final
+team points. The [Noto Goita Preservation Society rulebook](https://goita.jp/rule/)
+describes the traditional paired-tile, 150-point match.
+
 ### Waterloo v2
 
 Export [pinned v1](https://buildplay.fun/games/00fcd566-2b44-484b-bf92-afbac3520939/versions/1)
