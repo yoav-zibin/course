@@ -5959,6 +5959,27 @@ the cutoff and no-swap rules.
 [chopsticks-base]: https://github.com/yoav-zibin/course/blob/64a3064e142b4cbd4ba6e9a82677de41583bf346/games/declarative/chopsticks.json
 [chopsticks-rules]: https://earlyfamilymath.org/activities/chopsticks-hand-game/
 
+### Chopsticks (Declarative) v2
+
+Export the import package for [pinned v1][chopsticks-declarative-v1].
+Write `server_code` as `server.js`, `declarative_ui.ui_code` as `ui.js`, and
+the rest of `declarative_ui` as `presentation.json`. Export the seven
+authored locales as `translations.json` and the existing `tutorial` and
+`unit_tests` as JSON. Write the description, rules and interface instructions
+to `description.txt`, `rules.txt` and `ui_instructions.txt`. Use sorted
+two-space UTF-8 JSON and a final newline in every file. Apply
+[chopsticks-declarative-v1.patch](chopsticks-declarative-v1.patch) with
+`patch -p1 --fuzz=0` and restore the changed fields to the import package.
+
+This listing uses the [shared Chopsticks board](../declarative/chopsticks_ui.js)
+with its original `legalMoves` view. It highlights legal taps, previews
+attacks and shows the last move and winner. The rules report a winner even
+in zero-token matches. BuildPlay uses the cutoff at five with permanent
+knockouts and splits between two live hands that change their distribution.
+[Early Family Math][chopsticks-rules] documents the cutoff and no-swap rules.
+
+[chopsticks-declarative-v1]: https://buildplay.fun/games/a16312bd-fc5f-4c76-b8cb-c59fd7744d98/versions/1
+
 ### Minichess v2
 
 Export the [pinned v1 game][minichess-v1] to `server.js` and `ui.js`.
