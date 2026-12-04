@@ -212,7 +212,20 @@ export class PortalStore {
   }
   private mergeVolatile(data: AccountData) {
     const pending=this.volatileResponses.get(this.identity());if(!pending)return;
-    for(const [path,value]of pending){const matchId=/^\/matches\/([^/]+)$/.exec(path)?.[1],saved=data.responses[path];if(matchId&&(data.queues[matchId]?.length||data.conflicts[matchId]))continue;if(equal(saved,value)||matchId&&saved?.move_count>value?.move_count)pending.delete(path);else data.responses[path]=value;}
+    for (const [path,value] of pending) {
+      const matchId=/^\/matches\/([^/]+)$/.exec(path)?.[1],saved=data.responses[path];
+      if (matchId&&(data.queues[matchId]?.length||data.conflicts[matchId])) continue;
+      if (equal(saved,value)||matchId&&saved?.move_count>value?.move_count) {
+        pending.delete(path);
+        continue;
+      }
+      data.responses[path]=value;
+      // A cloud save that could not be written still supplies the current
+      // board. Hydration protects any unsent device branch.
+      if (matchId && value?.single_player_state && matchId === encodeURIComponent(value.id)) {
+        hydrateSinglePlayer(data,value);
+      }
+    }
   }
   private rememberVolatile(path:string,value:any,persisted:any) {
     const id=this.identity();let pending=this.volatileResponses.get(id);if(!pending){pending=new Map();this.volatileResponses.set(id,pending);}

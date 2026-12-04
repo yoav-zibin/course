@@ -347,6 +347,40 @@ test('RAM-only downloads cannot regress a match and optional quota failures do n
   }finally{restore();}
 });
 
+test('a RAM-only cloud save refreshes a stale private board and preserves unsent turns',async()=>{
+  const storage=browserStorage(true),restore=mockedFetch();
+  try {
+    const store=new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    await store.actions.startPractice('bundled-tictactoe',{humans:2,computers:0});
+    await store.actions.refresh();
+    const id=store.getSnapshot().selectedMatch!.id;
+    const repo=new AccountRepository('https://local.test');
+    const base=(await repo.read('visitor')).local[id];
+    assert.ok(base.cloud_revision);
+    const next={...base,move_count:1,state:{...base.state,board:[0,-1,-1,-1,-1,-1,-1,-1,-1]}};
+    const cloud={...next,cloud_revision:base.cloud_revision!+1,single_player_state:next};
+    const write=storage.setItem as unknown as (key:string,value:string)=>void;
+    Object.defineProperty(storage,'setItem',{value:(key:string,value:string)=>{
+      if(key===repo.key('visitor'))throw new DOMException('Quota exceeded','QuotaExceededError');
+      write(key,value);
+    }});
+    await (store as any).cache('/matches/'+id,cloud);
+    await (store as any).reloadData();
+    assert.equal(store.getSnapshot().selectedMatch!.state.board[0],0);
+    assert.equal((await repo.read('visitor')).local[id].move_count,0);
+    assert.equal(store.getSnapshot().storageError,null);
+
+    Object.defineProperty(storage,'setItem',{value:write});
+    await repo.mutate('visitor',data=>{
+      data.local[id]={...base,local_revision:(base.synced_local_revision||1)+1,move_count:1,
+        state:{...base.state,board:[-1,0,-1,-1,-1,-1,-1,-1,-1]}};
+    });
+    await (store as any).reloadData();
+    assert.deepEqual(store.getSnapshot().selectedMatch!.state.board.slice(0,2),[-1,0]);
+  } finally {restore();}
+});
+
 test('a quota failure updating a pinned pending download only skips optional cache metadata',async()=>{
   const saved=browserStorage(),restore=mockedFetch();
   try{
