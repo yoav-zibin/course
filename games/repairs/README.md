@@ -8001,3 +8001,23 @@ LF per file. Apply [star-count-v1.patch](star-count-v1.patch) with
 BuildPlay's solo counting game adds one star per move and wins at five.
 The compact board names the action, distinguishes empty and collected stars by
 shape and color, and reports whether the match ended before reaching the goal.
+
+### Blue Moon City v2
+
+Export [pinned v1](https://buildplay.fun/games/94c45ccc-cf02-4f86-aa42-4204936f9500/versions/1)
+as verbatim `server.js` and `ui.js`, and export the remaining UI fields as
+`presentation.json`. Export `rules.txt` and `ui_instructions.txt` from
+`game_logic_rules` and `game_ui_rules` with a final newline. Export
+`translations.json` without synthesized English and `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/b28341557fbeea7f2d6b1bdc05ac3df22c46ad6b/games/declarative/blue_moon_city.json).
+Write JSON with sorted keys, two-space UTF-8 indentation and a final newline.
+Apply [blue-moon-city-v1.patch](blue-moon-city-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+BuildPlay uses area control for 2–4 players on a fixed six-region map.
+Players deploy, attack, or pass once per round for eight rounds. The board
+draws the map connections, highlights legal deployments and attack routes,
+and shows combat totals, scores, and the result. Its rules explain the
+existing combat losses and the defender's advantage and tie rule.
+[CMON's tabletop game and rulebook](https://www.cmon.com/products/blue-moon-city/)
+describe the reconstruction and offering mechanics of the original game.
