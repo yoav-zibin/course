@@ -4,7 +4,7 @@ import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
-GAMES = {"ra":"ra","modern_art_painting_auction":"art","medina":"medina","acquire":"acquire"}
+GAMES = {"ra":"ra","medina":"medina","acquire":"acquire"}
 TEXT = {
     "board_draw": STRINGS["board_draw"],
     "board_cell": ("Square {cell}", "Casilla {cell}", "Case {cell}", "Feld {cell}",
@@ -90,7 +90,7 @@ def rebuild(package,mode,reducer):
     if mode == "ra":
         rebuild_ra(package)
         return
-    height={"art":540,"medina":631,"acquire":686}[mode]
+    height={"medina":631,"acquire":686}[mode]
     english=package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
         strings=english if i==0 else package["translations"][locale]["client_strings"]

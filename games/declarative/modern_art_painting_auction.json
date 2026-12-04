@@ -11,7 +11,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Everyone starts with 100 coins and eight paintings by five artists (Ada, Bruno, Clara, Dario, Elif). On your turn you offer one of your paintings. Each other player, in order, bids once or passes; the highest bidder pays you and banks the painting, and if everyone passes you bank it for free. Offering the fifth painting of an artist ends the round at once (that painting is discarded). At the end of a round, all banked paintings are sold: the artist with the most paintings offered this round pays 30 per painting, the second 20, the third 10, the others nothing; ties are decided in the artists' listed order. Hands are refilled to eight and round two is played the same way. After the second sale, the richest player wins; a tie is a draw.",
-  "ui_instructions": "Offer one of your artists with the buttons, then bid or pass on your rivals' paintings. Money, banked paintings and the round's offered counts stay on screen.",
+  "ui_instructions": "Tap a highlighted painting to offer it. An artist at 4/5 ends the round when offered again. When bidding, choose one displayed amount or Pass. The table shows cash and collected paintings, this round’s offers, and the last sale prices.",
   "unit_tests": {
     "cases": [
       {
@@ -207,7 +207,12 @@
           ],
           "seat": 1,
           "seller_next": 1,
-          "winner": null
+          "winner": null,
+          "last": {
+            "kind": "offer",
+            "seat": 0,
+            "artist": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -298,7 +303,12 @@
             1,
             0
           ],
-          "your_seat": 0
+          "your_seat": 0,
+          "last": {
+            "kind": "offer",
+            "seat": 0,
+            "artist": 0
+          }
         },
         "expected_view_of_other": {
           "artists": [
@@ -408,7 +418,12 @@
             2,
             1
           ],
-          "your_seat": 1
+          "your_seat": 1,
+          "last": {
+            "kind": "offer",
+            "seat": 0,
+            "artist": 0
+          }
         },
         "images": [
           {
@@ -950,7 +965,13 @@
           ],
           "seat": 2,
           "seller_next": 1,
-          "winner": null
+          "winner": null,
+          "last": {
+            "kind": "pass",
+            "seat": 1,
+            "artist": 0,
+            "bid": 0
+          }
         },
         "expected_turn": [
           "u3"
@@ -1040,7 +1061,13 @@
             2,
             1
           ],
-          "your_seat": 1
+          "your_seat": 1,
+          "last": {
+            "kind": "pass",
+            "seat": 1,
+            "artist": 0,
+            "bid": 0
+          }
         },
         "expected_view_of_other": {
           "artists": [
@@ -1149,7 +1176,13 @@
             2,
             0
           ],
-          "your_seat": 2
+          "your_seat": 2,
+          "last": {
+            "kind": "pass",
+            "seat": 1,
+            "artist": 0,
+            "bid": 0
+          }
         },
         "images": [
           {
@@ -1570,6 +1603,9 @@
           "seed": 1
         },
         "description": "The last action of round two settles the market; the richest player wins.",
+        "expected_outcome": {
+          "kind": "draw"
+        },
         "expected_payouts": {
           "u1": 0,
           "u2": 0,
@@ -1705,7 +1741,7 @@
           "last_values": [
             20,
             30,
-            10,
+            0,
             0,
             0
           ],
@@ -1728,7 +1764,12 @@
           ],
           "seat": 3,
           "seller_next": 0,
-          "winner": null
+          "winner": null,
+          "last": {
+            "kind": "sale",
+            "seat": 3,
+            "artist": 1
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1782,7 +1823,7 @@
           "last_values": [
             20,
             30,
-            10,
+            0,
             0,
             0
           ],
@@ -1813,7 +1854,12 @@
             1,
             2
           ],
-          "your_seat": 3
+          "your_seat": 3,
+          "last": {
+            "kind": "sale",
+            "seat": 3,
+            "artist": 1
+          }
         },
         "expected_view_of_other": {
           "artists": [
@@ -1866,7 +1912,7 @@
           "last_values": [
             20,
             30,
-            10,
+            0,
             0,
             0
           ],
@@ -1897,7 +1943,12 @@
             2,
             0
           ],
-          "your_seat": 0
+          "your_seat": 0,
+          "last": {
+            "kind": "sale",
+            "seat": 3,
+            "artist": 1
+          }
         },
         "images": [
           {
@@ -2263,9 +2314,6 @@
             0
           ],
           "your_seat": 0
-        },
-        "expected_outcome": {
-          "kind": "draw"
         }
       }
     ],
@@ -2452,6 +2500,48 @@
             "integer",
             "null"
           ]
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "seat",
+            "artist"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "offer",
+                "sale",
+                "bid",
+                "pass"
+              ]
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "artist": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "buyer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "bid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "price": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       },
       "required": [
@@ -2648,6 +2738,48 @@
           "maximum": 3,
           "minimum": -1,
           "type": "integer"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "seat",
+            "artist"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "offer",
+                "sale",
+                "bid",
+                "pass"
+              ]
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "artist": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "buyer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "bid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "price": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
       },
       "required": [
@@ -2696,471 +2828,439 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#1c1033\"/><polygon points=\"200,40 224,105 292,108 238,150 256,218 200,178 144,218 162,150 108,108 176,105\" opacity=\"0.85\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#ffca28\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#ffca28\"/></svg>"
     }
   ],
-  "server_code": "\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nconst ARTISTS = [\"Ada\", \"Bruno\", \"Clara\", \"Dario\", \"Elif\"];\nconst DECK = [];\n[14, 13, 12, 11, 10].forEach((n, a) => { for (let i = 0; i < n; i++) DECK.push(a); });\nconst START_MONEY = 100, HAND_SIZE = 8;\nfunction stream(key) { let h = hashStr(key); return () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h; }; }\nfunction countsOf(cards) { const out = [0, 0, 0, 0, 0]; for (const c of cards) out[c] += 1; return out; }\nfunction deal(ctx) {\n  const deck = DECK.slice();\n  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(ctx.random()*(i+1)); const t = deck[i]; deck[i] = deck[j]; deck[j] = t; }\n  const hands = ctx.players.map((_, s) => countsOf(deck.slice(s * HAND_SIZE, (s + 1) * HAND_SIZE)));\n  return { hands, deckPos: ctx.players.length * HAND_SIZE, deck };\n}\nfunction artistValues(roundPlayed) {\n  const order = [0, 1, 2, 3, 4].slice().sort((a, b) => (roundPlayed[b] - roundPlayed[a]) || (a - b));\n  const values = [0, 0, 0, 0, 0];\n  const prizes = [30, 20, 10];\n  for (let i = 0; i < 3; i++) values[order[i]] = prizes[i];\n  return values;\n}\nfunction legalMoves(state, seat, ctx) {\n  const out = [];\n  if (state.phase === \"offer\") {\n    for (let a = 0; a < 5; a++) if (state.hands[seat][a] > 0) out.push({ offer: a });\n    return out;\n  }\n  const auc = state.auction;\n  out.push({ bid: 0 });\n  const money = state.money[seat];\n  const amounts = new Set();\n  for (const x of [auc.high + 1, auc.high + 5, auc.high + 10, money]) if (x > auc.high && x <= money) amounts.add(x);\n  for (const x of [...amounts].sort((a, b) => a - b)) out.push({ bid: x });\n  return out;\n}\nfunction choiceLabel(state, move) {\n  if (move.offer !== undefined) return ARTISTS[move.offer];\n  if (move.bid === 0) return \"Pass\";\n  return String(move.bid);\n}\nfunction endRound(s, ctx) {\n  const values = artistValues(s.round_played);\n  s.last_values = values;\n  for (let p = 0; p < ctx.players.length; p++) {\n    for (let a = 0; a < 5; a++) s.money[p] += s.banked[p][a] * values[a];\n    s.banked[p] = [0, 0, 0, 0, 0];\n  }\n  s.round_played = [0, 0, 0, 0, 0];\n  if (s.round === 1) {\n    s.round = 2;\n    for (let p = 0; p < ctx.players.length; p++) {\n      let have = s.hands[p].reduce((x, y) => x + y, 0);\n      while (have < HAND_SIZE && s.deck_pos < s.deck.length) {\n        s.hands[p][s.deck[s.deck_pos]] += 1;\n        s.deck_pos += 1;\n        have += 1;\n      }\n    }\n    s.phase = \"offer\";\n    s.auction = null;\n    return false;\n  }\n  s.over = true;\n  return true;\n}\nfunction finishMatch(s, ctx) {\n  const best = Math.max(...s.money);\n  if (s.money.filter((x) => x === best).length === 1) {\n    s.winner = s.money.indexOf(best);\n    return { state: s, turn: null, payouts: settle(ctx.players[s.winner].id, ctx) };\n  }\n  s.draw = true;\n  return { state: s, turn: null, payouts: settle(null, ctx) };\n}\nfunction nextSeller(s, fromSeat, ctx) {\n  let seat = fromSeat;\n  for (let k = 0; k < ctx.players.length; k++) {\n    if (s.hands[seat].reduce((x, y) => x + y, 0) > 0) return seat;\n    seat = (seat + 1) % ctx.players.length;\n  }\n  return fromSeat;\n}\nfunction advanceAfterAuction(s, ctx) {\n  if (s.hands.every((h) => h.reduce((x, y) => x + y, 0) === 0)) {\n    if (endRound(s, ctx)) return finishMatch(s, ctx);\n    s.seat = nextSeller(s, s.seller_next, ctx);\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  }\n  s.phase = \"offer\";\n  s.seat = nextSeller(s, s.seller_next, ctx);\n  return { state: s, turn: [ctx.players[s.seat].id] };\n}\nconst game = {\n  newMatch(ctx) {\n    const { hands, deckPos, deck } = deal(ctx);\n    const state = { hands, deck, deck_pos: deckPos, round: 1, phase: \"offer\", seat: 0, seller_next: 0,\n      auction: null, banked: ctx.players.map(() => [0, 0, 0, 0, 0]), money: ctx.players.map(() => START_MONEY),\n      round_played: [0, 0, 0, 0, 0], last_values: null, over: false, winner: null, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state, seat, ctx);\n    if (!legal.some((mv) => JSON.stringify(mv) === JSON.stringify(move))) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    const n = ctx.players.length;\n    s.plies += 1;\n    if (s.phase === \"offer\") {\n      const a = move.offer;\n      s.hands[seat][a] -= 1;\n      s.seller_next = (seat + 1) % n;\n      if (s.round_played[a] >= 4) {\n        if (endRound(s, ctx)) return finishMatch(s, ctx);\n        s.seat = nextSeller(s, s.seller_next, ctx);\n        return { state: s, turn: [ctx.players[s.seat].id] };\n      }\n      s.round_played[a] += 1;\n      const order = [];\n      for (let k = 1; k < n; k++) order.push((seat + k) % n);\n      s.auction = { artist: a, seller: seat, high: 0, high_bidder: null, to_act: order };\n      s.phase = \"bid\";\n      s.seat = order[0];\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    const auc = s.auction;\n    if (move.bid > 0) { auc.high = move.bid; auc.high_bidder = seat; }\n    auc.to_act = auc.to_act.slice(1);\n    if (auc.to_act.length) {\n      s.seat = auc.to_act[0];\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    if (auc.high_bidder === null) {\n      s.banked[auc.seller][auc.artist] += 1;\n    } else {\n      s.money[auc.high_bidder] -= auc.high;\n      s.money[auc.seller] += auc.high;\n      s.banked[auc.high_bidder][auc.artist] += 1;\n    }\n    s.auction = null;\n    return advanceAfterAuction(s, ctx);\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const legal = legalMoves(state, seat, ctx);\n    if (state.phase === \"offer\") {\n      let best = legal[0], bestCount = -1;\n      for (const mv of legal) { if (state.hands[seat][mv.offer] > bestCount) { bestCount = state.hands[seat][mv.offer]; best = mv; } }\n      return best;\n    }\n    const auc = state.auction;\n    const heat = state.round_played[auc.artist] + state.banked.reduce((x, b) => x + b[auc.artist], 0);\n    const ceiling = heat >= 3 ? 25 : 12;\n    const raise = legal.find((mv) => mv.bid > 0 && mv.bid <= ceiling);\n    if (raise && ctx.random() < 0.65) return raise;\n    return { bid: 0 };\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const legal = legalMoves(state, seat, ctx);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    const myTurn = !over && seat === state.seat;\n    const choices = myTurn ? legalMoves(state, seat, ctx) : [];\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      round: state.round,\n      your_hand: seat >= 0 ? state.hands[seat] : [0, 0, 0, 0, 0],\n      hand_sizes: state.hands.map((h) => h.reduce((x, y) => x + y, 0)),\n      banked: state.banked,\n      money: state.money,\n      round_played: state.round_played,\n      auction: state.auction,\n      last_values: state.last_values,\n      artists: ARTISTS,\n      over,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      draw: state.draw,\n      options: [],\n      choices,\n      choice_labels: choices.map((mv) => choiceLabel(state, mv)),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nconst ARTISTS = [\"Ada\", \"Bruno\", \"Clara\", \"Dario\", \"Elif\"];\nconst DECK = [];\n[14, 13, 12, 11, 10].forEach((n, a) => { for (let i = 0; i < n; i++) DECK.push(a); });\nconst START_MONEY = 100, HAND_SIZE = 8;\nfunction stream(key) { let h = hashStr(key); return () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return h; }; }\nfunction countsOf(cards) { const out = [0, 0, 0, 0, 0]; for (const c of cards) out[c] += 1; return out; }\nfunction deal(ctx) {\n  const deck = DECK.slice();\n  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(ctx.random()*(i+1)); const t = deck[i]; deck[i] = deck[j]; deck[j] = t; }\n  const hands = ctx.players.map((_, s) => countsOf(deck.slice(s * HAND_SIZE, (s + 1) * HAND_SIZE)));\n  return { hands, deckPos: ctx.players.length * HAND_SIZE, deck };\n}\nfunction artistValues(roundPlayed) {\n  const order = [0, 1, 2, 3, 4].slice().sort((a, b) => (roundPlayed[b] - roundPlayed[a]) || (a - b));\n  const values = [0, 0, 0, 0, 0];\n  const prizes = [30, 20, 10];\n  for (let i = 0; i < 3 && roundPlayed[order[i]] > 0; i++) values[order[i]] = prizes[i];\n  return values;\n}\nfunction legalMoves(state, seat, ctx) {\n  const out = [];\n  if (state.phase === \"offer\") {\n    for (let a = 0; a < 5; a++) if (state.hands[seat][a] > 0) out.push({ offer: a });\n    return out;\n  }\n  const auc = state.auction;\n  out.push({ bid: 0 });\n  const money = state.money[seat];\n  const amounts = new Set();\n  for (const x of [auc.high + 1, auc.high + 5, auc.high + 10, money]) if (x > auc.high && x <= money) amounts.add(x);\n  for (const x of [...amounts].sort((a, b) => a - b)) out.push({ bid: x });\n  return out;\n}\nfunction choiceLabel(state, move) {\n  if (move.offer !== undefined) return ARTISTS[move.offer];\n  if (move.bid === 0) return \"Pass\";\n  return String(move.bid);\n}\nfunction endRound(s, ctx) {\n  const values = artistValues(s.round_played);\n  s.last_values = values;\n  for (let p = 0; p < ctx.players.length; p++) {\n    for (let a = 0; a < 5; a++) s.money[p] += s.banked[p][a] * values[a];\n    s.banked[p] = [0, 0, 0, 0, 0];\n  }\n  s.round_played = [0, 0, 0, 0, 0];\n  if (s.round === 1) {\n    s.round = 2;\n    for (let p = 0; p < ctx.players.length; p++) {\n      let have = s.hands[p].reduce((x, y) => x + y, 0);\n      while (have < HAND_SIZE && s.deck_pos < s.deck.length) {\n        s.hands[p][s.deck[s.deck_pos]] += 1;\n        s.deck_pos += 1;\n        have += 1;\n      }\n    }\n    s.phase = \"offer\";\n    s.auction = null;\n    return false;\n  }\n  s.over = true;\n  return true;\n}\nfunction finishMatch(s, ctx) {\n  const best = Math.max(...s.money);\n  if (s.money.filter((x) => x === best).length === 1) {\n    s.winner = s.money.indexOf(best);\n    return { state: s, turn: null, payouts: settle(ctx.players[s.winner].id, ctx) };\n  }\n  s.draw = true;\n  return { state: s, turn: null, payouts: settle(null, ctx) };\n}\nfunction nextSeller(s, fromSeat, ctx) {\n  let seat = fromSeat;\n  for (let k = 0; k < ctx.players.length; k++) {\n    if (s.hands[seat].reduce((x, y) => x + y, 0) > 0) return seat;\n    seat = (seat + 1) % ctx.players.length;\n  }\n  return fromSeat;\n}\nfunction advanceAfterAuction(s, ctx) {\n  if (s.hands.every((h) => h.reduce((x, y) => x + y, 0) === 0)) {\n    if (endRound(s, ctx)) return finishMatch(s, ctx);\n    s.seat = nextSeller(s, s.seller_next, ctx);\n    return { state: s, turn: [ctx.players[s.seat].id] };\n  }\n  s.phase = \"offer\";\n  s.seat = nextSeller(s, s.seller_next, ctx);\n  return { state: s, turn: [ctx.players[s.seat].id] };\n}\nconst game = {\n  newMatch(ctx) {\n    const { hands, deckPos, deck } = deal(ctx);\n    const state = { hands, deck, deck_pos: deckPos, round: 1, phase: \"offer\", seat: 0, seller_next: 0,\n      auction: null, banked: ctx.players.map(() => [0, 0, 0, 0, 0]), money: ctx.players.map(() => START_MONEY),\n      round_played: [0, 0, 0, 0, 0], last_values: null, over: false, winner: null, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state, seat, ctx);\n    if (!legal.some((mv) => JSON.stringify(mv) === JSON.stringify(move))) throw new InvalidMove(\"that move is not allowed\");\n    const s = JSON.parse(JSON.stringify(state));\n    const n = ctx.players.length;\n    s.plies += 1;\n    if (s.phase === \"offer\") {\n      const a = move.offer;\n      s.hands[seat][a] -= 1;\n      s.seller_next = (seat + 1) % n;\n      s.round_played[a] += 1;\n      s.last = { kind: \"offer\", seat, artist: a };\n      if (s.round_played[a] === 5) {\n        s.last.kind = \"sale\";\n        if (endRound(s, ctx)) return finishMatch(s, ctx);\n        s.seat = nextSeller(s, s.seller_next, ctx);\n        return { state: s, turn: [ctx.players[s.seat].id] };\n      }\n      const order = [];\n      for (let k = 1; k < n; k++) order.push((seat + k) % n);\n      s.auction = { artist: a, seller: seat, high: 0, high_bidder: null, to_act: order };\n      s.phase = \"bid\";\n      s.seat = order[0];\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    const auc = s.auction;\n    s.last = { kind: move.bid > 0 ? \"bid\" : \"pass\", seat, artist: auc.artist, bid: move.bid };\n    if (move.bid > 0) { auc.high = move.bid; auc.high_bidder = seat; }\n    auc.to_act = auc.to_act.slice(1);\n    if (auc.to_act.length) {\n      s.seat = auc.to_act[0];\n      return { state: s, turn: [ctx.players[s.seat].id] };\n    }\n    if (auc.high_bidder === null) {\n      s.banked[auc.seller][auc.artist] += 1;\n    } else {\n      s.money[auc.high_bidder] -= auc.high;\n      s.money[auc.seller] += auc.high;\n      s.banked[auc.high_bidder][auc.artist] += 1;\n    }\n    s.last.buyer = auc.high_bidder ?? auc.seller;\n    s.last.price = auc.high;\n    s.auction = null;\n    return advanceAfterAuction(s, ctx);\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const legal = legalMoves(state, seat, ctx);\n    if (state.phase === \"offer\") {\n      let best = legal[0], bestCount = -1;\n      for (const mv of legal) { if (state.hands[seat][mv.offer] > bestCount) { bestCount = state.hands[seat][mv.offer]; best = mv; } }\n      return best;\n    }\n    const auc = state.auction;\n    const heat = state.round_played[auc.artist] + state.banked.reduce((x, b) => x + b[auc.artist], 0);\n    const ceiling = heat >= 3 ? 25 : 12;\n    const raise = legal.find((mv) => mv.bid > 0 && mv.bid <= ceiling);\n    if (raise && ctx.random() < 0.65) return raise;\n    return { bid: 0 };\n  },\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const legal = legalMoves(state, seat, ctx);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const over = state.over;\n    const myTurn = !over && seat === state.seat;\n    const choices = myTurn ? legalMoves(state, seat, ctx) : [];\n    return {\n      your_seat: seat,\n      seat: state.seat,\n      phase: state.phase,\n      round: state.round,\n      your_hand: seat >= 0 ? state.hands[seat] : [0, 0, 0, 0, 0],\n      hand_sizes: state.hands.map((h) => h.reduce((x, y) => x + y, 0)),\n      banked: state.banked,\n      money: state.money,\n      round_played: state.round_played,\n      auction: state.auction,\n      last_values: state.last_values,\n      ...(state.last ? { last: state.last } : {}),\n      artists: ARTISTS,\n      over,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      draw: state.draw,\n      options: [],\n      choices,\n      choice_labels: choices.map((mv) => choiceLabel(state, mv)),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "الفن الحديث (مزاد اللوحات)",
       "short_description": "الفن الحديث: اشتر وبع لوحات خمسة فنانين في مزادات من جولة واحدة، ثم اصرف الأرباح عندما تُسعّر مفضلات الجولة.",
       "game_logic_rules": "يبدأ الجميع بـ100 عملة وثماني لوحات لخمسة فنانين (Ada وBruno وClara وDario وElif). في دورك تعرض إحدى لوحاتك. كل لاعب آخر، بالترتيب، يزايد مرة واحدة أو يمرر؛ وأعلى مزايد يدفع لك ويحتفظ باللوحة، وإذا مرر الجميع احتفظت بها مجانًا. عرض اللوحة الخامسة لفنان ينهي الجولة فورًا (تُرمى تلك اللوحة). في نهاية الجولة تُباع كل اللوحات المحفوظة: الفنان الأكثر عرضًا هذه الجولة يدفع 30 لكل لوحة، والثاني 20، والثالث 10، والباقون لا شيء؛ والتعادل يُحسم بترتيب القائمة. تُملأ الأيدي إلى ثمانٍ وتُلعب الجولة الثانية بالطريقة نفسها. بعد البيع الثاني يفوز الأغنى؛ والتعادل تعادل.",
-      "game_ui_rules": "اعرض أحد فنانيك بالأزرار، ثم زايد أو مرر على لوحات منافسيك. يبقى المال واللوحات المحفوظة وعدّادات الجولة على الشاشة.",
+      "game_ui_rules": "اضغط على لوحة مميزة لعرضها. إذا بلغ الفنان 4/5، فإن عرض لوحة أخرى له ينهي الجولة. عند المزايدة اختر مبلغًا معروضًا أو مرّر. يعرض الجدول النقد واللوحات المقتناة وعروض الجولة وأسعار البيع الأخيرة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "بع لوحاتك غاليًا واشتر فنان الجولة المفضل رخيصًا واصرف الأرباح عند البيع."
       },
       "client_strings": {
-        "auction_label": "يعرض {name} لوحة من {artist}. أعلى مزايدة: {bid}",
-        "banked_label": "اللوحات المحفوظة",
-        "draw": "ينتهي سوق الفن بالتعادل.",
-        "money_label": "المال: {money}",
-        "played_label": "المعروض هذه الجولة: {counts}",
         "round_label": "الجولة {n} من 2",
+        "your_hand": "لوحاتك",
+        "your_offer_turn": "دورك. اعرض إحدى لوحاتك.",
+        "your_bid_turn": "دورك. زايد على {artist} أو مرّر.",
+        "won": "أنهى {name} الأغنى وفاز!",
+        "draw": "ينتهي سوق الفن بالتعادل.",
+        "offer_amount": "المزايدة {n}",
+        "pass": "مرّر",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "title": "الفن الحديث (مزاد اللوحات)",
-        "values_label": "قيم البيع الأخيرة: {values}",
-        "waiting": "{name} يلعب.",
-        "won": "أنهى {name} الأغنى وفاز!",
-        "your_bid_turn": "دورك. زايد على {artist} أو مرّر.",
-        "your_hand": "لوحاتك",
-        "your_offer_turn": "دورك. اعرض إحدى لوحاتك.",
-        "board_draw": "تعادل",
-        "board_cell": "المربع {cell}",
-        "clear": "امسح التحديد",
-        "offer_amount": "المزايدة {n}",
-        "pass": "مرّر",
-        "catalog_value": "المباع {played} · القيمة {value}",
-        "claim_roof": "اطلب ملكية قصر",
-        "market": "ضع كشكًا في السوق",
-        "palace": "القصر {n}"
+        "waiting_offer": "يختار {name} لوحة.",
+        "waiting_bid": "يمكن لـ {name} المزايدة أو التمرير.",
+        "lot": "يعرض {name} لوحة للفنان {artist}.",
+        "leading": "أعلى مزايدة: {name} · {n}",
+        "no_bids": "لا مزايدات بعد",
+        "last_offer": "عرض {name} لوحة للفنان {artist}.",
+        "last_bid": "زايد {name} بمبلغ {n}.",
+        "last_pass": "مرّر {name}.",
+        "last_sale": "عُرضت لوحة {artist} الخامسة. سُوّيت الجولة.",
+        "bought": "اشترى {name} لوحة {artist} بمبلغ {n}.",
+        "kept": "احتفظ {name} بلوحة {artist} مجانًا.",
+        "cash": "النقد",
+        "collections": "المجموعات",
+        "offered": "اللوحات المعروضة",
+        "sale_values": "آخر بيع",
+        "offer_artist": "اعرض لوحة للفنان {artist}",
+        "offer_ends_round": "اعرض لوحة {artist} وأنهِ الجولة",
+        "final_cash": "أعلى رصيد: {n}"
       }
     },
     "de": {
       "display_name": "Moderne Kunst (Gemäldeauktion)",
       "short_description": "Moderne Kunst: Kaufe und verkaufe Bilder von fünf Künstlern in Auktionen über eine Runde und kassiere, wenn die Favoriten der Runde bepreist werden.",
       "game_logic_rules": "Jeder startet mit 100 Münzen und acht Bildern von fünf Künstlern (Ada, Bruno, Clara, Dario, Elif). In deinem Zug bietest du eines deiner Bilder an. Jeder andere Spieler bietet der Reihe nach genau einmal oder passt; der Höchstbietende zahlt dir und sichert sich das Bild, und wenn alle passen, sicherst du es dir kostenlos. Das fünfte Bild eines Künstlers anzubieten beendet die Runde sofort (dieses Bild wird abgelegt). Am Rundenende werden alle gesicherten Bilder verkauft: Der Künstler mit den meisten angebotenen Bildern dieser Runde zahlt 30 pro Bild, der zweite 20, der dritte 10, die übrigen nichts; Gleichstände entscheidet die Reihenfolge der Liste. Die Hände werden auf acht aufgefüllt, und Runde zwei läuft genauso. Nach dem zweiten Verkauf gewinnt der Reichste; Gleichstand ist unentschieden.",
-      "game_ui_rules": "Biete mit den Knöpfen einen deiner Künstler an und biete oder passe dann bei den Bildern deiner Rivalen. Geld, gesicherte Bilder und die Rundenzähler bleiben sichtbar.",
+      "game_ui_rules": "Tippe auf ein hervorgehobenes Gemälde, um es anzubieten. Steht sein Künstler bei 4/5, endet die Runde. Zum Bieten wähle einen angezeigten Betrag oder passe. Die Tabelle zeigt Geld, erworbene Gemälde, die Angebote der Runde und die letzten Verkaufspreise.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Verkaufe deine Bilder teuer, kaufe den Favoriten der Runde billig und kassiere beim Verkauf."
       },
       "client_strings": {
-        "auction_label": "{name} bietet ein Bild von {artist} an. Höchstgebot: {bid}",
-        "banked_label": "Gesicherte Bilder",
-        "draw": "Der Kunstmarkt endet unentschieden.",
-        "money_label": "Geld: {money}",
-        "played_label": "Diese Runde angeboten: {counts}",
         "round_label": "Runde {n} von 2",
+        "your_hand": "Deine Bilder",
+        "your_offer_turn": "Du bist dran. Biete eines deiner Bilder an.",
+        "your_bid_turn": "Du bist dran. Biete auf {artist} oder passe.",
+        "won": "{name} endet als Reichster und gewinnt!",
+        "draw": "Der Kunstmarkt endet unentschieden.",
+        "offer_amount": "Gebot {n}",
+        "pass": "Passen",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Moderne Kunst (Gemäldeauktion)",
-        "values_label": "Letzte Verkaufswerte: {values}",
-        "waiting": "{name} spielt.",
-        "won": "{name} endet als Reichster und gewinnt!",
-        "your_bid_turn": "Du bist dran. Biete auf {artist} oder passe.",
-        "your_hand": "Deine Bilder",
-        "your_offer_turn": "Du bist dran. Biete eines deiner Bilder an.",
-        "board_draw": "Unentschieden",
-        "board_cell": "Feld {cell}",
-        "clear": "Auswahl aufheben",
-        "offer_amount": "Gebot {n}",
-        "pass": "Passen",
-        "catalog_value": "Verkauft {played} · Wert {value}",
-        "claim_roof": "Palast beanspruchen",
-        "market": "Marktstand setzen",
-        "palace": "Palast {n}"
+        "waiting_offer": "{name} wählt ein Gemälde.",
+        "waiting_bid": "{name} kann bieten oder passen.",
+        "lot": "{name} bietet ein Gemälde von {artist} an.",
+        "leading": "Höchstgebot: {name} · {n}",
+        "no_bids": "Noch keine Gebote",
+        "last_offer": "{name} bot ein Gemälde von {artist} an.",
+        "last_bid": "{name} bot {n}.",
+        "last_pass": "{name} passte.",
+        "last_sale": "Fünftes Bild von {artist}. Runde abgerechnet.",
+        "bought": "{name} kaufte ein Bild von {artist} für {n}.",
+        "kept": "{name} behielt das Bild von {artist} gratis.",
+        "cash": "Geld",
+        "collections": "Sammlungen",
+        "offered": "Angeboten",
+        "sale_values": "Letzter Verkauf",
+        "offer_artist": "Gemälde von {artist} anbieten",
+        "offer_ends_round": "{artist} anbieten und Runde beenden",
+        "final_cash": "Höchster Geldstand: {n}"
       }
     },
     "es": {
       "display_name": "Arte moderno (Subasta de cuadros)",
       "short_description": "Arte Moderno: compra y vende cuadros de cinco artistas en subastas de una vuelta y cobra cuando se tasan los favoritos de la ronda.",
       "game_logic_rules": "Todos empiezan con 100 monedas y ocho cuadros de cinco artistas (Ada, Bruno, Clara, Dario, Elif). En tu turno ofreces uno de tus cuadros. Cada otro jugador, en orden, puja una vez o pasa; el mejor postor te paga y guarda el cuadro, y si todos pasan lo guardas tú gratis. Ofrecer el quinto cuadro de un artista termina la ronda al instante (ese cuadro se descarta). Al final de la ronda, todos los cuadros guardados se venden: el artista con más cuadros ofrecidos esta ronda paga 30 por cuadro, el segundo 20, el tercero 10 y los demás nada; los empates se deciden por el orden de la lista. Las manos se rellenan a ocho y la segunda ronda se juega igual. Tras la segunda venta, gana el más rico; un empate es un empate.",
-      "game_ui_rules": "Ofrece uno de tus artistas con los botones y luego puja o pasa en los cuadros rivales. El dinero, los cuadros guardados y los conteos de la ronda quedan en pantalla.",
+      "game_ui_rules": "Toca un cuadro resaltado para ofrecerlo. Si su artista está en 4/5, termina la ronda. Cuando te toque pujar, elige un importe o pasa. La tabla muestra el saldo, los cuadros adquiridos, las ofertas de la ronda y los últimos precios de venta.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Vende caro tus cuadros, compra barato al artista favorito de la ronda y cobra en la venta."
       },
       "client_strings": {
-        "auction_label": "{name} ofrece un cuadro de {artist}. Puja alta: {bid}",
-        "banked_label": "Cuadros guardados",
-        "draw": "El mercado del arte termina en empate.",
-        "money_label": "Dinero: {money}",
-        "played_label": "Ofrecidos esta ronda: {counts}",
         "round_label": "Ronda {n} de 2",
+        "your_hand": "Tus cuadros",
+        "your_offer_turn": "Tu turno. Ofrece uno de tus cuadros.",
+        "your_bid_turn": "Tu turno. Puja por {artist} o pasa.",
+        "won": "¡{name} termina siendo el más rico y gana!",
+        "draw": "El mercado del arte termina en empate.",
+        "offer_amount": "Puja {n}",
+        "pass": "Pasar",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida ha terminado",
-        "title": "Arte moderno (Subasta de cuadros)",
-        "values_label": "Últimos valores de venta: {values}",
-        "waiting": "{name} está jugando.",
-        "won": "¡{name} termina siendo el más rico y gana!",
-        "your_bid_turn": "Tu turno. Puja por {artist} o pasa.",
-        "your_hand": "Tus cuadros",
-        "your_offer_turn": "Tu turno. Ofrece uno de tus cuadros.",
-        "board_draw": "Empate",
-        "board_cell": "Casilla {cell}",
-        "clear": "Borrar selección",
-        "offer_amount": "Puja {n}",
-        "pass": "Pasar",
-        "catalog_value": "Vendidas {played} · valor {value}",
-        "claim_roof": "Reclamar palacio",
-        "market": "Colocar puesto",
-        "palace": "Palacio {n}"
+        "waiting_offer": "{name} elige un cuadro.",
+        "waiting_bid": "{name} puede pujar o pasar.",
+        "lot": "{name} ofrece un cuadro de {artist}.",
+        "leading": "Mejor puja: {name} · {n}",
+        "no_bids": "Aún no hay pujas",
+        "last_offer": "{name} ofreció un cuadro de {artist}.",
+        "last_bid": "{name} pujó {n}.",
+        "last_pass": "{name} pasó.",
+        "last_sale": "Quinto cuadro de {artist}. Ronda liquidada.",
+        "bought": "{name} compró un {artist} por {n}.",
+        "kept": "{name} se quedó un {artist} gratis.",
+        "cash": "Saldo",
+        "collections": "Colecciones",
+        "offered": "Ofertas",
+        "sale_values": "Última venta",
+        "offer_artist": "Ofrecer un cuadro de {artist}",
+        "offer_ends_round": "Ofrecer {artist} y cerrar la ronda",
+        "final_cash": "Mayor saldo: {n}"
       }
     },
     "fr": {
       "display_name": "Art moderne (Vente de tableaux)",
       "short_description": "Art Moderne : achetez et vendez des tableaux de cinq artistes dans des enchères à un tour, puis encaissez quand les favoris de la manche sont cotés.",
       "game_logic_rules": "Tout le monde commence avec 100 pièces et huit tableaux de cinq artistes (Ada, Bruno, Clara, Dario, Elif). À votre tour, vous proposez l'un de vos tableaux. Chaque autre joueur, dans l'ordre, enchérit une fois ou passe ; le plus offrant vous paie et met le tableau de côté, et si tout le monde passe vous le gardez gratuitement. Proposer le cinquième tableau d'un artiste termine la manche aussitôt (ce tableau est défaussé). À la fin d'une manche, tous les tableaux mis de côté sont vendus : l'artiste le plus proposé cette manche rapporte 30 par tableau, le deuxième 20, le troisième 10, les autres rien ; les égalités sont tranchées dans l'ordre de la liste. Les mains sont complétées à huit et la deuxième manche se joue pareil. Après la deuxième vente, le plus riche gagne ; une égalité est un match nul.",
-      "game_ui_rules": "Proposez l'un de vos artistes avec les boutons, puis enchérissez ou passez sur les tableaux rivaux. L'argent, les tableaux mis de côté et les comptes de la manche restent affichés.",
+      "game_ui_rules": "Touchez un tableau en surbrillance pour le proposer. Si son artiste est à 4/5, la manche s’arrête. Pour enchérir, choisissez un montant affiché ou passez. Le tableau indique les soldes, les tableaux acquis, les offres de la manche et les derniers prix de vente.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Vendez vos tableaux cher, achetez l'artiste favori de la manche à bas prix et encaissez à la vente."
       },
       "client_strings": {
-        "auction_label": "{name} propose un tableau de {artist}. Enchère haute : {bid}",
-        "banked_label": "Tableaux mis de côté",
-        "draw": "Le marché de l'art se termine à égalité.",
-        "money_label": "Argent : {money}",
-        "played_label": "Proposés cette manche : {counts}",
         "round_label": "Manche {n} sur 2",
+        "your_hand": "Vos tableaux",
+        "your_offer_turn": "À vous. Proposez l'un de vos tableaux.",
+        "your_bid_turn": "À vous. Enchérissez sur {artist} ou passez.",
+        "won": "{name} finit le plus riche et gagne !",
+        "draw": "Le marché de l'art se termine à égalité.",
+        "offer_amount": "Offre {n}",
+        "pass": "Passer",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "title": "Art moderne (Vente de tableaux)",
-        "values_label": "Dernières valeurs de vente : {values}",
-        "waiting": "{name} joue.",
-        "won": "{name} finit le plus riche et gagne !",
-        "your_bid_turn": "À vous. Enchérissez sur {artist} ou passez.",
-        "your_hand": "Vos tableaux",
-        "your_offer_turn": "À vous. Proposez l'un de vos tableaux.",
-        "board_draw": "Match nul",
-        "board_cell": "Case {cell}",
-        "clear": "Effacer la sélection",
-        "offer_amount": "Offre {n}",
-        "pass": "Passer",
-        "catalog_value": "Vendus {played} · valeur {value}",
-        "claim_roof": "Revendiquer un palais",
-        "market": "Poser un étal",
-        "palace": "Palais {n}"
+        "waiting_offer": "{name} choisit un tableau.",
+        "waiting_bid": "{name} peut enchérir ou passer.",
+        "lot": "{name} propose un tableau de {artist}.",
+        "leading": "Meilleure offre : {name} · {n}",
+        "no_bids": "Aucune offre pour le moment",
+        "last_offer": "{name} a proposé un tableau de {artist}.",
+        "last_bid": "{name} a enchéri à {n}.",
+        "last_pass": "{name} a passé.",
+        "last_sale": "5e tableau de {artist}. Manche réglée.",
+        "bought": "{name} a acheté un {artist} pour {n}.",
+        "kept": "{name} garde le {artist} gratuitement.",
+        "cash": "Solde",
+        "collections": "Collections",
+        "offered": "Tableaux offerts",
+        "sale_values": "Dernière vente",
+        "offer_artist": "Proposer un tableau de {artist}",
+        "offer_ends_round": "Proposer {artist} et terminer la manche",
+        "final_cash": "Meilleur solde : {n}"
       }
     },
     "hi": {
       "display_name": "आधुनिक कला (चित्र नीलामी)",
       "short_description": "मॉडर्न आर्ट: एक-चक्कर नीलामियों में पाँच कलाकारों की पेंटिंग्स खरीदें-बेचें, फिर राउंड के पसंदीदा कलाकारों के भाव लगने पर कमाएँ।",
       "game_logic_rules": "हर कोई 100 सिक्कों और पाँच कलाकारों (Ada, Bruno, Clara, Dario, Elif) की आठ पेंटिंग्स से शुरू करता है। अपनी बारी पर आप अपनी एक पेंटिंग पेश करते हैं। हर दूसरा खिलाड़ी क्रम से एक बार बोली लगाता है या पास करता है; सबसे ऊँची बोली वाला आपको भुगतान करके पेंटिंग रख लेता है, और यदि सब पास करें तो आप उसे मुफ्त रख लेते हैं। किसी कलाकार की पाँचवीं पेंटिंग पेश करना राउंड तुरंत खत्म कर देता है (वह पेंटिंग हटा दी जाती है)। राउंड के अंत में सारी रखी पेंटिंग्स बिकती हैं: इस राउंड में सबसे ज़्यादा पेश किए गए कलाकार की हर पेंटिंग पर 30, दूसरे पर 20, तीसरे पर 10 और बाकियों पर कुछ नहीं; बराबरी सूची के क्रम से तय होती है। हाथ फिर आठ तक भरे जाते हैं और दूसरा राउंड उसी तरह खेला जाता है। दूसरी बिक्री के बाद सबसे अमीर खिलाड़ी जीतता है; बराबरी ड्रॉ होती है।",
-      "game_ui_rules": "बटनों से अपने किसी कलाकार को पेश करें, फिर प्रतिद्वंद्वियों की पेंटिंग्स पर बोली लगाएँ या पास करें। पैसे, रखी पेंटिंग्स और राउंड की गिनती स्क्रीन पर रहती है।",
+      "game_ui_rules": "चित्र पेश करने के लिए हाइलाइट किया गया चित्र टैप करें। 4/5 वाले कलाकार का अगला चित्र दौर समाप्त कर देता है। बोली के समय दिखाई गई राशि चुनें या पास करें। तालिका में नकद, संग्रह, इस दौर में पेश हुए चित्र और पिछली बिक्री की कीमतें हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "अपनी पेंटिंग्स महँगी बेचें, राउंड के पसंदीदा कलाकार को सस्ता खरीदें और बिक्री पर कमाएँ।"
       },
       "client_strings": {
-        "auction_label": "{name} {artist} की पेंटिंग पेश कर रहा है। ऊँची बोली: {bid}",
-        "banked_label": "बैंक की गई पेंटिंग्स",
-        "draw": "कला बाज़ार बराबरी पर खत्म हुआ।",
-        "money_label": "पैसे: {money}",
-        "played_label": "इस राउंड में पेश: {counts}",
         "round_label": "राउंड {n} / 2",
+        "your_hand": "आपकी पेंटिंग्स",
+        "your_offer_turn": "आपकी बारी। अपनी एक पेंटिंग पेश करें।",
+        "your_bid_turn": "आपकी बारी। {artist} पर बोली लगाएँ या पास करें।",
+        "won": "{name} सबसे अमीर बनकर जीत गया!",
+        "draw": "कला बाज़ार बराबरी पर खत्म हुआ।",
+        "offer_amount": "बोली {n}",
+        "pass": "पास",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमति नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "आधुनिक कला (चित्र नीलामी)",
-        "values_label": "पिछले बिक्री मूल्य: {values}",
-        "waiting": "{name} खेल रहा है।",
-        "won": "{name} सबसे अमीर बनकर जीत गया!",
-        "your_bid_turn": "आपकी बारी। {artist} पर बोली लगाएँ या पास करें।",
-        "your_hand": "आपकी पेंटिंग्स",
-        "your_offer_turn": "आपकी बारी। अपनी एक पेंटिंग पेश करें।",
-        "board_draw": "बराबरी",
-        "board_cell": "खाना {cell}",
-        "clear": "चयन हटाएँ",
-        "offer_amount": "बोली {n}",
-        "pass": "पास",
-        "catalog_value": "बिकी {played} · मूल्य {value}",
-        "claim_roof": "महल का दावा करें",
-        "market": "बाज़ार की दुकान रखें",
-        "palace": "महल {n}"
+        "waiting_offer": "{name} चित्र चुन रहे हैं।",
+        "waiting_bid": "{name} बोली लगा सकते हैं या पास कर सकते हैं।",
+        "lot": "{name} ने {artist} का चित्र पेश किया।",
+        "leading": "सबसे ऊँची बोली: {name} · {n}",
+        "no_bids": "अभी कोई बोली नहीं",
+        "last_offer": "{name} ने {artist} का चित्र पेश किया।",
+        "last_bid": "{name} ने {n} की बोली लगाई।",
+        "last_pass": "{name} ने पास किया।",
+        "last_sale": "{artist} का पाँचवाँ चित्र आया। दौर का हिसाब पूरा।",
+        "bought": "{name} ने {artist} का चित्र {n} में खरीदा।",
+        "kept": "{name} ने {artist} का चित्र मुफ़्त रखा।",
+        "cash": "नकद",
+        "collections": "संग्रह",
+        "offered": "पेश किए",
+        "sale_values": "पिछली बिक्री",
+        "offer_artist": "{artist} का चित्र पेश करें",
+        "offer_ends_round": "{artist} का चित्र देकर दौर समाप्त करें",
+        "final_cash": "सबसे अधिक नकद: {n}"
       }
     },
     "pt": {
       "display_name": "Arte moderna (Leilão de pinturas)",
       "short_description": "Arte Moderna: compre e venda pinturas de cinco artistas em leilões de uma volta e receba quando os favoritos da rodada forem precificados.",
       "game_logic_rules": "Todos começam com 100 moedas e oito pinturas de cinco artistas (Ada, Bruno, Clara, Dario, Elif). Na sua vez, você oferece uma das suas pinturas. Cada outro jogador, em ordem, dá um lance ou passa; o maior lance te paga e guarda a pintura, e se todos passarem você a guarda de graça. Oferecer a quinta pintura de um artista encerra a rodada na hora (essa pintura é descartada). No fim da rodada, todas as pinturas guardadas são vendidas: o artista com mais pinturas oferecidas nesta rodada paga 30 por pintura, o segundo 20, o terceiro 10, os demais nada; empates são decididos pela ordem da lista. As mãos são repostas a oito e a segunda rodada é jogada da mesma forma. Após a segunda venda, o mais rico vence; um empate é um empate.",
-      "game_ui_rules": "Ofereça um dos seus artistas com os botões e depois dê lances ou passe nas pinturas rivais. Dinheiro, pinturas guardadas e contagens da rodada ficam na tela.",
+      "game_ui_rules": "Toque em um quadro destacado para oferecê-lo. Se o artista estiver em 4/5, a rodada termina. Ao dar um lance, escolha um valor exibido ou passe. A tabela mostra o saldo, os quadros adquiridos, as ofertas da rodada e os últimos preços de venda.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "Venda suas pinturas caro, compre barato o artista favorito da rodada e receba na venda."
       },
       "client_strings": {
-        "auction_label": "{name} oferece uma pintura de {artist}. Lance alto: {bid}",
-        "banked_label": "Pinturas guardadas",
-        "draw": "O mercado de arte termina empatado.",
-        "money_label": "Dinheiro: {money}",
-        "played_label": "Oferecidas nesta rodada: {counts}",
         "round_label": "Rodada {n} de 2",
+        "your_hand": "Suas pinturas",
+        "your_offer_turn": "Sua vez. Ofereça uma das suas pinturas.",
+        "your_bid_turn": "Sua vez. Dê um lance em {artist} ou passe.",
+        "won": "{name} termina como o mais rico e vence!",
+        "draw": "O mercado de arte termina empatado.",
+        "offer_amount": "Lance {n}",
+        "pass": "Passar",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse lance não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "title": "Arte moderna (Leilão de pinturas)",
-        "values_label": "Últimos valores de venda: {values}",
-        "waiting": "{name} está jogando.",
-        "won": "{name} termina como o mais rico e vence!",
-        "your_bid_turn": "Sua vez. Dê um lance em {artist} ou passe.",
-        "your_hand": "Suas pinturas",
-        "your_offer_turn": "Sua vez. Ofereça uma das suas pinturas.",
-        "board_draw": "Empate",
-        "board_cell": "Casa {cell}",
-        "clear": "Limpar seleção",
-        "offer_amount": "Lance {n}",
-        "pass": "Passar",
-        "catalog_value": "Vendidos {played} · valor {value}",
-        "claim_roof": "Reivindicar palácio",
-        "market": "Colocar banca",
-        "palace": "Palácio {n}"
+        "waiting_offer": "{name} está escolhendo um quadro.",
+        "waiting_bid": "{name} pode dar um lance ou passar.",
+        "lot": "{name} oferece um quadro de {artist}.",
+        "leading": "Maior lance: {name} · {n}",
+        "no_bids": "Ainda sem lances",
+        "last_offer": "{name} ofereceu um quadro de {artist}.",
+        "last_bid": "{name} deu um lance de {n}.",
+        "last_pass": "{name} passou.",
+        "last_sale": "Quinto quadro de {artist}. Rodada encerrada.",
+        "bought": "{name} comprou um {artist} por {n}.",
+        "kept": "{name} ficou com o {artist} de graça.",
+        "cash": "Saldo",
+        "collections": "Coleções",
+        "offered": "Ofertas",
+        "sale_values": "Última venda",
+        "offer_artist": "Oferecer um quadro de {artist}",
+        "offer_ends_round": "Oferecer {artist} e encerrar a rodada",
+        "final_cash": "Maior saldo: {n}"
       }
     },
     "zh": {
       "display_name": "现代艺术（画作拍卖）",
       "short_description": "现代艺术：在单轮竞价中买卖五位艺术家的画作，并在本轮热门艺术家定价时兑现收益。",
       "game_logic_rules": "每位玩家以 100 枚金币和八幅画开局，画作出自五位艺术家（Ada、Bruno、Clara、Dario、Elif）。轮到你时，拿出一幅你的画拍卖。其他玩家按顺序各出价一次或跳过；最高出价者向你付款并收藏该画，若所有人都跳过，你免费收藏。拿出某位艺术家的第五幅画会立即结束本轮（该画被弃置）。每轮结束时，所有收藏的画都会出售：本轮被拍出次数最多的艺术家每幅付 30，第二名 20，第三名 10，其余为零；并列时按名单顺序决定。手牌补满到八幅，第二轮以同样方式进行。第二次出售后，最富有的玩家获胜；平局则打平。",
-      "game_ui_rules": "用按钮拍出你的一位艺术家的画，然后对对手的画出价或跳过。金钱、收藏的画作和本轮计数都会留在屏幕上。",
+      "game_ui_rules": "点击高亮画作即可拿出拍卖。若画家已有 4/5 幅画作亮出，再拿出一幅便结束本轮。轮到出价时，选择一个金额或跳过。表格显示现金、藏品、本轮已亮出的画作和上轮售价。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Sell your paintings dear, buy the round's favorite artist cheap, and cash in at the sale.": "高价卖出你的画，低价买入本轮热门艺术家的画，在出售时兑现。"
       },
       "client_strings": {
-        "auction_label": "{name} 拍出一幅 {artist} 的画。当前最高价：{bid}",
-        "banked_label": "已收藏的画作",
-        "draw": "艺术市场以平局结束。",
-        "money_label": "金钱：{money}",
-        "played_label": "本轮已拍出：{counts}",
         "round_label": "第 {n} 轮，共 2 轮",
+        "your_hand": "你的画作",
+        "your_offer_turn": "轮到你了，拿出一幅你的画作拍卖。",
+        "your_bid_turn": "轮到你了，对 {artist} 出价或跳过。",
+        "won": "{name} 以最富有获胜！",
+        "draw": "艺术市场以平局结束。",
+        "offer_amount": "出价 {n}",
+        "pass": "跳过",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "这一步不允许",
         "server_the_game_is_over": "游戏已结束",
-        "title": "现代艺术（画作拍卖）",
-        "values_label": "上次成交价：{values}",
-        "waiting": "{name} 正在行动。",
-        "won": "{name} 以最富有获胜！",
-        "your_bid_turn": "轮到你了，对 {artist} 出价或跳过。",
-        "your_hand": "你的画作",
-        "your_offer_turn": "轮到你了，拿出一幅你的画作拍卖。",
-        "board_draw": "平局",
-        "board_cell": "格位 {cell}",
-        "clear": "取消选择",
-        "offer_amount": "出价 {n}",
-        "pass": "跳过",
-        "catalog_value": "售出 {played} · 价值 {value}",
-        "claim_roof": "认领宫殿",
-        "market": "放置摊位",
-        "palace": "宫殿 {n}"
+        "waiting_offer": "{name} 正在挑选画作。",
+        "waiting_bid": "{name} 可以出价或跳过。",
+        "lot": "{name} 拿出一幅 {artist} 的画。",
+        "leading": "最高出价：{name} · {n}",
+        "no_bids": "尚无出价",
+        "last_offer": "{name} 拿出了一幅 {artist} 的画。",
+        "last_bid": "{name} 出价 {n}。",
+        "last_pass": "{name} 跳过了。",
+        "last_sale": "第 5 幅 {artist} 的画已亮出，本轮结算。",
+        "bought": "{name} 以 {n} 买下了 {artist} 的画。",
+        "kept": "{name} 免费留下了 {artist} 的画。",
+        "cash": "现金",
+        "collections": "藏品",
+        "offered": "已报价作",
+        "sale_values": "上轮售价",
+        "offer_artist": "拿出一幅 {artist} 的画",
+        "offer_ends_round": "拿出 {artist} 的画并结束本轮",
+        "final_cash": "最高现金：{n}"
       }
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-modern_art_painting_auction",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 642,
-      "height": 540
-    },
     "boards": [
       {
         "id": "main",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 642,
-        "height": 540,
-        "color": "#354653",
-        "line_color": "#778477"
+        "width": 450,
+        "height": 470,
+        "color": "#203544"
       },
       {
-        "id": "scores",
+        "id": "market_panel",
         "kind": "zone",
-        "x": 13,
-        "y": 94,
-        "width": 615,
-        "height": 79,
-        "color": "#415a50",
-        "line_color": "#698477"
+        "x": 12,
+        "y": 174,
+        "width": 426,
+        "height": 186,
+        "color": "#304956",
+        "line_color": "#66848D"
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
-      "city_0": {
-        "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#dfb87c",
-        "font_size": 35,
-        "text_color": "#231f27"
-      },
-      "city_1": {
-        "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#86bbbc",
-        "font_size": 35,
-        "text_color": "#231f27"
-      },
-      "city_2": {
-        "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#d4939d",
-        "font_size": 35,
-        "text_color": "#231f27"
-      },
-      "city_3": {
-        "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#b6a3d7",
-        "font_size": 35,
-        "text_color": "#231f27"
-      },
-      "city_4": {
-        "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#b4c581",
-        "font_size": 35,
-        "text_color": "#231f27"
-      },
       "color_0": {
-        "shape": "rect",
-        "width": 86,
-        "height": 63,
         "color": "#dfb87c",
-        "font_size": 51,
-        "text_color": "#231f27"
+        "font_size": 23,
+        "height": 58,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 75
       },
       "color_1": {
-        "shape": "rect",
-        "width": 86,
-        "height": 63,
         "color": "#86bbbc",
-        "font_size": 51,
-        "text_color": "#231f27"
+        "font_size": 23,
+        "height": 58,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 75
       },
       "color_2": {
-        "shape": "rect",
-        "width": 86,
-        "height": 63,
         "color": "#d4939d",
-        "font_size": 51,
-        "text_color": "#231f27"
+        "font_size": 23,
+        "height": 58,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 75
       },
       "color_3": {
-        "shape": "rect",
-        "width": 86,
-        "height": 63,
         "color": "#b6a3d7",
-        "font_size": 51,
-        "text_color": "#231f27"
+        "font_size": 23,
+        "height": 58,
+        "shape": "rect",
+        "text_color": "#231f27",
+        "width": 75
       },
       "color_4": {
-        "shape": "rect",
-        "width": 86,
-        "height": 63,
         "color": "#b4c581",
-        "font_size": 51,
-        "text_color": "#231f27"
-      },
-      "field": {
-        "shape": "rect",
-        "width": 61,
-        "height": 61,
-        "color": "#6c8375",
-        "font_size": 36,
-        "text_color": "#34463a"
-      },
-      "lone": {
-        "shape": "rect",
-        "width": 59,
-        "height": 59,
-        "color": "#d3c2a3",
-        "font_size": 35,
-        "text_color": "#36453e"
-      },
-      "market": {
-        "shape": "rect",
-        "width": 58,
+        "font_size": 23,
         "height": 58,
-        "color": "#ddcb8c",
-        "font_size": 34,
-        "text_color": "#524d3b"
-      },
-      "sun": {
-        "shape": "circle",
-        "width": 49,
-        "height": 49,
-        "color": "#e9cd85",
-        "font_size": 29,
-        "text_color": "#564a37"
-      },
-      "gold": {
         "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#eed09a",
-        "font_size": 43,
-        "text_color": "#66513c"
+        "text_color": "#231f27",
+        "width": 75
       },
-      "coral": {
+      "muted_0": {
+        "color": "#4A6271",
+        "font_size": 23,
+        "height": 58,
         "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#dda18d",
-        "font_size": 43,
-        "text_color": "#524351"
+        "text_color": "#F9EDDC",
+        "width": 75
       },
-      "blue": {
+      "muted_1": {
+        "color": "#4A6271",
+        "font_size": 23,
+        "height": 58,
         "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#a9d2d9",
-        "font_size": 43,
-        "text_color": "#344451"
+        "text_color": "#F9EDDC",
+        "width": 75
       },
-      "lilac": {
+      "muted_2": {
+        "color": "#4A6271",
+        "font_size": 23,
+        "height": 58,
         "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#caacd3",
-        "font_size": 43,
-        "text_color": "#5e435d"
+        "text_color": "#F9EDDC",
+        "width": 75
+      },
+      "muted_3": {
+        "color": "#4A6271",
+        "font_size": 23,
+        "height": 58,
+        "shape": "rect",
+        "text_color": "#F9EDDC",
+        "width": 75
+      },
+      "muted_4": {
+        "color": "#4A6271",
+        "font_size": 23,
+        "height": 58,
+        "shape": "rect",
+        "text_color": "#F9EDDC",
+        "width": 75
       }
     },
     "strings": {
+      "round_label": "Round {n} of 2",
+      "your_hand": "Your paintings",
       "your_offer_turn": "Your turn. Offer one of your paintings.",
       "your_bid_turn": "Your turn. Bid on {artist} or pass.",
-      "waiting": "{name} is playing.",
       "won": "{name} ends richest and wins!",
       "draw": "The art market ends in a tie.",
-      "round_label": "Round {n} of 2",
-      "money_label": "Money: {money}",
-      "your_hand": "Your paintings",
-      "banked_label": "Banked paintings",
-      "played_label": "Offered this round: {counts}",
-      "auction_label": "{name} offers a painting by {artist}. High bid: {bid}",
-      "values_label": "Last sale values: {values}",
-      "server_the_game_is_over": "the game is over",
-      "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed",
-      "title": "Modern Art (Painting Auction)",
-      "board_draw": "Draw",
-      "board_cell": "Square {cell}",
-      "clear": "Clear selection",
       "offer_amount": "Bid {n}",
       "pass": "Pass",
-      "catalog_value": "Sold {played} · value {value}",
-      "claim_roof": "Claim a palace",
-      "market": "Place a market stall",
-      "palace": "Palace {n}"
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_the_game_is_over": "the game is over",
+      "waiting_offer": "{name} is choosing a painting.",
+      "waiting_bid": "{name} can bid or pass.",
+      "lot": "{name} offers a painting by {artist}.",
+      "leading": "Leading bid: {name} · {n}",
+      "no_bids": "No bids yet",
+      "last_offer": "{name} offered a painting by {artist}.",
+      "last_bid": "{name} bid {n}.",
+      "last_pass": "{name} passed.",
+      "last_sale": "Fifth {artist} offered. Round settled.",
+      "bought": "{name} bought {artist} for {n}.",
+      "kept": "{name} kept {artist} for free.",
+      "cash": "Cash",
+      "collections": "Collections",
+      "offered": "Offers",
+      "sale_values": "Last sale",
+      "offer_artist": "Offer a painting by {artist}",
+      "offer_ends_round": "Offer {artist} and end the round",
+      "final_cash": "Top cash: {n}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"art\", \"icons\": [\"▲\", \"✦\", \"◉\", \"◆\", \"■\"]};\nconst WORDS = {\"your_offer_turn\": \"Your turn. Offer one of your paintings.\", \"your_bid_turn\": \"Your turn. Bid on {artist} or pass.\", \"waiting\": \"{name} is playing.\", \"won\": \"{name} ends richest and wins!\", \"draw\": \"The art market ends in a tie.\", \"round_label\": \"Round {n} of 2\", \"money_label\": \"Money: {money}\", \"your_hand\": \"Your paintings\", \"banked_label\": \"Banked paintings\", \"played_label\": \"Offered this round: {counts}\", \"auction_label\": \"{name} offers a painting by {artist}. High bid: {bid}\", \"values_label\": \"Last sale values: {values}\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Modern Art (Painting Auction)\", \"board_draw\": \"Draw\", \"board_cell\": \"Square {cell}\", \"clear\": \"Clear selection\", \"offer_amount\": \"Bid {n}\", \"pass\": \"Pass\", \"catalog_value\": \"Sold {played} · value {value}\", \"claim_roof\": \"Claim a palace\", \"market\": \"Place a market stall\", \"palace\": \"Palace {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const mode = BOARD.mode;\n    const ra = mode === 'ra';\n    const art = mode === 'art';\n    const city = mode === 'medina';\n    const acquire = mode === 'acquire';\n    const seat = ra ? view.turnSeat : acquire ? view.seat ?? state.turn_of_player_indices?.[0] : view.seat;\n    const over = state.status === 'over' || view.over || view.winners?.length;\n    const active = !over && state.status === 'ongoing' && !state.replay && seat === state.acting_for_player_index;\n    const key = state.move_count + ':' + seat;\n    let tool = active && key === previous?.key ? previous.tool : null;\n    let pending = active && key === previous?.key ? previous.pending : null;\n    const choose = /^choose_(\\d+)$/.exec(event);\n    if (active && choose) {\n      const option = Number(choose[1]);\n      tool = tool===option ? null : option;\n      pending = null;\n    }\n    const pick = /^board_(\\d+)$/.exec(event);\n    if (active && acquire && pick && view.choices.filter(move=>move.tile===Number(pick[1])).length>1) {\n      pending = Number(pick[1]);\n    }\n    if (event==='clear') {\n      pending=null;\n      tool=null;\n    }\n    const w = {...WORDS,...state.strings};\n    const t = (key,args={})=>w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene={labels:[],pieces:[],targets:[],controls:[]};\n    const moves=new Map();\n    const label=(id,text,x,y,font_size,color='#f9eddc')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,text,selected=false)=>scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected,\n    });\n    const target=(id,x,y,aria_label,move,size=48)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#ffe3a96e',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size}});\n      if (move) moves.set(id,move);\n    };\n    const control=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if (move) moves.set(id,move);\n    };\n    const leaders = view.winners ?? (view.winner == null ? [] : [view.winner]);\n    const winners=leaders.map(i=>names[i]).join(' · ');\n    const status = over ? leaders.length===1 || city && leaders.length ? t(art?'won':city?'winners':'wins',\n      {name:winners,names:winners}) : t('board_draw') :\n      city ? t('turn',{name:names[seat]}) :\n        art ? active ? t(view.phase==='offer'?'your_offer_turn':'your_bid_turn',{artist:view.artists[view.auction?.artist]}) : t('waiting',{name:names[seat]}) :\n          active ? t(ra ? view.phase==='bid'?'status_bid':'status_draw' : 'your_move') :\n            t('waiting_for',{name:names[seat],names:names[seat]});\n    label('title',t('title'),25,20,33);\n    label('status',status,25,64,18,'#e9d29c');\n    if (ra || art) {\n      const scores = ra ? view.points : view.money;\n      scores.forEach((score,i)=>label('score_'+i,names[i]+' · '+score,\n        25+i%3*207,112+Math.floor(i/3)*37,16,i===seat&&!over?'#ffe4a4':'#f9eddc'));\n      if (ra) {\n        const sun = value=>t('sun_label',{value});\n        const icon = id => id<16 ? ['▲','▣','♞','◆'][id%4] : id<24 ? '♛' : id<32 ? '≈' : '✦';\n        const type = id => id<16 ? 'gold' : id<24 ? 'coral' : id<32 ? 'blue':'lilac';\n        label('epoch',t('epoch_label',{epoch:Math.min(3,view.epoch)}),25,188,18);\n        label('deck',t('deck_label',{count:view.deckSize}),308,190,16,'#cae1dc');\n        label('centre',t('centre_label',{suns:view.centre.join(' · ') || t('centre_none')}),25,227,17,'#e9d29c');\n        label('lot',t('lot_label'),25,268,17);\n        view.lot.forEach((id,i)=>tile('art_'+i,type(id),106+i*100,341,icon(id)));\n        for (const [i,sunId] of (view.suns ?? []).entries()) tile('sun_'+i,'sun',73+i%9*62,465+Math.floor(i/9)*58,String(sunId));\n        if (view.suns?.length) label('hand',t('your_suns'),25,401,17,'#cae1dc');\n        if (active) for (const move of view.choices) {\n          if (move.action==='bid') {\n            const i=view.suns.indexOf(move.sun);\n            target('bid_'+move.sun,73+i%9*62,465+Math.floor(i/9)*58,sun(move.sun),move,46);\n          } else control(move.action,t(move.action+'_button'),move);\n        }\n      } else {\n        label('round',t('round_label',{n:view.round,round:view.round}),25,194,18,'#e9d29c');\n        if (view.auction) {\n          const a=view.auction;\n          tile('painting','gold',339,301,BOARD.icons[a.artist]);\n          label('auction',t('auction_label',{artist:view.artists[a.artist],bid:a.high,\n            high:a.high,name:names[a.seller],seller:names[a.seller]}),25,241,17);\n        }\n        view.artists.forEach((name,i)=>{\n          const x=75+i*120;\n          tile('artist_'+i,'color_'+i,x,424,BOARD.icons[i]+' '+view.your_hand[i]);\n          label('artist_name_'+i,name,x-43,462,15);\n          label('played_'+i,t('catalog_value',{played:view.round_played[i],value:view.last_values?.[i]??'—'}),\n            x-44,487,13,'#cae1dc');\n        });\n        if (active) for (const move of view.choices) {\n          if (move.offer!==undefined) target('offer_'+move.offer,75+move.offer*120,424,view.artists[move.offer],move,62);\n          else control('bid_'+move.bid,move.bid?t('offer_amount',{n:move.bid}):t('pass'),move);\n        }\n      }\n    } else {\n      const location = i=>({x:88+i%6*70,y:225+Math.floor(i/6)*69});\n      const coord=i=>'ABCDEF'[i%6]+(Math.floor(i/6)+1);\n      const chains=['tower','luxor','worldwide','festival'];\n      const colors=['●','◆','▲','■','✦'];\n      view.board.forEach((value,i)=>{\n        const {x,y}=location(i);\n        const empty = city ? value===0 : value===-1;\n        const kind=empty ? 'field' : city ? value===5?'market':'city_'+(value-1) :\n          value===-2?'lone':'city_'+value;\n        const text=city && view.roof[i]>=0 ? '♜'+(view.roof[i]+1) :\n          empty ? coord(i) : city && value===5 ? '✦' : acquire && value===-2 ? '◦' : colors[city?value-1:value];\n        tile('tile_'+i,kind,x,y,text,tool===i&&acquire);\n      });\n      if (city) {\n        names.forEach((name,i)=>label('player_'+i,name+' · '+view.claimed[i].reduce((a,b)=>a+b,0),\n          25+i%3*210,108+Math.floor(i/3)*28,16));\n        const pickable = new Set((active?view.choices:[]).map(move=>move.place%6));\n        for (const kind of pickable) control('choose_'+kind,t(kind===0?'claim_roof':kind===5?'market':'palace',\n          {n:kind}),null);\n        if (active && tool!==null) for (const move of view.choices) {\n          if (move.place%6!==tool) continue;\n          const cell=Math.floor(move.place/6),{x,y}=location(cell);\n          target('place_'+move.place,x,y,t('board_cell',{cell:coord(cell)}),move,56);\n        }\n      } else {\n        const chainName=i=>t('chain_'+chains[i]);\n        names.forEach((name,i)=>label('player_'+i,t('player_line',{name,cash:view.cash[i],wealth:view.wealth[i]}),\n          25+i%2*305,99+Math.floor(i/2)*32,15));\n        label('bag',t('bag_line',{count:view.bagCount}),25,172,16,'#d3ded0');\n        const stock=view.hand??[];\n        stock.forEach((i,index)=>{\n          const x=61+index*85,y=639;\n          tile('hand_'+i,'lone',x,y,coord(i),tool===i);\n          if (active && view.phase==='place') target('choose_'+i,x,y,t('tile_label',{tile:coord(i)}),null,55);\n        });\n        if (active && view.phase==='place' && tool!==null) {\n          const choices=view.choices.filter(move=>move.tile===tool);\n          const {x,y}=location(tool);\n          if (choices.length) target('board_'+tool,x,y,t('tile_label',{tile:coord(tool)}),choices.length===1?choices[0]:null,55);\n          if (pending!==null) choices.forEach(move=>control('found_'+move.chain,chainName(move.chain),move));\n          control('clear',t('clear'));\n        } else if (active && view.phase==='buy') {\n          view.choices.forEach(move=>control(move.action==='pass'?'pass':'buy_'+move.chain,\n            move.action==='pass'?t('end_turn'):t('buy_button',{chain:chainName(move.chain),price:view.prices[move.chain]}),move));\n        }\n      }\n    }\n    const move=active?moves.get(event):null;\n    return {scene,local_state:{key,tool,pending},...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"bought\": \"{name} bought {artist} for {n}.\", \"cash\": \"Cash\", \"collections\": \"Collections\", \"draw\": \"The art market ends in a tie.\", \"final_cash\": \"Top cash: {n}\", \"kept\": \"{name} kept {artist} for free.\", \"last_bid\": \"{name} bid {n}.\", \"last_offer\": \"{name} offered a painting by {artist}.\", \"last_pass\": \"{name} passed.\", \"last_sale\": \"Fifth {artist} offered. Round settled.\", \"leading\": \"Leading bid: {name} · {n}\", \"lot\": \"{name} offers a painting by {artist}.\", \"no_bids\": \"No bids yet\", \"offer_amount\": \"Bid {n}\", \"offer_artist\": \"Offer a painting by {artist}\", \"offer_ends_round\": \"Offer {artist} and end the round\", \"offered\": \"Offers\", \"pass\": \"Pass\", \"round_label\": \"Round {n} of 2\", \"sale_values\": \"Last sale\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"waiting_bid\": \"{name} can bid or pass.\", \"waiting_offer\": \"{name} is choosing a painting.\", \"won\": \"{name} ends richest and wins!\", \"your_bid_turn\": \"Your turn. Bid on {artist} or pass.\", \"your_hand\": \"Your paintings\", \"your_offer_turn\": \"Your turn. Offer one of your paintings.\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const words = { ...WORDS, ...state.strings };\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 13 ? chars.slice(0, 12).join('') + '…' : player.name;\n    });\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay\n      && view.seat === state.acting_for_player_index;\n    const scene = { labels: [], pieces: [], targets: [], controls: [] };\n    const moves = new Map();\n    const ink = '#F9EDDC', soft = '#CCDEE3', gold = '#FFE2A4';\n    const label = (id, text, x, y, font_size = 17, color = ink) =>\n      scene.labels.push({ id, text, x, y, font_size, color });\n    const auction = view.auction;\n    const artist = view.artists[auction?.artist];\n    const last = view.last;\n    label('round', t('round_label', { n: view.round }), 16, 12, 19, gold);\n    if (over) {\n      const winner = names[view.winner];\n      label('status', winner ? t('won', { name: winner }) : t('draw'), 16, 42, 21);\n      label('final_cash', t('final_cash', { n: Math.max(...view.money) }), 16, 75, 18, gold);\n    } else {\n      const name = names[view.seat];\n      const key = auction ? (active ? 'your_bid_turn' : 'waiting_bid')\n        : (active ? 'your_offer_turn' : 'waiting_offer');\n      label('status', t(key, { name, artist }), 16, 42, 19);\n      if (auction) {\n        label('lot', t('lot', { name: names[auction.seller], artist }), 16, 72, 17, soft);\n        const leader = names[auction.high_bidder];\n        label('high_bid', leader ? t('leading', { name: leader, n: auction.high }) : t('no_bids'),\n          16, 97, 17, gold);\n      }\n    }\n    if (last) {\n      const args = { name: names[last.seat], artist: view.artists[last.artist], n: last.bid };\n      if (last.kind !== 'offer' || !auction) {\n        label('last_action', t('last_' + last.kind, args), 16, 124, 17, soft);\n      }\n      if (last.buyer != null) {\n        const key = last.price ? 'bought' : 'kept';\n        label('settlement', t(key, { ...args, name: names[last.buyer], n: last.price }),\n          16, 148, 17, gold);\n      }\n    }\n    const column = index => 194 + index * 47;\n    label('collection_header', t('collections'), 20, 182, 15, soft);\n    label('cash_header', t('cash'), 124, 182, 15, soft);\n    view.artists.forEach((name, i) => label('artist_' + i, name, column(i) - 10, 182, 15, soft));\n    names.forEach((name, seat) => {\n      const y = 208 + 25 * seat;\n      const focused = !over && view.seat === seat;\n      const tone = focused ? gold : ink;\n      label('name_' + seat, focused ? '▸ ' + Array.from(name).slice(0, 9).join('') : Array.from(name).slice(0, 10).join(''), 20, y, 16, tone);\n      label('cash_' + seat, String(view.money[seat]), 132, y, 18, tone);\n      view.banked[seat].forEach((count, i) =>\n        label('owned_' + seat + '_' + i, String(count), column(i), y, 17, count ? ink : soft));\n    });\n    if (!over) {\n      label('offered_header', t('offered'), 20, 311, 15, soft);\n      view.round_played.forEach((count, i) =>\n        label('offered_' + i, count + '/5', column(i) - 3, 311, 17, count === 4 ? gold : ink));\n    }\n    if (view.last_values) {\n      label('values_header', t('sale_values'), 20, 335, 15, soft);\n      view.last_values.forEach((value, i) => label('value_' + i, String(value), column(i), 335, 17, gold));\n    }\n    if (!over && view.your_seat >= 0) {\n      label('hand', t('your_hand'), 16, 370, 17, soft);\n      const offers = new Map((active ? view.choices : []).filter(move => 'offer' in move)\n        .map(move => [move.offer, move]));\n      view.artists.forEach((name, i) => {\n        const position = { x: 49 + 88 * i, y: 427 };\n        const id = 'offer_' + i;\n        const count = view.your_hand[i];\n        const move = offers.get(i);\n        scene.pieces.push({ id: 'hand_' + i, type: (move ? 'color_' : 'muted_') + i,\n          board: 'main', position, text: String(count) + (move && view.round_played[i] === 4 ? ' !' : '') });\n        label('hand_name_' + i, name, position.x - 22, 449, 16, ink);\n        if (!move) return;\n        const key = view.round_played[i] === 4 ? 'offer_ends_round' : 'offer_artist';\n        scene.targets.push({ id, board: 'main', position, aria_label: t(key, { artist: name }),\n          hit_area: { x: -38, y: -30, width: 76, height: 60 } });\n        moves.set(id, move);\n      });\n    }\n    if (active && auction) {\n      view.choices.forEach(move => {\n        const id = 'bid_' + move.bid;\n        const text = move.bid ? t('offer_amount', { n: move.bid }) : t('pass');\n        scene.controls.push({ id, label: text, kind: 'button' });\n        moves.set(id, move);\n      });\n    }\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : null;\n    return move ? { scene, make_move: move } : { scene };\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 450,
+      "height": 470,
+      "camera_controls": true
+    }
   }
 }

@@ -5593,6 +5593,27 @@ the legal auction targets.
 
 [modern-art-open-v2]: https://buildplay.fun/games/35499733-cba5-46a2-9357-ff040a455f37/versions/2
 
+### Modern Art (Painting Auction) v2
+
+Export [pinned v1][modern-art-painting-v1] as `server.js`, `ui.js`,
+`presentation.json` without `ui_code`, `translations.json` without synthesized
+English, and `ui-instructions.txt` from `game_ui_rules`. Export `unit-tests.json`
+from the stored authoring examples and schemas. Use sorted two-space UTF-8
+JSON and a trailing newline on each file. Apply
+[modern-art-painting-auction-v1.patch](modern-art-painting-auction-v1.patch)
+with `patch -p1 --fuzz=0`. The [standalone package](../declarative/modern_art_painting_auction.json)
+contains the same candidate.
+
+BuildPlay keeps its 3–4-player, two-round variant with public cash and preset
+bids. Other seats get one bidding opportunity and the seller keeps the
+painting free if everyone passes. As in the [CMON rulebook][modern-art-cmon],
+the fifth painting counts for the artist's sale ranking and goes unsold.
+Artists with no offers have no sale value. The table shows turns, legal
+offers and bids, auction results, collections, sale prices, and the final
+cash totals.
+
+[modern-art-painting-v1]: https://buildplay.fun/games/b602a86d-9d90-45e8-bcbd-510b6eb642c7/versions/1
+
 ### Mouche v2
 
 Export [pinned v1][mouche-v1] as `server.js`, `ui.js`, and
