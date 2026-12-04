@@ -874,14 +874,14 @@ The compact board enlarges letter keys on narrow screens, marks hits and
 misses with symbols, identifies the active player, and shows the winning
 word and how the match ended.
 
-### Hangman v5
+### Hangman v4 catalog description
 
-Export `description.txt` and `translations.json` without synthesized English
-from [pinned v4](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/4).
-Use sorted two-space UTF-8 JSON and one trailing LF per file. Apply
+Export `description.txt` from pinned v3 and use the `translations.json`
+produced by the v4 board patch above. Use sorted two-space UTF-8 JSON and
+one trailing LF per file. Apply
 [hangman-v4-description.patch](hangman-v4-description.patch) with
-`patch -p1 --fuzz=0`. The catalog description explains the shared word
-and the two ways to win.
+`patch -p1 --fuzz=0`. The metadata edit keeps game version 4 and explains
+the shared word and the two ways to win.
 
 ### Hangman, Oh Hell!, Bid Euchre
 
