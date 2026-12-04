@@ -21,6 +21,24 @@ independently of stakes.
 [Wise Wizard Games base rules](https://www.herorealms.com/base-game-rules) ·
 [Multiplayer rules](https://www.herorealms.com/multiplayer)
 
+### Dominion: Allies v2
+
+Export [version 1](https://buildplay.fun/games/0dbf4ad7-c153-4349-b9e4-acb8aa458c30/versions/1)
+as verbatim `server.js` and `ui.js`. Export `presentation.json` without
+`ui_code`, `rules.txt` from `game_logic_rules`, `ui_instructions.txt` from
+`game_ui_rules`, and `translations.json` without synthesized English. Export
+`unit_tests.json` from the stored import package. Write JSON with sorted keys,
+two-space UTF-8 indentation and a final newline. Apply
+[dominion-allies-v1.patch](dominion-allies-v1.patch) with `patch -p1 --fuzz=0`.
+
+BuildPlay uses a fixed eight-pile supply, custom Courier and Townsfolk effects,
+two recruitable Allies, automatic treasure and a 30-turn cap per player.
+Played Actions stay in play through cleanup. The board distinguishes purchases
+from Favor gains, displays Ally costs and effects, and shows the latest accepted
+move, the end condition and everyone's score.
+[Rio Grande Games' Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf) ·
+[Allies expansion rules](https://www.riograndegames.com/wp-content/uploads/2021/09/Dominion-Allies-Rules.pdf)
+
 ### Catan: Cities & Knights v2
 
 Export [version 1](https://buildplay.fun/games/05c3a0f8-45e4-4de4-b150-eec40ddbb5c3/versions/1)
