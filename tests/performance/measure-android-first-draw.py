@@ -4,6 +4,20 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
+
+
+def stop_app(adb, package):
+    subprocess.run([*adb, "shell", "am", "force-stop", package], check=True, timeout=30)
+    deadline = time.monotonic() + 10
+    # Wait for the old process to exit before asking Android to time the launch.
+    while time.monotonic() < deadline:
+        process = subprocess.run([*adb, "shell", "pidof", package], capture_output=True, text=True, timeout=5)
+        if process.returncode == 1 and not process.stdout and not process.stderr:
+            return
+        process.check_returncode()
+        time.sleep(0.25)
+    raise RuntimeError(f"Android process for {package} did not exit after force-stop")
 
 
 def measure(serial, package):
@@ -18,8 +32,9 @@ def measure(serial, package):
         raise RuntimeError(f"Could not resolve the installed launch activity: {component}")
     samples = []
     for _ in range(5):
+        stop_app(adb, package)
         result = subprocess.check_output([
-            *adb, "shell", "am", "start", "-S", "-W", "-n", component,
+            *adb, "shell", "am", "start", "-W", "-n", component,
             "--ez", "buildplayLocalUiTest", "true",
         ], text=True, timeout=45)
         total = re.search(r"^TotalTime: (\d+)$", result, re.MULTILINE)

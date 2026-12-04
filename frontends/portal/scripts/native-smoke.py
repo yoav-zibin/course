@@ -375,7 +375,7 @@ class NativeSmoke:
         return tree, canvas
 
     def tap_cell(self, number: int, *, finished: bool = False):
-        expected = "Finished" if finished else f"{len(self.played_cells) + 1} moves"
+        expected = "Player 1 won" if finished else f"{len(self.played_cells) + 1} moves"
         for attempt in range(4):
             tree, canvas = self.remount_fitted_board()
             labels = {label for node in tree.iter("node") for label in self.labels(node)}
@@ -469,7 +469,7 @@ class NativeSmoke:
             self.tap_cell(cell, finished=cell == 3)
             self.capture(f"game-{index + 2:02d}-move-{index}")
         self.open_match_menu()
-        self.wait("Finished", contains=True, scroll=True, dialog=True)
+        self.wait("Player 1 won", scroll=True, dialog=True)
         self.wait("5 moves", contains=True, scroll=True, dialog=True)
         self.events.append({"assertion": "native-quickjs-and-svg-complete-five-move-win"})
         self.capture("game-08-finished")
@@ -488,7 +488,7 @@ class NativeSmoke:
             raise RuntimeError("Go to end did not return to the live finished board")
         self.open_match_menu()
         self.wait("Player 1 won", scroll=True, dialog=True)
-        self.wait("Finished", contains=True, scroll=True, dialog=True)
+        self.wait("5 moves", contains=True, scroll=True, dialog=True)
         self.capture("game-10-live-finished")
         print("Native gameplay passed: bug control over Account and the board-only match, offline screenshot/draft, SVG taps, isolated QuickJS rules, continuous public board, process restart, Back navigation, win and replay.")
 

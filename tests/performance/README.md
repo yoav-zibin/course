@@ -14,8 +14,9 @@ The size baselines are the standalone release APK and the compressed universal
 iOS simulator app from [Portal apps run 45937797895](https://github.com/yoav-zibin/course/actions/runs/45937797895).
 App Store delivery sizes depend on packaging and device slicing.
 
-Android uses `am start -S -W` on an installed release APK in offline UI-test
-mode on a disposable API 35 x86_64 emulator. Its five baseline times in ms
+Android force-stops the app and waits for its process to exit before timing
+`am start -W` on an installed release APK in offline UI-test mode on a
+disposable API 35 x86_64 emulator. Its five baseline times in ms
 were 628, 810, 759, 1028, and 762. The reported `TotalTime` measures initial
 display.
 
