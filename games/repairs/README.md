@@ -6558,3 +6558,20 @@ with a pure sequence, Hand Rummy and the void deal. BuildPlay keeps its
 two-player, single-deal format and 80-point maximum. This repair corrects
 the displayed suits, identifies legal draws and discards, adds declaration
 feedback and auto-arrangement, and shows both hands and points at the end.
+
+### Wordle v3
+
+Export [pinned v2](https://buildplay.fun/games/76a30abd-00f7-4deb-8881-06b6fc6e5e29/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` from
+`game_logic_rules`. Preserve server line endings, end `ui.js` and
+`rules.txt` with one LF, and write sorted two-space UTF-8 JSON with one
+final LF. Apply [wordle-v2.patch](wordle-v2.patch) with `patch -p1`.
+
+The [NYT and Hasbro rulebook](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/b116896e-a5e8-4bfe-97d4-f417e63c4bed/F83481021_INST_Wordle_NYT_F22_P1_FAR.pdf)
+documents six tries, position feedback, and exact-match priority for
+repeated letters. BuildPlay keeps its replayable, one- to four-player
+race with shared clues and six guesses per seat. The repair gives shape
+and dictionary errors separate feedback, prevents case conversion from
+creating a different guess, and makes the current turn, newest clues,
+matching symbols, and final word easier to see.
