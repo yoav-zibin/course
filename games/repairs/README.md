@@ -5758,6 +5758,23 @@ variant. The table names the current player, shows the stake and symbol
 choices together, identifies the previous wager, highlights matching dice,
 and shows the result with the correct final round.
 
+### Kitsune Bakuchi v2
+
+Export [pinned v1](https://buildplay.fun/games/3e23d402-86bb-4c16-a5c1-0186cc262f0c/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `ui-instructions.txt`,
+and `translations.json` without synthesized English. Use LF endings,
+sorted two-space UTF-8 JSON, and one trailing newline per file. Apply
+[kitsune-bakuchi-v1.patch](kitsune-bakuchi-v1.patch) with `patch -p1`.
+Regenerate the repository package with
+`python3 tools/build_archived_dice_games.py kitsune_bakuchi`.
+
+[Teruko Craig’s note in Musui’s Story, p. 167](https://leftypol.org/anime/src/1771556152641-1.pdf#page=188)
+records the return of four times the stake for a triple. BuildPlay uses its
+two-player, eight-rolls-per-player points variant. The repair puts the three
+legal wagers on the board as direct roll actions, names the current player
+and the previous bettor, distinguishes triples from misses, and shows the
+winner or draw after round eight.
+
 ### Ultimate tic-tac-toe v2
 
 Export [pinned v1](https://buildplay.fun/games/446bf79e-06e9-485d-b2a3-00bd93868dfb/versions/1)

@@ -110,6 +110,69 @@ def rebuild_chuck_a_luck(package):
     spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
 
 
+KITSUNE_COPY = {
+    "points": ("{n} pts", "{n} pts", "{n} pts", "{n} Pkt.", "{n} pts", "{n} 分", "{n} अंक", "{n} نقطة"),
+    "last_wager": ("{name} · stake {n}", "{name} · apuesta de {n}", "{name} · mise de {n}", "{name} · Einsatz {n}", "{name} · aposta de {n}", "{name} · 押注 {n} 分", "{name} · {n} का दाँव", "{name} · رهان {n}"),
+    "triple_result": ("Triple · {net} pts", "Trío · {net} pts", "Brelan · {net} pts", "Drilling · {net} Pkt.", "Trinca · {net} pts", "三骰同点 · {net} 分", "तीनों समान · {net} अंक", "ثلاثة متطابقة · {net} نقطة"),
+    "miss_result": ("No triple · {net} pts", "Sin trío · {net} pts", "Pas de brelan · {net} pts", "Kein Drilling · {net} Pkt.", "Sem trinca · {net} pts", "三骰不同点 · {net} 分", "तीनों समान नहीं · {net} अंक", "لا تطابق ثلاثي · {net} نقطة"),
+    "payout": ("Triple: +3× stake · Miss: lose stake", "Trío: +3× apuesta · Si fallas, la pierdes", "Brelan : +3× mise · Sinon, mise perdue", "Drilling: +3× Einsatz · Sonst Einsatz weg", "Trinca: +3× aposta · Senão, perde a aposta", "三骰同点：净赚 3 倍押注 · 否则输掉押注", "तीनों समान: दाँव का +3 गुना · वरना दाँव हारे", "ثلاثة متطابقة: +3 أضعاف الرهان · وإلا تخسره"),
+    "roll_prompt": ("Choose a stake to roll", "Elige una apuesta para tirar", "Choisissez une mise pour lancer", "Einsatz wählen und würfeln", "Escolha a aposta para rolar", "选择押注分数并掷骰", "पासे फेंकने के लिए दाँव चुनें", "اختر رهانًا لرمي النرد"),
+    "roll_wager": ("Roll · {n}", "Tirar · {n}", "Lancer · {n}", "Wurf · {n}", "Rolar · {n}", "掷骰 · {n}", "फेंकें · {n}", "ارمِ · {n}"),
+    "roll_wager_accessible": ("Stake {n} points and roll", "Apostar {n} puntos y tirar", "Miser {n} points et lancer", "{n} Punkte setzen und würfeln", "Apostar {n} pontos e rolar", "押注 {n} 分并掷骰", "{n} अंक दाँव पर लगाकर पासे फेंकें", "راهن بـ {n} نقطة وارمِ النرد"),
+    "die_face": ("Die {n}: {value}", "Dado {n}: {value}", "Dé {n} : {value}", "Würfel {n}: {value}", "Dado {n}: {value}", "骰子 {n}：{value}", "पासा {n}: {value}", "النرد {n}: {value}"),
+    "unrolled": ("Die {n} is unrolled", "Dado {n} sin tirar", "Dé {n} non lancé", "Würfel {n} noch nicht geworfen", "Dado {n} ainda não lançado", "骰子 {n} 尚未掷出", "पासा {n} अभी नहीं फेंका गया", "النرد {n} لم يُرمَ بعد"),
+}
+
+KITSUNE_INSTRUCTIONS = (
+    "On your turn, tap a 1-, 2- or 3-point roll. The table shows the three dice and the change to your score. A triple earns three times your stake in net points. Any other roll loses the stake.",
+    "En tu turno, elige una tirada de 1, 2 o 3 puntos. La mesa muestra los tres dados y el cambio en tu puntuación. Un trío gana el triple de la apuesta en puntos netos. Cualquier otra tirada pierde la apuesta.",
+    "À votre tour, choisissez un lancer à 1, 2 ou 3 points. La table affiche les trois dés et la variation de votre score. Un brelan rapporte trois fois la mise en points nets. Sinon, la mise est perdue.",
+    "Wähle in deinem Zug einen Wurf mit 1, 2 oder 3 Punkten Einsatz. Der Tisch zeigt die drei Würfel und die Änderung deines Punktestands. Ein Drilling bringt netto das Dreifache des Einsatzes. Sonst verlierst du den Einsatz.",
+    "Na sua vez, escolha uma rolagem de 1, 2 ou 3 pontos. A mesa mostra os três dados e a mudança na sua pontuação. Uma trinca dá três vezes a aposta em pontos líquidos. Qualquer outro resultado perde a aposta.",
+    "轮到你时，点击押注 1、2 或 3 分的掷骰按钮。桌面会显示三颗骰子和分数变化。三骰同点时净赚押注分数的三倍，否则输掉押注分数。",
+    "अपनी बारी पर 1, 2 या 3 अंक वाला रोल चुनें। मेज़ पर तीनों पासे और आपके स्कोर में बदलाव दिखेगा। तीनों समान होने पर दाँव के तीन गुना अंक मिलते हैं। किसी और नतीजे पर दाँव हार जाते हैं।",
+    "في دورك، اختر رمية برهان من نقطة أو نقطتين أو ثلاث نقاط. تعرض الطاولة النردات الثلاثة وتغيّر نتيجتك. تطابق النردات الثلاثة يمنحك صافي ثلاثة أضعاف الرهان. في أي رمية أخرى تخسر رهانك.",
+)
+
+
+def rebuild_kitsune_bakuchi(package):
+    spec = package["declarative_ui"]
+    copy = {key: CROWN_COPY[key] for key in (
+        "seat_name", "seat_turn", "round_progress", "match_ended", "first_roll",
+    )}
+    copy.update(KITSUNE_COPY)
+    keep = ("title", "waiting", "winner", "draw", "replay", "server_illegal")
+    package["ui_instructions"] = KITSUNE_INSTRUCTIONS[0]
+    for index, locale in enumerate(LOCALES):
+        entry = spec if locale == "en" else package["translations"][locale]
+        field = "strings" if locale == "en" else "client_strings"
+        entry[field] = {key: entry[field][key] for key in keep}
+        entry[field].update({key: variants[index] for key, variants in copy.items()})
+        if locale != "en":
+            entry["game_ui_rules"] = KITSUNE_INSTRUCTIONS[index]
+
+    spec["viewport"] = {"width": 360, "height": 424}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+         "color": "#292637", "line_color": "#292637"},
+        {"id": "scores_left", "kind": "zone", "x": 12, "y": 71, "width": 164, "height": 67,
+         "color": "#3d374d", "line_color": "#665775"},
+        {"id": "scores_right", "kind": "zone", "x": 184, "y": 71, "width": 164, "height": 67,
+         "color": "#3d374d", "line_color": "#665775"},
+        {"id": "tray", "kind": "zone", "x": 12, "y": 148, "width": 336, "height": 137,
+         "color": "#403549", "line_color": "#a28368"},
+    ]
+    spec["piece_types"] = {
+        "die": dict(piece("rect", 58, "#fff2da", "#32283c"), font_size=46),
+        "triple_die": dict(piece("rect", 58, "#f4cf83", "#32283c"), font_size=46),
+        "unrolled_die": piece("rect", 58, "#51445d", "#dfd1e6"),
+        "wager": dict(piece("rect", 104, "#f4cf83", "#32283c"), height=56, font_size=19,
+                      border_color="#fff2da"),
+    }
+    source = (PACKAGES / "kitsune_bakuchi_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
+
+
 def rebuild(kind, package, source):
     height = 601 if kind == "keno" else 503 if kind in {"beetle", "bau_cua"} else 440
     background, panel = (
@@ -168,6 +231,8 @@ def main():
             rebuild_crown_and_anchor(package)
         elif kind == "chuck_a_luck":
             rebuild_chuck_a_luck(package)
+        elif kind == "kitsune_bakuchi":
+            rebuild_kitsune_bakuchi(package)
         elif kind == "cookie_fu":
             package["declarative_ui"]["ui_code"] = (PACKAGES / "cookie_fu_ui.js").read_text(encoding="utf-8")
         else:
