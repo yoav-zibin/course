@@ -487,7 +487,20 @@
           ],
           "winnerTeam": null,
           "lastMove": null,
-          "ply": 0
+          "ply": 0,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null
         },
         "view_of_mover": {
           "board": {
@@ -920,7 +933,21 @@
           ],
           "inCheck": false,
           "checkKings": [],
-          "ply": 0
+          "ply": 0,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "view_of_other": {
           "board": {
@@ -1192,7 +1219,21 @@
           "legalMoves": [],
           "inCheck": false,
           "checkKings": [],
-          "ply": 0
+          "ply": 0,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "player_id": "u1",
         "other_player_id": null,
@@ -1478,7 +1519,20 @@
             "playerIndex": 0,
             "ply": 1
           },
-          "ply": 1
+          "ply": 1,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null
         },
         "expected_turn": [
           "u2"
@@ -1946,7 +2000,21 @@
           ],
           "inCheck": false,
           "checkKings": [],
-          "ply": 1
+          "ply": 1,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "expected_view_of_other": {
           "board": {
@@ -2226,7 +2294,21 @@
           "legalMoves": [],
           "inCheck": false,
           "checkKings": [],
-          "ply": 1
+          "ply": 1,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "images": [
           {
@@ -3000,7 +3082,21 @@
           ],
           "inCheck": false,
           "checkKings": [],
-          "ply": 1
+          "ply": 1,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "view_of_other": {
           "board": {
@@ -3277,7 +3373,21 @@
           "legalMoves": [],
           "inCheck": false,
           "checkKings": [],
-          "ply": 1
+          "ply": 1,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "player_id": "u2",
         "other_player_id": null,
@@ -3563,7 +3673,20 @@
             "playerIndex": 1,
             "ply": 2
           },
-          "ply": 2
+          "ply": 2,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null
         },
         "expected_turn": [
           "u3"
@@ -4031,7 +4154,21 @@
           ],
           "inCheck": false,
           "checkKings": [],
-          "ply": 2
+          "ply": 2,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "expected_view_of_other": {
           "board": {
@@ -4311,7 +4448,21 @@
           "legalMoves": [],
           "inCheck": false,
           "checkKings": [],
-          "ply": 2
+          "ply": 2,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "images": [
           {
@@ -5045,7 +5196,21 @@
           ],
           "inCheck": false,
           "checkKings": [],
-          "ply": 23
+          "ply": 23,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "view_of_other": {
           "board": {
@@ -5278,7 +5443,21 @@
           "legalMoves": [],
           "inCheck": false,
           "checkKings": [],
-          "ply": 23
+          "ply": 23,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": null,
+          "checkSeats": []
         },
         "player_id": "u4",
         "other_player_id": null,
@@ -5520,7 +5699,20 @@
             "playerIndex": 3,
             "ply": 24
           },
-          "ply": 24
+          "ply": 24,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": "move-limit"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -5757,7 +5949,21 @@
           "legalMoves": [],
           "inCheck": false,
           "checkKings": [],
-          "ply": 24
+          "ply": 24,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": "move-limit",
+          "checkSeats": []
         },
         "expected_view_of_other": {
           "board": {
@@ -5993,7 +6199,21 @@
           "legalMoves": [],
           "inCheck": false,
           "checkKings": [],
-          "ply": 24
+          "ply": 24,
+          "eliminationReason": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "winnerReason": "move-limit",
+          "checkSeats": []
         },
         "images": [
           {
