@@ -77,6 +77,41 @@ LAST_CARD_INSTRUCTIONS = (
 )
 
 
+ONE_CARD_TEXT = {
+    "one_select_seven": (
+        "Select {card} to choose a suit", "Selecciona {card} para elegir palo",
+        "Sélectionne {card} pour choisir la couleur", "Wähle {card}, um die Farbe festzulegen",
+        "Selecione {card} para escolher o naipe", "选择 {card} 后指定花色",
+        "{card} चुनकर सूट तय करें", "اختر {card} لتحديد نوع الورق"),
+    "one_reversed": (
+        "{name} played {card} · reversed play", "{name} jugó {card} · sentido invertido",
+        "{name} a joué {card} · sens inversé", "{name} spielte {card} · Richtungswechsel",
+        "{name} jogou {card} · sentido invertido", "{name} 打出 {card}，出牌方向反转",
+        "{name} ने {card} खेला · दिशा उलटी", "لعب {name} الورقة {card} فعكس اتجاه اللعب"),
+    "one_attacked": (
+        "{name} played {card} · draw penalty {number}", "{name} jugó {card} · penalización de {number}",
+        "{name} a joué {card} · pénalité de {number}", "{name} spielte {card} · Ziehstrafe {number}",
+        "{name} jogou {card} · penalidade de {number}", "{name} 打出 {card}，累计罚抽 {number} 张",
+        "{name} ने {card} खेला · {number} पत्तों का दंड", "لعب {name} الورقة {card} · عقوبة سحب {number}"),
+    "one_empty_stock": (
+        "No cards left to draw", "No quedan cartas para robar", "Plus de cartes à piocher",
+        "Keine Karten zum Ziehen", "Sem cartas para comprar", "牌堆已空",
+        "लेने के लिए पत्ते नहीं बचे", "لا توجد أوراق للسحب"),
+    "one_pass": ("Pass", "Pasar", "Passer", "Passen", "Passar", "跳过", "बारी छोड़ें", "مرّر"),
+}
+
+ONE_CARD_INSTRUCTIONS = (
+    "Tap a highlighted card to play it. Tap a 7, then choose a suit. Under attack, stack the same rank or draw to end your turn. Use More cards to browse a large hand.",
+    "Toca una carta marcada para jugarla. Toca un 7 y elige un palo. Ante un ataque, juega una carta del mismo valor o roba para terminar tu turno. Usa Más cartas para recorrer una mano grande.",
+    "Touche une carte marquée pour la jouer. Touche un 7 puis choisis une couleur. En cas d’attaque, joue une carte de même rang ou pioche pour finir ton tour. Utilise Plus de cartes pour parcourir une grande main.",
+    "Tippe auf eine markierte Karte, um sie zu spielen. Wähle bei einer 7 die Farbe. Lege bei einem Angriff eine Karte gleichen Rangs oder ziehe und beende den Zug. Mit Mehr Karten blätterst du durch eine große Hand.",
+    "Toque numa carta marcada para a jogar. Toque num 7 e escolha um naipe. Perante um ataque, jogue uma carta do mesmo valor ou compre para encerrar a vez. Use Mais cartas para percorrer uma mão grande.",
+    "点按高亮的牌即可打出。点按 7 后选择花色。遇到罚抽时，叠加相同点数的牌，或摸牌并结束回合。手牌较多时，用「更多牌」翻页。",
+    "चमकता पत्ता टैप करके खेलें। 7 टैप करके सूट चुनें। हमले पर उसी रैंक का पत्ता खेलें या पत्ते लेकर बारी खत्म करें। बड़े हाथ में बाकी पत्ते देखने के लिए और पत्ते चुनें।",
+    "اضغط على ورقة مميزة للعبها. اضغط على 7 ثم اختر نوع الورق. عند التعرّض لهجوم، العب ورقة من الرتبة نفسها أو اسحب لإنهاء دورك. استخدم «أوراق أخرى» لتصفح يد كبيرة.",
+)
+
+
 def capture_helpers(code, kind):
     # Keep the pure selection rules identical to the server without bringing
     # private deck, match state, scoring, or random functions into the client.
@@ -103,8 +138,8 @@ def rebuild(kind, package, source):
     if kind == "tablanette":
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source
         return
-    if kind == "last_card":
-        rebuild_last_card(package, source)
+    if kind in {"last_card", "one_card"}:
+        rebuild_shedding_table(kind, package, source)
         return
     for i, locale in enumerate(LOCALES):
         strings = english if locale == "en" else package["translations"][locale]["client_strings"]
@@ -140,8 +175,13 @@ def rebuild(kind, package, source):
     }
 
 
-def rebuild_last_card(package, source):
+def rebuild_shedding_table(kind, package, source):
     ui = package["declarative_ui"]
+    texts, instructions = LAST_CARD_TEXT, LAST_CARD_INSTRUCTIONS
+    if kind == "one_card":
+        texts = {key: translations for key, translations in LAST_CARD_TEXT.items() if key != "last_select_ace"}
+        texts.update(ONE_CARD_TEXT)
+        instructions = ONE_CARD_INSTRUCTIONS
     ui["viewport"] = {"width": 416, "height": 443, "camera_controls": True}
     ui["boards"][0].update(width=416, height=443)
     ui["boards"][1].update(x=12, y=111, width=392, height=144)
@@ -153,10 +193,10 @@ def rebuild_last_card(package, source):
         strings = ui["strings"] if locale == "en" else package["translations"][locale]["client_strings"]
         for key in ("pile_table", "pile_table_prev", "pile_table_next"):
             strings.pop(key, None)
-        strings.update({key: translations[index] for key, translations in LAST_CARD_TEXT.items()})
+        strings.update({key: translations[index] for key, translations in texts.items()})
         if locale != "en":
-            package["translations"][locale]["game_ui_rules"] = LAST_CARD_INSTRUCTIONS[index]
-    package["ui_instructions"] = LAST_CARD_INSTRUCTIONS[0]
+            package["translations"][locale]["game_ui_rules"] = instructions[index]
+    package["ui_instructions"] = instructions[0]
     ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + source
 
 
@@ -169,7 +209,7 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind in {"last_card", "tablanette"}:
+        if kind in {"last_card", "one_card", "tablanette"}:
             renderer = f"{kind}_ui.js"
         else:
             renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"

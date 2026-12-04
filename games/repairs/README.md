@@ -6307,6 +6307,26 @@ empty hand or 200 turns. The board makes legal card faces directly tappable,
 shows the active seat and draw penalty, guides suit selection, displays
 public last-turn feedback, and identifies why the round ended.
 
+### One Card v2
+
+Export [pinned v1](https://buildplay.fun/games/479776b1-03bd-4fa6-945d-57f613958aff/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/9902ff2e538f48a00b7b24d03bce80f040a67c97/games/declarative/one_card.json).
+Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [one-card-v1.patch](one-card-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [authoring package](../declarative/one_card.json) with
+`python3 tools/build_archived_pile_games.py one_card`.
+
+[Playfulo's One Card guide](https://playfulo.com/en/games/one-card) describes
+a Classic K +2 and A +3 option, and [Funsoft's rules](https://funsoft.app/onecard/)
+document other house variants. BuildPlay keeps a 52-card deck, seven-card
+hands for two to five players, a wild 7, J skips, Q reverses, K +2, A +3,
+same-rank attack stacking and a 200-turn cap. The repair ensures a plain
+opening discard, enlarges card targets, makes suit selection exclusive,
+shows draw penalties and actual draws, and explains the outcome.
+
 ### Armenian Draughts v2
 
 Export [pinned v1](https://buildplay.fun/games/9d23beb9-2fb7-485c-b624-844148f72402/versions/1)
