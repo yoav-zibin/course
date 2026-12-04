@@ -135,6 +135,16 @@ def build(record, motif):
             repeated={"type": "boolean"}, lastSeat={"type": ["integer", "null"], "minimum": 0, "maximum": 3},
         )
         view_schema["required"].append("relay")
+    if key == "relay_nine":
+        view_schema = game_schemas["view"]
+        view_schema["properties"]["relay"] = obj(
+            cells=array(integer(0, 5), 3), hull=integer(0, 5), round=integer(0, 9),
+            incoming=array(integer(0, 2), 3), queued=array(integer(0, 2), 3),
+            last={"anyOf": [obj(seat=integer(0, 2), index=integer(0, 6), gain=integer(0, 2)),
+                            {"type": "null"}]},
+            hits={"type": ["integer", "null"], "minimum": 0, "maximum": 2},
+        )
+        view_schema["required"].append("relay")
     if key == "four_seasons_commons":
         view_schema = game_schemas["view"]
         last_action = obj(seat=integer(0, 3), index=integer(0, 9), project=integer(0, 2),
@@ -238,6 +248,35 @@ def build(record, motif):
             strings=words["en"],
             ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
                     + (HERE / "alibi_archive_ui.js").read_text(),
+        )
+    if key == "relay_nine":
+        localized = json.loads((HERE / "relay_nine_strings.json").read_text())
+        words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                        **localized[lang]} for lang in LOCALES}
+        for lang, entry in translations.items():
+            entry.update(game_ui_rules=words[lang]["instructions"], client_strings=words[lang])
+        package["ui_instructions"] = words["en"]["instructions"]
+        tile = {**card, "width": 108, "height": 44, "font_size": 17}
+        charge = {**tile, "color": "#8ee8d7", "text_color": "#112639"}
+        intercept = {**tile, "color": "#ffd49a", "text_color": "#112639"}
+        idle = {**tile, "color": "#293b50", "text_color": "#c0cfda"}
+        board_color = "#142539"
+        package["declarative_ui"].update(
+            viewport={"width": 360, "height": 382},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 360, "height": 382,
+                     "color": board_color, "line_color": board_color}],
+            piece_types={
+                "lane": {**idle, "height": 30, "font_size": 20},
+                "threat": {**intercept, "height": 29},
+                "clear": {**idle, "height": 29},
+                "charge": charge, "charge_idle": idle,
+                "intercept": intercept, "intercept_idle": idle,
+                "guard": {**charge, "color": "#bad8ed"}, "guard_idle": idle,
+                "repair": {**charge, "width": 338}, "repair_idle": {**idle, "width": 338},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "relay_nine_ui.js").read_text(),
         )
     if key == "thread_and_tale":
         labels = json.loads((HERE / "thread_and_tale_strings.json").read_text())

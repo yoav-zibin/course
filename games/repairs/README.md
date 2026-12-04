@@ -7204,3 +7204,24 @@ The board explains gesture selection, reveals the spells and damage for
 each wizard, and shows whether a knockout or the round limit decided the duel.
 [Richard Bartle's notes](https://mud.co.uk/richard/spellbnd.htm) link to the
 [original Waving Hands rules](https://www.andrew.cmu.edu/user/gc00/reviews/spellcaster.html).
+
+### Relay Nine v3
+
+Export [pinned v2](https://buildplay.fun/games/836a86a7-2896-44c4-96fb-786d56bb9f73/versions/2)
+as verbatim `server.js` and `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules` with a trailing LF. Export `unit_tests.json` from the
+[v2 authoring package](https://github.com/yoav-zibin/course/blob/5550c38/games/declarative/relay_nine.json).
+Write JSON as sorted two-space UTF-8 with a trailing LF. Apply
+[relay-nine-v2.patch](relay-nine-v2.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [authoring package](../declarative/relay_nine.json) with
+`python3 games/mobile_rewrites/build.py relay_nine`.
+
+Relay Nine is BuildPlay's original turn-based cooperative game for two or
+three crew members. Each crew member acts once per wave. The crew wins by
+surviving nine waves. The lane display shows charges and uncovered threats
+next to the legal actions. The board reports the latest action, wave damage,
+and the crew's result. A destroyed ship ends at zero hull with no further
+threats shown. The catalog's legacy search alias points to
+[Space Alert](https://www.czechgames.com/games/space-alert), Czech Games
+Edition's real-time cooperative game.

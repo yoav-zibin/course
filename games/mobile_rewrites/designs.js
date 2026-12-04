@@ -220,23 +220,40 @@ const relay_nine = {
     waves:range(9).map(()=>[Math.floor(R()*3),Math.floor(R()*3)]), plan:[]}),
   options:s => range(3).map(i=>option(ICONS[i]+" +2",i)).filter(o=>s.data.cells[o.index]<5)
     .concat(range(3).map(i=>option(ICONS[i]+" ◆",i+3)).filter(o=>s.data.cells[o.index-3]>0),[option("♡ +1",6)]),
-  board:s => ({board:s.data.cells.map((p,i)=>ICONS[i]+" "+p).concat(["♡ "+s.data.hull,
-    ...((s.data.waves[s.data.round]||[]).map(i=>"⚠ "+ICONS[i])),...s.data.plan.map(i=>"✓ "+ICONS[i])]),hint:"choose"}),
+  board(s) {
+    const d = s.data;
+    const threats = s.over ? [] : d.waves[d.round];
+    return {
+      board:d.cells.map((p,i)=>ICONS[i]+" "+p).concat(["♡ "+d.hull,
+        ...threats.map(i=>"⚠ "+ICONS[i]), ...d.plan.map(i=>"✓ "+ICONS[i])]),
+      hint:"choose",
+      relay:{
+        cells:d.cells, hull:d.hull, round:d.round,
+        incoming:range(3).map(lane => threats.filter(i => i === lane).length),
+        queued:range(3).map(lane => d.plan.filter(i => i === lane).length),
+        last:d.last ?? null, hits:d.hits ?? null,
+      },
+    };
+  },
   move(s,i) {
     const d=s.data;
+    const before = i < 3 ? d.cells[i] : d.hull;
     if (i<3) d.cells[i]=Math.min(5,d.cells[i]+2);
     else if (i<6) { d.cells[i-3]--; d.plan.push(i-3); }
     else d.hull=Math.min(5,d.hull+1);
+    d.last = {seat:s.seat, index:i, gain:i < 3 ? d.cells[i] - before : i === 6 ? d.hull - before : 0};
     if (s.step%s.scores.length) return;
+    d.hits = 0;
     for (const lane of d.waves[d.round]) {
       const defense=d.plan.indexOf(lane);
       if (defense>=0) d.plan.splice(defense,1);
-      else d.hull--;
+      else d.hits++;
     }
+    d.hull = Math.max(0, d.hull - d.hits);
     d.plan=[];
     d.round++;
-    record(s,"♡ "+Math.max(0,d.hull));
-    if (d.hull<=0) return {finish:true,winners:null};
+    record(s,"♡ "+d.hull);
+    if (d.hull===0) return {finish:true,winners:null};
     if (d.round===d.waves.length) return {finish:true,winners:range(s.scores.length)};
   },
   ai(s,options) {
