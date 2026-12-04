@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hive v4
+
+Export [pinned v3](https://buildplay.fun/games/cfe8dfd4-bf49-4317-9a91-9b95d0435d6b/versions/3)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `unit_tests.json`
+from the v3 authoring package. Use sorted two-space UTF-8 JSON and LF line
+endings. Apply [hive-v3.patch](hive-v3.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`.
+
+The board fits the hive and marks legal pieces, destinations, stack height,
+and surrounded Queens. Ground slides must keep a shared edge with the hive
+through the move. The terminal example uses a connected starting hive and
+a legal slide. BuildPlay keeps the base set, first-turn Queen option,
+elevated Beetle gate exemption, and 300-ply draw.
+[Gen42 rules](https://www.gen42.com/wp-content/uploads/Hive-rules.pdf) ·
+[World Hive Tournaments rules FAQ](https://www.worldhivetournaments.com/rules-of-hive/).
+
 ### Terrace v3
 
 Export `declarative_ui.ui_code` from
