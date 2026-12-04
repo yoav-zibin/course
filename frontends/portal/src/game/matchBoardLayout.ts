@@ -6,6 +6,7 @@ export const CHECKERS_GAME_ID='04aad4ba-8cf6-4dd5-8d65-9dead4dab5ee';
 export const CHESS_GAME_ID='5ceeb4a4-da2f-4218-884e-d485968d9c78';
 export const FOUR_PLAYER_CHESS_GAME_ID='9ec4c247-3a06-4099-a529-7912e53f31fa';
 export const MONOPOLY_CITY_GAME_ID='1a94829a-e417-4c3f-b344-c6581412dcb7';
+export const CHUTES_AND_LADDERS_GAME_ID='88301920-51b3-4588-aa64-f8f6e3150a59';
 export const MEHEN_GAME_ID='da9757af-4ab4-4e8e-88ae-eb06f1cec5b5';
 export const POKER_GAME_ID='52558ab7-e15e-4295-832a-31088ccd2ad1';
 
@@ -62,7 +63,7 @@ export const connectFourMatchPresentation:NonNullable<GameRendererProps['boardPr
   animateOwnPaths:true,
 };
 
-const monopolyCityMatchPresentation:NonNullable<GameRendererProps['boardPresentation']>={
+const authoredMovePathPresentation:NonNullable<GameRendererProps['boardPresentation']>={
   presentScene:scene=>scene,
   animateOwnPaths:true,
 };
@@ -78,7 +79,8 @@ export function matchBoardPresentation(gameId:string,landscape:boolean) {
     case FOUR_PLAYER_CHESS_GAME_ID: return fourPlayerChessMatchPresentation;
     case CHECKERS_GAME_ID: return checkersMatchPresentation;
     case CONNECT_FOUR_GAME_ID: return connectFourMatchPresentation;
-    case MONOPOLY_CITY_GAME_ID: return monopolyCityMatchPresentation;
+    case MONOPOLY_CITY_GAME_ID:
+    case CHUTES_AND_LADDERS_GAME_ID: return authoredMovePathPresentation;
     case POKER_GAME_ID: return pokerMatchPresentation;
   }
 }
