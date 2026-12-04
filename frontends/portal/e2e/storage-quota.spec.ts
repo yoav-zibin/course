@@ -9,6 +9,43 @@ async function credentialSaves(page:Page){
 }
 const storageErrors=/quota|storage|disk|permission|denied|Could not save downloaded data|Saved data needs attention/i;
 
+test('a browser turn survives reload when the localStorage snapshot is full',async({page,request,context,baseURL})=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Storage quota checks require a disposable loopback server.');
+  const user=await createUser(request,uniqueName('Quota overflow player'));
+  await loginAs(page,user);
+  await page.goto('/portal#local');
+  await page.getByRole('button',{name:'Pass and play',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.getByRole('button',{name:'Cell 1',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
+  const accountKey=await page.evaluate(userId=>{
+    const key=Object.keys(localStorage).find(key=>key.startsWith('buildplay.shared.v1.')&&key.endsWith('.'+userId));
+    if(!key)throw new Error('Expected a saved account snapshot');
+    const put=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(name,value){
+      if(this===localStorage&&name===key&&value.length>64)throw new DOMException('The quota has been exceeded.','QuotaExceededError');
+      put.call(this,name,value);
+    };
+    return key;
+  },user.id);
+
+  await page.getByRole('button',{name:'Cell 2',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toHaveCount(0);
+  await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)!).accountStorage,accountKey)).toBe('indexeddb');
+  await expect(page.getByRole('alert').filter({hasText:storageErrors})).toHaveCount(0);
+
+  await page.reload();
+  await expect(page.getByRole('button',{name:'Cell 3',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Cell 3',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 3',exact:true})).toHaveCount(0);
+  await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)!).accountStorage,accountKey)).toBe('indexeddb');
+});
+
 for(const fault of ['quota','cleanup-denied'] as const)test(`${fault}: cache failures do not block navigation or an authoritative move`,async({page,request,context,baseURL},info)=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Storage quota checks require a disposable loopback server.');
   const name=uniqueName('Quota navigation game'),gameId=await createGame(request,name),user=await createUser(request,'Quota navigation player');

@@ -13,7 +13,7 @@ import {protectedResponsePaths,responseRetentionPriorities} from './cache-policy
 import {apiOrigin,DEFAULT_API_ORIGIN} from '../platform/credential-vault';
 import {hydrateSinglePlayer,needsCloudSave} from './single-player';
 export const LEGACY_ORIGIN_KEY='game-platform.portal.origin.v1';
-export interface StorageAdapter { turnStorage?: TurnStorage; supportsBrowserImports?: boolean; getItem(key: string): Promise<string | null>; setItem(key: string, value: string): Promise<void>; removeItem?(key: string): Promise<void>; keys(): Promise<string[]>; exclusive<T>(name: string, run: () => Promise<T>): Promise<T> }
+export interface StorageAdapter { turnStorage?: TurnStorage; supportsBrowserImports?: boolean; getItem(key: string): Promise<string | null>; setItem(key: string, value: string): Promise<void>; writeAccountOverflow?(key: string, value: string): Promise<void>; removeItem?(key: string): Promise<void>; keys(): Promise<string[]>; exclusive<T>(name: string, run: () => Promise<T>): Promise<T> }
 export const emptyAccountData = (): AccountData => ({ version: 1, responses: {}, queues: {}, conflicts: {}, local: {}, archives: [], archivedMatches: [], selectedId: null });
 export {equal} from './account-data';
 export {requestId} from './random-id';
@@ -195,7 +195,13 @@ export class AccountRepository {
           // Optional downloads/access times must not displace the rules or
           // history required by saved work. Durable writes can use the final
           // recovery stage; failed writes leave the stored copy untouched.
-          if (stage >= (options.optionalCache ? 2 : 3)) throw error;
+          if (stage >= (options.optionalCache ? 2 : 3)) {
+            if (!options.optionalCache && this.adapter.writeAccountOverflow) {
+              try { await this.adapter.writeAccountOverflow(this.key(id), JSON.stringify(data)); return; }
+              catch { /* Preserve the original storage error and previous save. */ }
+            }
+            throw error;
+          }
           stage++; candidates = await buildStage();
         }
         const batch = [];let freed=0;

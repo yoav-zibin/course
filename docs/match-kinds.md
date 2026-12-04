@@ -61,6 +61,11 @@ keep the downloaded response usable in memory and record a bounded diagnostic
 error instead of interrupting navigation or online play with a cache warning.
 This fallback does not acknowledge a failed durable game or move write.
 
+On web, if cache reclamation cannot make room for a required account save,
+the Portal can commit the account snapshot to IndexedDB. It switches the
+localStorage reference only after that transaction succeeds. Later reads and
+writes use the same IndexedDB snapshot, including after a restart.
+
 An owner can explicitly remove a pending or conflicted single-player copy after
 confirming the action. Keep its complete saved branch and pending intents in the
 protected recovery archive, stop retrying that copy and hide it from this

@@ -6,8 +6,45 @@ interface WebStorage {
   removeItem(key: string): Promise<void>;
   keys(): Promise<string[]>;
 }
+import {accountOverflowMarker, readOverflowAccount, storeOverflowAccount, removeOverflowAccount} from './account-overflow';
+
 const browser: WebStorage = require('../../../../static/shared/device-storage.js');
-export const {getItem, setItem, removeItem, keys} = browser;
+const accountSnapshot = (key: string) => key.startsWith('buildplay.shared.v1.');
+export const {keys} = browser;
+export async function getItem(key: string): Promise<string | null> {
+  const value = await browser.getItem(key);
+  if (!accountSnapshot(key) || value !== accountOverflowMarker) return value;
+  const snapshot = await readOverflowAccount(key);
+  if (typeof snapshot !== 'string') throw new Error('Saved account data is missing from browser storage.');
+  return snapshot;
+}
+export async function setItem(key: string, value: string): Promise<void> {
+  if (accountSnapshot(key) && await browser.getItem(key) === accountOverflowMarker) {
+    await storeOverflowAccount(key, value);
+  } else {
+    await browser.setItem(key, value);
+  }
+}
+export async function removeItem(key: string): Promise<void> {
+  if (accountSnapshot(key) && await browser.getItem(key) === accountOverflowMarker) {
+    await removeOverflowAccount(key);
+  }
+  await browser.removeItem(key);
+}
+export async function writeAccountOverflow(key: string, value: string): Promise<void> {
+  if (!accountSnapshot(key) || await browser.getItem(key) === accountOverflowMarker) {
+    throw new Error('Browser account overflow is unavailable for this save.');
+  }
+  // Called with the existing account write lock. Until the marker is written,
+  // both old and new tabs continue to see the original localStorage snapshot.
+  await storeOverflowAccount(key, value);
+  try {
+    await browser.setItem(key, accountOverflowMarker);
+  } catch (error) {
+    await removeOverflowAccount(key).catch(() => {});
+    throw error;
+  }
+}
 let serial: Promise<unknown> = Promise.resolve();
 export function exclusive<T>(name: string, run: () => Promise<T>): Promise<T> {
   const locks = (globalThis.navigator as any)?.locks;
