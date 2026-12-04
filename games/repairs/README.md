@@ -49,6 +49,23 @@ patch with `patch -p1` in its own export directory.
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Parqués v2
+
+Export [pinned v1](https://buildplay.fun/games/a76fe60e-03b3-4482-a73a-08e5e8e80305/versions/1)
+as `server.js` and `ui.js`, with the other declarative UI fields in
+`presentation.json`. Export `translations.json` without synthesized English
+and `text.json` with `rules` and `ui_instructions`. Take `unit_tests.json`
+from the original authoring package. Use sorted two-space UTF-8 JSON and LF
+endings with final newlines. Apply [parques-v1.patch](parques-v1.patch) with
+`patch -p1` and reassemble with the original import fields.
+
+The repair uses the existing short two-pawn rules from the
+[Parqués package](../declarative/parques.json). It marks legal destinations
+and safe starts, labels jail and home, retains roll and capture feedback, and
+shows the score when the 64-turn limit ends the game. Terminal moves discard
+unused dice. For comparison, see the [IDRD tournament rules](https://www.idrd.gov.co/sites/default/files/documentos/deportes/torneos/reglamento-parques-juegos-por-la-diversidad-2023.pdf)
+and the [Confa tournament rules](https://confa.co/wp-content/uploads/2025/05/Parques-2025-Reglamento-OK.pdf).
+
 ### Player report repairs
 
 - **Oicho-Kabu v2.** Export [version 1](https://buildplay.fun/games/0dc18390-231c-40cf-90e3-4703bd0d0be6/versions/1) as `server.js`, `ui.js`, `unit_tests.json`.
