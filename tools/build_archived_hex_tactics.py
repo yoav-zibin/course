@@ -38,15 +38,16 @@ def rebuild(package, mode, reducer):
     max_x = max(x for x, _ in coords)
     min_y = min(y for _, y in coords)
     max_y = max(y for _, y in coords)
-    width = 552 if mode == "sheep" else 610
+    width = {"fish": 580, "sheep": 552, "havannah": 610}[mode]
     rows = max_y - min_y + 1
     padding = (width - (max_x-min_x)*x_step) / 2
-    top = 108 if mode == "fish" else 139 if mode == "sheep" else 88
-    board_height = (rows - 1)*y_step + 76
-    height = top + board_height + (66 if mode == "sheep" else 35 if mode == "fish" else 14)
+    top = 122 if mode == "fish" else 139 if mode == "sheep" else 88
+    board_padding = 32 if mode == "fish" else 38
+    board_height = (rows - 1)*y_step + 2 * board_padding
+    height = top + board_height + (66 if mode == "sheep" else 24 if mode == "fish" else 14)
     background, board, border, ink, subdued, accent = STYLES[mode]
     cells = [
-        {"id": str(i), "x": padding + (x-min_x)*x_step, "y": 38+(y-min_y)*y_step,
+        {"id": str(i), "x": padding + (x-min_x)*x_step, "y": board_padding+(y-min_y)*y_step,
          "color": (border if mode == "havannah" and
                    max(abs(x-y/2), abs(y), abs(x+y/2)) == 4 else board)}
         for i, (x, y) in enumerate(coords)
@@ -56,6 +57,10 @@ def rebuild(package, mode, reducer):
                  enumerate(("#b6ddea", "#9fcadd", "#83bfd7"), 1)}
         types.update({f"penguin_{i}": piece("hex", 46, PLAYERS[i], "#192e3b") for i in range(2)})
         types["water"] = piece("hex", 48, "#182f41")
+        for name in ("penguin_0", "penguin_1"):
+            types[name]["font_size"] = 23
+        types.update({name + "_last": {**token, "border_color": "#fff7c5"}
+                      for name, token in types.items()})
     elif mode == "sheep":
         types = {
             f"flock_{i}": {**piece("circle", 51, color), "font_size": 21, "action_outline": "ellipse"}
@@ -73,7 +78,9 @@ def rebuild(package, mode, reducer):
             strings["cancel"] = CANCEL[i]
     settings = {"mode": mode, "height": height, "ink": ink, "subdued": subdued,
                 "accent": accent, "players": PLAYERS, "hit": 40 if mode == "fish" else 44}
-    if mode == "sheep":
+    if mode == "fish":
+        reducer = (PACKAGES / "hey_thats_my_fish_ui.js").read_text(encoding="utf-8")
+    elif mode == "sheep":
         settings = {"width": width, "height": height, "ink": ink, "accent": accent, "players": PLAYERS}
         reducer = (PACKAGES / "battle_sheep_ui.js").read_text(encoding="utf-8")
     package["declarative_ui"] = {
@@ -87,8 +94,8 @@ def rebuild(package, mode, reducer):
              "line_color": border, "cells": cells},
         ],
         "piece_types": types, "strings": english,
-        "ui_code": f"const BOARD = {json.dumps(settings)};\n"
-                   f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
+        "ui_code": (f"const BOARD = {json.dumps(settings)};\n" if mode != "fish" else "")
+                   + f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
     }
 
 

@@ -9,8 +9,8 @@
   "allows_leave_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Hey, That's My Fish! — rules\n\nHey, That's My Fish! is the penguin ice-floe game by Günter Cornett and\nAljydas Jakeliunas (2003). These rules follow Wikipedia, \"Hey, That's\nMy Fish!\", cross-checked against the publisher's (Fantasy Flight)\nrules summary. This implementation is for two players with four\npenguins each; seat 0 places and moves first.\n\nThe field and the tiles. The ice field is 60 hexagonal floes in\n8 staggered rows of 7, 8, 7, 8, 7, 8, 7, 8 floes (the top row has 7).\nEach floe shows 1, 2 or 3 fish: 30 floes hold one fish, 20 hold two\nand 10 hold three — 100 fish in all. The physical game shuffles the\ntiles; here the layout is instead derived deterministically from\nthe match (a hash of the two player ids and the pot shuffles the\n60 tiles), so the same match always builds the same field.\n\nSetup. Seat 0 places first and the players alternate placing one\npenguin on a floe that holds exactly one fish and has no penguin on\nit, until each player has placed four penguins.\n\nSliding and collecting. On your turn you move exactly one of your\npenguins: it slides in a straight line along one of the six hex\ndirections, any positive number of floes. The slide may cross only\nfloes that are still present and hold no penguin — another penguin\nof either colour blocks the way, and so does a gap where a floe is\ngone. You then collect the floe the penguin started from: its fish\nare scored to you and the floe leaves the field.\n\nClean-up. After every slide (and after the last penguin is placed),\nthe ice is tidied until nothing changes: any completely isolated\narea of floes that holds no penguin is removed from play and its\nfish are lost, and any penguin that cannot slide anywhere is\nremoved from the ice together with the floe it stands on — that\nfloe and its fish go to the penguin's owner. Because of this, every\npenguin still on the ice can move, and if a slide removes the last\nof the other player's penguins you simply move again.\n\nEnd and scoring. The game ends when no penguins remain on the ice.\nThe player with the most fish wins; if the fish are tied, the\nplayer who collected more floes wins; if both are equal the game\nis a draw. All scores are public throughout. As a safety net, if\n200 moves are ever played the game ends and is scored the same way\n(a normal match ends in at most 68 moves: 8 placements plus at\nmost 60 slides, since every slide removes at least one floe).",
-  "ui_instructions": "Hey, That's My Fish! — interface\n\nThe ice field fills the board: 60 round floes in eight staggered\nrows, each floe showing one, two or three fish as dots near its\nlower edge. A floe that has been collected or has melted is shown\nas dark open water. Penguins are coloured discs with white bellies\n— red for the first player, yellow for the second — standing on\ntheir floes. The header shows each player's name, fish and floes\ncollected; the player to move is outlined, and the line under the\ntitle names the phase (placing or sliding penguins) and the move\nnumber.\n\nPlacing: on your turn during setup, floes holding exactly one fish\nare outlined in gold — tap one to place a penguin there.\n\nSliding: tap one of your penguins to select it (it is outlined in\norange); its legal destinations light up in gold. Tap a lit floe\nto slide there. Tap the selected penguin again, or another of your\npenguins, to change the selection. Every slide is a straight line\nover floes that are still present and hold no penguin.\n\nThe fish race: the penguin collects the floe it leaves, and a\npenguin that can no longer move is lifted off with its floe by\nits owner, so penguins vanish from the ice as the field breaks\nup. When no penguins remain, the result line announces the winner\nor the draw.",
+  "rules": "Hey, That's My Fish! — rules\n\nHey, That's My Fish! is the penguin ice-floe game by Günter Cornett and\nAljydas Jakeliunas (2003). These rules follow Wikipedia, \"Hey, That's\nMy Fish!\", cross-checked against the publisher's (Fantasy Flight)\nrules summary. This implementation is for two players with four\npenguins each; seat 0 places and moves first.\n\nThe field and the tiles. The ice field is 60 hexagonal floes in\n8 staggered rows of 7, 8, 7, 8, 7, 8, 7, 8 floes (the top row has 7).\nEach floe shows 1, 2 or 3 fish: 30 floes hold one fish, 20 hold two\nand 10 hold three — 100 fish in all. The match seed shuffles the floes.\n\nSetup. Seat 0 places first and the players alternate placing one\npenguin on a floe that holds exactly one fish and has no penguin on\nit, until each player has placed four penguins.\n\nSliding and collecting. On your turn you move exactly one of your\npenguins: it slides in a straight line along one of the six hex\ndirections, any positive number of floes. The slide may cross only\nfloes that are still present and hold no penguin — another penguin\nof either colour blocks the way, and so does a gap where a floe is\ngone. You then collect the floe the penguin started from: its fish\nare scored to you and the floe leaves the field.\n\nClean-up. After every slide (and after the last penguin is placed),\nthe ice is tidied until nothing changes: any completely isolated\narea of floes that holds no penguin is removed from play and its\nfish are lost, and any penguin that cannot slide anywhere is\nremoved from the ice together with the floe it stands on — that\nfloe and its fish go to the penguin's owner. Because of this, every\npenguin still on the ice can move, and if a slide removes the last\nof the other player's penguins you simply move again.\n\nEnd and scoring. The game ends when no penguins remain on the ice.\nThe player with the most fish wins; if the fish are tied, the\nplayer who collected more floes wins; if both are equal the game\nis a draw. All scores are public throughout. As a safety net, if\n200 moves are ever played the game ends and is scored the same way\n(a normal match ends in at most 68 moves: 8 placements plus at\nmost 60 slides, since every slide removes at least one floe).",
+  "ui_instructions": "Place each of your four penguins on a highlighted one-fish floe. To slide, pick a highlighted penguin, then a gold destination. Tap the selected penguin again or use Clear selection to cancel. You collect the floe you leave. A bright outline marks the last placement or landing, even if the penguin was stranded there. The top of the board shows whose turn it is, both players’ fish and floes, and the final result. If fish totals tie, more floes wins.",
   "tutorial": {
     "text": "How to play\n\nBuild the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.\n\nOn your turn, slide one of your penguins in a straight line, as far as you like, over floes that are still there and hold no penguin — then take the floe it left: its fish are yours.\n\nA penguin that cannot slide anywhere is taken off the ice together with its floe, and floes cut off from every penguin melt away. When no penguins are left, the most fish wins; ties go to the player with more floes.",
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<div style=\"background:#eaf8ff;border-radius:50%;width:74px;height:74px;position:relative;margin:10px 0\"><div style=\"background:#e63946;border:3px solid #ffffff;border-radius:50%;width:40px;height:40px;position:absolute;top:8px;left:17px\"><div style=\"background:#ffffff;border-radius:50%;width:20px;height:24px;position:absolute;top:10px;left:10px\"></div></div></div>\n<h1>How to play</h1>\n<p>Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.</p>\n<p>On your turn, slide one of your penguins in a straight line, as far as you like, over floes that are still there and hold no penguin — then take the floe it left: its fish are yours.</p>\n<p>A penguin that cannot slide anywhere is taken off the ice together with its floe, and floes cut off from every penguin melt away. When no penguins are left, the most fish wins; ties go to the player with more floes.</p>"
@@ -9847,8 +9847,8 @@
     "es": {
       "display_name": "¡Oye, ese es mi pez!",
       "short_description": "Pingüinos sobre hielo que se derrite: coloca tus cuatro pingüinos en un campo de 60 témpanos, luego deslízalos en línea recta y quédate con el témpano que cada pingüino deja atrás. Deja varados a tus rivales, observa cómo se rompe el hielo y termina con más peces.",
-      "game_logic_rules": "Hey, That's My Fish! — reglas\n\nEl campo y las piezas. El campo de hielo tiene 60 témpanos hexagonales en 8 filas escalonadas de 7, 8, 7, 8, 7, 8, 7, 8 témpanos (la fila superior tiene 7). Cada témpano muestra 1, 2 o 3 peces: 30 témpanos tienen un pez, 20 tienen dos y 10 tienen tres, 100 peces en total. El juego físico mezcla las piezas; aquí la disposición se deriva de forma determinista de la partida (una función hash de los dos identificadores de jugador y el bote mezcla los 60 témpanos), de modo que la misma partida siempre construye el mismo campo.\n\nColocación. El asiento 0 coloca primero y los jugadores se alternan colocando un pingüino en un témpano que tenga exactamente un pez y ningún pingüino, hasta que cada jugador haya colocado cuatro pingüinos.\n\nDeslizamiento y recogida. En tu turno mueves exactamente uno de tus pingüinos: se desliza en línea recta en una de las seis direcciones hexagonales, cualquier número positivo de témpanos. El deslizamiento solo puede cruzar témpanos que sigan presentes y no tengan ningún pingüino: otro pingüino de cualquier color bloquea el paso, y también lo hace un hueco donde ya no hay témpano. Después recoges el témpano del que partió el pingüino: sus peces se anotan a tu favor y el témpano sale del campo.\n\nLimpieza. Después de cada deslizamiento (y tras colocar el último pingüino), el hielo se ordena hasta que nada cambia: cualquier zona de témpanos completamente aislada y sin ningún pingüino se retira del juego y sus peces se pierden, y cualquier pingüino que no pueda deslizarse a ningún sitio se retira del hielo junto con el témpano sobre el que está, y ese témpano y sus peces van a su dueño. Gracias a esto, todo pingüino que sigue en el hielo puede moverse, y si un deslizamiento retira el último pingüino del otro jugador, simplemente vuelves a mover tú.\n\nFin y puntuación. La partida termina cuando no quedan pingüinos en el hielo. Gana el jugador con más peces; si los peces empatan, gana quien haya recogido más témpanos; si también empatan, la partida es un empate. Todas las puntuaciones son públicas en todo momento. Como medida de seguridad, si alguna vez se juegan 200 movimientos, la partida termina y se puntúa igual (una partida normal termina en 68 movimientos como máximo: 8 colocaciones más un máximo de 60 deslizamientos, ya que cada deslizamiento retira al menos un témpano).",
-      "game_ui_rules": "¡Oye, ese es mi pez! — interfaz\n\nEl campo de hielo llena el tablero: 60 témpanos redondos en ocho filas escalonadas, cada uno muestra uno, dos o tres peces como puntos cerca de su borde inferior. Un témpano recogido o derretido se muestra como agua abierta oscura. Los pingüinos son discos de colores con el vientre blanco — rojo para el primer jugador, amarillo para el segundo — de pie sobre sus témpanos. La cabecera muestra el nombre de cada jugador, sus peces y los témpanos recogidos; el jugador al que le toca mover aparece contorneado, y la línea bajo el título indica la fase (colocación o deslizamiento de pingüinos) y el número de movimiento.\n\nColocación: en tu turno durante la colocación, los témpanos con exactamente un pez aparecen contorneados en dorado: toca uno para colocar allí un pingüino.\n\nDeslizamiento: toca uno de tus pingüinos para seleccionarlo (aparece contorneado en naranja); sus destinos legales se iluminan en dorado. Toca un témpano iluminado para deslizarte hasta allí. Toca de nuevo el pingüino seleccionado, u otro de tus pingüinos, para cambiar la selección. Todo deslizamiento es una línea recta sobre témpanos que sigan presentes y sin ningún pingüino.\n\nLa carrera de los peces: el pingüino recoge el témpano que deja atrás, y un pingüino que ya no puede moverse es retirado con su témpano por su dueño, de modo que los pingüinos van desapareciendo del hielo a medida que el campo se rompe. Cuando no queden pingüinos, la línea de resultado anuncia al ganador o el empate.",
+      "game_logic_rules": "Hey, That's My Fish! — reglas\n\nEl campo y las piezas. El campo de hielo tiene 60 témpanos hexagonales en 8 filas escalonadas de 7, 8, 7, 8, 7, 8, 7, 8 témpanos (la fila superior tiene 7). Cada témpano muestra 1, 2 o 3 peces: 30 témpanos tienen un pez, 20 tienen dos y 10 tienen tres, 100 peces en total. La semilla de la partida mezcla los témpanos.\n\nColocación. El asiento 0 coloca primero y los jugadores se alternan colocando un pingüino en un témpano que tenga exactamente un pez y ningún pingüino, hasta que cada jugador haya colocado cuatro pingüinos.\n\nDeslizamiento y recogida. En tu turno mueves exactamente uno de tus pingüinos: se desliza en línea recta en una de las seis direcciones hexagonales, cualquier número positivo de témpanos. El deslizamiento solo puede cruzar témpanos que sigan presentes y no tengan ningún pingüino: otro pingüino de cualquier color bloquea el paso, y también lo hace un hueco donde ya no hay témpano. Después recoges el témpano del que partió el pingüino: sus peces se anotan a tu favor y el témpano sale del campo.\n\nLimpieza. Después de cada deslizamiento (y tras colocar el último pingüino), el hielo se ordena hasta que nada cambia: cualquier zona de témpanos completamente aislada y sin ningún pingüino se retira del juego y sus peces se pierden, y cualquier pingüino que no pueda deslizarse a ningún sitio se retira del hielo junto con el témpano sobre el que está, y ese témpano y sus peces van a su dueño. Gracias a esto, todo pingüino que sigue en el hielo puede moverse, y si un deslizamiento retira el último pingüino del otro jugador, simplemente vuelves a mover tú.\n\nFin y puntuación. La partida termina cuando no quedan pingüinos en el hielo. Gana el jugador con más peces; si los peces empatan, gana quien haya recogido más témpanos; si también empatan, la partida es un empate. Todas las puntuaciones son públicas en todo momento. Como medida de seguridad, si alguna vez se juegan 200 movimientos, la partida termina y se puntúa igual (una partida normal termina en 68 movimientos como máximo: 8 colocaciones más un máximo de 60 deslizamientos, ya que cada deslizamiento retira al menos un témpano).",
+      "game_ui_rules": "Coloca cada uno de tus cuatro pingüinos en un témpano marcado con un pez. Para deslizarte, elige un pingüino marcado y luego un destino dorado. Vuelve a tocar el pingüino seleccionado o usa Borrar selección para cancelar. Recoges el témpano que dejas. Un borde brillante marca la última colocación o llegada, incluso si el pingüino quedó atrapado allí. Arriba aparecen el turno, los peces y témpanos de cada jugador y el resultado. Si hay empate en peces, gana quien tenga más témpanos.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.": "Construye el campo de hielo y luego coloca por turnos tus cuatro pingüinos, de uno en uno, en témpanos que tengan exactamente un pez.",
@@ -9872,7 +9872,7 @@
         "moves_count": "Movimiento {count}",
         "setup_hint": "Coloca un pingüino en un témpano con un pez.",
         "select_hint": "Elige uno de tus pingüinos para deslizarlo.",
-        "slide_hint": "Deslízalo en línea recta sobre hielo intacto.",
+        "slide_hint": "Toca un destino dorado. Recoge el témpano que dejas.",
         "empty_floe": "Témpano {floe} con {fish} peces",
         "place_penguin": "Colocar un pingüino en el témpano {floe}",
         "your_penguin": "Tu pingüino en el témpano {floe} con {fish} peces",
@@ -9894,14 +9894,19 @@
         "server_a_penguin_must_move_at_least_one_floe": "Un pingüino debe moverse al menos un témpano.",
         "server_that_floe_is_not_in_a_straight_line": "Ese témpano no está en línea recta.",
         "server_the_way_is_blocked": "El camino está bloqueado.",
-        "cancel": "Borrar selección"
+        "cancel": "Borrar selección",
+        "place_progress": "Coloca el pingüino {count} de 4 en un témpano marcado.",
+        "named_penguin": "Pingüino de {name} en el témpano {floe} con {fish} peces",
+        "score_totals": "{fish} peces · {tiles} témpanos",
+        "last_floe": "Última acción en el témpano {floe}",
+        "wins_on_floes": "¡{name} gana por témpanos!"
       }
     },
     "fr": {
       "display_name": "Hé, c'est mon poisson !",
       "short_description": "Des manchots sur la glace qui fond : placez vos quatre manchots sur un champ de 60 plaques de glace, puis faites-les glisser en ligne droite et emportez la plaque que chaque manchot laisse derrière lui. Piégez vos rivaux, regardez la glace se briser et finissez avec le plus de poissons.",
-      "game_logic_rules": "Hey, That's My Fish! — règles\n\nLe champ et les tuiles. Le champ de glace compte 60 plaques hexagonales en 8 rangées décalées de 7, 8, 7, 8, 7, 8, 7, 8 plaques (la rangée du haut en a 7). Chaque plaque montre 1, 2 ou 3 poissons : 30 plaques portent un poisson, 20 en portent deux et 10 en portent trois, soit 100 poissons en tout. Le jeu physique mélange les tuiles ; ici, la disposition est dérivée de façon déterministe de la partie (un hachage des deux identifiants de joueur et de la cagnotte mélange les 60 plaques), de sorte que la même partie construit toujours le même champ.\n\nPlacement. Le siège 0 place en premier et les joueurs placent à tour de rôle un manchot sur une plaque qui porte exactement un poisson et aucun manchot, jusqu'à ce que chaque joueur ait placé quatre manchots.\n\nGlissade et collecte. À votre tour, vous déplacez exactement un de vos manchots : il glisse en ligne droite dans l'une des six directions hexagonales, d'un nombre positif quelconque de plaques. La glissade ne peut traverser que des plaques encore présentes et sans aucun manchot — un autre manchot, de l'une ou l'autre couleur, bloque le passage, et un trou où une plaque a disparu aussi. Vous ramassez ensuite la plaque d'où le manchot est parti : ses poissons vous sont crédités et la plaque quitte le champ.\n\nNettoyage. Après chaque glissade (et après le placement du dernier manchot), la glace est rangée jusqu'à ce que plus rien ne change : toute zone de plaques complètement isolée et sans aucun manchot est retirée du jeu et ses poissons sont perdus, et tout manchot qui ne peut glisser nulle part est retiré de la glace avec la plaque sur laquelle il se tient — cette plaque et ses poissons reviennent à son propriétaire. Grâce à cela, tout manchot encore sur la glace peut bouger, et si une glissade retire le dernier manchot de l'autre joueur, vous jouez simplement à nouveau.\n\nFin et score. La partie se termine quand il ne reste plus aucun manchot sur la glace. Le joueur avec le plus de poissons gagne ; en cas d'égalité de poissons, le joueur qui a ramassé le plus de plaques gagne ; si tout est égal, la partie est nulle. Tous les scores sont publics en permanence. Par sécurité, si 200 coups sont un jour joués, la partie se termine et est comptée de la même manière (une partie normale se termine en 68 coups au maximum : 8 placements plus au plus 60 glissades, puisque chaque glissade retire au moins une plaque).",
-      "game_ui_rules": "Hé, c'est mon poisson ! — interface\n\nLe champ de glace remplit le plateau : 60 plaques rondes en huit rangées décalées, chacune montrant un, deux ou trois poissons sous forme de points près de son bord inférieur. Une plaque ramassée ou fondue apparaît comme une eau sombre et ouverte. Les manchots sont des disques colorés au ventre blanc — rouge pour le premier joueur, jaune pour le second — debout sur leurs plaques. L'en-tête affiche le nom de chaque joueur, ses poissons et les plaques ramassées ; le joueur dont c'est le tour est entouré, et la ligne sous le titre indique la phase (placement ou glissade des manchots) et le numéro du coup.\n\nPlacement : à votre tour pendant le placement, les plaques portant exactement un poisson sont entourées d'or — touchez-en une pour y placer un manchot.\n\nGlissade : touchez un de vos manchots pour le sélectionner (il est entouré d'orange) ; ses destinations légales s'illuminent en or. Touchez une plaque allumée pour y glisser. Touchez à nouveau le manchot sélectionné, ou un autre de vos manchots, pour changer la sélection. Toute glissade est une ligne droite au-dessus de plaques encore présentes et sans aucun manchot.\n\nLa course aux poissons : le manchot ramasse la plaque qu'il laisse derrière lui, et un manchot qui ne peut plus bouger est retiré avec sa plaque par son propriétaire, si bien que les manchots disparaissent de la glace à mesure que le champ se brise. Quand il ne reste plus de manchots, la ligne de résultat annonce le gagnant ou le match nul.",
+      "game_logic_rules": "Hey, That's My Fish! — règles\n\nLe champ et les tuiles. Le champ de glace compte 60 plaques hexagonales en 8 rangées décalées de 7, 8, 7, 8, 7, 8, 7, 8 plaques (la rangée du haut en a 7). Chaque plaque montre 1, 2 ou 3 poissons : 30 plaques portent un poisson, 20 en portent deux et 10 en portent trois, soit 100 poissons en tout. La graine de la partie mélange les plaques.\n\nPlacement. Le siège 0 place en premier et les joueurs placent à tour de rôle un manchot sur une plaque qui porte exactement un poisson et aucun manchot, jusqu'à ce que chaque joueur ait placé quatre manchots.\n\nGlissade et collecte. À votre tour, vous déplacez exactement un de vos manchots : il glisse en ligne droite dans l'une des six directions hexagonales, d'un nombre positif quelconque de plaques. La glissade ne peut traverser que des plaques encore présentes et sans aucun manchot — un autre manchot, de l'une ou l'autre couleur, bloque le passage, et un trou où une plaque a disparu aussi. Vous ramassez ensuite la plaque d'où le manchot est parti : ses poissons vous sont crédités et la plaque quitte le champ.\n\nNettoyage. Après chaque glissade (et après le placement du dernier manchot), la glace est rangée jusqu'à ce que plus rien ne change : toute zone de plaques complètement isolée et sans aucun manchot est retirée du jeu et ses poissons sont perdus, et tout manchot qui ne peut glisser nulle part est retiré de la glace avec la plaque sur laquelle il se tient — cette plaque et ses poissons reviennent à son propriétaire. Grâce à cela, tout manchot encore sur la glace peut bouger, et si une glissade retire le dernier manchot de l'autre joueur, vous jouez simplement à nouveau.\n\nFin et score. La partie se termine quand il ne reste plus aucun manchot sur la glace. Le joueur avec le plus de poissons gagne ; en cas d'égalité de poissons, le joueur qui a ramassé le plus de plaques gagne ; si tout est égal, la partie est nulle. Tous les scores sont publics en permanence. Par sécurité, si 200 coups sont un jour joués, la partie se termine et est comptée de la même manière (une partie normale se termine en 68 coups au maximum : 8 placements plus au plus 60 glissades, puisque chaque glissade retire au moins une plaque).",
+      "game_ui_rules": "Placez chacun de vos quatre manchots sur une plaque en surbrillance avec un poisson. Pour glisser, choisissez un manchot en surbrillance puis une cible dorée. Retouchez le manchot sélectionné ou utilisez Effacer la sélection pour annuler. Vous prenez la plaque de départ. Un contour lumineux indique la dernière pose ou arrivée, même si le manchot y est resté bloqué. En haut figurent le tour, les poissons et plaques de chaque joueur et le résultat. À égalité de poissons, le plus de plaques l’emporte.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.": "Construisez le champ de glace, puis placez à tour de rôle vos quatre manchots, un par un, sur des plaques qui portent exactement un poisson.",
@@ -9925,7 +9930,7 @@
         "moves_count": "Coup {count}",
         "setup_hint": "Placez un manchot sur une plaque à un poisson.",
         "select_hint": "Choisissez un de vos manchots à faire glisser.",
-        "slide_hint": "Glissez en ligne droite sur la glace intacte.",
+        "slide_hint": "Touchez une cible dorée. Prenez la plaque de départ.",
         "empty_floe": "Plaque {floe} avec {fish} poissons",
         "place_penguin": "Placer un manchot sur la plaque {floe}",
         "your_penguin": "Votre manchot sur la plaque {floe} avec {fish} poissons",
@@ -9947,14 +9952,19 @@
         "server_a_penguin_must_move_at_least_one_floe": "Un manchot doit bouger d'au moins une plaque.",
         "server_that_floe_is_not_in_a_straight_line": "Cette plaque n'est pas en ligne droite.",
         "server_the_way_is_blocked": "Le passage est bloqué.",
-        "cancel": "Effacer la sélection"
+        "cancel": "Effacer la sélection",
+        "place_progress": "Placez le manchot {count} sur 4 sur une plaque en surbrillance.",
+        "named_penguin": "Manchot de {name} sur la plaque {floe} avec {fish} poissons",
+        "score_totals": "{fish} poissons · {tiles} plaques",
+        "last_floe": "Dernière action sur la plaque {floe}",
+        "wins_on_floes": "{name} gagne au nombre de plaques !"
       }
     },
     "de": {
       "display_name": "Hey, das ist mein Fisch!",
       "short_description": "Pinguine auf schmelzendem Eis: Stelle deine vier Pinguine auf ein Feld aus 60 Eisschollen, lasse sie dann geradlinig gleiten und nimm die Scholle mit, die jeder Pinguin zurücklässt. Setze deine Rivalen fest, sieh zu, wie das Eis bricht, und beende das Spiel mit den meisten Fischen.",
-      "game_logic_rules": "Hey, That's My Fish! — Regeln\n\nDas Feld und die Schollen. Das Eisfeld besteht aus 60 sechseckigen Schollen in 8 versetzten Reihen zu 7, 8, 7, 8, 7, 8, 7, 8 Schollen (die oberste Reihe hat 7). Jede Scholle zeigt 1, 2 oder 3 Fische: 30 Schollen tragen einen Fisch, 20 tragen zwei und 10 tragen drei — insgesamt 100 Fische. Das physische Spiel mischt die Schollen; hier wird die Anordnung stattdessen deterministisch aus der Partie abgeleitet (ein Hash der beiden Spielerkennungen und des Pots mischt die 60 Schollen), sodass dieselbe Partie immer dasselbe Feld aufbaut.\n\nAufstellung. Sitz 0 beginnt, und die Spieler stellen abwechselnd einen Pinguin auf eine Scholle, die genau einen Fisch trägt und auf der kein Pinguin steht, bis jeder Spieler vier Pinguine gestellt hat.\n\nGleiten und Einsammeln. In deinem Zug bewegst du genau einen deiner Pinguine: Er gleitet geradlinig in eine der sechs Sechseckrichtungen über eine beliebige positive Anzahl von Schollen. Das Gleiten darf nur Schollen überqueren, die noch vorhanden sind und auf denen kein Pinguin steht — ein anderer Pinguin jeder Farbe blockiert den Weg, ebenso eine Lücke, wo eine Scholle fehlt. Danach sammelst du die Scholle ein, von der der Pinguin gestartet ist: Ihre Fische werden dir gutgeschrieben, und die Scholle verlässt das Feld.\n\nAufräumen. Nach jedem Gleiten (und nachdem der letzte Pinguin gestellt wurde) wird das Eis so lange aufgeräumt, bis sich nichts mehr ändert: Jeder vollständig isolierte Bereich von Schollen ohne einen Pinguin wird aus dem Spiel entfernt und seine Fische gehen verloren, und jeder Pinguin, der nirgendwohin gleiten kann, wird mitsamt der Scholle, auf der er steht, vom Eis genommen — diese Scholle und ihre Fische gehen an seinen Besitzer. Dadurch kann jeder Pinguin, der noch auf dem Eis steht, ziehen, und wenn ein Gleiten den letzten Pinguin des anderen Spielers entfernt, ziehst du einfach erneut.\n\nEnde und Wertung. Das Spiel endet, wenn keine Pinguine mehr auf dem Eis stehen. Der Spieler mit den meisten Fischen gewinnt; bei Gleichstand der Fische gewinnt, wer mehr Schollen eingesammelt hat; ist auch das gleich, endet das Spiel unentschieden. Alle Punktestände sind jederzeit öffentlich. Als Sicherheitsnetz endet das Spiel, falls je 200 Züge gespielt werden, und wird gleich gewertet (eine normale Partie endet in höchstens 68 Zügen: 8 Aufstellungen plus höchstens 60 Gleitbewegungen, da jedes Gleiten mindestens eine Scholle entfernt).",
-      "game_ui_rules": "Hey, das ist mein Fisch! — Oberfläche\n\nDas Eisfeld füllt das Brett: 60 runde Schollen in acht versetzten Reihen, jede mit einem, zwei oder drei Fischen als Punkte nahe ihrem unteren Rand. Eine eingesammelte oder geschmolzene Scholle erscheint als dunkles offenes Wasser. Pinguine sind farbige Scheiben mit weißem Bauch — Rot für den ersten Spieler, Gelb für den zweiten — und stehen auf ihren Schollen. Die Kopfzeile zeigt den Namen jedes Spielers, seine Fische und die eingesammelten Schollen; der Spieler am Zug ist umrandet, und die Zeile unter dem Titel nennt die Phase (Pinguine stellen oder gleiten lassen) und die Zugnummer.\n\nAufstellung: Sind Sie in der Aufstellung am Zug, sind die Schollen mit genau einem Fisch golden umrandet — tippen Sie eine an, um dort einen Pinguin zu stellen.\n\nGleiten: Tippen Sie einen Ihrer Pinguine an, um ihn zu wählen (er wird orange umrandet); seine legalen Ziele leuchten golden. Tippen Sie eine leuchtende Scholle an, um dorthin zu gleiten. Tippen Sie den gewählten Pinguin erneut oder einen anderen Ihrer Pinguine an, um die Auswahl zu ändern. Jedes Gleiten ist eine gerade Linie über Schollen, die noch vorhanden sind und auf denen kein Pinguin steht.\n\nDas Fischrennen: Der Pinguin sammelt die Scholle ein, die er zurücklässt, und ein Pinguin, der sich nicht mehr bewegen kann, wird von seinem Besitzer mitsamt seiner Scholle abgehoben, sodass die Pinguine nach und nach vom Eis verschwinden, während das Feld zerbricht. Stehen keine Pinguine mehr auf dem Eis, verkündet die Ergebniszeile den Gewinner oder das Unentschieden.",
+      "game_logic_rules": "Hey, That's My Fish! — Regeln\n\nDas Feld und die Schollen. Das Eisfeld besteht aus 60 sechseckigen Schollen in 8 versetzten Reihen zu 7, 8, 7, 8, 7, 8, 7, 8 Schollen (die oberste Reihe hat 7). Jede Scholle zeigt 1, 2 oder 3 Fische: 30 Schollen tragen einen Fisch, 20 tragen zwei und 10 tragen drei — insgesamt 100 Fische. Die Schollen werden mit dem Zufalls-Seed der Partie gemischt.\n\nAufstellung. Sitz 0 beginnt, und die Spieler stellen abwechselnd einen Pinguin auf eine Scholle, die genau einen Fisch trägt und auf der kein Pinguin steht, bis jeder Spieler vier Pinguine gestellt hat.\n\nGleiten und Einsammeln. In deinem Zug bewegst du genau einen deiner Pinguine: Er gleitet geradlinig in eine der sechs Sechseckrichtungen über eine beliebige positive Anzahl von Schollen. Das Gleiten darf nur Schollen überqueren, die noch vorhanden sind und auf denen kein Pinguin steht — ein anderer Pinguin jeder Farbe blockiert den Weg, ebenso eine Lücke, wo eine Scholle fehlt. Danach sammelst du die Scholle ein, von der der Pinguin gestartet ist: Ihre Fische werden dir gutgeschrieben, und die Scholle verlässt das Feld.\n\nAufräumen. Nach jedem Gleiten (und nachdem der letzte Pinguin gestellt wurde) wird das Eis so lange aufgeräumt, bis sich nichts mehr ändert: Jeder vollständig isolierte Bereich von Schollen ohne einen Pinguin wird aus dem Spiel entfernt und seine Fische gehen verloren, und jeder Pinguin, der nirgendwohin gleiten kann, wird mitsamt der Scholle, auf der er steht, vom Eis genommen — diese Scholle und ihre Fische gehen an seinen Besitzer. Dadurch kann jeder Pinguin, der noch auf dem Eis steht, ziehen, und wenn ein Gleiten den letzten Pinguin des anderen Spielers entfernt, ziehst du einfach erneut.\n\nEnde und Wertung. Das Spiel endet, wenn keine Pinguine mehr auf dem Eis stehen. Der Spieler mit den meisten Fischen gewinnt; bei Gleichstand der Fische gewinnt, wer mehr Schollen eingesammelt hat; ist auch das gleich, endet das Spiel unentschieden. Alle Punktestände sind jederzeit öffentlich. Als Sicherheitsnetz endet das Spiel, falls je 200 Züge gespielt werden, und wird gleich gewertet (eine normale Partie endet in höchstens 68 Zügen: 8 Aufstellungen plus höchstens 60 Gleitbewegungen, da jedes Gleiten mindestens eine Scholle entfernt).",
+      "game_ui_rules": "Setze jeden deiner vier Pinguine auf eine markierte Scholle mit einem Fisch. Zum Gleiten wählst du einen markierten Pinguin und dann ein goldenes Ziel. Tippe erneut auf den Pinguin oder nutze Auswahl aufheben, um abzubrechen. Du sammelst die Startscholle ein. Ein heller Rand markiert die letzte Platzierung oder Landung, auch wenn der Pinguin dort gestrandet ist. Oben stehen der aktuelle Zug, Fische und Schollen beider Spieler sowie das Ergebnis. Bei Fischgleichstand zählen die Schollen.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.": "Baue das Eisfeld auf und stelle dann abwechselnd deine vier Pinguine, einen nach dem anderen, auf Schollen, die genau einen Fisch tragen.",
@@ -9978,7 +9988,7 @@
         "moves_count": "Zug {count}",
         "setup_hint": "Stelle einen Pinguin auf eine Scholle mit einem Fisch.",
         "select_hint": "Wähle einen deiner Pinguine zum Gleiten.",
-        "slide_hint": "Gleite geradlinig über ungebrochenes Eis.",
+        "slide_hint": "Tippe auf ein goldenes Ziel. Nimm die Startscholle.",
         "empty_floe": "Scholle {floe} mit {fish} Fischen",
         "place_penguin": "Einen Pinguin auf Scholle {floe} stellen",
         "your_penguin": "Dein Pinguin auf Scholle {floe} mit {fish} Fischen",
@@ -10000,14 +10010,19 @@
         "server_a_penguin_must_move_at_least_one_floe": "Ein Pinguin muss mindestens eine Scholle weit ziehen.",
         "server_that_floe_is_not_in_a_straight_line": "Diese Scholle liegt nicht auf einer geraden Linie.",
         "server_the_way_is_blocked": "Der Weg ist blockiert.",
-        "cancel": "Auswahl aufheben"
+        "cancel": "Auswahl aufheben",
+        "place_progress": "Setze Pinguin {count} von 4 auf eine markierte Scholle.",
+        "named_penguin": "Pinguin von {name} auf Scholle {floe} mit {fish} Fischen",
+        "score_totals": "{fish} Fische · {tiles} Schollen",
+        "last_floe": "Letzte Aktion auf Scholle {floe}",
+        "wins_on_floes": "{name} gewinnt nach Schollen!"
       }
     },
     "pt": {
       "display_name": "Ei, esse peixe é meu!",
       "short_description": "Pinguins em gelo derretendo: coloque seus quatro pinguins em um campo de 60 blocos de gelo, depois deslize-os em linha reta e fique com o bloco que cada pinguim deixa para trás. Encalhe seus rivais, veja o gelo se partir e termine com mais peixes.",
-      "game_logic_rules": "Hey, That's My Fish! — regras\n\nO campo e as peças. O campo de gelo tem 60 blocos hexagonais em 8 fileiras escalonadas de 7, 8, 7, 8, 7, 8, 7, 8 blocos (a fileira de cima tem 7). Cada bloco mostra 1, 2 ou 3 peixes: 30 blocos têm um peixe, 20 têm dois e 10 têm três — 100 peixes no total. O jogo físico embaralha as peças; aqui o arranjo é derivado deterministicamente da partida (um hash dos dois identificadores de jogador e do pote embaralha os 60 blocos), de modo que a mesma partida sempre constrói o mesmo campo.\n\nColocação. O assento 0 coloca primeiro e os jogadores se alternam colocando um pinguim em um bloco que tenha exatamente um peixe e nenhum pinguim, até que cada jogador tenha colocado quatro pinguins.\n\nDeslize e coleta. No seu turno, você move exatamente um dos seus pinguins: ele desliza em linha reta em uma das seis direções hexagonais, por qualquer número positivo de blocos. O deslize só pode cruzar blocos que ainda estejam presentes e sem nenhum pinguim — outro pinguim de qualquer cor bloqueia o caminho, assim como um buraco onde um bloco se foi. Depois você coleta o bloco de onde o pinguim partiu: seus peixes são marcados para você e o bloco sai do campo.\n\nLimpeza. Após cada deslize (e após a colocação do último pinguim), o gelo é arrumado até que nada mude: qualquer área de blocos completamente isolada e sem nenhum pinguim é removida do jogo e seus peixes são perdidos, e qualquer pinguim que não possa deslizar para lugar nenhum é retirado do gelo junto com o bloco em que está — esse bloco e seus peixes vão para o seu dono. Com isso, todo pinguim que ainda está no gelo pode se mover, e se um deslize remover o último pinguim do outro jogador, você simplesmente joga de novo.\n\nFim e pontuação. A partida termina quando não restam pinguins no gelo. Vence o jogador com mais peixes; se os peixes empatarem, vence quem coletou mais blocos; se também empatarem, a partida é um empate. Todas as pontuações são públicas o tempo todo. Como segurança, se 200 jogadas forem feitas algum dia, a partida termina e é pontuada da mesma forma (uma partida normal termina em no máximo 68 jogadas: 8 colocações mais no máximo 60 deslizes, já que cada deslize remove pelo menos um bloco).",
-      "game_ui_rules": "Ei, esse peixe é meu! — interface\n\nO campo de gelo preenche o tabuleiro: 60 blocos redondos em oito fileiras escalonadas, cada um mostrando um, dois ou três peixes como pontos perto de sua borda inferior. Um bloco coletado ou derretido aparece como água aberta escura. Os pinguins são discos coloridos com barriga branca — vermelho para o primeiro jogador, amarelo para o segundo — em pé sobre seus blocos. O cabeçalho mostra o nome de cada jogador, seus peixes e os blocos coletados; o jogador da vez fica contornado, e a linha sob o título indica a fase (colocação ou deslize de pinguins) e o número da jogada.\n\nColocação: no seu turno durante a colocação, os blocos com exatamente um peixe ficam contornados em dourado — toque em um para colocar um pinguim ali.\n\nDeslize: toque em um dos seus pinguins para selecioná-lo (ele fica contornado em laranja); seus destinos legais acendem em dourado. Toque em um bloco aceso para deslizar até lá. Toque novamente no pinguim selecionado, ou em outro dos seus pinguins, para mudar a seleção. Todo deslize é uma linha reta sobre blocos que ainda estejam presentes e sem nenhum pinguim.\n\nA corrida dos peixes: o pinguim coleta o bloco que deixa para trás, e um pinguim que não pode mais se mover é retirado com seu bloco pelo seu dono, de modo que os pinguins vão desaparecendo do gelo à medida que o campo se parte. Quando não restarem pinguins, a linha de resultado anuncia o vencedor ou o empate.",
+      "game_logic_rules": "Hey, That's My Fish! — regras\n\nO campo e as peças. O campo de gelo tem 60 blocos hexagonais em 8 fileiras escalonadas de 7, 8, 7, 8, 7, 8, 7, 8 blocos (a fileira de cima tem 7). Cada bloco mostra 1, 2 ou 3 peixes: 30 blocos têm um peixe, 20 têm dois e 10 têm três — 100 peixes no total. A semente da partida embaralha os blocos.\n\nColocação. O assento 0 coloca primeiro e os jogadores se alternam colocando um pinguim em um bloco que tenha exatamente um peixe e nenhum pinguim, até que cada jogador tenha colocado quatro pinguins.\n\nDeslize e coleta. No seu turno, você move exatamente um dos seus pinguins: ele desliza em linha reta em uma das seis direções hexagonais, por qualquer número positivo de blocos. O deslize só pode cruzar blocos que ainda estejam presentes e sem nenhum pinguim — outro pinguim de qualquer cor bloqueia o caminho, assim como um buraco onde um bloco se foi. Depois você coleta o bloco de onde o pinguim partiu: seus peixes são marcados para você e o bloco sai do campo.\n\nLimpeza. Após cada deslize (e após a colocação do último pinguim), o gelo é arrumado até que nada mude: qualquer área de blocos completamente isolada e sem nenhum pinguim é removida do jogo e seus peixes são perdidos, e qualquer pinguim que não possa deslizar para lugar nenhum é retirado do gelo junto com o bloco em que está — esse bloco e seus peixes vão para o seu dono. Com isso, todo pinguim que ainda está no gelo pode se mover, e se um deslize remover o último pinguim do outro jogador, você simplesmente joga de novo.\n\nFim e pontuação. A partida termina quando não restam pinguins no gelo. Vence o jogador com mais peixes; se os peixes empatarem, vence quem coletou mais blocos; se também empatarem, a partida é um empate. Todas as pontuações são públicas o tempo todo. Como segurança, se 200 jogadas forem feitas algum dia, a partida termina e é pontuada da mesma forma (uma partida normal termina em no máximo 68 jogadas: 8 colocações mais no máximo 60 deslizes, já que cada deslize remove pelo menos um bloco).",
+      "game_ui_rules": "Coloque cada um dos seus quatro pinguins num bloco destacado com um peixe. Para deslizar, escolha um pinguim destacado e depois um destino dourado. Toque novamente no pinguim selecionado ou use Limpar seleção para cancelar. Você recolhe o bloco de onde saiu. Uma borda clara marca a última colocação ou chegada, mesmo se o pinguim ficou preso ali. No topo aparecem a vez, os peixes e blocos de cada jogador e o resultado. Se houver empate em peixes, vence quem tiver mais blocos.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.": "Monte o campo de gelo e depois coloque, em turnos, seus quatro pinguins, um de cada vez, em blocos que tenham exatamente um peixe.",
@@ -10031,7 +10046,7 @@
         "moves_count": "Jogada {count}",
         "setup_hint": "Coloque um pinguim em um bloco com um peixe.",
         "select_hint": "Escolha um dos seus pinguins para deslizar.",
-        "slide_hint": "Deslize em linha reta sobre gelo intacto.",
+        "slide_hint": "Toque num destino dourado. Recolha o bloco de onde saiu.",
         "empty_floe": "Bloco {floe} com {fish} peixes",
         "place_penguin": "Colocar um pinguim no bloco {floe}",
         "your_penguin": "Seu pinguim no bloco {floe} com {fish} peixes",
@@ -10053,14 +10068,19 @@
         "server_a_penguin_must_move_at_least_one_floe": "Um pinguim deve se mover pelo menos um bloco.",
         "server_that_floe_is_not_in_a_straight_line": "Esse bloco não está em linha reta.",
         "server_the_way_is_blocked": "O caminho está bloqueado.",
-        "cancel": "Limpar seleção"
+        "cancel": "Limpar seleção",
+        "place_progress": "Coloque o pinguim {count} de 4 num bloco destacado.",
+        "named_penguin": "Pinguim de {name} no bloco {floe} com {fish} peixes",
+        "score_totals": "{fish} peixes · {tiles} blocos",
+        "last_floe": "Última ação no bloco {floe}",
+        "wins_on_floes": "{name} vence pelo número de blocos!"
       }
     },
     "zh": {
       "display_name": "嘿，那是我的鱼！",
       "short_description": "融化的冰面上的企鹅：将你的四只企鹅放在由 60 块浮冰组成的冰原上，然后让它们沿直线滑动，并拿走每只企鹅离开的那块浮冰。困住对手，看着冰面破裂，最后以最多的鱼获胜。",
-      "game_logic_rules": "Hey, That's My Fish! — 规则\n\n冰原与浮冰。冰原由 60 块六边形浮冰组成，排列成 8 行交错的行，每行分别为 7、8、7、8、7、8、7、8 块（最上面一行有 7 块）。每块浮冰上有 1、2 或 3 条鱼：30 块有 1 条鱼，20 块有 2 条，10 块有 3 条——总共 100 条鱼。实体游戏会洗混这些浮冰；在这里，布局由对局确定性地推导得出（由两位玩家的编号和奖池生成的哈希值来洗这 60 块浮冰），因此同一场对局总是生成同样的冰原。\n\n放置。0 号座位先放，两位玩家轮流将一只企鹅放在恰好有 1 条鱼且没有企鹅的浮冰上，直到每位玩家都放好四只企鹅。\n\n滑动与收集。轮到你时，你恰好移动你的一只企鹅：它沿六个六边形方向之一沿直线滑动任意正数块浮冰。滑动只能经过仍然存在且上面没有企鹅的浮冰——任何颜色的另一只企鹅都会挡路，浮冰消失后留下的空缺也会挡路。随后你收集企鹅出发的那块浮冰：它的鱼计入你的分数，该浮冰离开冰原。\n\n清理。每次滑动之后（以及最后一只企鹅放好之后），冰面会被整理到不再变化为止：任何完全孤立且上面没有企鹅的浮冰区域都会被移出游戏，其上的鱼随之失去；任何无处可滑的企鹅都会连同它所站的浮冰一起被移出冰面——那块浮冰和它的鱼归企鹅的主人所有。因此，仍在冰上的每只企鹅都能移动；如果一次滑动移除了对方最后一只企鹅，你只需再移动一次。\n\n结束与计分。当冰上没有企鹅时，对局结束。鱼最多的玩家获胜；如果鱼数相同，收集浮冰更多的玩家获胜；如果两者都相同，则为平局。所有分数全程公开。作为安全措施，如果打满 200 步，对局结束并以同样方式计分（正常对局最多 68 步结束：8 次放置加上最多 60 次滑动，因为每次滑动至少移除一块浮冰）。",
-      "game_ui_rules": "嘿，那是我的鱼！— 界面\n\n冰原铺满棋盘：60 块圆形浮冰排成八行交错的行列，每块浮冰下缘附近以圆点显示一条、两条或三条鱼。被收集或融化的浮冰显示为深色开水面。企鹅是带白色肚皮的彩色圆盘——第一位玩家是红色，第二位是黄色——站在各自的浮冰上。页眉显示每位玩家的名字、鱼数和收集的浮冰数；轮到的玩家会被描边，标题下的一行标明阶段（放置或滑动企鹅）和步数。\n\n放置：在放置阶段轮到你时，恰好有一条鱼的浮冰会被金色描边——点按一块即可在那里放一只企鹅。\n\n滑动：点按你的一只企鹅将其选中（它会被橙色描边）；它的合法目的地会亮起金色。点按一块发亮的浮冰即可滑过去。再次点按已选中的企鹅，或点按你的另一只企鹅，可以更改选择。每次滑动都是沿直线越过仍然存在且上面没有企鹅的浮冰。\n\n鱼的竞赛：企鹅会收集它离开的浮冰，而无法再移动的企鹅会由其主人连同浮冰一起取走，因此随着冰原破裂，企鹅会逐渐从冰上消失。当没有企鹅剩下时，结果行会宣布获胜者或平局。",
+      "game_logic_rules": "Hey, That's My Fish! — 规则\n\n冰原与浮冰。冰原由 60 块六边形浮冰组成，排列成 8 行交错的行，每行分别为 7、8、7、8、7、8、7、8 块（最上面一行有 7 块）。每块浮冰上有 1、2 或 3 条鱼：30 块有 1 条鱼，20 块有 2 条，10 块有 3 条——总共 100 条鱼。 对局的随机种子用于打乱浮冰。\n\n放置。0 号座位先放，两位玩家轮流将一只企鹅放在恰好有 1 条鱼且没有企鹅的浮冰上，直到每位玩家都放好四只企鹅。\n\n滑动与收集。轮到你时，你恰好移动你的一只企鹅：它沿六个六边形方向之一沿直线滑动任意正数块浮冰。滑动只能经过仍然存在且上面没有企鹅的浮冰——任何颜色的另一只企鹅都会挡路，浮冰消失后留下的空缺也会挡路。随后你收集企鹅出发的那块浮冰：它的鱼计入你的分数，该浮冰离开冰原。\n\n清理。每次滑动之后（以及最后一只企鹅放好之后），冰面会被整理到不再变化为止：任何完全孤立且上面没有企鹅的浮冰区域都会被移出游戏，其上的鱼随之失去；任何无处可滑的企鹅都会连同它所站的浮冰一起被移出冰面——那块浮冰和它的鱼归企鹅的主人所有。因此，仍在冰上的每只企鹅都能移动；如果一次滑动移除了对方最后一只企鹅，你只需再移动一次。\n\n结束与计分。当冰上没有企鹅时，对局结束。鱼最多的玩家获胜；如果鱼数相同，收集浮冰更多的玩家获胜；如果两者都相同，则为平局。所有分数全程公开。作为安全措施，如果打满 200 步，对局结束并以同样方式计分（正常对局最多 68 步结束：8 次放置加上最多 60 次滑动，因为每次滑动至少移除一块浮冰）。",
+      "game_ui_rules": "将四只企鹅分别放在高亮、只有一条鱼的浮冰上。滑动时，先选高亮的企鹅，再点金色目标。再次点选中的企鹅或使用“取消选择”即可取消。你会收走出发时所在的浮冰。亮色边框标记上次放置或到达的位置，即使企鹅在那里被困。顶部显示当前回合、双方收集的鱼和浮冰，以及最终结果。鱼数相同则浮冰较多的一方获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.": "先搭好冰原，然后轮流将你的四只企鹅一只一只地放在恰好有一条鱼的浮冰上。",
@@ -10084,7 +10104,7 @@
         "moves_count": "第 {count} 步",
         "setup_hint": "把一只企鹅放在有一条鱼的浮冰上。",
         "select_hint": "选择你的一只企鹅来滑动。",
-        "slide_hint": "沿直线在完好的冰面上滑动。",
+        "slide_hint": "点按金色目标，收走出发时所在的浮冰。",
         "empty_floe": "浮冰 {floe}，有 {fish} 条鱼",
         "place_penguin": "在浮冰 {floe} 上放一只企鹅",
         "your_penguin": "你的企鹅在浮冰 {floe} 上，有 {fish} 条鱼",
@@ -10106,14 +10126,19 @@
         "server_a_penguin_must_move_at_least_one_floe": "企鹅至少要移动一块浮冰。",
         "server_that_floe_is_not_in_a_straight_line": "那块浮冰不在一条直线上。",
         "server_the_way_is_blocked": "路被挡住了。",
-        "cancel": "取消选择"
+        "cancel": "取消选择",
+        "place_progress": "把第 {count} 只企鹅放在高亮浮冰上（共 4 只）。",
+        "named_penguin": "{name} 的企鹅在第 {floe} 块浮冰上，有 {fish} 条鱼",
+        "score_totals": "{fish} 条鱼 · {tiles} 块浮冰",
+        "last_floe": "上次操作在第 {floe} 块浮冰",
+        "wins_on_floes": "{name} 凭浮冰数获胜！"
       }
     },
     "hi": {
       "display_name": "अरे, वह मेरी मछली है!",
       "short_description": "पिघलती बर्फ़ पर पेंगुइन: अपने चार पेंगुइन को 60 बर्फ़-शिलाओं के मैदान पर रखो, फिर उन्हें सीधी रेखा में खिसकाओ और हर पेंगुइन के पीछे छूटी शिला ले लो। अपने प्रतिद्वंद्वियों को फँसाओ, बर्फ़ को टूटते देखो और सबसे ज़्यादा मछलियों के साथ खेल खत्म करो।",
-      "game_logic_rules": "Hey, That's My Fish! — नियम\n\nमैदान और शिलाएँ। बर्फ़ का मैदान 60 षट्कोणीय शिलाओं से बना है, जो 7, 8, 7, 8, 7, 8, 7, 8 शिलाओं की 8 खिसकी हुई पंक्तियों में लगी हैं (सबसे ऊपरी पंक्ति में 7 हैं)। हर शिला पर 1, 2 या 3 मछलियाँ हैं: 30 शिलाओं पर एक मछली, 20 पर दो और 10 पर तीन — कुल 100 मछलियाँ। असली खेल में शिलाएँ फेंटी जाती हैं; यहाँ विन्यास मैच से निर्धारित रूप से निकाला जाता है (दोनों खिलाड़ियों की पहचान और पॉट का हैश 60 शिलाओं को फेंटता है), इसलिए वही मैच हमेशा वही मैदान बनाता है।\n\nरखना। सीट 0 पहले रखती है और खिलाड़ी बारी-बारी से एक पेंगुइन ऐसी शिला पर रखते हैं जिस पर ठीक एक मछली हो और कोई पेंगुइन न हो, जब तक हर खिलाड़ी चार पेंगुइन न रख ले।\n\nखिसकना और इकट्ठा करना। अपनी बारी पर तुम अपने पेंगुइनों में से ठीक एक को खिसकाते हो: वह छह षट्कोणीय दिशाओं में से किसी एक में सीधी रेखा में किसी भी धनात्मक संख्या में शिलाओं तक खिसकता है। खिसकाव केवल उन्हीं शिलाओं को पार कर सकता है जो अभी मौजूद हों और जिन पर कोई पेंगुइन न हो — किसी भी रंग का दूसरा पेंगुइन रास्ता रोकता है, और वह खाली जगह भी जहाँ शिला गायब हो गई हो। फिर तुम वह शिला इकट्ठा करते हो जहाँ से पेंगुइन चला था: उसकी मछलियाँ तुम्हारे खाते में जुड़ती हैं और शिला मैदान छोड़ देती है।\n\nसफ़ाई। हर खिसकाव के बाद (और आखिरी पेंगुइन रखने के बाद), बर्फ़ को तब तक ठीक किया जाता है जब तक कुछ न बदले: शिलाओं का कोई भी पूरी तरह अलग-थलग क्षेत्र जिस पर कोई पेंगुइन न हो, खेल से हटा दिया जाता है और उसकी मछलियाँ खो जाती हैं, और जो पेंगुइन कहीं नहीं खिसक सकता, उसे उस शिला समेत बर्फ़ से हटा दिया जाता है जिस पर वह खड़ा है — वह शिला और उसकी मछलियाँ उसके मालिक को जाती हैं। इससे बर्फ़ पर बचा हर पेंगुइन खिसक सकता है, और अगर किसी खिसकाव से दूसरे खिलाड़ी का आखिरी पेंगुइन हट जाए, तो तुम बस फिर से खिसकाते हो।\n\nअंत और अंक। खेल तब खत्म होता है जब बर्फ़ पर कोई पेंगुइन न बचे। सबसे ज़्यादा मछलियों वाला खिलाड़ी जीतता है; मछलियाँ बराबर हों तो जिसने ज़्यादा शिलाएँ इकट्ठा कीं वह जीतता है; दोनों बराबर हों तो खेल बराबरी पर खत्म होता है। सभी अंक हर समय सार्वजनिक हैं। सुरक्षा के तौर पर, अगर कभी 200 चालें खेली जाएँ, तो खेल खत्म हो जाता है और उसी तरह अंक गिने जाते हैं (सामान्य मैच ज़्यादा से ज़्यादा 68 चालों में खत्म होता है: 8 रखाव और ज़्यादा से ज़्यादा 60 खिसकाव, क्योंकि हर खिसकाव कम से कम एक शिला हटाता है)।",
-      "game_ui_rules": "अरे, वह मेरी मछली है! — इंटरफ़ेस\n\nबर्फ़ का मैदान पूरे बोर्ड को भरता है: 60 गोल शिलाएँ आठ खिसकी हुई पंक्तियों में, हर शिला अपने निचले किनारे के पास बिंदुओं के रूप में एक, दो या तीन मछलियाँ दिखाती है। इकट्ठा की गई या पिघली शिला गहरे खुले पानी के रूप में दिखती है। पेंगुइन सफ़ेद पेट वाले रंगीन चक्र हैं — पहले खिलाड़ी के लिए लाल, दूसरे के लिए पीला — अपनी शिलाओं पर खड़े। शीर्षक-पट्टी हर खिलाड़ी का नाम, उसकी मछलियाँ और इकट्ठा की गई शिलाएँ दिखाती है; जिसकी बारी है वह रेखांकित होता है, और शीर्षक के नीचे की पंक्ति चरण (पेंगुइन रखना या खिसकाना) और चाल संख्या बताती है।\n\nरखना: रखाव के दौरान अपनी बारी पर, ठीक एक मछली वाली शिलाएँ सुनहरी रेखा से घिरी होती हैं — वहाँ पेंगुइन रखने के लिए एक को छुओ।\n\nखिसकना: अपने किसी पेंगुइन को चुनने के लिए उसे छुओ (वह नारंगी रंग से घिर जाता है); उसके वैध गंतव्य सुनहरे रंग में चमकते हैं। वहाँ खिसकने के लिए किसी चमकती शिला को छुओ। चयन बदलने के लिए चुने हुए पेंगुइन को फिर से, या अपने किसी दूसरे पेंगुइन को छुओ। हर खिसकाव उन शिलाओं के ऊपर सीधी रेखा में होता है जो अभी मौजूद हों और जिन पर कोई पेंगुइन न हो।\n\nमछलियों की दौड़: पेंगुइन पीछे छूटी शिला इकट्ठा करता है, और जो पेंगुइन अब खिसक नहीं सकता, उसे उसका मालिक उसकी शिला समेत उठा लेता है, इसलिए मैदान टूटने के साथ पेंगुइन बर्फ़ से गायब होते जाते हैं। जब कोई पेंगुइन न बचे, तो परिणाम-पंक्ति विजेता या बराबरी की घोषणा करती है।",
+      "game_logic_rules": "Hey, That's My Fish! — नियम\n\nमैदान और शिलाएँ। बर्फ़ का मैदान 60 षट्कोणीय शिलाओं से बना है, जो 7, 8, 7, 8, 7, 8, 7, 8 शिलाओं की 8 खिसकी हुई पंक्तियों में लगी हैं (सबसे ऊपरी पंक्ति में 7 हैं)। हर शिला पर 1, 2 या 3 मछलियाँ हैं: 30 शिलाओं पर एक मछली, 20 पर दो और 10 पर तीन — कुल 100 मछलियाँ। मैच के रैंडम सीड से शिलाएँ फेंटी जाती हैं।\n\nरखना। सीट 0 पहले रखती है और खिलाड़ी बारी-बारी से एक पेंगुइन ऐसी शिला पर रखते हैं जिस पर ठीक एक मछली हो और कोई पेंगुइन न हो, जब तक हर खिलाड़ी चार पेंगुइन न रख ले।\n\nखिसकना और इकट्ठा करना। अपनी बारी पर तुम अपने पेंगुइनों में से ठीक एक को खिसकाते हो: वह छह षट्कोणीय दिशाओं में से किसी एक में सीधी रेखा में किसी भी धनात्मक संख्या में शिलाओं तक खिसकता है। खिसकाव केवल उन्हीं शिलाओं को पार कर सकता है जो अभी मौजूद हों और जिन पर कोई पेंगुइन न हो — किसी भी रंग का दूसरा पेंगुइन रास्ता रोकता है, और वह खाली जगह भी जहाँ शिला गायब हो गई हो। फिर तुम वह शिला इकट्ठा करते हो जहाँ से पेंगुइन चला था: उसकी मछलियाँ तुम्हारे खाते में जुड़ती हैं और शिला मैदान छोड़ देती है।\n\nसफ़ाई। हर खिसकाव के बाद (और आखिरी पेंगुइन रखने के बाद), बर्फ़ को तब तक ठीक किया जाता है जब तक कुछ न बदले: शिलाओं का कोई भी पूरी तरह अलग-थलग क्षेत्र जिस पर कोई पेंगुइन न हो, खेल से हटा दिया जाता है और उसकी मछलियाँ खो जाती हैं, और जो पेंगुइन कहीं नहीं खिसक सकता, उसे उस शिला समेत बर्फ़ से हटा दिया जाता है जिस पर वह खड़ा है — वह शिला और उसकी मछलियाँ उसके मालिक को जाती हैं। इससे बर्फ़ पर बचा हर पेंगुइन खिसक सकता है, और अगर किसी खिसकाव से दूसरे खिलाड़ी का आखिरी पेंगुइन हट जाए, तो तुम बस फिर से खिसकाते हो।\n\nअंत और अंक। खेल तब खत्म होता है जब बर्फ़ पर कोई पेंगुइन न बचे। सबसे ज़्यादा मछलियों वाला खिलाड़ी जीतता है; मछलियाँ बराबर हों तो जिसने ज़्यादा शिलाएँ इकट्ठा कीं वह जीतता है; दोनों बराबर हों तो खेल बराबरी पर खत्म होता है। सभी अंक हर समय सार्वजनिक हैं। सुरक्षा के तौर पर, अगर कभी 200 चालें खेली जाएँ, तो खेल खत्म हो जाता है और उसी तरह अंक गिने जाते हैं (सामान्य मैच ज़्यादा से ज़्यादा 68 चालों में खत्म होता है: 8 रखाव और ज़्यादा से ज़्यादा 60 खिसकाव, क्योंकि हर खिसकाव कम से कम एक शिला हटाता है)।",
+      "game_ui_rules": "अपने चारों पेंगुइन एक-एक करके एक मछली वाली चमकती बर्फ़ की शिलाओं पर रखो। खिसकाने के लिए चमकता पेंगुइन चुनो, फिर सुनहरा लक्ष्य चुनो। रद्द करने के लिए चुने हुए पेंगुइन को फिर टैप करो या चयन हटाएँ दबाओ। तुम्हें शुरुआती शिला मिलती है। चमकती सीमा पिछली जगह दिखाती है, भले ही पेंगुइन वहाँ फँस गया हो। ऊपर बारी, दोनों के मछली और शिला स्कोर और नतीजा दिखते हैं। बराबर मछलियों पर ज़्यादा शिलाएँ जीतती हैं।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.": "बर्फ़ का मैदान बनाओ, फिर बारी-बारी से अपने चार पेंगुइन एक-एक करके उन शिलाओं पर रखो जिन पर ठीक एक मछली हो।",
@@ -10137,7 +10162,7 @@
         "moves_count": "चाल {count}",
         "setup_hint": "एक मछली वाली शिला पर पेंगुइन रखो।",
         "select_hint": "खिसकाने के लिए अपने किसी एक पेंगुइन को चुनो।",
-        "slide_hint": "अटूट बर्फ़ पर सीधी रेखा में खिसकाओ।",
+        "slide_hint": "सुनहरे लक्ष्य पर टैप करो। शुरुआती शिला ले लो।",
         "empty_floe": "शिला {floe} जिस पर {fish} मछलियाँ हैं",
         "place_penguin": "शिला {floe} पर पेंगुइन रखो",
         "your_penguin": "शिला {floe} पर आपका पेंगुइन, जिस पर {fish} मछलियाँ हैं",
@@ -10159,14 +10184,19 @@
         "server_a_penguin_must_move_at_least_one_floe": "पेंगुइन को कम से कम एक शिला खिसकना होगा।",
         "server_that_floe_is_not_in_a_straight_line": "वह शिला सीधी रेखा में नहीं है।",
         "server_the_way_is_blocked": "रास्ता रुका हुआ है।",
-        "cancel": "चयन हटाएँ"
+        "cancel": "चयन हटाएँ",
+        "place_progress": "पेंगुइन {count}/4 को चमकती बर्फ़ की शिला पर रखो।",
+        "named_penguin": "{name} का पेंगुइन शिला {floe} पर है, जहाँ {fish} मछलियाँ हैं",
+        "score_totals": "{fish} मछलियाँ · {tiles} शिलाएँ",
+        "last_floe": "पिछली चाल शिला {floe} पर",
+        "wins_on_floes": "{name} ज़्यादा शिलाओं से जीते!"
       }
     },
     "ar": {
       "display_name": "مهلا، هذه سمكتي!",
       "short_description": "بطاريق على جليد ذائب: ضع بطاريقك الأربعة على حقل من ٦٠ قطعة جليد عائمة، ثم حرّكها في خطوط مستقيمة وخذ القطعة التي يتركها كل بطريق خلفه. حاصِر منافسيك وشاهد الجليد يتكسر وأنهِ اللعبة بأكبر عدد من الأسماك.",
-      "game_logic_rules": "Hey, That's My Fish! — القواعد\n\nالحقل والقطع. يتكون حقل الجليد من ٦٠ قطعة سداسية في ٨ صفوف متداخلة من ٧، ٨، ٧، ٨، ٧، ٨، ٧، ٨ قطع (الصف العلوي فيه ٧). تحمل كل قطعة ١ أو ٢ أو ٣ أسماك: ٣٠ قطعة تحمل سمكة واحدة و٢٠ تحمل سمكتين و١٠ تحمل ثلاثا — ١٠٠ سمكة في المجموع. تخلط اللعبة المادية القطع؛ أما هنا فيُشتق التوزيع حتميا من المباراة (بصمة من معرّفي اللاعبين والوعاء تخلط القطع الستين)، بحيث تبني المباراة نفسها الحقل نفسه دائما.\n\nالوضع. يبدأ المقعد ٠ ويتناوب اللاعبان وضع بطريق واحد على قطعة تحمل سمكة واحدة بالضبط ولا يقف عليها بطريق، حتى يضع كل لاعب أربعة بطاريق.\n\nالانزلاق والجمع. في دورك تحرك بطريقا واحدا من بطاريقك بالضبط: ينزلق في خط مستقيم في أحد الاتجاهات السداسية الستة، أي عدد موجب من القطع. لا يجوز للانزلاق أن يعبر إلا القطع التي ما تزال موجودة ولا يقف عليها أي بطريق — فالبطريق الآخر بأي لون يسد الطريق، وكذلك الفراغ حيث غابت قطعة. ثم تجمع القطعة التي انطلق منها البطريق: تُحتسب أسماكها لك وتغادر القطعة الحقل.\n\nالتنظيف. بعد كل انزلاق (وبعد وضع البطريق الأخير)، يُرتَّب الجليد حتى لا يتغير شيء: أي منطقة من القطع معزولة تماما ولا يقف عليها أي بطريق تُزال من اللعب وتضيع أسماكها، وأي بطريق لا يستطيع الانزلاق إلى أي مكان يُزال من الجليد مع القطعة التي يقف عليها — وتذهب تلك القطعة وأسماكها إلى مالكه. وبفضل ذلك يستطيع كل بطريق باقٍ على الجليد أن يتحرك، وإذا أزال انزلاقٌ آخر بطريق للاعب الآخر فإنك تتحرك ببساطة مرة أخرى.\n\nالنهاية والنقاط. تنتهي اللعبة عندما لا يبقى أي بطريق على الجليد. يفوز اللاعب صاحب أكبر عدد من الأسماك؛ فإذا تساوت الأسماك فاز من جمع قطعا أكثر؛ فإذا تساوى كل شيء انتهت اللعبة بالتعادل. جميع النقاط علنية طوال الوقت. وكإجراء أمان، إذا لُعبت ٢٠٠ حركة يوما ما تنتهي اللعبة وتُحتسب بنفس الطريقة (تنتهي المباراة العادية في ٦٨ حركة كحد أقصى: ٨ عمليات وضع و٦٠ انزلاقا كحد أقصى، لأن كل انزلاق يزيل قطعة واحدة على الأقل).",
-      "game_ui_rules": "مهلا، هذه سمكتي! — الواجهة\n\nيملأ حقل الجليد اللوحة: ٦٠ قطعة مستديرة في ثمانية صفوف متداخلة، تحمل كل قطعة سمكة أو سمكتين أو ثلاثا على هيئة نقاط قرب حافتها السفلية. تظهر القطعة التي جُمعت أو ذابت ماءً مفتوحا داكنا. البطاريق أقراص ملونة ببطون بيضاء — أحمر للاعب الأول وأصفر للثاني — واقفة على قطعها. يعرض الترويسة اسم كل لاعب وأسماكه والقطع التي جمعها؛ ويُحاط اللاعب الذي جاء دوره بإطار، ويذكر السطر أسفل العنوان المرحلة (وضع البطاريق أو تحريكها) ورقم الحركة.\n\nالوضع: في دورك أثناء الوضع، تُحاط القطع التي تحمل سمكة واحدة بالضبط بالذهبي — المس واحدة لوضع بطريق هناك.\n\nالانزلاق: المس أحد بطاريقك لاختياره (يُحاط بالبرتقالي)؛ وتضيء وجهاته القانونية بالذهبي. المس قطعة مضيئة للانزلاق إليها. المس البطريق المختار مرة أخرى، أو بطريقا آخر من بطاريقك، لتغيير الاختيار. كل انزلاق خط مستقيم فوق قطع ما تزال موجودة ولا يقف عليها أي بطريق.\n\nسباق الأسماك: يجمع البطريق القطعة التي يتركها خلفه، والبطريق الذي لم يعد يستطيع التحرك يرفعه مالكه مع قطعته، فتختفي البطاريق من الجليد تدريجيا كلما تكسر الحقل. وعندما لا يبقى أي بطريق، يعلن سطر النتيجة الفائز أو التعادل.",
+      "game_logic_rules": "Hey, That's My Fish! — القواعد\n\nالحقل والقطع. يتكون حقل الجليد من ٦٠ قطعة سداسية في ٨ صفوف متداخلة من ٧، ٨، ٧، ٨، ٧، ٨، ٧، ٨ قطع (الصف العلوي فيه ٧). تحمل كل قطعة ١ أو ٢ أو ٣ أسماك: ٣٠ قطعة تحمل سمكة واحدة و٢٠ تحمل سمكتين و١٠ تحمل ثلاثا — ١٠٠ سمكة في المجموع. تحدد البذرة العشوائية للمباراة ترتيب قطع الجليد.\n\nالوضع. يبدأ المقعد ٠ ويتناوب اللاعبان وضع بطريق واحد على قطعة تحمل سمكة واحدة بالضبط ولا يقف عليها بطريق، حتى يضع كل لاعب أربعة بطاريق.\n\nالانزلاق والجمع. في دورك تحرك بطريقا واحدا من بطاريقك بالضبط: ينزلق في خط مستقيم في أحد الاتجاهات السداسية الستة، أي عدد موجب من القطع. لا يجوز للانزلاق أن يعبر إلا القطع التي ما تزال موجودة ولا يقف عليها أي بطريق — فالبطريق الآخر بأي لون يسد الطريق، وكذلك الفراغ حيث غابت قطعة. ثم تجمع القطعة التي انطلق منها البطريق: تُحتسب أسماكها لك وتغادر القطعة الحقل.\n\nالتنظيف. بعد كل انزلاق (وبعد وضع البطريق الأخير)، يُرتَّب الجليد حتى لا يتغير شيء: أي منطقة من القطع معزولة تماما ولا يقف عليها أي بطريق تُزال من اللعب وتضيع أسماكها، وأي بطريق لا يستطيع الانزلاق إلى أي مكان يُزال من الجليد مع القطعة التي يقف عليها — وتذهب تلك القطعة وأسماكها إلى مالكه. وبفضل ذلك يستطيع كل بطريق باقٍ على الجليد أن يتحرك، وإذا أزال انزلاقٌ آخر بطريق للاعب الآخر فإنك تتحرك ببساطة مرة أخرى.\n\nالنهاية والنقاط. تنتهي اللعبة عندما لا يبقى أي بطريق على الجليد. يفوز اللاعب صاحب أكبر عدد من الأسماك؛ فإذا تساوت الأسماك فاز من جمع قطعا أكثر؛ فإذا تساوى كل شيء انتهت اللعبة بالتعادل. جميع النقاط علنية طوال الوقت. وكإجراء أمان، إذا لُعبت ٢٠٠ حركة يوما ما تنتهي اللعبة وتُحتسب بنفس الطريقة (تنتهي المباراة العادية في ٦٨ حركة كحد أقصى: ٨ عمليات وضع و٦٠ انزلاقا كحد أقصى، لأن كل انزلاق يزيل قطعة واحدة على الأقل).",
+      "game_ui_rules": "ضع كل بطريق من بطاريقك الأربعة على قطعة جليد مميزة عليها سمكة واحدة. للانزلاق اختر بطريقًا مميزًا ثم وجهة ذهبية. اضغط مجددًا على البطريق المختار أو استخدم امسح التحديد للإلغاء. تجمع قطعة الجليد التي تغادرها. يحدد إطار ساطع موضع آخر وضع أو وصول حتى إذا علق البطريق هناك. يعرض أعلى اللوحة صاحب الدور والأسماك وقطع الجليد لكل لاعب والنتيجة. عند تساوي الأسماك يفوز من جمع قطع جليد أكثر.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Build the ice field, then take turns placing your four penguins, one at a time, on floes that hold exactly one fish.": "ابنِ حقل الجليد، ثم ضع بالتناوب بطاريقك الأربعة، واحدا في كل مرة، على قطع تحمل سمكة واحدة بالضبط.",
@@ -10190,7 +10220,7 @@
         "moves_count": "الحركة {count}",
         "setup_hint": "ضع بطريقا على قطعة تحمل سمكة واحدة.",
         "select_hint": "اختر أحد بطاريقك لتحريكه.",
-        "slide_hint": "انزلق في خط مستقيم فوق جليد سليم.",
+        "slide_hint": "اضغط على هدف ذهبي. اجمع قطعة الجليد التي غادرتها.",
         "empty_floe": "القطعة {floe} وعليها {fish} أسماك",
         "place_penguin": "ضع بطريقا على القطعة {floe}",
         "your_penguin": "بطريقك على القطعة {floe} وعليها {fish} أسماك",
@@ -10212,7 +10242,12 @@
         "server_a_penguin_must_move_at_least_one_floe": "يجب أن يتحرك البطريق قطعة واحدة على الأقل.",
         "server_that_floe_is_not_in_a_straight_line": "تلك القطعة ليست في خط مستقيم.",
         "server_the_way_is_blocked": "الطريق مسدود.",
-        "cancel": "امسح التحديد"
+        "cancel": "امسح التحديد",
+        "place_progress": "ضع البطريق {count} من 4 على قطعة جليد مميزة.",
+        "named_penguin": "بطريق {name} على قطعة الجليد {floe} وعليها {fish} سمكات",
+        "score_totals": "{fish} سمكات · {tiles} قطع جليد",
+        "last_floe": "آخر حركة عند قطعة الجليد {floe}",
+        "wins_on_floes": "فاز {name} بعدد قطع الجليد!"
       }
     }
   },
@@ -10221,8 +10256,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 610,
-      "height": 534
+      "width": 580,
+      "height": 525
     },
     "boards": [
       {
@@ -10230,17 +10265,17 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 610,
-        "height": 534,
+        "width": 580,
+        "height": 525,
         "color": "#153443"
       },
       {
         "id": "main",
         "kind": "hex",
         "x": 0,
-        "y": 108,
-        "width": 610,
-        "height": 391,
+        "y": 122,
+        "width": 580,
+        "height": 379,
         "columns": 9,
         "rows": 8,
         "color": "#203e51",
@@ -10248,362 +10283,362 @@
         "cells": [
           {
             "id": "0",
-            "x": 71.0,
-            "y": 38,
+            "x": 56.0,
+            "y": 32,
             "color": "#203e51"
           },
           {
             "id": "1",
-            "x": 123.0,
-            "y": 38,
+            "x": 108.0,
+            "y": 32,
             "color": "#203e51"
           },
           {
             "id": "2",
-            "x": 175.0,
-            "y": 38,
+            "x": 160.0,
+            "y": 32,
             "color": "#203e51"
           },
           {
             "id": "3",
-            "x": 227.0,
-            "y": 38,
+            "x": 212.0,
+            "y": 32,
             "color": "#203e51"
           },
           {
             "id": "4",
-            "x": 279.0,
-            "y": 38,
+            "x": 264.0,
+            "y": 32,
             "color": "#203e51"
           },
           {
             "id": "5",
-            "x": 331.0,
-            "y": 38,
+            "x": 316.0,
+            "y": 32,
             "color": "#203e51"
           },
           {
             "id": "6",
-            "x": 383.0,
-            "y": 38,
+            "x": 368.0,
+            "y": 32,
             "color": "#203e51"
           },
           {
             "id": "7",
-            "x": 45.0,
-            "y": 83,
+            "x": 30.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "8",
-            "x": 97.0,
-            "y": 83,
+            "x": 82.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "9",
-            "x": 149.0,
-            "y": 83,
+            "x": 134.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "10",
-            "x": 201.0,
-            "y": 83,
+            "x": 186.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "11",
-            "x": 253.0,
-            "y": 83,
+            "x": 238.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "12",
-            "x": 305.0,
-            "y": 83,
+            "x": 290.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "13",
-            "x": 357.0,
-            "y": 83,
+            "x": 342.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "14",
-            "x": 409.0,
-            "y": 83,
+            "x": 394.0,
+            "y": 77,
             "color": "#203e51"
           },
           {
             "id": "15",
-            "x": 123.0,
-            "y": 128,
+            "x": 108.0,
+            "y": 122,
             "color": "#203e51"
           },
           {
             "id": "16",
-            "x": 175.0,
-            "y": 128,
+            "x": 160.0,
+            "y": 122,
             "color": "#203e51"
           },
           {
             "id": "17",
-            "x": 227.0,
-            "y": 128,
+            "x": 212.0,
+            "y": 122,
             "color": "#203e51"
           },
           {
             "id": "18",
-            "x": 279.0,
-            "y": 128,
+            "x": 264.0,
+            "y": 122,
             "color": "#203e51"
           },
           {
             "id": "19",
-            "x": 331.0,
-            "y": 128,
+            "x": 316.0,
+            "y": 122,
             "color": "#203e51"
           },
           {
             "id": "20",
-            "x": 383.0,
-            "y": 128,
+            "x": 368.0,
+            "y": 122,
             "color": "#203e51"
           },
           {
             "id": "21",
-            "x": 435.0,
-            "y": 128,
+            "x": 420.0,
+            "y": 122,
             "color": "#203e51"
           },
           {
             "id": "22",
-            "x": 97.0,
-            "y": 173,
+            "x": 82.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "23",
-            "x": 149.0,
-            "y": 173,
+            "x": 134.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "24",
-            "x": 201.0,
-            "y": 173,
+            "x": 186.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "25",
-            "x": 253.0,
-            "y": 173,
+            "x": 238.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "26",
-            "x": 305.0,
-            "y": 173,
+            "x": 290.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "27",
-            "x": 357.0,
-            "y": 173,
+            "x": 342.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "28",
-            "x": 409.0,
-            "y": 173,
+            "x": 394.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "29",
-            "x": 461.0,
-            "y": 173,
+            "x": 446.0,
+            "y": 167,
             "color": "#203e51"
           },
           {
             "id": "30",
-            "x": 175.0,
-            "y": 218,
+            "x": 160.0,
+            "y": 212,
             "color": "#203e51"
           },
           {
             "id": "31",
-            "x": 227.0,
-            "y": 218,
+            "x": 212.0,
+            "y": 212,
             "color": "#203e51"
           },
           {
             "id": "32",
-            "x": 279.0,
-            "y": 218,
+            "x": 264.0,
+            "y": 212,
             "color": "#203e51"
           },
           {
             "id": "33",
-            "x": 331.0,
-            "y": 218,
+            "x": 316.0,
+            "y": 212,
             "color": "#203e51"
           },
           {
             "id": "34",
-            "x": 383.0,
-            "y": 218,
+            "x": 368.0,
+            "y": 212,
             "color": "#203e51"
           },
           {
             "id": "35",
-            "x": 435.0,
-            "y": 218,
+            "x": 420.0,
+            "y": 212,
             "color": "#203e51"
           },
           {
             "id": "36",
-            "x": 487.0,
-            "y": 218,
+            "x": 472.0,
+            "y": 212,
             "color": "#203e51"
           },
           {
             "id": "37",
-            "x": 149.0,
-            "y": 263,
+            "x": 134.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "38",
-            "x": 201.0,
-            "y": 263,
+            "x": 186.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "39",
-            "x": 253.0,
-            "y": 263,
+            "x": 238.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "40",
-            "x": 305.0,
-            "y": 263,
+            "x": 290.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "41",
-            "x": 357.0,
-            "y": 263,
+            "x": 342.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "42",
-            "x": 409.0,
-            "y": 263,
+            "x": 394.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "43",
-            "x": 461.0,
-            "y": 263,
+            "x": 446.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "44",
-            "x": 513.0,
-            "y": 263,
+            "x": 498.0,
+            "y": 257,
             "color": "#203e51"
           },
           {
             "id": "45",
-            "x": 227.0,
-            "y": 308,
+            "x": 212.0,
+            "y": 302,
             "color": "#203e51"
           },
           {
             "id": "46",
-            "x": 279.0,
-            "y": 308,
+            "x": 264.0,
+            "y": 302,
             "color": "#203e51"
           },
           {
             "id": "47",
-            "x": 331.0,
-            "y": 308,
+            "x": 316.0,
+            "y": 302,
             "color": "#203e51"
           },
           {
             "id": "48",
-            "x": 383.0,
-            "y": 308,
+            "x": 368.0,
+            "y": 302,
             "color": "#203e51"
           },
           {
             "id": "49",
-            "x": 435.0,
-            "y": 308,
+            "x": 420.0,
+            "y": 302,
             "color": "#203e51"
           },
           {
             "id": "50",
-            "x": 487.0,
-            "y": 308,
+            "x": 472.0,
+            "y": 302,
             "color": "#203e51"
           },
           {
             "id": "51",
-            "x": 539.0,
-            "y": 308,
+            "x": 524.0,
+            "y": 302,
             "color": "#203e51"
           },
           {
             "id": "52",
-            "x": 201.0,
-            "y": 353,
+            "x": 186.0,
+            "y": 347,
             "color": "#203e51"
           },
           {
             "id": "53",
-            "x": 253.0,
-            "y": 353,
+            "x": 238.0,
+            "y": 347,
             "color": "#203e51"
           },
           {
             "id": "54",
-            "x": 305.0,
-            "y": 353,
+            "x": 290.0,
+            "y": 347,
             "color": "#203e51"
           },
           {
             "id": "55",
-            "x": 357.0,
-            "y": 353,
+            "x": 342.0,
+            "y": 347,
             "color": "#203e51"
           },
           {
             "id": "56",
-            "x": 409.0,
-            "y": 353,
+            "x": 394.0,
+            "y": 347,
             "color": "#203e51"
           },
           {
             "id": "57",
-            "x": 461.0,
-            "y": 353,
+            "x": 446.0,
+            "y": 347,
             "color": "#203e51"
           },
           {
             "id": "58",
-            "x": 513.0,
-            "y": 353,
+            "x": 498.0,
+            "y": 347,
             "color": "#203e51"
           },
           {
             "id": "59",
-            "x": 565.0,
-            "y": 353,
+            "x": 550.0,
+            "y": 347,
             "color": "#203e51"
           }
         ]
@@ -10639,7 +10674,7 @@
         "width": 46,
         "height": 46,
         "color": "#f5bc75",
-        "font_size": 27,
+        "font_size": 23,
         "text_color": "#192e3b"
       },
       "penguin_1": {
@@ -10647,7 +10682,7 @@
         "width": 46,
         "height": 46,
         "color": "#92d4e7",
-        "font_size": 27,
+        "font_size": 23,
         "text_color": "#192e3b"
       },
       "water": {
@@ -10657,6 +10692,60 @@
         "color": "#182f41",
         "font_size": 28,
         "text_color": "#231f27"
+      },
+      "ice_1_last": {
+        "shape": "hex",
+        "width": 46,
+        "height": 46,
+        "color": "#b6ddea",
+        "font_size": 27,
+        "text_color": "#214256",
+        "border_color": "#fff7c5"
+      },
+      "ice_2_last": {
+        "shape": "hex",
+        "width": 46,
+        "height": 46,
+        "color": "#9fcadd",
+        "font_size": 27,
+        "text_color": "#214256",
+        "border_color": "#fff7c5"
+      },
+      "ice_3_last": {
+        "shape": "hex",
+        "width": 46,
+        "height": 46,
+        "color": "#83bfd7",
+        "font_size": 27,
+        "text_color": "#214256",
+        "border_color": "#fff7c5"
+      },
+      "penguin_0_last": {
+        "shape": "hex",
+        "width": 46,
+        "height": 46,
+        "color": "#f5bc75",
+        "font_size": 23,
+        "text_color": "#192e3b",
+        "border_color": "#fff7c5"
+      },
+      "penguin_1_last": {
+        "shape": "hex",
+        "width": 46,
+        "height": 46,
+        "color": "#92d4e7",
+        "font_size": 23,
+        "text_color": "#192e3b",
+        "border_color": "#fff7c5"
+      },
+      "water_last": {
+        "shape": "hex",
+        "width": 48,
+        "height": 48,
+        "color": "#182f41",
+        "font_size": 28,
+        "text_color": "#231f27",
+        "border_color": "#fff7c5"
       }
     },
     "strings": {
@@ -10676,7 +10765,7 @@
       "moves_count": "Move {count}",
       "setup_hint": "Place a penguin on a floe with one fish.",
       "select_hint": "Choose one of your penguins to slide.",
-      "slide_hint": "Slide in a straight line over unbroken ice.",
+      "slide_hint": "Tap a gold target. Collect the floe you leave.",
       "empty_floe": "Floe {floe} with {fish} fish",
       "place_penguin": "Place a penguin on floe {floe}",
       "your_penguin": "Your penguin on floe {floe} with {fish} fish",
@@ -10698,8 +10787,13 @@
       "server_a_penguin_must_move_at_least_one_floe": "a penguin must move at least one floe",
       "server_that_floe_is_not_in_a_straight_line": "that floe is not in a straight line",
       "server_the_way_is_blocked": "the way is blocked",
-      "cancel": "Clear selection"
+      "cancel": "Clear selection",
+      "place_progress": "Place penguin {count} of 4 on a highlighted floe.",
+      "named_penguin": "{name}'s penguin on floe {floe} with {fish} fish",
+      "score_totals": "{fish} fish · {tiles} floes",
+      "last_floe": "Last action at floe {floe}",
+      "wins_on_floes": "{name} wins on floes!"
     },
-    "ui_code": "const BOARD = {\"mode\": \"fish\", \"height\": 534, \"ink\": \"#e3f4f6\", \"subdued\": \"#a9dced\", \"accent\": \"#e8ffff\", \"players\": [\"#f5bc75\", \"#92d4e7\", \"#c8afea\", \"#f3a6b7\"], \"hit\": 40};\nconst WORDS = {\"title\": \"Hey, That's My Fish!\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Play again\", \"your_move\": \"Your move\", \"waiting_for\": \"Waiting for {names}…\", \"wins\": \"{name} wins!\", \"draw\": \"Draw!\", \"over\": \"Game over\", \"spectating\": \"You are watching this game\", \"board_label\": \"Ice field\", \"player_score\": \"{name} · {fish} fish · {tiles} floes\", \"phase_setup\": \"Placing penguins\", \"phase_play\": \"Sliding penguins\", \"moves_count\": \"Move {count}\", \"setup_hint\": \"Place a penguin on a floe with one fish.\", \"select_hint\": \"Choose one of your penguins to slide.\", \"slide_hint\": \"Slide in a straight line over unbroken ice.\", \"empty_floe\": \"Floe {floe} with {fish} fish\", \"place_penguin\": \"Place a penguin on floe {floe}\", \"your_penguin\": \"Your penguin on floe {floe} with {fish} fish\", \"enemy_penguin\": \"Opposing penguin on floe {floe} with {fish} fish\", \"penguin_on_floe\": \"Penguin on floe {floe} with {fish} fish\", \"slide_to\": \"Slide the penguin to floe {floe}\", \"gone_floe\": \"Open water\", \"server_send_a_placement_or_a_slide\": \"send a placement or a slide\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_place_your_penguins_first\": \"place your penguins first\", \"server_all_penguins_are_already_placed\": \"all penguins are already placed\", \"server_that_floe_is_not_on_the_board\": \"that floe is not on the board\", \"server_penguins_start_on_a_floe_with_one_fish\": \"penguins start on a floe with one fish\", \"server_that_floe_already_has_a_penguin\": \"that floe already has a penguin\", \"server_you_have_no_penguin_on_that_floe\": \"you have no penguin on that floe\", \"server_that_floe_is_gone\": \"that floe is gone\", \"server_that_floe_has_a_penguin_on_it\": \"that floe has a penguin on it\", \"server_a_penguin_must_move_at_least_one_floe\": \"a penguin must move at least one floe\", \"server_that_floe_is_not_in_a_straight_line\": \"that floe is not in a straight line\", \"server_the_way_is_blocked\": \"the way is blocked\", \"cancel\": \"Clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const fish = BOARD.mode === 'fish';\n    const sheep = BOARD.mode === 'sheep';\n    const seat = fish ? view.to_move : sheep ? view.current : view.seat;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === seat;\n    const key = state.move_count + ':' + String(state.acting_for_player_index);\n    let from = active && key === previous?.key ? previous.from : null;\n    let count = active && key === previous?.key ? previous.count : 1;\n    const options = active ? view.options : [];\n    const open = /^(?:select)_(\\d+)$/.exec(event);\n    if (open) {\n      const index = Number(open[1]);\n      if (options.some(move => move.from === index)) {\n        from = index;\n        count = 1;\n      }\n    }\n    if (event === 'cancel') from = null;\n    const number = /^share_(\\d+)$/.exec(event);\n    if (sheep && from !== null && number) count = Number(number[1]);\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = BOARD.ink) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const pos = index => ({cell: String(index)});\n    const piece = (id, index, type, extra) =>\n      scene.pieces.push({id, type, board: 'main', position: pos(index), ...extra});\n    const target = (id, index, aria_label) => scene.targets.push({\n      id, board: 'main', position: pos(index), color: BOARD.accent, aria_label,\n      hit_area: {x: -BOARD.hit / 2, y: -BOARD.hit / 2, width: BOARD.hit, height: BOARD.hit},\n    });\n    const control = (id, text, disabled = false) =>\n      scene.controls.push({id, kind: 'button', label: text, disabled});\n    const winners = sheep ? view.winners : view.winner == null ? [] : [view.winner];\n    const over = state.status === 'over' || view.over || view.phase === 'over';\n    const winningName = winners.map(seat => names[seat]).join(' · ');\n    let status;\n    if (sheep) {\n      status = over ? t(winners.length === 1 ? 'over_wins' : winners.length > 1 ? 'over_draw' : 'over_none',\n        {names: winningName, score: view.scores[winners[0]]}) :\n        active ? t(view.phase === 'place' ? 'your_place' : from === null ? 'your_pick' : 'your_target') :\n          t('waiting_for', {names: names[seat]});\n    } else {\n      status = over ? (winners.length ? t('wins', {name: winningName}) : t('draw')) :\n        active ? t('your_move') : t('waiting_for', {name: names[seat], names: names[seat]});\n    }\n    label('title', t('title'), 22, 14, 31);\n    label('status', status, 22, 53, 17, BOARD.subdued);\n    if (fish) {\n      const hint = view.phase === 'setup' ? 'setup_hint' : from === null ? 'select_hint' : 'slide_hint';\n      if (active) label('hint', t(hint), 22, BOARD.height - 25, 16, BOARD.subdued);\n      view.scores.forEach((score, i) => label('score_' + i,\n        t('player_score', {name: names[i], fish: score, tiles: view.collected[i]}), 23 + i * 294, 80, 16, BOARD.players[i]));\n      view.board.forEach((fish, i) => {\n        if (fish === 0) {\n          piece('water_' + i, i, 'water');\n          return;\n        }\n        const penguin = view.penguins[i];\n        const details = {floe: i + 1, fish};\n        if (!penguin) piece('ice_' + i, i, 'ice_' + fish, {text: String(fish), aria_label: t('empty_floe', details)});\n        else piece('penguin_' + i, i, 'penguin_' + (penguin - 1), {\n          text: '♟ ' + fish, selected: from === i, aria_label: t(penguin === seat + 1 ? 'your_penguin' : 'enemy_penguin', details),\n        });\n      });\n    } else if (sheep) {\n      view.scores.forEach((score, i) => label('score_' + i,\n        t('player_line', {symbol: '', name: names[i], score}), 24 + (i % 2) * 282,\n        90 + Math.floor(i / 2) * 24, 16, BOARD.players[i]));\n      view.owner.forEach((owner, i) => {\n        if (owner < 0) return;\n        piece('flock_' + i, i, 'flock_' + owner, {\n          text: String(view.count[i]), selected: from === i, aria_label: t('stack_label',\n            {row: Math.floor(i / 8) + 1, column: i % 8 + 1, name: names[owner], count: view.count[i]}),\n        });\n      });\n    } else {\n      view.cells.forEach((stone, i) => {\n        if (stone) piece('stone_' + i, i, 'stone_' + (stone - 1));\n      });\n    }\n\n    const selectable = [...new Set(options.filter(move => move.from !== undefined).map(move => move.from))];\n    for (const cell of selectable) {\n      if (cell !== from) target('select_' + cell, cell, fish ?\n        t('your_penguin', {floe: cell + 1, fish: view.board[cell]}) : t('stack_label',\n          {row: Math.floor(cell / 8) + 1, column: cell % 8 + 1, name: names[seat], count: view.count[cell]}));\n    }\n    for (const move of options.filter(move => move.from === undefined || move.from === from)) {\n      const cell = move.place ?? move.cell ?? move.to;\n      const id = 'play_' + cell;\n      const label = fish ? t(move.place !== undefined ? 'place_penguin' : 'slide_to', {floe: cell + 1}) :\n        sheep ? t('empty_label', {row: Math.floor(cell / 8) + 1, column: cell % 8 + 1}) :\n          t('cell_label', {n: cell + 1});\n      target(id, cell, label);\n      if (event === id) {\n        const applied = sheep && move.from !== undefined ? {from, count, direction: move.direction} : move;\n        return {scene, local_state: {key, from, count}, make_move: applied};\n      }\n    }\n    if (from !== null) {\n      control('cancel', t('cancel'));\n      if (sheep) {\n        for (let n = 1; n < view.count[from]; n++) control('share_' + n, t('amount', {count: n}), n === count);\n      }\n    }\n    return {scene, local_state: {key, from, count}};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Hey, That's My Fish!\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Play again\", \"your_move\": \"Your move\", \"waiting_for\": \"Waiting for {names}…\", \"wins\": \"{name} wins!\", \"draw\": \"Draw!\", \"over\": \"Game over\", \"spectating\": \"You are watching this game\", \"board_label\": \"Ice field\", \"player_score\": \"{name} · {fish} fish · {tiles} floes\", \"phase_setup\": \"Placing penguins\", \"phase_play\": \"Sliding penguins\", \"moves_count\": \"Move {count}\", \"setup_hint\": \"Place a penguin on a floe with one fish.\", \"select_hint\": \"Choose one of your penguins to slide.\", \"slide_hint\": \"Tap a gold target. Collect the floe you leave.\", \"empty_floe\": \"Floe {floe} with {fish} fish\", \"place_penguin\": \"Place a penguin on floe {floe}\", \"your_penguin\": \"Your penguin on floe {floe} with {fish} fish\", \"enemy_penguin\": \"Opposing penguin on floe {floe} with {fish} fish\", \"penguin_on_floe\": \"Penguin on floe {floe} with {fish} fish\", \"slide_to\": \"Slide the penguin to floe {floe}\", \"gone_floe\": \"Open water\", \"server_send_a_placement_or_a_slide\": \"send a placement or a slide\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_place_your_penguins_first\": \"place your penguins first\", \"server_all_penguins_are_already_placed\": \"all penguins are already placed\", \"server_that_floe_is_not_on_the_board\": \"that floe is not on the board\", \"server_penguins_start_on_a_floe_with_one_fish\": \"penguins start on a floe with one fish\", \"server_that_floe_already_has_a_penguin\": \"that floe already has a penguin\", \"server_you_have_no_penguin_on_that_floe\": \"you have no penguin on that floe\", \"server_that_floe_is_gone\": \"that floe is gone\", \"server_that_floe_has_a_penguin_on_it\": \"that floe has a penguin on it\", \"server_a_penguin_must_move_at_least_one_floe\": \"a penguin must move at least one floe\", \"server_that_floe_is_not_in_a_straight_line\": \"that floe is not in a straight line\", \"server_the_way_is_blocked\": \"the way is blocked\", \"cancel\": \"Clear selection\", \"place_progress\": \"Place penguin {count} of 4 on a highlighted floe.\", \"named_penguin\": \"{name}'s penguin on floe {floe} with {fish} fish\", \"score_totals\": \"{fish} fish · {tiles} floes\", \"last_floe\": \"Last action at floe {floe}\", \"wins_on_floes\": \"{name} wins on floes!\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const seat = view.to_move;\n    const over = state.status === 'over' || view.phase === 'over';\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === seat;\n    const options = active ? view.options : [];\n    const movable = new Set(options.filter(move => move.from !== undefined).map(move => move.from));\n    const key = state.move_count + ':' + seat;\n    let from = key === previous?.key && movable.has(previous.from) ? previous.from : null;\n    const selection = /^select_(\\d+)$/.exec(event);\n    if (selection && movable.has(Number(selection[1]))) {\n      const picked = Number(selection[1]);\n      from = picked === from ? null : picked;\n    }\n    if (event === 'cancel') from = null;\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => player.name);\n    const shortName = (name, limit = 14) => {\n      const chars = Array.from(name);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : name;\n    };\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#e3f4f6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const target = (id, cell, aria_label, color, label) => scene.targets.push({\n      id, board: 'main', position: {cell: String(cell)}, color, aria_label, label,\n      hit_area: {x: -25, y: -22, width: 50, height: 44},\n    });\n\n    let status = active ? t('your_move') : t('waiting_for', {names: shortName(names[seat])});\n    if (state.replay) status = t('moves_count', {count: state.move_count});\n    if (over) {\n      if (view.winner != null) {\n        const result = view.scores[0] === view.scores[1] ? 'wins_on_floes' : 'wins';\n        status = t(result, {name: shortName(names[view.winner])});\n      } else {\n        status = t(view.draw ? 'draw' : 'over');\n      }\n    }\n    label('status', status, 20, 29, 26);\n    if (!over) {\n      const hint = view.phase === 'setup'\n        ? (active ? 'place_progress' : 'phase_setup')\n        : (active ? (from === null ? 'select_hint' : 'slide_hint') : 'phase_play');\n      label('hint', t(hint, {count: view.placed[seat] + 1}), 20, 54, 20, '#bde0ec');\n    }\n    const colors = ['#f5bc75', '#92d4e7'];\n    view.scores.forEach((fish, i) => {\n      const x = 20 + i * 280;\n      const current = !over && seat === i;\n      const name = (current ? '● ' : '') + shortName(names[i], 11);\n      label('name_' + i, name, x, 85, 22, colors[i]);\n      label('score_' + i, t('score_totals', {fish, tiles: view.collected[i]}), x, 109, 19);\n    });\n    if (view.last >= 0) {\n      label('last_move', t('last_floe', {floe: view.last + 1}), 20, 499, 19, '#bde0ec');\n    }\n\n    view.board.forEach((fish, cell) => {\n      const position = {cell: String(cell)};\n      const owner = view.penguins[cell] - 1;\n      const details = {floe: cell + 1, fish, name: names[owner]};\n      const piece = {board: 'main', position, actions: []};\n      const last = cell === view.last ? '_last' : '';\n      if (owner >= 0) {\n        const sameSeat = owner === (state.acting_for_player_index ?? state.my_player_index);\n        scene.pieces.push({\n          ...piece, id: 'penguin_' + cell, type: 'penguin_' + owner + last,\n          text: '♟ ' + fish, selected: from === cell,\n          aria_label: t(sameSeat ? 'your_penguin' : 'named_penguin', details),\n        });\n      } else if (fish > 0) {\n        scene.pieces.push({\n          ...piece, id: 'ice_' + cell, type: 'ice_' + fish + last,\n          text: String(fish), aria_label: t('empty_floe', details),\n        });\n      } else if (last) {\n        scene.pieces.push({...piece, id: 'water_last', type: 'water_last',\n          aria_label: t('last_floe', {floe: cell + 1})});\n      }\n    });\n\n    for (const cell of movable) {\n      const name = cell === from ? t('cancel') : t('your_penguin', {floe: cell + 1, fish: view.board[cell]});\n      target('select_' + cell, cell, name, '#92d4e733');\n    }\n    const result = {scene, local_state: {key, from}};\n    for (const move of options) {\n      if (move.place === undefined && move.from !== from) continue;\n      const cell = move.place ?? move.to;\n      const id = 'play_' + cell;\n      target(id, cell, t(move.place !== undefined ? 'place_penguin' : 'slide_to', {floe: cell + 1}), '#ffe0a6', String(view.board[cell]));\n      if (event === id) result.make_move = move;\n    }\n    if (from !== null) scene.controls.push({id: 'cancel', kind: 'button', label: t('cancel')});\n    return result;\n  },\n};\n"
   }
 }
