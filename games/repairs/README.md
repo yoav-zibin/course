@@ -10760,3 +10760,25 @@ as `server.js` with a final LF. Apply [the repair](blackjack-v9-bet-bounds.patch
 `patch -p1 --fuzz=0`.
 
 The rules reject bets above the available chips, below the minimum, and fractional wagers. A stack below ten may still go all-in.
+
+### Through the Ages v3
+
+Export the [pinned v2](https://buildplay.fun/games/8b93b110-651c-4aea-bf7d-0c69f9480ec2/versions/2)
+rules engine and reducer as `server.js` and `ui.js`, the rest of the
+declarative package as `presentation.json`, and the translations excluding
+synthesized English as `translations.json`. Export `game_ui_rules` as
+`ui_instructions.txt` and take `unit_tests.json` from the v2 authoring package.
+Use sorted two-space UTF-8 JSON, LF endings and one final LF per file.
+Apply [the repair](through-the-ages-v2.patch) with `patch -p1 --fuzz=0`.
+The standalone [authoring package](../declarative/through_the_ages.json)
+contains the complete result.
+
+The market shuffles six cards within each of three ages. The compact board
+shows the active player, affordable cards, expected gather income, the
+last action, recent cards and the endgame resource bonus.
+
+BuildPlay uses a fixed four turns per player in each age, one action per
+turn and 18 cards. The
+[Czech Games Edition Code of Laws](https://manuals.plus/m/95f4964bdb255f89c5414f521d06bab76984e9edf7323ed5769d22ea919c9ebc)
+documents the tabletop game's separate age decks, card row, action
+budgets and culture scoring.

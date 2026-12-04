@@ -13,7 +13,6 @@ GAMES = {
     "imperial": ("#363e4b", "#536471", "region_", "vienna paris berlin london belgium spain italy balkans"),
     "pandemic_legacy": ("#30464a", "#536264", "city_", "atlanta chicago london paris madrid lagos cairo mumbai"),
     "princes_of_florence": ("#413845", "#685368", "", ""),
-    "through_the_ages": ("#3f3f4d", "#5c5d6f", "", ""),
 }
 COORDS = [(105, 283), (273, 277), (465, 230), (562, 377), (550, 554), (356, 510), (136, 516), (277, 392)]
 
@@ -50,10 +49,6 @@ def rebuild(package, kind, source):
     if kind == "imperial":
         data["companies"] = ["power_" + word for word in ("austria", "france", "germany", "britain")]
         data["bonds"] = array(code, "BOND_VALUES")
-    if kind == "through_the_ages":
-        cards = "farm mine granary irrigation writing chief theatre library market engineering philosophy king cathedral university palace steam printing pyramid"
-        data.update(cards=["card_" + card for card in cards.split()],
-                    food=array(code, "COST_FOOD"), stone=array(code, "COST_STONE"), points=array(code, "CARD_POINTS"))
     types = {
         "town": tile(74, 57, "#b1a18a", 18),
         "town_hot": tile(76, 60, "#a6d3b8", 20),
