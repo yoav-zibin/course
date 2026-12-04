@@ -8693,3 +8693,24 @@ challenge. It shows every exposed meld, hand counts and terminal scoring.
 The computer declares a ready Tongits hand before exposing individual melds.
 [GameZone rules](https://gzone.ph/games/poker/tongits-philippines-a-simple-guide-to-gameplay-rules-and-card-melds)
 · [Pagat rules](https://www.pagat.com/rummy/tong-its.html)
+
+### Diceland v2
+
+Export [pinned v1](https://buildplay.fun/games/97341e65-a9d6-4f8d-b891-b7b2589e2400/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `rules.txt` and
+`ui_instructions.txt` from `game_logic_rules` and `game_ui_rules`. Take
+`unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/diceland.json).
+Normalize CRLF to LF, write sorted two-space UTF-8 JSON, and end each file
+with one LF. Apply [diceland-v1.patch](diceland-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is
+[diceland.json](../declarative/diceland.json).
+
+BuildPlay plays a four-dice duel for two or three players. Triples now
+outrank pairs, and equal ranks compare the sum of all four dice. The board
+shows the player to act, the die marked for an optional reroll, hand ranks,
+round points, the most recent round result and the final score.
+The [NSV Würfelland rules](https://www.nsv.de/infocenter/wuerfelland/) and
+[Kidultgame Diceland rulebook](https://tesera.ru/images/items/646547/Rules.pdf)
+describe separate tabletop games.
