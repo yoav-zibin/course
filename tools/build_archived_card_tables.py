@@ -10,12 +10,14 @@ GAMES = {
     "red_dog": "red_dog", "trente_et_quarante": "indexed",
     "sette_e_mezzo": "sette", "oicho_kabu": "oicho", "blackjack_dealer_duel": "blackjack", "baccarat": "baccarat", "five_card_draw": "five_card_draw",
 }
-DEALER_CONFIRM = ("Reveal and resolve", "Revelar y resolver", "Révéler et résoudre", "Aufdecken und auswerten",
-                  "Revelar e resolver", "翻牌并结算", "पत्ता खोलें और नतीजा देखें", "اكشف الأوراق واحسم النتيجة")
 
 
 def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
+    if kind == "blackjack_dealer_duel":
+        reducer = (PACKAGES / "blackjack_dealer_duel_ui.js").read_text(encoding="utf-8")
+        package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer
+        return
     if kind in {"baccarat", "five_card_draw"}:
         spec = package["declarative_ui"]
         spec["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + (
@@ -27,14 +29,11 @@ def rebuild(kind, package, source):
         separator = "\n" if kind == "guts" else "\n\n"
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};" + separator + reducer
         return
-    if GAMES[kind] in {"stay", "indexed", "blackjack"}:
+    if GAMES[kind] in {"stay", "indexed"}:
         for i, locale in enumerate(LOCALES):
             words = english if locale == "en" else package["translations"][locale]["client_strings"]
-            if kind == "blackjack_dealer_duel":
-                words["dealer_confirm"] = DEALER_CONFIRM[i]
-            else:
-                for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished"):
-                    words[key] = STRINGS[key][i]
+            for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished"):
+                words[key] = STRINGS[key][i]
     height = 488
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,

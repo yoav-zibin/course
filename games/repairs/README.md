@@ -11119,3 +11119,23 @@ leads again after a tied trick. BuildPlay keeps duel and alternating-seat
 partnership play, face-up cards, and the regular raise ladder at 11 points.
 [Copag](https://wap.copag.com.br/a-copag/afinal-como-se-joga-o-truco-paulista) ·
 [Pagat](https://www.pagat.com/put/truco_br.html).
+
+### Blackjack (Dealer Duel) v2
+
+Export [pinned v1](https://buildplay.fun/games/ce677104-8b5d-4b61-8b16-3e4045b31ab0/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export `game_logic_rules` and `game_ui_rules` as `rules.txt` and
+`ui_instructions.txt`, and the two `tutorial_*` fields as `tutorial.json`
+with keys `html` and `text`. Export `translations.json` without synthesized
+English. Use sorted two-space UTF-8 JSON, LF endings, and a final LF. Apply
+[blackjack-dealer-duel-v1.patch](blackjack-dealer-duel-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Regenerate the bundled reducer with
+`python3 tools/build_archived_card_tables.py blackjack_dealer_duel`.
+
+The compact table identifies the Player and Dealer, marks the active seat,
+shows the last action and explains the result. Reaching 21 passes control
+to the Dealer. The single-deck, single-hand duel keeps its separate reveal
+confirmation, automatic dealer draws below 17, and shared pot settlement.
+[Bicycle Blackjack](https://bicyclecards.com/how-to-play/blackjack/) ·
+[Massachusetts Gaming Commission rules](https://massgaming.com/wp-content/uploads/RULES-Blackjack-4-9-26.pdf).
