@@ -6360,3 +6360,21 @@ bite leaves only the poison. The repair corrects the rules and tutorial,
 identifies playable squares and the current seat, and shows the latest
 bite on consecutive board updates and the reason for the normal finish.
 [Gale's original rules](https://iremi.univ-reunion.fr/wp-content/uploads/2025/06/Gale2015.pdf#page=2)
+
+### Rat-a-Tat Cat v3
+
+Export [pinned v2](https://buildplay.fun/games/a28504d2-9cce-4958-ba2f-0ea2a7d9756c/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or
+`assets`, `translations.json` without synthesized English, and
+`unit-tests.json` from the authoring package. Use LF endings, sorted two-space
+UTF-8 JSON and final newlines. Apply [rat-a-tat-cat-v2.patch](rat-a-tat-cat-v2.patch)
+with `patch -p1` and reassemble with the original assets and other import fields.
+
+[Gamewright's rules](https://gamewright.com/pdfs/Rules/RATC-Rules-Rev2020.pdf)
+cover the low-score goal, discarded power cards, and each opponent's final
+turn after a call. BuildPlay plays a single deal for two to six, keeps
+remembered cards visible privately, offers one optional extra draw per power
+card, and calls in place of drawing after the first circuit. The repair keeps
+discarded powers out of the recycled deck, completes final turns after a late
+call, and reports the outcome independently of the pot. The table groups
+players' cards, names legal actions, and shows final scores beside the hands.
