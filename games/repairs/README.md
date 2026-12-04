@@ -8810,3 +8810,23 @@ two- to four-player variant starts with one of four shapes and permits repeats.
 The last player in wins. When the sixth shape is packed, all remaining players
 are reported as winners. [Carson Dellosa's traditional game rules](https://images.carsondellosa.com/media/cd/pdfs/Activities/FR00464.pdf#page=1)
 describe the ordered recall, single addition and elimination on a mistake.
+
+### Asara v2
+
+Export [pinned v1](https://buildplay.fun/games/894d49d8-bc51-4b26-8de0-9251c232f1b7/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `rules.txt` and
+`ui_instructions.txt` from `game_logic_rules` and `game_ui_rules`.
+Normalize line endings to LF, use sorted two-space UTF-8 JSON, and end
+each file with one LF. Apply [asara-v1.patch](asara-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is
+[asara.json](../declarative/asara.json).
+
+BuildPlay uses a five-round worker-placement adaptation for 2–4 players.
+Gather, Build and Trade each fill a spot for the round. Rest is always
+available. The turn order repeats each round. The board keeps actions and
+inventories together, identifies the active player and last move, explains
+unavailable actions, and shows the resource bonus in the final totals.
+Tied leaders share the win in the official match result.
+[Ravensburger's tabletop rules, hosted by Rio Grande Games](https://www.riograndegames.com/wp-content/uploads/2013/02/Asara-Rules-RB.pdf#page=1)
+describe the four-year game with buyer cards and tower sections.
