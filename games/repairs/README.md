@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### The Duke v3
+
+Export [pinned v2](https://buildplay.fun/games/6052458c-a65d-4c1b-973e-e78185875373/versions/2)
+as `server.js` and `ui.js` from the rules and reducer,
+`presentation.json` from the other declarative fields, `translations.json`
+without synthesized English, and `rules.txt` and `ui_instructions.txt` from
+the game rules and instructions. Use sorted two-space UTF-8 JSON, LF line
+endings and one final LF per file. Apply [the-duke-v2.patch](the-duke-v2.patch)
+with `patch -p1 --fuzz=0`.
+
+BuildPlay uses a fixed 6×6 opening, an eight-tile public reinforcement queue,
+simplified two-sided moves, and a loss on blockage or Duke capture. At the
+300-ply limit an unresolved game draws. The [Catalyst Game Labs rulebook](https://gamers-hq.de/media/pdf/18/13/e1/The-Duke-Rulebook-Lo-Res_FINAL.pdf#page=3)
+documents the tabletop game’s selectable opening, random troop bag and
+Duke-safety rules.
+
+The board identifies the active seat, playable sources, legal destinations
+and both tile faces. The reserve has its own selection step. Recent board
+snapshots show the last move, capture or recruitment, including in replay.
+Terminal results identify the winner or draw even in games with no tokens.
+The localized rules name the General in the existing reinforcement queue.
+
 ### Adugo v2
 
 Export [pinned v1](https://buildplay.fun/games/6de59849-e102-4c56-ba46-cdd55ffe08c8/versions/1)
