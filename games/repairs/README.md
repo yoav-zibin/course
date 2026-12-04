@@ -3,6 +3,15 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Capablanca Chess v3
+
+Export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/e8e83274-9903-4669-814f-9a336df0d478/versions/2)
+as `ui.js` with LF endings and a final LF. Apply
+[capablanca-chess-v2.patch](capablanca-chess-v2.patch) with `patch -p1 --fuzz=0`.
+Keep pieces and board markers display-only so the host exposes only legal
+square targets and the promotion controls.
+
 ### Capablanca Chess v2
 
 Export [pinned v1](https://buildplay.fun/games/e8e83274-9903-4669-814f-9a336df0d478/versions/1)
