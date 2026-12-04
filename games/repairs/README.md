@@ -9213,3 +9213,18 @@ counts differ. [PlayMonster's game](https://playmonster.com/wp-content/uploads/2
 uses setup cards, punchlines, and a rotating judge. The board puts both legal
 vote cards next to the question, names the active player, confirms private
 votes, and explains scoring after each reveal.
+
+### Skitgubbe v2
+
+Export [pinned v1](https://buildplay.fun/games/9f9a696c-9a16-4c8d-8400-b0e717876bff/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt` from `game_ui_rules`. Use sorted
+two-space UTF-8 JSON, LF endings and one final LF per file. Apply
+[skitgubbe-v1.patch](skitgubbe-v1.patch) with `patch -p1 --fuzz=0`. The authoring
+package is [skitgubbe.json](../declarative/skitgubbe.json).
+
+The board shows the gathering and shedding phases, trump, each player's card
+counts, and the previous trick or pickup. Legal replies appear first in long
+hands. This keeps the two-seat adaptation of [Pagat's basic rules](https://www.pagat.com/beating/skitgubbe.html),
+including two-card tricks and the hidden trump indicator, with no separate
+two-player draw pile.
