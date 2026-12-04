@@ -47,6 +47,12 @@ with up to three rolls per player, optional banking after the first roll,
 and a draw for tied high scores. The board displays the current hand value,
 shows which dice will be kept, and fits the full ten-seat scoreboard.
 
+### Bar Dice v3
+
+Apply [bar-dice-v2.patch](bar-dice-v2.patch) to `ui.js` exported from
+[pinned v2](https://buildplay.fun/games/9c691eb7-51cb-4050-9399-7ce6550973b1/versions/2).
+Only the labeled keep and release targets offer taps on the board.
+
 ### Ghost, Anagrams, Dordle, Shiritori, Lingo
 
 - **Ghost v3.** Export [version 2](https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/2) as `server.js`.
