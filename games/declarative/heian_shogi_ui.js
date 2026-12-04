@@ -33,11 +33,9 @@ const gameUI = {
 
     const event = active && message.event?.type === 'tap' ? message.event.id : '';
     const sourceTap = /^from_0_(\d+)$/.exec(event);
-    if (sourceTap && sources.has(Number(sourceTap[1]))) {
-      const cell = Number(sourceTap[1]);
-      local.source = local.source === cell ? null : cell;
-      local.destination = null;
-    } else if (event === 'clear') {
+    if (sourceTap && local.source === null && sources.has(Number(sourceTap[1]))) {
+      local.source = Number(sourceTap[1]);
+    } else if (event === 'clear' || (sourceTap && Number(sourceTap[1]) === local.source)) {
       local.source = null;
       local.destination = null;
     }
@@ -98,7 +96,7 @@ const gameUI = {
     const destinations = new Set(local.destination === null ? sourceMoves.map(move => move.to) : []);
     for (const [cell, raw] of (view.board || []).entries()) {
       if (last?.from === cell || last?.to === cell) mark('last_' + cell, 'recent', cell);
-      if (sources.has(cell) && local.destination === null) mark('ready_' + cell, 'ready', cell);
+      if (sources.has(cell) && local.source === null) mark('ready_' + cell, 'ready', cell);
       if (local.source === cell || local.destination === cell) mark('selected_' + cell, 'selected', cell);
       const landing = destinations.has(cell);
       if (landing) mark('hint_' + cell, raw ? 'capture' : 'hint', cell);
@@ -113,7 +111,7 @@ const gameUI = {
       if (landing) {
         const key = raw ? 'capture_at' : 'shogi_to';
         target('to_0_' + cell, cell, text(key, {square: square(cell)}));
-      } else if (sources.has(cell) && local.destination === null) {
+      } else if (sources.has(cell) && (local.source === null || (local.source === cell && local.destination === null))) {
         target('from_0_' + cell, cell, text('select_at', {piece: text(NAMES[Math.abs(raw)]), square: square(cell)}));
       }
     }

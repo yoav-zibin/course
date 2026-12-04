@@ -355,15 +355,11 @@ diff -rU0 a/ui.js b/ui.js
 +      destination: sources.has(prior?.source) ? prior.destination : null
 +    };
 +
-@@ -25,3 +37,4 @@
+@@ -25,16 +37,4 @@
 -    let makeMove;
 -    if (sources.has(event)) {
 -      local.source = local.source === event ? null : event;
-+    const sourceTap = /^from_0_(\d+)$/.exec(event);
-+    if (sourceTap && sources.has(Number(sourceTap[1]))) {
-+      const cell = Number(sourceTap[1]);
-+      local.source = local.source === cell ? null : cell;
-@@ -29,12 +42 @@
+-      local.destination = null;
 -      local.resign = false;
 -    }
 -    const sourceMoves = slides.filter(choice => keyFor(choice) === local.source);
@@ -376,10 +372,13 @@ diff -rU0 a/ui.js b/ui.js
 -      }
 -    }
 -    if (event === 'clear') {
-+    } else if (event === 'clear') {
-@@ -43 +44,0 @@
++    const sourceTap = /^from_0_(\d+)$/.exec(event);
++    if (sourceTap && local.source === null && sources.has(Number(sourceTap[1]))) {
++      local.source = Number(sourceTap[1]);
++    } else if (event === 'clear' || (sourceTap && Number(sourceTap[1]) === local.source)) {
+@@ -43 +42,0 @@
 -      local.resign = false;
-@@ -45,2 +46,14 @@
+@@ -45,2 +44,14 @@
 -    const choices = sourceMoves.filter(choice => choice.to === local.destination);
 -    if (/^choose_\d+$/.test(event)) makeMove = choices[Number(event.slice(7))];
 +
@@ -396,10 +395,10 @@ diff -rU0 a/ui.js b/ui.js
 +    if (choices.length === 2 && (event === 'promote' || event === 'keep')) {
 +      makeMove = choices.find(move => move.promote === (event === 'promote'));
 +    }
-@@ -49 +62 @@
+@@ -49 +60 @@
 -    const label = (id, value, x, y, font_size = 20, color = '#f3ead9') =>
 +    const label = (id, value, x, y, font_size, color = '#f9f3e8') =>
-@@ -51,28 +64,43 @@
+@@ -51,28 +62,43 @@
 -    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});
 -    const piece = (id, type, board, position, text, rotation) =>
 -      scene.pieces.push({id, type, board, position, ...(text ? {text} : {}),
@@ -467,11 +466,11 @@ diff -rU0 a/ui.js b/ui.js
 +    const destinations = new Set(local.destination === null ? sourceMoves.map(move => move.to) : []);
 +    for (const [cell, raw] of (view.board || []).entries()) {
 +      if (last?.from === cell || last?.to === cell) mark('last_' + cell, 'recent', cell);
-+      if (sources.has(cell) && local.destination === null) mark('ready_' + cell, 'ready', cell);
++      if (sources.has(cell) && local.source === null) mark('ready_' + cell, 'ready', cell);
 +      if (local.source === cell || local.destination === cell) mark('selected_' + cell, 'selected', cell);
 +      const landing = destinations.has(cell);
 +      if (landing) mark('hint_' + cell, raw ? 'capture' : 'hint', cell);
-@@ -80,3 +108,6 @@
+@@ -80,3 +106,6 @@
 -        const owner = typeof raw === 'string' ? Number(raw[0]) : raw > 0 ? 0 : 1;
 -        const value = typeof raw === 'string' ? raw.slice(1) : raw;
 -        piece('piece_' + point, owner ? 'opponent' : 'piece', 'board_0', pos, valueName(value), owner ? 180 : 0);
@@ -481,21 +480,21 @@ diff -rU0 a/ui.js b/ui.js
 +          position: position(cell), text: PIECES[kind], actions: [],
 +          aria_label: text('piece_at', {piece: text(NAMES[kind]), square: square(cell)})
 +        });
-@@ -84,3 +115,5 @@
+@@ -84,3 +113,5 @@
 -      if (landing || sources.has(source)) {
 -        target(landing ? `to_0_${point}` : source, 'board_0', pos, unit - 1,
 -          text(landing ? 'shogi_to' : 'shogi_from', {square: coordinate(point)}));
 +      if (landing) {
 +        const key = raw ? 'capture_at' : 'shogi_to';
 +        target('to_0_' + cell, cell, text(key, {square: square(cell)}));
-+      } else if (sources.has(cell) && local.destination === null) {
++      } else if (sources.has(cell) && (local.source === null || (local.source === cell && local.destination === null))) {
 +        target('from_0_' + cell, cell, text('select_at', {piece: text(NAMES[Math.abs(raw)]), square: square(cell)}));
-@@ -89,2 +122,2 @@
+@@ -89,2 +120,2 @@
 -    for (let i = 0; i < columns; i++) {
 -      label('file_' + i, String.fromCharCode(97 + i), left + (i + 0.5) * unit - 3, top + rows * unit + 5, 13);
 +    for (let col = 0; col < COLUMNS; col++) {
 +      label('file_' + col, String.fromCharCode(97 + col), BOARD_X + (col + 0.5) * UNIT - 5, BOARD_Y + ROWS * UNIT + 3, 17);
-@@ -92,38 +125,2 @@
+@@ -92,38 +123,2 @@
 -    const hands = (view.hands || []).map(values => {
 -      const types = new Map();
 -      for (const [i, value] of values.entries()) {
@@ -536,13 +535,13 @@ diff -rU0 a/ui.js b/ui.js
 -      }
 +    for (let row = 0; row < ROWS; row++) {
 +      label('rank_' + row, String(ROWS - row), 7, BOARD_Y + (row + 0.5) * UNIT - 10, 17);
-@@ -130,0 +128,5 @@
+@@ -130,0 +126,5 @@
 +    if (choices.length > 1) {
 +      control('promote', 'shogi_promote');
 +      control('keep', 'shogi_plain');
 +    }
 +    if (local.source !== null) control('clear', 'shogi_clear');
-@@ -131,0 +134,9 @@
+@@ -131,0 +132,9 @@
 +  },
 +
 +  getLastMoveAnimations(view) {
