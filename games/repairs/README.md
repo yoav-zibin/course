@@ -9739,3 +9739,21 @@ board identifies the active hare, shows the finish requirement, and reports
 hare cards and their follow-up effects. An overtaking card now lands on the
 first available legal square, including a salad square or the finish if the
 runner qualifies.
+
+### Spoons v2
+
+Export [pinned v1](https://buildplay.fun/games/df474c8a-f7c8-4c6c-8f32-90c7d58b0e37/versions/1)
+as `server.js` and `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit_tests.json` from
+the retained authoring package, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and one final LF per file. Apply [spoons-v1.patch](spoons-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+This three-player, one-deal adaptation keeps sequential card passes,
+clockwise spoon grabs, a first-grabber win, and a 300-move draw limit. The
+compact table shows the active seat, incoming card, pass and grab actions,
+and the outcome. The authoritative views hide face-down passes and discards
+from other seats. An exhausted stock is replenished by shuffling the discard
+pile. See [Bicycle Cards](https://bicyclecards.com/how-to-play/spoons) and
+[Pagat](https://www.pagat.com/passing/pig.html#spoons) for tabletop rules.
