@@ -191,6 +191,12 @@ def rebuild_bizingo(package):
 
 
 def rebuild(kind, package, source, assets):
+    if kind == "chess960":
+        spec = package["declarative_ui"]
+        package["server_code"] = (PACKAGES / "chess960_server.js").read_text(encoding="utf-8")
+        reducer = (PACKAGES / "chess960_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
+        return
     if kind == "bizingo":
         rebuild_bizingo(package)
         return

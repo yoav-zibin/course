@@ -6483,3 +6483,22 @@ short variant has two or three players, one action per turn, dice combat
 and a fixed scoring round. The repair shows the legal routes on the map
 and applies one casualty to the losing side. Surviving defenders from a
 captured region return to reserve.
+
+### Chess960 v2
+
+Export [pinned v1](https://buildplay.fun/games/d79ef4ac-ee55-4e88-98fe-bcfb4a59efae/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or
+`assets`, `translations.json` without synthesized English, and
+`ui-instructions.txt` from `game_ui_rules`. Export `unit-tests.json` from
+the original authoring package. Use sorted two-space UTF-8 JSON and one LF at
+the end of each file. Apply [chess960-v1.patch](chess960-v1.patch) with
+`patch -p1` and reassemble with the original assets and other import fields.
+Regenerate the embedded code with
+`python3 tools/build_archived_chess_family.py chess960`.
+
+[FIDE's Chess960 guidelines](https://arbiters.fide.com/wp-content/uploads/Publications/Manual/ARBManual2022.pdf#page=64)
+cover the randomized opening and all four forms of castling. BuildPlay keeps
+its 300-half-move limit. Select the king and then the marked rook to castle.
+An ordinary king step stays available when it shares the king's castling
+destination. The board shows the active color, check, legal pieces and
+destinations, the latest move, and the result.
