@@ -91,7 +91,7 @@ HIDDEN_FIXTURES.update({
     "fall_of_magic", "falling_sky", "fallout_the_board_game", "fiasco",
     "fire_in_the_lake", "fireball_island", "firefly_the_game", "five_hundred",
     "for_the_queen", "friedrich", "funfzehnern", "gator_golf",
-    "general_knowledge_trivia", "geography_trivia", "german_whist", "gettysburg",
+    "general_knowledge_trivia", "geography_trivia", "german_whist",
     "gift_trap", "glen_more", "grand_bulls_and_cows", "halma", "hazard",
     "here_comes_an_old_soldier_from_botany_bay", "here_i_stand", "heroscape",
     "hexagonal_chess", "history_trivia", "how_to_host_a_murder", "hunt_the_thimble",
