@@ -6781,3 +6781,23 @@ documents a pitcher-versus-batter game. BuildPlay uses a two-player variant with
 six alternating plays per player and fixed scoring odds. The board shows the
 active player, each play's odds and reward, remaining plays, scores, and who
 scored or missed. Equal scores after twelve plays produce a draw.
+
+### 6-Card Golf (two players) v2
+
+Export [pinned v1](https://buildplay.fun/games/1d267c80-a9ef-4751-9083-627dfb690314/versions/1)
+as `server.js`, `ui.js`, `rules.txt` from `game_logic_rules`, and
+`presentation.json` without `ui_code` or `assets`. Export
+`translations.json` without synthesized English and `tutorial.json` with
+`text` and `html` from `tutorial_text` and `tutorial_html`. Preserve the
+server line endings. Use sorted two-space UTF-8 JSON and one final LF for
+the JSON, UI and rules exports. Apply
+[6-card-golf-duel-v1.patch](6-card-golf-duel-v1.patch) with `patch -p1`.
+The [authoring package](../declarative/six_card_golf_duel.json) includes the
+repair.
+
+[Bicycle](https://bicyclecards.com/how-to-play/six-card-golf/) documents the
+deal and scoring. [Pagat](https://www.pagat.com/draw/golf.html#six) documents
+the discard-to-reveal and final-turn variants. This release keeps the
+two-player, single-hole format with public draws. It reports tied scores as
+a draw, recycles the stock only on a stock draw, and shows legal actions,
+the last move, the final turn, and column scores on a more compact table.
