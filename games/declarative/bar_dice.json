@@ -539,23 +539,27 @@
         "Roll five dice up to three times. A one is wild and is required to score. More matching dice win, then the higher face. After an ace appears, tap dice to keep them before rolling again. Bank your score to pass the turn. After everyone banks, the highest score wins and equal scores tie.": "ارم خمسة نرود حتى ثلاث مرات. الواحد جوكر وهو مطلوب للتسجيل. يفوز أكبر عدد من القيم المتطابقة ثم القيمة الأعلى. بعد ظهور واحد يمكنك الاحتفاظ بالنرد. ثبّت نتيجتك لتمرير الدور. تفوز أعلى نتيجة ويمكن التعادل."
       },
       "client_strings": {
-        "bank": "ثبّت",
-        "hint": "ارم أو اضغط للاحتفاظ بالنرد أو ثبّت نتيجتك.",
         "roll": "ارم",
-        "score": "{name}: {score}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Bar Dice",
-        "turn": "{name} · {rolls}/3",
-        "winner": "الفائز: {names}",
-        "set_card": "{n} رموز · الشكل {shape} · اللون {color} · الخلفية {shade}",
-        "claim": "أعلن المجموعة",
-        "reset": "امسح التحديد",
-        "stock": "البطاقات المتبقية · {n}",
-        "invalid_set": "يجب أن تتطابق كل سمة في البطاقات الثلاث أو تختلف في كل بطاقة.",
-        "expedition": "الرحلة {n}",
-        "loose": "على الطريق · {n} جواهر · {relics} آثار",
         "keep": "احتفظ بالنرد {n} الذي يعرض {face}",
-        "unbanked": "النقاط غير المثبتة · {n}"
+        "winner": "الفائز: {names}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "player": "اللاعب {n}",
+        "active_turn": "دور {name}",
+        "rolls_used": "الرميات: {n}/3",
+        "aces_wild": "الواحد يحل محل أي رقم",
+        "first_roll": "ارمِ النردات الخمس لتبدأ.",
+        "need_ace": "تحتاج إلى واحد للتسجيل أو للاحتفاظ بالنرد.",
+        "pick_dice": "اضغط على نرد للاحتفاظ به أو إلغاء اختياره.",
+        "all_held": "ألغِ اختيار نرد لتتمكن من الرمي مجددًا.",
+        "last_roll": "ثبّت النتيجة لإنهاء الدور.",
+        "banked_scores": "النتائج المثبتة",
+        "hand_score": "النتيجة الحالية: {n}",
+        "reroll": "إعادة الرمي · {n}",
+        "bank_value": "ثبّت {n}",
+        "release_die": "ألغِ اختيار النرد {n} الذي يعرض {face}",
+        "finished": "انتهت المباراة",
+        "draw": "تعادل",
+        "top_score": "أعلى نتيجة: {n}"
       }
     },
     "de": {
@@ -567,23 +571,27 @@
         "Roll five dice up to three times. A one is wild and is required to score. More matching dice win, then the higher face. After an ace appears, tap dice to keep them before rolling again. Bank your score to pass the turn. After everyone banks, the highest score wins and equal scores tie.": "Würfle bis zu dreimal mit fünf Würfeln. Eine Eins ist ein nötiger Joker. Mehr gleiche Würfel gewinnen, danach die höhere Augenzahl. Mit einer Eins kannst du Würfel behalten. Sichere die Punkte zum Zugwechsel. Die höchste Punktzahl gewinnt, Gleichstand ist möglich."
       },
       "client_strings": {
-        "bank": "Sichern",
-        "hint": "Würfle, behalte Würfel oder sichere Punkte.",
         "roll": "Würfeln",
-        "score": "{name}: {score}",
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Bar Dice",
-        "turn": "{name} · {rolls}/3",
-        "winner": "Gewonnen: {names}",
-        "set_card": "{n} Symbole · Form {shape} · Farbe {color} · Schattierung {shade}",
-        "claim": "Set beanspruchen",
-        "reset": "Auswahl aufheben",
-        "stock": "Übrige Karten · {n}",
-        "invalid_set": "Jedes Merkmal muss auf allen drei Karten gleich oder auf jeder anders sein.",
-        "expedition": "Expedition {n}",
-        "loose": "Auf dem Weg · {n} Edelsteine · {relics} Relikte",
         "keep": "Würfel {n} mit {face} behalten",
-        "unbanked": "Ungesicherte Punkte · {n}"
+        "winner": "Gewonnen: {names}",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "player": "Spieler {n}",
+        "active_turn": "{name} ist am Zug",
+        "rolls_used": "Würfe: {n}/3",
+        "aces_wild": "Einsen sind Joker",
+        "first_roll": "Wirf zum Start alle fünf Würfel.",
+        "need_ace": "Zum Punkten oder Behalten brauchst du eine Eins.",
+        "pick_dice": "Tippe Würfel zum Behalten oder Freigeben an.",
+        "all_held": "Gib einen Würfel zum Neuwurf frei.",
+        "last_roll": "Sichere die Punkte, um deinen Zug zu beenden.",
+        "banked_scores": "Gesicherte Punkte",
+        "hand_score": "Aktueller Wurf: {n}",
+        "reroll": "Neu würfeln · {n}",
+        "bank_value": "{n} sichern",
+        "release_die": "Würfel {n} mit {face} freigeben",
+        "finished": "Partie beendet",
+        "draw": "Unentschieden",
+        "top_score": "Höchstpunktzahl: {n}"
       }
     },
     "es": {
@@ -595,23 +603,27 @@
         "Roll five dice up to three times. A one is wild and is required to score. More matching dice win, then the higher face. After an ace appears, tap dice to keep them before rolling again. Bank your score to pass the turn. After everyone banks, the highest score wins and equal scores tie.": "Tira cinco dados hasta tres veces. El uno es comodín y hace falta para puntuar. Gana la mayor cantidad de dados iguales y después el valor más alto. Con un uno puedes guardar dados. Guarda tu puntuación para pasar el turno. Gana la puntuación más alta y se permiten empates."
       },
       "client_strings": {
-        "bank": "Guardar",
-        "hint": "Tira, toca los dados que quieras conservar o guarda tu puntuación.",
         "roll": "Tirar",
-        "score": "{name}: {score}",
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Bar Dice",
-        "turn": "{name} · {rolls}/3",
-        "winner": "Gana: {names}",
-        "set_card": "{n} símbolos · forma {shape} · color {color} · fondo {shade}",
-        "claim": "Reclamar el trío",
-        "reset": "Borrar selección",
-        "stock": "Cartas restantes · {n}",
-        "invalid_set": "Cada rasgo debe coincidir en las tres cartas o ser distinto en cada una.",
-        "expedition": "Expedición {n}",
-        "loose": "En el camino · {n} gemas · {relics} reliquias",
         "keep": "Guardar dado {n} con {face}",
-        "unbanked": "Puntos pendientes · {n}"
+        "winner": "Gana: {names}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "player": "Jugador {n}",
+        "active_turn": "Turno de {name}",
+        "rolls_used": "Tiradas: {n}/3",
+        "aces_wild": "Los unos son comodines",
+        "first_roll": "Tira los cinco dados para empezar.",
+        "need_ace": "Necesitas un 1 para puntuar o guardar dados.",
+        "pick_dice": "Toca un dado para guardarlo o soltarlo.",
+        "all_held": "Suelta un dado para volver a tirar.",
+        "last_roll": "Anota el resultado para acabar tu turno.",
+        "banked_scores": "Puntos anotados",
+        "hand_score": "Mano actual: {n}",
+        "reroll": "Volver a tirar · {n}",
+        "bank_value": "Anotar {n}",
+        "release_die": "Soltar dado {n} con {face}",
+        "finished": "Partida terminada",
+        "draw": "Empate",
+        "top_score": "Mejor puntuación: {n}"
       }
     },
     "fr": {
@@ -623,23 +635,27 @@
         "Roll five dice up to three times. A one is wild and is required to score. More matching dice win, then the higher face. After an ace appears, tap dice to keep them before rolling again. Bank your score to pass the turn. After everyone banks, the highest score wins and equal scores tie.": "Lancez cinq dés jusqu’à trois fois. Le un est un joker obligatoire pour marquer. Le plus grand groupe de dés identiques gagne, puis la valeur la plus haute. Avec un un, gardez des dés. Validez votre score pour passer. Le meilleur score gagne, avec égalités possibles."
       },
       "client_strings": {
-        "bank": "Valider",
-        "hint": "Lancez, touchez les dés à garder ou validez.",
         "roll": "Lancer",
-        "score": "{name}: {score}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Bar Dice",
-        "turn": "{name} · {rolls}/3",
-        "winner": "Victoire : {names}",
-        "set_card": "{n} symboles · forme {shape} · couleur {color} · fond {shade}",
-        "claim": "Valider le trio",
-        "reset": "Effacer la sélection",
-        "stock": "Cartes restantes · {n}",
-        "invalid_set": "Chaque attribut doit être identique sur les trois cartes ou différent sur chacune.",
-        "expedition": "Expédition {n}",
-        "loose": "Sur le chemin · {n} gemmes · {relics} reliques",
         "keep": "Garder le dé {n} sur {face}",
-        "unbanked": "Points à sécuriser · {n}"
+        "winner": "Victoire : {names}",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "player": "Joueur {n}",
+        "active_turn": "Au tour de {name}",
+        "rolls_used": "Lancers : {n}/3",
+        "aces_wild": "Les 1 sont des jokers",
+        "first_roll": "Lancez les cinq dés pour commencer.",
+        "need_ace": "Il faut un 1 pour marquer ou garder des dés.",
+        "pick_dice": "Touchez un dé pour le garder ou le relancer.",
+        "all_held": "Libérez un dé pour relancer.",
+        "last_roll": "Validez le score pour terminer votre tour.",
+        "banked_scores": "Scores validés",
+        "hand_score": "Main actuelle : {n}",
+        "reroll": "Relancer · {n}",
+        "bank_value": "Valider {n}",
+        "release_die": "Libérer le dé {n} sur {face}",
+        "finished": "Partie terminée",
+        "draw": "Égalité",
+        "top_score": "Meilleur score : {n}"
       }
     },
     "hi": {
@@ -651,23 +667,27 @@
         "Roll five dice up to three times. A one is wild and is required to score. More matching dice win, then the higher face. After an ace appears, tap dice to keep them before rolling again. Bank your score to pass the turn. After everyone banks, the highest score wins and equal scores tie.": "पाँच पासे अधिकतम तीन बार फेंकें। एक अंक वाइल्ड है और स्कोर के लिए आवश्यक है। अधिक समान पासे जीतते हैं, फिर बड़ा अंक। एक आने पर पासे रख सकते हैं। स्कोर दर्ज करके बारी दें। सबसे ऊँचा स्कोर जीतता है और बराबरी संभव है।"
       },
       "client_strings": {
-        "bank": "स्कोर दर्ज करें",
-        "hint": "पासे फेंकें, रखने के लिए टैप करें या स्कोर दर्ज करें।",
         "roll": "फेंकें",
-        "score": "{name}: {score}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Bar Dice",
-        "turn": "{name} · {rolls}/3",
-        "winner": "विजेता: {names}",
-        "set_card": "{n} चिह्न · आकार {shape} · रंग {color} · छाया {shade}",
-        "claim": "सेट का दावा करें",
-        "reset": "चयन हटाएँ",
-        "stock": "बचे पत्ते · {n}",
-        "invalid_set": "हर विशेषता तीनों पत्तों पर समान होनी चाहिए या हर पत्ते पर अलग।",
-        "expedition": "अभियान {n}",
-        "loose": "रास्ते पर · {n} रत्न · {relics} अवशेष",
         "keep": "{face} दिखाने वाला पासा {n} रखें",
-        "unbanked": "अभी जमा नहीं हुए अंक · {n}"
+        "winner": "विजेता: {names}",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "player": "खिलाड़ी {n}",
+        "active_turn": "{name} की बारी",
+        "rolls_used": "रोल: {n}/3",
+        "aces_wild": "एक वाला पासा वाइल्ड है",
+        "first_roll": "शुरू करने के लिए पाँचों पासे फेंकें।",
+        "need_ace": "अंक पाने या पासे रखने के लिए 1 चाहिए।",
+        "pick_dice": "पासा रखने या छोड़ने के लिए उसे टैप करें।",
+        "all_held": "फिर से रोल करने के लिए एक पासा छोड़ें।",
+        "last_roll": "बारी खत्म करने के लिए अंक दर्ज करें।",
+        "banked_scores": "दर्ज अंक",
+        "hand_score": "मौजूदा हाथ: {n}",
+        "reroll": "फिर से रोल · {n}",
+        "bank_value": "{n} अंक दर्ज करें",
+        "release_die": "{face} दिखाने वाला पासा {n} छोड़ें",
+        "finished": "मैच समाप्त",
+        "draw": "बराबरी",
+        "top_score": "सबसे ज़्यादा अंक: {n}"
       }
     },
     "pt": {
@@ -679,23 +699,27 @@
         "Roll five dice up to three times. A one is wild and is required to score. More matching dice win, then the higher face. After an ace appears, tap dice to keep them before rolling again. Bank your score to pass the turn. After everyone banks, the highest score wins and equal scores tie.": "Lança cinco dados até três vezes. O um é um curinga obrigatório para pontuar. Vence quem tem mais dados iguais e depois o valor mais alto. Com um, podes guardar dados. Guarda a pontuação para passar a vez. Vence a maior pontuação, com empates possíveis."
       },
       "client_strings": {
-        "bank": "Guardar",
-        "hint": "Lança, toca nos dados para guardar ou guarda a pontuação.",
         "roll": "Lançar",
-        "score": "{name}: {score}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Bar Dice",
-        "turn": "{name} · {rolls}/3",
-        "winner": "Vitória: {names}",
-        "set_card": "{n} símbolos · forma {shape} · cor {color} · fundo {shade}",
-        "claim": "Confirmar o trio",
-        "reset": "Limpar seleção",
-        "stock": "Cartas restantes · {n}",
-        "invalid_set": "Cada característica deve ser igual nas três cartas ou diferente em cada uma.",
-        "expedition": "Expedição {n}",
-        "loose": "Na trilha · {n} gemas · {relics} relíquias",
         "keep": "Guardar o dado {n} com {face}",
-        "unbanked": "Pontos pendentes · {n}"
+        "winner": "Vitória: {names}",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "player": "Jogador {n}",
+        "active_turn": "Vez de {name}",
+        "rolls_used": "Rolagens: {n}/3",
+        "aces_wild": "Os números 1 são curingas",
+        "first_roll": "Role os cinco dados para começar.",
+        "need_ace": "É preciso um 1 para pontuar ou guardar dados.",
+        "pick_dice": "Toque nos dados para guardar ou soltar.",
+        "all_held": "Solte um dado para rolar de novo.",
+        "last_roll": "Guarde a pontuação para encerrar a vez.",
+        "banked_scores": "Pontos guardados",
+        "hand_score": "Mão atual: {n}",
+        "reroll": "Rolar de novo · {n}",
+        "bank_value": "Guardar {n}",
+        "release_die": "Soltar o dado {n} com {face}",
+        "finished": "Partida encerrada",
+        "draw": "Empate",
+        "top_score": "Maior pontuação: {n}"
       }
     },
     "zh": {
@@ -707,23 +731,27 @@
         "Roll five dice up to three times. A one is wild and is required to score. More matching dice win, then the higher face. After an ace appears, tap dice to keep them before rolling again. Bank your score to pass the turn. After everyone banks, the highest score wins and equal scores tie.": "掷五颗骰子，每回合最多三次。至少有一个一点才能得分，一点是万能点。相同点数的骰子越多越强，数量相同时比较点数。掷出一点后可保留部分骰子。锁定得分后换手。最高分获胜，同分并列。"
       },
       "client_strings": {
-        "bank": "锁定得分",
-        "hint": "掷骰，点击骰子保留，或锁定得分。",
         "roll": "掷骰",
-        "score": "{name}: {score}",
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Bar Dice",
-        "turn": "{name} · {rolls}/3",
-        "winner": "获胜：{names}",
-        "set_card": "{n} 个符号 · 形状 {shape} · 颜色 {color} · 底色 {shade}",
-        "claim": "确认组合",
-        "reset": "取消选择",
-        "stock": "剩余牌数 · {n}",
-        "invalid_set": "每种特征必须在三张牌上全部相同或全部不同。",
-        "expedition": "第 {n} 次探险",
-        "loose": "路径上 · {n} 宝石 · {relics} 遗物",
         "keep": "保留显示 {face} 的第 {n} 个骰子",
-        "unbanked": "未存分数 · {n}"
+        "winner": "获胜：{names}",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "player": "玩家 {n}",
+        "active_turn": "轮到 {name}",
+        "rolls_used": "已掷 {n}/3 次",
+        "aces_wild": "1 点是万能点数",
+        "first_roll": "先掷全部五颗骰子。",
+        "need_ace": "掷出 1 点才能得分或保留骰子。",
+        "pick_dice": "点击骰子可保留或取消保留。",
+        "all_held": "取消保留一颗骰子后可重掷。",
+        "last_roll": "保存得分即可结束回合。",
+        "banked_scores": "已保存的得分",
+        "hand_score": "当前手牌得分：{n}",
+        "reroll": "重掷 · {n}",
+        "bank_value": "保存 {n} 分",
+        "release_die": "取消保留显示 {face} 的第 {n} 颗骰子",
+        "finished": "对局已结束",
+        "draw": "平局",
+        "top_score": "最高得分：{n}"
       }
     }
   },
@@ -732,8 +760,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 636,
-      "height": 448
+      "width": 360,
+      "height": 405,
+      "camera_enabled": false
     },
     "boards": [
       {
@@ -741,187 +770,97 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 636,
-        "height": 448,
-        "color": "#283d48",
-        "line_color": "#5d7781"
+        "width": 360,
+        "height": 405,
+        "color": "#233c39",
+        "line_color": "#233c39"
       },
       {
-        "id": "scores",
+        "id": "tray",
         "kind": "zone",
-        "x": 13,
-        "y": 101,
-        "width": 610,
-        "height": 99,
-        "color": "#354f59",
-        "line_color": "#5d7781"
+        "x": 10,
+        "y": 77,
+        "width": 340,
+        "height": 128,
+        "color": "#304d46",
+        "line_color": "#688b7a"
       }
     ],
     "piece_types": {
       "dice": {
         "shape": "dice",
-        "width": 74,
-        "height": 74,
-        "color": "#f1dcb6",
-        "font_size": 44,
-        "text_color": "#304548"
+        "width": 52,
+        "height": 52,
+        "color": "#f6e8ce",
+        "font_size": 31,
+        "text_color": "#263b37"
       },
-      "cube": {
-        "shape": "rect",
-        "width": 76,
-        "height": 76,
-        "color": "#a8d7cc",
-        "font_size": 45,
-        "text_color": "#263845"
+      "ace": {
+        "shape": "dice",
+        "width": 52,
+        "height": 52,
+        "color": "#f4ca7e",
+        "font_size": 31,
+        "text_color": "#263b37"
       },
-      "relic": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#edcb8c",
-        "font_size": 32,
-        "text_color": "#3f3541"
+      "held_die": {
+        "shape": "dice",
+        "width": 52,
+        "height": 52,
+        "color": "#9fd8b7",
+        "font_size": 31,
+        "text_color": "#243a34"
       },
-      "treasure": {
+      "empty_die": {
         "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#8ccab8",
-        "font_size": 32,
-        "text_color": "#29423c"
+        "width": 52,
+        "height": 52,
+        "color": "#385950",
+        "font_size": 31,
+        "text_color": "#231f27",
+        "border_color": "#749283"
       },
-      "hazard_1": {
+      "score_card": {
         "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#c88479",
-        "font_size": 32,
-        "text_color": "#263845"
+        "width": 164,
+        "height": 25,
+        "color": "#2a4540",
+        "font_size": 97,
+        "text_color": "#231f27"
       },
-      "hazard_2": {
+      "highlight": {
         "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#b4a0dc",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "hazard_3": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#c69c71",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "hazard_4": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#91bfd4",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "hazard_5": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#adb58c",
-        "font_size": 32,
-        "text_color": "#263845"
-      },
-      "set_0_0": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#fff2de",
-        "font_size": 22,
-        "text_color": "#863744"
-      },
-      "set_0_1": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#d7dfd7",
-        "font_size": 22,
-        "text_color": "#863744"
-      },
-      "set_0_2": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#cfb888",
-        "font_size": 22,
-        "text_color": "#863744"
-      },
-      "set_1_0": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#fff2de",
-        "font_size": 22,
-        "text_color": "#226146"
-      },
-      "set_1_1": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#d7dfd7",
-        "font_size": 22,
-        "text_color": "#226146"
-      },
-      "set_1_2": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#cfb888",
-        "font_size": 22,
-        "text_color": "#226146"
-      },
-      "set_2_0": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#fff2de",
-        "font_size": 22,
-        "text_color": "#534087"
-      },
-      "set_2_1": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#d7dfd7",
-        "font_size": 22,
-        "text_color": "#534087"
-      },
-      "set_2_2": {
-        "shape": "rect",
-        "width": 86,
-        "height": 62,
-        "color": "#cfb888",
-        "font_size": 22,
-        "text_color": "#534087"
+        "width": 164,
+        "height": 25,
+        "color": "#3c5d50",
+        "font_size": 97,
+        "text_color": "#231f27",
+        "border_color": "#d9ad6d"
       }
     },
     "strings": {
-      "title": "Bar Dice",
-      "hint": "Roll, tap dice to keep, or bank.",
       "roll": "Roll",
-      "bank": "Bank score",
+      "keep": "Keep die {n} showing {face}",
       "winner": "Winner: {names}",
       "server_illegal": "Choose a legal move on your turn.",
-      "score": "{name}: {score}",
-      "turn": "{name} · {rolls}/3",
-      "set_card": "{n} symbols · shape {shape} · color {color} · shade {shade}",
-      "claim": "Claim the set",
-      "reset": "Clear selection",
-      "stock": "Cards remaining · {n}",
-      "invalid_set": "Each feature must match across all three cards or differ on every card.",
-      "expedition": "Expedition {n}",
-      "loose": "On the trail · {n} gems · {relics} relics",
-      "keep": "Keep die {n} showing {face}",
-      "unbanked": "Unbanked points · {n}"
+      "player": "Player {n}",
+      "active_turn": "{name}’s turn",
+      "rolls_used": "Rolls used: {n}/3",
+      "aces_wild": "Ones are wild",
+      "first_roll": "Roll all five dice to start.",
+      "need_ace": "Roll a 1 to score or keep dice.",
+      "pick_dice": "Tap dice to keep or release them.",
+      "all_held": "Release a die to roll again.",
+      "last_roll": "Bank this score to end the turn.",
+      "banked_scores": "Banked scores",
+      "hand_score": "Current hand: {n}",
+      "reroll": "Reroll · {n}",
+      "bank_value": "Bank {n}",
+      "release_die": "Release die {n} showing {face}",
+      "finished": "Match ended",
+      "draw": "Draw",
+      "top_score": "High score: {n}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"bar\", \"hazards\": [\"✕\", \"♠\", \"▲\", \"☠\", \"✦\"]};\nconst WORDS = {\"title\": \"Bar Dice\", \"hint\": \"Roll, tap dice to keep, or bank.\", \"roll\": \"Roll\", \"bank\": \"Bank score\", \"winner\": \"Winner: {names}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"score\": \"{name}: {score}\", \"turn\": \"{name} · {rolls}/3\", \"set_card\": \"{n} symbols · shape {shape} · color {color} · shade {shade}\", \"claim\": \"Claim the set\", \"reset\": \"Clear selection\", \"stock\": \"Cards remaining · {n}\", \"invalid_set\": \"Each feature must match across all three cards or differ on every card.\", \"expedition\": \"Expedition {n}\", \"loose\": \"On the trail · {n} gems · {relics} relics\", \"keep\": \"Keep die {n} showing {face}\", \"unbanked\": \"Unbanked points · {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const mode = BOARD.mode;\n    const set = mode === 'set';\n    const expedition = mode === 'diamant';\n    const bar = mode === 'bar';\n    const over = state.status === 'over' || view.winners?.length > 0;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selected = active && key === previous?.key ? previous.selected : [];\n    let mask = active && key === previous?.key ? previous.mask : 0;\n    const card = /^set_card_(\\d+)$/.exec(event);\n    if (active && set && card) {\n      const id=Number(card[1]);\n      if (selected.includes(id)) selected=selected.filter(n=>n!==id);\n      else if (selected.length<3) selected=[...selected,id];\n    }\n    const die = /^keep_([0-4])$/.exec(event);\n    if (active && bar && die && view.dice.includes(1) && view.rolls<3) mask^=1<<Number(die[1]);\n    if (event==='reset') selected=[];\n    const w = {...WORDS,...state.strings};\n    const t = (key,args={}) => w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label=(id,text,x,y,font_size,color='#f4ecdf')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,extra)=>scene.pieces.push({id,type,board:'table',position:{x,y},...extra});\n    const target=(id,x,y,aria_label,width,height)=>scene.targets.push({\n      id,board:'table',position:{x,y},aria_label,color:'#f6df8c60',\n      hit_area:{x:-width/2,y:-height/2,width,height},\n    });\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (move&&!disabled) moves.set(id,move);\n    };\n    const top = Math.max(...view.scores);\n    const winners = view.winners?.length ? view.winners :\n      view.scores.flatMap((score,i)=>score===top?[i]:[]);\n    const who = names[view.seat];\n    const status = over ? t(set||expedition?'winners':'winner',{names:winners.map(i=>names[i]).join(' · ')}) :\n      t('turn',{name:who,rolls:view.rolls ?? ''});\n    label('title',t('title'),25,19,32);\n    label('status',status,25,61,19,'#c6dfd6');\n    view.scores.forEach((score,i)=>{\n      const x=24+i%3*208,y=114+Math.floor(i/3)*46;\n      let number=score>=0 ? String(score) : '—';\n      if (expedition && view.explorers.includes(i)) number+=' · +'+view.carry[i];\n      label('score_'+i,names[i]+' · '+number,x,y,17,i===view.seat&&!over?'#f9d897':'#ede8d9');\n    });\n    if (set) {\n      const attrs = id=>[1,3,9,27].map(divisor=>Math.floor(id/divisor)%3);\n      view.table.forEach((id,i)=>{\n        const [n,shape,ink,background]=attrs(id);\n        const x=62+i%6*101,y=246+Math.floor(i/6)*80;\n        tile('patterns_'+id,'set_'+ink+'_'+background,x,y,\n          {text:['◆','●','▲'][shape].repeat(n+1), selected:selected.includes(id)});\n        if (active) target('set_card_'+id,x,y,t('set_card',{n:n+1,shape:shape+1,color:ink+1,shade:background+1}),82,58);\n      });\n      label('stock',t('stock',{n:view.remaining}),25,177,17,'#c6dfd6');\n      const valid = selected.length===3 && [1,3,9,27].every(divisor =>\n        selected.reduce((sum,id)=>sum+Math.floor(id/divisor)%3,0)%3===0);\n      if (active) {\n        control('claim',t('claim'),{cards:selected},!valid);\n        if (selected.length) control('reset',t('reset'));\n        if (selected.length===3&&!valid) label('invalid',t('invalid_set'),25,562,16,'#f3c3a0');\n      }\n    } else if (expedition) {\n      label('round',t('expedition',{n:Math.min(5,view.round+1)}),24,220,18,'#f5d494');\n      label('trail',t('loose',{n:view.loose,relics:view.trailRelics}),24,249,17,'#c6dfd6');\n      view.path.forEach((card,i)=>{\n        const x=54+(i%9)*67,y=315+Math.floor(i/9)*63;\n        tile('trail_'+i,card===0?'relic':card>0?'treasure':'hazard_'+(-card),x,y,\n          {text:card===0?'★':card>0?String(card):BOARD.hazards[-card-1]});\n      });\n      if (active) {\n        control('explore',t('explore'),{leave:false});\n        control('leave',t('leave'),{leave:true});\n      }\n    } else {\n      const count=view.dice.length;\n      label('hint',t('hint'),25,222,16,'#c6dfd6');\n      if (!bar) label('unbanked',t('unbanked',{n:view.points}),25,256,17,'#f5d494');\n      view.dice.forEach((value,i)=>{\n        const x=316+(i-(count-1)/2)*106,y=342;\n        const selected=!!(mask&(1<<i));\n        tile('die_'+i,bar?'dice':'cube',x,y,bar?{die_value:value,selected}:{text:value===0?'★':String(value)});\n        if (active&&bar&&view.dice.includes(1)&&view.rolls<3)\n          target('keep_'+i,x,y,t('keep',{n:i+1,face:value}),75,73);\n      });\n      if (active&&bar) {\n        control('roll',t('roll'),{keep:mask},view.rolls>=3||mask===31);\n        control('bank',t('bank'),{bank:true},view.rolls===0);\n      } else if (active) {\n        const canBank=!view.forced&&view.points>=(view.scores[view.seat]?5:35);\n        control('roll',t('roll'),{roll:true});\n        control('bank',t('bank'),{bank:true},!canBank);\n      }\n    }\n    const move=active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected,mask},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"roll\": \"Roll\", \"keep\": \"Keep die {n} showing {face}\", \"winner\": \"Winner: {names}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"player\": \"Player {n}\", \"active_turn\": \"{name}’s turn\", \"rolls_used\": \"Rolls used: {n}/3\", \"aces_wild\": \"Ones are wild\", \"first_roll\": \"Roll all five dice to start.\", \"need_ace\": \"Roll a 1 to score or keep dice.\", \"pick_dice\": \"Tap dice to keep or release them.\", \"all_held\": \"Release a die to roll again.\", \"last_roll\": \"Bank this score to end the turn.\", \"banked_scores\": \"Banked scores\", \"hand_score\": \"Current hand: {n}\", \"reroll\": \"Reroll · {n}\", \"bank_value\": \"Bank {n}\", \"release_die\": \"Release die {n} showing {face}\", \"finished\": \"Match ended\", \"draw\": \"Draw\", \"top_score\": \"High score: {n}\"};\n\n// The server scores a group by its size first, then by its face.\nfunction handScore(dice) {\n  const counts = [0, 0, 0, 0, 0, 0, 0];\n  for (const face of dice) counts[face]++;\n  const aces = counts[1];\n  if (!aces) return 0;\n  return counts.reduce((best, count, face) =>\n    face > 1 && count ? Math.max(best, 10 * (aces + count) + face) : best, 10 * aces + 1);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const {dice, rolls, scores, seat} = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === seat;\n    const ace = dice.includes(1);\n    const canKeep = active && ace && rolls < 3;\n    const key = state.move_count + ':' + seat;\n    let mask = canKeep && key === previous?.key ? previous.mask : 0;\n    const tappedDie = /^keep_([0-4])$/.exec(event);\n    if (canKeep && tappedDie) mask ^= 1 << Number(tappedDie[1]);\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, args = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const short = (name, limit) => {\n      const chars = Array.from(name);\n      return chars.length <= limit ? name : chars.slice(0, limit - 1).join('') + '…';\n    };\n    const names = scores.map((_, i) => state.players.find(player => player.player_index === i)?.name ||\n      t('player', {n: i + 1}));\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f6eee2') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, x, y, extra = {}) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, ...extra});\n\n    const best = Math.max(...scores);\n    const leaders = scores.flatMap((score, i) => score === best ? [i] : []);\n    const finished = over && scores.every(score => score >= 0);\n    const score = handScore(dice);\n    const toRoll = dice.length ? dice.filter((_, i) => !(mask & (1 << i))).length : 5;\n    let move;\n\n    if (over) {\n      const title = finished ? (leaders.length === 1 ?\n        t('winner', {names: short(names[leaders[0]], 15)}) : t('draw')) : t('finished');\n      label('status', title, 18, 104, 22);\n      if (finished) label('result', t('top_score', {n: best}), 18, 140, 16, '#f7d99b');\n    } else if (seat < scores.length) {\n      label('status', t('active_turn', {name: short(names[seat], 15)}), 16, 17, 22);\n      label('rolls', t('rolls_used', {n: rolls}), 16, 49, 16, '#b9d5cd');\n\n      for (let i = 0; i < 5; i++) {\n        const value = dice[i];\n        const x = 48 + i * 66;\n        const selected = Boolean(mask & (1 << i));\n        const type = value === undefined ? 'empty_die' :\n          selected ? 'held_die' : value === 1 ? 'ace' : 'dice';\n        piece('die_' + i, type, x, 141, value === undefined ? {} : {die_value: value});\n        if (selected) label('held_' + i, '✓', x + 14, 109, 18, '#fff6dd');\n        if (canKeep) scene.targets.push({\n          id: 'keep_' + i, board: 'table', position: {x, y: 141},\n          hit_area: {x: -29, y: -29, width: 58, height: 58}, color: '#f6df8c44',\n          aria_label: t(selected ? 'release_die' : 'keep', {n: i + 1, face: value}),\n        });\n      }\n\n      const detail = rolls === 0 ? 'first_roll' : rolls === 3 ? 'last_roll' :\n        toRoll === 0 ? 'all_held' : ace ? 'pick_dice' : 'need_ace';\n      const hand = rolls ? t('hand_score', {n: score}) : t('aces_wild');\n      label('hand', hand, 18, 87, 17, '#f7d99b');\n      label('hint', t(detail), 18, 177, 16, '#d2e5dd');\n    }\n\n    label('scores', t('banked_scores'), 16, 221, 17, '#b9d5cd');\n    scores.forEach((value, i) => {\n      const x = 12 + (i % 2) * 170;\n      const y = 249 + Math.floor(i / 2) * 29;\n      const highlighted = finished ? leaders.includes(i) : !over && i === seat;\n      piece('score_card_' + i, highlighted ? 'highlight' : 'score_card', x + 83, y + 13);\n      label('score_name_' + i, short(names[i], 9), x + 8, y + 5, 15);\n      label('score_' + i, value < 0 ? '—' : String(value), x + 131, y + 4, 16, '#f7d99b');\n    });\n\n    if (active && rolls < 3) {\n      const text = rolls ? t('reroll', {n: toRoll}) : t('roll');\n      scene.controls.push({id: 'roll', label: text, kind: 'button', disabled: toRoll === 0});\n      if (event === 'roll' && toRoll > 0) move = {keep: mask};\n    }\n    if (active && rolls > 0) {\n      scene.controls.push({id: 'bank', label: t('bank_value', {n: score}), kind: 'button'});\n      if (event === 'bank') move = {bank: true};\n    }\n    return {scene, local_state: {key, mask}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }

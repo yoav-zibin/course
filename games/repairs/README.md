@@ -24,6 +24,24 @@ thirds of a traditional card point. The table shows the bid/exchange choices,
 discard progress, current player, point target, last trick and its winner, and
 the defenders' result. Red-suit pip labels now match Tarock ranks.
 
+### Bar Dice v2
+
+Export [pinned v1](https://buildplay.fun/games/9c691eb7-51cb-4050-9399-7ce6550973b1/versions/1)
+as `ui.js` and `presentation.json` with the remaining declarative UI fields.
+Export `translations.json` without synthesized English. Use sorted two-space
+UTF-8 JSON and one final LF per file. Apply
+[bar-dice-v1.patch](bar-dice-v1.patch) with `patch -p1`. Regenerate the
+[authoring package](../declarative/bar_dice.json) with
+`python3 tools/build_archived_tabletops.py bar_dice`.
+
+[Layman Brewing’s house rules](https://laymanbrewing.com/layman-brewing-bar-dice-rules/)
+describe wild aces, scoring by count and face, and when dice can be kept.
+[WUWM’s Milwaukee reporting](https://www.wuwm.com/regional/2016-11-04/south-side-of-milwaukee-your-bar-dice-rules-arent-wrong-just-different)
+documents variation in the number of rolls. BuildPlay uses a single round
+with up to three rolls per player, optional banking after the first roll,
+and a draw for tied high scores. The board displays the current hand value,
+shows which dice will be kept, and fits the full ten-seat scoreboard.
+
 ### Ghost, Anagrams, Dordle, Shiritori, Lingo
 
 - **Ghost v3.** Export [version 2](https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/2) as `server.js`.

@@ -42,8 +42,38 @@ TEXT = {
 }
 
 
+def rebuild_bar_dice(package):
+    english = package["declarative_ui"]["strings"]
+    viewport = {"width": 360, "height": 260 + 29 * ((max(package["allowed_player_counts"]) + 1) // 2),
+                "camera_enabled": False}
+    source = (PACKAGES / "bar_dice_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": viewport,
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0,
+             "width": viewport["width"], "height": viewport["height"],
+             "color": "#233c39", "line_color": "#233c39"},
+            {"id": "tray", "kind": "zone", "x": 10, "y": 77, "width": 340, "height": 128,
+             "color": "#304d46", "line_color": "#688b7a"},
+        ],
+        "piece_types": {
+            "dice": piece("dice", 52, "#f6e8ce", "#263b37"),
+            "ace": piece("dice", 52, "#f4ca7e", "#263b37"),
+            "held_die": piece("dice", 52, "#9fd8b7", "#243a34"),
+            "empty_die": dict(piece("rect", 52, "#385950"), border_color="#749283"),
+            "score_card": dict(piece("rect", 164, "#2a4540"), height=25),
+            "highlight": dict(piece("rect", 164, "#3c5d50"), height=25, border_color="#d9ad6d"),
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(package, mode, source):
-    height = {"set":608,"diamant":581,"bar":448,"cosmic":448}[mode]
+    if mode == "bar":
+        rebuild_bar_dice(package)
+        return
+    height = {"set":608,"diamant":581,"cosmic":448}[mode]
     english = package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
         strings = english if i == 0 else package["translations"][locale]["client_strings"]
