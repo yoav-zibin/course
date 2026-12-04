@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Tower of Hanoi v2
+
+Export [pinned v1](https://buildplay.fun/games/98a43e00-4810-4d50-8429-39644dcbb4d1/versions/1)
+as verbatim `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules` with a trailing LF. Write JSON as sorted two-space
+UTF-8 with a trailing LF. Apply [tower-of-hanoi-v1.patch](tower-of-hanoi-v1.patch)
+with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/tower_of_hanoi.json) with
+`python3 tools/build_archived_hanoi.py`.
+
+BuildPlay follows the [classic three-peg rules](https://xlinux.nist.gov/dads/HTML/towersOfHanoi.html)
+with a solo choice of three, four, or five disks and the right peg as the goal.
+The board keeps each hit area over its peg, marks eligible sources and
+destinations, and shows selection, restart confirmation, and the solved
+result alongside the move count and theoretical minimum.
+
 ### Cluedo v2
 
 Export [pinned v1](https://buildplay.fun/games/6621df9a-21f8-4861-975d-d28d88cdf1a4/versions/1)

@@ -2,67 +2,97 @@ const gameUI = {
   reduce(message, previous) {
     const event = message.type === 'ui_event' ? message.event : null;
     const state = event ? message.state_changed : message;
-    const v = state.view;
-    const s = {...WORDS, ...state.strings};
-    const t = (key, values = {}) => s[key].replace(/\{(\w+)\}/g, (_, arg) => String(values[arg] ?? ''));
-    const running = state.status === 'ongoing' && !v.solved;
-    const active = running && !state.replay && state.acting_for_player_index === 0;
+    const view = state.view;
+    const strings = {...WORDS, ...state.strings};
+    const t = (key, values = {}) => strings[key].replace(/\{(\w+)\}/g, (_, arg) => String(values[arg] ?? ''));
+    const setup = view.phase === 'setup';
+    const active = state.status === 'ongoing' && !view.solved && !state.replay &&
+      state.my_player_index === 0 && state.acting_for_player_index === 0;
     const scene = {labels: [], controls: [], targets: [], pieces: []};
-    const actions = new Map();
-    const x = peg => 113 + peg * 186;
-    const label = (id, text, left, y, font_size, color = '#fff0d9') =>
-      scene.labels.push({id, text, x: left, y, font_size, color});
-    const piece = (id, type, at, text) =>
-      scene.pieces.push({id, type, board: 'main', position: at, text, actions: []});
-    const control = (id, label, move) => {
-      scene.controls.push({id, kind: 'button', label});
-      if (move) actions.set(id, move);
-    };
-    const target = (id, peg, label) =>
-      scene.targets.push({id, board: 'main', position: {x: x(peg), y: 257}, aria_label: label, color: '#ebca86',
-        hit_area: {x: 0, y: 0, width: 170, height: 226}});
-    let from = previous?.moveCount === state.move_count && active ? previous.from : null;
-    let restart = previous?.moveCount === state.move_count && active && previous.restart;
+    const pegs = view.pegs ?? [[], [], []];
+    const x = peg => 84 + peg * 156;
+    const top = peg => pegs[peg][pegs[peg].length - 1];
+    const legal = (from, to) => from !== to && top(from) !== undefined &&
+      (top(to) === undefined || top(from) < top(to));
+    const canPick = peg => pegs.some((_, to) => legal(peg, to));
+    const sameTurn = active && !setup && previous?.moveCount === state.move_count;
+    let from = sameTurn ? previous.from : null;
+    let restart = sameTurn && previous.restart === true;
+    let move;
+
     if (active && event?.type === 'tap') {
-      const origin = /^from_0_([0-2])$/.exec(event.id);
-      if (origin && v.pegs?.[Number(origin[1])]?.length) from = Number(origin[1]);
-      if (event.id === 'clear') from = null;
-      if (event.id === 'confirm_restart') restart = !restart;
-    }
-    label('title', t('title'), 25, 16, 28);
-    label('status', t(v.solved ? 'hanoi_solved' : v.phase === 'setup' ? 'hanoi_choose' :
-      from === null ? 'hanoi_start' : 'hanoi_where'), 25, 58, 17, '#b5e0d4');
-    const pegs = v.pegs ?? [[], [], []];
-    for (let peg = 0; peg < 3; peg++) {
-      piece('base_' + peg, peg === from ? 'base_selected' : 'base', {x: x(peg), y: 344});
-      piece('pole_' + peg, 'pole', {x: x(peg), y: 239});
-      label('name_' + peg, t(peg === 2 ? 'hanoi_goal' : 'hanoi_peg', {n: peg + 1}),
-        x(peg) - 62, 366, 19, '#f8d68b');
-      pegs[peg].forEach((disk, level) =>
-        piece('disk_' + disk, 'disk_' + disk, {x: x(peg), y: 325 - level * 32}, String(disk)));
-    }
-    if (v.phase !== 'setup') {
-      label('moves', t('hanoi_moves', {used: v.moves, min: v.min}), 25, 405, 16);
-    }
-    if (active && v.phase === 'setup') {
-      for (let setup = 3; setup <= 5; setup++) control('setup_' + setup, t('hanoi_disks', {n: setup}), {setup});
-    } else if (active) {
-      const top = peg => pegs[peg][pegs[peg].length - 1];
-      for (let peg = 0; peg < 3; peg++) {
-        if (from !== null && peg !== from && (top(peg) === undefined || top(from) < top(peg))) {
-          const id = 'to_0_' + peg;
-          target(id, peg, t('hanoi_to', {n: peg + 1}));
-          actions.set(id, {from, to: peg});
-        } else if (top(peg) !== undefined && peg !== from) {
-          target('from_0_' + peg, peg, t('hanoi_from', {n: peg + 1}));
+      const id = event.id;
+      if (setup) {
+        const choice = /^setup_([3-5])$/.exec(id);
+        if (choice) move = {setup: Number(choice[1])};
+      } else if (restart) {
+        if (id === 'cancel_restart') restart = false;
+        if (id === 'restart') move = {setup: view.disks};
+      } else if (id === 'confirm_restart') {
+        from = null;
+        restart = true;
+      } else if (from === null) {
+        const origin = /^from_0_([0-2])$/.exec(id);
+        if (origin && canPick(Number(origin[1]))) from = Number(origin[1]);
+      } else {
+        if (id === 'clear') from = null;
+        const destination = /^to_0_([0-2])$/.exec(id);
+        if (destination && from !== null && legal(from, Number(destination[1]))) {
+          move = {from, to: Number(destination[1])};
         }
       }
-      if (from !== null) control('clear', t('hanoi_clear'));
-      if (restart) control('restart', t('hanoi_confirm'), {setup: v.disks});
-      control('confirm_restart', t(restart ? 'hanoi_cancel' : 'hanoi_restart'));
     }
-    const move = active && event?.type === 'tap' ? actions.get(event.id) : null;
-    return {scene, local_state: {moveCount: state.move_count, from, restart: restart === true},
+
+    const label = (id, text, left, y, font_size, color = '#fff0d9') =>
+      scene.labels.push({id, text, x: left, y, font_size, color});
+    const headline = view.solved ? 'hanoi_solved' : state.status === 'over' ? 'hanoi_ended' :
+      state.replay ? 'hanoi_replay' : !active ? 'hanoi_watching' :
+      setup ? 'hanoi_choose' : restart ? 'hanoi_confirm' : 'hanoi_turn';
+    const prompt = view.solved ? (view.moves === view.min ? 'hanoi_optimal' : 'hanoi_complete') :
+      !active || setup ? 'hanoi_objective' : restart ? 'hanoi_reset_note' :
+      from === null ? 'hanoi_start' : 'hanoi_where';
+    label('status', t(headline), 20, 14, 26);
+    label('prompt', t(prompt, {disk: from === null ? '' : top(from)}), 20, 49, 21, '#b5e0d4');
+
+    const piece = (id, type, peg, y, text, selected = false) => {
+      scene.pieces.push({id, type, board: 'main', position: {x: x(peg), y}, text, selected, actions: []});
+    };
+    const target = (id, peg, aria, color) =>
+      scene.targets.push({
+        id, board: 'main', position: {x: x(peg), y: 172}, aria_label: aria, color,
+        hit_area: {x: -73, y: -82, width: 146, height: 164},
+      });
+    for (let peg = 0; peg < 3; peg++) {
+      const goal = peg === 2;
+      piece('pole_' + peg, 'pole', peg, 168);
+      piece('base_' + peg, goal ? 'base_goal' : 'base', peg, 245);
+      pegs[peg].forEach((disk, level) =>
+        piece('disk_' + disk, 'disk_' + disk, peg, 228 - level * 29, String(disk),
+          from === peg && disk === top(peg)));
+      label('name_' + peg, t(goal ? 'hanoi_goal' : 'hanoi_peg', {n: peg + 1}),
+        x(peg) - 52, 260, 19, goal ? '#ffda87' : '#fff0d9');
+      if (!active || setup || restart) continue;
+      if (from === null && canPick(peg)) {
+        target('from_0_' + peg, peg, t('hanoi_from', {n: peg + 1}), '#72adc00e');
+      } else if (peg === from) {
+        target('clear', peg, t('hanoi_clear'), '#f8d68b16');
+      } else if (from !== null && legal(from, peg)) {
+        target('to_0_' + peg, peg, t('hanoi_to', {n: peg + 1}), '#b8ef5b30');
+      }
+    }
+    if (!setup) {
+      label('moves', t('hanoi_moves', {used: view.moves, min: view.min}), 20, 304, 21);
+    }
+    const control = (id, key, args) => scene.controls.push({id, kind: 'button', label: t(key, args)});
+    if (active && setup) {
+      for (let count = 3; count <= 5; count++) control('setup_' + count, 'hanoi_disks', {n: count});
+    } else if (active && restart) {
+      control('cancel_restart', 'hanoi_cancel');
+      control('restart', 'hanoi_confirm');
+    } else if (active) {
+      control('confirm_restart', 'hanoi_restart');
+    }
+    return {scene, local_state: {moveCount: state.move_count, from, restart},
       ...(move ? {make_move: move} : {})};
   },
 };

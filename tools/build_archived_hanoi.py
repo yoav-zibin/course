@@ -10,23 +10,23 @@ def main():
     source = (PACKAGES / "archived_hanoi_ui.js").read_text(encoding="utf-8")
     words = package["declarative_ui"]["strings"]
     types = {
-        "pole": {**piece("rect", 13, "#cba887"), "height": 178},
-        "base": {**piece("rect", 161, "#907159"), "height": 11},
-        "base_selected": {**piece("rect", 161, "#e8c47f"), "height": 11},
+        "pole": {**piece("rect", 13, "#cba887"), "height": 158},
+        "base": {**piece("rect", 138, "#ad8e70"), "height": 11},
+        "base_goal": {**piece("rect", 138, "#e8c47f"), "height": 11},
     }
     colors = ("#dd987f", "#efc47f", "#a8cd8f", "#80bfb5", "#a6aed9")
     for number, color in enumerate(colors, start=1):
         types[f"disk_{number}"] = {
-            **piece("rect", 29 + 24 * number, color, "#273341"),
-            "height": 28, "font_size": 17,
+            **piece("rect", 27 + 21 * number, color, "#273341"),
+            "height": 26, "font_size": 19,
         }
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 597, "height": 447},
+        "viewport": {"width": 480, "height": 344},
         "boards": [
-            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 597, "height": 447,
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 480, "height": 344,
              "color": "#273541", "line_color": "#273541"},
-            {"id": "table", "kind": "zone", "x": 16, "y": 111, "width": 565, "height": 284,
+            {"id": "table", "kind": "zone", "x": 8, "y": 81, "width": 464, "height": 213,
              "color": "#374b54", "line_color": "#688083"},
         ],
         "piece_types": types,
