@@ -3,6 +3,12 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Goita v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/b0d6e69b-00c5-4df6-ab87-9c83d241d87d/versions/2)
+as `ui.js` and apply [goita-v2.patch](goita-v2.patch) with `patch -p1 --fuzz=0`.
+The tile artwork is passive. The corresponding legal target receives the tap.
+
 ### Goita v2
 
 Export [pinned v1](https://buildplay.fun/games/b0d6e69b-00c5-4df6-ab87-9c83d241d87d/versions/1)
