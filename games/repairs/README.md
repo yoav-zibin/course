@@ -6694,3 +6694,21 @@ file and sorted two-space UTF-8 JSON. Apply
 [three-kingdoms-chess-v1.patch](three-kingdoms-chess-v1.patch) with `patch -p1`.
 The [authoring package](../declarative/three_kingdoms_chess.json) includes the
 updated turn prompts, persistent move and capture feedback, and end states.
+
+### For the Queen v2
+
+Export [pinned v1](https://buildplay.fun/games/3d04f4dc-2c38-4463-b872-6cb42e982832/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code` or
+`assets`. Export `translations.json` without synthesized English. Preserve
+the server line endings, use one final LF for the UI, and write sorted
+two-space UTF-8 JSON with one final LF. Apply
+[for-the-queen-v1.patch](for-the-queen-v1.patch) with `patch -p1`. The
+[authoring package](../declarative/for_the_queen.json) includes the repair.
+
+[Darrington Press](https://darringtonpress.com/forthequeen/) describes the
+commercial storytelling game, and [Czech Games Edition](https://www.czechgames.com/games/thats-a-question)
+documents a comparable either-or guessing game. BuildPlay keeps its own
+2–4-player variant with two rounds per subject and one point per correct
+guess or per miss for the subject. The board shows the answering and guessing
+turns, exposes both choices together, and reveals the answer and round
+points. The outcome names all players sharing first place.
