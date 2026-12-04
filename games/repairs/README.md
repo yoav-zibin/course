@@ -6739,3 +6739,11 @@ describes Colin Vout's coloring game. BuildPlay uses a 5×5 square map with
 edge adjacency and Blue opening. The board centers its tap areas, marks legal
 and blocked squares, shows the latest placement when history is available, and
 explains the loss when a player runs out of legal squares.
+
+### For the Queen v3
+
+Export `ui.js` from [pinned v2](https://buildplay.fun/games/3d04f4dc-2c38-4463-b872-6cb42e982832/versions/2)
+with LF and one final newline. Apply
+[for-the-queen-v2.patch](for-the-queen-v2.patch) with `patch -p1`.
+Score totals and round points have their own columns so long names cannot
+displace them.
