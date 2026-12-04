@@ -85,5 +85,6 @@ jobs:
             --environment preview --non-interactive --message "BuildPlay TestFlight ${GITHUB_SHA}"
           {
             printf 'Published `%s` to the iOS `testflight` channel.\n' "$GITHUB_SHA"
+            printf 'Compatible TestFlight runtime: %s\n' "$BUILDPLAY_TESTFLIGHT_RUNTIME"
             echo "Launch BuildPlay to download the update, then fully close and reopen it to apply the update."
           } >> "$GITHUB_STEP_SUMMARY"
