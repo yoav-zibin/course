@@ -9172,3 +9172,11 @@ valid reroll, and keeps the previous round visible. The computer keeps any
 pair. The [SFR starter rulebook](https://dragondice.com/daemondice/DaemonDiceStarterRules.pdf)
 describes the published tabletop game in which players build a daemon from
 thirteen specialized dice.
+
+### Demon Dice v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/86c66702-27eb-4780-b05a-01cec67250b3/versions/2)
+as `ui.js` with LF endings and one final LF. Apply
+[demon-dice-v2.patch](demon-dice-v2.patch) with `patch -p1 --fuzz=0`.
+The marked die keeps its gold face and visible numeral beneath the tap
+target's transparent fill and visible outline.
