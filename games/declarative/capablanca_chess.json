@@ -9,8 +9,8 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The archbishop (letter A) moves as a bishop or a knight, and the chancellor (letter C) as a rook or a knight. There are ten pawns a side. Castling works as in standard chess: the king lands on the c-file or the i-file, with the rook beside it. The game is drawn after 300 half-moves without a winner.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "rules": "The standard chess moves apply on the 10×8 board. Pawns may move two squares from their starting rank and may capture en passant. On the last rank, promote to a queen, rook, bishop, knight, archbishop or chancellor. The archbishop (A) moves like a bishop or knight. The chancellor (C) moves like a rook or knight. For castling, the king moves three squares, to the c- or i-file, and the rook lands beside it. The king and rook must be unmoved, the path clear, and the king may neither castle out of, through, nor into check. Checkmate wins. Stalemate, insufficient material, or reaching 300 half-moves without a winner results in a draw.",
+  "ui_instructions": "White moves first. The marks show pieces that can move. Select a piece, then choose a highlighted square. Select the same piece again or clear the selection to start over. When a pawn reaches the last rank, choose its new piece.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.</p>",
     "text": "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares."
@@ -234,7 +234,13 @@
           "over": false,
           "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 1,
+            "promo": "",
+            "to": 20,
+            "capture": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -474,7 +480,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 1,
+            "promo": "",
+            "to": 20,
+            "capture": false
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -711,7 +723,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 1,
+            "promo": "",
+            "to": 20,
+            "capture": false
+          }
         },
         "images": [
           {
@@ -1592,7 +1610,13 @@
           "over": false,
           "plies": 21,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 34,
+            "promo": "",
+            "to": 45,
+            "capture": true
+          }
         },
         "expected_turn": [
           "u2"
@@ -1712,7 +1736,14 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 34,
+            "promo": "",
+            "to": 45,
+            "capture": true
+          },
+          "check_square": 75
         },
         "expected_view_of_other": {
           "board": [
@@ -1829,7 +1860,14 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 34,
+            "promo": "",
+            "to": 45,
+            "capture": true
+          },
+          "check_square": 75
         },
         "images": [
           {
@@ -2754,7 +2792,14 @@
           "over": true,
           "plies": 45,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last_move": {
+            "from": 0,
+            "promo": "",
+            "to": 70,
+            "capture": false
+          },
+          "end_reason": "checkmate"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2851,7 +2896,15 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 0,
+            "promo": "",
+            "to": 70,
+            "capture": false
+          },
+          "end_reason": "checkmate",
+          "check_square": 78
         },
         "expected_view_of_other": {
           "board": [
@@ -2947,7 +3000,15 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 0,
+            "promo": "",
+            "to": 70,
+            "capture": false
+          },
+          "end_reason": "checkmate",
+          "check_square": 78
         },
         "images": [
           {
@@ -3748,7 +3809,14 @@
           "over": true,
           "plies": 300,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 1,
+            "promo": "",
+            "to": 20,
+            "capture": false
+          },
+          "end_reason": "move_limit"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -3845,7 +3913,14 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 1,
+            "promo": "",
+            "to": 20,
+            "capture": false
+          },
+          "end_reason": "move_limit"
         },
         "expected_view_of_other": {
           "board": [
@@ -3941,7 +4016,14 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 1,
+            "promo": "",
+            "to": 20,
+            "capture": false
+          },
+          "end_reason": "move_limit"
         },
         "images": [
           {
@@ -4744,6 +4826,61 @@
             "integer",
             "null"
           ]
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "promo",
+            "capture"
+          ],
+          "properties": {
+            "from": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "A",
+                "C",
+                "R",
+                "B",
+                "N"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "capture": {
+              "type": "boolean"
+            },
+            "rook_from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 79
+            },
+            "rook_to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 79
+            }
+          }
+        },
+        "end_reason": {
+          "enum": [
+            "checkmate",
+            "stalemate",
+            "insufficient_material",
+            "move_limit"
+          ]
         }
       },
       "required": [
@@ -4865,6 +5002,66 @@
           "maximum": 9,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "promo",
+            "capture"
+          ],
+          "properties": {
+            "from": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "A",
+                "C",
+                "R",
+                "B",
+                "N"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 79,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "capture": {
+              "type": "boolean"
+            },
+            "rook_from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 79
+            },
+            "rook_to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 79
+            }
+          }
+        },
+        "end_reason": {
+          "enum": [
+            "checkmate",
+            "stalemate",
+            "insufficient_material",
+            "move_limit"
+          ]
+        },
+        "check_square": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 79
         }
       },
       "required": [
@@ -4882,388 +5079,530 @@
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst W = 10, H = 8, BUDGET = 300;\nconst SETUP = \"rnabqkbcnr/pppppppppp/10/10/10/10/PPPPPPPPPP/RNABQKBCNR\", RAND960 = false, CASTLING_START = \"AJaj\";\nconst PAWN_DOUBLE = true, HOME0 = 1, HOME1 = 6;\nconst PROMO = [\"Q\", \"A\", \"C\", \"R\", \"B\", \"N\"], ROYAL = \"both\", FORCED_CAPTURE = false;\nconst STALEMATE_WINS = false, FLAGS = {\"grid\": false, \"cylinder\": false, \"mono\": false, \"koth\": false, \"threecheck\": false, \"extinction\": false, \"atomic\": false, \"horde\": false, \"racing\": false, \"krieg\": false};\nconst TYPES0 = \"PNBRQK\", TYPES1 = \"PNBRQK\", CENTER_SQS = [34, 35, 44, 45];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0, A: 650, C: 850, O: 300, F: 150, M: 350, W: 120 };\nfunction row(i) { return (i / W) | 0; }\nfunction col(i) { return i % W; }\nfunction idx(r, c) { return r * W + c; }\nfunction seatOf(p) { return p === \".\" ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction wrapC(c) { return FLAGS.cylinder ? ((c % W) + W) % W : c; }\nfunction onBoard(r, c) { return r >= 0 && r < H && (FLAGS.cylinder ? true : (c >= 0 && c < W)); }\n\nfunction parseSetup(s) {\n  const board = new Array(W * H).fill(\".\");\n  const rows = s.split(\"/\");\n  for (let ri = 0; ri < rows.length; ri++) {\n    const r = H - 1 - ri;\n    let c = 0;\n    for (const ch of rows[ri]) {\n      if (ch >= \"0\" && ch <= \"9\") { c += Number(ch); continue; }\n      board[idx(r, c)] = ch;\n      c++;\n    }\n  }\n  return board;\n}\nfunction arrangement960(id) {\n  let n = id;\n  const files = new Array(8).fill(\"\");\n  const light = [1, 3, 5, 7], dark = [0, 2, 4, 6];\n  files[light[n % 4]] = \"B\"; n = (n / 4) | 0;\n  files[dark[n % 4]] = \"B\"; n = (n / 4) | 0;\n  const free = () => files.map((v, i) => (v === \"\" ? i : -1)).filter((i) => i >= 0);\n  files[free()[n % 6]] = \"Q\"; n = (n / 6) | 0;\n  const pairs = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]];\n  const f5 = free();\n  files[f5[pairs[n][0]]] = \"N\";\n  files[f5[pairs[n][1]]] = \"N\";\n  const f3 = free();\n  files[f3[0]] = \"R\"; files[f3[1]] = \"K\"; files[f3[2]] = \"R\";\n  return files;\n}\nfunction startPosition(ctx) {\n  if (!RAND960) return { board: parseSetup(SETUP), castling: CASTLING_START };\n  const id = Math.floor(ctx.random() * 960);\n  const files = arrangement960(id);\n  let back = \"\", rights = \"\";\n  for (let c = 0; c < 8; c++) {\n    back += files[c];\n    if (files[c] === \"R\") rights += \"ABCDEFGH\"[c];\n  }\n  const setupStr = back.toLowerCase() + \"/pppppppp/8/8/8/8/PPPPPPPP/\" + back;\n  return { board: parseSetup(setupStr), castling: rights + rights.toLowerCase() };\n}\nfunction originsOf(board) { return board.map((_, i) => (row(i) + col(i)) % 2); }\nfunction kingSq(board, seat) {\n  const k = seat === 0 ? \"K\" : \"k\";\n  return board.indexOf(k);\n}\nfunction countPieces(board, seat) {\n  let n = 0;\n  for (const p of board) if (seatOf(p) === seat) n++;\n  return n;\n}\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\n\nfunction attacked(board, sq, by) {\n  const r = row(sq), c = col(sq);\n  const pdir = by === 0 ? 1 : -1;\n  const pr = r - pdir;\n  if (pr >= 0 && pr < H) {\n    for (const dc of [-1, 1]) {\n      const cc = wrapC(c + dc);\n      if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n      if (board[idx(pr, cc)] === (by === 0 ? \"P\" : \"p\")) return true;\n    }\n  }\n  const leaps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];\n  for (const [dr, dc] of leaps) {\n    const rr = r + dr, cc = wrapC(c + dc);\n    if (rr < 0 || rr >= H) continue;\n    if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n    const lp = board[idx(rr, cc)];\n    if (seatOf(lp) === by && \"NAC\".includes(typeOf(lp))) return true;\n  }\n  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {\n    if (!dr && !dc) continue;\n    const rr = r + dr, cc = wrapC(c + dc);\n    if (rr < 0 || rr >= H) continue;\n    if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n    const ap = board[idx(rr, cc)];\n    if (seatOf(ap) === by) {\n      const at = typeOf(ap);\n      const diag = dr !== 0 && dc !== 0;\n      if (at === \"K\" || at === \"M\" || (at === \"F\" && diag) || (at === \"W\" && !diag)) return true;\n    }\n  }\n  const rays = [\n    [[-1, -1], [-1, 1], [1, -1], [1, 1], \"BQAO\"],\n    [[-1, 0], [1, 0], [0, -1], [0, 1], \"RQC\"],\n  ];\n  for (const group of rays) {\n    const types = group[group.length - 1];\n    for (let gi = 0; gi < 4; gi++) {\n      const [dr, dc] = group[gi];\n      let rr = r + dr, cc = c + dc;\n      let steps = 0;\n      while (rr >= 0 && rr < H && steps < W + H) {\n        const c2 = wrapC(cc);\n        if (!FLAGS.cylinder && (c2 < 0 || c2 >= W)) break;\n        const p = board[idx(rr, c2)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        rr += dr; cc += dc; steps++;\n      }\n    }\n  }\n  return false;\n}\n\nfunction castleMoves(board, state, seat) {\n  if (FLAGS.mono) return [];\n  if (!(ROYAL === \"both\" || (ROYAL === \"black\" && seat === 1))) return [];\n  const letters = state.castling.split(\"\").filter((ch) => seat === 0 ? (ch >= \"A\" && ch <= \"J\") : (ch >= \"a\" && ch <= \"j\"));\n  if (!letters.length) return [];\n  const ksq = kingSq(board, seat);\n  if (ksq < 0) return [];\n  const home = seat === 0 ? 0 : H - 1;\n  if (row(ksq) !== home) return [];\n  const out = [];\n  for (const ch of letters) {\n    const rf = \"abcdefghij\".indexOf(ch.toLowerCase());\n    const rsq = idx(home, rf);\n    if (board[rsq] !== (seat === 0 ? \"R\" : \"r\")) continue;\n    const kingside = rf > col(ksq);\n    const kFin = idx(home, kingside ? W - 2 : 2);\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let ok = true;\n    const lo = Math.min(ksq, kFin), hi = Math.max(ksq, kFin);\n    for (let s = lo; s <= hi && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    const lo2 = Math.min(rsq, rFin), hi2 = Math.max(rsq, rFin);\n    for (let s = lo2; s <= hi2 && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    if (!ok) continue;\n    const step = kFin > ksq ? 1 : -1;\n    let s = ksq;\n    while (true) {\n      if (attacked(board, s, 1 - seat)) { ok = false; break; }\n      if (s === kFin) break;\n      s += step;\n    }\n    if (ok) out.push({ from: ksq, to: kFin, promo: \"\" });\n  }\n  return out;\n}\n\nfunction pseudoMoves(board, state, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < board.length; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p), r = row(i), c = col(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? 1 : -1;\n      const last = seat === 0 ? H - 1 : 0;\n      const home = seat === 0 ? HOME0 : HOME1;\n      const oneR = r + dir;\n      if (oneR >= 0 && oneR < H && board[idx(oneR, c)] === \".\") {\n        if (oneR === last) { for (const pr of PROMO) push(i, idx(oneR, c), pr); }\n        else push(i, idx(oneR, c));\n        const twoR = r + 2 * dir;\n        if (PAWN_DOUBLE && r === home && board[idx(twoR, c)] === \".\") push(i, idx(twoR, c));\n      }\n      for (const dc of [-1, 1]) {\n        const cc = wrapC(c + dc), rr = r + dir;\n        if (rr < 0 || rr >= H) continue;\n        if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n        const j = idx(rr, cc);\n        const target = board[j];\n        if (seatOf(target) === enemy) {\n          if (rr === last) { for (const pr of PROMO) push(i, j, pr); }\n          else push(i, j);\n        } else if (state.ep === j && target === \".\") {\n          push(i, j);\n        }\n      }\n    } else if (t === \"N\" || t === \"K\" || t === \"A\" || t === \"C\" || t === \"F\" || t === \"M\" || t === \"W\") {\n      const leaps = t === \"N\" || t === \"A\" || t === \"C\"\n        ? [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]\n        : t === \"F\" ? [[-1, -1], [-1, 1], [1, -1], [1, 1]]\n        : t === \"W\" ? [[-1, 0], [1, 0], [0, -1], [0, 1]]\n        : [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\n      for (const [dr, dc] of leaps) {\n        const rr = r + dr, cc = wrapC(c + dc);\n        if (rr < 0 || rr >= H) continue;\n        if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n      if (t === \"A\" || t === \"C\") {\n        const dirs = t === \"A\" ? [[-1, -1], [-1, 1], [1, -1], [1, 1]] : [[-1, 0], [1, 0], [0, -1], [0, 1]];\n        for (const [dr, dc] of dirs) {\n          let rr = r + dr, cc = c + dc, steps = 0;\n          while (rr >= 0 && rr < H && steps < W + H) {\n            const c2 = wrapC(cc);\n            if (!FLAGS.cylinder && (c2 < 0 || c2 >= W)) break;\n            const j = idx(rr, c2);\n            const target = board[j];\n            if (target === \".\") push(i, j);\n            else { if (seatOf(target) === enemy) push(i, j); break; }\n            rr += dr; cc += dc; steps++;\n          }\n        }\n      }\n    } else {\n      const dirs = [];\n      if (t === \"B\" || t === \"Q\" || t === \"O\") dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n      if (t === \"R\" || t === \"Q\") dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);\n      for (const [dr, dc] of dirs) {\n        let rr = r + dr, cc = c + dc, steps = 0;\n        while (rr >= 0 && rr < H && steps < W + H) {\n          const c2 = wrapC(cc);\n          if (!FLAGS.cylinder && (c2 < 0 || c2 >= W)) break;\n          const j = idx(rr, c2);\n          const target = board[j];\n          if (target === \".\") push(i, j);\n          else { if (seatOf(target) === enemy) push(i, j); break; }\n          if (FLAGS.cylinder && j === i) break;\n          rr += dr; cc += dc; steps++;\n        }\n      }\n    }\n  }\n  for (const m of castleMoves(board, state, seat)) out.push(m);\n  return out;\n}\n\nfunction applyOnBoard(board, state, seat, move) {\n  const b = board.slice();\n  const origin = state.origin.slice();\n  const piece = b[move.from];\n  const t = typeOf(piece);\n  const info = { captured: \".\", castle: false, exploded: [] };\n  const castles = (t === \"K\") ? castleMoves(board, state, seat) : [];\n  const castle = castles.find((m) => m.from === move.from && m.to === move.to);\n  if (castle) {\n    info.castle = true;\n    const home = seat === 0 ? 0 : H - 1;\n    const kingside = col(move.to) > 3;\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let rsq = -1;\n    for (let cc = 0; cc < W; cc++) {\n      const s = idx(home, cc);\n      if (b[s] === (seat === 0 ? \"R\" : \"r\") && ((cc > col(move.from)) === kingside)) {\n        if (kingside ? (rsq < 0 || cc < col(rsq)) : (rsq < 0 || cc > col(rsq))) rsq = s;\n      }\n    }\n    const rook = b[rsq];\n    b[move.from] = \".\"; b[rsq] = \".\";\n    b[move.to] = piece; b[rFin] = rook;\n    const oFrom = origin[move.from], oRook = origin[rsq];\n    origin[move.to] = oFrom; origin[rFin] = oRook;\n    origin[move.from] = (row(move.from) + col(move.from)) % 2;\n    if (rsq !== move.to && rsq !== move.from) origin[rsq] = (row(rsq) + col(rsq)) % 2;\n    return { board: b, origin, info };\n  }\n  let capturedSq = move.to;\n  info.captured = b[move.to];\n  if (t === \"P\" && state.ep === move.to && b[move.to] === \".\" && col(move.to) !== col(move.from)) {\n    capturedSq = idx(row(move.from), col(move.to));\n    info.captured = b[capturedSq];\n    b[capturedSq] = \".\";\n  }\n  b[move.from] = \".\";\n  origin[move.to] = origin[move.from];\n  origin[move.from] = (row(move.from) + col(move.from)) % 2;\n  if (FLAGS.atomic && info.captured !== \".\") {\n    const blast = [move.to];\n    const r = row(move.to), c = col(move.to);\n    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {\n      const rr = r + dr, cc = c + dc;\n      if (rr >= 0 && rr < H && cc >= 0 && cc < W) blast.push(idx(rr, cc));\n    }\n    for (const s of blast) {\n      const p = b[s];\n      if (s === move.to || (p !== \".\" && typeOf(p) !== \"P\")) {\n        if (p !== \".\") info.exploded.push(s);\n        b[s] = \".\";\n        origin[s] = (row(s) + col(s)) % 2;\n      }\n    }\n    info.exploded.push(move.to);\n    return { board: b, origin, info };\n  }\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return { board: b, origin, info };\n}\n\nfunction isCapture(board, state, move) {\n  if (board[move.to] !== \".\") return true;\n  const t = typeOf(board[move.from]);\n  return t === \"P\" && state.ep === move.to && col(move.to) !== col(move.from);\n}\n\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat, board = state.board;\n  let moves = pseudoMoves(board, state, seat);\n  if (FLAGS.grid) {\n    moves = moves.filter((m) =>\n      ((row(m.from) / 2) | 0) !== ((row(m.to) / 2) | 0) || ((col(m.from) / 2) | 0) !== ((col(m.to) / 2) | 0));\n  }\n  if (FLAGS.mono) {\n    moves = moves.filter((m) => (row(m.to) + col(m.to)) % 2 === state.origin[m.from]);\n  }\n  if (FLAGS.racing) {\n    moves = moves.filter((m) => typeOf(board[m.to]) !== \"K\");\n    moves = moves.filter((m) => {\n      const r = applyOnBoard(board, state, seat, m);\n      const ek = kingSq(r.board, 1 - seat);\n      return ek < 0 || !attacked(r.board, ek, seat);\n    });\n  }\n  if (FORCED_CAPTURE) {\n    const caps = moves.filter((m) => isCapture(board, state, m));\n    if (caps.length) moves = caps;\n  }\n  const royalApplies = ROYAL === \"both\" || (ROYAL === \"black\" && seat === 1);\n  if (royalApplies) {\n    moves = moves.filter((m) => {\n      const r = applyOnBoard(board, state, seat, m);\n      const k = kingSq(r.board, seat);\n      return k >= 0 && !attacked(r.board, k, 1 - seat);\n    });\n  }\n  if (FLAGS.atomic) {\n    moves = moves.filter((m) => {\n      const r = applyOnBoard(board, state, seat, m);\n      return kingSq(r.board, seat) >= 0;\n    });\n  }\n  return moves;\n}\n\nfunction rightsAfter(state, seat, move, boardBefore) {\n  let rights = state.castling;\n  const piece = boardBefore[move.from];\n  const drop = (ch) => { rights = rights.split(\"\").filter((x) => x !== ch).join(\"\"); };\n  if (typeOf(piece) === \"K\") {\n    for (const ch of rights.slice()) {\n      const isUpper = ch === ch.toUpperCase();\n      if ((seat === 0 && isUpper) || (seat === 1 && !isUpper)) drop(ch);\n    }\n  }\n  const homes = [];\n  for (const ch of state.castling) {\n    const isUpper = ch === ch.toUpperCase();\n    const s = isUpper ? 0 : 1;\n    homes.push([idx(s === 0 ? 0 : H - 1, \"abcdefghij\".indexOf(ch.toLowerCase())), ch]);\n  }\n  for (const [sq, ch] of homes) {\n    if (move.from === sq || move.to === sq) drop(ch);\n  }\n  return rights;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const start = startPosition(ctx);\n    const state = {\n      board: start.board, origin: originsOf(start.board), seat: 0,\n      castling: start.castling, ep: null, checks: [0, 0], flag: -1,\n      winner: null, over: false, draw: false, plies: 0,\n    };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const applied = applyOnBoard(state.board, state, seat, found);\n    const nb = applied.board;\n    const mover = seat, opp = 1 - seat;\n    let ep = null;\n    const piece = state.board[found.from];\n    if (typeOf(piece) === \"P\" && Math.abs(row(found.to) - row(found.from)) === 2) {\n      ep = idx((row(found.to) + row(found.from)) / 2, col(found.from));\n    }\n    const checks = state.checks.slice();\n    let winner = null, draw = false, flag = state.flag;\n    const oppKing = kingSq(nb, opp);\n    const givesCheck = oppKing >= 0 && attacked(nb, oppKing, mover);\n    if (FLAGS.threecheck && givesCheck) checks[mover]++;\n    if (FLAGS.atomic && applied.info.captured !== \".\") {\n      if (kingSq(nb, opp) < 0) winner = mover;\n    } else if (FORCED_CAPTURE) {\n      if (countPieces(nb, opp) === 0) winner = opp;\n    } else if (FLAGS.extinction) {\n      const types = opp === 0 ? TYPES0 : TYPES1;\n      for (const t of types) {\n        let n = 0;\n        for (const p of nb) if (seatOf(p) === opp && typeOf(p) === t) n++;\n        if (n === 0) { winner = mover; break; }\n      }\n    }\n    if (winner === null && FLAGS.horde && countPieces(nb, 0) === 0) winner = 1;\n    if (winner === null && FLAGS.koth && CENTER_SQS.includes(kingSq(nb, mover))) winner = mover;\n    if (winner === null && FLAGS.threecheck && checks[mover] >= 3) winner = mover;\n    if (FLAGS.racing) {\n      const mk = kingSq(nb, mover);\n      const goal = mover === 0 ? H - 1 : 0;\n      if (state.flag === 0 && mover === 1) {\n        if (row(mk) === goal) draw = true; else winner = 0;\n      } else if (row(mk) === goal) {\n        if (mover === 1) winner = 1;\n        else flag = 0;\n      }\n    }\n    const plies = state.plies + 1;\n    const next = {\n      board: nb, origin: applied.origin, seat: opp,\n      castling: rightsAfter(state, seat, found, state.board), ep,\n      checks, flag, winner: null, over: false, draw: false, plies,\n    };\n    if (winner !== null) {\n      next.over = true; next.winner = winner;\n      return { state: next, turn: null, payouts: settle(ctx.players[winner].id, ctx) };\n    }\n    if (draw) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    const oppMoves = legalMoves(next);\n    if (oppMoves.length === 0) {\n      next.over = true;\n      const oppRoyal = ROYAL === \"both\" || (ROYAL === \"black\" && opp === 1);\n      const ok = kingSq(nb, opp);\n      if (oppRoyal && ok >= 0 && attacked(nb, ok, mover)) {\n        next.winner = mover;\n        return { state: next, turn: null, payouts: settle(playerId, ctx) };\n      }\n      if (STALEMATE_WINS) {\n        next.winner = opp;\n        return { state: next, turn: null, payouts: settle(ctx.players[opp].id, ctx) };\n      }\n      next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    if (countPieces(nb, 0) + countPieces(nb, 1) === 2 && !FLAGS.horde && !FLAGS.racing && ROYAL !== \"none\") {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[opp].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const r = applyOnBoard(state.board, state, seat, m);\n      let score = hashStr(JSON.stringify(r.board) + \"|\" + playerId) % 13;\n      if (FLAGS.racing) {\n        const mk = kingSq(r.board, seat);\n        const goal = seat === 0 ? H - 1 : 0;\n        score += (seat === 0 ? row(mk) : H - 1 - row(mk)) * 500;\n        if (row(mk) === goal) score += 100000;\n      } else if (FORCED_CAPTURE) {\n        score += (material(r.board, 1 - seat) - material(r.board, seat)) * 2 + (r.info.captured !== \".\" ? 50 : 0);\n      } else {\n        score += (material(r.board, seat) - material(r.board, 1 - seat)) * 2;\n        if (FLAGS.koth && CENTER_SQS.includes(kingSq(r.board, seat))) score += 100000;\n        if (FLAGS.atomic && r.info.captured !== \".\") score += r.info.exploded.length * 60;\n      }\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (FLAGS.krieg && seat >= 0) {\n      const masked = state.board.map((p) => (p === \".\" || seatOf(p) === seat) ? p : \".\");\n      let options = [];\n      if (seat === state.seat && !state.over) {\n        const mstate = Object.assign({}, state, { board: masked, ep: null });\n        options = legalMoves(mstate);\n        const pawn = seat === 0 ? \"P\" : \"p\";\n        const dir = seat === 0 ? 1 : -1;\n        const last = seat === 0 ? H - 1 : 0;\n        for (let i = 0; i < masked.length; i++) {\n          if (masked[i] !== pawn) continue;\n          for (const dc of [-1, 1]) {\n            const rr = row(i) + dir, cc = col(i) + dc;\n            if (rr < 0 || rr >= H || cc < 0 || cc >= W) continue;\n            const j = idx(rr, cc);\n            if (masked[j] !== \".\") continue;\n            if (rr === last) { for (const pr of PROMO) options.push({ from: i, to: j, promo: pr }); }\n            else options.push({ from: i, to: j, promo: \"\" });\n          }\n        }\n      }\n      const k = kingSq(state.board, seat);\n      return {\n        board: masked,\n        seat: state.seat,\n        your_seat: seat,\n        winner: state.winner,\n        winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n        over: state.over,\n        draw: state.draw,\n        plies_left: BUDGET - state.plies,\n        checks: state.checks,\n        in_check: k >= 0 && attacked(state.board, k, 1 - seat),\n        options,\n      };\n    }\n    const view = {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      checks: state.checks,\n      options: legalMoves(state),\n    };\n    if (FLAGS.krieg) view.in_check = false;\n    return view;\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst W = 10, H = 8, BUDGET = 300;\nconst SETUP = \"rnabqkbcnr/pppppppppp/10/10/10/10/PPPPPPPPPP/RNABQKBCNR\", RAND960 = false, CASTLING_START = \"AJaj\";\nconst PAWN_DOUBLE = true, HOME0 = 1, HOME1 = 6;\nconst PROMO = [\"Q\", \"A\", \"C\", \"R\", \"B\", \"N\"], ROYAL = \"both\", FORCED_CAPTURE = false;\nconst STALEMATE_WINS = false, FLAGS = {\"grid\": false, \"cylinder\": false, \"mono\": false, \"koth\": false, \"threecheck\": false, \"extinction\": false, \"atomic\": false, \"horde\": false, \"racing\": false, \"krieg\": false};\nconst TYPES0 = \"PNBRQK\", TYPES1 = \"PNBRQK\", CENTER_SQS = [34, 35, 44, 45];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0, A: 650, C: 850, O: 300, F: 150, M: 350, W: 120 };\nfunction row(i) { return (i / W) | 0; }\nfunction col(i) { return i % W; }\nfunction idx(r, c) { return r * W + c; }\nfunction seatOf(p) { return p === \".\" ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction wrapC(c) { return FLAGS.cylinder ? ((c % W) + W) % W : c; }\nfunction onBoard(r, c) { return r >= 0 && r < H && (FLAGS.cylinder ? true : (c >= 0 && c < W)); }\n\nfunction parseSetup(s) {\n  const board = new Array(W * H).fill(\".\");\n  const rows = s.split(\"/\");\n  for (let ri = 0; ri < rows.length; ri++) {\n    const r = H - 1 - ri;\n    let c = 0;\n    for (const ch of rows[ri]) {\n      if (ch >= \"0\" && ch <= \"9\") { c += Number(ch); continue; }\n      board[idx(r, c)] = ch;\n      c++;\n    }\n  }\n  return board;\n}\nfunction arrangement960(id) {\n  let n = id;\n  const files = new Array(8).fill(\"\");\n  const light = [1, 3, 5, 7], dark = [0, 2, 4, 6];\n  files[light[n % 4]] = \"B\"; n = (n / 4) | 0;\n  files[dark[n % 4]] = \"B\"; n = (n / 4) | 0;\n  const free = () => files.map((v, i) => (v === \"\" ? i : -1)).filter((i) => i >= 0);\n  files[free()[n % 6]] = \"Q\"; n = (n / 6) | 0;\n  const pairs = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]];\n  const f5 = free();\n  files[f5[pairs[n][0]]] = \"N\";\n  files[f5[pairs[n][1]]] = \"N\";\n  const f3 = free();\n  files[f3[0]] = \"R\"; files[f3[1]] = \"K\"; files[f3[2]] = \"R\";\n  return files;\n}\nfunction startPosition(ctx) {\n  if (!RAND960) return { board: parseSetup(SETUP), castling: CASTLING_START };\n  const id = Math.floor(ctx.random() * 960);\n  const files = arrangement960(id);\n  let back = \"\", rights = \"\";\n  for (let c = 0; c < 8; c++) {\n    back += files[c];\n    if (files[c] === \"R\") rights += \"ABCDEFGH\"[c];\n  }\n  const setupStr = back.toLowerCase() + \"/pppppppp/8/8/8/8/PPPPPPPP/\" + back;\n  return { board: parseSetup(setupStr), castling: rights + rights.toLowerCase() };\n}\nfunction originsOf(board) { return board.map((_, i) => (row(i) + col(i)) % 2); }\nfunction kingSq(board, seat) {\n  const k = seat === 0 ? \"K\" : \"k\";\n  return board.indexOf(k);\n}\nfunction countPieces(board, seat) {\n  let n = 0;\n  for (const p of board) if (seatOf(p) === seat) n++;\n  return n;\n}\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\n\nfunction attacked(board, sq, by) {\n  const r = row(sq), c = col(sq);\n  const pdir = by === 0 ? 1 : -1;\n  const pr = r - pdir;\n  if (pr >= 0 && pr < H) {\n    for (const dc of [-1, 1]) {\n      const cc = wrapC(c + dc);\n      if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n      if (board[idx(pr, cc)] === (by === 0 ? \"P\" : \"p\")) return true;\n    }\n  }\n  const leaps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];\n  for (const [dr, dc] of leaps) {\n    const rr = r + dr, cc = wrapC(c + dc);\n    if (rr < 0 || rr >= H) continue;\n    if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n    const lp = board[idx(rr, cc)];\n    if (seatOf(lp) === by && \"NAC\".includes(typeOf(lp))) return true;\n  }\n  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {\n    if (!dr && !dc) continue;\n    const rr = r + dr, cc = wrapC(c + dc);\n    if (rr < 0 || rr >= H) continue;\n    if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n    const ap = board[idx(rr, cc)];\n    if (seatOf(ap) === by) {\n      const at = typeOf(ap);\n      const diag = dr !== 0 && dc !== 0;\n      if (at === \"K\" || at === \"M\" || (at === \"F\" && diag) || (at === \"W\" && !diag)) return true;\n    }\n  }\n  const rays = [\n    [[-1, -1], [-1, 1], [1, -1], [1, 1], \"BQAO\"],\n    [[-1, 0], [1, 0], [0, -1], [0, 1], \"RQC\"],\n  ];\n  for (const group of rays) {\n    const types = group[group.length - 1];\n    for (let gi = 0; gi < 4; gi++) {\n      const [dr, dc] = group[gi];\n      let rr = r + dr, cc = c + dc;\n      let steps = 0;\n      while (rr >= 0 && rr < H && steps < W + H) {\n        const c2 = wrapC(cc);\n        if (!FLAGS.cylinder && (c2 < 0 || c2 >= W)) break;\n        const p = board[idx(rr, c2)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        rr += dr; cc += dc; steps++;\n      }\n    }\n  }\n  return false;\n}\n\n// These material configurations cannot produce checkmate on the 10×8 board.\nfunction hasInsufficientMaterial(board) {\n  const minors = [];\n  for (const [square, piece] of board.entries()) {\n    const type = typeOf(piece);\n    if (type === \".\" || type === \"K\") continue;\n    if (type !== \"B\" && type !== \"N\") return false;\n    minors.push({ type, color: (row(square) + col(square)) % 2 });\n  }\n  return minors.length <= 1 ||\n    minors.every(({ type, color }) => type === \"B\" && color === minors[0].color);\n}\n\nfunction castleMoves(board, state, seat) {\n  if (FLAGS.mono) return [];\n  if (!(ROYAL === \"both\" || (ROYAL === \"black\" && seat === 1))) return [];\n  const letters = state.castling.split(\"\").filter((ch) => seat === 0 ? (ch >= \"A\" && ch <= \"J\") : (ch >= \"a\" && ch <= \"j\"));\n  if (!letters.length) return [];\n  const ksq = kingSq(board, seat);\n  if (ksq < 0) return [];\n  const home = seat === 0 ? 0 : H - 1;\n  if (row(ksq) !== home) return [];\n  const out = [];\n  for (const ch of letters) {\n    const rf = \"abcdefghij\".indexOf(ch.toLowerCase());\n    const rsq = idx(home, rf);\n    if (board[rsq] !== (seat === 0 ? \"R\" : \"r\")) continue;\n    const kingside = rf > col(ksq);\n    const kFin = idx(home, kingside ? W - 2 : 2);\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let ok = true;\n    const lo = Math.min(ksq, kFin), hi = Math.max(ksq, kFin);\n    for (let s = lo; s <= hi && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    const lo2 = Math.min(rsq, rFin), hi2 = Math.max(rsq, rFin);\n    for (let s = lo2; s <= hi2 && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    if (!ok) continue;\n    const step = kFin > ksq ? 1 : -1;\n    let s = ksq;\n    while (true) {\n      if (attacked(board, s, 1 - seat)) { ok = false; break; }\n      if (s === kFin) break;\n      s += step;\n    }\n    if (ok) out.push({ from: ksq, to: kFin, promo: \"\" });\n  }\n  return out;\n}\n\nfunction pseudoMoves(board, state, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < board.length; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p), r = row(i), c = col(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? 1 : -1;\n      const last = seat === 0 ? H - 1 : 0;\n      const home = seat === 0 ? HOME0 : HOME1;\n      const oneR = r + dir;\n      if (oneR >= 0 && oneR < H && board[idx(oneR, c)] === \".\") {\n        if (oneR === last) { for (const pr of PROMO) push(i, idx(oneR, c), pr); }\n        else push(i, idx(oneR, c));\n        const twoR = r + 2 * dir;\n        if (PAWN_DOUBLE && r === home && board[idx(twoR, c)] === \".\") push(i, idx(twoR, c));\n      }\n      for (const dc of [-1, 1]) {\n        const cc = wrapC(c + dc), rr = r + dir;\n        if (rr < 0 || rr >= H) continue;\n        if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n        const j = idx(rr, cc);\n        const target = board[j];\n        if (seatOf(target) === enemy) {\n          if (rr === last) { for (const pr of PROMO) push(i, j, pr); }\n          else push(i, j);\n        } else if (state.ep === j && target === \".\") {\n          push(i, j);\n        }\n      }\n    } else if (t === \"N\" || t === \"K\" || t === \"A\" || t === \"C\" || t === \"F\" || t === \"M\" || t === \"W\") {\n      const leaps = t === \"N\" || t === \"A\" || t === \"C\"\n        ? [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]\n        : t === \"F\" ? [[-1, -1], [-1, 1], [1, -1], [1, 1]]\n        : t === \"W\" ? [[-1, 0], [1, 0], [0, -1], [0, 1]]\n        : [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\n      for (const [dr, dc] of leaps) {\n        const rr = r + dr, cc = wrapC(c + dc);\n        if (rr < 0 || rr >= H) continue;\n        if (!FLAGS.cylinder && (cc < 0 || cc >= W)) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n      if (t === \"A\" || t === \"C\") {\n        const dirs = t === \"A\" ? [[-1, -1], [-1, 1], [1, -1], [1, 1]] : [[-1, 0], [1, 0], [0, -1], [0, 1]];\n        for (const [dr, dc] of dirs) {\n          let rr = r + dr, cc = c + dc, steps = 0;\n          while (rr >= 0 && rr < H && steps < W + H) {\n            const c2 = wrapC(cc);\n            if (!FLAGS.cylinder && (c2 < 0 || c2 >= W)) break;\n            const j = idx(rr, c2);\n            const target = board[j];\n            if (target === \".\") push(i, j);\n            else { if (seatOf(target) === enemy) push(i, j); break; }\n            rr += dr; cc += dc; steps++;\n          }\n        }\n      }\n    } else {\n      const dirs = [];\n      if (t === \"B\" || t === \"Q\" || t === \"O\") dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n      if (t === \"R\" || t === \"Q\") dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);\n      for (const [dr, dc] of dirs) {\n        let rr = r + dr, cc = c + dc, steps = 0;\n        while (rr >= 0 && rr < H && steps < W + H) {\n          const c2 = wrapC(cc);\n          if (!FLAGS.cylinder && (c2 < 0 || c2 >= W)) break;\n          const j = idx(rr, c2);\n          const target = board[j];\n          if (target === \".\") push(i, j);\n          else { if (seatOf(target) === enemy) push(i, j); break; }\n          if (FLAGS.cylinder && j === i) break;\n          rr += dr; cc += dc; steps++;\n        }\n      }\n    }\n  }\n  for (const m of castleMoves(board, state, seat)) out.push(m);\n  return out;\n}\n\nfunction applyOnBoard(board, state, seat, move) {\n  const b = board.slice();\n  const origin = state.origin.slice();\n  const piece = b[move.from];\n  const t = typeOf(piece);\n  const info = { captured: \".\", castle: false, exploded: [] };\n  const castles = (t === \"K\") ? castleMoves(board, state, seat) : [];\n  const castle = castles.find((m) => m.from === move.from && m.to === move.to);\n  if (castle) {\n    info.castle = true;\n    const home = seat === 0 ? 0 : H - 1;\n    const kingside = col(move.to) > 3;\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let rsq = -1;\n    for (let cc = 0; cc < W; cc++) {\n      const s = idx(home, cc);\n      if (b[s] === (seat === 0 ? \"R\" : \"r\") && ((cc > col(move.from)) === kingside)) {\n        if (kingside ? (rsq < 0 || cc < col(rsq)) : (rsq < 0 || cc > col(rsq))) rsq = s;\n      }\n    }\n    info.rook_from = rsq;\n    info.rook_to = rFin;\n    const rook = b[rsq];\n    b[move.from] = \".\"; b[rsq] = \".\";\n    b[move.to] = piece; b[rFin] = rook;\n    const oFrom = origin[move.from], oRook = origin[rsq];\n    origin[move.to] = oFrom; origin[rFin] = oRook;\n    origin[move.from] = (row(move.from) + col(move.from)) % 2;\n    if (rsq !== move.to && rsq !== move.from) origin[rsq] = (row(rsq) + col(rsq)) % 2;\n    return { board: b, origin, info };\n  }\n  let capturedSq = move.to;\n  info.captured = b[move.to];\n  if (t === \"P\" && state.ep === move.to && b[move.to] === \".\" && col(move.to) !== col(move.from)) {\n    capturedSq = idx(row(move.from), col(move.to));\n    info.captured = b[capturedSq];\n    b[capturedSq] = \".\";\n  }\n  b[move.from] = \".\";\n  origin[move.to] = origin[move.from];\n  origin[move.from] = (row(move.from) + col(move.from)) % 2;\n  if (FLAGS.atomic && info.captured !== \".\") {\n    const blast = [move.to];\n    const r = row(move.to), c = col(move.to);\n    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {\n      const rr = r + dr, cc = c + dc;\n      if (rr >= 0 && rr < H && cc >= 0 && cc < W) blast.push(idx(rr, cc));\n    }\n    for (const s of blast) {\n      const p = b[s];\n      if (s === move.to || (p !== \".\" && typeOf(p) !== \"P\")) {\n        if (p !== \".\") info.exploded.push(s);\n        b[s] = \".\";\n        origin[s] = (row(s) + col(s)) % 2;\n      }\n    }\n    info.exploded.push(move.to);\n    return { board: b, origin, info };\n  }\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return { board: b, origin, info };\n}\n\nfunction isCapture(board, state, move) {\n  if (board[move.to] !== \".\") return true;\n  const t = typeOf(board[move.from]);\n  return t === \"P\" && state.ep === move.to && col(move.to) !== col(move.from);\n}\n\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat, board = state.board;\n  let moves = pseudoMoves(board, state, seat);\n  if (FLAGS.grid) {\n    moves = moves.filter((m) =>\n      ((row(m.from) / 2) | 0) !== ((row(m.to) / 2) | 0) || ((col(m.from) / 2) | 0) !== ((col(m.to) / 2) | 0));\n  }\n  if (FLAGS.mono) {\n    moves = moves.filter((m) => (row(m.to) + col(m.to)) % 2 === state.origin[m.from]);\n  }\n  if (FLAGS.racing) {\n    moves = moves.filter((m) => typeOf(board[m.to]) !== \"K\");\n    moves = moves.filter((m) => {\n      const r = applyOnBoard(board, state, seat, m);\n      const ek = kingSq(r.board, 1 - seat);\n      return ek < 0 || !attacked(r.board, ek, seat);\n    });\n  }\n  if (FORCED_CAPTURE) {\n    const caps = moves.filter((m) => isCapture(board, state, m));\n    if (caps.length) moves = caps;\n  }\n  const royalApplies = ROYAL === \"both\" || (ROYAL === \"black\" && seat === 1);\n  if (royalApplies) {\n    moves = moves.filter((m) => {\n      if (typeOf(board[m.to]) === \"K\") return false;\n      const r = applyOnBoard(board, state, seat, m);\n      const k = kingSq(r.board, seat);\n      return k >= 0 && !attacked(r.board, k, 1 - seat);\n    });\n  }\n  if (FLAGS.atomic) {\n    moves = moves.filter((m) => {\n      const r = applyOnBoard(board, state, seat, m);\n      return kingSq(r.board, seat) >= 0;\n    });\n  }\n  return moves;\n}\n\nfunction rightsAfter(state, seat, move, boardBefore) {\n  let rights = state.castling;\n  const piece = boardBefore[move.from];\n  const drop = (ch) => { rights = rights.split(\"\").filter((x) => x !== ch).join(\"\"); };\n  if (typeOf(piece) === \"K\") {\n    for (const ch of rights.slice()) {\n      const isUpper = ch === ch.toUpperCase();\n      if ((seat === 0 && isUpper) || (seat === 1 && !isUpper)) drop(ch);\n    }\n  }\n  const homes = [];\n  for (const ch of state.castling) {\n    const isUpper = ch === ch.toUpperCase();\n    const s = isUpper ? 0 : 1;\n    homes.push([idx(s === 0 ? 0 : H - 1, \"abcdefghij\".indexOf(ch.toLowerCase())), ch]);\n  }\n  for (const [sq, ch] of homes) {\n    if (move.from === sq || move.to === sq) drop(ch);\n  }\n  return rights;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const start = startPosition(ctx);\n    const state = {\n      board: start.board, origin: originsOf(start.board), seat: 0,\n      castling: start.castling, ep: null, checks: [0, 0], flag: -1,\n      winner: null, over: false, draw: false, plies: 0,\n    };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const applied = applyOnBoard(state.board, state, seat, found);\n    const nb = applied.board;\n    const mover = seat, opp = 1 - seat;\n    let ep = null;\n    const piece = state.board[found.from];\n    if (typeOf(piece) === \"P\" && Math.abs(row(found.to) - row(found.from)) === 2) {\n      ep = idx((row(found.to) + row(found.from)) / 2, col(found.from));\n    }\n    const checks = state.checks.slice();\n    let winner = null, draw = false, flag = state.flag;\n    const oppKing = kingSq(nb, opp);\n    const givesCheck = oppKing >= 0 && attacked(nb, oppKing, mover);\n    if (FLAGS.threecheck && givesCheck) checks[mover]++;\n    if (FLAGS.atomic && applied.info.captured !== \".\") {\n      if (kingSq(nb, opp) < 0) winner = mover;\n    } else if (FORCED_CAPTURE) {\n      if (countPieces(nb, opp) === 0) winner = opp;\n    } else if (FLAGS.extinction) {\n      const types = opp === 0 ? TYPES0 : TYPES1;\n      for (const t of types) {\n        let n = 0;\n        for (const p of nb) if (seatOf(p) === opp && typeOf(p) === t) n++;\n        if (n === 0) { winner = mover; break; }\n      }\n    }\n    if (winner === null && FLAGS.horde && countPieces(nb, 0) === 0) winner = 1;\n    if (winner === null && FLAGS.koth && CENTER_SQS.includes(kingSq(nb, mover))) winner = mover;\n    if (winner === null && FLAGS.threecheck && checks[mover] >= 3) winner = mover;\n    if (FLAGS.racing) {\n      const mk = kingSq(nb, mover);\n      const goal = mover === 0 ? H - 1 : 0;\n      if (state.flag === 0 && mover === 1) {\n        if (row(mk) === goal) draw = true; else winner = 0;\n      } else if (row(mk) === goal) {\n        if (mover === 1) winner = 1;\n        else flag = 0;\n      }\n    }\n    const plies = state.plies + 1;\n    const last_move = { ...found, capture: applied.info.captured !== \".\" };\n    if (applied.info.castle) {\n      last_move.rook_from = applied.info.rook_from;\n      last_move.rook_to = applied.info.rook_to;\n    }\n    const next = {\n      last_move,\n      board: nb, origin: applied.origin, seat: opp,\n      castling: rightsAfter(state, seat, found, state.board), ep,\n      checks, flag, winner: null, over: false, draw: false, plies,\n    };\n    if (winner !== null) {\n      next.over = true; next.winner = winner;\n      return { state: next, turn: null, payouts: settle(ctx.players[winner].id, ctx) };\n    }\n    if (draw) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    const oppMoves = legalMoves(next);\n    if (oppMoves.length === 0) {\n      next.over = true;\n      const oppRoyal = ROYAL === \"both\" || (ROYAL === \"black\" && opp === 1);\n      const ok = kingSq(nb, opp);\n      if (oppRoyal && ok >= 0 && attacked(nb, ok, mover)) {\n        next.winner = mover;\n        next.end_reason = \"checkmate\";\n        return { state: next, turn: null, payouts: settle(playerId, ctx) };\n      }\n      if (STALEMATE_WINS) {\n        next.winner = opp;\n        return { state: next, turn: null, payouts: settle(ctx.players[opp].id, ctx) };\n      }\n      next.draw = true;\n      next.end_reason = \"stalemate\";\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    if (hasInsufficientMaterial(nb)) {\n      next.over = true; next.draw = true;\n      next.end_reason = \"insufficient_material\";\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      next.end_reason = \"move_limit\";\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[opp].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const r = applyOnBoard(state.board, state, seat, m);\n      let score = hashStr(JSON.stringify(r.board) + \"|\" + playerId) % 13;\n      if (FLAGS.racing) {\n        const mk = kingSq(r.board, seat);\n        const goal = seat === 0 ? H - 1 : 0;\n        score += (seat === 0 ? row(mk) : H - 1 - row(mk)) * 500;\n        if (row(mk) === goal) score += 100000;\n      } else if (FORCED_CAPTURE) {\n        score += (material(r.board, 1 - seat) - material(r.board, seat)) * 2 + (r.info.captured !== \".\" ? 50 : 0);\n      } else {\n        score += (material(r.board, seat) - material(r.board, 1 - seat)) * 2;\n        if (FLAGS.koth && CENTER_SQS.includes(kingSq(r.board, seat))) score += 100000;\n        if (FLAGS.atomic && r.info.captured !== \".\") score += r.info.exploded.length * 60;\n      }\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (FLAGS.krieg && seat >= 0) {\n      const masked = state.board.map((p) => (p === \".\" || seatOf(p) === seat) ? p : \".\");\n      let options = [];\n      if (seat === state.seat && !state.over) {\n        const mstate = Object.assign({}, state, { board: masked, ep: null });\n        options = legalMoves(mstate);\n        const pawn = seat === 0 ? \"P\" : \"p\";\n        const dir = seat === 0 ? 1 : -1;\n        const last = seat === 0 ? H - 1 : 0;\n        for (let i = 0; i < masked.length; i++) {\n          if (masked[i] !== pawn) continue;\n          for (const dc of [-1, 1]) {\n            const rr = row(i) + dir, cc = col(i) + dc;\n            if (rr < 0 || rr >= H || cc < 0 || cc >= W) continue;\n            const j = idx(rr, cc);\n            if (masked[j] !== \".\") continue;\n            if (rr === last) { for (const pr of PROMO) options.push({ from: i, to: j, promo: pr }); }\n            else options.push({ from: i, to: j, promo: \"\" });\n          }\n        }\n      }\n      const k = kingSq(state.board, seat);\n      return {\n        board: masked,\n        seat: state.seat,\n        your_seat: seat,\n        winner: state.winner,\n        winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n        over: state.over,\n        draw: state.draw,\n        plies_left: BUDGET - state.plies,\n        checks: state.checks,\n        in_check: k >= 0 && attacked(state.board, k, 1 - seat),\n        options,\n      };\n    }\n    const view = {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      checks: state.checks,\n      options: legalMoves(state),\n    };\n    const king = kingSq(state.board, state.seat);\n    if (king >= 0 && attacked(state.board, king, 1 - state.seat)) view.check_square = king;\n    if (state.last_move) view.last_move = state.last_move;\n    if (state.end_reason) view.end_reason = state.end_reason;\n    return view;\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 598,
-      "height": 591,
-      "camera_controls": true
+    "assets": {
+      "black_1": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDhhOCA4IDAgMCAxIDQgMTVjMSA4IDUgMTMgMTAgMTZ2N0gxOHYtN2M1LTMgOS04IDEwLTE2YTggOCAwIDAgMSA0LTE1WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4=",
+        "width": 58
+      },
+      "black_2": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDQ4di04YzAtOCA0LTE0IDEyLTIwbC02IDItNyA3LTgtNCA3LTEyIDExLTUgMi01IDggNmMxMSA2IDE1IDE5IDEzIDM5WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48Y2lyY2xlIGN4PSIzMCIgY3k9IjE1IiByPSIxLjgiIGZpbGw9IiM3ODhiYTgiLz48L3N2Zz4=",
+        "width": 58
+      },
+      "black_3": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDVjNSAzIDEwIDggMTEgMTUgMSA3LTMgMTEtOCAxNGw5IDEwSDIwbDktMTBjLTctMy05LTctOC0xNCAxLTcgNi0xMiAxMS0xNVoiLz48cmVjdCB4PSIxMiIgeT0iNDYiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMyIgcng9IjQiLz48L2c+PHBhdGggZD0ibTM0IDE0LTcgOSIgc3Ryb2tlPSIjNzg4YmE4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==",
+        "width": 58
+      },
+      "black_4": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDhoOHY3aDVWOGg4djdoNVY4aDh2MTVsLTcgNnYxMmw3IDdIMTVsNy03VjI5bC03LTZaIi8+PHJlY3QgeD0iMTIiIHk9IjQ2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTMiIHJ4PSI0Ii8+PC9nPjwvc3ZnPg==",
+        "width": 58
+      },
+      "black_5": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExIDEzbDEyIDkgOS0xNSA5IDE1IDEyLTktOCAyNyA1IDhIMTRsNS04WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4=",
+        "width": 58
+      },
+      "black_6": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI5IDRoNnY3aDh2NWgtOHY4YzgtOCAxOS00IDE3IDUtMSA2LTcgMTEtOCAxNGw1IDVIMTVsNS01Yy0xLTMtNy04LTgtMTQtMi05IDktMTMgMTctNXYtOGgtOHYtNWg4WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4=",
+        "width": 58
+      },
+      "white_1": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDhhOCA4IDAgMCAxIDQgMTVjMSA4IDUgMTMgMTAgMTZ2N0gxOHYtN2M1LTMgOS04IDEwLTE2YTggOCAwIDAgMSA0LTE1WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4=",
+        "width": 58
+      },
+      "white_2": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDQ4di04YzAtOCA0LTE0IDEyLTIwbC02IDItNyA3LTgtNCA3LTEyIDExLTUgMi01IDggNmMxMSA2IDE1IDE5IDEzIDM5WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48Y2lyY2xlIGN4PSIzMCIgY3k9IjE1IiByPSIxLjgiIGZpbGw9IiM1NzQ2MmYiLz48L3N2Zz4=",
+        "width": 58
+      },
+      "white_3": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDVjNSAzIDEwIDggMTEgMTUgMSA3LTMgMTEtOCAxNGw5IDEwSDIwbDktMTBjLTctMy05LTctOC0xNCAxLTcgNi0xMiAxMS0xNVoiLz48cmVjdCB4PSIxMiIgeT0iNDYiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMyIgcng9IjQiLz48L2c+PHBhdGggZD0ibTM0IDE0LTcgOSIgc3Ryb2tlPSIjNTc0NjJmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==",
+        "width": 58
+      },
+      "white_4": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDhoOHY3aDVWOGg4djdoNVY4aDh2MTVsLTcgNnYxMmw3IDdIMTVsNy03VjI5bC03LTZaIi8+PHJlY3QgeD0iMTIiIHk9IjQ2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTMiIHJ4PSI0Ii8+PC9nPjwvc3ZnPg==",
+        "width": 58
+      },
+      "white_5": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExIDEzbDEyIDkgOS0xNSA5IDE1IDEyLTktOCAyNyA1IDhIMTRsNS04WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4=",
+        "width": 58
+      },
+      "white_6": {
+        "height": 58,
+        "media_type": "image/svg+xml",
+        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI5IDRoNnY3aDh2NWgtOHY4YzgtOCAxOS00IDE3IDUtMSA2LTcgMTEtOCAxNGw1IDVIMTVsNS01Yy0xLTMtNy04LTgtMTQtMi05IDktMTMgMTctNXYtOGgtOHYtNWg4WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4=",
+        "width": 58
+      }
     },
     "boards": [
       {
+        "color": "#26313b",
+        "height": 626,
         "id": "background",
         "kind": "free",
+        "line_color": "#26313b",
+        "width": 576,
         "x": 0,
-        "y": 0,
-        "width": 598,
-        "height": 591,
-        "color": "#26313b",
-        "line_color": "#26313b"
+        "y": 0
       },
       {
+        "alternate_color": "#526c6b",
+        "color": "#dbc6a4",
+        "columns": 10,
+        "height": 440,
         "id": "board_0",
         "kind": "grid",
-        "x": 25,
-        "y": 95,
-        "width": 550,
-        "height": 440,
+        "line_color": "#405150",
         "rows": 8,
-        "columns": 10,
-        "color": "#dbc6a4",
-        "alternate_color": "#526c6b",
-        "line_color": "#405150"
+        "width": 550,
+        "x": 21,
+        "y": 79
       }
     ],
-    "piece_types": {
-      "selected": {
-        "shape": "rect",
-        "width": 53,
-        "height": 53,
-        "color": "#f2ce76",
-        "font_size": 31,
-        "text_color": "#231f27"
-      },
-      "hint": {
-        "shape": "circle",
-        "width": 39.6,
-        "height": 39.6,
-        "color": "#adcab8",
-        "font_size": 23,
-        "text_color": "#231f27"
-      },
-      "void": {
-        "shape": "rect",
-        "width": 55,
-        "height": 55,
-        "color": "#26313b",
-        "font_size": 32,
-        "text_color": "#231f27"
-      },
-      "light_man": {
-        "shape": "circle",
-        "width": 40.15,
-        "height": 40.15,
-        "color": "#f7dba2",
-        "font_size": 24,
-        "text_color": "#3d2d2e"
-      },
-      "dark_man": {
-        "shape": "circle",
-        "width": 40.15,
-        "height": 40.15,
-        "color": "#352e42",
-        "font_size": 24,
-        "text_color": "#f7e1ad"
-      },
-      "white_fairy": {
-        "shape": "circle",
-        "width": 39.6,
-        "height": 39.6,
-        "color": "#f5e8c8",
-        "font_size": 23,
-        "text_color": "#292b35"
-      },
-      "black_fairy": {
-        "shape": "circle",
-        "width": 39.6,
-        "height": 39.6,
-        "color": "#2d3042",
-        "font_size": 23,
-        "text_color": "#f8e3b2"
-      },
-      "chess_piece": {
-        "shape": "image",
-        "width": 50.6,
-        "height": 50.6
-      }
-    },
-    "assets": {
-      "white_1": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDhhOCA4IDAgMCAxIDQgMTVjMSA4IDUgMTMgMTAgMTZ2N0gxOHYtN2M1LTMgOS04IDEwLTE2YTggOCAwIDAgMSA0LTE1WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4="
-      },
-      "white_2": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDQ4di04YzAtOCA0LTE0IDEyLTIwbC02IDItNyA3LTgtNCA3LTEyIDExLTUgMi01IDggNmMxMSA2IDE1IDE5IDEzIDM5WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48Y2lyY2xlIGN4PSIzMCIgY3k9IjE1IiByPSIxLjgiIGZpbGw9IiM1NzQ2MmYiLz48L3N2Zz4="
-      },
-      "white_3": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDVjNSAzIDEwIDggMTEgMTUgMSA3LTMgMTEtOCAxNGw5IDEwSDIwbDktMTBjLTctMy05LTctOC0xNCAxLTcgNi0xMiAxMS0xNVoiLz48cmVjdCB4PSIxMiIgeT0iNDYiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMyIgcng9IjQiLz48L2c+PHBhdGggZD0ibTM0IDE0LTcgOSIgc3Ryb2tlPSIjNTc0NjJmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg=="
-      },
-      "white_4": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDhoOHY3aDVWOGg4djdoNVY4aDh2MTVsLTcgNnYxMmw3IDdIMTVsNy03VjI5bC03LTZaIi8+PHJlY3QgeD0iMTIiIHk9IjQ2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTMiIHJ4PSI0Ii8+PC9nPjwvc3ZnPg=="
-      },
-      "white_5": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExIDEzbDEyIDkgOS0xNSA5IDE1IDEyLTktOCAyNyA1IDhIMTRsNS04WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4="
-      },
-      "white_6": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjZmNmMmQ5IiBzdHJva2U9IiM1NzQ2MmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI5IDRoNnY3aDh2NWgtOHY4YzgtOCAxOS00IDE3IDUtMSA2LTcgMTEtOCAxNGw1IDVIMTVsNS01Yy0xLTMtNy04LTgtMTQtMi05IDktMTMgMTctNXYtOGgtOHYtNWg4WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4="
-      },
-      "black_1": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDhhOCA4IDAgMCAxIDQgMTVjMSA4IDUgMTMgMTAgMTZ2N0gxOHYtN2M1LTMgOS04IDEwLTE2YTggOCAwIDAgMSA0LTE1WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4="
-      },
-      "black_2": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDQ4di04YzAtOCA0LTE0IDEyLTIwbC02IDItNyA3LTgtNCA3LTEyIDExLTUgMi01IDggNmMxMSA2IDE1IDE5IDEzIDM5WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48Y2lyY2xlIGN4PSIzMCIgY3k9IjE1IiByPSIxLjgiIGZpbGw9IiM3ODhiYTgiLz48L3N2Zz4="
-      },
-      "black_3": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMyIDVjNSAzIDEwIDggMTEgMTUgMSA3LTMgMTEtOCAxNGw5IDEwSDIwbDktMTBjLTctMy05LTctOC0xNCAxLTcgNi0xMiAxMS0xNVoiLz48cmVjdCB4PSIxMiIgeT0iNDYiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMyIgcng9IjQiLz48L2c+PHBhdGggZD0ibTM0IDE0LTcgOSIgc3Ryb2tlPSIjNzg4YmE4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg=="
-      },
-      "black_4": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE1IDhoOHY3aDVWOGg4djdoNVY4aDh2MTVsLTcgNnYxMmw3IDdIMTVsNy03VjI5bC03LTZaIi8+PHJlY3QgeD0iMTIiIHk9IjQ2IiB3aWR0aD0iNDAiIGhlaWdodD0iMTMiIHJ4PSI0Ii8+PC9nPjwvc3ZnPg=="
-      },
-      "black_5": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTExIDEzbDEyIDkgOS0xNSA5IDE1IDEyLTktOCAyNyA1IDhIMTRsNS04WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4="
-      },
-      "black_6": {
-        "media_type": "image/svg+xml",
-        "width": 58,
-        "height": 58,
-        "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI5IDRoNnY3aDh2NWgtOHY4YzgtOCAxOS00IDE3IDUtMSA2LTcgMTEtOCAxNGw1IDVIMTVsNS01Yy0xLTMtNy04LTgtMTQtMi05IDktMTMgMTctNXYtOGgtOHYtNWg4WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4="
-      }
-    },
-    "strings": {
-      "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed",
-      "server_the_game_is_over": "the game is over",
-      "title": "Capablanca Chess",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "chess_origin": "Select piece on {square}",
-      "chess_destination": "Move to {square}",
-      "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
-    },
-    "ui_code": "const BOARD = {\"mode\": \"letters\", \"columns\": 10, \"rows\": 8, \"unit\": 55, \"reverseRanks\": true, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 591};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Capablanca Chess\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const local = {count: state.move_count, seat, board: 0, path: []};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => ({x: (point % columns + 0.5) * unit,\n      y: ((reverseRanks ? rows - 1 - Math.floor(point / columns) : Math.floor(point / columns)) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % columns) +\n      (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const boardState = boards[boardIndex] || [];\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        const pos = position(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.') {\n          if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "format": "buildplay-ui",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
+    },
+    "piece_types": {
+      "black_fairy": {
+        "color": "#2d3042",
+        "font_size": 28,
+        "height": 45,
+        "shape": "circle",
+        "text_color": "#f8e3b2",
+        "width": 45
+      },
+      "chess_piece": {
+        "height": 50.6,
+        "shape": "image",
+        "width": 50.6
+      },
+      "hint": {
+        "shape": "circle",
+        "width": 15,
+        "height": 15,
+        "color": "#b1ffe0",
+        "border_color": "#25494a"
+      },
+      "white_fairy": {
+        "color": "#f5e8c8",
+        "font_size": 28,
+        "height": 45,
+        "shape": "circle",
+        "text_color": "#292b35",
+        "width": 45
+      },
+      "available": {
+        "shape": "circle",
+        "width": 12,
+        "height": 12,
+        "color": "#b1ffe0",
+        "border_color": "#25494a"
+      }
+    },
+    "strings": {
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_wins": "{name} wins",
+      "chess_destination": "Move to {square}",
+      "chess_origin": "Select {piece}",
+      "chess_promote": "Promote to {piece}",
+      "chess_reset": "Clear selection",
+      "server_it_is_not_your_turn": "it is not your turn",
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_the_game_is_over": "the game is over",
+      "white": "White",
+      "black": "Black",
+      "turn_color": "{side} to move",
+      "turn_check": "{side} in check",
+      "select_piece": "Select a marked piece",
+      "select_square": "Choose a highlighted square",
+      "select_promotion": "Choose a promotion piece",
+      "computer_thinking": "Computer is thinking",
+      "checkmate": "Checkmate",
+      "stalemate": "Stalemate",
+      "insufficient_material": "Insufficient material",
+      "move_limit": "300 half-moves reached",
+      "last_move": "Last move: {move}",
+      "archbishop_legend": "A: Archbishop (bishop + knight)",
+      "chancellor_legend": "C: Chancellor (rook + knight)",
+      "named_piece": "{side} {piece} on {square}",
+      "capture_target": "Capture on {square}",
+      "castle_target": "Castle {castle} to {square}",
+      "piece_P": "pawn",
+      "piece_N": "knight",
+      "piece_B": "bishop",
+      "piece_R": "rook",
+      "piece_Q": "queen",
+      "piece_K": "king",
+      "piece_A": "archbishop",
+      "piece_C": "chancellor"
+    },
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wins\": \"{name} wins\", \"chess_destination\": \"Move to {square}\", \"chess_origin\": \"Select {piece}\", \"chess_promote\": \"Promote to {piece}\", \"chess_reset\": \"Clear selection\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"white\": \"White\", \"black\": \"Black\", \"turn_color\": \"{side} to move\", \"turn_check\": \"{side} in check\", \"select_piece\": \"Select a marked piece\", \"select_square\": \"Choose a highlighted square\", \"select_promotion\": \"Choose a promotion piece\", \"computer_thinking\": \"Computer is thinking\", \"checkmate\": \"Checkmate\", \"stalemate\": \"Stalemate\", \"insufficient_material\": \"Insufficient material\", \"move_limit\": \"300 half-moves reached\", \"last_move\": \"Last move: {move}\", \"archbishop_legend\": \"A: Archbishop (bishop + knight)\", \"chancellor_legend\": \"C: Chancellor (rook + knight)\", \"named_piece\": \"{side} {piece} on {square}\", \"capture_target\": \"Capture on {square}\", \"castle_target\": \"Castle {castle} to {square}\", \"piece_P\": \"pawn\", \"piece_N\": \"knight\", \"piece_B\": \"bishop\", \"piece_R\": \"rook\", \"piece_Q\": \"queen\", \"piece_K\": \"king\", \"piece_A\": \"archbishop\", \"piece_C\": \"chancellor\"};\n\nconst BOARD = 'board_0';\nconst UNIT = 55;\nconst LEFT = 21;\nconst TOP = 79;\nconst FILES = 'abcdefghij';\nconst PIECES = '.PNBRQK';\n\nconst position = square => ({\n  x: (square % 10 + .5) * UNIT,\n  y: (7.5 - Math.floor(square / 10)) * UNIT,\n});\nconst coordinate = square => FILES[square % 10] + (Math.floor(square / 10) + 1);\nconst pieceId = square => 'chess_' + square;\nconst castle = move => move.to > move.from ? '0-0' : '0-0-0';\n\nfunction frame(id, square, color, width, inset) {\n  const pos = position(square);\n  const x = LEFT + pos.x, y = TOP + pos.y, radius = UNIT / 2 - inset;\n  return {id, color, width, points: [\n    {x: x - radius, y: y - radius}, {x: x + radius, y: y - radius},\n    {x: x + radius, y: y + radius}, {x: x - radius, y: y + radius},\n    {x: x - radius, y: y - radius},\n  ]};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || [];\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && turn != null && seat === turn;\n    const words = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const side = index => text(index === 0 ? 'white' : 'black');\n    const pieceName = token => text('piece_' + token.toUpperCase());\n    const isCastle = move => board[move.from]?.toUpperCase() === 'K' && Math.abs(move.to - move.from) === 3;\n    const isCapture = move => board[move.to] !== '.' ||\n      (board[move.from]?.toUpperCase() === 'P' && move.from % 10 !== move.to % 10);\n    const sources = new Map();\n    for (const move of active ? view.options || [] : []) {\n      if (!sources.has(move.from)) sources.set(move.from, []);\n      sources.get(move.from).push(move);\n    }\n\n    let selected = null, destination = null, makeMove;\n    if (previous?.count === state.move_count && previous?.seat === seat && sources.has(previous?.selected)) {\n      selected = previous.selected;\n      destination = previous.destination;\n    }\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const squareEvent = /^(from|to)_0_(\\d+)$/.exec(event);\n    if (event === 'reset') {\n      selected = null;\n      destination = null;\n    } else if (squareEvent && destination == null) {\n      const square = Number(squareEvent[2]);\n      if (squareEvent[1] === 'from' && sources.has(square)) {\n        selected = selected === square ? null : square;\n      } else if (squareEvent[1] === 'to') {\n        const choices = sources.get(selected)?.filter(move => move.to === square) || [];\n        if (choices.length === 1) makeMove = choices[0];\n        else if (choices.length) destination = square;\n      }\n    } else if (/^choose_\\d+$/.test(event) && destination != null) {\n      makeMove = sources.get(selected)?.filter(move => move.to === destination)[Number(event.slice(7))];\n    }\n    if (makeMove) {\n      selected = null;\n      destination = null;\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7f2e7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const finished = view.over || state.status === 'over';\n    const sideToMove = turn ?? view.seat;\n    if (finished) {\n      const result = view.draw ? 'board_draw' : view.winner != null ? 'board_wins' : 'board_finished';\n      label('status', text(result, {name: view.winner != null ? side(view.winner) : ''}), LEFT, 9, 31);\n      if (view.end_reason) label('guide', text(view.end_reason), LEFT, 48, 24, '#ffdf9a');\n    } else if (sideToMove != null) {\n      const status = view.check_square != null ? 'turn_check' : 'turn_color';\n      label('status', text(status, {side: side(sideToMove)}), LEFT, 9, 31);\n      if (active) {\n        const guide = destination != null ? 'select_promotion' : selected == null ? 'select_piece' : 'select_square';\n        label('guide', text(guide), LEFT, 48, 24, '#ffdf9a');\n      } else if (state.players?.[sideToMove]?.kind === 'computer') {\n        label('guide', text('computer_thinking'), LEFT, 48, 24, '#ffdf9a');\n      }\n    }\n\n    for (let i = 0; i < 10; i++) {\n      label('file_' + i, FILES[i], LEFT + (i + .5) * UNIT - 5, TOP + 8 * UNIT + 2, 20);\n    }\n    for (let i = 0; i < 8; i++) {\n      label('rank_' + i, String(8 - i), 4, TOP + (i + .5) * UNIT - 11, 19);\n    }\n    const last = view.last_move;\n    if (last) {\n      const squares = [last.from, last.to, last.rook_from, last.rook_to].filter(Number.isInteger);\n      for (const square of squares) scene.paths.push(frame('last_' + square, square, '#ffd770', 4, 3));\n      const move = last.rook_from == null\n        ? coordinate(last.from) + (last.capture ? ' × ' : '–') + coordinate(last.to) + (last.promo ? '=' + last.promo : '')\n        : castle(last);\n      label('last', text('last_move', {move}), LEFT, 548, 20);\n    }\n    label('archbishop', text('archbishop_legend'), LEFT, 574, 21);\n    label('chancellor', text('chancellor_legend'), LEFT, 597, 21);\n    if (view.check_square != null) {\n      scene.paths.push(frame('check', view.check_square, '#ff7769', 5, 6));\n    }\n\n    const options = sources.get(selected) || [];\n    const targets = new Map(options.map(move => [move.to, move]));\n    for (const [square, value] of board.entries()) {\n      const pos = position(square);\n      const move = destination == null ? targets.get(square) : undefined;\n      const source = destination == null && sources.has(square);\n      const occupied = value !== '.';\n      let pieceLabel;\n      if (occupied) {\n        const token = value.toUpperCase();\n        const white = value === token;\n        const color = white ? 'white' : 'black';\n        const standard = PIECES.indexOf(token);\n        pieceLabel = text('named_piece', {side: side(white ? 0 : 1), piece: pieceName(token), square: coordinate(square)});\n        scene.pieces.push({id: pieceId(square), board: BOARD, position: pos,\n          aria_label: pieceLabel, type: standard > 0 ? 'chess_piece' : color + '_fairy',\n          ...(standard > 0 ? {asset: color + '_' + standard} : {text: token})});\n      }\n      if (square === selected || square === destination) {\n        scene.paths.push(frame('selection_' + square, square, '#fff2a4', 5, 7));\n      } else if (move && (isCapture(move) || isCastle(move))) {\n        scene.paths.push(frame('target_' + square, square, '#92f8dd', 5, 7));\n      } else if (move) {\n        scene.pieces.push({id: 'hint_' + square, type: 'hint', board: BOARD, position: pos});\n      } else if (source) {\n        scene.pieces.push({id: 'available_' + square, type: 'available', board: BOARD,\n          position: {x: pos.x + 19, y: pos.y + 19}, z: 1});\n      }\n      if (!move && !source) continue;\n      const targetLabel = move ? isCastle(move) ? 'castle_target' : isCapture(move)\n        ? 'capture_target' : 'chess_destination' : 'chess_origin';\n      scene.targets.push({\n        id: (move ? 'to' : 'from') + '_0_' + square, board: BOARD, position: pos,\n        hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1}, color: '#00000000',\n        aria_label: text(targetLabel, {square: coordinate(square), castle: move ? castle(move) : '',\n          piece: pieceLabel || ''}),\n      });\n    }\n    if (destination != null) {\n      options.filter(move => move.to === destination).forEach((move, i) =>\n        control('choose_' + i, text('chess_promote', {piece: pieceName(move.promo)})));\n    }\n    if (selected != null) control('reset', text('chess_reset'));\n    return {scene, local_state: {count: state.move_count, seat, selected, destination},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    if (!last) return [];\n    const paths = [[last.from, last.to]];\n    if (last.rook_from != null) paths.push([last.rook_from, last.rook_to]);\n    return paths.map(([from, to]) => ({\n      piece_id: pieceId(to),\n      path: [from, to].map(square => ({board: BOARD, position: position(square)})),\n    }));\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "camera_controls": true,
+      "height": 626,
+      "width": 576
     }
   },
   "translations": {
     "ar": {
       "display_name": "شطرنج كابابلانكا",
       "short_description": "شطرنج كابابلانكا, الذي اخترعه بطل عالمي, يوسّع اللوحة إلى 10 في 8 ويضيف قطعتين هجينتين: رئيس الأساقفة (الأسقف زائد الحصان) والمستشار (القلعة زائد الحصان). يقود لاعبان جيوشًا كاملة على لوحة 10 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. رئيس الأساقفة (الحرف A) يتحرك كأسقف أو حصان, والمستشار (الحرف C) كقلعة أو حصان. توجد عشرة جنود لكل طرف. تعمل القلعة كما في الشطرنج القياسي: يهبط الملك على العمود c أو i, والقلعة بجانبه. تنتهي المباراة بالتعادل إذا مرت 300 نقلة فردية دون فائز.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "game_logic_rules": "تُطبّق حركات الشطرنج المعتادة على الرقعة 10×8. يمكن للبيدق التقدم مربعين من صفه الأصلي والأخذ بالتجاوز. في الصف الأخير يمكن ترقيته إلى وزير أو قلعة أو فيل أو حصان أو رئيس أساقفة أو مستشار. يتحرك رئيس الأساقفة (A) كالفيل أو الحصان. يتحرك المستشار (C) كالقلعة أو الحصان. في التبييت ينتقل الملك ثلاثة مربعات إلى العمود c أو i وتستقر القلعة بجانبه. يجب ألا يكون الملك أو القلعة قد تحركا، وأن يكون الطريق خاليًا، وألا يبدأ الملك من كش أو يعبر مربعًا مهددًا أو ينتهي فيه. يفوز من يحقق كش مات. تنتهي المباراة بالتعادل بالردب أو بعدم كفاية القطع أو ببلوغ 300 نصف نقلة دون فائز.",
+      "game_ui_rules": "يبدأ الأبيض. تشير العلامات إلى القطع التي يمكن تحريكها. اختر قطعة ثم مربعًا مميزًا. اضغط القطعة نفسها مرة أخرى أو امسح التحديد لتختار من جديد. عندما يبلغ البيدق الصف الأخير، اختر قطعة الترقية.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "شطرنج كابابلانكا, الذي اخترعه بطل عالمي, يوسّع اللوحة إلى 10 في 8 ويضيف قطعتين هجينتين: رئيس الأساقفة (الأسقف زائد الحصان) والمستشار (القلعة زائد الحصان). يقود لاعبان جيوشًا كاملة على لوحة 10 في 8 ذات خانات متناوبة."
       },
       "client_strings": {
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_wins": "فاز {name}",
+        "chess_destination": "انتقل إلى {square}",
+        "chess_origin": "اختر {piece}",
+        "chess_promote": "رقِّ إلى {piece}",
+        "chess_reset": "امسح التحديد",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "title": "شطرنج كابابلانكا",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "chess_origin": "حدد القطعة على {square}",
-        "chess_destination": "انتقل إلى {square}",
-        "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "white": "الأبيض",
+        "black": "الأسود",
+        "turn_color": "الدور لـ{side}",
+        "turn_check": "{side} في كش",
+        "select_piece": "اختر قطعة عليها علامة",
+        "select_square": "اختر مربعًا مميزًا",
+        "select_promotion": "اختر قطعة لترقية البيدق",
+        "computer_thinking": "الحاسوب يفكر",
+        "checkmate": "كش مات",
+        "stalemate": "ردب",
+        "insufficient_material": "قطع غير كافية للمات",
+        "move_limit": "بلوغ حد 300 نصف نقلة",
+        "last_move": "النقلة الأخيرة: {move}",
+        "archbishop_legend": "A: رئيس الأساقفة (فيل + حصان)",
+        "chancellor_legend": "C: المستشار (قلعة + حصان)",
+        "named_piece": "{piece} لـ{side} على {square}",
+        "capture_target": "خذ قطعة على {square}",
+        "castle_target": "التبييت {castle} إلى {square}",
+        "piece_P": "بيدق",
+        "piece_N": "حصان",
+        "piece_B": "فيل",
+        "piece_R": "قلعة",
+        "piece_Q": "وزير",
+        "piece_K": "ملك",
+        "piece_A": "رئيس الأساقفة",
+        "piece_C": "مستشار"
       }
     },
     "de": {
       "display_name": "Capablanca-Schach",
       "short_description": "Capablanca-Schach, von einem Weltmeister erfunden, verbreitert das Brett auf 10 mal 8 und fügt zwei Hybridfiguren hinzu: den Erzbischof (Läufer plus Springer) und den Kanzler (Turm plus Springer). Zwei Spieler befehligen volle Armeen auf einem 10-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Der Erzbischof (Buchstabe A) zieht wie ein Läufer oder ein Springer, und der Kanzler (Buchstabe C) wie ein Turm oder ein Springer. Es gibt zehn Bauern pro Seite. Die Rochade funktioniert wie im Standardschach: Der König landet auf der c- oder i-Linie, mit dem Turm daneben. Nach 300 Halbzügen ohne Sieger endet die Partie remis.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "game_logic_rules": "Auf dem 10×8-Brett gelten die üblichen Schachzüge. Bauern dürfen von ihrer Startreihe zwei Felder ziehen und en passant schlagen. Auf der letzten Reihe werden sie in Dame, Turm, Läufer, Springer, Erzbischof oder Kanzler umgewandelt. Der Erzbischof (A) zieht wie Läufer oder Springer. Der Kanzler (C) zieht wie Turm oder Springer. Bei der Rochade zieht der König drei Felder auf die c- oder i-Linie. Der Turm landet daneben. Beide Figuren müssen ungezogen sein, der Weg muss frei sein, und der König darf weder im Schach stehen noch ein angegriffenes Feld überqueren oder betreten. Schachmatt gewinnt. Patt, ungenügendes Material oder 300 Halbzüge ohne Sieger ergeben ein Remis.",
+      "game_ui_rules": "Weiß beginnt. Markierte Figuren können ziehen. Wähle eine Figur und dann ein hervorgehobenes Feld. Tippe dieselbe Figur erneut an oder lösche die Auswahl, um neu zu wählen. Erreicht ein Bauer die letzte Reihe, wähle die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "Capablanca-Schach, von einem Weltmeister erfunden, verbreitert das Brett auf 10 mal 8 und fügt zwei Hybridfiguren hinzu: den Erzbischof (Läufer plus Springer) und den Kanzler (Turm plus Springer). Zwei Spieler befehligen volle Armeen auf einem 10-mal-8-Brett mit abwechselnden Feldern."
       },
       "client_strings": {
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_wins": "{name} gewinnt",
+        "chess_destination": "Nach {square} ziehen",
+        "chess_origin": "{piece} auswählen",
+        "chess_promote": "In {piece} umwandeln",
+        "chess_reset": "Auswahl aufheben",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Capablanca-Schach",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "chess_origin": "Figur auf {square} auswählen",
-        "chess_destination": "Nach {square} ziehen",
-        "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "white": "Weiß",
+        "black": "Schwarz",
+        "turn_color": "{side} am Zug",
+        "turn_check": "{side} im Schach",
+        "select_piece": "Markierte Figur auswählen",
+        "select_square": "Markiertes Feld auswählen",
+        "select_promotion": "Wähle eine Figur zur Umwandlung",
+        "computer_thinking": "Der Computer überlegt",
+        "checkmate": "Schachmatt",
+        "stalemate": "Patt",
+        "insufficient_material": "Ungenügendes Material",
+        "move_limit": "Grenze von 300 Halbzügen",
+        "last_move": "Letzter Zug: {move}",
+        "archbishop_legend": "A: Erzbischof (Läufer + Springer)",
+        "chancellor_legend": "C: Kanzler (Turm + Springer)",
+        "named_piece": "{side}, {piece} auf {square}",
+        "capture_target": "Auf {square} schlagen",
+        "castle_target": "{castle} nach {square} rochieren",
+        "piece_P": "Bauer",
+        "piece_N": "Springer",
+        "piece_B": "Läufer",
+        "piece_R": "Turm",
+        "piece_Q": "Dame",
+        "piece_K": "König",
+        "piece_A": "Erzbischof",
+        "piece_C": "Kanzler"
       }
     },
     "es": {
       "display_name": "Ajedrez de Capablanca",
       "short_description": "El ajedrez de Capablanca, inventado por un campeón mundial, ensancha el tablero a 10 por 8 y añade dos piezas híbridas: el arzobispo (alfil más caballo) y el canciller (torre más caballo). Dos jugadores comandan ejércitos completos en un tablero de 10 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. El arzobispo (letra A) se mueve como un alfil o un caballo, y el canciller (letra C) como una torre o un caballo. Hay diez peones por bando. El enroque funciona como en el ajedrez estándar: el rey aterriza en la columna c o en la i, con la torre a su lado. La partida acaba en tablas después de 300 medias jugadas sin ganador.",
-      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "game_logic_rules": "Los movimientos del ajedrez estándar se aplican en el tablero de 10×8. Los peones pueden avanzar dos casillas desde su fila inicial y capturar al paso. En la última fila pueden coronar como dama, torre, alfil, caballo, arzobispo o canciller. El arzobispo (A) se mueve como alfil o caballo. El canciller (C) se mueve como torre o caballo. Al enrocar, el rey se desplaza tres casillas a la columna c o i y la torre queda a su lado. Ni el rey ni la torre pueden haber movido, el camino debe estar libre y el rey no puede salir de un jaque, atravesar una casilla atacada ni quedar en jaque. El jaque mate da la victoria. Hay tablas por ahogado, material insuficiente o al llegar a 300 medias jugadas sin ganador.",
+      "game_ui_rules": "Las blancas empiezan. Las marcas indican las piezas que pueden moverse. Elige una pieza y luego una casilla resaltada. Para empezar de nuevo, vuelve a tocar la pieza o borra la selección. Cuando un peón llegue a la última fila, elige su nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "El ajedrez de Capablanca, inventado por un campeón mundial, ensancha el tablero a 10 por 8 y añade dos piezas híbridas: el arzobispo (alfil más caballo) y el canciller (torre más caballo). Dos jugadores comandan ejércitos completos en un tablero de 10 por 8 de casillas alternas."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_wins": "Gana {name}",
+        "chess_destination": "Mover a {square}",
+        "chess_origin": "Seleccionar {piece}",
+        "chess_promote": "Coronar a {piece}",
+        "chess_reset": "Borrar selección",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
-        "title": "Ajedrez de Capablanca",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "chess_origin": "Seleccionar pieza en {square}",
-        "chess_destination": "Mover a {square}",
-        "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "white": "Blancas",
+        "black": "Negras",
+        "turn_color": "Turno de {side}",
+        "turn_check": "{side} en jaque",
+        "select_piece": "Elige una pieza marcada",
+        "select_square": "Elige una casilla resaltada",
+        "select_promotion": "Elige una pieza para coronar",
+        "computer_thinking": "La computadora está pensando",
+        "checkmate": "Jaque mate",
+        "stalemate": "Rey ahogado",
+        "insufficient_material": "Material insuficiente",
+        "move_limit": "Límite de 300 medias jugadas",
+        "last_move": "Última jugada: {move}",
+        "archbishop_legend": "A: Arzobispo (alfil + caballo)",
+        "chancellor_legend": "C: Canciller (torre + caballo)",
+        "named_piece": "{piece} de {side} en {square}",
+        "capture_target": "Capturar en {square}",
+        "castle_target": "Enrocar {castle} a {square}",
+        "piece_P": "peón",
+        "piece_N": "caballo",
+        "piece_B": "alfil",
+        "piece_R": "torre",
+        "piece_Q": "dama",
+        "piece_K": "rey",
+        "piece_A": "arzobispo",
+        "piece_C": "canciller"
       }
     },
     "fr": {
       "display_name": "Échecs Capablanca",
       "short_description": "Les échecs Capablanca, inventés par un champion du monde, élargissent le plateau à 10 sur 8 et ajoutent deux pièces hybrides : l'archevêque (fou plus cavalier) et le chancelier (tour plus cavalier). Deux joueurs commandent des armées complètes sur un plateau de 10 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. L'archevêque (lettre A) se déplace comme un fou ou un cavalier, et le chancelier (lettre C) comme une tour ou un cavalier. Il y a dix pions par camp. Le roque fonctionne comme aux échecs classiques : le roi atterrit sur la colonne c ou i, avec la tour à côté. La partie est nulle après 300 demi-coups sans vainqueur.",
-      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "game_logic_rules": "Les déplacements des pièces classiques s’appliquent sur le plateau de 10×8. Les pions peuvent avancer de deux cases depuis leur rangée de départ et prendre en passant. Sur la dernière rangée, ils peuvent devenir dame, tour, fou, cavalier, archevêque ou chancelier. L’archevêque (A) se déplace comme un fou ou un cavalier. Le chancelier (C) se déplace comme une tour ou un cavalier. Au roque, le roi avance de trois cases vers la colonne c ou i et la tour se place à côté. Le roi et la tour ne doivent pas avoir bougé, le chemin doit être libre et le roi ne peut ni partir d’un échec, ni traverser une case attaquée, ni être en échec à l’arrivée. Le mat donne la victoire. Pat, matériel insuffisant ou 300 demi-coups sans vainqueur donnent la nulle.",
+      "game_ui_rules": "Les blancs jouent en premier. Les marques signalent les pièces qui peuvent bouger. Choisissez une pièce, puis une case en surbrillance. Pour recommencer, touchez à nouveau la pièce ou effacez la sélection. Quand un pion atteint la dernière rangée, choisissez sa promotion.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "Les échecs Capablanca, inventés par un champion du monde, élargissent le plateau à 10 sur 8 et ajoutent deux pièces hybrides : l'archevêque (fou plus cavalier) et le chancelier (tour plus cavalier). Deux joueurs commandent des armées complètes sur un plateau de 10 sur 8 aux cases alternées."
       },
       "client_strings": {
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_wins": "{name} gagne",
+        "chess_destination": "Déplacer en {square}",
+        "chess_origin": "Sélectionner {piece}",
+        "chess_promote": "Promouvoir en {piece}",
+        "chess_reset": "Effacer la sélection",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "title": "Échecs Capablanca",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "chess_origin": "Choisir la pièce en {square}",
-        "chess_destination": "Déplacer en {square}",
-        "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "white": "Blancs",
+        "black": "Noirs",
+        "turn_color": "À jouer : {side}",
+        "turn_check": "{side} en échec",
+        "select_piece": "Choisissez une pièce marquée",
+        "select_square": "Choisissez une case en surbrillance",
+        "select_promotion": "Choisissez une pièce de promotion",
+        "computer_thinking": "L’ordinateur réfléchit",
+        "checkmate": "Échec et mat",
+        "stalemate": "Pat",
+        "insufficient_material": "Matériel insuffisant",
+        "move_limit": "Limite de 300 demi-coups",
+        "last_move": "Dernier coup : {move}",
+        "archbishop_legend": "A : Archevêque (fou + cavalier)",
+        "chancellor_legend": "C : Chancelier (tour + cavalier)",
+        "named_piece": "{piece} des {side} en {square}",
+        "capture_target": "Capturer en {square}",
+        "castle_target": "Roquer {castle} en {square}",
+        "piece_P": "pion",
+        "piece_N": "cavalier",
+        "piece_B": "fou",
+        "piece_R": "tour",
+        "piece_Q": "dame",
+        "piece_K": "roi",
+        "piece_A": "archevêque",
+        "piece_C": "chancelier"
       }
     },
     "hi": {
       "display_name": "कापाब्लांका शतरंज",
       "short_description": "कापाब्लांका शतरंज, जो एक विश्व चैंपियन ने बनाया, बोर्ड को 10 गुणा 8 तक चौड़ा करता है और दो संकर मोहरे जोड़ता है: आर्कबिशप (ऊँट जमा घोड़ा) और चांसलर (रूक जमा घोड़ा)। दो खिलाड़ी 10 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। आर्कबिशप (अक्षर A) ऊँट या घोड़े की तरह चलता है, और चांसलर (अक्षर C) रूक या घोड़े की तरह। हर ओर दस प्यादे हैं। कैसलिंग मानक शतरंज की तरह होती है: राजा c या i फ़ाइल पर उतरता है, रूक उसके बगल में। 300 अर्धचालों के बाद कोई विजेता न हो तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "game_logic_rules": "10×8 के बोर्ड पर सामान्य शतरंज की चालें लागू होती हैं। प्यादा अपनी शुरुआती पंक्ति से दो खाने चल सकता है और आन पासां से मार सकता है। आखिरी पंक्ति पर वह रानी, हाथी, ऊँट, घोड़ा, आर्चबिशप या चांसलर बन सकता है। आर्चबिशप (A) ऊँट या घोड़े की तरह चलता है। चांसलर (C) हाथी या घोड़े की तरह चलता है। कैसलिंग में राजा तीन खाने चलकर c या i फ़ाइल पर जाता है और हाथी उसके बगल में आता है। राजा और हाथी पहले नहीं चले होने चाहिए, रास्ता खाली होना चाहिए, और राजा शह में, हमले वाले खाने से होकर या शह वाले खाने पर कैसलिंग नहीं कर सकता। मात देने वाला जीतता है। गतिरोध, मात के लिए अपर्याप्त मोहरे या बिना विजेता के 300 अर्धचालों पर खेल बराबर है।",
+      "game_ui_rules": "सफ़ेद पहले चलता है। निशान वाले मोहरे चल सकते हैं। मोहरा चुनें, फिर हाइलाइट किया गया खाना चुनें। फिर से चुनने के लिए उसी मोहरे पर टैप करें या चयन हटाएँ। प्यादा आखिरी पंक्ति तक पहुँचे तो नया मोहरा चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "कापाब्लांका शतरंज, जो एक विश्व चैंपियन ने बनाया, बोर्ड को 10 गुणा 8 तक चौड़ा करता है और दो संकर मोहरे जोड़ता है: आर्कबिशप (ऊँट जमा घोड़ा) और चांसलर (रूक जमा घोड़ा)। दो खिलाड़ी 10 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
       },
       "client_strings": {
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_wins": "{name} की जीत",
+        "chess_destination": "{square} पर चलें",
+        "chess_origin": "{piece} चुनें",
+        "chess_promote": "{piece} में पदोन्नति",
+        "chess_reset": "चयन हटाएँ",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "कापाब्लांका शतरंज",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "chess_origin": "{square} की गोटी चुनें",
-        "chess_destination": "{square} पर चलें",
-        "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "white": "सफ़ेद",
+        "black": "काला",
+        "turn_color": "{side} की चाल",
+        "turn_check": "{side} को शह",
+        "select_piece": "निशान वाला मोहरा चुनें",
+        "select_square": "हाइलाइट किया गया खाना चुनें",
+        "select_promotion": "पदोन्नति के लिए मोहरा चुनें",
+        "computer_thinking": "कंप्यूटर सोच रहा है",
+        "checkmate": "शह और मात",
+        "stalemate": "गतिरोध",
+        "insufficient_material": "मात के लिए अपर्याप्त मोहरे",
+        "move_limit": "300 अर्धचालें पूरी हुईं",
+        "last_move": "पिछली चाल: {move}",
+        "archbishop_legend": "A: आर्चबिशप (ऊँट + घोड़ा)",
+        "chancellor_legend": "C: चांसलर (हाथी + घोड़ा)",
+        "named_piece": "{square} पर {side} का {piece}",
+        "capture_target": "{square} पर मारें",
+        "castle_target": "{castle} कैसलिंग, {square} तक",
+        "piece_P": "प्यादा",
+        "piece_N": "घोड़ा",
+        "piece_B": "ऊँट",
+        "piece_R": "हाथी",
+        "piece_Q": "रानी",
+        "piece_K": "राजा",
+        "piece_A": "आर्चबिशप",
+        "piece_C": "चांसलर"
       }
     },
     "pt": {
       "display_name": "Xadrez de Capablanca",
       "short_description": "O xadrez de Capablanca, inventado por um campeão mundial, alarga o tabuleiro para 10 por 8 e acrescenta duas peças híbridas: o arcebispo (bispo mais cavalo) e o chanceler (torre mais cavalo). Dois jogadores comandam exércitos completos num tabuleiro de 10 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. O arcebispo (letra A) move-se como um bispo ou um cavalo, e o chanceler (letra C) como uma torre ou um cavalo. Há dez peões por lado. O roque funciona como no xadrez padrão: o rei aterra na coluna c ou i, com a torre ao lado. A partida termina empatada após 300 meios-lances sem vencedor.",
-      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "game_logic_rules": "Os movimentos do xadrez padrão aplicam-se no tabuleiro de 10×8. Os peões podem avançar duas casas da fila inicial e capturar en passant. Na última fila podem ser promovidos a dama, torre, bispo, cavalo, arcebispo ou chanceler. O arcebispo (A) move-se como bispo ou cavalo. O chanceler (C) move-se como torre ou cavalo. No roque, o rei avança três casas até à coluna c ou i e a torre fica ao lado. O rei e a torre ainda não podem ter sido movidos, o caminho deve estar livre e o rei não pode sair de xeque, passar por uma casa atacada ou terminar em xeque. O xeque-mate dá a vitória. Afogamento, material insuficiente ou 300 meias-jogadas sem vencedor resultam em empate.",
+      "game_ui_rules": "As brancas jogam primeiro. As marcas indicam as peças que podem mover-se. Escolha uma peça e depois uma casa destacada. Para recomeçar, toque de novo na peça ou limpe a seleção. Ao levar um peão à última fila, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "O xadrez de Capablanca, inventado por um campeão mundial, alarga o tabuleiro para 10 por 8 e acrescenta duas peças híbridas: o arcebispo (bispo mais cavalo) e o chanceler (torre mais cavalo). Dois jogadores comandam exércitos completos num tabuleiro de 10 por 8 de casas alternadas."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_wins": "{name} venceu",
+        "chess_destination": "Mover para {square}",
+        "chess_origin": "Selecionar {piece}",
+        "chess_promote": "Promover a {piece}",
+        "chess_reset": "Limpar seleção",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "title": "Xadrez de Capablanca",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "chess_origin": "Selecionar peça em {square}",
-        "chess_destination": "Mover para {square}",
-        "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "white": "Brancas",
+        "black": "Pretas",
+        "turn_color": "Vez de {side}",
+        "turn_check": "{side} em xeque",
+        "select_piece": "Escolha uma peça marcada",
+        "select_square": "Escolha uma casa destacada",
+        "select_promotion": "Escolha uma peça para a promoção",
+        "computer_thinking": "O computador está a pensar",
+        "checkmate": "Xeque-mate",
+        "stalemate": "Afogamento",
+        "insufficient_material": "Material insuficiente",
+        "move_limit": "Limite de 300 meias-jogadas",
+        "last_move": "Última jogada: {move}",
+        "archbishop_legend": "A: Arcebispo (bispo + cavalo)",
+        "chancellor_legend": "C: Chanceler (torre + cavalo)",
+        "named_piece": "{piece} das {side} em {square}",
+        "capture_target": "Capturar em {square}",
+        "castle_target": "Fazer roque {castle} para {square}",
+        "piece_P": "peão",
+        "piece_N": "cavalo",
+        "piece_B": "bispo",
+        "piece_R": "torre",
+        "piece_Q": "dama",
+        "piece_K": "rei",
+        "piece_A": "arcebispo",
+        "piece_C": "chanceler"
       }
     },
     "zh": {
       "display_name": "卡帕布兰卡棋",
       "short_description": "卡帕布兰卡棋由一位世界冠军发明,将棋盘扩大到 10 乘 8,并加入两种混合棋子:大主教(象加马)和大臣(车加马)。 两名玩家在 10 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。大主教(字母 A)的走法兼具象和马,大臣(字母 C)兼具车和马。每方有十个兵。王车易位与标准棋相同:王落在 c 或 i 纵线,车在其旁边。 若走完300个半回合仍未分胜负，则判和。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "game_logic_rules": "10×8 棋盘上的传统棋子按国际象棋规则走棋。 兵从起始横线可前进两格，也可吃过路兵。兵到达底线可升变为后、车、象、马、大主教或大臣。大主教（A）可像象或马一样走棋，大臣（C）可像车或马一样走棋。王车易位时，王走三格到 c 列或 i 列，车落在王旁。王与车必须均未移动过，之间不得有棋子，且王不得在被将军时易位，也不得经过或到达受攻击的格子。将死获胜。逼和、子力不足或走满 300 个半回合仍无胜者时判和。",
+      "game_ui_rules": "白方先走。带标记的棋子可以移动。先选择棋子，再选择高亮格。再次点选同一棋子或清除选择即可重选。兵到达底线时，选择升变后的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Capablanca Chess, invented by a world champion, widens the board to 10 by 8 and adds two hybrid pieces: the archbishop (bishop plus knight) and the chancellor (rook plus knight). Two players command full armies on an 10 by 8 board of alternating squares.": "卡帕布兰卡棋由一位世界冠军发明,将棋盘扩大到 10 乘 8,并加入两种混合棋子:大主教(象加马)和大臣(车加马)。 两名玩家在 10 乘 8 的黑白相间棋盘上指挥完整的军队。"
       },
       "client_strings": {
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_wins": "{name} 获胜",
+        "chess_destination": "移到 {square}",
+        "chess_origin": "选择{piece}",
+        "chess_promote": "升变为 {piece}",
+        "chess_reset": "清除选择",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
-        "title": "卡帕布兰卡棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "chess_origin": "选择 {square} 上的棋子",
-        "chess_destination": "移到 {square}",
-        "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "white": "白方",
+        "black": "黑方",
+        "turn_color": "{side}走棋",
+        "turn_check": "{side}被将军",
+        "select_piece": "选择带标记的棋子",
+        "select_square": "选择高亮格",
+        "select_promotion": "选择升变棋子",
+        "computer_thinking": "电脑正在思考",
+        "checkmate": "将死",
+        "stalemate": "逼和",
+        "insufficient_material": "子力不足",
+        "move_limit": "已达 300 个半回合",
+        "last_move": "上一步：{move}",
+        "archbishop_legend": "A：大主教（象＋马）",
+        "chancellor_legend": "C：大臣（车＋马）",
+        "named_piece": "{square}的{side}{piece}",
+        "capture_target": "在{square}吃子",
+        "castle_target": "{castle}易位到{square}",
+        "piece_P": "兵",
+        "piece_N": "马",
+        "piece_B": "象",
+        "piece_R": "车",
+        "piece_Q": "后",
+        "piece_K": "王",
+        "piece_A": "大主教",
+        "piece_C": "大臣"
       }
     }
   },

@@ -230,10 +230,10 @@ def rebuild(kind, package, source, assets):
     if kind == "extinction_chess":
         rebuild_extinction_chess(package)
         return
-    if kind == "chess960":
+    if kind in {"chess960", "capablanca_chess"}:
         spec = package["declarative_ui"]
-        package["server_code"] = (PACKAGES / "chess960_server.js").read_text(encoding="utf-8")
-        reducer = (PACKAGES / "chess960_ui.js").read_text(encoding="utf-8")
+        package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
+        reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
         return
     if kind == "bizingo":

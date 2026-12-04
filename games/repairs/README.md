@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Capablanca Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/e8e83274-9903-4669-814f-9a336df0d478/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_logic_rules`
+as `rules.txt` and `game_ui_rules` as `ui_instructions.txt`. Take
+`unit_tests.json` from the v1 authoring package in commit `5c8ac55`. Use
+sorted two-space UTF-8 JSON, LF endings, and a final LF. Apply
+[capablanca-chess-v1.patch](capablanca-chess-v1.patch) with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/capablanca_chess.json)
+uses `python3 tools/build_archived_chess_family.py capablanca_chess` to embed
+the rules and reducer.
+
+The board marks playable pieces, distinguishes captures from empty
+destinations, names promotion choices, and shows whose turn it is, the
+checked king, the last move and how the game ended. The rules now recognize
+common insufficient-material draws. BuildPlay retains the 10×8 opening
+with the archbishop on c and chancellor on h, three-square castling, six
+promotion choices and its 300-half-move limit.
+[PyChess Capablanca rules](https://www.pychess.org/variants/capablanca) ·
+[Triple S Games rules](https://www.thegamecrafter.com/games/10x8-chess-board) ·
+[FIDE Laws of Chess](https://handbook.fide.com/chapter/e012023).
+
 ### Baccarat v2
 
 Export [pinned v1](https://buildplay.fun/games/1e67074e-5219-45f3-9c6c-d9da1df4fd88/versions/1)
