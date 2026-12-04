@@ -9451,3 +9451,27 @@ selectable zones, attack strength, income, the last move and the deciding
 criterion at the end. The server reports wins and draws independently of
 token payouts. The [Renegade tabletop rulebook](https://renegadegamestudios.com/content/File%20Storage%20for%20site/Axis%20%26%20Allies%20Guadalcanal/A%26A_Guadalcanal_Rulebook_P2_WEB.pdf#page=3)
 describes the 15-point tabletop objective and dice-based combat.
+
+### Spirit Island: Feather and Flame v2
+
+Export [pinned v1](https://buildplay.fun/games/7a9c31eb-99d9-449a-9559-15ad22987610/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Export `unit-tests.json` from the stored authoring
+examples and schemas. Use LF endings, sorted two-space UTF-8 JSON and one
+trailing newline per file. Apply
+[spirit-island-feather-and-flame-v1.patch](spirit-island-feather-and-flame-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+BuildPlay keeps its 2–4-player, nine-land co-op adaptation, its four shared
+power cards and seat-specific bonuses, and its five-blight and ten-round
+loss conditions. The [publisher's expansion rulebook](https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/spirit_island-feather-and-flame-rulebook.pdf)
+describes the official Spirit panels and optional Aspects. The
+[publisher-verified base rules](https://rules.dized.com/game/zuxKPAGpQWaqnMZgld8YBg/spirit-island)
+describe the cooperative objective and Invader phase.
+
+The repair fits the board and hand into a compact viewport, aligns the
+cards with their hit areas, and shows legal targets, cost, energy, whose turn
+it is, and the last action. Push sources require an adjacent land with room.
+Endings include a cooperative outcome and a board-level reason. Gain and
+end-turn requests reject extraneous land fields.
