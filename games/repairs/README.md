@@ -9392,3 +9392,22 @@ The board shows legal action spots, blocked spots and their reasons, the last
 accepted action, and the final score breakdown. The
 [Gale Force Nine rulebook](https://firefly.gf9games.com/GF9Images/Firefly/Rulebooks/Firefly_The_Game_Rulebook.pdf#page=7)
 describes the tabletop edition's Fly, Buy, Deal and Work actions.
+
+### Black Box v2
+
+Export [pinned v1](https://buildplay.fun/games/6189242e-529e-43b5-b273-73323639e9a5/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the rest
+of `declarative_ui`, `translations.json` without synthesized English,
+`rules.txt` from `game_logic_rules`, and `ui_instructions.txt` from
+`game_ui_rules`. Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [black-box-v1.patch](black-box-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [authoring package](../declarative/black_box.json) with
+`python3 tools/build_archived_deduction.py black_box`.
+
+The [Parker Brothers rules](https://manualzz.com/doc/54737805/parker-brothers-black-box-instructions-manual)
+and [Simon Tatham's manual](https://www.chiark.greenend.org.uk/~jharvey/puzzles/puzzles.html#blackbox)
+describe the ray clues. BuildPlay's two players alternate probing one shared,
+randomly dealt box and each may risk a four-atom guess on their turn. The board
+distinguishes usable ports, labels hits and reflections, pairs detour endpoints,
+and highlights the latest result. It explains correct guesses, wrong guesses,
+and the 32-shot draw before showing the hidden atoms.

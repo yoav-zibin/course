@@ -3,6 +3,7 @@ import argparse
 import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, piece
+from build_black_box_presentation import rebuild_black_box
 
 GAMES = {"ghost": "ghost", "kims_game": "memory", "enchanted_forest": "forest", "black_box": "box"}
 MEMORY = {
@@ -148,6 +149,9 @@ def rebuild_ghost(package):
 
 
 def rebuild(package, mode, reducer):
+    if mode == "box":
+        rebuild_black_box(package)
+        return
     if mode == "ghost":
         rebuild_ghost(package)
         return
@@ -157,7 +161,7 @@ def rebuild(package, mode, reducer):
         source = (PACKAGES / "enchanted_forest_ui.js").read_text(encoding="utf-8")
         presentation["ui_code"] = f"const WORDS = {words};\n\n" + source
         return
-    height = {"memory":626, "box":677}[mode]
+    height = 626
     english = package["declarative_ui"]["strings"]
     if mode == "memory":
         for i, locale in enumerate(LOCALES):
