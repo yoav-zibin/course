@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Risk Legacy v2
+
+Export [pinned v1](https://buildplay.fun/games/9aedcd07-873f-486d-b9f6-0f582645eb46/versions/1)
+as `server.js`, `ui.js` and `presentation.json` without `ui_code`. Export the
+stored examples and schemas as `unit_tests.json`, the translations without
+synthesized English as `translations.json`, and the interface instructions as
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON, LF line endings and one
+final LF per file. Apply [risk-legacy-v1.patch](risk-legacy-v1.patch) with
+`patch -p1 --fuzz=0`. Restore `ui.js` as `declarative_ui.ui_code` in the merged
+package.
+
+BuildPlay uses a standalone 12-territory game for three or four players.
+Combat compares committed armies with defending armies, factions have fixed
+bonuses, and conquest or the 90-action limit decides the match.
+[Hasbro's rulebook](https://www.hasbro.com/common/documents/60D52426B94D40B98A9E78EE4DD8BF94/CF415FFE3B8E456B9602F42E3BA24684.pdf)
+describes the tabletop campaign, dice combat and Red Star victory condition.
+
+The compact graph shows the active seat, legal routes, the last action, each
+faction's totals and the reason the match ended. An adjacent friendly stack
+acts as a destination when another stack is selected for fortification. The
+rules record accepted actions for replay and return the public match outcome
+independently of token payouts.
+
 ### Hanamikoji v4
 
 Export [pinned v3](https://buildplay.fun/games/e7d619e6-42fa-4822-b237-fb379a74301e/versions/3)
