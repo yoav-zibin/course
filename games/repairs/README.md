@@ -10698,3 +10698,22 @@ up to three deals, its stock-dependent following rules and the 1001-point
 target. The table names the player to act, explains legal replies, and shows
 pair bonuses, trump, and scores. The previous trick and its winner stay visible
 as the next trick starts, including across a redeal.
+
+### Dominion: Renaissance v2
+
+Export [pinned v1](https://buildplay.fun/games/15caad5c-330c-400e-aed0-0091b887f74f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, the retained authoring
+`unit_tests.json`, and `game_ui_rules` as `ui_instructions.txt`. Use sorted
+two-space UTF-8 JSON and a final LF per file. Apply
+[dominion-renaissance-v1.patch](dominion-renaissance-v1.patch) with
+`patch -p1 --fuzz=0`, then restore `ui.js` as `declarative_ui.ui_code`.
+
+The board groups identical cards, marks legal actions, and shows costs,
+remaining stock, available coins and buys, and the last public action.
+Villains stay in play until cleanup, where they join the discard. The game
+reports the winner or draw separately from token settlement. BuildPlay uses
+a fixed eight-pile supply, automatic treasure, simplified Villain,
+Experiment, Projects and Flag effects, and a 30-turn-per-player cap.
+[Rio Grande Games' Renaissance rules](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-Renaissance.pdf) ·
+[Base Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2nd.pdf)
