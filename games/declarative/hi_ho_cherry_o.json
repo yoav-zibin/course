@@ -12,7 +12,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Each player picks cherries from their own tree into their own bucket. On your turn, spin: the spinner tells you to pick one, two, three or four cherries — or trouble strikes: the bird takes one cherry back, the dog takes two, and a spilled bucket loses every cherry you had picked. The first player to hold ten cherries in their bucket wins. If 400 spins pass with no winner, the game is drawn.",
-  "ui_instructions": "The board line shows the cherries in each player's bucket, from 0 to 10. One button spins the spinner and picks — or loses — cherries.",
+  "ui_instructions": "When your name is shown for the turn, select Spin. The game automatically adds or returns cherries. The last spin shows who spun, the spinner result, and how many cherries were added or returned. Each bucket shows its count out of 10.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Nine cherries is a terrible time to spill the bucket.</p>",
     "text": "Nine cherries is a terrible time to spill the bucket."
@@ -70,7 +70,12 @@
           "over": false,
           "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_result": {
+            "seat": 0,
+            "value": 2,
+            "change": 2
+          }
         },
         "expected_turn": [
           "u2"
@@ -92,7 +97,11 @@
           "winner": null,
           "winner_name": null,
           "your_seat": 0,
-          "last_result": null
+          "last_result": {
+            "seat": 0,
+            "value": 2,
+            "change": 2
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -111,7 +120,11 @@
           "winner": null,
           "winner_name": null,
           "your_seat": 1,
-          "last_result": null
+          "last_result": {
+            "seat": 0,
+            "value": 2,
+            "change": 2
+          }
         },
         "images": [
           {
@@ -222,7 +235,12 @@
           "over": false,
           "plies": 6,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_result": {
+            "seat": 0,
+            "value": -99,
+            "change": -6
+          }
         },
         "expected_turn": [
           "u2"
@@ -244,7 +262,11 @@
           "winner": null,
           "winner_name": null,
           "your_seat": 0,
-          "last_result": null
+          "last_result": {
+            "seat": 0,
+            "value": -99,
+            "change": -6
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -263,7 +285,11 @@
           "winner": null,
           "winner_name": null,
           "your_seat": 1,
-          "last_result": null
+          "last_result": {
+            "seat": 0,
+            "value": -99,
+            "change": -6
+          }
         },
         "images": [
           {
@@ -378,7 +404,12 @@
           "over": true,
           "plies": 1,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last_result": {
+            "seat": 0,
+            "value": 2,
+            "change": 2
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -394,7 +425,11 @@
           "winner": 0,
           "winner_name": "Alice",
           "your_seat": 0,
-          "last_result": null
+          "last_result": {
+            "seat": 0,
+            "value": 2,
+            "change": 2
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -409,7 +444,11 @@
           "winner": 0,
           "winner_name": "Alice",
           "your_seat": 1,
-          "last_result": null
+          "last_result": {
+            "seat": 0,
+            "value": 2,
+            "change": 2
+          }
         },
         "images": [
           {
@@ -550,7 +589,8 @@
           "type": "object",
           "required": [
             "seat",
-            "value"
+            "value",
+            "change"
           ],
           "properties": {
             "seat": {
@@ -562,6 +602,11 @@
               "type": "integer",
               "minimum": -99,
               "maximum": 7
+            },
+            "change": {
+              "type": "integer",
+              "minimum": -10,
+              "maximum": 4
             }
           },
           "additionalProperties": false
@@ -651,7 +696,8 @@
               "type": "object",
               "required": [
                 "seat",
-                "value"
+                "value",
+                "change"
               ],
               "properties": {
                 "seat": {
@@ -663,6 +709,11 @@
                   "type": "integer",
                   "minimum": -99,
                   "maximum": 7
+                },
+                "change": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 4
                 }
               },
               "additionalProperties": false
@@ -685,13 +736,13 @@
       "type": "object"
     }
   },
-  "server_code": "\nconst BUDGET = 400;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spinNow(ctx) { return Math.floor(ctx.random() * MOD); }\nconst MOD = 7;\n\nconst OUTCOMES = [1, 2, 3, 4, -1, -2, -99];\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: ctx.players.map(() => 0), seat: 0, winner: null, over: false, draw: false, plies: 0, budget: BUDGET }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      last_result: state.last_result ?? null, plies_left: state.budget - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.go === move.go)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    const gain = OUTCOMES[spinNow(ctx)];\n    st.last_result = {seat, value: gain};\n    if (gain === -99) st.board[seat] = 0;\n    else st.board[seat] = Math.max(0, Math.min(10, st.board[seat] + gain));\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.board[seat] >= 10) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= st.budget) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return { go: true }; },\n  randomMove(state, playerId, ctx) { return { go: true }; }\n};\nfunction legalMoves(state) { return state.over ? [] : [{ go: true }]; }\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst BUDGET = 400;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spinNow(ctx) { return Math.floor(ctx.random() * MOD); }\nconst MOD = 7;\n\nconst OUTCOMES = [1, 2, 3, 4, -1, -2, -99];\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: ctx.players.map(() => 0), seat: 0, winner: null, over: false, draw: false, plies: 0, budget: BUDGET }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      last_result: state.last_result ?? null, plies_left: state.budget - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.go === move.go)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    const gain = OUTCOMES[spinNow(ctx)];\n    if (gain === -99) st.board[seat] = 0;\n    else st.board[seat] = Math.max(0, Math.min(10, st.board[seat] + gain));\n    st.last_result = {seat, value: gain, change: st.board[seat] - state.board[seat]};\n    st.seat = (seat + 1) % ctx.players.length;\n    if (st.board[seat] >= 10) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= st.budget) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return { go: true }; },\n  randomMove(state, playerId, ctx) { return { go: true }; }\n};\nfunction legalMoves(state) { return state.over ? [] : [{ go: true }]; }\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "هاي هو! كرز",
       "short_description": "هاي هو! كرز: أدِر لتقطف الكرز من شجرتك إلى دلْوك — أول من يجمع عشر كرزات يفوز، إن لم تسبقه الطيور والكلب.",
       "game_logic_rules": "كل لاعب يقطف الكرز من شجرته إلى دلْوه. في دورك، أدِر: يقول لك الدوّار أن تقطف كرزة أو اثنتين أو ثلاثاً أو أربعاً — أو تحلّ المصيبة: يأخذ الطائر كرزة عائداً، ويأخذ الكلب اثنتين، والدلو المنسكب يخسر كل كرزة قطفتها. وأول لاعب يمسك عشر كرزات في دلْوه يفوز. وإن مرّت 400 دورة دون فائز، تعادلت المباراة.",
-      "game_ui_rules": "يُظهر سطر اللوحة الكرز في دلو كل لاعب، من 0 إلى 10. وزر واحد يدير الدوّار فيقطف — أو يخسر — الكرز.",
+      "game_ui_rules": "عندما يظهر اسمك في الدور، اختر «أدِر». تضيف اللعبة حبات الكرز أو تعيدها تلقائيًا. تعرض الدورة الأخيرة اسم اللاعب ونتيجة التدوير وعدد الحبات المضافة أو المعادة. يعرض كل دلو عدد الحبات فيه من أصل 10.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Nine cherries is a terrible time to spill the bucket.": "تسع كرزات وقت فظيع لسكب الدلو."
@@ -699,22 +750,29 @@
       "client_strings": {
         "draw": "إنه تعادل.",
         "go_word": "أدِر",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "title": "هاي هو! كرز",
-        "waiting_for": "في انتظار {name}.",
         "wins": "{name} يفوز!",
-        "your_move": "دورك.",
-        "collection_last": "آخر نتيجة · {name}"
+        "collection_last": "آخر دورة · {name}",
+        "cherry_turn": "دور {name}",
+        "cherry_your_turn": "دورك · {name}",
+        "cherry_ended": "انتهت المباراة",
+        "cherry_goal": "أول من يجمع 10 حبات كرز يفوز!",
+        "cherry_buckets": "الكرز في كل دلو",
+        "cherry_pick": "اقطف {n}",
+        "cherry_bird": "طائر",
+        "cherry_dog": "كلب",
+        "cherry_spill": "انقلب الدلو",
+        "cherry_result": "{face} · {delta}"
       }
     },
     "de": {
       "display_name": "Hi Ho! Cherry-O",
       "short_description": "Hi Ho! Cherry-O: Drehe, um Kirschen von deinem Baum in deinen Eimer zu pflücken — wer zuerst zehn Kirschen hat, gewinnt, wenn Vögel und Hund nicht zuvorkommen.",
       "game_logic_rules": "Jeder Spieler pflückt Kirschen von seinem eigenen Baum in seinen eigenen Eimer. Drehe in deinem Zug: Das Rad sagt dir, eine, zwei, drei oder vier Kirschen zu pflücken — oder das Unglück schlägt zu: Der Vogel nimmt eine Kirsche zurück, der Hund nimmt zwei, und ein umgefallener Eimer verliert jede gepflückte Kirsche. Der erste Spieler mit zehn Kirschen in seinem Eimer gewinnt. Vergehen 400 Drehungen ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Die Brettzeile zeigt die Kirschen in jedem Eimer, von 0 bis 10. Ein Knopf dreht das Rad und pflückt — oder verliert — Kirschen.",
+      "game_ui_rules": "Wenn du am Zug bist, wähle Drehen. Das Spiel fügt Kirschen automatisch hinzu oder legt sie zurück. Der letzte Dreh zeigt den Namen, das Ergebnis und wie viele Kirschen dazugekommen sind oder zurückgelegt wurden. Bei jedem Eimer steht die Anzahl von 10.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Nine cherries is a terrible time to spill the bucket.": "Neun Kirschen sind ein schrecklicher Zeitpunkt, den Eimer umzuwerfen."
@@ -722,22 +780,29 @@
       "client_strings": {
         "draw": "Unentschieden.",
         "go_word": "Drehen",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "title": "Hi Ho! Cherry-O",
-        "waiting_for": "Warten auf {name}.",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist dran.",
-        "collection_last": "Letztes Ergebnis · {name}"
+        "collection_last": "Letzter Dreh · {name}",
+        "cherry_turn": "{name} ist am Zug",
+        "cherry_your_turn": "Du bist dran · {name}",
+        "cherry_ended": "Partie beendet",
+        "cherry_goal": "10 Kirschen für den Sieg!",
+        "cherry_buckets": "Kirschen in jedem Eimer",
+        "cherry_pick": "{n} pflücken",
+        "cherry_bird": "Vogel",
+        "cherry_dog": "Hund",
+        "cherry_spill": "Eimer umgekippt",
+        "cherry_result": "{face} · {delta}"
       }
     },
     "es": {
       "display_name": "Hi Ho! Cherry-O",
       "short_description": "Hi Ho! Cherry-O: gira para coger cerezas de tu árbol a tu cubo — el primero en juntar diez cerezas gana, si los pájaros y el perro no se adelantan.",
       "game_logic_rules": "Cada jugador coge cerezas de su propio árbol a su propio cubo. En tu turno, gira: la ruleta te dice que cojas una, dos, tres o cuatro cerezas — o llega el problema: el pájaro se lleva una cereza de vuelta, el perro se lleva dos, y un cubo volcado pierde todas las cerezas que habías cogido. El primer jugador que tenga diez cerezas en su cubo gana. Si pasan 400 giros sin ganador, la partida es tablas.",
-      "game_ui_rules": "La línea del tablero muestra las cerezas en el cubo de cada jugador, de 0 a 10. Un botón gira la ruleta y coge — o pierde — cerezas.",
+      "game_ui_rules": "Cuando sea tu turno, selecciona Girar. El juego añade o devuelve las cerezas automáticamente. El último giro muestra quién giró, qué salió y cuántas cerezas se añadieron o devolvieron. Cada cubo muestra su cuenta sobre 10.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Nine cherries is a terrible time to spill the bucket.": "Nueve cerezas es un momento terrible para volcar el cubo."
@@ -745,22 +810,29 @@
       "client_strings": {
         "draw": "Es un empate.",
         "go_word": "Girar",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
         "title": "Hi Ho! Cherry-O",
-        "waiting_for": "Esperando a {name}.",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno.",
-        "collection_last": "Último resultado · {name}"
+        "collection_last": "Último giro · {name}",
+        "cherry_turn": "Turno de {name}",
+        "cherry_your_turn": "Tu turno · {name}",
+        "cherry_ended": "Partida terminada",
+        "cherry_goal": "¡Gana quien junte 10 cerezas!",
+        "cherry_buckets": "Cerezas en cada cubo",
+        "cherry_pick": "Recoge {n}",
+        "cherry_bird": "Pájaro",
+        "cherry_dog": "Perro",
+        "cherry_spill": "Cubo volcado",
+        "cherry_result": "{face} · {delta}"
       }
     },
     "fr": {
       "display_name": "Hi Ho! Cherry-O",
       "short_description": "Hi Ho! Cherry-O : tournez pour cueillir les cerises de votre arbre dans votre seau — le premier à dix cerises gagne, si les oiseaux et le chien ne s'en mêlent pas.",
       "game_logic_rules": "Chaque joueur cueille les cerises de son propre arbre dans son propre seau. À votre tour, tournez : la roulette vous dit de cueillir une, deux, trois ou quatre cerises — ou le malheur frappe : l'oiseau reprend une cerise, le chien en prend deux, et un seau renversé perd toutes les cerises que vous aviez cueillies. Le premier joueur à tenir dix cerises dans son seau gagne. Si 400 tours passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "La ligne du plateau montre les cerises dans le seau de chaque joueur, de 0 à 10. Un bouton tourne la roulette et cueille — ou perd — des cerises.",
+      "game_ui_rules": "Quand vient votre tour, choisissez Tourner. Le jeu ajoute ou remet les cerises automatiquement. Le dernier tour indique qui a tourné la roue, le résultat et le nombre de cerises ajoutées ou remises. Chaque seau affiche son total sur 10.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Nine cherries is a terrible time to spill the bucket.": "Neuf cerises, c'est un terrible moment pour renverser le seau."
@@ -768,22 +840,29 @@
       "client_strings": {
         "draw": "Match nul.",
         "go_word": "Tourner",
-        "pos_label": "{name} : {n}",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
         "title": "Hi Ho! Cherry-O",
-        "waiting_for": "En attente de {name}.",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer.",
-        "collection_last": "Dernier résultat · {name}"
+        "collection_last": "Dernier tour · {name}",
+        "cherry_turn": "Au tour de {name}",
+        "cherry_your_turn": "À vous · {name}",
+        "cherry_ended": "Partie terminée",
+        "cherry_goal": "10 cerises pour gagner !",
+        "cherry_buckets": "Cerises dans chaque seau",
+        "cherry_pick": "Cueillez {n}",
+        "cherry_bird": "Oiseau",
+        "cherry_dog": "Chien",
+        "cherry_spill": "Seau renversé",
+        "cherry_result": "{face} · {delta}"
       }
     },
     "hi": {
       "display_name": "हाय हो! चेरी-ओ",
       "short_description": "हाय हो! चेरी-ओ: अपने पेड़ से चेरी तोड़कर बाल्टी में डालने के लिए घुमाएँ — दस चेरी पहले भरने वाला जीतता है, बशर्ते चिड़ियाँ और कुत्ता पहले न आ जाएँ।",
       "game_logic_rules": "हर खिलाड़ी अपने पेड़ से चेरी तोड़कर अपनी बाल्टी में डालता है। अपनी बारी पर घुमाएँ: चरखा बताता है कि एक, दो, तीन या चार चेरी तोड़ें — या मुसीबत आती है: चिड़िया एक चेरी वापस ले जाती है, कुत्ता दो ले जाता है, और गिरी हुई बाल्टी आपकी तोड़ी हुई सारी चेरी गँवा देती है। जिसकी बाल्टी में पहले दस चेरी हों, वह जीतता है। यदि 400 घुमावों में विजेता न मिले, तो खेल ड्रॉ होता है।",
-      "game_ui_rules": "बोर्ड पंक्ति हर खिलाड़ी की बाल्टी में चेरी दिखाती है, 0 से 10 तक। एक बटन चरखा घुमाकर चेरी तोड़ता — या गँवाता — है।",
+      "game_ui_rules": "जब आपकी बारी आए, घुमाएँ चुनें। खेल अपने आप चेरी बाल्टी में डालता है या पेड़ पर लौटाता है। पिछले घुमाव में खिलाड़ी का नाम, नतीजा और डाली या लौटाई गई चेरी की संख्या दिखती है। हर बाल्टी में 10 में से चेरी की संख्या दिखती है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Nine cherries is a terrible time to spill the bucket.": "नौ चेरी पर बाल्टी गिरना सबसे बुरा समय है।"
@@ -791,22 +870,29 @@
       "client_strings": {
         "draw": "यह बराबरी है।",
         "go_word": "घुमाएँ",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "title": "हाय हो! चेरी-ओ",
-        "waiting_for": "{name} की प्रतीक्षा है।",
         "wins": "{name} जीता!",
-        "your_move": "आपकी बारी।",
-        "collection_last": "पिछला नतीजा · {name}"
+        "collection_last": "पिछला घुमाव · {name}",
+        "cherry_turn": "{name} की बारी",
+        "cherry_your_turn": "आपकी बारी · {name}",
+        "cherry_ended": "मैच समाप्त",
+        "cherry_goal": "10 चेरी पहले जुटाकर जीतें!",
+        "cherry_buckets": "हर बाल्टी में चेरी",
+        "cherry_pick": "{n} तोड़ें",
+        "cherry_bird": "चिड़िया",
+        "cherry_dog": "कुत्ता",
+        "cherry_spill": "बाल्टी उलट गई",
+        "cherry_result": "{face} · {delta}"
       }
     },
     "pt": {
       "display_name": "Hi Ho! Cherry-O",
       "short_description": "Hi Ho! Cherry-O: gire para colher cerejas da sua árvore para o seu balde — o primeiro a juntar dez cerejas vence, se os pássaros e o cão não chegarem primeiro.",
       "game_logic_rules": "Cada jogador colhe cerejas da sua própria árvore para o seu próprio balde. Na sua vez, gire: a roleta diz-lhe para colher uma, duas, três ou quatro cerejas — ou chega o azar: o pássaro leva uma cereja de volta, o cão leva duas, e um balde entornado perde todas as cerejas que tinha colhido. O primeiro jogador a ter dez cerejas no seu balde vence. Se passarem 400 giros sem vencedor, o jogo é empate.",
-      "game_ui_rules": "A linha do tabuleiro mostra as cerejas no balde de cada jogador, de 0 a 10. Um botão gira a roleta e colhe — ou perde — cerejas.",
+      "game_ui_rules": "Quando for a sua vez, selecione Girar. O jogo adiciona ou devolve as cerejas automaticamente. O último giro mostra quem girou, o resultado e quantas cerejas foram adicionadas ou devolvidas. Cada balde mostra o total de cerejas de um máximo de 10.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Nine cherries is a terrible time to spill the bucket.": "Nove cerejas é um momento terrível para entornar o balde."
@@ -814,22 +900,29 @@
       "client_strings": {
         "draw": "É um empate.",
         "go_word": "Girar",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
         "title": "Hi Ho! Cherry-O",
-        "waiting_for": "Aguardando {name}.",
         "wins": "{name} vence!",
-        "your_move": "Sua vez.",
-        "collection_last": "Último resultado · {name}"
+        "collection_last": "Último giro · {name}",
+        "cherry_turn": "Vez de {name}",
+        "cherry_your_turn": "Sua vez · {name}",
+        "cherry_ended": "Partida encerrada",
+        "cherry_goal": "Quem juntar 10 cerejas ganha!",
+        "cherry_buckets": "Cerejas em cada balde",
+        "cherry_pick": "Colha {n}",
+        "cherry_bird": "Pássaro",
+        "cherry_dog": "Cão",
+        "cherry_spill": "Balde virado",
+        "cherry_result": "{face} · {delta}"
       }
     },
     "zh": {
       "display_name": "嗨嗬！樱桃",
       "short_description": "嗨嗬！樱桃：转动转盘从你的树上摘樱桃放入桶中——先摘满十颗者获胜，前提是小鸟和狗不来捣乱。",
       "game_logic_rules": "每位玩家从自己的树上摘樱桃放入自己的桶中。轮到你时转动转盘：转盘会告诉你摘一、二、三或四颗樱桃——或者麻烦降临：小鸟叼回一颗，狗叼走两颗，而打翻的桶会失去你摘到的所有樱桃。谁先在桶里装满十颗樱桃谁获胜。若 400 次转动无人获胜，则平局。",
-      "game_ui_rules": "棋盘行显示每位玩家桶中的樱桃数，从 0 到 10。一个按钮转动转盘并摘取——或失去——樱桃。",
+      "game_ui_rules": "轮到你时，选择“转盘”。游戏会自动把樱桃放进桶里或放回树上。上次转盘记录会显示玩家、转盘结果以及放进或放回的樱桃数量。每个桶都显示当前数量，最多 10 颗。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Nine cherries is a terrible time to spill the bucket.": "九颗樱桃时打翻桶是最糟的时机。"
@@ -837,15 +930,22 @@
       "client_strings": {
         "draw": "平局。",
         "go_word": "转盘",
-        "pos_label": "{name}：{n}",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
         "title": "嗨嗬！樱桃",
-        "waiting_for": "等待{name}。",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了。",
-        "collection_last": "上次结果 · {name}"
+        "collection_last": "上次转盘 · {name}",
+        "cherry_turn": "轮到 {name}",
+        "cherry_your_turn": "轮到你 · {name}",
+        "cherry_ended": "对局结束",
+        "cherry_goal": "先收集 10 颗樱桃就赢了！",
+        "cherry_buckets": "每个桶里的樱桃",
+        "cherry_pick": "摘 {n} 颗",
+        "cherry_bird": "小鸟",
+        "cherry_dog": "小狗",
+        "cherry_spill": "桶翻了",
+        "cherry_result": "{face} · {delta}"
       }
     }
   },
@@ -853,8 +953,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 577
+      "width": 384,
+      "height": 394
     },
     "boards": [
       {
@@ -862,77 +962,71 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 577,
-        "color": "#30374d",
-        "line_color": "#30374d"
+        "width": 384,
+        "height": 394,
+        "color": "#202e29",
+        "line_color": "#202e29"
       }
     ],
     "piece_types": {
-      "panel": {
+      "bucket": {
         "shape": "rect",
-        "width": 272,
-        "height": 197,
-        "color": "#44536a",
-        "font_size": 160,
+        "width": 352,
+        "height": 58,
+        "color": "#304338",
+        "font_size": 208,
         "text_color": "#231f27",
-        "border_color": "#7c879a"
+        "border_color": "#61776a"
+      },
+      "active_bucket": {
+        "shape": "rect",
+        "width": 352,
+        "height": 58,
+        "color": "#48553c",
+        "font_size": 208,
+        "text_color": "#231f27",
+        "border_color": "#f3d880"
       },
       "filled": {
         "shape": "circle",
-        "width": 40,
-        "height": 40,
-        "color": "#f2cc81",
-        "font_size": 15,
-        "text_color": "#352e42"
-      },
-      "partial": {
-        "shape": "circle",
-        "width": 40,
-        "height": 40,
-        "color": "#8fd1b7",
-        "font_size": 15,
-        "text_color": "#203c3b"
+        "width": 18,
+        "height": 18,
+        "color": "#f47d86",
+        "font_size": 11,
+        "text_color": "#231f27",
+        "border_color": "#ffd0c9"
       },
       "blank": {
         "shape": "circle",
-        "width": 40,
-        "height": 40,
-        "color": "#606b84",
-        "font_size": 15,
-        "text_color": "#f2e9d5"
-      },
-      "blocked": {
-        "shape": "circle",
-        "width": 40,
-        "height": 40,
-        "color": "#231f2f",
-        "font_size": 19,
-        "text_color": "#f5a9ac"
-      },
-      "rolled": {
-        "shape": "rect",
-        "width": 43,
-        "height": 43,
-        "color": "#efd199",
-        "font_size": 22,
-        "text_color": "#322c40"
+        "width": 18,
+        "height": 18,
+        "color": "#202e29",
+        "font_size": 11,
+        "text_color": "#231f27",
+        "border_color": "#90aa99"
       }
     },
     "strings": {
       "title": "Hi Ho! Cherry-O",
-      "your_move": "Your move.",
-      "waiting_for": "Waiting for {name}.",
       "wins": "{name} wins!",
       "go_word": "Spin",
-      "pos_label": "{name}: {n}",
       "draw": "It's a draw.",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
-      "collection_last": "Last result · {name}"
+      "collection_last": "Last spin · {name}",
+      "cherry_turn": "{name}’s turn",
+      "cherry_your_turn": "Your turn · {name}",
+      "cherry_ended": "Match ended",
+      "cherry_goal": "First to 10 cherries wins!",
+      "cherry_buckets": "Cherries in each bucket",
+      "cherry_pick": "Pick {n}",
+      "cherry_bird": "Bird",
+      "cherry_dog": "Dog",
+      "cherry_spill": "Spilled bucket",
+      "cherry_result": "{face} · {delta}"
     },
-    "ui_code": "const BOARD = {\"kind\": \"cherries\", \"caps\": []};\nconst WORDS = {\"title\": \"Hi Ho! Cherry-O\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Spin\", \"pos_label\": \"{name}: {n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collection_last\": \"Last result · {name}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index === view.seat;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size = 18, color = '#fff6e2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, actions: []});\n    label('title', t('title'), 23, 18, 30);\n    const status = over ? view.winner == null ? t('draw') : t('wins', {name: names[view.winner]}) :\n      active ? t('your_move') : t('waiting_for', {name: names[view.seat]});\n    label('status', status, 23, 58, 19, '#b9e4d7');\n    if (view.last_result) {\n      const {seat, value} = view.last_result;\n      const face = BOARD.kind === 'cherries' ? value === -99 ? '↺' : value > 0 ? '+' + value : String(value) :\n        BOARD.kind === 'cootie' ? String(value) : ['◇', '◈', '◯', '◎', '♛', '●', '↺', '✦'][value];\n      piece('roll', 'rolled', 41, 115, face);\n      label('last', t('collection_last', {name: names[seat]}), 70, 104, 16, '#edd2a8');\n    }\n    view.board.forEach((count, seat) => {\n      const x = 24 + (seat % 2) * 296;\n      const top = 153 + Math.floor(seat / 2) * 210;\n      piece('card_' + seat, 'panel', x + 136, top + 100);\n      label('name_' + seat, names[seat], x + 17, top + 17, 21, seat === view.seat && !over ? '#f6d78b' : '#fff6e2');\n      if (!view.kits) {\n        for (let slot = 0; slot < 10; slot++) {\n          piece('cherry_' + seat + '_' + slot, slot < count ? 'filled' : 'blank',\n            x + 36 + (slot % 5) * 49, top + 75 + Math.floor(slot / 5) * 48, slot < count ? '●' : '·');\n        }\n        label('score_' + seat, count + ' / 10', x + 18, top + 157, 20);\n        return;\n      }\n      view.kits[seat].forEach((quantity, part) => {\n        const col = part % 3;\n        const row = Math.floor(part / 3);\n        const posX = x + 47 + 88 * col;\n        const posY = top + 66 + 68 * row;\n        const cap = BOARD.caps[part];\n        const text = t('collection_part_' + part);\n        const penalty = BOARD.kind === 'princess' && part === 5;\n        const type = penalty && quantity ? 'blocked' : !quantity ? 'blank' : quantity >= cap ? 'filled' : 'partial';\n        const number = penalty ? quantity ? '×' : '—' : quantity + '/' + cap;\n        piece('part_' + seat + '_' + part, type, posX, posY, number, text + ' ' + number);\n        label('part_name_' + seat + '_' + part, text, posX - 35, posY + 22, 13);\n      });\n    });\n    const move = active && view.options.some(option => option.go === true) ? {go: true} : null;\n    if (move) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(move && event?.type === 'tap' && event.id === 'go' ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Hi Ho! Cherry-O\", \"wins\": \"{name} wins!\", \"go_word\": \"Spin\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collection_last\": \"Last spin · {name}\", \"cherry_turn\": \"{name}’s turn\", \"cherry_your_turn\": \"Your turn · {name}\", \"cherry_ended\": \"Match ended\", \"cherry_goal\": \"First to 10 cherries wins!\", \"cherry_buckets\": \"Cherries in each bucket\", \"cherry_pick\": \"Pick {n}\", \"cherry_bird\": \"Bird\", \"cherry_dog\": \"Dog\", \"cherry_spill\": \"Spilled bucket\", \"cherry_result\": \"{face} · {delta}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 16 ? chars.slice(0, 15).join('') + '…' : player.name;\n    });\n    const ongoing = state.status === 'ongoing' && !view.over;\n    const canSpin = ongoing && !state.replay && state.acting_for_player_index === view.seat &&\n      view.options.some(option => option.go === true);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff6e2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}});\n\n    let status = t('cherry_turn', {name: names[view.seat]});\n    if (view.winner != null) status = t('wins', {name: names[view.winner]});\n    else if (view.draw) status = t('draw');\n    else if (!ongoing) status = t('cherry_ended');\n    else if (canSpin) status = t('cherry_your_turn', {name: names[view.seat]});\n    label('status', status, 16, 12, 24, '#fff0a8');\n\n    if (view.last_result) {\n      const {seat, value, change} = view.last_result;\n      let face = t('cherry_pick', {n: value});\n      if (value === -1) face = t('cherry_bird');\n      else if (value === -2) face = t('cherry_dog');\n      else if (value === -99) face = t('cherry_spill');\n      const delta = change > 0 ? '+' + change : change < 0 ? '−' + Math.abs(change) : '0';\n      label('last', t('collection_last', {name: names[seat]}), 16, 49, 18, '#c2dece');\n      label('result', t('cherry_result', {face, delta}), 16, 75, 22);\n    } else {\n      label('goal', t('cherry_goal'), 16, 55, 20);\n    }\n    label('buckets', t('cherry_buckets'), 16, 111, 17, '#c2dece');\n\n    view.board.forEach((count, seat) => {\n      const y = 135 + seat * 64;\n      const highlighted = ongoing ? seat === view.seat : seat === view.winner;\n      piece('bucket_' + seat, highlighted ? 'active_bucket' : 'bucket', 192, y + 29);\n      label('name_' + seat, names[seat], 24, y + 5, 20);\n      label('count_' + seat, count + ' / 10', 290, y + 5, 20);\n      for (let slot = 0; slot < 10; slot++) {\n        piece('cherry_' + seat + '_' + slot, slot < count ? 'filled' : 'blank', 33 + slot * 35, y + 40);\n      }\n    });\n\n    if (canSpin) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(canSpin && event?.type === 'tap' && event.id === 'go'\n      ? {make_move: {go: true}} : {})};\n  },\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-hi_ho_cherry_o"
 }

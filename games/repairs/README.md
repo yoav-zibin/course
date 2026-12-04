@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hi Ho! Cherry-O v2
+
+Export [pinned v1](https://buildplay.fun/games/d5597f8b-93a5-4a07-b805-369fb4779184/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui_instructions.txt` from `game_ui_rules`, and `translations.json` without
+synthesized English. Export `unit_tests.json` from the v1 authoring package.
+Use sorted two-space UTF-8 JSON and one final newline per file. Apply
+[hi-ho-cherry-o-v1.patch](hi-ho-cherry-o-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [board](../declarative/hi_ho_cherry_o.json) with
+`python3 tools/build_archived_collection_games.py hi_ho_cherry_o`.
+
+BuildPlay seats two to four players, starts with the first seat, and draws
+after 400 spins without a winner. Its bird returns one cherry and its dog
+returns up to two. The board names the player whose turn it is and reports
+the spinner face and actual change in the player's bucket.
+[Winning Moves rules](https://winning-moves.com/images/HiHo_Rules_2020.pdf#page=2)
+
 ### Brazilian Draughts v5
 
 Export [pinned v4](https://buildplay.fun/games/2d9e678c-9315-4263-b1c6-02db2658b758/versions/4)
