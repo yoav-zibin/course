@@ -87,6 +87,25 @@ test('game details show a shared player count and align play actions',async({pag
   expect((await request).postDataJSON()).toMatchObject({game_id:fixture.id,match_kind:'multiplayer',target_player_count:4});
 });
 
+test('phone game details keep the rules and all play modes reachable',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:{...fixture,game_logic_rules:'Advance once on your turn.'}}));
+  await page.goto('/portal#game=practice-seat-fixture');
+  const rules=page.getByTestId('game-detail-rules');
+  const computer=page.getByTestId('play-computer');
+  const multiplayer=page.getByTestId('play-online');
+  await expect(rules).toBeInViewport();
+  await rules.click();
+  await expect(page.getByTestId('game-instructions')).toHaveText('Advance once on your turn.');
+  await rules.click();
+  const computerBounds=await computer.boundingBox();
+  const onlineBounds=await multiplayer.boundingBox();
+  expect(computerBounds!.height).toBeLessThan(300);
+  expect(onlineBounds!.y).toBeGreaterThanOrEqual(computerBounds!.y+computerBounds!.height);
+  await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).scrollIntoViewIfNeeded();
+  await expect(page.getByTestId('play-pass')).toBeInViewport();
+});
+
 test('clicking a scene action submits edits made in browser text fields',async({page})=>{
   const game={
     ...fixture,

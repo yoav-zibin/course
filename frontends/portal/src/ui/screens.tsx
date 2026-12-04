@@ -1,7 +1,7 @@
 import {visibleErrorMessage} from '../core/account-scope';
 import {copyText,playerText} from '../platform/i18n';
 import React, {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
-import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View} from 'react-native';
+import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import {categoryKey, CAROUSEL_PAGE_SIZE} from '../core';
 import type {Game, GameCarousel, Match} from '../core/types';
@@ -112,6 +112,7 @@ type PlayMode = 'computer' | 'online' | 'pass' | 'random';
 
 export function GameDetail() {
   const {p,run,openAccount,showSelectedMatch} = useApp(),t=useText();
+  const {width}=useWindowDimensions();
   // Catalog cards already include the available player counts. A player can
   // set up a match while the full, version-checked package is downloading.
   const summary=!p.selectedGame && [p.games,p.popularGames,p.savedGames,p.recentGames,...Object.values(p.categoryGames)]
@@ -151,6 +152,9 @@ export function GameDetail() {
   const defaultPlayers=multiplayerCounts.length?Math.min(...multiplayerCounts):counts[0];
   const players=selectedPlayers!==null&&counts.includes(selectedPlayers)?selectedPlayers:defaultPlayers;
   const solo=players===1;
+  const wide=width>=600;
+  const modeCard=wide?s.column:undefined;
+  const modeDescription=wide?s.modeDescription:undefined;
   const computerTitle=copyText('Play against the computer');
   const multiplayerTitle=copyText('Multiplayer');
   const passTitle=t('ui.practice.pass','Pass and play');
@@ -190,24 +194,28 @@ export function GameDetail() {
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Title>{game.name}</Title><Copy muted>{game.description}</Copy>
+      {(game.tutorial_text || game.game_logic_rules || game.game_ui_rules) && <>
+        <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button></Row>
+        {rulesExpanded&&<GameInstructions game={game}/>}
+      </>}
       {counts.length>1
         ? <Choices label={t('ui.match.players','Players')} value={players} options={counts.map(value=>({value,label:String(value)}))} onChange={setSelectedPlayers}/>
         : <Copy small style={{color:colors.blue}}>{counts[0]} {copyText("players")}</Copy>}
     </Card>
     <Title small>{t('ui.portal.choose_play_mode','How would you like to play?')}</Title>
-    <View style={s.columns}>
-      {!solo&&<Card testID="play-computer" style={s.column}><Title small>{computerTitle}</Title><Copy muted style={s.modeDescription}>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
+    <View style={wide?s.columns:s.modeStack}>
+      {!solo&&<Card testID="play-computer" style={modeCard}><Title small>{computerTitle}</Title><Copy muted style={modeDescription}>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
         <Button onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
       </Card>}
-      <Card testID="play-online" style={s.column}><Title small>{multiplayerTitle}</Title><Copy muted style={s.modeDescription}>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
+      <Card testID="play-online" style={modeCard}><Title small>{multiplayerTitle}</Title><Copy muted style={modeDescription}>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
         <Button disabled={solo} onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
       </Card>
-      <Card testID="play-pass" style={s.column}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted style={s.modeDescription}>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
+      <Card testID="play-pass" style={modeCard}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted style={modeDescription}>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
         <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
       </Card>
-      {!solo&&<Card testID="play-random" style={s.column}><Title small>{randomLabel}</Title><Copy muted style={s.modeDescription}>{randomHint}</Copy>
+      {!solo&&<Card testID="play-random" style={modeCard}><Title small>{randomLabel}</Title><Copy muted style={modeDescription}>{randomHint}</Copy>
         <Button disabled={matching||!p.network} onPress={()=>chooseMode('random')}>{matching?copyText('Finding a match…'):randomLabel}</Button>
       </Card>}
     </View>
@@ -218,10 +226,6 @@ export function GameDetail() {
       {setupError&&<Notice error>{setupError}</Notice>}
       <Button disabled={starting} onPress={()=>void start('online')}>{inviteLabel}</Button>
     </Dialog>}
-    {(game.tutorial_text || game.game_logic_rules || game.game_ui_rules) && <Card>
-      <Button secondary testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>
-      {rulesExpanded&&<GameInstructions game={game}/>}
-    </Card>}
   </>;
 }
 
@@ -357,4 +361,4 @@ export function LocalMatches() {
   </>;
 }
 
-const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},columns:{flexDirection:'row',flexWrap:'wrap',gap:18},column:{flex:1,minWidth:260},modeDescription:{flexGrow:1}});
+const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},columns:{flexDirection:'row',flexWrap:'wrap',gap:18},modeStack:{gap:18},column:{flex:1,minWidth:260},modeDescription:{flexGrow:1}});
