@@ -10316,3 +10316,26 @@ Use sorted two-space UTF-8 JSON and one final LF per file. Apply
 The board shows build costs after setup. Legal road, settlement and city
 targets have distinct colors and accessible labels. The packaged board
 geometry uses compact JSON with the same coordinates.
+
+### ERS (Declarative) v2
+
+Export [pinned v1](https://buildplay.fun/games/64f3d00a-6917-4da6-8bc9-4d711bd048d6/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Use the retained v1 authoring cases and schemas for `unit_tests.json`.
+Export the seven authored translations to `translations.json`, the
+tutorial text and HTML to `tutorial.json`, and the description, rules,
+and instructions to `description.txt`, `rules.txt`, and
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final LF.
+Apply [the repair](ers-declarative-v1.patch) with `patch -p1 --fuzz=0`.
+
+The board shows the active seat, card counts, the bottom and newest
+cards, and the current challenge or slap pattern. It also shows the
+accepted action, pile collection and winner. An exhausted responder
+cannot hand a challenge back to its challenger. Consecutive ranks wrap
+from ace to two in either direction. The rules resolve the 600-flip
+limit and report the winner independently of token payouts.
+
+[Bicycle's Egyptian Rat Screw rules](https://bicyclecards.com/how-to-play/egyptian-rat-screw)
+describe the tabletop challenges and slap patterns. BuildPlay uses 2–7
+players, 54 cards, one-card false-slap penalties, and seat priority for
+slaps. A player with no cards can still claim a pile on their slap turn.
