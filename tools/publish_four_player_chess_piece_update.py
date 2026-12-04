@@ -7,7 +7,7 @@ import os
 import secrets
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlencode
+from urllib.parse import parse_qsl, quote, urlencode
 from urllib.request import Request, urlopen
 
 from game_platform.agent_import import GameImport
@@ -30,10 +30,29 @@ def api_request(path: str, payload: dict | None = None, *, method: str | None = 
     try:
         with urlopen(req, timeout=210) as response:
             return json.load(response)
-    except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+    except HTTPError as exc:
         status = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else "network or response error"
         route = path.split("?", 1)[0]
-        raise RuntimeError(f"Production API request failed: {route} ({status})") from None
+        detail = exc.read().decode(errors="replace")[:3000]
+        credentials = [value for key, value in parse_qsl(path.partition("?")[2])
+                       if key in {"secret", "game_addition_request_id_and_secret"}]
+        def collect(value):
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if key in {"secret", "game_addition_request_id_and_secret"} and isinstance(item, str):
+                        credentials.append(item)
+                    else:
+                        collect(item)
+            elif isinstance(value, list):
+                for item in value:
+                    collect(item)
+        collect(payload)
+        for credential in credentials:
+            detail = detail.replace(credential, "[redacted]")
+        raise RuntimeError(f"Production API request failed: {route} ({status}): {detail}") from None
+    except (URLError, TimeoutError, ValueError):
+        route = path.split("?", 1)[0]
+        raise RuntimeError(f"Production API request failed: {route} (network or response error)") from None
 
 
 def has_piece_update(game: dict) -> bool:
@@ -56,6 +75,62 @@ def require_expected_game(game: dict) -> None:
                 "4 player chess", "4 player chess (declarative)"
             }):
         raise RuntimeError("The production game no longer matches the reviewed four-player chess target")
+
+
+def candidate_package(source: dict, game: dict, secret: str) -> dict:
+    """Prepare full test inputs while retaining the live game's current metadata and rules."""
+    package = dict(source)
+    package.update({
+        "game_id": GAME_ID,
+        "game_addition_request_id_and_secret": secret,
+        "name": game["name"],
+        "description": game["description"],
+        "alternative_names": game.get("alternative_names", []),
+        "hidden_alternative_names": game.get("hidden_alternative_names", []),
+        "allowed_player_counts": game["allowed_player_counts"],
+        "allows_leave_mid_match": game["allows_leave_mid_match"],
+        "allows_join_mid_match": game["allows_join_mid_match"],
+        "all_state_public": game.get("all_state_public", False),
+        "server_code": game["server_code"],
+        "rules": game.get("game_logic_rules") or source["rules"],
+        "ui_instructions": game.get("game_ui_rules") or source["ui_instructions"],
+    })
+    if game.get("category"):
+        package["category"] = game["category"]
+    else:
+        package.pop("category", None)
+
+    schemas = game.get("game_schemas") or {}
+    for key in ("state", "move", "view"):
+        if key in schemas:
+            package["unit_tests"][key + "_schema"] = schemas[key]
+
+    live_translations = game.get("translations")
+    language = package.get("language", "en")
+    if isinstance(live_translations, dict):
+        retained = {locale: value for locale, value in live_translations.items()
+                    if locale != language}
+        if set(retained) == set(package.get("translations", {})):
+            package["translations"] = retained
+
+    tutorial = dict(package.get("tutorial", {}))
+    if game.get("tutorial_text"):
+        tutorial["text"] = game["tutorial_text"]
+    if game.get("tutorial_html"):
+        tutorial["html"] = game["tutorial_html"]
+    package["tutorial"] = tutorial
+
+    cover_url = game.get("cover_url")
+    if cover_url:
+        try:
+            with urlopen(BASE_URL + cover_url, timeout=60) as response:
+                cover_svg = response.read(1_000_001).decode("utf-8")
+        except (HTTPError, URLError, TimeoutError, UnicodeDecodeError):
+            raise RuntimeError("Could not preserve the existing four-player chess cover") from None
+        if len(cover_svg.encode("utf-8")) > 1_000_000 or "<svg" not in cover_svg[:1000]:
+            raise RuntimeError("The existing four-player chess cover is not a valid SVG")
+        package["images"][0] = {"caption": "Cover", "svg": cover_svg}
+    return package
 
 
 def record_complete_flow(secret: str, submission_id: str, body: GameImport) -> None:
@@ -122,15 +197,17 @@ def publish(config_path: Path, marker: Path) -> None:
 
     repository = Path(__file__).resolve().parents[1]
     source = json.loads((repository / "games" / "declarative" / f"{KIND}.json").read_text())
-    new_ui = source["declarative_ui"]
-    edit = api_request(
-        f"/game-test/browser-audit/edits/{quote(GAME_ID, safe='')}",
-        {"game_addition_request_id_and_secret": secret, "declarative_ui": new_ui},
+    package = candidate_package(source, current, secret)
+    body = GameImport.model_validate(package)
+    new_ui = body.declarative_ui
+    submission = api_request(
+        "/game-test/submissions",
+        {"secret": secret, "game_name": body.name, "body": body.model_dump()},
         method="POST",
     )
-    submission_id = edit.get("submission_id")
+    submission_id = submission.get("submission_id")
     if not isinstance(submission_id, str) or not submission_id:
-        raise RuntimeError("The production API did not record the merged chess presentation candidate")
+        raise RuntimeError("The production API did not record the four-player chess test candidate")
 
     submission_path = "/game-test/submission?" + urlencode({
         "secret": secret, "submission_id": submission_id,
