@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Zwickern v2
+
+Export [pinned v1](https://buildplay.fun/games/f2b1c524-b71a-4805-bda4-1917d639a9eb/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_logic_rules` as
+`rules.txt` and `game_ui_rules` as `ui-instructions.txt`, each with a final LF.
+Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/zwickern.json).
+Use sorted two-space UTF-8 JSON with a final LF and preserve the JavaScript
+line endings. Apply [zwickern-v1-player-repair.patch](zwickern-v1-player-repair.patch)
+with `patch -p1 --fuzz=0`, then restore `ui.js` to `declarative_ui.ui_code`.
+Rebuild the [authored table](../declarative/zwickern.json) with
+`python3 tools/build_archived_pile_games.py zwickern`.
+
+The board previews automatic captures, shows turn and stock, and reports
+the last play and each player's score. A card clears the table whenever its
+value can partition all remaining table cards into captures. BuildPlay
+keeps its two-player, 52-card short game with fixed values, automatic captures,
+and its existing score schedule.
+[Schmidt Spiele, rule 211](https://www.schmidtspiele.de/files/Retail/300dpi_JPG/49195_300er_Spielesammlung_D.pdf#page=22) ·
+[Pagat field rules and variants](https://www.pagat.com/fishing/zwicker.html).
+
 ### Triomphe v2
 
 Export [pinned v1](https://buildplay.fun/games/aed43c68-2840-4831-a973-a2875e2e7973/versions/1)

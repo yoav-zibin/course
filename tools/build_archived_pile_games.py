@@ -135,6 +135,14 @@ def capture_helpers(code, kind):
 def rebuild(kind, package, source):
     mode, wild = GAMES[kind]
     english = package["declarative_ui"]["strings"]
+    if kind == "zwickern":
+        # The reducer previews the exact automatic capture using the rule helper.
+        capture_source = package["server_code"].split("\nconst diamondSeven", 1)[0]
+        package["declarative_ui"]["ui_code"] = (
+            f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n"
+            + capture_source.rstrip() + "\n\n" + source
+        )
+        return
     if kind == "basra":
         ui = package["declarative_ui"]
         ui["viewport"] = {"width": 424, "height": 434, "camera_controls": True}
@@ -222,7 +230,7 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind in {"basra", "last_card", "one_card", "tablanette"}:
+        if kind in {"basra", "last_card", "one_card", "tablanette", "zwickern"}:
             renderer = f"{kind}_ui.js"
         else:
             renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"
