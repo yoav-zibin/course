@@ -3,6 +3,22 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Aadu Puli Attam v2
+
+Export [pinned v1](https://buildplay.fun/games/6c5f4697-1ed7-4d52-a2e2-ce8349c9614a/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt` from `game_ui_rules`. Write sorted
+two-space UTF-8 JSON and end each file with one LF. Apply
+[aadu-puli-attam-v1.patch](aadu-puli-attam-v1.patch) with `patch -p1 --fuzz=0`.
+The complete package is [aadu_puli_attam.json](../declarative/aadu_puli_attam.json).
+
+The repair centers touch targets on the points and shows roles, legal tiger jumps,
+placement progress, capture totals, recent actions and the result. The opening
+follows the [Maryland Tamil Academy tournament setup](https://www.marylandtamilacademy.org/wp-content/uploads/2026/01/MTA-Art-and-Literary-Competitions-2026-v1.0.pdf#page=4).
+The five-capture and blockade goals follow the
+[Indian Heritage Centre activity guide](https://www.indianheritage.gov.sg/en/-/media/ihc2023/education/downloadable-resources/pdf/aadu-puli-aatam---printable.pdf#page=2).
+BuildPlay also uses a goat stalemate draw and a 300-move cap.
+
 ### 7 Wonders: Cities v2
 
 Export [pinned v1](https://buildplay.fun/games/4be8cf32-692d-4e27-af3d-85cc0010338e/versions/1)
