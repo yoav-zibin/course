@@ -13,7 +13,7 @@ import {matchGameName} from './match-game';
 import {GameSearch} from './GameSearch';
 import {GameCover} from './GameCover';
 import {isSinglePlayerMatch, matchKind, singlePlayerMatches} from './match-kind';
-import {breakdownByKind, bulkIdentity, deleteMatchesBulk, eligibleBulkTargets, matchBulkEligible, type BulkTarget} from './match-bulk-delete';
+import {breakdownByKind, bulkIdentity, eligibleBulkTargets, matchBulkEligible, type BulkTarget} from './match-bulk-delete';
 import {readLocalUiTest} from '../platform/legacy';
 import {RemoveSavedMatch} from './RemoveSavedMatch';
 import type {CatalogViewport} from './catalog-viewport';
@@ -301,8 +301,7 @@ export function Matches() {
   const [selecting,setSelecting]=useState(false);
   const [selected,setSelected]=useState<ReadonlySet<string>>(new Set());
   const [bulkConfirm,setBulkConfirm]=useState<BulkTarget[]|null>(null);
-  const [bulkProgress,setBulkProgress]=useState<{done:number;total:number}|null>(null);
-  const [bulkNotice,setBulkNotice]=useState<{text:string;error:boolean}|null>(null);
+  const deletion=p.matchDeletion;
   const identities={accountId:p.account?.id,profileId:p.profile?.id,canonicalUserId:p.account?.canonical_user_id};
   const eligible=eligibleBulkTargets(p.myMatches,p.localMatches,identities);
   const selectedTargets=eligible.filter(target=>selected.has(target.match.id));
@@ -312,26 +311,24 @@ export function Matches() {
   const selection:MatchSelection={selecting,selected,toggle,selectMany};
   const counts=bulkConfirm?breakdownByKind(bulkConfirm):null;
   const breakdown=counts?[counts.computer&&copyText('{v0} against computers',{v0:counts.computer}),counts.multiplayer&&copyText('{v0} multiplayer',{v0:counts.multiplayer}),counts.pass_and_play&&copyText('{v0} pass and play',{v0:counts.pass_and_play})].filter(Boolean).join(' · '):'';
-  const executeBulk=()=>run(async()=>{
-    const targets=bulkConfirm;if(!targets)return;
-    setBulkProgress({done:0,total:targets.length});
-    try{
-      const result=await deleteMatchesBulk(targets,p.actions,(done,total)=>setBulkProgress({done,total}));
-      setBulkConfirm(null);setBulkProgress(null);exitSelecting();
-      await p.actions.refresh();
-      setBulkNotice(result.failures.length
-        ?{error:true,text:copyText('Deleted {v0} matches. {v1} could not be deleted and are still in your list.',{v0:result.deletedIds.length,v1:result.failures.length})}
-        :{error:false,text:copyText('Deleted {v0} matches.',{v0:result.deletedIds.length})});
-    }catch(error){setBulkProgress(null);throw error;}
-  });
+  const executeBulk=()=>{
+    if(!bulkConfirm||deletion?.running)return;
+    const targets=bulkConfirm;
+    setBulkConfirm(null);
+    exitSelecting();
+    void run(()=>p.actions.deleteSelectedMatches(targets));
+  };
   const multiplayer=p.myMatches.filter(match=>!isSinglePlayerMatch(match));
   const groups=[{id:'your-turn',title:copyText("Your turn"),matches:multiplayer.filter(m=>m.status==='ongoing'&&m.players.some(x=>x.user_id===p.account?.id&&m.turn_of_player_indices?.includes(x.player_index)))},{id:'ongoing',title:copyText("Ongoing"),matches:multiplayer.filter(m=>m.status==='ongoing'&&!m.players.some(x=>x.user_id===p.account?.id&&m.turn_of_player_indices?.includes(x.player_index)))},{id:'waiting',title:copyText("Waiting for players"),matches:multiplayer.filter(m=>m.status==='waiting_for_players')},{id:'finished',title:copyText("Finished"),matches:multiplayer.filter(m=>m.status==='over')}];
   const cloudIdentity=bulkIdentity(false,identities);
   return <MatchSelectionContext.Provider value={selection}><Title>{t('ui.portal.nav_matches','Matches')}</Title><Copy muted>{copyText('Every match is saved to your account. Single-player matches are private; multiplayer matches are shared with human players.')}</Copy>
     {p.account&&(selecting
       ?<Row><Button secondary compact onPress={()=>selectMany(eligible.map(target=>target.match.id))}>{copyText('Select all')}</Button><Button secondary compact disabled={!selected.size} onPress={()=>setSelected(new Set())}>{copyText('Clear')}</Button><Button secondary compact danger disabled={!selectedTargets.length||!p.network} onPress={()=>setBulkConfirm(selectedTargets)}>{copyText('Delete selected ({v0})',{v0:selectedTargets.length})}</Button><Button secondary compact onPress={exitSelecting}>{copyText('Cancel')}</Button></Row>
-      :<Row><Button secondary compact disabled={!eligible.length} onPress={()=>{setBulkNotice(null);setSelecting(true);}}>{copyText('Select')}</Button><Button secondary compact danger disabled={!eligible.length||!p.network} onPress={()=>setBulkConfirm(eligible)}>{copyText('Delete all')}</Button></Row>)}
-    {bulkNotice&&<Notice error={bulkNotice.error} onDismiss={()=>setBulkNotice(null)}>{bulkNotice.text}</Notice>}
+      :<Row><Button secondary compact disabled={!eligible.length||deletion?.running} onPress={()=>{p.actions.dismissMatchDeletion();setSelecting(true);}}>{copyText('Select')}</Button><Button secondary compact danger disabled={!eligible.length||!p.network||deletion?.running} onPress={()=>setBulkConfirm(eligible)}>{copyText('Delete all')}</Button></Row>)}
+    {deletion?.running?<Notice>{copyText('Deleting… {v0} of {v1}',{v0:deletion.done,v1:deletion.total})}</Notice>
+      :deletion&&<Notice error={!!deletion.failures} onDismiss={p.actions.dismissMatchDeletion}>{deletion.failures
+        ?copyText('Deleted {v0} matches. {v1} could not be deleted and are still in your list.',{v0:deletion.deleted,v1:deletion.failures})
+        :copyText('Deleted {v0} matches.',{v0:deletion.deleted})}</Notice>}
     <LocalMatchCarousels/>
     {!p.account&&<Button onPress={openAccount}>{t('ui.auth.log_in','Log in to see your matches')}</Button>}
 
@@ -340,7 +337,7 @@ export function Matches() {
       :p.account?<Empty>{copyText("No multiplayer matches yet.")}</Empty>:null}
     {p.cursors.myMatches&&<Button secondary onPress={()=>run(()=>p.actions.loadMore('myMatches'))}>{copyText("Load more matches")}</Button>}
     <PreservedAppData/>
-    <Dialog visible={!!bulkConfirm} title={copyText('Delete matches?')} onClose={()=>{if(!bulkProgress)setBulkConfirm(null);}}>
+    <Dialog visible={!!bulkConfirm} title={copyText('Delete matches?')} onClose={()=>setBulkConfirm(null)}>
       {bulkConfirm&&counts&&<>
         <Copy>{copyText('Delete {v0} matches? This cannot be undone.',{v0:bulkConfirm.length})}</Copy>
         {!!breakdown&&<Copy small muted>{breakdown}</Copy>}
@@ -349,8 +346,7 @@ export function Matches() {
         {bulkConfirm.some(target=>!target.local&&target.match.status==='over')&&<Copy small muted>{copyText('Finished multiplayer matches are removed from your list. Other players can still see them.')}</Copy>}
         {bulkConfirm.some(target=>!target.local&&target.match.status==='waiting_for_players')&&<Copy small muted>{copyText('Waiting lobbies you own close for everyone and refund any tokens. Lobbies you joined are simply left.')}</Copy>}
         {bulkConfirm.some(target=>!target.local&&target.match.status==='ongoing')&&<Copy small muted>{copyText('Leaving an ongoing multiplayer match gives up your seat. The server calculates any token settlement.')}</Copy>}
-        {bulkProgress&&<Copy small muted>{copyText('Deleting… {v0} of {v1}',{v0:bulkProgress.done,v1:bulkProgress.total})}</Copy>}
-        <Button danger busy={!!bulkProgress} onPress={executeBulk}>{copyText('Delete {v0} matches',{v0:bulkConfirm.length})}</Button>
+        <Button danger onPress={executeBulk}>{copyText('Delete {v0} matches',{v0:bulkConfirm.length})}</Button>
       </>}
     </Dialog>
   </MatchSelectionContext.Provider>;

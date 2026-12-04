@@ -2,6 +2,7 @@ import {AccountScopeChangedError,visibleErrorMessage} from './account-scope';
 import {deviceTurn} from './device-turns';
 import {resolveRulesOutcome} from './results';
 import {playerLink} from './links';
+import {deleteMatchesBulk, type BulkTarget} from '../ui/match-bulk-delete';
 import type {InviteShareChannel} from './invite-sharing';
 import {withoutPersonalReferral} from './account-data';
 import { useSyncExternalStore } from 'react';
@@ -30,7 +31,7 @@ import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCa
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -1165,6 +1166,26 @@ export class PortalStore {
     guard(); if (token === this.selection && this.state.selectedMatch?.id === id) this.clearMatch();
     await this.reloadData(); guard(); this.patch({ myMatches: this.state.myMatches.filter(m => m.id !== id) });
   }
+  async deleteSelectedMatches(targets: BulkTarget[]) {
+    if (!targets.length || this.state.matchDeletion?.running) return;
+    const guard = this.capture();
+    const progress = {done:0,total:targets.length,deleted:0,failures:0,running:true};
+    this.patch({matchDeletion:progress});
+    try {
+      const result = await deleteMatchesBulk(targets, {
+        deleteLocal:id=>{guard();return this.deleteSinglePlayer(id);},
+        leaveMatch:id=>{guard();return this.leaveMatch(id);},
+      }, (done,total)=>{guard();this.patch({matchDeletion:{...progress,done,total}});});
+      guard();
+      this.patch({matchDeletion:{...progress,done:targets.length,deleted:result.deletedIds.length,
+        failures:result.failures.length,running:false}});
+      await this.refresh(); guard();
+    } catch (error) {
+      guard();
+      if (this.state.matchDeletion?.running) this.patch({matchDeletion:null});
+      throw error;
+    }
+  }
   async leaveMatch(id?: string) {
     const guard = this.capture();
     if (id && (this.data.queues[id]?.length || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
@@ -1612,6 +1633,8 @@ export class PortalStore {
     matchmakingBracket: (gameId: string): Promise<{lower:number;upper:number}> =>
       this.request('GET', `/matches/random-opponent/bracket?game_id=${encodeURIComponent(gameId)}`),
     matchAction: (action: 'join' | 'start' | 'leave' | 'rematch' | 'decline-rematch' | 'maybeLeave' | 'playerLeft' | 'invite-opponent', body?: any) => this.perform(() => this.matchAction(action, body)), removePlayer: (id: string) => this.perform(() => this.removePlayer(id)),
+    deleteSelectedMatches: (targets: BulkTarget[]) => this.perform(() => this.deleteSelectedMatches(targets), false),
+    dismissMatchDeletion: () => {if (!this.state.matchDeletion?.running) this.patch({matchDeletion:null});},
     leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)),
     startPractice: (id: string, options?: PracticeOptions) => this.perform(() => this.startPractice(id, options)), practiceMove: (move:any,options?:{waitForSave?:boolean}) => this.perform(() => this.practiceMove(move,options),false), localTurnFeedback: () => this.currentLocalTurnFeedback(), dismissLocalTurnFeedback: () => this.dismissLocalTurnFeedback(),
     revealLocal: () => this.perform(() => this.revealLocal()), resignPractice: (id: string) => this.perform(() => this.resignPractice(id)), deleteLocal: (id: string) => this.perform(() => this.deleteSinglePlayer(id)), removeSavedMatch: (id: string, expected: Match) => this.perform(() => this.removeSavedMatch(id,expected)),
