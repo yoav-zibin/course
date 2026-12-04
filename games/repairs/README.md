@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Player report repairs
+
+- **Oicho-Kabu v2.** Export [version 1](https://buildplay.fun/games/0dc18390-231c-40cf-90e3-4703bd0d0be6/versions/1) as `server.js`, `ui.js`, `unit_tests.json`.
+  Apply [oicho-kabu-v1-player-repair.patch](oicho-kabu-v1-player-repair.patch). Hide the player’s cards and total until reveal.
+- **Dots v8.** Export [version 7](https://buildplay.fun/games/9dc613de-a407-4699-9500-6bc1c1c88554/versions/7) as `server.js`, `unit_tests.json`.
+  Apply [dots-v7-player-repair.patch](dots-v7-player-repair.patch). Track and enforce game-level turn ownership.
+- **Carcassonne: The River v5.** Export [version 4](https://buildplay.fun/games/7490fc55-5f88-4c05-ac55-f976b024555b/versions/4) as `server.js`, `unit_tests.json`.
+  Apply [carcassonne-the-river-v4-player-repair.patch](carcassonne-the-river-v4-player-repair.patch). Track and enforce game-level turn ownership.
+- **Go Fish (Alternate Edition) v7.** Export [version 6](https://buildplay.fun/games/6d9d0269-1e83-4d38-9529-6735e6eb1919/versions/6) as `server.js`, `unit_tests.json`.
+  Apply [go-fish-alternate-edition-v6-player-repair.patch](go-fish-alternate-edition-v6-player-repair.patch). Track and enforce game-level turn ownership.
+- **Laser Reflection v3.** Export [version 2](https://buildplay.fun/games/98088c5e-94f1-4509-b591-e49ab5811b2b/versions/2) as `server.js`, `unit_tests.json`.
+  Apply [laser-reflection-v2-player-repair.patch](laser-reflection-v2-player-repair.patch). Track and enforce game-level turn ownership.
+- **Fresco v3.** Export [version 2](https://buildplay.fun/games/43ea2734-dec0-4999-816c-27166948f01c/versions/2) as `server.js`.
+  Apply [fresco-v2-player-repair.patch](fresco-v2-player-repair.patch). Use the same planning order in turns, views, and move validation.
+- **Wordle v2.** Export [version 1](https://buildplay.fun/games/76a30abd-00f7-4deb-8881-06b6fc6e5e29/versions/1) as `server.js`.
+  Apply [wordle-v1-player-repair.patch](wordle-v1-player-repair.patch). Expand accepted guesses using the [English Speller Database](https://wordlist.aspell.net/). The source notice is included in the patch.
+- **Six-Card Golf v9.** Export [version 8](https://buildplay.fun/games/916e927b-0e8a-4831-b248-6a2a91208370/versions/8) as `server.js`.
+  Apply [six-card-golf-v8-player-repair.patch](six-card-golf-v8-player-repair.patch). Begin the final-turn sequence when the stock runs out.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Balut v9, Shut the Box v13, and Three-card Monte v2
 
 - Export [version 8](https://buildplay.fun/games/42bd63dd-baad-43b8-a354-c6d9b5d2e0be/versions/8) as `piece_types.json`, `ui.js`.
