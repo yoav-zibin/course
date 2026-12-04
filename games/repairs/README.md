@@ -10637,3 +10637,25 @@ The [Pressman rules](https://www.gameon.cafe/Pdf/GameInstructions/Mastermind_EN.
 describe the four-peg codes, repeated colors, and feedback. In BuildPlay both
 players set a code and take turns guessing. The first to crack a code wins.
 Two sets of ten unsuccessful guesses result in a draw.
+
+### Hare and Hounds v2
+
+Export [pinned v1](https://buildplay.fun/games/9880c088-3031-4a20-b1e2-edb1772f7ff6/versions/1)
+as `ui.js` (the reducer), `presentation.json` (the other declarative
+fields), `translations.json` (exclude synthesized English), and
+`ui_instructions.txt` (the English game UI rules). Use sorted two-space UTF-8
+JSON and one final LF per file. Apply [the repair](hare-and-hounds-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+[UC Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/games.php?game=hareandhounds)
+and [ThinkFun](https://legacy.thinkfun.com/wp-content/uploads/2015/10/HareAndHounds.pdf)
+describe the eleven-point pursuit game and the movement restrictions.
+BuildPlay starts with the hounds and awards the hare a win for reaching the
+left tip, blocking every hound move, or accumulating ten sideways hound
+moves. Hounds win by trapping the hare. The 200-ply draw guard remains in
+the rules.
+
+The board identifies the active role and the reason for a win, distinguishes
+movable hounds from destinations, and offers the hare's legal destinations
+at the start of its turn. A selected piece can move by tap or drag. A gold
+path shows the latest step when the board receives consecutive positions.
