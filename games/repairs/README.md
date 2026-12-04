@@ -10183,6 +10183,29 @@ per person, ten points for a correct answer, and a draw for tied leaders.
 · [National Railway Museum](https://blog.railwaymuseum.org.uk/2025-celebrating-200-years-of-the-stockton-darlington-railway/)
 · [National Archives](https://visit.archives.gov/whats-on/explore-exhibits/celebration)
 
+### Tikal v2
+
+Export [pinned v1](https://buildplay.fun/games/b43e2ad2-b58e-4435-b497-41cafdfd4d4f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`. Export
+the approved examples and schemas from the v1
+[authoring package](https://github.com/yoav-zibin/course/blob/2e997c7d61914e64967115123b3fbcf49ff493a6/games/declarative/tikal.json) as `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and a final LF. Apply
+[the repair](tikal-v1.patch) with `patch -p1 --fuzz=0` and restore `ui.js`
+to `declarative_ui.ui_code`. Regenerate the current authoring renderer with
+`python3 tools/build_archived_panel_games.py tikal`.
+
+BuildPlay uses a nine-region area-control variant for 2–4 players with six
+reserve units each and eight turns per player. The board now reflects the
+actual orthogonal adjacency and guides placement and attacks. It shows the
+active player, reserves, scores, last action, and both combat totals. A
+repelled attack costs exactly one attacking unit. On a capture, the
+committed attackers occupy the target and the defending stack is removed.
+The [Rio Grande Games rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/Tikal-Rules.pdf)
+describes the tabletop game's terrain hexagons, action points, and scoring
+rounds.
+
 ### Russian Railroads v2
 
 Export [pinned v1](https://buildplay.fun/games/0bb7a246-aa7e-46ee-bf73-c71e111e87b7/versions/1)

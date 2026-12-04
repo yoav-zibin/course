@@ -59,8 +59,8 @@ def main():
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         ui = package["declarative_ui"]
-        if kind == "a_house_divided":
-            map_source = path.with_name("a_house_divided_ui.js").read_text(encoding="utf-8")
+        if kind in {"a_house_divided", "tikal"}:
+            map_source = path.with_name(f"{kind}_ui.js").read_text(encoding="utf-8")
             ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + map_source
         else:
             settings = json.loads(ui["ui_code"].removeprefix("const BOARD = ").split(";\n", 1)[0])
