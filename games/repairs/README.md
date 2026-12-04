@@ -7421,3 +7421,17 @@ removal from one pile or equal removals from both, with the last counter
 winning. BuildPlay keeps its fixed 7-and-11 opening. The board centers tap
 areas, labels moves with the direction and amount removed, identifies whose
 turn it is, and reports the last removal and winner.
+
+### Clue Jr. v3
+
+Export [Clue Jr. v2][clue-jr-v2-casebook] as `ui.js`, `presentation.json`
+(the rest of `declarative_ui`), `server.js`, `translations.json` (omit the
+synthesized English entry), and `ui_instructions.txt`. Use the previous
+`games/declarative/clue_jr.json` for `unit_tests.json`. Write sorted
+two-space UTF-8 JSON and one trailing newline per file. Apply
+[clue-jr-v2-casebook.patch](clue-jr-v2-casebook.patch) with `patch -p1`.
+The updated package keeps the BuildPlay snack mystery. It names the rooms,
+marks private clues, explains accusations, records the public result of the
+last turn, and reveals the solution when the case ends.
+
+[clue-jr-v2-casebook]: https://buildplay.fun/games/9e450462-0dff-4a1e-b8e2-287957c79fed/versions/2
