@@ -50,7 +50,7 @@ const gameUI = {
       // A completed turn advances the seat and clears its running total.
       const roller = view.bank > 0 ? view.seat : 1 - view.seat;
       scene.pieces.push({id: 'last_die', type: 'die', board: 'table', position: {x: 53, y: 191},
-        die_value: face, aria_label: text('macao_face', {n: face})});
+        die_value: face, aria_label: text('macao_face', {n: face}), actions: []});
       label('roll_heading', text('macao_last_roll'), 100, 151, 17, muted);
       label('roller', player(roller), 100, 173, 21);
       const result = !stopped[roller] ? text('macao_face', {n: face})

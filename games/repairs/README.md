@@ -10878,20 +10878,22 @@ empty without shifting other cards. The
 [HABA 3147 rulebook](https://data.borntobekids.fr/pictures/brands/haba/data_/3147-little-orchard-instruction-6s.pdf#page=2)
 describes the one-to-four-player game and the two optional variants.
 
-### Macao v2
+### Macao v2 and v3
 
 Export [pinned v1](https://buildplay.fun/games/fc63596e-9368-4c79-93d8-238cac709805/versions/1)
 as `ui.js`, `presentation.json` with the remaining declarative UI fields, and
 `translations.json` without synthesized English. Use sorted two-space UTF-8
 JSON with a final LF. Apply [the repair](macao-v1.patch) with
-`patch -p1 --fuzz=0`. Regenerate the
+`patch -p1 --fuzz=0`. To obtain v3, apply the
+[follow-up repair](macao-v2.patch) to the v2 reducer. Regenerate the
 [authoring package](../declarative/macao.json) from
 [its reducer](../declarative/macao_ui.js) with
 `python3 tools/build_archived_dice_games.py macao`.
 
 The board distinguishes a pending turn, a running total, a kept score and
 a bust. It attributes the last die to its roller after handoff and shows
-the final winner or draw. BuildPlay uses one round for two players, auto-keeps
+the final winner or draw. The displayed die has no tap action.
+BuildPlay uses one round for two players, auto-keeps
 exactly nine and ends equal scores in a draw. The
 [Dice Game Depot rules](https://www.dicegamedepot.com/dice-n-games-blog/macao-dice-game-rules/)
 describe the single-die objective and the traditional multi-round format.
