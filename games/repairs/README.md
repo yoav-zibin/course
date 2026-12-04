@@ -10935,3 +10935,22 @@ BuildPlay's ten-zone, eight-round variant retains its IPC economy, deterministic
 combat and immediate five-city victory.
 [Publisher overview](https://renegadegamestudios.com/axis-allies-d-day/) ·
 [Avalon Hill rulebook](https://www.axisandallies.org/wp-content/uploads/2011/12/Axis-Allies-D-Day.pdf).
+
+### Brazilian Truco v2
+
+Export [pinned v1](https://buildplay.fun/games/0e6247ef-586f-49d9-b73d-fc0e9c5df936/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`. Export
+`game_logic_rules` as `rules.txt`, `game_ui_rules` as `ui_instructions.txt`,
+and `translations.json` without synthesized English. Use sorted two-space
+UTF-8 JSON, LF endings, and one final LF. Apply
+[brazilian-truco-v1.patch](brazilian-truco-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Regenerate the bundled reducer with
+`python3 tools/build_archived_dealer_variants.py brazilian_truco`.
+
+The table identifies teams, the actual acting seat, legal cards and raise
+responses, the vira, and the results of tricks and hands. The same player
+leads again after a tied trick. BuildPlay keeps duel and alternating-seat
+partnership play, face-up cards, and the regular raise ladder at 11 points.
+[Copag](https://wap.copag.com.br/a-copag/afinal-como-se-joga-o-truco-paulista) ·
+[Pagat](https://www.pagat.com/put/truco_br.html).

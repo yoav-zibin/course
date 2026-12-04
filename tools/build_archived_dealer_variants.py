@@ -1,4 +1,5 @@
 """Rebuild the virtual dealer tables and Truco scenes."""
+import argparse
 import json
 
 from build_archived_abstract_games import PACKAGES
@@ -9,8 +10,14 @@ GAMES = {"blackjack_table": ("#2a3940", "#375a51", 784),
 
 
 def rebuild(package, kind, source):
-    color, felt, height = GAMES[kind]
     strings = package["declarative_ui"]["strings"]
+    if kind == "brazilian_truco":
+        # The compact Truco table has its own layout and reducer.
+        spec = package["declarative_ui"]
+        ui = (PACKAGES / "brazilian_truco_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + ui
+        return spec
+    color, felt, height = GAMES[kind]
     return {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 680, "height": height},
@@ -33,8 +40,11 @@ def rebuild(package, kind, source):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("kind", nargs="?", choices=GAMES)
+    args = parser.parse_args()
     template = (PACKAGES / "archived_dealer_variants_ui.js").read_text(encoding="utf-8")
-    for kind in GAMES:
+    for kind in (args.kind,) if args.kind else GAMES:
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, template)
