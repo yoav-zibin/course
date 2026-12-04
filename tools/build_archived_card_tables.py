@@ -20,7 +20,7 @@ DEALER_CONFIRM = ("Reveal and resolve", "Revelar y resolver", "Révéler et rés
 
 def rebuild(kind, package, source):
     english = package["declarative_ui"]["strings"]
-    if kind in {"faro", "guts", "red_dog", "sette_e_mezzo_single_deal"}:
+    if kind in {"faro", "guts", "red_dog", "sette_e_mezzo_single_deal", "trente_et_quarante"}:
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         separator = "\n" if kind == "guts" else "\n\n"
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};" + separator + reducer

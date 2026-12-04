@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Trente et Quarante v2
+
+Export [pinned v1](https://buildplay.fun/games/af5cdc68-ca1e-4349-97c0-97d5cf79ab35/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without English, `description.txt` from `description`,
+`rules.txt` from `game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`,
+and `tutorial.json` as an object with `html` and `text` from `tutorial_html`
+and `tutorial_text`. Use sorted two-space UTF-8 JSON and one final LF per
+file. Apply [trente-et-quarante-v1.patch](trente-et-quarante-v1.patch)
+with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/trente_et_quarante.json) with
+`python3 tools/build_archived_card_tables.py trente_et_quarante`.
+
+[Casino de Monte-Carlo’s rules](https://asset.montecarlosbm.com/2018-09/rules-of-game-30-et-40-EN.pdf#page=3)
+and [France’s Article 54](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006573050)
+use the Black row’s first card to settle Couleur and Inverse. BuildPlay
+plays one deal for 2–5 players, with a single two-chip virtual wager per
+player and immediate half-stake settlement at 31–31. The board shows whose
+bet is due, the recorded wagers, the row totals, the deciding card and each
+player’s net chip change.
+
 ### Dreiertarock v2
 
 Export [pinned v1](https://buildplay.fun/games/e3ef73dd-34e5-4b7f-9260-7150554be03d/versions/1)
