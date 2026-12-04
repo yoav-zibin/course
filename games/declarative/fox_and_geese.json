@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Fox and Geese is a two-player hunt played on a cross-shaped board of 33 points. The fox starts on the centre point and the thirteen geese start on one side of the board. The geese move first. On your turn, move one of your pieces one step along a line to an empty point. The fox may also jump over an adjacent goose to the empty point immediately beyond it to capture that goose; only one jump is allowed per turn and captures are not required. Geese cannot jump. Points are joined across, down, and diagonally inside the middle square. The fox wins at once by capturing nine geese. The geese win at once by trapping the fox so it has no legal move. If a side has no legal move on its turn, it loses. If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.",
-  "ui_instructions": "A cross-shaped board of 33 points. The orange fox faces thirteen blue geese. Tap one of your pieces, then tap a highlighted point to move it. Captured geese leave the board.",
+  "ui_instructions": "The orange diamond is the fox and the blue circles are geese. Drag a highlighted piece, or tap it and then tap a marked landing point. A cross marks a capture landing.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play Fox and Geese</h1><p>The geese move first. A goose steps one point along a line and cannot jump.</p><p>The fox steps one point along a line, or jumps over a goose to the empty point beyond to capture it.</p><p>The fox wins by capturing nine geese. The geese win by trapping the fox so it cannot move.</p><p>If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.</p>",
     "text": "Move the fox or the geese along the lines. The fox jumps geese to capture them, the geese trap the fox to win."
@@ -96,7 +96,28 @@
           ],
           "captured": 0,
           "moves": 1,
-          "winner": -1
+          "winner": -1,
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            13,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ],
+          "last_move": {
+            "from": 6,
+            "to": 13,
+            "jumped": -1
+          }
         },
         "expected_turn": [
           "u1"
@@ -140,7 +161,28 @@
           "captured": 0,
           "moves": 1,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            13,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ],
+          "last_move": {
+            "from": 6,
+            "to": 13,
+            "jumped": -1
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -202,7 +244,28 @@
               "from": 16,
               "to": 24
             }
-          ]
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            13,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ],
+          "last_move": {
+            "from": 6,
+            "to": 13,
+            "jumped": -1
+          }
         },
         "images": [
           {
@@ -342,6 +405,22 @@
               "from": 12,
               "to": 19
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
           ]
         },
         "view_of_other": {
@@ -383,7 +462,23 @@
           "captured": 0,
           "moves": 0,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ]
         }
       },
       {
@@ -447,7 +542,28 @@
           ],
           "captured": 0,
           "moves": 1,
-          "winner": -1
+          "winner": -1,
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            19,
+            16
+          ],
+          "last_move": {
+            "from": 12,
+            "to": 19,
+            "jumped": -1
+          }
         },
         "expected_turn": [
           "u1"
@@ -491,7 +607,28 @@
           "captured": 0,
           "moves": 1,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            19,
+            16
+          ],
+          "last_move": {
+            "from": 12,
+            "to": 19,
+            "jumped": -1
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -553,7 +690,28 @@
               "from": 16,
               "to": 24
             }
-          ]
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            19,
+            16
+          ],
+          "last_move": {
+            "from": 12,
+            "to": 19,
+            "jumped": -1
+          }
         },
         "images": [
           {
@@ -693,6 +851,22 @@
               "from": 12,
               "to": 19
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
           ]
         },
         "view_of_other": {
@@ -734,7 +908,23 @@
           "captured": 0,
           "moves": 0,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ]
         }
       },
       {
@@ -798,7 +988,27 @@
           ],
           "captured": 2,
           "moves": 4,
-          "winner": -1
+          "winner": -1,
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            -1,
+            10,
+            11,
+            12,
+            4
+          ],
+          "last_move": {
+            "from": 16,
+            "to": 4,
+            "jumped": 9
+          }
         },
         "expected_turn": [
           "u2"
@@ -842,7 +1052,27 @@
           "captured": 2,
           "moves": 4,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            -1,
+            10,
+            11,
+            12,
+            4
+          ],
+          "last_move": {
+            "from": 16,
+            "to": 4,
+            "jumped": 9
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -924,7 +1154,27 @@
               "from": 12,
               "to": 19
             }
-          ]
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            -1,
+            10,
+            11,
+            12,
+            4
+          ],
+          "last_move": {
+            "from": 16,
+            "to": 4,
+            "jumped": 9
+          }
         },
         "images": [
           {
@@ -1056,6 +1306,21 @@
               "from": 16,
               "to": 24
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
           ]
         },
         "view_of_other": {
@@ -1097,7 +1362,22 @@
           "captured": 1,
           "moves": 3,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ]
         }
       },
       {
@@ -1161,7 +1441,28 @@
           ],
           "captured": 0,
           "moves": 3,
-          "winner": -1
+          "winner": -1,
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            14,
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19
+          ],
+          "last_move": {
+            "from": 7,
+            "to": 14,
+            "jumped": -1
+          }
         },
         "expected_turn": [
           "u1"
@@ -1205,7 +1506,28 @@
           "captured": 0,
           "moves": 3,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            14,
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19
+          ],
+          "last_move": {
+            "from": 7,
+            "to": 14,
+            "jumped": -1
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1267,7 +1589,28 @@
               "from": 16,
               "to": 24
             }
-          ]
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            14,
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19
+          ],
+          "last_move": {
+            "from": 7,
+            "to": 14,
+            "jumped": -1
+          }
         },
         "images": [
           {
@@ -1431,6 +1774,22 @@
               "from": 19,
               "to": 26
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19
           ]
         },
         "view_of_other": {
@@ -1472,7 +1831,23 @@
           "captured": 0,
           "moves": 2,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            16,
+            19
+          ]
         }
       },
       {
@@ -1614,6 +1989,22 @@
               "from": 12,
               "to": 19
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
           ]
         },
         "expected_view_of_other": {
@@ -1655,7 +2046,23 @@
           "captured": 0,
           "moves": 0,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ]
         },
         "images": [
           {
@@ -1798,6 +2205,22 @@
               "from": 12,
               "to": 19
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
           ]
         },
         "view_of_other": {
@@ -1839,7 +2262,23 @@
           "captured": 0,
           "moves": 0,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            16
+          ]
         }
       },
       {
@@ -1907,7 +2346,21 @@
           ],
           "captured": 9,
           "moves": 6,
-          "winner": 0
+          "winner": 0,
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            4
+          ],
+          "last_move": {
+            "from": 16,
+            "to": 4,
+            "jumped": 9
+          },
+          "end_reason": "nine_captures"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1949,7 +2402,21 @@
           "captured": 9,
           "moves": 6,
           "winner": 0,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            4
+          ],
+          "last_move": {
+            "from": 16,
+            "to": 4,
+            "jumped": 9
+          },
+          "end_reason": "nine_captures"
         },
         "expected_view_of_other": {
           "board": [
@@ -1990,7 +2457,21 @@
           "captured": 9,
           "moves": 6,
           "winner": 0,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            4
+          ],
+          "last_move": {
+            "from": 16,
+            "to": 4,
+            "jumped": 9
+          },
+          "end_reason": "nine_captures"
         },
         "images": [
           {
@@ -2130,6 +2611,14 @@
               "from": 16,
               "to": 24
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            9,
+            16
           ]
         },
         "view_of_other": {
@@ -2171,7 +2660,15 @@
           "captured": 8,
           "moves": 5,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            9,
+            16
+          ]
         },
         "expected_outcome": {
           "kind": "win",
@@ -2245,7 +2742,29 @@
           ],
           "captured": 0,
           "moves": 5,
-          "winner": 1
+          "winner": 1,
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            20
+          ],
+          "last_move": {
+            "from": 14,
+            "to": 13,
+            "jumped": -1
+          },
+          "end_reason": "fox_trapped"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2287,7 +2806,29 @@
           "captured": 0,
           "moves": 5,
           "winner": 1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            20
+          ],
+          "last_move": {
+            "from": 14,
+            "to": 13,
+            "jumped": -1
+          },
+          "end_reason": "fox_trapped"
         },
         "expected_view_of_other": {
           "board": [
@@ -2328,7 +2869,29 @@
           "captured": 0,
           "moves": 5,
           "winner": 1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            20
+          ],
+          "last_move": {
+            "from": 14,
+            "to": 13,
+            "jumped": -1
+          },
+          "end_reason": "fox_trapped"
         },
         "images": [
           {
@@ -2492,6 +3055,22 @@
               "from": 20,
               "to": 21
             }
+          ],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            20
           ]
         },
         "view_of_other": {
@@ -2533,7 +3112,23 @@
           "captured": 0,
           "moves": 4,
           "winner": -1,
-          "options": []
+          "options": [],
+          "piece_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14,
+            20
+          ]
         },
         "expected_outcome": {
           "kind": "win",
@@ -2590,6 +3185,50 @@
           "maximum": 1,
           "minimum": -1,
           "type": "integer"
+        },
+        "piece_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 14,
+          "items": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 32
+          }
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "jumped"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "jumped": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 32
+            }
+          }
+        },
+        "end_reason": {
+          "enum": [
+            "nine_captures",
+            "fox_trapped",
+            "geese_blocked",
+            "move_cap_reached"
+          ]
         }
       },
       "required": [
@@ -2650,6 +3289,50 @@
             ],
             "type": "object"
           }
+        },
+        "piece_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 14,
+          "items": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 32
+          }
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "jumped"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "jumped": {
+              "type": "integer",
+              "minimum": -1,
+              "maximum": 32
+            }
+          }
+        },
+        "end_reason": {
+          "enum": [
+            "nine_captures",
+            "fox_trapped",
+            "geese_blocked",
+            "move_cap_reached"
+          ]
         }
       },
       "required": [
@@ -2657,18 +3340,19 @@
         "captured",
         "moves",
         "winner",
-        "options"
+        "options",
+        "piece_ids"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\n\n// Fox and Geese for BuildPlay, 2 players only.\n// Traditional cross board of 33 points: rows 0-6, cols 0-6, with the\n// 2x2 corners cut off. Points are indexed 0..32 in row-major order\n// over the valid points:\n//   row 0: (0,2),(0,3),(0,4)          -> 0,1,2\n//   row 1: (1,2),(1,3),(1,4)          -> 3,4,5\n//   row 2: (2,0)..(2,6)               -> 6..12\n//   row 3: (3,0)..(3,6)               -> 13..19  (centre (3,3) = 16)\n//   row 4: (4,0)..(4,6)               -> 20..26\n//   row 5: (5,2),(5,3),(5,4)          -> 27,28,29\n//   row 6: (6,2),(6,3),(6,4)          -> 30,31,32\n// Board values: -1 empty, 0 fox, 1 goose.\n// State: { board: [33], captured: 0..13, moves: 0..60, winner: -1/0/1 }\n//   winner -1 = ongoing, 0 = fox wins, 1 = geese win.\n// Rules: geese move first. A piece steps one point along a line to an\n// empty point. Lines run across and down, plus diagonally inside the\n// middle 3x3 square (rows 2-4, cols 2-4). The fox may also jump over\n// an adjacent goose to the empty point immediately beyond it to\n// capture that goose; one jump per turn, captures not mandatory.\n// Geese cannot jump. Fox wins at once with 9 captures. Geese win at\n// once by trapping the fox with no legal move. A side with no legal\n// move on its turn loses. After 60 moves with no winner, the fox wins\n// if it has captured at least 5 geese, otherwise the geese win.\n\nconst POINTS = [\n  [0, 2], [0, 3], [0, 4],\n  [1, 2], [1, 3], [1, 4],\n  [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6],\n  [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6],\n  [4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6],\n  [5, 2], [5, 3], [5, 4],\n  [6, 2], [6, 3], [6, 4],\n];\nconst MAX_MOVES = 60;\nconst FOX_WIN_CAPTURES = 9;\nconst CAP_FOX_CAPTURES = 5;\n\nfunction pointIndex(row, col) {\n  for (let i = 0; i < POINTS.length; i++) {\n    if (POINTS[i][0] === row && POINTS[i][1] === col) return i;\n  }\n  return -1;\n}\n\nfunction inCentre(row, col) {\n  return row >= 2 && row <= 4 && col >= 2 && col <= 4;\n}\n\n// Adjacency lists, built once at load: orthogonal neighbours everywhere,\n// diagonal neighbours only where both points sit in the middle 3x3.\nconst ADJ = (function () {\n  const adj = [];\n  for (let i = 0; i < POINTS.length; i++) {\n    const list = [];\n    const r = POINTS[i][0];\n    const c = POINTS[i][1];\n    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    if (inCentre(r, c)) {\n      dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n    }\n    for (let k = 0; k < dirs.length; k++) {\n      const n = pointIndex(r + dirs[k][0], c + dirs[k][1]);\n      const diagonal = dirs[k][0] !== 0 && dirs[k][1] !== 0;\n      if (n !== -1 && (!diagonal || inCentre(POINTS[n][0], POINTS[n][1]))) list.push(n);\n    }\n    list.sort(function (a, b) { return a - b; });\n    adj.push(list);\n  }\n  return adj;\n})();\n\nfunction initialBoard() {\n  const board = [];\n  for (let i = 0; i < 33; i++) board.push(-1);\n  board[16] = 0; // fox on the centre point\n  for (let i = 0; i <= 12; i++) board[i] = 1; // thirteen geese on one side\n  return board;\n}\n\n// All legal moves for seat on board. Each move is\n// {from, to, jumped} where jumped is the captured goose index or -1.\nfunction legalMoves(board, seat) {\n  const moves = [];\n  for (let from = 0; from < 33; from++) {\n    if (board[from] !== seat) continue;\n    const r = POINTS[from][0];\n    const c = POINTS[from][1];\n    for (let k = 0; k < ADJ[from].length; k++) {\n      const nb = ADJ[from][k];\n      if (board[nb] === -1) {\n        moves.push({ from: from, to: nb, jumped: -1 });\n      } else if (seat === 0 && board[nb] === 1) {\n        // Fox jump: landing is the point immediately beyond the goose.\n        const dr = POINTS[nb][0] - r;\n        const dc = POINTS[nb][1] - c;\n        const land = pointIndex(POINTS[nb][0] + dr, POINTS[nb][1] + dc);\n        if (land !== -1 && board[land] === -1) {\n          moves.push({ from: from, to: land, jumped: nb });\n        }\n      }\n    }\n  }\n  return moves;\n}\n\nfunction hasLegalMove(board, seat) {\n  return legalMoves(board, seat).length > 0;\n}\n\n// Apply a legal move {from, to} to a board copy; returns\n// {board, capturedDelta}. Caller must have validated the move.\nfunction applyToBoard(board, seat, move) {\n  const next = board.slice();\n  let capturedDelta = 0;\n  // Find whether this is a jump (the landing is not adjacent to from,\n  // so some adjacent goose sits between from and to).\n  const r = POINTS[move.from][0];\n  const c = POINTS[move.from][1];\n  const tr = POINTS[move.to][0];\n  const tc = POINTS[move.to][1];\n  const mr = (r + tr) / 2;\n  const mc = (c + tc) / 2;\n  if (seat === 0 && Number.isInteger(mr) && Number.isInteger(mc)) {\n    const mid = pointIndex(mr, mc);\n    if (mid !== -1 && next[mid] === 1 && ADJ[move.from].indexOf(mid) !== -1) {\n      next[mid] = -1;\n      capturedDelta = 1;\n    }\n  }\n  next[move.from] = -1;\n  next[move.to] = seat;\n  return { board: next, capturedDelta: capturedDelta };\n}\n\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter(function (player) { return player.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  const payouts = {};\n  for (let i = 0; i < humans.length; i++) payouts[humans[i].id] = 0;\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  // The winner is a computer: the pot goes back to the humans.\n  const share = Math.floor(ctx.pot / humans.length);\n  for (let i = 0; i < humans.length; i++) {\n    payouts[humans[i].id] = share + (i < ctx.pot - share * humans.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    return {\n      state: { board: initialBoard(), captured: 0, moves: 0, winner: -1 },\n      turn: [ctx.players[1].id], // the geese move first\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.winner !== -1) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    if (\n      !move ||\n      typeof move !== \"object\" ||\n      Object.keys(move).length !== 2 ||\n      !Number.isInteger(move.from) ||\n      !Number.isInteger(move.to) ||\n      move.from < 0 ||\n      move.from > 32 ||\n      move.to < 0 ||\n      move.to > 32\n    ) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const seat = ctx.players.findIndex(function (player) { return player.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    // Turns alternate geese (moves even) / fox (moves odd).\n    const expectedSeat = state.moves % 2 === 0 ? 1 : 0;\n    if (seat !== expectedSeat) throw new InvalidMove(\"that move is not allowed\");\n    if (state.board[move.from] !== seat) throw new InvalidMove(\"that move is not allowed\");\n    if (state.board[move.to] !== -1) throw new InvalidMove(\"that point is taken\");\n    const legal = legalMoves(state.board, seat);\n    let isLegal = false;\n    for (let i = 0; i < legal.length; i++) {\n      if (legal[i].from === move.from && legal[i].to === move.to) { isLegal = true; break; }\n    }\n    if (!isLegal) throw new InvalidMove(\"that move is not allowed\");\n    const applied = applyToBoard(state.board, seat, move);\n    const captured = state.captured + applied.capturedDelta;\n    const moves = state.moves + 1;\n    let winner = -1;\n    if (captured >= FOX_WIN_CAPTURES) {\n      winner = 0; // fox captured its ninth goose\n    } else if (moves >= MAX_MOVES) {\n      winner = captured >= CAP_FOX_CAPTURES ? 0 : 1;\n    } else {\n      const nextSeat = 1 - seat;\n      if (!hasLegalMove(applied.board, nextSeat)) {\n        winner = seat; // the next side cannot move, so the mover wins\n      }\n    }\n    const next = { board: applied.board, captured: captured, moves: moves, winner: winner };\n    return {\n      state: next,\n      turn: winner === -1 ? [ctx.players[1 - seat].id] : null,\n      ...(winner === -1 ? {} : { payouts: endPayouts(next, ctx) }),\n    };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (player) { return player.id === playerId; });\n    const legal = legalMoves(state.board, seat);\n    if (legal.length === 0) return { from: 0, to: 1 };\n    let best = null;\n    let tied = [];\n    function score(mv) {\n      if (seat === 0) {\n        // Fox: captures first, then get close to a goose, then centre.\n        let s = mv.jumped !== -1 ? 1000 : 0;\n        const sim = applyToBoard(state.board, seat, mv);\n        let nearest = 99;\n        const fr = POINTS[mv.to][0];\n        const fc = POINTS[mv.to][1];\n        for (let i = 0; i < 33; i++) {\n          if (sim.board[i] === 1) {\n            const d = Math.abs(POINTS[i][0] - fr) + Math.abs(POINTS[i][1] - fc);\n            if (d < nearest) nearest = d;\n          }\n        }\n        s += (12 - nearest) * 10;\n        s += 6 - (Math.abs(fr - 3) + Math.abs(fc - 3));\n        return s;\n      }\n      // Geese: leave the fox as few moves as possible, prefer to advance.\n      const sim = applyToBoard(state.board, seat, mv);\n      const foxMoves = legalMoves(sim.board, 0).length;\n      let s = (20 - foxMoves) * 10;\n      if (POINTS[mv.to][0] > POINTS[mv.from][0]) s += 2;\n      return s;\n    }\n    for (let i = 0; i < legal.length; i++) {\n      const s = score(legal[i]);\n      if (best === null || s > best) {\n        best = s;\n        tied = [legal[i]];\n      } else if (s === best) {\n        tied.push(legal[i]);\n      }\n    }\n    const pick = tied[Math.floor(ctx.random() * tied.length)];\n    return { from: pick.from, to: pick.to };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (player) { return player.id === playerId; });\n    const legal = legalMoves(state.board, seat);\n    if (legal.length === 0) return { from: 0, to: 1 };\n    const pick = legal[Math.floor(ctx.random() * legal.length)];\n    return { from: pick.from, to: pick.to };\n  },\n\n  // No hidden information in Fox and Geese: every viewer sees the same view.\n  viewFor(state, playerId, ctx) {\n    return {\n      board: state.board.slice(),\n      captured: state.captured,\n      moves: state.moves,\n      winner: state.winner,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  const original = game.viewFor;\n  game.viewFor = (state, id, ctx) => {\n    const seat = 1 - state.moves % 2;\n    const active = state.winner === -1 && ctx.players[seat]?.id === id;\n    return {...original(state, id, ctx), options: active ? legalMoves(state.board, seat).map(({from, to}) => ({from, to})) : []};\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Fox and Geese for BuildPlay, 2 players only.\n// Traditional cross board of 33 points: rows 0-6, cols 0-6, with the\n// 2x2 corners cut off. Points are indexed 0..32 in row-major order\n// over the valid points:\n//   row 0: (0,2),(0,3),(0,4)          -> 0,1,2\n//   row 1: (1,2),(1,3),(1,4)          -> 3,4,5\n//   row 2: (2,0)..(2,6)               -> 6..12\n//   row 3: (3,0)..(3,6)               -> 13..19  (centre (3,3) = 16)\n//   row 4: (4,0)..(4,6)               -> 20..26\n//   row 5: (5,2),(5,3),(5,4)          -> 27,28,29\n//   row 6: (6,2),(6,3),(6,4)          -> 30,31,32\n// Board values: -1 empty, 0 fox, 1 goose.\n// State: { board: [33], captured: 0..13, moves: 0..60, winner: -1/0/1 }\n//   winner -1 = ongoing, 0 = fox wins, 1 = geese win.\n// Rules: geese move first. A piece steps one point along a line to an\n// empty point. Lines run across and down, plus diagonally inside the\n// middle 3x3 square (rows 2-4, cols 2-4). The fox may also jump over\n// an adjacent goose to the empty point immediately beyond it to\n// capture that goose; one jump per turn, captures not mandatory.\n// Geese cannot jump. Fox wins at once with 9 captures. Geese win at\n// once by trapping the fox with no legal move. A side with no legal\n// move on its turn loses. After 60 moves with no winner, the fox wins\n// if it has captured at least 5 geese, otherwise the geese win.\n\nconst POINTS = [\n  [0, 2], [0, 3], [0, 4],\n  [1, 2], [1, 3], [1, 4],\n  [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6],\n  [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6],\n  [4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6],\n  [5, 2], [5, 3], [5, 4],\n  [6, 2], [6, 3], [6, 4],\n];\nconst MAX_MOVES = 60;\nconst FOX_WIN_CAPTURES = 9;\nconst CAP_FOX_CAPTURES = 5;\n\nfunction pointIndex(row, col) {\n  for (let i = 0; i < POINTS.length; i++) {\n    if (POINTS[i][0] === row && POINTS[i][1] === col) return i;\n  }\n  return -1;\n}\n\nfunction inCentre(row, col) {\n  return row >= 2 && row <= 4 && col >= 2 && col <= 4;\n}\n\n// Adjacency lists, built once at load: orthogonal neighbours everywhere,\n// diagonal neighbours only where both points sit in the middle 3x3.\nconst ADJ = (function () {\n  const adj = [];\n  for (let i = 0; i < POINTS.length; i++) {\n    const list = [];\n    const r = POINTS[i][0];\n    const c = POINTS[i][1];\n    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    if (inCentre(r, c)) {\n      dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n    }\n    for (let k = 0; k < dirs.length; k++) {\n      const n = pointIndex(r + dirs[k][0], c + dirs[k][1]);\n      const diagonal = dirs[k][0] !== 0 && dirs[k][1] !== 0;\n      if (n !== -1 && (!diagonal || inCentre(POINTS[n][0], POINTS[n][1]))) list.push(n);\n    }\n    list.sort(function (a, b) { return a - b; });\n    adj.push(list);\n  }\n  return adj;\n})();\n\nfunction initialBoard() {\n  const board = [];\n  for (let i = 0; i < 33; i++) board.push(-1);\n  board[16] = 0; // fox on the centre point\n  for (let i = 0; i <= 12; i++) board[i] = 1; // thirteen geese on one side\n  return board;\n}\n\n// All legal moves for seat on board. Each move is\n// {from, to, jumped} where jumped is the captured goose index or -1.\nfunction legalMoves(board, seat) {\n  const moves = [];\n  for (let from = 0; from < 33; from++) {\n    if (board[from] !== seat) continue;\n    const r = POINTS[from][0];\n    const c = POINTS[from][1];\n    for (let k = 0; k < ADJ[from].length; k++) {\n      const nb = ADJ[from][k];\n      if (board[nb] === -1) {\n        moves.push({ from: from, to: nb, jumped: -1 });\n      } else if (seat === 0 && board[nb] === 1) {\n        // Fox jump: landing is the point immediately beyond the goose.\n        const dr = POINTS[nb][0] - r;\n        const dc = POINTS[nb][1] - c;\n        const land = pointIndex(POINTS[nb][0] + dr, POINTS[nb][1] + dc);\n        if (land !== -1 && board[land] === -1 && ADJ[nb].includes(land)) {\n          moves.push({ from: from, to: land, jumped: nb });\n        }\n      }\n    }\n  }\n  return moves;\n}\n\nfunction hasLegalMove(board, seat) {\n  return legalMoves(board, seat).length > 0;\n}\n\n// Board positions indexed by stable piece identity. Captured identities keep their slot.\nfunction piecePositions(state) {\n  return state.piece_ids || POINTS.map((_, point) => point).filter(point => state.board[point] !== -1);\n}\n\nfunction applyToBoard(board, seat, move) {\n  const next = board.slice();\n  if (move.jumped !== -1) next[move.jumped] = -1;\n  next[move.from] = -1;\n  next[move.to] = seat;\n  return next;\n}\n\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter(function (player) { return player.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const winnerPlayer = ctx.players[state.winner];\n  const payouts = {};\n  for (let i = 0; i < humans.length; i++) payouts[humans[i].id] = 0;\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  // The winner is a computer: the pot goes back to the humans.\n  const share = Math.floor(ctx.pot / humans.length);\n  for (let i = 0; i < humans.length; i++) {\n    payouts[humans[i].id] = share + (i < ctx.pot - share * humans.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    return {\n      state: { board: initialBoard(), captured: 0, moves: 0, winner: -1 },\n      turn: [ctx.players[1].id], // the geese move first\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.winner !== -1) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    if (\n      !move ||\n      typeof move !== \"object\" ||\n      Object.keys(move).length !== 2 ||\n      !Number.isInteger(move.from) ||\n      !Number.isInteger(move.to) ||\n      move.from < 0 ||\n      move.from > 32 ||\n      move.to < 0 ||\n      move.to > 32\n    ) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const seat = ctx.players.findIndex(function (player) { return player.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    // Turns alternate geese (moves even) / fox (moves odd).\n    const expectedSeat = state.moves % 2 === 0 ? 1 : 0;\n    if (seat !== expectedSeat) throw new InvalidMove(\"that move is not allowed\");\n    if (state.board[move.from] !== seat) throw new InvalidMove(\"that move is not allowed\");\n    if (state.board[move.to] !== -1) throw new InvalidMove(\"that point is taken\");\n    const lastMove = legalMoves(state.board, seat).find(option => option.from === move.from && option.to === move.to);\n    if (!lastMove) throw new InvalidMove(\"that move is not allowed\");\n    const board = applyToBoard(state.board, seat, lastMove);\n    const pieceIds = piecePositions(state).map(point => {\n      if (point === lastMove.from) return lastMove.to;\n      if (point === lastMove.jumped) return -1;\n      return point;\n    });\n    const captured = state.captured + Number(lastMove.jumped !== -1);\n    const moves = state.moves + 1;\n    let winner = -1;\n    let endReason;\n    if (captured >= FOX_WIN_CAPTURES) {\n      winner = 0;\n      endReason = \"nine_captures\";\n    } else if (!hasLegalMove(board, 1 - seat)) {\n      winner = seat;\n      endReason = seat === 1 ? \"fox_trapped\" : \"geese_blocked\";\n    } else if (moves >= MAX_MOVES) {\n      winner = captured >= CAP_FOX_CAPTURES ? 0 : 1;\n      endReason = \"move_cap_reached\";\n    }\n    const next = {board, captured, moves, winner, piece_ids: pieceIds, last_move: lastMove,\n      ...(endReason ? {end_reason: endReason} : {})};\n    return {\n      state: next,\n      turn: winner === -1 ? [ctx.players[1 - seat].id] : null,\n      ...(winner === -1 ? {} : { payouts: endPayouts(next, ctx) }),\n    };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (player) { return player.id === playerId; });\n    const legal = legalMoves(state.board, seat);\n    if (legal.length === 0) return { from: 0, to: 1 };\n    let best = null;\n    let tied = [];\n    function score(mv) {\n      if (seat === 0) {\n        // Fox: captures first, then get close to a goose, then centre.\n        let s = mv.jumped !== -1 ? 1000 : 0;\n        const sim = applyToBoard(state.board, seat, mv);\n        let nearest = 99;\n        const fr = POINTS[mv.to][0];\n        const fc = POINTS[mv.to][1];\n        for (let i = 0; i < 33; i++) {\n          if (sim[i] === 1) {\n            const d = Math.abs(POINTS[i][0] - fr) + Math.abs(POINTS[i][1] - fc);\n            if (d < nearest) nearest = d;\n          }\n        }\n        s += (12 - nearest) * 10;\n        s += 6 - (Math.abs(fr - 3) + Math.abs(fc - 3));\n        return s;\n      }\n      // Geese: leave the fox as few moves as possible, prefer to advance.\n      const sim = applyToBoard(state.board, seat, mv);\n      const foxMoves = legalMoves(sim, 0).length;\n      let s = (20 - foxMoves) * 10;\n      if (POINTS[mv.to][0] > POINTS[mv.from][0]) s += 2;\n      return s;\n    }\n    for (let i = 0; i < legal.length; i++) {\n      const s = score(legal[i]);\n      if (best === null || s > best) {\n        best = s;\n        tied = [legal[i]];\n      } else if (s === best) {\n        tied.push(legal[i]);\n      }\n    }\n    const pick = tied[Math.floor(ctx.random() * tied.length)];\n    return { from: pick.from, to: pick.to };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (player) { return player.id === playerId; });\n    const legal = legalMoves(state.board, seat);\n    if (legal.length === 0) return { from: 0, to: 1 };\n    const pick = legal[Math.floor(ctx.random() * legal.length)];\n    return { from: pick.from, to: pick.to };\n  },\n\n  // No hidden information in Fox and Geese: every viewer sees the same view.\n  viewFor(state, playerId, ctx) {\n    return {\n      board: state.board.slice(),\n      captured: state.captured,\n      moves: state.moves,\n      winner: state.winner,\n      piece_ids: piecePositions(state),\n      ...(state.last_move ? {last_move: state.last_move} : {}),\n      ...(state.end_reason ? {end_reason: state.end_reason} : {}),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  const original = game.viewFor;\n  game.viewFor = (state, id, ctx) => {\n    const seat = 1 - state.moves % 2;\n    const active = state.winner === -1 && ctx.players[seat]?.id === id;\n    return {...original(state, id, ctx), options: active ? legalMoves(state.board, seat).map(({from, to}) => ({from, to})) : []};\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "الثعلب والإوز",
       "short_description": "لعبة صيد للاعبين: ثعلب يحاول أسر الإوز، بينما يحاول الإوز محاصرة الثعلب بحيث لا يستطيع التحرك.",
       "game_logic_rules": "الثعلب والإوز لعبة صيد للاعبين على لوحة على شكل صليب من 33 نقطة. يبدأ الثعلب من النقطة المركزية وتبدأ الإوزات الثلاث عشرة من أحد جانبي اللوحة. يتحرك الإوز أولًا. في دورك، حرّك إحدى قطعك خطوة واحدة على طول الخط إلى نقطة فارغة. ويمكن للثعلب أيضًا أن يقفز فوق إوزة مجاورة إلى النقطة الفارغة خلفها مباشرة لأسر تلك الإوزة؛ ولا يُسمح إلا بقفزة واحدة في كل دور، والأسر ليس إلزاميًا. لا يمكن للإوز القفز. النقاط متصلة أفقيًا وعموديًا وقطريًا داخل المربع الأوسط. يفوز الثعلب فورًا بأسر تسع إوزات. ويفوز الإوز فورًا بمحاصرة الثعلب بحيث لا يكون لديه أي نقلة قانونية. وإذا لم يكن لدى أي طرف نقلة قانونية في دوره، فإنه يخسر. وإذا مرت 60 نقلة دون فائز، يفوز الثعلب إذا أسر خمس إوزات على الأقل، وإلا فاز الإوز.",
-      "game_ui_rules": "لوحة على شكل صليب من 33 نقطة. الثعلب البرتقالي يواجه ثلاث عشرة إوزة زرقاء. المس إحدى قطعك، ثم المس نقطة مميزة لتحريكها. الإوزات المأسورة تغادر اللوحة.",
+      "game_ui_rules": "المعين البرتقالي هو الثعلب والدوائر الزرقاء هي الإوز. اسحب قطعة مميزة أو اضغط عليها ثم اضغط على نقطة وصول معلّمة. تشير علامة التقاطع إلى موضع الهبوط للأسر.",
       "tutorial_strings": {
         "How to play Fox and Geese": "كيفية لعب الثعلب والإوز",
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "إذا مرت 60 نقلة دون فائز، يفوز الثعلب إذا أسر خمس إوزات على الأقل، وإلا فاز الإوز.",
@@ -2677,45 +3361,39 @@
         "The geese move first. A goose steps one point along a line and cannot jump.": "الإوز يتحرك أولًا. يتقدم الإوز نقطة واحدة على طول الخط ولا يمكنه القفز."
       },
       "client_strings": {
-        "cell_empty": "الصف {row}، العمود {column}: فارغ",
         "cell_fox": "الصف {row}، العمود {column}: ثعلب",
         "cell_geese": "الصف {row}، العمود {column}: إوزة",
-        "over": "انتهت المباراة.",
         "piece_fox": "ثعلب",
         "piece_geese": "إوز",
-        "player_label": "{name} ({piece})",
         "replay": "عرض النقلة {index} من {total} · للقراءة فقط",
-        "score_fox": "{name} أسر {count} إوزات",
-        "score_geese": "بقي لدى {name} {count} إوزات",
-        "select_piece": "المس إحدى قطعك، ثم المس المكان الذي يجب أن تذهب إليه.",
         "server_send_a_move": "أرسل نقلة",
         "server_that_move_is_not_allowed": "هذه النقلة غير مسموح بها",
         "server_that_point_is_taken": "هذه النقطة مشغولة",
         "server_the_game_is_over": "انتهت اللعبة",
         "server_you_are_not_in_this_match": "أنت لست في هذه المباراة",
-        "title": "الثعلب والإوز",
-        "waiting_for": "في انتظار {names}.",
         "waiting_platform": "في انتظار المنصة…",
-        "wins": "{name} يفوز!",
-        "your_move": "دورك، {name}.",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
-        "chess_origin": "حدد القطعة على {square}",
         "chess_destination": "انتقل إلى {square}",
-        "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "your_side_turn": "دورك · {side}",
+        "side_turn": "دور {side}",
+        "side_wins": "الفائز · {side}",
+        "choose_piece": "اختر قطعة مميزة",
+        "choose_landing": "اختر نقطة وصول معلّمة",
+        "capture_landing": "اقفز إلى {square} للأسر",
+        "capture_count": "الإوز المأسور · {count} / 9",
+        "move_limit": "النقلات الملعوبة · {count} / 60",
+        "fox_captured": "أسر الثعلب إوزة",
+        "nine_captures": "أُسرت تسع إوزات",
+        "fox_trapped": "حُوصر الثعلب",
+        "geese_blocked": "لا نقلة قانونية للإوز",
+        "move_cap_reached": "حُسمت النتيجة عند بلوغ 60 نقلة"
       }
     },
     "de": {
       "display_name": "Fuchs und Gänse",
       "short_description": "Eine Jagd für zwei Spieler: Ein Fuchs versucht, die Gänse zu schlagen, während die Gänse versuchen, den Fuchs so einzukreisen, dass er sich nicht mehr bewegen kann.",
       "game_logic_rules": "Fuchs und Gänse ist eine Jagd für zwei Spieler auf einem kreuzförmigen Brett mit 33 Punkten. Der Fuchs beginnt auf dem Mittelpunkt, die dreizehn Gänse beginnen auf einer Seite des Bretts. Die Gänse ziehen zuerst. In deinem Zug bewege eine deiner Figuren einen Schritt entlang einer Linie auf einen leeren Punkt. Der Fuchs kann auch über eine benachbarte Gans auf den leeren Punkt direkt dahinter springen, um diese Gans zu schlagen; pro Zug ist nur ein Sprung erlaubt und Schlagen ist nicht Pflicht. Gänse können nicht springen. Die Punkte sind waagerecht, senkrecht und diagonal innerhalb des mittleren Quadrats verbunden. Der Fuchs gewinnt sofort, wenn er neun Gänse schlägt. Die Gänse gewinnen sofort, wenn sie den Fuchs so einkreisen, dass er keinen legalen Zug mehr hat. Wenn eine Seite in ihrem Zug keinen legalen Zug hat, verliert sie. Wenn 60 Züge ohne Sieger vergehen, gewinnt der Fuchs, wenn er mindestens fünf Gänse geschlagen hat, sonst gewinnen die Gänse.",
-      "game_ui_rules": "Ein kreuzförmiges Brett mit 33 Punkten. Der orangefarbene Fuchs steht dreizehn blauen Gänsen gegenüber. Tippe auf eine deiner Figuren und dann auf einen markierten Punkt, um sie zu bewegen. Geschlagene Gänse verlassen das Brett.",
+      "game_ui_rules": "Die orange Raute ist der Fuchs, die blauen Kreise sind die Gänse. Ziehe eine markierte Figur oder tippe erst auf die Figur und dann auf ein markiertes Ziel. Ein Kreuz kennzeichnet das Sprungziel zum Schlagen.",
       "tutorial_strings": {
         "How to play Fox and Geese": "So spielt man Fuchs und Gänse",
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Wenn 60 Züge ohne Sieger vergehen, gewinnt der Fuchs, wenn er mindestens fünf Gänse geschlagen hat, sonst gewinnen die Gänse.",
@@ -2724,45 +3402,39 @@
         "The geese move first. A goose steps one point along a line and cannot jump.": "Die Gänse ziehen zuerst. Eine Gans geht einen Punkt entlang einer Linie und kann nicht springen."
       },
       "client_strings": {
-        "cell_empty": "Zeile {row}, Spalte {column}: leer",
         "cell_fox": "Zeile {row}, Spalte {column}: Fuchs",
         "cell_geese": "Zeile {row}, Spalte {column}: Gans",
-        "over": "Die Partie ist vorbei.",
         "piece_fox": "Fuchs",
         "piece_geese": "Gänse",
-        "player_label": "{name} ({piece})",
         "replay": "Zug {index} von {total} wird angezeigt · nur lesen",
-        "score_fox": "{name} hat {count} Gänse geschlagen",
-        "score_geese": "{name} hat noch {count} Gänse",
-        "select_piece": "Tippe auf eine deiner Figuren und dann darauf, wohin sie soll.",
         "server_send_a_move": "sende einen Zug",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_that_point_is_taken": "dieser Punkt ist belegt",
         "server_the_game_is_over": "die Partie ist vorbei",
         "server_you_are_not_in_this_match": "du bist nicht in dieser Partie",
-        "title": "Fuchs und Gänse",
-        "waiting_for": "Warten auf {names}.",
         "waiting_platform": "Warten auf die Plattform…",
-        "wins": "{name} gewinnt!",
-        "your_move": "Du bist am Zug, {name}.",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
-        "chess_origin": "Figur auf {square} auswählen",
         "chess_destination": "Nach {square} ziehen",
-        "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "your_side_turn": "Du bist dran · {side}",
+        "side_turn": "{side} am Zug",
+        "side_wins": "Sieg für {side}",
+        "choose_piece": "Wähle eine markierte Figur",
+        "choose_landing": "Wähle ein markiertes Ziel",
+        "capture_landing": "Zum Schlagen nach {square} springen",
+        "capture_count": "Gefangene Gänse · {count} / 9",
+        "move_limit": "Gespielte Züge · {count} / 60",
+        "fox_captured": "Der Fuchs hat eine Gans gefangen",
+        "nine_captures": "Neun Gänse gefangen",
+        "fox_trapped": "Der Fuchs sitzt in der Falle",
+        "geese_blocked": "Die Gänse haben keinen gültigen Zug",
+        "move_cap_reached": "Ergebnis nach 60 Zügen"
       }
     },
     "es": {
       "display_name": "El zorro y los gansos",
       "short_description": "Una cacería para dos jugadores: un zorro intenta capturar a los gansos, mientras los gansos intentan atrapar al zorro para que no pueda moverse.",
       "game_logic_rules": "El zorro y los gansos es una cacería para dos jugadores en un tablero en forma de cruz de 33 puntos. El zorro empieza en el punto central y los trece gansos empiezan en un lado del tablero. Los gansos mueven primero. En tu turno, mueve una de tus piezas un paso por una línea hasta un punto vacío. El zorro también puede saltar sobre un ganso adyacente hasta el punto vacío que hay justo detrás para capturar ese ganso; solo se permite un salto por turno y las capturas no son obligatorias. Los gansos no pueden saltar. Los puntos están unidos en horizontal, en vertical y en diagonal dentro del cuadro central. El zorro gana de inmediato al capturar nueve gansos. Los gansos ganan de inmediato al atrapar al zorro para que no tenga ninguna jugada legal. Si un bando no tiene ninguna jugada legal en su turno, pierde. Si pasan 60 jugadas sin ganador, el zorro gana si ha capturado al menos cinco gansos; si no, ganan los gansos.",
-      "game_ui_rules": "Un tablero en forma de cruz de 33 puntos. El zorro naranja se enfrenta a trece gansos azules. Toca una de tus piezas y luego toca un punto resaltado para moverla. Los gansos capturados salen del tablero.",
+      "game_ui_rules": "El rombo naranja es el zorro y los círculos azules son los gansos. Arrastra una ficha resaltada o tócala y luego toca un destino marcado. Una cruz indica dónde aterrizar para capturar.",
       "tutorial_strings": {
         "How to play Fox and Geese": "Cómo jugar a El zorro y los gansos",
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Si pasan 60 jugadas sin ganador, el zorro gana si ha capturado al menos cinco gansos; si no, ganan los gansos.",
@@ -2771,45 +3443,39 @@
         "The geese move first. A goose steps one point along a line and cannot jump.": "Los gansos mueven primero. Un ganso avanza un punto por una línea y no puede saltar."
       },
       "client_strings": {
-        "cell_empty": "Fila {row}, columna {column}: vacía",
         "cell_fox": "Fila {row}, columna {column}: zorro",
         "cell_geese": "Fila {row}, columna {column}: ganso",
-        "over": "La partida ha terminado.",
         "piece_fox": "Zorro",
         "piece_geese": "Gansos",
-        "player_label": "{name} ({piece})",
         "replay": "Viendo el movimiento {index} de {total} · solo lectura",
-        "score_fox": "{name} capturó {count} gansos",
-        "score_geese": "A {name} le quedan {count} gansos",
-        "select_piece": "Toca una de tus piezas y luego toca adónde debe ir.",
         "server_send_a_move": "envía una jugada",
         "server_that_move_is_not_allowed": "esa jugada no está permitida",
         "server_that_point_is_taken": "ese punto está ocupado",
         "server_the_game_is_over": "la partida ha terminado",
         "server_you_are_not_in_this_match": "no estás en esta partida",
-        "title": "El zorro y los gansos",
-        "waiting_for": "Esperando a {names}.",
         "waiting_platform": "Esperando a la plataforma…",
-        "wins": "¡{name} gana!",
-        "your_move": "Tu turno, {name}.",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
         "board_finished": "Partida terminada",
-        "chess_origin": "Seleccionar pieza en {square}",
         "chess_destination": "Mover a {square}",
-        "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "your_side_turn": "Tu turno · {side}",
+        "side_turn": "Turno de {side}",
+        "side_wins": "Victoria de {side}",
+        "choose_piece": "Elige una ficha resaltada",
+        "choose_landing": "Elige un destino marcado",
+        "capture_landing": "Salta a {square} para capturar",
+        "capture_count": "Gansos capturados · {count} / 9",
+        "move_limit": "Movimientos · {count} / 60",
+        "fox_captured": "El zorro capturó un ganso",
+        "nine_captures": "Nueve gansos capturados",
+        "fox_trapped": "El zorro está atrapado",
+        "geese_blocked": "Los gansos no tienen jugadas legales",
+        "move_cap_reached": "Resultado al llegar a 60 movimientos"
       }
     },
     "fr": {
       "display_name": "Le Renard et les oies",
       "short_description": "Une chasse pour deux joueurs : un renard essaie de capturer les oies, tandis que les oies essaient de piéger le renard pour qu'il ne puisse plus bouger.",
       "game_logic_rules": "Le Renard et les oies est une chasse pour deux joueurs sur un plateau en forme de croix de 33 points. Le renard commence sur le point central et les treize oies commencent d'un côté du plateau. Les oies jouent en premier. À votre tour, déplacez l'une de vos pièces d'un pas le long d'une ligne vers un point vide. Le renard peut aussi sauter par-dessus une oie adjacente jusqu'au point vide situé juste derrière pour capturer cette oie ; un seul saut est autorisé par tour et les captures ne sont pas obligatoires. Les oies ne peuvent pas sauter. Les points sont reliés horizontalement, verticalement et en diagonale dans le carré central. Le renard gagne immédiatement en capturant neuf oies. Les oies gagnent immédiatement en piégeant le renard pour qu'il n'ait plus aucun coup légal. Si un camp n'a aucun coup légal à son tour, il perd. Si 60 coups passent sans vainqueur, le renard gagne s'il a capturé au moins cinq oies, sinon les oies gagnent.",
-      "game_ui_rules": "Un plateau en forme de croix de 33 points. Le renard orange fait face à treize oies bleues. Touchez l'une de vos pièces, puis touchez un point surligné pour la déplacer. Les oies capturées quittent le plateau.",
+      "game_ui_rules": "Le losange orange représente le renard et les cercles bleus les oies. Faites glisser un pion surligné, ou touchez-le puis touchez un point marqué. Une croix indique où atterrir pour capturer.",
       "tutorial_strings": {
         "How to play Fox and Geese": "Comment jouer au Renard et aux oies",
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Si 60 coups passent sans vainqueur, le renard gagne s'il a capturé au moins cinq oies, sinon les oies gagnent.",
@@ -2818,45 +3484,39 @@
         "The geese move first. A goose steps one point along a line and cannot jump.": "Les oies jouent en premier. Une oie avance d'un point le long d'une ligne et ne peut pas sauter."
       },
       "client_strings": {
-        "cell_empty": "Ligne {row}, colonne {column} : vide",
         "cell_fox": "Ligne {row}, colonne {column} : renard",
         "cell_geese": "Ligne {row}, colonne {column} : oie",
-        "over": "La partie est terminée.",
         "piece_fox": "Renard",
         "piece_geese": "Oies",
-        "player_label": "{name} ({piece})",
         "replay": "Coup {index} sur {total} affiché · lecture seule",
-        "score_fox": "{name} a capturé {count} oies",
-        "score_geese": "Il reste {count} oies à {name}",
-        "select_piece": "Touchez l'une de vos pièces, puis touchez sa destination.",
         "server_send_a_move": "envoyez un coup",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_that_point_is_taken": "ce point est occupé",
         "server_the_game_is_over": "la partie est terminée",
         "server_you_are_not_in_this_match": "vous n'êtes pas dans cette partie",
-        "title": "Le Renard et les oies",
-        "waiting_for": "En attente de {names}.",
         "waiting_platform": "En attente de la plateforme…",
-        "wins": "{name} gagne !",
-        "your_move": "À vous de jouer, {name}.",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
         "board_finished": "Partie terminée",
-        "chess_origin": "Choisir la pièce en {square}",
         "chess_destination": "Déplacer en {square}",
-        "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "your_side_turn": "À vous · {side}",
+        "side_turn": "Au tour de {side}",
+        "side_wins": "Victoire de {side}",
+        "choose_piece": "Choisissez un pion surligné",
+        "choose_landing": "Choisissez un point marqué",
+        "capture_landing": "Sauter vers {square} pour capturer",
+        "capture_count": "Oies capturées · {count} / 9",
+        "move_limit": "Coups joués · {count} / 60",
+        "fox_captured": "Le renard a capturé une oie",
+        "nine_captures": "Neuf oies capturées",
+        "fox_trapped": "Le renard est pris au piège",
+        "geese_blocked": "Les oies ne peuvent plus jouer",
+        "move_cap_reached": "Résultat à la limite de 60 coups"
       }
     },
     "hi": {
       "display_name": "लोमड़ी और हंस",
       "short_description": "दो खिलाड़ियों का शिकार खेल: एक लोमड़ी हंसों को पकड़ने की कोशिश करती है, जबकि हंस लोमड़ी को इस तरह फँसाने की कोशिश करते हैं कि वह हिल न सके।",
       "game_logic_rules": "लोमड़ी और हंस 33 बिंदुओं वाले क्रॉस आकार के बोर्ड पर खेला जाने वाला दो खिलाड़ियों का शिकार खेल है। लोमड़ी केंद्र बिंदु से शुरू करती है और तेरह हंस बोर्ड के एक तरफ से शुरू करते हैं। हंस पहले चलते हैं। अपनी बारी में, अपनी एक गोटी को एक रेखा के साथ एक कदम आगे खाली बिंदु तक ले जाएँ। लोमड़ी पास के हंस के ऊपर से कूदकर उसके ठीक पीछे के खाली बिंदु पर जाकर उस हंस को पकड़ भी सकती है; प्रति बारी केवल एक कूद की अनुमति है और पकड़ना अनिवार्य नहीं है। हंस कूद नहीं सकते। बिंदु क्षैतिज, ऊर्ध्वाधर और बीच वाले वर्ग के अंदर विकर्ण रूप से जुड़े होते हैं। लोमड़ी नौ हंस पकड़ते ही तुरंत जीत जाती है। हंस लोमड़ी को इस तरह फँसाकर तुरंत जीत जाते हैं कि उसके पास कोई वैध चाल न रहे। यदि किसी पक्ष के पास अपनी बारी में कोई वैध चाल नहीं है, तो वह हार जाता है। यदि 60 चालों में कोई विजेता नहीं बनता, तो लोमड़ी तब जीतती है जब उसने कम से कम पाँच हंस पकड़े हों, वरना हंस जीतते हैं।",
-      "game_ui_rules": "33 बिंदुओं वाला क्रॉस आकार का बोर्ड। नारंगी लोमड़ी तेरह नीले हंसों का सामना करती है। अपनी एक गोटी पर टैप करें, फिर उसे ले जाने के लिए किसी चिह्नित बिंदु पर टैप करें। पकड़े गए हंस बोर्ड छोड़ देते हैं।",
+      "game_ui_rules": "नारंगी हीरा लोमड़ी है और नीले गोले हंस हैं। उभरी हुई गोटी खींचें या उस पर टैप करके चिह्नित जगह पर टैप करें। क्रॉस पकड़ने वाली छलाँग का स्थान दिखाता है।",
       "tutorial_strings": {
         "How to play Fox and Geese": "लोमड़ी और हंस कैसे खेलें",
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "यदि 60 चालों में कोई विजेता नहीं बनता, तो लोमड़ी तब जीतती है जब उसने कम से कम पाँच हंस पकड़े हों, वरना हंस जीतते हैं।",
@@ -2865,45 +3525,39 @@
         "The geese move first. A goose steps one point along a line and cannot jump.": "हंस पहले चलते हैं। एक हंस एक रेखा के साथ एक बिंदु आगे बढ़ता है और कूद नहीं सकता।"
       },
       "client_strings": {
-        "cell_empty": "पंक्ति {row}, स्तंभ {column}: खाली",
         "cell_fox": "पंक्ति {row}, स्तंभ {column}: लोमड़ी",
         "cell_geese": "पंक्ति {row}, स्तंभ {column}: हंस",
-        "over": "मैच समाप्त हो गया है।",
         "piece_fox": "लोमड़ी",
         "piece_geese": "हंस",
-        "player_label": "{name} ({piece})",
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
-        "score_fox": "{name} ने {count} हंस पकड़े",
-        "score_geese": "{name} के पास {count} हंस बचे हैं",
-        "select_piece": "अपनी एक गोटी पर टैप करें, फिर उस पर टैप करें जहाँ उसे जाना है।",
         "server_send_a_move": "एक चाल भेजें",
         "server_that_move_is_not_allowed": "वह चाल अनुमत नहीं है",
         "server_that_point_is_taken": "वह बिंदु भरा हुआ है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "server_you_are_not_in_this_match": "आप इस मैच में नहीं हैं",
-        "title": "लोमड़ी और हंस",
-        "waiting_for": "{names} की प्रतीक्षा हो रही है।",
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
-        "wins": "{name} जीत गया!",
-        "your_move": "आपकी बारी है, {name}।",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
-        "chess_origin": "{square} की गोटी चुनें",
         "chess_destination": "{square} पर चलें",
-        "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "your_side_turn": "आपकी बारी · {side}",
+        "side_turn": "{side} की बारी",
+        "side_wins": "विजेता · {side}",
+        "choose_piece": "उभरी हुई गोटी चुनें",
+        "choose_landing": "चिह्नित जगह चुनें",
+        "capture_landing": "पकड़ने के लिए {square} पर कूदें",
+        "capture_count": "पकड़े गए हंस · {count} / 9",
+        "move_limit": "खेली गई चालें · {count} / 60",
+        "fox_captured": "लोमड़ी ने एक हंस पकड़ा",
+        "nine_captures": "नौ हंस पकड़े गए",
+        "fox_trapped": "लोमड़ी फँस गई",
+        "geese_blocked": "हंसों के पास कोई वैध चाल नहीं है",
+        "move_cap_reached": "60 चालों की सीमा पर नतीजा तय हुआ"
       }
     },
     "pt": {
       "display_name": "Raposa e Gansos",
       "short_description": "Uma caçada para dois jogadores: uma raposa tenta capturar os gansos, enquanto os gansos tentam prender a raposa para que ela não possa se mover.",
       "game_logic_rules": "Raposa e Gansos é uma caçada para dois jogadores em um tabuleiro em forma de cruz com 33 pontos. A raposa começa no ponto central e os treze gansos começam de um lado do tabuleiro. Os gansos jogam primeiro. Na sua vez, mova uma das suas peças um passo ao longo de uma linha até um ponto vazio. A raposa também pode pular sobre um ganso adjacente até o ponto vazio logo atrás para capturar esse ganso; apenas um pulo é permitido por turno e as capturas não são obrigatórias. Os gansos não podem pular. Os pontos são ligados na horizontal, na vertical e na diagonal dentro do quadrado central. A raposa vence de imediato ao capturar nove gansos. Os gansos vencem de imediato ao prender a raposa para que ela não tenha nenhuma jogada legal. Se um lado não tiver nenhuma jogada legal na sua vez, perde. Se 60 jogadas passarem sem vencedor, a raposa vence se capturou pelo menos cinco gansos; caso contrário, os gansos vencem.",
-      "game_ui_rules": "Um tabuleiro em forma de cruz com 33 pontos. A raposa laranja enfrenta treze gansos azuis. Toque em uma das suas peças e depois toque em um ponto destacado para movê-la. Os gansos capturados saem do tabuleiro.",
+      "game_ui_rules": "O losango laranja é a raposa e os círculos azuis são os gansos. Arraste uma peça destacada ou toque nela e depois em um destino marcado. Uma cruz indica onde aterrissar para capturar.",
       "tutorial_strings": {
         "How to play Fox and Geese": "Como jogar Raposa e Gansos",
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "Se 60 jogadas passarem sem vencedor, a raposa vence se capturou pelo menos cinco gansos; caso contrário, os gansos vencem.",
@@ -2912,45 +3566,39 @@
         "The geese move first. A goose steps one point along a line and cannot jump.": "Os gansos jogam primeiro. Um ganso avança um ponto ao longo de uma linha e não pode pular."
       },
       "client_strings": {
-        "cell_empty": "Linha {row}, coluna {column}: vazia",
         "cell_fox": "Linha {row}, coluna {column}: raposa",
         "cell_geese": "Linha {row}, coluna {column}: ganso",
-        "over": "A partida terminou.",
         "piece_fox": "Raposa",
         "piece_geese": "Gansos",
-        "player_label": "{name} ({piece})",
         "replay": "Vendo a jogada {index} de {total} · somente leitura",
-        "score_fox": "{name} capturou {count} gansos",
-        "score_geese": "{name} ainda tem {count} gansos",
-        "select_piece": "Toque em uma das suas peças e depois toque para onde ela deve ir.",
         "server_send_a_move": "envie uma jogada",
         "server_that_move_is_not_allowed": "essa jogada não é permitida",
         "server_that_point_is_taken": "esse ponto está ocupado",
         "server_the_game_is_over": "a partida terminou",
         "server_you_are_not_in_this_match": "você não está nesta partida",
-        "title": "Raposa e Gansos",
-        "waiting_for": "Aguardando {names}.",
         "waiting_platform": "Aguardando a plataforma…",
-        "wins": "{name} vence!",
-        "your_move": "Sua vez, {name}.",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
         "board_finished": "Fim da partida",
-        "chess_origin": "Selecionar peça em {square}",
         "chess_destination": "Mover para {square}",
-        "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "your_side_turn": "Sua vez · {side}",
+        "side_turn": "Vez de {side}",
+        "side_wins": "Vitória de {side}",
+        "choose_piece": "Escolha uma peça destacada",
+        "choose_landing": "Escolha um destino marcado",
+        "capture_landing": "Salte para {square} para capturar",
+        "capture_count": "Gansos capturados · {count} / 9",
+        "move_limit": "Jogadas feitas · {count} / 60",
+        "fox_captured": "A raposa capturou um ganso",
+        "nine_captures": "Nove gansos capturados",
+        "fox_trapped": "A raposa está encurralada",
+        "geese_blocked": "Os gansos não têm jogadas legais",
+        "move_cap_reached": "Resultado no limite de 60 jogadas"
       }
     },
     "zh": {
       "display_name": "狐狸与鹅",
       "short_description": "双人猎捕游戏：一只狐狸试图俘获鹅，而鹅试图困住狐狸，使其无法移动。",
       "game_logic_rules": "狐狸与鹅是在 33 个点的十字形棋盘上进行的双人猎捕游戏。狐狸从中心点出发，十三只鹅从棋盘一侧出发。鹅先走。轮到你时，将一枚棋子沿线向前移动一格到空点。狐狸也可以跳过相邻的鹅，落到其后方紧邻的空点上将其俘获；每回合只允许跳一次，俘获不是强制的。鹅不能跳跃。各点在横向、纵向以及中央方格内对角线方向相连。狐狸俘获九只鹅立即获胜。鹅困住狐狸使其无合法着法时立即获胜。若一方轮到时无合法着法，则该方落败。若 60 步后仍无胜负，狐狸俘获至少五只鹅则获胜，否则鹅获胜。",
-      "game_ui_rules": "33 个点的十字形棋盘。橙色狐狸面对十三只蓝色鹅。点击你的一枚棋子，再点击一个高亮点来移动它。被俘获的鹅离开棋盘。",
+      "game_ui_rules": "橙色菱形代表狐狸，蓝色圆形代表鹅。拖动高亮棋子，或先点棋子再点标记的落点。叉号表示可以跳到该点捕捉。",
       "tutorial_strings": {
         "How to play Fox and Geese": "如何玩狐狸与鹅",
         "If 60 moves pass with no winner, the fox wins if it has captured at least five geese, otherwise the geese win.": "如果 60 步后仍无胜负，狐狸俘获至少五只鹅则获胜，否则鹅获胜。",
@@ -2959,38 +3607,32 @@
         "The geese move first. A goose steps one point along a line and cannot jump.": "鹅先走。一只鹅沿线前进一步，不能跳跃。"
       },
       "client_strings": {
-        "cell_empty": "第 {row} 行，第 {column} 列：空",
         "cell_fox": "第 {row} 行，第 {column} 列：狐狸",
         "cell_geese": "第 {row} 行，第 {column} 列：鹅",
-        "over": "比赛已结束。",
         "piece_fox": "狐狸",
         "piece_geese": "鹅",
-        "player_label": "{name}（{piece}）",
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
-        "score_fox": "{name}俘获了 {count} 只鹅",
-        "score_geese": "{name}还剩 {count} 只鹅",
-        "select_piece": "点击你的一枚棋子，再点击它要去的位置。",
         "server_send_a_move": "发送一步棋",
         "server_that_move_is_not_allowed": "这一步棋不合法",
         "server_that_point_is_taken": "该点已被占用",
         "server_the_game_is_over": "比赛已结束",
         "server_you_are_not_in_this_match": "你不在这场比赛中",
-        "title": "狐狸与鹅",
-        "waiting_for": "等待{names}。",
         "waiting_platform": "正在等待平台…",
-        "wins": "{name}获胜！",
-        "your_move": "轮到你了，{name}。",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
         "board_finished": "游戏结束",
-        "chess_origin": "选择 {square} 上的棋子",
         "chess_destination": "移到 {square}",
-        "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "your_side_turn": "轮到你了 · {side}",
+        "side_turn": "轮到{side}",
+        "side_wins": "{side}获胜",
+        "choose_piece": "选择高亮棋子",
+        "choose_landing": "选择标记的落点",
+        "capture_landing": "跳到{square}进行捕捉",
+        "capture_count": "已捕捉的鹅 · {count} / 9",
+        "move_limit": "已走步数 · {count} / 60",
+        "fox_captured": "狐狸捕捉了一只鹅",
+        "nine_captures": "已捕捉九只鹅",
+        "fox_trapped": "狐狸被困住了",
+        "geese_blocked": "鹅已无合法走法",
+        "move_cap_reached": "达到60步上限后判定胜负"
       }
     }
   },
@@ -2998,9 +3640,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 552,
-      "height": 679,
-      "camera_controls": false
+      "width": 528,
+      "height": 675,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -3008,121 +3650,126 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 552,
-        "height": 679,
-        "color": "#26313b",
-        "line_color": "#26313b"
+        "width": 528,
+        "height": 675,
+        "color": "#172923",
+        "line_color": "#172923"
       },
       {
         "id": "board_0",
         "kind": "free",
-        "x": 25,
-        "y": 95,
+        "x": 12,
+        "y": 100,
         "width": 504,
         "height": 504,
-        "color": "#c6ab83",
-        "line_color": "#735e54"
+        "color": "#273f36",
+        "line_color": "#273f36"
       }
     ],
     "piece_types": {
+      "fox": {
+        "shape": "circle",
+        "width": 58,
+        "height": 58,
+        "color": "#ffb568",
+        "text_color": "#172923",
+        "font_size": 26
+      },
+      "goose": {
+        "shape": "circle",
+        "width": 58,
+        "height": 58,
+        "color": "#a4d7fb",
+        "text_color": "#183c58",
+        "font_size": 26
+      },
+      "available": {
+        "shape": "circle",
+        "width": 67,
+        "height": 67,
+        "color": "#c1ed88",
+        "text_color": "#172923",
+        "font_size": 26
+      },
       "selected": {
-        "shape": "rect",
+        "shape": "circle",
         "width": 70,
         "height": 70,
-        "color": "#f2ce76",
-        "font_size": 41,
-        "text_color": "#231f27"
+        "color": "#f8fca6",
+        "text_color": "#172923",
+        "font_size": 26
       },
-      "hint": {
+      "last_start": {
         "shape": "circle",
-        "width": 51.839999999999996,
-        "height": 51.839999999999996,
-        "color": "#adcab8",
-        "font_size": 31,
-        "text_color": "#231f27"
+        "width": 68,
+        "height": 68,
+        "color": "#efad58",
+        "text_color": "#172923",
+        "font_size": 26
       },
-      "void": {
-        "shape": "rect",
-        "width": 72,
-        "height": 72,
-        "color": "#26313b",
-        "font_size": 42,
-        "text_color": "#231f27"
-      },
-      "light_man": {
+      "last_capture": {
         "shape": "circle",
-        "width": 52.56,
-        "height": 52.56,
-        "color": "#f7dba2",
-        "font_size": 31,
-        "text_color": "#3d2d2e"
+        "width": 35,
+        "height": 35,
+        "color": "#efad58",
+        "text_color": "#172923",
+        "font_size": 26
       },
-      "dark_man": {
+      "point": {
         "shape": "circle",
-        "width": 52.56,
-        "height": 52.56,
-        "color": "#352e42",
-        "font_size": 31,
-        "text_color": "#f7e1ad"
+        "width": 12,
+        "height": 12,
+        "color": "#9aad9f",
+        "text_color": "#172923",
+        "font_size": 26
       },
-      "white_fairy": {
+      "step": {
         "shape": "circle",
-        "width": 51.839999999999996,
-        "height": 51.839999999999996,
-        "color": "#f5e8c8",
-        "font_size": 31,
-        "text_color": "#292b35"
+        "width": 29,
+        "height": 29,
+        "color": "#c1ed88",
+        "text_color": "#172923",
+        "font_size": 26
       },
-      "black_fairy": {
+      "jump": {
         "shape": "circle",
-        "width": 51.839999999999996,
-        "height": 51.839999999999996,
-        "color": "#2d3042",
-        "font_size": 31,
-        "text_color": "#f8e3b2"
-      },
-      "chess_piece": {
-        "shape": "image",
-        "width": 66.24000000000001,
-        "height": 66.24000000000001
+        "width": 39,
+        "height": 39,
+        "color": "#f7cf7b",
+        "text_color": "#172923",
+        "font_size": 26
       }
     },
     "assets": {},
     "strings": {
-      "cell_empty": "Row {row}, column {column}: empty",
       "cell_fox": "Row {row}, column {column}: fox",
       "cell_geese": "Row {row}, column {column}: goose",
-      "over": "The match is over.",
       "piece_fox": "Fox",
       "piece_geese": "Geese",
-      "player_label": "{name} ({piece})",
       "replay": "Viewing move {index} of {total} · read only",
-      "score_fox": "{name} captured {count} geese",
-      "score_geese": "{name} has {count} geese left",
-      "select_piece": "Tap one of your pieces, then tap where it should go.",
       "server_send_a_move": "send a move",
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_that_point_is_taken": "that point is taken",
       "server_the_game_is_over": "the game is over",
       "server_you_are_not_in_this_match": "you are not in this match",
-      "title": "Fox and Geese",
-      "waiting_for": "Waiting for {names}.",
       "waiting_platform": "Waiting for the platform…",
-      "wins": "{name} wins!",
-      "your_move": "Your move, {name}.",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
       "board_finished": "Game over",
-      "chess_origin": "Select piece on {square}",
       "chess_destination": "Move to {square}",
-      "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
+      "your_side_turn": "Your move · {side}",
+      "side_turn": "{side} to move",
+      "side_wins": "Winner · {side}",
+      "choose_piece": "Choose a highlighted piece",
+      "choose_landing": "Choose a marked landing point",
+      "capture_landing": "Capture by jumping to {square}",
+      "capture_count": "Captured geese · {count} / 9",
+      "move_limit": "Moves played · {count} / 60",
+      "fox_captured": "The fox captured a goose",
+      "nine_captures": "Nine geese captured",
+      "fox_trapped": "The fox is trapped",
+      "geese_blocked": "The geese have no legal move",
+      "move_cap_reached": "Result decided at the 60-move limit"
     },
-    "ui_code": "const BOARD = {\"mode\": \"fox_and_geese\", \"columns\": 7, \"rows\": 7, \"unit\": 72, \"reverseRanks\": false, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 679, \"locations\": [[0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6], [5, 2], [5, 3], [5, 4], [6, 2], [6, 3], [6, 4]], \"links\": [[0, 1], [0, 3], [1, 2], [1, 4], [2, 5], [3, 4], [3, 8], [4, 5], [4, 9], [5, 10], [6, 7], [6, 13], [7, 8], [7, 14], [8, 9], [8, 15], [8, 16], [9, 10], [9, 15], [9, 16], [9, 17], [10, 11], [10, 16], [10, 17], [11, 12], [11, 18], [12, 19], [13, 14], [13, 20], [14, 15], [14, 21], [15, 16], [15, 22], [15, 23], [16, 17], [16, 22], [16, 23], [16, 24], [17, 18], [17, 23], [17, 24], [18, 19], [18, 25], [19, 26], [20, 21], [21, 22], [22, 23], [22, 27], [23, 24], [23, 28], [24, 25], [24, 29], [25, 26], [27, 28], [27, 30], [28, 29], [28, 31], [29, 32], [30, 31], [31, 32]]};\nconst WORDS = {\"cell_empty\": \"Row {row}, column {column}: empty\", \"cell_fox\": \"Row {row}, column {column}: fox\", \"cell_geese\": \"Row {row}, column {column}: goose\", \"over\": \"The match is over.\", \"piece_fox\": \"Fox\", \"piece_geese\": \"Geese\", \"player_label\": \"{name} ({piece})\", \"replay\": \"Viewing move {index} of {total} · read only\", \"score_fox\": \"{name} captured {count} geese\", \"score_geese\": \"{name} has {count} geese left\", \"select_piece\": \"Tap one of your pieces, then tap where it should go.\", \"server_send_a_move\": \"send a move\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_that_point_is_taken\": \"that point is taken\", \"server_the_game_is_over\": \"the game is over\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"title\": \"Fox and Geese\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || (BOARD.rotations && move.rotate !== undefined ? [move.rotate] :\n      mode === 'amazons' ? [move.from, move.to, move.arrow] :\n      mode === 'yote' && move.remove !== undefined ? [move.from, move.to, move.remove] : [move.from, move.to]);\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    const placementPoint = move => move.place ?? move.enter;\n    const placements = moves.filter(move => placementPoint(move) !== undefined);\n    const canEnterQueen = mode === 'agon' && placements.some(move => move.queen);\n    const canEnterGuard = mode === 'agon' && placements.some(move => !move.queen);\n    const local = {count: state.move_count, seat, board: 0, path: [],\n      ...(BOARD.placement ? {placing: placements.length > 0 && (!boardMoves.length || current && previous?.placing)} : {}),\n      ...(mode === 'agon' ? {queen: canEnterQueen && (!canEnterGuard || current && previous?.queen === true)} : {}),\n      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const place = /^(?:place|enter)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (BOARD.placement && event === 'choose_placement' && placements.length) {\n      local.path = [];\n      local.placing = !local.placing;\n    } else if (mode === 'agon' && ['enter_guard', 'enter_queen'].includes(event)) {\n      local.queen = event === 'enter_queen';\n    } else if (place && local.placing) {\n      makeMove = placements.find(move => placementPoint(move) === Number(place[1]) && move.queen === local.queen);\n    } else if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (BOARD.drawControls && event === 'offer_draw') {\n      local.offer = !local.offer;\n    } else if (BOARD.drawControls && event === 'confirm_resign') {\n      local.resign = !local.resign;\n    } else if (promotion && local.path.length >= (BOARD.rotations ? 1 : 2)) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => {\n      if (geometry === 'ring') {\n        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);\n        const radius = 93 + 45 * (point % 4);\n        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};\n      }\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      if (geometry === 'hex') {\n        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,\n          y: (1 + (rows - 1 - row) * 0.85) * unit};\n      }\n      return {x: (col + 0.5) * unit,\n        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};\n    };\n    const coordinate = point => {\n      if (geometry === 'ring') return `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}`;\n      const [row, col] = BOARD.locations?.[point] || [Math.floor(point / columns), point % columns];\n      return String.fromCharCode(97 + col) + (reverseRanks ? row + 1 : rows - row);\n    };\n    const numericSymbols = BOARD.reserves ? '.PNBRQKEH' : '.PNBRQKCAM';\n    const canDeploy = view.reserves?.[seat];\n    const reserveName = gate => text(gate === 7 ? 'chess_elephant' : 'chess_hawk');\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    if (BOARD.reserves && canDeploy) {\n      const names = [7, 8].filter(gate => canDeploy & (1 << (gate - 7))).map(reserveName);\n      label('reserves', text('chess_reserves', {pieces: names.join(' · ')}), 22, height - 40, 17);\n    }\n    if (mode === 'kamisado' && active && view.required >= 0) {\n      const color = ['brown','green','red','yellow','pink','purple','blue','orange'][view.required];\n      label('dictated', text('dictated_hint', {colour: text('colour_' + color)}), 22, height - 37, 17);\n    }\n    if (mode === 'bagh_bandi') label('captured', text('goats_captured', {count: view.captured || 0}), 22, height - 37, 17);\n    if (mode === 'fox_and_geese') label('captured', text('score_fox', {name: state.players?.[0]?.name, count: view.captured || 0}),\n      22, height - 37, 17);\n    if (BOARD.placement) {\n      const reserve = view.reserve || view.hand || [];\n      reserve.forEach((count, i) => label('reserve_' + i, text('reserve_count', {name: state.players?.[i]?.name, count}),\n        22 + 270 * i, height - 39, 17));\n      if (mode === 'agon') {\n        (view.off || []).forEach(([guards, queen], i) => {\n          if (guards || queen) label('return_' + i, text('removed_agon', {name: state.players?.[i]?.name, guards, queen}),\n            22 + 270 * i, height - 39, 16);\n        });\n        if (local.placing && canEnterGuard && canEnterQueen) {\n          control(local.queen ? 'enter_guard' : 'enter_queen', text(local.queen ? 'enter_guard' : 'enter_queen'));\n        }\n      }\n      if (active && placements.length && boardMoves.length) {\n        control('choose_placement', text(local.placing ? 'chess_reset' : 'place_reserve'));\n      }\n    }\n    const placeByCell = new Map(local.placing ? placements.filter(move => move.queen === local.queen)\n      .map(move => [placementPoint(move), move]) : []);\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const rawBoard = boards[boardIndex] || [];\n      let boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;\n      if (mode === 'gess' && rawBoard.length) {\n        const field = boardState;\n        boardState = Array.from({length: rows * columns}, (_, point) => {\n          const row = Math.floor(point / columns), col = point % columns;\n          return row === 0 || col === 0 || row === rows - 1 || col === columns - 1 ? '#' :\n            Number(field[(row - 1) * (columns - 2) + col - 1]);\n        });\n      }\n      if (mode === 'kamisado' && view.grid) {\n        boardState = view.grid.map(() => null);\n        view.towers?.forEach((towers, player) => towers.forEach((point, color) => {\n          boardState[point] = {player, color};\n        }));\n      }\n      if (mode === 'bagh_bandi' && view.goats) {\n        boardState = view.goats.map((count, point) => view.tigers.includes(point) ? -1 : count);\n      }\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; !geometry && col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; !geometry && row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      if (BOARD.links) {\n        for (const [i, [from, to]] of BOARD.links.entries()) {\n          scene.paths.push({id: 'board_link_' + i, color: '#735e4c', width: 3, points: [from, to].map(point => {\n            const pos = position(point);\n            return {x: table.x + pos.x, y: table.y + pos.y};\n          })});\n        }\n      }\n      if (mode === 'lattice') {\n        const line = (from, to) => {\n          const points = [from, to].map(index => {\n            const pos = position(index);\n            return {x: table.x + pos.x, y: table.y + pos.y};\n          });\n          scene.paths.push({id: `lattice_${from}_${to}`, color: '#705342', width: 2, points});\n        };\n        for (let i = 0; i < rows; i++) {\n          line(i * columns, i * columns + columns - 1);\n          line(i, (rows - 1) * columns + i);\n        }\n        for (let r = 0; r < rows - 1; r++) {\n          for (let c = 0; c < columns - 1; c++) {\n            const from = r * columns + c;\n            line(from, from + columns + 1);\n            line(from + 1, from + columns);\n          }\n        }\n      }\n      for (const [point, original] of boardState.entries()) {\n        const aiming = mode === 'amazons' && local.path.length === 2;\n        const choosingCapture = mode === 'yote' && local.path.length === 2;\n        const moving = aiming || choosingCapture;\n        const jumped = choosingCapture ? (local.path[0] + local.path[1]) / 2 : -1;\n        const value = (mode === 'phalanx' || mode === 'fox_and_geese') ? original + 1 :\n          moving && (point === local.path[0] || point === jumped) ? 0 :\n          moving && point === local.path[1] ? boardState[local.path[0]] : original;\n        if (geometry && value === '#') continue;\n        if (mode === 'agon') {\n          const q = point % columns - 5, r = Math.floor(point / columns) - 5;\n          if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) > 5) continue;\n        }\n        const pos = position(point);\n        if (geometry) {\n          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :\n            (point + Math.floor(point / 4)) % 2;\n          piece(`surface_${point}`, mode === 'agon' && point === 60 ? 'throne' : 'surface_' + tone, board, pos);\n        }\n        if (mode === 'kamisado') piece(`tile_${point}`, 'tower_tile_' + view.grid[point], board, pos);\n        if (mode === 'focus') {\n          const [r, c] = BOARD.locations[point];\n          piece(`surface_${point}`, (r + c) % 2 ? 'focus_dark' : 'focus_light', board, pos);\n        }\n        if (mode === 'gess') {\n          const center = local.path[0];\n          const inFootprint = Math.abs(point % columns - center % columns) <= 1 &&\n            Math.abs(Math.floor(point / columns) - Math.floor(center / columns)) <= 1;\n          if (original === '#') piece(`margin_${point}`, 'margin', board, pos);\n          if (inFootprint) piece(`footprint_${point}`, 'footprint', board, pos);\n        }\n        if (mode === 'terrace') {\n          const row = Math.floor(point / columns), col = point % columns;\n          const level = 7 - Math.min(Math.max(col, 7 - row), Math.max(7 - col, row));\n          piece(`terrace_${point}`, 'terrace_' + level, board, pos);\n          label(`level_${point}`, String(level), table.x + pos.x - unit * .42,\n            table.y + pos.y - unit * .43, 13, '#243038');\n        }\n        const placeTarget = placeByCell.has(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = !local.placing && sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination || placeTarget) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#' && mode !== 'gess') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '#' && value !== '.' && value !== '_') {\n          if (mode === 'tower') {\n            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,\n              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});\n          } else if (mode === 'kamisado') {\n            piece(`tower_${point}`, value.player === 0 ? 'dark_man' : 'light_man', board, pos);\n            piece(`tower_color_${point}`, 'tower_dot_' + value.color, board, pos, {text: String(value.color + 1)});\n          } else if (mode === 'bagh_bandi') {\n            piece(`man_${point}`, value < 0 ? 'dark_man' : 'light_man', board, pos,\n              {text: value < 0 ? '◆' : value > 1 ? String(value) : ''});\n          } else if (mode === 'fox_and_geese') {\n            piece(`man_${point}`, value === 1 ? 'dark_man' : 'light_man', board, pos, {text: value === 1 ? '◆' : ''});\n          } else if (mode === 'ploy') {\n            piece(`oriented_${point}`, value.o === 0 ? 'ploy_green' : 'ploy_red', board, pos, {text: value.k});\n            for (const base of BOARD.directions[value.k][value.v]) {\n              const angle = (value.f + base) * Math.PI / 4;\n              piece(`needle_${point}_${base}`, 'ploy_needle', board, {\n                x: pos.x + unit * .29 * Math.sin(angle), y: pos.y - unit * .29 * Math.cos(angle),\n              });\n            }\n          } else if (mode === 'focus') {\n            const color = value[value.length - 1] === 'R' ? 'dark_man' : 'light_man';\n            piece(`stack_${point}`, color, board, pos, {text: String(value.length)});\n          } else if (['runners', 'phalanx', 'gess', 'yote'].includes(mode)) {\n            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);\n          } else if (mode === 'amazons') {\n            if (value === 3) piece(`block_${point}`, 'arrow_block', board, pos, {text: '×'});\n            else piece(`queen_${aiming && point === local.path[1] ? local.path[0] : point}`,\n              'chess_piece', board, pos, {asset: value === 1 ? 'white_5' : 'black_5'});\n          } else if (mode === 'terrace') {\n            const royal = value % 10 === 5;\n            piece(`man_${point}`, (value < 20 ? 'ivory_' : 'slate_') + (royal ? 1 : value % 10),\n              board, pos, royal ? {text: 'T'} : {});\n          } else if (['draughts', 'lattice', 'agon'].includes(mode)) {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? numericSymbols[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (placeTarget) {\n          scene.targets.push({id: (mode === 'agon' ? 'enter_' : 'place_') + point, board, position: pos, color: '#00000000',\n            hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n            aria_label: text('place_at', {square: coordinate(point)})});\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? (aiming ? 'arrow_target' : choosingCapture ? 'remove_at' : 'chess_destination') : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n      const pos = position(point);\n      return {x: table.x + pos.x, y: table.y + pos.y};\n    })});\n    if (local.path.length >= (BOARD.rotations ? 1 : 2)) {\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (typeof move.promote === 'string' ? move.promote :\n          move.promote ? '.PNBRQKCA'[move.promote] : '');\n        const rotation = move.steps ?? move.rot;\n        const choice = rotation && BOARD.rotations ? text(move.rot ? 'ploy_move_turn' : 'ploy_turn',\n          {degrees: rotation <= 4 ? rotation * 45 : (rotation - 8) * 45}) :\n          move.gate ? text('chess_gate', {piece: reserveName(move.gate)}) :\n          code ? text('chess_promote', {piece: code}) :\n            mode === 'phalanx' ? text('phalanx_size', {count: move.count}) : text('chess_play');\n        control(`choose_${i}`, choice);\n      }\n      if (destinationCells.size && (mode !== 'ploy' || local.path.length > 1)) label('continue', text(mode === 'amazons' ? 'arrow_prompt' :\n        mode === 'yote' ? 'remove_prompt' : 'chess_continue'), 22, height - (mode === 'yote' ? 63 : 29), 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    if (active && BOARD.drawControls) {\n      const drawActions = [];\n      const variant = BOARD.drawControls;\n      const type = (type, action) => variant === 'three' ? {action} : {type};\n      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;\n      if (variant === 'three') {\n        for (const claim of view.claims) {\n          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;\n          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);\n        }\n      } else {\n        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);\n        for (const entry of view.claim_moves) {\n          const move = variant === 'embassy' ? view.moves[entry] : entry;\n          if (!move) continue;\n          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};\n          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;\n          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);\n        }\n      }\n      const plies = view.ply ?? 300 - view.plies_left;\n      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {\n        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);\n      }\n      if (local.resign) {\n        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);\n        control('confirm_resign', text('chess_reset'));\n      } else control('confirm_resign', text('resign'));\n      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));\n      drawActions.forEach(([label, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, label);\n        if (event === id) makeMove = move;\n      });\n      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {\n        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const BOARD = {\"locations\": [[0, 2], [0, 3], [0, 4], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [4, 0], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 6], [5, 2], [5, 3], [5, 4], [6, 2], [6, 3], [6, 4]], \"links\": [[0, 1], [0, 3], [1, 2], [1, 4], [2, 5], [3, 4], [3, 8], [4, 5], [4, 9], [5, 10], [6, 7], [6, 13], [7, 8], [7, 14], [8, 9], [8, 15], [8, 16], [9, 10], [9, 15], [9, 16], [9, 17], [10, 11], [10, 16], [10, 17], [11, 12], [11, 18], [12, 19], [13, 14], [13, 20], [14, 15], [14, 21], [15, 16], [15, 22], [15, 23], [16, 17], [16, 22], [16, 23], [16, 24], [17, 18], [17, 23], [17, 24], [18, 19], [18, 25], [19, 26], [20, 21], [21, 22], [22, 23], [22, 27], [23, 24], [23, 28], [24, 25], [24, 29], [25, 26], [27, 28], [27, 30], [28, 29], [28, 31], [29, 32], [30, 31], [31, 32]]};\nconst WORDS = {\"cell_fox\": \"Row {row}, column {column}: fox\", \"cell_geese\": \"Row {row}, column {column}: goose\", \"piece_fox\": \"Fox\", \"piece_geese\": \"Geese\", \"replay\": \"Viewing move {index} of {total} · read only\", \"server_send_a_move\": \"send a move\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_that_point_is_taken\": \"that point is taken\", \"server_the_game_is_over\": \"the game is over\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"waiting_platform\": \"Waiting for the platform…\", \"board_finished\": \"Game over\", \"chess_destination\": \"Move to {square}\", \"your_side_turn\": \"Your move · {side}\", \"side_turn\": \"{side} to move\", \"side_wins\": \"Winner · {side}\", \"choose_piece\": \"Choose a highlighted piece\", \"choose_landing\": \"Choose a marked landing point\", \"capture_landing\": \"Capture by jumping to {square}\", \"capture_count\": \"Captured geese · {count} / 9\", \"move_limit\": \"Moves played · {count} / 60\", \"fox_captured\": \"The fox captured a goose\", \"nine_captures\": \"Nine geese captured\", \"fox_trapped\": \"The fox is trapped\", \"geese_blocked\": \"The geese have no legal move\", \"move_cap_reached\": \"Result decided at the 60-move limit\"};\n\nconst BOARD_ID = 'board_0';\nconst BOARD_X = 12;\nconst BOARD_Y = 100;\nconst STEP = 72;\n\nfunction position(point) {\n  const [row, col] = BOARD.locations[point];\n  return {x: (col + 0.5) * STEP, y: (row + 0.5) * STEP};\n}\n\nfunction coordinate(point) {\n  const [row, col] = BOARD.locations[point];\n  return String.fromCharCode(97 + col) + (7 - row);\n}\n\nfunction midpoint(from, to) {\n  const [r, c] = BOARD.locations[from];\n  const [s, d] = BOARD.locations[to];\n  if (Math.max(Math.abs(r - s), Math.abs(c - d)) !== 2) return -1;\n  return BOARD.locations.findIndex(([row, col]) => row * 2 === r + s && col * 2 === c + d);\n}\n\nconst pieceId = (view, point) => 'animal_' + (view.piece_ids ? view.piece_ids.indexOf(point) : point);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && seat === turn && Number.isInteger(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const side = index => text(index === 0 ? 'piece_fox' : 'piece_geese');\n    const name = index => state.players?.[index]?.name;\n    const options = active ? view.options || [] : [];\n    const origins = new Set(options.map(move => move.from));\n    let selected = previous?.seat === seat && previous?.moves === view.moves &&\n      origins.has(previous.selected) ? previous.selected : null;\n    const event = active ? message.event : null;\n    let move;\n    if (event?.type === 'tap') {\n      const source = [...origins].find(point => pieceId(view, point) === event.id);\n      if (source !== undefined) selected = selected === source ? null : source;\n      else move = options.find(option => option.from === selected && 'land_' + option.to === event.id);\n    } else if (event?.type === 'drop' && event.id === event.piece_id) {\n      move = options.find(option => pieceId(view, option.from) === event.piece_id &&\n        'land_' + option.to === event.target_id);\n    }\n    if (move) selected = null;\n\n    const scene = {pieces: [], targets: [], labels: [], paths: [], controls: []};\n    const label = (id, value, y, font_size = 21, color = '#f2f6f3') =>\n      scene.labels.push({id, text: value, x: BOARD_X, y, font_size, color});\n    const path = (id, points, color, width) =>\n      scene.paths.push({id, color, width, points: points.map(point => {\n        const {x, y} = position(point);\n        return {x: BOARD_X + x, y: BOARD_Y + y};\n      })});\n    const piece = (id, type, point, extra = {}) =>\n      scene.pieces.push({id, type, board: BOARD_ID, position: position(point), actions: [], ...extra});\n\n    const last = view.last_move;\n    const over = state.status === 'over' || view.winner === 0 || view.winner === 1;\n    let status = text('waiting_platform');\n    if (state.replay) {\n      status = text('replay', state.replay);\n    } else if (over) {\n      status = text(view.winner >= 0 ? 'side_wins' : 'board_finished',\n        {side: view.winner >= 0 ? side(view.winner) : ''});\n    } else if (Number.isInteger(turn)) {\n      status = text(active ? 'your_side_turn' : 'side_turn', {side: side(turn)});\n    }\n    label('status', status, 10, 29, over ? '#ffda94' : '#f4fbf5');\n\n    const player = name(over ? view.winner : turn);\n    if (!state.replay && player) label('player', player, 44, 21);\n    if (active) label('hint', text(selected === null ? 'choose_piece' : 'choose_landing'), 72, 20, '#c3dfd3');\n    if (!active && last?.jumped >= 0 && !over) label('feedback', text('fox_captured'), 72, 20, '#ffda94');\n    if (over && view.end_reason) label('end_reason', text(view.end_reason), 72, 20, '#ffda94');\n\n    for (const [i, link] of BOARD.links.entries()) path('link_' + i, link, '#8aa497', 3);\n    if (last) {\n      path('last_path', [last.from, last.to], '#efad58', 7);\n      piece('last_start', 'last_start', last.from);\n      if (last.jumped !== -1) piece('last_capture', 'last_capture', last.jumped, {text: '×'});\n    }\n\n    for (const [point, occupant] of (view.board || []).entries()) {\n      if (occupant < 0) {\n        piece('point_' + point, 'point', point);\n        continue;\n      }\n      const destinations = options.filter(option => option.from === point);\n      if (origins.has(point) || last?.to === point) {\n        piece('rim_' + point, selected === point ? 'selected' :\n          origins.has(point) ? 'available' : 'last_start', point);\n      }\n      const [row, col] = BOARD.locations[point];\n      piece(pieceId(view, point), occupant === 0 ? 'fox' : 'goose', point, {\n        text: occupant === 0 ? '◆' : '●',\n        aria_label: text(occupant === 0 ? 'cell_fox' : 'cell_geese', {row: row + 1, column: col + 1}),\n        actions: destinations.length ? ['tap', 'move'] : [],\n        ...(destinations.length ? {move_targets: destinations.map(option => 'land_' + option.to)} : {}),\n      });\n    }\n\n    for (const point of new Set(options.map(option => option.to))) {\n      // All destinations support direct dragging. Tap commits only from the selected source.\n      const offered = options.some(option => option.from === selected && option.to === point);\n      const jumped = offered && seat === 0 ? midpoint(selected, point) : -1;\n      if (offered) {\n        piece('landing_' + point, jumped === -1 ? 'step' : 'jump', point,\n          jumped === -1 ? {} : {text: '×'});\n      }\n      scene.targets.push({id: 'land_' + point, board: BOARD_ID, position: position(point),\n        color: '#00000000', hit_area: {x: -34, y: -34, width: 68, height: 68},\n        aria_label: text(jumped === -1 ? 'chess_destination' : 'capture_landing', {square: coordinate(point)})});\n    }\n\n    label('capture_count', text('capture_count', {count: view.captured ?? 0}), 615, 22, '#ffda94');\n    label('move_count', text('move_limit', {count: view.moves ?? 0}), 647, 20, '#c3dfd3');\n    return {scene, local_state: {seat, moves: view.moves, selected}, ...(move ? {make_move: move} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const move = view.last_move;\n    if (!move) return [];\n    const points = move.jumped === -1 ? [move.from, move.to] : [move.from, move.jumped, move.to];\n    return [{piece_id: pieceId(view, move.to), duration_ms: move.jumped === -1 ? 260 : 380,\n      path: points.map(point => ({board: BOARD_ID, position: position(point)}))}];\n  },\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0

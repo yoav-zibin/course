@@ -6932,3 +6932,28 @@ play on the opening turn, and one-round blocked scoring. The first move is
 now the priority 11. A player who has yet to play must play a fitting card
 if the stock is empty. The compact table keeps playable cards on the first
 hand page and shows the next number slots, last action, and result.
+
+### Fox and Geese v2
+
+Export [pinned v1](https://buildplay.fun/games/06736506-1278-4f3f-9d40-b87473b726f9/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/e3b286d/games/declarative/fox_and_geese.json).
+Sort JSON keys and use two-space UTF-8 indentation and a final LF per file.
+Apply [fox-and-geese-v1.patch](fox-and-geese-v1.patch) with `patch -p1`.
+The [current authoring package](../declarative/fox_and_geese.json) embeds
+the board graph and localization table before the
+[game UI source](../declarative/fox_and_geese_ui.js).
+
+The [Historic Arkansas Museum rules](https://www.arkansasheritage.com/docs/default-source/historic-arkansas-museum-documents/family-learning-resources/fox-and-geese18e7c9cc-62de-4e86-87ab-9d4004fffe88.pdf#page=2)
+use a 33-point cross with one fox and thirteen geese, steps along the marked
+lines, and captures by jumping. [Masters Traditional Games](https://www.mastersofgames.com/rules/fox-geese-rules.htm)
+documents geese opening and variation in flock size and movement.
+BuildPlay uses central diagonals, steps in either direction, one optional
+jump per fox turn, an immediate win at nine captures or when the opposing
+side is blocked, and a 60-move limit with a five-capture threshold.
+
+Both segments of a jump now follow board lines. Positional endings take
+precedence over the limit tally. The board highlights legal pieces and
+landing points, distinguishes jumps, and shows the previous move and result.
