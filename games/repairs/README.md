@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Golf (Face-Up Columns) v2
+
+Export [pinned v1](https://buildplay.fun/games/f8f35127-856a-4351-a28a-f42d543b0c3c/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt` from `game_ui_rules`. Write sorted
+two-space UTF-8 JSON and end each file with one LF. Apply
+[golf-face-up-columns-v1.patch](golf-face-up-columns-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is
+[golf_face_up_columns.json](../declarative/golf_face_up_columns.json).
+
+The board stacks the two layouts, highlights legal draw and swap targets,
+and offers stock-only discard and flip. It shows points for completed columns
+and displays final turns and totals. BuildPlay uses one deal, a fixed face-up
+left column, twos worth two, and final turns after a player goes out or the
+stock runs dry. [Bicycle's Six Card Golf rules](https://lb.bicyclecards.com/how-to-play/six-card-golf)
+and [Pagat's variations](https://www.pagat.com/draw/golf.html#six) describe the
+draw-and-replace and column-scoring conventions.
+
 ### Goita v3
 
 Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/b0d6e69b-00c5-4df6-ab87-9c83d241d87d/versions/2)
