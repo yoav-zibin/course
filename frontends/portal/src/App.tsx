@@ -121,11 +121,11 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   backAction.current=()=>navigate('matches');
   const openGame = async (id: string) => {clearInvite();setScreen('games');writeRoute(`game=${encodeURIComponent(id)}`);await p.actions.selectGame(id);};
   const showSelectedMatch = (id:string,randomOpponent=false) => {clearInvite();setScreen('matches');writeRoute(randomOpponent?'matches':`match=${encodeURIComponent(id)}`);};
-  const openMatch = async (id: string) => {
-    const match=p.selectedMatch?.id===id?p.selectedMatch:p.myMatches.find(item=>item.id===id);
+  const openMatch = async (id: string, initialMatch?: Match) => {
+    const match=initialMatch??(p.selectedMatch?.id===id?p.selectedMatch:p.myMatches.find(item=>item.id===id));
     const code=match?.invite_code;
     if(Platform.OS!=='web'||!code||window.location.pathname!==matchInvitePath(code))showSelectedMatch(id,match?.random_opponent);
-    await p.actions.selectMatch(id);
+    await p.actions.selectMatch(id,initialMatch);
   };
   const openInvite = async (token: string) => {
     const epoch=++navigation.current;acceptingInvite.current='';setPendingInvite('');setInvitePreview(null);setScreen('matches');

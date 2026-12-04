@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test, type Route} from '@playwright/test';
 import {createGame, createUser, loginAs, uniqueName} from './helpers';
 
 test('Random opponent plays and rematches in unshareable matches', async ({page, request}) => {
@@ -38,8 +38,19 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
     });
     expect(moved.ok(), await moved.text()).toBeTruthy();
   }
+  const rematchPath = `/matches/${lobby.id}/rematch`;
+  const rematchRoute = (url: URL) => url.pathname === rematchPath;
+  const blockRematchRead = (route: Route) => route.abort();
+  await page.route(rematchRoute, async route => {
+    const response = await route.fetch();
+    if (response.ok()) {
+      const next = await response.json();
+      await page.route(`**/matches/${next.id}`, blockRematchRead);
+    }
+    await route.fulfill({response});
+  });
   const rematched = page.waitForResponse(response => response.request().method() === 'POST'
-    && new URL(response.url()).pathname === `/matches/${lobby.id}/rematch`);
+    && new URL(response.url()).pathname === rematchPath);
   const playAgain = page.getByRole('dialog', {name: 'Match menu', exact: true}).getByRole('button', {name: 'Play again', exact: true});
   await page.getByTestId('match-menu-button').click();
   await playAgain.click();
@@ -50,6 +61,7 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
   expect(next.id).not.toBe(lobby.id);
   await expect(playAgain).toHaveCount(0);
   await expect(page).toHaveURL(/\/portal#matches$/);
+  await page.unroute(`**/matches/${next.id}`, blockRematchRead);
   expect((await request.get(`/matches/${next.id}`)).status()).toBe(404);
 });
 

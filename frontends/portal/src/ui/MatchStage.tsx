@@ -106,7 +106,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     try {
       if(!singlePlayer){
         const next=await p.actions.request('POST',`/matches/${encodeURIComponent(match.id)}/rematch`);
-        await openMatch(next.id);return;
+        await openMatch(next.id,next);return;
       }
       const computers=match.players.filter(player=>player.kind==='computer').length;
       const humanSeat=computers?Math.floor(Math.random()*(computers+1)):0;
@@ -123,8 +123,11 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       setRematching(false);
     }
   });
+  const playAgainLabel=singlePlayer?copyText('Play again')
+    :match.rematch_match_id?copyText('Open rematch')
+    :match.bet_per_player?copyText('Rematch · {v0} tokens',{v0:match.bet_per_player}):copyText('Play again');
   const playAgainButton=canPlayAgain?<Button compact disabled={rematching||p.loading||(!singlePlayer&&(Boolean(match.cloud_pending)||!p.network))} onPress={playAgain}>
-    {!singlePlayer&&match.bet_per_player?copyText('Rematch · {v0} tokens',{v0:match.bet_per_player}):copyText('Play again')}</Button>:null;
+    {playAgainLabel}</Button>:null;
   const privateMatchActions=canDeletePrivate&&<Row>
     <Button compact secondary onPress={()=>navigate('matches')}>{copyText('Back to matches')}</Button>
     <Button compact secondary disabled={deleteDisabled} onPress={()=>setConfirm('delete')}>{t('ui.action.delete','Delete')}</Button>
