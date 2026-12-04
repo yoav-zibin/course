@@ -10412,3 +10412,26 @@ wins. Highlighted squares identify the start of a jump and the final landing.
 BuildPlay uses 2–4 players, descending opening spins with ties in seat order,
 and reverse-order token selection. An exact spin or the ladder from square 80
 can reach 100, as in the [Hasbro Retro rules](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/9993cf54-5c86-40a4-b386-c0194b98bb9a/B77420920_Retro_Chutes_and_Ladders_INST_15_FAR.pdf#page=1).
+
+### Halma v2
+
+Export [pinned v1](https://buildplay.fun/games/460ecb02-4f82-4cbb-832f-ff6b294ea729/versions/1)
+as `ui.js` and `server.js`, preserving both strings' line endings,
+`presentation.json` without `ui_code`, and `translations.json` without
+synthesized English. Export `rules.txt` and `ui_instructions.txt` from
+`game_logic_rules` and `game_ui_rules`, and take `unit_tests.json` from
+the v1 authoring package. Use sorted two-space UTF-8 JSON with a final LF.
+Apply [halma-v1.patch](halma-v1.patch) with `patch -p1 --fuzz=0`. The complete
+v2 authoring package is [halma.json](../declarative/halma.json).
+
+Halma marks movable pieces, distinguishes steps from jumps, and previews
+the current jump chain with undo and end-turn controls. Camp counters, the
+active player's name, and the last accepted move remain visible during play.
+The server validates each submitted route independently, so two paths can
+reach the same square. Accepted jumps replay in order.
+
+BuildPlay retains the two-player 10×10 game, ten pieces per side, and its
+240-ply draw. The [Green Box of Games rulebook](https://greenboxofgames.com/wp-content/uploads/2017/08/greenbox-2-0-rules-english-aug2017.pdf#page=28)
+documents the setup and movement; [BrainKing's 10×10 rules](https://brainking.com/en/GameRules?tp=34)
+also describe optional jump chaining and confirm that jumped pieces stay
+on the board.

@@ -29,8 +29,9 @@ NUMERIC_CHESS = {
     "chancellor_chess": (9, 9), "circe_chess": (8, 8), "dunsanys_chess": (8, 8),
     "maharajah_and_the_sepoys": (8, 8), "seirawan_chess": (8, 8),
 }
+# Halma has a dedicated presentation in its package.
 OTHER_BOARDS = {
-    "bashni": (8, 8), "halma": (10, 10), "game_of_the_amazons": (10, 10),
+    "bashni": (8, 8), "game_of_the_amazons": (10, 10),
     "kharbaga": (5, 5), "terrace": (8, 8), "epaminondas": (14, 12), "gess": (20, 20),
     "focus": (8, 8), "yote": (6, 5), "ploy": (9, 9), "agon": (11, 11),
     "bagh_bandi": (5, 5), "fox_and_geese": (7, 7), "fox_and_geese_orthogonal": (7, 7), "kamisado": (8, 8), "bizingo": (13, 12), "khet": (10, 8),
@@ -257,7 +258,7 @@ def rebuild(kind, package, source, assets):
         return
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
-            "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
+            "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "letters")
     if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo", "khet"}:
         mode = kind
     elif kind == "terrace":
@@ -349,7 +350,7 @@ def rebuild(kind, package, source, assets):
     retained = sorted(key for key in selector if kind in DRAW_CONTROLS or kind == "three_minute_chess" or mode in {"ploy", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} or key.startswith("server_") or key == "title")
     if kind == "three_check_chess":
         retained = [key for key in retained if key not in THREE_CHECK_TEXT]
-    instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower", "runners"} else CHESS_INSTRUCTIONS
+    instructions = DRAUGHTS_INSTRUCTIONS if mode in {"draughts", "tower"} else CHESS_INSTRUCTIONS
     if mode == "amazons":
         instructions = AMAZON_INSTRUCTIONS
     for i, loc in enumerate(LOCALES):
