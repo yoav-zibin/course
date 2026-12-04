@@ -8193,6 +8193,13 @@ offer one bid action per distinct value while retaining duplicate disks.
 [25th Century Games rules](https://bghub.org/r/ra.pdf) ·
 [Asmodee rulebook](https://images-cdn.asmodee.us/filer_public/4b/69/4b694353-dfc0-47c1-aca1-68c18597145a/kn27_ra_rulebook_eng.pdf)
 
+### Ra v3
+
+Export `declarative_ui.ui_code` as `ui.js` from
+[pinned v2](https://buildplay.fun/games/bdfc9d98-a3a4-4869-b118-37fd0858c769/versions/2)
+and apply [ra-v2.patch](ra-v2.patch) with `patch -p1 --fuzz=0`. The score
+rows include seat numbers so similar or shortened names remain distinct.
+
 ### Senterej v3
 
 Export [pinned v2](https://buildplay.fun/games/5eb8db35-a0dc-44b3-9640-259e712f8941/versions/2)
