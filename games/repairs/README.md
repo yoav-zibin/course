@@ -92,7 +92,7 @@ patch with `patch -p1` in its own export directory.
 
 Export [pinned v1](https://buildplay.fun/games/48ab0f18-765a-46df-8741-8fc991a7ec81/versions/1)
 as `server.js` and `ui.js`, with the other declarative fields in
-`presentation.json`. Put the rules, UI instructions, and tutorial in
+`presentation.json`. Put the description, rules, UI instructions, and tutorial in
 `text.json`. Export `translations.json` without synthesized English and
 take `unit_tests.json` from the original authoring package. Use sorted
 two-space UTF-8 JSON and LF endings with final newlines. Apply
