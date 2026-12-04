@@ -8792,3 +8792,21 @@ events, and 100-point banked goal. The board shows banked and at-risk
 points, legal toss and bank actions, pose names, and named scoring and
 penalty results. The [Winning Moves rules](https://winning-moves.com/images/PTP_Rule_2023.pdf#page=2)
 describe the base game and optional Hog Call rules.
+
+### I Packed My Bag v2
+
+Export [pinned v1](https://buildplay.fun/games/5044178a-7501-4cc6-bdfc-21d2848dc9bb/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `ui_instructions.txt`
+from `game_ui_rules` and `tutorial.json` with the keys `html` and `text` from
+`tutorial_html` and `tutorial_text`. Normalize line endings to LF, use sorted
+two-space UTF-8 JSON, and end each file with one LF. Apply
+[i-packed-my-bag-v1.patch](i-packed-my-bag-v1.patch) with `patch -p1 --fuzz=0`.
+The complete package is [i_packed_my_bag.json](../declarative/i_packed_my_bag.json).
+
+The board shows the first or most recently packed shape, whether to recall or
+pack, recall progress, and feedback on a correct or wrong tap. BuildPlay's
+two- to four-player variant starts with one of four shapes and permits repeats.
+The last player in wins. When the sixth shape is packed, all remaining players
+are reported as winners. [Carson Dellosa's traditional game rules](https://images.carsondellosa.com/media/cd/pdfs/Activities/FR00464.pdf#page=1)
+describe the ordered recall, single addition and elimination on a mistake.
