@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Jotto v2
+
+Export [pinned v1](https://buildplay.fun/games/47dbdbfc-184c-4510-bc75-a16538343524/versions/1)
+as verbatim `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules` with a trailing LF. Write JSON as sorted two-space
+UTF-8 with a trailing LF. Apply [jotto-v1.patch](jotto-v1.patch) with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/jotto.json)
+embeds [the board reducer](../declarative/jotto_ui.js) after the English
+strings and a copy of the server's legal word list.
+
+[MIT's original Jotto research](https://dspace.mit.edu/entities/publication/4064e884-9fd8-4c4f-ad7f-122aa6b6e192)
+describes alternating five-letter guesses and position-independent clues.
+[Duke's Jotto exercise](https://courses.cs.duke.edu/compsci101/spring13/assign/jotto/Jotto.pdf)
+documents the distinct-letter variant. BuildPlay keeps its fixed English
+word list and the 12-guess limit per player. The board distinguishes setup
+and guessing turns, lists legal words, rejects invalid drafts before submission,
+puts the latest clue first, and names both secret words at the end.
+
 ### Felli v2
 
 Export [pinned v1](https://buildplay.fun/games/e3847aad-05a4-491a-8153-3798ded7b276/versions/1)
