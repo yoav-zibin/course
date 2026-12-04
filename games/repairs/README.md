@@ -10680,3 +10680,21 @@ The board identifies the active role and the reason for a win, distinguishes
 movable hounds from destinations, and offers the hare's legal destinations
 at the start of its turn. A selected piece can move by tap or drag. A gold
 path shows the latest step when the board receives consecutive positions.
+
+### 1001 v2
+
+Export the [pinned v1](https://buildplay.fun/games/b972db13-6c02-4cf3-831d-30edfcad4332/versions/1)
+rules engine and reducer to `server.js` and `ui.js`, the other declarative
+fields to `presentation.json`, and the translations excluding synthesized
+English to `translations.json`. Export `game_ui_rules` as `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and a final LF per file. Apply
+[one-thousand-one-v1.patch](one-thousand-one-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/one_thousand_one.json) embeds the authored
+code with `python3 tools/build_archived_trick_games.py one_thousand_one`.
+
+[Labbé's Tausendeins rules](https://www.labbe.de/kinderideen/tausendeins) describe
+the two-player, 24-card setup and suit-based marriage bonuses. BuildPlay uses
+up to three deals, its stock-dependent following rules and the 1001-point
+target. The table names the player to act, explains legal replies, and shows
+pair bonuses, trump, and scores. The previous trick and its winner stay visible
+as the next trick starts, including across a redeal.

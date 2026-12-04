@@ -9,7 +9,7 @@ ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "briscan", "p
 STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche"}
 SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "michigan", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
-ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"one_thousand_one", "mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
+ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
 CHOICE_GAMES = ACTION_GAMES | {"auction_whist", "bid_euchre", "oh_hell", "pinochle"}
 EXCHANGE_GAMES = {"bourre", "rams"}
 CONTRACT_GAMES = {"brandeln", "forty_five", "rook"}
@@ -18,7 +18,7 @@ STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabr
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-AUTHORED_TABLE_GAMES = {"cucu", "cucumber"}
+AUTHORED_TABLE_GAMES = {"cucu", "cucumber", "one_thousand_one"}
 GAMES = AUTHORED_TABLE_GAMES | CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
@@ -76,8 +76,8 @@ INSTRUCTIONS = (
 
 def rebuild(kind, package, source):
     if kind in AUTHORED_TABLE_GAMES:
-        if kind == "cucumber":
-            package["server_code"] = (PACKAGES / "cucumber_server.js").read_text(encoding="utf-8")
+        if kind in {"cucumber", "one_thousand_one"}:
+            package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=True)
         authored_ui = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
