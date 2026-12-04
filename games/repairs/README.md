@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Felli v2
+
+Export [pinned v1](https://buildplay.fun/games/e3847aad-05a4-491a-8153-3798ded7b276/versions/1)
+as verbatim `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules` with a trailing LF. Write JSON as sorted two-space
+UTF-8 with a trailing LF. Apply [felli-v1.patch](felli-v1.patch) with
+`patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/felli.json) with
+`python3 tools/build_archived_abstract_games.py felli`.
+
+The [Digital Ludeme Project's Felli account](https://ludii.games/data.php?gameId=366)
+and [Bead.game rules](https://www.bead.game/games/traditional/felli) document
+the 13-point Moroccan game. BuildPlay uses unpromoted pieces, optional
+captures and chains, passes for blocked turns, and a 300-move draw cap.
+The board identifies the side to move, separates step and capture targets,
+shows counts, and explains blocked turns and results.
+
 ### Tower of Hanoi v2
 
 Export [pinned v1](https://buildplay.fun/games/98a43e00-4810-4d50-8429-39644dcbb4d1/versions/1)

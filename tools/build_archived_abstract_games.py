@@ -1038,6 +1038,80 @@ def build_chomp(package):
     }
 
 
+FELLI_STRINGS = {
+    "ivory": ("Ivory", "Marfil", "Ivoire", "Elfenbein", "Marfim", "象牙色", "हाथीदाँत", "العاجي"),
+    "ebony": ("Ebony", "Ébano", "Ébène", "Ebenholz", "Ébano", "乌木色", "आबनूस", "الأبنوسي"),
+    "side_turn": ("{name} to move", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug", "Vez de {name}", "轮到{name}", "{name} की बारी", "دور {name}"),
+    "source_hint": ("Choose a ringed piece.", "Elige una ficha con aro.", "Choisissez un pion cerclé.", "Wähle einen markierten Stein.", "Escolha uma peça com aro.", "选择带圆环的棋子。", "घेरे वाली गोटी चुनें।", "اختر قطعة محاطة بدائرة."),
+    "step_hint": ("Move to the green point.", "Mueve al punto verde.", "Allez au point vert.", "Ziehe zum grünen Punkt.", "Mova para o ponto verde.", "移到绿色点。", "हरे बिंदु पर चलें।", "انتقل إلى النقطة الخضراء."),
+    "jump_hint": ("Jump to a point marked ×.", "Salta a un punto con ×.", "Sautez vers un point marqué ×.", "Springe zu einem Punkt mit ×.", "Salte para um ponto com ×.", "跳到标有 × 的点。", "× वाले बिंदु पर कूदें।", "اقفز إلى نقطة تحمل علامة ×."),
+    "mixed_hint": ("Green: step    ×: capture", "Verde: paso    ×: captura", "Vert : avance    × : prise", "Grün: ziehen    ×: schlagen", "Verde: passo    ×: captura", "绿色：移动　×：吃子", "हरा: चाल    ×: पकड़", "أخضر: خطوة    ×: أسر"),
+    "blocked_hint": ("No legal move. Pass the turn.", "Sin jugadas. Pasa el turno.", "Aucun coup possible. Passez.", "Kein Zug möglich. Setze aus.", "Sem jogadas. Passe a vez.", "无棋可走，请跳过回合。", "कोई वैध चाल नहीं। बारी छोड़ें।", "لا توجد نقلة متاحة. مرّر الدور."),
+    "chain_hint": ("Jump again or end your turn.", "Vuelve a saltar o termina tu turno.", "Sautez encore ou terminez votre tour.", "Springe erneut oder beende deinen Zug.", "Salte de novo ou encerre a vez.", "再跳一次或结束回合。", "फिर कूदें या बारी खत्म करें।", "اقفز مجددًا أو أنهِ دورك."),
+    "waiting_hint": ("Waiting for the next move.", "Esperando la próxima jugada.", "En attente du prochain coup.", "Warte auf den nächsten Zug.", "Aguardando a próxima jogada.", "等待下一步。", "अगली चाल की प्रतीक्षा है।", "في انتظار النقلة التالية."),
+    "capture_count": ("{mark} {name} captured {count}/6", "{mark} {name} capturó {count}/6", "{mark} {name} a pris {count}/6", "{mark} {name} schlug {count}/6", "{mark} {name} capturou {count}/6", "{mark} {name}吃子 {count}/6", "{mark} {name} ने {count}/6 गोटियाँ पकड़ीं", "{mark} أسر {name} ‏{count}/6"),
+    "all_taken": ("All opposing pieces captured.", "Se capturaron todas las fichas rivales.", "Tous les pions adverses sont pris.", "Alle gegnerischen Steine geschlagen.", "Todas as peças rivais foram capturadas.", "对手的棋子已全部被吃掉。", "विरोधी की सभी गोटियाँ पकड़ ली गईं।", "أُسرت جميع قطع الخصم."),
+    "move_limit": ("300 moves without a winner.", "300 jugadas sin ganador.", "300 coups sans vainqueur.", "300 Züge ohne Sieger.", "300 jogadas sem vencedor.", "300 步后仍未分胜负。", "300 चालों में कोई विजेता नहीं।", "300 نقلة بلا فائز."),
+    "history": ("Match history", "Historial de la partida", "Historique de la partie", "Partieverlauf", "Histórico da partida", "对局记录", "मैच का इतिहास", "سجل المباراة"),
+    "stone_at": ("{name}, point {n}", "{name}, punto {n}", "{name}, point {n}", "{name}, Punkt {n}", "{name}, ponto {n}", "{name}，点 {n}", "{name}, बिंदु {n}", "{name}، النقطة {n}"),
+    "step_to": ("Step to point {n}", "Avanza al punto {n}", "Avancer au point {n}", "Ziehe zu Punkt {n}", "Avance ao ponto {n}", "移到点 {n}", "बिंदु {n} पर चलें", "انتقل إلى النقطة {n}"),
+    "jump_to": ("Jump to point {n}", "Salta al punto {n}", "Sauter au point {n}", "Springe zu Punkt {n}", "Salte ao ponto {n}", "跳到点 {n}", "बिंदु {n} पर कूदें", "اقفز إلى النقطة {n}"),
+    "stop_button": ("End turn", "Terminar turno", "Terminer le tour", "Zug beenden", "Encerrar a vez", "结束回合", "बारी खत्म करें", "إنهاء الدور"),
+}
+FELLI_INSTRUCTIONS = (
+    "Drag a ringed piece, or tap it and then a marked point. × marks a capture. After a jump, take another jump with that piece if offered, or choose End turn.",
+    "Arrastra una ficha con aro o tócala y luego toca un punto marcado. × indica captura. Tras saltar, vuelve a saltar con esa ficha si puedes o elige Terminar turno.",
+    "Glissez un pion cerclé, ou touchez-le puis touchez un point marqué. × signale une prise. Après un saut, sautez de nouveau avec ce pion si possible, ou touchez Terminer le tour.",
+    "Ziehe einen markierten Stein oder tippe ihn und dann einen markierten Punkt an. × zeigt einen Schlag. Springe mit demselben Stein weiter, falls möglich, oder wähle Zug beenden.",
+    "Arraste uma peça com aro ou toque nela e depois num ponto marcado. × indica captura. Após saltar, salte de novo com essa peça se puder ou escolha Encerrar a vez.",
+    "拖动带圆环的棋子，或先点棋子再点标记的落点。× 表示吃子。跳吃后，同一棋子若能再跳，可以继续跳或选择结束回合。",
+    "घेरे वाली गोटी खींचें, या पहले गोटी फिर चिह्नित बिंदु पर टैप करें। × पकड़ दिखाता है। कूदने के बाद उसी गोटी से फिर कूदें या बारी खत्म करें।",
+    "اسحب قطعة محاطة بدائرة، أو اضغط عليها ثم على نقطة مميزة. تشير × إلى الأسر. بعد القفز، اقفز مجددًا بالقطعة نفسها إن أمكن أو اختر إنهاء الدور.",
+)
+
+
+def build_felli(package):
+    strings = package["declarative_ui"]["strings"]
+    for index, language in enumerate(LOCALES):
+        table = strings if language == "en" else package["translations"][language]["client_strings"]
+        for key in ("board_select", "board_turn", "board_wait"):
+            table.pop(key, None)
+        table.update({key: values[index] for key, values in FELLI_STRINGS.items()})
+        if language != "en":
+            package["translations"][language]["game_ui_rules"] = FELLI_INSTRUCTIONS[index]
+    package["ui_instructions"] = FELLI_INSTRUCTIONS[0]
+
+    width, height = 396, 472
+    positions, edges = graph_geometry("felli", package, 5, 5)
+    layout = dict(width=width, left=50, top=122, unit=74, positions=positions, edges=edges)
+    background, panel = "#261d19", "#443125"
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "x": 10, "y": 66, "width": 376, "height": 395,
+             "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "ivory": {**piece("circle", 50, "#f4e3bd", "#4e3c26"), "action_outline": "ellipse"},
+            "ebony": {**piece("circle", 50, "#241b18", "#f5d5a1"), "action_outline": "ellipse"},
+            "ebony_rim": piece("circle", 54, "#ba9474"),
+            "source": piece("circle", 61, "#93d0b0"),
+            "selected": piece("circle", 68, "#ffd16d"),
+            "socket": piece("circle", 10, "#c6a985"),
+            "step": piece("circle", 28, "#93d0b0"),
+            "jump": piece("circle", 38, "#ffd16d", "#392518"),
+        },
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(layout)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n"
+                   + (PACKAGES / "felli_ui.js").read_text(),
+        "motion": {"move_ms": 350, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -1059,6 +1133,8 @@ def main():
             build_snort(package)
         elif kind == "toads_and_frogs":
             build_toads_and_frogs(package)
+        elif kind == "felli":
+            build_felli(package)
         elif kind == "picaria":
             build_picaria(package)
         elif kind == "tsoro_yematatu":
