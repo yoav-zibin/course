@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### MicroMacro: Crime City v2
+
+Export [pinned v1](https://buildplay.fun/games/3cfb1d0a-f0d5-4458-ab62-7b9ed50bdf83/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui_instructions.txt`. Take `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/c020cce/games/declarative/micromacro.json).
+Use sorted two-space UTF-8 JSON, LF endings, and a final LF. Apply
+[micromacro-v1.patch](micromacro-v1.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`. Regenerate the embedded
+reducer in the [authoring package](../declarative/micromacro.json) with
+`python3 tools/build_archived_investigations.py micromacro`.
+
+Answers require coordinate confirmation. The grid identifies evidence,
+marks locations that match known clues, and records the latest public
+action. The board explains both ways a case can fail. BuildPlay's grid
+variant has three questions, 20 searches, three strikes and rotating
+turns for 2–4 investigators. See [Edition Spielwiese's tabletop rules](https://edition-spielwiese.de/en/spiel/micromacro-crime-city/).
+
 ### Chowka Bhara v2
 
 Export [pinned v1](https://buildplay.fun/games/0cb6f4aa-a23a-40d8-9953-1b86451380de/versions/1)

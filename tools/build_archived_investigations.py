@@ -147,5 +147,10 @@ if __name__ == "__main__":
             parser.error(f"unknown investigation game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        package["declarative_ui"] = rebuild_cluedo(package) if kind == "cluedo" else rebuild(package, kind, source)
+        if kind == "micromacro":
+            spec = package["declarative_ui"]
+            reducer = (PACKAGES / "micromacro_ui.js").read_text(encoding="utf-8")
+            spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
+        else:
+            package["declarative_ui"] = rebuild_cluedo(package) if kind == "cluedo" else rebuild(package, kind, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

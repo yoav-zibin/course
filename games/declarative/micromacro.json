@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "MicroMacro: Crime City is a cooperative game for 2 to 4 players. A crime has three questions to answer, and the answers are hidden on a 5 by 5 city grid, along with two clues for each question: a row clue that reveals the row of the answer, and a column clue that reveals its column. Players take turns: on your turn, search one location to reveal what is hidden there, or answer the current question by naming a location. A correct answer moves to the next question. A wrong answer is a strike; three strikes end the case in failure. You have 20 searches in total; if they run out before the third question is answered, the case fails. Answer all three questions to solve the case and win. This BuildPlay version is one standalone case, not the poster-sized map of the tabletop game.",
-  "ui_instructions": "A 5 by 5 grid of city locations. Tap a location to search it: empty spots stay grey, a row clue is amber, a column clue is teal, and the crime scene is red. Use the Search and Answer buttons to choose what a tap does. The clues panel shows what each question's clues have revealed. Strikes and searches left are shown above the grid.",
+  "ui_instructions": "In Search mode, tap an unsearched block to reveal its contents. The number on each clue or scene identifies its question. A gold dot marks blocks that match the current question’s row or column clues. To answer, choose Answer, select a block, then confirm the coordinates.",
   "unit_tests": {
     "cases": [
       {
@@ -110,7 +110,11 @@
             -1,
             0,
             -1
-          ]
+          ],
+          "last_action": {
+            "kind": "search",
+            "location": 23
+          }
         },
         "expected_turn": [
           "u2"
@@ -160,7 +164,11 @@
           "question": 0,
           "strikes": 0,
           "searchesLeft": 19,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "search",
+            "location": 23
+          }
         },
         "expected_view_of_other": {
           "grid": [
@@ -207,7 +215,11 @@
           "question": 0,
           "strikes": 0,
           "searchesLeft": 19,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "search",
+            "location": 23
+          }
         },
         "images": [
           {
@@ -512,7 +524,11 @@
             7,
             -1,
             -1
-          ]
+          ],
+          "last_action": {
+            "kind": "search",
+            "location": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -562,7 +578,11 @@
           "question": 0,
           "strikes": 0,
           "searchesLeft": 19,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "search",
+            "location": 0
+          }
         },
         "expected_view_of_other": {
           "grid": [
@@ -609,7 +629,11 @@
           "question": 0,
           "strikes": 0,
           "searchesLeft": 19,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "search",
+            "location": 0
+          }
         },
         "images": [
           {
@@ -900,7 +924,11 @@
             4,
             -1,
             8
-          ]
+          ],
+          "last_action": {
+            "kind": "search",
+            "location": 20
+          }
         },
         "expected_turn": [
           "u1"
@@ -950,7 +978,11 @@
           "question": 0,
           "strikes": 0,
           "searchesLeft": 18,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "search",
+            "location": 20
+          }
         },
         "expected_view_of_other": {
           "grid": [
@@ -997,7 +1029,11 @@
           "question": 0,
           "strikes": 0,
           "searchesLeft": 18,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "search",
+            "location": 20
+          }
         },
         "images": [
           {
@@ -1288,7 +1324,11 @@
             4,
             -1,
             8
-          ]
+          ],
+          "last_action": {
+            "kind": "correct",
+            "location": 13
+          }
         },
         "expected_turn": [
           "u2"
@@ -1338,7 +1378,11 @@
           "question": 1,
           "strikes": 0,
           "searchesLeft": 18,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "correct",
+            "location": 13
+          }
         },
         "expected_view_of_other": {
           "grid": [
@@ -1385,7 +1429,11 @@
           "question": 1,
           "strikes": 0,
           "searchesLeft": 18,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "correct",
+            "location": 13
+          }
         },
         "images": [
           {
@@ -1683,7 +1731,11 @@
             4,
             -1,
             8
-          ]
+          ],
+          "last_action": {
+            "kind": "strike",
+            "location": 0
+          }
         },
         "expected_turn": [
           "u3"
@@ -1733,7 +1785,11 @@
           "question": 1,
           "strikes": 2,
           "searchesLeft": 15,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "strike",
+            "location": 0
+          }
         },
         "expected_view_of_other": {
           "grid": [
@@ -1780,7 +1836,11 @@
           "question": 1,
           "strikes": 2,
           "searchesLeft": 15,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "strike",
+            "location": 0
+          }
         },
         "images": [
           {
@@ -2467,7 +2527,11 @@
             4,
             -1,
             8
-          ]
+          ],
+          "last_action": {
+            "kind": "correct",
+            "location": 24
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2518,7 +2582,11 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "last_action": {
+            "kind": "correct",
+            "location": 24
+          }
         },
         "expected_view_of_other": {
           "grid": [
@@ -2568,7 +2636,11 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "last_action": {
+            "kind": "correct",
+            "location": 24
+          }
         },
         "images": [
           {
@@ -2870,7 +2942,11 @@
             4,
             -1,
             8
-          ]
+          ],
+          "last_action": {
+            "kind": "strike",
+            "location": 3
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2918,7 +2994,11 @@
           "question": 1,
           "strikes": 3,
           "searchesLeft": 10,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "strike",
+            "location": 3
+          }
         },
         "expected_view_of_other": {
           "grid": [
@@ -2965,7 +3045,11 @@
           "question": 1,
           "strikes": 3,
           "searchesLeft": 10,
-          "winners": []
+          "winners": [],
+          "last_action": {
+            "kind": "strike",
+            "location": 3
+          }
         },
         "images": [
           {
@@ -3235,6 +3319,28 @@
           "maxItems": 25,
           "minItems": 25,
           "type": "array"
+        },
+        "last_action": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "search",
+                "correct",
+                "strike"
+              ]
+            },
+            "location": {
+              "maximum": 24,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "location"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -3298,6 +3404,28 @@
             "type": "integer"
           },
           "type": "array"
+        },
+        "last_action": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "search",
+                "correct",
+                "strike"
+              ]
+            },
+            "location": {
+              "maximum": 24,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "kind",
+            "location"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -3333,13 +3461,13 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef2f7\"/><rect x=\"0\" y=\"0\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"80\" y=\"0\" width=\"80\" height=\"80\" fill=\"#fffdf6\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"40\" r=\"22.4\" fill=\"#d97706\"/><rect x=\"160\" y=\"0\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"240\" y=\"0\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"320\" y=\"0\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"0\" y=\"80\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"80\" y=\"80\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"160\" y=\"80\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"240\" y=\"80\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"320\" y=\"80\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"0\" y=\"160\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"80\" y=\"160\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"160\" y=\"160\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"240\" y=\"160\" width=\"80\" height=\"80\" fill=\"#fffdf6\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><circle cx=\"280\" cy=\"200\" r=\"22.4\" fill=\"#dc2626\"/><rect x=\"320\" y=\"160\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"0\" y=\"240\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"80\" y=\"240\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"160\" y=\"240\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"240\" y=\"240\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"320\" y=\"240\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"0\" y=\"320\" width=\"80\" height=\"80\" fill=\"#fffdf6\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"360\" r=\"22.4\" fill=\"#0d9488\"/><rect x=\"80\" y=\"320\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"160\" y=\"320\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"240\" y=\"320\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/><rect x=\"320\" y=\"320\" width=\"80\" height=\"80\" fill=\"#dfe8f2\" stroke=\"#9fb0c3\" stroke-width=\"2\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// MicroMacro: Crime City (simplified) for BuildPlay, 2-4 players, co-op.\n// A 5x5 city grid (locations 0..24, row-major) hides the answers to\n// three questions, plus two clues per question: a row clue (reveals the\n// answer's row) and a column clue (reveals the answer's column). On your\n// turn, search one location or answer the current question. A correct\n// answer advances to the next question; a wrong answer is a strike;\n// three strikes end the case in failure. 20 searches in total; running\n// out ends the case in failure. Answer all three questions to win.\n// Token codes in state.tokens: -1 nothing; 0..2 row clue for question\n// 0..2; 3..5 column clue for question 0..2; 6..8 answer scene for\n// question 0..2.\n// State: { tokens: [25], searched: [25] bool, clues: [[r,c] x 3],\n//   question: 0..3 (3 = solved), strikes: 0..3, searchesLeft: 0..20,\n//   moves: int }.\n// The token placement is derived deterministically from the player ids\n// and the pot (FNV-1a hash + LCG Fisher-Yates), so newMatch never draws\n// from ctx.random() and the initial unit-test cases are fully verified.\n\nconst GRID = 25;\nconst QUESTIONS = 3;\nconst MAX_SEARCHES = 20;\nconst MAX_STRIKES = 3;\n\nfunction hashContext(ctx) {\n  const s = ctx.players.map(function (p) { return p.id; }).join(\",\") + \"|\" + ctx.pot + \"|\" + ctx.players.length;\n  let h = 2166136261 >>> 0;\n  for (let i = 0; i < s.length; i++) {\n    h ^= s.charCodeAt(i);\n    h = Math.imul(h, 16777619) >>> 0;\n  }\n  return h;\n}\n\nfunction shuffledPositions(ctx) {\n  const deck = [];\n  for (let i = 0; i < GRID; i++) deck.push(i);\n  const next=ctx.random;\n  for (let i = GRID - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;\n  }\n  return deck;\n}\n\nfunction placeTokens(ctx) {\n  const tokens = [];\n  for (let i = 0; i < GRID; i++) tokens.push(-1);\n  const p = shuffledPositions(ctx);\n  // First 3 positions: row clues for questions 0..2.\n  // Next 3 positions: column clues for questions 0..2.\n  // Last 3 positions: answer scenes for questions 0..2.\n  for (let q = 0; q < QUESTIONS; q++) {\n    tokens[p[q]] = q;\n    tokens[p[QUESTIONS + q]] = QUESTIONS + q;\n    tokens[p[2 * QUESTIONS + q]] = 2 * QUESTIONS + q;\n  }\n  return tokens;\n}\n\n// The location of the answer scene for question q.\nfunction answerLoc(state, q) {\n  for (let i = 0; i < GRID; i++) {\n    if (state.tokens[i] === 2 * QUESTIONS + q) return i;\n  }\n  return -1;\n}\n\nfunction isOver(state) {\n  return state.question >= QUESTIONS || state.strikes >= MAX_STRIKES || state.searchesLeft <= 0;\n}\n\n// Co-op: on a win every seat is a winner; on a loss nobody is.\nfunction winnersOf(state, nPlayers) {\n  if (state.question < QUESTIONS) return [];\n  const w = [];\n  for (let i = 0; i < nPlayers; i++) w.push(i);\n  return w;\n}\n\n// Co-op payouts: win or lose, the pot is split equally among the\n// humans (the team wins or loses together). No humans: {}.\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const payouts = {};\n  for (let i = 0; i < humans.length; i++) payouts[humans[i].id] = 0;\n  const share = Math.floor(ctx.pot / humans.length);\n  for (let i = 0; i < humans.length; i++) {\n    payouts[humans[i].id] =\n      share + (i < ctx.pot - share * humans.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction unsearched(state) {\n  const out = [];\n  for (let i = 0; i < GRID; i++) {\n    if (!state.searched[i]) out.push(i);\n  }\n  return out;\n}\n\nconst game = {\n  newMatch: function (ctx) {\n    const state = {\n      tokens: placeTokens(ctx),\n      searched: (function () { const a = []; for (let i = 0; i < GRID; i++) a.push(false); return a; })(),\n      clues: [[-1, -1], [-1, -1], [-1, -1]],\n      question: 0,\n      strikes: 0,\n      searchesLeft: MAX_SEARCHES,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove: function (state, playerId, move, ctx) {\n    if (isOver(state)) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a search or an answer from 0 to 24\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 1 || (keys[0] !== \"search\" && keys[0] !== \"answer\")) {\n      throw new InvalidMove(\"send a search or an answer from 0 to 24\");\n    }\n    const loc = move[keys[0]];\n    if (!Number.isInteger(loc) || loc < 0 || loc >= GRID) {\n      throw new InvalidMove(\"send a search or an answer from 0 to 24\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    const expectedSeat = state.moves % ctx.players.length;\n    if (seat !== expectedSeat) throw new InvalidMove(\"it is not your turn\");\n\n    const next = {\n      tokens: state.tokens.slice(),\n      searched: state.searched.slice(),\n      clues: state.clues.map(function (c) { return c.slice(); }),\n      question: state.question,\n      strikes: state.strikes,\n      searchesLeft: state.searchesLeft,\n      moves: state.moves + 1\n    };\n\n    if (keys[0] === \"search\") {\n      if (state.searched[loc]) throw new InvalidMove(\"that location was already searched\");\n      next.searched[loc] = true;\n      next.searchesLeft = state.searchesLeft - 1;\n      const token = state.tokens[loc];\n      if (token >= 0 && token < QUESTIONS) {\n        // Row clue: reveal the row of that question's answer.\n        next.clues[token][0] = Math.floor(answerLoc(state, token) / 5);\n      } else if (token >= QUESTIONS && token < 2 * QUESTIONS) {\n        // Column clue: reveal the column of that question's answer.\n        const q = token - QUESTIONS;\n        next.clues[q][1] = answerLoc(state, q) % 5;\n      }\n    } else {\n      // Answer the current question.\n      if (loc === answerLoc(state, state.question)) {\n        next.question = state.question + 1;\n      } else {\n        next.strikes = state.strikes + 1;\n      }\n    }\n\n    const over = isOver(next);\n    const result = {\n      state: next,\n      turn: over ? null : [ctx.players[next.moves % ctx.players.length].id]\n    };\n    if (over) result.payouts = endPayouts(next, ctx);\n    return result;\n  },\n\n  computerMove: function (state, playerId, ctx) {\n    const q = state.question;\n    const clue = state.clues[q];\n    // Certain of the answer: both clues known, or the scene already found.\n    if (clue[0] >= 0 && clue[1] >= 0) {\n      return { answer: clue[0] * 5 + clue[1] };\n    }\n    const ans = state.tokens.findIndex((token,i)=>state.searched[i]&&token===2*QUESTIONS+q);\n    if(ans>=0)return {answer:ans};\n    // Otherwise search an unsearched location, preferring one near a\n    // known clue row or column when only one clue is known.\n    const open = unsearched(state);\n    if (open.length === 0) return { answer: Math.floor(ctx.random() * GRID) };\n    let pool = open;\n    if (clue[0] >= 0) {\n      const rowPool = open.filter(function (i) { return Math.floor(i / 5) === clue[0]; });\n      if (rowPool.length > 0) pool = rowPool;\n    } else if (clue[1] >= 0) {\n      const colPool = open.filter(function (i) { return i % 5 === clue[1]; });\n      if (colPool.length > 0) pool = colPool;\n    }\n    return { search: pool[Math.floor(ctx.random() * pool.length)] };\n  },\n\n  randomMove: function (state, playerId, ctx) {\n    const open = unsearched(state);\n    if (open.length > 0 && ctx.random() >= 0.25) {\n      return { search: open[Math.floor(ctx.random() * open.length)] };\n    }\n    return { answer: Math.floor(ctx.random() * GRID) };\n  },\n\n  // Hidden information: unsearched locations show nothing. A searched\n  // location shows what was found there (9 = searched and empty, 0..8\n  // = the token code). Clues found so far are shared by the whole team,\n  // so every viewer — including spectators — sees the same view.\n  viewFor: function (state, playerId, ctx) {\n    const grid = [];\n    for (let i = 0; i < GRID; i++) {\n      if (!state.searched[i]) grid.push(-1);\n      else grid.push(state.tokens[i] === -1 ? 9 : state.tokens[i]);\n    }\n    return {\n      grid: grid,\n      clues: state.clues.map(function (c) { return c.slice(); }),\n      question: state.question,\n      strikes: state.strikes,\n      searchesLeft: state.searchesLeft,\n      winners: winnersOf(state, ctx.players.length)\n    };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.question===3?win(roster.map(p=>p.id)):{kind:'loss'};\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// MicroMacro: Crime City (simplified) for BuildPlay, 2-4 players, co-op.\n// A 5x5 city grid (locations 0..24, row-major) hides the answers to\n// three questions, plus two clues per question: a row clue (reveals the\n// answer's row) and a column clue (reveals the answer's column). On your\n// turn, search one location or answer the current question. A correct\n// answer advances to the next question; a wrong answer is a strike;\n// three strikes end the case in failure. 20 searches in total; running\n// out ends the case in failure. Answer all three questions to win.\n// Token codes in state.tokens: -1 nothing; 0..2 row clue for question\n// 0..2; 3..5 column clue for question 0..2; 6..8 answer scene for\n// question 0..2.\n// State: { tokens: [25], searched: [25] bool, clues: [[r,c] x 3],\n//   question: 0..3 (3 = solved), strikes: 0..3, searchesLeft: 0..20,\n//   moves: int }.\n// Token placement uses the match's seeded shuffle. The last public action\n// records the location and whether it was a search, correct answer or strike.\n\nconst GRID = 25;\nconst QUESTIONS = 3;\nconst MAX_SEARCHES = 20;\nconst MAX_STRIKES = 3;\n\nfunction shuffledPositions(ctx) {\n  const deck = [];\n  for (let i = 0; i < GRID; i++) deck.push(i);\n  const next=ctx.random;\n  for (let i = GRID - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;\n  }\n  return deck;\n}\n\nfunction placeTokens(ctx) {\n  const tokens = [];\n  for (let i = 0; i < GRID; i++) tokens.push(-1);\n  const p = shuffledPositions(ctx);\n  // First 3 positions: row clues for questions 0..2.\n  // Next 3 positions: column clues for questions 0..2.\n  // Last 3 positions: answer scenes for questions 0..2.\n  for (let q = 0; q < QUESTIONS; q++) {\n    tokens[p[q]] = q;\n    tokens[p[QUESTIONS + q]] = QUESTIONS + q;\n    tokens[p[2 * QUESTIONS + q]] = 2 * QUESTIONS + q;\n  }\n  return tokens;\n}\n\n// The location of the answer scene for question q.\nfunction answerLoc(state, q) {\n  for (let i = 0; i < GRID; i++) {\n    if (state.tokens[i] === 2 * QUESTIONS + q) return i;\n  }\n  return -1;\n}\n\nfunction isOver(state) {\n  return state.question >= QUESTIONS || state.strikes >= MAX_STRIKES || state.searchesLeft <= 0;\n}\n\n// Co-op: on a win every seat is a winner; on a loss nobody is.\nfunction winnersOf(state, nPlayers) {\n  if (state.question < QUESTIONS) return [];\n  const w = [];\n  for (let i = 0; i < nPlayers; i++) w.push(i);\n  return w;\n}\n\n// Co-op payouts: win or lose, the pot is split equally among the\n// humans (the team wins or loses together). No humans: {}.\nfunction endPayouts(state, ctx) {\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  const payouts = {};\n  for (let i = 0; i < humans.length; i++) payouts[humans[i].id] = 0;\n  const share = Math.floor(ctx.pot / humans.length);\n  for (let i = 0; i < humans.length; i++) {\n    payouts[humans[i].id] =\n      share + (i < ctx.pot - share * humans.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction unsearched(state) {\n  const out = [];\n  for (let i = 0; i < GRID; i++) {\n    if (!state.searched[i]) out.push(i);\n  }\n  return out;\n}\n\nconst game = {\n  newMatch: function (ctx) {\n    const state = {\n      tokens: placeTokens(ctx),\n      searched: (function () { const a = []; for (let i = 0; i < GRID; i++) a.push(false); return a; })(),\n      clues: [[-1, -1], [-1, -1], [-1, -1]],\n      question: 0,\n      strikes: 0,\n      searchesLeft: MAX_SEARCHES,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove: function (state, playerId, move, ctx) {\n    if (isOver(state)) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a search or an answer from 0 to 24\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 1 || (keys[0] !== \"search\" && keys[0] !== \"answer\")) {\n      throw new InvalidMove(\"send a search or an answer from 0 to 24\");\n    }\n    const loc = move[keys[0]];\n    if (!Number.isInteger(loc) || loc < 0 || loc >= GRID) {\n      throw new InvalidMove(\"send a search or an answer from 0 to 24\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    const expectedSeat = state.moves % ctx.players.length;\n    if (seat !== expectedSeat) throw new InvalidMove(\"it is not your turn\");\n\n    const next = {\n      tokens: state.tokens.slice(),\n      searched: state.searched.slice(),\n      clues: state.clues.map(function (c) { return c.slice(); }),\n      question: state.question,\n      strikes: state.strikes,\n      searchesLeft: state.searchesLeft,\n      last_action: {kind: keys[0], location: loc},\n      moves: state.moves + 1\n    };\n\n    if (keys[0] === \"search\") {\n      if (state.searched[loc]) throw new InvalidMove(\"that location was already searched\");\n      next.searched[loc] = true;\n      next.searchesLeft = state.searchesLeft - 1;\n      const token = state.tokens[loc];\n      if (token >= 0 && token < QUESTIONS) {\n        // Row clue: reveal the row of that question's answer.\n        next.clues[token][0] = Math.floor(answerLoc(state, token) / 5);\n      } else if (token >= QUESTIONS && token < 2 * QUESTIONS) {\n        // Column clue: reveal the column of that question's answer.\n        const q = token - QUESTIONS;\n        next.clues[q][1] = answerLoc(state, q) % 5;\n      }\n    } else {\n      // Answer the current question.\n      if (loc === answerLoc(state, state.question)) {\n        next.last_action.kind = 'correct';\n        next.question = state.question + 1;\n      } else {\n        next.last_action.kind = 'strike';\n        next.strikes = state.strikes + 1;\n      }\n    }\n\n    const over = isOver(next);\n    const result = {\n      state: next,\n      turn: over ? null : [ctx.players[next.moves % ctx.players.length].id]\n    };\n    if (over) result.payouts = endPayouts(next, ctx);\n    return result;\n  },\n\n  computerMove: function (state, playerId, ctx) {\n    const q = state.question;\n    const clue = state.clues[q];\n    // Certain of the answer: both clues known, or the scene already found.\n    if (clue[0] >= 0 && clue[1] >= 0) {\n      return { answer: clue[0] * 5 + clue[1] };\n    }\n    const ans = state.tokens.findIndex((token,i)=>state.searched[i]&&token===2*QUESTIONS+q);\n    if(ans>=0)return {answer:ans};\n    // Otherwise search an unsearched location, preferring one near a\n    // known clue row or column when only one clue is known.\n    const open = unsearched(state);\n    if (open.length === 0) return { answer: Math.floor(ctx.random() * GRID) };\n    let pool = open;\n    if (clue[0] >= 0) {\n      const rowPool = open.filter(function (i) { return Math.floor(i / 5) === clue[0]; });\n      if (rowPool.length > 0) pool = rowPool;\n    } else if (clue[1] >= 0) {\n      const colPool = open.filter(function (i) { return i % 5 === clue[1]; });\n      if (colPool.length > 0) pool = colPool;\n    }\n    return { search: pool[Math.floor(ctx.random() * pool.length)] };\n  },\n\n  randomMove: function (state, playerId, ctx) {\n    const open = unsearched(state);\n    if (open.length > 0 && ctx.random() >= 0.25) {\n      return { search: open[Math.floor(ctx.random() * open.length)] };\n    }\n    return { answer: Math.floor(ctx.random() * GRID) };\n  },\n\n  // Hidden information: unsearched locations show nothing. A searched\n  // location shows what was found there (9 = searched and empty, 0..8\n  // = the token code). Clues found so far are shared by the whole team,\n  // so every viewer — including spectators — sees the same view.\n  viewFor: function (state, playerId, ctx) {\n    const grid = [];\n    for (let i = 0; i < GRID; i++) {\n      if (!state.searched[i]) grid.push(-1);\n      else grid.push(state.tokens[i] === -1 ? 9 : state.tokens[i]);\n    }\n    return {\n      grid: grid,\n      ...(state.last_action ? {last_action: state.last_action} : {}),\n      clues: state.clues.map(function (c) { return c.slice(); }),\n      question: state.question,\n      strikes: state.strikes,\n      searchesLeft: state.searchesLeft,\n      winners: winnersOf(state, ctx.players.length)\n    };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.question===3?win(roster.map(p=>p.id)):{kind:'loss'};\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "MicroMacro: مدينة الجريمة",
       "short_description": "ابحث عن أدلة في شبكة المدينة وأجب عن ثلاثة أسئلة لحل الجريمة معًا، قبل نفاد عمليات البحث.",
       "game_logic_rules": "MicroMacro: مدينة الجريمة لعبة تعاونية للاعبين إلى 4 لاعبين. تتضمن الجريمة ثلاثة أسئلة يجب الإجابة عنها، والإجابات مخفية في شبكة مدينة 5 في 5، مع دليلين لكل سؤال: دليل صف يكشف صف الإجابة، ودليل عمود يكشف عمودها. يتناوب اللاعبون: في دورك، ابحث في موقع لكشف ما هو مخفي فيه، أو أجب عن السؤال الحالي بتسمية موقع. الإجابة الصحيحة تنتقل إلى السؤال التالي. الإجابة الخاطئة خطأ؛ ثلاثة أخطاء تنهي القضية بالفشل. لديك 20 عملية بحث إجمالًا؛ إذا نفدت قبل الإجابة عن السؤال الثالث، تفشل القضية. أجب عن الأسئلة الثلاثة لحل القضية والفوز. نسخة BuildPlay هذه قضية واحدة مستقلة، وليست خريطة الملصق الضخمة للعبة الطاولة.",
-      "game_ui_rules": "شبكة 5 في 5 من مواقع المدينة. المس موقعًا للبحث فيه: تبقى الأماكن الفارغة رمادية، ودليل الصف كهرماني، ودليل العمود فيروزي، ومسرح الجريمة أحمر. استخدم زرَّي البحث والإجابة لاختيار ما يفعله النقر. تعرض لوحة الأدلة ما كشفته أدلة كل سؤال. تظهر الأخطاء وعمليات البحث المتبقية فوق الشبكة.",
+      "game_ui_rules": "في وضع التفتيش، اضغط على مربع لم يُفتّش لكشف محتواه. يشير الرقم على كل دليل أو مسرح إلى سؤاله. تميّز النقاط الذهبية المربعات التي توافق أدلة الصف أو العمود للسؤال الحالي. للإجابة اختر وضع الإجابة ثم حدّد مربعًا وأكّد إحداثياته.",
       "tutorial_strings": {
         "A row clue tells you the row of the answer, and a column clue tells you its column.": "دليل الصف يخبرك بصف الإجابة، ودليل العمود يخبرك بعمودها.",
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "أجب عن السؤال بالنقر على موقع عندما تكون متأكدًا. ثلاث إجابات خاطئة تنهي القضية.",
@@ -3379,14 +3507,21 @@
         "waiting_platform": "في انتظار المنصة…",
         "your_move": "دورك، {name}.",
         "wins": "فاز {name}",
-        "tie": "تعادل"
+        "tie": "تعادل",
+        "answer_correct": "صحيح · الصف {row}، العمود {column}",
+        "answer_wrong": "خطأ · الصف {row}، العمود {column}",
+        "confirm_answer": "أكّد الصف {row}، العمود {column}",
+        "failed_searches": "فشل التحقيق · نفدت عمليات التفتيش",
+        "failed_strikes": "فشل التحقيق · ثلاثة أخطاء",
+        "prompt_answer": "اختر مربعًا ثم أكّد إجابتك.",
+        "prompt_search": "اضغط على مربع لم يُفتّش."
       }
     },
     "de": {
       "display_name": "MicroMacro: Crime City",
       "short_description": "Durchsuche ein Stadtraster nach Hinweisen und beantworte drei Fragen, um das Verbrechen gemeinsam zu lösen, bevor die Suchen aufgebraucht sind.",
       "game_logic_rules": "MicroMacro: Crime City ist ein kooperatives Spiel für 2 bis 4 Spieler. Ein Verbrechen hat drei Fragen zu beantworten, und die Antworten sind auf einem 5-mal-5-Stadtraster versteckt, zusammen mit zwei Hinweisen pro Frage: einem Zeilenhinweis, der die Zeile der Antwort verrät, und einem Spaltenhinweis, der ihre Spalte verrät. Die Spieler sind abwechselnd am Zug: In deinem Zug durchsuchst du einen Ort, um zu enthüllen, was dort versteckt ist, oder du beantwortest die aktuelle Frage, indem du einen Ort nennst. Eine richtige Antwort führt zur nächsten Frage. Eine falsche Antwort ist ein Fehler; drei Fehler beenden den Fall mit einer Niederlage. Du hast insgesamt 20 Suchen; wenn sie aufgebraucht sind, bevor die dritte Frage beantwortet ist, scheitert der Fall. Beantworte alle drei Fragen, um den Fall zu lösen und zu gewinnen. Diese BuildPlay-Version ist ein einzelner eigenständiger Fall, nicht die riesige Postkarte des Brettspiels.",
-      "game_ui_rules": "Ein 5-mal-5-Raster aus Orten der Stadt. Tippe auf einen Ort, um ihn zu durchsuchen: Leere Orte bleiben grau, ein Zeilenhinweis ist bernsteinfarben, ein Spaltenhinweis ist türkis und der Tatort ist rot. Mit den Schaltflächen Suchen und Antworten wählst du, was ein Tippen bewirkt. Das Hinweisfeld zeigt, was die Hinweise jeder Frage enthüllt haben. Fehler und übrige Suchen stehen über dem Raster.",
+      "game_ui_rules": "Tippe im Suchmodus auf ein ungesuchtes Feld, um seinen Inhalt aufzudecken. Die Zahl auf einem Hinweis oder Tatort gibt die zugehörige Frage an. Goldene Punkte markieren Felder, die zu den Zeilen- oder Spaltenhinweisen der aktuellen Frage passen. Wähle zum Antworten den Antwortmodus und ein Feld und bestätige die Koordinaten.",
       "tutorial_strings": {
         "A row clue tells you the row of the answer, and a column clue tells you its column.": "Ein Zeilenhinweis verrät die Zeile der Antwort, und ein Spaltenhinweis verrät ihre Spalte.",
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Beantworte die Frage, indem du auf einen Ort tippst, wenn du dir sicher bist. Drei falsche Antworten beenden den Fall.",
@@ -3426,14 +3561,21 @@
         "waiting_platform": "Warten auf die Plattform…",
         "your_move": "Du bist am Zug, {name}.",
         "wins": "{name} gewinnt",
-        "tie": "Unentschieden"
+        "tie": "Unentschieden",
+        "answer_correct": "Richtig · Zeile {row}, Spalte {column}",
+        "answer_wrong": "Fehler · Zeile {row}, Spalte {column}",
+        "confirm_answer": "Zeile {row}, Spalte {column} bestätigen",
+        "failed_searches": "Fall gescheitert · Keine Suchen übrig",
+        "failed_strikes": "Fall gescheitert · Drei Fehler",
+        "prompt_answer": "Wähle ein Feld und bestätige.",
+        "prompt_search": "Tippe auf ein ungesuchtes Feld."
       }
     },
     "es": {
       "display_name": "MicroMacro: Ciudad del Crimen",
       "short_description": "Busca pistas en una cuadrícula de la ciudad y responde tres preguntas para resolver el crimen en equipo, antes de agotar las búsquedas.",
       "game_logic_rules": "MicroMacro: Ciudad del Crimen es un juego cooperativo para 2 a 4 jugadores. Un crimen tiene tres preguntas que responder, y las respuestas están escondidas en una cuadrícula de 5 por 5 de la ciudad, junto con dos pistas por cada pregunta: una pista de fila que revela la fila de la respuesta, y una pista de columna que revela su columna. Los jugadores se turnan: en tu turno, busca en una ubicación para revelar lo que hay escondido allí, o responde la pregunta actual nombrando una ubicación. Una respuesta correcta avanza a la siguiente pregunta. Una respuesta incorrecta es un fallo; tres fallos terminan el caso en fracaso. Tienes 20 búsquedas en total; si se agotan antes de responder la tercera pregunta, el caso fracasa. Responde las tres preguntas para resolver el caso y ganar. Esta versión de BuildPlay es un solo caso independiente, no el mapa gigante de póster del juego de mesa.",
-      "game_ui_rules": "Una cuadrícula de 5 por 5 de ubicaciones de la ciudad. Toca una ubicación para buscarla: los lugares vacíos quedan grises, una pista de fila es ámbar, una pista de columna es verde azulado y la escena del crimen es roja. Usa los botones Buscar y Responder para elegir lo que hace un toque. El panel de pistas muestra lo que las pistas de cada pregunta han revelado. Los fallos y las búsquedas restantes se muestran encima de la cuadrícula.",
+      "game_ui_rules": "En Buscar, toca una casilla sin registrar para revelar su contenido. El número de cada pista o escena indica su pregunta. Un punto dorado marca las casillas que coinciden con las pistas de fila o columna de la pregunta actual. Para responder, elige Responder, selecciona una casilla y confirma las coordenadas.",
       "tutorial_strings": {
         "A row clue tells you the row of the answer, and a column clue tells you its column.": "Una pista de fila te indica la fila de la respuesta, y una pista de columna te indica su columna.",
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Responde la pregunta tocando una ubicación cuando estés seguro. Tres respuestas incorrectas terminan el caso.",
@@ -3473,14 +3615,21 @@
         "waiting_platform": "Esperando a la plataforma…",
         "your_move": "Tu turno, {name}.",
         "wins": "Gana {name}",
-        "tie": "Empate"
+        "tie": "Empate",
+        "answer_correct": "Correcto · Fila {row}, columna {column}",
+        "answer_wrong": "Fallo · Fila {row}, columna {column}",
+        "confirm_answer": "Confirmar fila {row}, columna {column}",
+        "failed_searches": "Caso fallido · Sin búsquedas",
+        "failed_strikes": "Caso fallido · Tres fallos",
+        "prompt_answer": "Elige una casilla y confirma.",
+        "prompt_search": "Toca una casilla sin registrar."
       }
     },
     "fr": {
       "display_name": "MicroMacro : Crime City",
       "short_description": "Fouillez une grille de la ville pour trouver des indices et répondez à trois questions pour résoudre le crime en équipe, avant d'épuiser vos fouilles.",
       "game_logic_rules": "MicroMacro : Crime City est un jeu coopératif pour 2 à 4 joueurs. Un crime comporte trois questions auxquelles répondre, et les réponses sont cachées sur une grille de 5 sur 5 de la ville, avec deux indices par question : un indice de ligne qui révèle la ligne de la réponse, et un indice de colonne qui révèle sa colonne. Les joueurs jouent à tour de rôle : à votre tour, fouillez un endroit pour révéler ce qui s'y cache, ou répondez à la question en cours en nommant un endroit. Une bonne réponse passe à la question suivante. Une mauvaise réponse est une erreur ; trois erreurs terminent l'affaire par un échec. Vous disposez de 20 fouilles au total ; si elles s'épuisent avant que la troisième question soit résolue, l'affaire échoue. Répondez aux trois questions pour résoudre l'affaire et gagner. Cette version BuildPlay est une seule affaire indépendante, et non la carte géante du jeu de plateau.",
-      "game_ui_rules": "Une grille de 5 sur 5 d'endroits de la ville. Touchez un endroit pour le fouiller : les endroits vides restent gris, un indice de ligne est orange, un indice de colonne est sarcelle et la scène du crime est rouge. Utilisez les boutons Fouiller et Répondre pour choisir ce que fait un toucher. Le panneau d'indices montre ce que les indices de chaque question ont révélé. Les erreurs et les fouilles restantes sont affichées au-dessus de la grille.",
+      "game_ui_rules": "En mode Fouille, touchez une case inexplorée pour en révéler le contenu. Le numéro de chaque indice ou scène indique sa question. Un point doré marque les cases qui correspondent aux indices de ligne ou de colonne de la question en cours. Pour répondre, choisissez Répondre, sélectionnez une case, puis confirmez ses coordonnées.",
       "tutorial_strings": {
         "A row clue tells you the row of the answer, and a column clue tells you its column.": "Un indice de ligne indique la ligne de la réponse, et un indice de colonne indique sa colonne.",
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Répondez à la question en touchant un endroit quand vous êtes sûr. Trois mauvaises réponses mettent fin à l'affaire.",
@@ -3520,14 +3669,21 @@
         "waiting_platform": "En attente de la plateforme…",
         "your_move": "À vous de jouer, {name}.",
         "wins": "{name} gagne",
-        "tie": "Match nul"
+        "tie": "Match nul",
+        "answer_correct": "Bonne réponse · Ligne {row}, colonne {column}",
+        "answer_wrong": "Erreur · Ligne {row}, colonne {column}",
+        "confirm_answer": "Confirmer ligne {row}, colonne {column}",
+        "failed_searches": "Échec · Plus de fouilles",
+        "failed_strikes": "Échec · Trois erreurs",
+        "prompt_answer": "Choisissez une case, puis confirmez.",
+        "prompt_search": "Touchez une case inexplorée."
       }
     },
     "hi": {
       "display_name": "MicroMacro: क्राइम सिटी",
       "short_description": "शहर के ग्रिड में सुराग खोजें और तीन प्रश्नों के उत्तर देकर अपराध को मिलकर सुलझाएँ — खोजें समाप्त होने से पहले।",
       "game_logic_rules": "MicroMacro: क्राइम सिटी 2 से 4 खिलाड़ियों के लिए एक सहकारी खेल है। एक अपराध में तीन प्रश्नों के उत्तर देने होते हैं, और उत्तर 5 गुणा 5 के शहर के ग्रिड में छिपे होते हैं, साथ ही प्रत्येक प्रश्न के लिए दो सुराग होते हैं: पंक्ति का सुराग जो उत्तर की पंक्ति बताता है, और स्तंभ का सुराग जो उसका स्तंभ बताता है। खिलाड़ी बारी-बारी से खेलते हैं: अपनी बारी पर, किसी स्थान पर खोज करके देखें कि वहाँ क्या छिपा है, या किसी स्थान का नाम लेकर वर्तमान प्रश्न का उत्तर दें। सही उत्तर अगले प्रश्न पर ले जाता है। गलत उत्तर एक गलती है; तीन गलतियों से मामला विफल हो जाता है। कुल 20 खोजें मिलती हैं; यदि तीसरे प्रश्न का उत्तर देने से पहले वे समाप्त हो जाएँ, तो मामला विफल हो जाता है। मामला सुलझाने और जीतने के लिए तीनों प्रश्नों के उत्तर दें। यह BuildPlay संस्करण एक स्वतंत्र मामला है, टेबलटॉप खेल का विशाल पोस्टर मानचित्र नहीं।",
-      "game_ui_rules": "शहर के स्थानों का 5 गुणा 5 का ग्रिड। किसी स्थान पर खोजने के लिए उसे टैप करें: खाली स्थान भूरे रहते हैं, पंक्ति का सुराग अंबर रंग का होता है, स्तंभ का सुराग फिरोज़ी होता है और अपराध स्थल लाल होता है। टैप क्या करे, यह चुनने के लिए खोजें और उत्तर दें बटन का उपयोग करें। सुराग पैनल दिखाता है कि प्रत्येक प्रश्न के सुरागों ने क्या उजागर किया है। गलतियाँ और शेष खोजें ग्रिड के ऊपर दिखाई जाती हैं।",
+      "game_ui_rules": "तलाशी मोड में किसी अनदेखे खंड पर टैप करके उसकी सामग्री देखें। हर सुराग या घटनास्थल की संख्या उसका सवाल बताती है। सुनहरा बिंदु उन खंडों पर है जो मौजूदा सवाल की पंक्ति या स्तंभ के सुराग से मेल खाते हैं। जवाब देने के लिए उत्तर मोड चुनें, खंड चुनें और निर्देशांक की पुष्टि करें।",
       "tutorial_strings": {
         "A row clue tells you the row of the answer, and a column clue tells you its column.": "पंक्ति का सुराग आपको उत्तर की पंक्ति बताता है, और स्तंभ का सुराग उसका स्तंभ बताता है।",
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "जब आप निश्चित हों, तो किसी स्थान पर टैप करके प्रश्न का उत्तर दें। तीन गलत उत्तरों से मामला समाप्त हो जाता है।",
@@ -3567,14 +3723,21 @@
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
         "your_move": "आपकी बारी है, {name}।",
         "wins": "{name} जीते",
-        "tie": "ड्रॉ"
+        "tie": "ड्रॉ",
+        "answer_correct": "सही · पंक्ति {row}, स्तंभ {column}",
+        "answer_wrong": "गलत · पंक्ति {row}, स्तंभ {column}",
+        "confirm_answer": "पंक्ति {row}, स्तंभ {column} की पुष्टि करें",
+        "failed_searches": "मामला असफल · तलाशी खत्म",
+        "failed_strikes": "मामला असफल · तीन गलत जवाब",
+        "prompt_answer": "एक खंड चुनें, फिर उत्तर की पुष्टि करें।",
+        "prompt_search": "तलाशी के लिए अनदेखा खंड चुनें।"
       }
     },
     "pt": {
       "display_name": "MicroMacro: Cidade do Crime",
       "short_description": "Busque pistas em uma grade da cidade e responda três perguntas para resolver o crime em equipe, antes que as buscas acabem.",
       "game_logic_rules": "MicroMacro: Cidade do Crime é um jogo cooperativo para 2 a 4 jogadores. Um crime tem três perguntas para responder, e as respostas estão escondidas em uma grade de 5 por 5 da cidade, junto com duas pistas por pergunta: uma pista de linha que revela a linha da resposta, e uma pista de coluna que revela sua coluna. Os jogadores jogam em turnos: no seu turno, busque em um local para revelar o que está escondido ali, ou responda à pergunta atual nomeando um local. Uma resposta correta avança para a próxima pergunta. Uma resposta errada é um erro; três erros encerram o caso em fracasso. Você tem 20 buscas no total; se elas acabarem antes da terceira pergunta ser respondida, o caso fracassa. Responda às três perguntas para resolver o caso e vencer. Esta versão BuildPlay é um único caso independente, não o mapa gigante de pôster do jogo de tabuleiro.",
-      "game_ui_rules": "Uma grade de 5 por 5 de locais da cidade. Toque em um local para buscá-lo: locais vazios ficam cinzentos, uma pista de linha é âmbar, uma pista de coluna é verde-azulada e a cena do crime é vermelha. Use os botões Buscar e Responder para escolher o que um toque faz. O painel de pistas mostra o que as pistas de cada pergunta revelaram. Os erros e as buscas restantes aparecem acima da grade.",
+      "game_ui_rules": "No modo Busca, toque numa casa ainda não revistada para revelar o conteúdo. O número de cada pista ou cena indica a sua pergunta. Um ponto dourado marca as casas que correspondem às pistas de linha ou coluna da pergunta atual. Para responder, escolha Responder, selecione uma casa e confirme as coordenadas.",
       "tutorial_strings": {
         "A row clue tells you the row of the answer, and a column clue tells you its column.": "Uma pista de linha indica a linha da resposta, e uma pista de coluna indica sua coluna.",
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "Responda à pergunta tocando em um local quando tiver certeza. Três respostas erradas encerram o caso.",
@@ -3614,14 +3777,21 @@
         "waiting_platform": "Aguardando a plataforma…",
         "your_move": "Sua vez, {name}.",
         "wins": "{name} vence",
-        "tie": "Empate"
+        "tie": "Empate",
+        "answer_correct": "Certo · Linha {row}, coluna {column}",
+        "answer_wrong": "Erro · Linha {row}, coluna {column}",
+        "confirm_answer": "Confirmar linha {row}, coluna {column}",
+        "failed_searches": "Caso perdido · Sem buscas",
+        "failed_strikes": "Caso perdido · Três erros",
+        "prompt_answer": "Escolha uma casa e confirme.",
+        "prompt_search": "Toque numa casa por vasculhar."
       }
     },
     "zh": {
       "display_name": "MicroMacro：罪案之城",
       "short_description": "在城市网格中搜索线索，回答三个问题，合力侦破罪案——在搜索次数用完之前完成。",
       "game_logic_rules": "MicroMacro：罪案之城是一款 2 至 4 名玩家的合作游戏。一桩罪案有三个问题需要回答，答案隐藏在 5 乘 5 的城市网格中，每个问题还有两条线索：行线索会揭示答案所在的行，列线索会揭示答案所在的列。玩家轮流行动：轮到你时，搜索一个位置以揭示隐藏在那里的东西，或通过指认一个位置来回答当前问题。答对进入下一个问题；答错记一次失误，三次失误则案件失败。你总共只有 20 次搜索机会；如果在回答第三个问题之前用完，案件即告失败。答对全部三个问题即可破案获胜。本 BuildPlay 版本为一个独立案件，而非桌游中的巨幅海报地图。",
-      "game_ui_rules": "5 乘 5 的城市位置网格。点击一个位置进行搜索：空位置保持灰色，行线索为琥珀色，列线索为青色，犯罪现场为红色。使用“搜索”和“作答”按钮选择点击的作用。线索面板会显示每条线索已经揭示的内容。失误次数和剩余搜索次数显示在网格上方。",
+      "game_ui_rules": "在搜查模式下，点击未搜查的街区，查看其中的内容。每条线索或场景上的数字表示对应题目。金点标出符合当前题目行或列线索的街区。要作答，请选择作答，再选一个街区并确认坐标。",
       "tutorial_strings": {
         "A row clue tells you the row of the answer, and a column clue tells you its column.": "行线索会告诉你答案所在的行，列线索会告诉你答案所在的列。",
         "Answer the question by tapping a location when you are sure. Three wrong answers end the case.": "确定后，点击一个位置来回答问题。三次答错即告结案失败。",
@@ -3661,7 +3831,14 @@
         "waiting_platform": "正在等待平台…",
         "your_move": "轮到你了，{name}。",
         "wins": "{name} 获胜",
-        "tie": "平局"
+        "tie": "平局",
+        "answer_correct": "正确 · 第 {row} 行、第 {column} 列",
+        "answer_wrong": "答错 · 第 {row} 行、第 {column} 列",
+        "confirm_answer": "确认第 {row} 行、第 {column} 列",
+        "failed_searches": "案件失败 · 搜查次数用尽",
+        "failed_strikes": "案件失败 · 三次答错",
+        "prompt_answer": "选择街区，再确认答案。",
+        "prompt_search": "点击未搜查的街区。"
       }
     }
   },
@@ -3670,8 +3847,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 680,
-      "height": 805
+      "width": 500,
+      "height": 778
     },
     "boards": [
       {
@@ -3679,158 +3856,108 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 680,
-        "height": 805,
+        "width": 500,
+        "height": 778,
         "color": "#34434d",
         "line_color": "#34434d"
-      },
-      {
-        "id": "paper",
-        "kind": "zone",
-        "x": 13,
-        "y": 143,
-        "width": 654,
-        "height": 525,
-        "color": "#536576",
-        "line_color": "#a69477"
       }
     ],
     "piece_types": {
-      "place": {
-        "shape": "rect",
-        "width": 104,
-        "height": 66,
-        "color": "#9c8877",
-        "font_size": 19,
-        "text_color": "#2c3544"
-      },
-      "place_active": {
-        "shape": "rect",
-        "width": 112,
-        "height": 71,
-        "color": "#9fceb5",
-        "font_size": 19,
-        "text_color": "#2c3544"
-      },
-      "place_flag": {
-        "shape": "rect",
-        "width": 104,
-        "height": 66,
-        "color": "#d6ad75",
-        "font_size": 19,
-        "text_color": "#2c3544"
-      },
-      "suspect": {
-        "shape": "rect",
-        "width": 150,
-        "height": 94,
-        "color": "#ddcfac",
-        "font_size": 19,
-        "text_color": "#2c3544"
-      },
-      "suspect_active": {
-        "shape": "rect",
-        "width": 150,
-        "height": 94,
-        "color": "#a7cfba",
-        "font_size": 19,
-        "text_color": "#2c3544"
-      },
-      "suspect_cleared": {
-        "shape": "rect",
-        "width": 150,
-        "height": 94,
-        "color": "#c5bab2",
-        "font_size": 19,
-        "text_color": "#2c3544"
-      },
-      "city_light": {
-        "shape": "rect",
-        "width": 87,
-        "height": 87,
-        "color": "#a4b5ad",
-        "font_size": 25,
-        "text_color": "#2c3544"
-      },
-      "city_dark": {
-        "shape": "rect",
-        "width": 87,
-        "height": 87,
-        "color": "#829ea7",
-        "font_size": 25,
-        "text_color": "#2c3544"
-      },
-      "area_hint": {
-        "shape": "rect",
-        "width": 87,
-        "height": 87,
-        "color": "#dae4b5",
-        "font_size": 25,
-        "text_color": "#2c3544"
-      },
       "empty": {
         "shape": "rect",
-        "width": 87,
-        "height": 87,
+        "width": 86,
+        "height": 84,
         "color": "#7d8a91",
         "font_size": 25,
         "text_color": "#2c3544"
       },
       "evidence_0": {
         "shape": "rect",
-        "width": 87,
-        "height": 87,
+        "width": 86,
+        "height": 84,
         "color": "#d9cc9f",
         "font_size": 28,
         "text_color": "#2c3544"
       },
       "evidence_1": {
         "shape": "rect",
-        "width": 87,
-        "height": 87,
+        "width": 86,
+        "height": 84,
         "color": "#bacbe0",
         "font_size": 28,
         "text_color": "#2c3544"
       },
       "evidence_2": {
         "shape": "rect",
-        "width": 87,
-        "height": 87,
+        "width": 86,
+        "height": 84,
         "color": "#eac59f",
         "font_size": 28,
         "text_color": "#2c3544"
       },
-      "seat_0": {
-        "shape": "circle",
-        "width": 27,
-        "height": 27,
-        "color": "#eda8ab",
-        "font_size": 17,
-        "text_color": "#2c3544"
+      "answer_tile": {
+        "color": "#a5d4c2",
+        "font_size": 25,
+        "height": 84,
+        "shape": "rect",
+        "text_color": "#162630",
+        "width": 86
       },
-      "seat_1": {
-        "shape": "circle",
-        "width": 27,
-        "height": 27,
-        "color": "#b5c9f0",
-        "font_size": 17,
-        "text_color": "#2c3544"
+      "confirm": {
+        "color": "#ffe0a1",
+        "font_size": 23,
+        "height": 46,
+        "shape": "rect",
+        "text_color": "#162630",
+        "width": 464
       },
-      "seat_2": {
-        "shape": "circle",
-        "width": 27,
-        "height": 27,
-        "color": "#f6d68c",
-        "font_size": 17,
-        "text_color": "#2c3544"
+      "current_mode": {
+        "color": "#bfe4d6",
+        "font_size": 25,
+        "height": 47,
+        "shape": "rect",
+        "text_color": "#162630",
+        "width": 224
       },
-      "seat_3": {
+      "idle_tile": {
+        "color": "#718994",
+        "font_size": 25,
+        "height": 84,
+        "shape": "rect",
+        "text_color": "#162630",
+        "width": 86
+      },
+      "lead": {
+        "color": "#ffc453",
+        "font_size": 25,
+        "height": 12,
         "shape": "circle",
-        "width": 27,
-        "height": 27,
-        "color": "#add6be",
-        "font_size": 17,
-        "text_color": "#2c3544"
+        "text_color": "#162630",
+        "width": 12
+      },
+      "other_mode": {
+        "color": "#586d79",
+        "font_size": 25,
+        "height": 47,
+        "shape": "rect",
+        "text_color": "#fff3dd",
+        "width": 224
+      },
+      "recent": {
+        "color": "#205168",
+        "font_size": 25,
+        "height": 12,
+        "shape": "circle",
+        "text_color": "#162630",
+        "width": 12
+      },
+      "search_tile": {
+        "color": "#c0d6dc",
+        "font_size": 25,
+        "height": 84,
+        "shape": "rect",
+        "text_color": "#162630",
+        "width": 86
       }
     },
     "strings": {
@@ -3865,8 +3992,15 @@
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_location_was_already_searched": "that location was already searched",
       "wins": "{name} wins",
-      "tie": "Draw"
+      "tie": "Draw",
+      "answer_correct": "Correct · Row {row}, column {column}",
+      "answer_wrong": "Strike · Row {row}, column {column}",
+      "confirm_answer": "Confirm row {row}, column {column}",
+      "failed_searches": "Case failed · No searches left",
+      "failed_strikes": "Case failed · Three strikes",
+      "prompt_answer": "Choose a block, then confirm your answer.",
+      "prompt_search": "Tap an unsearched block to search."
     },
-    "ui_code": "const BOARD = {\"kind\": \"micromacro\", \"coords\": [], \"adj\": [], \"links\": []};\nconst WORDS = {\"title\": \"MicroMacro: Crime City\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"case_solved\": \"Case solved! The team wins!\", \"case_failed\": \"Case failed.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"{name}\", \"mode_search\": \"Search\", \"mode_answer\": \"Answer\", \"strikes\": \"Strikes: {count} of 3\", \"searches_left\": \"Searches left: {count}\", \"current_question\": \"Question {number} of 3\", \"question_line\": \"Question {number}: row {row}, column {column}\", \"unknown\": \"?\", \"legend_unsearched\": \"Not searched\", \"legend_empty\": \"Nothing here\", \"legend_row_clue\": \"Row clue\", \"legend_col_clue\": \"Column clue\", \"legend_answer\": \"Crime scene\", \"cell_unsearched\": \"Row {row}, column {column}: not searched\", \"cell_empty\": \"Row {row}, column {column}: nothing here\", \"cell_row_clue\": \"Row {row}, column {column}: row clue for question {question}\", \"cell_col_clue\": \"Row {row}, column {column}: column clue for question {question}\", \"cell_answer\": \"Row {row}, column {column}: crime scene for question {question}\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_search_or_an_answer_from_0_to_24\": \"send a search or an answer from 0 to 24\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_location_was_already_searched\": \"that location was already searched\", \"wins\": \"{name} wins\", \"tie\": \"Draw\"};\n\nfunction mapBoard(ctx,locations,nodes,canMove,move,flag=()=>false){\n  const {label,piece,hit,scene}=ctx;\n  const links=BOARD.links;\n  const coords=BOARD.coords;\n  for(const [i,j] of links){\n    const [a,b]=[coords[i],coords[j]];\n    scene.paths.push({id:'road_'+i+'_'+j,points:[{x:a[0],y:a[1]},{x:b[0],y:b[1]}],color:'#b19772',width:4});\n  }\n  for(const [i,name] of locations.entries()){\n    const [x,y]=coords[i],enabled=canMove(i);\n    const occupants=nodes.filter(token=>token.loc===i);\n    piece('loc_'+i,enabled?'place_active':flag(i)?'place_flag':'place',x,y);\n    label('loc_name_'+i,Array.from(name).slice(0,22).join(''),x-57,y+43,15);\n    occupants.forEach((token,j)=>{\n      const delta=(j-(occupants.length-1)/2)*20;\n      piece('pawn_'+token.id,token.kind,x+delta,y,token.text);\n    });\n    if(enabled)hit('route_'+i,x,y,116,70,name,move(i));\n  }\n}\n\nfunction cluedo(ctx){\n  const {v,t,names,active,label,button}=ctx;\n  const namesFor=v.card_names;\n  const rooms=namesFor.slice(12);\n  const phase=v.phase;\n  const occupants=v.positions.flatMap((loc,i)=>v.eliminated[i]?[]:[{id:i,kind:'seat_'+i,loc,text:String(i+1)}]);\n  mapBoard(ctx,rooms,occupants,i=>active&&v.reachable.includes(i),i=>({move_to:i}));\n  label('die',t('roll_label',{roll:v.roll}),24,105,19);\n  if(active)label('phase',t(phase+'_turn'),24,135,16);\n  names.forEach((name,i)=>label('seat_name_'+i,(i+1)+' · '+name,24+i*161,172,16,v.eliminated[i]?'#c0b0b7':'#ffe1a4'));\n  if(v.your_hand_labels.length){\n    label('hand',t('your_hand')+' · '+v.your_hand_labels.slice(0,5).join('  /  '),24,623,16);\n    if(v.your_hand_labels.length>5)label('extra_hand',v.your_hand_labels.slice(5).join('  /  '),24,644,16);\n  }\n  const evidence=v.shown_to_you.slice(-3);\n  evidence.forEach((rec,i)=>label('shown_'+i,t('shown_line',{by:names[rec.by],card:namesFor[rec.card]}),24,665+i*27,17));\n  const suggestion=v.suggestions[v.suggestions.length - 1];\n  if(suggestion){\n    const {seat,suspect,weapon,room,shown_by}=suggestion;\n    label('suggestion',t('suggestion_line',{name:names[seat],suspect:namesFor[suspect],weapon:namesFor[weapon],\n      room:namesFor[room],result:shown_by==null?t('shown_none'):t('shown_by',{by:names[shown_by]})}),24,755,15);\n  }\n  if(!active)return;\n  if(phase==='move')button('accuse_start',t('accuse_button'),{accuse_start:true});\n  else {\n    const base=v.acc.suspect==null?0:v.acc.weapon==null?6:12;\n    const count=base===12?9:6;\n    for(let i=0;i<count;i++)button('pick_'+i,namesFor[base+i],{pick:i});\n    if(phase==='suggest'&&v.acc.suspect==null)button('skip',t('end_turn'),{skip:true});\n  }\n}\n\nfunction abbey(ctx){\n  const {v,t,names,active,actor,tap,local,label,button,piece,hit}=ctx;\n  const current=v.positions[actor];\n  if(active&&['find_move','find_question','find_accuse'].includes(tap))local.mode=tap.slice(5);\n  const rooms=BOARD.coords.map((_,i)=>t('room_'+i));\n  const occupants=v.positions.flatMap((loc,i)=>v.eliminated[i]?[]:[{id:i,kind:'seat_'+i,loc,text:String(i+1)}]);\n  mapBoard(ctx,rooms,occupants,i=>active&&local.mode==='move'&&BOARD.adj[current].includes(i),i=>({action:'move',room:i}));\n  label('round',t('round_label',{round:v.round,total:20}),24,104,19);\n  names.forEach((name,i)=>label('member_'+i,(i+1)+' · '+name+'  /  '+v.strikes[i],24+i*163,139,16));\n  const trait=(attr,value)=>attr===0?t('order_'+value):t(attr===1?value?'beard_yes':'beard_no':value?'build_thin':'build_fat');\n  const clue=v.clues[v.clues.length - 1];\n  if(clue)label('latest',t('clue_reveal',{monk:t('monk_'+clue.monk),\n    attr:t('attr_'+['order','beard','build'][clue.attr]),value:trait(clue.attr,clue.value)}),24,507,17);\n  if(v.murderer>=0)label('culprit',t('murderer_revealed',{monk:t('monk_'+v.murderer)}),24,540,18);\n  for(const [i,monk] of v.monks.entries()){\n    const x=99+i%4*164,y=597+Math.floor(i/4)*112;\n    const action=local.mode==='accuse'&&!v.cleared[i]?'accuse':\n      local.mode==='question'&&monk.room===current&&!v.questioned[i]?'question':null;\n    const matches=!v.cleared[i]&&v.clues.every(c=>monk[['order','beard','build'][c.attr]]===c.value);\n    piece('monk_'+i,active&&action?'suspect_active':matches?'suspect':'suspect_cleared',x,y);\n    label('monk_name_'+i,t('monk_'+i),x-65,y-37,16,matches?'#2f3d45':'#5b5e62');\n    label('monk_order_'+i,trait(0,monk.order),x-65,y-12,14,'#35434a');\n    label('monk_look_'+i,trait(1,monk.beard)+' / '+trait(2,monk.build),x-65,y+10,12,'#35434a');\n    label('monk_room_'+i,rooms[monk.room],x-65,y+29,12,'#35434a');\n    if(active&&action)hit('monk_'+action+'_'+i,x,y,147,92,t('monk_'+i),{action,monk:i});\n  }\n  if(active){\n    for(const mode of ['move','question','accuse'])button('find_'+mode,t('mode_'+mode));\n    label('hint',t('hint_'+local.mode),24,772,17);\n  }\n}\n\nfunction dracula(ctx){\n  const {v,t,names,active,actor,label}=ctx;\n  const cities=BOARD.coords.map((_,i)=>t('city_'+i));\n  const source=actor===0?v.dracula:v.hunters[actor-1];\n  const tokens=v.hunters.map((loc,i)=>({id:i+1,kind:'seat_'+(i+1),loc,text:String(i+1)}));\n  if(v.dracula>=0)tokens.push({id:0,kind:'seat_0',loc:v.dracula,text:'◈'});\n  mapBoard(ctx,cities,tokens,i=>active&&(source===i||BOARD.adj[source].includes(i)),i=>({city:i}),i=>v.trail.includes(i));\n  label('round',t('round_label',{round:v.round,total:12}),24,103,19);\n  label('trail',v.trail.length?t('trail_label',{trail:v.trail.map(i=>cities[i]).join(' → ')}):t('trail_empty'),24,134,16);\n  for(const [i,name] of names.entries()){\n    const city=i===0?v.dracula:v.hunters[i-1];\n    const role=t(i===0?'role_dracula':'role_hunter');\n    label('hunter_'+i,city===-1?name+' · '+role:t('player_line',{name,role,city:cities[city]}),24+(i%2)*327,655+Math.floor(i/2)*32,16);\n  }\n  if(active)label('hint',t('tap_hint'),24,745,17);\n}\n\nfunction baker(ctx){\n  const {v,t,names,actor,active,tap,local,label,button}=ctx;\n  const locations=BOARD.coords.map((_,i)=>t('loc_'+i));\n  const canAccuse=active&&v.positions[actor]===0;\n  if(tap==='deduce_start'&&canAccuse)local.mode='accuse';\n  if(tap==='deduce_clear'){local.mode='move';local.picks=[];}\n  const picked=/^deduce_pick_(\\d+)$/.exec(tap);\n  if(canAccuse&&picked&&local.mode==='accuse'&&local.picks.length<3)local.picks=[...local.picks,+picked[1]];\n  const tokens=v.positions.flatMap((loc,i)=>v.eliminated[i]?[]:[{id:i,kind:'seat_'+i,loc,text:String(i+1)}]);\n  const found=new Set(v.foundClues.map(item=>item.location));\n  mapBoard(ctx,locations,tokens,i=>active&&local.mode==='move'&&BOARD.adj[v.positions[actor]].includes(i),\n    i=>({action:'move',to:i}),i=>found.has(i));\n  label('moves',t('moves_label',{count:v.moves}),24,104,18);\n  names.forEach((name,i)=>label('investigator_'+i,\n    v.eliminated[i]?t('player_out',{name}):t('player_line',{name,strikes:v.strikes[i],location:locations[v.positions[i]]}),\n    24+i%2*325,134+Math.floor(i/2)*27,15));\n  const facts=['culprit','weapon','motive'];\n  const values=['suspect','weapon','motive'];\n  for(const [i,c] of v.foundClues.entries()){\n    const which=c.kind%3, name=values[which];\n    const clue=t('clue_'+facts[which]+'_'+(c.kind<3?'not':'is'),{[name]:t(name+'_'+c.value)});\n    label('clue_'+i,t('clue_line',{location:locations[c.location],clue}),24,648+i*23,15);\n  }\n  if(v.solution)label('solution',t('solution_line',{culprit:t('suspect_'+v.solution.culprit),\n    weapon:t('weapon_'+v.solution.weapon),motive:t('motive_'+v.solution.motive)}),24,874,18);\n  if(canAccuse&&local.mode==='move')button('deduce_start',t('accuse_title'));\n  if(canAccuse&&local.mode==='accuse'){\n    const n=local.picks.length;\n    if(n<3){\n      for(let i=0;i<(n===0?6:4);i++)button('deduce_pick_'+i,t(values[n]+'_'+i));\n    }else{\n      const [culprit,weapon,motive]=local.picks;\n      button('deduce_submit',t('accuse_button'),{action:'accuse',culprit,weapon,motive});\n    }\n    if(n)label('selected',local.picks.map((value,i)=>t(values[i]+'_'+value)).join(' · '),24,874,17);\n    button('deduce_clear','×');\n  }\n}\n\nfunction micro(ctx){\n  const {v,t,names,active,tap,local,label,piece,hit,button}=ctx;\n  if(tap==='micro_search'||tap==='micro_answer')local.mode=tap.slice(6);\n  const selected=local.mode==='answer'?'answer':'search';\n  const [foundRow,foundCol]=v.clues[v.question]??[-1,-1];\n  label('question',t('current_question',{number:Math.min(3,v.question+1)}),23,105,21);\n  label('searches',t('searches_left',{count:v.searchesLeft}),317,109,17);\n  label('misses',t('strikes',{count:v.strikes}),508,109,17);\n  const marks=['≡','⋮','◆'];\n  for(let i=0;i<5;i++){\n    label('letter_'+i,String(i+1),142+i*94,160,16);\n    label('row_'+i,String(i+1),67,211+i*94,16);\n  }\n  for(const [i,value] of v.grid.entries()){\n    const r=Math.floor(i/5),c=i%5;\n    const x=151+c*94,y=227+r*94;\n    const group=value<0?-1:value===9?3:Math.floor(value/3);\n    const revealed=group>=0&&group<=2;\n    const marked=(foundRow===-1||foundRow===r)&&(foundCol===-1||foundCol===c)&&(foundRow>=0||foundCol>=0);\n    piece('cell_'+i,revealed?'evidence_'+group:group===3?'empty':marked?'area_hint':(r+c)%2?'city_light':'city_dark',x,y,\n      revealed?marks[group]+' '+(value%3+1):group===3?'·':'');\n    const key=['cell_row_clue','cell_col_clue','cell_answer','cell_empty'][group]??'cell_unsearched';\n    if(active&&(selected==='answer'||value<0))hit(selected+'_'+i,x,y,88,88,\n      t(key,{row:r+1,column:c+1,question:value%3+1}),{[selected]:i});\n  }\n  v.clues.forEach(([row,col],i)=>label('clue_'+i,t('question_line',{\n    number:i+1,row:row>=0?row+1:t('unknown'),column:col>=0?col+1:t('unknown')}),24,700+i*29,17));\n  if(active){\n    if(selected!=='search')button('micro_search',t('mode_search'));\n    if(selected!=='answer')button('micro_answer',t('mode_answer'));\n  }\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const names=state.players.map(p=>Array.from(p.name).slice(0,14).join(''));\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,arg)=>args[arg]??'');\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,mode:'move',picks:[]};\n    const scene={pieces:[],targets:[],controls:[],labels:[],paths:[]},moves=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fbebd3')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,position:{x,y},board:'main',actions:[]});\n    const hit=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)moves.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,kind:'button',label});\n      if(move)moves.set(id,move);\n    };\n    const game=BOARD.kind;\n    const suspicion=game==='cluedo',cooperative=game==='micromacro';\n    const winning=v.winners??(v.winner==null?[]:[v.winner]);\n    let terminal;\n    if(suspicion){\n      terminal=v.draw?t('tie'):v.last_accusation?.right?t('won_line',{name:names[v.winner],suspect:v.card_names[v.solution?.[0]],\n        weapon:v.card_names[v.solution?.[1]],room:v.card_names[v.solution?.[2]]}):t('wins',{name:names[v.winner]});\n    }else if(game==='fury_of_dracula'){\n      terminal=v.caught?t('status_caught',{city:t('city_'+v.dracula)}):t('status_matured',{rounds:12});\n    }else if(cooperative)terminal=t(winning.length?'case_solved':'case_failed');\n    else terminal=winning.length===1?t('wins',{name:names[winning[0]]}):t('tie');\n    const args={name:names[turn],names:names[turn]};\n    const status=state.status==='over'?terminal:active?suspicion?names[turn]:t('your_move',args):\n      t(suspicion?'waiting':game==='fury_of_dracula'&&turn===0?'status_dracula_turn':'waiting_for',args);\n    label('title',t('title'),24,14,35);\n    label('status',status,24,62,20,'#f3cf8f');\n    const render={cluedo,mystery_of_the_abbey:abbey,fury_of_dracula:dracula,baker_street:baker,micromacro:micro};\n    render[game]({v,state,t,names,actor,active,tap,local,scene,label,piece,hit,button});\n    const move=active?moves.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"case_failed\": \"Case failed.\", \"case_solved\": \"Case solved! The team wins!\", \"cell_answer\": \"Row {row}, column {column}: crime scene for question {question}\", \"cell_col_clue\": \"Row {row}, column {column}: column clue for question {question}\", \"cell_empty\": \"Row {row}, column {column}: nothing here\", \"cell_row_clue\": \"Row {row}, column {column}: row clue for question {question}\", \"cell_unsearched\": \"Row {row}, column {column}: not searched\", \"current_question\": \"Question {number} of 3\", \"legend_answer\": \"Crime scene\", \"legend_col_clue\": \"Column clue\", \"legend_empty\": \"Nothing here\", \"legend_row_clue\": \"Row clue\", \"legend_unsearched\": \"Not searched\", \"mode_answer\": \"Answer\", \"mode_search\": \"Search\", \"player_label\": \"{name}\", \"question_line\": \"Question {number}: row {row}, column {column}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"searches_left\": \"Searches left: {count}\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_search_or_an_answer_from_0_to_24\": \"send a search or an answer from 0 to 24\", \"server_that_location_was_already_searched\": \"that location was already searched\", \"server_the_game_is_over\": \"the game is over\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"strikes\": \"Strikes: {count} of 3\", \"tie\": \"Draw\", \"title\": \"MicroMacro: Crime City\", \"unknown\": \"?\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins\", \"your_move\": \"Your move, {name}.\", \"prompt_search\": \"Tap an unsearched block to search.\", \"prompt_answer\": \"Choose a block, then confirm your answer.\", \"confirm_answer\": \"Confirm row {row}, column {column}\", \"answer_correct\": \"Correct · Row {row}, column {column}\", \"answer_wrong\": \"Strike · Row {row}, column {column}\", \"failed_strikes\": \"Case failed · Three strikes\", \"failed_searches\": \"Case failed · No searches left\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const turn = state.turn_of_player_indices?.[0];\n    const actor = state.acting_for_player_index;\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay && actor != null && actor === turn;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const tap = event?.type === 'tap' ? event.id : '';\n    const key = state.move_count + ':' + actor;\n    const local = active && previous?.key === key ? {...previous} : {key, mode: 'search', selected: null};\n    const scene = {pieces: [], targets: [], labels: []};\n    let move;\n\n    const label = (id, text, x, y, font_size = 20, color = '#fbebd3') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, props = {}) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, ...props});\n    const target = (id, x, y, width, height, aria_label) =>\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    const point = index => ({row: Math.floor(index / 5) + 1, column: index % 5 + 1});\n    const evidence = value => value < 0 ? -1 : Math.floor(value / 3);\n    const cellText = (index, value) => t(\n      ['cell_row_clue', 'cell_col_clue', 'cell_answer', 'cell_empty'][evidence(value)] ?? 'cell_unsearched',\n      {...point(index), question: value % 3 + 1});\n\n    if (active) {\n      if (tap === 'mode_search' || tap === 'mode_answer') {\n        local.mode = tap === 'mode_search' ? 'search' : 'answer';\n        local.selected = null;\n      }\n      const picked = /^pick_(\\d+)$/.exec(tap);\n      if (picked) {\n        const location = Number(picked[1]);\n        if (location < view.grid.length) {\n          if (local.mode === 'answer') {\n            local.selected = local.selected === location ? null : location;\n          } else if (view.grid[location] < 0) {\n            move = {search: location};\n          }\n        }\n      }\n      if (tap === 'confirm' && local.mode === 'answer' && local.selected != null) {\n        move = {answer: local.selected};\n        local.selected = null;\n        local.mode = 'search';\n      }\n    }\n\n    const name = Array.from(state.players[turn]?.name ?? '').slice(0, 20).join('');\n    const terminal = view.winners.length ? 'case_solved' : view.strikes >= 3 ? 'failed_strikes' : 'failed_searches';\n    const status = over ? t(terminal) : state.replay ? t('replay', state.replay) :\n      t(active ? 'your_move' : 'waiting_for', {name, names: name});\n    label('status', status, 18, 17, 24, '#ffe0a1');\n    if (!view.winners.length) {\n      label('question', t('current_question', {number: view.question + 1}), 18, 54, 19);\n    }\n    label('searches', t('searches_left', {count: view.searchesLeft}), 178, 54, 18);\n    label('strikes', t('strikes', {count: view.strikes}), 365, 54, 18);\n\n    if (active) {\n      for (const [mode, x] of [['search', 132], ['answer', 368]]) {\n        const id = 'mode_' + mode;\n        const text = t(id);\n        piece('button_' + mode, local.mode === mode ? 'current_mode' : 'other_mode', x, 104, {text});\n        target(id, x, 104, 224, 48, text);\n      }\n    }\n\n    const last = view.last_action;\n    if (last) {\n      const feedback = last.kind === 'search'\n        ? cellText(last.location, view.grid[last.location])\n        : t(last.kind === 'correct' ? 'answer_correct' : 'answer_wrong', point(last.location));\n      label('feedback', feedback, 18, active ? 141 : 101, 19, '#ffe0a1');\n    }\n\n    if (active && local.selected != null) {\n      const text = t('confirm_answer', point(local.selected));\n      piece('confirm_button', 'confirm', 250, 191, {text});\n      target('confirm', 250, 191, 464, 48, text);\n    } else if (active) {\n      label('prompt', t(local.mode === 'search' ? 'prompt_search' : 'prompt_answer'), 18, 179);\n    }\n\n    const [foundRow, foundCol] = view.clues[view.question] ?? [-1, -1];\n    for (let i = 0; i < 5; i++) {\n      label('column_' + i, String(i + 1), 74 + i * 92, 223, 17);\n      label('row_' + i, String(i + 1), 10, 274 + i * 90, 17);\n    }\n    for (const [index, value] of view.grid.entries()) {\n      const row = Math.floor(index / 5), column = index % 5;\n      const x = 80 + column * 92, y = 284 + row * 90;\n      const group = evidence(value);\n      const selectable = active && (local.mode === 'answer' || value < 0);\n      const leads = (foundRow >= 0 || foundCol >= 0) &&\n        (foundRow < 0 || foundRow === row) && (foundCol < 0 || foundCol === column);\n      const type = group >= 0 ? ['evidence_0', 'evidence_1', 'evidence_2', 'empty'][group] :\n        selectable ? (local.mode === 'answer' ? 'answer_tile' : 'search_tile') : 'idle_tile';\n      const aria_label = cellText(index, value);\n      const text = group >= 0 && group < 3 ? ['≡', '⋮', '◆'][group] + ' ' + (value % 3 + 1) :\n        group === 3 ? '·' : selectable ? '?' : '';\n      piece('cell_' + index, type, x, y, {text, aria_label, selected: local.selected === index});\n      if (leads) piece('lead_' + index, 'lead', x - 29, y - 29);\n      if (last?.location === index) piece('recent_' + index, 'recent', x + 29, y - 29);\n      if (selectable) target('pick_' + index, x, y, 88, 86, aria_label);\n    }\n\n    label('row_key', '≡  ' + t('legend_row_clue'), 18, 645, 18);\n    label('column_key', '⋮  ' + t('legend_col_clue'), 254, 645, 18);\n    label('scene_key', '◆  ' + t('legend_answer'), 18, 668, 18);\n    label('empty_key', '·  ' + t('legend_empty'), 254, 668, 18);\n    for (const [index, [row, column]] of view.clues.entries()) {\n      label('clue_' + index, t('question_line', {\n        number: index + 1, row: row >= 0 ? row + 1 : t('unknown'), column: column >= 0 ? column + 1 : t('unknown'),\n      }), 18, 697 + index * 26, 19, view.question === index ? '#ffe0a1' : '#e1e8eb');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }
