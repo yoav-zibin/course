@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Brusquembille v2
+
+Export [pinned v1](https://buildplay.fun/games/543f7905-0b8c-4094-9336-f7f3a345c465/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/63e4fc665e396f0888da7e86c4245a71fdf3f793/games/declarative/brusquembille.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Keep the JavaScript
+verbatim. Apply [brusquembille-v1.patch](brusquembille-v1.patch) with
+`patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/brusquembille.json) with
+`python3 tools/build_archived_trick_games.py brusquembille`.
+
+BuildPlay uses the two-player, one-deal card-points game, with free choice of
+card, winner-first draws and a draw at 60–60. Parlett describes the related
+two-player game with side payments. The board shows the stock, the last
+trick and its points, and both final scores. The shuffle uses the match seed
+so rematches between the same players can have different deals.
+[The Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=364)
+
 ### 4 player chess, Ninety-Nine, Sniff, Bergen
 
 - **4 player chess v8.** Export [version 7](https://buildplay.fun/games/9ec4c247-3a06-4099-a529-7912e53f31fa/versions/7) as `server.js`, `unit_tests.json`.
