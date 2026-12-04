@@ -9545,3 +9545,28 @@ cards with their hit areas, and shows legal targets, cost, energy, whose turn
 it is, and the last action. Push sources require an adjacent land with room.
 Endings include a cooperative outcome and a board-level reason. Gain and
 end-turn requests reject extraneous land fields.
+
+### Chess960 v4
+
+Export the reducer from
+[pinned v3](https://buildplay.fun/games/d79ef4ac-ee55-4e88-98fe-bcfb4a59efae/versions/3)
+as `ui.js`. Apply [chess960-v3-tap-artwork.patch](chess960-v3-tap-artwork.patch)
+with `patch -p1 --fuzz=0`. The piece and marker art is passive, so taps reach
+the centered legal origin and destination targets.
+
+### Hearts v8
+
+Export the reducer from
+[pinned v7](https://buildplay.fun/games/c5ef8730-9876-4874-8a4d-0cf4065d5a9c/versions/7)
+as `ui.js`. Apply [hearts-v7-score-clearance.patch](hearts-v7-score-clearance.patch)
+with `patch -p1 --fuzz=0`. Both side-seat scores sit below the played cards.
+
+### Yahtzee v4
+
+Export the reducer, board definitions and viewport from
+[pinned v3](https://buildplay.fun/games/fa3650a5-ef8e-4688-9306-ffa270baecd5/versions/3)
+as `ui.js`, `boards.json` and `viewport.json`. Write the JSON with sorted keys,
+two-space indentation and a final newline. Apply
+[yahtzee-v3-tray-clearance.patch](yahtzee-v3-tray-clearance.patch) with
+`patch -p1 --fuzz=0`. The move history, dice, roll action and scorecard
+occupy separate rows.
