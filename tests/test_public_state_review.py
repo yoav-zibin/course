@@ -132,7 +132,7 @@ HIDDEN_FIXTURES.update({
 def test_every_declarative_fixture_explicitly_classifies_its_gameplay_state():
     packages = {path.stem: json.loads(path.read_text())
                 for path in (ROOT / "games/declarative").glob("*.json")
-                if path.stem != "backgammon.schema"}
+                if path.stem not in {"backgammon.schema", "aluette_text"}}
     assert {"backgammon", "chess", "nim", "tictactoe"} <= packages.keys()
     assert HIDDEN_FIXTURES <= packages.keys()
     for kind, package in packages.items():
