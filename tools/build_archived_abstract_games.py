@@ -1180,7 +1180,7 @@ def build_wythoff(package):
 
 
 def build_petteia(package):
-    localized = json.loads((PACKAGES / "petteia_strings.json").read_text())
+    localized = json.loads((PACKAGES / "locales" / "petteia_strings.json").read_text())
     for index, language in enumerate(LOCALES):
         if language == "en":
             original = package["declarative_ui"]["strings"]
