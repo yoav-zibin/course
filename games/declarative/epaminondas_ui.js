@@ -75,8 +75,9 @@ const gameUI = {
     if (over) {
       status = Number.isInteger(view.winner) ? text('board_wins', {name: player(view.winner)}) :
         text(view.draw ? 'board_draw' : 'board_finished');
-      if (Number.isInteger(view.winner)) hint = crossed[view.winner] > crossed[1 - view.winner] ?
-        'win_crossing' : 'win_blocked';
+      if (Number.isInteger(view.winner)) {
+        hint = view.winner === view.to_move ? 'win_crossing' : 'win_blocked';
+      }
       else if (view.draw) hint = 'draw_cap';
     } else if (state.status === 'ongoing' && Number.isInteger(turn)) {
       status = text('turn', {name: player(turn)});
