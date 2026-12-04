@@ -64,10 +64,10 @@ def main():
         package = json.loads(path.read_text(encoding="utf-8"))
         if kind == "geography_trivia":
             rebuild_geography(package)
-        elif kind == "general_knowledge_trivia":
+        elif kind in {"general_knowledge_trivia", "science_trivia"}:
             presentation = package["declarative_ui"]
             strings = json.dumps(presentation["strings"], ensure_ascii=False)
-            game_source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
+            game_source = (PACKAGES / "general_knowledge_trivia_ui.js").read_text(encoding="utf-8")
             presentation["ui_code"] = f"const WORDS = {strings};\n\n" + game_source
         else:
             rebuild(package, source)

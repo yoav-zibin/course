@@ -7506,6 +7506,27 @@ accepts customary Celsius notation. The board gives more room to the
 question, highlights the active player and keeps the human's answer
 feedback visible after computer turns.
 
+### Science Trivia v2
+
+Export [pinned v1](https://buildplay.fun/games/4c5810f5-62ce-45c6-b197-d67f62b47875/versions/1)
+as `server.js`, `ui.js`, `presentation.json` with the remaining portable
+UI fields, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8
+JSON and a trailing LF in each file. Apply
+[science-trivia-v1.patch](science-trivia-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/science_trivia.json) with
+`python3 tools/build_archived_quiz_games.py science_trivia`.
+
+The BuildPlay variant uses individual turns for 2–4 players, eight English
+questions each, ten points per correct answer, and a draw for tied high scores.
+The compact quiz board names the acting player in pass-and-play, shows
+answer feedback and the top score, and keeps the human's feedback visible
+after computer turns. The pupil question asks for the opening itself, and
+the temperature questions accept customary unit notation.
+[University Games' written-answer format](https://fgbradleys.com/wp-content/uploads/rules/PubTrivia-rules.pdf)
+· [National Eye Institute](https://www.nei.nih.gov/learn-about-eye-health/healthy-vision/how-eyes-work)
+· [USGS water properties](https://pubs.usgs.gov/gip/219/gip219.pdf)
+
 ### Sueca v2
 
 Export [pinned v1](https://buildplay.fun/games/8661849e-934e-4325-ba7f-64f4e8a008e8/versions/1)
