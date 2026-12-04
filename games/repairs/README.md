@@ -8275,3 +8275,24 @@ seven-move count when the side next drops to one officer. Wins and draws
 are explicit in free matches.
 [Richard Pankhurst, History and Principles of Ethiopian Chess](https://senterej.com/about/) ·
 [Senterej rules](https://senterej.com/rules/)
+
+### Game of the Generals v3
+
+Export [pinned v2](https://buildplay.fun/games/df189f8a-83ae-4e8a-9f2a-e1a396da504d/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`rules.txt` and `ui_instructions.txt` from the published text. Export
+`translations.json` without synthesized English and `tutorial.json` and
+`unit_tests.json` from the stored v2 authoring package. Normalize CRLF to LF
+and use sorted two-space UTF-8 JSON with a final LF. Apply
+[game-of-the-generals-v2.patch](game-of-the-generals-v2.patch) with
+`patch -p1 --fuzz=0`.
+
+BuildPlay randomly deploys 21 pieces per side on a nine-column, eight-row
+board. One-square orthogonal moves and hidden-rank challenges follow
+Salpakan's combat rules. The far-row flag must survive a reply if it can
+be challenged. Blocked players lose, and the match has a 300-move cap.
+The board marks legal sources, steps and challenges, shows whose turn it
+is, and identifies the last move and reason the match ended. Settled moves
+report a win or draw even in free matches.
+[Salpakan rules](https://ggsalpakan.weebly.com/rules.html) ·
+[KTH rules and variants](https://kth.diva-portal.org/smash/get/diva2%3A1795583/FULLTEXT01.pdf#page=22)
