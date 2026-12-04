@@ -8368,3 +8368,21 @@ board. The board centers each tap target, marks legal stones and destinations,
 and shows coordinates, pieces left, and the win or draw reason.
 [Pollux 9.98](https://www.cambridge.org/core/journals/classical-quarterly/article/boardgame-analogies-in-the-stele-of-moschion/47A9C906614CE216D32D37E236017287) ·
 [NESTORGAMES rulebook](https://www.nestorgames.com/rulebooks/PETTEIA_EN.pdf)
+
+### Judkins shogi v2
+
+Export [pinned v1](https://buildplay.fun/games/7b88a8af-a4a7-4fe4-9a81-5bbd5fa91cef/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui_instructions.txt` from `game_ui_rules`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[judkins-shogi-v1.patch](judkins-shogi-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/judkins_shogi.json) with
+`python3 tools/build_archived_shogi_games.py judkins_shogi`.
+
+BuildPlay uses the seven-piece, 6×6 amateur variant with captured-piece drops,
+two-rank promotion, fourfold repetition, and a 12-point agreed impasse. The
+board marks legal pieces and destinations, centers tap targets, and shows both
+hands, check, the last move, and the result.
+[Fairy-Stockfish setup](https://github.com/fairy-stockfish/Fairy-Stockfish/blob/master/src/variant.cpp) ·
+[FESA laws](https://fesa.thelifesux.com/wp-content/uploads/2024/06/FESA-rules.pdf) ·
+[Judkins variant rules](https://en.wikipedia.org/wiki/Judkins_shogi)

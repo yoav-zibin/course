@@ -7,10 +7,9 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 from build_archived_chess_family import TEXT as CHESS_TEXT
 
 STANDARD = ("", "K", "S", "G", "B", "P", "L", "R", "+P", "N", "E", "+B", "+R", "CP", "+S", "+L", "+N")
-JUDKINS = ("", "K", "G", "S", "N", "B", "R", "P", "", "", "", "", "", "+S", "+N", "+B", "+R", "+P")
 GAMES = {
     "annan_shogi": (9, 9, STANDARD), "dai_shogi": (15, 15, ()), "heian_shogi": (9, 8, STANDARD),
-    "judkins_shogi": (6, 6, JUDKINS),
+    "judkins_shogi": (6, 6, ()),
     "microshogi": (4, 5, ("", "K", "S", "G", "B", "P", "L", "R", "+P", "N")),
     "minishogi": (5, 5, ()), "sho_shogi": (9, 9, STANDARD),
 }
@@ -57,7 +56,39 @@ def build_heian_shogi(package):
     package["server_code"] = (PACKAGES / "heian_shogi_server.js").read_text(encoding="utf-8")
 
 
+def build_judkins_shogi(package):
+    presentation = package["declarative_ui"]
+    width, height = 432, 610
+    presentation["viewport"] = {"width": width, "height": height}
+    presentation["boards"] = [
+        {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+         "color": "#233238", "line_color": "#233238"},
+        {"id": "board_0", "kind": "grid", "x": 24, "y": 144, "width": 384, "height": 384,
+         "rows": 6, "columns": 6, "color": "#dfba83", "alternate_color": "#caa16d",
+         "line_color": "#765334"},
+    ]
+    presentation["piece_types"] = {
+        "black_piece": dict(piece("rect", 49, "#273638", "#fff3d2"), font_size=29),
+        "white_piece": dict(piece("rect", 49, "#fff0ce", "#273638"), font_size=29),
+        "legal": piece("rect", 58, "#174e3c"),
+        "selected": piece("rect", 62, "#24a177"),
+        "check": piece("rect", 62, "#af342a"),
+        "last_square": piece("rect", 62, "#c48e43"),
+        "hint": piece("circle", 22, "#164f3e"),
+        "capture": piece("rect", 60, "#14664a"),
+        "hand_piece": dict(piece("rect", 44, "#f8ddb0"), font_size=21),
+        "hand_legal": dict(piece("rect", 44, "#abe8c4"), font_size=21),
+        "hand_selected": dict(piece("rect", 48, "#56daab"), font_size=22),
+    }
+    words = json.dumps(presentation["strings"], ensure_ascii=False, sort_keys=True)
+    source = (PACKAGES / "judkins_shogi_ui.js").read_text(encoding="utf-8")
+    presentation["ui_code"] = f"const WORDS = {words};\n\n" + source
+
+
 def build(kind, package, source):
+    if kind == "judkins_shogi":
+        build_judkins_shogi(package)
+        return
     if kind == "dai_shogi":
         build_dai_shogi(package)
         return
@@ -70,12 +101,11 @@ def build(kind, package, source):
     left, top = (width - columns * unit) / 2, 163
     height = top + rows * unit + 119
     settings = dict(columns=columns, rows=rows, unit=unit, width=width, height=height,
-                    left=left, top=top, names=names, countedHands=kind == "judkins_shogi")
+                    left=left, top=top, names=names, countedHands=False)
     if kind == "microshogi":
         settings["reverseFaces"] = {2: 6, 3: 7, 4: 8, 5: 9}
     source_table = package["declarative_ui"]["strings"]
-    extra = {"impasse", "accept", "decline", "resign", "confirm"} if kind == "judkins_shogi" else set()
-    keys = sorted({key for key in source_table if key.startswith("server_") or key == "title"} | extra)
+    keys = sorted(key for key in source_table if key.startswith("server_") or key == "title")
     for i, locale in enumerate(LOCALES):
         prior = source_table if locale == "en" else package["translations"][locale]["client_strings"]
         strings = {key: prior[key] for key in keys}
