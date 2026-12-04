@@ -6724,3 +6724,18 @@ Use sorted two-space UTF-8 JSON and one final LF per file. Apply
 [age-of-steam-v1.patch](age-of-steam-v1.patch) with `patch -p1`. The
 [authoring package](../declarative/age_of_steam.json) includes the resulting
 board, rules, approved examples and translations.
+### Col v2
+
+Export [pinned v1](https://buildplay.fun/games/fbfd1e1f-5f6a-493c-86e8-0c6606602a79/versions/1)
+as `ui.js`, `presentation.json` without `ui_code` or `assets`, and
+`ui-instructions.txt` from `game_ui_rules`. Export `translations.json` without
+synthesized English. Use sorted two-space UTF-8 JSON and one final LF in each
+file. Apply [col-v1.patch](col-v1.patch) with `patch -p1`. Regenerate the
+[authoring package](../declarative/col.json) with
+`python3 tools/build_archived_abstract_games.py col`.
+
+[Winning Ways for Your Mathematical Plays](https://www.cs.cmu.edu/afs/cs/academic/class/15859-s05/www/lecture-notes/WinningWays2.pdf#page=19)
+describes Colin Vout's coloring game. BuildPlay uses a 5×5 square map with
+edge adjacency and Blue opening. The board centers its tap areas, marks legal
+and blocked squares, shows the latest placement when history is available, and
+explains the loss when a player runs out of legal squares.

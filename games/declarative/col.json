@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.",
-  "ui_instructions": "Tap a highlighted square to place your color.",
+  "ui_instructions": "Tap a lit square to color it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><main><h1>How to play</h1><p>Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.</p></main>",
     "text": "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses."
@@ -1614,103 +1614,85 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 466,
-      "height": 561
+      "width": 376,
+      "height": 484,
+      "camera_controls": true
     },
     "boards": [
       {
         "id": "board",
         "kind": "free",
-        "width": 466,
-        "height": 561,
+        "width": 376,
+        "height": 484,
         "x": 0,
         "y": 0,
-        "color": "#223a41",
-        "line_color": "#223a41"
-      },
-      {
-        "id": "panel",
-        "kind": "zone",
-        "width": 426,
-        "height": 426,
-        "x": 20.0,
-        "y": 79.0,
-        "color": "#304f56",
-        "line_color": "#304f56"
+        "color": "#172c33",
+        "line_color": "#172c33"
       }
     ],
     "piece_types": {
       "empty": {
         "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#223a41",
-        "font_size": 43,
-        "text_color": "#231f27"
-      },
-      "alternate": {
-        "shape": "rect",
-        "width": 73,
-        "height": 73,
-        "color": "#223a41",
-        "font_size": 43,
-        "text_color": "#231f27"
-      },
-      "socket": {
-        "shape": "circle",
-        "width": 12,
-        "height": 12,
-        "color": "#f7bc93",
-        "font_size": 7,
-        "text_color": "#231f27"
-      },
-      "first": {
-        "shape": "circle",
-        "width": 67,
-        "height": 67,
-        "color": "#a9d2fa",
-        "font_size": 40,
-        "text_color": "#231f27"
-      },
-      "second": {
-        "shape": "circle",
-        "width": 67,
-        "height": 67,
-        "color": "#f7bc93",
-        "font_size": 40,
-        "text_color": "#231f27"
+        "width": 60,
+        "height": 60,
+        "color": "#36525b",
+        "font_size": 26,
+        "text_color": "#d2e2e6"
       },
       "legal": {
         "shape": "rect",
-        "width": 79,
-        "height": 79,
-        "color": "#92ad98",
-        "font_size": 47,
+        "width": 60,
+        "height": 60,
+        "color": "#bde5d2",
+        "font_size": 26,
+        "text_color": "#203d36"
+      },
+      "recent": {
+        "shape": "rect",
+        "width": 60,
+        "height": 60,
+        "color": "#f3efab",
+        "font_size": 35,
         "text_color": "#231f27"
       },
-      "selected": {
+      "blue": {
         "shape": "rect",
-        "width": 79,
-        "height": 79,
-        "color": "#ffe4a2",
-        "font_size": 47,
-        "text_color": "#231f27"
+        "width": 51,
+        "height": 51,
+        "color": "#a9d2fa",
+        "font_size": 32,
+        "text_color": "#193749"
+      },
+      "orange": {
+        "shape": "rect",
+        "width": 51,
+        "height": 51,
+        "color": "#f7bc93",
+        "font_size": 32,
+        "text_color": "#502a19"
       }
     },
     "strings": {
+      "board_finished": "Game over",
+      "board_turn": "Your move",
+      "board_wait": "Waiting for {name}",
+      "board_wins": "{name} wins",
       "server_legal": "Choose a legal move",
       "server_over": "The game is over",
       "server_turn": "It is not your turn",
       "title": "Col",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "board_position": "Play at position {n}",
-      "board_select": "Select position {n}"
+      "blue": "Blue",
+      "orange": "Orange",
+      "place_hint": "Tap a lit square to color it.",
+      "edge_rule": "× Shares an edge with your color",
+      "no_moves": "{color} had no legal move.",
+      "paint_at": "Color {square}",
+      "painted_at": "{square} · {color}",
+      "blocked_at": "{square}, touches your color",
+      "last_at": "Last placement: {square}",
+      "history": "Move history"
     },
-    "ui_code": "const BOARD = {\"kind\": \"col\", \"columns\": 5, \"positions\": [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]], \"edges\": [], \"unit\": 82, \"left\": 69.0, \"top\": 128.0, \"height\": 561, \"line\": \"#f7bc93\", \"graph\": false, \"marks\": [\"\", \"\\u25cf\", \"\\u25c6\"]};\nconst WORDS = {\"server_legal\": \"Choose a legal move\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"title\": \"Col\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, positions, edges, unit, left, top, columns, height} = BOARD;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(state.acting_for_player_index);\n    const local = {turn: state.move_count, seat: state.acting_for_player_index, source: null};\n    const moves = active ? view.actions || view.options || [] : [];\n    const pointFor = move => move.b ?? move.to ?? move.at;\n    const sourceFor = move => {\n      const from = move.a ?? move.from;\n      return from >= 0 ? from : undefined;\n    };\n    const sources = new Set(moves.map(sourceFor));\n    sources.delete(undefined);\n    if (previous?.turn === local.turn && previous?.seat === local.seat &&\n        sources.has(previous.source)) local.source = previous.source;\n    const continuingCapture = (kind === 'felli' && Number.isInteger(view.chain) && view.chain >= 0) || (kind === 'adugo' && view.chain);\n    if (continuingCapture && sources.size === 1) local.source = sources.values().next().value;\n\n    let makeMove;\n    if (active && message.event?.type === 'tap') {\n      const id = message.event.id;\n      const matched = /^(source|to)_(\\d+)$/.exec(id);\n      if (matched?.[1] === 'source') {\n        const from = Number(matched[2]);\n        if (sources.has(from)) local.source = from === local.source ? null : from;\n      } else if (id === 'stop' || id === 'pass') {\n        makeMove = moves.find(move => move[id] === true);\n      } else if (matched) {\n        makeMove = moves.find(move => pointFor(move) === Number(matched[2]) &&\n          (sourceFor(move) ?? local.source) === local.source);\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: [], controls: []};\n    const label = (id, content, x, y, font_size = 20) =>\n      scene.labels.push({id, text: content, x, y, font_size, color: '#f7f1e2'});\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'board', position, ...(text ? {text} : {})});\n    const turn = state.turn_of_player_indices?.[0];\n    const player = index => state.players?.[index]?.name;\n    const winner = player(view.winner);\n    label('title', text('title'), 23, 18, 30);\n    if (state.status === 'over') {\n      label('status', winner ? text('board_wins', {name: winner}) : text(view.draw ? 'board_draw' : 'board_finished'), 24, 56);\n    } else if (active || player(turn)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: player(turn)}), 24, 56);\n    }\n\n    const meta = kind === 'ultimate_tic_tac_toe';\n    const layout = positions.map(([x, y]) => ({x: left + unit * x, y: top + unit * y}));\n    for (const [a, b] of edges) {\n      scene.paths.push({id: `edge_${a}_${b}`, points: [layout[a], layout[b]], color: BOARD.line, width: 3});\n    }\n    if (meta) {\n      for (let group = 0; group < 9; group++) {\n        const claimed = view.boards?.[group] || 0;\n        const type = ['subboard', 'subboard_first', 'subboard_second', 'subboard_draw'][claimed];\n        piece(`subboard_${group}`, view.forced === group ? 'subboard_forced' : type, layout[group * 9 + 4]);\n      }\n    }\n    const destinations = new Set(moves.filter(move => (sourceFor(move) ?? local.source) === local.source).map(pointFor));\n    const buildTarget = (point, source) => {\n      scene.targets.push({\n        id: `${source ? 'source' : 'to'}_${point}`, board: 'board', position: layout[point],\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, color: '#00000000',\n        aria_label: text(source ? 'board_select' : 'board_position', {n: point + 1})\n      });\n    };\n    for (const [point, pos] of layout.entries()) {\n      const value = kind === 'hare_and_hounds'\n        ? view.hounds?.includes(point) ? 1 : view.hare === point ? 2 : 0\n        : (view.board || view.cells || [])[point] || 0;\n      if (destinations.has(point) || sources.has(point)) {\n        piece(`halo_${point}`, point === local.source ? 'selected' : 'legal', pos);\n      }\n      const empty = BOARD.graph ? 'socket' : (point + Math.floor(point / columns)) % 2 ? 'alternate' : 'empty';\n      piece(`point_${point}`, value ? ['empty', 'first', 'second'][value] : empty, pos, BOARD.marks[value]);\n      if (destinations.has(point)) buildTarget(point, false);\n      if (sources.has(point)) buildTarget(point, true);\n    }\n    const reserve = kind === 'picaria' ? view.placed?.map(count => 3 - count) : view.reserve;\n    if (reserve?.some(Boolean)) {\n      label('reserve', text('board_reserve', {a: reserve[0], b: reserve[1]}), 24, height - 37);\n    } else if (kind === 'adugo' && Number.isInteger(view.captured)) {\n      label('captured', text('dogs_captured', {count: view.captured}), 24, height - 37);\n    } else if (kind === 'hare_and_hounds' && Number.isInteger(view.sideways)) {\n      label('sideways', text('board_sideways', {n: view.sideways}), 24, height - 37);\n    } else if (meta && active) {\n      label('send', text(Number.isInteger(view.forced) ? 'forced_hint' : 'free_hint'), 24, height - 37, 18);\n    }\n    for (const [id, key] of [['stop', 'stop_button'], ['pass', 'pass_button']]) {\n      if (moves.some(move => move[id])) scene.controls.push({id, kind: 'button', label: text(key)});\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"server_legal\": \"Choose a legal move\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"title\": \"Col\", \"blue\": \"Blue\", \"orange\": \"Orange\", \"place_hint\": \"Tap a lit square to color it.\", \"edge_rule\": \"× Shares an edge with your color\", \"no_moves\": \"{color} had no legal move.\", \"paint_at\": \"Color {square}\", \"painted_at\": \"{square} · {color}\", \"blocked_at\": \"{square}, touches your color\", \"last_at\": \"Last placement: {square}\", \"history\": \"Move history\"};\n\nconst SIZE = 5;\nconst CELL = 64;\nconst MARKS = ['●', '◆'];\nconst SIDES = ['blue', 'orange'];\n\nfunction lastPlacement(board, prior) {\n  if (prior?.length !== board.length) return null;\n  const changed = board.flatMap((value, cell) => value === prior[cell] ? [] : [cell]);\n  const [cell] = changed;\n  return changed.length === 1 && prior[cell] === 0 && board[cell] ? cell : null;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state;\n    const board = view.board;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g,\n      (placeholder, name) => args[name] ?? placeholder);\n    const square = cell => 'ABCDE'[cell % SIZE] + (Math.floor(cell / SIZE) + 1);\n    const scene = {pieces: [], targets: [], labels: []};\n    const label = (id, text, x, y, font_size, color = '#edf8f7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, fields = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, actions: [], ...fields});\n\n    const winner = view.winner;\n    const over = state.status === 'over' || winner != null;\n    const turn = state.turn_of_player_indices?.[0] ?? view.turn;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.turn_of_player_indices?.includes(state.acting_for_player_index);\n    const moves = new Map(active ? (view.actions || []).map(move => [move.b, move]) : []);\n    const seat = over ? winner : turn;\n    const side = SIDES[seat];\n    const fullName = state.players?.find(player => player.player_index === seat)?.name;\n    const characters = Array.from(fullName || (side ? t(side) : ''));\n    const name = characters.length > 18 ? characters.slice(0, 17).join('') + '…' : characters.join('');\n    const status = over ? side ? 'board_wins' : 'board_finished'\n      : state.replay ? 'history' : active ? 'board_turn' : side ? 'board_wait' : 'title';\n    if (side) {\n      piece('turn_mark', side, {x: 31, y: 28}, {text: MARKS[seat], scale: 0.63, aria_label: t(side)});\n    }\n    label('status', t(status, {name}), side ? 53 : 17, 15, 23);\n    if (over && side) {\n      label('hint', t('no_moves', {color: t(SIDES[1 - winner])}), 17, 52, 18);\n    } else if (active) {\n      label('hint', t('place_hint'), 17, 52, 18);\n    }\n\n    const historical = state.presentation_history?.find(entry => entry.view?.ply === view.ply - 1);\n    const prior = historical?.view.board ?? (previous?.ply === view.ply - 1 ? previous.board : null);\n    const sameBoard = previous?.ply === view.ply && board.every((value, cell) => value === previous.board[cell]);\n    const latest = prior ? lastPlacement(board, prior) : sameBoard ? previous.latest : null;\n\n    for (let index = 0; index < SIZE; index++) {\n      label('column_' + index, 'ABCDE'[index], 54 + CELL * index, 80, 15);\n      label('row_' + index, String(index + 1), 11, 120 + CELL * index, 15);\n    }\n    for (const [cell, value] of board.entries()) {\n      const position = {x: 60 + CELL * (cell % SIZE), y: 130 + CELL * Math.floor(cell / SIZE)};\n      const playable = moves.has(cell);\n      const blocked = active && !value && !playable;\n      const coordinate = square(cell);\n      piece('tile_' + cell, cell === latest ? 'recent' : playable ? 'legal' : 'empty', position,\n        playable ? {text: '•'} : blocked ? {text: '×', aria_label: t('blocked_at', {square: coordinate})} : {});\n      if (value) {\n        const owner = value - 1;\n        piece('paint_' + cell, SIDES[owner], position, {\n          text: MARKS[owner], aria_label: t('painted_at', {color: t(SIDES[owner]), square: coordinate}),\n        });\n      }\n      if (playable) {\n        scene.targets.push({id: 'to_' + cell, board: 'board', position, color: '#00000000',\n          hit_area: {x: -CELL / 2, y: -CELL / 2, width: CELL, height: CELL},\n          aria_label: t('paint_at', {square: coordinate})});\n      }\n    }\n    if (active) label('edge_rule', t('edge_rule'), 17, 431, 17, '#c4dbdf');\n    if (latest != null) label('last', t('last_at', {square: square(latest)}), 17, 455, 17, '#c4dbdf');\n\n    const tap = message.event?.type === 'tap' && /^to_(\\d+)$/.exec(message.event.id);\n    const move = tap && moves.get(Number(tap[1]));\n    return {scene, local_state: {board, ply: view.ply, latest}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
     "motion": {
       "move_ms": 220,
       "turn_pause_ms": 0
@@ -1721,161 +1703,210 @@
       "display_name": "Col",
       "short_description": "لوّن خانة فارغة بالتناوب في خريطة 5×5. لا يجوز أن تحمل خانتان متجاورتان بضلع لونك معًا. التلامس بالزوايا مسموح. من يعجز عن التلوين يخسر.",
       "game_logic_rules": "لوّن خانة فارغة بالتناوب في خريطة 5×5. لا يجوز أن تحمل خانتان متجاورتان بضلع لونك معًا. التلامس بالزوايا مسموح. من يعجز عن التلوين يخسر.",
-      "game_ui_rules": "اضغط على مربع مميز لوضع لونك.",
+      "game_ui_rules": "اضغط على مربع مضيء لتلوينه.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "لوّن خانة فارغة بالتناوب في خريطة 5×5. لا يجوز أن تحمل خانتان متجاورتان بضلع لونك معًا. التلامس بالزوايا مسموح. من يعجز عن التلوين يخسر."
       },
       "client_strings": {
+        "board_finished": "انتهت اللعبة",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
         "server_legal": "اختر حركة قانونية",
         "server_over": "انتهت اللعبة",
         "server_turn": "ليس دورك",
         "title": "Col",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "board_position": "العب في الموضع {n}",
-        "board_select": "حدد الموضع {n}"
+        "blue": "الأزرق",
+        "orange": "البرتقالي",
+        "place_hint": "اضغط على مربع مضيء لتلوينه.",
+        "edge_rule": "× يشترك في ضلع مع لونك",
+        "no_moves": "لم يجد {color} نقلة قانونية.",
+        "paint_at": "لوّن {square}",
+        "painted_at": "{square} · {color}",
+        "blocked_at": "{square}، يلامس لونك",
+        "last_at": "آخر تلوين: {square}",
+        "history": "سجل النقلات"
       }
     },
     "de": {
       "display_name": "Col",
       "short_description": "Färbe abwechselnd ein leeres Feld der 5×5-Karte. Über eine Kante benachbarte Felder dürfen nicht beide deine Farbe haben. Eckkontakt ist erlaubt. Wer kein Feld färben kann, verliert.",
       "game_logic_rules": "Färbe abwechselnd ein leeres Feld der 5×5-Karte. Über eine Kante benachbarte Felder dürfen nicht beide deine Farbe haben. Eckkontakt ist erlaubt. Wer kein Feld färben kann, verliert.",
-      "game_ui_rules": "Tippe auf ein markiertes Feld, um deine Farbe zu setzen.",
+      "game_ui_rules": "Tippe auf ein helles Feld, um es zu färben.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
         "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Färbe abwechselnd ein leeres Feld der 5×5-Karte. Über eine Kante benachbarte Felder dürfen nicht beide deine Farbe haben. Eckkontakt ist erlaubt. Wer kein Feld färben kann, verliert."
       },
       "client_strings": {
+        "board_finished": "Spiel beendet",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
         "server_legal": "Wähle einen erlaubten Zug",
         "server_over": "Das Spiel ist vorbei",
         "server_turn": "Du bist nicht am Zug",
         "title": "Col",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "board_position": "Auf Feld {n} spielen",
-        "board_select": "Feld {n} auswählen"
+        "blue": "Blau",
+        "orange": "Orange",
+        "place_hint": "Tippe auf ein helles Feld, um es zu färben.",
+        "edge_rule": "× Grenzt an deine Farbe",
+        "no_moves": "{color} hatte keinen legalen Zug.",
+        "paint_at": "{square} färben",
+        "painted_at": "{square} · {color}",
+        "blocked_at": "{square}, grenzt an deine Farbe",
+        "last_at": "Zuletzt gefärbt: {square}",
+        "history": "Zugverlauf"
       }
     },
     "es": {
       "display_name": "Col",
       "short_description": "Por turnos colorea una casilla vacía del mapa de 5×5. Dos casillas con un lado común no pueden tener tu mismo color. Pueden tocarse en las esquinas. Pierde quien no pueda colorear.",
       "game_logic_rules": "Por turnos colorea una casilla vacía del mapa de 5×5. Dos casillas con un lado común no pueden tener tu mismo color. Pueden tocarse en las esquinas. Pierde quien no pueda colorear.",
-      "game_ui_rules": "Toca una casilla resaltada para colocar tu color.",
+      "game_ui_rules": "Toca una casilla iluminada para pintarla.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Por turnos colorea una casilla vacía del mapa de 5×5. Dos casillas con un lado común no pueden tener tu mismo color. Pueden tocarse en las esquinas. Pierde quien no pueda colorear."
       },
       "client_strings": {
+        "board_finished": "Partida terminada",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
         "server_legal": "Elige una jugada legal",
         "server_over": "La partida ha terminado",
         "server_turn": "No es tu turno",
         "title": "Col",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "board_position": "Juega en la posición {n}",
-        "board_select": "Selecciona la posición {n}"
+        "blue": "Azul",
+        "orange": "Naranja",
+        "place_hint": "Toca una casilla iluminada para pintarla.",
+        "edge_rule": "× Comparte un lado con tu color",
+        "no_moves": "{color} se quedó sin jugadas.",
+        "paint_at": "Pintar {square}",
+        "painted_at": "{square} · {color}",
+        "blocked_at": "{square}, toca tu color",
+        "last_at": "Última jugada: {square}",
+        "history": "Historial de jugadas"
       }
     },
     "fr": {
       "display_name": "Col",
       "short_description": "Coloriez à tour de rôle une case vide du plan 5×5. Deux cases partageant un bord ne peuvent pas être de votre couleur. Les coins peuvent se toucher. Sans coup légal, vous perdez.",
       "game_logic_rules": "Coloriez à tour de rôle une case vide du plan 5×5. Deux cases partageant un bord ne peuvent pas être de votre couleur. Les coins peuvent se toucher. Sans coup légal, vous perdez.",
-      "game_ui_rules": "Touchez une case en surbrillance pour poser votre couleur.",
+      "game_ui_rules": "Touchez une case éclairée pour la colorer.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
         "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Coloriez à tour de rôle une case vide du plan 5×5. Deux cases partageant un bord ne peuvent pas être de votre couleur. Les coins peuvent se toucher. Sans coup légal, vous perdez."
       },
       "client_strings": {
+        "board_finished": "Partie terminée",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
         "server_legal": "Choisissez un coup légal",
         "server_over": "La partie est terminée",
         "server_turn": "Ce n’est pas votre tour",
         "title": "Col",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "board_position": "Jouer en position {n}",
-        "board_select": "Choisir la position {n}"
+        "blue": "Bleu",
+        "orange": "Orange",
+        "place_hint": "Touchez une case éclairée pour la colorer.",
+        "edge_rule": "× Touche votre couleur par un côté",
+        "no_moves": "{color} ne pouvait plus jouer.",
+        "paint_at": "Colorer {square}",
+        "painted_at": "{square} · {color}",
+        "blocked_at": "{square}, touche votre couleur",
+        "last_at": "Dernière case : {square}",
+        "history": "Historique des coups"
       }
     },
     "hi": {
       "display_name": "Col",
       "short_description": "5×5 नक्शे का एक खाली खाना बारी-बारी रंगें। साझा किनारे वाले दोनों खाने आपके रंग के नहीं हो सकते। कोने छू सकते हैं। वैध खाना न मिले तो हारते हैं।",
       "game_logic_rules": "5×5 नक्शे का एक खाली खाना बारी-बारी रंगें। साझा किनारे वाले दोनों खाने आपके रंग के नहीं हो सकते। कोने छू सकते हैं। वैध खाना न मिले तो हारते हैं।",
-      "game_ui_rules": "अपना रंग रखने के लिए चमकते खाने पर टैप करें।",
+      "game_ui_rules": "रंग भरने के लिए चमकते खाने पर टैप करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "5×5 नक्शे का एक खाली खाना बारी-बारी रंगें। साझा किनारे वाले दोनों खाने आपके रंग के नहीं हो सकते। कोने छू सकते हैं। वैध खाना न मिले तो हारते हैं।"
       },
       "client_strings": {
+        "board_finished": "खेल समाप्त",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
         "server_legal": "वैध चाल चुनें",
         "server_over": "खेल समाप्त है",
         "server_turn": "आपकी बारी नहीं है",
         "title": "Col",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "board_position": "स्थान {n} पर खेलें",
-        "board_select": "स्थान {n} चुनें"
+        "blue": "नीला",
+        "orange": "नारंगी",
+        "place_hint": "रंग भरने के लिए चमकते खाने पर टैप करें।",
+        "edge_rule": "× आपके रंग से किनारा साझा है",
+        "no_moves": "{color} के पास कोई वैध चाल नहीं थी।",
+        "paint_at": "{square} में रंग भरें",
+        "painted_at": "{square} · {color}",
+        "blocked_at": "{square}, आपके रंग से सटा है",
+        "last_at": "पिछली चाल: {square}",
+        "history": "चालों का इतिहास"
       }
     },
     "pt": {
       "display_name": "Col",
       "short_description": "Pinte uma casa vazia do mapa 5×5 por turno. Casas com uma borda em comum não podem ter a sua mesma cor. Contato pelos cantos é permitido. Sem jogada, você perde.",
       "game_logic_rules": "Pinte uma casa vazia do mapa 5×5 por turno. Casas com uma borda em comum não podem ter a sua mesma cor. Contato pelos cantos é permitido. Sem jogada, você perde.",
-      "game_ui_rules": "Toque numa casa destacada para colocar sua cor.",
+      "game_ui_rules": "Toque numa casa clara para colori-la.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "Pinte uma casa vazia do mapa 5×5 por turno. Casas com uma borda em comum não podem ter a sua mesma cor. Contato pelos cantos é permitido. Sem jogada, você perde."
       },
       "client_strings": {
+        "board_finished": "Fim da partida",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
         "server_legal": "Escolha uma jogada válida",
         "server_over": "A partida terminou",
         "server_turn": "Não é sua vez",
         "title": "Col",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "board_position": "Jogar na posição {n}",
-        "board_select": "Selecionar a posição {n}"
+        "blue": "Azul",
+        "orange": "Laranja",
+        "place_hint": "Toque numa casa clara para colori-la.",
+        "edge_rule": "× Faz fronteira com sua cor",
+        "no_moves": "{color} ficou sem jogadas.",
+        "paint_at": "Colorir {square}",
+        "painted_at": "{square} · {color}",
+        "blocked_at": "{square}, toca sua cor",
+        "last_at": "Última jogada: {square}",
+        "history": "Histórico de jogadas"
       }
     },
     "zh": {
       "display_name": "Col",
       "short_description": "轮流为5×5地图中的一个空格涂上自己的颜色。共边格子不能同为己方颜色，角接触允许。无合法涂色位置的一方输。",
       "game_logic_rules": "轮流为5×5地图中的一个空格涂上自己的颜色。共边格子不能同为己方颜色，角接触允许。无合法涂色位置的一方输。",
-      "game_ui_rules": "点击高亮方格放置你的颜色。",
+      "game_ui_rules": "点击亮色方格为它着色。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Players take turns coloring one empty cell of a 5×5 map. Edge-sharing cells may not both have your color. Corner contact is allowed. A player who cannot color a cell loses.": "轮流为5×5地图中的一个空格涂上自己的颜色。共边格子不能同为己方颜色，角接触允许。无合法涂色位置的一方输。"
       },
       "client_strings": {
+        "board_finished": "游戏结束",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
         "server_legal": "请选择合法走法",
         "server_over": "游戏已结束",
         "server_turn": "还没轮到你",
         "title": "Col",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "board_position": "在位置 {n} 落子",
-        "board_select": "选择位置 {n}"
+        "blue": "蓝方",
+        "orange": "橙方",
+        "place_hint": "点击亮色方格为它着色。",
+        "edge_rule": "× 与你的颜色共边",
+        "no_moves": "{color}无处可着色。",
+        "paint_at": "给 {square} 着色",
+        "painted_at": "{square} · {color}",
+        "blocked_at": "{square} 与你的颜色共边",
+        "last_at": "上一步：{square}",
+        "history": "着色记录"
       }
     }
   },

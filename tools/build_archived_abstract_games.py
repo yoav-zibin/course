@@ -275,16 +275,6 @@ GRAPH_ALIGN_INSTRUCTIONS = (
     "اضغط على نقطة مميزة لوضع قطعة. لتحريكها اضغط على القطعة ثم على وجهة مميزة.",
 )
 
-GRAPH_PLACE_INSTRUCTIONS = (
-    "Tap a highlighted square to place your color.",
-    "Toca una casilla resaltada para colocar tu color.",
-    "Touchez une case en surbrillance pour poser votre couleur.",
-    "Tippe auf ein markiertes Feld, um deine Farbe zu setzen.",
-    "Toque numa casa destacada para colocar sua cor.",
-    "点击高亮方格放置你的颜色。",
-    "अपना रंग रखने के लिए चमकते खाने पर टैप करें।",
-    "اضغط على مربع مميز لوضع لونك.",
-)
 GRAPH_CHAIN_INSTRUCTIONS = (
     "Select a piece and tap a highlighted point. After a capture, use Stop capturing if you want to end the turn.",
     "Selecciona una ficha y toca un punto resaltado. Tras una captura, usa Terminar captura para acabar el turno.",
@@ -404,7 +394,7 @@ def build_graph(kind, package, source):
                   "lines_of_action", "petteia", "pong_hau_ki"}:
         instructions = GRAPH_MOVE_INSTRUCTIONS
     else:
-        instructions = {"adugo": GRAPH_CHAIN_INSTRUCTIONS, "col": GRAPH_PLACE_INSTRUCTIONS,
+        instructions = {"adugo": GRAPH_CHAIN_INSTRUCTIONS,
                         "felli": GRAPH_CHAIN_INSTRUCTIONS,
                         "ultimate_tic_tac_toe": GRAPH_ULTIMATE_INSTRUCTIONS}[kind]
     locales = {"en": package["declarative_ui"]["strings"]}
@@ -809,6 +799,73 @@ def build_ultimate_tic_tac_toe(package):
     }
 
 
+def build_col(package):
+    localized = {
+        "blue": ("Blue", "Azul", "Bleu", "Blau", "Azul", "蓝方", "नीला", "الأزرق"),
+        "orange": ("Orange", "Naranja", "Orange", "Orange", "Laranja", "橙方", "नारंगी", "البرتقالي"),
+        "place_hint": ("Tap a lit square to color it.", "Toca una casilla iluminada para pintarla.",
+                       "Touchez une case éclairée pour la colorer.", "Tippe auf ein helles Feld, um es zu färben.",
+                       "Toque numa casa clara para colori-la.", "点击亮色方格为它着色。",
+                       "रंग भरने के लिए चमकते खाने पर टैप करें।", "اضغط على مربع مضيء لتلوينه."),
+        "edge_rule": ("× Shares an edge with your color", "× Comparte un lado con tu color",
+                      "× Touche votre couleur par un côté", "× Grenzt an deine Farbe",
+                      "× Faz fronteira com sua cor", "× 与你的颜色共边",
+                      "× आपके रंग से किनारा साझा है", "× يشترك في ضلع مع لونك"),
+        "no_moves": ("{color} had no legal move.", "{color} se quedó sin jugadas.",
+                     "{color} ne pouvait plus jouer.", "{color} hatte keinen legalen Zug.",
+                     "{color} ficou sem jogadas.", "{color}无处可着色。",
+                     "{color} के पास कोई वैध चाल नहीं थी।", "لم يجد {color} نقلة قانونية."),
+        "paint_at": ("Color {square}", "Pintar {square}", "Colorer {square}", "{square} färben",
+                     "Colorir {square}", "给 {square} 着色", "{square} में रंग भरें", "لوّن {square}"),
+        "painted_at": ("{square} · {color}", "{square} · {color}", "{square} · {color}", "{square} · {color}",
+                        "{square} · {color}", "{square} · {color}", "{square} · {color}", "{square} · {color}"),
+        "blocked_at": ("{square}, touches your color", "{square}, toca tu color",
+                       "{square}, touche votre couleur", "{square}, grenzt an deine Farbe",
+                       "{square}, toca sua cor", "{square} 与你的颜色共边",
+                       "{square}, आपके रंग से सटा है", "{square}، يلامس لونك"),
+        "last_at": ("Last placement: {square}", "Última jugada: {square}", "Dernière case : {square}",
+                    "Zuletzt gefärbt: {square}", "Última jogada: {square}", "上一步：{square}",
+                    "पिछली चाल: {square}", "آخر تلوين: {square}"),
+        "history": ("Move history", "Historial de jugadas", "Historique des coups",
+                    "Zugverlauf", "Histórico de jogadas", "着色记录", "चालों का इतिहास", "سجل النقلات"),
+    }
+    retained = {"title", "board_turn", "board_wait", "board_wins", "board_finished"}
+    original = package["declarative_ui"]["strings"]
+    for index, locale in enumerate(LOCALES):
+        translation = package["translations"].get(locale)
+        old = original if locale == "en" else translation["client_strings"]
+        table = {key: old[key] for key in sorted(old) if key.startswith("server_") or key in retained}
+        table.update({key: values[index] for key, values in localized.items()})
+        if locale == "en":
+            strings = table
+            package["ui_instructions"] = table["place_hint"]
+        else:
+            translation["client_strings"] = table
+            translation["game_ui_rules"] = table["place_hint"]
+
+    width, height = 376, 484
+    background = "#172c33"
+    source = (PACKAGES / "col_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height,
+             "x": 0, "y": 0, "color": background, "line_color": background},
+        ],
+        "piece_types": {
+            "empty": {**piece("rect", 60, "#36525b", "#d2e2e6"), "font_size": 26},
+            "legal": {**piece("rect", 60, "#bde5d2", "#203d36"), "font_size": 26},
+            "recent": piece("rect", 60, "#f3efab"),
+            "blue": {**piece("rect", 51, "#a9d2fa", "#193749"), "font_size": 32},
+            "orange": {**piece("rect", 51, "#f7bc93", "#502a19"), "font_size": 32},
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 def build_snort(package):
     extra = {
         "blue": ("Blue", "Azul", "Bleu", "Blau", "Azul", "蓝方", "नीला", "الأزرق"),
@@ -996,6 +1053,8 @@ def main():
             build_achi(package)
         elif kind == "chomp":
             build_chomp(package)
+        elif kind == "col":
+            build_col(package)
         elif kind == "snort":
             build_snort(package)
         elif kind == "toads_and_frogs":
