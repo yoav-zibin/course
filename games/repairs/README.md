@@ -8316,3 +8316,13 @@ is, and identifies the last move and reason the match ended. Settled moves
 report a win or draw even in free matches.
 [Salpakan rules](https://ggsalpakan.weebly.com/rules.html) ·
 [KTH rules and variants](https://kth.diva-portal.org/smash/get/diva2%3A1795583/FULLTEXT01.pdf#page=22)
+
+### Game of the Generals v4
+
+Export [pinned v3](https://buildplay.fun/games/df189f8a-83ae-4e8a-9f2a-e1a396da504d/versions/3)
+as `ui.js` and `presentation.json` without `ui_code`. Use sorted two-space
+UTF-8 JSON with a final LF and apply
+[game-of-the-generals-v3.patch](game-of-the-generals-v3.patch) with
+`patch -p1 --fuzz=0`. Decorative tiles and tokens are inert so the legal
+targets receive mouse, touch, and keyboard input. Darker markings keep
+selectable pieces and challenges legible on both board colors.
