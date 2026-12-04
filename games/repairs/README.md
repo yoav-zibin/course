@@ -20,6 +20,24 @@ BuildPlay uses three stocks, one action per player per round, and six fixed
 rounds. The original [Copp Clark rules](https://magisterrex.wordpress.com/wp-content/uploads/2014/07/stocktickerrules.pdf)
 use a timed game with six stocks and dice-driven price changes and dividends.
 
+### 1989: Dawn of Freedom v2
+
+Export [pinned v1](https://buildplay.fun/games/967455e8-af67-4ba4-b3c3-74f639c4dd80/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `rules.txt` and
+`ui_instructions.txt` from the published text and `unit_tests.json` from
+the v1 authoring package. Normalize CRLF to LF, write sorted two-space UTF-8
+JSON, and end files with LF. Apply
+[1989-dawn-of-freedom-v1.patch](1989-dawn-of-freedom-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is
+[1989_dawn_of_freedom.json](../declarative/1989_dawn_of_freedom.json).
+
+The board displays the existing six-region connections, named turns, scores,
+reserve units, legal source and destination regions, and combat results.
+Defenders who hold keep their units, and failed attackers retreat with one
+unit lost. BuildPlay uses a nine-turn-per-player area-control variant.
+[GMT Games rules preview](https://s3-us-west-2.amazonaws.com/gmtwebsiteassets/1989/1989-Rules-4a.pdf)
+
 ### Word Chain v2
 
 Export [pinned v1](https://buildplay.fun/games/779526ec-6017-4665-9161-8162710e9e47/versions/1)
