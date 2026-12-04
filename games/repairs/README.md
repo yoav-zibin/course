@@ -21,6 +21,8 @@ patch with `patch -p1` in its own export directory.
 
 ### Dawson's Chess, Chess960
 
+- **Dawson's Chess v3.** Export [version 2](https://buildplay.fun/games/0fd38a18-64d0-4c90-8ab7-9d46c709332f/versions/2) as `server.js`, `ui.js`, `presentation.json` without `ui_code`, `translations.json` without synthesized English, and `ui_instructions.txt` from `game_ui_rules`. Take `unit_tests.json` from the [previous authoring package](https://github.com/yoav-zibin/course/blob/7a1a04586c3287dbf121285d36602981d606a75a/games/declarative/dawsons_chess.json). Apply [dawsons-chess-v2.patch](dawsons-chess-v2.patch) with `patch -p1 --fuzz=0`. Rebuild the [game package](../declarative/dawsons_chess.json) with `python3 tools/build_archived_abstract_games.py dawsons_chess`.
+  The board marks compulsory captures and shows each side's turn, the latest move, and the winner when the other side is blocked. Stable pawn IDs support drag, capture feedback, and replay. The game keeps the eight-file, last-move-wins variant documented in [Thomas S. Ferguson's note](https://www.math.ucla.edu/~tom/papers/unpublished/DawsonChess.pdf#page=1).
 - **Dawson's Chess v2.** Export [version 1](https://buildplay.fun/games/0fd38a18-64d0-4c90-8ab7-9d46c709332f/versions/1) as `ui.js`.
   Apply [dawsons-chess-v1-player-repair.patch](dawsons-chess-v1-player-repair.patch). Align the tap targets with the visible pawn squares.
 - **Chess960 v3.** Export [version 2](https://buildplay.fun/games/d79ef4ac-ee55-4e88-98fe-bcfb4a59efae/versions/2) as `ui.js`.

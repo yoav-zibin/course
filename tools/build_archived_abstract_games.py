@@ -1297,6 +1297,35 @@ def build_pong_hau_ki(package):
     }
 
 
+def build_dawsons_chess(package):
+    width, height = 532, 322
+    background = "#19232e"
+    strings = package["declarative_ui"]["strings"]
+    source = (PACKAGES / "dawsons_chess_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [{
+            "id": "board", "kind": "free", "x": 0, "y": 0,
+            "width": width, "height": height, "color": background, "line_color": background,
+        }],
+        "piece_types": {
+            "light": piece("rect", 60, "#41586b"),
+            "dark": piece("rect", 60, "#2c4051"),
+            "red": piece("circle", 49, "#ffb5aa"),
+            "blue": piece("circle", 49, "#b8d7ff"),
+            "last": {**piece("rect", 58, "#ffffff19"), "border_color": "#aebecd"},
+            "source": {**piece("rect", 56, "#ffffff08"), "border_color": "#dcebc9"},
+            "selected": piece("rect", 58, "#f9df94"),
+            "destination": piece("circle", 22, "#e7f6c8"),
+            "capture": piece("rect", 58, "#ffd07c"),
+        },
+        "motion": {"move_ms": 300, "turn_pause_ms": 0},
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def build_teeko(package):
     width, height = 466, 582
     background = "#382b43"
@@ -1363,6 +1392,8 @@ def main():
             build_tsoro(package)
         elif kind == "breakthrough":
             build_breakthrough(package)
+        elif kind == "dawsons_chess":
+            build_dawsons_chess(package)
         elif kind == "bagh_chal":
             build_bagh_chal(package)
         elif kind == "ultimate_tic_tac_toe":
