@@ -10138,3 +10138,20 @@ per person, ten points for a correct answer, and a draw for tied leaders.
 · [Library of Congress](https://blogs.loc.gov/maps/2019/09/sailing-the-early-seas-with-portolan-charts/)
 · [National Railway Museum](https://blog.railwaymuseum.org.uk/2025-celebrating-200-years-of-the-stockton-darlington-railway/)
 · [National Archives](https://visit.archives.gov/whats-on/explore-exhibits/celebration)
+
+### Russian Railroads v2
+
+Export [pinned v1](https://buildplay.fun/games/0bb7a246-aa7e-46ee-bf73-c71e111e87b7/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and a final LF. Apply [the repair](russian-railroads-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+
+The board keeps the resource table and action spaces together, shows the
+active player and last action, explains occupied or unaffordable actions, and
+shows the final resource bonus. BuildPlay uses six rounds with one action per
+player per round, fixed seat order, and shared first place for tied leaders.
+The [publisher's rulebook](https://cdn.svc.asmodee.net/production-zman/uploads/2024/10/ultimate_railroads_rulebook-v2_en.pdf#page=7)
+documents the tabletop worker-placement system that inspired the simplified
+resource variant.
