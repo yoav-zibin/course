@@ -1201,9 +1201,14 @@ export class PortalStore {
           const result = byId.get(id);
           if (!result?.removed) continue;
           ++this.matchIndexRevision;
-          await this.archiveMatch(id,{deleted:true,hidePermanently:result.hide_permanently,cloudOnly:true});
-          guard();
-          serverDeleted++;
+          try {
+            await this.archiveMatch(id,{deleted:true,hidePermanently:result.hide_permanently,cloudOnly:true});
+            guard();
+            serverDeleted++;
+          } catch (error) {
+            guard();
+            reportCacheFailure('bulk-match-archive',error);
+          }
         }
         this.patch({matchDeletion:{...progress,done:serverProcessed}});
       }
