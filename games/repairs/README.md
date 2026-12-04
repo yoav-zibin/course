@@ -10475,3 +10475,21 @@ Export [pinned v2](https://buildplay.fun/games/637d9845-bc7f-4180-beda-507ec3a68
 `declarative_ui.ui_code` as `ui.js` with a final LF and apply
 [cucu-v2.patch](cucu-v2.patch) with `patch -p1 --fuzz=0`. The private card is
 display-only. The Keep and Swap buttons remain the turn actions.
+
+### Hexagonal Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/e53bb1ba-df74-4508-b9fe-70a052443afc/versions/1)
+as `ui.js` with a final LF. Apply [the repair](hexagonal-chess-v1-centered-targets.patch) with
+`patch -p1 --fuzz=0`.
+
+The legal origin and destination targets are centered on the board cells.
+Decorative artwork passes taps through to the legal targets. Hexagonal targets fit within the staggered rows.
+
+### King of the Hill v2
+
+Export [pinned v1](https://buildplay.fun/games/449079b8-48c7-4e1a-b843-d94427561957/versions/1)
+as `ui.js` with a final LF. Apply [the repair](king-of-the-hill-v1-centered-targets.patch) with
+`patch -p1 --fuzz=0`.
+
+The legal origin and destination targets are centered on the board cells.
+Decorative artwork passes taps through to the legal targets.
