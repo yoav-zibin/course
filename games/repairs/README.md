@@ -8056,21 +8056,23 @@ documents a two-player version with the same basic deal and capture pattern.
 The compact board highlights eligible floor cards, distinguishes a sweep from
 playing to an empty floor, and shows the latest play and the final scores.
 
-### Medici v2
+### Medici v3
 
 Export [pinned v1](https://buildplay.fun/games/4fb6e732-66c8-48ee-aa4e-e067380f6507/versions/1)
 as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
 `translations.json` without synthesized English. Export `unit_tests.json`
 from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126a6898c77bb24a18f3b9dd452eb641cc0d/games/declarative/medici.json).
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply
-[medici-v1.patch](medici-v1.patch) with `patch -p1 --fuzz=0`. The complete
-candidate is in [medici.json](../declarative/medici.json).
+[medici-v1.patch](medici-v1.patch) with `patch -p1 --fuzz=0` for v2, then
+[medici-v2.patch](medici-v2.patch) for v3. The complete package is in
+[medici.json](../declarative/medici.json).
 
 BuildPlay supports three to six players, five cargo slots per ship, and three
 days of once-around auctions. Seat order determines the first starter and
 breaks ties for the lowest cash at the start of later days. The board shows the
 leading bid, cargo and commodity standings, auction results, daily earnings,
 and the final score. Commodity track bonuses begin at five purchases and cap
-at seven.
+at seven. Cargo cards are read-only, with their commodity and value available
+to assistive technology.
 [Grail Games rulebook](https://bghub.org/r/medici.pdf) ·
 [AMIGO rules in French](https://cdn.1j1ju.com/medias/5d/c3/4a-medici-regle.pdf)
