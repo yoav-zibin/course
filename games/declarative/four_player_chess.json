@@ -5066,6 +5066,14 @@
               "promo": false
             },
             {
+              "fr": 5,
+              "fc": 13,
+              "tr": 6,
+              "tc": 13,
+              "cap": false,
+              "promo": false
+            },
+            {
               "fr": 6,
               "fc": 11,
               "tr": 6,
