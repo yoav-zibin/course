@@ -36,7 +36,8 @@ const gameUI = {
     if (active && event?.type === 'change' && event.id === 'answer' && typeof event.value === 'string') {
       draft = Array.from(event.value).slice(0, 240).join('');
     }
-    const ready = Boolean(draft.trim());
+    const submit = active && event?.type === 'tap' && event.id === 'submit';
+    const empty = submit && !draft.trim();
     const labels = [];
     const pieces = [];
     const label = (id, text, x, y, font_size, color) => labels.push({id, text, x, y, font_size, color});
@@ -46,9 +47,9 @@ const gameUI = {
     const turn = !over && m.status === 'ongoing';
     const status = over ? (!view.over ? s.ended
       : view.draw ? s.draw : fill(s.won, {name: names[view.winner]}))
-      : active ? s.your_turn : fill(s.waiting, {name: names[view.seat]});
+      : active ? (empty ? s.placeholder : s.your_turn) : fill(s.waiting, {name: names[view.seat]});
     wrap(status, 34).slice(0, 2).forEach((line, i) =>
-      label('status_' + i, line, 24, 15 + 26 * i, 22, active || over ? gold : ivory));
+      label('status_' + i, line, 24, 15 + 26 * i, 22, empty ? '#ffc2aa' : active || over ? gold : ivory));
 
     if (!over && view.question) {
       const round = Math.floor((view.q_number - 1) / view.scores.length) + 1;
@@ -84,10 +85,10 @@ const gameUI = {
 
     const controls = active ? [
       {id: 'answer', kind: 'text', label: s.placeholder, value: draft},
-      {id: 'submit', kind: 'button', label: s.submit, disabled: !ready},
+      {id: 'submit', kind: 'button', label: s.submit},
     ] : [];
     const output = {scene: {labels, pieces, controls}, local_state: {key, draft}};
-    if (active && ready && event?.type === 'tap' && event.id === 'submit') {
+    if (submit && !empty) {
       output.make_move = {answer: draft.trim()};
     }
     return output;
