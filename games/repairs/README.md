@@ -9984,3 +9984,20 @@ Previously revealed cards are visually distinct and stay visible across live upd
 
 Use sorted two-space UTF-8 JSON with a final newline, excluding synthesized
 English from `translations.json`. Apply the above patches with `patch -p1 --fuzz=0`.
+### Chutes & Ladders (Declarative) v2
+
+Export [pinned v1](https://buildplay.fun/games/d7f565a1-9193-4619-9733-7bedaa64406e/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export the retained authoring fixtures as `unit_tests.json`, the tutorial as
+`tutorial.json`, and translations without synthesized English as `translations.json`.
+Export the description, game logic rules and game UI rules as `description.txt`,
+`rules.txt` and `ui_instructions.txt`. Use sorted two-space UTF-8 JSON and one
+final LF per file. Apply [chutes-ladders-declarative-v1.patch](chutes-ladders-declarative-v1.patch)
+with `patch -p1 --fuzz=0`. Restore the reducer to `declarative_ui.ui_code`.
+
+The board identifies the acting player, keeps tokens at an off-board start,
+distinguishes ladders from chutes, and shows the last spin and its effect above
+the board. The server reports the winner in free and staked matches. BuildPlay
+uses a descending opening spin order, seat order for ties, and reverse-order
+token selection. Exact spins and the ladder from square 80 can reach square
+100, as in the [Hasbro Retro rules](https://instructions.hasbro.com/api/download/B7742_en-us_chutes-and-ladders-game-retro-series-1978-edition.pdf).
