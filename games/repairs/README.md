@@ -9592,3 +9592,24 @@ two-space indentation and a final newline. Apply
 [yahtzee-v3-tray-clearance.patch](yahtzee-v3-tray-clearance.patch) with
 `patch -p1 --fuzz=0`. The move history, dice, roll action and scorecard
 occupy separate rows.
+
+### Lórum v3
+
+Export [pinned v2](https://buildplay.fun/games/daf4d499-226a-4411-aedb-3ff4da67f41e/versions/2)
+as `server.js` and `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the retained v2 authoring
+package. Normalize code to LF and use sorted two-space UTF-8 JSON and a final
+newline per file. Apply [lorum-v2.patch](lorum-v2.patch) with
+`patch -p1 --fuzz=0`.
+
+BuildPlay keeps its four-player, 32-card French-suited pack, eight
+dealer-selected contracts, ten-led suit runs, and lowest-score-wins
+scoring. [Róbert Darvas's account of Hungarian Lórum](https://mtda.hu/ADATTAR/doktar/d_dok/darvas_robert_nehany_nepszeru_kartyajatek.pdf#page=8)
+and [Pagat's Hungarian rules](https://www.pagat.com/compendium/lora.html#hungarian)
+document the traditional compendium and its variants.
+
+The table shows who is up, the contract and trump, legal cards, the trick
+winner, and changes to each player's score. Layout shows each played rank
+once and explains when to pass. The rules report the final win or draw
+independently of token payouts.
