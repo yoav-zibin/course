@@ -10619,3 +10619,21 @@ buttons cover shots with no target square, including immediate board exits
 and shots blocked by an adjacent friendly checker. Selection clears after an
 accepted move. Both players see the full board, so the package enables public
 state for pass-and-play.
+
+### Mastermind Duel v2
+
+Export the [pinned v1](https://buildplay.fun/games/7e8a3ad8-ed95-40ca-987f-e14d21bc720b/versions/1)
+reducer as `ui.js`, the rest of the declarative package as `presentation.json`,
+and translations excluding synthesized English as `translations.json`. Use
+sorted two-space UTF-8 JSON and one final LF in each file. Apply
+[mastermind-duel-v1.patch](mastermind-duel-v1.patch) with `patch -p1 --fuzz=0`.
+The complete package is [mastermind_duel.json](../declarative/mastermind_duel.json).
+
+The compact board brings the numbered palette and draft above the guess
+history. It identifies the phase and active player, puts both matching-color
+counts beside each guess, and reveals both codes at the end. The guess
+history opens with the newest rows and keeps earlier pages available.
+The [Pressman rules](https://www.gameon.cafe/Pdf/GameInstructions/Mastermind_EN.pdf#page=2)
+describe the four-peg codes, repeated colors, and feedback. In BuildPlay both
+players set a code and take turns guessing. The first to crack a code wins.
+Two sets of ten unsuccessful guesses result in a draw.

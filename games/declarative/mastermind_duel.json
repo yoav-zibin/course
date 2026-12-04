@@ -1134,8 +1134,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 574
+      "width": 432,
+      "height": 437
     },
     "boards": [
       {
@@ -1143,18 +1143,18 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 574,
+        "width": 432,
+        "height": 437,
         "color": "#213444",
         "line_color": "#213444"
       },
       {
         "id": "history",
         "kind": "zone",
-        "x": 16,
-        "y": 117,
-        "width": 588,
-        "height": 318,
+        "x": 8,
+        "y": 202,
+        "width": 416,
+        "height": 228,
         "color": "#2b4355",
         "line_color": "#597989"
       }
@@ -1343,9 +1343,22 @@
       "guess_mark_0": "{letter} is absent",
       "guess_mark_1": "{letter} is in another position",
       "guess_mark_2": "{letter} is in the right position",
-      "reveal_two": "The codes were {one} and {two}."
+      "reveal_two": "The codes were {one} and {two}.",
+      "duel_draw": "Draw. Neither code was cracked.",
+      "duel_exact": "Right spot",
+      "duel_guessing": "Crack the rival's code",
+      "duel_history": "Guess history",
+      "duel_matching_colors": "Matching colors",
+      "duel_misplaced": "Wrong spot",
+      "duel_result": "Duel result",
+      "duel_reveal": "Secret codes revealed",
+      "duel_setup": "Set secret codes",
+      "duel_setup_help": "Pick four colors. Repeats are allowed.",
+      "duel_submit": "Submit guess",
+      "duel_turn": "{name}’s turn",
+      "duel_your_turn": "Your turn"
     },
-    "ui_code": "const BOARD = {\"mode\": \"pegs\", \"letters\": false, \"pico\": false};\nconst WORDS = {\"title\": \"Mastermind Duel\", \"your_turn\": \"Your turn. Tap colors to build your guess.\", \"waiting\": \"{name} is thinking.\", \"won\": \"{name} cracked the code!\", \"draw\": \"Nobody cracked the code.\", \"reveal\": \"The code was {code}.\", \"set_prompt\": \"Your turn. Build your secret code by tapping colors. It stays hidden.\", \"secret_set_waiting\": \"Your code is set. Waiting for {name}.\", \"your_secret\": \"Your secret code is set and hidden.\", \"history\": \"{name}: {black} black, {white} white\", \"history_none\": \"{name}: no pegs match\", \"round_left\": \"Guesses left for you: {n}\", \"color_names\": \"RBGYOPNK\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"guess_previous\": \"Earlier guesses\", \"guess_next\": \"Later guesses\", \"guess_set\": \"Set code\", \"guess_send\": \"Guess\", \"guess_remove\": \"Remove last peg\", \"guess_color\": \"Color {n}\", \"guess_feedback\": \"{exact} exact · {partial} misplaced\", \"guess_matches\": \"{n} shared letters\", \"guess_pico\": \"{exact} Fermi · {partial} Pico\", \"guess_solution\": \"Solution\", \"guess_mark_0\": \"{letter} is absent\", \"guess_mark_1\": \"{letter} is in another position\", \"guess_mark_2\": \"{letter} is in the right position\", \"reveal_two\": \"The codes were {one} and {two}.\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g,\n      (token, arg) => String(values[arg] ?? token));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const pegGame = BOARD.mode === 'pegs';\n    const wordGrid = BOARD.mode === 'grid';\n    const setting = v.phase === 'set';\n    const field = setting ? 'secret' : 'guess';\n    const length = v.pegs ?? v.code_len ?? 5;\n    const over = state.status === 'over' || v.over;\n    const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === v.seat;\n    const key = (state.move_count ?? v.guesses.length) + ':' + v.seat + ':' + field;\n    const old = previous?.key === key ? previous : {};\n    let draft = active ? old.draft ?? (pegGame ? [] : '') : pegGame ? [] : '';\n    const pageCount = Math.max(1, Math.ceil(v.guesses.length / 7));\n    let page = old.page ?? (pageCount - 1);\n    if (event?.type === 'tap') {\n      if (event.id === 'guess_previous') page = Math.max(0, page - 1);\n      if (event.id === 'guess_next') page = Math.min(pageCount - 1, page + 1);\n      if (active && pegGame && event.id === 'guess_erase') draft = draft.slice(0, -1);\n      if (active && pegGame && /^guess_peg_[0-7]$/.test(event.id)) {\n        const color = Number(event.id.slice(-1));\n        if (color < v.colors && draft.length < length) draft = [...draft, color];\n      }\n    }\n    if (active && !pegGame && event?.type === 'change' && event.id === field && typeof event.value === 'string') {\n      draft = event.value.trim().toUpperCase().slice(0, length);\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], controls: [], paths: []};\n    const label = (id, text, x, y, font_size = 18, color = '#eff7f2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, aria_label, actions: []});\n    const button = (id, label, disabled = false) => scene.controls.push({id, kind: 'button', label, disabled});\n    const algebra = BOARD.letters ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : '0123456789';\n    const displayCode = code => Array.isArray(code) ? code.map(value => algebra[value]).join('') : code;\n    const prompt = over ? v.winner == null || v.draw ? t('draw') :\n      t(v.boards === 2 ? 'won_dordle' : 'won', {name: names[v.winner]}) :\n      active ? t(setting ? 'set_prompt' : 'your_turn') : t('waiting', {name: names[v.seat]});\n    label('title', t('title'), 25, 16, 27, '#fff0d0');\n    label('status', prompt.length > 64 ? prompt.slice(0, 63) + '…' : prompt,\n      25, 52, 16, '#b1dfd3');\n    if (!over && !setting && v.guesses_left != null && v.your_seat >= 0) {\n      label('left', t('round_left' in strings ? 'round_left' : 'guesses_left', {n: v.guesses_left}), 25, 78, 16);\n    }\n    if (!over && !active && v.your_secret) {\n      label('own', t('your_secret', {word: v.your_secret, code: displayCode(v.your_secret)}),\n        25, 100, 15, '#e9d3a4');\n    }\n    if (over && v.secrets && !pegGame) {\n      label('reveal', t(v.secrets.length === 2 ? 'reveal_two' : 'reveal', {\n        one: displayCode(v.secrets[0]), two: displayCode(v.secrets[1]), word: displayCode(v.secrets[0]),\n      }), 25, 79, 16, '#f3cd83');\n    } else if (over && !pegGame && v.secret) {\n      label('reveal', t('reveal', {code: displayCode(v.secret)}), 25, 79, 16, '#f3cd83');\n    }\n\n    const start = page * 7;\n    v.guesses.slice(start, start + 7).forEach((guess, row) => {\n      const y = 139 + 45 * row;\n      const name = names[guess.seat];\n      label('player_' + row, name, 25, y - 9, 14, '#b1dfd3');\n      if (wordGrid) {\n        guess.marks.forEach((results, board) => results.forEach((mark, index) => {\n          const letter = guess.word[index];\n          const x = 182 + board * 210 + index * 38;\n          piece('mark_' + row + '_' + board + '_' + index, 'mark_' + mark, x, y, letter,\n            t('guess_mark_' + mark, {letter}));\n        }));\n      } else if (pegGame) {\n        guess.code.forEach((color, index) => piece('history_' + row + '_' + index,\n          'peg_' + color, 184 + 40 * index, y, String(color + 1), t('guess_color', {n: color + 1})));\n        label('feedback_' + row, t('guess_feedback', {exact: guess.black, partial: guess.white}), 442, y - 9, 16);\n      } else {\n        const code = displayCode(guess.code) ?? guess.word;\n        label('code_' + row, code, 184, y - 12, 23, '#fff0d0');\n        const feedback = BOARD.mode === 'jotto' ? t('guess_matches', {n: guess.score}) :\n          t(BOARD.pico ? 'guess_pico' : 'guess_feedback', {exact: guess.bulls, partial: guess.cows});\n        label('feedback_' + row, feedback, 363, y - 9, 16);\n      }\n    });\n    if (over && pegGame) {\n      const revealed = v.secrets || (v.secret ? [v.secret] : []);\n      revealed.forEach((code, player) => {\n        if (!code) return;\n        label('reveal_' + player, v.secrets ? names[player] : t('guess_solution'),\n          25 + player * 290, 481, 16, '#f3cd83');\n        code.forEach((color, i) => piece('reveal_peg_' + player + '_' + i, 'peg_' + color,\n          40 + player * 290 + i * 37, 522, String(color + 1), t('guess_color', {n: color + 1})));\n      });\n    }\n    if (active && pegGame) {\n      for (let i = 0; i < length; i++) {\n        const color = draft[i];\n        piece('draft_' + i, color === undefined ? 'mark_0' : 'peg_' + color,\n          43 + i * 38, 484, color === undefined ? '·' : String(color + 1));\n      }\n      for (let i = 0; i < v.colors; i++) {\n        const position = {x: 43 + i * 67, y: 541};\n        const name = t('guess_color', {n: i + 1});\n        piece('palette_' + i, 'pick_' + i, position.x, position.y, String(i + 1), name);\n        if (draft.length < length) scene.targets.push({\n          id: 'guess_peg_' + i, board: 'main', position, aria_label: name, color: '#f1cc81',\n          hit_area: {x: -23, y: -23, width: 46, height: 46},\n        });\n      }\n      button('guess_erase', t('guess_remove'), draft.length === 0);\n    } else if (active) {\n      const hint = wordGrid || BOARD.mode === 'jotto' ? t('placeholder') :\n        t(BOARD.letters ? 'placeholder_letters' : 'placeholder_digits', {len: length});\n      scene.controls.push({id: field, kind: 'text', label: hint, value: draft});\n    }\n\n    if (active) button('guess_submit', t(setting ? BOARD.mode === 'jotto' ? 'set_submit' :\n      pegGame ? 'guess_set' : 'set_submit' : pegGame ? 'guess_send' : 'submit'), pegGame && draft.length !== length);\n    if (page > 0) button('guess_previous', t('guess_previous'));\n    if (page + 1 < pageCount) button('guess_next', t('guess_next'));\n    const pattern = BOARD.letters ? /^[A-Z]+$/ : /^[0-9]+$/;\n    const valid = draft.length === length && (pegGame || pattern.test(draft));\n    const submitted = active && valid && event?.type === 'tap' && event.id === 'guess_submit';\n    return {scene, local_state: {key, draft, page}, ...(submitted ? {make_move: {[field]: draft}} : {})};\n  },\n};\n"
+    "ui_code": "const gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => (state.strings?.[key] ?? key).replace(/\\{(\\w+)\\}/g,\n      (token, arg) => String(values[arg] ?? token));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const setting = view.phase === 'set';\n    const over = state.status === 'over' || view.over;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat + ':' + view.phase;\n    const old = previous?.key === key ? previous : null;\n    let draft = active ? old?.draft ?? [] : [];\n    let pagesBack = old?.pagesBack ?? 0;\n    const history = view.guesses.map((guess, index) => ({...guess, index})).reverse();\n    const pageSize = 4;\n    const lastPage = Math.max(0, Math.ceil(history.length / pageSize) - 1);\n    const tap = event?.type === 'tap' ? event.id : '';\n    if (tap === 'guess_previous') pagesBack = Math.min(lastPage, pagesBack + 1);\n    if (tap === 'guess_next') pagesBack = Math.max(0, pagesBack - 1);\n    if (active && tap === 'guess_erase') draft = draft.slice(0, -1);\n    if (active && draft.length < view.pegs && /^guess_peg_[0-5]$/.test(tap)) {\n      draft = [...draft, Number(tap.slice(-1))];\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#eff7f2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, aria_label, actions: []});\n    const peg = (id, color, x, y, type = 'peg_') => piece(id, type + color, x, y,\n      String(color + 1), t('guess_color', {n: color + 1}));\n    const button = (id, text, disabled = false) =>\n      scene.controls.push({id, kind: 'button', label: text, disabled});\n\n    const phase = setting ? 'duel_setup' : 'duel_guessing';\n    label('phase', t(over ? 'duel_result' : phase), 16, 12, 21, '#fff0d0');\n    const status = over\n      ? view.draw || view.winner == null ? t('duel_draw') : t('won', {name: names[view.winner]})\n      : active ? t('duel_your_turn') : t('duel_turn', {name: names[view.seat]});\n    label('status', status, 16, 43, 19, '#b1dfd3');\n\n    if (active) {\n      label('help', t(setting ? 'duel_setup_help' : 'round_left', {n: view.guesses_left}),\n        16, 73, 16);\n      for (let i = 0; i < view.pegs; i++) {\n        const x = 34 + i * 43;\n        if (i < draft.length) peg('draft_' + i, draft[i], x, 115);\n        else piece('draft_' + i, 'mark_0', x, 115, '·');\n      }\n      for (let i = 0; i < view.colors; i++) {\n        const position = {x: 42 + i * 69, y: 170};\n        peg('palette_' + i, i, position.x, position.y, 'pick_');\n        if (draft.length < view.pegs) scene.targets.push({\n          id: 'guess_peg_' + i, board: 'main', position, color: '#f1cc81',\n          aria_label: t('guess_color', {n: i + 1}),\n          hit_area: {x: -28, y: -28, width: 56, height: 56},\n        });\n      }\n      button('guess_submit', t(setting ? 'guess_set' : 'duel_submit'), draft.length !== view.pegs);\n      button('guess_erase', t('guess_remove'), draft.length === 0);\n    } else if (over && view.secrets) {\n      view.secrets.forEach((code, seat) => {\n        if (!code) return;\n        const x = 16 + seat * 216;\n        label('reveal_' + seat, names[seat], x, 111, 18, '#f3cd83');\n        code.forEach((color, i) => peg('reveal_peg_' + seat + '_' + i, color, x + 16 + i * 43, 165));\n      });\n      label('revealed', t('duel_reveal'), 16, 77, 16);\n    } else if (view.you_set) {\n      label('hidden', t('your_secret'), 16, 76, 16);\n    }\n\n    if (!setting || over) {\n      label('history_heading', t('duel_history'), 16, 211, 17, '#fff0d0');\n      label('matches_heading', t('duel_matching_colors'), 205, 209, 15, '#fff0d0');\n      label('exact_heading', t('duel_exact'), 205, 230, 15);\n      label('misplaced_heading', t('duel_misplaced'), 312, 230, 15);\n      const start = pagesBack * pageSize;\n      history.slice(start, start + pageSize).forEach((guess, row) => {\n        const y = 263 + 47 * row;\n        label('player_' + guess.index, names[guess.seat], 16, y - 22, 14, '#b1dfd3');\n        guess.code.forEach((color, i) => peg('history_' + guess.index + '_' + i, color, 29 + 39 * i, y + 7));\n        label('exact_' + guess.index, String(guess.black), 233, y - 6, 19);\n        label('misplaced_' + guess.index, String(guess.white), 348, y - 6, 19);\n      });\n      if (pagesBack < lastPage) button('guess_previous', t('guess_previous'));\n      if (pagesBack > 0) button('guess_next', t('guess_next'));\n    }\n\n    const submitted = active && tap === 'guess_submit' && draft.length === view.pegs;\n    return {\n      scene, local_state: {key, draft, pagesBack},\n      ...(submitted ? {make_move: {[setting ? 'secret' : 'guess']: draft}} : {}),\n    };\n  },\n};\n"
   },
   "translations": {
     "ar": {
@@ -1387,7 +1400,20 @@
         "guess_mark_0": "{letter} غير موجود",
         "guess_mark_1": "{letter} في موضع آخر",
         "guess_mark_2": "{letter} في موضعه الصحيح",
-        "reveal_two": "كان الرمزان {one} و{two}."
+        "reveal_two": "كان الرمزان {one} و{two}.",
+        "duel_draw": "تعادل. لم تُكشف أي شفرة أثناء اللعب.",
+        "duel_exact": "الموضع الصحيح",
+        "duel_guessing": "اكشف شفرة خصمك",
+        "duel_history": "سجل التخمينات",
+        "duel_matching_colors": "الألوان المطابقة",
+        "duel_misplaced": "موضع آخر",
+        "duel_result": "نتيجة المبارزة",
+        "duel_reveal": "كشف الشفرتين",
+        "duel_setup": "تعيين الشفرتين",
+        "duel_setup_help": "اختر أربعة ألوان. يمكنك تكرارها.",
+        "duel_submit": "أرسل التخمين",
+        "duel_turn": "دور {name}",
+        "duel_your_turn": "دورك"
       }
     },
     "de": {
@@ -1429,7 +1455,20 @@
         "guess_mark_0": "{letter} fehlt",
         "guess_mark_1": "{letter} ist an anderer Stelle",
         "guess_mark_2": "{letter} ist an der richtigen Stelle",
-        "reveal_two": "Die Codes waren {one} und {two}."
+        "reveal_two": "Die Codes waren {one} und {two}.",
+        "duel_draw": "Unentschieden. Kein Code geknackt.",
+        "duel_exact": "Richtige Stelle",
+        "duel_guessing": "Knacke den fremden Code",
+        "duel_history": "Bisherige Tipps",
+        "duel_matching_colors": "Richtige Farben",
+        "duel_misplaced": "Falsche Stelle",
+        "duel_result": "Duellergebnis",
+        "duel_reveal": "Aufgedeckte Codes",
+        "duel_setup": "Geheimcodes",
+        "duel_setup_help": "Wähle vier Farben. Wiederholungen sind erlaubt.",
+        "duel_submit": "Tipp abgeben",
+        "duel_turn": "{name} ist dran",
+        "duel_your_turn": "Du bist dran"
       }
     },
     "es": {
@@ -1471,7 +1510,20 @@
         "guess_mark_0": "{letter} no aparece",
         "guess_mark_1": "{letter} está en otra posición",
         "guess_mark_2": "{letter} está en la posición correcta",
-        "reveal_two": "Los códigos eran {one} y {two}."
+        "reveal_two": "Los códigos eran {one} y {two}.",
+        "duel_draw": "Empate. Nadie descifró el código.",
+        "duel_exact": "Lugar correcto",
+        "duel_guessing": "Descifra el código rival",
+        "duel_history": "Historial",
+        "duel_matching_colors": "Colores correctos",
+        "duel_misplaced": "Otro lugar",
+        "duel_result": "Resultado del duelo",
+        "duel_reveal": "Códigos revelados",
+        "duel_setup": "Códigos secretos",
+        "duel_setup_help": "Elige cuatro colores. Puedes repetirlos.",
+        "duel_submit": "Enviar intento",
+        "duel_turn": "Turno de {name}",
+        "duel_your_turn": "Tu turno"
       }
     },
     "fr": {
@@ -1513,7 +1565,20 @@
         "guess_mark_0": "{letter} est absent",
         "guess_mark_1": "{letter} est ailleurs",
         "guess_mark_2": "{letter} est bien placé",
-        "reveal_two": "Les codes étaient {one} et {two}."
+        "reveal_two": "Les codes étaient {one} et {two}.",
+        "duel_draw": "Égalité. Aucun code déchiffré.",
+        "duel_exact": "Bien placé",
+        "duel_guessing": "Décryptez le code adverse",
+        "duel_history": "Historique",
+        "duel_matching_colors": "Couleurs correctes",
+        "duel_misplaced": "Mal placé",
+        "duel_result": "Résultat du duel",
+        "duel_reveal": "Codes révélés",
+        "duel_setup": "Codes secrets",
+        "duel_setup_help": "Choisissez quatre couleurs, avec répétitions.",
+        "duel_submit": "Valider l’essai",
+        "duel_turn": "Tour de {name}",
+        "duel_your_turn": "À vous de jouer"
       }
     },
     "hi": {
@@ -1555,7 +1620,20 @@
         "guess_mark_0": "{letter} नहीं है",
         "guess_mark_1": "{letter} दूसरी जगह है",
         "guess_mark_2": "{letter} सही जगह है",
-        "reveal_two": "कोड {one} और {two} थे।"
+        "reveal_two": "कोड {one} और {two} थे।",
+        "duel_draw": "बराबरी। कोई कोड नहीं टूटा।",
+        "duel_exact": "सही जगह",
+        "duel_guessing": "प्रतिद्वंद्वी का कोड तोड़ें",
+        "duel_history": "पिछले अनुमान",
+        "duel_matching_colors": "सही रंग",
+        "duel_misplaced": "गलत जगह",
+        "duel_result": "मुक़ाबले का नतीजा",
+        "duel_reveal": "गुप्त कोड अब खुले हैं",
+        "duel_setup": "गुप्त कोड बनाएँ",
+        "duel_setup_help": "चार रंग चुनें। रंग दोहरा सकते हैं।",
+        "duel_submit": "अनुमान भेजें",
+        "duel_turn": "{name} की बारी",
+        "duel_your_turn": "आपकी बारी"
       }
     },
     "pt": {
@@ -1597,7 +1675,20 @@
         "guess_mark_0": "{letter} está ausente",
         "guess_mark_1": "{letter} está em outra posição",
         "guess_mark_2": "{letter} está na posição correta",
-        "reveal_two": "Os códigos eram {one} e {two}."
+        "reveal_two": "Os códigos eram {one} e {two}.",
+        "duel_draw": "Empate. Nenhum código decifrado.",
+        "duel_exact": "Posição certa",
+        "duel_guessing": "Decifre o código rival",
+        "duel_history": "Histórico",
+        "duel_matching_colors": "Cores corretas",
+        "duel_misplaced": "Outra posição",
+        "duel_result": "Resultado do duelo",
+        "duel_reveal": "Códigos revelados",
+        "duel_setup": "Códigos secretos",
+        "duel_setup_help": "Escolha quatro cores. Pode repeti-las.",
+        "duel_submit": "Enviar palpite",
+        "duel_turn": "Vez de {name}",
+        "duel_your_turn": "Sua vez"
       }
     },
     "zh": {
@@ -1639,7 +1730,20 @@
         "guess_mark_0": "没有字母 {letter}",
         "guess_mark_1": "字母 {letter} 位置不对",
         "guess_mark_2": "字母 {letter} 位置正确",
-        "reveal_two": "密码是 {one} 和 {two}。"
+        "reveal_two": "密码是 {one} 和 {two}。",
+        "duel_draw": "平局。双方均未破解密码。",
+        "duel_exact": "位置也对",
+        "duel_guessing": "破解对手的密码",
+        "duel_history": "猜测记录",
+        "duel_matching_colors": "颜色正确",
+        "duel_misplaced": "位置不对",
+        "duel_result": "对决结果",
+        "duel_reveal": "公布秘密密码",
+        "duel_setup": "设置秘密密码",
+        "duel_setup_help": "选择四种颜色，可以重复。",
+        "duel_submit": "提交猜测",
+        "duel_turn": "轮到{name}了",
+        "duel_your_turn": "轮到你了"
       }
     }
   },
