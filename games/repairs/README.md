@@ -6643,3 +6643,10 @@ documents other historical setups and victory conditions. The repair keeps
 BuildPlay's move and capture rules. It marks legal choices, shows both armies'
 capture totals, and records the last move and captures for the board and replay.
 The rules now document the existing win when the opposing army cannot move.
+
+### Rithmomachy v3
+
+Apply [rithmomachy-v2.patch](rithmomachy-v2.patch) to `ui.js` exported from
+[pinned v2](https://buildplay.fun/games/1e92320b-712d-4736-ae41-e72c1dabfd77/versions/2).
+It moves the last-turn readout below the bottom rank to clear the pieces on
+the phone layout. The authoring package includes this spacing.

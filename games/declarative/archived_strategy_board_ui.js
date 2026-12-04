@@ -106,12 +106,12 @@ const gameUI = {
 
     if (last) {
       label('last_move', t('move_label', { from: squareName(last.from), to: squareName(last.to) }),
-        20, 749, 22);
+        20, 771, 22);
       if (last.count) {
-        label('last_capture', t('captured', { points: last.points, count: last.count }), 188, 751, 19);
+        label('last_capture', t('captured', { points: last.points, count: last.count }), 188, 771, 19);
       }
     }
-    label('remaining', t('remaining', { count: view.plies_left }), 20, 784, 19, '#d4c8d9');
+    label('remaining', t('remaining', { count: view.plies_left }), 20, 801, 19, '#d4c8d9');
     if (source != null) scene.controls.push({ id: 'clear', kind: 'button', label: t('clear') });
     if (move) return { scene, local_state: { key, source: null }, make_move: move };
     return { scene, local_state: { key, source } };
