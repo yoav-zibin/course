@@ -8156,3 +8156,20 @@ as above. Apply [circular-chess-v2.patch](circular-chess-v2.patch) with
 `patch -p1 --fuzz=0`. The highlighted move and capture markers are now the
 artwork on full-size targets, so the web renderer exposes the same targets to
 touch, mouse and keyboard controls.
+
+### Losing Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/ecfa722e-02ad-4990-b7d3-56ddb8fe0fe2/versions/1)
+as `server.js` and `ui.js`, and export the remaining UI fields as
+`presentation.json`. Export `rules.txt` and `ui_instructions.txt` from the
+published game text, `translations.json` without synthesized English, and
+`unit_tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/losing_chess.json).
+Use sorted two-space UTF-8 JSON and a final LF. Apply
+[losing-chess-v1.patch](losing-chess-v1.patch) with `patch -p1 --fuzz=0`.
+The [complete updated import](../declarative/losing_chess.json) embeds the
+reducer from [losing_chess_ui.js](../declarative/losing_chess_ui.js).
+
+BuildPlay uses [Lichess-style Antichess](https://lichess.org/variant/antichess)
+with a 300-half-move draw cap. The board marks eligible pieces and captures,
+centers tap and drag destinations on the squares, names promotion choices,
+and shows piece counts, the last move and the reason play ended.
