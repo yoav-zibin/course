@@ -9774,3 +9774,22 @@ claims, the player can pass. The rack pool and dictionary use PAINTING in
 place of the misspelled entry. BuildPlay's turn order, scoring, and end
 conditions follow its pinned rules. [Nintendo's Crosswords DS manual](https://csassets.nintendo.com/noaext/image/private/t_KA_PDF/DS_Crosswords_DS?_a=DATC1RAAZAA0#page=12)
 describes the related fixed-rack word hunt.
+
+### Dameo v2
+
+Export [pinned v1](https://buildplay.fun/games/6f0f1855-d32b-4fc1-b232-5453ba081a3c/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Use the existing [authoring package](../declarative/dameo.json) for the stored
+`unit_tests.json` and `tutorial.json`. Export the seven non-English translation
+bundles to `translations.json`, and the published rules and instructions to
+`rules.txt` and `ui_instructions.txt`. Use sorted two-space UTF-8 JSON and one
+final LF per file. Apply [dameo-v1.patch](dameo-v1.patch) with
+`patch -p1 --fuzz=0`, then restore `ui.js` as `declarative_ui.ui_code`.
+
+The [designer's rules](https://mindsports.nl/index.php/arena/dameo/65-rules)
+specify linear moves and orthogonal maximum capture with delayed removal.
+BuildPlay's variant uses single-checker moves, eight-direction captures, any
+complete capture route, immediate removal, promotion that ends the turn, and a
+200-turn draw limit. The board highlights eligible checkers and the chosen
+checker’s legal landings. Stable checker IDs and the retained route let the
+board show an accepted move and replay its jumps.
