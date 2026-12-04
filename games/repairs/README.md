@@ -9981,6 +9981,25 @@ Export the reducer from
 as `ui.js`. Apply [alice-chess-v1-centered-targets.patch](alice-chess-v1-centered-targets.patch).
 Both boards use centered legal targets, with passive piece and marker artwork.
 
+### Alice Chess v3
+
+Export the authoring package for
+[pinned v2](https://buildplay.fun/games/e279c4c1-a18c-43e1-887e-1241c3fcc0db/versions/2).
+Write the server and reducer to `server.js` and `ui.js`, the rest of
+`declarative_ui` to `presentation.json`, the existing cases and schemas to
+`unit_tests.json`, and the seven authored translations to `translations.json`.
+Write game rules and UI instructions to `rules.txt` and `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and one final LF in each file. Apply
+[the repair](alice-chess-v2-transfer-and-king-safety.patch) with
+`patch -p1 --fuzz=0` and restore the changed fields.
+
+The board marks playable pieces, distinguishes tap targets from mirror
+landings, and shows the last transfer, check, promotion options and the
+result. A king must make a safe step on its current board and land safely on
+the other board. The two-player BuildPlay variant keeps its 160-half-move
+limit and excludes castling and en passant. [FIDE Album](https://www.wfcc.ch/wp-content/uploads/album_2007-2009_sample_pages.pdf#page=11) ·
+[EvoChess](https://www.evochess.com/chess-variant/alice)
+
 ### Ticket to Ride: Europe v7
 
 Export the reducer from
