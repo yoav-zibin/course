@@ -3,6 +3,22 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Coloretto v2
+
+Export [version 1](https://buildplay.fun/games/d8f4cdc3-d640-4c7d-bb81-8526d65b3a5b/versions/1)
+as verbatim `server.js` and `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` from `game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`,
+and `translations.json` without synthesized English. Export
+`unit_tests.json` from the stored import package. Use sorted two-space UTF-8
+JSON and a final newline. Apply [coloretto-v1.patch](coloretto-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+The three- to five-player BuildPlay variant uses three equivalent jokers,
+automatic joker assignment, and standard scoring. The final-round marker
+now sits above the last 16 cards. Legal row actions appear alongside their
+cards, with visible collections, turn status, the last move, and final scores.
+[ABACUSSPIELE rulebook](https://abacusspiele.de/wp-content/uploads/2020/06/ColorettoJub_Regel_GB_low.pdf)
+
 ### Hero Realms v2
 
 Export [pinned v1](https://buildplay.fun/games/77966bda-b2cc-443c-acf7-1e2c22a33f88/versions/1)
