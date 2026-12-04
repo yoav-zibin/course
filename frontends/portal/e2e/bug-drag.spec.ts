@@ -132,7 +132,8 @@ test('the docked match remote frees the board in focus mode and its compact cont
   }
   const board=page.getByTestId('game-stage');
   await expect(group).toHaveAttribute('data-match-controls','docked');
-  await expect(group.getByRole('button')).toHaveCount(8);
+  await expect(group.getByRole('button')).toHaveCount(9);
+  await expect(group.getByRole('button',{name:'Back to matches',exact:true})).toBeVisible();
   const initial=await assertPair();
   const initialBoard=(await board.boundingBox())!;
   expect(initial.y+initial.height).toBeLessThanOrEqual(initialBoard.y+1);
@@ -140,6 +141,7 @@ test('the docked match remote frees the board in focus mode and its compact cont
   await expect(group).toHaveAttribute('data-match-controls','focused');
   await expect(group.getByRole('button')).toHaveCount(2);
   await expect(menu).toHaveCount(0);
+  await expect(group.getByTestId('match-back-button')).toHaveCount(0);
   await expect.poll(async()=>((await board.boundingBox())?.y??initialBoard.y)).toBeLessThan(initialBoard.y);
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toHaveCount(0);
   const moved=await assertPair();expect(Math.abs(moved.y-initial.y)).toBeGreaterThan(30);
