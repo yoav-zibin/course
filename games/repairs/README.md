@@ -3,6 +3,13 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Aadu Puli Attam v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/6c5f4697-1ed7-4d52-a2e2-ce8349c9614a/versions/2)
+as `ui.js` and apply [aadu-puli-attam-v2.patch](aadu-puli-attam-v2.patch) with
+`patch -p1 --fuzz=0`. The artwork is passive so the declared tap targets
+receive input. Labels fit the renderer's left-to-right SVG coordinate system.
+
 ### Aadu Puli Attam v2
 
 Export [pinned v1](https://buildplay.fun/games/6c5f4697-1ed7-4d52-a2e2-ce8349c9614a/versions/1)
