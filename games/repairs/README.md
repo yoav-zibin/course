@@ -7776,3 +7776,19 @@ one orthogonal step per turn and a 30-action limit. The board exposes legal
 unit moves for touch and drag and reports combat results and remaining army
 strength. All positions are public. Avalon Hill's original uses
 [scenario maps and objectives](https://www.mocagh.org/ah/ah-80catalog-alt.pdf#page=10).
+
+### Connect Four catalog entry v2
+
+Export [v1 of this catalog entry](https://buildplay.fun/games/cc6d6f03-6648-4f23-afdd-175c4a0812ca/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`, the stored
+`unit_tests.json`, `translations.json` without synthesized English, and
+`rules.txt` and `ui_instructions.txt` from the published game text. Use sorted
+two-space UTF-8 JSON and one final LF per file. Apply
+[connect-four-catalog-v1.patch](connect-four-catalog-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+BuildPlay uses the two-player, 7×6 drop game with seat one opening each match.
+Numbered column controls show legal drops and their landing slots. Numbered
+discs identify the players, and the board marks the last drop and winning
+line. The rules report wins and draws independently of token payouts.
+[Hasbro's classic rules](https://www.hasbro.com/common/instruct/ConnectFour.PDF)
