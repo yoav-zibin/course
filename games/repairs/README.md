@@ -10355,7 +10355,9 @@ cards, and the current challenge or slap pattern. It also shows the
 accepted action, pile collection and winner. An exhausted responder
 cannot hand a challenge back to its challenger. Consecutive ranks wrap
 from ace to two in either direction. The rules resolve the 600-flip
-limit and report the winner independently of token payouts.
+limit and report the winner independently of token payouts. Match state
+stores compact card IDs while the filtered view provides card faces and
+structured feedback.
 
 [Bicycle's Egyptian Rat Screw rules](https://bicyclecards.com/how-to-play/egyptian-rat-screw)
 describe the tabletop challenges and slap patterns. BuildPlay uses 2–7

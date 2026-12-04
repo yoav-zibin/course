@@ -5,7 +5,7 @@
 +Take turns flipping cards, answering face-card challenges and claiming the pile with matching patterns. Collect all 54 cards to win.
 --- a/presentation.json
 +++ b/presentation.json
-@@ -1,43 +1,80 @@
+@@ -1,61 +1,101 @@
  {
    "boards": [
      {
@@ -89,6 +89,7 @@
      }
    },
    "strings": {
+-    "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +    "all_cards": "All 54 cards collected",
 +    "bottom": "Bottom",
 +    "challenge": "Chances left · {count}",
@@ -109,13 +110,18 @@
 +    "pile_count": "Pile · {count} cards",
 +    "run": "Four in a row",
 +    "sandwich": "Sandwich",
-     "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
      "server_game_over": "game over",
-     "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
-@@ -51,11 +88,21 @@
+-    "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
+     "server_no_cards_to_flip": "no cards to flip",
+     "server_not_your_turn_to_flip": "not your turn to flip",
+-    "server_played": "{p1} played {p2}",
+-    "server_slap_it": "{p1} → {p2} SLAP IT!",
+     "server_slap_round_slap": "slap round: slap!",
+-    "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
+-    "server_slapped_at_nothing": "{p1} slapped at nothing.",
      "server_unknown_move": "unknown move",
      "server_unknown_player": "unknown player",
-     "server_wins_the_pile": "{p1} → {p2} wins the pile!",
+-    "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 -    "title": "ERS (Declarative)"
 +    "slap": "Slap the pile",
 +    "slapped": "{name} slapped for {count} cards",
@@ -144,7 +150,7 @@
 +Deal 54 cards, including two jokers, to 2–7 players. The active player flips one card from their face-down stack. A jack, queen, king or ace gives the next player 1, 2, 3 or 4 chances to reply with another face card or ace. If a responder runs out, the challenge moves to the next player with cards and ends if it returns to the challenger. If no one answers, the challenger takes the pile and flips next. A slap pattern ends any challenge. The next seat in order can slap even with an empty stack, takes the pile and flips next. Slap a joker, a double, a sandwich, matching top and bottom cards, a king next to a queen, two cards totaling ten (adjacent or with a face card or ace between them, aces count as one), or four consecutive ranks in either direction (ace wraps to two). A false slap puts one card under the pile. Collect all 54 cards to win. At the 600-flip limit, the largest stack wins, with ties decided by seat order.
 --- a/server.js
 +++ b/server.js
-@@ -3,7 +3,7 @@
+@@ -3,19 +3,26 @@
  // dealt round-robin; flip onto the pile; face cards start a challenge
  // (J=1, Q=2, K=3, A=4 chances to answer with a face card); slap combos
  // (double, sandwich, top-bottom, tens, marriage, 4-in-a-row, joker)
@@ -153,41 +159,76 @@
  // slap costs 1 card to the bottom of the pile; winning the pile means
  // flipping next. Hands are face-down stacks: viewFor exposes only
  // counts, never the cards, so nobody can peek at upcoming flips.
-@@ -42,19 +42,20 @@
+ // A flip cap ends runaway games (most cards wins) so random walks
+ // always terminate.
++const SUITS = ["S", "H", "D", "C"];
++
++function rank(card) {
++  return card < 52 ? card % 13 + 2 : 99;
++}
++
++function face(card) {
++  return { r: rank(card), s: card < 52 ? SUITS[Math.floor(card / 13)] : "J" };
++}
++
+ const game = {
+   newMatch(ctx) {
+-    const deck = [];
+-    for (const s of ["S", "H", "D", "C"]) {
+-      for (let r = 2; r <= 14; r++) deck.push({ r, s });
+-    }
+-    deck.push({ r: 99, s: "J" }, { r: 99, s: "J" });
++    // The same deck order as the printed cards; keep only IDs in match state.
++    const deck = Array.from({ length: 54 }, (_, card) => card);
+     // Fisher-Yates with the seeded source only (deterministic).
+     for (let i = deck.length - 1; i > 0; i--) {
+       const j = Math.floor(ctx.random() * (i + 1));
+@@ -32,7 +39,6 @@
+       turn,
+       challenge: null,
+       slap: null,
+-      log: ["Cards dealt! " + ctx.players[turn].display_name + " starts."],
+       winner: null,
+       flips: 0,
+     };
+@@ -42,19 +48,19 @@
    applyMove(state, playerId, move, ctx) {
      if (state.winner !== null) throw new InvalidMove("game over");
      const seat = ctx.players.findIndex((p) => p.id === playerId);
 -    if (seat < 0) throw new InvalidMove("unknown player");
+-    const s = JSON.parse(JSON.stringify(state));
 +    if (seat < 0 || ctx.players[seat].active === false) throw new InvalidMove("unknown player");
-     const s = JSON.parse(JSON.stringify(state));
      const type = move && move.type;
-     if (s.slap) {
+-    if (s.slap) {
++    if (state.slap) {
        if (type !== "slap") throw new InvalidMove("slap round: slap!");
 -      const expectedSeat = (s.slap.order || [seat])[s.slap.cursor || 0];
 -      if (seat !== expectedSeat) throw new InvalidMove("slap round: slap!");
-+      if (game._slapSeat(s, ctx) !== seat) throw new InvalidMove("slap round: slap!");
-       return game._slap(s, seat, true, ctx);
-     }
-+    if (type !== "slap" && type !== "flip") throw new InvalidMove("unknown move");
-+    if (seat !== s.turn) throw new InvalidMove("not your turn to flip");
-     if (type === "slap") return game._slap(s, seat, false, ctx);
+-      return game._slap(s, seat, true, ctx);
+-    }
+-    if (type === "slap") return game._slap(s, seat, false, ctx);
 -    if (type !== "flip") throw new InvalidMove("unknown move");
 -    if (seat !== s.turn) throw new InvalidMove("not your turn to flip");
 -    return game._flip(s, seat, ctx);
-+    const result = game._flip(s, seat, ctx);
-+    if (result.turn && !s.slap && s.flips >= 600) return game._capEnd(s, ctx);
++      if (game._slapSeat(state, ctx) !== seat) throw new InvalidMove("slap round: slap!");
++      return game._slap(state, seat, true, ctx);
++    }
++    if (type !== "slap" && type !== "flip") throw new InvalidMove("unknown move");
++    if (seat !== state.turn) throw new InvalidMove("not your turn to flip");
++    if (type === "slap") return game._slap(state, seat, false, ctx);
++    const result = game._flip(state, seat, ctx);
++    if (result.turn && !state.slap && state.flips >= 600) return game._capEnd(state, ctx);
 +    return result;
    },
 
    _flip(s, f, ctx) {
-@@ -63,22 +64,21 @@
+@@ -63,118 +69,79 @@
      const card = s.hands[f].shift();
      s.pile.push(card);
      s.flips++;
 -    let msg =
+-      ctx.players[f].display_name + " played " + game._label(card);
 +    s.last = { kind: "flip", seat: f, card };
-+    const msg =
-       ctx.players[f].display_name + " played " + game._label(card);
      const slap = game._slappable(s.pile);
      if (slap) {
 -      const order = Array.from({ length: n - 1 }, (_, i) => (f + i + 1) % n)
@@ -196,7 +237,7 @@
 +      s.slap = { reason: slap };
 +      s.turn = f;
        s.challenge = null;
-       s.log = game._log(s.log, msg + " → " + slap + " SLAP IT!");
+-      s.log = game._log(s.log, msg + " → " + slap + " SLAP IT!");
 -      const nextSeat = order[0];
 -      return { state: s, turn: nextSeat === undefined ? [ctx.players[f].id] : [ctx.players[nextSeat].id] };
 +      return { state: s, turn: game._turnIds(s, ctx) };
@@ -207,24 +248,35 @@
 -      if (nx < 0) {
 +      if (nx < 0 || nx === f) {
          // Nobody can answer: the challenger takes the pile at once.
-         return game._winPile(s, f, ctx, msg);
+-        return game._winPile(s, f, ctx, msg);
++        return game._winPile(s, f, ctx);
        }
-@@ -95,22 +95,22 @@
+       s.turn = nx;
+-      s.log = game._log(s.log, msg);
+       return { state: s, turn: [ctx.players[nx].id] };
+     }
+     if (s.challenge) {
+       const left = s.challenge.left - 1;
+       if (left <= 0) {
+-        return game._winPile(s, s.challenge.by, ctx, msg);
++        return game._winPile(s, s.challenge.by, ctx);
+       }
+       s.challenge = { by: s.challenge.by, left };
        // The same player pays all remaining chances. Only skip them
        // when their face-down stack runs out.
        const nx = s.hands[f].length > 0 ? f : game._nextWithCards(s.hands, f, n);
 -      if (nx < 0) return game._winPile(s, s.challenge.by, ctx, msg);
-+      if (nx < 0 || nx === s.challenge.by) return game._winPile(s, s.challenge.by, ctx, msg);
++      if (nx < 0 || nx === s.challenge.by) return game._winPile(s, s.challenge.by, ctx);
        s.turn = nx;
-       s.log = game._log(s.log, msg);
+-      s.log = game._log(s.log, msg);
        return { state: s, turn: [ctx.players[nx].id] };
      }
 -    let nx = game._nextWithCards(s.hands, f, n);
 -    if (nx < 0) nx = f;
 +    const nx = game._nextWithCards(s.hands, f, n);
-+    if (nx < 0) return game._winPile(s, f, ctx, msg);
++    if (nx < 0) return game._winPile(s, f, ctx);
      s.turn = nx;
-     s.log = game._log(s.log, msg);
+-    s.log = game._log(s.log, msg);
      return game._maybeEnd(s, ctx) || { state: s, turn: [ctx.players[nx].id] };
    },
 
@@ -236,10 +288,15 @@
        s.hands[seat] = s.hands[seat].concat(s.pile);
        s.pile = [];
        s.slap = null;
-@@ -123,18 +123,12 @@
-           taken +
-           " cards!"
-       );
+       s.challenge = null;
+       s.turn = seat;
+-      s.log = game._log(
+-        s.log,
+-        ctx.players[seat].display_name +
+-          " SLAPPED and takes " +
+-          taken +
+-          " cards!"
+-      );
 -      const end = game._maybeEnd(s, ctx);
 -      if (end) return end;
 -      // The slap winner flips next — unless they somehow hold no cards.
@@ -253,13 +310,22 @@
      }
      // False slap: 1 card from the slapper's hand to the pile's bottom.
 -    if (s.hands[seat].length > 0 && s.pile.length > 0) {
+-      s.pile.unshift(s.hands[seat].shift());
+-      s.log = game._log(
+-        s.log,
+-        ctx.players[seat].display_name + " FALSE SLAP! Penalty 1 card."
+-      );
+-    } else {
+-      s.log = game._log(
+-        s.log,
+-        ctx.players[seat].display_name + " slapped at nothing."
+-      );
+-    }
 +    const burnsCard = s.hands[seat].length > 0 && s.pile.length > 0;
 +    s.last = { kind: "false_slap", seat, count: Number(burnsCard) };
-+    if (burnsCard) {
-       s.pile.unshift(s.hands[seat].shift());
-       s.log = game._log(
-         s.log,
-@@ -151,14 +145,17 @@
++    if (burnsCard) s.pile.unshift(s.hands[seat].shift());
+     const end = game._maybeEnd(s, ctx);
+     if (end) return end;
      // Burning the flipper's final card must not leave an empty stack
      // on turn: they cannot produce the next flip.
      if (s.hands[s.turn].length === 0) {
@@ -267,22 +333,24 @@
 -      if (nx < 0) return game._winPile(s, s.challenge ? s.challenge.by : seat, ctx, "No cards left to flip");
 +      const nx = game._nextWithCards(s.hands, s.turn, ctx.players.length);
 +      if (nx < 0 || nx === s.challenge?.by) {
-+        return game._winPile(s, s.challenge?.by ?? seat, ctx, s.log[s.log.length - 1]);
++        return game._winPile(s, s.challenge?.by ?? seat, ctx);
 +      }
        s.turn = nx;
      }
      return { state: s, turn: [ctx.players[s.turn].id] };
    },
 
-   _winPile(s, w, ctx, msg) {
+-  _winPile(s, w, ctx, msg) {
++  _winPile(s, w, ctx) {
 +    s.last = { ...s.last, collector: w, count: s.pile.length };
      s.hands[w] = s.hands[w].concat(s.pile);
      s.pile = [];
      s.challenge = null;
-@@ -167,14 +164,7 @@
-       s.log,
-       msg + " → " + ctx.players[w].display_name + " wins the pile!"
-     );
+     s.turn = w;
+-    s.log = game._log(
+-      s.log,
+-      msg + " → " + ctx.players[w].display_name + " wins the pile!"
+-    );
 -    const end = game._maybeEnd(s, ctx);
 -    if (end) return end;
 -    if (s.hands[w].length === 0) {
@@ -295,7 +363,7 @@
    },
 
    _maybeEnd(s, ctx) {
-@@ -182,12 +172,7 @@
+@@ -182,12 +149,7 @@
      if (s.pile.length === 0) {
        const holder = s.hands.findIndex((h) => h.length === total && total > 0);
        if (holder >= 0) {
@@ -309,12 +377,12 @@
        }
      }
      if (s.flips >= 600) return game._capEnd(s, ctx);
-@@ -200,9 +185,18 @@
+@@ -200,9 +162,17 @@
      for (let i = 1; i < s.hands.length; i++) {
        if (s.hands[i].length > s.hands[best].length) best = i;
      }
 -    s.winner = best;
-     s.log = game._log(s.log, "Move cap reached — most cards wins!");
+-    s.log = game._log(s.log, "Move cap reached — most cards wins!");
 -    return { state: s, turn: null, payouts: game._payouts(ctx, best) };
 +    return game._end(s, ctx, best);
 +  },
@@ -330,24 +398,109 @@
    },
 
    _payouts(ctx, winnerSeat) {
-@@ -269,12 +263,11 @@
-     }
-     if (p.length >= 4) {
-       const q = p.slice(-4).map((c) => c.r);
+@@ -225,7 +195,8 @@
+   },
+
+   _chances(card) {
+-    return card.r === 11 ? 1 : card.r === 12 ? 2 : card.r === 13 ? 3 : card.r === 14 ? 4 : 0;
++    const value = rank(card);
++    return value >= 11 && value <= 14 ? value - 10 : 0;
+   },
+
+   _nextWithCards(hands, from, n) {
+@@ -236,79 +207,68 @@
+     return -1;
+   },
+
+-  _numVal(c) {
+-    if (c.r >= 2 && c.r <= 10) return c.r;
+-    if (c.r === 14) return 1;
++  _numVal(value) {
++    if (value <= 10) return value;
++    if (value === 14) return 1;
+     return null;
+   },
+
+-  _slappable(p) {
+-    if (p.length < 1) return null;
+-    const t = p[p.length - 1];
+-    if (t.r === 99) return "JOKER!";
+-    if (p.length >= 2) {
+-      const a = p[p.length - 1];
+-      const b = p[p.length - 2];
+-      if (a.r === b.r) return "DOUBLE!";
+-      if ((a.r === 13 && b.r === 12) || (a.r === 12 && b.r === 13))
+-        return "MARRIAGE!";
+-      const na = game._numVal(a);
+-      const nb = game._numVal(b);
+-      if (na !== null && nb !== null && na + nb === 10) return "TENS!";
+-      if (p[0].r === t.r) return "TOP-BOTTOM!";
+-    }
+-    if (p.length >= 3) {
+-      const a = p[p.length - 1];
+-      const c = p[p.length - 3];
+-      if (a.r === c.r) return "SANDWICH!";
+-      const mid = p[p.length - 2];
+-      const na = game._numVal(a);
+-      const nc = game._numVal(c);
+-      if (na !== null && nc !== null && na + nc === 10 && mid.r > 10 && mid.r < 15)
+-        return "TENS (sandwich)!";
+-    }
+-    if (p.length >= 4) {
+-      const q = p.slice(-4).map((c) => c.r);
 -      if (q.every((x) => x !== 99)) {
 -        const asc = q.every((x, i) => i === 0 || q[i] === q[i - 1] + 1);
 -        const desc = q.every((x, i) => i === 0 || q[i] === q[i - 1] - 1);
-+      if (q.every((rank) => rank !== 99)) {
-+        const nextRank = (rank) => rank === 14 ? 2 : rank + 1;
-+        const asc = q.every((rank, i) => i === 0 || rank === nextRank(q[i - 1]));
-+        const desc = q.every((rank, i) => i === 0 || q[i - 1] === nextRank(rank));
-         if (asc || desc) return "4-IN-A-ROW!";
+-        if (asc || desc) return "4-IN-A-ROW!";
 -        const j = q.join(",");
 -        if (j === "12,13,14,2" || j === "2,14,13,12") return "4-IN-A-ROW!";
-       }
+-      }
++  _slappable(pile) {
++    const n = pile.length;
++    const top = rank(pile[n - 1]);
++    if (top === 99) return "JOKER!";
++    if (n < 2) return null;
++    const second = rank(pile[n - 2]);
++    if (top === second) return "DOUBLE!";
++    if ((top === 13 && second === 12) || (top === 12 && second === 13)) return "MARRIAGE!";
++    const a = game._numVal(top);
++    const b = game._numVal(second);
++    if (a !== null && b !== null && a + b === 10) return "TENS!";
++    if (rank(pile[0]) === top) return "TOP-BOTTOM!";
++    if (n < 3) return null;
++    const third = rank(pile[n - 3]);
++    if (top === third) return "SANDWICH!";
++    const c = game._numVal(third);
++    if (a !== null && c !== null && a + c === 10 && second >= 11 && second <= 14)
++      return "TENS (sandwich)!";
++    if (n >= 4) {
++      const four = [rank(pile[n - 4]), third, second, top];
++      const next = (value) => value === 14 ? 2 : value + 1;
++      if (four.every((value, i) => i === 0 || value === next(four[i - 1])) ||
++          four.every((value, i) => i === 0 || four[i - 1] === next(value))) return "4-IN-A-ROW!";
      }
      return null;
-@@ -301,14 +294,27 @@
+-  },
+-
+-  _label(c) {
+-    if (c.r === 99) return "🃏";
+-    const rank =
+-      c.r === 14 ? "A" : c.r === 11 ? "J" : c.r === 12 ? "Q" : c.r === 13 ? "K" : "" + c.r;
+-    return rank + { S: "♠", H: "♥", D: "♦", C: "♣" }[c.s];
+-  },
+-
+-  _log(log, msg) {
+-    const next = (log || []).slice(-8);
+-    next.push(msg);
+-    return next;
+   },
+
+   playerJoined(state, playerId, ctx) {
+     // The joiner either takes over a computer's seat (its stack comes
+     // with the seat) or is appended with an empty hand — in ERS an
+     // empty-handed player is never out for long: they can slap back in.
+-    const s = JSON.parse(JSON.stringify(state));
++    const s = state;
      const seat = ctx.players.findIndex((p) => p.id === playerId);
      if (seat >= 0 && s.hands.length < ctx.players.length) {
        s.hands.splice(seat, 0, []);
@@ -377,17 +530,26 @@
      }
      const current = ctx.players[s.turn];
      if (current && current.active !== false) return [current.id];
-@@ -334,6 +340,7 @@
-       log: state.log,
+@@ -327,13 +287,14 @@
+   viewFor(state, playerId, ctx) {
+     return {
+       counts: state.hands.map((h) => h.length),
+-      pile: state.pile,
++      pile: state.pile.map(face),
+       flipper: state.turn,
+       challenge: state.challenge,
+       slap: state.slap,
+-      log: state.log,
        winner: state.winner,
        flips: state.flips,
-+      ...(state.last ? { last: state.last } : {}),
++      ...(state.last ? { last: state.last.kind === "flip"
++        ? { ...state.last, card: face(state.last.card) } : state.last } : {}),
      };
    },
 
 --- a/translations.json
 +++ b/translations.json
-@@ -1,191 +1,401 @@
+@@ -1,191 +1,352 @@
  {
    "ar": {
      "client_strings": {
@@ -434,19 +596,12 @@
 +      "pile_count": "الكومة · {count} بطاقة",
 +      "run": "أربع بطاقات متتالية",
 +      "sandwich": "بطاقتان متماثلتان بينهما بطاقة",
-+      "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +      "server_game_over": "game over",
-+      "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
 +      "server_no_cards_to_flip": "no cards to flip",
 +      "server_not_your_turn_to_flip": "not your turn to flip",
-+      "server_played": "{p1} played {p2}",
-+      "server_slap_it": "{p1} → {p2} SLAP IT!",
 +      "server_slap_round_slap": "slap round: slap!",
-+      "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
-+      "server_slapped_at_nothing": "{p1} slapped at nothing.",
 +      "server_unknown_move": "unknown move",
 +      "server_unknown_player": "unknown player",
-+      "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 +      "slap": "اصفع الكومة",
 +      "slapped": "صفع {name} وأخذ {count} بطاقة",
 +      "tens": "المجموع 10",
@@ -514,19 +669,12 @@
 +      "pile_count": "Stapel · {count} Karten",
 +      "run": "Vier in Folge",
 +      "sandwich": "Sandwich",
-+      "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +      "server_game_over": "game over",
-+      "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
 +      "server_no_cards_to_flip": "no cards to flip",
 +      "server_not_your_turn_to_flip": "not your turn to flip",
-+      "server_played": "{p1} played {p2}",
-+      "server_slap_it": "{p1} → {p2} SLAP IT!",
 +      "server_slap_round_slap": "slap round: slap!",
-+      "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
-+      "server_slapped_at_nothing": "{p1} slapped at nothing.",
 +      "server_unknown_move": "unknown move",
 +      "server_unknown_player": "unknown player",
-+      "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 +      "slap": "Auf den Stapel klopfen",
 +      "slapped": "{name} klopft und gewinnt {count} Karten",
 +      "tens": "Summe 10",
@@ -594,19 +742,12 @@
 +      "pile_count": "Montón · {count} cartas",
 +      "run": "Cuatro seguidas",
 +      "sandwich": "Sándwich",
-+      "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +      "server_game_over": "game over",
-+      "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
 +      "server_no_cards_to_flip": "no cards to flip",
 +      "server_not_your_turn_to_flip": "not your turn to flip",
-+      "server_played": "{p1} played {p2}",
-+      "server_slap_it": "{p1} → {p2} SLAP IT!",
 +      "server_slap_round_slap": "slap round: slap!",
-+      "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
-+      "server_slapped_at_nothing": "{p1} slapped at nothing.",
 +      "server_unknown_move": "unknown move",
 +      "server_unknown_player": "unknown player",
-+      "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 +      "slap": "Golpear el montón",
 +      "slapped": "{name} ganó {count} cartas al golpear",
 +      "tens": "Suma de 10",
@@ -674,19 +815,12 @@
 +      "pile_count": "Pile · {count} cartes",
 +      "run": "Suite de quatre",
 +      "sandwich": "Sandwich",
-+      "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +      "server_game_over": "game over",
-+      "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
 +      "server_no_cards_to_flip": "no cards to flip",
 +      "server_not_your_turn_to_flip": "not your turn to flip",
-+      "server_played": "{p1} played {p2}",
-+      "server_slap_it": "{p1} → {p2} SLAP IT!",
 +      "server_slap_round_slap": "slap round: slap!",
-+      "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
-+      "server_slapped_at_nothing": "{p1} slapped at nothing.",
 +      "server_unknown_move": "unknown move",
 +      "server_unknown_player": "unknown player",
-+      "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 +      "slap": "Taper la pile",
 +      "slapped": "{name} tape et gagne {count} cartes",
 +      "tens": "Somme de 10",
@@ -754,19 +888,12 @@
 +      "pile_count": "ढेर · {count} पत्ते",
 +      "run": "लगातार चार",
 +      "sandwich": "बीच में एक पत्ता",
-+      "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +      "server_game_over": "game over",
-+      "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
 +      "server_no_cards_to_flip": "no cards to flip",
 +      "server_not_your_turn_to_flip": "not your turn to flip",
-+      "server_played": "{p1} played {p2}",
-+      "server_slap_it": "{p1} → {p2} SLAP IT!",
 +      "server_slap_round_slap": "slap round: slap!",
-+      "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
-+      "server_slapped_at_nothing": "{p1} slapped at nothing.",
 +      "server_unknown_move": "unknown move",
 +      "server_unknown_player": "unknown player",
-+      "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 +      "slap": "ढेर पर थपकी दें",
 +      "slapped": "{name} ने थपकी देकर {count} पत्ते लिए",
 +      "tens": "योग 10",
@@ -834,19 +961,12 @@
 +      "pile_count": "Monte · {count} cartas",
 +      "run": "Quatro em sequência",
 +      "sandwich": "Sanduíche",
-+      "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +      "server_game_over": "game over",
-+      "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
 +      "server_no_cards_to_flip": "no cards to flip",
 +      "server_not_your_turn_to_flip": "not your turn to flip",
-+      "server_played": "{p1} played {p2}",
-+      "server_slap_it": "{p1} → {p2} SLAP IT!",
 +      "server_slap_round_slap": "slap round: slap!",
-+      "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
-+      "server_slapped_at_nothing": "{p1} slapped at nothing.",
 +      "server_unknown_move": "unknown move",
 +      "server_unknown_player": "unknown player",
-+      "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 +      "slap": "Bater no monte",
 +      "slapped": "{name} bateu e ganhou {count} cartas",
 +      "tens": "Soma de 10",
@@ -914,19 +1034,12 @@
 +      "pile_count": "桌上有{count}张牌",
 +      "run": "四张连续",
 +      "sandwich": "隔张同点",
-+      "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.",
 +      "server_game_over": "game over",
-+      "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!",
 +      "server_no_cards_to_flip": "no cards to flip",
 +      "server_not_your_turn_to_flip": "not your turn to flip",
-+      "server_played": "{p1} played {p2}",
-+      "server_slap_it": "{p1} → {p2} SLAP IT!",
 +      "server_slap_round_slap": "slap round: slap!",
-+      "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!",
-+      "server_slapped_at_nothing": "{p1} slapped at nothing.",
 +      "server_unknown_move": "unknown move",
 +      "server_unknown_player": "unknown player",
-+      "server_wins_the_pile": "{p1} → {p2} wins the pile!",
 +      "slap": "拍牌堆",
 +      "slapped": "{name}拍得{count}张牌",
 +      "tens": "点数之和为10",
@@ -966,7 +1079,7 @@
 -const SOURCE_STRINGS={"title":"ERS (Declarative)"};
 -// Shared declarative presentation for ten more HTML games. It renders only
 -// viewer-filtered data and sends the existing server move shapes unchanged.
-+const WORDS = {"all_cards": "All 54 cards collected", "bottom": "Bottom", "challenge": "Chances left · {count}", "challenger": "Challenge by {name}", "collected": "{name} collected {count} cards", "double": "Double", "empty": "Pile is empty", "false_slap": "False slap (lose 1 card)", "finished": "Match finished", "first_flip": "Flip to start the pile", "flip": "Flip a card", "flipped": "{name} flipped {card}", "joker": "Joker", "limit": "600-flip limit reached", "marriage": "King and queen", "miss": "{name} slapped too early", "penalty": "{name} lost 1 card for a false slap", "pile_count": "Pile · {count} cards", "run": "Four in a row", "sandwich": "Sandwich", "server_false_slap_penalty_1_card": "{p1} FALSE SLAP! Penalty 1 card.", "server_game_over": "game over", "server_move_cap_reached_most_cards_wins": "Move cap reached — most cards wins!", "server_no_cards_to_flip": "no cards to flip", "server_not_your_turn_to_flip": "not your turn to flip", "server_played": "{p1} played {p2}", "server_slap_it": "{p1} → {p2} SLAP IT!", "server_slap_round_slap": "slap round: slap!", "server_slapped_and_takes_cards": "{p1} SLAPPED and takes {p2} cards!", "server_slapped_at_nothing": "{p1} slapped at nothing.", "server_unknown_move": "unknown move", "server_unknown_player": "unknown player", "server_wins_the_pile": "{p1} → {p2} wins the pile!", "slap": "Slap the pile", "slapped": "{name} slapped for {count} cards", "tens": "Sum of 10", "title": "Egyptian Rat Screw", "top": "Top", "top_bottom": "Top–bottom match", "turn_answer": "{name} answers", "turn_flip": "{name} flips", "turn_slap": "{name} can slap", "waiting": "Waiting for players", "winner": "{name} wins!"};
++const WORDS = {"all_cards": "All 54 cards collected", "bottom": "Bottom", "challenge": "Chances left · {count}", "challenger": "Challenge by {name}", "collected": "{name} collected {count} cards", "double": "Double", "empty": "Pile is empty", "false_slap": "False slap (lose 1 card)", "finished": "Match finished", "first_flip": "Flip to start the pile", "flip": "Flip a card", "flipped": "{name} flipped {card}", "joker": "Joker", "limit": "600-flip limit reached", "marriage": "King and queen", "miss": "{name} slapped too early", "penalty": "{name} lost 1 card for a false slap", "pile_count": "Pile · {count} cards", "run": "Four in a row", "sandwich": "Sandwich", "server_game_over": "game over", "server_no_cards_to_flip": "no cards to flip", "server_not_your_turn_to_flip": "not your turn to flip", "server_slap_round_slap": "slap round: slap!", "server_unknown_move": "unknown move", "server_unknown_player": "unknown player", "slap": "Slap the pile", "slapped": "{name} slapped for {count} cards", "tens": "Sum of 10", "title": "Egyptian Rat Screw", "top": "Top", "top_bottom": "Top–bottom match", "turn_answer": "{name} answers", "turn_flip": "{name} flips", "turn_slap": "{name} can slap", "waiting": "Waiting for players", "winner": "{name} wins!"};
 +
 +const PATTERNS = {
 +  'DOUBLE!': 'double', 'SANDWICH!': 'sandwich', 'TOP-BOTTOM!': 'top_bottom',
@@ -1474,25 +1587,305 @@
 +Flip when your name is called. During a challenge, watch the remaining chances. When a pattern appears, the next seat sees Slap the pile. The gold-edged card is the newest.
 --- a/unit_tests.json
 +++ b/unit_tests.json
-@@ -246,6 +246,14 @@
-             }
+@@ -30,231 +30,70 @@
+         "flips": 1,
+         "hands": [
+           [
+-            {
+-              "r": 13,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "H"
+-            },
+-            {
+-              "r": 6,
+-              "s": "C"
+-            },
+-            {
+-              "r": 2,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 14,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "C"
+-            },
+-            {
+-              "r": 3,
+-              "s": "S"
+-            },
+-            {
+-              "r": 4,
+-              "s": "H"
+-            },
+-            {
+-              "r": 7,
+-              "s": "C"
+-            },
+-            {
+-              "r": 9,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "H"
+-            },
+-            {
+-              "r": 12,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "D"
+-            },
+-            {
+-              "r": 9,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "D"
+-            },
+-            {
+-              "r": 6,
+-              "s": "D"
+-            },
+-            {
+-              "r": 4,
+-              "s": "D"
+-            }
++            50,
++            23,
++            43,
++            0,
++            9,
++            39,
++            52,
++            51,
++            2,
++            48,
++            1,
++            15,
++            44,
++            46,
++            41,
++            4,
++            13,
++            10,
++            6,
++            45,
++            36,
++            20,
++            24,
++            26,
++            30,
++            28
+           ],
+           [
+-            {
+-              "r": 8,
+-              "s": "D"
+-            },
+-            {
+-              "r": 5,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "H"
+-            },
+-            {
+-              "r": 11,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "C"
+-            },
+-            {
+-              "r": 13,
+-              "s": "S"
+-            },
+-            {
+-              "r": 14,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "D"
+-            },
+-            {
+-              "r": 8,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "H"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 5,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "C"
+-            },
+-            {
+-              "r": 7,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "D"
+-            }
++            32,
++            29,
++            18,
++            35,
++            47,
++            49,
++            11,
++            25,
++            34,
++            5,
++            16,
++            37,
++            8,
++            22,
++            12,
++            33,
++            19,
++            14,
++            38,
++            40,
++            17,
++            21,
++            53,
++            3,
++            42,
++            31,
++            27
            ]
          ],
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠"
+-        ],
 +        "last": {
-+          "card": {
-+            "r": 9,
-+            "s": "S"
-+          },
++          "card": 7,
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠"
-@@ -271,6 +279,14 @@
+         "pile": [
+-          {
+-            "r": 9,
+-            "s": "S"
+-          }
++          7
+         ],
+         "slap": null,
+         "turn": 1,
+@@ -271,10 +110,14 @@
          ],
          "flipper": 1,
          "flips": 1,
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 9,
@@ -1501,13 +1894,17 @@
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠"
-@@ -292,6 +308,14 @@
+         "pile": [
+           {
+             "r": 9,
+@@ -292,10 +135,14 @@
          ],
          "flipper": 1,
          "flips": 1,
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 9,
@@ -1516,28 +1913,613 @@
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠"
-@@ -836,6 +860,14 @@
-             }
+         "pile": [
+           {
+             "r": 9,
+@@ -335,228 +182,63 @@
+         "flips": 0,
+         "hands": [
+           [
+-            {
+-              "r": 9,
+-              "s": "S"
+-            },
+-            {
+-              "r": 13,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "H"
+-            },
+-            {
+-              "r": 6,
+-              "s": "C"
+-            },
+-            {
+-              "r": 2,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 14,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "C"
+-            },
+-            {
+-              "r": 3,
+-              "s": "S"
+-            },
+-            {
+-              "r": 4,
+-              "s": "H"
+-            },
+-            {
+-              "r": 7,
+-              "s": "C"
+-            },
+-            {
+-              "r": 9,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "H"
+-            },
+-            {
+-              "r": 12,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "D"
+-            },
+-            {
+-              "r": 9,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "D"
+-            },
+-            {
+-              "r": 6,
+-              "s": "D"
+-            },
+-            {
+-              "r": 4,
+-              "s": "D"
+-            }
++            7,
++            50,
++            23,
++            43,
++            0,
++            9,
++            39,
++            52,
++            51,
++            2,
++            48,
++            1,
++            15,
++            44,
++            46,
++            41,
++            4,
++            13,
++            10,
++            6,
++            45,
++            36,
++            20,
++            24,
++            26,
++            30,
++            28
+           ],
+           [
+-            {
+-              "r": 8,
+-              "s": "D"
+-            },
+-            {
+-              "r": 5,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "H"
+-            },
+-            {
+-              "r": 11,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "C"
+-            },
+-            {
+-              "r": 13,
+-              "s": "S"
+-            },
+-            {
+-              "r": 14,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "D"
+-            },
+-            {
+-              "r": 8,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "H"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 5,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "C"
+-            },
+-            {
+-              "r": 7,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "D"
+-            }
++            32,
++            29,
++            18,
++            35,
++            47,
++            49,
++            11,
++            25,
++            34,
++            5,
++            16,
++            37,
++            8,
++            22,
++            12,
++            33,
++            19,
++            14,
++            38,
++            40,
++            17,
++            21,
++            53,
++            3,
++            42,
++            31,
++            27
+           ]
+-        ],
+-        "log": [
+-          "Cards dealt! Alice starts."
+         ],
+         "pile": [],
+         "slap": null,
+@@ -571,9 +253,6 @@
+         ],
+         "flipper": 0,
+         "flips": 0,
+-        "log": [
+-          "Cards dealt! Alice starts."
+-        ],
+         "pile": [],
+         "slap": null,
+         "winner": null
+@@ -586,9 +265,6 @@
+         ],
+         "flipper": 0,
+         "flips": 0,
+-        "log": [
+-          "Cards dealt! Alice starts."
+-        ],
+         "pile": [],
+         "slap": null,
+         "winner": null
+@@ -624,232 +300,70 @@
+         "flips": 2,
+         "hands": [
+           [
+-            {
+-              "r": 13,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "H"
+-            },
+-            {
+-              "r": 6,
+-              "s": "C"
+-            },
+-            {
+-              "r": 2,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 14,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "C"
+-            },
+-            {
+-              "r": 3,
+-              "s": "S"
+-            },
+-            {
+-              "r": 4,
+-              "s": "H"
+-            },
+-            {
+-              "r": 7,
+-              "s": "C"
+-            },
+-            {
+-              "r": 9,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "H"
+-            },
+-            {
+-              "r": 12,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "D"
+-            },
+-            {
+-              "r": 9,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "D"
+-            },
+-            {
+-              "r": 6,
+-              "s": "D"
+-            },
+-            {
+-              "r": 4,
+-              "s": "D"
+-            }
++            50,
++            23,
++            43,
++            0,
++            9,
++            39,
++            52,
++            51,
++            2,
++            48,
++            1,
++            15,
++            44,
++            46,
++            41,
++            4,
++            13,
++            10,
++            6,
++            45,
++            36,
++            20,
++            24,
++            26,
++            30,
++            28
+           ],
+           [
+-            {
+-              "r": 5,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "H"
+-            },
+-            {
+-              "r": 11,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "C"
+-            },
+-            {
+-              "r": 13,
+-              "s": "S"
+-            },
+-            {
+-              "r": 14,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "D"
+-            },
+-            {
+-              "r": 8,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "H"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 5,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "C"
+-            },
+-            {
+-              "r": 7,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "D"
+-            }
++            29,
++            18,
++            35,
++            47,
++            49,
++            11,
++            25,
++            34,
++            5,
++            16,
++            37,
++            8,
++            22,
++            12,
++            33,
++            19,
++            14,
++            38,
++            40,
++            17,
++            21,
++            53,
++            3,
++            42,
++            31,
++            27
            ]
          ],
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠",
+-          "Bob played 8♦"
+-        ],
 +        "last": {
-+          "card": {
-+            "r": 8,
-+            "s": "D"
-+          },
++          "card": 32,
 +          "kind": "flip",
 +          "seat": 1
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠",
-@@ -866,6 +898,14 @@
+         "pile": [
+-          {
+-            "r": 9,
+-            "s": "S"
+-          },
+-          {
+-            "r": 8,
+-            "s": "D"
+-          }
++          7,
++          32
+         ],
+         "slap": null,
+         "turn": 0,
+@@ -866,11 +380,14 @@
          ],
          "flipper": 0,
          "flips": 2,
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠",
+-          "Bob played 8♦"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 8,
@@ -1546,13 +2528,18 @@
 +          "kind": "flip",
 +          "seat": 1
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠",
-@@ -892,6 +932,14 @@
+         "pile": [
+           {
+             "r": 9,
+@@ -892,11 +409,14 @@
          ],
          "flipper": 0,
          "flips": 2,
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠",
+-          "Bob played 8♦"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 8,
@@ -1561,28 +2548,308 @@
 +          "kind": "flip",
 +          "seat": 1
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠",
-@@ -1156,6 +1204,14 @@
-             }
+         "pile": [
+           {
+             "r": 9,
+@@ -940,231 +460,70 @@
+         "flips": 1,
+         "hands": [
+           [
+-            {
+-              "r": 13,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "H"
+-            },
+-            {
+-              "r": 6,
+-              "s": "C"
+-            },
+-            {
+-              "r": 2,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 14,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "C"
+-            },
+-            {
+-              "r": 3,
+-              "s": "S"
+-            },
+-            {
+-              "r": 4,
+-              "s": "H"
+-            },
+-            {
+-              "r": 7,
+-              "s": "C"
+-            },
+-            {
+-              "r": 9,
+-              "s": "C"
+-            },
+-            {
+-              "r": 4,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "H"
+-            },
+-            {
+-              "r": 12,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "S"
+-            },
+-            {
+-              "r": 8,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "D"
+-            },
+-            {
+-              "r": 9,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "D"
+-            },
+-            {
+-              "r": 6,
+-              "s": "D"
+-            },
+-            {
+-              "r": 4,
+-              "s": "D"
+-            }
++            50,
++            23,
++            43,
++            0,
++            9,
++            39,
++            52,
++            51,
++            2,
++            48,
++            1,
++            15,
++            44,
++            46,
++            41,
++            4,
++            13,
++            10,
++            6,
++            45,
++            36,
++            20,
++            24,
++            26,
++            30,
++            28
+           ],
+           [
+-            {
+-              "r": 8,
+-              "s": "D"
+-            },
+-            {
+-              "r": 5,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "H"
+-            },
+-            {
+-              "r": 11,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "C"
+-            },
+-            {
+-              "r": 13,
+-              "s": "S"
+-            },
+-            {
+-              "r": 14,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "D"
+-            },
+-            {
+-              "r": 8,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "H"
+-            },
+-            {
+-              "r": 10,
+-              "s": "H"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 5,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "C"
+-            },
+-            {
+-              "r": 7,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "D"
+-            }
++            32,
++            29,
++            18,
++            35,
++            47,
++            49,
++            11,
++            25,
++            34,
++            5,
++            16,
++            37,
++            8,
++            22,
++            12,
++            33,
++            19,
++            14,
++            38,
++            40,
++            17,
++            21,
++            53,
++            3,
++            42,
++            31,
++            27
            ]
          ],
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠"
+-        ],
 +        "last": {
-+          "card": {
-+            "r": 9,
-+            "s": "S"
-+          },
++          "card": 7,
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠"
-@@ -1178,6 +1234,14 @@
+         "pile": [
+-          {
+-            "r": 9,
+-            "s": "S"
+-          }
++          7
+         ],
+         "slap": null,
+         "turn": 1,
+@@ -1178,10 +537,14 @@
          ],
          "flipper": 1,
          "flips": 1,
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 9,
@@ -1591,13 +2858,17 @@
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠"
-@@ -1199,6 +1263,14 @@
+         "pile": [
+           {
+             "r": 9,
+@@ -1199,10 +562,14 @@
          ],
          "flipper": 1,
          "flips": 1,
+-        "log": [
+-          "Cards dealt! Alice starts.",
+-          "Alice played 9♠"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 9,
@@ -1606,10 +2877,10 @@
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Cards dealt! Alice starts.",
-           "Alice played 9♠"
-@@ -1238,6 +1310,12 @@
+         "pile": [
+           {
+             "r": 9,
+@@ -1238,6 +605,12 @@
          "seed": 796
        },
        "description": "Flip cards onto a central pile. Face cards start a challenge, and slap patterns let any player claim the pile. The last player holding cards wins.",
@@ -1622,27 +2893,319 @@
        "expected_payouts": {
          "u1": 0,
          "u2": 0
-@@ -1466,6 +1544,16 @@
+@@ -1247,236 +620,70 @@
+         "flips": 572,
+         "hands": [
+           [
+-            {
+-              "r": 11,
+-              "s": "H"
+-            },
+-            {
+-              "r": 6,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "D"
+-            },
+-            {
+-              "r": 11,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "C"
+-            },
+-            {
+-              "r": 14,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "S"
+-            },
+-            {
+-              "r": 7,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "S"
+-            },
+-            {
+-              "r": 12,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "S"
+-            },
+-            {
+-              "r": 13,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "C"
+-            },
+-            {
+-              "r": 3,
+-              "s": "H"
+-            },
+-            {
+-              "r": 8,
+-              "s": "C"
+-            },
+-            {
+-              "r": 8,
+-              "s": "H"
+-            },
+-            {
+-              "r": 5,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "S"
+-            },
+-            {
+-              "r": 6,
+-              "s": "C"
+-            },
+-            {
+-              "r": 14,
+-              "s": "D"
+-            },
+-            {
+-              "r": 12,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "D"
+-            },
+-            {
+-              "r": 9,
+-              "s": "D"
+-            },
+-            {
+-              "r": 5,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "H"
+-            },
+-            {
+-              "r": 4,
+-              "s": "C"
+-            },
+-            {
+-              "r": 14,
+-              "s": "S"
+-            },
+-            {
+-              "r": 4,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "H"
+-            },
+-            {
+-              "r": 4,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 8,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 8,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "S"
+-            },
+-            {
+-              "r": 13,
+-              "s": "C"
+-            },
+-            {
+-              "r": 9,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "H"
+-            },
+-            {
+-              "r": 4,
+-              "s": "S"
+-            },
+-            {
+-              "r": 12,
+-              "s": "C"
+-            },
+-            {
+-              "r": 11,
+-              "s": "D"
+-            },
+-            {
+-              "r": 2,
+-              "s": "C"
+-            }
++            22,
++            4,
++            16,
++            26,
++            9,
++            48,
++            25,
++            27,
++            5,
++            18,
++            1,
++            10,
++            3,
++            24,
++            51,
++            14,
++            45,
++            19,
++            29,
++            31,
++            8,
++            43,
++            38,
++            23,
++            37,
++            34,
++            40,
++            36,
++            33,
++            42,
++            30,
++            21,
++            41,
++            12,
++            15,
++            11,
++            46,
++            17,
++            28,
++            47,
++            52,
++            32,
++            44,
++            53,
++            6,
++            7,
++            50,
++            20,
++            0,
++            13,
++            2,
++            49,
++            35,
++            39
            ],
            []
          ],
+-        "log": [
+-          "Bob played 9♥ → SANDWICH! SLAP IT!",
+-          "Alice SLAPPED and takes 4 cards!",
+-          "Alice played 2♠",
+-          "Bob played 2♥ → DOUBLE! SLAP IT!",
+-          "Alice SLAPPED and takes 2 cards!",
+-          "Alice played 4♠",
+-          "Bob played Q♣",
+-          "Alice played J♦",
+-          "Bob played 2♣ → Alice wins the pile!"
+-        ],
 +        "last": {
-+          "card": {
-+            "r": 2,
-+            "s": "C"
-+          },
++          "card": 39,
 +          "collector": 0,
 +          "count": 4,
 +          "kind": "flip",
 +          "seat": 1
 +        },
-         "log": [
-           "Bob played 9♥ → SANDWICH! SLAP IT!",
-           "Alice SLAPPED and takes 4 cards!",
-@@ -1491,6 +1579,16 @@
+         "pile": [],
+         "slap": null,
+         "turn": 0,
+@@ -1491,17 +698,16 @@
          ],
          "flipper": 0,
          "flips": 572,
+-        "log": [
+-          "Bob played 9♥ → SANDWICH! SLAP IT!",
+-          "Alice SLAPPED and takes 4 cards!",
+-          "Alice played 2♠",
+-          "Bob played 2♥ → DOUBLE! SLAP IT!",
+-          "Alice SLAPPED and takes 2 cards!",
+-          "Alice played 4♠",
+-          "Bob played Q♣",
+-          "Alice played J♦",
+-          "Bob played 2♣ → Alice wins the pile!"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 2,
@@ -1653,13 +3216,24 @@
 +          "kind": "flip",
 +          "seat": 1
 +        },
-         "log": [
-           "Bob played 9♥ → SANDWICH! SLAP IT!",
-           "Alice SLAPPED and takes 4 cards!",
-@@ -1514,6 +1612,16 @@
+         "pile": [],
+         "slap": null,
+         "winner": 0
+@@ -1514,17 +720,16 @@
          ],
          "flipper": 0,
          "flips": 572,
+-        "log": [
+-          "Bob played 9♥ → SANDWICH! SLAP IT!",
+-          "Alice SLAPPED and takes 4 cards!",
+-          "Alice played 2♠",
+-          "Bob played 2♥ → DOUBLE! SLAP IT!",
+-          "Alice SLAPPED and takes 2 cards!",
+-          "Alice played 4♠",
+-          "Bob played Q♣",
+-          "Alice played J♦",
+-          "Bob played 2♣ → Alice wins the pile!"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 2,
@@ -1670,28 +3244,322 @@
 +          "kind": "flip",
 +          "seat": 1
 +        },
-         "log": [
-           "Bob played 9♥ → SANDWICH! SLAP IT!",
-           "Alice SLAPPED and takes 4 cards!",
-@@ -1770,6 +1878,14 @@
-             }
+         "pile": [],
+         "slap": null,
+         "winner": 0
+@@ -1562,238 +767,70 @@
+         "flips": 571,
+         "hands": [
+           [
+-            {
+-              "r": 11,
+-              "s": "H"
+-            },
+-            {
+-              "r": 6,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "D"
+-            },
+-            {
+-              "r": 11,
+-              "s": "S"
+-            },
+-            {
+-              "r": 11,
+-              "s": "C"
+-            },
+-            {
+-              "r": 14,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "S"
+-            },
+-            {
+-              "r": 7,
+-              "s": "H"
+-            },
+-            {
+-              "r": 3,
+-              "s": "S"
+-            },
+-            {
+-              "r": 12,
+-              "s": "S"
+-            },
+-            {
+-              "r": 5,
+-              "s": "S"
+-            },
+-            {
+-              "r": 13,
+-              "s": "H"
+-            },
+-            {
+-              "r": 14,
+-              "s": "C"
+-            },
+-            {
+-              "r": 3,
+-              "s": "H"
+-            },
+-            {
+-              "r": 8,
+-              "s": "C"
+-            },
+-            {
+-              "r": 8,
+-              "s": "H"
+-            },
+-            {
+-              "r": 5,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "S"
+-            },
+-            {
+-              "r": 6,
+-              "s": "C"
+-            },
+-            {
+-              "r": 14,
+-              "s": "D"
+-            },
+-            {
+-              "r": 12,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "D"
+-            },
+-            {
+-              "r": 3,
+-              "s": "C"
+-            },
+-            {
+-              "r": 12,
+-              "s": "D"
+-            },
+-            {
+-              "r": 9,
+-              "s": "D"
+-            },
+-            {
+-              "r": 5,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "H"
+-            },
+-            {
+-              "r": 4,
+-              "s": "C"
+-            },
+-            {
+-              "r": 14,
+-              "s": "S"
+-            },
+-            {
+-              "r": 4,
+-              "s": "H"
+-            },
+-            {
+-              "r": 13,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "C"
+-            },
+-            {
+-              "r": 6,
+-              "s": "H"
+-            },
+-            {
+-              "r": 4,
+-              "s": "D"
+-            },
+-            {
+-              "r": 10,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 8,
+-              "s": "D"
+-            },
+-            {
+-              "r": 7,
+-              "s": "C"
+-            },
+-            {
+-              "r": 99,
+-              "s": "J"
+-            },
+-            {
+-              "r": 8,
+-              "s": "S"
+-            },
+-            {
+-              "r": 9,
+-              "s": "S"
+-            },
+-            {
+-              "r": 13,
+-              "s": "C"
+-            },
+-            {
+-              "r": 9,
+-              "s": "H"
+-            },
+-            {
+-              "r": 2,
+-              "s": "S"
+-            },
+-            {
+-              "r": 2,
+-              "s": "H"
+-            }
++            22,
++            4,
++            16,
++            26,
++            9,
++            48,
++            25,
++            27,
++            5,
++            18,
++            1,
++            10,
++            3,
++            24,
++            51,
++            14,
++            45,
++            19,
++            29,
++            31,
++            8,
++            43,
++            38,
++            23,
++            37,
++            34,
++            40,
++            36,
++            33,
++            42,
++            30,
++            21,
++            41,
++            12,
++            15,
++            11,
++            46,
++            17,
++            28,
++            47,
++            52,
++            32,
++            44,
++            53,
++            6,
++            7,
++            50,
++            20,
++            0,
++            13
+           ],
+           [
+-            {
+-              "r": 2,
+-              "s": "C"
+-            }
++            39
            ]
          ],
+-        "log": [
+-          "Alice played K♣",
+-          "Bob played 9♥ → SANDWICH! SLAP IT!",
+-          "Alice SLAPPED and takes 4 cards!",
+-          "Alice played 2♠",
+-          "Bob played 2♥ → DOUBLE! SLAP IT!",
+-          "Alice SLAPPED and takes 2 cards!",
+-          "Alice played 4♠",
+-          "Bob played Q♣",
+-          "Alice played J♦"
+-        ],
 +        "last": {
-+          "card": {
-+            "r": 11,
-+            "s": "D"
-+          },
++          "card": 35,
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Alice played K♣",
-           "Bob played 9♥ → SANDWICH! SLAP IT!",
-@@ -1810,6 +1926,14 @@
+         "pile": [
+-          {
+-            "r": 4,
+-            "s": "S"
+-          },
+-          {
+-            "r": 12,
+-            "s": "C"
+-          },
+-          {
+-            "r": 11,
+-            "s": "D"
+-          }
++          2,
++          49,
++          35
+         ],
+         "slap": null,
+         "turn": 1,
+@@ -1810,17 +847,14 @@
          ],
          "flipper": 1,
          "flips": 571,
+-        "log": [
+-          "Alice played K♣",
+-          "Bob played 9♥ → SANDWICH! SLAP IT!",
+-          "Alice SLAPPED and takes 4 cards!",
+-          "Alice played 2♠",
+-          "Bob played 2♥ → DOUBLE! SLAP IT!",
+-          "Alice SLAPPED and takes 2 cards!",
+-          "Alice played 4♠",
+-          "Bob played Q♣",
+-          "Alice played J♦"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 11,
@@ -1700,13 +3568,24 @@
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Alice played K♣",
-           "Bob played 9♥ → SANDWICH! SLAP IT!",
-@@ -1849,6 +1973,14 @@
+         "pile": [
+           {
+             "r": 4,
+@@ -1849,17 +883,14 @@
          ],
          "flipper": 1,
          "flips": 571,
+-        "log": [
+-          "Alice played K♣",
+-          "Bob played 9♥ → SANDWICH! SLAP IT!",
+-          "Alice SLAPPED and takes 4 cards!",
+-          "Alice played 2♠",
+-          "Bob played 2♥ → DOUBLE! SLAP IT!",
+-          "Alice SLAPPED and takes 2 cards!",
+-          "Alice played 4♠",
+-          "Bob played Q♣",
+-          "Alice played J♦"
+-        ],
 +        "last": {
 +          "card": {
 +            "r": 11,
@@ -1715,46 +3594,25 @@
 +          "kind": "flip",
 +          "seat": 0
 +        },
-         "log": [
-           "Alice played K♣",
-           "Bob played 9♥ → SANDWICH! SLAP IT!",
-@@ -1917,6 +2049,69 @@
+         "pile": [
+           {
+             "r": 4,
+@@ -1917,11 +948,42 @@
            "null"
          ]
        },
+-      "log": {
+-        "type": [
+-          "array",
+-          "null"
+-        ]
 +      "last": {
 +        "additionalProperties": false,
 +        "properties": {
 +          "card": {
-+            "additionalProperties": false,
-+            "properties": {
-+              "r": {
-+                "anyOf": [
-+                  {
-+                    "maximum": 14,
-+                    "minimum": 2,
-+                    "type": "integer"
-+                  },
-+                  {
-+                    "const": 99
-+                  }
-+                ]
-+              },
-+              "s": {
-+                "enum": [
-+                  "S",
-+                  "H",
-+                  "D",
-+                  "C",
-+                  "J"
-+                ]
-+              }
-+            },
-+            "required": [
-+              "r",
-+              "s"
-+            ],
-+            "type": "object"
++            "maximum": 53,
++            "minimum": 0,
++            "type": "integer"
 +          },
 +          "collector": {
 +            "maximum": 6,
@@ -1784,14 +3642,18 @@
 +          "seat"
 +        ],
 +        "type": "object"
-+      },
-       "log": {
+       },
+       "pile": {
          "type": [
-           "array",
-@@ -1981,6 +2176,69 @@
+@@ -1981,11 +1043,68 @@
            "number"
          ]
        },
+-      "log": {
+-        "type": [
+-          "array",
+-          "null"
+-        ]
 +      "last": {
 +        "additionalProperties": false,
 +        "properties": {
@@ -1854,7 +3716,6 @@
 +          "seat"
 +        ],
 +        "type": "object"
-+      },
-       "log": {
+       },
+       "pile": {
          "type": [
-           "array",
