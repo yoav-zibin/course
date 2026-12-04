@@ -8,7 +8,6 @@ LAYOUTS = {
     "gomoku_15": ("gomoku", 15, 15, 37),
     "tic_tac_toe_4x5": ("tictactoe", 5, 4, 99),
     "kayles_13": ("kayles", 7, 2, 72),
-    "qubic": ("layers", 4, 4, 63),
 }
 # Score Four and six-by-six SOS keep their own presentations.
 TEXT = {
@@ -20,7 +19,64 @@ TEXT = {
 }
 
 
+QUBIC_HINT = (
+    "Tap an empty square on any level.",
+    "Toca una casilla vacía en cualquier nivel.",
+    "Touchez une case vide à n’importe quel niveau.",
+    "Tippe auf ein freies Feld auf einer beliebigen Ebene.",
+    "Toque numa casa vazia em qualquer nível.",
+    "点按任一层的空格。",
+    "किसी भी स्तर के खाली खाने पर टैप करें।",
+    "اضغط على مربع فارغ في أي مستوى.",
+)
+
+
+def rebuild_qubic(package):
+    unit = 63
+    size = unit * 4
+    width, height = 540, 669
+    layers = [{"x": 12 + (i % 2) * 264, "y": 111 + (i // 2) * 291} for i in range(4)]
+    rules = json.JSONDecoder().raw_decode(package["server_code"].split("const CFG=", 1)[1])[0]
+    settings = {"cell": unit, "layers": layers, "lines": rules["lines"]}
+    english = package["declarative_ui"]["strings"]
+
+    for index, locale in enumerate(LOCALES):
+        revision = package if locale == "en" else package["translations"][locale]
+        strings = english if locale == "en" else revision["client_strings"]
+        for key in ("board_turn", "board_wait", "board_draw", "board_wins", "board_finished",
+                    "line_level", "line_level_position"):
+            strings[key] = TEXT[key][index]
+        strings["hint"] = QUBIC_HINT[index]
+        revision["ui_instructions" if locale == "en" else "game_ui_rules"] = strings["hint"]
+
+    source = (PACKAGES / "qubic_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": False},
+        "boards": [
+            {"id": "background", "kind": "free", "x": 0, "y": 0, "height": height, "width": width,
+             "color": "#253038", "line_color": "#253038"},
+            *({"id": f"level_{i}", "kind": "grid", **position,
+               "width": size, "height": size, "rows": 4, "columns": 4,
+               "color": "#3f5558", "alternate_color": "#485f62", "line_color": "#233437"}
+              for i, position in enumerate(layers)),
+        ],
+        "piece_types": {
+            "first": {**piece("circle", 45, "#e9c78c", "#28242d"), "font_size": 30},
+            "second": {**piece("circle", 45, "#70bfb7", "#18262f"), "font_size": 30},
+            "latest": piece("circle", 55, "#f7f3da"),
+            "winner": piece("rect", 58, "#f5d882"),
+        },
+        "strings": english,
+        "ui_code": f"const BOARD = {json.dumps(settings)};\n"
+                   f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(kind, package, source):
+    if kind == "qubic":
+        rebuild_qubic(package)
+        return
     mode, columns, rows, unit = LAYOUTS[kind]
     top = 95
     offset = (595 - columns * unit) // 2
@@ -31,12 +87,6 @@ def rebuild(kind, package, source):
             "board_select", "board_position"}
     if mode == "kayles":
         used.update({"line_remove_one", "line_remove_pair"})
-    elif mode == "layers":
-        used.update({"line_level", "line_level_position"})
-        height = 694
-        settings.update(rows=rows, layers=[{"x": 24 + (i % 2) * 295, "y": 105 + (i // 2) * 300}
-                                           for i in range(4)],
-                        lines=json.JSONDecoder().raw_decode(package["server_code"].split("const CFG=", 1)[1])[0]["lines"])
     for index, locale in enumerate(LOCALES):
         strings = english if locale == "en" else package["translations"][locale]["client_strings"]
         strings.update({key: TEXT[key][index] for key in sorted(used)})
@@ -46,10 +96,9 @@ def rebuild(kind, package, source):
         "boards": [
             {"id": "background", "kind": "free", "x": 0, "y": 0, "height": height, "width": 595,
              "color": "#253038", "line_color": "#253038"},
-            *({"id": f"level_{i}" if mode == "layers" else "play", "kind": "grid", **position,
-               "width": columns * unit, "height": rows * unit, "rows": rows, "columns": columns,
-               "color": "#906b4c", "alternate_color": "#a27e57", "line_color": "#564238"}
-              for i, position in enumerate(settings.get("layers", [{"x": offset, "y": top}]))),
+            {"id": "play", "kind": "grid", "x": offset, "y": top,
+             "width": columns * unit, "height": rows * unit, "rows": rows, "columns": columns,
+             "color": "#906b4c", "alternate_color": "#a27e57", "line_color": "#564238"},
         ],
         "piece_types": {
             "first": piece("circle", unit * .76, "#e9c78c", "#28242d"),
@@ -66,11 +115,11 @@ def rebuild(kind, package, source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("games", nargs="*", default=list(LAYOUTS))
+    parser.add_argument("games", nargs="*", default=[*LAYOUTS, "qubic"])
     args = parser.parse_args()
     source = (PACKAGES / "archived_line_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
-        if kind not in LAYOUTS:
+        if kind != "qubic" and kind not in LAYOUTS:
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
