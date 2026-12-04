@@ -36,6 +36,8 @@
   "error.match_not_found": "match not found",
   "error.match_not_owner": "only the match's owner can do this",
   "error.match_not_player": "you are not a player in this match",
+  "error.match_changed_after_selection": "the match changed after selection",
+  "error.multiplayer_leave_action_required": "ongoing multiplayer matches require the normal leave action",
   "error.rematch_not_finished": "a rematch can only be requested after the match ends",
   "error.rematch_game_unavailable": "this game is no longer available for rematches",
   "error.rematch_original_only": "only the original players can join this rematch",

@@ -36,6 +36,8 @@
   "error.match_not_found": "找不到该对局",
   "error.match_not_owner": "只有对局的创建者可以执行此操作",
   "error.match_not_player": "你不是这场对局的玩家",
+  "error.match_changed_after_selection": "选择后比赛状态已更改",
+  "error.multiplayer_leave_action_required": "进行中的多人对局需要使用正常的离开操作",
   "error.rematch_not_finished": "对局结束后才能请求 rematch",
   "error.rematch_game_unavailable": "该游戏已无法进行 rematch",
   "error.rematch_original_only": "只有原对局的玩家可以加入这场重赛",

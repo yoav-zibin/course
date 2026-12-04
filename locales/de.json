@@ -36,6 +36,8 @@
   "error.match_not_found": "Partie nicht gefunden",
   "error.match_not_owner": "nur der Besitzer der Partie kann das tun",
   "error.match_not_player": "du bist kein Spieler in dieser Partie",
+  "error.match_changed_after_selection": "das Match hat sich nach der Auswahl geändert",
+  "error.multiplayer_leave_action_required": "laufende Mehrspielerpartien müssen über die reguläre Verlassen-Aktion beendet werden",
   "error.rematch_not_finished": "eine Revanche kann erst nach Ende der Partie angefordert werden",
   "error.rematch_game_unavailable": "dieses Spiel ist nicht mehr für Revanchen verfügbar",
   "error.rematch_original_only": "nur die Spieler der ursprünglichen Partie können dieser Revanche beitreten",
