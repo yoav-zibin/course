@@ -7460,3 +7460,24 @@ Export [Clue Jr. v3](https://buildplay.fun/games/9e450462-0dff-4a1e-b8e2-287957c
 as `ui.js` and apply [clue-jr-v3-piece-actions.patch](clue-jr-v3-piece-actions.patch)
 with `patch -p1`. Pawns, the house route and notebook artwork have no actions
 of their own. The scene's labeled notebook targets and buttons handle input.
+
+### Barbu v3
+
+Export [pinned v2](https://buildplay.fun/games/78dcc436-11c4-4d49-8c30-3a4e7d7d13c0/versions/2)
+as `server.js` and `ui.js` with LF line endings. Export the remaining
+presentation without its assets as `presentation.json`, the seven supplied
+translations as `translations.json`, the stored examples and schemas as
+`unit_tests.json`, and the published UI instructions as `ui_instructions.txt`.
+Write sorted two-space UTF-8 JSON with trailing newlines. Apply
+[barbu-v2.patch](barbu-v2.patch) with `patch -p1 --fuzz=0`, then restore the
+original card artwork to the patched presentation.
+
+[Ducale's Barbu rules](https://bk.jeux-ducale.fr/app/uploads/2022/06/cartes-a-jouer-Ducale-regle-jeu-barbu.pdf)
+describe a seven-deal version. [Pagat](https://www.pagat.com/compendium/barbu.html)
+documents the seven trick-taking and layout contracts, including passing
+when no card fits the layout. BuildPlay uses four seats, seven deals with
+rotating dealers, one play of each contract, no doubling, a jack-start
+layout, and low-score scoring. The repair skips empty hands after a layout
+pass, reports the final result independently of stakes, and shows the
+current contract, legal cards, trick winner, and deal score changes on a
+compact table.
