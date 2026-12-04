@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Vira v2
+
+Export the presentation from [pinned v1](https://buildplay.fun/games/7b62b628-83fe-4af2-a34d-6260697af804/versions/1)
+as `ui.js` and `presentation.json` without `ui_code` or `assets`.
+Export `translations.json` from the authoring package, omitting synthesized
+English. Use LF endings, sorted two-space UTF-8 JSON, and final newlines.
+Apply [vira-v1.patch](vira-v1.patch) with `patch -p1`, then reassemble with
+the original assets and other import fields. The checked-in
+[Vira package](../declarative/vira.json) combines the English strings with
+[the authored reducer](../declarative/vira_ui.js).
+
+[Stockholms Wirasällskap’s rules](https://www.brusdata.se/Vira/spelregler.htm)
+and [bid table](https://www.brusdata.se/Vira/Budtab.htm) describe the 40
+contracts, three active seats per deal, and settlement. BuildPlay uses
+explicit numbered bids and a single dealer circuit. The table shows bid
+commitments and goals, who is acting or sitting out, card selection and
+follow-suit cues, the last trick winner, and the most recent deal result.
+
 ### Patolli v11, Riichi Mahjong v14, Hong Kong Mahjong v15, and Biriba v2
 
 - Export [version 10](https://buildplay.fun/games/b3ed58bc-d084-409d-b8d7-1a8a905fd222/versions/10) as `server.js`.
