@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Brazilian Draughts v5
+
+Export [pinned v4](https://buildplay.fun/games/2d9e678c-9315-4263-b1c6-02db2658b758/versions/4)
+as `server.js` and `ui.js` with one final newline, `presentation.json` with
+`ui_code` removed, `ui_instructions.txt` from `game_ui_rules`,
+`translations.json` without synthesized English, and `unit_tests.json` from
+the stored import package. Use sorted two-space UTF-8 JSON with a final newline
+and apply [brazilian-draughts-v4.patch](brazilian-draughts-v4.patch)
+with `patch -p1 --fuzz=0`.
+
+The two-player Brazilian 64-square variant uses compulsory maximum capture,
+backward capture by men, flying kings, and crowning at the end of a move.
+BuildPlay draws after 200 individual turns if there is no winner. The board
+shows the legal pieces, required captures and remaining jumps, with the
+accepted route available for replay. A drop uses the dragged piece's origin,
+and the server reports wins and draws independently of the token pot.
+[FMJD rules](https://www.fmjd.org/downloads/64cb/Official_Rules_of_the_game_in_64_classic_draughts.pdf#page=3) ·
+[Brazilian confederation rules](https://midiasstoragesec.blob.core.windows.net/001/2019/04/cbjd-regras-damas-010113.pdf#page=3)
+
 ### Coloretto v3
 
 Export [version 1](https://buildplay.fun/games/d8f4cdc3-d640-4c7d-bb81-8526d65b3a5b/versions/1)
