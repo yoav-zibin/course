@@ -117,8 +117,8 @@
       "claim": "{side} may claim {defeated}",
       "finish": "{side} wins",
       "draw": "Draw",
-      "choose": "Choose a marked seal",
-      "choose_square": "Choose a legal target",
+      "choose": "Tap a marked piece",
+      "choose_square": "Tap a dot to move or a ring to capture",
       "claim_action": "Claim {defeated}",
       "claim_source": "Choose the seal that will claim {defeated}",
       "appropriated": "{side} claimed {n} seals from {defeated}",
@@ -144,7 +144,9 @@
       "c_hint": "Jumps exactly one seal to capture",
       "p_hint": "Forward; sideways after crossing",
       "server_three_players": "Three Kingdoms Chess needs three players.",
-      "server_legal_move": "Choose a legal move."
+      "server_legal_move": "Choose a legal move.",
+      "ended": "Match ended",
+      "captured": "{side} took {piece} on {square}"
     },
     "assets": {
       "field": {
@@ -280,7 +282,7 @@
         "height": 60
       }
     },
-    "ui_code": "const WORDS={\"title\":\"Three Kingdoms Chess\",\"shu\":\"Shu\",\"wei\":\"Wei\",\"wu\":\"Wu\",\"turn\":\"{side} to move\",\"check\":\"{side} is in check\",\"claim\":\"{side} may claim {defeated}\",\"finish\":\"{side} wins\",\"draw\":\"Draw\",\"choose\":\"Choose a marked seal\",\"choose_square\":\"Choose a legal target\",\"claim_action\":\"Claim {defeated}\",\"claim_source\":\"Choose the seal that will claim {defeated}\",\"appropriated\":\"{side} claimed {n} seals from {defeated}\",\"last\":\"Last move  {from} → {to}\",\"guide\":\"Piece guide\",\"close\":\"Close guide\",\"clear\":\"Clear selection\",\"piece_at\":\"{piece} of {side}, {square}\",\"move_at\":\"Move to {square}\",\"capture_at\":\"Capture on {square}\",\"K\":\"General\",\"A\":\"Advisor\",\"E\":\"Elephant\",\"H\":\"Horse\",\"R\":\"Chariot\",\"C\":\"Cannon\",\"P\":\"Soldier\",\"k_hint\":\"One step straight inside the palace\",\"a_hint\":\"One diagonal step inside the palace\",\"e_hint\":\"Two diagonally on its own shore\",\"h_hint\":\"One straight leg, then diagonally out\",\"r_hint\":\"Slides along clear ranks and files\",\"c_hint\":\"Jumps exactly one seal to capture\",\"p_hint\":\"Forward; sideways after crossing\",\"server_three_players\":\"Three Kingdoms Chess needs three players.\",\"server_legal_move\":\"Choose a legal move.\"};\nconst POINTS=[{\"x\":180,\"y\":583},{\"x\":220,\"y\":583},{\"x\":260,\"y\":583},{\"x\":300,\"y\":583},{\"x\":340,\"y\":583},{\"x\":380,\"y\":583},{\"x\":420,\"y\":583},{\"x\":460,\"y\":583},{\"x\":500,\"y\":583},{\"x\":192,\"y\":549},{\"x\":229,\"y\":549},{\"x\":266,\"y\":549},{\"x\":303,\"y\":549},{\"x\":340,\"y\":549},{\"x\":377,\"y\":549},{\"x\":414,\"y\":549},{\"x\":451,\"y\":549},{\"x\":488,\"y\":549},{\"x\":204,\"y\":515},{\"x\":238,\"y\":515},{\"x\":272,\"y\":515},{\"x\":306,\"y\":515},{\"x\":340,\"y\":515},{\"x\":374,\"y\":515},{\"x\":408,\"y\":515},{\"x\":442,\"y\":515},{\"x\":476,\"y\":515},{\"x\":216,\"y\":481},{\"x\":247,\"y\":481},{\"x\":278,\"y\":481},{\"x\":309,\"y\":481},{\"x\":340,\"y\":481},{\"x\":371,\"y\":481},{\"x\":402,\"y\":481},{\"x\":433,\"y\":481},{\"x\":464,\"y\":481},{\"x\":228,\"y\":447},{\"x\":256,\"y\":447},{\"x\":284,\"y\":447},{\"x\":312,\"y\":447},{\"x\":340,\"y\":447},{\"x\":368,\"y\":447},{\"x\":396,\"y\":447},{\"x\":424,\"y\":447},{\"x\":452,\"y\":447},{\"x\":615.72,\"y\":382.56},{\"x\":595.72,\"y\":347.92},{\"x\":575.72,\"y\":313.28},{\"x\":555.72,\"y\":278.64},{\"x\":535.72,\"y\":244},{\"x\":515.72,\"y\":209.36},{\"x\":495.72,\"y\":174.72},{\"x\":475.72,\"y\":140.08},{\"x\":455.72,\"y\":105.44},{\"x\":580.28,\"y\":389.17},{\"x\":561.78,\"y\":357.13},{\"x\":543.28,\"y\":325.09},{\"x\":524.78,\"y\":293.04},{\"x\":506.28,\"y\":261},{\"x\":487.78,\"y\":228.96},{\"x\":469.28,\"y\":196.91},{\"x\":450.78,\"y\":164.87},{\"x\":432.28,\"y\":132.83},{\"x\":544.83,\"y\":395.78},{\"x\":527.83,\"y\":366.33},{\"x\":510.83,\"y\":336.89},{\"x\":493.83,\"y\":307.44},{\"x\":476.83,\"y\":278},{\"x\":459.83,\"y\":248.56},{\"x\":442.83,\"y\":219.11},{\"x\":425.83,\"y\":189.67},{\"x\":408.83,\"y\":160.22},{\"x\":509.39,\"y\":402.39},{\"x\":493.89,\"y\":375.54},{\"x\":478.39,\"y\":348.69},{\"x\":462.89,\"y\":321.85},{\"x\":447.39,\"y\":295},{\"x\":431.89,\"y\":268.15},{\"x\":416.39,\"y\":241.31},{\"x\":400.89,\"y\":214.46},{\"x\":385.39,\"y\":187.61},{\"x\":473.94,\"y\":408.99},{\"x\":459.94,\"y\":384.75},{\"x\":445.94,\"y\":360.5},{\"x\":431.94,\"y\":336.25},{\"x\":417.94,\"y\":312},{\"x\":403.94,\"y\":287.75},{\"x\":389.94,\"y\":263.5},{\"x\":375.94,\"y\":239.25},{\"x\":361.94,\"y\":215.01},{\"x\":224.28,\"y\":105.44},{\"x\":204.28,\"y\":140.08},{\"x\":184.28,\"y\":174.72},{\"x\":164.28,\"y\":209.36},{\"x\":144.28,\"y\":244},{\"x\":124.28,\"y\":278.64},{\"x\":104.28,\"y\":313.28},{\"x\":84.28,\"y\":347.92},{\"x\":64.28,\"y\":382.56},{\"x\":247.72,\"y\":132.83},{\"x\":229.22,\"y\":164.87},{\"x\":210.72,\"y\":196.91},{\"x\":192.22,\"y\":228.96},{\"x\":173.72,\"y\":261},{\"x\":155.22,\"y\":293.04},{\"x\":136.72,\"y\":325.09},{\"x\":118.22,\"y\":357.13},{\"x\":99.72,\"y\":389.17},{\"x\":271.17,\"y\":160.22},{\"x\":254.17,\"y\":189.67},{\"x\":237.17,\"y\":219.11},{\"x\":220.17,\"y\":248.56},{\"x\":203.17,\"y\":278},{\"x\":186.17,\"y\":307.44},{\"x\":169.17,\"y\":336.89},{\"x\":152.17,\"y\":366.33},{\"x\":135.17,\"y\":395.78},{\"x\":294.61,\"y\":187.61},{\"x\":279.11,\"y\":214.46},{\"x\":263.61,\"y\":241.31},{\"x\":248.11,\"y\":268.15},{\"x\":232.61,\"y\":295},{\"x\":217.11,\"y\":321.85},{\"x\":201.61,\"y\":348.69},{\"x\":186.11,\"y\":375.54},{\"x\":170.61,\"y\":402.39},{\"x\":318.06,\"y\":215.01},{\"x\":304.06,\"y\":239.25},{\"x\":290.06,\"y\":263.5},{\"x\":276.06,\"y\":287.75},{\"x\":262.06,\"y\":312},{\"x\":248.06,\"y\":336.25},{\"x\":234.06,\"y\":360.5},{\"x\":220.06,\"y\":384.75},{\"x\":206.06,\"y\":408.99}];\nconst HIT={kind:\"polygon\",points:[\n  {x:0,y:-13},{x:9,y:-9},{x:13,y:0},{x:9,y:9},\n  {x:0,y:13},{x:-9,y:9},{x:-13,y:0},{x:-9,y:-9},\n]};\nconst gameUI={\n reduce(message,prior){\n  const env=message.state_changed||message,view=env.view||{};\n  const active=env.status===\"ongoing\"&&!env.replay&&Number.isInteger(env.acting_for_player_index);\n  const legal=active ? view.legal||[] : [];\n  const options=new Set(legal.map(move=>move.from));\n  const strings={...WORDS,...env.strings};\n  const t=(key,values={})=>(strings[key]||key).replace(/\\{(\\w+)\\}/g,(token,name)=>values[name]??token);\n  const name=seat=>Number.isInteger(seat) ? t([\"shu\",\"wei\",\"wu\"][seat]) : \"\";\n  const notation=n=>name(Math.floor(n/45))+\" \"+\"abcdefghi\"[n%9]+(Math.floor(n%45/9)+1);\n  const stamp=env.move_count??0,board=view.board||[];\n  let from=prior?.stamp===stamp&&options.has(prior.from) ? prior.from : -1;\n  let inspected=prior?.stamp===stamp ? prior.inspected : -1;\n  let guide=Boolean(prior?.guide),make_move;\n  const id=message.event?.type===\"tap\" ? String(message.event.id) : \"\";\n  if(id===\"guide\") guide=!guide;\n  if(id===\"clear\") {from=-1;inspected=-1;}\n  const tap=/^cell-(\\d+)$/.exec(id);\n  if(tap&&!guide) {\n    const n=Number(tap[1]);\n    const claim=legal.find(move=>move.kind===\"claim\"&&move.from===n);\n    if(claim) make_move=claim;\n    else {\n      make_move=legal.find(move=>move.from===from&&move.to===n);\n      if(!make_move) {\n        from=options.has(n)&&from!==n ? n : -1;\n        inspected=board[n] ? n : -1;\n      }\n    }\n  }\n  if(id===\"claim\"&&legal.length===1&&view.pending) make_move=legal[0];\n  const targets=new Map(legal.filter(move=>move.kind===\"move\"&&move.from===from).map(move=>[move.to,move]));\n  const scene={pieces:[],labels:[],targets:[],controls:[],paths:[]};\n  const piece=(id,type,pos,z,extra={})=>scene.pieces.push({id,type,board:\"map\",position:pos,z,actions:[],...extra});\n  const label=(id,text,x,y,font_size,color=\"#f3e0bd\")=>scene.labels.push({id,text,x,y,font_size,color});\n  const button=(id,label)=>scene.controls.push({id,label,kind:\"button\"});\n  label(\"title\",t(\"title\"),33,16,37);\n  const current=view.ending?.winner??view.seat;\n  const status=view.ending ? view.ending.winner===null ? \"draw\" : \"finish\" :\n    view.pending ? \"claim\" : view.check?.[view.seat] ? \"check\" : \"turn\";\n  const colors=[\"#f2bc9d\",\"#b9deef\",\"#b9e2c5\"];\n  label(\"status\",name(current) ? t(status,{side:name(current),defeated:name(view.pending?.defeated)}) : \"\",35,57,28,colors[current]);\n  const last=view.last;\n  if(last) {\n    for(const n of new Set([last.from,last.to])) piece(\"last-\"+n,\"last\",POINTS[n],0);\n    if(last.from!==last.to) scene.paths.push({id:\"last-path\",points:[POINTS[last.from],POINTS[last.to]],color:\"#dcaa76\",width:2.3});\n  }\n  for(let n=0;n<board.length;n++){\n    const code=board[n],xy=POINTS[n],pickable=options.has(n),landing=targets.has(n);\n    if(n===from) piece(\"picked\",\"pick\",xy,1);\n    else if(code&&code[1]===\"K\"&&view.check?.[Number(code[0])]) piece(\"check-\"+n,\"check\",xy,1);\n    if(code) piece(\"seal-\"+n,n%45>=36 ? \"bankSeal\" : \"seal\",xy,2,{asset:code.slice(0,2),\n      aria_label:t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n    if(pickable&&from<0) piece(\"pip-\"+n,\"pip\",{x:xy.x+12,y:xy.y+9},3);\n    if(landing) piece(\"target-\"+n,code?\"capture\":\"land\",xy,4);\n    if(code||landing) scene.targets.push({id:\"cell-\"+n,board:\"map\",position:xy,color:\"#00000000\",\n      hit_shape:HIT,aria_label:landing?t(code?\"capture_at\":\"move_at\",{square:notation(n)}) :\n      t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n  }\n  const code=board[from>=0 ? from : inspected];\n  if(view.pending&&active) label(\"foot\",t(\"claim_source\",{defeated:name(view.pending.defeated)}),35,610,25);\n  else if(code) label(\"foot\",t(code[1].toLowerCase()+\"_hint\"),35,610,24);\n  else if(last?.defeated!==null&&last?.defeated!==undefined) {\n    label(\"foot\",t(\"appropriated\",{side:name(last.claimant),\n      defeated:name(last.defeated),n:last.count}),35,619,22);\n  } else if(last) label(\"foot\",t(\"last\",{from:notation(last.from),to:notation(last.to)}),35,610,24);\n  else if(active) label(\"foot\",t(\"choose\"),35,610,24);\n  button(\"guide\",t(guide?\"close\":\"guide\"));\n  if(!guide&&(from>=0||inspected>=0)) button(\"clear\",t(\"clear\"));\n  if(!guide&&view.pending&&legal.length===1) button(\"claim\",t(\"claim_action\",{defeated:name(view.pending.defeated)}));\n  if(guide) {\n    scene.pieces=[{id:\"guide-panel\",type:\"panel\",position:{x:340,y:345},board:\"map\",z:0,actions:[]}];\n    scene.labels=scene.labels.filter(item=>item.id===\"title\"||item.id===\"status\");\n    scene.targets=[];\n    scene.paths=[];\n    \"KAEHRCP\".split(\"\").forEach((key,i)=>{\n      const pos={x:100,y:163+i*59};\n      piece(\"guide-\"+key,\"seal\",pos,1,{asset:\"0\"+key});\n      label(\"guide-name-\"+key,t(key),129,pos.y-22,22);\n      label(\"guide-hint-\"+key,t(key.toLowerCase()+\"_hint\"),129,pos.y+4,17,\"#c4e0d7\");\n    });\n  }\n  return {scene,local_state:{stamp,from:make_move?-1:from,inspected,guide},...(make_move?{make_move}:{})};\n },\n};\r\n\r\n\r\n"
+    "ui_code": "const WORDS={\"A\":\"Advisor\",\"C\":\"Cannon\",\"E\":\"Elephant\",\"H\":\"Horse\",\"K\":\"General\",\"P\":\"Soldier\",\"R\":\"Chariot\",\"a_hint\":\"One diagonal step inside the palace\",\"appropriated\":\"{side} claimed {n} seals from {defeated}\",\"c_hint\":\"Jumps exactly one seal to capture\",\"capture_at\":\"Capture on {square}\",\"check\":\"{side} is in check\",\"choose\":\"Tap a marked piece\",\"choose_square\":\"Tap a dot to move or a ring to capture\",\"claim\":\"{side} may claim {defeated}\",\"claim_action\":\"Claim {defeated}\",\"claim_source\":\"Choose the seal that will claim {defeated}\",\"clear\":\"Clear selection\",\"close\":\"Close guide\",\"draw\":\"Draw\",\"e_hint\":\"Two diagonally on its own shore\",\"finish\":\"{side} wins\",\"guide\":\"Piece guide\",\"h_hint\":\"One straight leg, then diagonally out\",\"k_hint\":\"One step straight inside the palace\",\"last\":\"Last move  {from} → {to}\",\"move_at\":\"Move to {square}\",\"p_hint\":\"Forward; sideways after crossing\",\"piece_at\":\"{piece} of {side}, {square}\",\"r_hint\":\"Slides along clear ranks and files\",\"server_legal_move\":\"Choose a legal move.\",\"server_three_players\":\"Three Kingdoms Chess needs three players.\",\"shu\":\"Shu\",\"title\":\"Three Kingdoms Chess\",\"turn\":\"{side} to move\",\"wei\":\"Wei\",\"wu\":\"Wu\",\"ended\":\"Match ended\",\"captured\":\"{side} took {piece} on {square}\"};\nconst POINTS=[{\"x\":180,\"y\":583},{\"x\":220,\"y\":583},{\"x\":260,\"y\":583},{\"x\":300,\"y\":583},{\"x\":340,\"y\":583},{\"x\":380,\"y\":583},{\"x\":420,\"y\":583},{\"x\":460,\"y\":583},{\"x\":500,\"y\":583},{\"x\":192,\"y\":549},{\"x\":229,\"y\":549},{\"x\":266,\"y\":549},{\"x\":303,\"y\":549},{\"x\":340,\"y\":549},{\"x\":377,\"y\":549},{\"x\":414,\"y\":549},{\"x\":451,\"y\":549},{\"x\":488,\"y\":549},{\"x\":204,\"y\":515},{\"x\":238,\"y\":515},{\"x\":272,\"y\":515},{\"x\":306,\"y\":515},{\"x\":340,\"y\":515},{\"x\":374,\"y\":515},{\"x\":408,\"y\":515},{\"x\":442,\"y\":515},{\"x\":476,\"y\":515},{\"x\":216,\"y\":481},{\"x\":247,\"y\":481},{\"x\":278,\"y\":481},{\"x\":309,\"y\":481},{\"x\":340,\"y\":481},{\"x\":371,\"y\":481},{\"x\":402,\"y\":481},{\"x\":433,\"y\":481},{\"x\":464,\"y\":481},{\"x\":228,\"y\":447},{\"x\":256,\"y\":447},{\"x\":284,\"y\":447},{\"x\":312,\"y\":447},{\"x\":340,\"y\":447},{\"x\":368,\"y\":447},{\"x\":396,\"y\":447},{\"x\":424,\"y\":447},{\"x\":452,\"y\":447},{\"x\":615.72,\"y\":382.56},{\"x\":595.72,\"y\":347.92},{\"x\":575.72,\"y\":313.28},{\"x\":555.72,\"y\":278.64},{\"x\":535.72,\"y\":244},{\"x\":515.72,\"y\":209.36},{\"x\":495.72,\"y\":174.72},{\"x\":475.72,\"y\":140.08},{\"x\":455.72,\"y\":105.44},{\"x\":580.28,\"y\":389.17},{\"x\":561.78,\"y\":357.13},{\"x\":543.28,\"y\":325.09},{\"x\":524.78,\"y\":293.04},{\"x\":506.28,\"y\":261},{\"x\":487.78,\"y\":228.96},{\"x\":469.28,\"y\":196.91},{\"x\":450.78,\"y\":164.87},{\"x\":432.28,\"y\":132.83},{\"x\":544.83,\"y\":395.78},{\"x\":527.83,\"y\":366.33},{\"x\":510.83,\"y\":336.89},{\"x\":493.83,\"y\":307.44},{\"x\":476.83,\"y\":278},{\"x\":459.83,\"y\":248.56},{\"x\":442.83,\"y\":219.11},{\"x\":425.83,\"y\":189.67},{\"x\":408.83,\"y\":160.22},{\"x\":509.39,\"y\":402.39},{\"x\":493.89,\"y\":375.54},{\"x\":478.39,\"y\":348.69},{\"x\":462.89,\"y\":321.85},{\"x\":447.39,\"y\":295},{\"x\":431.89,\"y\":268.15},{\"x\":416.39,\"y\":241.31},{\"x\":400.89,\"y\":214.46},{\"x\":385.39,\"y\":187.61},{\"x\":473.94,\"y\":408.99},{\"x\":459.94,\"y\":384.75},{\"x\":445.94,\"y\":360.5},{\"x\":431.94,\"y\":336.25},{\"x\":417.94,\"y\":312},{\"x\":403.94,\"y\":287.75},{\"x\":389.94,\"y\":263.5},{\"x\":375.94,\"y\":239.25},{\"x\":361.94,\"y\":215.01},{\"x\":224.28,\"y\":105.44},{\"x\":204.28,\"y\":140.08},{\"x\":184.28,\"y\":174.72},{\"x\":164.28,\"y\":209.36},{\"x\":144.28,\"y\":244},{\"x\":124.28,\"y\":278.64},{\"x\":104.28,\"y\":313.28},{\"x\":84.28,\"y\":347.92},{\"x\":64.28,\"y\":382.56},{\"x\":247.72,\"y\":132.83},{\"x\":229.22,\"y\":164.87},{\"x\":210.72,\"y\":196.91},{\"x\":192.22,\"y\":228.96},{\"x\":173.72,\"y\":261},{\"x\":155.22,\"y\":293.04},{\"x\":136.72,\"y\":325.09},{\"x\":118.22,\"y\":357.13},{\"x\":99.72,\"y\":389.17},{\"x\":271.17,\"y\":160.22},{\"x\":254.17,\"y\":189.67},{\"x\":237.17,\"y\":219.11},{\"x\":220.17,\"y\":248.56},{\"x\":203.17,\"y\":278},{\"x\":186.17,\"y\":307.44},{\"x\":169.17,\"y\":336.89},{\"x\":152.17,\"y\":366.33},{\"x\":135.17,\"y\":395.78},{\"x\":294.61,\"y\":187.61},{\"x\":279.11,\"y\":214.46},{\"x\":263.61,\"y\":241.31},{\"x\":248.11,\"y\":268.15},{\"x\":232.61,\"y\":295},{\"x\":217.11,\"y\":321.85},{\"x\":201.61,\"y\":348.69},{\"x\":186.11,\"y\":375.54},{\"x\":170.61,\"y\":402.39},{\"x\":318.06,\"y\":215.01},{\"x\":304.06,\"y\":239.25},{\"x\":290.06,\"y\":263.5},{\"x\":276.06,\"y\":287.75},{\"x\":262.06,\"y\":312},{\"x\":248.06,\"y\":336.25},{\"x\":234.06,\"y\":360.5},{\"x\":220.06,\"y\":384.75},{\"x\":206.06,\"y\":408.99}];\nconst HIT={kind:\"polygon\",points:[\n  {x:0,y:-13},{x:9,y:-9},{x:13,y:0},{x:9,y:9},\n  {x:0,y:13},{x:-9,y:9},{x:-13,y:0},{x:-9,y:-9},\n]};\nconst gameUI={\n reduce(message,prior){\n  const env=message.state_changed||message,view=env.view||{};\n  const active=env.status===\"ongoing\"&&!env.replay&&Number.isInteger(env.acting_for_player_index);\n  const legal=active ? view.legal||[] : [];\n  const options=new Set(legal.map(move=>move.from));\n  const strings={...WORDS,...env.strings};\n  const t=(key,values={})=>(strings[key]||key).replace(/\\{(\\w+)\\}/g,(token,name)=>values[name]??token);\n  const name=seat=>Number.isInteger(seat) ? t([\"shu\",\"wei\",\"wu\"][seat]) : \"\";\n  const notation=n=>name(Math.floor(n/45))+\" \"+\"abcdefghi\"[n%9]+(Math.floor(n%45/9)+1);\n  const stamp=env.move_count??0,board=view.board||[];\n  let from=prior?.stamp===stamp&&options.has(prior.from) ? prior.from : -1;\n  let inspected=prior?.stamp===stamp ? prior.inspected : -1;\n  let guide=Boolean(prior?.guide),make_move;\n  const id=message.event?.type===\"tap\" ? String(message.event.id) : \"\";\n  if(id===\"guide\") guide=!guide;\n  if(id===\"clear\") {from=-1;inspected=-1;}\n  const tap=/^cell-(\\d+)$/.exec(id);\n  if(tap&&!guide) {\n    const n=Number(tap[1]);\n    const claim=legal.find(move=>move.kind===\"claim\"&&move.from===n);\n    if(claim) make_move=claim;\n    else {\n      make_move=legal.find(move=>move.from===from&&move.to===n);\n      if(!make_move&&options.has(n)) {\n        from=from===n ? -1 : n;\n        inspected=-1;\n      } else if(!make_move&&from<0) {\n        inspected=board[n] ? n : -1;\n      }\n    }\n  }\n  if(id===\"claim\"&&legal.length===1&&view.pending) make_move=legal[0];\n  const targets=new Map(legal.filter(move=>move.kind===\"move\"&&move.from===from).map(move=>[move.to,move]));\n  const scene={pieces:[],labels:[],targets:[],controls:[],paths:[]};\n  const piece=(id,type,pos,z,extra={})=>scene.pieces.push({id,type,board:\"map\",position:pos,z,actions:[],...extra});\n  const label=(id,text,x,y,font_size,color=\"#f3e0bd\")=>scene.labels.push({id,text,x,y,font_size,color});\n  const button=(id,label)=>scene.controls.push({id,label,kind:\"button\"});\n  const current=view.ending ? view.ending.winner : view.seat;\n  const status=view.ending ? current===null ? \"draw\" : \"finish\" :\n    env.status===\"over\" ? \"ended\" :\n    view.pending ? \"claim\" : view.check?.[view.seat] ? \"check\" : \"turn\";\n  const colors=[\"#f2bc9d\",\"#b9deef\",\"#b9e2c5\"];\n  const seatedStatus=[\"finish\",\"claim\",\"check\",\"turn\"].includes(status);\n  if(!seatedStatus||name(current)) {\n    label(\"status\",t(status,{side:name(current),defeated:name(view.pending?.defeated)}),\n      35,20,35,seatedStatus ? colors[current] : undefined);\n  }\n  const last=view.last;\n  if(last) {\n    for(const n of new Set([last.from,last.to])) piece(\"last-\"+n,\"last\",POINTS[n],0);\n    if(last.from!==last.to) scene.paths.push({id:\"last-path\",points:[POINTS[last.from],POINTS[last.to]],color:\"#dcaa76\",width:2.3});\n  }\n  for(let n=0;n<board.length;n++){\n    const code=board[n],xy=POINTS[n],pickable=options.has(n),landing=targets.has(n);\n    if(n===from) piece(\"picked\",\"pick\",xy,1);\n    else if(code&&code[1]===\"K\"&&view.check?.[Number(code[0])]) piece(\"check-\"+n,\"check\",xy,1);\n    if(code) piece(\"seal-\"+n,n%45>=36 ? \"bankSeal\" : \"seal\",xy,2,{asset:code.slice(0,2),\n      aria_label:t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n    if(pickable&&n!==from) piece(\"pip-\"+n,\"pip\",{x:xy.x+8,y:xy.y+6},3);\n    if(landing) piece(\"target-\"+n,code?\"capture\":\"land\",xy,4);\n    if(code||landing) scene.targets.push({id:\"cell-\"+n,board:\"map\",position:xy,color:\"#00000000\",\n      hit_shape:HIT,aria_label:landing?t(code?\"capture_at\":\"move_at\",{square:notation(n)}) :\n      t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n  }\n  const inspectedPiece=board[inspected];\n  if(active&&view.pending&&legal.length>1) {\n    label(\"instruction\",t(\"claim_source\",{defeated:name(view.pending.defeated)}),35,62,24);\n  } else if(from>=0) {\n    label(\"instruction\",t(\"choose_square\"),35,62,21);\n  } else if(inspectedPiece) {\n    label(\"instruction\",t(inspectedPiece[1].toLowerCase()+\"_hint\"),35,62,24);\n  } else if(legal.length&&!view.pending) {\n    label(\"instruction\",t(\"choose\"),35,62,26);\n  }\n  if(last?.kind===\"claim\") {\n    label(\"foot\",t(\"appropriated\",{side:name(last.claimant),\n      defeated:name(last.defeated),n:last.count}),35,609,24);\n  } else if(last?.victim) {\n    label(\"foot\",t(\"captured\",{side:name(Number(last.piece[0])),\n      piece:t(last.victim[1]),square:notation(last.to)}),35,609,24);\n  } else if(last) {\n    label(\"foot\",t(\"last\",{from:notation(last.from),to:notation(last.to)}),35,609,24);\n  }\n  button(\"guide\",t(guide?\"close\":\"guide\"));\n  if(!guide&&(from>=0||inspected>=0)) button(\"clear\",t(\"clear\"));\n  if(!guide&&view.pending&&legal.length===1) button(\"claim\",t(\"claim_action\",{defeated:name(view.pending.defeated)}));\n  if(guide) {\n    scene.pieces=[{id:\"guide-panel\",type:\"panel\",position:{x:340,y:345},board:\"map\",z:0,actions:[]}];\n    scene.labels=scene.labels.filter(item=>item.id===\"status\");\n    scene.targets=[];\n    scene.paths=[];\n    \"KAEHRCP\".split(\"\").forEach((key,i)=>{\n      const pos={x:100,y:163+i*59};\n      piece(\"guide-\"+key,\"seal\",pos,1,{asset:\"0\"+key});\n      label(\"guide-name-\"+key,t(key),129,pos.y-22,22);\n      label(\"guide-hint-\"+key,t(key.toLowerCase()+\"_hint\"),129,pos.y+4,17,\"#c4e0d7\");\n    });\n  }\n  return {scene,local_state:{stamp,from:make_move?-1:from,inspected,guide},...(make_move?{make_move}:{})};\n },\n};\n"
   },
   "images": [
     {
@@ -5433,8 +5435,8 @@
         "claim": "{side} kann {defeated} übernehmen",
         "finish": "{side} gewinnt",
         "draw": "Remis",
-        "choose": "Markiertes Siegel wählen",
-        "choose_square": "Legales Ziel wählen",
+        "choose": "Tippe auf eine markierte Figur",
+        "choose_square": "Tippe auf einen Punkt zum Ziehen oder einen Ring zum Schlagen",
         "claim_action": "{defeated} übernehmen",
         "claim_source": "Siegel zur Übernahme von {defeated} wählen",
         "appropriated": "{side} übernimmt {n} Siegel von {defeated}",
@@ -5460,7 +5462,9 @@
         "c_hint": "Schlägt über genau einen Stein",
         "p_hint": "Vorwärts; nach dem Fluss seitwärts",
         "server_three_players": "Drei-Reiche-Schach benötigt drei Spieler.",
-        "server_legal_move": "Wähle einen gültigen Zug."
+        "server_legal_move": "Wähle einen gültigen Zug.",
+        "ended": "Partie beendet",
+        "captured": "{side} schlug {piece} auf {square}"
       }
     },
     "es": {
@@ -5481,8 +5485,8 @@
         "claim": "{side} puede reclamar a {defeated}",
         "finish": "Gana {side}",
         "draw": "Tablas",
-        "choose": "Elige un sello marcado",
-        "choose_square": "Elige un destino legal",
+        "choose": "Toca una pieza marcada",
+        "choose_square": "Toca un punto para mover o un aro para capturar",
         "claim_action": "Reclamar a {defeated}",
         "claim_source": "Elige el sello que reclamará a {defeated}",
         "appropriated": "{side} tomó {n} sellos de {defeated}",
@@ -5508,7 +5512,9 @@
         "c_hint": "Salta exactamente una pieza al capturar",
         "p_hint": "Avanza y, tras cruzar, va de lado",
         "server_three_players": "El ajedrez de los Tres Reinos necesita tres jugadores.",
-        "server_legal_move": "Elige una jugada legal."
+        "server_legal_move": "Elige una jugada legal.",
+        "ended": "Partida terminada",
+        "captured": "{side} capturó {piece} en {square}"
       }
     },
     "fr": {
@@ -5529,8 +5535,8 @@
         "claim": "{side} peut prendre {defeated}",
         "finish": "{side} gagne",
         "draw": "Nulle",
-        "choose": "Choisissez un sceau marqué",
-        "choose_square": "Choisissez une destination légale",
+        "choose": "Touchez une pièce marquée",
+        "choose_square": "Touchez un point pour jouer ou un cercle pour prendre",
         "claim_action": "Prendre {defeated}",
         "claim_source": "Choisissez le sceau qui prendra {defeated}",
         "appropriated": "{side} prend {n} sceaux à {defeated}",
@@ -5556,7 +5562,9 @@
         "c_hint": "Saute une seule pièce à la prise",
         "p_hint": "Avance; de côté après le fleuve",
         "server_three_players": "Ce jeu requiert trois joueurs.",
-        "server_legal_move": "Choisissez un coup autorisé."
+        "server_legal_move": "Choisissez un coup autorisé.",
+        "ended": "Partie terminée",
+        "captured": "{side} a pris {piece} en {square}"
       }
     },
     "pt": {
@@ -5577,8 +5585,8 @@
         "claim": "{side} pode assumir {defeated}",
         "finish": "{side} vence",
         "draw": "Empate",
-        "choose": "Escolha um selo marcado",
-        "choose_square": "Escolha um destino legal",
+        "choose": "Toque em uma peça marcada",
+        "choose_square": "Toque num ponto para mover ou num anel para capturar",
         "claim_action": "Assumir {defeated}",
         "claim_source": "Escolha o selo que assumirá {defeated}",
         "appropriated": "{side} recebeu {n} selos de {defeated}",
@@ -5604,7 +5612,9 @@
         "c_hint": "Salta uma peça para capturar",
         "p_hint": "Avança; após cruzar anda de lado",
         "server_three_players": "O jogo dos Três Reinos precisa de três jogadores.",
-        "server_legal_move": "Escolha uma jogada válida."
+        "server_legal_move": "Escolha uma jogada válida.",
+        "ended": "Partida encerrada",
+        "captured": "{side} capturou {piece} em {square}"
       }
     },
     "zh": {
@@ -5625,8 +5635,8 @@
         "claim": "{side}可接管{defeated}",
         "finish": "{side}获胜",
         "draw": "和棋",
-        "choose": "选择标记棋子",
-        "choose_square": "选择合法落点",
+        "choose": "点击带标记的棋子",
+        "choose_square": "点圆点走棋，点圆环吃子",
         "claim_action": "接管{defeated}",
         "claim_source": "选择接管{defeated}的棋子",
         "appropriated": "{side}接管了{defeated}的{n}枚棋子",
@@ -5652,7 +5662,9 @@
         "c_hint": "隔一子吃子",
         "p_hint": "直进，过河后可横走",
         "server_three_players": "三国棋需要三名玩家。",
-        "server_legal_move": "请选择合法走法。"
+        "server_legal_move": "请选择合法走法。",
+        "ended": "对局结束",
+        "captured": "{side}在{square}吃掉了{piece}"
       }
     },
     "hi": {
@@ -5673,8 +5685,8 @@
         "claim": "{side} अब {defeated} ले सकता है",
         "finish": "{side} जीता",
         "draw": "बराबरी",
-        "choose": "चिह्नित गोटी चुनें",
-        "choose_square": "वैध लक्ष्य चुनें",
+        "choose": "निशान वाले मोहरे पर टैप करें",
+        "choose_square": "चाल के लिए बिंदु, पकड़ने के लिए घेरा टैप करें",
         "claim_action": "{defeated} लें",
         "claim_source": "{defeated} लेने वाली गोटी चुनें",
         "appropriated": "{side} ने {defeated} की {n} गोटियाँ लीं",
@@ -5700,7 +5712,9 @@
         "c_hint": "काटने में एक गोटी लाँघे",
         "p_hint": "आगे, नदी पार कर बगल भी",
         "server_three_players": "इस शतरंज में तीन खिलाड़ी चाहिए।",
-        "server_legal_move": "एक वैध चाल चुनें।"
+        "server_legal_move": "एक वैध चाल चुनें।",
+        "ended": "मैच समाप्त",
+        "captured": "{side} ने {square} पर {piece} लिया"
       }
     },
     "ar": {
@@ -5721,8 +5735,8 @@
         "claim": "يمكن ل{side} ضم {defeated}",
         "finish": "يفوز {side}",
         "draw": "تعادل",
-        "choose": "اختر ختماً مميزاً",
-        "choose_square": "اختر وجهة قانونية",
+        "choose": "اضغط على قطعة مميزة",
+        "choose_square": "اضغط على نقطة للتحريك أو حلقة للأسر",
         "claim_action": "ضم {defeated}",
         "claim_source": "اختر الختم الذي سيضم {defeated}",
         "appropriated": "ضم {side} عدد {n} من أختام {defeated}",
@@ -5748,7 +5762,9 @@
         "c_hint": "يقفز قطعة واحدة بالضبط عند الأسر",
         "p_hint": "أماماً، وجانباً بعد العبور",
         "server_three_players": "تحتاج اللعبة إلى ثلاثة لاعبين.",
-        "server_legal_move": "اختر نقلة قانونية."
+        "server_legal_move": "اختر نقلة قانونية.",
+        "ended": "انتهت المباراة",
+        "captured": "أسر {side} قطعة {piece} عند {square}"
       }
     }
   }

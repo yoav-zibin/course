@@ -6683,3 +6683,14 @@ when a player has no move. BuildPlay uses eight cells and three pieces per
 side, with toads moving first. The board centers its landing targets, shows
 which side can move, supports taps and dragging, and explains blocked-side
 wins.
+
+### Three Kingdoms Chess v2
+
+Export the UI JavaScript, its string table, and the stored translations
+from [pinned v1](https://buildplay.fun/games/aa63f650-a676-45a3-8450-d826fd4b2236/versions/1)
+as `ui.js`, `strings.json`, and `translations.json`. Remove synthesized
+English from the translations export. Use LF and one final newline in each
+file and sorted two-space UTF-8 JSON. Apply
+[three-kingdoms-chess-v1.patch](three-kingdoms-chess-v1.patch) with `patch -p1`.
+The [authoring package](../declarative/three_kingdoms_chess.json) includes the
+updated turn prompts, persistent move and capture feedback, and end states.
