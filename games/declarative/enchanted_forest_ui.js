@@ -21,7 +21,7 @@ const gameUI = {
     const label = (id, text, x, y, font_size, color = '#fff6dd') =>
       scene.labels.push({ id, text, x, y, font_size, color });
     const piece = (id, type, x, y, props = {}) =>
-      scene.pieces.push({ id, type, board: 'main', position: { x, y }, ...props });
+      scene.pieces.push({ id, type, board: 'main', position: { x, y }, actions: [], ...props });
     const coords = space => {
       const row = Math.floor(space / 6);
       const column = space % 6;

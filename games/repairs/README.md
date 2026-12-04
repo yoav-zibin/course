@@ -8868,3 +8868,12 @@ private finds, castle actions, and the last move. Overshoots leave the pawn
 and private discoveries in place. A wrong guess sends the pawn home without
 revealing the tree. [Ravensburger’s Enchanted Forest rulebook](https://product-files.ravensburger.cloud/manuals/663422.pdf)
 · [Ravensburger’s Sagaland rulebook](https://product-files.ravensburger.cloud/manuals/664387.pdf)
+
+### Enchanted Forest v3
+
+Export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/8f88d427-679c-4b31-8f6c-507a9064b644/versions/2)
+as `ui.js` with one final LF and apply
+[enchanted-forest-v2.patch](enchanted-forest-v2.patch) with `patch -p1 --fuzz=0`.
+Decorative pieces explicitly disable actions. The Roll and Pass buttons
+and the highlighted castle guesses remain actionable.
