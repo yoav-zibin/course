@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.",
-  "ui_instructions": "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.",
+  "ui_instructions": "On your turn, use the arrow to line up the ball, choose power, then tap Putt. Aim at the cup resets your heading. Each player has up to eight strokes per hole. The lower total after five holes wins.",
   "unit_tests": {
     "state_schema": {
       "type": "object",
@@ -124,6 +124,9 @@
               },
               "minItems": 2,
               "maxItems": 81
+            },
+            "capped": {
+              "type": "boolean"
             }
           },
           "additionalProperties": false
@@ -258,6 +261,9 @@
                   },
                   "minItems": 2,
                   "maxItems": 81
+                },
+                "capped": {
+                  "type": "boolean"
                 }
               },
               "additionalProperties": false
@@ -2730,8 +2736,8 @@
               150
             ],
             [
-              539.7538605647962,
-              150
+              100.490686,
+              320
             ]
           ],
           "sunk": [
@@ -2863,12 +2869,9 @@
               [
                 100.490686,
                 320
-              ],
-              [
-                539.7538605647962,
-                150
               ]
-            ]
+            ],
+            "capped": true
           },
           "winner": 0
         },
@@ -2977,8 +2980,8 @@
               150
             ],
             [
-              539.7538605647962,
-              150
+              100.490686,
+              320
             ]
           ],
           "sunk": [
@@ -3115,12 +3118,9 @@
               [
                 100.490686,
                 320
-              ],
-              [
-                539.7538605647962,
-                150
               ]
-            ]
+            ],
+            "capped": true
           },
           "winner": 0
         },
@@ -3132,8 +3132,8 @@
               150
             ],
             [
-              539.7538605647962,
-              150
+              100.490686,
+              320
             ]
           ],
           "sunk": [
@@ -3270,12 +3270,9 @@
               [
                 100.490686,
                 320
-              ],
-              [
-                539.7538605647962,
-                150
               ]
-            ]
+            ],
+            "capped": true
           },
           "winner": 0
         },
@@ -3332,13 +3329,13 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 410\"><rect width=\"640\" height=\"410\" fill=\"#244a3c\"/><polygon points=\"80.0,365.0 96.1,364.4 123.2,362.8 159.5,356.6 195.7,337.8 222.0,303.1 234.9,261.0 242.9,223.5 255.3,199.2 271.2,191.1 287.0,198.4 299.2,220.2 308.0,253.8 324.0,292.4 357.6,323.8 404.9,335.9 452.5,323.8 487.0,292.3 503.9,253.3 512.5,219.1 523.4,197.8 537.6,191.3 551.6,192.6 561.3,194.3 565.0,195.0 565.0,105.0 550.9,105.7 527.9,107.4 497.4,113.4 467.1,130.3 445.3,160.6 435.0,196.7 428.6,228.0 418.4,248.1 405.1,254.6 391.4,247.2 380.4,225.5 371.7,191.5 354.5,152.7 318.6,121.3 268.8,109.8 219.1,124.2 183.3,160.0 165.8,204.4 155.5,244.1 140.5,269.4 120.5,277.9 100.6,277.2 86.4,275.6 80.0,275.0\" fill=\"#89a967\" stroke=\"#b4ca86\" stroke-width=\"4\"/><polygon points=\"402.8,276.3 387.0,304.7 352.6,309.0 323.3,306.2 325.6,276.3 335.9,255.7 352.6,242.3 381.2,250.2\" fill=\"#cdb780\" stroke=\"#e0c996\" stroke-width=\"2\"/><polygon points=\"413.0,300.0 399.8,316.3 374.4,329.5 355.5,315.2 331.1,300.0 355.6,278.3 374.4,269.8 403.4,282.7\" fill=\"#cdb780\" stroke=\"#e0c996\" stroke-width=\"2\"/><polygon points=\"470.2,308.0 461.4,324.9 436.1,330.9 415.0,325.7 396.2,308.0 410.5,287.7 436.1,277.5 456.4,290.8\" fill=\"#9fceda\" stroke=\"#aee3e1\" stroke-width=\"2\"/><polygon points=\"365.5,176.7 364.1,197.6 344.2,203.2 318.5,194.2 308.8,176.7 329.8,157.3 344.2,153.3 362.1,160.3\" fill=\"#9fceda\" stroke=\"#aee3e1\" stroke-width=\"2\"/><polygon points=\"268.9,153.1 312.9,162.0 309.4,179.7 265.3,170.7\" fill=\"#496c64\" stroke=\"#2e4b45\" stroke-width=\"3\"/><polygon points=\"364.5,236.4 382.9,273.4 366.8,281.5 348.3,244.4\" fill=\"#496c64\" stroke=\"#2e4b45\" stroke-width=\"3\"/><circle cx=\"539.75\" cy=\"150.00\" r=\"13\" fill=\"#527049\"/><circle cx=\"539.75\" cy=\"150.00\" r=\"8\" fill=\"#243637\"/><path d=\"M539.75 146.00V119.00l19 5-19 7\" stroke=\"#f4dd9e\" stroke-width=\"2\" fill=\"#c37067\"/><circle cx=\"539.75\" cy=\"150.00\" r=\"7\" fill=\"#a7cee9\" stroke=\"#263d43\" stroke-width=\"2\"/><circle cx=\"539.75\" cy=\"150.00\" r=\"7\" fill=\"#f1aa92\" stroke=\"#263d43\" stroke-width=\"2\"/></svg>"
     }
   ],
-  "server_code": "const W2=96,RB=7;\nfunction rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}\nfunction blob(cx,cy,rx,ry,n,R,j){let p=[];for(let i=0;i<n;i++){let a=i/n*Math.PI*2;let k=1+(R()*2-1)*j;let k2=1+(R()*2-1)*j*0.5;p.push([cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k2]);}return p;}\nfunction bar(cx,cy,len,th,ang){let dx=Math.cos(ang),dy=Math.sin(ang),nx=-dy,ny=dx,h=len/2,t=th/2;return [[cx-dx*h-nx*t,cy-dy*h-ny*t],[cx+dx*h-nx*t,cy+dy*h-ny*t],[cx+dx*h+nx*t,cy+dy*h+ny*t],[cx-dx*h+nx*t,cy-dy*h+ny*t]];}\nfunction pip(p,poly){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))ins=!ins;}return ins;}\nfunction distPt(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}\nfunction smooth(pts){let o=pts.slice();for(let k=0;k<1;k++){let n=[o[0],o[0]];for(let i=0;i<o.length-1;i++){let a=o[i],b=o[i+1];n.push([(a[0]*3+b[0])/4,(a[1]*3+b[1])/4],[(a[0]+b[0])/2,(a[1]+b[1])/2],[(a[0]+b[0]*3)/4,(a[1]+b[1]*3)/4]);}n.push(o[o.length-1],o[o.length-1]);o=n;}return o;}\nfunction smLine(line){let o=line;for(let k=0;k<2;k++){let n=[o[0]];for(let i=1;i<o.length-1;i++){n.push([(o[i-1][0]+o[i][0]*2+o[i+1][0])/4,(o[i-1][1]+o[i][1]*2+o[i+1][1])/4]);}n.push(o[o.length-1]);o=n;}return o;}\nfunction corridor(pts,w){let dirs=[];for(let i=0;i<pts.length;i++){let a=pts[Math.max(0,i-2)],b=pts[Math.min(pts.length-1,i+2)];let dx=b[0]-a[0],dy=b[1]-a[1];let l=Math.hypot(dx,dy)||1;dirs.push([dx/l,dy/l]);}\nlet sd=[];for(let i=0;i<dirs.length;i++){let x=0,y=0,c=0;for(let k=-2;k<=2;k++){let j=i+k;if(j<0||j>=dirs.length)continue;x+=dirs[j][0];y+=dirs[j][1];c++;}let l=Math.hypot(x,y)||1;sd.push([x/l,y/l]);}\nlet L=[],Rr=[];for(let i=0;i<pts.length;i++){let nx=-sd[i][1],ny=sd[i][0];L.push([pts[i][0]+nx*w/2,pts[i][1]+ny*w/2]);Rr.push([pts[i][0]-nx*w/2,pts[i][1]-ny*w/2]);}\nL=smLine(L);Rr=smLine(Rr);return L.concat(Rr.reverse());}\nfunction pathLength(pts){let L=0;for(let i=1;i<pts.length;i++)L+=distPt(pts[i-1],pts[i]);return L;}\nfunction ptOnPath(pts,f){let T=pathLength(pts)*f,d=0;for(let i=1;i<pts.length;i++){let s=distPt(pts[i-1],pts[i]);if(d+s>=T){let k=(T-d)/(s||1);return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k];}d+=s;}return pts[pts.length-1].slice();}\nfunction tanOnPath(pts,f){let a=ptOnPath(pts,Math.max(0,f-0.03)),b=ptOnPath(pts,Math.min(1,f+0.03));return Math.atan2(b[1]-a[1],b[0]-a[0]);}\nfunction holePath(i,R){\n if(i===0)return [[80,200],[260,190],[430,210],[560,200]];\n if(i===1)return [[80,300],[300,300],[320,150],[560,150]];\n if(i===2){let m=110+R()*60;return [[80,120],[300,120],[300,260],[480,260],[480,140],[565,140]];}\n if(i===3){let y1=90+R()*40,y2=300+R()*30;return [[80,200],[170,y1],[360,y1],[360,y2],[520,y2],[565,y2]];}\n let y=100+R()*60;return [[80,320],[200,320],[200,y],[340,y],[340,300],[470,300],[470,150],[565,150]];\n}\nfunction holeDef(i){\n let R=rng(1000+i*777);\n let raw=holePath(i,R);\n let pts=smooth(raw);\n let w=W2-(i>=3?6:0);\n let fair=corridor(pts,w);\n let cup=ptOnPath(pts,0.97);\n let startA=ptOnPath(pts,0.02),startB=ptOnPath(pts,0.06);\n let walls=[];\n let nw=i===0?0:i===1?1:i===2?1:2;\n for(let k=0;k<nw;k++){let f=0.35+k*0.22+R()*0.08;let c=ptOnPath(pts,f);let tang=tanOnPath(pts,f);\n  let side=R()<0.5?-1:1;let off=w*0.24;let cx=c[0]+Math.cos(tang+Math.PI/2)*off*side,cy=c[1]+Math.sin(tang+Math.PI/2)*off*side;\n  let ang=tang+(R()-0.5)*0.5;let len=w*0.45+R()*w*0.2;\n  walls.push(bar(cx,cy,len,18,ang));}\n let sands=[],ices=[];\n let ns=i===0?0:i>=3?2:1;\n for(let k=0;k<ns;k++){let c=ptOnPath(pts,0.3+R()*0.45);sands.push(blob(c[0],c[1],32+R()*14,24+R()*12,8,R,0.4));}\n let ni=i===0?0:(i===1?1:2);\n for(let k=0;k<ni;k++){let c=ptOnPath(pts,0.25+R()*0.5);ices.push(blob(c[0]+18,c[1]+8,28+R()*12,20+R()*10,8,R,0.35));}\n let port=null;\n if(i>=1&&(i===1||R()<0.8)){let pa=ptOnPath(pts,0.3+R()*0.15),pb=ptOnPath(pts,0.7+R()*0.15);port={a:{x:pa[0],y:pa[1],r:12},b:{x:pb[0],y:pb[1],r:12}};}\n return{par:i===0?2:(i===1?3:4),start:[startA,startB],cup,fair,pts,w,center:pts,walls,sands,ices,port};\n}\n\nfunction golfClosest(p,poly){let best=null,bd=Infinity;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(l||1)));const q=[a[0]+dx*t,a[1]+dy*t],d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<bd){bd=d;best=q;}}return {point:best,d:Math.sqrt(bd)};}\nfunction golfReflect(v,nx,ny){const d=v[0]*nx+v[1]*ny;if(d<0){v[0]-=1.65*d*nx;v[1]-=1.65*d*ny;}}\nfunction golfConstrain(p,v,d){\n if(!pip(p,d.fair)){const q=golfClosest(p,d.fair),dx=p[0]-q.point[0],dy=p[1]-q.point[1],len=Math.hypot(dx,dy)||1;p[0]=q.point[0]-dx/len*RB;p[1]=q.point[1]-dy/len*RB;golfReflect(v,-dx/len,-dy/len);}\n for(const w of d.walls){if(!w._bounds)w._bounds=[Math.min(...w.map(q=>q[0])),Math.min(...w.map(q=>q[1])),Math.max(...w.map(q=>q[0])),Math.max(...w.map(q=>q[1]))];const b=w._bounds;if(p[0]<b[0]-RB||p[0]>b[2]+RB||p[1]<b[1]-RB||p[1]>b[3]+RB)continue;const inside=pip(p,w),q=golfClosest(p,w);if(!inside&&q.d>=RB)continue;let dx=inside?q.point[0]-p[0]:p[0]-q.point[0],dy=inside?q.point[1]-p[1]:p[1]-q.point[1];let len=Math.hypot(dx,dy);if(len<1e-8){const cx=w.reduce((a,x)=>a+x[0],0)/w.length,cy=w.reduce((a,x)=>a+x[1],0)/w.length;dx=q.point[0]-cx;dy=q.point[1]-cy;len=Math.hypot(dx,dy)||1;}p[0]=q.point[0]+dx/len*(RB+0.001);p[1]=q.point[1]+dy/len*(RB+0.001);golfReflect(v,dx/len,dy/len);}\n}\nfunction golfPhysics(start,velocity,d){const p=start.slice(),v=velocity.slice(),frames=[start.slice()];let cooldown=0,sunk=false;\n for(let i=0;i<1800;i++){const sp=Math.hypot(v[0],v[1]);if(Math.hypot(p[0]-d.cup[0],p[1]-d.cup[1])<10&&sp<5.2){p[0]=d.cup[0];p[1]=d.cup[1];sunk=true;break;}if(sp<0.08)break;\n  const n=Math.max(1,Math.ceil(sp/3));for(let k=0;k<n;k++){p[0]+=v[0]/n;p[1]+=v[1]/n;golfConstrain(p,v,d);}\n  if(cooldown>0)cooldown--;if(d.port&&cooldown===0){for(const pair of [[d.port.a,d.port.b],[d.port.b,d.port.a]]){const a=pair[0],b=pair[1];if(Math.hypot(p[0]-a.x,p[1]-a.y)<a.r){const mag=Math.hypot(v[0],v[1])||1;p[0]=b.x+v[0]/mag*(b.r+RB+1);p[1]=b.y+v[1]/mag*(b.r+RB+1);cooldown=30;break;}}}\n  let f=0.986;if(d.sands.some(q=>pip(p,q)))f=0.95;else if(d.ices.some(q=>pip(p,q)))f=0.9975;const drag=Math.pow(f,n);v[0]*=drag;v[1]*=drag;\n  if(i%6===0)frames.push(p.slice());\n }\n // The client uses these authoritative positions; it performs no physics.\n const pos=p.map(x=>Math.round(x*1e6)/1e6);frames.push(pos.slice());const trace=frames.length<=80?frames:Array.from({length:80},(_,i)=>frames[Math.round(i*(frames.length-1)/79)]);return {pos,sunk,frames:trace};\n}\nconst golfCourses={};\nfunction golfCourse(h){if(!golfCourses[h])golfCourses[h]=holeDef(h);return golfCourses[h];}\nfunction portableShot(angle,power){\n  return {angle:(Math.round(angle*1800/Math.PI)+3600)%3600/10,power:Math.round(power*4)/4};\n}\nconst game={\nHOLES:5,MAXS:8,\n_holeInfo:function(h){return golfCourse(h);},\n_holeStart:function(h,tot,hist){let info=this._holeInfo(h);return {hole:h,pos:[info.start[0].slice(),info.start[1].slice()],sunk:[false,false],cur:[0,0],tot:[tot[0],tot[1]],hist:[hist[0].slice(),hist[1].slice()],par:info.par,turnSeat:h%2};},\n_seat:function(state,playerId,ctx){for(let i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)return i;return -1;},\n_sim:function(start,vel,hole){return golfPhysics(start,vel,golfCourse(hole));},\n_payouts:function(state,ctx){\n let pot=ctx.pot||0;let humans=[];for(let p of ctx.players)if(p.kind==='human'&&p.active!==false)humans.push(p.id);\n let out={};for(let id of humans)out[id]=0;\n if(humans.length===0)return out;\n if(pot<=0)return out;\n let w=state.winner;\n if(w===-1||w===undefined||w===null){let share=Math.floor(pot/humans.length);let rem=pot-share*humans.length;humans.forEach((id,i)=>out[id]=share+(i<rem?1:0));return out;}\n let wpid=ctx.players[w]?ctx.players[w].id:null;\n if(wpid&&out.hasOwnProperty(wpid)){out[wpid]=pot;return out;}\n let share=Math.floor(pot/humans.length);let rem=pot-share*humans.length;humans.forEach((id,i)=>out[id]=share+(i<rem?1:0));return out;\n},\nnewMatch:function(ctx){\n let st=this._holeStart(0,[0,0],[[],[]]);\n let first=ctx.players[0].id;\n return {state:st,turn:[first]};\n},\napplyMove:function(state,playerId,move,ctx){\n let seat=this._seat(state,playerId,ctx);\n if(seat<0)throw new InvalidMove('unknown player');\n if(state.winner!==undefined)throw new InvalidMove('match over');\n if(state.sunk[seat])throw new InvalidMove('already sunk');\n let turnIds=ctx._turnIds||null;\n if(turnIds&&turnIds.indexOf(playerId)<0)throw new InvalidMove('not your turn');\n if(state.turnSeat!==undefined&&seat!==state.turnSeat)throw new InvalidMove('not your turn');\n if(!move||!Number.isFinite(move.angle)||!Number.isFinite(move.power)||\n    move.angle<0||move.angle>=360||move.power<.5||move.power>14)throw new InvalidMove('invalid shot');\n const angle=move.angle*Math.PI/180;\n const vx=Math.cos(angle)*move.power,vy=Math.sin(angle)*move.power;\n let r=this._sim(state.pos[seat],[vx,vy],state.hole);\n let ns={hole:state.hole,pos:[[0,0],[0,0]],sunk:[state.sunk[0],state.sunk[1]],cur:[state.cur[0],state.cur[1]],tot:[state.tot[0],state.tot[1]],hist:[state.hist[0].slice(),state.hist[1].slice()],par:state.par,turnSeat:seat};\n ns.pos[0]=state.pos[0].slice();ns.pos[1]=state.pos[1].slice();\n ns.pos[seat]=r.pos;ns.cur[seat]++;ns.lastShot={seat,hole:state.hole,frames:r.frames};\n let info=this._holeInfo(ns.hole);\n if(ns.cur[seat]>=this.MAXS&&!r.sunk){r.sunk=true;ns.pos[seat]=info.cup.slice();ns.lastShot.frames.push(ns.pos[seat].slice());}\n if(r.sunk)ns.sunk[seat]=true;\n if(ns.sunk[0]&&ns.sunk[1]){\n  let tot=[ns.tot[0]+ns.cur[0],ns.tot[1]+ns.cur[1]];\n  let hist=[ns.hist[0].concat(ns.cur[0]),ns.hist[1].concat(ns.cur[1])];\n  if(ns.hole>=this.HOLES-1){\n   ns.tot=tot;ns.hist=hist;ns.winner=tot[0]===tot[1]?-1:(tot[0]<tot[1]?0:1);\n   return {state:ns,turn:null,payouts:this._payouts(ns,ctx)};\n  } else {\n   let nx=this._holeStart(ns.hole+1,tot,hist);\n   let starter=(ns.hole+1)%2;\n   if(starter>ctx.players.length-1)starter=0;\n   return {state:nx,turn:[ctx.players[starter].id]};\n  }\n }\n let o=1-seat;let next=ns.sunk[o]?seat:o;\n ns.turnSeat=next;\n return {state:ns,turn:[ctx.players[next].id]};\n},\ncomputerMove:function(state,playerId,ctx){\n let seat=this._seat(state,playerId,ctx);if(seat<0)seat=0;\n let info=this._holeInfo(state.hole);\n let p=state.pos[seat];let dx=info.cup[0]-p[0],dy=info.cup[1]-p[1];\n let dist=Math.hypot(dx,dy)||1;let ang=Math.atan2(dy,dx)+(ctx.random()-0.5)*0.25;\n let pw=dist*0.055+1.5+ctx.random()*1.5;if(pw<2.5)pw=2.5+ctx.random();if(pw>12)pw=12;\n return portableShot(ang,pw);\n},\nrandomMove:function(state,playerId,ctx){\n let a=ctx.random()*Math.PI*2;let pw=2+ctx.random()*10;\n return portableShot(a,pw);\n},\nviewFor:function(state,playerId,ctx){\n return {hole:state.hole,pos:[[state.pos[0][0],state.pos[0][1]],[state.pos[1][0],state.pos[1][1]]],sunk:[state.sunk[0],state.sunk[1]],cur:[state.cur[0],state.cur[1]],tot:[state.tot[0],state.tot[1]],hist:[state.hist[0].slice(),state.hist[1].slice()],par:state.par,course:{cup:golfCourse(state.hole).cup},lastShot:state.lastShot||null,winner:state.winner===undefined?null:state.winner};\n}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const W2=96,RB=7;\nfunction rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}\nfunction blob(cx,cy,rx,ry,n,R,j){let p=[];for(let i=0;i<n;i++){let a=i/n*Math.PI*2;let k=1+(R()*2-1)*j;let k2=1+(R()*2-1)*j*0.5;p.push([cx+Math.cos(a)*rx*k,cy+Math.sin(a)*ry*k2]);}return p;}\nfunction bar(cx,cy,len,th,ang){let dx=Math.cos(ang),dy=Math.sin(ang),nx=-dy,ny=dx,h=len/2,t=th/2;return [[cx-dx*h-nx*t,cy-dy*h-ny*t],[cx+dx*h-nx*t,cy+dy*h-ny*t],[cx+dx*h+nx*t,cy+dy*h+ny*t],[cx-dx*h+nx*t,cy-dy*h+ny*t]];}\nfunction pip(p,poly){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))ins=!ins;}return ins;}\nfunction distPt(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}\nfunction smooth(pts){let o=pts.slice();for(let k=0;k<1;k++){let n=[o[0],o[0]];for(let i=0;i<o.length-1;i++){let a=o[i],b=o[i+1];n.push([(a[0]*3+b[0])/4,(a[1]*3+b[1])/4],[(a[0]+b[0])/2,(a[1]+b[1])/2],[(a[0]+b[0]*3)/4,(a[1]+b[1]*3)/4]);}n.push(o[o.length-1],o[o.length-1]);o=n;}return o;}\nfunction smLine(line){let o=line;for(let k=0;k<2;k++){let n=[o[0]];for(let i=1;i<o.length-1;i++){n.push([(o[i-1][0]+o[i][0]*2+o[i+1][0])/4,(o[i-1][1]+o[i][1]*2+o[i+1][1])/4]);}n.push(o[o.length-1]);o=n;}return o;}\nfunction corridor(pts,w){let dirs=[];for(let i=0;i<pts.length;i++){let a=pts[Math.max(0,i-2)],b=pts[Math.min(pts.length-1,i+2)];let dx=b[0]-a[0],dy=b[1]-a[1];let l=Math.hypot(dx,dy)||1;dirs.push([dx/l,dy/l]);}\nlet sd=[];for(let i=0;i<dirs.length;i++){let x=0,y=0,c=0;for(let k=-2;k<=2;k++){let j=i+k;if(j<0||j>=dirs.length)continue;x+=dirs[j][0];y+=dirs[j][1];c++;}let l=Math.hypot(x,y)||1;sd.push([x/l,y/l]);}\nlet L=[],Rr=[];for(let i=0;i<pts.length;i++){let nx=-sd[i][1],ny=sd[i][0];L.push([pts[i][0]+nx*w/2,pts[i][1]+ny*w/2]);Rr.push([pts[i][0]-nx*w/2,pts[i][1]-ny*w/2]);}\nL=smLine(L);Rr=smLine(Rr);return L.concat(Rr.reverse());}\nfunction pathLength(pts){let L=0;for(let i=1;i<pts.length;i++)L+=distPt(pts[i-1],pts[i]);return L;}\nfunction ptOnPath(pts,f){let T=pathLength(pts)*f,d=0;for(let i=1;i<pts.length;i++){let s=distPt(pts[i-1],pts[i]);if(d+s>=T){let k=(T-d)/(s||1);return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k];}d+=s;}return pts[pts.length-1].slice();}\nfunction tanOnPath(pts,f){let a=ptOnPath(pts,Math.max(0,f-0.03)),b=ptOnPath(pts,Math.min(1,f+0.03));return Math.atan2(b[1]-a[1],b[0]-a[0]);}\nfunction holePath(i,R){\n if(i===0)return [[80,200],[260,190],[430,210],[560,200]];\n if(i===1)return [[80,300],[300,300],[320,150],[560,150]];\n if(i===2){let m=110+R()*60;return [[80,120],[300,120],[300,260],[480,260],[480,140],[565,140]];}\n if(i===3){let y1=90+R()*40,y2=300+R()*30;return [[80,200],[170,y1],[360,y1],[360,y2],[520,y2],[565,y2]];}\n let y=100+R()*60;return [[80,320],[200,320],[200,y],[340,y],[340,300],[470,300],[470,150],[565,150]];\n}\nfunction holeDef(i){\n let R=rng(1000+i*777);\n let raw=holePath(i,R);\n let pts=smooth(raw);\n let w=W2-(i>=3?6:0);\n let fair=corridor(pts,w);\n let cup=ptOnPath(pts,0.97);\n let startA=ptOnPath(pts,0.02),startB=ptOnPath(pts,0.06);\n let walls=[];\n let nw=i===0?0:i===1?1:i===2?1:2;\n for(let k=0;k<nw;k++){let f=0.35+k*0.22+R()*0.08;let c=ptOnPath(pts,f);let tang=tanOnPath(pts,f);\n  let side=R()<0.5?-1:1;let off=w*0.24;let cx=c[0]+Math.cos(tang+Math.PI/2)*off*side,cy=c[1]+Math.sin(tang+Math.PI/2)*off*side;\n  let ang=tang+(R()-0.5)*0.5;let len=w*0.45+R()*w*0.2;\n  walls.push(bar(cx,cy,len,18,ang));}\n let sands=[],ices=[];\n let ns=i===0?0:i>=3?2:1;\n for(let k=0;k<ns;k++){let c=ptOnPath(pts,0.3+R()*0.45);sands.push(blob(c[0],c[1],32+R()*14,24+R()*12,8,R,0.4));}\n let ni=i===0?0:(i===1?1:2);\n for(let k=0;k<ni;k++){let c=ptOnPath(pts,0.25+R()*0.5);ices.push(blob(c[0]+18,c[1]+8,28+R()*12,20+R()*10,8,R,0.35));}\n let port=null;\n if(i>=1&&(i===1||R()<0.8)){let pa=ptOnPath(pts,0.3+R()*0.15),pb=ptOnPath(pts,0.7+R()*0.15);port={a:{x:pa[0],y:pa[1],r:12},b:{x:pb[0],y:pb[1],r:12}};}\n return{par:i===0?2:(i===1?3:4),start:[startA,startB],cup,fair,pts,w,center:pts,walls,sands,ices,port};\n}\n\nfunction golfClosest(p,poly){let best=null,bd=Infinity;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;const t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(l||1)));const q=[a[0]+dx*t,a[1]+dy*t],d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<bd){bd=d;best=q;}}return {point:best,d:Math.sqrt(bd)};}\nfunction golfReflect(v,nx,ny){const d=v[0]*nx+v[1]*ny;if(d<0){v[0]-=1.65*d*nx;v[1]-=1.65*d*ny;}}\nfunction golfConstrain(p,v,d){\n if(!pip(p,d.fair)){const q=golfClosest(p,d.fair),dx=p[0]-q.point[0],dy=p[1]-q.point[1],len=Math.hypot(dx,dy)||1;p[0]=q.point[0]-dx/len*RB;p[1]=q.point[1]-dy/len*RB;golfReflect(v,-dx/len,-dy/len);}\n for(const w of d.walls){if(!w._bounds)w._bounds=[Math.min(...w.map(q=>q[0])),Math.min(...w.map(q=>q[1])),Math.max(...w.map(q=>q[0])),Math.max(...w.map(q=>q[1]))];const b=w._bounds;if(p[0]<b[0]-RB||p[0]>b[2]+RB||p[1]<b[1]-RB||p[1]>b[3]+RB)continue;const inside=pip(p,w),q=golfClosest(p,w);if(!inside&&q.d>=RB)continue;let dx=inside?q.point[0]-p[0]:p[0]-q.point[0],dy=inside?q.point[1]-p[1]:p[1]-q.point[1];let len=Math.hypot(dx,dy);if(len<1e-8){const cx=w.reduce((a,x)=>a+x[0],0)/w.length,cy=w.reduce((a,x)=>a+x[1],0)/w.length;dx=q.point[0]-cx;dy=q.point[1]-cy;len=Math.hypot(dx,dy)||1;}p[0]=q.point[0]+dx/len*(RB+0.001);p[1]=q.point[1]+dy/len*(RB+0.001);golfReflect(v,dx/len,dy/len);}\n}\nfunction golfPhysics(start,velocity,d){const p=start.slice(),v=velocity.slice(),frames=[start.slice()];let cooldown=0,sunk=false;\n for(let i=0;i<1800;i++){const sp=Math.hypot(v[0],v[1]);if(Math.hypot(p[0]-d.cup[0],p[1]-d.cup[1])<10&&sp<5.2){p[0]=d.cup[0];p[1]=d.cup[1];sunk=true;break;}if(sp<0.08)break;\n  const n=Math.max(1,Math.ceil(sp/3));for(let k=0;k<n;k++){p[0]+=v[0]/n;p[1]+=v[1]/n;golfConstrain(p,v,d);}\n  if(cooldown>0)cooldown--;if(d.port&&cooldown===0){for(const pair of [[d.port.a,d.port.b],[d.port.b,d.port.a]]){const a=pair[0],b=pair[1];if(Math.hypot(p[0]-a.x,p[1]-a.y)<a.r){const mag=Math.hypot(v[0],v[1])||1;p[0]=b.x+v[0]/mag*(b.r+RB+1);p[1]=b.y+v[1]/mag*(b.r+RB+1);cooldown=30;break;}}}\n  let f=0.986;if(d.sands.some(q=>pip(p,q)))f=0.95;else if(d.ices.some(q=>pip(p,q)))f=0.9975;const drag=Math.pow(f,n);v[0]*=drag;v[1]*=drag;\n  if(i%6===0)frames.push(p.slice());\n }\n // The client uses these authoritative positions; it performs no physics.\n const pos=p.map(x=>Math.round(x*1e6)/1e6);frames.push(pos.slice());const trace=frames.length<=80?frames:Array.from({length:80},(_,i)=>frames[Math.round(i*(frames.length-1)/79)]);return {pos,sunk,frames:trace};\n}\nconst golfCourses={};\nfunction golfCourse(h){if(!golfCourses[h])golfCourses[h]=holeDef(h);return golfCourses[h];}\nfunction portableShot(angle,power){\n  return {angle:(Math.round(angle*1800/Math.PI)+3600)%3600/10,power:Math.round(power*4)/4};\n}\nconst game={\nHOLES:5,MAXS:8,\n_holeInfo:function(h){return golfCourse(h);},\n_holeStart:function(h,tot,hist){let info=this._holeInfo(h);return {hole:h,pos:[info.start[0].slice(),info.start[1].slice()],sunk:[false,false],cur:[0,0],tot:[tot[0],tot[1]],hist:[hist[0].slice(),hist[1].slice()],par:info.par,turnSeat:h%2};},\n_seat:function(state,playerId,ctx){for(let i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)return i;return -1;},\n_sim:function(start,vel,hole){return golfPhysics(start,vel,golfCourse(hole));},\n_payouts:function(state,ctx){\n let pot=ctx.pot||0;let humans=[];for(let p of ctx.players)if(p.kind==='human'&&p.active!==false)humans.push(p.id);\n let out={};for(let id of humans)out[id]=0;\n if(humans.length===0)return out;\n if(pot<=0)return out;\n let w=state.winner;\n if(w===-1||w===undefined||w===null){let share=Math.floor(pot/humans.length);let rem=pot-share*humans.length;humans.forEach((id,i)=>out[id]=share+(i<rem?1:0));return out;}\n let wpid=ctx.players[w]?ctx.players[w].id:null;\n if(wpid&&out.hasOwnProperty(wpid)){out[wpid]=pot;return out;}\n let share=Math.floor(pot/humans.length);let rem=pot-share*humans.length;humans.forEach((id,i)=>out[id]=share+(i<rem?1:0));return out;\n},\nnewMatch:function(ctx){\n let st=this._holeStart(0,[0,0],[[],[]]);\n let first=ctx.players[0].id;\n return {state:st,turn:[first]};\n},\napplyMove:function(state,playerId,move,ctx){\n let seat=this._seat(state,playerId,ctx);\n if(seat<0)throw new InvalidMove('unknown player');\n if(state.winner!==undefined)throw new InvalidMove('match over');\n if(state.sunk[seat])throw new InvalidMove('already sunk');\n let turnIds=ctx._turnIds||null;\n if(turnIds&&turnIds.indexOf(playerId)<0)throw new InvalidMove('not your turn');\n if(state.turnSeat!==undefined&&seat!==state.turnSeat)throw new InvalidMove('not your turn');\n if(!move||!Number.isFinite(move.angle)||!Number.isFinite(move.power)||\n    move.angle<0||move.angle>=360||move.power<.5||move.power>14)throw new InvalidMove('invalid shot');\n const angle=move.angle*Math.PI/180;\n const vx=Math.cos(angle)*move.power,vy=Math.sin(angle)*move.power;\n let r=this._sim(state.pos[seat],[vx,vy],state.hole);\n let ns={hole:state.hole,pos:[[0,0],[0,0]],sunk:[state.sunk[0],state.sunk[1]],cur:[state.cur[0],state.cur[1]],tot:[state.tot[0],state.tot[1]],hist:[state.hist[0].slice(),state.hist[1].slice()],par:state.par,turnSeat:seat};\n ns.pos[0]=state.pos[0].slice();ns.pos[1]=state.pos[1].slice();\n ns.pos[seat]=r.pos;ns.cur[seat]++;ns.lastShot={seat,hole:state.hole,frames:r.frames};\n const capped = ns.cur[seat] >= this.MAXS && !r.sunk;\n if (capped) ns.lastShot.capped = true;\n if (r.sunk || capped) ns.sunk[seat] = true;\n if(ns.sunk[0]&&ns.sunk[1]){\n  let tot=[ns.tot[0]+ns.cur[0],ns.tot[1]+ns.cur[1]];\n  let hist=[ns.hist[0].concat(ns.cur[0]),ns.hist[1].concat(ns.cur[1])];\n  if(ns.hole>=this.HOLES-1){\n   ns.tot=tot;ns.hist=hist;ns.winner=tot[0]===tot[1]?-1:(tot[0]<tot[1]?0:1);\n   return {state:ns,turn:null,payouts:this._payouts(ns,ctx)};\n  } else {\n   let nx=this._holeStart(ns.hole+1,tot,hist);\n   nx.lastShot = ns.lastShot;\n   let starter=(ns.hole+1)%2;\n   if(starter>ctx.players.length-1)starter=0;\n   return {state:nx,turn:[ctx.players[starter].id]};\n  }\n }\n let o=1-seat;let next=ns.sunk[o]?seat:o;\n ns.turnSeat=next;\n return {state:ns,turn:[ctx.players[next].id]};\n},\ncomputerMove:function(state,playerId,ctx){\n let seat=this._seat(state,playerId,ctx);if(seat<0)seat=0;\n let info=this._holeInfo(state.hole);\n let p=state.pos[seat];let dx=info.cup[0]-p[0],dy=info.cup[1]-p[1];\n let dist=Math.hypot(dx,dy)||1;let ang=Math.atan2(dy,dx)+(ctx.random()-0.5)*0.25;\n let pw=dist*0.055+1.5+ctx.random()*1.5;if(pw<2.5)pw=2.5+ctx.random();if(pw>12)pw=12;\n return portableShot(ang,pw);\n},\nrandomMove:function(state,playerId,ctx){\n let a=ctx.random()*Math.PI*2;let pw=2+ctx.random()*10;\n return portableShot(a,pw);\n},\nviewFor:function(state,playerId,ctx){\n return {hole:state.hole,pos:[[state.pos[0][0],state.pos[0][1]],[state.pos[1][0],state.pos[1][1]]],sunk:[state.sunk[0],state.sunk[1]],cur:[state.cur[0],state.cur[1]],tot:[state.tot[0],state.tot[1]],hist:[state.hist[0].slice(),state.hist[1].slice()],par:state.par,course:{cup:golfCourse(state.hole).cup},lastShot:state.lastShot||null,winner:state.winner===undefined?null:state.winner};\n}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 640,
-      "height": 522
+      "height": 588
     },
     "boards": [
       {
@@ -3347,14 +3344,14 @@
         "x": 0,
         "y": 0,
         "width": 640,
-        "height": 522,
+        "height": 588,
         "color": "#233d3b"
       },
       {
         "id": "course",
         "kind": "zone",
         "x": 0,
-        "y": 112,
+        "y": 134,
         "width": 640,
         "height": 410,
         "color": "#244a3c"
@@ -3369,15 +3366,34 @@
       },
       "ball_0": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
-        "color": "#a7cee9"
+        "width": 24,
+        "height": 24,
+        "color": "#a7cee9",
+        "font_size": 16,
+        "text_color": "#162b2a",
+        "border_color": "#162b2a"
       },
       "ball_1": {
         "shape": "circle",
-        "width": 17,
-        "height": 17,
-        "color": "#f1aa92"
+        "width": 24,
+        "height": 24,
+        "color": "#f1aa92",
+        "font_size": 16,
+        "text_color": "#162b2a",
+        "border_color": "#162b2a"
+      },
+      "score_idle": {
+        "shape": "rect",
+        "width": 290,
+        "height": 57,
+        "color": "#293f40"
+      },
+      "score_active": {
+        "shape": "rect",
+        "width": 290,
+        "height": 57,
+        "color": "#386054",
+        "border_color": "#a0cfad"
       }
     },
     "assets": {
@@ -3403,13 +3419,11 @@
       }
     },
     "strings": {
-      "title": "Mini Golf Duels",
       "wins": "{name} wins",
       "draw": "Draw",
-      "turn": "Line up your putt",
-      "wait": "Waiting for {name}",
+      "turn": "{name} to putt",
       "hole": "Hole {hole} of 5 · Par {par}",
-      "line": "{name} · {strokes} here · {total} total",
+      "line": "{strokes} here · {total} total",
       "angle": "Angle in degrees",
       "power": "Power",
       "aim_left": "Turn left 5°",
@@ -3422,9 +3436,14 @@
       "server_match_over": "match over",
       "server_already_sunk": "already sunk",
       "server_not_your_turn": "not your turn",
-      "server_invalid_shot": "invalid shot"
+      "server_invalid_shot": "invalid shot",
+      "ended": "Match ended",
+      "aim_hint": "Set the angle and power, then tap Putt.",
+      "played": "{name} played stroke {strokes}.",
+      "holed": "{name} holed out on {hole} in {strokes}.",
+      "capped": "{name}: {strokes}-stroke cap on hole {hole}."
     },
-    "ui_code": "const WORDS = {\"title\": \"Mini Golf Duels\", \"wins\": \"{name} wins\", \"draw\": \"Draw\", \"turn\": \"Line up your putt\", \"wait\": \"Waiting for {name}\", \"hole\": \"Hole {hole} of 5 · Par {par}\", \"line\": \"{name} · {strokes} here · {total} total\", \"angle\": \"Angle in degrees\", \"power\": \"Power\", \"aim_left\": \"Turn left 5°\", \"aim_right\": \"Turn right 5°\", \"aim_cup\": \"Aim at the cup\", \"less_power\": \"Less power\", \"more_power\": \"More power\", \"putt\": \"Putt\", \"server_unknown_player\": \"unknown player\", \"server_match_over\": \"match over\", \"server_already_sunk\": \"already sunk\", \"server_not_your_turn\": \"not your turn\", \"server_invalid_shot\": \"invalid shot\"};\n\nconst COURSE_TOP = 112;\n\nfunction shotBearing(from, to) {\n  return (Math.round(Math.atan2(to[1]-from[1],to[0]-from[0])*1800/Math.PI)+3600)%3600/10;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view;\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>strings[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const seat=state.acting_for_player_index;\n    const turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&seat!=null&&seat===turn;\n    const names=state.players.map(p=>Array.from(p.name).slice(0,15).join(''));\n    const over=state.status==='over';\n    const key=state.move_count+':'+seat;\n    const ball=v.pos[seat ?? 0];\n    const initialAngle=shotBearing(ball,v.course.cup);\n    let {angle,power}=previous?.key===key?previous:{angle:initialAngle,power:6};\n    const tap=event?.type==='tap'?event.id:'';\n    const byAngle=(delta)=>(Math.round((angle+delta)*10)+3600)%3600/10;\n    if(active&&event?.type==='change') {\n      if(event.id==='angle'&&Number.isFinite(event.value))angle=event.value;\n      if(event.id==='power'&&Number.isFinite(event.value))power=event.value;\n    }\n    if(active&&tap==='left')angle=byAngle(-5);\n    if(active&&tap==='right')angle=byAngle(5);\n    if(active&&tap==='weaker')power=Math.max(.5,power-.25);\n    if(active&&tap==='stronger')power=Math.min(14,power+.25);\n    if(active&&tap==='cup')angle=initialAngle;\n    const scene={pieces:[],labels:[],paths:[],controls:[]};\n    const title=(id,text,x,y,font_size=20,color='#f1ebd3')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,asset)=>scene.pieces.push({id,type,board:'course',position:{x,y},\n      ...(asset?{asset}:{}),actions:[]});\n    title('title',t('title'),25,11,31);\n    const status=over?v.winner>=0?t('wins',{name:names[v.winner]}):t('draw'):\n      active?t('turn'):t('wait',{name:names[turn]});\n    title('status',status,25,50,20,'#c1ddbf');\n    title('hole',t('hole',{hole:v.hole+1,par:v.par}),434,50,20,'#ecca8b');\n    v.cur.forEach((strokes,i)=>title('player_'+i,t('line',{name:names[i],strokes,total:v.tot[i]+(over?0:strokes)}),\n      26+308*i,83,16,i===turn?'#ffdc97':'#f1ebd3'));\n    piece('fairway','course',320,205,'hole_'+v.hole);\n    v.pos.forEach(([x,y],i)=>{\n      if(!v.sunk[i]||i===v.lastShot?.seat)piece('ball_'+i,'ball_'+i,x,y);\n    });\n    if(active) {\n      const theta=angle*Math.PI/180, length=36+power*6;\n      const start={x:ball[0],y:COURSE_TOP+ball[1]};\n      const end={x:start.x+Math.cos(theta)*length,y:start.y+Math.sin(theta)*length};\n      scene.paths.push({id:'aim',points:[start,end],color:'#fff9cf',width:3});\n      for(const [id,label] of [['left','aim_left'],['right','aim_right'],['cup','aim_cup'],['weaker','less_power'],['stronger','more_power']]) {\n        scene.controls.push({id,label:t(label),kind:'button'});\n      }\n      scene.controls.push({id:'angle',kind:'number',label:t('angle'),value:angle,min:0,max:359.9,step:.1},\n        {id:'power',kind:'number',label:t('power'),value:power,min:.5,max:14,step:.25},\n        {id:'putt',kind:'button',label:t('putt')});\n    }\n    const move=active&&tap==='putt'?{angle,power}:null;\n    return {scene,local_state:{key,angle,power},...(move?{make_move:move}:{})};\n  },\n  getLastMoveAnimations(view,scene) {\n    const shot=view.lastShot;\n    if(!shot||shot.hole!==view.hole||shot.frames.length<2)return null;\n    const id='ball_'+shot.seat;\n    if(!scene.pieces?.some(p=>p.id===id))return null;\n    const count=Math.min(shot.frames.length,64);\n    const path=Array.from({length:count},(_,i)=>{\n      const [x,y]=shot.frames[Math.round(i*(shot.frames.length-1)/(count-1))];\n      return {board:'course',position:{x,y}};\n    });\n    return [{piece_id:id,path,duration_ms:Math.min(1600,200+shot.frames.length*17)}];\n  },\n};\n"
+    "ui_code": "const WORDS = {\"aim_cup\": \"Aim at the cup\", \"aim_left\": \"Turn left 5°\", \"aim_right\": \"Turn right 5°\", \"angle\": \"Angle in degrees\", \"draw\": \"Draw\", \"hole\": \"Hole {hole} of 5 · Par {par}\", \"less_power\": \"Less power\", \"line\": \"{strokes} here · {total} total\", \"more_power\": \"More power\", \"power\": \"Power\", \"putt\": \"Putt\", \"server_already_sunk\": \"already sunk\", \"server_invalid_shot\": \"invalid shot\", \"server_match_over\": \"match over\", \"server_not_your_turn\": \"not your turn\", \"server_unknown_player\": \"unknown player\", \"turn\": \"{name} to putt\", \"wins\": \"{name} wins\", \"ended\": \"Match ended\", \"aim_hint\": \"Set the angle and power, then tap Putt.\", \"played\": \"{name} played stroke {strokes}.\", \"holed\": \"{name} holed out on {hole} in {strokes}.\", \"capped\": \"{name}: {strokes}-stroke cap on hole {hole}.\"};\n\nconst COURSE_TOP = 134;\nconst BALL_COLORS = ['#a7cee9','#f1aa92'];\n\nfunction shotBearing(from, to) {\n  return (Math.round(Math.atan2(to[1]-from[1],to[0]-from[0])*1800/Math.PI)+3600)%3600/10;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g, (_,name) => args[name] ?? '');\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over';\n    const active = !over && !state.replay && seat != null && seat === turn;\n    const names = state.players.map(p => {\n      const chars = Array.from(p.name);\n      return chars.length > 14 ? chars.slice(0,13).join('')+'…' : p.name;\n    });\n    const key = state.move_count+':'+seat;\n    const ball = v.pos[seat ?? turn ?? 0];\n    const initialAngle = shotBearing(ball, v.course.cup);\n    let {angle,power} = previous?.key === key ? previous : {angle:initialAngle,power:6};\n    const tap = event?.type === 'tap' ? event.id : '';\n    const byAngle = delta => (Math.round((angle+delta)*10)+3600)%3600/10;\n\n    if (active && event?.type === 'change' && Number.isFinite(event.value)) {\n      if (event.id === 'angle') angle = Math.min(359.9,Math.max(0,event.value));\n      if (event.id === 'power') power = Math.min(14,Math.max(.5,event.value));\n    }\n    if (active && tap === 'left') angle = byAngle(-5);\n    if (active && tap === 'right') angle = byAngle(5);\n    if (active && tap === 'weaker') power = Math.max(.5,power-.25);\n    if (active && tap === 'stronger') power = Math.min(14,power+.25);\n    if (active && tap === 'cup') angle = initialAngle;\n\n    const scene = {pieces:[],labels:[],paths:[],controls:[]};\n    const label = (id,text,x,y,font_size,color='#f1ebd3') => {\n      scene.labels.push({id,text,x,y,font_size,color});\n    };\n    const piece = (id,type,board,x,y,extra={}) => {\n      scene.pieces.push({id,type,board,position:{x,y},actions:[],...extra});\n    };\n    const button = (id,label,disabled=false) => {\n      scene.controls.push({id,label:t(label),kind:'button',disabled});\n    };\n\n    label('hole',t('hole',{hole:v.hole+1,par:v.par}),20,8,21,'#ecca8b');\n    const status = over\n      ? v.winner === -1 ? t('draw') : v.winner == null ? t('ended') : t('wins',{name:names[v.winner]})\n      : t('turn',{name:names[turn]});\n    label('status',status,20,35,31);\n    v.cur.forEach((strokes,i) => {\n      const x = 20+310*i;\n      piece('score_'+i,i===turn ? 'score_active' : 'score_idle','main',x+145,100);\n      label('player_'+i,(i+1)+' · '+names[i],x+12,72,24,BALL_COLORS[i]);\n      const total = v.tot[i]+(v.winner == null ? strokes : 0);\n      label('score_text_'+i,t('line',{strokes,total}),x+12,101,21);\n    });\n\n    piece('fairway','course','course',320,205,{asset:'hole_'+v.hole});\n    const shot = v.lastShot;\n    const sameHole = shot?.hole === v.hole;\n    for (const i of turn === 0 ? [1,0] : [0,1]) {\n      if (v.sunk[i] && !(sameHole && shot.seat === i)) continue;\n      const [x,y] = v.pos[i];\n      piece('ball_'+i,'ball_'+i,'course',x,y,{text:String(i+1),aria_label:names[i]});\n    }\n\n    if (shot) {\n      const strokes = sameHole ? v.cur[shot.seat] : v.hist[shot.seat][shot.hole];\n      const result = shot.capped ? 'capped' : !sameHole || v.sunk[shot.seat] ? 'holed' : 'played';\n      label('feedback',t(result,{name:names[shot.seat],strokes,hole:shot.hole+1}),20,552,22);\n    } else if (active) {\n      label('feedback',t('aim_hint'),20,552,22);\n    }\n\n    if (active) {\n      const theta = angle*Math.PI/180;\n      const dx = Math.cos(theta), dy = Math.sin(theta);\n      const edgeX = dx === 0 ? Infinity : ((dx > 0 ? 627 : 13)-ball[0])/dx;\n      const edgeY = dy === 0 ? Infinity : ((dy > 0 ? 397 : 13)-ball[1])/dy;\n      const length = Math.min(32+power*7,edgeX,edgeY);\n      const start = {x:ball[0],y:COURSE_TOP+ball[1]};\n      const end = {x:start.x+dx*length,y:start.y+dy*length};\n      const wing = offset => ({\n        x:end.x-11*Math.cos(theta+offset),\n        y:end.y-11*Math.sin(theta+offset),\n      });\n      scene.paths.push(\n        {id:'aim',points:[start,end],color:'#fff9cf',width:4},\n        {id:'aim_head',points:[wing(-.55),end,wing(.55)],color:'#fff9cf',width:4},\n      );\n      button('cup','aim_cup');\n      button('left','aim_left');\n      button('right','aim_right');\n      scene.controls.push({id:'angle',kind:'number',label:t('angle'),value:angle,min:0,max:359.9,step:.1});\n      button('weaker','less_power',power <= .5);\n      button('stronger','more_power',power >= 14);\n      scene.controls.push({id:'power',kind:'number',label:t('power'),value:power,min:.5,max:14,step:.25});\n      button('putt','putt');\n    }\n\n    const move = active && tap === 'putt' ? {angle,power} : null;\n    return {scene,local_state:{key,angle,power},...(move ? {make_move:move} : {})};\n  },\n  getLastMoveAnimations(view,scene) {\n    const shot=view.lastShot;\n    if(!shot||shot.hole!==view.hole||shot.frames.length<2)return null;\n    const id='ball_'+shot.seat;\n    if(!scene.pieces?.some(p=>p.id===id))return null;\n    const count=Math.min(shot.frames.length,64);\n    const path=Array.from({length:count},(_,i)=>{\n      const [x,y]=shot.frames[Math.round(i*(shot.frames.length-1)/(count-1))];\n      return {board:'course',position:{x,y}};\n    });\n    return [{piece_id:id,path,duration_ms:Math.min(1600,200+shot.frames.length*17)}];\n  },\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-mini_golf_duels",
   "translations": {
@@ -3432,18 +3451,16 @@
       "display_name": "Duelos de minigolf",
       "short_description": "Apunta y elige la fuerza en cinco campos. La arena frena, el hielo conserva el movimiento y los portales redirigen. Gana la menor suma. Máximo ocho golpes por hoyo y jugador.",
       "game_logic_rules": "Apunta y elige la fuerza en cinco campos. La arena frena, el hielo conserva el movimiento y los portales redirigen. Gana la menor suma. Máximo ocho golpes por hoyo y jugador.",
-      "game_ui_rules": "Apunta y elige la fuerza en cinco campos. La arena frena, el hielo conserva el movimiento y los portales redirigen. Gana la menor suma. Máximo ocho golpes por hoyo y jugador.",
+      "game_ui_rules": "En tu turno, alinea la bola con la flecha, elige la fuerza y pulsa Golpear. Apuntar al hoyo restablece la dirección. Cada jugador tiene hasta ocho golpes por hoyo. Gana el menor total tras cinco hoyos.",
       "tutorial_strings": {
         "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Apunta y elige la fuerza en cinco campos. La arena frena, el hielo conserva el movimiento y los portales redirigen. Gana la menor suma. Máximo ocho golpes por hoyo y jugador."
       },
       "client_strings": {
-        "title": "Duelos de minigolf",
         "wins": "Gana {name}",
         "draw": "Empate",
-        "turn": "Prepara el golpe",
-        "wait": "Esperando a {name}",
+        "turn": "Turno de {name}",
         "hole": "Hoyo {hole} de 5 · Par {par}",
-        "line": "{name} · {strokes} aquí · {total} total",
+        "line": "{strokes} aquí · {total} total",
         "angle": "Ángulo en grados",
         "power": "Fuerza",
         "aim_left": "Gira 5° a la izquierda",
@@ -3456,25 +3473,28 @@
         "server_match_over": "Partida terminada",
         "server_already_sunk": "Ya está en el hoyo",
         "server_not_your_turn": "No es tu turno",
-        "server_invalid_shot": "Golpe no válido"
+        "server_invalid_shot": "Golpe no válido",
+        "ended": "Partida terminada",
+        "aim_hint": "Ajusta el ángulo y la fuerza y pulsa Golpear.",
+        "played": "{name} dio el golpe {strokes}.",
+        "holed": "{name} embocó en el hoyo {hole} en {strokes} golpes.",
+        "capped": "{name}: límite de {strokes} golpes en el hoyo {hole}."
       }
     },
     "fr": {
       "display_name": "Duels de minigolf",
       "short_description": "Visez et réglez la puissance sur cinq parcours. Le sable ralentit, la glace prolonge le mouvement et les portails redirigent. Le plus petit total gagne. Huit coups maximum par trou et joueur.",
       "game_logic_rules": "Visez et réglez la puissance sur cinq parcours. Le sable ralentit, la glace prolonge le mouvement et les portails redirigent. Le plus petit total gagne. Huit coups maximum par trou et joueur.",
-      "game_ui_rules": "Visez et réglez la puissance sur cinq parcours. Le sable ralentit, la glace prolonge le mouvement et les portails redirigent. Le plus petit total gagne. Huit coups maximum par trou et joueur.",
+      "game_ui_rules": "À ton tour, vise avec la flèche, règle la force, puis appuie sur Jouer. Viser le trou réinitialise la direction. Chaque joueur a droit à huit coups par trou. Le plus petit total après cinq trous gagne.",
       "tutorial_strings": {
         "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Visez et réglez la puissance sur cinq parcours. Le sable ralentit, la glace prolonge le mouvement et les portails redirigent. Le plus petit total gagne. Huit coups maximum par trou et joueur."
       },
       "client_strings": {
-        "title": "Duels de minigolf",
         "wins": "{name} gagne",
         "draw": "Match nul",
-        "turn": "Préparez le coup",
-        "wait": "En attente de {name}",
+        "turn": "À {name} de jouer",
         "hole": "Trou {hole} sur 5 · Par {par}",
-        "line": "{name} · {strokes} ici · total {total}",
+        "line": "{strokes} ici · {total} au total",
         "angle": "Angle en degrés",
         "power": "Puissance",
         "aim_left": "Tourner à gauche de 5°",
@@ -3487,25 +3507,28 @@
         "server_match_over": "Partie terminée",
         "server_already_sunk": "Balle déjà rentrée",
         "server_not_your_turn": "Ce n’est pas votre tour",
-        "server_invalid_shot": "Coup non valide"
+        "server_invalid_shot": "Coup non valide",
+        "ended": "Partie terminée",
+        "aim_hint": "Règle l’angle et la force, puis appuie sur Jouer.",
+        "played": "{name} a joué le coup {strokes}.",
+        "holed": "{name} a fini le trou {hole} en {strokes} coups.",
+        "capped": "{name} : limite de {strokes} coups au trou {hole}."
       }
     },
     "de": {
       "display_name": "Minigolf-Duelle",
       "short_description": "Ziele und wähle die Schlagkraft auf fünf Bahnen. Sand bremst, Eis hält den Ball in Bewegung, Portale lenken um. Die niedrigste Summe gewinnt. Höchstens acht Schläge je Bahn und Person.",
       "game_logic_rules": "Ziele und wähle die Schlagkraft auf fünf Bahnen. Sand bremst, Eis hält den Ball in Bewegung, Portale lenken um. Die niedrigste Summe gewinnt. Höchstens acht Schläge je Bahn und Person.",
-      "game_ui_rules": "Ziele und wähle die Schlagkraft auf fünf Bahnen. Sand bremst, Eis hält den Ball in Bewegung, Portale lenken um. Die niedrigste Summe gewinnt. Höchstens acht Schläge je Bahn und Person.",
+      "game_ui_rules": "Wenn du am Zug bist, ziele mit dem Pfeil, wähle die Stärke und putte. Auf das Loch zielen richtet die Linie neu aus. Pro Bahn hat jeder Spieler bis zu acht Schläge. Nach fünf Bahnen gewinnt die niedrigste Schlagzahl.",
       "tutorial_strings": {
         "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Ziele und wähle die Schlagkraft auf fünf Bahnen. Sand bremst, Eis hält den Ball in Bewegung, Portale lenken um. Die niedrigste Summe gewinnt. Höchstens acht Schläge je Bahn und Person."
       },
       "client_strings": {
-        "title": "Minigolf-Duelle",
         "wins": "{name} gewinnt",
         "draw": "Unentschieden",
-        "turn": "Richte den Schlag aus",
-        "wait": "Warte auf {name}",
+        "turn": "{name} ist am Zug",
         "hole": "Bahn {hole} von 5 · Par {par}",
-        "line": "{name} · {strokes} hier · {total} gesamt",
+        "line": "{strokes} hier · {total} gesamt",
         "angle": "Winkel in Grad",
         "power": "Kraft",
         "aim_left": "5° nach links",
@@ -3518,25 +3541,28 @@
         "server_match_over": "Spiel beendet",
         "server_already_sunk": "Bereits eingelocht",
         "server_not_your_turn": "Du bist nicht am Zug",
-        "server_invalid_shot": "Ungültiger Schlag"
+        "server_invalid_shot": "Ungültiger Schlag",
+        "ended": "Partie beendet",
+        "aim_hint": "Winkel und Stärke wählen, dann putten.",
+        "played": "{name} hat Schlag {strokes} gespielt.",
+        "holed": "{name} locht an Bahn {hole} mit {strokes} Schlägen ein.",
+        "capped": "{name}: Schlaglimit {strokes} an Bahn {hole}."
       }
     },
     "pt": {
       "display_name": "Duelos de minigolfe",
       "short_description": "Mire e ajuste a força em cinco percursos. A areia freia, o gelo prolonga o movimento e os portais desviam a bola. Vence o menor total. Máximo de oito tacadas por buraco e jogador.",
       "game_logic_rules": "Mire e ajuste a força em cinco percursos. A areia freia, o gelo prolonga o movimento e os portais desviam a bola. Vence o menor total. Máximo de oito tacadas por buraco e jogador.",
-      "game_ui_rules": "Mire e ajuste a força em cinco percursos. A areia freia, o gelo prolonga o movimento e os portais desviam a bola. Vence o menor total. Máximo de oito tacadas por buraco e jogador.",
+      "game_ui_rules": "Na sua vez, mire com a seta, escolha a força e toque em Tacar. Mirar no buraco redefine a direção. Cada jogador tem até oito tacadas por buraco. Vence o menor total após cinco buracos.",
       "tutorial_strings": {
         "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "Mire e ajuste a força em cinco percursos. A areia freia, o gelo prolonga o movimento e os portais desviam a bola. Vence o menor total. Máximo de oito tacadas por buraco e jogador."
       },
       "client_strings": {
-        "title": "Duelos de minigolfe",
         "wins": "{name} vence",
         "draw": "Empate",
-        "turn": "Prepare a tacada",
-        "wait": "Esperando {name}",
+        "turn": "Vez de {name}",
         "hole": "Buraco {hole} de 5 · Par {par}",
-        "line": "{name} · {strokes} aqui · total {total}",
+        "line": "{strokes} aqui · {total} no total",
         "angle": "Ângulo em graus",
         "power": "Força",
         "aim_left": "Gire 5° à esquerda",
@@ -3549,25 +3575,28 @@
         "server_match_over": "Partida encerrada",
         "server_already_sunk": "Já está no buraco",
         "server_not_your_turn": "Não é sua vez",
-        "server_invalid_shot": "Tacada inválida"
+        "server_invalid_shot": "Tacada inválida",
+        "ended": "Partida encerrada",
+        "aim_hint": "Ajuste o ângulo e a força e toque em Tacar.",
+        "played": "{name} deu a tacada {strokes}.",
+        "holed": "{name} embocou no buraco {hole} em {strokes} tacadas.",
+        "capped": "{name}: limite de {strokes} tacadas no buraco {hole}."
       }
     },
     "zh": {
       "display_name": "迷你高尔夫对决",
       "short_description": "在五条球道上瞄准并调节力度。沙地减速，冰面延长滑行，传送门可改变路线。累计杆数最低者获胜。每人每洞最多计八杆。",
       "game_logic_rules": "在五条球道上瞄准并调节力度。沙地减速，冰面延长滑行，传送门可改变路线。累计杆数最低者获胜。每人每洞最多计八杆。",
-      "game_ui_rules": "在五条球道上瞄准并调节力度。沙地减速，冰面延长滑行，传送门可改变路线。累计杆数最低者获胜。每人每洞最多计八杆。",
+      "game_ui_rules": "轮到你时，用箭头瞄准，选择力度，然后点击推杆。瞄准球洞可重置方向。每位玩家每洞最多打八杆。五洞结束后，总杆数较少者获胜。",
       "tutorial_strings": {
         "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "在五条球道上瞄准并调节力度。沙地减速，冰面延长滑行，传送门可改变路线。累计杆数最低者获胜。每人每洞最多计八杆。"
       },
       "client_strings": {
-        "title": "迷你高尔夫对决",
         "wins": "{name} 获胜",
         "draw": "平局",
-        "turn": "瞄准推杆",
-        "wait": "等待 {name}",
+        "turn": "轮到{name}推杆",
         "hole": "第 {hole} 洞 · 标准 {par} 杆",
-        "line": "{name} · 本洞 {strokes} · 共 {total}",
+        "line": "本洞 {strokes} 杆 · 共 {total} 杆",
         "angle": "角度（度）",
         "power": "力度",
         "aim_left": "向左转 5°",
@@ -3580,25 +3609,28 @@
         "server_match_over": "比赛结束",
         "server_already_sunk": "球已进洞",
         "server_not_your_turn": "还未轮到你",
-        "server_invalid_shot": "推杆无效"
+        "server_invalid_shot": "推杆无效",
+        "ended": "比赛结束",
+        "aim_hint": "调整角度和力度，然后点击推杆。",
+        "played": "{name}完成第 {strokes} 杆。",
+        "holed": "{name}在第 {hole} 洞用 {strokes} 杆进洞。",
+        "capped": "{name}在第 {hole} 洞达到 {strokes} 杆上限。"
       }
     },
     "hi": {
       "display_name": "मिनी गोल्फ़ मुकाबला",
       "short_description": "पाँच कोर्स पर निशाना लगाएँ और ताकत चुनें। रेत गेंद धीमी करती है, बर्फ़ गति बनाए रखती है और पोर्टल दिशा बदलते हैं। सबसे कम कुल स्ट्रोक जीतते हैं। प्रति होल आठ स्ट्रोक की सीमा है।",
       "game_logic_rules": "पाँच कोर्स पर निशाना लगाएँ और ताकत चुनें। रेत गेंद धीमी करती है, बर्फ़ गति बनाए रखती है और पोर्टल दिशा बदलते हैं। सबसे कम कुल स्ट्रोक जीतते हैं। प्रति होल आठ स्ट्रोक की सीमा है।",
-      "game_ui_rules": "पाँच कोर्स पर निशाना लगाएँ और ताकत चुनें। रेत गेंद धीमी करती है, बर्फ़ गति बनाए रखती है और पोर्टल दिशा बदलते हैं। सबसे कम कुल स्ट्रोक जीतते हैं। प्रति होल आठ स्ट्रोक की सीमा है।",
+      "game_ui_rules": "अपनी बारी में तीर से निशाना लगाएँ, ताकत चुनें और पुट दबाएँ। होल पर निशाना लगाने वाला बटन दिशा रीसेट करता है। हर खिलाड़ी को हर होल पर अधिकतम आठ स्ट्रोक मिलते हैं। पाँच होल के बाद सबसे कम कुल स्ट्रोक वाला खिलाड़ी जीतता है।",
       "tutorial_strings": {
         "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "पाँच कोर्स पर निशाना लगाएँ और ताकत चुनें। रेत गेंद धीमी करती है, बर्फ़ गति बनाए रखती है और पोर्टल दिशा बदलते हैं। सबसे कम कुल स्ट्रोक जीतते हैं। प्रति होल आठ स्ट्रोक की सीमा है।"
       },
       "client_strings": {
-        "title": "मिनी गोल्फ़ मुकाबला",
         "wins": "{name} जीते",
         "draw": "ड्रॉ",
-        "turn": "पुट की तैयारी करें",
-        "wait": "{name} की प्रतीक्षा",
+        "turn": "{name} की बारी",
         "hole": "होल {hole}/5 · पार {par}",
-        "line": "{name} · यहाँ {strokes} · कुल {total}",
+        "line": "इस होल पर {strokes} · कुल {total}",
         "angle": "कोण (डिग्री)",
         "power": "ताकत",
         "aim_left": "5° बाएँ",
@@ -3611,25 +3643,28 @@
         "server_match_over": "मैच खत्म",
         "server_already_sunk": "गेंद होल में है",
         "server_not_your_turn": "आपकी बारी नहीं है",
-        "server_invalid_shot": "अमान्य शॉट"
+        "server_invalid_shot": "अमान्य शॉट",
+        "ended": "मैच समाप्त",
+        "aim_hint": "कोण और ताकत चुनें, फिर पुट करें।",
+        "played": "{name} ने स्ट्रोक {strokes} खेला।",
+        "holed": "{name} ने होल {hole} को {strokes} स्ट्रोक में पूरा किया।",
+        "capped": "{name} होल {hole} पर {strokes} स्ट्रोक की सीमा तक पहुँचे।"
       }
     },
     "ar": {
       "display_name": "مبارزات الغولف المصغّر",
       "short_description": "صوّب واختر القوة في خمسة مسارات. تبطئ الرمال الكرة، ويواصل الجليد حركتها، وتغيّر البوابات اتجاهها. يفوز صاحب أقل مجموع. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة.",
       "game_logic_rules": "صوّب واختر القوة في خمسة مسارات. تبطئ الرمال الكرة، ويواصل الجليد حركتها، وتغيّر البوابات اتجاهها. يفوز صاحب أقل مجموع. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة.",
-      "game_ui_rules": "صوّب واختر القوة في خمسة مسارات. تبطئ الرمال الكرة، ويواصل الجليد حركتها، وتغيّر البوابات اتجاهها. يفوز صاحب أقل مجموع. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة.",
+      "game_ui_rules": "في دورك، صوب بالسهم واختر القوة ثم اضغط على التسديد. يعيد التصويب نحو الحفرة ضبط الاتجاه. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة. يفوز صاحب أقل مجموع بعد خمس حفر.",
       "tutorial_strings": {
         "Aim and choose your putting power on five courses. Sand slows the ball, ice keeps it moving, and portals can redirect it. The lowest total over five holes wins. A hole counts at most eight strokes per player.": "صوّب واختر القوة في خمسة مسارات. تبطئ الرمال الكرة، ويواصل الجليد حركتها، وتغيّر البوابات اتجاهها. يفوز صاحب أقل مجموع. لكل لاعب ثماني ضربات كحد أقصى لكل حفرة."
       },
       "client_strings": {
-        "title": "مبارزات الغولف المصغّر",
         "wins": "فاز {name}",
         "draw": "تعادل",
-        "turn": "استعد للضربة",
-        "wait": "بانتظار {name}",
+        "turn": "دور {name}",
         "hole": "الحفرة {hole} من 5 · المعيار {par}",
-        "line": "{name} · هنا {strokes} · المجموع {total}",
+        "line": "{strokes} هنا · {total} إجمالًا",
         "angle": "الزاوية بالدرجات",
         "power": "القوة",
         "aim_left": "أدر يسارًا 5°",
@@ -3642,7 +3677,12 @@
         "server_match_over": "انتهت المباراة",
         "server_already_sunk": "الكرة في الحفرة بالفعل",
         "server_not_your_turn": "ليس دورك",
-        "server_invalid_shot": "ضربة غير صالحة"
+        "server_invalid_shot": "ضربة غير صالحة",
+        "ended": "انتهت المباراة",
+        "aim_hint": "اضبط الزاوية والقوة، ثم اضغط على التسديد.",
+        "played": "لعب {name} الضربة {strokes}.",
+        "holed": "أدخل {name} الكرة في الحفرة {hole} بـ{strokes} ضربات.",
+        "capped": "بلغ {name} حد {strokes} ضربات في الحفرة {hole}."
       }
     }
   }
