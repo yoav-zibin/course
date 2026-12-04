@@ -167,3 +167,42 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
     await expect(page.getByTestId('match-menu-button')).toHaveAttribute('aria-expanded','false');await expect(matchMenu(page)).toHaveCount(0);
   }finally{await guestContext.close();}
 });
+
+test('a private match can be deleted from its menu while the match is ongoing',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Private match owner'));
+  const gameId=await createGame(request,uniqueName('Private match menu'));
+  await loginAs(page,owner);
+  await page.goto(`/portal#game=${gameId}`);
+  await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  const matchId=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  const menu=page.getByTestId('match-menu-button');
+  await menu.click();
+  const remove=matchMenu(page).getByRole('button',{name:'Delete',exact:true});
+  await expect(remove).toBeEnabled();
+  await expect(matchMenu(page).getByRole('button',{name:'Back to matches',exact:true})).toBeVisible();
+  await remove.click();
+  const confirm=page.getByRole('dialog',{name:'Delete this match?',exact:true});
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await expect(remove).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toBeVisible();
+
+  let release!:()=>void;
+  const delay=new Promise<void>(resolve=>{release=resolve;});
+  const endpoint=(url:URL)=>url.pathname===`/matches/${matchId}`;
+  await page.route(endpoint,async route=>{
+    if(route.request().method()==='DELETE')await delay;
+    await route.continue();
+  });
+  try{
+    await remove.click();
+    const deleted=page.waitForResponse(response=>endpoint(new URL(response.url()))&&response.request().method()==='DELETE');
+    await confirm.getByRole('button',{name:'Delete',exact:true}).click();
+    await expect(page.getByTestId('game-stage')).toHaveCount(0);
+    await expect(confirm).toHaveCount(0);
+    release();
+    expect((await deleted).ok()).toBe(true);
+    await expect(page.getByTestId(`match-card-${matchId}`)).toHaveCount(0);
+  }finally{release();}
+});

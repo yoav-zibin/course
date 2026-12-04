@@ -70,6 +70,8 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   const singlePlayer=isSinglePlayerMatch(match),randomOpponent=Boolean(match.random_opponent);
   const owner=Boolean(p.account&&[p.account.id,p.account.canonical_user_id,p.profile?.id].includes(match.owner_user_id)),local=Boolean(match.localMode),seat=match.players.find(player=>player.active!==false&&(match.localMode==='computer'?player.kind==='human':player.user_id===p.account?.id)),participant=local||Boolean(seat),waiting=match.status==='waiting_for_players',over=match.status==='over';
   const canPlayAgain=over&&(singlePlayer?(owner||local):participant);
+  const canDeletePrivate=singlePlayer&&(owner||local);
+  const deleteDisabled=p.loading||!p.network||Boolean(match.cloud_pending||match.pending||match.conflict);
   const activePlayers=match.players.filter(player=>player.active!==false).length;
   const privateReady=activePlayers===1?t('ui.match.ready_one','Ready to start with 1 player.'):text(p,'ui.match.ready_many','Ready to start with {count} players.',{count:activePlayers});
   const awaitingRematch=Boolean(match.awaiting_rematch_confirmation);
@@ -138,6 +140,17 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   });
   const playAgainButton=canPlayAgain?<Button compact disabled={rematching||p.loading||(!singlePlayer&&(Boolean(match.cloud_pending)||!p.network))} onPress={playAgain}>
     {!singlePlayer&&match.bet_per_player?copyText('Rematch · {v0} tokens',{v0:match.bet_per_player}):copyText('Play again')}</Button>:null;
+  const privateMatchActions=canDeletePrivate&&<Row>
+    <Button compact secondary onPress={()=>navigate('matches')}>{copyText('Back to matches')}</Button>
+    <Button compact secondary disabled={deleteDisabled} onPress={()=>setConfirm('delete')}>{t('ui.action.delete','Delete')}</Button>
+    {over&&playAgainButton}
+  </Row>;
+  const deletePrivateMatch=()=>{
+    if(!canDeletePrivate||deleteDisabled)return;
+    const id=match.id;
+    navigate('matches');
+    void run(()=>p.actions.deleteLocal(id));
+  };
   const details=<View testID="match-details" style={{gap:22}}>
     <View style={{gap:8}}><Row><Title>{gameTitle}</Title><View style={{flex:1}}/>{over?<MatchOutcome match={match}/>:<Copy style={{color:yourTurn?colors.accent:colors.blue,fontWeight:'700'}}>{waiting?singlePlayer?privateReady:copyText("Waiting for players"):yourTurn?copyText("Your turn"):copyText("Game in progress")}</Copy>}</Row><Copy small muted>{match.move_count} {copyText("moves ·")} {match.players.length} {copyText("players")}{' · '}{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):randomOpponent?copyText('Random opponent'):copyText('Multiplayer')}<TurnClock deadline={match.turn_deadline} serverTime={match.server_time}/></Copy></View>
     {!singlePlayer&&match.cloud_pending&&<Notice>{copyText('Match saved locally. Connect to save it in the cloud and get an invite link.')}</Notice>}
@@ -194,15 +207,18 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       <View style={{alignItems:'center',padding:8}}>{playAgainButton}</View>}
     {rendererError&&<Notice error>{rendererError}</Notice>}
     {history.error&&history.error!==p.error&&<Notice error>{history.error}</Notice>}
-    <Dialog instant visible={menuOpen||help||Boolean(confirm)} title={confirm?confirm==='resolve'?copyText("Use server version?"):confirm==='resign'?copyText('Resign this match?'):copyText("Leave this match?"):help?t('ui.game.rules','How to play'):copyText('Match menu')} onClose={()=>{if(confirm)setConfirm('');else if(help)setHelp(false);else onCloseMenu();}} onDismiss={onMenuDismissed} wide bottomClearance={96}>
+    <Dialog instant visible={menuOpen||help||Boolean(confirm)} title={confirm?confirm==='resolve'?copyText("Use server version?"):confirm==='resign'?copyText('Resign this match?'):confirm==='delete'?copyText('Delete this match?'):copyText('Leave this match?'):help?t('ui.game.rules','How to play'):copyText('Match menu')} onClose={()=>{if(confirm)setConfirm('');else if(help)setHelp(false);else onCloseMenu();}} onDismiss={onMenuDismissed} wide bottomClearance={96}>
       {confirm==='resign'?<>
       <Copy>{copyText('This ends the match and records a loss.')}</Copy>
       <Button danger onPress={()=>run(async()=>{await p.actions.resignPractice(match.id);setConfirm('');})}>{copyText('Resign')}</Button>
+      </>:confirm==='delete'?<>
+      <Copy>{copyText('This deletes your private match from your account and this device.')}</Copy>
+      <Button danger disabled={deleteDisabled} onPress={deletePrivateMatch}>{t('ui.action.delete','Delete')}</Button>
       </>:confirm?<>
       <Copy>{confirm==='resolve'?copyText("Your pending branch will be kept in an archive before loading the server board."):over?copyText("This removes the match from your list. Other players can still see it."):waiting&&randomOpponent?copyText("Your seat will become available to another player."):waiting&&owner?copyText("Leaving closes this lobby for everyone and refunds any tokens."):copyText("Your seat will leave the match. The server calculates any token settlement.")}</Copy>
       {confirm==='leave'&&!waiting&&!over&&match.pending_leave_payout!==null&&match.pending_leave_payout!==undefined&&<Copy>{copyText("Your payout:")} {match.pending_leave_payout} {copyText("tokens")}</Copy>}
       <Button danger onPress={()=>run(async()=>{if(confirm==='resolve')await p.actions.resolveConflict(match.id);else if(waiting||over){await p.actions.leaveMatch();navigate('matches');}else if(match.pending_leave_player_id)await p.actions.leaveMatch();else{await p.actions.matchAction('maybeLeave');return;}setConfirm('');})}>{confirm==='resolve'?copyText("Use server version"):!waiting&&!over&&!match.pending_leave_player_id?copyText("Preview leaving"):copyText("Confirm leaving")}</Button>
-      </>:help&&game?<GameInstructions game={game} summaryFirst/>:<>{menuHeader}{menuExtras}{Platform.OS==='web'&&<View style={{gap:6}}><Button testID="match-sound-toggle" compact secondary selected={soundEnabled} disabled={!soundPreferenceLoaded} onPress={toggleGameSounds}>{soundEnabled?copyText('Sound on'):copyText('Sound off')}</Button><Copy small muted>{copyText('Sound effects are quiet and only play for new moves.')}</Copy></View>}{details}{singlePlayer&&over&&<Row>{playAgainButton}<Button secondary disabled={!p.network||Boolean(match.cloud_pending)} onPress={()=>run(async()=>{await p.actions.deleteLocal(match.id);navigate('matches');})}>{copyText('Delete finished match')}</Button></Row>}</>}
+      </>:help&&game?<GameInstructions game={game} summaryFirst/>:<>{menuHeader}{menuExtras}{privateMatchActions}{Platform.OS==='web'&&<View style={{gap:6}}><Button testID="match-sound-toggle" compact secondary selected={soundEnabled} disabled={!soundPreferenceLoaded} onPress={toggleGameSounds}>{soundEnabled?copyText('Sound on'):copyText('Sound off')}</Button><Copy small muted>{copyText('Sound effects are quiet and only play for new moves.')}</Copy></View>}{details}</>}
     </Dialog>
   </View>;
 }
