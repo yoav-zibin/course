@@ -94,6 +94,7 @@ const gameUI = {
       const options = bySource.get(square) || [];
       piece(pawnId(view, square), SIDES[value - 1], square, {
         text: '♟', aria_label: t('pawn_at', {side: side(value - 1), square: coordinate(square)}),
+        selected: local.source === square,
         ...(options.length ? {actions: ['tap', 'move'], move_targets: options.map(move => targetId(move.b))} : {})
       });
     });
