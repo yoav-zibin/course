@@ -3,6 +3,14 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dobutsu Shogi
+
+- **Dobutsu Shogi v5.** Export [version 4](https://buildplay.fun/games/2c52e88d-f9e7-4210-bb35-233c9d08ef64/versions/4) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [dobutsu-shogi-v4-player-repair.patch](dobutsu-shogi-v4-player-repair.patch). Show animals and let players switch or deselect a piece before committing a move.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Call Bridge, Azul, Three-card Monte, Blokus
 
 - **Call Bridge v11.** Export [version 10](https://buildplay.fun/games/9bfbf1d3-1138-44e6-a937-7bf7dc281bbf/versions/10) as `server.js`, `strings.json`, `translations.json`, `ui.js`, `unit_tests.json`.
