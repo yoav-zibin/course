@@ -10717,3 +10717,27 @@ a fixed eight-pile supply, automatic treasure, simplified Villain,
 Experiment, Projects and Flag effects, and a 30-turn-per-player cap.
 [Rio Grande Games' Renaissance rules](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-Renaissance.pdf) ·
 [Base Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2nd.pdf)
+
+### Would You Rather v2
+
+Export [pinned v1](https://buildplay.fun/games/9d194cfb-928d-4d05-9327-a8db5fc1bc82/versions/1)
+as `ui.js` with a final LF. Apply [the repair](would-you-rather-v1-caption-fit.patch) with
+`patch -p1 --fuzz=0`.
+
+Round captions and card text stay within their panels, and roster captions stay within each player column.
+
+### Authors v2
+
+Export [pinned v1](https://buildplay.fun/games/8a1e2afa-5445-4aea-a99d-ece1e5d35cde/versions/1)
+as `ui.js` with a final LF. Apply [the repair](authors-v1-roster-fit.patch) with
+`patch -p1 --fuzz=0`.
+
+Player names and card and set counts stay in their own scoreboard columns.
+
+### Blackjack v10
+
+Export [pinned v9](https://buildplay.fun/games/a51c6c5b-30f4-46b4-b061-0621ff598588/versions/9)
+as `server.js` with a final LF. Apply [the repair](blackjack-v9-bet-bounds.patch) with
+`patch -p1 --fuzz=0`.
+
+The rules reject bets above the available chips, below the minimum, and fractional wagers. A stack below ten may still go all-in.
