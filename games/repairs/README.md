@@ -1494,6 +1494,20 @@ patch with `patch -p1` in its own export directory.
 
 ### Azul
 
+- **Azul v5.** Export [pinned v4](https://buildplay.fun/games/881012c7-c713-4dba-a617-0f7d9b82a48f/versions/4)
+  as `server.js`, `ui.js`, `presentation.json` without `ui_code`, authored
+  `translations.json` without synthesized English, `rules.txt`, and
+  `ui_instructions.txt`. Export the retained v4 import examples and schemas
+  as `unit_tests.json`. Use sorted two-space UTF-8 JSON and a final LF on
+  every file. Apply [the repair](azul-v4-draft-scoring.patch) with
+  `patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+  The board keeps the current turn, draft fit and overflow, floor penalties,
+  recent take and final scores visible. Crossings score both connected runs.
+  A full floor leaves the starting marker off the penalty strip and the
+  first center drafter still opens the next round. Shared victories and free
+  games report explicit winners. BuildPlay uses the standard colored wall
+  for 2–4 players. [Plan B Games rulebook](https://cdn.svc.asmodee.net/production-unboxnowcom/uploads/2022/04/en-azul-rules.pdf)
+
 - **Azul v4.** Export [version 3](https://buildplay.fun/games/881012c7-c713-4dba-a617-0f7d9b82a48f/versions/3) as `piece_types.json`, `ui.js`, `viewport.json`.
   Apply [azul-v3-player-repair.patch](azul-v3-player-repair.patch). Keep tile colors and marks readable in factories and on empty wall guides.
 
