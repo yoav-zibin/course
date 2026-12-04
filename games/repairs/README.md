@@ -19,6 +19,23 @@ The board marks legal placements and shows the latest action and final result.
 [CATAN's expansion rules](https://www.catan.com/cities-knights) ·
 [CATAN's road FAQ](https://www.catan.com/faq/catan)
 
+### Catan: Explorers & Pirates v2
+
+Export [version 1](https://buildplay.fun/games/24bb0fb8-c1f2-488f-ad44-0f25dcabae64/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui_instructions.txt` from `game_ui_rules`, `translations.json` without
+synthesized English, and `unit_tests.json` from the stored import package.
+Use sorted two-space UTF-8 JSON and one final newline per file. Apply
+[catan-explorers-and-pirates-v1.patch](catan-explorers-and-pirates-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+BuildPlay uses two sea hexes, preset settlements and ships, and one action
+after each roll. A player wins at 10 points or by leading after 50 turns.
+The board shows legal actions and costs, roll yields, the last action, and
+final scores. The rules send an explicit win or draw to the platform.
+[CATAN's expansion rulebook](https://www.catan.com/sites/default/files/2021-06/catan_e_p_2020_merged_200707.pdf)
+and [FAQ](https://www.catan.com/faq/explorer-pirates) describe the tabletop scenarios.
+
 ### Chickenfoot, Nine Men's Morris, Sebastopol, Bid Euchre
 
 - **Chickenfoot v14.** Export [version 13](https://buildplay.fun/games/bd04e481-919c-4a25-8f17-81921e5d5fbf/versions/13) as `strings.json`, `translations.json`, `ui.js`.
