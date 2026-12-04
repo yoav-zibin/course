@@ -7614,3 +7614,12 @@ optional trumping when void, and the two-card stock awarded with the first
 trick. The table now uses the rules engine's legal actions, shows the whole
 hand, names the current player and last trick winner, and totals each team's
 points in the half-point units used by the rules.
+
+### Tarocchi v3
+
+Apply [tarocchi-v2.patch](tarocchi-v2.patch) with `patch -p1 --fuzz=0` to
+`server.js` from [pinned v2](https://buildplay.fun/games/b630a73a-a5b3-4ede-91a5-e1a13475eeb2/versions/2)
+and `unit_tests.json` from the v2 authoring package. Use sorted, two-space
+UTF-8 JSON and one final LF. The rules preserve the last completed trick
+in state and the public view so the table can keep showing its cards and
+winner. The existing ending example covers the added field.
