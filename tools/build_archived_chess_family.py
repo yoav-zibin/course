@@ -95,8 +95,6 @@ PLACEMENT_TEXT = {
                       "Escolha mais uma peça adversária", "再选择一枚对方棋子吃掉",
                       "पकड़ने के लिए विरोधी की एक और गोटी चुनें", "اختر قطعة أخرى للخصم لتأخذها"),
 }
-PHALANX_SIZE = ("Move {count} stones", "Mover {count} fichas", "Déplacer {count} pions", "{count} Steine ziehen",
-                "Mover {count} peças", "移动 {count} 枚棋子", "{count} गोटियाँ चलाएँ", "حرّك {count} قطع")
 TERRACE_PALETTE = ("#606b65", "#75857c", "#8a9a85", "#a4a889", "#bbba94", "#c6bd9a", "#d6c9a4", "#e2d4ae")
 RESIGN = ("Confirm resignation", "Confirmar abandono", "Confirmer l’abandon", "Aufgabe bestätigen", "Confirmar desistência", "确认认输", "हार मानने की पुष्टि करें", "أكّد الاستسلام")
 THREE_CHECK_TEXT = {
@@ -247,6 +245,11 @@ def rebuild(kind, package, source, assets):
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
         return
+    if kind == "epaminondas":
+        spec = package["declarative_ui"]
+        reducer = (PACKAGES / "epaminondas_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
+        return
     if kind == "kamisado":
         spec = package["declarative_ui"]
         reducer = (PACKAGES / "kamisado_ui.js").read_text(encoding="utf-8")
@@ -257,8 +260,6 @@ def rebuild(kind, package, source, assets):
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
     if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo", "khet"}:
         mode = kind
-    elif kind == "epaminondas":
-        mode = "phalanx"
     elif kind == "terrace":
         mode = "terrace"
     geometry = GEOMETRY.get(kind)
@@ -367,8 +368,6 @@ def rebuild(kind, package, source, assets):
             strings.update({key: words[i] for key, words in AGON_TEXT.items()})
         if mode in {"focus", "yote", "agon"}:
             strings.update({key: words[i] for key, words in PLACEMENT_TEXT.items()})
-        if mode == "phalanx":
-            strings["phalanx_size"] = PHALANX_SIZE[i]
         if loc == "en":
             source_strings = strings
         else:

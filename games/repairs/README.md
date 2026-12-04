@@ -8999,3 +8999,21 @@ completed trick for review. The computer keeps stronger cards when discarding.
 The deal, legal plays, scoring, and settlement retain the one-deal Solo
 variant. [Pagat rules](https://www.pagat.com/tressette/calabresella.html)
 · [Treccani historical rules](https://www.treccani.it/enciclopedia/giuoco_%28Enciclopedia-Italiana%29/)
+
+### Epaminondas v2
+
+Export [pinned v1](https://buildplay.fun/games/d63b512a-e81f-4f6d-b6ec-3bbbab2ace18/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/7a06e286ef114b412cd8318fda442fbd981bfb5d/games/declarative/epaminondas.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[epaminondas-v1.patch](epaminondas-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the authored reducer with
+`python3 tools/build_archived_chess_family.py epaminondas`.
+
+The board names the active color, highlights lead stones and destinations,
+and shows numbered choices on the moving group when multiple sizes fit.
+Accepted moves retain their route and capture count for history. A win
+by immobilization takes precedence over the 600-move draw. BuildPlay keeps
+its file-mirror rule and delayed crossing win. [Nestorgames rulebook](https://www.nestorgames.com/rulebooks/EPAMINONDAS_EN.pdf)
