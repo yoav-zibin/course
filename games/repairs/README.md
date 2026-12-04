@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dreiertarock v2
+
+Export [pinned v1](https://buildplay.fun/games/e3ef73dd-34e5-4b7f-9260-7150554be03d/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Export `unit_tests.json` from the v1
+[authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/dreiertarock.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[dreiertarock-v1.patch](dreiertarock-v1.patch) with `patch -p1`. The current
+[authoring package](../declarative/dreiertarock.json) includes the repair.
+
+[The 54-card rules summarized from Mayr and Sedlaczek](https://en.wikipedia.org/wiki/Dreiertarock#Rules)
+describe Austrian Dreiertarock's auction, play, and scoring.
+[Piatnik's Tarock overview](https://www.piatnik.com/ueber-uns/magazin/die-abwechslungsreichen-spielvarianten-des-tarock)
+identifies Sküs as the highest trump. BuildPlay keeps one deal, a single round
+of bidding, a blind exchange of zero to three cards, and integer scoring in
+thirds of a traditional card point. The table shows the bid/exchange choices,
+discard progress, current player, point target, last trick and its winner, and
+the defenders' result. Red-suit pip labels now match Tarock ranks.
+
 ### Ghost, Anagrams, Dordle, Shiritori, Lingo
 
 - **Ghost v3.** Export [version 2](https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/2) as `server.js`.

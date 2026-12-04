@@ -9,8 +9,8 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-  "ui_instructions": "Tap a highlighted card to play it. Use the available buttons for bids and trump choices.",
+  "rules": "During bidding, each player bids or passes once. The highest bid declares and exchanges 3, 2, 1 or 0 cards from the blind stock. If everyone passes, the first seat declares at bid 1. Discards count for the declarer; unused stock is set aside. Follow suit, or play a Tarock if you cannot. The declarer leads first and wins with at least 106 of the deck’s 210 points; otherwise both defenders win.",
+  "ui_instructions": "Choose a bid by the number of cards it exchanges. Tap a highlighted card to discard or play. The table shows the previous trick until the next lead.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.</p>",
     "text": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
@@ -927,7 +927,24 @@
           "winners": [
             1,
             2
-          ]
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "card": 51,
+                "seat": 2
+              },
+              {
+                "card": 25,
+                "seat": 0
+              },
+              {
+                "seat": 1,
+                "card": 45
+              }
+            ],
+            "winner": 2
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -956,7 +973,24 @@
           ],
           "hand": [],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "card": 51,
+                "seat": 2
+              },
+              {
+                "card": 25,
+                "seat": 0
+              },
+              {
+                "seat": 1,
+                "card": 45
+              }
+            ],
+            "winner": 2
+          }
         },
         "expected_view_of_other": {
           "bid": 1,
@@ -984,7 +1018,24 @@
           ],
           "hand": [],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "card": 51,
+                "seat": 2
+              },
+              {
+                "card": 25,
+                "seat": 0
+              },
+              {
+                "seat": 1,
+                "card": 45
+              }
+            ],
+            "winner": 2
+          }
         },
         "images": [
           {
@@ -1326,6 +1377,46 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "last_trick": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 53,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "type": "array",
+              "minItems": 3
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "cards",
+            "winner"
+          ]
         }
       },
       "required": [
@@ -1533,6 +1624,46 @@
               }
             ]
           }
+        },
+        "last_trick": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 53,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "type": "array",
+              "minItems": 3
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "required": [
+            "cards",
+            "winner"
+          ]
         }
       },
       "required": [
@@ -1555,13 +1686,13 @@
       "type": "object"
     }
   },
-  "server_code": "const mode=\"dreiertarock\";\nconst tarot=[\"dreierles\",\"dreiertarock\"].includes(mode), zwik=mode===\"zwikken\", quad=mode===\"quadrille\", coin=mode===\"coinche\";\nconst count=tarot?16:zwik?3:quad?10:coin?8:13;\nconst rank=c=>tarot?(c<32?c%8:c-32):c%13;\nconst suit=c=>tarot?(c<32?Math.floor(c/8):4):Math.floor(c/13);\nconst partners=coin||mode===\"vint\";\nconst values=[0,0,0,0,0,0,0,0,10,2,3,4,11];\nfunction color(s,c){\n if(quad&&[51,12].includes(c))return s.trump;\n return suit(c);\n}\nfunction power(s,c,led){\n const r=rank(c), t=color(s,c)===s.trump;\n let v=r;\n if(coin)v=t?([5,6,7,10,11,8,12,9].indexOf(r)):([5,6,7,9,10,11,8,12].indexOf(r));\n if(quad&&[51,12].includes(c))v=c===51?20:18;\n return v+(t?60:color(s,c)===led?30:0);\n}\nfunction legal(s){\n const h=s.hands[s.seat];\n if(s.phase!==2)return [];\n if(!s.table.length)return h;\n const lead=color(s,s.table[0].card);\n const follow=h.filter(c=>color(s,c)===lead);\n const trumps=h.filter(c=>color(s,c)===s.trump);\n if(follow.length){\n  if(coin&&lead===s.trump){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=follow.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return follow;\n }\n if((tarot||zwik||coin)&&trumps.length){\n  if(zwik||coin){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=trumps.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return trumps;\n }\n return h;\n}\nconst tarotPoints=c=>c>=32?([32,52,53].includes(c)?13:1):[1,1,1,1,4,7,10,13][rank(c)];\nfunction finish(s,ctx){\n const side=s.solo%2, target=s.bid;\n if(tarot)s.winners=s.points[s.solo]>105?[s.solo]:ctx.players.flatMap((_,i)=>i!==s.solo?[i]:[]);\n else if(partners){\n  let winner;\n  if(coin)winner=s.points[side]>=target?side:1-side;\n  else{\n   const base=[6,8,10,4,12][s.trump]+10*(target-7);\n   const totals=s.tricks.map((v,i)=>i<2?v*base:0);\n   totals[1-side]+=Math.max(0,target-s.tricks[side])*(target-6)*500;\n   winner=totals[0]===totals[1]?-1:totals[0]>totals[1]?0:1;\n  }\n  s.winners=ctx.players.flatMap((_,i)=>winner<0||i%2===winner?[i]:[]);\n }else{\n  const success=s.tricks[s.solo]>=target;\n  s.winners=ctx.players.flatMap((_,i)=>(i===s.solo)===success?[i]:[]);\n }\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst bidBounds=()=>[tarot?1:zwik?2:quad?6:coin?80:7, tarot?4:zwik?3:quad?10:coin?160:13];\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:tarot?54:52},(_,i)=>i).filter(c=>tarot||zwik?tarot||rank(c)>=8:quad?![6,7,8].includes(rank(c)):coin?rank(c)>=5:true);\n  for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const hands=ctx.players.map((_,i)=>deck.slice(i*count,i*count+count)), stock=deck.slice(n*count);\n  const state={hands,stock,seat:0,solo:0,trump:tarot?4:zwik?suit(stock[0]):4,up:zwik?stock[0]:-1,bid:0,phase:0,passes:0,steps:0,table:[],tricks:Array(n).fill(0),points:Array(n).fill(0),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],table:[...s.table],tricks:[...s.tricks],points:[...s.points]};\n  if(s.phase===0){\n   const [min,max]=bidBounds();\n   if(m.pass===true)state.passes++;\n   else{\n    if(!Number.isInteger(m.bid)||m.bid<min||m.bid>max||m.bid<=s.bid||(coin&&m.bid%10))fail();\n    state.bid=m.bid;state.solo=i;state.passes=0;\n   }\n   state.steps++;\n   state.seat=(i+1)%n;\n   if((!partners||coin)?state.steps===n:state.passes===12||!state.bid&&state.steps===n){\n    if(!state.bid)state.bid=min;\n    state.seat=state.solo;\n    if(tarot){\n     const take=4-state.bid;\n     state.hands[state.solo].push(...state.stock.splice(0,take));\n     state.phase=take?3:2;\n    }else state.phase=zwik?2:1;\n   }\n  }else if(s.phase===1){\n   if(!Number.isInteger(m.trump)||m.trump<0||m.trump>(mode===\"vint\"?4:3))fail();\n   state.trump=m.trump;state.phase=2;\n  }else if(s.phase===3){\n   if(!s.hands[i].includes(m.discard)||tarotPoints(m.discard)===13)fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.discard);\n   state.points[i]+=tarotPoints(m.discard);\n   if(state.hands[i].length===count)state.phase=2;\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.table.push({seat:i,card:m.card});state.seat=(i+1)%n;\n   if(state.table.length===n){\n    const led=color(s,state.table[0].card);\n    const win=state.table.reduce((a,b)=>power(s,b.card,led)>power(s,a.card,led)?b:a).seat;\n    const side=partners?win%2:win;\n    state.seat=win;state.tricks[side]++;\n    state.points[side]+=state.table.reduce((total,p)=>total+(tarot?tarotPoints(p.card):coin?(suit(p.card)===s.trump&&rank(p.card)===9?20:suit(p.card)===s.trump&&rank(p.card)===7?14:values[rank(p.card)]):0),0);\n    state.table=[];\n    if(state.hands.every(h=>!h.length)){\n     if(coin)state.points[side]+=10;\n     return finish(state,ctx);\n    }\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,...visible}=s,i=ctx.players.findIndex(p=>p.id===id);\n  const act=i===s.seat&&!s.winners.length;\n  const cards=act?legal(s):[];\n  const options=[];\n  if(act){\n   if(s.phase===0){\n    options.push({pass:true});\n    const [min,max]=bidBounds();\n    for(let bid=min;bid<=max;bid+=coin?10:1)if(bid>s.bid)options.push({bid});\n   }else if(s.phase===1){\n    for(let trump=0;trump<(mode===\"vint\"?5:4);trump++)options.push({trump});\n   }else if(s.phase===3){\n    for(const discard of hands[i])if(!tarot||tarotPoints(discard)!==13)options.push({discard});\n   }else{\n    for(const card of cards)options.push({card});\n   }\n  }\n  return {...visible,hand:hands[i]??[],legal:cards,options};\n },\n computerMove(s){\n  if(s.phase===0)return s.bid?{pass:true}:{bid:tarot?1:zwik?2:quad?6:coin?80:7};\n  if(s.phase===1)return {trump:suit(s.hands[s.seat][0])};\n  if(s.phase===3)return {discard:s.hands[s.seat].find(c=>tarotPoints(c)!==13)};\n  return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n  if(s.phase!==2)return this.computerMove(s);\n  const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.winners.length === roster.length ? {kind: 'draw'} : win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const mode=\"dreiertarock\";\nconst tarot=[\"dreierles\",\"dreiertarock\"].includes(mode), zwik=mode===\"zwikken\", quad=mode===\"quadrille\", coin=mode===\"coinche\";\nconst count=tarot?16:zwik?3:quad?10:coin?8:13;\nconst rank=c=>tarot?(c<32?c%8:c-32):c%13;\nconst suit=c=>tarot?(c<32?Math.floor(c/8):4):Math.floor(c/13);\nconst partners=coin||mode===\"vint\";\nconst values=[0,0,0,0,0,0,0,0,10,2,3,4,11];\nfunction color(s,c){\n if(quad&&[51,12].includes(c))return s.trump;\n return suit(c);\n}\nfunction power(s,c,led){\n const r=rank(c), t=color(s,c)===s.trump;\n let v=r;\n if(coin)v=t?([5,6,7,10,11,8,12,9].indexOf(r)):([5,6,7,9,10,11,8,12].indexOf(r));\n if(quad&&[51,12].includes(c))v=c===51?20:18;\n return v+(t?60:color(s,c)===led?30:0);\n}\nfunction legal(s){\n const h=s.hands[s.seat];\n if(s.phase!==2)return [];\n if(!s.table.length)return h;\n const lead=color(s,s.table[0].card);\n const follow=h.filter(c=>color(s,c)===lead);\n const trumps=h.filter(c=>color(s,c)===s.trump);\n if(follow.length){\n  if(coin&&lead===s.trump){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=follow.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return follow;\n }\n if((tarot||zwik||coin)&&trumps.length){\n  if(zwik||coin){\n   const high=Math.max(...s.table.map(p=>power(s,p.card,lead)));\n   const above=trumps.filter(c=>power(s,c,lead)>high);\n   if(above.length)return above;\n  }\n  return trumps;\n }\n return h;\n}\nconst tarotPoints=c=>c>=32?([32,52,53].includes(c)?13:1):[1,1,1,1,4,7,10,13][rank(c)];\nfunction finish(s,ctx){\n const side=s.solo%2, target=s.bid;\n if(tarot)s.winners=s.points[s.solo]>105?[s.solo]:ctx.players.flatMap((_,i)=>i!==s.solo?[i]:[]);\n else if(partners){\n  let winner;\n  if(coin)winner=s.points[side]>=target?side:1-side;\n  else{\n   const base=[6,8,10,4,12][s.trump]+10*(target-7);\n   const totals=s.tricks.map((v,i)=>i<2?v*base:0);\n   totals[1-side]+=Math.max(0,target-s.tricks[side])*(target-6)*500;\n   winner=totals[0]===totals[1]?-1:totals[0]>totals[1]?0:1;\n  }\n  s.winners=ctx.players.flatMap((_,i)=>winner<0||i%2===winner?[i]:[]);\n }else{\n  const success=s.tricks[s.solo]>=target;\n  s.winners=ctx.players.flatMap((_,i)=>(i===s.solo)===success?[i]:[]);\n }\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst bidBounds=()=>[tarot?1:zwik?2:quad?6:coin?80:7, tarot?4:zwik?3:quad?10:coin?160:13];\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:tarot?54:52},(_,i)=>i).filter(c=>tarot||zwik?tarot||rank(c)>=8:quad?![6,7,8].includes(rank(c)):coin?rank(c)>=5:true);\n  for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const hands=ctx.players.map((_,i)=>deck.slice(i*count,i*count+count)), stock=deck.slice(n*count);\n  const state={hands,stock,seat:0,solo:0,trump:tarot?4:zwik?suit(stock[0]):4,up:zwik?stock[0]:-1,bid:0,phase:0,passes:0,steps:0,table:[],tricks:Array(n).fill(0),points:Array(n).fill(0),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],table:[...s.table],tricks:[...s.tricks],points:[...s.points]};\n  if(s.phase===0){\n   const [min,max]=bidBounds();\n   if(m.pass===true)state.passes++;\n   else{\n    if(!Number.isInteger(m.bid)||m.bid<min||m.bid>max||m.bid<=s.bid||(coin&&m.bid%10))fail();\n    state.bid=m.bid;state.solo=i;state.passes=0;\n   }\n   state.steps++;\n   state.seat=(i+1)%n;\n   if((!partners||coin)?state.steps===n:state.passes===12||!state.bid&&state.steps===n){\n    if(!state.bid)state.bid=min;\n    state.seat=state.solo;\n    if(tarot){\n     const take=4-state.bid;\n     state.hands[state.solo].push(...state.stock.splice(0,take));\n     state.phase=take?3:2;\n    }else state.phase=zwik?2:1;\n   }\n  }else if(s.phase===1){\n   if(!Number.isInteger(m.trump)||m.trump<0||m.trump>(mode===\"vint\"?4:3))fail();\n   state.trump=m.trump;state.phase=2;\n  }else if(s.phase===3){\n   if(!s.hands[i].includes(m.discard)||tarotPoints(m.discard)===13)fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.discard);\n   state.points[i]+=tarotPoints(m.discard);\n   if(state.hands[i].length===count)state.phase=2;\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=state.hands[i].filter(c=>c!==m.card);\n   state.table.push({seat:i,card:m.card});state.seat=(i+1)%n;\n   if(state.table.length===n){\n    const led=color(s,state.table[0].card);\n    const win=state.table.reduce((a,b)=>power(s,b.card,led)>power(s,a.card,led)?b:a).seat;\n    const side=partners?win%2:win;\n    state.seat=win;state.tricks[side]++;\n    state.points[side]+=state.table.reduce((total,p)=>total+(tarot?tarotPoints(p.card):coin?(suit(p.card)===s.trump&&rank(p.card)===9?20:suit(p.card)===s.trump&&rank(p.card)===7?14:values[rank(p.card)]):0),0);\n    state.last_trick={cards:state.table,winner:win};\n    state.table=[];\n    if(state.hands.every(h=>!h.length)){\n     if(coin)state.points[side]+=10;\n     return finish(state,ctx);\n    }\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,...visible}=s,i=ctx.players.findIndex(p=>p.id===id);\n  const act=i===s.seat&&!s.winners.length;\n  const cards=act?legal(s):[];\n  const options=[];\n  if(act){\n   if(s.phase===0){\n    options.push({pass:true});\n    const [min,max]=bidBounds();\n    for(let bid=min;bid<=max;bid+=coin?10:1)if(bid>s.bid)options.push({bid});\n   }else if(s.phase===1){\n    for(let trump=0;trump<(mode===\"vint\"?5:4);trump++)options.push({trump});\n   }else if(s.phase===3){\n    for(const discard of hands[i])if(!tarot||tarotPoints(discard)!==13)options.push({discard});\n   }else{\n    for(const card of cards)options.push({card});\n   }\n  }\n  return {...visible,hand:hands[i]??[],legal:cards,options};\n },\n computerMove(s){\n  if(s.phase===0)return s.bid?{pass:true}:{bid:tarot?1:zwik?2:quad?6:coin?80:7};\n  if(s.phase===1)return {trump:suit(s.hands[s.seat][0])};\n  if(s.phase===3)return {discard:s.hands[s.seat].find(c=>tarotPoints(c)!==13)};\n  return {card:legal(s)[0]};\n },\n randomMove(s,id,ctx){\n  if(s.phase!==2)return this.computerMove(s);\n  const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.winners.length === roster.length ? {kind: 'draw'} : win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 620,
-      "height": 690
+      "height": 648
     },
     "boards": [
       {
@@ -1570,7 +1701,7 @@
         "x": 0,
         "y": 0,
         "width": 620,
-        "height": 690,
+        "height": 648,
         "color": "#162f2e",
         "line_color": "#162f2e"
       },
@@ -1578,9 +1709,9 @@
         "id": "felt",
         "kind": "zone",
         "x": 18,
-        "y": 208,
+        "y": 190,
         "width": 584,
-        "height": 124,
+        "height": 155,
         "color": "#29473d",
         "line_color": "#8d7650"
       }
@@ -1588,47 +1719,64 @@
     "piece_types": {
       "red_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
+        "width": 74,
+        "height": 74,
+        "font_size": 27,
         "color": "#fff5df",
         "text_color": "#902934"
       },
       "black_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
+        "width": 74,
+        "height": 74,
+        "font_size": 27,
         "color": "#fff5df",
         "text_color": "#233137"
       },
       "halo": {
         "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
+        "width": 84,
+        "height": 84,
+        "color": "#f6d581"
+      },
+      "tarock": {
+        "shape": "card",
+        "width": 74,
+        "height": 74,
+        "font_size": 27,
+        "color": "#ecded4",
+        "text_color": "#382255"
       }
     },
     "strings": {
       "server_illegal": "Choose a legal move on your turn.",
-      "title": "Dreiertarock",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
       "table_player": "Player {n}",
       "table_play": "Play {card}",
       "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
-      "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
       "table_pass": "Pass",
       "table_discard": "Discard {card}",
-      "table_no_trump": "No trump"
+      "bidding": "Bidding",
+      "declarer": "Declarer {name} · Bid {bid}",
+      "bid_hint": "Bid or pass once per round.",
+      "highest_bid": "Highest bid {bid}",
+      "point_goal": "Goal for declarer · 106 points",
+      "points": "{n} pts",
+      "exchange_hint": "A higher bid exchanges fewer cards.",
+      "exchange_bid": "Bid {bid} · Exchange {n}",
+      "discard_count": "Cards left to discard · {n}",
+      "discard_phase": "Exchanging cards",
+      "discard_rule": "Keep kings, trump 1, 21 and Sküs.",
+      "current_trick": "Trick {n} of 16",
+      "last_winner": "{name} won the last trick",
+      "first_lead": "{name} leads the first trick.",
+      "highlighted_discards": "Tap a highlighted card to discard",
+      "highlighted_plays": "Tap a highlighted card to play",
+      "defenders_win": "Defenders win",
+      "board_finished": "Match ended",
+      "board_turn": "Your turn",
+      "board_wait": "{name} to act"
     },
-    "ui_code": "const TABLE = {\"suits\": \"CDHST\", \"deck\": [[0, \"7\"], [0, \"8\"], [0, \"9\"], [0, \"10\"], [0, \"J\"], [0, \"C\"], [0, \"Q\"], [0, \"K\"], [1, \"7\"], [1, \"8\"], [1, \"9\"], [1, \"10\"], [1, \"J\"], [1, \"C\"], [1, \"Q\"], [1, \"K\"], [2, \"7\"], [2, \"8\"], [2, \"9\"], [2, \"10\"], [2, \"J\"], [2, \"C\"], [2, \"Q\"], [2, \"K\"], [3, \"7\"], [3, \"8\"], [3, \"9\"], [3, \"10\"], [3, \"J\"], [3, \"C\"], [3, \"Q\"], [3, \"K\"], [4, \"1\"], [4, \"2\"], [4, \"3\"], [4, \"4\"], [4, \"5\"], [4, \"6\"], [4, \"7\"], [4, \"8\"], [4, \"9\"], [4, \"10\"], [4, \"11\"], [4, \"12\"], [4, \"13\"], [4, \"14\"], [4, \"15\"], [4, \"16\"], [4, \"17\"], [4, \"18\"], [4, \"19\"], [4, \"20\"], [4, \"21\"], [4, \"22\"]], \"team\": false, \"auction\": true, \"uses_points\": true};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Dreiertarock\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\", \"table_discard\": \"Discard {card}\", \"table_no_trump\": \"No trump\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)\n      .map(move => [move.card ?? move.discard, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text(permitted.get(value).discard === undefined ? 'table_play' : 'table_discard', {card: face})});\n        playable.set(target, permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const tied = TABLE.auction ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, permitted.has(value));\n    });\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined || move.discard !== undefined) continue;\n      const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const acting = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(acting) && acting === state.acting_for_player_index;\n    const options = active ? (view.options || []) : [];\n    const strings = state.strings || {};\n    const text = (key, args = {}) => (strings[key] || '').replace(/\\{(\\w+)\\}/g,\n      (token, name) => args[name] ?? token);\n    const name = (seat, limit = 16) => {\n      const player = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      const chars = Array.from(player);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : player;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const ink = '#f5eedc', gold = '#f6d581', muted = '#c5ddd4';\n    const label = (id, content, x, y, font_size = 24, color = ink) =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const actions = new Map();\n    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)\n      .map(move => [move.card ?? move.discard, move]));\n\n    function showCard(value, x, y, move) {\n      const suit = Math.floor(value / 8);\n      const red = suit === 1 || suit === 2;\n      const ranks = red ? ['4', '3', '2', '1', 'J', 'C', 'Q', 'K'] : ['7', '8', '9', '10', 'J', 'C', 'Q', 'K'];\n      const face = value === 53 ? 'Sküs' : value >= 32 ? (value - 31) + '◆'\n        : ranks[value % 8] + ['♣', '♦', '♥', '♠'][suit];\n      const position = {x, y};\n      if (move) scene.pieces.push({id: 'halo_' + value, board: 'table', type: 'halo', position});\n      scene.pieces.push({id: 'face_' + value, board: 'table', position, text: face,\n        type: value >= 32 ? 'tarock' : red ? 'red_card' : 'black_card'});\n      if (move) {\n        const id = (move.discard === undefined ? 'card_' : 'discard_') + value;\n        scene.targets.push({id, board: 'table', position,\n          hit_area: {x: -42, y: -42, width: 84, height: 84}, color: '#00000000',\n          aria_label: text(move.discard === undefined ? 'table_play' : 'table_discard', {card: face})});\n        actions.set(id, move);\n      }\n    }\n\n    const completed = (view.tricks || []).reduce((total, count) => total + count, 0);\n    const bid = view.bid || 0;\n    const bidding = view.phase === 0;\n    const discarding = view.phase === 3;\n    const winners = view.winners || [];\n    if (over) {\n      const outcome = winners.length === 2 ? text('defenders_win') : winners.length === 1\n        ? text('board_wins', {name: name(winners[0])}) : text('board_finished');\n      label('status', outcome, 23, 13, 32, gold);\n    } else if (Number.isInteger(acting)) {\n      label('status', text(active ? 'board_turn' : 'board_wait', {name: name(acting)}), 23, 13, 32, gold);\n    }\n    if (bidding) {\n      label('phase', text('bidding'), 23, 55);\n    } else if (Number.isInteger(view.solo)) {\n      label('phase', text('declarer', {name: name(view.solo), bid}), 23, 55);\n    }\n    if (!over && bidding) {\n      label('bid_hint', text(bid ? 'highest_bid' : 'bid_hint', {bid}), 23, 90, 22, muted);\n    } else if (Number.isInteger(view.solo)) {\n      label('goal', text('point_goal'), 23, 90, 22, muted);\n    }\n\n    (view.points || []).forEach((points, seat) => {\n      const x = 23 + seat * 197;\n      const color = acting === seat && !over || winners.includes(seat) ? gold : ink;\n      label('player_' + seat, name(seat, 8), x, 131, 23, color);\n      label('points_' + seat, text('points', {n: points}), x, 158, 20, color);\n    });\n\n    if (bidding && !over) {\n      label('exchange_hint', text('exchange_hint'), 23, 203, 23);\n      for (const move of options) {\n        const id = move.pass ? 'pass' : 'bid_' + move.bid;\n        const caption = move.pass ? text('table_pass') :\n          text('exchange_bid', {bid: move.bid, n: 4 - move.bid});\n        scene.controls.push({id, label: caption, kind: 'button'});\n        actions.set(id, move);\n      }\n    } else if (discarding && !over) {\n      label('discard_hint', text(active ? 'discard_count' : 'discard_phase',\n        {n: (view.hand || []).length - 16}), 23, 203, 24, gold);\n      label('discard_rule', text('discard_rule'), 23, 240, 22, muted);\n    } else {\n      const current = view.table || [];\n      const previous = view.last_trick;\n      const cards = current.length ? current : previous?.cards || [];\n      if (!over) label('trick', text('current_trick', {n: completed + 1}), 23, 197, 23);\n      if (previous) label('last_winner', text('last_winner', {name: name(previous.winner)}),\n        23, over ? 197 : 225, 22, muted);\n      for (const [index, entry] of cards.entries()) {\n        const x = 112 + index * 198;\n        showCard(entry.card, x, 284);\n        label('played_' + index, name(entry.seat, 8), x - 62, 322, 20);\n      }\n      if (!cards.length && !over && !bidding) {\n        label('lead', text('first_lead', {name: name(view.solo)}), 23, 255, 22, muted);\n      }\n    }\n\n    const hand = [...(view.hand || [])].sort((a, b) => a - b);\n    if (hand.length) {\n      const hint = active && !bidding ? (discarding ? 'highlighted_discards' : 'highlighted_plays') : 'table_hand';\n      label('hand', text(hint), 23, 359, 24, active && !bidding ? gold : muted);\n      hand.forEach((value, i) => {\n        const row = Math.floor(i / 7);\n        const columns = Math.min(7, hand.length - row * 7);\n        const x = 310 + (i % 7 - (columns - 1) / 2) * 86;\n        showCard(value, x, 427 + row * 86, permitted.get(value));\n      });\n    }\n    const move = message.event?.type === 'tap' ? actions.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
@@ -1638,197 +1786,260 @@
     "ar": {
       "display_name": "Dreiertarock",
       "short_description": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_logic_rules": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها. استخدم الأزرار المتاحة للمزايدة واختيار الحكم.",
+      "game_logic_rules": "يزايد كل لاعب أو يمرّر مرة واحدة. يصبح صاحب أعلى عرض المعلن ويبدّل 3 أو 2 أو 1 أو 0 من الأوراق مع الرزمة المخفية. إذا مرّر الجميع يصبح اللاعب الأول معلنًا بالعرض 1. تُحسب الأوراق المستبعدة للمعلن وتوضع بقية الرزمة جانبًا. اتبع النوع المطلوب، وإن لم يكن لديك منه فاستعمل ورقة حكم إن وجدت. يبدأ المعلن اللعب ويفوز إذا جمع 106 نقاط على الأقل من أصل 210. وإلا فاز المدافعان.",
+      "game_ui_rules": "اختر العرض بحسب عدد الأوراق التي يتيح تبديلها. المس ورقة مميزة لاستبعادها أو لعبها. تبقى الجولة السابقة ظاهرة حتى تُلعب أول ورقة من الجولة التالية.",
       "tutorial_strings": {
         "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Dreiertarock",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
         "table_player": "اللاعب {n}",
         "table_play": "العب {card}",
         "table_hand": "أوراقك",
-        "table_trump": "الحكم {suit}",
-        "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
         "table_pass": "مرّر",
         "table_discard": "استبعد {card}",
-        "table_no_trump": "بلا حكم"
+        "bidding": "المزايدة",
+        "declarer": "المعلن {name} · العرض {bid}",
+        "bid_hint": "زايد أو مرّر مرة واحدة.",
+        "highest_bid": "أعلى عرض {bid}",
+        "point_goal": "هدف المعلن · 106 نقاط",
+        "points": "{n} نقطة",
+        "exchange_hint": "العرض الأعلى يبدّل أوراقًا أقل.",
+        "exchange_bid": "عرض {bid} · بدّل {n}",
+        "discard_count": "الأوراق الباقية للاستبعاد · {n}",
+        "discard_phase": "تبديل الأوراق",
+        "discard_rule": "احتفظ بالملوك وأوراق الحكم 1 و21 وSküs.",
+        "current_trick": "الجولة {n} من 16",
+        "last_winner": "{name} فاز بالجولة السابقة",
+        "first_lead": "{name} يبدأ الجولة الأولى.",
+        "highlighted_discards": "المس ورقة مميزة لاستبعادها",
+        "highlighted_plays": "المس ورقة مميزة للعبها",
+        "defenders_win": "فاز المدافعان",
+        "board_finished": "انتهت المباراة",
+        "board_turn": "دورك",
+        "board_wait": "دور {name}"
       }
     },
     "de": {
       "display_name": "Dreiertarock",
       "short_description": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_logic_rules": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Nutze die angezeigten Schaltflächen zum Bieten und für die Trumpfwahl.",
+      "game_logic_rules": "Beim Reizen bietet oder passt jede Person einmal. Das höchste Gebot spielt allein und tauscht 3, 2, 1 oder 0 Karten aus dem verdeckten Talon. Passen alle, spielt der erste Platz Gebot 1. Abgelegte Karten zählen fürs Alleinspiel. Der übrige Talon bleibt liegen. Bediene die Farbe oder spiele Tarock, wenn du sie nicht hast. Das Alleinspiel spielt zuerst aus und gewinnt ab 106 der 210 Punkte. Sonst gewinnen beide Gegner.",
+      "game_ui_rules": "Wähle ein Gebot nach der Anzahl der Tauschkarten. Tippe zum Ablegen oder Spielen auf eine markierte Karte. Der letzte Stich bleibt bis zum nächsten Ausspiel sichtbar.",
       "tutorial_strings": {
         "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Dreiertarock",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
         "table_player": "Spieler {n}",
         "table_play": "{card} spielen",
         "table_hand": "Deine Hand",
-        "table_trump": "Trumpf {suit}",
-        "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
         "table_pass": "Passen",
         "table_discard": "{card} abwerfen",
-        "table_no_trump": "Ohne Trumpf"
+        "bidding": "Reizen",
+        "declarer": "Alleinspiel {name} · Gebot {bid}",
+        "bid_hint": "Einmal bieten oder passen.",
+        "highest_bid": "Höchstgebot {bid}",
+        "point_goal": "Ziel im Alleinspiel · 106 Punkte",
+        "points": "{n} Pkt.",
+        "exchange_hint": "Höhere Gebote tauschen weniger Karten.",
+        "exchange_bid": "Gebot {bid} · Tausch {n}",
+        "discard_count": "Noch abzulegen · {n}",
+        "discard_phase": "Kartentausch",
+        "discard_rule": "Könige, Tarock 1, 21 und Sküs behalten.",
+        "current_trick": "Stich {n} von 16",
+        "last_winner": "{name} gewann den letzten Stich",
+        "first_lead": "{name} spielt zuerst aus.",
+        "highlighted_discards": "Markierte Karte zum Ablegen antippen",
+        "highlighted_plays": "Markierte Karte zum Spielen antippen",
+        "defenders_win": "Die Gegner gewinnen",
+        "board_finished": "Spiel beendet",
+        "board_turn": "Du bist dran",
+        "board_wait": "{name} ist dran"
       }
     },
     "es": {
       "display_name": "Dreiertarock",
       "short_description": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_logic_rules": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla. Usa los botones disponibles para las pujas y la elección de triunfo.",
+      "game_logic_rules": "Cada jugador puja o pasa una vez. Quien más puja declara y cambia 3, 2, 1 o 0 cartas del mazo oculto. Si todos pasan, declara el primer asiento con la puja 1. Los descartes puntúan para el declarante y las cartas sobrantes se apartan. Sigue el palo si puedes; si no, juega un triunfo si tienes. El declarante sale primero y gana con al menos 106 de los 210 puntos. De lo contrario ganan ambos defensores.",
+      "game_ui_rules": "Elige una puja según las cartas que permite cambiar. Toca una carta resaltada para descartarla o jugarla. La última baza queda visible hasta la siguiente salida.",
       "tutorial_strings": {
         "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Dreiertarock",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
         "table_player": "Jugador {n}",
         "table_play": "Jugar {card}",
         "table_hand": "Tu mano",
-        "table_trump": "Triunfo {suit}",
-        "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
         "table_pass": "Pasar",
         "table_discard": "Descartar {card}",
-        "table_no_trump": "Sin triunfo"
+        "bidding": "Subasta",
+        "declarer": "Declarante {name} · Puja {bid}",
+        "bid_hint": "Puja o pasa una vez.",
+        "highest_bid": "Puja más alta {bid}",
+        "point_goal": "Meta del declarante · 106 puntos",
+        "points": "{n} pts",
+        "exchange_hint": "Una puja mayor cambia menos cartas.",
+        "exchange_bid": "Puja {bid} · Cambia {n}",
+        "discard_count": "Cartas por descartar · {n}",
+        "discard_phase": "Cambio de cartas",
+        "discard_rule": "Conserva los reyes, triunfos 1 y 21 y Sküs.",
+        "current_trick": "Baza {n} de 16",
+        "last_winner": "{name} ganó la última baza",
+        "first_lead": "{name} abre la primera baza.",
+        "highlighted_discards": "Toca una carta resaltada para descartarla",
+        "highlighted_plays": "Toca una carta resaltada para jugarla",
+        "defenders_win": "Ganan los defensores",
+        "board_finished": "Partida terminada",
+        "board_turn": "Tu turno",
+        "board_wait": "Turno de {name}"
       }
     },
     "fr": {
       "display_name": "Dreiertarock",
       "short_description": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_logic_rules": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer. Utilisez les boutons proposés pour les enchères et le choix de l’atout.",
+      "game_logic_rules": "Chaque joueur enchérit ou passe une fois. Le meilleur enchérisseur devient preneur et échange 3, 2, 1 ou 0 cartes avec le talon caché. Si tous passent, le premier siège prend avec l’enchère 1. L’écart compte pour le preneur et le reste du talon est mis de côté. Fournissez à la couleur ou coupez si possible. Le preneur entame et gagne avec au moins 106 des 210 points. Sinon, les deux défenseurs gagnent.",
+      "game_ui_rules": "Choisissez une enchère selon le nombre de cartes échangées. Touchez une carte surlignée pour l’écarter ou la jouer. Le dernier pli reste visible jusqu’à l’entame suivante.",
       "tutorial_strings": {
         "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Dreiertarock",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
         "table_player": "Joueur {n}",
         "table_play": "Jouer {card}",
         "table_hand": "Votre main",
-        "table_trump": "Atout {suit}",
-        "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
         "table_pass": "Passer",
         "table_discard": "Écarter {card}",
-        "table_no_trump": "Sans atout"
+        "bidding": "Enchères",
+        "declarer": "Preneur {name} · Enchère {bid}",
+        "bid_hint": "Enchérissez ou passez une fois.",
+        "highest_bid": "Meilleure enchère {bid}",
+        "point_goal": "Objectif du preneur · 106 points",
+        "points": "{n} pts",
+        "exchange_hint": "Une enchère plus haute échange moins de cartes.",
+        "exchange_bid": "Enchère {bid} · Échange {n}",
+        "discard_count": "Cartes à écarter · {n}",
+        "discard_phase": "Échange de cartes",
+        "discard_rule": "Gardez les rois, les atouts 1, 21 et le Sküs.",
+        "current_trick": "Pli {n} sur 16",
+        "last_winner": "{name} a remporté le dernier pli",
+        "first_lead": "{name} entame le premier pli.",
+        "highlighted_discards": "Touchez une carte surlignée à écarter",
+        "highlighted_plays": "Touchez une carte surlignée à jouer",
+        "defenders_win": "La défense gagne",
+        "board_finished": "Partie terminée",
+        "board_turn": "À vous de jouer",
+        "board_wait": "Tour de {name}"
       }
     },
     "hi": {
       "display_name": "Dreiertarock",
       "short_description": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_logic_rules": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें। बोली और तुरुप चुनने के लिए उपलब्ध बटन इस्तेमाल करें।",
+      "game_logic_rules": "हर खिलाड़ी एक बार बोली लगाता है या पास करता है। सबसे ऊँची बोली वाला घोषक बनता है और ढके ढेर से 3, 2, 1 या 0 पत्ते बदलता है। सब पास करें तो पहला खिलाड़ी बोली 1 पर घोषक बनता है। छोड़े गए पत्तों के अंक घोषक को मिलते हैं और ढेर में बची गड्डी अलग रहती है। उसी रंग का पत्ता चलें, और वह न हो तो उपलब्ध तुरुप चलें। घोषक पहले चलता है और 210 में से कम से कम 106 अंकों पर जीतता है। वरना दोनों रक्षक जीतते हैं।",
+      "game_ui_rules": "बदले जाने वाले पत्तों की संख्या देखकर बोली चुनें। चिह्नित पत्ते पर टैप करके उसे छोड़ें या खेलें। अगली चाल तक पिछली बाज़ी दिखती है।",
       "tutorial_strings": {
         "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Dreiertarock",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
         "table_player": "खिलाड़ी {n}",
         "table_play": "{card} खेलें",
         "table_hand": "आपके पत्ते",
-        "table_trump": "तुरुप {suit}",
-        "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
         "table_pass": "पास",
         "table_discard": "{card} छोड़ें",
-        "table_no_trump": "बिना तुरुप"
+        "bidding": "बोली",
+        "declarer": "घोषक {name} · बोली {bid}",
+        "bid_hint": "एक बार बोली लगाएँ या पास करें।",
+        "highest_bid": "सबसे ऊँची बोली {bid}",
+        "point_goal": "घोषक का लक्ष्य · 106 अंक",
+        "points": "{n} अंक",
+        "exchange_hint": "ऊँची बोली में कम पत्ते बदलते हैं।",
+        "exchange_bid": "बोली {bid} · बदलें {n}",
+        "discard_count": "छोड़ने बाकी पत्ते · {n}",
+        "discard_phase": "पत्ते बदल रहे हैं",
+        "discard_rule": "बादशाह और तुरुप 1, 21 व Sküs रखें।",
+        "current_trick": "16 में से बाज़ी {n}",
+        "last_winner": "{name} ने पिछली बाज़ी जीती",
+        "first_lead": "{name} पहली बाज़ी शुरू करते हैं।",
+        "highlighted_discards": "छोड़ने के लिए चिह्नित पत्ता टैप करें",
+        "highlighted_plays": "खेलने के लिए चिह्नित पत्ता टैप करें",
+        "defenders_win": "रक्षक जीते",
+        "board_finished": "मैच समाप्त",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की बारी"
       }
     },
     "pt": {
       "display_name": "Dreiertarock",
       "short_description": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_logic_rules": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la. Use os botões disponíveis para licitar e escolher o trunfo.",
+      "game_logic_rules": "Cada jogador dá um lance ou passa uma vez. O maior lance declara e troca 3, 2, 1 ou 0 cartas do monte oculto. Se todos passarem, o primeiro lugar declara com o lance 1. Os descartes contam para o declarante e o restante do monte fica de lado. Siga o naipe; se não puder, jogue um trunfo se tiver. O declarante abre e vence com pelo menos 106 dos 210 pontos. Caso contrário, os dois defensores vencem.",
+      "game_ui_rules": "Escolha um lance pelo número de cartas que permite trocar. Toque numa carta marcada para descartar ou jogar. A última vaza fica visível até a próxima abertura.",
       "tutorial_strings": {
         "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Dreiertarock",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
         "table_player": "Jogador {n}",
         "table_play": "Jogar {card}",
         "table_hand": "Sua mão",
-        "table_trump": "Trunfo {suit}",
-        "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
         "table_pass": "Passar",
         "table_discard": "Descartar {card}",
-        "table_no_trump": "Sem trunfo"
+        "bidding": "Leilão",
+        "declarer": "Declarante {name} · Lance {bid}",
+        "bid_hint": "Dê um lance ou passe uma vez.",
+        "highest_bid": "Maior lance {bid}",
+        "point_goal": "Meta do declarante · 106 pontos",
+        "points": "{n} pts",
+        "exchange_hint": "Um lance maior troca menos cartas.",
+        "exchange_bid": "Lance {bid} · Troca {n}",
+        "discard_count": "Cartas a descartar · {n}",
+        "discard_phase": "Troca de cartas",
+        "discard_rule": "Guarde reis, trunfos 1 e 21 e Sküs.",
+        "current_trick": "Vaza {n} de 16",
+        "last_winner": "{name} ganhou a última vaza",
+        "first_lead": "{name} abre a primeira vaza.",
+        "highlighted_discards": "Toque numa carta marcada para descartar",
+        "highlighted_plays": "Toque numa carta marcada para jogar",
+        "defenders_win": "A defesa vence",
+        "board_finished": "Partida encerrada",
+        "board_turn": "Sua vez",
+        "board_wait": "Vez de {name}"
       }
     },
     "zh": {
       "display_name": "Dreiertarock",
       "short_description": "单局奥地利塔罗克。竞叫后取零至三张底牌。跟花色，缺门时有主牌须打主。庄家牌分过半即获胜。",
-      "game_logic_rules": "单局奥地利塔罗克。竞叫后取零至三张底牌。跟花色，缺门时有主牌须打主。庄家牌分过半即获胜。",
-      "game_ui_rules": "点击高亮的手牌出牌。请使用显示的按钮叫牌和选择主牌。",
+      "game_logic_rules": "每人叫牌或跳过一次。最高叫牌者成为庄家，从暗牌堆换 3、2、1 或 0 张牌。若都跳过，首位玩家以叫牌 1 成为庄家。弃牌分数归庄家，未用的暗牌搁置。能跟花色时必须跟，不能跟时有王牌就打王牌。庄家先出牌，拿到全副 210 分中的至少 106 分即获胜，否则两名防守者获胜。",
+      "game_ui_rules": "按换牌张数选择叫牌。点击高亮的牌弃掉或打出。上一墩保留到下一墩首张牌打出。",
       "tutorial_strings": {
         "Single Austrian Tarock deal. Bid for a contract with zero to three blind cards. Follow suit and trump if void. Declarer needs a majority of the card points.": "单局奥地利塔罗克。竞叫后取零至三张底牌。跟花色，缺门时有主牌须打主。庄家牌分过半即获胜。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Dreiertarock",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
         "table_player": "玩家 {n}",
         "table_play": "打出 {card}",
         "table_hand": "你的手牌",
-        "table_trump": "主牌 {suit}",
-        "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
         "table_pass": "跳过",
         "table_discard": "弃掉 {card}",
-        "table_no_trump": "无主"
+        "bidding": "叫牌",
+        "declarer": "庄家 {name} · 叫牌 {bid}",
+        "bid_hint": "每人叫牌或跳过一次。",
+        "highest_bid": "最高叫牌 {bid}",
+        "point_goal": "庄家目标 · 106 分",
+        "points": "{n} 分",
+        "exchange_hint": "叫牌越高，换牌越少。",
+        "exchange_bid": "叫牌 {bid} · 换 {n} 张",
+        "discard_count": "还需弃 {n} 张",
+        "discard_phase": "换牌阶段",
+        "discard_rule": "保留国王、王牌 1、21 和 Sküs。",
+        "current_trick": "第 {n} 墩，共 16 墩",
+        "last_winner": "{name} 赢得上一墩",
+        "first_lead": "{name} 首先出牌。",
+        "highlighted_discards": "点击高亮的牌弃掉",
+        "highlighted_plays": "点击高亮的牌打出",
+        "defenders_win": "防守方获胜",
+        "board_finished": "对局结束",
+        "board_turn": "轮到你",
+        "board_wait": "轮到 {name}"
       }
     }
   },
