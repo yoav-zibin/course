@@ -83,7 +83,8 @@ as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
 `translations.json` without synthesized English, and `ui_instructions.txt`
 from `game_ui_rules`. Export `unit_tests.json` from the
 [v1 authoring package](https://github.com/yoav-zibin/course/blob/1184da1/games/declarative/doom_the_board_game.json).
-Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+Write the JavaScript strings verbatim. Use sorted two-space UTF-8 JSON
+and one final LF for JSON and text files. Apply
 [doom-the-board-game-v1.patch](doom-the-board-game-v1.patch) with
 `patch -p1 --fuzz=0`. The [authoring package](../declarative/doom_the_board_game.json)
 embeds the localization table before the [board reducer](../declarative/doom_the_board_game_ui.js).
