@@ -3,6 +3,34 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hangman, Spades, Whist, Bid Euchre, Oh Hell!, Pinochle, Black Maria, Dos, Battleship, Chutes & Ladders, Yahtzee
+
+- **Hangman v2.** Export [version 1](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/1) as `rules.txt`, `server.js`, `translations.json`, `tutorial.json`, `ui.js`, `unit_tests.json`.
+  Apply [hangman-v1-player-repair.patch](hangman-v1-player-repair.patch). Count wrong guesses separately for each player.
+- **Spades v5.** Export [version 4](https://buildplay.fun/games/bd529179-8b31-4710-ae50-75e66a48d8b0/versions/4) as `ui.js`.
+  Apply [spades-v4-player-repair.patch](spades-v4-player-repair.patch). Show complete played-card player names.
+- **Whist v9.** Export [version 8](https://buildplay.fun/games/495cfc33-148a-4ffd-98e7-14b0a494bc52/versions/8) as `ui.js`.
+  Apply [whist-v8-player-repair.patch](whist-v8-player-repair.patch). Show complete played-card player names.
+- **Bid Euchre v3.** Export [version 2](https://buildplay.fun/games/991a0540-4850-4a21-a0af-f2b822cc7663/versions/2) as `ui.js`.
+  Apply [bid-euchre-v2-player-repair.patch](bid-euchre-v2-player-repair.patch). Show complete played-card player names.
+- **Oh Hell! v3.** Export [version 2](https://buildplay.fun/games/14f4ea16-1c8e-4526-89cb-fdb7ae3d2e93/versions/2) as `ui.js`.
+  Apply [oh-hell-v2-player-repair.patch](oh-hell-v2-player-repair.patch). Show complete played-card player names.
+- **Pinochle v4.** Export [version 3](https://buildplay.fun/games/b3e41b89-4c88-4a50-829e-17a84b658284/versions/3) as `ui.js`.
+  Apply [pinochle-v3-player-repair.patch](pinochle-v3-player-repair.patch). Show complete played-card player names.
+- **Black Maria v3.** Export [version 2](https://buildplay.fun/games/c0607c4d-a19a-4412-af32-2735b11d06ee/versions/2) as `ui.js`.
+  Apply [black-maria-v2-player-repair.patch](black-maria-v2-player-repair.patch). Show complete played-card player names.
+- **Dos v11.** Export [version 10](https://buildplay.fun/games/1273748c-c263-4080-bd5b-8a26c5390494/versions/10) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [dos-v10-player-repair.patch](dos-v10-player-repair.patch). Drop unused chess and checkers strings and their translations.
+- **Battleship v9.** Export [version 8](https://buildplay.fun/games/c0db7c63-6643-4643-91c6-c22f4f0a0ced/versions/8) as `strings.json`, `translations.json`.
+  Apply [battleship-v8-player-repair.patch](battleship-v8-player-repair.patch). Drop unused chess and checkers strings and their translations.
+- **Chutes & Ladders v9.** Export [version 8](https://buildplay.fun/games/88301920-51b3-4588-aa64-f8f6e3150a59/versions/8) as `strings.json`, `translations.json`.
+  Apply [chutes-ladders-v8-player-repair.patch](chutes-ladders-v8-player-repair.patch). Drop unused chess and checkers strings and their translations.
+- **Yahtzee v3.** Export [version 2](https://buildplay.fun/games/fa3650a5-ef8e-4688-9306-ffa270baecd5/versions/2) as `server.js`, `ui.js`, `unit_tests.json`.
+  Apply [yahtzee-v2-player-repair.patch](yahtzee-v2-player-repair.patch). Identify the owner of the dice and keep the viewer’s scorecard separate from the active player’s card.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Brusquembille v2
 
 Export [pinned v1](https://buildplay.fun/games/543f7905-0b8c-4094-9336-f7f3a345c465/versions/1)
