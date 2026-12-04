@@ -6995,3 +6995,24 @@ draw and card actions, pile counts, public move feedback, and the result.
 [Pagat](https://www.pagat.com/rummy/biriba.html) and
 [Jawaker](https://blog.jawaker.com/en/biriba-rules-en/) describe the base
 rules and variants.
+
+### Geography Trivia v2
+
+Export [pinned v1](https://buildplay.fun/games/46839398-11eb-4117-a20e-5e5e47913945/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without English, and `ui_instructions.txt` from
+`game_ui_rules`. Use sorted, two-space UTF-8 JSON and a final LF in each
+file. Apply [geography-trivia-v1.patch](geography-trivia-v1.patch) with
+`patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/geography_trivia.json) from its
+[quiz reducer](../declarative/geography_trivia_ui.js) with
+`python3 tools/build_archived_quiz_games.py geography_trivia`.
+
+BuildPlay uses its own 2–4-player format with eight English questions per
+player, 10 points per correct answer and a draw for tied leaders. The compact
+board names the active player, keeps the correct answer separate from the
+submitted text, and shows final standings. The Australia question now
+specifies the red kangaroo, since tree-kangaroos also live in New Guinea.
+The Egypt question asks about most of the country, since the Isthmus of
+Suez connects Africa and Asia. [Australian Museum](https://australian.museum/learn/animals/mammals/red-kangaroo/)
+· [National Geographic Society](https://education.nationalgeographic.org/resource/Continent/8th-grade/)
