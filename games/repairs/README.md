@@ -9909,3 +9909,24 @@ and buys, and the accepted move. Terminal play reports the winner or draw and
 the reason for ending. BuildPlay uses nine fixed piles, automatic treasure, an
 extra card in the next Alchemist hand, and a 30-turn-per-player cap. See
 [Rio Grande Games’ Alchemy rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/Dominion-Alchemy-Rules.pdf).
+
+### Mini Golf Duels (Declarative) v2
+
+Export [pinned v1](https://buildplay.fun/games/df547d72-4116-4a25-b3ae-44e3b4e44a7d/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export translations without synthesized English as `translations.json`, the state visibility
+Boolean as `all_state_public.json`, and the published rules and instructions
+as `rules.txt` and `ui_instructions.txt`. Use sorted two-space UTF-8 JSON
+and one final LF per file. Apply
+[mini-golf-duels-declarative-v1.patch](mini-golf-duels-declarative-v1.patch)
+with `patch -p1 --fuzz=0`. Restore `ui.js` as `declarative_ui.ui_code` and
+reuse `unit_tests` from the
+[shared package at e5d753c](https://github.com/yoav-zibin/course/blob/e5d753c61e623a784b33ebc1bce4121ff5d35761/games/declarative/mini_golf_duels.json).
+
+This record adopts the [shared course artwork and controls](../declarative/mini_golf_duels.json).
+BuildPlay plays five holes with two players alternating strokes, an
+eight-stroke cap per player and hole, and hazards including walls, sand,
+ice, and portals. The lowest total wins and tied totals draw. Capped shots
+end at the actual landing spot and the server reports the match outcome.
+See the [World Minigolf Sport Federation rules](https://gov.minigolfsport.com/about-minigolf/rules-of-play)
+for the underlying stroke-play scoring.
