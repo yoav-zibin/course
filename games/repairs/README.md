@@ -3,6 +3,20 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Call Bridge, Azul, Three-card Monte, Blokus
+
+- **Call Bridge v11.** Export [version 10](https://buildplay.fun/games/9bfbf1d3-1138-44e6-a937-7bf7dc281bbf/versions/10) as `server.js`, `strings.json`, `translations.json`, `ui.js`, `unit_tests.json`.
+  Apply [call-bridge-v10-player-repair.patch](call-bridge-v10-player-repair.patch). Retain and review all completed tricks.
+- **Azul v3.** Export [version 2](https://buildplay.fun/games/881012c7-c713-4dba-a617-0f7d9b82a48f/versions/2) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [azul-v2-player-repair.patch](azul-v2-player-repair.patch). Show selected group counts, filled wall tiles, and read-only opponent boards.
+- **Three-card Monte v3.** Export [version 2](https://buildplay.fun/games/f135e20e-5a32-4eb7-91a6-a7e2e3a55801/versions/2) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [three-card-monte-v2-player-repair.patch](three-card-monte-v2-player-repair.patch). Use one visible stake selection for card taps and toolbar bets.
+- **Blokus v2.** Export [version 1](https://buildplay.fun/games/8f653dbc-f7db-4780-9336-326666101847/versions/1) as `server.js`, `ui.js`, `unit_tests.json`.
+  Apply [blokus-v1-player-repair.patch](blokus-v1-player-repair.patch). Allow passing only when the active player has no legal placement.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Player report repairs
 
 - **Oicho-Kabu v2.** Export [version 1](https://buildplay.fun/games/0dc18390-231c-40cf-90e3-4703bd0d0be6/versions/1) as `server.js`, `ui.js`, `unit_tests.json`.
