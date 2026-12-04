@@ -21,8 +21,48 @@ TEXT = {
     "stars_take": ("Take {n}", "Tomar {n}", "Prendre {n}", "{n} nehmen", "Pegar {n}", "取走 {n} 个", "{n} लें", "خذ {n}"),
 }
 
+STAR_COUNT_TEXT = {
+    "stars_progress": ("{count} of {total} stars", "{count} de {total} estrellas", "{count} étoiles sur {total}", "{count} von {total} Sternen", "{count} de {total} estrelas", "{count} / {total} 颗星", "{total} में से {count} तारे", "{count} من {total} نجوم"),
+    "stars_add": ("Add a star", "Añadir una estrella", "Ajouter une étoile", "Stern hinzufügen", "Adicionar uma estrela", "添加一颗星", "एक तारा जोड़ें", "أضف نجمة"),
+    "stars_turn": ("Your turn", "Tu turno", "À vous de jouer", "Du bist am Zug", "Sua vez", "轮到你了", "आपकी बारी", "دورك"),
+    "stars_watch": ("Player’s turn", "Turno del jugador", "Tour du joueur", "Der Spieler ist am Zug", "Vez do jogador", "玩家回合", "खिलाड़ी की बारी", "دور اللاعب"),
+    "stars_replay": ("Replay", "Repetición", "Relecture", "Wiederholung", "Repetição", "回放", "रीप्ले", "إعادة العرض"),
+    "stars_won": ("Goal reached!", "¡Meta alcanzada!", "Objectif atteint !", "Ziel erreicht!", "Meta alcançada!", "目标达成！", "लक्ष्य पूरा!", "تحقق الهدف!"),
+    "stars_ended": ("Match ended", "Partida terminada", "Partie terminée", "Partie beendet", "Partida encerrada", "对局已结束", "खेल समाप्त", "انتهت المباراة"),
+}
+
+
+def rebuild_star_count(package):
+    english = package["declarative_ui"]["strings"]
+    # Keep the existing title and authoritative error strings in every locale.
+    keep = ("title", "server_illegal_move", "server_not_your_turn")
+    for i, locale in enumerate(LOCALES):
+        strings = english if locale == "en" else package["translations"][locale]["client_strings"]
+        selected = {key: strings[key] for key in keep}
+        selected.update({key: versions[i] for key, versions in STAR_COUNT_TEXT.items()})
+        strings.clear()
+        strings.update(selected)
+    source = (PACKAGES / "star_count_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": 360, "height": 160},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 360, "height": 160,
+             "color": "#242c48", "line_color": "#242c48"},
+        ],
+        "piece_types": {
+            "full": {**piece("circle", 52, "#eac275", "#312a47"), "font_size": 32},
+            "empty": {**piece("circle", 52, "#3d4968", "#d0d8ea"), "font_size": 32},
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+    }
+
 
 def rebuild(kind, package, source):
+    if kind == "star_count":
+        rebuild_star_count(package)
+        return
     game = GAMES[kind]
     height = 316 if game["total"] > 5 else 234
     english = package["declarative_ui"]["strings"]

@@ -7987,3 +7987,17 @@ Either player can cut any standing branch. Disconnected branches fall and the
 last cut wins. The fixed 28-branch garden uses numbered cut markers and shows
 which branches the most recent turn removed.
 [Thomas S. Ferguson, Green Hackenbush](https://imath.nku.edu/course/files/impartialGamesFerguson.pdf#page=40)
+
+### Star Count v2
+
+Export [pinned v1](https://buildplay.fun/games/ef49f110-b884-46e5-ba99-6947b10bd290/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON and one final
+LF per file. Apply [star-count-v1.patch](star-count-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/star_count.json) with
+`python3 tools/build_archived_stars_games.py star_count`.
+
+BuildPlay's solo counting game adds one star per move and wins at five.
+The compact board names the action, distinguishes empty and collected stars by
+shape and color, and reports whether the match ended before reaching the goal.
