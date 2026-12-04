@@ -6712,3 +6712,15 @@ documents a comparable either-or guessing game. BuildPlay keeps its own
 guess or per miss for the subject. The board shows the answering and guessing
 turns, exposes both choices together, and reveals the answer and round
 points. The outcome names all players sharing first place.
+
+### Age of Steam v2
+
+Export [pinned v1](https://buildplay.fun/games/8f17c01a-5462-4f18-842f-0e7cf1911310/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or `assets`,
+`translations.json` without synthesized English, `tutorial.json` with
+`text` and `html`, and `ui-instructions.txt` from `game_ui_rules`. Export
+`unit_tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/6b89691830f239958bf79924696a71379503c349/games/declarative/age_of_steam.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[age-of-steam-v1.patch](age-of-steam-v1.patch) with `patch -p1`. The
+[authoring package](../declarative/age_of_steam.json) includes the resulting
+board, rules, approved examples and translations.
