@@ -7165,3 +7165,20 @@ the defender. Only the losing side loses a unit. Surviving defenders return to
 reserve after a capture. The map shows legal routes, turn and combat feedback,
 and final standings. [GMT Games' full rules](https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/nnhis/HIS_RULES_2023-Final.pdf)
 describe the publisher's card-driven campaign and power-specific victory rules.
+
+### Spellbinder v2
+
+Export [pinned v1](https://buildplay.fun/games/8c060385-1b74-4865-a152-4e2b5ae49f09/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+English, `rules.txt` from `game_logic_rules`, and `ui_instructions.txt` from
+`game_ui_rules`. Use sorted two-space UTF-8 JSON and one trailing LF per file.
+Apply [spellbinder-v1.patch](spellbinder-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [authoring package](../declarative/spellbinder.json) with
+`python3 tools/build_archived_table_sheets.py spellbinder`.
+
+BuildPlay's short duel starts both wizards at six health and ends at zero
+health or after 16 rounds. Its two-palm Shield blocks all incoming damage.
+The board explains gesture selection, reveals the spells and damage for
+each wizard, and shows whether a knockout or the round limit decided the duel.
+[Richard Bartle's notes](https://mud.co.uk/richard/spellbnd.htm) link to the
+[original Waving Hands rules](https://www.andrew.cmu.edu/user/gc00/reviews/spellcaster.html).

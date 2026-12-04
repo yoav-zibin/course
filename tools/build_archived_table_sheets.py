@@ -15,6 +15,8 @@ def piece(shape, width, height, color, **text):
 def rebuild(package, kind, source):
     if kind == "yahtzee":
         return rebuild_yahtzee(package, source)
+    if kind == "spellbinder":
+        return rebuild_spellbinder(package, source)
     dice = kind == "orchard"
     height = {"orchard": 619, "nain_jaune": 640}.get(kind, 565)
     strings = package["declarative_ui"]["strings"]
@@ -59,6 +61,30 @@ def rebuild(package, kind, source):
     }
 
 
+def rebuild_spellbinder(package, source):
+    width, height = 440, 630
+    strings = package["declarative_ui"]["strings"]
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width,
+             "height": height, "color": "#1b3037", "line_color": "#1b3037"},
+            {"id": "first_wizard", "kind": "zone", "x": 12, "y": 108,
+             "width": 204, "height": 218, "color": "#29444b", "line_color": "#607374"},
+            {"id": "second_wizard", "kind": "zone", "x": 224, "y": 108,
+             "width": 204, "height": 218, "color": "#29444b", "line_color": "#607374"},
+        ],
+        "piece_types": {
+            "gesture": piece("rect", 58, 58, "#e9e5d7", font_size=34, text_color="#263b46"),
+            "selected": piece("rect", 58, 58, "#f5c370", font_size=34, text_color="#263b46"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild_yahtzee(package, source):
     width, height = 620, 678
     strings = package["declarative_ui"]["strings"]
@@ -95,6 +121,7 @@ if __name__ == "__main__":
         filename = {
             "orchard": "archived_dice_sheets_ui.js",
             "yahtzee": "yahtzee_ui.js",
+            "spellbinder": "spellbinder_ui.js",
             "nain_jaune": "nain_jaune_ui.js",
         }.get(kind, "archived_hand_tables_ui.js")
         source = (PACKAGES / filename).read_text(encoding="utf-8")
