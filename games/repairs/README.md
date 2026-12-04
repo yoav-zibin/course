@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Cluedo v2
+
+Export [pinned v1](https://buildplay.fun/games/6621df9a-21f8-4861-975d-d28d88cdf1a4/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/54bcd8d/games/declarative/cluedo.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[cluedo-v1.patch](cluedo-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/cluedo.json) with
+`python3 tools/build_archived_investigations.py cluedo`.
+
+The [Parker Brothers rules](https://www.hasbro.com/common/instruct/clue_%282002%29.pdf)
+describe clockwise refutation and private evidence. [Hasbro’s two-player rules](https://www.hasbro.com/common/documents/dad2885d1c4311ddbd0b0800200c9a66/2BFAEC9E5056900B102C3859E9AC6332.pdf#page=5)
+use four reserve cards. BuildPlay retains a full deal for two to four players,
+a nine-room ring with automatic rolls, automatic refutation, elimination and
+last-player-standing wins, and a 60-turn draw. The board shows legal rooms,
+turn and phase, private evidence, and the final solution. Other viewers cannot
+see unfinished picks.
+
 ### Trente et Quarante v2
 
 Export [pinned v1](https://buildplay.fun/games/af5cdc68-ca1e-4349-97c0-97d5cf79ab35/versions/1)
