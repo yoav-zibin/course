@@ -62,7 +62,7 @@ def main():
     args = parser.parse_args()
     source = (PACKAGES / "archived_guess_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
-        if kind in {"bagels", "bulls_and_cows_duel", "mini_mastermind"}:
+        if kind in {"bagels", "bulls_and_cows_duel", "mini_mastermind", "ultimate_mastermind"}:
             print(f"{kind} uses the presentation in its own package.")
             continue
         path = PACKAGES / f"{kind}.json"

@@ -6818,3 +6818,21 @@ the discard-to-reveal and final-turn variants. This release keeps the
 two-player, single-hole format with public draws. It reports tied scores as
 a draw, recycles the stock only on a stock draw, and shows legal actions,
 the last move, the final turn, and column scores on a more compact table.
+
+### Ultimate Mastermind v2
+
+Export [pinned v1](https://buildplay.fun/games/6a6c8733-aded-4a8f-96fd-1b31b81e99cc/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `tutorial.json` with its HTML
+and text, and `rules.txt` and `ui_instructions.txt` from `game_logic_rules` and
+`game_ui_rules`. Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [ultimate-mastermind-v1.patch](ultimate-mastermind-v1.patch) with
+`patch -p1`. The [authoring package](../declarative/ultimate_mastermind.json)
+includes the same fields.
+
+The [Pressman rulebook](https://www.exodusbooks.com/Samples/Games/44824Sample.pdf)
+uses five positions and eight colors. BuildPlay keeps its six-position shared-code
+race for one to four players. The board puts the draft above the history, shows
+the two feedback counts on every row, and reveals the solution at the end.
+Opening computer and random moves skip all six draws used to generate the code
+because setup and the first move share a seed.
