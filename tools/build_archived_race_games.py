@@ -8,6 +8,11 @@ GAMES = {"acey_deucey": 24, "nard": 24, "sugoroku": 24, "tabula": 24, "trictrac"
 
 
 def rebuild(kind, package, source):
+    if kind == "acey_deucey":
+        ui = package["declarative_ui"]
+        board = (PACKAGES / "acey_deucey_ui.js").read_text(encoding="utf-8")
+        ui["ui_code"] = f"const WORDS = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + board
+        return
     if kind == "tabula":
         ui = package["declarative_ui"]
         tabula_source = (PACKAGES / "tabula_ui.js").read_text(encoding="utf-8")

@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Acey-Deucey v2
+
+Export [pinned v1](https://buildplay.fun/games/aff5669e-5e38-49f4-b59f-208f1c74034f/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export the published instructions as `ui_instructions.txt` and the translations
+without synthesized English as `translations.json`. Take `unit_tests.json`
+from the v1 authoring package. Use sorted two-space UTF-8 JSON, LF line
+endings, and one final LF per file. Apply [acey-deucey-v1.patch](acey-deucey-v1.patch)
+with `patch -p1 --fuzz=0`. Rebuild the checked-in presentation with
+`python3 tools/build_archived_race_games.py acey_deucey`.
+
+[Backgammon Galore's American rules](https://www.bkgm.com/variants/AceyDeucey-American.html)
+document off-board entry, the 1–2 bonus, bar priority, and bearing off.
+BuildPlay retains its automatic turn rolls and 240-step draw. The board
+explains each phase, marks playable sources and destinations, and retains the
+last checker move and hit for both players and replay.
+
 ### Trex v3
 
 Export [pinned v2](https://buildplay.fun/games/77524a32-8381-4b28-9500-43a4d28d763c/versions/2)
