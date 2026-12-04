@@ -9292,3 +9292,23 @@ scores, reserves, the last action, and the final result. The rules text
 describes the existing battle losses and ties. GMT's
 [second-edition rulebook](https://gmtwebsiteassets.s3-us-west-2.amazonaws.com/FallingSky/FS_Rules_2018.pdf)
 covers faction-specific victory conditions, card-driven eligibility, and Winter checks.
+
+### Jass v2
+
+Export [pinned v1](https://buildplay.fun/games/5dcd0df8-3003-43d0-9e55-1ff09a27ea2f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`. Export
+`unit_tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/57ff8d41851b811eef81bbacea0c1decc706b7d3/games/declarative/jass.json).
+Use sorted two-space UTF-8 JSON, LF endings, and one final LF per file. Apply
+[jass-v1.patch](jass-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/jass.json) with
+`python3 tools/build_archived_trick_games.py jass`.
+
+BuildPlay keeps its four-seat, one-deal partnership format with a mandatory
+choice among four trump suits and 157 points on offer. Card rank, legal
+trumping, undertrumping and the lone trump Jack exception follow the
+[Swisslos championship rules, sections 2.03–2.05](https://static.swisslos.ch/media/en/swisslos/jass/ssm/official-rules-swiss-schieber-championship.pdf#page=2).
+The table shows partners together, makes legal cards directly tappable, and
+shows the last trick's cards, winner and points before the next lead and at
+the end of the deal.
