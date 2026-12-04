@@ -7038,3 +7038,20 @@ The updated quiz clarifies the caterpillar and boiling-water questions and
 accepts customary Celsius notation. The board gives more room to the
 question, highlights the active player and keeps the human's answer
 feedback visible after computer turns.
+
+### Sueca v2
+
+Export [pinned v1](https://buildplay.fun/games/8661849e-934e-4325-ba7f-64f4e8a008e8/versions/1)
+as `ui.js`, `presentation.json` with the remaining declarative UI fields,
+`translations.json` without synthesized English, and `ui_instructions.txt` from
+`game_ui_rules`. Use sorted two-space UTF-8 JSON and a trailing LF in each
+file. Apply [sueca-v1.patch](sueca-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/sueca.json) embeds the
+[table reducer](../declarative/sueca_ui.js) after its English strings.
+
+BuildPlay uses opposite partnerships, a 40-card deck, the dealer’s last
+card as trump, and a four-game-point target. A 60–60 deal awards no points.
+A sweep of all ten tricks ends the match. The table gives each legal card
+a centered tap zone and shows team scores, the led suit, and the last trick
+and deal results. [Azambuja tournament rules](https://www.cm-azambuja.pt/images/pdfs/Desporto/2025/Regulamento%20Sueca%202025%20concelhio.pdf)
+· [Suecaria rules](https://suecaria.com/sueca/regras)
