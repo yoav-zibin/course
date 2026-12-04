@@ -6,7 +6,7 @@ import re
 from build_archived_abstract_games import PACKAGES
 
 GAMES = {
-    "dead_mans_draw": ("#322925", "#4b3630", 657),
+    "dead_mans_draw": ("#322925", "#4b3630", 678),
     "balloon_cup": ("#25374d", "#344e67", 692),
     "hanamikoji": ("#3c293a", "#543c51", 794),
     "sea_salt_and_paper": ("#203b49", "#335463", 665),
@@ -61,6 +61,14 @@ def rebuild(package, kind, source):
     strings = package["declarative_ui"]["strings"]
     width = 680
     field_x, field_y, field_height = 12, 145, 304
+    if kind == "dead_mans_draw":
+        source = (PACKAGES / "dead_mans_draw_ui.js").read_text(encoding="utf-8")
+        types.update({
+            "bank_card": tile(52, 46, COLORS["parchment"], 25),
+            "legal_choice": tile(118, 42, "#9ccfbe", 16),
+            "bust_choice": tile(118, 42, "#f0bb9e", 16),
+        })
+        field_y, field_height = 229, 412
     if kind == "hanamikoji":
         width = 470
         field_x, field_y, field_height = 10, 172, 168
@@ -77,8 +85,8 @@ def rebuild(package, kind, source):
              "color": field, "line_color": "#998776"},
         ],
         "piece_types": types, "strings": strings,
-        "ui_code": f"const BOARD = {json.dumps(board)};\n"
-                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "ui_code": ("" if kind == "dead_mans_draw" else f"const BOARD = {json.dumps(board)};\n")
+                   + f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
     }
 
 

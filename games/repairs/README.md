@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dead Man's Draw v2
+
+Export [pinned v1](https://buildplay.fun/games/62779de1-98dc-4497-95dd-ffa0cbbe1364/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`. Export
+`unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/e7e86bd79341730dc285aac6111202c2f1870876/games/declarative/dead_mans_draw.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[dead-mans-draw-v1.patch](dead-mans-draw-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the presentation with `python3 tools/build_archived_tactical_cards.py dead_mans_draw`.
+
+The two-player variant keeps the trait cards out. The Chest-and-Key bonus
+shuffles the discard pile before drawing. The board highlights mandatory
+card choices, marks choices that cause a bust, and shows each bank's points
+and card count. [Mayday Games rulebook](https://cdn.shopify.com/s/files/1/1098/0948/files/DMD_Rulebook.pdf?14247438916855222815=)
+
 ### Hangman, Oh Hell!, Bid Euchre
 
 - **Hangman v3.** Export [version 2](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/2) as `ui.js`.
