@@ -8173,3 +8173,22 @@ BuildPlay uses [Lichess-style Antichess](https://lichess.org/variant/antichess)
 with a 300-half-move draw cap. The board marks eligible pieces and captures,
 centers tap and drag destinations on the squares, names promotion choices,
 and shows piece counts, the last move and the reason play ended.
+
+### Ra v2
+
+Export [pinned v1](https://buildplay.fun/games/bdfc9d98-a3a4-4869-b118-37fd0858c769/versions/1)
+as verbatim `server.js` and `ui.js`, and export the remaining UI fields as
+`presentation.json`. Export `rules.txt` and `ui_instructions.txt` from the
+published game text, `translations.json` without synthesized English, and
+`unit_tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/e3608e0ecbdc67b96c649df551ed006165614f16/games/declarative/ra.json).
+Write sorted two-space UTF-8 JSON and a final LF. Apply
+[ra-v1.patch](ra-v1.patch) with `patch -p1 --fuzz=0`. The updated
+[authoring package](../declarative/ra.json) uses [ra_ui.js](../declarative/ra_ui.js).
+
+BuildPlay seats two to four players and plays four lots per epoch over
+three epochs. Each lot holds up to three tiles. Each player makes one
+bid or passes, and the earliest bid breaks ties. The board shows the
+leading bid, auction result, tile counts and epoch scoring. The rules
+offer one bid action per distinct value while retaining duplicate disks.
+[25th Century Games rules](https://bghub.org/r/ra.pdf) ·
+[Asmodee rulebook](https://images-cdn.asmodee.us/filer_public/4b/69/4b694353-dfc0-47c1-aca1-68c18597145a/kn27_ra_rulebook_eng.pdf)

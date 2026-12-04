@@ -25,8 +25,72 @@ TEXT = {
 }
 
 
+RA_TEXT = {
+    "scores": ("Scores", "Puntos", "Scores", "Punkte", "Pontos", "分数", "अंक", "النقاط"),
+    "draw_turn": ("{name} · Build the lot", "{name} · Forma el lote", "{name} · Former le lot",
+                  "{name} · Los bilden", "{name} · Monte o lote", "{name} · 组建竞拍品",
+                  "{name} · लॉट बनाएँ", "{name} · كوّن المجموعة"),
+    "bid_turn": ("{name} · Bid or pass", "{name} · Puja o pasa", "{name} · Enchérir ou passer",
+                 "{name} · Bieten oder passen", "{name} · Dê um lance ou passe", "{name} · 出价或跳过",
+                 "{name} · बोली लगाएँ या पास करें", "{name} · زايد أو مرّر"),
+    "lot_number": ("Lot {n} of 4", "Lote {n} de 4", "Lot {n} sur 4", "Los {n} von 4",
+                   "Lote {n} de 4", "第 {n} / 4 批", "लॉट {n} / 4", "المجموعة {n} من 4"),
+    "hand_suns": ("Your suns: {suns}", "Tus soles: {suns}", "Vos soleils : {suns}", "Deine Sonnen: {suns}",
+                  "Seus sóis: {suns}", "你的太阳牌：{suns}", "आपके सूरज: {suns}", "ألواح شمسك: {suns}"),
+    "drew_tile": ("{name} drew {tile}", "{name} roba: {tile}", "{name} pioche : {tile}",
+                  "{name} zieht: {tile}", "{name} comprou: {tile}", "{name} 抽到{tile}",
+                  "{name} ने {tile} खींचा", "{name} سحب: {tile}"),
+    "last_call": ("{name} called the auction", "{name} abre la subasta", "{name} lance l’enchère",
+                  "{name} ruft die Auktion aus", "{name} abriu o leilão", "{name} 发起竞拍",
+                  "{name} ने नीलामी बुलाई", "{name} بدأ المزاد"),
+    "last_bid": ("{name} bid {n}", "{name} puja {n}", "{name} enchérit à {n}", "{name} bietet {n}",
+                 "{name} ofertou {n}", "{name} 出价 {n}", "{name} ने {n} की बोली लगाई", "{name} زايد بـ{n}"),
+    "last_pass": ("{name} passed", "{name} pasa", "{name} passe", "{name} passt",
+                  "{name} passou", "{name} 跳过", "{name} ने पास किया", "{name} مرّر"),
+    "leading_bid": ("Leading bid: {name} · {n}", "Mejor puja: {name} · {n}", "Meilleure offre : {name} · {n}",
+                    "Höchstgebot: {name} · {n}", "Maior lance: {name} · {n}", "领先出价：{name} · {n}",
+                    "सबसे ऊँची बोली: {name} · {n}", "أعلى مزايدة: {name} · {n}"),
+    "no_bid": ("No bids yet", "Aún sin pujas", "Aucune offre", "Noch kein Gebot", "Sem lances",
+               "暂无出价", "अभी कोई बोली नहीं", "لا مزايدات بعد"),
+    "lot_won": ("{name} won the lot with {n}", "{name} gana el lote con {n}", "{name} remporte le lot à {n}",
+                "{name} gewinnt das Los mit {n}", "{name} ganhou o lote com {n}", "{name} 以 {n} 赢得竞拍品",
+                "{name} ने {n} से लॉट जीता", "{name} فاز بالمجموعة بـ{n}"),
+    "lot_discarded": ("All passed · Lot discarded", "Todos pasan · Lote descartado", "Tous passent · Lot défaussé",
+                      "Alle passen · Los verfällt", "Todos passaram · Lote descartado", "所有人跳过 · 竞拍品已弃置",
+                      "सबने पास किया · लॉट हटाया गया", "مرّر الجميع · استُبعدت المجموعة"),
+    "score_change": ("Epoch scored", "Época puntuada", "Époque décomptée", "Epoche gewertet",
+                     "Época pontuada", "时代已计分", "युग के अंक जुड़ गए", "حُسبت نقاط العصر"),
+}
+
+
+def rebuild_ra(package):
+    english = package["declarative_ui"]["strings"]
+    for i, locale in enumerate(LOCALES):
+        strings = english if i == 0 else package["translations"][locale]["client_strings"]
+        strings.update({key: values[i] for key, values in RA_TEXT.items()})
+        strings["offer_amount"] = TEXT["offer_amount"][i]
+    palette = {"monument": "#eed09a", "pharaoh": "#eaa5aa", "flood": "#a9d2d9", "god": "#d9bde3"}
+    package["declarative_ui"] = {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 420, "height": 438},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": 420, "height": 438,
+                    "color": "#30434f", "line_color": "#778477"}],
+        "piece_types": {
+            kind: {**piece("rect", 50, color), "width": 108, "font_size": 29}
+            for kind, color in palette.items()
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n"
+                   + (PACKAGES / "ra_ui.js").read_text(encoding="utf-8"),
+    }
+
+
 def rebuild(package,mode,reducer):
-    height={"ra":580,"art":540,"medina":631,"acquire":686}[mode]
+    if mode == "ra":
+        rebuild_ra(package)
+        return
+    height={"art":540,"medina":631,"acquire":686}[mode]
     english=package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
         strings=english if i==0 else package["translations"][locale]["client_strings"]
