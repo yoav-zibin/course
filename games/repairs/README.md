@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Ristikontra v2
+
+Export [pinned v1](https://buildplay.fun/games/24c6d58d-22e0-40dd-80b1-4cefd958a872/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export the translations without synthesized English as `translations.json`,
+the stored examples and schemas as `unit_tests.json`, and the published rules
+and instructions as `rules.txt` and `ui_instructions.txt`. Use sorted two-space
+UTF-8 JSON and a final LF per file. Apply
+[ristikontra-v1.patch](ristikontra-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/ristikontra.json) with
+`python3 tools/build_archived_trick_games.py ristikontra`.
+
+BuildPlay uses one four-player deal with fixed partnerships. The team with
+more card points wins and 60–60 draws. [Pagat](https://www.pagat.com/sedma/ristikontra.html)
+documents the traditional matching-rank tricks, blind stock play,
+consecutive-lead rule, and multi-deal scoring. The compact table shows each
+partnership's score, the lead rank, the last trick's points, and the winning
+team. The rules engine retains the completed trick for the table and replay.
+
 ### War (Flip Duel) v2
 
 Export the [pinned v1](https://buildplay.fun/games/03da8e97-eadc-4e72-8f6c-2a2d4f70b184/versions/1)
