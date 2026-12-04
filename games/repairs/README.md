@@ -10222,3 +10222,23 @@ capture, defender-wins-ties, and nine-actions-per-player rules govern play.
 and its [draft rules](https://gmtwebsiteassets.s3.us-west-2.amazonaws.com/AHouseDivided/AHD3_Rules.pdf)
 describe the published campaign used as a reference. BuildPlay uses its own
 compact map, combat and scoring.
+
+### Spyfall v2
+
+Export [pinned v1](https://buildplay.fun/games/8bdbfc0a-5e65-4431-893a-66d01ded7df4/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON and one final LF
+per file. Apply [the repair](spyfall-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/spyfall.json) with
+`python3 tools/build_archived_roles.py spyfall`.
+
+BuildPlay uses two one-word hint rounds for three or four players, a
+unique plurality to catch the spy, and an optional guess on the spy's
+voting turn. The [Hobby World/Cryptozoic rulebook](https://cdn.1j1ju.com/medias/99/c4/5e-spyfall-rulebook.pdf)
+describes the tabletop version's timed questions and unanimous accusations.
+
+The board retains both rounds of hints and shows the turn, vote tally,
+and reason the round ended, then reveals the spy and location. Players
+confirm their vote or guess before sending it. Hints must be a single
+word and guesses can use the localized list of locations.

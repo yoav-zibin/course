@@ -16,6 +16,9 @@ TEXT={
 
 
 def rebuild(package,mode,source):
+    if mode == "spyfall":
+        rebuild_spyfall(package)
+        return
     if mode == "resistance":
         rebuild_resistance(package)
         return
@@ -44,6 +47,26 @@ def rebuild(package,mode,source):
         "ui_code":f"const BOARD = {json.dumps({'mode':mode})};\n"
                   f"const WORDS = {json.dumps(english,ensure_ascii=False)};\n\n"+source,
     }
+
+
+def rebuild_spyfall(package):
+    spec = package["declarative_ui"]
+    location_line = next(line for line in package["server_code"].splitlines()
+                         if line.startswith("const LOCATIONS = "))
+    spec.update(
+        viewport={"width": 460, "height": 474, "camera_enabled": False},
+        boards=[{"id": "main", "kind": "free", "x": 0, "y": 0,
+                 "width": 460, "height": 474, "color": "#182839"}],
+        piece_types={
+            "row": resistance_piece(424, 63, "#253a4e"),
+            "current": resistance_piece(424, 63, "#394e62"),
+            "chosen": resistance_piece(424, 63, "#26564f"),
+            "place": resistance_piece(206, 52, "#314c65"),
+            "place_selected": resistance_piece(206, 52, "#265d53"),
+        },
+        ui_code=f"{location_line}\nconst WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n"
+                + (PACKAGES / "spyfall_ui.js").read_text(encoding="utf-8"),
+    )
 
 
 def rebuild_resistance(package):
