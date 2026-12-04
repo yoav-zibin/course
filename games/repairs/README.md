@@ -8147,3 +8147,12 @@ legal selections, capture hints, check, the last move and the ending reason.
 The rules engine lists each destination once when both paths around the ring
 are open. [British Chess Variants Society](https://www.jsbeasley.co.uk/vchess/vc31.pdf#page=1) ·
 [FIDE Laws of Chess](https://handbook.fide.com/chapter/e012023)
+
+### Circular Chess v3
+
+Export `ui.js` and `presentation.json` from
+[pinned v2](https://buildplay.fun/games/6db36315-8263-4e9c-85f2-410da698bb59/versions/2)
+as above. Apply [circular-chess-v2.patch](circular-chess-v2.patch) with
+`patch -p1 --fuzz=0`. The highlighted move and capture markers are now the
+artwork on full-size targets, so the web renderer exposes the same targets to
+touch, mouse and keyboard controls.
