@@ -6973,3 +6973,25 @@ side is blocked, and a 60-move limit with a five-capture threshold.
 Both segments of a jump now follow board lines. Positional endings take
 precedence over the limit tally. The board highlights legal pieces and
 landing points, distinguishes jumps, and shows the previous move and result.
+
+### Biriba v3
+
+Export [pinned v2](https://buildplay.fun/games/0724bf6d-aa80-4dcb-a94d-c1492c9476c4/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Export `unit_tests.json` from the v1 authoring package and apply
+[`biriba-v1-rules.patch`](biriba-v1-rules.patch) to that file to reconstruct
+the v2 examples. Use sorted two-space UTF-8 JSON and a trailing LF for each
+file. Apply [`biriba-v2.patch`](biriba-v2.patch) with `patch -p1`.
+The [current authoring package](../declarative/biriba.json) embeds the
+localization table before the [game UI source](../declarative/biriba_ui.js).
+
+BuildPlay retains its two-player, single-deal variant, including full-pile
+pickup, the 11-card reserve without a prerequisite biriba, and draws when
+the empty stock is chosen or the deal reaches 100 actions. The last hand
+can only be emptied with a seven-card meld. The table shows phase, legal
+draw and card actions, pile counts, public move feedback, and the result.
+[Pagat](https://www.pagat.com/rummy/biriba.html) and
+[Jawaker](https://blog.jawaker.com/en/biriba-rules-en/) describe the base
+rules and variants.
