@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Word Chain v2
+
+Export [pinned v1](https://buildplay.fun/games/779526ec-6017-4665-9161-8162710e9e47/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Write sorted two-space
+UTF-8 JSON and end each file with LF. Apply
+[word-chain-v1.patch](word-chain-v1.patch) with `patch -p1 --fuzz=0`.
+The complete authoring package is [word_chain.json](../declarative/word_chain.json).
+
+The board shows the required starting letter, playable tiles, draw and
+pass guidance, the last action, and the reason the match ended. It fits
+all tiles in one view. BuildPlay uses 25 directed A–E tiles, five per
+player to start, and a single draw that ends the turn. Fewest tiles
+wins when everyone passes, with equal lowest hands tying.
+[British Council word-chain activity](https://www.britishcouncil.com.sn/sites/default/files/k177_toolkit_for_english_connects_final_web.pdf#page=20)
+· [Draw Dominoes variants](https://www.pagat.com/domino/line/draw.html)
+
 ### Hungarian Tarokk v3
 
 Export [pinned v2](https://buildplay.fun/games/47dd71a8-15be-4640-af59-adbf27621214/versions/2)

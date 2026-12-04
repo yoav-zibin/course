@@ -2775,234 +2775,20 @@
         "height": 599,
         "color": "#192038",
         "line_color": "#192038"
-      },
-      {
-        "id": "body",
-        "kind": "zone",
-        "x": 13,
-        "y": 143,
-        "width": 594,
-        "height": 443,
-        "color": "#343755",
-        "line_color": "#343755"
       }
     ],
     "piece_types": {
-      "tile_1_0": {
+      "chain_tile": {
+        "color": "#e7e8f3",
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#f3ede1"
+        "width": 134,
+        "height": 58
       },
-      "tile_1_1": {
+      "chain_playable": {
+        "color": "#ffe09c",
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_1_2": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_1_3": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_1_4": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_1_5": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_1_6": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_1_7": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_1_8": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_2_0": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_2_1": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_2_2": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_2_3": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_2_4": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_2_5": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_2_6": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_2_7": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_2_8": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_3_0": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_3_1": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_3_2": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_3_3": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_3_4": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_3_5": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_3_6": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_3_7": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_3_8": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_4_0": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_4_1": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_4_2": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_4_3": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_4_4": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_4_5": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_4_6": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_4_7": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_4_8": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#acb6c6"
+        "width": 134,
+        "height": 58
       }
     },
     "strings": {
@@ -3030,9 +2816,24 @@
       "panel_previous": "Previous page",
       "panel_next": "Next page",
       "panel_select": "Choose this option",
-      "panel_team_wins": "{names} win together!"
+      "panel_team_wins": "{names} win together!",
+      "chain_your_turn": "Your turn",
+      "chain_turn": "{name} to move",
+      "play_hint": "Tap a highlighted tile starting with {letter}.",
+      "draw_hint": "No match. Draw one tile to end your turn.",
+      "pass_hint": "No match and the pile is empty. Pass your turn.",
+      "last_play": "{name} played {tile}.",
+      "last_draw": "{name} drew a tile.",
+      "last_pass": "{name} passed.",
+      "blocked_ending": "Everyone passed. Fewest tiles left wins.",
+      "empty_ending": "The winner played their last tile.",
+      "tied_for_fewest": "Tie for fewest tiles",
+      "tile_count": "{name} · Tiles: {count}",
+      "next_letter": "Next tile starts with {letter}",
+      "play_tile": "Play {tile}",
+      "draw_one": "Draw one tile"
     },
-    "ui_code": "const BOARD = {\"height\": 599, \"max_cols\": 4, \"team\": false, \"palette\": \"indigo\"};\nconst WORDS = {\"title\": \"Word Chain\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_turn\": \"Your turn: tap a highlighted item or a button.\", \"waiting_for\": \"Waiting for {names}.\", \"over_wins\": \"{name} wins!\", \"over_draw\": \"It is a draw: {names}.\", \"over_none\": \"The match is over.\", \"player_plain\": \"{name}\", \"player_you\": \"{name} (you)\", \"player_score\": \"{name}: {score}\", \"player_you_score\": \"{name} (you): {score}\", \"draw\": \"Draw\", \"pass\": \"Pass\", \"cards_count\": \"{count} cards\", \"deck_count\": \"Draw pile: {count}\", \"chain_end\": \"Last tile in the chain\", \"your_tiles\": \"Your tiles\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"panel_previous\": \"Previous page\", \"panel_next\": \"Next page\", \"panel_select\": \"Choose this option\", \"panel_team_wins\": \"{names} win together!\"};\n\nconst MARGIN = 24;\nconst WIDTH = 620;\nconst BODY_WIDTH = WIDTH - 2 * MARGIN;\nconst START = 150;\nconst SEAT_COLORS = ['#f3cd8e', '#a9ded3', '#b5ccff', '#efd0fc', '#ffaeb1', '#d2e4a8'];\n\nfunction words(text, width) {\n  const lines = [];\n  let line = '';\n  for (const word of text.trim().split(/\\s+/u)) {\n    if (line && line.length + 1 + word.length > width) {\n      lines.push(line);\n      line = '';\n    }\n    const chunks = Array.from(word);\n    while (chunks.length > width) lines.push(chunks.splice(0, width).join(''));\n    const tail = chunks.join('');\n    if (tail) line = line ? line + ' ' + tail : tail;\n  }\n  if (line) lines.push(line);\n  return lines;\n}\n\nfunction plan(panels, text) {\n  const pages = [[]];\n  let y = START;\n  const add = row => {\n    const height = row.height;\n    if (y + height > BOARD.height - 25) {\n      pages.push([]);\n      y = START;\n    }\n    pages[pages.length - 1].push({...row, y});\n    y += height;\n  };\n  for (const panel of panels) {\n    if (!panel.items.length) continue;\n    if (panel.title) add({title: text(panel.title), height: 36});\n    const list = panel.kind === 'list' || panel.kind === 'text';\n    const longest = Math.max(...panel.items.map(item => text(item).length));\n    const columns = longest > 72 ? 1 : longest > 42 ? 2 : 4;\n    const cols = list ? 1 : panel.kind === 'grid' ? panel.cols || 4 : Math.min(columns, panel.items.length);\n    for (let i = 0; i < panel.items.length; i += cols) {\n      const items = panel.items.slice(i, i + cols);\n      const height = list ? Math.max(30, Math.min(5, words(text(items[0]), 55).length) * 20 + 10) : 77;\n      add({items, first: i, panel: panel.id, height, list, cols});\n    }\n    y += 14;\n  }\n  return pages;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (token, arg) => String(values[arg] ?? token));\n    const itemText = item => item.h ? '?' : item.k ? t(item.k, item.p) : String(item.t ?? '');\n    const names = state.players.map(player => {\n      const name = Array.from(player.name);\n      return name.length > 16 ? name.slice(0, 15).join('') + '…' : name.join('');\n    });\n    const turn = state.turn_of_player_indices || [];\n    const active = !view.over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const legal = active ? view.legal : [];\n    const pages = plan(view.panels, itemText);\n    const key = String(state.move_count ?? 0) + ':' + view.cur;\n    let page = Math.min(previous?.key === key ? previous.page : 0, pages.length - 1);\n    if (event?.type === 'tap') {\n      if (event.id === 'panel_previous') page = Math.max(0, page - 1);\n      if (event.id === 'panel_next') page = Math.min(pages.length - 1, page + 1);\n    }\n\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const control = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n    const label = (id, text, x, y, font_size, color = '#f2f1f6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const lines = (id, text, x, y, size, width, limit, color) => {\n      const wrapped = words(text, width);\n      if (wrapped.length > limit) wrapped[limit - 1] = wrapped[limit - 1].slice(0, width - 1) + '…';\n      wrapped.slice(0, limit).forEach((line, index) => label(id + '_' + index, line, x,\n        y + index * (size + 3), size, color));\n    };\n\n    lines('title', t('title'), MARGIN, 15, 25, 45, 2, '#fff3d9');\n    const done = view.over || state.status === 'over';\n    const winners = view.winners.map(seat => names[seat]).join(', ');\n    const status = state.replay ? t('replay', state.replay) :\n      done ? view.winners.length === 1 ? t('over_wins', {name: winners})\n        : view.winners.length > 1 && BOARD.team ? t('panel_team_wins', {names: winners})\n        : view.winners.length > 1 ? t('over_draw', {names: winners})\n        : t('over_none') :\n      active ? view.status ? itemText(view.status) : t('your_turn') :\n      t('waiting_for', {names: turn.map(seat => names[seat]).join(', ')});\n    lines('status', status, MARGIN, 74, 17, 57, 2, '#c7dfdc');\n    const slots = Math.min(3, view.n);\n    names.slice(0, view.n).forEach((name, seat) => {\n      const score = view.scores?.[seat];\n      const you = state.my_player_index === seat;\n      const content = score == null ? t(you ? 'player_you' : 'player_plain', {name}) :\n        t(you ? 'player_you_score' : 'player_score', {name, score});\n      lines('player_' + seat, content, MARGIN + (seat % slots) * BODY_WIDTH / slots,\n        115 + Math.floor(seat / slots) * 21, 14, slots === 3 ? 22 : 30, 1, SEAT_COLORS[seat % SEAT_COLORS.length]);\n    });\n    scene.paths.push({id: 'separator', points: [{x: MARGIN, y: START - 4}, {x: WIDTH - MARGIN, y: START - 4}],\n      width: 2, color: '#686a88'});\n\n    const attached = new Map();\n    legal.forEach((entry, index) => {\n      const location = entry.at?.join(':');\n      const name = itemText(entry);\n      if (location && !attached.has(location)) {\n        attached.set(location, {entry, index, name});\n      } else {\n        control('panel_action_' + index, name || t('panel_select'), entry.move);\n      }\n    });\n    pages[page].forEach((row, rowIndex) => {\n      if (row.title !== undefined) {\n        lines('section_' + rowIndex, row.title, MARGIN, row.y + 4, 19, 54, 1, '#f3cd8e');\n        return;\n      }\n      const width = BODY_WIDTH / row.cols;\n      row.items.forEach((item, offset) => {\n        const index = row.first + offset;\n        const id = 'item_' + rowIndex + '_' + offset;\n        const content = itemText(item);\n        const left = MARGIN + offset * width;\n        const position = {x: left + width / 2, y: row.y + row.height / 2};\n        const treatment = item.h ? 8 : Math.max(0, Math.min(7, item.c ?? 0));\n        if (row.list) {\n          lines(id, content, left + 8, row.y + 5, 17, 55, 5, '#dae6e9');\n        } else {\n          scene.pieces.push({id, type: 'tile_' + row.cols + '_' + treatment,\n            board: 'table', position, aria_label: content || undefined, actions: []});\n          const columns = Math.max(7, Math.floor((width - 16) / 8.7));\n          lines(id, content, left + 9, row.y + 12, 16, columns, 3, treatment === 7 ? '#fff3d9' : '#182231');\n        }\n        const action = attached.get(row.panel + ':' + index);\n        if (action) {\n          const target = 'panel_action_' + action.index;\n          const aria_label = action.name || content || t('panel_select');\n          scene.targets.push({id: target, board: 'table', position, aria_label,\n            color: '#f3cd8e', hit_area: {x: -(width - 8) / 2, y: -(row.height - 10) / 2,\n              width: width - 8, height: row.height - 10}});\n          moves.set(target, action.entry.move);\n        }\n      });\n    });\n    if (page > 0) control('panel_previous', t('panel_previous'));\n    if (page + 1 < pages.length) control('panel_next', t('panel_next'));\n\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, local_state: {key, page}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const WORDS = {\"title\": \"Word Chain\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_turn\": \"Your turn: tap a highlighted item or a button.\", \"waiting_for\": \"Waiting for {names}.\", \"over_wins\": \"{name} wins!\", \"over_draw\": \"It is a draw: {names}.\", \"over_none\": \"The match is over.\", \"player_plain\": \"{name}\", \"player_you\": \"{name} (you)\", \"player_score\": \"{name}: {score}\", \"player_you_score\": \"{name} (you): {score}\", \"draw\": \"Draw\", \"pass\": \"Pass\", \"cards_count\": \"{count} cards\", \"deck_count\": \"Draw pile: {count}\", \"chain_end\": \"Last tile in the chain\", \"your_tiles\": \"Your tiles\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"panel_previous\": \"Previous page\", \"panel_next\": \"Next page\", \"panel_select\": \"Choose this option\", \"panel_team_wins\": \"{names} win together!\", \"chain_your_turn\": \"Your turn\", \"chain_turn\": \"{name} to move\", \"play_hint\": \"Tap a highlighted tile starting with {letter}.\", \"draw_hint\": \"No match. Draw one tile to end your turn.\", \"pass_hint\": \"No match and the pile is empty. Pass your turn.\", \"last_play\": \"{name} played {tile}.\", \"last_draw\": \"{name} drew a tile.\", \"last_pass\": \"{name} passed.\", \"blocked_ending\": \"Everyone passed. Fewest tiles left wins.\", \"empty_ending\": \"The winner played their last tile.\", \"tied_for_fewest\": \"Tie for fewest tiles\", \"tile_count\": \"{name} · Tiles: {count}\", \"next_letter\": \"Next tile starts with {letter}\", \"play_tile\": \"Play {tile}\", \"draw_one\": \"Draw one tile\"};\n\nconst INK = '#f6f2ff';\nconst MUTED = '#c7c9df';\nconst GOLD = '#ffe09c';\nconst LEFT = 24;\nconst TILE_WIDTH = 134;\nconst TILE_HEIGHT = 58;\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const t = (key, values = {}) => (state.strings?.[key] ?? WORDS[key] ?? key)\n      .replace(/\\{(\\w+)\\}/g, (token, arg) => String(values[arg] ?? token));\n    const panels = view.panels || [];\n    const [top, deck] = panels.find(panel => panel.id === 'top')?.items || [];\n    const hand = panels.find(panel => panel.id === 'hand')?.items || [];\n    const names = (state.players || []).map(({name}) => {\n      const chars = Array.from(name);\n      return chars.length > 10 ? chars.slice(0, 9).join('') + '…' : name;\n    });\n    const nameAt = seat => names[seat];\n    const turn = state.turn_of_player_indices || [];\n    const done = view.over || state.status === 'over';\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      view.cur != null && state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const legal = active ? view.legal : [];\n    const playable = new Map(legal.filter(entry => entry.at?.[0] === 'hand')\n      .map(entry => [entry.at[1], entry.move]));\n    const fallback = legal.find(entry => entry.k === 'draw' || entry.k === 'pass');\n    const winners = (view.winners || []).map(nameAt);\n    const letter = top?.t?.split('→')[1];\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const actions = new Map();\n    const label = (id, text, x, y, font_size = 20, color = INK) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    function tile(text, x, y, move) {\n      const id = 'tile_' + text.replace('→', '_');\n      const position = {x, y};\n      scene.pieces.push({id, board: 'table', type: move ? 'chain_playable' : 'chain_tile',\n        position, aria_label: text, actions: []});\n      label(id + '_face', text, x - 36, y - 16, 27, '#182231');\n      if (move) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position, aria_label: t('play_tile', {tile: text}),\n          color: GOLD, hit_area: {x: -TILE_WIDTH / 2, y: -TILE_HEIGHT / 2,\n            width: TILE_WIDTH, height: TILE_HEIGHT}});\n        actions.set(target, move);\n      }\n    }\n\n    label('title', t('title'), LEFT, 12, 27);\n    const status = done ? winners.length === 1 ? t('over_wins', {name: winners[0]}) :\n      winners.length > 1 ? t('tied_for_fewest') : t('over_none') :\n      active ? t('chain_your_turn') : turn.length ? t('chain_turn', {name: nameAt(turn[0])}) :\n      t('waiting_platform');\n    label('status', status, LEFT, 47, 23, GOLD);\n    if (state.replay) {\n      label('guide', t('replay', state.replay), LEFT, 77, 18, MUTED);\n    } else if (done && view.last) {\n      label('guide', t(view.last.passed ? 'blocked_ending' : 'empty_ending'), LEFT, 77, 19);\n    } else if (active && letter) {\n      const prompt = fallback ? fallback.k === 'draw' ? 'draw_hint' : 'pass_hint' : 'play_hint';\n      label('guide', t(prompt, {letter}), LEFT, 77, 19);\n    }\n\n    const last = view.last;\n    if (last) {\n      const key = last.played ? 'last_play' : last.drew ? 'last_draw' : 'last_pass';\n      label('last_action', t(key, {name: nameAt(last.seat), tile: last.played}), LEFT, 104, 19, MUTED);\n    }\n    (view.scores || []).forEach((count, seat) => {\n      const you = (state.acting_for_player_index ?? state.my_player_index) === seat;\n      const seatName = t(you ? 'player_you' : 'player_plain', {name: nameAt(seat)});\n      const color = !done && seat === view.cur ? GOLD : INK;\n      label('player_' + seat, t('tile_count', {name: seatName, count}),\n        LEFT + (seat % 2) * 295, 132 + Math.floor(seat / 2) * 23, 16, color);\n    });\n\n    if (top) {\n      label('chain_label', t('chain_end'), LEFT, 183, 18, MUTED);\n      tile(top.t, 91, 229);\n      if (!done) label('required_letter', t('next_letter', {letter}), 178, 212, 24, GOLD);\n      label('pile', t(deck.k, deck.p), 178, 242, 20, INK);\n    }\n    if (hand.length) {\n      label('hand_label', t('your_tiles'), LEFT, 265, 20, MUTED);\n      hand.forEach((item, index) => tile(item.t,\n        91 + (index % 4) * 146, 316 + Math.floor(index / 4) * 61, playable.get(index)));\n    }\n    if (fallback) {\n      scene.controls.push({id: fallback.k, label: t(fallback.k === 'draw' ? 'draw_one' : 'pass'),\n        kind: 'button'});\n      actions.set(fallback.k, fallback.move);\n    }\n    const move = message.event?.type === 'tap' ? actions.get(message.event.id) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n",
     "motion": {
       "move_ms": 190,
       "turn_pause_ms": 0
@@ -3073,7 +2874,22 @@
         "panel_previous": "الصفحة السابقة",
         "panel_next": "الصفحة التالية",
         "panel_select": "اختر هذا الخيار",
-        "panel_team_wins": "فاز {names} معًا!"
+        "panel_team_wins": "فاز {names} معًا!",
+        "chain_your_turn": "دورك",
+        "chain_turn": "دور {name}",
+        "play_hint": "اضغط على قطعة مميزة تبدأ بالحرف {letter}.",
+        "draw_hint": "لا توجد قطعة مطابقة. اسحب قطعة واحدة لإنهاء دورك.",
+        "pass_hint": "لا توجد قطعة مطابقة وكومة السحب فارغة. تخطَّ دورك.",
+        "last_play": "لعب {name} القطعة {tile}.",
+        "last_draw": "سحب {name} قطعة.",
+        "last_pass": "تخطى {name} دوره.",
+        "blocked_ending": "تخطى الجميع أدوارهم. يفوز من تبقّى لديه أقل عدد من القطع.",
+        "empty_ending": "لعب الفائز آخر قطعة لديه.",
+        "tied_for_fewest": "تعادل في أقل عدد من القطع",
+        "tile_count": "{name} · القطع: {count}",
+        "next_letter": "القطعة التالية تبدأ بالحرف {letter}",
+        "play_tile": "العب {tile}",
+        "draw_one": "اسحب قطعة واحدة"
       }
     },
     "de": {
@@ -3110,7 +2926,22 @@
         "panel_previous": "Vorherige Seite",
         "panel_next": "Nächste Seite",
         "panel_select": "Diese Option wählen",
-        "panel_team_wins": "{names} gewinnen gemeinsam!"
+        "panel_team_wins": "{names} gewinnen gemeinsam!",
+        "chain_your_turn": "Du bist dran",
+        "chain_turn": "{name} ist dran",
+        "play_hint": "Tippe auf ein markiertes Plättchen mit {letter} am Anfang.",
+        "draw_hint": "Kein passendes Plättchen. Ziehe eines, um deinen Zug zu beenden.",
+        "pass_hint": "Kein passendes Plättchen und Stapel leer. Setze aus.",
+        "last_play": "{name} hat {tile} gelegt.",
+        "last_draw": "{name} hat ein Plättchen gezogen.",
+        "last_pass": "{name} hat ausgesetzt.",
+        "blocked_ending": "Alle haben ausgesetzt. Die wenigsten Plättchen gewinnen.",
+        "empty_ending": "Gewonnen durch Ablegen des letzten Plättchens.",
+        "tied_for_fewest": "Gleichstand bei den wenigsten Plättchen",
+        "tile_count": "{name} · Plättchen: {count}",
+        "next_letter": "Nächstes Plättchen beginnt mit {letter}",
+        "play_tile": "{tile} legen",
+        "draw_one": "Ein Plättchen ziehen"
       }
     },
     "es": {
@@ -3147,7 +2978,22 @@
         "panel_previous": "Página anterior",
         "panel_next": "Página siguiente",
         "panel_select": "Elegir esta opción",
-        "panel_team_wins": "¡{names} ganan juntos!"
+        "panel_team_wins": "¡{names} ganan juntos!",
+        "chain_your_turn": "Tu turno",
+        "chain_turn": "Turno de {name}",
+        "play_hint": "Toca una ficha resaltada que empiece por {letter}.",
+        "draw_hint": "No hay coincidencias. Roba una ficha para terminar tu turno.",
+        "pass_hint": "Ninguna ficha encaja y la pila está vacía. Pasa el turno.",
+        "last_play": "{name} jugó {tile}.",
+        "last_draw": "{name} robó una ficha.",
+        "last_pass": "{name} pasó.",
+        "blocked_ending": "Todos pasaron. Gana quien tenga menos fichas.",
+        "empty_ending": "El ganador jugó su última ficha.",
+        "tied_for_fewest": "Empate con menos fichas",
+        "tile_count": "{name} · Fichas: {count}",
+        "next_letter": "La próxima ficha empieza por {letter}",
+        "play_tile": "Jugar {tile}",
+        "draw_one": "Robar una ficha"
       }
     },
     "fr": {
@@ -3184,7 +3030,22 @@
         "panel_previous": "Page précédente",
         "panel_next": "Page suivante",
         "panel_select": "Choisir cette option",
-        "panel_team_wins": "{names} gagnent ensemble !"
+        "panel_team_wins": "{names} gagnent ensemble !",
+        "chain_your_turn": "À vous",
+        "chain_turn": "Au tour de {name}",
+        "play_hint": "Touchez une tuile surlignée qui commence par {letter}.",
+        "draw_hint": "Aucune tuile compatible. Piochez-en une pour finir votre tour.",
+        "pass_hint": "Aucune tuile compatible et la pioche est vide. Passez votre tour.",
+        "last_play": "{name} a joué {tile}.",
+        "last_draw": "{name} a pioché une tuile.",
+        "last_pass": "{name} a passé son tour.",
+        "blocked_ending": "Tout le monde a passé. Le moins de tuiles l’emporte.",
+        "empty_ending": "Le vainqueur a joué sa dernière tuile.",
+        "tied_for_fewest": "Égalité au minimum de tuiles",
+        "tile_count": "{name} · Tuiles : {count}",
+        "next_letter": "La prochaine tuile commence par {letter}",
+        "play_tile": "Jouer {tile}",
+        "draw_one": "Piocher une tuile"
       }
     },
     "hi": {
@@ -3221,7 +3082,22 @@
         "panel_previous": "पिछला पृष्ठ",
         "panel_next": "अगला पृष्ठ",
         "panel_select": "यह विकल्प चुनें",
-        "panel_team_wins": "{names} एक साथ जीतते हैं!"
+        "panel_team_wins": "{names} एक साथ जीतते हैं!",
+        "chain_your_turn": "आपकी बारी",
+        "chain_turn": "{name} की बारी",
+        "play_hint": "{letter} से शुरू होने वाली हाइलाइट की गई टाइल पर टैप करें।",
+        "draw_hint": "कोई मेल नहीं। बारी खत्म करने के लिए एक टाइल लें।",
+        "pass_hint": "कोई मेल नहीं और ढेर खाली है। अपनी बारी छोड़ें।",
+        "last_play": "{name} ने {tile} खेली।",
+        "last_draw": "{name} ने एक टाइल ली।",
+        "last_pass": "{name} ने बारी छोड़ी।",
+        "blocked_ending": "सभी ने बारी छोड़ी। सबसे कम टाइलों वाला खिलाड़ी जीतता है।",
+        "empty_ending": "विजेता ने अपनी आखिरी टाइल खेली।",
+        "tied_for_fewest": "सबसे कम टाइलों पर बराबरी",
+        "tile_count": "{name} · टाइलें: {count}",
+        "next_letter": "अगली टाइल {letter} से शुरू होगी",
+        "play_tile": "{tile} खेलें",
+        "draw_one": "एक टाइल लें"
       }
     },
     "pt": {
@@ -3258,7 +3134,22 @@
         "panel_previous": "Página anterior",
         "panel_next": "Página seguinte",
         "panel_select": "Escolher esta opção",
-        "panel_team_wins": "{names} vencem juntos!"
+        "panel_team_wins": "{names} vencem juntos!",
+        "chain_your_turn": "A sua vez",
+        "chain_turn": "Vez de {name}",
+        "play_hint": "Toque numa peça destacada que comece com {letter}.",
+        "draw_hint": "Sem peça compatível. Compre uma para encerrar a sua vez.",
+        "pass_hint": "Sem peça compatível e monte vazio. Passe a vez.",
+        "last_play": "{name} jogou {tile}.",
+        "last_draw": "{name} comprou uma peça.",
+        "last_pass": "{name} passou a vez.",
+        "blocked_ending": "Todos passaram. Ganha quem tiver menos peças.",
+        "empty_ending": "O vencedor jogou a sua última peça.",
+        "tied_for_fewest": "Empate com menos peças",
+        "tile_count": "{name} · Peças: {count}",
+        "next_letter": "A próxima peça começa com {letter}",
+        "play_tile": "Jogar {tile}",
+        "draw_one": "Comprar uma peça"
       }
     },
     "zh": {
@@ -3295,7 +3186,22 @@
         "panel_previous": "上一页",
         "panel_next": "下一页",
         "panel_select": "选择此项",
-        "panel_team_wins": "{names} 共同获胜！"
+        "panel_team_wins": "{names} 共同获胜！",
+        "chain_your_turn": "轮到你了",
+        "chain_turn": "轮到{name}",
+        "play_hint": "点按以 {letter} 开头的高亮牌。",
+        "draw_hint": "没有可接的牌。摸一张牌结束回合。",
+        "pass_hint": "没有可接的牌，牌堆也空了。请跳过回合。",
+        "last_play": "{name} 打出了 {tile}。",
+        "last_draw": "{name} 摸了一张牌。",
+        "last_pass": "{name} 跳过了回合。",
+        "blocked_ending": "所有人都跳过了回合。剩牌最少者获胜。",
+        "empty_ending": "获胜者打出了最后一张牌。",
+        "tied_for_fewest": "剩牌最少者并列",
+        "tile_count": "{name} · 剩牌：{count}",
+        "next_letter": "下一张牌以 {letter} 开头",
+        "play_tile": "打出 {tile}",
+        "draw_one": "摸一张牌"
       }
     }
   },
