@@ -145,6 +145,15 @@ def build(record, motif):
             hits={"type": ["integer", "null"], "minimum": 0, "maximum": 2},
         )
         view_schema["required"].append("relay")
+    if key == "trouble_ledger":
+        view_schema = game_schemas["view"]
+        latest = obj(seat=integer(0, 3), index=integer(0, 2), points=integer(-1, 2),
+                     crisis={"type": "boolean"})
+        view_schema["properties"]["ledger"] = obj(
+            risk=integer(0, 6), reserve=integer(0, 20), scenes=integer(0, 13),
+            latest={"anyOf": [latest, {"type": "null"}]},
+        )
+        view_schema["required"].append("ledger")
     if key == "four_seasons_commons":
         view_schema = game_schemas["view"]
         last_action = obj(seat=integer(0, 3), index=integer(0, 9), project=integer(0, 2),
@@ -201,6 +210,38 @@ def build(record, motif):
         unit_tests={**{f"{key}_schema": value for key, value in game_schemas.items()}, "cases": cases},
         game_addition_request_id_and_secret=f"example-package-{key}",
     )
+    if key == "trouble_ledger":
+        localized = json.loads((HERE / "trouble_ledger_strings.json").read_text())
+        for lang, labels in localized.items():
+            words[lang] = {
+                "server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                **{k: v for k, v in labels.items() if k not in ("description", "rules")},
+            }
+        english = localized["en"]
+        rules = english["rules"]
+        for lang, entry in translations.items():
+            labels = localized[lang]
+            entry.update(short_description=labels["description"], game_logic_rules=labels["rules"],
+                         game_ui_rules=labels["instructions"], tutorial_strings={rules: labels["rules"]},
+                         client_strings=words[lang])
+        package.update(
+            description=english["description"], rules=rules, ui_instructions=english["instructions"],
+            tutorial={"text": rules, "html": '<html><head><meta name="viewport" content="width=device-width, '
+                      'initial-scale=1"></head><body><p>' + html.escape(rules) + '</p></body></html>'},
+        )
+        counter = {"shape": "rect", "width": 106, "height": 32, "font_size": 20}
+        package["declarative_ui"].update(
+            viewport={"width": 390, "height": 351, "camera_controls": True},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 390, "height": 351,
+                     "color": bg, "line_color": bg}],
+            piece_types={
+                "counter": {**counter, "color": "#6c4355", "text_color": "#fff5ea"},
+                "warning": {**counter, "color": "#ffcf9d", "text_color": "#442938"},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "trouble_ledger_ui.js").read_text(),
+        )
     if key == "signal_lexicon":
         localized = json.loads((HERE / "signal_lexicon_strings.json").read_text())
         words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],

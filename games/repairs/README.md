@@ -3,6 +3,30 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Trouble Ledger v3
+
+Export [pinned v2](https://buildplay.fun/games/356fad5b-442f-446b-a924-0832ebdc8348/versions/2)
+as verbatim `server.js` and `ui.js`. Use `presentation.json` for
+`declarative_ui` without `ui_code`, `translations.json` without synthesized
+English, and `description.txt`, `rules.txt` and `ui_instructions.txt` for
+the corresponding text fields, each with a trailing LF. Export
+`unit_tests.json`, `tutorial.json` and `images.json` from the
+[v2 authoring package](https://github.com/yoav-zibin/course/blob/5550c38/games/declarative/trouble_ledger.json).
+Write JSON as sorted two-space UTF-8 with a trailing LF. Apply
+[trouble-ledger-v2.patch](trouble-ledger-v2.patch) with `patch -p1 --fuzz=0`.
+Rebuild [the package](../declarative/trouble_ledger.json) with
+`python3 games/mobile_rewrites/build.py trouble_ledger`.
+
+Trouble Ledger is BuildPlay's competitive storytelling game for two to four
+players. The shared tension and reserve rules, scene goal, turn cap and
+scoring are preserved. The board names the legal actions and their effects,
+shows the active player and latest entry, and reports crises and final
+standings. Computer players use an available reserve or ease tension when
+raising would trigger a crisis. The publisher's
+[Fiasco Classic](https://bullypulpitgames.com/products/fiasco-classic) and
+[card-based Fiasco](https://bullypulpitgames.com/products/fiasco) identify
+the storytelling games connected to the legacy search alias.
+
 ### Dreierles v2
 
 Export [pinned v1](https://buildplay.fun/games/0f0b6cd5-d0f8-4e9a-a768-3ee097a6ba44/versions/1)

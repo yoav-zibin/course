@@ -81,18 +81,49 @@ const crossroads_journal = {
 
 const trouble_ledger = {
   limit:18,
-  setup:n => ({risk:3, reserve:2, scenes:0}),
-  options:s => [textChoice("▲ +2",0),textChoice("▼ −2",1),textChoice("◆ ↔",2)].filter(o=>o.index!==2||s.data.reserve>0),
+  actions:["▲ +2", "▼ −2", "◆ ↔"],
+  setup:() => ({risk:3, reserve:2, scenes:0, latest:null}),
+  options(s) {
+    return this.actions.slice(0, s.data.reserve > 0 ? 3 : 2)
+      .map((label, index) => textChoice(label, index));
+  },
+  ai(s, options) {
+    const {risk, reserve, scenes} = s.data;
+    if (reserve > 0 && (reserve >= 2 || risk >= 5 || scenes >= 10)) return options[2];
+    return options[risk >= 5 ? 1 : 0];
+  },
   example:(_,o) => o.label+" … ✦",
-  board:s => ({board:["▲ "+s.data.risk,"◆ "+s.data.reserve,"✦ "+s.data.scenes],hint:"write"}),
-  move(s,i,text) {
-    const d=s.data;
-    if (i===0) { d.risk+=2; d.reserve++; s.scores[s.seat]+=2; }
-    if (i===1) { d.risk=Math.max(0,d.risk-2); d.scenes++; s.scores[s.seat]++; }
-    if (i===2) { d.reserve--; d.scenes+=2; d.risk=Math.max(0,d.risk-1); s.scores[s.seat]+=2; }
-    if (d.risk>=7) { s.scores[s.seat]=Math.max(0,s.scores[s.seat]-3); d.risk=3; d.reserve=1; }
-    record(s,text);
-    return d.scenes>=12 ? {finish:true,winners:rank(s.scores)} : null;
+  board(s) {
+    const {risk, reserve, scenes, latest} = s.data;
+    return {board:["▲ " + risk, "◆ " + reserve, "✦ " + scenes], hint:"write",
+      ledger:{risk, reserve, scenes, latest:latest ?? null}};
+  },
+  move(s, index, text) {
+    const ledger = s.data;
+    const scoreBefore = s.scores[s.seat];
+    if (index === 0) {
+      ledger.risk += 2;
+      ledger.reserve++;
+      s.scores[s.seat] += 2;
+    } else if (index === 1) {
+      ledger.risk = Math.max(0, ledger.risk - 2);
+      ledger.scenes++;
+      s.scores[s.seat]++;
+    } else {
+      ledger.risk = Math.max(0, ledger.risk - 1);
+      ledger.reserve--;
+      ledger.scenes += 2;
+      s.scores[s.seat] += 2;
+    }
+    const crisis = ledger.risk >= 7;
+    if (crisis) {
+      s.scores[s.seat] = Math.max(0, s.scores[s.seat] - 3);
+      ledger.risk = 3;
+      ledger.reserve = 1;
+    }
+    ledger.latest = {seat:s.seat, index, points:s.scores[s.seat] - scoreBefore, crisis};
+    record(s, text);
+    return ledger.scenes >= 12 ? {finish:true, winners:rank(s.scores)} : null;
   },
 };
 
