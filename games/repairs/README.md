@@ -26,6 +26,11 @@ smugglers who remain aboard once they reach the boat.
 
 - **Atomic Chess v2.** Export [version 1](https://buildplay.fun/games/e5549d5d-ab7a-4f31-aed4-3396c1bea2de/versions/1) as `ui.js`.
   Apply [atomic-chess-v1-player-repair.patch](atomic-chess-v1-player-repair.patch). Center the source and destination tap areas on the visible squares.
+- **Atomic Chess v3.** Export the server code from
+  [pinned v2](https://buildplay.fun/games/e5549d5d-ab7a-4f31-aed4-3396c1bea2de/versions/2)
+  as `server.js` and apply [atomic-chess-v2-bot.patch](atomic-chess-v2-bot.patch).
+  The computer evaluates legal capture replies and avoids immediate losses
+  when a safer move is available.
 
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
@@ -8712,6 +8717,16 @@ as above. Apply [circular-chess-v2.patch](circular-chess-v2.patch) with
 `patch -p1 --fuzz=0`. The highlighted move and capture markers are now the
 artwork on full-size targets, so the web renderer exposes the same targets to
 touch, mouse and keyboard controls.
+
+### Circular Chess v4
+
+Export the reducer and piece-type definitions from
+[pinned v3](https://buildplay.fun/games/6db36315-8263-4e9c-85f2-410da698bb59/versions/3)
+as `ui.js` and `piece_types.json`. Write the JSON using sorted keys, two-space
+indentation and a final newline. Apply
+[circular-chess-v3-promotion.patch](circular-chess-v3-promotion.patch) with
+`patch -p1 --fuzz=0`. The four promotion choices appear in the center of the
+ring and retain their accessible names and legal move payloads.
 
 ### Losing Chess v2
 
