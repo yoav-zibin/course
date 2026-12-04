@@ -10074,3 +10074,24 @@ using the same format. Apply [the repair](blokus-declarative-v2.patch)
 with `patch -p1 --fuzz=0`. Selecting a shape focuses the board on its legal
 placements. Players can change the shape, or use the placement button
 when only one square fits the chosen orientation.
+
+### Hasami Shogi v2
+
+Export [pinned v1](https://buildplay.fun/games/943fbf1f-38cd-4f3d-8a1a-97554bedd1bb/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Take the original authoring fixtures from
+[`games/declarative/hasami_shogi.json`](../declarative/hasami_shogi.json)
+as `unit_tests.json`. Export the seven authored translations as
+`translations.json` and the UI instructions as `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](hasami-shogi-declarative-v1.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`.
+
+The board identifies the side to move, marks movable pieces and destinations,
+and shows remaining pieces, the last move, captures, and the reason the match
+ended. BuildPlay uses nine pieces per side, orthogonal slides, line and corner
+captures, victory at one or fewer opposing pieces or when the opponent is
+blocked, and a 400-move draw. The [Japan Shogi Association](https://www.shogi.or.jp/knowledge/hasami_shogi/)
+documents the shared setup and movement rules and its own edge-capture and
+victory rules. The [capture-to-one variant](https://rules.moddable.games/shogi/variants/hasami-shogi/)
+documents the corresponding corner-capture and material victory rules.
