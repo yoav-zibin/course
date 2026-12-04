@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Fidchell v2
+
+Export [pinned v1](https://buildplay.fun/games/a5e2c628-5ab1-4847-ad62-d421b29b8e31/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `unit-tests.json` from the
+stored authoring examples and schemas, and `ui-instructions.txt` from
+`game_ui_rules`. Use LF endings, sorted two-space UTF-8 JSON, and one
+trailing newline per file. Apply [fidchell-v1.patch](fidchell-v1.patch)
+with `patch -p1 --fuzz=0`. Regenerate the authored presentation with
+`python3 tools/build_archived_tafl_games.py fidchell`.
+
+BuildPlay uses a 7×7 tafl reconstruction with 12 attackers, six guards,
+corner escape, four-sided king capture, and a 160-move limit. The
+[World Tafl Federation Brandubh rules](https://aagenielsen.dk/brandubh2_rules_en.pdf)
+document the related sliding, sandwich, escape, and blockade rules.
+The [LUDOS rulebook](https://c.tabletopia.com/games/ludos-europe/rules/brandubh-rules/en)
+also allows the board edge to help capture the king. The repair centers
+destination hit areas, marks playable pieces, and shows the active side,
+last slide, captures, and result. Corner escapes resolve sandwich captures,
+and a blockade on move 160 takes precedence over the move-limit draw.
+
 ### Don't Break the Ice v3
 
 Export [pinned v2](https://buildplay.fun/games/e2ccf176-c966-4d58-8aa4-fc84fec3ed46/versions/2)

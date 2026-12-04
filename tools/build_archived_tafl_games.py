@@ -233,14 +233,15 @@ def build(kind, package, source):
     settings = {"size": size, "unit": unit, "marked": escapes(size, mode),
                 "throne": None if mode == "dux" else size * size // 2}
     gwyddbwyll = kind == "gwyddbwyll"
-    brandubh = kind == "brandubh"
+    compact_tafl = kind in {"brandubh", "fidchell"}
     alea = kind == "alea_evangelii"
-    custom = gwyddbwyll or brandubh or alea
+    custom = gwyddbwyll or compact_tafl or alea
     text = TEXT
     if custom:
-        source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
+        source_kind = "brandubh" if compact_tafl else kind
+        source = (PACKAGES / f"{source_kind}_ui.js").read_text(encoding="utf-8")
         text = {**{key: TEXT[key] for key in ("board_draw", "board_finished", "tafl_from", "tafl_to")},
-                **(ALEA_TEXT if alea else BRANDUBH_TEXT if brandubh else GWYDDBWYLL_TEXT)}
+                **(ALEA_TEXT if alea else BRANDUBH_TEXT if compact_tafl else GWYDDBWYLL_TEXT)}
         width, height = size * unit + 56, size * unit + 174
     if mode in {"dux", "knights"}:
         settings["preset"] = mode
@@ -260,12 +261,12 @@ def build(kind, package, source):
         package["ui_instructions"] = INSTRUCTIONS[0]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": width, "height": height, "camera_controls": brandubh or size >= 11},
+        "viewport": {"width": width, "height": height, "camera_controls": compact_tafl or size >= 11},
         "boards": [
             {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": "#332e32", "line_color": "#332e32"},
             {"id": "board", "kind": "grid", "x": 28 if custom else 22,
-             "y": 105 if brandubh or alea else 109 if gwyddbwyll else 95, "width": size * unit, "height": size * unit,
+             "y": 105 if compact_tafl or alea else 109 if gwyddbwyll else 95, "width": size * unit, "height": size * unit,
              "rows": size, "columns": size, "color": "#d3ab80", "alternate_color": "#af805f",
              "line_color": "#845c4b"},
         ],
@@ -291,7 +292,7 @@ def build(kind, package, source):
             "focus": piece("circle", unit * 0.92, "#b4f1da"),
             "hint": {**piece("circle", unit * 0.27, "#124438"), "border_color": "#d8ffea"},
         })
-    if brandubh or alea:
+    if compact_tafl or alea:
         types["captured"] = piece("circle", unit * 0.44, "#813e40", "#ffffff")
 
 
