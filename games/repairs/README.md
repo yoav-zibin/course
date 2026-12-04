@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Ashtapada v2
+
+Export [pinned v1](https://buildplay.fun/games/1f47440e-992e-44e4-8d0f-19298a13a3cc/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON, LF line endings, and a
+final LF. Apply [ashtapada-v1.patch](ashtapada-v1.patch) with
+`patch -p1 --fuzz=0`. The complete authoring package is
+[ashtapada.json](../declarative/ashtapada.json).
+
+The board marks legal pawns and the selected destination, shows the throw and
+active player, and separates reserve pawns from finished pawns. A blocked
+throw of 4 retains the turn, consistent with the published extra-throw rule.
+
+The [Digital Ludeme Project](https://ludii.games/details.php?keyword=Ashtapada)
+records partial historical rules. The [A4 Games reconstruction](https://a4gamescompany.wordpress.com/wp-content/uploads/2018/05/ashtapada-10-2mb-pdf.pdf)
+uses a spiral and cowries. BuildPlay uses its published 64-step circuit,
+one four-valued throw, four pawns per side, and a 300-throw limit.
+
 ### Shatra v3
 
 Export [pinned v2](https://buildplay.fun/games/166ba90a-e4c8-42b4-b3fa-84305a687b98/versions/2)

@@ -5,7 +5,6 @@ import json
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {
-    "ashtapada": (64, 64, [0, 14, 28, 42], [0, 32]),
     "chowka_bhara": (32, 32, [0, 8, 16, 24], [0, 16]),
     "parques": (32, 36, list(range(0, 32, 4)), [0, 8, 16, 24]),
 }
