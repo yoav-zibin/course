@@ -4,6 +4,17 @@ Push completed, tested changes directly to `main`; the user does not want pull
 requests. Fetch and integrate current upstream changes and resolve any conflicts
 before pushing. Use the existing CI and deployment workflow.
 
+# BuildPlay TestFlight delivery
+
+When the task includes getting a compatible JavaScript or UI change to
+TestFlight testers, push it to `main` and dispatch the fast lane with
+`gh workflow run portal-testflight-update.yml --repo yoav-zibin/course --ref main`.
+A push alone does not publish an Expo update. Check the workflow result before
+reporting delivery. The fast lane needs the `EXPO_TOKEN` Actions secret and a
+compatible update-enabled TestFlight build. Use **Portal apps** when the native
+runtime changes or testers need their first update-enabled build. See
+[TestFlight JavaScript updates](docs/mobile-development-on-vm.md#testflight-javascript-updates).
+
 # Tests before pushing
 
 Fetch and integrate current upstream before pushing directly. Let CI run the
