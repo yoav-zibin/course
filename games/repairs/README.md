@@ -6516,3 +6516,20 @@ its 300-half-move limit. Select the king and then the marked rook to castle.
 An ordinary king step stays available when it shares the king's castling
 destination. The board shows the active color, check, legal pieces and
 destinations, the latest move, and the result.
+
+### Indian Rummy v2
+
+Export [pinned v1](https://buildplay.fun/games/ddf7a396-433e-4fec-92c0-e09e19b017e2/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`ui-instructions.txt`. Export `translations.json` from the authoring
+package, excluding synthesized English. Use sorted, two-space UTF-8 JSON
+and one trailing newline per file. Apply [indian-rummy-v1.patch](indian-rummy-v1.patch)
+with `patch -p1`. Regenerate the checked-in presentation with
+`python3 tools/build_archived_meld_projects.py indian_rummy`.
+
+[Pagat's Paplu rules](https://www.pagat.com/rummy/indian.html) document the
+draw and discard phases, wild-card indicator, two-sequence declaration
+with a pure sequence, Hand Rummy and the void deal. BuildPlay keeps its
+two-player, single-deal format and 80-point maximum. This repair corrects
+the displayed suits, identifies legal draws and discards, adds declaration
+feedback and auto-arrangement, and shows both hands and points at the end.
