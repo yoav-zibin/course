@@ -7866,3 +7866,21 @@ Numbered column controls show legal drops and their landing slots. Numbered
 discs identify the players, and the board marks the last drop and winning
 line. The rules report wins and draws independently of token payouts.
 [Hasbro's classic rules](https://www.hasbro.com/common/instruct/ConnectFour.PDF)
+
+### Azul: Stained Glass of Sintra v2
+
+Export [pinned v1](https://buildplay.fun/games/8ec6ee12-8803-45b7-8a13-e040f7b1e8e4/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, the stored `unit_tests.json`,
+and `ui_instructions.txt` from `game_ui_rules`. Write sorted two-space UTF-8
+JSON and one final LF per file. Apply [sintra-v1.patch](sintra-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+BuildPlay uses five factories at all player counts, a 120-pane bag,
+single-color rows, immediate adjacency scoring and a capped floor penalty.
+The [Next Move rulebook](https://cdn.svc.asmodee.net/production-nextmove/uploads/sites/4/2024/06/EN-Azul-Sintra-Rules_2024_compressed.pdf)
+documents the publisher's glazier movement, patterned strips and palace
+scoring. The BuildPlay board groups panes by color and symbol, shows the
+available destinations with fit and overflow counts, and displays the last
+draft and the ending scores. The rules return explicit wins and draws,
+including in free matches.
