@@ -1,6 +1,14 @@
 name: BuildPlay TestFlight update
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'frontends/portal/index.ts'
+      - 'frontends/portal/src/**'
+      - 'frontends/portal/assets/**'
+      - 'static/shared/**'
+      - '.github/workflows/portal-testflight-update.yml'
 
 concurrency:
   group: buildplay-testflight-update
@@ -27,7 +35,8 @@ jobs:
       BUILDPLAY_IOS_PUSH_ENABLED: ${{ vars.IOS_PUSH_ENABLED == 'true' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Verify that this runtime has an uploaded TestFlight build
+      - name: Check for a compatible TestFlight build
+        id: runtime
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -37,22 +46,37 @@ jobs:
           uploaded=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
             -f name="$runtime" --jq '[.artifacts[] | select(.expired == false)] | length')
           if [ "$uploaded" -eq 0 ]; then
-            echo "::error::This runtime needs a successful Portal apps TestFlight upload before it can receive updates."
-            exit 1
+            message="This runtime needs a successful Portal apps TestFlight upload before it can receive updates."
+            echo "$message" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              echo "::error::$message"
+              exit 1
+            fi
+            exit 0
           fi
           printf 'BUILDPLAY_TESTFLIGHT_RUNTIME=%s\n' "$runtime" >> "$GITHUB_ENV"
+          echo "compatible=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.runtime.outputs.compatible == 'true'
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontends/portal/package-lock.json
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - if: steps.runtime.outputs.compatible == 'true'
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
       - name: Publish the compatible iOS update
+        if: steps.runtime.outputs.compatible == 'true'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- index.ts src assets ../../static/shared; then
+            echo "A newer app bundle is on main. Skipping this update." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ -z "$EXPO_TOKEN" ]; then
             echo "::error::Set the EXPO_TOKEN Actions secret to publish to the BuildPlay Expo project."
             exit 1

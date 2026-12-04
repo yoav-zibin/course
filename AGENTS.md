@@ -7,12 +7,12 @@ before pushing. Use the existing CI and deployment workflow.
 # BuildPlay TestFlight delivery
 
 When the task includes getting a compatible JavaScript or UI change to
-TestFlight testers, push it to `main` and dispatch the fast lane with
+TestFlight testers, push it to `main` and check the automatic **BuildPlay
+TestFlight update** workflow before reporting delivery. Retry manually with
 `gh workflow run portal-testflight-update.yml --repo yoav-zibin/course --ref main`.
-A push alone does not publish an Expo update. Check the workflow result before
-reporting delivery. The fast lane needs the `EXPO_TOKEN` Actions secret and a
-compatible update-enabled TestFlight build. Use **Portal apps** when the native
-runtime changes or testers need their first update-enabled build. See
+The fast lane needs the `EXPO_TOKEN` Actions secret and a compatible
+update-enabled TestFlight build. Use **Portal apps** when the native runtime
+changes or testers need their first update-enabled build. See
 [TestFlight JavaScript updates](docs/mobile-development-on-vm.md#testflight-javascript-updates).
 
 # Tests before pushing

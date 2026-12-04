@@ -207,17 +207,19 @@ or upload success. Apple must process the uploaded build and grant tester access
 ### TestFlight JavaScript updates
 
 Install a TestFlight build uploaded by **Portal apps** after Expo Update was
-enabled. For a compatible JavaScript or UI fix on `main`, run **BuildPlay
-TestFlight update** from the Actions tab, or dispatch it with:
+enabled. Changes to the app bundle on `main` automatically trigger **BuildPlay
+TestFlight update**. Use the Actions tab or the following command for a manual
+retry, including after provisioning the Expo credential:
 
 ```sh
 gh workflow run portal-testflight-update.yml --repo yoav-zibin/course --ref main
 ```
 
 The workflow runs shared client checks and publishes to the Expo `testflight`
-channel using the repository's `EXPO_TOKEN` Actions secret. Launch the app
-online so it can download the update, then fully close and reopen it to apply
-the bundle. The TestFlight build number stays the same.
+channel using the repository's `EXPO_TOKEN` Actions secret. Add a token with
+access to the BuildPlay Expo project under **Settings → Secrets and variables →
+Actions**. Launch the app online so it can download the update, then fully close
+and reopen it to apply the bundle. The TestFlight build number stays the same.
 
 Native dependencies, config, or build inputs change the runtime key and require
 a new TestFlight build through **Portal apps**. The update workflow verifies that
