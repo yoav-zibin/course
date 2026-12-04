@@ -9951,3 +9951,36 @@ ice, and portals. The lowest total wins and tied totals draw. Capped shots
 end at the actual landing spot and the server reports the match outcome.
 See the [World Minigolf Sport Federation rules](https://gov.minigolfsport.com/about-minigolf/rules-of-play)
 for the underlying stroke-play scoring.
+
+### Alice Chess v2
+
+Export the reducer from
+[pinned v1](https://buildplay.fun/games/e279c4c1-a18c-43e1-887e-1241c3fcc0db/versions/1)
+as `ui.js`. Apply [alice-chess-v1-centered-targets.patch](alice-chess-v1-centered-targets.patch).
+Both boards use centered legal targets, with passive piece and marker artwork.
+
+### Ticket to Ride: Europe v7
+
+Export the reducer from
+[pinned v6](https://buildplay.fun/games/12cf77d0-60a9-4e88-8ce3-e59b2dcba445/versions/6)
+as `ui.js`. Apply [ticket-to-ride-europe-v6-city-contrast.patch](ticket-to-ride-europe-v6-city-contrast.patch).
+City names use dark text on the pale map.
+
+### Pendulum Foundry v6
+
+Export the reducer and piece types from
+[pinned v5](https://buildplay.fun/games/882fad40-0f0d-4b95-a3bf-1efe06e50225/versions/5)
+as `ui.js` and `piece_types.json`. Apply
+[pendulum-foundry-v5-setup-start.patch](pendulum-foundry-v5-setup-start.patch).
+Start appears inside the setup board while the rack and starter selectors remain available.
+
+### War v7
+
+Export the reducer, UI strings, and authored translations from
+[pinned v6](https://buildplay.fun/games/12f59de6-21d0-4d89-a6ab-3c50345d5b68/versions/6)
+as `ui.js`, `strings.json`, and `translations.json`. Apply
+[war-v6-previous-reveal.patch](war-v6-previous-reveal.patch).
+Previously revealed cards are visually distinct and stay visible across live updates, with an accessible description. Replay seeks clear the carried-over cards.
+
+Use sorted two-space UTF-8 JSON with a final newline, excluding synthesized
+English from `translations.json`. Apply the above patches with `patch -p1 --fuzz=0`.
