@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Triomphe v2
+
+Export [pinned v1](https://buildplay.fun/games/aed43c68-2840-4831-a973-a2875e2e7973/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules` with a final LF. Use sorted two-space UTF-8 JSON and
+preserve JavaScript line endings. Apply [triomphe-v1.patch](triomphe-v1.patch)
+with `patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Rebuild the reducer in the [authoring package](../declarative/triomphe.json)
+with `python3 tools/build_archived_trick_games.py triomphe`.
+
+The compact table names the active seat, explains stock swaps and legal
+plays, and shows match points alongside tricks. The deciding trick remains
+visible across the redeal. BuildPlay keeps its two-player French Ruff
+variant with five tricks per hand, optional stock robbing, and seven points
+to win. [Charles Cotton](https://books.google.com/books?id=FupmAAAAcAAJ) ·
+[David Parlett](https://www.parlettgames.uk/histocs/euchre.html).
+
 ### Boston v2
 
 Export [pinned v1](https://buildplay.fun/games/c82cdbb8-8116-4b29-ab7c-de4f23753882/versions/1)
