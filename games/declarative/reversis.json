@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-  "ui_instructions": "Tap a highlighted card to play it.",
+  "ui_instructions": "The dealer taps four highlighted cards to discard them face down, one at a time, then leads. On your turn, tap a highlighted card. The table shows the suit led, the last trick, and penalty totals.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.</p>",
     "text": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
@@ -161,25 +161,6 @@
           "u1"
         ],
         "expected_view_of_mover": {
-          "phase": 0,
-          "played": 0,
-          "scores": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "seat": 0,
-          "shown": [],
-          "trick": [],
-          "tricks": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "trumps": [],
-          "winners": [],
           "hand": [
             3,
             2,
@@ -240,9 +221,7 @@
             {
               "discard": 35
             }
-          ]
-        },
-        "expected_view_of_other": {
+          ],
           "phase": 0,
           "played": 0,
           "scores": [
@@ -262,6 +241,9 @@
           ],
           "trumps": [],
           "winners": [],
+          "discards_left": 3
+        },
+        "expected_view_of_other": {
           "hand": [
             50,
             14,
@@ -276,7 +258,27 @@
             11
           ],
           "legal": [],
-          "options": []
+          "options": [],
+          "phase": 0,
+          "played": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 0,
+          "shown": [],
+          "trick": [],
+          "tricks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "trumps": [],
+          "winners": [],
+          "discards_left": 3
         },
         "images": [
           {
@@ -384,25 +386,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "phase": 0,
-          "played": 0,
-          "scores": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "seat": 0,
-          "shown": [],
-          "trick": [],
-          "tricks": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "trumps": [],
-          "winners": [],
           "hand": [
             43,
             3,
@@ -467,9 +450,7 @@
             {
               "discard": 35
             }
-          ]
-        },
-        "view_of_other": {
+          ],
           "phase": 0,
           "played": 0,
           "scores": [
@@ -489,6 +470,9 @@
           ],
           "trumps": [],
           "winners": [],
+          "discards_left": 4
+        },
+        "view_of_other": {
           "hand": [
             50,
             14,
@@ -503,7 +487,27 @@
             11
           ],
           "legal": [],
-          "options": []
+          "options": [],
+          "phase": 0,
+          "played": 0,
+          "scores": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seat": 0,
+          "shown": [],
+          "trick": [],
+          "tricks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "trumps": [],
+          "winners": [],
+          "discards_left": 4
         }
       },
       {
@@ -616,30 +620,6 @@
           "u1"
         ],
         "expected_view_of_mover": {
-          "phase": 1,
-          "played": 5,
-          "scores": [
-            5,
-            6,
-            0,
-            4
-          ],
-          "seat": 0,
-          "shown": [],
-          "trick": [
-            {
-              "card": 37,
-              "seat": 3
-            }
-          ],
-          "tricks": [
-            2,
-            2,
-            0,
-            1
-          ],
-          "trumps": [],
-          "winners": [],
           "hand": [
             19,
             0,
@@ -648,9 +628,7 @@
             30
           ],
           "legal": [],
-          "options": []
-        },
-        "expected_view_of_other": {
+          "options": [],
           "phase": 1,
           "played": 5,
           "scores": [
@@ -675,6 +653,9 @@
           ],
           "trumps": [],
           "winners": [],
+          "discards_left": 0
+        },
+        "expected_view_of_other": {
           "hand": [
             12,
             5,
@@ -690,7 +671,32 @@
             {
               "card": 35
             }
-          ]
+          ],
+          "phase": 1,
+          "played": 5,
+          "scores": [
+            5,
+            6,
+            0,
+            4
+          ],
+          "seat": 0,
+          "shown": [],
+          "trick": [
+            {
+              "card": 37,
+              "seat": 3
+            }
+          ],
+          "tricks": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "trumps": [],
+          "winners": [],
+          "discards_left": 0
         },
         "images": [
           {
@@ -779,25 +785,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "phase": 1,
-          "played": 5,
-          "scores": [
-            5,
-            6,
-            0,
-            4
-          ],
-          "seat": 3,
-          "shown": [],
-          "trick": [],
-          "tricks": [
-            2,
-            2,
-            0,
-            1
-          ],
-          "trumps": [],
-          "winners": [],
           "hand": [
             37,
             19,
@@ -833,9 +820,7 @@
             {
               "card": 30
             }
-          ]
-        },
-        "view_of_other": {
+          ],
           "phase": 1,
           "played": 5,
           "scores": [
@@ -855,6 +840,9 @@
           ],
           "trumps": [],
           "winners": [],
+          "discards_left": 0
+        },
+        "view_of_other": {
           "hand": [
             12,
             5,
@@ -864,7 +852,27 @@
             35
           ],
           "legal": [],
-          "options": []
+          "options": [],
+          "phase": 1,
+          "played": 5,
+          "scores": [
+            5,
+            6,
+            0,
+            4
+          ],
+          "seat": 3,
+          "shown": [],
+          "trick": [],
+          "tricks": [
+            2,
+            2,
+            0,
+            1
+          ],
+          "trumps": [],
+          "winners": [],
+          "discards_left": 0
         }
       },
       {
@@ -908,6 +916,12 @@
           "seed": 1
         },
         "description": "Apply the selected legal card move.",
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u3"
+          ]
+        },
         "expected_payouts": {
           "u3": 0
         },
@@ -944,10 +958,35 @@
           "trumps": [],
           "winners": [
             2
-          ]
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "card": 22,
+                "seat": 1
+              },
+              {
+                "card": 51,
+                "seat": 2
+              },
+              {
+                "card": 30,
+                "seat": 3
+              },
+              {
+                "seat": 0,
+                "card": 9
+              }
+            ],
+            "winner": 1,
+            "penalty": 6
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "hand": [],
+          "legal": [],
+          "options": [],
           "phase": 1,
           "played": 11,
           "scores": [
@@ -969,11 +1008,34 @@
           "winners": [
             2
           ],
-          "hand": [],
-          "legal": [],
-          "options": []
+          "discards_left": 0,
+          "last_trick": {
+            "cards": [
+              {
+                "card": 22,
+                "seat": 1
+              },
+              {
+                "card": 51,
+                "seat": 2
+              },
+              {
+                "card": 30,
+                "seat": 3
+              },
+              {
+                "seat": 0,
+                "card": 9
+              }
+            ],
+            "winner": 1,
+            "penalty": 6
+          }
         },
         "expected_view_of_other": {
+          "hand": [],
+          "legal": [],
+          "options": [],
           "phase": 1,
           "played": 11,
           "scores": [
@@ -995,9 +1057,29 @@
           "winners": [
             2
           ],
-          "hand": [],
-          "legal": [],
-          "options": []
+          "discards_left": 0,
+          "last_trick": {
+            "cards": [
+              {
+                "card": 22,
+                "seat": 1
+              },
+              {
+                "card": 51,
+                "seat": 2
+              },
+              {
+                "card": 30,
+                "seat": 3
+              },
+              {
+                "seat": 0,
+                "card": 9
+              }
+            ],
+            "winner": 1,
+            "penalty": 6
+          }
         },
         "images": [
           {
@@ -1073,38 +1155,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "phase": 1,
-          "played": 10,
-          "scores": [
-            7,
-            17,
-            0,
-            10
-          ],
-          "seat": 0,
-          "shown": [],
-          "trick": [
-            {
-              "card": 22,
-              "seat": 1
-            },
-            {
-              "card": 51,
-              "seat": 2
-            },
-            {
-              "card": 30,
-              "seat": 3
-            }
-          ],
-          "tricks": [
-            3,
-            5,
-            0,
-            2
-          ],
-          "trumps": [],
-          "winners": [],
           "hand": [
             9
           ],
@@ -1115,9 +1165,7 @@
             {
               "card": 9
             }
-          ]
-        },
-        "view_of_other": {
+          ],
           "phase": 1,
           "played": 10,
           "scores": [
@@ -1150,15 +1198,45 @@
           ],
           "trumps": [],
           "winners": [],
+          "discards_left": 0
+        },
+        "view_of_other": {
           "hand": [],
           "legal": [],
-          "options": []
-        },
-        "expected_outcome": {
-          "kind": "win",
-          "winner_ids": [
-            "u3"
-          ]
+          "options": [],
+          "phase": 1,
+          "played": 10,
+          "scores": [
+            7,
+            17,
+            0,
+            10
+          ],
+          "seat": 0,
+          "shown": [],
+          "trick": [
+            {
+              "card": 22,
+              "seat": 1
+            },
+            {
+              "card": 51,
+              "seat": 2
+            },
+            {
+              "card": 30,
+              "seat": 3
+            }
+          ],
+          "tricks": [
+            3,
+            5,
+            0,
+            2
+          ],
+          "trumps": [],
+          "winners": [],
+          "discards_left": 0
         }
       }
     ],
@@ -1302,6 +1380,52 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "last_trick": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cards",
+            "winner",
+            "penalty"
+          ],
+          "properties": {
+            "cards": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              }
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "penalty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            }
+          }
         }
       },
       "required": [
@@ -1338,6 +1462,42 @@
             "type": "integer"
           },
           "maxItems": 12,
+          "type": "array"
+        },
+        "options": {
+          "items": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "card"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "discard": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "discard"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 40,
           "type": "array"
         },
         "phase": {
@@ -1424,41 +1584,56 @@
           "maxItems": 6,
           "type": "array"
         },
-        "options": {
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
+        "last_trick": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cards",
+            "winner",
+            "penalty"
+          ],
+          "properties": {
+            "cards": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
                 "additionalProperties": false,
                 "properties": {
                   "card": {
                     "maximum": 51,
                     "minimum": 0,
                     "type": "integer"
-                  }
-                },
-                "required": [
-                  "card"
-                ],
-                "type": "object"
-              },
-              {
-                "additionalProperties": false,
-                "properties": {
-                  "discard": {
-                    "maximum": 51,
+                  },
+                  "seat": {
+                    "maximum": 5,
                     "minimum": 0,
                     "type": "integer"
                   }
                 },
                 "required": [
-                  "discard"
+                  "seat",
+                  "card"
                 ],
                 "type": "object"
               }
-            ]
-          },
-          "maxItems": 40
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "penalty": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 16
+            }
+          }
+        },
+        "discards_left": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
         }
       },
       "required": [
@@ -1473,88 +1648,87 @@
         "winners",
         "hand",
         "legal",
-        "options"
+        "options",
+        "discards_left"
       ],
       "type": "object"
     }
   },
-  "server_code": "const mode=\"reversis\";\nconst ranks=c=>c%13+2, suit=c=>Math.floor(c/13);\nconst karn=mode===\"karnoeffel\", knuff=mode===\"knueffeln\", bete=mode===\"bete\", rev=mode===\"reversis\";\nconst size=karn||bete?5:knuff?9:rev?11:12;\nconst points=c=>rev?({11:1,12:2,13:3,14:4})[ranks(c)]??0:ranks(c)===14?3:[2,3,11,12,13].includes(ranks(c))?1:0;\nfunction power(s,c,trick,index){\n const r=ranks(c),color=suit(c),lead=suit(trick[0].card),chosen=s.trumps.includes(color);\n if(karn){\n  if(chosen&&r===7)return index===0?106:0;\n  if(chosen){\n   const special={11:107,6:105,2:104,3:103,4:102,5:101}[r];\n   if(special&&!(r>=3&&r<=5&&trick.some(p=>ranks(p.card)>=16-r)))return special;\n  }\n  return color===lead?r:0;\n }\n if(knuff){\n  if(chosen&&r===7&&index===0)return 120;\n  const top=[26,2,45,33,20].indexOf(c);\n  if(top>=0)return 115-top;\n  if(chosen&&[14,11,6,2,3,4].includes(r)){\n   const strength={14:109,11:108,6:107,2:106,3:105,4:104}[r];\n   return strength;\n  }\n  if(index===0){\n   if(chosen&&[8,9].includes(r))return 107.5;\n   if(r===14)return 106.5;\n   if(r===13)return 105.5;\n   if(r===12)return 104.5;\n   if(!chosen&&r===11)return 103.5;\n   return 2;\n  }\n  return !chosen&&r===14&&color===lead?106.5:0;\n }\n const ordinary=mode===\"calabresella\"?({3:17,2:16,14:15})[r]??r:bete&&r===14?1:r;\n return ordinary+(chosen?40:color===lead?20:0);\n}\nfunction legal(s){\n const hand=s.hands[s.seat];\n if(s.phase!==1)return [];\n if(karn&&!s.trick.length&&s.played===0)return hand.filter(c=>!(s.trumps.includes(suit(c))&&ranks(c)===7));\n if(karn||knuff||!s.trick.length)return hand;\n const follow=hand.filter(c=>suit(c)===suit(s.trick[0].card));\n return follow.length?follow:hand;\n}\nfunction finish(s,ctx){\n const score=s.scores;\n let winner=s.seat;\n if(karn||knuff)s.winners=[winner%2,winner%2+2];\n else if(mode===\"calabresella\"){\n  const others=score.reduce((a,b)=>a+b,0)-score[0];\n  s.winners=score[0]>others?[0]:score[0]<others?[1,2]:[0,1,2];\n }else if(rev){\n  const sweep=s.tricks.indexOf(size);\n  const best=Math.min(...score);\n  s.winners=sweep>=0?[sweep]:score.flatMap((n,i)=>n===best?[i]:[]);\n }else{\n  const best=Math.max(...score);\n  s.winners=score.flatMap((n,i)=>n===best?[i]:[]);\n }\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>karn?ranks(c)!==14:knuff?ranks(c)!==5:bete?ranks(c)>=7:rev?ranks(c)!==10:![8,9,10].includes(ranks(c)));\n  for(let i=deck.length-1;i>0;i--){\n   const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const hands=ctx.players.map((_,i)=>deck.slice(i*size,(i+1)*size));\n  const stock=deck.slice(n*size);\n  const shown=karn?hands.map(h=>h[0]):knuff?stock.slice(0,2):bete?[stock[0]]:[];\n  const trumps=karn?[suit(shown.reduce((a,b)=>ranks(b)<ranks(a)?b:a))]:knuff?[...new Set(shown.map(suit))]:bete?[suit(shown[0])]:[];\n  if(knuff&&trumps.length===1)trumps.push(suit(stock.find(c=>suit(c)!==trumps[0])));\n  if(rev||mode===\"calabresella\")hands[0].push(...stock);\n  const state={hands,stock:rev||mode===\"calabresella\"?[]:stock,shown,trumps,seat:0,\n   phase:rev||mode===\"calabresella\"?0:1,played:0,trick:[],tricks:Array(n).fill(0),scores:Array(n).fill(0),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],trick:[...s.trick],scores:[...s.scores],tricks:[...s.tricks]};\n  if(s.phase===0){\n   if(!s.hands[i].includes(m.discard))fail();\n   state.hands[i]=s.hands[i].filter(c=>c!==m.discard);\n   state.stock.push(m.discard);\n   if(state.stock.length===4)state.phase=1;\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=s.hands[i].filter(c=>c!==m.card);\n   state.trick.push({seat:i,card:m.card});\n   state.seat=(i+1)%n;\n   if(state.trick.length===n){\n    const table=state.trick;\n    state.seat=table.reduce((best,p,index)=>power(s,p.card,table,index)>power(s,table[best].card,table,best)?index:best,0);\n    state.seat=table[state.seat].seat;\n    const w=state.seat;\n    state.tricks[w]++;state.played++;\n    state.scores[w]+=(rev||mode===\"calabresella\")?table.reduce((sum,p)=>sum+points(p.card),0):1;\n    state.trick=[];\n    if((karn||knuff)&&state.tricks[w]+state.tricks[(w+2)%4]>size/2)return finish(state,ctx);\n    if(state.played===size){\n     if(mode===\"calabresella\")state.scores[w]+=3+state.stock.reduce((sum,c)=>sum+points(c),0);\n     return finish(state,ctx);\n    }\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,...visible}=s;\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {...visible,hand:hands[i]??[],legal:i===s.seat?legal(s):[]};\n },\n computerMove(s){return s.phase===0?{discard:s.hands[0][0]}:{card:legal(s)[0]};},\n randomMove(s,id,ctx){\n  if(s.phase===0)return this.computerMove(s);\n  const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n{\n  const project = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    const view = project.call(this, state, id, ctx);\n    const active = id === ctx.players[state.seat].id && !state.winners.length;\n    if (!active) return {...view, options: []};\n    let options = state.phase === 0 ? view.hand.map(discard => ({discard})) : view.legal.map(card => ({card}));\n    return {...view, options};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const mode=\"reversis\";\nconst ranks=c=>c%13+2, suit=c=>Math.floor(c/13);\nconst karn=mode===\"karnoeffel\", knuff=mode===\"knueffeln\", bete=mode===\"bete\", rev=mode===\"reversis\";\nconst size=karn||bete?5:knuff?9:rev?11:12;\nconst points=c=>rev?({11:1,12:2,13:3,14:4})[ranks(c)]??0:ranks(c)===14?3:[2,3,11,12,13].includes(ranks(c))?1:0;\nfunction power(s,c,trick,index){\n const r=ranks(c),color=suit(c),lead=suit(trick[0].card),chosen=s.trumps.includes(color);\n if(karn){\n  if(chosen&&r===7)return index===0?106:0;\n  if(chosen){\n   const special={11:107,6:105,2:104,3:103,4:102,5:101}[r];\n   if(special&&!(r>=3&&r<=5&&trick.some(p=>ranks(p.card)>=16-r)))return special;\n  }\n  return color===lead?r:0;\n }\n if(knuff){\n  if(chosen&&r===7&&index===0)return 120;\n  const top=[26,2,45,33,20].indexOf(c);\n  if(top>=0)return 115-top;\n  if(chosen&&[14,11,6,2,3,4].includes(r)){\n   const strength={14:109,11:108,6:107,2:106,3:105,4:104}[r];\n   return strength;\n  }\n  if(index===0){\n   if(chosen&&[8,9].includes(r))return 107.5;\n   if(r===14)return 106.5;\n   if(r===13)return 105.5;\n   if(r===12)return 104.5;\n   if(!chosen&&r===11)return 103.5;\n   return 2;\n  }\n  return !chosen&&r===14&&color===lead?106.5:0;\n }\n const ordinary=mode===\"calabresella\"?({3:17,2:16,14:15})[r]??r:bete&&r===14?1:r;\n return ordinary+(chosen?40:color===lead?20:0);\n}\nfunction legal(s){\n const hand=s.hands[s.seat];\n if(s.phase!==1)return [];\n if(karn&&!s.trick.length&&s.played===0)return hand.filter(c=>!(s.trumps.includes(suit(c))&&ranks(c)===7));\n if(karn||knuff||!s.trick.length)return hand;\n const follow=hand.filter(c=>suit(c)===suit(s.trick[0].card));\n return follow.length?follow:hand;\n}\nfunction finish(s,ctx){\n const score=s.scores;\n let winner=s.seat;\n if(karn||knuff)s.winners=[winner%2,winner%2+2];\n else if(mode===\"calabresella\"){\n  const others=score.reduce((a,b)=>a+b,0)-score[0];\n  s.winners=score[0]>others?[0]:score[0]<others?[1,2]:[0,1,2];\n }else if(rev){\n  const sweep=s.tricks.indexOf(size);\n  const best=Math.min(...score);\n  s.winners=sweep>=0?[sweep]:score.flatMap((n,i)=>n===best?[i]:[]);\n }else{\n  const best=Math.max(...score);\n  s.winners=score.flatMap((n,i)=>n===best?[i]:[]);\n }\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>karn?ranks(c)!==14:knuff?ranks(c)!==5:bete?ranks(c)>=7:rev?ranks(c)!==10:![8,9,10].includes(ranks(c)));\n  for(let i=deck.length-1;i>0;i--){\n   const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const hands=ctx.players.map((_,i)=>deck.slice(i*size,(i+1)*size));\n  const stock=deck.slice(n*size);\n  const shown=karn?hands.map(h=>h[0]):knuff?stock.slice(0,2):bete?[stock[0]]:[];\n  const trumps=karn?[suit(shown.reduce((a,b)=>ranks(b)<ranks(a)?b:a))]:knuff?[...new Set(shown.map(suit))]:bete?[suit(shown[0])]:[];\n  if(knuff&&trumps.length===1)trumps.push(suit(stock.find(c=>suit(c)!==trumps[0])));\n  if(rev||mode===\"calabresella\")hands[0].push(...stock);\n  const state={hands,stock:rev||mode===\"calabresella\"?[]:stock,shown,trumps,seat:0,\n   phase:rev||mode===\"calabresella\"?0:1,played:0,trick:[],tricks:Array(n).fill(0),scores:Array(n).fill(0),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],trick:[...s.trick],scores:[...s.scores],tricks:[...s.tricks]};\n  if(s.phase===0){\n   if(!s.hands[i].includes(m.discard))fail();\n   state.hands[i]=s.hands[i].filter(c=>c!==m.discard);\n   state.stock.push(m.discard);\n   if(state.stock.length===4)state.phase=1;\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=s.hands[i].filter(c=>c!==m.card);\n   state.trick.push({seat:i,card:m.card});\n   state.seat=(i+1)%n;\n   if(state.trick.length===n){\n    const table=state.trick;\n    state.seat=table.reduce((best,p,index)=>power(s,p.card,table,index)>power(s,table[best].card,table,best)?index:best,0);\n    state.seat=table[state.seat].seat;\n    const w=state.seat;\n    state.tricks[w]++;state.played++;\n    const penalty=table.reduce((sum,p)=>sum+points(p.card),0);\n    state.scores[w]+=penalty;\n    state.last_trick={cards:table,winner:w,penalty};\n    state.trick=[];\n    if((karn||knuff)&&state.tricks[w]+state.tricks[(w+2)%4]>size/2)return finish(state,ctx);\n    if(state.played===size){\n     if(mode===\"calabresella\")state.scores[w]+=3+state.stock.reduce((sum,c)=>sum+points(c),0);\n     return finish(state,ctx);\n    }\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,...visible}=s;\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {...visible,discards_left:4-stock.length,hand:hands[i]??[],legal:i===s.seat?legal(s):[]};\n },\n computerMove(s){return s.phase===0?{discard:s.hands[0][0]}:{card:legal(s)[0]};},\n randomMove(s,id,ctx){\n  if(s.phase===0)return this.computerMove(s);\n  const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n{\n  const project = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    const view = project.call(this, state, id, ctx);\n    const active = id === ctx.players[state.seat].id && !state.winners.length;\n    if (!active) return {...view, options: []};\n    let options = state.phase === 0 ? view.hand.map(discard => ({discard})) : view.legal.map(card => ({card}));\n    return {...view, options};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 620,
-      "height": 690
-    },
     "boards": [
       {
+        "color": "#162f2e",
+        "height": 680,
         "id": "table",
         "kind": "free",
+        "line_color": "#162f2e",
+        "width": 430,
         "x": 0,
-        "y": 0,
-        "width": 620,
-        "height": 690,
-        "color": "#162f2e",
-        "line_color": "#162f2e"
-      },
-      {
-        "id": "felt",
-        "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
-        "color": "#29473d",
-        "line_color": "#8d7650"
+        "y": 0
       }
     ],
-    "piece_types": {
-      "red_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#902934"
-      },
-      "black_card": {
-        "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#233137"
-      },
-      "halo": {
-        "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
-      }
-    },
-    "strings": {
-      "server_illegal": "Choose a legal move on your turn.",
-      "title": "Reversis",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "table_player": "Player {n}",
-      "table_play": "Play {card}",
-      "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
-      "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass",
-      "table_discard": "Discard {card}",
-      "table_no_trump": "No trump"
-    },
-    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Reversis\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\", \"table_discard\": \"Discard {card}\", \"table_no_trump\": \"No trump\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const selecting = active && TABLE.multi_discard && view.phase < 3;\n    const key = state.move_count + ':' + seat + ':' + view.phase;\n    let picked = selecting && previous?.key === key ? previous.picked : [];\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)\n      .map(move => [move.card ?? move.discard, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text(selecting || permitted.get(value).discard !== undefined ? 'table_discard' : 'table_play', {card: face})});\n        playable.set(target, selecting ? {select: value} : permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const tied = TABLE.shared_outcome || TABLE.auction ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n    if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {\n      const [rank, symbol] = cardFace(value);\n      label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');\n    });\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\\d+)$/.exec(message.event.id) : null;\n    if (selectionId) {\n      const value = cards[Number(selectionId[1])];\n      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];\n    }\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, selecting || permitted.has(value));\n    });\n    if (selecting) control('discard_selection', text('table_discard_selection', {n: picked.length}),\n      {discard: cards.filter(value => picked.includes(value))});\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined || move.discard !== undefined) continue;\n      const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(TABLE.multi_discard ? {local_state: {key, picked}} : {}),\n      ...(move && move.select === undefined ? {make_move: move} : {})};\n  }\n};\n",
+    "format": "buildplay-ui",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
+    },
+    "piece_types": {
+      "black_card": {
+        "color": "#fff5df",
+        "font_size": 29,
+        "height": 70,
+        "shape": "card",
+        "text_color": "#233137",
+        "width": 69
+      },
+      "halo": {
+        "color": "#c9a962",
+        "height": 78,
+        "shape": "rect",
+        "width": 77
+      },
+      "red_card": {
+        "color": "#fff5df",
+        "font_size": 29,
+        "height": 70,
+        "shape": "card",
+        "text_color": "#902934",
+        "width": 69
+      }
+    },
+    "strings": {
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_turn": "Your move",
+      "board_wins": "{name} wins",
+      "server_illegal": "Choose a legal move on your turn.",
+      "table_discard": "Discard {card}",
+      "table_hand": "Your hand",
+      "table_play": "Play {card}",
+      "table_player": "Player {n}",
+      "table_trick": "Trick {n}",
+      "title": "Reversis",
+      "seat_turn": "{name} to play",
+      "discard_hint": "Tap to discard · {n} left",
+      "discard_wait": "Dealer discards · {n} left",
+      "lead_hint": "Trick {n} · Lead any card",
+      "follow_hint": "Trick {n} · Follow {suit}",
+      "void_hint": "Trick {n} · No {suit}, play any card",
+      "seat_score": "{score} penalty · {tricks}/11 tricks",
+      "last_trick": "Last trick · {n}/11",
+      "trick_result": "{name} took the last trick · +{n} penalty",
+      "played_card": "{name} played {card}",
+      "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+      "sweep": "Reversis · All 11 tricks",
+      "lowest": "Lowest penalty · {n}",
+      "tied_low": "Tied for lowest penalty · {n}"
+    },
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wins\": \"{name} wins\", \"discard_hint\": \"Tap to discard · {n} left\", \"discard_wait\": \"Dealer discards · {n} left\", \"follow_hint\": \"Trick {n} · Follow {suit}\", \"last_trick\": \"Last trick · {n}/11\", \"lead_hint\": \"Trick {n} · Lead any card\", \"lowest\": \"Lowest penalty · {n}\", \"penalty_values\": \"A 4 · K 3 · Q 2 · J 1\", \"played_card\": \"{name} played {card}\", \"seat_score\": \"{score} penalty · {tricks}/11 tricks\", \"seat_turn\": \"{name} to play\", \"server_illegal\": \"Choose a legal move on your turn.\", \"sweep\": \"Reversis · All 11 tricks\", \"table_discard\": \"Discard {card}\", \"table_hand\": \"Your hand\", \"table_play\": \"Play {card}\", \"table_player\": \"Player {n}\", \"table_trick\": \"Trick {n}\", \"tied_low\": \"Tied for lowest penalty · {n}\", \"title\": \"Reversis\", \"trick_result\": \"{name} took the last trick · +{n} penalty\", \"void_hint\": \"Trick {n} · No {suit}, play any card\"};\n\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst GOLD = '#f8d386';\nconst INK = '#fff5e2';\nconst MUTED = '#bcdcd0';\nconst suit = card => Math.floor(card / 13);\nconst rank = card => card % 13 + 2;\nconst face = card => (({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank(card)] || rank(card)) + SUITS[suit(card)];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const scene = {pieces: [], labels: [], targets: []};\n    if (!Number.isInteger(view.phase)) return {scene};\n\n    const acting = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = state.status === 'ongoing' && !over && !state.replay &&\n      Number.isInteger(acting) && acting === state.acting_for_player_index;\n    const discard = view.phase === 0;\n    const options = new Map((active ? view.options : []).map(move => [move.card ?? move.discard, move]));\n    const hand = [...view.hand].sort((a, b) => a - b);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, key) => args[key]);\n    const name = seat => {\n      const chars = Array.from(state.players?.[seat]?.name || text('table_player', {n: seat + 1}));\n      return chars.length > 16 ? chars.slice(0, 15).join('') + '…' : chars.join('');\n    };\n    const label = (id, content, x, y, size, color = INK, width = 400) => {\n      const length = Math.max(1, Array.from(content).length);\n      scene.labels.push({id, text: content, x, y, font_size: Math.min(size, width / (length * 0.61)), color});\n    };\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, type, board: 'table', position, actions: [], ...extra});\n    const card = (id, value, position, extra) => {\n      const red = suit(value) === 1 || suit(value) === 2;\n      piece(id, red ? 'red_card' : 'black_card', position, {text: face(value), ...extra});\n    };\n\n    if (over) {\n      const winner = view.winners[0];\n      const score = view.scores[winner];\n      const swept = view.tricks[winner] === 11;\n      label('status', text(view.winners.length === 1 ? 'board_wins' :\n        view.winners.length > 1 ? 'board_draw' : 'board_finished', {name: name(winner)}), 16, 14, 31, GOLD);\n      if (view.winners.length) {\n        label('guidance', text(swept ? 'sweep' : view.winners.length > 1 ? 'tied_low' : 'lowest', {n: score}),\n          16, 51, 23);\n      }\n    } else {\n      const led = view.trick[0]?.card;\n      const ledSuit = led === undefined ? null : suit(led);\n      const n = discard ? view.discards_left : view.played + 1;\n      label('status', text(active ? 'board_turn' : Number.isInteger(acting) ? 'seat_turn' : 'title',\n        {name: name(acting)}), 16, 14, 30, GOLD);\n      const hint = discard ? (active ? 'discard_hint' : 'discard_wait') :\n        !active ? 'table_trick' : ledSuit === null ? 'lead_hint' :\n          hand.some(value => suit(value) === ledSuit) ? 'follow_hint' : 'void_hint';\n      label('guidance', text(hint, {n, suit: SUITS[ledSuit]}), 16, 51, 24);\n    }\n\n    view.scores.forEach((score, seat) => {\n      const x = 16 + (seat % 2) * 210;\n      const y = 89 + Math.floor(seat / 2) * 62;\n      const marked = over ? view.winners.includes(seat) : seat === acting;\n      label('seat_' + seat, name(seat), x, y, 23, marked ? GOLD : INK, 197);\n      label('score_' + seat, text('seat_score', {score, tricks: view.tricks[seat]}), x, y + 27, 18, MUTED, 197);\n    });\n\n    const last = view.last_trick;\n    const showLast = last && view.trick.length === 0;\n    if (!discard) {\n      const tableHeading = showLast ? text('last_trick', {n: view.played}) :\n        text('table_trick', {n: view.played + 1});\n      label('trick', tableHeading, 16, 217, 22, GOLD);\n      const entries = showLast ? last.cards : view.trick;\n      for (const [index, entry] of entries.entries()) {\n        const position = {x: 65 + index * 102, y: 288};\n        const player = name(entry.seat);\n        if (showLast && entry.seat === last.winner) piece('winning_card', 'halo', position);\n        card('table_' + entry.card, entry.card, position,\n          {aria_label: text('played_card', {name: player, card: face(entry.card)})});\n        label('played_by_' + index, player, position.x - 37, 329, 17, INK, 88);\n      }\n      if (last) {\n        const result = text('trick_result', {name: name(last.winner), n: last.penalty});\n        label('result', result, 16, 355, 21, GOLD);\n        if (!showLast) {\n          label('last_cards', last.cards.map(entry => face(entry.card)).join('  '), 16, 381, 19, MUTED);\n        }\n      }\n    }\n\n    if (!over && hand.length) {\n      const handY = discard ? 266 : 467;\n      label('hand', text('table_hand'), 16, handY - 66, 22, MUTED);\n      label('values', text('penalty_values'), 215, handY - 66, 20, MUTED, 190);\n      hand.forEach((value, index) => {\n        const row = Math.floor(index / 5);\n        const count = Math.min(5, hand.length - row * 5);\n        const position = {x: 215 + ((index % 5) - (count - 1) / 2) * 82, y: handY + row * 82};\n        const legal = options.has(value);\n        const aria = text(discard ? 'table_discard' : 'table_play', {card: face(value)});\n        if (legal) piece('legal_' + value, 'halo', position);\n        card('hand_' + value, value, position, {opacity: active && !legal ? 0.56 : 1});\n        if (legal) scene.targets.push({id: 'play_' + value, board: 'table', position, color: '#00000000',\n          hit_area: {x: -39, y: -39, width: 78, height: 78}, aria_label: aria});\n      });\n    }\n\n    const tap = message.event?.type === 'tap' && /^play_(\\d+)$/.exec(message.event.id);\n    const move = tap && options.get(Number(tap[1]));\n    return move ? {scene, make_move: move} : {scene};\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 430,
+      "height": 680
     }
   },
   "translations": {
@@ -1562,196 +1736,252 @@
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
+      "game_ui_rules": "يضغط الموزّع على أربع أوراق مميزة واحدة تلو الأخرى لاستبعادها مقلوبة، ثم يفتتح اللعب. في دورك اضغط على ورقة مميزة. تعرض الطاولة النوع المفتتح والأكلة السابقة ومجموع العقوبات.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
       "client_strings": {
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Reversis",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
-        "table_player": "اللاعب {n}",
-        "table_play": "العب {card}",
-        "table_hand": "أوراقك",
-        "table_trump": "الحكم {suit}",
-        "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
-        "table_pass": "مرّر",
+        "board_turn": "دورك",
+        "board_wins": "فاز {name}",
+        "server_illegal": "اختر حركة قانونية في دورك.",
         "table_discard": "استبعد {card}",
-        "table_no_trump": "بلا حكم"
+        "table_hand": "أوراقك",
+        "table_play": "العب {card}",
+        "table_player": "اللاعب {n}",
+        "table_trick": "الأكلة {n}",
+        "title": "Reversis",
+        "seat_turn": "دور {name}",
+        "discard_hint": "اضغط للاستبعاد · بقي {n}",
+        "discard_wait": "الموزّع يستبعد أوراقًا · بقي {n}",
+        "lead_hint": "الأكلة {n} · افتتح بأي ورقة",
+        "follow_hint": "الأكلة {n} · اتبع {suit}",
+        "void_hint": "الأكلة {n} · لا {suit} لديك، العب أي ورقة",
+        "seat_score": "{score} عقوبة · {tricks}/11 أكلة",
+        "last_trick": "الأكلة السابقة · {n}/11",
+        "trick_result": "أخذ {name} الأكلة السابقة · +{n} عقوبة",
+        "played_card": "لعب {name} ورقة {card}",
+        "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+        "sweep": "ريفيرسيس · كل الأكلات الـ11",
+        "lowest": "أقل عقوبة · {n}",
+        "tied_low": "تعادل على أقل عقوبة · {n}"
       }
     },
     "de": {
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
+      "game_ui_rules": "Der Geber tippt nacheinander auf vier markierte Karten, legt sie verdeckt ab und spielt aus. Tippe in deinem Zug auf eine markierte Karte. Die Anzeige zeigt die ausgespielte Farbe, den letzten Stich und die Strafpunkte.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
       "client_strings": {
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Reversis",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
-        "table_player": "Spieler {n}",
-        "table_play": "{card} spielen",
-        "table_hand": "Deine Hand",
-        "table_trump": "Trumpf {suit}",
-        "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
-        "table_pass": "Passen",
+        "board_turn": "Du bist am Zug",
+        "board_wins": "{name} gewinnt",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
         "table_discard": "{card} abwerfen",
-        "table_no_trump": "Ohne Trumpf"
+        "table_hand": "Deine Hand",
+        "table_play": "{card} spielen",
+        "table_player": "Spieler {n}",
+        "table_trick": "Stich {n}",
+        "title": "Reversis",
+        "seat_turn": "{name} ist am Zug",
+        "discard_hint": "Zum Ablegen tippen · noch {n}",
+        "discard_wait": "Geber wirft ab · noch {n}",
+        "lead_hint": "Stich {n} · Spiele eine beliebige Karte aus",
+        "follow_hint": "Stich {n} · Bediene {suit}",
+        "void_hint": "Stich {n} · Ohne {suit} ist jede Karte erlaubt",
+        "seat_score": "{score} Strafpunkte · {tricks}/11 Stiche",
+        "last_trick": "Letzter Stich · {n}/11",
+        "trick_result": "{name} holte den letzten Stich · +{n} Strafpunkte",
+        "played_card": "{name} spielte {card}",
+        "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+        "sweep": "Reversis · Alle 11 Stiche",
+        "lowest": "Wenigste Strafpunkte · {n}",
+        "tied_low": "Gleichstand bei den wenigsten Strafpunkten · {n}"
       }
     },
     "es": {
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Toca una carta resaltada para jugarla.",
+      "game_ui_rules": "El repartidor toca cuatro cartas resaltadas para descartarlas boca abajo, una por una, y luego abre. En tu turno, toca una carta resaltada. La mesa muestra el palo de salida, la última baza y las penalizaciones.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
       "client_strings": {
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Reversis",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
-        "table_player": "Jugador {n}",
-        "table_play": "Jugar {card}",
-        "table_hand": "Tu mano",
-        "table_trump": "Triunfo {suit}",
-        "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
-        "table_pass": "Pasar",
+        "board_turn": "Tu turno",
+        "board_wins": "Gana {name}",
+        "server_illegal": "Elige una jugada válida en tu turno.",
         "table_discard": "Descartar {card}",
-        "table_no_trump": "Sin triunfo"
+        "table_hand": "Tu mano",
+        "table_play": "Jugar {card}",
+        "table_player": "Jugador {n}",
+        "table_trick": "Baza {n}",
+        "title": "Reversis",
+        "seat_turn": "Turno de {name}",
+        "discard_hint": "Toca para descartar · faltan {n}",
+        "discard_wait": "El repartidor descarta · faltan {n}",
+        "lead_hint": "Baza {n} · Abre con cualquier carta",
+        "follow_hint": "Baza {n} · Sigue {suit}",
+        "void_hint": "Baza {n} · Sin {suit}, juega cualquier carta",
+        "seat_score": "{score} de penalización · {tricks}/11 bazas",
+        "last_trick": "Última baza · {n}/11",
+        "trick_result": "{name} ganó la última baza · +{n} de penalización",
+        "played_card": "{name} jugó {card}",
+        "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+        "sweep": "Reversis · Las 11 bazas",
+        "lowest": "Menor penalización · {n}",
+        "tied_low": "Empate en la menor penalización · {n}"
       }
     },
     "fr": {
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
+      "game_ui_rules": "Le donneur touche quatre cartes en surbrillance pour les écarter face cachée, une à une, puis entame. À votre tour, touchez une carte en surbrillance. La table indique la couleur demandée, le dernier pli et les pénalités.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
       "client_strings": {
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Reversis",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
-        "table_player": "Joueur {n}",
-        "table_play": "Jouer {card}",
-        "table_hand": "Votre main",
-        "table_trump": "Atout {suit}",
-        "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
-        "table_pass": "Passer",
+        "board_turn": "À vous de jouer",
+        "board_wins": "{name} gagne",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
         "table_discard": "Écarter {card}",
-        "table_no_trump": "Sans atout"
+        "table_hand": "Votre main",
+        "table_play": "Jouer {card}",
+        "table_player": "Joueur {n}",
+        "table_trick": "Pli {n}",
+        "title": "Reversis",
+        "seat_turn": "À {name} de jouer",
+        "discard_hint": "Touchez pour écarter · reste {n}",
+        "discard_wait": "Le donneur écarte · reste {n}",
+        "lead_hint": "Pli {n} · Entamez de toute carte",
+        "follow_hint": "Pli {n} · Fournissez {suit}",
+        "void_hint": "Pli {n} · Sans {suit}, jouez toute carte",
+        "seat_score": "{score} de pénalité · {tricks}/11 plis",
+        "last_trick": "Dernier pli joué · {n}/11",
+        "trick_result": "{name} a pris le dernier pli · +{n} de pénalité",
+        "played_card": "{name} a joué {card}",
+        "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+        "sweep": "Reversis · Les 11 plis",
+        "lowest": "Pénalité la plus basse · {n}",
+        "tied_low": "Égalité à la plus basse pénalité · {n}"
       }
     },
     "hi": {
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
+      "game_ui_rules": "पत्ते बाँटने वाला चार चमकते पत्तों को एक-एक करके टैप कर उल्टा अलग रखता है, फिर पहली चाल शुरू करता है। अपनी बारी में चमकते पत्ते पर टैप करें। मेज़ पर पहली खेली गई सूट, पिछली चाल और कुल दंड अंक दिखते हैं।",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
       "client_strings": {
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Reversis",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
-        "table_player": "खिलाड़ी {n}",
-        "table_play": "{card} खेलें",
-        "table_hand": "आपके पत्ते",
-        "table_trump": "तुरुप {suit}",
-        "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
-        "table_pass": "पास",
+        "board_turn": "आपकी बारी",
+        "board_wins": "{name} की जीत",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
         "table_discard": "{card} छोड़ें",
-        "table_no_trump": "बिना तुरुप"
+        "table_hand": "आपके पत्ते",
+        "table_play": "{card} खेलें",
+        "table_player": "खिलाड़ी {n}",
+        "table_trick": "चाल {n}",
+        "title": "Reversis",
+        "seat_turn": "{name} की बारी",
+        "discard_hint": "पत्ता हटाने के लिए टैप करें · {n} बाकी",
+        "discard_wait": "बाँटने वाला पत्ते हटा रहा है · {n} बाकी",
+        "lead_hint": "चाल {n} · किसी भी पत्ते से शुरू करें",
+        "follow_hint": "चाल {n} · {suit} का पत्ता खेलें",
+        "void_hint": "चाल {n} · {suit} नहीं है, कोई भी पत्ता खेलें",
+        "seat_score": "{score} दंड अंक · {tricks}/11 चालें",
+        "last_trick": "पिछली चाल · {n}/11",
+        "trick_result": "{name} ने पिछली चाल जीती · +{n} दंड अंक",
+        "played_card": "{name} ने {card} खेला",
+        "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+        "sweep": "रिवर्सिस · सभी 11 चालें",
+        "lowest": "सबसे कम दंड अंक · {n}",
+        "tied_low": "सबसे कम दंड अंकों पर बराबरी · {n}"
       }
     },
     "pt": {
       "display_name": "Reversis",
       "short_description": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
       "game_logic_rules": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.",
-      "game_ui_rules": "Toque numa carta destacada para jogá-la.",
+      "game_ui_rules": "O carteador toca em quatro cartas destacadas para descartá-las viradas para baixo, uma a uma, e faz a saída. Na sua vez, toque em uma carta destacada. A mesa mostra o naipe da saída, a última vaza e as penalidades.",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins."
       },
       "client_strings": {
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Reversis",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
-        "table_player": "Jogador {n}",
-        "table_play": "Jogar {card}",
-        "table_hand": "Sua mão",
-        "table_trump": "Trunfo {suit}",
-        "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
-        "table_pass": "Passar",
+        "board_turn": "Sua vez",
+        "board_wins": "{name} venceu",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
         "table_discard": "Descartar {card}",
-        "table_no_trump": "Sem trunfo"
+        "table_hand": "Sua mão",
+        "table_play": "Jogar {card}",
+        "table_player": "Jogador {n}",
+        "table_trick": "Vaza {n}",
+        "title": "Reversis",
+        "seat_turn": "Vez de {name}",
+        "discard_hint": "Toque para descartar · faltam {n}",
+        "discard_wait": "O carteador descarta · faltam {n}",
+        "lead_hint": "Vaza {n} · Saia com qualquer carta",
+        "follow_hint": "Vaza {n} · Siga {suit}",
+        "void_hint": "Vaza {n} · Sem {suit}, jogue qualquer carta",
+        "seat_score": "{score} de penalidade · {tricks}/11 vazas",
+        "last_trick": "Última vaza · {n}/11",
+        "trick_result": "{name} levou a última vaza · +{n} de penalidade",
+        "played_card": "{name} jogou {card}",
+        "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+        "sweep": "Reversis · As 11 vazas",
+        "lowest": "Menor penalidade · {n}",
+        "tied_low": "Empate na menor penalidade · {n}"
       }
     },
     "zh": {
       "display_name": "Reversis",
       "short_description": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。",
       "game_logic_rules": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。",
-      "game_ui_rules": "点击高亮的手牌出牌。",
+      "game_ui_rules": "庄家依次点击四张高亮的牌，面朝下弃掉，然后领出。轮到你时，点击高亮的牌。牌桌显示领出的花色、上一墩和罚分总数。",
       "tutorial_strings": {
         "Play a single-deal trick avoidance variant. First discard four cards as the dealer. Follow suit when possible. Aces and court cards carry penalties. Taking all eleven tricks wins outright. Otherwise lowest penalty wins.": "单局避墩变体。庄家先弃四张牌。能跟花色就跟。A 和人头牌带罚分。包揽十一墩直接获胜，否则罚分最低者赢。"
       },
       "client_strings": {
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Reversis",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
-        "table_player": "玩家 {n}",
-        "table_play": "打出 {card}",
-        "table_hand": "你的手牌",
-        "table_trump": "主牌 {suit}",
-        "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
-        "table_pass": "跳过",
+        "board_turn": "轮到你了",
+        "board_wins": "{name} 获胜",
+        "server_illegal": "请在自己的回合选择合法走法。",
         "table_discard": "弃掉 {card}",
-        "table_no_trump": "无主"
+        "table_hand": "你的手牌",
+        "table_play": "打出 {card}",
+        "table_player": "玩家 {n}",
+        "table_trick": "第 {n} 墩",
+        "title": "Reversis",
+        "seat_turn": "轮到 {name}",
+        "discard_hint": "点击弃牌 · 还需弃 {n} 张",
+        "discard_wait": "庄家弃牌 · 还需弃 {n} 张",
+        "lead_hint": "第 {n} 墩 · 可领出任意牌",
+        "follow_hint": "第 {n} 墩 · 跟出 {suit}",
+        "void_hint": "第 {n} 墩 · 没有 {suit}，可出任意牌",
+        "seat_score": "{score} 罚分 · {tricks}/11 墩",
+        "last_trick": "上一墩 · {n}/11",
+        "trick_result": "{name} 拿下上一墩 · +{n} 罚分",
+        "played_card": "{name} 打出了 {card}",
+        "penalty_values": "A 4 · K 3 · Q 2 · J 1",
+        "sweep": "全墩胜利 · 拿下 11 墩",
+        "lowest": "最低罚分 · {n}",
+        "tied_low": "最低罚分并列 · {n}"
       }
     }
   },

@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Reversis v2
+
+Export [pinned v1](https://buildplay.fun/games/6e3b767f-64f0-4eeb-b339-03788bad1898/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui_instructions.txt` with one final LF. Take `unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/3f3260d/games/declarative/reversis.json).
+Use sorted two-space UTF-8 JSON and preserve the JavaScript line endings.
+Apply [reversis-v1.patch](reversis-v1.patch) with `patch -p1 --fuzz=0`,
+then restore `ui.js` to `declarative_ui.ui_code`. Rebuild the reducer in the
+[authoring package](../declarative/reversis.json) with
+`python3 tools/build_archived_trick_games.py reversis`.
+
+The dealer sees the remaining discards, and players see legal cards by suit,
+the latest trick and its penalty, and the final result. BuildPlay keeps the
+four-player, 48-card, single-deal variant with four dealer discards, no trumps,
+lowest penalty scoring, and a win for taking all eleven tricks.
+[L’Encyclopédie](https://fr.wikisource.org/wiki/L%E2%80%99Encyclop%C3%A9die/1re_%C3%A9dition/REVERSIS_le_jeu_du) ·
+[David Parlett](https://www.parlettgames.uk/histocs/reversis.html).
+
 ### Bulls and Cows Letters v2
 
 Export [pinned v1](https://buildplay.fun/games/88bf60d7-643b-4514-96d3-f74091db63d4/versions/1)
