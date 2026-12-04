@@ -23,6 +23,12 @@ last-player-standing wins, and a 60-turn draw. The board shows legal rooms,
 turn and phase, private evidence, and the final solution. Other viewers cannot
 see unfinished picks.
 
+### Cluedo v3
+
+Export `ui.js` from [pinned v2](https://buildplay.fun/games/6621df9a-21f8-4861-975d-d28d88cdf1a4/versions/2).
+Apply [cluedo-v2.patch](cluedo-v2.patch) with `patch -p1 --fuzz=0`.
+Room and choice artwork is inert so the labeled targets receive taps.
+
 ### Trente et Quarante v2
 
 Export [pinned v1](https://buildplay.fun/games/af5cdc68-ca1e-4349-97c0-97d5cf79ab35/versions/1)
