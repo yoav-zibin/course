@@ -8102,3 +8102,23 @@ at seven. Cargo cards are read-only, with their commodity and value available
 to assistive technology.
 [Grail Games rulebook](https://bghub.org/r/medici.pdf) ·
 [AMIGO rules in French](https://cdn.1j1ju.com/medias/5d/c3/4a-medici-regle.pdf)
+
+### Dominion: Plunder v2
+
+Export [pinned v1](https://buildplay.fun/games/4f166cfc-c08a-419d-9edb-270cbdda61ae/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export `rules.txt` and `ui_instructions.txt` from the published game text,
+`translations.json` without synthesized English, and `unit_tests.json` from
+the stored import package. Use sorted two-space UTF-8 JSON and one trailing
+LF per file. Apply [dominion-plunder-v1.patch](dominion-plunder-v1.patch)
+with `patch -p1 --fuzz=0`.
+
+BuildPlay uses a fixed eight-pile supply for two to four seats, automatic
+treasure, one purchase per turn, a custom Loot card worth three coins and one
+victory point, and a 30-turn cap per player. Wharf draws two cards now and one
+at the next turn's start. Played copies stay out of reshuffles until the end
+of that next turn. The compact board marks legal purchases, groups matching
+hand cards, and shows the last move, final scores, and the reason play ended.
+[Rio Grande Games' Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2nd.pdf) ·
+[Plunder rules](https://www.riograndegames.com/wp-content/uploads/2022/08/DomPlunder.pdf) ·
+[Seaside rules](https://www.riograndegames.com/wp-content/uploads/2022/01/Seaside2nd.pdf)
