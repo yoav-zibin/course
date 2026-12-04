@@ -9984,6 +9984,7 @@ Previously revealed cards are visually distinct and stay visible across live upd
 
 Use sorted two-space UTF-8 JSON with a final newline, excluding synthesized
 English from `translations.json`. Apply the above patches with `patch -p1 --fuzz=0`.
+
 ### Chutes & Ladders (Declarative) v2
 
 Export [pinned v1](https://buildplay.fun/games/d7f565a1-9193-4619-9733-7bedaa64406e/versions/1)
@@ -10001,3 +10002,24 @@ the board. The server reports the winner in free and staked matches. BuildPlay
 uses a descending opening spin order, seat order for ties, and reverse-order
 token selection. Exact spins and the ladder from square 80 can reach square
 100, as in the [Hasbro Retro rules](https://instructions.hasbro.com/api/download/B7742_en-us_chutes-and-ladders-game-retro-series-1978-edition.pdf).
+
+### Blokus (Declarative) v2
+
+Export the import package for [pinned v1](https://buildplay.fun/games/d07f20a3-91b9-4dc7-8639-7ae7a54ed056/versions/1).
+Write the server and reducer to `server.js` and `ui.js`, the rest of
+`declarative_ui` to `presentation.json`, and the existing test cases and
+schemas, tutorial, and seven authored translations to `unit_tests.json`,
+`tutorial.json`, and `translations.json`. Export the description, rules,
+and UI instructions as `description.txt`, `rules.txt`, and
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final LF in
+each file. Apply [the repair](blokus-declarative-v1.patch) with
+`patch -p1 --fuzz=0` and restore the changed fields.
+
+BuildPlay keeps its 20 × 20 board, corner starts, and advanced scoring,
+with one color per player at four and a choice of either assigned opposite
+color on each turn at two. [Mattel's classic rules](https://service.mattel.com/instruction_sheets/R1983%20-%20Blokus.pdf)
+document corner contact, advanced scoring, and a fixed color order for the
+tabletop two-player game. The tray shows playable shapes. Players can
+rotate or flip a shape and choose any legal placement. The board shows
+the active player, latest action, scores, and result. Passing requires every
+color controlled by the active player to be blocked.
