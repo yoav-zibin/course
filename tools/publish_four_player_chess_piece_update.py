@@ -99,9 +99,30 @@ def read_live_package(config_path: Path):
 
 
 def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
-    """Use reviewed rules and presentation with the live game's private test package."""
+    """Combine reviewed code and examples with live-only package extensions."""
     from game_platform.agent_import import LANGUAGES
     from game_platform.game_tutorial import vocabulary
+
+    # Source-controlled cases are the acceptance contract for the source-controlled
+    # server. Replace stale cases by name, but retain any live-only cases.
+    unit_tests = copy.deepcopy(live.get("unit_tests") or {})
+    reviewed_tests = copy.deepcopy(source.get("unit_tests") or {})
+    for key, value in reviewed_tests.items():
+        if key != "cases":
+            unit_tests[key] = value
+    live_cases = unit_tests.get("cases") or []
+    reviewed_cases = reviewed_tests.get("cases") or []
+    reviewed_by_name = {case.get("name"): case for case in reviewed_cases
+                        if isinstance(case, dict) and isinstance(case.get("name"), str)}
+    merged_cases = []
+    for case in live_cases:
+        name = case.get("name") if isinstance(case, dict) else None
+        if name in reviewed_by_name:
+            merged_cases.append(reviewed_by_name.pop(name))
+        else:
+            merged_cases.append(case)
+    merged_cases.extend(reviewed_by_name.values())
+    unit_tests["cases"] = merged_cases
 
     language = live.get("language")
     if not isinstance(language, str):
@@ -157,7 +178,7 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
         "ui_instructions": source["ui_instructions"],
         "tutorial": copy.deepcopy(live.get("tutorial")),
         "images": copy.deepcopy(live.get("images")),
-        "unit_tests": copy.deepcopy(live.get("unit_tests")),
+        "unit_tests": unit_tests,
         "translations": translations,
         "declarative_ui": source["declarative_ui"],
     }
@@ -290,6 +311,7 @@ def publish(config_path: Path, marker: Path) -> None:
             "rules": body.rules,
             "ui_instructions": body.ui_instructions,
             "server_code": body.server_code,
+            "unit_tests": body.unit_tests,
             "declarative_ui": new_ui,
             "translations": {locale: item.model_dump() for locale, item in body.translations.items()},
         },
