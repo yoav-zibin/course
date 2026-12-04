@@ -375,6 +375,10 @@ jobs:
           test -n "$IOS_GOOGLE_CLIENT_ID"
           python3 scripts/configure-ios-analytics.py
       - run: npm ci
+      - name: Set the TestFlight update runtime
+        run: |
+          runtime=$(python3 scripts/testflight-runtime.py)
+          printf 'BUILDPLAY_TESTFLIGHT_RUNTIME=%s\n' "$runtime" >> "$GITHUB_ENV"
       - run: npx expo prebuild --platform ios --no-install --no-clean
       - working-directory: frontends/portal/ios
         run: pod install
@@ -410,6 +414,16 @@ jobs:
           assert info.get("GIDClientID") == client_id, "The archive is missing the iOS OAuth client."
           assert ".".join(reversed(client_id.split("."))) in schemes, "The archive is missing the Google callback scheme."
           assert "buildplay" in schemes, "The archive is missing the BuildPlay URL scheme."
+          PYTHON
+          python3 - "$archive_app/Expo.plist" <<'PYTHON'
+          import os, plistlib, sys
+
+          with open(sys.argv[1], "rb") as plist:
+              updates = plistlib.load(plist)
+          assert updates["EXUpdatesEnabled"] is True
+          assert updates["EXUpdatesRuntimeVersion"] == os.environ["BUILDPLAY_TESTFLIGHT_RUNTIME"]
+          assert updates["EXUpdatesURL"] == "https://u.expo.dev/" + os.environ["EXPO_PUBLIC_EAS_PROJECT_ID"]
+          assert updates["EXUpdatesRequestHeaders"]["expo-channel-name"] == "testflight"
           PYTHON
           python3 "$GITHUB_WORKSPACE/scripts/verify-ios-distribution-sdk.py" "$archive_app"
       - name: Export IPA with existing cloud signing access
@@ -462,3 +476,11 @@ jobs:
           test -n "$ipa"
           xcrun altool --upload-app --type ios --file "$ipa" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+      - name: Record the uploaded TestFlight runtime
+        run: printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/testflight-source.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BUILDPLAY_TESTFLIGHT_RUNTIME }}
+          path: ${{ runner.temp }}/testflight-source.txt
+          retention-days: 90
+          if-no-files-found: error

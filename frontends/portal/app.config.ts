@@ -1,5 +1,9 @@
 import type { ExpoConfig } from 'expo/config';
 const projectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID || process.env.EAS_PROJECT_ID;
+const testFlightRuntime = process.env.BUILDPLAY_TESTFLIGHT_RUNTIME;
+if (testFlightRuntime && !projectId) {
+  throw new Error('EXPO_PUBLIC_EAS_PROJECT_ID is required for TestFlight updates.');
+}
 const googleServicesFile = process.env.BUILDPLAY_GOOGLE_SERVICES_FILE;
 const iosGoogleClientId = process.env.IOS_GOOGLE_CLIENT_ID?.trim();
 if (iosGoogleClientId && !/^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(iosGoogleClientId)) {
@@ -14,6 +18,16 @@ if (!/^[1-9]\d*$/.test(androidVersionCodeValue) || !Number.isSafeInteger(android
 }
 const config: ExpoConfig = {
   name: 'BuildPlay', slug: 'buildplay', version: '2.0.0', scheme: 'buildplay',
+  ...(testFlightRuntime ? {
+    runtimeVersion: testFlightRuntime,
+    updates: {
+      enabled: true,
+      url: `https://u.expo.dev/${projectId}`,
+      requestHeaders: {'expo-channel-name': 'testflight'},
+      checkAutomatically: 'ON_LOAD',
+      fallbackToCacheTimeout: 0,
+    },
+  } : {updates: {enabled: false}}),
   orientation: 'default', userInterfaceStyle: 'dark', icon: './assets/icon.png',
   ios: { bundleIdentifier: process.env.IOS_PORTAL_BUNDLE_ID || 'edu.columbia.gameportal.starter', supportsTablet: true,
     associatedDomains: appLinkHosts.map(host => `applinks:${host}`),
