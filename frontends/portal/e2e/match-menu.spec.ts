@@ -84,6 +84,38 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
 });
 
+test('a timed match shows its live countdown in the dock and hides it during replay',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Timed match owner'));
+  const guest=await createUser(request,uniqueName('Timed match guest'));
+  const gameId=await createGame(request,uniqueName('Timed match game'));
+  const headers=(user:{id:string;password:string})=>({'X-User-Id':user.id,'X-User-Password':user.password});
+  const creation=await request.post('/matches',{headers:headers(owner),data:{
+    game_id:gameId,match_kind:'multiplayer',target_player_count:2,turn_seconds:60,
+  }});
+  expect(creation.ok(),await creation.text()).toBeTruthy();
+  const {id}=await creation.json();
+  const join=await request.post(`/matches/${id}/join`,{headers:headers(guest),data:{}});
+  expect(join.ok(),await join.text()).toBeTruthy();
+  const started=await join.json();
+  expect(started.status).toBe('ongoing');
+  const active=started.players.find((player:{player_index:number})=>started.turn_of_player_indices.includes(player.player_index));
+  const move=await request.post(`/matches/${id}/moves`,{headers:headers(active.user_id===owner.id?owner:guest),data:{move:{cell:0},expected_move_count:0}});
+  expect(move.ok(),await move.text()).toBeTruthy();
+
+  await page.setViewportSize({width:390,height:850});
+  await loginAs(page,owner);
+  await page.goto(`/portal#match=${id}`);
+  const group=page.getByTestId('match-floating-controls');
+  const clock=group.getByTestId('match-turn-clock');
+  await expect(clock).toBeVisible();
+  await expect(clock).toHaveText(/^\d+:\d{2}$/);
+  await group.getByTestId('history-start').click();
+  await expect(group.getByTestId('history-status')).toHaveText('Move 0 of 1');
+  await expect(clock).toHaveCount(0);
+  await group.getByTestId('history-end').click();
+  await expect(clock).toBeVisible();
+});
+
 test('floating history remote disables empty history, seeks frames and returns to live after playback',async({page,request})=>{
   await loginAs(page,await createUser(request,uniqueName('Remote history owner')));
   await page.goto('/portal#local');await page.getByRole('button',{name:'Pass and play',exact:true}).click();

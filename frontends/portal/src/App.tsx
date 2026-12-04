@@ -13,6 +13,7 @@ import {CatalogViewport} from './ui/catalog-viewport';
 import {AccountDialog} from './ui/AccountDialog';
 import {AccountDeletionBanner} from './ui/AccountDeletion';
 import {BugReporter} from './ui/BugReporter';
+import {TurnClock} from './ui/TurnClock';
 import {BugButton} from './ui/BugButton';
 import {NativeGestureRoot} from './ui/NativeGestureRoot';
 import {MATCH_DOCK_CLEARANCE} from './ui/bugPosition';
@@ -423,7 +424,10 @@ export default function App() {
       <BugReporter key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
       <BugButton alignHeader={!boardVisible&&!embedded} onMenuPress={boardVisible&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
         onBack={boardVisible&&!embedded?()=>backAction.current():undefined}
-        focused={matchFocused} matchStatus={matchStatus} onToggleFocus={boardVisible&&!embedded?toggleMatchFocus:undefined}
+        focused={matchFocused} matchStatus={matchStatus}
+        matchClock={p.replayIndex===null&&match?.status==='ongoing'&&match.turn_deadline?
+          <TurnClock deadline={match.turn_deadline} serverTime={match.server_time} compact/>:undefined}
+        onToggleFocus={boardVisible&&!embedded?toggleMatchFocus:undefined}
         history={boardVisible&&!embedded?{...history.controls,disabled:history.controls.disabled||matchMenuOpen}:undefined}/>
     </SafeAreaProvider>
   </NativeGestureRoot>;

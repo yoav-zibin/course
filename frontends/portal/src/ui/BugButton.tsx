@@ -14,7 +14,7 @@ import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,matchControlsSize,matchDock
 import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
 import {protectBugControlGesture} from '../platform/legacy';
 import {createBugGestureProtection} from './bugGestureProtection';
-export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const insets=useSafeAreaInsets(),{width,height}=useWindowDimensions(),saved=useBugPosition();
   const grouped=Boolean(onToggleFocus),docked=grouped&&!focused,compact=matchControlsSize(width,insets);
   const size=docked?matchDockSize(width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
@@ -144,10 +144,14 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
     </Pressable>}
     {buttons.map(control=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled}} disabled={control.disabled}
       onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),control.disabled&&styles.disabled]} testID={control.id}><HistoryGlyph kind={control.kind}/></Pressable>)}
-    {docked&&matchStatus&&<Text testID="history-status" pointerEvents="none" accessibilityLiveRegion="polite" numberOfLines={2} style={styles.historyStatus}>{matchStatus}</Text>}
+    {docked&&(matchStatus||matchClock)&&<View pointerEvents="none" style={styles.historySummary}>
+      {matchStatus&&<Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={matchClock?1:2} style={styles.historyStatus}>{matchStatus}</Text>}
+      {matchClock}
+    </View>}
   </Animated.View></GestureDetector>;
 }
 const styles=StyleSheet.create({position:{position:'absolute',flexDirection:'row',direction:'ltr',backgroundColor:'#171c2a',borderWidth:1,borderColor:'#3b4760',borderRadius:8,zIndex:2147483647,elevation:100},
   pressHighlight:{position:'absolute',left:0,top:0,backgroundColor:'#465572',borderRadius:7},
   button:{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',borderRadius:7},disabled:{opacity:.35},
-  historyStatus:{flex:1,minWidth:0,alignSelf:'center',marginHorizontal:8,fontSize:13,textAlign:'right',color:'#d7e0ed'}});
+  historySummary:{flex:1,minWidth:0,alignSelf:'center',alignItems:'flex-end',marginHorizontal:8},
+  historyStatus:{maxWidth:'100%',fontSize:13,textAlign:'right',color:'#d7e0ed'}});

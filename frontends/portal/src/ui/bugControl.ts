@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import {copyText} from '../platform/i18n';
 import {setBugPosition} from './bugPosition';
 import type {MatchHistoryControls} from './matchHistory';
@@ -8,6 +9,7 @@ export type BugButtonProps={
   menuExpanded?:boolean;
   history?:MatchHistoryControls;
   matchStatus?:string;
+  matchClock?:ReactNode;
   focused?:boolean;
   onToggleFocus?:()=>void;
 };

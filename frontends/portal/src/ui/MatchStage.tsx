@@ -1,6 +1,6 @@
 import {copyText} from '../platform/i18n';
 import React,{useEffect,useRef,useState,type ReactNode} from 'react';
-import {Image,Platform,Text,View,useWindowDimensions} from 'react-native';
+import {Image,Platform,View,useWindowDimensions} from 'react-native';
 import {shareInvite} from '../platform/share';
 import {matchInviteUrl} from '../core/links';
 import {performInviteShare,type InviteShareChannel} from '../core/invite-sharing';
@@ -14,6 +14,7 @@ import {Button,Card,Copy,Dialog,Empty,Notice,Row,Title,colors} from './component
 import {text,useApp} from './context';
 import {reportClientIssue} from '../core/reporting';
 import {MatchOutcome} from './MatchOutcome';
+import {TurnClock} from './TurnClock';
 import {GameInstructions} from './GameInstructions';
 import {isSinglePlayerMatch, matchKind} from './match-kind';
 import {RemoveSavedMatch} from './RemoveSavedMatch';
@@ -22,22 +23,6 @@ import {matchGameName,matchHandoffNotice} from './match-game';
 import {PreviousOpponents} from './PreviousOpponents';
 
 const THREE_MINUTE_CHESS_ID='a2e9e477-2404-4ec1-afe0-f24940d87f61';
-
-function TurnClock({deadline,serverTime}:{deadline?:string|null;serverTime?:string|null}) {
-  const [clock,setClock]=useState('');
-  useEffect(()=>{
-    if(!deadline){setClock('');return;}
-    const offset=serverTime?Date.parse(serverTime)-Date.now():0;
-    const update=()=>{
-      const seconds=Math.max(0,Math.ceil((Date.parse(deadline)-Date.now()-offset)/1000));
-      setClock(`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`);
-    };
-    update();
-    const timer=setInterval(update,1000);
-    return()=>clearInterval(timer);
-  },[deadline,serverTime]);
-  return deadline&&clock?<Text>{copyText(" · {v0} remaining",{v0:clock})}</Text>:null;
-}
 
 export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHeader,menuExtras,history,onMenuDismissed}:{invitePrompt?:boolean;menuOpen?:boolean;onCloseMenu:()=>void;menuHeader?:ReactNode;menuExtras?:ReactNode;history:MatchHistoryController;onMenuDismissed?:()=>void}) {
   const {p,run,navigate,notify,openAccount,openMatch,showSelectedMatch}=useApp(),t=(key:string,fallback:string)=>text(p,key,fallback);

@@ -12,7 +12,7 @@ import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 /** A manual popover participates in the browser top layer. A z-index alone
  * cannot rise above fullscreen content or a modal dialog. */
-export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const [host,setHost]=useState<HTMLDivElement|null>(null);
   const [modalOpen,setModalOpen]=useState(false);
   const [reportOpen,setReportOpen]=useState(false);
@@ -128,6 +128,9 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
     {docked&&onBack&&<button type="button" data-testid="match-back-button" aria-label={copyText('Back to matches')} title={copyText('Back to matches')} disabled={modalOpen} {...pointerHandlers(onBack,modalOpen)} style={buttonStyle}><span aria-hidden="true" style={{fontSize:22,color:'#d7e0ed'}}>‹</span></button>}
     {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}><HistoryGlyph kind={control.kind}/></button>)}
-    {docked&&matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,fontSize:13,lineHeight:'16px',textAlign:'right',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{matchStatus}</span>}
+    {docked&&(matchStatus||matchClock)&&<div style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,textAlign:'right'}}>
+      {matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{fontSize:13,lineHeight:'16px',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:matchClock?1:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{matchStatus}</span>}
+      {matchClock}
+    </div>}
   </div>,host):null;
 }
