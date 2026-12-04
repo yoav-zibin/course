@@ -8592,3 +8592,22 @@ A positional win takes precedence over the 60-move draw for either side.
 
 The board shows the side to move, legal geese and landings, capture options,
 the previous move, and the reason the match ended.
+
+### Kamisado v2
+
+Export [pinned v1](https://buildplay.fun/games/e0cf0888-8936-47fb-b8cd-36c4682ad60b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` and `images.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/879007763a80fba806ac8f735bb91681d7d0c998/games/declarative/kamisado.json).
+Use sorted two-space UTF-8 JSON and a final LF. Apply
+[kamisado-v1.patch](kamisado-v1.patch) with `patch -p1 --fuzz=0`.
+The current package is [kamisado.json](../declarative/kamisado.json).
+
+The HUCH! Single Round board layout fixes the landing colours that dictate
+the next tower. Black starts at the bottom, and matching numbers identify
+tower and square colours. The board highlights opening towers and legal
+landings, marks the last slide, and reports a skipped turn or the reason
+for a win. The documented defensive move cap remains in the single-round
+BuildPlay package.
+[HUCH! rulebook, page 2](https://www.zpag.net/Jeux/Kamisado_RULES_ENG.pdf#page=2)
