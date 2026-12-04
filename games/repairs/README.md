@@ -6666,3 +6666,20 @@ Apply [rithmomachy-v2.patch](rithmomachy-v2.patch) to `ui.js` exported from
 [pinned v2](https://buildplay.fun/games/1e92320b-712d-4736-ae41-e72c1dabfd77/versions/2).
 It moves the last-turn readout below the bottom rank to clear the pieces on
 the phone layout. The authoring package includes this spacing.
+
+### Toads and Frogs v2
+
+Export [pinned v1](https://buildplay.fun/games/34012599-c02b-4331-8f1c-b31e08c65e5b/versions/1)
+as `ui.js`, `presentation.json` without `ui_code` or `assets`, and
+`ui-instructions.txt` from `game_ui_rules`. Export `translations.json` without
+synthesized English. Use sorted two-space UTF-8 JSON and one final LF in each
+file. Apply [toads-and-frogs-v1.patch](toads-and-frogs-v1.patch) with `patch -p1`.
+Regenerate the [authoring package](../declarative/toads_and_frogs.json) with
+`python3 tools/build_archived_abstract_games.py toads_and_frogs`.
+
+[Erickson's rules in Games of No Chance](https://doi.org/10.1017/9781009701839.023)
+describe forward steps, optional hops over one opposing piece, and the loss
+when a player has no move. BuildPlay uses eight cells and three pieces per
+side, with toads moving first. The board centers its landing targets, shows
+which side can move, supports taps and dragging, and explains blocked-side
+wins.

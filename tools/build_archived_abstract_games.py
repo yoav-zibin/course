@@ -167,6 +167,69 @@ def build_achi(package):
     }
 
 
+TOADS_STRINGS = {
+    "toads": ("Toads", "Sapos", "Crapauds", "Kröten", "Sapos", "蟾蜍", "टोड", "العلاجم"),
+    "frogs": ("Frogs", "Ranas", "Grenouilles", "Frösche", "Rãs", "青蛙", "मेंढक", "الضفادع"),
+    "select_hint": ("Choose a ringed piece.", "Elige una ficha con anillo.", "Choisissez un pion entouré.", "Wähle eine umrandete Figur.", "Escolha uma peça com anel.", "选择带圈的棋子。", "घेरे वाली गोटी चुनें।", "اختر قطعة محاطة بحلقة."),
+    "select_piece": ("Select {side}, cell {n}", "Selecciona {side}, casilla {n}", "Choisir {side}, case {n}", "{side}, Feld {n}, auswählen", "Selecione {side}, casa {n}", "选择第 {n} 格的{side}", "{side}, खाना {n}, चुनें", "حدد قطعة {side} في الخانة {n}"),
+    "piece_at": ("{side}, cell {n}", "{side}, casilla {n}", "{side}, case {n}", "{side}, Feld {n}", "{side}, casa {n}", "第 {n} 格，{side}", "{side}, खाना {n}", "{side}، الخانة {n}"),
+    "step": ("Step to cell {n}", "Avanza a la casilla {n}", "Avancer en case {n}", "Auf Feld {n} ziehen", "Avance para a casa {n}", "走到第 {n} 格", "खाना {n} पर चलें", "تقدّم إلى الخانة {n}"),
+    "hop": ("Hop to cell {n}", "Salta a la casilla {n}", "Sauter en case {n}", "Auf Feld {n} springen", "Salte para a casa {n}", "跳到第 {n} 格", "खाना {n} पर कूदें", "اقفز إلى الخانة {n}"),
+    "blocked": ("{side} have no move.", "{side} no pueden mover.", "{side} ne peuvent plus jouer.", "{side} können nicht ziehen.", "{side} não podem jogar.", "{side}无棋可走。", "{side} की कोई चाल नहीं बची।", "لا توجد نقلة لفريق {side}."),
+    "history": ("Match history", "Historial de la partida", "Historique de la partie", "Spielverlauf", "Histórico da partida", "对局记录", "मैच का इतिहास", "سجل المباراة"),
+    "last_move": ("Last move  {from} → {to}", "Última jugada  {from} → {to}", "Dernier coup  {from} → {to}", "Letzter Zug  {from} → {to}", "Última jogada  {from} → {to}", "上一步  {from} → {to}", "पिछली चाल  {from} → {to}", "آخر نقلة  {from} ← {to}"),
+}
+TOADS_INSTRUCTIONS = (
+    "Tap a ringed piece, then the marked landing cell, or drag the piece there.",
+    "Toca una ficha con anillo y luego la casilla marcada, o arrastra la ficha hasta ella.",
+    "Touchez un pion entouré puis la case marquée, ou faites glisser le pion jusque-là.",
+    "Tippe auf eine umrandete Figur und dann auf das markierte Zielfeld, oder ziehe sie dorthin.",
+    "Toque numa peça com anel e depois na casa marcada, ou arraste a peça até ela.",
+    "点击带圈的棋子，再点击标出的落点，也可以直接拖动棋子到落点。",
+    "घेरे वाली गोटी पर टैप करें, फिर चिह्नित खाने पर टैप करें या गोटी को वहाँ खींचें।",
+    "اضغط على قطعة محاطة بحلقة ثم على خانة الوصول المميزة، أو اسحب القطعة إليها.",
+)
+
+
+def build_toads_and_frogs(package):
+    strings = package["declarative_ui"]["strings"]
+    for index, locale in enumerate(LOCALES):
+        if locale == "en":
+            table = strings
+            package["ui_instructions"] = TOADS_INSTRUCTIONS[index]
+        else:
+            translation = package["translations"][locale]
+            table = translation["client_strings"]
+            translation["game_ui_rules"] = TOADS_INSTRUCTIONS[index]
+        for key in ("board_draw", "board_position", "board_select"):
+            table.pop(key, None)
+        table.update({key: values[index] for key, values in TOADS_STRINGS.items()})
+
+    width, height = 392, 201
+    background = "#213b35"
+    source = (PACKAGES / "toads_and_frogs_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": background, "line_color": background},
+        ],
+        "piece_types": {
+            "cell": {**piece("rect", 42, "#305346"), "border_color": "#829f8b"},
+            "recent": {**piece("rect", 42, "#00000000"), "border_color": "#c7adf2"},
+            "toad": {**piece("circle", 36, "#eec18c"), "action_outline": "ellipse"},
+            "frog": {**piece("circle", 36, "#bce08a"), "action_outline": "ellipse"},
+            "source": piece("circle", 42, "#fcf2df"),
+            "selected": piece("rect", 42, "#ffdc83"),
+            "landing": piece("circle", 21, "#ffdc83"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 GRAPH_GAMES = {
     "aadu_puli_attam": (12, 6, 43, "#392841", "#544057", "#ebc1a0", "#b4d7b2"),
     "bagh_chal": (5, 5, 82, "#342d44", "#4b3f58", "#f0cc99", "#cbd6e4"),
@@ -935,6 +998,8 @@ def main():
             build_chomp(package)
         elif kind == "snort":
             build_snort(package)
+        elif kind == "toads_and_frogs":
+            build_toads_and_frogs(package)
         elif kind == "picaria":
             build_picaria(package)
         elif kind == "tsoro_yematatu":

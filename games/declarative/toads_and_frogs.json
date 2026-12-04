@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.",
-  "ui_instructions": "Select a piece, then its destination, or use a legal move below.",
+  "ui_instructions": "Tap a ringed piece, then the marked landing cell, or drag the piece there.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><main><h1>How to play</h1><p>Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.</p></main>",
     "text": "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses."
@@ -888,94 +888,80 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 536,
-      "height": 221
+      "width": 392,
+      "height": 201
     },
     "boards": [
       {
         "id": "board",
         "kind": "free",
-        "width": 536,
-        "height": 221,
         "x": 0,
         "y": 0,
+        "width": 392,
+        "height": 201,
         "color": "#213b35",
         "line_color": "#213b35"
-      },
-      {
-        "id": "panel",
-        "kind": "zone",
-        "width": 496,
-        "height": 76,
-        "x": 20.0,
-        "y": 83.0,
-        "color": "#305346",
-        "line_color": "#305346"
       }
     ],
     "piece_types": {
-      "empty": {
+      "cell": {
         "shape": "rect",
-        "width": 44,
-        "height": 44,
-        "color": "#213b35",
-        "font_size": 26,
-        "text_color": "#231f27"
+        "width": 42,
+        "height": 42,
+        "color": "#305346",
+        "font_size": 25,
+        "text_color": "#231f27",
+        "border_color": "#829f8b"
       },
-      "recess": {
+      "recent": {
         "shape": "rect",
-        "width": 44,
-        "height": 44,
-        "color": "#2d2023",
-        "font_size": 26,
-        "text_color": "#231f27"
+        "width": 42,
+        "height": 42,
+        "color": "#00000000",
+        "font_size": 25,
+        "text_color": "#231f27",
+        "border_color": "#c7adf2"
       },
-      "first": {
+      "toad": {
         "shape": "circle",
-        "width": 44,
-        "height": 44,
+        "width": 36,
+        "height": 36,
+        "color": "#eec18c",
+        "font_size": 21,
+        "text_color": "#231f27",
+        "action_outline": "ellipse"
+      },
+      "frog": {
+        "shape": "circle",
+        "width": 36,
+        "height": 36,
         "color": "#bce08a",
-        "font_size": 26,
-        "text_color": "#231f27"
+        "font_size": 21,
+        "text_color": "#231f27",
+        "action_outline": "ellipse"
       },
-      "second": {
+      "source": {
         "shape": "circle",
-        "width": 44,
-        "height": 44,
-        "color": "#eec18c",
-        "font_size": 26,
-        "text_color": "#231f27"
-      },
-      "socket": {
-        "shape": "circle",
-        "width": 13,
-        "height": 13,
-        "color": "#eec18c",
-        "font_size": 8,
-        "text_color": "#231f27"
-      },
-      "poison": {
-        "shape": "rect",
-        "width": 44,
-        "height": 44,
-        "color": "#803f55",
-        "font_size": 26,
-        "text_color": "#fff0db"
-      },
-      "legal": {
-        "shape": "rect",
-        "width": 53,
-        "height": 53,
-        "color": "#a0b99e",
-        "font_size": 31,
+        "width": 42,
+        "height": 42,
+        "color": "#fcf2df",
+        "font_size": 25,
         "text_color": "#231f27"
       },
       "selected": {
         "shape": "rect",
-        "width": 53,
-        "height": 53,
-        "color": "#fff1ad",
-        "font_size": 31,
+        "width": 42,
+        "height": 42,
+        "color": "#ffdc83",
+        "font_size": 25,
+        "text_color": "#231f27"
+      },
+      "landing": {
+        "shape": "circle",
+        "width": 21,
+        "height": 21,
+        "color": "#ffdc83",
+        "font_size": 12,
         "text_color": "#231f27"
       }
     },
@@ -987,12 +973,19 @@
       "board_turn": "Your move",
       "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
-      "board_draw": "Draw",
       "board_finished": "Game over",
-      "board_position": "Play at position {n}",
-      "board_select": "Select position {n}"
+      "toads": "Toads",
+      "frogs": "Frogs",
+      "select_hint": "Choose a ringed piece.",
+      "select_piece": "Select {side}, cell {n}",
+      "piece_at": "{side}, cell {n}",
+      "step": "Step to cell {n}",
+      "hop": "Hop to cell {n}",
+      "blocked": "{side} have no move.",
+      "history": "Match history",
+      "last_move": "Last move  {from} → {to}"
     },
-    "ui_code": "const BOARD = {\"kind\": \"toads_and_frogs\", \"columns\": 8, \"rows\": 1, \"unit\": 60, \"left\": 58.0, \"top\": 121.0, \"height\": 221, \"line\": \"#eec18c\"};\nconst WORDS = {\"server_legal\": \"Choose a legal move\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"title\": \"Toads and Frogs\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\"};\n\n// Shared board interactions for the archived abstract games.\nfunction boardActions(view, active) {\n  const {kind} = BOARD;\n  if (!active) return [];\n  if (kind === 'tic_tac_toe_4x4') {\n    return (view.board || []).flatMap((mark, cell) => mark === '' ? [{point: cell, move: {cell}}] : []);\n  }\n  if (kind === 'snort') return (view.legal || []).map(cell => ({point: cell, move: {cell}}));\n  if (kind === 'cram') {\n    return (view.actions || []).flatMap(move => [\n      {from: move.a, point: move.b, move}, {from: move.b, point: move.a, move}\n    ]);\n  }\n  if (kind === 'hexapawn' || kind === 'toads_and_frogs') {\n    return (view.actions || []).map(move => ({from: move.a, point: move.b, move}));\n  }\n  if (kind === 'achi') {\n    return (view.options || []).map(move => ({from: move.from, point: move.place ?? move.to, move}));\n  }\n  if (kind === 'wythoff') {\n    return (view.options || []).map(move => {\n      const a = view.a - (move.pile !== 1 ? move.take : 0);\n      const b = view.b - (move.pile !== 0 ? move.take : 0);\n      return {point: a + BOARD.columns * b, move};\n    });\n  }\n  return (view.options || []).map(move => ({point: move.cell, move}));\n}\n\nfunction marker(view, index) {\n  const value = (view.board || view.cells || [])[index];\n  switch (BOARD.kind) {\n    case 'tic_tac_toe_4x4': return value === 'X' ? ['first', '×'] : value === 'O' ? ['second', '○'] : ['empty', ''];\n    case 'snort': return value === 0 ? ['first', '●'] : value === 1 ? ['second', '▲'] : ['empty', ''];\n    case 'achi': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['socket', ''];\n    case 'hexapawn': return value === 1 ? ['first', '♟'] : value === 2 ? ['second', '♟'] : ['empty', ''];\n    case 'toads_and_frogs': return value === 1 ? ['first', '›'] : value === 2 ? ['second', '‹'] : ['empty', ''];\n    case 'cram': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['empty', ''];\n    case 'treblecross': return value === 1 ? ['first', '×'] : ['empty', ''];\n    case 'chomp': return index === 0 ? ['poison', '×'] : value === 1 ? ['first', '▪'] : ['recess', ''];\n    case 'wythoff': {\n      const {columns} = BOARD;\n      if (index === view.a + columns * view.b) return ['first', '◆'];\n      return index === 0 ? ['second', '○'] : ['socket', ''];\n    }\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, columns, rows, unit, left, top, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const actions = boardActions(view, active);\n    const sources = new Set(actions.flatMap(action => action.from === undefined ? [] : [action.from]));\n    const position = point => {\n      const column = point % columns, row = Math.floor(point / columns);\n      const foldedColumn = kind === 'treblecross' && row % 2 ? columns - 1 - column : column;\n      const visualRow = kind === 'wythoff' ? rows - 1 - row : row;\n      return {x: left + unit * foldedColumn, y: top + unit * visualRow};\n    };\n    const strings = {...WORDS, ...state.strings};\n    const translate = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const local = {move_count: state.move_count, seat, source: null};\n    if (previous?.move_count === local.move_count && previous?.seat === seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let move;\n    const offered = point => actions.find(action => action.point === point &&\n      (action.from === undefined || action.from === local.source));\n    if (active && message.event?.type === 'tap') {\n      const clicked = /^(point|select)_(\\d+)$/.exec(message.event.id);\n      if (clicked) {\n        const point = Number(clicked[2]);\n        if (clicked[1] === 'point') {\n          move = offered(point)?.move;\n        } else if (sources.has(point) && !offered(point)) {\n          local.source = local.source === point ? null : point;\n        }\n      }\n    }\n\n    const winner = kind === 'tic_tac_toe_4x4'\n      ? ['X', 'O'].indexOf(view.winner) : view.winner;\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const turnName = state.players?.[turn]?.name;\n    const status = state.status === 'over'\n      ? (winnerName ? translate('board_wins', {name: winnerName}) : translate(view.draw || (kind === 'tic_tac_toe_4x4' && view.moves === 16) ? 'board_draw' : 'board_finished'))\n      : active ? translate('board_turn')\n      : turnName ? translate('board_wait', {name: turnName}) : '';\n    const label = (id, text, x, y, font_size, color = '#f8f2e8') => {\n      if (text) scene.labels.push({id, text, x, y, font_size, color});\n    };\n    label('title', translate('title'), 24, 17, 30);\n    label('status', status, 25, 56, 20, '#dbebdc');\n\n    const link = (a, b, id, color = BOARD.line, lineWidth = 3) => {\n      scene.paths.push({id, points: [position(a), position(b)], color, width: lineWidth});\n    };\n    if (kind === 'achi') {\n      for (const [a, b] of [[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]]) {\n        link(a, b, `line_${a}_${b}`);\n      }\n    }\n    if (kind === 'treblecross') {\n      for (let i = 1; i < columns * rows; i++) link(i - 1, i, `strip_${i}`);\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) link(col, col + columns * (rows - 1), `column_${col}`, BOARD.line, 1);\n      for (let row = 0; row < rows; row++) link(row * columns, row * columns + columns - 1, `row_${row}`, BOARD.line, 1);\n    }\n\n    for (let point = 0; point < columns * rows; point++) {\n      const [type, text] = marker(view, point);\n      const destination = offered(point);\n      const source = sources.has(point);\n      const selected = point === local.source;\n      const pos = position(point);\n      if (destination || source || selected) {\n        scene.pieces.push({id: `halo_${point}`, type: selected ? 'selected' : 'legal', board: 'board', position: pos});\n      }\n      scene.pieces.push({id: `mark_${point}`, type, board: 'board', position: pos, text});\n      if (kind === 'treblecross') {\n        label(`number_${point}`, String(point + 1), pos.x - (point < 9 ? 4 : 8), pos.y + unit / 2, 14);\n      }\n      if (!destination && !source) continue;\n      const tip = kind === 'wythoff'\n        ? translate(['take_a', 'take_b', 'take_both'][destination.move.pile], {n: destination.move.take})\n        : translate(destination ? 'board_position' : 'board_select', {n: point + 1});\n      scene.targets.push({\n        id: `${destination ? 'point' : 'select'}_${point}`, board: 'board', position: pos,\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, aria_label: tip,\n        color: '#00000000'\n      });\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) {\n        label(`axis_a_${col}`, String(col), position(col).x - 4, position(col).y + 20, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        const point = position(row * columns);\n        label(`axis_b_${row}`, String(row), point.x - 32, point.y - 8, 14);\n      }\n      label('counts', `A  ${view.a ?? '–'}     B  ${view.b ?? '–'}`, 25, height - 35, 22);\n    } else if (kind === 'chomp') {\n      label('poison', translate('board_poison'), 25, height - 32, 18, '#ffdac8');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_legal\": \"Choose a legal move\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"title\": \"Toads and Frogs\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_finished\": \"Game over\", \"toads\": \"Toads\", \"frogs\": \"Frogs\", \"select_hint\": \"Choose a ringed piece.\", \"select_piece\": \"Select {side}, cell {n}\", \"piece_at\": \"{side}, cell {n}\", \"step\": \"Step to cell {n}\", \"hop\": \"Hop to cell {n}\", \"blocked\": \"{side} have no move.\", \"history\": \"Match history\", \"last_move\": \"Last move  {from} → {to}\"};\n\nconst SIDES = [\n  {type: 'toad', name: 'toads', arrow: '→', color: '#eec18c'},\n  {type: 'frog', name: 'frogs', arrow: '←', color: '#bce08a'},\n];\nconst pointAt = cell => ({x: 35 + 46 * cell, y: 119});\nconst targetId = cell => `land_${cell}`;\nconst moveKind = move => Math.abs(move.a - move.b) === 2 ? 'hop' : 'step';\n\nfunction latestMove(board, before) {\n  if (before?.length !== board.length) return null;\n  const changed = board.map((value, cell) => value !== before[cell] ? cell : -1)\n    .filter(cell => cell >= 0);\n  if (changed.length !== 2) return null;\n  const a = changed.find(cell => board[cell] === 0);\n  const b = changed.find(cell => before[cell] === 0);\n  return a !== undefined && b !== undefined && before[a] === board[b] ? {a, b} : null;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(seat) && seat === turn;\n    const actions = active ? view.actions || [] : [];\n    const bySource = new Map(actions.map(move => [move.a, move]));\n    const byDestination = new Map(actions.map(move => [move.b, move]));\n\n    // Same-side pieces never pass one another, so their left-to-right order\n    // gives each piece an identity that survives both steps and hops.\n    const seen = [0, 0];\n    const ids = board.map(mark => mark ? `${SIDES[mark - 1].type}_${seen[mark - 1]++}` : null);\n    const sameFrame = previous?.move_count === state.move_count &&\n      board.every((mark, cell) => previous.board?.[cell] === mark);\n    let selected = sameFrame && previous.seat === seat && bySource.has(previous.selected)\n      ? previous.selected : null;\n    const earlier = state.presentation_history?.find(frame => frame.move_count === state.move_count - 1);\n    const before = earlier?.view?.board ??\n      (previous?.move_count === state.move_count - 1 ? previous.board : null);\n    const last = sameFrame ? previous.last ?? latestMove(board, before) : latestMove(board, before);\n\n    const event = message.event;\n    let move;\n    if (active && event?.type === 'tap') {\n      const source = ids.indexOf(event.id);\n      if (bySource.has(source)) selected = selected === source ? null : source;\n      else {\n        const option = bySource.get(selected);\n        if (option && event.id === targetId(option.b)) move = option;\n      }\n    } else if (active && event?.type === 'drop') {\n      const option = bySource.get(ids.indexOf(event.piece_id || event.id));\n      if (option && event.target_id === targetId(option.b)) move = option;\n      selected = null;\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const name = index => {\n      const chars = Array.from(state.players?.[index]?.name || t(SIDES[index].name));\n      return chars.length > 16 ? chars.slice(0, 15).join('') + '…' : chars.join('');\n    };\n    const scene = {pieces: [], targets: [], labels: []};\n    const label = (id, value, x, y, size, color = '#f8f2e8') =>\n      scene.labels.push({id, text: value, x, y, font_size: size, color});\n    const piece = (id, type, position) => ({id, type, board: 'board', position, actions: []});\n\n    SIDES.forEach((side, index) =>\n      label(side.name, `${t(side.name)} ${side.arrow}`, 15 + 184 * index, 10, 17, side.color));\n    let status = t('title');\n    let hint;\n    let tone;\n    const option = bySource.get(selected);\n    const winner = SIDES[view.winner];\n    if (state.status === 'over') {\n      status = winner ? t('board_wins', {name: name(view.winner)}) : t('board_finished');\n      tone = winner?.color;\n      if (winner) hint = t('blocked', {side: t(SIDES[1 - view.winner].name)});\n    } else if (state.replay) {\n      status = t('history');\n    } else if (SIDES[turn]) {\n      const side = SIDES[turn];\n      status = `${side.arrow}  ${t(active ? 'board_turn' : 'board_wait', {name: name(turn)})}`;\n      tone = side.color;\n      if (active) hint = option ? t(moveKind(option), {n: option.b + 1}) : t('select_hint');\n    }\n    label('status', status, 15, 35, 21, tone);\n    if (hint) label('hint', hint, 15, 65, 17);\n\n    board.forEach((mark, cell) => {\n      const position = pointAt(cell);\n      const action = bySource.get(cell);\n      const landing = byDestination.get(cell);\n      scene.pieces.push(piece(`cell_${cell}`, 'cell', position));\n      if (last?.a === cell || last?.b === cell) {\n        scene.pieces.push(piece(`last_${cell}`, 'recent', position));\n      }\n      if (action) {\n        scene.pieces.push(piece(`ring_${cell}`, selected === cell ? 'selected' : 'source', position));\n      }\n      if (mark) {\n        const side = SIDES[mark - 1];\n        scene.pieces.push({\n          ...piece(ids[cell], side.type, position), text: side.arrow,\n          aria_label: t(action ? 'select_piece' : 'piece_at', {side: t(side.name), n: cell + 1}),\n          ...(action ? {actions: ['tap', 'move'], move_targets: [targetId(action.b)]} : {}),\n        });\n      }\n      if (option?.b === cell) scene.pieces.push(piece(`marker_${cell}`, 'landing', position));\n      if (landing) scene.targets.push({\n        id: targetId(cell), board: 'board', position, color: '#00000000',\n        hit_area: {x: -22, y: -22, width: 44, height: 44},\n        aria_label: t(moveKind(landing), {n: cell + 1}),\n      });\n      label(`number_${cell}`, String(cell + 1), position.x - 4, 143, 14, '#dbe8df');\n    });\n    if (last) {\n      label('last_move', t('last_move', {from: last.a + 1, to: last.b + 1}), 15, 170, 17, '#ddd1f7');\n    }\n\n    return {\n      scene,\n      local_state: {move_count: state.move_count, seat, selected, board, last},\n      ...(move ? {make_move: move} : {}),\n    };\n  },\n};\n",
     "motion": {
       "move_ms": 220,
       "turn_pause_ms": 0
@@ -1003,7 +996,7 @@
       "display_name": "Toads and Frogs",
       "short_description": "ثلاث علجوم تتحرك يمينًا وثلاث ضفادع يسارًا على ثماني خانات. تقدم خانة فارغة أو اقفز فوق خصم واحد إلى الفراغ خلفه مباشرة. لا قفز فوق قطعة لك ولا تراجع ولا التقاط. أول عاجز عن الحركة يخسر.",
       "game_logic_rules": "ثلاث علجوم تتحرك يمينًا وثلاث ضفادع يسارًا على ثماني خانات. تقدم خانة فارغة أو اقفز فوق خصم واحد إلى الفراغ خلفه مباشرة. لا قفز فوق قطعة لك ولا تراجع ولا التقاط. أول عاجز عن الحركة يخسر.",
-      "game_ui_rules": "اختر قطعة ثم وجهتها، أو حركة قانونية أدناه.",
+      "game_ui_rules": "اضغط على قطعة محاطة بحلقة ثم على خانة الوصول المميزة، أو اسحب القطعة إليها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "ثلاث علجوم تتحرك يمينًا وثلاث ضفادع يسارًا على ثماني خانات. تقدم خانة فارغة أو اقفز فوق خصم واحد إلى الفراغ خلفه مباشرة. لا قفز فوق قطعة لك ولا تراجع ولا التقاط. أول عاجز عن الحركة يخسر."
@@ -1016,17 +1009,24 @@
         "board_turn": "دورك",
         "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
-        "board_position": "العب في الموضع {n}",
-        "board_select": "حدد الموضع {n}"
+        "toads": "العلاجم",
+        "frogs": "الضفادع",
+        "select_hint": "اختر قطعة محاطة بحلقة.",
+        "select_piece": "حدد قطعة {side} في الخانة {n}",
+        "piece_at": "{side}، الخانة {n}",
+        "step": "تقدّم إلى الخانة {n}",
+        "hop": "اقفز إلى الخانة {n}",
+        "blocked": "لا توجد نقلة لفريق {side}.",
+        "history": "سجل المباراة",
+        "last_move": "آخر نقلة  {from} ← {to}"
       }
     },
     "de": {
       "display_name": "Toads and Frogs",
       "short_description": "Drei Kröten ziehen nur rechts, drei Frösche nur links auf acht Feldern. Ein freies Feld vorwärts ziehen oder genau einen Gegner auf das freie Feld dahinter überspringen. Keine eigenen Tiere überspringen, nicht rückwärts ziehen, kein Schlagen. Ohne Zug verlierst du.",
       "game_logic_rules": "Drei Kröten ziehen nur rechts, drei Frösche nur links auf acht Feldern. Ein freies Feld vorwärts ziehen oder genau einen Gegner auf das freie Feld dahinter überspringen. Keine eigenen Tiere überspringen, nicht rückwärts ziehen, kein Schlagen. Ohne Zug verlierst du.",
-      "game_ui_rules": "Wähle eine Figur und ihr Ziel oder unten einen erlaubten Zug.",
+      "game_ui_rules": "Tippe auf eine umrandete Figur und dann auf das markierte Zielfeld, oder ziehe sie dorthin.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
         "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Drei Kröten ziehen nur rechts, drei Frösche nur links auf acht Feldern. Ein freies Feld vorwärts ziehen oder genau einen Gegner auf das freie Feld dahinter überspringen. Keine eigenen Tiere überspringen, nicht rückwärts ziehen, kein Schlagen. Ohne Zug verlierst du."
@@ -1039,17 +1039,24 @@
         "board_turn": "Du bist am Zug",
         "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
-        "board_position": "Auf Feld {n} spielen",
-        "board_select": "Feld {n} auswählen"
+        "toads": "Kröten",
+        "frogs": "Frösche",
+        "select_hint": "Wähle eine umrandete Figur.",
+        "select_piece": "{side}, Feld {n}, auswählen",
+        "piece_at": "{side}, Feld {n}",
+        "step": "Auf Feld {n} ziehen",
+        "hop": "Auf Feld {n} springen",
+        "blocked": "{side} können nicht ziehen.",
+        "history": "Spielverlauf",
+        "last_move": "Letzter Zug  {from} → {to}"
       }
     },
     "es": {
       "display_name": "Toads and Frogs",
       "short_description": "Tres sapos van solo a la derecha y tres ranas a la izquierda en ocho casillas. Avanza un animal a un hueco vecino o salta exactamente un rival al hueco de detrás. No puedes saltar uno propio ni retroceder. No hay capturas. Sin jugada, pierdes.",
       "game_logic_rules": "Tres sapos van solo a la derecha y tres ranas a la izquierda en ocho casillas. Avanza un animal a un hueco vecino o salta exactamente un rival al hueco de detrás. No puedes saltar uno propio ni retroceder. No hay capturas. Sin jugada, pierdes.",
-      "game_ui_rules": "Selecciona una pieza y su destino, o usa una jugada legal de abajo.",
+      "game_ui_rules": "Toca una ficha con anillo y luego la casilla marcada, o arrastra la ficha hasta ella.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Tres sapos van solo a la derecha y tres ranas a la izquierda en ocho casillas. Avanza un animal a un hueco vecino o salta exactamente un rival al hueco de detrás. No puedes saltar uno propio ni retroceder. No hay capturas. Sin jugada, pierdes."
@@ -1062,17 +1069,24 @@
         "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
-        "board_draw": "Empate",
         "board_finished": "Partida terminada",
-        "board_position": "Juega en la posición {n}",
-        "board_select": "Selecciona la posición {n}"
+        "toads": "Sapos",
+        "frogs": "Ranas",
+        "select_hint": "Elige una ficha con anillo.",
+        "select_piece": "Selecciona {side}, casilla {n}",
+        "piece_at": "{side}, casilla {n}",
+        "step": "Avanza a la casilla {n}",
+        "hop": "Salta a la casilla {n}",
+        "blocked": "{side} no pueden mover.",
+        "history": "Historial de la partida",
+        "last_move": "Última jugada  {from} → {to}"
       }
     },
     "fr": {
       "display_name": "Toads and Frogs",
       "short_description": "Trois crapauds vont à droite, trois grenouilles à gauche sur huit cases. Avancez d’une case vide ou sautez exactement un adversaire vers la case vide juste derrière. Ni saut d’un ami ni recul. Aucune capture. Sans coup, vous perdez.",
       "game_logic_rules": "Trois crapauds vont à droite, trois grenouilles à gauche sur huit cases. Avancez d’une case vide ou sautez exactement un adversaire vers la case vide juste derrière. Ni saut d’un ami ni recul. Aucune capture. Sans coup, vous perdez.",
-      "game_ui_rules": "Sélectionnez une pièce puis sa destination, ou un coup légal ci-dessous.",
+      "game_ui_rules": "Touchez un pion entouré puis la case marquée, ou faites glisser le pion jusque-là.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
         "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Trois crapauds vont à droite, trois grenouilles à gauche sur huit cases. Avancez d’une case vide ou sautez exactement un adversaire vers la case vide juste derrière. Ni saut d’un ami ni recul. Aucune capture. Sans coup, vous perdez."
@@ -1085,17 +1099,24 @@
         "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
         "board_finished": "Partie terminée",
-        "board_position": "Jouer en position {n}",
-        "board_select": "Choisir la position {n}"
+        "toads": "Crapauds",
+        "frogs": "Grenouilles",
+        "select_hint": "Choisissez un pion entouré.",
+        "select_piece": "Choisir {side}, case {n}",
+        "piece_at": "{side}, case {n}",
+        "step": "Avancer en case {n}",
+        "hop": "Sauter en case {n}",
+        "blocked": "{side} ne peuvent plus jouer.",
+        "history": "Historique de la partie",
+        "last_move": "Dernier coup  {from} → {to}"
       }
     },
     "hi": {
       "display_name": "Toads and Frogs",
       "short_description": "आठ खानों में तीन टोड केवल दाएँ और तीन मेंढक केवल बाएँ चलते हैं। एक खाली घर आगे बढ़ें या ठीक एक विरोधी के ऊपर अगले खाली घर में कूदें। अपने ऊपर नहीं कूद सकते, पीछे नहीं जा सकते, मार नहीं होती। पहले चालहीन होने वाला हारे।",
       "game_logic_rules": "आठ खानों में तीन टोड केवल दाएँ और तीन मेंढक केवल बाएँ चलते हैं। एक खाली घर आगे बढ़ें या ठीक एक विरोधी के ऊपर अगले खाली घर में कूदें। अपने ऊपर नहीं कूद सकते, पीछे नहीं जा सकते, मार नहीं होती। पहले चालहीन होने वाला हारे।",
-      "game_ui_rules": "मोहरा और फिर गंतव्य चुनें, या नीचे वैध चाल चुनें।",
+      "game_ui_rules": "घेरे वाली गोटी पर टैप करें, फिर चिह्नित खाने पर टैप करें या गोटी को वहाँ खींचें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "आठ खानों में तीन टोड केवल दाएँ और तीन मेंढक केवल बाएँ चलते हैं। एक खाली घर आगे बढ़ें या ठीक एक विरोधी के ऊपर अगले खाली घर में कूदें। अपने ऊपर नहीं कूद सकते, पीछे नहीं जा सकते, मार नहीं होती। पहले चालहीन होने वाला हारे।"
@@ -1108,17 +1129,24 @@
         "board_turn": "आपकी बारी",
         "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
-        "board_position": "स्थान {n} पर खेलें",
-        "board_select": "स्थान {n} चुनें"
+        "toads": "टोड",
+        "frogs": "मेंढक",
+        "select_hint": "घेरे वाली गोटी चुनें।",
+        "select_piece": "{side}, खाना {n}, चुनें",
+        "piece_at": "{side}, खाना {n}",
+        "step": "खाना {n} पर चलें",
+        "hop": "खाना {n} पर कूदें",
+        "blocked": "{side} की कोई चाल नहीं बची।",
+        "history": "मैच का इतिहास",
+        "last_move": "पिछली चाल  {from} → {to}"
       }
     },
     "pt": {
       "display_name": "Toads and Frogs",
       "short_description": "Três sapos vão só à direita e três rãs à esquerda em oito casas. Avance um animal a uma casa vazia ou salte exatamente um adversário para a casa vazia seguinte. Sem saltar amigo nem recuar. Sem capturas. Sem jogada, perde.",
       "game_logic_rules": "Três sapos vão só à direita e três rãs à esquerda em oito casas. Avance um animal a uma casa vazia ou salte exatamente um adversário para a casa vazia seguinte. Sem saltar amigo nem recuar. Sem capturas. Sem jogada, perde.",
-      "game_ui_rules": "Selecione uma peça e o destino, ou uma jogada válida abaixo.",
+      "game_ui_rules": "Toque numa peça com anel e depois na casa marcada, ou arraste a peça até ela.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "Três sapos vão só à direita e três rãs à esquerda em oito casas. Avance um animal a uma casa vazia ou salte exatamente um adversário para a casa vazia seguinte. Sem saltar amigo nem recuar. Sem capturas. Sem jogada, perde."
@@ -1131,17 +1159,24 @@
         "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
-        "board_draw": "Empate",
         "board_finished": "Fim da partida",
-        "board_position": "Jogar na posição {n}",
-        "board_select": "Selecionar a posição {n}"
+        "toads": "Sapos",
+        "frogs": "Rãs",
+        "select_hint": "Escolha uma peça com anel.",
+        "select_piece": "Selecione {side}, casa {n}",
+        "piece_at": "{side}, casa {n}",
+        "step": "Avance para a casa {n}",
+        "hop": "Salte para a casa {n}",
+        "blocked": "{side} não podem jogar.",
+        "history": "Histórico da partida",
+        "last_move": "Última jogada  {from} → {to}"
       }
     },
     "zh": {
       "display_name": "Toads and Frogs",
       "short_description": "八格长条上三只蟾蜍只向右，三只青蛙只向左。每回合前进到相邻空格，或跳过恰好一枚对方棋子落到其后空格。不可跳己方，不可后退，不吃子。先无合法走法的一方输。",
       "game_logic_rules": "八格长条上三只蟾蜍只向右，三只青蛙只向左。每回合前进到相邻空格，或跳过恰好一枚对方棋子落到其后空格。不可跳己方，不可后退，不吃子。先无合法走法的一方输。",
-      "game_ui_rules": "先选棋子再选目标，或使用下方的合法走法。",
+      "game_ui_rules": "点击带圈的棋子，再点击标出的落点，也可以直接拖动棋子到落点。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Three toads move only right and three frogs only left on an eight-cell strip. Move one own animal one cell forward into a gap, or hop exactly one opponent into the gap immediately beyond. You cannot hop your own animal or move backward. Animals are never captured. The first player unable to move loses.": "八格长条上三只蟾蜍只向右，三只青蛙只向左。每回合前进到相邻空格，或跳过恰好一枚对方棋子落到其后空格。不可跳己方，不可后退，不吃子。先无合法走法的一方输。"
@@ -1154,10 +1189,17 @@
         "board_turn": "轮到你了",
         "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
-        "board_draw": "平局",
         "board_finished": "游戏结束",
-        "board_position": "在位置 {n} 落子",
-        "board_select": "选择位置 {n}"
+        "toads": "蟾蜍",
+        "frogs": "青蛙",
+        "select_hint": "选择带圈的棋子。",
+        "select_piece": "选择第 {n} 格的{side}",
+        "piece_at": "第 {n} 格，{side}",
+        "step": "走到第 {n} 格",
+        "hop": "跳到第 {n} 格",
+        "blocked": "{side}无棋可走。",
+        "history": "对局记录",
+        "last_move": "上一步  {from} → {to}"
       }
     }
   },
