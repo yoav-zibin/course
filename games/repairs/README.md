@@ -8073,4 +8073,4 @@ leading bid, cargo and commodity standings, auction results, daily earnings,
 and the final score. Commodity track bonuses begin at five purchases and cap
 at seven.
 [Grail Games rulebook](https://bghub.org/r/medici.pdf) ·
-[Asmodée rulebook](https://cdn.1j1ju.com/medias/5d/c3/4a-medici-regle.pdf)
+[AMIGO rules in French](https://cdn.1j1ju.com/medias/5d/c3/4a-medici-regle.pdf)
