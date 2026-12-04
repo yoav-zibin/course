@@ -7595,3 +7595,22 @@ Apply [barbu-v3-piece-actions.patch](barbu-v3-piece-actions.patch) to the
 with `patch -p1 --fuzz=0`. Only the scene's card-play targets handle input.
 The artwork and seat markers explicitly declare no actions so they cannot
 intercept a tap intended to play a card.
+
+### Tarocchi v2
+
+Export [pinned v1](https://buildplay.fun/games/b630a73a-a5b3-4ede-91a5-e1a13475eeb2/versions/1)
+as verbatim `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON and a final LF. Apply
+[tarocchi-v1.patch](tarocchi-v1.patch) with `patch -p1 --fuzz=0`. Rebuild
+the checked-in package with `python3 tools/build_archived_trick_games.py tarocchi`.
+
+The [Bedretto field account](https://www.tarotgame.org/tarotSupplement.pdf#page=8)
+describes a related four-seat, 78-card game.
+[The Piedicavallo field rules](https://www.pagat.com/tarot/piedicavallo.html)
+describe a shorter deck, compulsory trumping and a retained Fool. BuildPlay
+keeps its single deal with 19 cards per player, opposite partners, XXI high,
+optional trumping when void, and the two-card stock awarded with the first
+trick. The table now uses the rules engine's legal actions, shows the whole
+hand, names the current player and last trick winner, and totals each team's
+points in the half-point units used by the rules.

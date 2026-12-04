@@ -6,7 +6,7 @@ import re
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
 ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "briscan", "put", "koenigrufen"}
-STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche", "tarocchi"}
+STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche"}
 SEQUENCE_GAMES = {"cucu", "fox_in_the_forest", "kille_varmland", "michigan", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
 ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"one_thousand_one", "mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
@@ -18,7 +18,7 @@ STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabr
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-GAMES = CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "sedma", "sueca"}
+GAMES = CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "cucumber", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
     **{key: BOARD_STRINGS[key] for key in ("board_turn", "board_wait", "board_wins", "board_draw", "board_finished")},
@@ -83,7 +83,7 @@ def rebuild(kind, package, source):
         ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
         return
 
-    if kind in {"agram", "bid_euchre", "bierkopf", "black_maria", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute"}:
+    if kind in {"agram", "bid_euchre", "bierkopf", "black_maria", "brandeln", "forty_five", "fox_in_the_forest", "german_whist", "julepe", "kille_varmland", "mouche", "oh_hell", "poch", "polignac", "preference", "rook", "ruff_and_honours", "tarneeb", "tute", "tarocchi"}:
         if kind == "black_maria":
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
@@ -106,13 +106,9 @@ def rebuild(kind, package, source):
         suits = "SHDCT"
         deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "Q", "K", "A")]
         deck.extend((4, rank) for rank in ("I", "II", "III", "IV"))
-    elif kind in INDEXED_GAMES | {"tarocchi"}:
+    elif kind in INDEXED_GAMES:
         match = re.search(r"^const DECK = (.*);$", package["server_code"], re.MULTILINE)
         deck = json.loads(match[1])
-        if kind == "tarocchi":
-            suits = "SHDCTX"
-            deck = [(suit, (["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "C", "Q", "K"][rank-1]
-                     if suit < 4 else "" if suit == 5 else str(rank))) for suit, rank in deck]
     elif kind in TAROT_GAMES:
         deck = [(suit, rank) for suit in range(4) for rank in ("7", "8", "9", "10", "J", "C", "Q", "K")]
         deck.extend((4, str(rank)) for rank in range(1, 23))
