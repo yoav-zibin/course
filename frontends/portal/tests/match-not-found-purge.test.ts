@@ -1,0 +1,164 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {PortalStore,type LocalMatch,type Match} from '../src/core';
+import {AccountRepository} from '../src/core/repository';
+
+// The user's ruling: when the server says a match is not found, the local
+// entry is a zombie — purge it and treat the delete/open as done instead of
+// surfacing "match not found" / "failure to delete!" forever. Genuine
+// failures (5xx, conflicts, stale bulk rows) keep the entry and the error.
+const base='https://match-not-found.test';
+const copy=<T>(value:T):T=>JSON.parse(JSON.stringify(value));
+
+function localSynced(id:string):LocalMatch {
+  return {id,game_id:'bundled-tictactoe',game_version:1,owner_user_id:'alice',match_kind:'computer',localMode:'computer',
+    players:[{id:'human',player_index:0,kind:'human',user_id:'alice'},{id:'computer',player_index:1,kind:'computer',user_id:null}],
+    state:{n:9},logicState:{n:9},initialState:{n:0},initialTurn:[0],practiceSeed:3,
+    turn_of_player_indices:null,status:'over',move_count:9,moves:[{move_number:9,new_state:{n:9},next_turn_player_indices:null}],
+    created_at:'2026-11-19T00:00:00Z',local_revision:10,cloud_revision:1,synced_local_revision:10,cloud_pending:false};
+}
+function cloudMatch(id:string,kind:'computer'|'multiplayer'='multiplayer'):Match {
+  return {id,game_id:'bundled-tictactoe',game_version:1,owner_user_id:'alice',match_kind:kind,status:'over',
+    players:kind==='computer'
+      ?[{id:'human',user_id:'alice',kind:'human',player_index:0},{id:'computer',user_id:null,kind:'computer',player_index:1}]
+      :[{id:'a',user_id:'alice',kind:'human',player_index:0},{id:'b',user_id:'bob',kind:'human',player_index:1}],
+    state:{},turn_of_player_indices:null,move_count:9,created_at:'2026-01-01T00:00:00Z',updated_at:'2026-01-02T00:00:00Z'} as Match;
+}
+
+async function fixture() {
+  const previousStorage=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),previousFetch=globalThis.fetch;
+  const saved:Record<string,any>={'game-platform.accounts.v1':JSON.stringify(['alice','bob'].map(id=>({id,password:'synthetic',display_name:id}))),'game-platform.current-account.v1':'alice'};
+  Object.defineProperties(saved,{getItem:{value:(key:string)=>saved[key]??null},setItem:{value:(key:string,value:string)=>{saved[key]=String(value);}},removeItem:{value:(key:string)=>{delete saved[key];}}});
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:saved});
+  // Server-side truth the test can change mid-flight: `registry` holds the
+  // matches the server still has; losing one is what makes its id "gone".
+  const registry=new Map<string,Match>(),gone=new Set<string>(),deleteStatus=new Map<string,number>(),bulkStale=new Set<string>(),calls:string[]=[];
+  globalThis.fetch=(async(input:string|URL|Request,init:RequestInit={})=>{
+    const url=new URL(String(input)),method=init.method||'GET';calls.push(method+' '+url.pathname);
+    let value:any=[],status=200;
+    const detail=/^\/matches\/([^/]+)$/.exec(url.pathname),id=detail?decodeURIComponent(detail[1]):null;
+    if(url.pathname==='/storage/capabilities')value={pagination:false};
+    else if(url.pathname==='/auth/config')value={};
+    else if(url.pathname==='/i18n/locales')value={locales:[{code:'en',direction:'ltr'}]};
+    else if(url.pathname.startsWith('/i18n/bundle/'))value={catalog:{messages:{},direction:'ltr'},games:{}};
+    else if(/^\/users\/[^/]+$/.test(url.pathname))value={id:url.pathname.split('/').at(-1),token_balance:0};
+    else if(url.pathname==='/matches'&&method==='GET')value=[...registry.values()].filter(match=>!gone.has(match.id));
+    else if(url.pathname==='/matches/bulk-remove'&&method==='POST'){
+      const body=JSON.parse(String(init.body));
+      value=body.matches.map((target:any)=>{
+        if(gone.has(target.id)||bulkStale.has(target.id))return {id:target.id,removed:false,hide_permanently:false};
+        registry.delete(target.id);return {id:target.id,removed:true,hide_permanently:true};
+      });
+    }
+    else if(id&&method==='GET'){const match=registry.get(id);if(match&&!gone.has(id))value=match;else{status=404;value={detail:'match not found'};}}
+    else if(id&&method==='DELETE'){
+      if(deleteStatus.has(id)){status=deleteStatus.get(id)!;value={detail:'server error'};}
+      else if(gone.has(id)||!registry.has(id)){status=404;value={detail:'match not found'};}
+      else{registry.delete(id);value=null;}
+    }
+    else if(url.pathname.startsWith('/matches/')){status=404;value={detail:'match not found'};}
+    return new Response(JSON.stringify(value),{status});
+  }) as typeof fetch;
+  const repository=new AccountRepository(base);
+  const store=new PortalStore(async()=>({}));
+  return {saved,repository,store,calls,registry,gone,deleteStatus,bulkStale,
+    async bootstrap(){await store.bootstrap(base);},
+    restore(){globalThis.fetch=previousFetch;if(previousStorage)Object.defineProperty(globalThis,'localStorage',previousStorage);else delete(globalThis as any).localStorage;}};
+}
+
+test('deleting a synced local match the server has lost purges the device copy instead of failing',async()=>{
+  const f=await fixture();
+  try{
+    await f.repository.mutate('alice',data=>{data.local['gone-local']=localSynced('gone-local');});
+    f.gone.add('gone-local'); // the cloud record is already gone; only the device copy remains
+    await f.bootstrap();
+    assert.ok(f.store.getSnapshot().localMatches.some(match=>match.id==='gone-local'));
+    await f.store.actions.deleteLocal('gone-local');
+    assert.ok(f.calls.includes('DELETE /matches/gone-local'));
+    const after=await f.repository.read('alice');
+    assert.equal(after.local['gone-local'],undefined);
+    assert.ok(after.archivedMatches.some(entry=>entry.id==='gone-local'),'the purge keeps the same recovery archive as a completed delete');
+    assert.equal(f.store.getSnapshot().localMatches.some(match=>match.id==='gone-local'),false);
+    assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-local'),false);
+  }finally{f.restore();}
+});
+
+test('deleting a cloud-only single-player match the server has lost purges its list entry',async()=>{
+  const f=await fixture();
+  try{
+    f.registry.set('gone-cloud',cloudMatch('gone-cloud','computer'));
+    await f.bootstrap();
+    assert.ok(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-cloud'));
+    f.gone.add('gone-cloud');
+    await f.store.actions.deleteLocal('gone-cloud');
+    assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-cloud'),false);
+    const after=await f.repository.read('alice');
+    assert.equal((after.responses['/matches'] as Match[]).some(match=>match.id==='gone-cloud'),false);
+  }finally{f.restore();}
+});
+
+test('a genuine delete failure keeps the synced local match and surfaces the error',async()=>{
+  const f=await fixture();
+  try{
+    await f.repository.mutate('alice',data=>{data.local['kept-local']=localSynced('kept-local');});
+    f.registry.set('kept-local',cloudMatch('kept-local','computer'));
+    f.deleteStatus.set('kept-local',500);
+    await f.bootstrap();
+    await assert.rejects(f.store.actions.deleteLocal('kept-local'),/server error/);
+    const after=await f.repository.read('alice');
+    assert.deepEqual(after.local['kept-local'],localSynced('kept-local'));
+    assert.ok(f.store.getSnapshot().localMatches.some(match=>match.id==='kept-local'));
+  }finally{f.restore();}
+});
+
+test('opening a match the server has lost purges it and reports the removal instead of the raw 404',async()=>{
+  const f=await fixture();
+  try{
+    f.registry.set('gone-open',cloudMatch('gone-open'));
+    await f.bootstrap();
+    assert.ok(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-open'));
+    f.gone.add('gone-open');
+    await assert.rejects(f.store.actions.selectMatch('gone-open'),/no longer exists, so it was removed from your list/);
+    assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-open'),false);
+    assert.equal(f.store.getSnapshot().selectedMatch,null);
+  }finally{f.restore();}
+});
+
+test('leaving a finished match the server has lost purges it instead of failing',async()=>{
+  const f=await fixture();
+  try{
+    f.registry.set('gone-leave',cloudMatch('gone-leave'));
+    await f.bootstrap();
+    f.gone.add('gone-leave');
+    await f.store.actions.leaveMatch('gone-leave');
+    assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-leave'),false);
+  }finally{f.restore();}
+});
+
+test('a bulk delete counts a server-lost match as deleted, not as a failure',async()=>{
+  const f=await fixture();
+  try{
+    f.registry.set('gone-bulk',cloudMatch('gone-bulk'));
+    await f.bootstrap();
+    const target=copy(f.store.getSnapshot().myMatches.find(match=>match.id==='gone-bulk')!);
+    f.gone.add('gone-bulk'); // bulk-remove now reports removed:false for it, like the real endpoint
+    await f.store.actions.deleteSelectedMatches([{match:target,local:false}]);
+    const deletion=f.store.getSnapshot().matchDeletion;
+    assert.equal(deletion?.deleted,1);assert.equal(deletion?.failures,0);assert.equal(deletion?.running,false);
+    assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-bulk'),false);
+  }finally{f.restore();}
+});
+
+test('a bulk delete still fails a match that exists but could not be removed',async()=>{
+  const f=await fixture();
+  try{
+    f.registry.set('stale-bulk',cloudMatch('stale-bulk'));
+    await f.bootstrap();
+    const target=copy(f.store.getSnapshot().myMatches.find(match=>match.id==='stale-bulk')!);
+    f.bulkStale.add('stale-bulk'); // bulk-remove refuses (stale), but the match itself is still there
+    await f.store.actions.deleteSelectedMatches([{match:target,local:false}]);
+    const deletion=f.store.getSnapshot().matchDeletion;
+    assert.equal(deletion?.deleted,0);assert.equal(deletion?.failures,1);
+    assert.ok(f.store.getSnapshot().myMatches.some(match=>match.id==='stale-bulk'));
+  }finally{f.restore();}
+});

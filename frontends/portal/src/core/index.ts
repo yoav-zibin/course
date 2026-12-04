@@ -63,7 +63,6 @@ const bundled = { ...bundledV1, version: bundledUpdate.version, server_code: bun
 const bundledPackages = [bundledV1, bundled];
 const bundledPackage = (id: string, version: number) => bundledPackages.find(game => game.id === id && game.version === version);
 const LOCAL_COMPUTER_MOVE_LIMIT = 200;
-const DOBUTSU_SHOGI_ID = '2c52e88d-f9e7-4210-bb35-233c9d08ef64';
 type LocalTurnFeedback =
   | {kind: 'card_drawn'; card: string}
   | {kind: 'question_answered'; answer: boolean}
@@ -86,6 +85,16 @@ function readLocalTurnFeedback(input: unknown): LocalTurnFeedback | null {
 }
 class RemovedSavedMatchError extends Error {
   constructor(){super(copyText('This saved copy was removed from this device. Its recovery data is available in Preserved previous app data.'));}
+}
+
+class MatchNoLongerExistsError extends Error {
+  constructor(){super(copyText('This match no longer exists, so it was removed from your list.'));}
+}
+
+// Only a server 404 proves a match is gone. Network and server failures say
+// nothing about the match, so callers must keep the local entry for those.
+function isMatchNotFound(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 404;
 }
 
 export class PortalStore {
@@ -927,6 +936,17 @@ export class PortalStore {
     await this.selectMatch(match.id, token, match); guard();
     return match;
   }
+  // Opening a match the server has lost must not dead-end on its 404: purge
+  // the stale entry like a completed delete, then report the one-time notice
+  // instead of the raw server error.
+  private async readMatchForOpen(id: string, trackOpen?: boolean): Promise<Match> {
+    try { return await this.read(`/matches/${encodeURIComponent(id)}`,true,trackOpen); }
+    catch (error) {
+      if (!isMatchNotFound(error)) throw error;
+      await this.purgeMissingMatch(id);
+      throw new MatchNoLongerExistsError();
+    }
+  }
   async selectMatch(id: string, inviteToken?: string, initialMatch?: Match,trackOpen=true,alreadyHydrated=false) {
     this.requestedLink=inviteToken?{kind:'invite',id:inviteToken}:{kind:'match',id};
     if (inviteToken) {this.selectedInvite = {matchId: id, token: inviteToken};this.inviteMatchIds.set(inviteToken,id);}
@@ -941,7 +961,7 @@ export class PortalStore {
     const prefetched = !initialMatch && !this.data.local[id] && !this.data.responses[matchPath]
       && !this.data.creations?.[id] && !this.localOnly && isOnline() && Date.now()>=this.retryAfter
       ? this.request('GET',matchPath+'/game').catch(()=>undefined) : undefined;
-    const fetched = initialMatch || this.data.local[id] || (this.data.creations?.[id] ? this.data.responses[`/matches/${id}`] : await this.read(`/matches/${encodeURIComponent(id)}`,true,trackOpen)); guard(); if (token !== this.selection) return;
+    const fetched = initialMatch || this.data.local[id] || (this.data.creations?.[id] ? this.data.responses[`/matches/${id}`] : await this.readMatchForOpen(id,trackOpen)); guard(); if (token !== this.selection) return;
     if (initialMatch?.single_player_state) {
       await this.cache(`/matches/${encodeURIComponent(id)}`,initialMatch); guard();
     }
@@ -1170,6 +1190,15 @@ export class PortalStore {
     guard(); if (token === this.selection && this.state.selectedMatch?.id === id) this.clearMatch();
     await this.reloadData(); guard(); this.patch({ myMatches: this.state.myMatches.filter(m => m.id !== id) });
   }
+  // The server has already lost this match (deleted on another device, an
+  // expired lobby, a cloud copy that never landed). A delete or open can then
+  // only succeed locally: retire the device entry exactly like a completed
+  // delete — recovery archive included — so no zombie row survives to fail
+  // the same way on every later tap.
+  private async purgeMissingMatch(id: string) {
+    ++this.matchIndexRevision;
+    await this.archiveMatch(id, { deleted: true });
+  }
   async deleteSelectedMatches(targets: BulkTarget[]) {
     if (!targets.length || this.state.matchDeletion?.running) return;
     const guard = this.capture();
@@ -1200,7 +1229,27 @@ export class PortalStore {
           handled.add(id);
           serverProcessed++;
           const result = byId.get(id);
-          if (!result?.removed) continue;
+          if (!result?.removed) {
+            // bulk-remove reports a missing match exactly like a forbidden or
+            // stale one, and only the missing kind may be purged locally.
+            // Ask the server which one this is: a 404 retires the row as a
+            // completed delete, anything else keeps today's failure.
+            try { await this.request('GET',`/matches/${encodeURIComponent(id)}`); guard(); }
+            catch (error) {
+              guard();
+              if (!isMatchNotFound(error)) continue;
+              ++this.matchIndexRevision;
+              try {
+                await this.archiveMatch(id,{deleted:true,cloudOnly:true});
+                guard();
+                serverDeleted++;
+              } catch (archiveError) {
+                guard();
+                reportCacheFailure('bulk-match-archive',archiveError);
+              }
+            }
+            continue;
+          }
           ++this.matchIndexRevision;
           try {
             await this.archiveMatch(id,{deleted:true,hidePermanently:result.hide_permanently,cloudOnly:true});
@@ -1231,18 +1280,27 @@ export class PortalStore {
   async leaveMatch(id?: string) {
     const guard = this.capture();
     if (id && (this.data.queues[id]?.length || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
-    const match = id ? await this.request('GET', `/matches/${encodeURIComponent(id)}`) as Match : this.state.selectedMatch;
+    let match: Match | null | undefined;
+    if (id) {
+      try { match = await this.request('GET', `/matches/${encodeURIComponent(id)}`) as Match; }
+      catch (error) { guard(); if (isMatchNotFound(error)) { await this.purgeMissingMatch(id); return; } throw error; }
+    } else match = this.state.selectedMatch;
     guard(); if (!match) return;
     if (id && (this.data.queues[id]?.length || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
     const waiting = match.status === 'waiting_for_players', over = match.status === 'over';
     if (over || waiting && !match.random_opponent && match.owner_user_id === this.state.account?.id) {
       // The existing endpoint hides a finished match for this player, or
       // cancels a waiting lobby and refunds its players when the host leaves.
-      await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}`); guard();
+      try { await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}`); }
+      catch (error) { guard(); if (isMatchNotFound(error)) { await this.purgeMissingMatch(match.id); return; } throw error; }
+      guard();
       await this.archiveMatch(match.id, { deleted: true });
       return;
     }
-    const result = await this.requestMatchAction(match,waiting ? 'leave' : 'playerLeft'); guard();
+    let result: any;
+    try { result = await this.requestMatchAction(match,waiting ? 'leave' : 'playerLeft'); }
+    catch (error) { guard(); if (isMatchNotFound(error)) { await this.purgeMissingMatch(match.id); return; } throw error; }
+    guard();
     // A guest can rejoin this lobby later, so the server's membership list
     // should decide its visibility instead of a permanent local hide record.
     if (waiting) {
@@ -1359,7 +1417,7 @@ export class PortalStore {
       return data;
     });
     guard();
-    const presentOpening=(options.presentOpening||game.id===DOBUTSU_SHOGI_ID)&&computers>0&&match.move_count>0&&match.move_count<=12;
+    const presentOpening=options.presentOpening&&computers>0&&match.move_count>0&&match.move_count<=12;
     if(presentOpening) this.observations.set(id,[
       {view:match.initialState,move_count:0,turn_of_player_indices:match.initialTurn,opening:true},
       ...match.moves.slice(0,-1).map(move=>({view:move.new_state,move_count:move.move_number,
@@ -1570,9 +1628,14 @@ export class PortalStore {
     if(!match) {
       if(this.localOnly)return this.archiveMatch(id);
       if(!this.state.account||!isOnline())throw new Error(copyText('Connect to the internet to delete this cloud match.'));
-      const remote=await this.request('GET',`/matches/${encodeURIComponent(id)}`);guard();
+      let remote: Match;
+      try { remote=await this.request('GET',`/matches/${encodeURIComponent(id)}`); }
+      catch(error) { guard(); if(isMatchNotFound(error))return this.purgeMissingMatch(id); throw error; }
+      guard();
       if(!singlePlayerKind(remote))throw new Error(copyText('Choose a single-player match first.'));
-      await this.request('DELETE',`/matches/${encodeURIComponent(id)}`);guard();
+      try { await this.request('DELETE',`/matches/${encodeURIComponent(id)}`); }
+      catch(error) { guard(); if(isMatchNotFound(error))return this.purgeMissingMatch(id); throw error; }
+      guard();
       return this.archiveMatch(id,{deleted:true});
     }
     if (!this.localOnly) {
@@ -1580,7 +1643,9 @@ export class PortalStore {
       await this.sync(undefined,id);guard();
       const latest=this.data.local[id];
       if (!latest || needsCloudSave(latest) || this.data.conflicts[id]) throw new Error(copyText('Save or resolve this match before deleting it.'));
-      await this.request('DELETE',`/matches/${encodeURIComponent(id)}`);guard();
+      try { await this.request('DELETE',`/matches/${encodeURIComponent(id)}`); }
+      catch(error) { guard(); if(isMatchNotFound(error))return this.purgeMissingMatch(id); throw error; }
+      guard();
     }
     await this.archiveMatch(id,{deleted:true});
   }
@@ -1677,7 +1742,7 @@ export class PortalStore {
     matchAction: (action: 'join' | 'start' | 'leave' | 'rematch' | 'decline-rematch' | 'maybeLeave' | 'playerLeft' | 'invite-opponent', body?: any) => this.perform(() => this.matchAction(action, body)), removePlayer: (id: string) => this.perform(() => this.removePlayer(id)),
     deleteSelectedMatches: (targets: BulkTarget[]) => this.perform(() => this.deleteSelectedMatches(targets), false),
     dismissMatchDeletion: () => {if (!this.state.matchDeletion?.running) this.patch({matchDeletion:null});},
-    leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)),
+    leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), purgeMissingMatch: (id: string) => this.perform(() => this.purgeMissingMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)),
     startPractice: (id: string, options?: PracticeOptions) => this.perform(() => this.startPractice(id, options)), practiceMove: (move:any,options?:{waitForSave?:boolean}) => this.perform(() => this.practiceMove(move,options),false), localTurnFeedback: () => this.currentLocalTurnFeedback(), dismissLocalTurnFeedback: () => this.dismissLocalTurnFeedback(),
     revealLocal: () => this.perform(() => this.revealLocal()), resignPractice: (id: string) => this.perform(() => this.resignPractice(id)), deleteLocal: (id: string) => this.perform(() => this.deleteSinglePlayer(id)), removeSavedMatch: (id: string, expected: Match) => this.perform(() => this.removeSavedMatch(id,expected)),
     loadHistory: () => this.perform(() => this.loadHistory()), replay: (index: number | null) => this.perform(() => this.replay(index), false), presentationMessage: () => this.presentationMessage(), presentationHistory: () => this.presentationHistory(),

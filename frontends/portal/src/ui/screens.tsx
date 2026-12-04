@@ -1,4 +1,5 @@
 import {visibleErrorMessage} from '../core/account-scope';
+import {ApiError} from '../core/api';
 import {copyText,playerText} from '../platform/i18n';
 import React, {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
@@ -257,7 +258,22 @@ function MatchCard({match,local=false,carousel=false}: {match: Match;local?: boo
   const intent=useRef(0);
   useEffect(()=>{intent.current++;setConfirmation(null);setPreview(null);setError('');},[scope]);
   useEffect(()=>()=>{intent.current++;},[]);
-  const begin=()=>run(async()=>{const epoch=++intent.current,owner=scope;setError('');setPreview(null);const latest=local?match:await p.actions.request('GET',`/matches/${encodeURIComponent(match.id)}`);if(epoch===intent.current&&owner===currentScope.current)setConfirmation(latest);});
+  const begin=()=>run(async()=>{
+    const epoch=++intent.current,owner=scope;setError('');setPreview(null);
+    let latest: Match;
+    try{ latest=local?match:await p.actions.request('GET',`/matches/${encodeURIComponent(match.id)}`); }
+    catch(failure){
+      // The server has already lost this match: purge the stale row like a
+      // completed delete and say so once, instead of dead-ending the dialog
+      // on the raw not-found error.
+      if(!local&&owner===currentScope.current&&failure instanceof ApiError&&failure.status===404){
+        await p.actions.purgeMissingMatch(match.id);
+        throw new Error(copyText('This match no longer exists, so it was removed from your list.'));
+      }
+      throw failure;
+    }
+    if(epoch===intent.current&&owner===currentScope.current)setConfirmation(latest);
+  });
   const confirmAction=()=>run(async()=>{
     const target=confirmation,epoch=intent.current,owner=scope;if(!target||owner!==currentScope.current)return;
     try{
