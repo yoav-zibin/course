@@ -10282,3 +10282,14 @@ as `ui.js` with a final LF. Apply [the repair](dobutsu-shogi-v6-opening-slide.pa
 `patch -p1 --fuzz=0`.
 
 The board animates one-square piece transfers, including captures, when successive live states show the same owner moving a piece. Replay remains static.
+
+### Catan v17
+
+Export [pinned v16](https://buildplay.fun/games/eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9/versions/16)
+as `ui.js`, `strings.json`, `viewport.json` and `translations.json`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](catan-v16-build-guide.patch) with `patch -p1 --fuzz=0`.
+
+The board shows build costs after setup. Legal road, settlement and city
+targets have distinct colors and accessible labels. The packaged board
+geometry uses compact JSON with the same coordinates.
