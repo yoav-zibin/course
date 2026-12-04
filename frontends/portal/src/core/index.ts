@@ -1317,7 +1317,20 @@ export class PortalStore {
     if (this.syncPromise) { await this.syncPromise; return this.sync(freshRequestId,matchId); }
     const account = this.state.account; const guard = this.capture();
     const confirmed: {before: Match; after: Match}[] = [];
-    const pending = syncAccount(this.api, this.repository, account, { paginated: this.paginated, guard, freshRequestId, matchId, onConfirmed: (before, after) => confirmed.push({before, after}) }).then(async data => { guard(); const previous = this.state.selectedMatch; this.syncCompatibilityRetryAfter=0;this.patch({ network: isOnline() }); this.publishData(data); const selected = this.state.selectedMatch; if (selected && selected.move_count !== previous?.move_count) { await this.recoverPresentation(selected, previous || undefined).catch(() => {}); guard(); await this.refreshProfile().catch(() => {}); } for (const {before, after} of confirmed) {guard(); await this.offerNotificationPrompt(before, after);} }).catch(error => { guard(); if(error instanceof RetryableSyncCompatibilityError)this.syncCompatibilityRetryAfter=Date.now()+10000;else if (!(error instanceof ApiError) && !isQuotaError(error) && (error instanceof TypeError || /network|fetch|offline|connection|abort/i.test(error.message || ''))) { this.retryAfter = Date.now() + 10000; this.patch({ network: false }); } throw error; }).finally(() => { if (this.syncPromise === pending) this.syncPromise = null; }); this.syncPromise = pending; return pending;
+    const pending = syncAccount(this.api, this.repository, account, { paginated: this.paginated, guard, freshRequestId, matchId, onConfirmed: (before, after) => confirmed.push({before, after}) }).then(async data => { guard(); const previous = this.state.selectedMatch; this.syncCompatibilityRetryAfter=0;this.patch({ network: isOnline() }); this.publishData(data); const selected = this.state.selectedMatch; if (selected && selected.move_count !== previous?.move_count) { await this.recoverPresentation(selected, previous || undefined).catch(() => {}); guard(); await this.refreshProfile().catch(() => {}); } for (const {before, after} of confirmed) {guard(); await this.offerNotificationPrompt(before, after);} }).catch(error => {
+      guard();
+      if (error instanceof RetryableSyncCompatibilityError) {
+        this.syncCompatibilityRetryAfter = Date.now() + 10000;
+      } else {
+        const unavailable = error instanceof ApiError ? error.status >= 500 :
+          !isQuotaError(error) && (error instanceof TypeError || /network|fetch|offline|connection|abort/i.test(error.message || ''));
+        if (unavailable) {
+          this.retryAfter = Date.now() + 10000;
+          this.patch({ network: false });
+        }
+      }
+      throw error;
+    }).finally(() => { if (this.syncPromise === pending) this.syncPromise = null; }); this.syncPromise = pending; return pending;
   }
   async submitMove(move: any) {
     const match = this.state.selectedMatch; if (!match) return;
@@ -1353,7 +1366,12 @@ export class PortalStore {
     }
     guard(); await this.reloadData();
     // A fresh online post needs no preliminary GET. Any retry reconciles history.
-    try { await this.sync(entry.requestId, match.id); } catch (error) { if (error instanceof ApiError && error.status !== 409) throw error; this.patch({ error: 'Action saved on this device. It will sync after reconnecting.' }); }
+    try {
+      await this.sync(entry.requestId, match.id);
+    } catch (error) {
+      if (error instanceof ApiError && error.status !== 409 && error.status < 500) throw error;
+      this.patch({ error: 'Action saved on this device. It will sync after reconnecting.' });
+    }
   }
   async resolveConflict(id: string) {
     const guard = this.capture(), unknown = this.unknownOnlineMoves.get(id);

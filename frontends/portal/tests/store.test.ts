@@ -432,6 +432,53 @@ test('an exact RAM-only package is committed atomically with a durable pending a
   }finally{restore();}
 });
 
+test('gateway errors back off a durable move and retry with the same request key', async t => {
+  t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-12-01T12:00:00Z')});
+  browserStorage(true);
+  const match = {
+    id: 'gateway-match', game_id: 'bundled-tictactoe', game_version: 1, status: 'ongoing',
+    players: [{id: 'visitor', user_id: 'visitor', kind: 'human', player_index: 0}],
+    state: {board: Array(9).fill(null)}, turn_of_player_indices: [0], move_count: 0,
+  };
+  const requestKeys: string[] = [];
+  let healthy = false, reads = 0;
+  const restore = mockedFetch((url, init) => {
+    if (url.pathname === '/matches/gateway-match/moves' && init.method === 'POST') {
+      requestKeys.push(new Headers(init.headers).get('Idempotency-Key')!);
+      if (!healthy) throw new ApiError(502, 'Bad Gateway');
+      return {...match, move_count: 1, turn_of_player_indices: [1]};
+    }
+    if (url.pathname === '/matches/gateway-match') {
+      reads++;
+      return match;
+    }
+  });
+  try {
+    const store = new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    await store.actions.selectMatch(match.id);
+    const readsBeforeMove = reads;
+    await store.actions.submitMove({cell: 0});
+    const repo = new AccountRepository('https://local.test');
+    const [pending] = (await repo.read('visitor')).queues[match.id];
+    assert.ok(pending.requestId);
+    assert.equal(store.getSnapshot().network, false);
+    assert.match(store.getSnapshot().error || '', /saved on this device/i);
+    await store.actions.refreshMatch();
+    await store.actions.refreshMatch();
+    assert.equal(reads, readsBeforeMove);
+    assert.deepEqual(requestKeys, [pending.requestId]);
+
+    healthy = true;
+    t.mock.timers.tick(10001);
+    await store.actions.refreshMatch();
+    assert.equal(reads, readsBeforeMove + 1);
+    assert.deepEqual(requestKeys, [pending.requestId, pending.requestId]);
+    assert.equal((await repo.read('visitor')).queues[match.id], undefined);
+    assert.equal(store.getSnapshot().selectedMatch?.move_count, 1);
+  } finally { restore(); }
+});
+
 test('an unsaved online move stays blocked until the match advances on the server', async () => {
   const saved = browserStorage(true);
   const fixture = JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8'));
