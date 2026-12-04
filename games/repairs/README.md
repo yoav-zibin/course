@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Bulls and Cows Letters v2
+
+Export [pinned v1](https://buildplay.fun/games/88bf60d7-643b-4514-96d3-f74091db63d4/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON,
+LF line endings, and a final LF. Apply
+[bulls-and-cows-letters-v1.patch](bulls-and-cows-letters-v1.patch) with
+`patch -p1 --fuzz=0`. The
+[authoring package](../declarative/bulls_and_cows_letters.json) embeds the
+reducer and the authoritative guess list with
+`python3 tools/build_bulls_and_cows_letters.py`.
+
+The board explains the two clue counts, validates guesses before submission,
+and shows the newest public guesses first. Older clues are available during
+the player's turn. BuildPlay keeps the shared four-letter English answer,
+the existing word list, and ten guesses per player in a 2–4 player race.
+[Dyalog's letter-code rules](https://dfns.dyalog.com/n_mmind.htm) ·
+[Mark Huckvale's alternating-turn rules](https://markhuckvale.com/games/bulls/).
+
 ### MicroMacro: Crime City v2
 
 Export [pinned v1](https://buildplay.fun/games/3cfb1d0a-f0d5-4458-ab62-7b9ed50bdf83/versions/1)
