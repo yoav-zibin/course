@@ -209,7 +209,25 @@ def rebuild_extinction_chess(package):
     presentation["ui_code"] = f"const WORDS = {words};\n\n" + source
 
 
+def rebuild_fox_and_geese_orthogonal(package):
+    kind = "fox_and_geese_orthogonal"
+    package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
+    spec = package["declarative_ui"]
+    points = re.search(r"^const POINTS = (\[.*?^\]);", package["server_code"], re.MULTILINE | re.DOTALL)[1]
+    locations = json.loads(re.sub(r",\s*]", "]", points))
+    links = [(a, b) for a, (r, c) in enumerate(locations)
+             for b, (t, f) in enumerate(locations) if a < b and abs(t - r) + abs(f - c) == 1]
+    board = next(board for board in spec["boards"] if board["id"] == "board_0")
+    settings = {"x": board["x"], "y": board["y"], "locations": locations, "links": links}
+    reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = (f"const BOARD = {json.dumps(settings)};\n"
+                       f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer)
+
+
 def rebuild(kind, package, source, assets):
+    if kind == "fox_and_geese_orthogonal":
+        rebuild_fox_and_geese_orthogonal(package)
+        return
     if kind == "extinction_chess":
         rebuild_extinction_chess(package)
         return
@@ -232,8 +250,6 @@ def rebuild(kind, package, source, assets):
     columns, rows = GAMES[kind]
     mode = ("draughts" if kind in DRAUGHTS else "numeric" if kind in NUMERIC_CHESS else
             "amazons" if kind == "game_of_the_amazons" else "tower" if kind == "bashni" else "runners" if kind == "halma" else "letters")
-    if kind == "fox_and_geese_orthogonal":
-        mode = "fox_and_geese"
     if kind in {"gess", "focus", "yote", "ploy", "agon", "bagh_bandi", "fox_and_geese", "kamisado", "bizingo", "khet"}:
         mode = kind
     elif kind == "epaminondas":
@@ -250,7 +266,7 @@ def rebuild(kind, package, source, assets):
         tables[0]["y"] = 118
     if kind == "alice_chess":
         tables.append({"x": 25, "y": 95 + rows * unit + 57})
-    height = tables[-1]["y"] + board_height + (80 if kind in {"focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "fox_and_geese_orthogonal", "bizingo", "khet"} else 56)
+    height = tables[-1]["y"] + board_height + (80 if kind in {"focus", "yote", "agon", "kamisado", "bagh_bandi", "fox_and_geese", "bizingo", "khet"} else 56)
     colors = ("#e1be91", "#73515b") if mode == "draughts" else ("#dbc6a4", "#526c6b")
     if mode == "ploy":
         colors = ("#d8c8a1", "#7d826a")
@@ -368,8 +384,6 @@ def rebuild(kind, package, source, assets):
             "C": [[0, 2, 4, 6]], "L": [[0, 1, 7], [0, 2, 6], [1, 4, 7]],
             "P": [[0, 1], [1, 7], [0, 4]], "S": [[0]],
         }
-    if kind == "fox_and_geese_orthogonal":
-        settings["foxHunt"] = True
     if mode == "fox_and_geese":
         points = re.search(r"^const POINTS = (\[.*?^\]);", package["server_code"], re.MULTILINE | re.DOTALL)[1]
         settings["locations"] = json.loads(re.sub(r",\s*]", "]", points))
@@ -382,7 +396,7 @@ def rebuild(kind, package, source, assets):
                 orthogonal = abs(t - r) + abs(f - c) == 1
                 diagonal = abs(t - r) == abs(f - c) == 1
                 diagonal_links = (r + c) % 2 == 0 if mode == "bagh_bandi" else all(2 <= x <= 4 for x in (r, c, t, f))
-                if orthogonal or diagonal and diagonal_links and not settings.get("foxHunt"):
+                if orthogonal or diagonal and diagonal_links:
                     links.append((a, b))
         settings["links"] = links
     if mode == "focus":

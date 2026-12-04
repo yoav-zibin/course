@@ -8449,3 +8449,24 @@ hands, check, the last move, and the result.
 [Fairy-Stockfish setup](https://github.com/fairy-stockfish/Fairy-Stockfish/blob/master/src/variant.cpp) ·
 [FESA laws](https://fesa.thelifesux.com/wp-content/uploads/2024/06/FESA-rules.pdf) ·
 [Judkins variant rules](https://en.wikipedia.org/wiki/Judkins_shogi)
+
+### Fox and Geese (Orthogonal) v2
+
+Export [pinned v1](https://buildplay.fun/games/02a9476e-0cbd-4f87-a70b-4e37399c7dd9/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[fox-and-geese-orthogonal-v1.patch](fox-and-geese-orthogonal-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/fox_and_geese_orthogonal.json) with
+`python3 tools/build_archived_chess_family.py fox_and_geese_orthogonal`.
+
+The [Historic Arkansas Museum rules](https://www.arkansasheritage.com/docs/default-source/historic-arkansas-museum-documents/family-learning-resources/fox-and-geese18e7c9cc-62de-4e86-87ab-9d4004fffe88.pdf#page=2)
+describe orthogonal movement, a flock of thirteen, trapping, and multiple
+captures. BuildPlay starts with the geese, lets the fox stop a capture chain,
+and awards the fox a win at four geese remaining or if the geese cannot move.
+A positional win takes precedence over the 60-move draw for either side.
+
+The board shows the side to move, legal geese and landings, capture options,
+the previous move, and the reason the match ended.
