@@ -50,6 +50,24 @@ shuffles the discard pile before drawing. The board highlights mandatory
 card choices, marks choices that cause a bust, and shows each bank's points
 and card count. [Mayday Games rulebook](https://cdn.shopify.com/s/files/1/1098/0948/files/DMD_Rulebook.pdf?14247438916855222815=)
 
+### Dominion: Guilds v2
+
+Export [version 1](https://buildplay.fun/games/76653407-718d-4303-995f-0ab8ef16a67b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`rules.txt` from `game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`,
+`translations.json` without synthesized English, and `unit_tests.json` from
+the stored import package. Use sorted two-space UTF-8 JSON and one final LF.
+Apply [dominion-guilds-v1.patch](dominion-guilds-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+BuildPlay uses an eight-pile supply, automatic treasure and coin-token
+payments, simplified Baker and Butcher effects, a 30-turn limit per player,
+and draws on tied scores. Played Actions stay in play until cleanup. The
+board groups matching cards, shows prices and stock, and identifies legal
+choices and the last accepted move.
+[Dominion Second Edition rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf) ·
+[Guilds expansion rules](https://www.riograndegames.com/wp-content/uploads/2015/03/Cornguilds.pdf)
+
 ### Dominion: Dark Ages v2
 
 Export [version 1](https://buildplay.fun/games/2dbee60c-cf14-4d97-a5d7-b475455ee65f/versions/1)
