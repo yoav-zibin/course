@@ -248,6 +248,15 @@ jobs:
               (.venv/bin/python -m game_platform.tools.game_alternative_names --config config.json &&
                touch release-state/game-alternative-names-v1)"'
 
+      - name: Publish the reviewed four-player chess piece update
+        if: steps.revision.outputs.current == 'true'
+        env:
+          VM_HOST: ${{ secrets.GCP_VM_HOST }}
+          VM_USER: ${{ secrets.GCP_VM_USER }}
+        run: |
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+            'cd /opt/game-platform && sudo .venv/bin/python -m game_platform.tools.publish_four_player_chess_piece_update --config /opt/game-platform/config.json'
+
       - name: Verify the master password and delete the retired admin key
         if: steps.revision.outputs.current == 'true'
         env:
