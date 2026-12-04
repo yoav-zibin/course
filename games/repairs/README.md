@@ -10242,3 +10242,43 @@ The board retains both rounds of hints and shows the turn, vote tally,
 and reason the round ended, then reveals the spy and location. Players
 confirm their vote or guess before sending it. Hints must be a single
 word and guesses can use the localized list of locations.
+
+### Czech Draughts v2
+
+Export [pinned v1](https://buildplay.fun/games/99656b6e-f623-4da9-88e6-26f2b3d1bf9f/versions/1)
+as `ui.js` with a final LF. Apply [the repair](czech-draughts-v1-centered-targets.patch) with
+`patch -p1 --fuzz=0`.
+
+Legal tap targets are centered on the pieces and destination squares. Decorative artwork passes taps through to the legal target.
+
+### Italian Draughts v2
+
+Export [pinned v1](https://buildplay.fun/games/e6f41d60-2813-44d4-aa7b-3d8526b5a1cb/versions/1)
+as `ui.js` with a final LF. Apply [the repair](italian-draughts-v1-centered-targets.patch) with
+`patch -p1 --fuzz=0`.
+
+Legal tap targets are centered on the pieces and destination squares. Decorative artwork passes taps through to the legal target.
+
+### Canadian Checkers v2
+
+Export [pinned v1](https://buildplay.fun/games/ce7e61d2-cc3f-4d5f-95ca-727fdf02852a/versions/1)
+as `ui.js` with a final LF. Apply [the repair](canadian-checkers-v1-centered-targets.patch) with
+`patch -p1 --fuzz=0`.
+
+Legal tap targets are centered on the pieces and destination squares. Decorative artwork passes taps through to the legal target.
+
+### Konane v9
+
+Export [pinned v8](https://buildplay.fun/games/0c1abcbd-4c84-4925-a796-322ef22ea593/versions/8)
+as `ui.js` with a final LF. Apply [the repair](konane-v8-grid-origin.patch) with
+`patch -p1 --fuzz=0`.
+
+The grid uses the viewport origin before scaling, so its intersections align with the stones.
+
+### Dobutsu Shogi v7
+
+Export [pinned v6](https://buildplay.fun/games/2c52e88d-f9e7-4210-bb35-233c9d08ef64/versions/6)
+as `ui.js` with a final LF. Apply [the repair](dobutsu-shogi-v6-opening-slide.patch) with
+`patch -p1 --fuzz=0`.
+
+The board animates one-square piece transfers, including captures, when successive live states show the same owner moving a piece. Replay remains static.
