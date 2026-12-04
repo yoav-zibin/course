@@ -63,6 +63,7 @@ const bundled = { ...bundledV1, version: bundledUpdate.version, server_code: bun
 const bundledPackages = [bundledV1, bundled];
 const bundledPackage = (id: string, version: number) => bundledPackages.find(game => game.id === id && game.version === version);
 const LOCAL_COMPUTER_MOVE_LIMIT = 200;
+const DOBUTSU_SHOGI_ID = '2c52e88d-f9e7-4210-bb35-233c9d08ef64';
 type LocalTurnFeedback =
   | {kind: 'card_drawn'; card: string}
   | {kind: 'question_answered'; answer: boolean}
@@ -1358,7 +1359,7 @@ export class PortalStore {
       return data;
     });
     guard();
-    const presentOpening=options.presentOpening&&computers>0&&match.move_count>0&&match.move_count<=12;
+    const presentOpening=(options.presentOpening||game.id===DOBUTSU_SHOGI_ID)&&computers>0&&match.move_count>0&&match.move_count<=12;
     if(presentOpening) this.observations.set(id,[
       {view:match.initialState,move_count:0,turn_of_player_indices:match.initialTurn,opening:true},
       ...match.moves.slice(0,-1).map(move=>({view:move.new_state,move_count:move.move_number,
