@@ -46,11 +46,11 @@ const gameUI = {
 
     if (over) {
       const title = finished ? (leaders.length === 1 ?
-        t('winner', {names: short(names[leaders[0]], 15)}) : t('draw')) : t('finished');
+        t('winner', {names: short(names[leaders[0]], 10)}) : t('draw')) : t('finished');
       label('status', title, 18, 104, 22);
       if (finished) label('result', t('top_score', {n: best}), 18, 140, 16, '#f7d99b');
     } else if (seat < scores.length) {
-      label('status', t('active_turn', {name: short(names[seat], 15)}), 16, 17, 22);
+      label('status', t('active_turn', {name: short(names[seat], 10)}), 16, 17, 22);
       label('rolls', t('rolls_used', {n: rolls}), 16, 49, 16, '#b9d5cd');
 
       for (let i = 0; i < 5; i++) {
@@ -81,7 +81,7 @@ const gameUI = {
       const y = 249 + Math.floor(i / 2) * 29;
       const highlighted = finished ? leaders.includes(i) : !over && i === seat;
       piece('score_card_' + i, highlighted ? 'highlight' : 'score_card', x + 83, y + 13);
-      label('score_name_' + i, short(names[i], 9), x + 8, y + 5, 15);
+      label('score_name_' + i, short(names[i], 8), x + 8, y + 5, 15);
       label('score_' + i, value < 0 ? '—' : String(value), x + 131, y + 4, 16, '#f7d99b');
     });
 

@@ -53,6 +53,13 @@ Apply [bar-dice-v2.patch](bar-dice-v2.patch) to `ui.js` exported from
 [pinned v2](https://buildplay.fun/games/9c691eb7-51cb-4050-9399-7ce6550973b1/versions/2).
 Only the labeled keep and release targets offer taps on the board.
 
+### Bar Dice v4
+
+Apply [bar-dice-v3.patch](bar-dice-v3.patch) to `ui.js` and
+`translations.json` exported from
+[pinned v3](https://buildplay.fun/games/9c691eb7-51cb-4050-9399-7ce6550973b1/versions/3).
+Shorter names and localized prompts fit the narrow table.
+
 ### Ghost, Anagrams, Dordle, Shiritori, Lingo
 
 - **Ghost v3.** Export [version 2](https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/2) as `server.js`.
