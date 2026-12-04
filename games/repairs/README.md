@@ -9153,3 +9153,22 @@ and [The Silence of the Lambs](https://www.oscars.org/collection-highlights/sile
 The alias list uses names from [Lucasfilm](https://www.lucasfilm.com/productions/raiders-of-the-lost-ark/),
 [Wizarding World](https://www.harrypotter.com/features/how-to-pick-the-perfect-wizard-school-for-you),
 and [Disney](https://characters.disney.com/toy-story/woody).
+
+### Demon Dice v2
+
+Export [pinned v1](https://buildplay.fun/games/86c66702-27eb-4780-b05a-01cec67250b3/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` and
+`ui_instructions.txt` from `game_logic_rules` and `game_ui_rules`. Use sorted
+two-space UTF-8 JSON, LF endings and one final LF per file. Apply
+[demon-dice-v1.patch](demon-dice-v1.patch) with `patch -p1 --fuzz=0`.
+The complete authoring package is [demon_dice.json](../declarative/demon_dice.json).
+
+BuildPlay keeps its two- or three-player duel with two ten-sided dice and one
+optional reroll of the lower die per turn. Pairs beat unmatched dice. The
+higher total breaks ties within each hand category. The match ends at three
+round points or after nine rounds. The board groups dice by seat, shows the
+valid reroll, and keeps the previous round visible. The computer keeps any
+pair. The [SFR starter rulebook](https://dragondice.com/daemondice/DaemonDiceStarterRules.pdf)
+describes the published tabletop game in which players build a daemon from
+thirteen specialized dice.
