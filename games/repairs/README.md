@@ -20,6 +20,24 @@ elevated Beetle gate exemption, and 300-ply draw.
 [Gen42 rules](https://www.gen42.com/wp-content/uploads/Hive-rules.pdf) ·
 [World Hive Tournaments rules FAQ](https://www.worldhivetournaments.com/rules-of-hive/).
 
+### Tamerlane Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/bc805485-6975-45d1-bd3f-b29dabfd6639/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON, LF endings, and one final LF. Apply
+[tamerlane-chess-v1.patch](tamerlane-chess-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code` in the
+[authoring package](../declarative/tamerlane_chess.json).
+
+The board distinguishes the active seat, legal sources and destinations,
+and explains the last capture, promotion, Shah swap or pawn redeployment.
+BuildPlay uses the 11×10 board with two citadels, fork-only initial
+redeployment of the pawn of pawns, a Shah swap with an officer, immediate
+enemy-citadel draws, and automatic repetition and quiet-move draws.
+[Tamerlane Chess Club rules via ChessBase](https://en.chessbase.com/post/tamerlane-chess-revived) ·
+[TerraPrint rules](https://terraprint.co/chess_rules/tamerlane.html).
+
 ### Terrace v3
 
 Export `declarative_ui.ui_code` from

@@ -51,8 +51,8 @@
       },
       "ready": {
         "shape": "circle",
-        "width": 10,
-        "height": 10,
+        "width": 13,
+        "height": 13,
         "color": "#efc671",
         "border_color": "#34495f"
       },
@@ -60,8 +60,8 @@
         "shape": "circle",
         "width": 21,
         "height": 21,
-        "color": "#8de9c6",
-        "border_color": "#263e4d"
+        "color": "#96d9ff",
+        "border_color": "#193b55"
       },
       "capture": {
         "shape": "circle",
@@ -71,18 +71,18 @@
         "border_color": "#ffdb86"
       },
       "special": {
-        "shape": "rect",
+        "shape": "circle",
         "width": 45,
         "height": 45,
-        "color": "#6685b1",
-        "border_color": "#baeff0"
+        "color": "#00000000",
+        "border_color": "#bfafff"
       },
       "last": {
         "shape": "rect",
         "width": 47,
         "height": 47,
-        "color": "#84865c",
-        "border_color": "#e9d38e"
+        "color": "#85713f",
+        "border_color": "#f4dc8e"
       },
       "selected": {
         "shape": "rect",
@@ -157,7 +157,17 @@
       "own_citadel": "Gold citadel",
       "enemy_citadel": "Teal citadel",
       "server_two_players": "Tamerlane Chess needs two players.",
-      "server_legal_move": "Choose a legal Tamerlane Chess move."
+      "server_legal_move": "Choose a legal Tamerlane Chess move.",
+      "your_turn": "Your turn · {side}",
+      "ended": "Match ended",
+      "replay_position": "Replay",
+      "select_piece": "Select {piece} on {square}",
+      "capture_piece": "Capture {piece} on {square}",
+      "capture_feedback": "Captured {piece}",
+      "promotion_feedback": "Promoted to {piece}",
+      "shah_swap_feedback": "Shah swapped places",
+      "pawn_deploy_feedback": "Pawn of pawns redeployed",
+      "no_destination": "No legal move for this piece"
     },
     "assets": {
       "field": {
@@ -467,7 +477,7 @@
         "height": 64
       }
     },
-    "ui_code": "const WORDS={\"title\":\"Tamerlane Chess\",\"gold\":\"Gold\",\"teal\":\"Teal\",\"turn\":\"{side} to move\",\"check\":\"{side} is in check\",\"mate\":\"{side} wins by checkmate\",\"stalemate\":\"{side} wins by stalemate\",\"draw\":\"Draw\",\"citadel\":\"Draw · enemy citadel reached\",\"choose\":\"Select a marked piece\",\"target\":\"Choose a legal destination\",\"last\":\"Last move  {from} → {to}\",\"guide\":\"Piece guide\",\"close\":\"Close guide\",\"clear\":\"Clear selection\",\"square\":\"{piece} on {square}\",\"landing\":\"Move to {square}\",\"capture\":\"Capture on {square}\",\"swap\":\"Swap with the piece on {square}\",\"deploy\":\"Redeploy to {square}\",\"pawn_of\":\"{piece} pawn\",\"P\":\"Pawn of pawns\",\"K\":\"Shah\",\"H\":\"Prince\",\"A\":\"Adventitious king\",\"G\":\"Giraffe\",\"R\":\"Rook\",\"N\":\"Knight\",\"I\":\"Picket\",\"F\":\"General\",\"V\":\"Vizier\",\"E\":\"Elephant\",\"C\":\"Camel\",\"D\":\"War engine\",\"royals_hint\":\"One step in any direction\",\"g_hint\":\"Diagonal step, then ≥3 straight outward\",\"r_hint\":\"Slides straight\",\"n_hint\":\"Leaps 2 by 1\",\"i_hint\":\"Slides diagonally, ≥2 squares\",\"f_hint\":\"One diagonal step\",\"v_hint\":\"One straight step\",\"e_hint\":\"Leaps 2 diagonally\",\"c_hint\":\"Leaps 3 by 1\",\"d_hint\":\"Leaps 2 straight\",\"p_hint\":\"Straight forward; captures diagonally\",\"x_hint\":\"Redeploy to fork two enemies\",\"y_hint\":\"Waits for the shah pawn’s home\",\"own_citadel\":\"Gold citadel\",\"enemy_citadel\":\"Teal citadel\",\"server_two_players\":\"Tamerlane Chess needs two players.\",\"server_legal_move\":\"Choose a legal Tamerlane Chess move.\"};\nconst POINTS=[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[3,0],[3,1],[3,2],[3,3],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[5,0],[5,1],[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[5,8],[5,9],[5,10],[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[6,7],[6,8],[6,9],[6,10],[7,0],[7,1],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[7,8],[7,9],[7,10],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,6],[8,7],[8,8],[8,9],[8,10],[9,0],[9,1],[9,2],[9,3],[9,4],[9,5],[9,6],[9,7],[9,8],[9,9],[9,10],[1,-1],[8,11]];\nconst gameUI={\n reduce(message,prior) {\n  const env=message.state_changed||message,view=env.view||{};\n  const active=env.status===\"ongoing\"&&!env.replay&&Number.isInteger(env.acting_for_player_index);\n  const board=view.board||[],legal=active ? view.legal||[] : [];\n  const strings={...WORDS,...env.strings};\n  const t=(key,values={})=>(strings[key]||key).replace(/\\{(\\w+)\\}/g,(token,name)=>values[name]??token);\n  const flipped=env.my_player_index===1;\n  const sides=i=>t(i===1 ? \"teal\" : \"gold\");\n  const stamp=env.move_count??0;\n  const id=message.event?.type===\"tap\" ? String(message.event.id) : \"\";\n  const legalSources=new Set(legal.map(move=>move.from));\n  const tap=/^tile-(\\d+)$/.exec(id);\n  let from=prior?.stamp===stamp&&legalSources.has(prior.from) ? prior.from : -1;\n  let inspected=prior?.stamp===stamp ? prior.inspected : -1;\n  let guide=Boolean(prior?.guide),make_move;\n  const position=n=>{\n    const [r,c]=POINTS[n],rr=flipped ? 9-r : r,cc=flipped ? 10-c : c;\n    return {x:75+49*(cc+.5),y:127+49*(rr+.5)};\n  };\n  const notation=n=>n>=110 ? t(n===111 ? \"own_citadel\" : \"enemy_citadel\") : \"abcdefghijk\"[POINTS[n][1]]+(10-POINTS[n][0]);\n  const pieceName=code=>code[1]!==\"P\" ? t(code[1]) :\n    \"PXY\".includes(code[2]) ? t(\"P\") : t(\"pawn_of\",{piece:t(code[2])});\n  const hint={K:\"royals_hint\",H:\"royals_hint\",A:\"royals_hint\",G:\"g_hint\",R:\"r_hint\",N:\"n_hint\",I:\"i_hint\",\n    F:\"f_hint\",V:\"v_hint\",E:\"e_hint\",C:\"c_hint\",D:\"d_hint\",P:\"p_hint\"};\n  if(id===\"guide\") guide=!guide;\n  if(id===\"clear\") {from=-1;inspected=-1;}\n  if(tap&&!guide) {\n    const n=Number(tap[1]);\n    make_move=legal.find(move=>move.from===from&&move.to===n);\n    if(!make_move) {\n      from=legalSources.has(n)&&n!==from ? n : -1;\n      inspected=board[n] ? n : -1;\n    }\n  }\n  const scene={pieces:[],labels:[],targets:[],controls:[]};\n  const piece=(id,type,position,z,extra={})=>scene.pieces.push({id,type,board:\"mosaic\",position,z,actions:[],...extra});\n  const label=(id,text,x,y,font_size,color=\"#f4dfb3\")=>scene.labels.push({id,text,x,y,font_size,color});\n  const control=(id,label)=>scene.controls.push({id,kind:\"button\",label});\n  const current=sides(view.ending?.winner??view.seat);\n  label(\"title\",t(\"title\"),36,24,39);\n  label(\"status\",t(view.ending?.reason||(view.check ? \"check\" : \"turn\"),{side:current}),38,68,29,\n    view.seat===1 ? \"#a2ead0\" : \"#f4d398\");\n  for(let col=0;col<11;col++) label(\"file-\"+col,\"abcdefghijk\"[flipped ? 10-col : col],94+49*col,103,17);\n  for(let row=0;row<10;row++) label(\"rank-\"+row,String(flipped ? row+1 : 10-row),617,139+49*row,16);\n  const last=view.last;\n  if(last) for(const n of new Set([last.from,last.arrival])) piece(\"last-\"+n,\"last\",position(n),0);\n  const destinations=new Map(legal.filter(move=>move.from===from).map(move=>[move.to,move]));\n  for(let n=0;n<board.length;n++) {\n    const code=board[n],xy=position(n),action=destinations.get(n);\n    if(n===from) piece(\"selected\",\"selected\",xy,1);\n    else if(code&&view.check&&code[0]===String(view.seat)&&\"KHA\".includes(code[1])) piece(\"danger\",\"danger\",xy,1);\n    if(action&&action.kind!==\"move\") piece(\"option-\"+n,\"special\",xy,1);\n    if(code) piece(\"tile-piece-\"+n,\"piece\",xy,2,{asset:code,aria_label:pieceName(code)});\n    if(from<0&&legalSources.has(n)) piece(\"ready-\"+n,\"ready\",{x:xy.x+15,y:xy.y+13},3);\n    if(action&&action.kind===\"move\") piece(\"option-\"+n,code?\"capture\":\"target\",xy,3);\n    if(code||action) {\n      const aria=action ? t(action.kind===\"move\" ? code?\"capture\":\"landing\" : action.kind,{square:notation(n)}) :\n        t(\"square\",{piece:pieceName(code),square:notation(n)});\n      scene.targets.push({id:\"tile-\"+n,board:\"mosaic\",position:xy,color:\"#00000000\",aria_label:aria,\n        hit_area:{x:-24.5,y:-24.5,width:49,height:49}});\n    }\n  }\n  const details=board[from>=0 ? from : inspected];\n  if(details) {\n    const rule=details.endsWith(\"X\") ? \"x_hint\" : details.endsWith(\"Y\") ? \"y_hint\" : hint[details[1]];\n    label(\"hint\",pieceName(details)+\" · \"+t(rule),38,642,25,\"#def3e7\");\n  } else if(last) label(\"last\",t(\"last\",{from:notation(last.from),to:notation(last.arrival)}),38,642,25);\n  else if(active) label(\"prompt\",t(\"choose\"),38,642,25);\n  control(\"guide\",t(guide ? \"close\" : \"guide\"));\n  if(!guide&&(from>=0||inspected>=0)) control(\"clear\",t(\"clear\"));\n  if(guide) {\n    scene.pieces=[{id:\"guide-panel\",type:\"panel\",board:\"mosaic\",position:{x:344.5,y:372},z:0,actions:[]}];\n    scene.labels=scene.labels.filter(item=>item.id===\"title\"||item.id===\"status\");\n    scene.targets=[];\n    \"KHGIRNCDEVPF\".split(\"\").forEach((key,i)=>{\n      const x=92+267*Math.floor(i/6),y=145+75*(i%6);\n      piece(\"guide-\"+key,\"piece\",{x:x+16,y:y+24},1,{asset:\"0\"+(key===\"P\"?\"PP\":key)});\n      label(\"guide-name-\"+key,t(key),x+41,y+2,23);\n      label(\"guide-hint-\"+key,t(hint[key]),x+41,y+30,16,\"#d0ecdd\");\n    });\n  }\n  return {scene,local_state:{stamp,from:make_move?-1:from,inspected,guide},...(make_move?{make_move}:{})};\n },\n};\r\n"
+    "ui_code": "const WORDS={\"title\":\"Tamerlane Chess\",\"gold\":\"Gold\",\"teal\":\"Teal\",\"turn\":\"{side} to move\",\"check\":\"{side} is in check\",\"mate\":\"{side} wins by checkmate\",\"stalemate\":\"{side} wins by stalemate\",\"draw\":\"Draw\",\"citadel\":\"Draw · enemy citadel reached\",\"choose\":\"Select a marked piece\",\"target\":\"Choose a legal destination\",\"last\":\"Last move  {from} → {to}\",\"guide\":\"Piece guide\",\"close\":\"Close guide\",\"clear\":\"Clear selection\",\"square\":\"{piece} on {square}\",\"landing\":\"Move to {square}\",\"capture\":\"Capture on {square}\",\"swap\":\"Swap with the piece on {square}\",\"deploy\":\"Redeploy to {square}\",\"pawn_of\":\"{piece} pawn\",\"P\":\"Pawn of pawns\",\"K\":\"Shah\",\"H\":\"Prince\",\"A\":\"Adventitious king\",\"G\":\"Giraffe\",\"R\":\"Rook\",\"N\":\"Knight\",\"I\":\"Picket\",\"F\":\"General\",\"V\":\"Vizier\",\"E\":\"Elephant\",\"C\":\"Camel\",\"D\":\"War engine\",\"royals_hint\":\"One step in any direction\",\"g_hint\":\"Diagonal step, then ≥3 straight outward\",\"r_hint\":\"Slides straight\",\"n_hint\":\"Leaps 2 by 1\",\"i_hint\":\"Slides diagonally, ≥2 squares\",\"f_hint\":\"One diagonal step\",\"v_hint\":\"One straight step\",\"e_hint\":\"Leaps 2 diagonally\",\"c_hint\":\"Leaps 3 by 1\",\"d_hint\":\"Leaps 2 straight\",\"p_hint\":\"Straight forward; captures diagonally\",\"x_hint\":\"Redeploy to fork two enemies\",\"y_hint\":\"Waits for the shah pawn’s home\",\"own_citadel\":\"Gold citadel\",\"enemy_citadel\":\"Teal citadel\",\"server_two_players\":\"Tamerlane Chess needs two players.\",\"server_legal_move\":\"Choose a legal Tamerlane Chess move.\",\"your_turn\":\"Your turn · {side}\",\"ended\":\"Match ended\",\"replay_position\":\"Replay\",\"select_piece\":\"Select {piece} on {square}\",\"capture_piece\":\"Capture {piece} on {square}\",\"capture_feedback\":\"Captured {piece}\",\"promotion_feedback\":\"Promoted to {piece}\",\"shah_swap_feedback\":\"Shah swapped places\",\"pawn_deploy_feedback\":\"Pawn of pawns redeployed\",\"no_destination\":\"No legal move for this piece\"};\nconst POINTS=Array.from({length:110},(_,n)=>[Math.floor(n/11),n%11]).concat([[1,-1],[8,11]]);\nconst gameUI={\n reduce(message,prior) {\n  const env=message.state_changed||message,view=env.view||{};\n  const active=env.status===\"ongoing\"&&!env.replay&&Number.isInteger(view.seat)&&env.acting_for_player_index===view.seat;\n  const board=view.board||[],legal=active ? view.legal||[] : [];\n  const strings={...WORDS,...env.strings};\n  const t=(key,values={})=>(strings[key]||key).replace(/\\{(\\w+)\\}/g,(token,name)=>values[name]??token);\n  const flipped=env.my_player_index===1;\n  const sides=i=>t(i===1 ? \"teal\" : \"gold\");\n  const stamp=env.move_count??0;\n  const id=message.event?.type===\"tap\" ? String(message.event.id) : \"\";\n  const legalSources=new Set(legal.map(move=>move.from));\n  const tap=/^tile-(\\d+)$/.exec(id);\n  let from=prior?.stamp===stamp&&legalSources.has(prior.from) ? prior.from : -1;\n  let inspected=prior?.stamp===stamp ? prior.inspected : -1;\n  let guide=Boolean(prior?.guide),make_move;\n  const position=n=>{\n    const [r,c]=POINTS[n],rr=flipped ? 9-r : r,cc=flipped ? 10-c : c;\n    return {x:75+49*(cc+.5),y:127+49*(rr+.5)};\n  };\n  const notation=n=>n>=110 ? t(n===111 ? \"own_citadel\" : \"enemy_citadel\") : \"abcdefghijk\"[POINTS[n][1]]+(10-POINTS[n][0]);\n  const pieceName=code=>code[1]!==\"P\" ? t(code[1]) :\n    \"PXY\".includes(code[2]) ? t(\"P\") : t(\"pawn_of\",{piece:t(code[2])});\n  const hint={K:\"royals_hint\",H:\"royals_hint\",A:\"royals_hint\",G:\"g_hint\",R:\"r_hint\",N:\"n_hint\",I:\"i_hint\",\n    F:\"f_hint\",V:\"v_hint\",E:\"e_hint\",C:\"c_hint\",D:\"d_hint\",P:\"p_hint\"};\n  if(id===\"guide\") guide=!guide;\n  if(id===\"clear\") {from=-1;inspected=-1;}\n  if(tap&&!guide) {\n    const n=Number(tap[1]);\n    make_move=legal.find(move=>move.from===from&&move.to===n);\n    if(!make_move) {\n      const alreadySelected=n===from||n===inspected;\n      from=!alreadySelected&&legalSources.has(n) ? n : -1;\n      inspected=!alreadySelected&&board[n] ? n : -1;\n    }\n  }\n  const scene={pieces:[],labels:[],targets:[],controls:[]};\n  const piece=(id,type,position,z,extra={})=>scene.pieces.push({id,type,board:\"mosaic\",position,z,actions:[],...extra});\n  const label=(id,text,x,y,font_size,color=\"#f4dfb3\")=>scene.labels.push({id,text,x,y,font_size,color});\n  const control=(id,label)=>scene.controls.push({id,kind:\"button\",label});\n  const displayedSeat=view.ending?.winner??view.seat;\n  const status=view.ending?.reason||(env.status===\"over\" ? \"ended\" : view.check ? \"check\" : active ? \"your_turn\" : \"turn\");\n  const side=sides(displayedSeat);\n  const fit=(text,size,width)=>Math.min(size,width/(0.62*Math.max(Array.from(text).length,1)));\n  const shortLabel=(id,text,y,size,color)=>label(id,text,36,y,fit(text,size,616),color);\n  shortLabel(\"status\",t(status,{side}),18,40,displayedSeat===1 ? \"#a2ead0\" : \"#f4d398\");\n  if(env.replay) shortLabel(\"instruction\",t(\"replay_position\"),65,26);\n  else if(active&&!guide) {\n    const prompt=from>=0 ? \"target\" : inspected>=0 ? \"no_destination\" : \"choose\";\n    shortLabel(\"instruction\",t(prompt),65,26);\n  }\n  for(let col=0;col<11;col++) label(\"file-\"+col,\"abcdefghijk\"[flipped ? 10-col : col],94+49*col,103,17);\n  for(let row=0;row<10;row++) label(\"rank-\"+row,String(flipped ? row+1 : 10-row),617,139+49*row,16);\n  const last=view.last;\n  if(last) for(const n of new Set([last.from,last.to,last.arrival])) piece(\"last-\"+n,\"last\",position(n),0);\n  const destinations=new Map(legal.filter(move=>move.from===from).map(move=>[move.to,move]));\n  for(let n=0;n<board.length;n++) {\n    const code=board[n],xy=position(n),action=destinations.get(n);\n    if(n===from) piece(\"selected\",\"selected\",xy,1);\n    else if(code&&view.check&&code[0]===String(view.seat)&&\"KHA\".includes(code[1])) piece(\"danger\",\"danger\",xy,1);\n    if(code) piece(\"tile-piece-\"+n,\"piece\",xy,2,{asset:code,aria_label:pieceName(code)});\n    if(from<0&&legalSources.has(n)) piece(\"ready-\"+n,\"ready\",{x:xy.x+16,y:xy.y+15},3);\n    if(action) {\n      const marker=action.kind!==\"move\" ? \"special\" : code ? \"capture\" : \"target\";\n      piece(\"option-\"+n,marker,xy,3);\n    }\n    if(code||action) {\n      const key=action ? (action.kind===\"move\" ? (code ? \"capture_piece\" : \"landing\") : action.kind) :\n        (legalSources.has(n) ? \"select_piece\" : \"square\");\n      const aria=t(key,{piece:code ? pieceName(code) : \"\",square:notation(n)});\n      scene.targets.push({id:\"tile-\"+n,board:\"mosaic\",position:xy,color:\"#00000000\",aria_label:aria,\n        hit_area:{x:-24.5,y:-24.5,width:49,height:49}});\n    }\n  }\n  const details=board[from>=0 ? from : inspected];\n  if(details) {\n    const rule=details.endsWith(\"X\") ? \"x_hint\" : details.endsWith(\"Y\") ? \"y_hint\" : hint[details[1]];\n    shortLabel(\"inspected\",pieceName(details),625,28,\"#def3e7\");\n    shortLabel(\"hint\",t(rule),658,24,\"#def3e7\");\n  } else if(last) {\n    shortLabel(\"last\",t(\"last\",{from:notation(last.from),to:notation(last.arrival)}),625,27);\n    const arrived=board[last.arrival];\n    let feedback=\"\";\n    if(last.kind===\"swap\") feedback=t(\"shah_swap_feedback\");\n    else if(last.kind===\"deploy\"||last.arrival!==last.to) feedback=t(\"pawn_deploy_feedback\");\n    else if(arrived&&arrived!==last.piece) {\n      const rule=arrived.endsWith(\"X\") ? \"x_hint\" : arrived.endsWith(\"Y\") ? \"y_hint\" : \"promotion_feedback\";\n      feedback=t(rule,{piece:pieceName(arrived)});\n    }\n    if(last.victim) {\n      const capture=t(\"capture_feedback\",{piece:pieceName(last.victim)});\n      feedback=feedback ? capture+\" · \"+feedback : capture;\n    }\n    if(feedback) shortLabel(\"feedback\",feedback,658,24,\"#def3e7\");\n  }\n  control(\"guide\",t(guide ? \"close\" : \"guide\"));\n  if(!guide&&(from>=0||inspected>=0)) control(\"clear\",t(\"clear\"));\n  if(guide) {\n    scene.pieces=[{id:\"guide-panel\",type:\"panel\",board:\"mosaic\",position:{x:344.5,y:372},z:0,actions:[]}];\n    scene.labels=scene.labels.filter(item=>item.id===\"status\"||item.id===\"instruction\");\n    scene.targets=[];\n    \"KHGIRNCDEVPF\".split(\"\").forEach((key,i)=>{\n      const x=92+267*Math.floor(i/6),y=145+75*(i%6);\n      piece(\"guide-\"+key,\"piece\",{x:x+16,y:y+24},1,{asset:\"0\"+(key===\"P\"?\"PP\":key)});\n      const name=t(key),movement=t(hint[key]);\n      label(\"guide-name-\"+key,name,x+41,y+2,fit(name,23,218));\n      label(\"guide-hint-\"+key,movement,x+41,y+30,fit(movement,16,218),\"#d0ecdd\");\n    });\n  }\n  return {scene,local_state:{stamp,from:make_move?-1:from,inspected:make_move?-1:inspected,guide},...(make_move?{make_move}:{})};\n },\n};\n"
   },
   "server_code": "\"use strict\";\nconst WIDTH=11,HEIGHT=10,FIELD=110,CITADELS=[111,110];\nconst ORTH=[[-1,0],[1,0],[0,-1],[0,1]];\nconst DIAG=[[-1,-1],[-1,1],[1,-1],[1,1]];\nconst ALL=[...ORTH,...DIAG];\nconst ROYALS=\"KHA\";\nconst BACK=\"E C D D C E\";\nconst COURT=\"RNIGFKVGINR\";\nconst PAWN=\"PDCEFKVGINR\";\nconst cell=(r,c)=>r===1&&c===-1 ? 110 : r===8&&c===11 ? 111 :\n  r>=0&&r<HEIGHT&&c>=0&&c<WIDTH ? r*WIDTH+c : -1;\nconst point=n=>n===110 ? [1,-1] : n===111 ? [8,11] : [Math.floor(n/WIDTH),n%WIDTH];\nconst owner=code=>Number(code[0]);\nconst type=code=>code[1];\nconst royal=code=>Boolean(code && ROYALS.includes(type(code)));\nconst pawn=code=>Boolean(code && type(code)===\"P\");\nconst royalSquares=(board,seat)=>ROYALS.split(\"\").map(kind=>board.indexOf(seat+kind)).filter(n=>n>=0);\nconst kingPawnHome=seat=>seat===0 ? 82 : 27;\nconst material={K:20,H:17,A:17,R:8,G:5,I:4,N:3,C:3,E:2,D:2,V:2,F:2,P:1};\n\nfunction opening() {\n  const board=Array(112).fill(\"\");\n  for (let i=0;i<WIDTH;i++) {\n    const opposite=WIDTH-1-i;\n    if (BACK[i]!==\" \") {\n      board[99+i]=\"0\"+BACK[i];\n      board[opposite]=\"1\"+BACK[i];\n    }\n    board[88+i]=\"0\"+COURT[i];\n    board[11+opposite]=\"1\"+COURT[i];\n    board[77+i]=\"0P\"+PAWN[i];\n    board[22+opposite]=\"1P\"+PAWN[i];\n  }\n  return {board,seat:0,swaps:[true,true],special:[0,0],last:null,ending:null,quiet:0,history:[]};\n}\n\nfunction walk(board,from,attacks,emit) {\n  const code=board[from];\n  const seat=owner(code),kind=type(code);\n  const [r,c]=point(from);\n  function target(a,b) {\n    const n=cell(a,b);\n    if (n<0) return false;\n    const other=board[n];\n    if (n>=FIELD) {\n      if (!ROYALS.includes(kind) || other || n===CITADELS[seat] && kind!==\"A\") return false;\n      if (n!==CITADELS[seat] && royalSquares(board,seat)[0]!==from) return false;\n    }\n    if (!other || owner(other)!==seat && !(other.endsWith(\"X\") || other.endsWith(\"Y\"))) return emit(n);\n    return false;\n  }\n  function ray(dr,dc,start=1,a=r,b=c) {\n    for (let i=1;i<=WIDTH;i++) {\n      const y=a+dr*i,x=b+dc*i,n=cell(y,x);\n      if (n<0 || n>=FIELD) break;\n      if (i>=start && target(y,x)) return true;\n      if (board[n]) break;\n    }\n    return false;\n  }\n  switch (kind) {\n    case \"K\": case \"H\": case \"A\": return ALL.some(([dr,dc])=>target(r+dr,c+dc));\n    case \"F\": return DIAG.some(([dr,dc])=>target(r+dr,c+dc));\n    case \"V\": return ORTH.some(([dr,dc])=>target(r+dr,c+dc));\n    case \"R\": return ORTH.some(([dr,dc])=>ray(dr,dc));\n    case \"I\": return DIAG.some(([dr,dc])=>ray(dr,dc,2));\n    case \"E\": return DIAG.some(([dr,dc])=>target(r+2*dr,c+2*dc));\n    case \"D\": return ORTH.some(([dr,dc])=>target(r+2*dr,c+2*dc));\n    case \"N\": return DIAG.some(([dr,dc])=>target(r+2*dr,c+dc)||target(r+dr,c+2*dc));\n    case \"C\": return DIAG.some(([dr,dc])=>target(r+3*dr,c+dc)||target(r+dr,c+3*dc));\n    case \"G\": return DIAG.some(([dr,dc])=>{\n      const hinge=cell(r+dr,c+dc);\n      return hinge>=0&&hinge<FIELD&&!board[hinge]&&\n        (ray(dr,0,3,r+dr,c+dc)||ray(0,dc,3,r+dr,c+dc));\n    });\n    case \"P\": {\n      if (code.endsWith(\"X\") || code.endsWith(\"Y\")) return false;\n      const dr=seat ? 1 : -1;\n      const ahead=cell(r+dr,c);\n      if (!attacks&&ahead>=0&&ahead<FIELD&&!board[ahead]&&emit(ahead)) return true;\n      return [-1,1].some(dc=>{\n        const n=cell(r+dr,c+dc);\n        return n>=0&&n<FIELD&&(attacks || Boolean(board[n]))&&target(r+dr,c+dc);\n      });\n    }\n  }\n  return false;\n}\n\nfunction attacked(board,to,seat) {\n  if (to>=FIELD) return false;\n  for(let n=0;n<board.length;n++) {\n    if (board[n]&&owner(board[n])===seat&&walk(board,n,true,target=>target===to)) return true;\n  }\n  return false;\n}\nfunction check(state) {\n  const kings=royalSquares(state.board,state.seat);\n  return kings.length===1&&attacked(state.board,kings[0],1-state.seat);\n}\n\nfunction transition(state,move) {\n  const {board:prior,seat}=state;\n  const {from,to,kind}=move;\n  const board=prior.slice(),swaps=state.swaps.slice(),special=state.special.slice();\n  const piece=board[from],victim=kind===\"swap\" ? \"\" : board[to];\n  board[from]=kind===\"swap\" ? board[to] : \"\";\n  board[to]=piece;\n  let arrival=to;\n  if(kind===\"swap\") swaps[seat]=false;\n  if (kind===\"deploy\") {\n    special[seat]=piece.endsWith(\"X\") ? 1 : 2;\n    board[to]=seat+\"PP\";\n  } else if (pawn(piece) && point(to)[0]===(seat===0 ? 0 : 9)) {\n    if (piece[2]===\"P\") {\n      if (special[seat]===0) board[to]=seat+\"PX\";\n      else if (special[seat]===1) {\n        const home=kingPawnHome(seat);\n        if (board[home]) board[to]=seat+\"PY\";\n        else {\n          board[to]=\"\";\n          board[home]=seat+\"PP\";\n          special[seat]=2;\n          arrival=home;\n        }\n      } else board[to]=seat+\"A\";\n    } else board[to]=seat+(piece[2]===\"K\" ? \"H\" : piece[2]);\n  }\n  return {...state,board,swaps,special,last:{from,to,arrival,kind,piece,victim}};\n}\nfunction pawnDrop(board,to,seat) {\n  const [r,c]=point(to);\n  if (r===0||r===HEIGHT-1) return false;\n  const targets=[c-1,c+1].map(file=>cell(r+(seat===0 ? -1 : 1),file))\n    .filter(n=>n>=0&&n<FIELD&&board[n]&&owner(board[n])!==seat&&!(board[n].endsWith(\"X\")||board[n].endsWith(\"Y\")));\n  return targets.length===2;\n}\n\nfunction choices(state,one=false) {\n  if(state.ending) return [];\n  const {board,seat}=state;\n  const opponent=royalSquares(board,1-seat);\n  const safe=(move)=>{\n    const {to}=move;\n    if (to===opponent[0]&&opponent.length===1) return false;\n    if (to>=FIELD && to!==CITADELS[seat]) return true;\n    const next=transition(state,move);\n    const remaining=royalSquares(next.board,seat);\n    return remaining.length>1 || !attacked(next.board,remaining[0],1-seat);\n  };\n  const moves=[];\n  const add=(from,to,kind=\"move\")=>{\n    const move={from,to,kind};\n    if(safe(move)) moves.push(move);\n    return one&&moves.length>0;\n  };\n  for(let from=0;from<board.length;from++) {\n    const piece=board[from];\n    if(!piece||owner(piece)!==seat) continue;\n    if(piece.endsWith(\"X\")) {\n      for(let to=0;to<FIELD;to++) if(!board[to]&&pawnDrop(board,to,seat)&&add(from,to,\"deploy\")) return moves;\n    } else if(piece.endsWith(\"Y\")) {\n      const home=kingPawnHome(seat);\n      if(!board[home]&&add(from,home,\"deploy\")) return moves;\n    } else if(walk(board,from,false,to=>add(from,to))) return moves;\n  }\n  const shah=board.indexOf(seat+\"K\");\n  if(state.swaps[seat]&&shah>=0&&(!moves.length||attacked(board,shah,1-seat))) {\n    for(let to=0;to<FIELD;to++) {\n      if(board[to]&&owner(board[to])===seat&&!royal(board[to])&&!pawn(board[to])&&add(shah,to,\"swap\")) return moves;\n    }\n  }\n  return moves;\n}\n\nconst keyOf=state=>state.seat+state.swaps.map(Number).join(\"\")+state.special.join(\"\")+state.board.join(\",\");\nfunction advance(state,move) {\n  const next=transition(state,move);\n  next.seat=1-state.seat;\n  if(move.to>=FIELD&&move.to!==CITADELS[state.seat]) return {...next,ending:{reason:\"citadel\",winner:null}};\n  const irreversible=move.kind!==\"move\" || Boolean(next.last.victim) || pawn(next.last.piece);\n  next.quiet=irreversible ? 0 : state.quiet+1;\n  next.history=irreversible ? [] : [...state.history,keyOf(state)];\n  const key=keyOf(next);\n  if(!choices(next,true).length) next.ending={reason:check(next) ? \"mate\" : \"stalemate\",winner:state.seat};\n  else if(next.quiet>=80 || next.history.filter(prior=>prior===key).length>=2) next.ending={reason:\"draw\",winner:null};\n  return next;\n}\nfunction outcome(state,ctx) {\n  if(!state.ending) return {state,turn:[ctx.players[state.seat].id]};\n  const winner=state.ending.winner===null ? null : ctx.players[state.ending.winner].id;\n  const humans=ctx.players.filter(player=>player.kind===\"human\"&&player.active!==false);\n  const recipients=humans.some(player=>player.id===winner) ? [winner] : humans.map(player=>player.id);\n  const payouts=Object.fromEntries(humans.map(player=>[player.id,0]));\n  recipients.forEach((player,i)=>{payouts[player]=Math.floor(ctx.pot/recipients.length)+Number(i<ctx.pot%recipients.length);});\n  return {state,turn:null,payouts,outcome:winner===null ? {kind:\"draw\"} : {kind:\"win\",winner_ids:[winner]}};\n}\nconst game={\n  newMatch(ctx) {\n    if(ctx.players.length!==2) throw new InvalidMove(\"Tamerlane Chess needs two players.\");\n    return outcome(opening(),ctx);\n  },\n  applyMove(state,id,move,ctx) {\n    const selected=ctx.players[state.seat].id===id&&move&&Object.keys(move).length===3&&\n      choices(state).find(option=>option.from===move.from&&option.to===move.to&&option.kind===move.kind);\n    if(!selected) throw new InvalidMove(\"Choose a legal Tamerlane Chess move.\");\n    return outcome(advance(state,selected),ctx);\n  },\n  viewFor(state,id,ctx) {\n    const {board,seat,swaps,special,last,ending}=state;\n    return {board,seat,swaps,special,last,ending,check:!ending&&check(state),\n      legal:ctx.players[seat].id===id ? choices(state) : []};\n  },\n  randomMove(state,id,ctx) {\n    const moves=choices(state);\n    return moves[Math.floor(ctx.random()*moves.length)]||null;\n  },\n  computerMove(state,id,ctx) {\n    const moves=choices(state);\n    const {board,seat}=state;\n    let best=null,high=-Infinity;\n    for(const move of moves) {\n      const code=board[move.from],victim=board[move.to];\n      const progress=seat ? point(move.to)[0] : 9-point(move.to)[0];\n      const next=transition(state,move);\n      const hazard=attacked(next.board,next.last.arrival,1-seat);\n      const center=5-Math.abs(point(move.to)[1]-5);\n      const takes=move.kind===\"swap\" ? 0 : material[type(victim)]||0;\n      const score=takes*9-(hazard ? material[type(code)]*4 : 0)+center*.45+\n        (pawn(code) ? progress*.8 : 0)+(type(code)!==type(next.board[next.last.arrival]) ? 18 : 0)+\n        (move.to>=FIELD&&move.to!==CITADELS[seat] ? 8 : 0)+ctx.random()*3;\n      if(score>high) {best=move;high=score;}\n    }\n    return best;\n  },\n};\r\n\r\n\r\n",
   "unit_tests": {
@@ -4942,7 +4952,17 @@
         "own_citadel": "Ciudadela dorada",
         "enemy_citadel": "Ciudadela turquesa",
         "server_two_players": "El ajedrez de Tamerlán necesita dos jugadores.",
-        "server_legal_move": "Elige una jugada legal."
+        "server_legal_move": "Elige una jugada legal.",
+        "your_turn": "Tu turno · {side}",
+        "ended": "Partida terminada",
+        "replay_position": "Repetición",
+        "select_piece": "Seleccionar {piece} en {square}",
+        "capture_piece": "Capturar {piece} en {square}",
+        "capture_feedback": "Captura: {piece}",
+        "promotion_feedback": "Promoción a {piece}",
+        "shah_swap_feedback": "El sah se intercambió",
+        "pawn_deploy_feedback": "Peón de peones recolocado",
+        "no_destination": "Esta pieza no tiene jugadas legales"
       }
     },
     "de": {
@@ -5004,7 +5024,17 @@
         "own_citadel": "Goldene Zitadelle",
         "enemy_citadel": "Türkise Zitadelle",
         "server_two_players": "Tamerlane-Schach benötigt zwei Spieler.",
-        "server_legal_move": "Wähle einen gültigen Zug."
+        "server_legal_move": "Wähle einen gültigen Zug.",
+        "your_turn": "Du bist am Zug · {side}",
+        "ended": "Partie beendet",
+        "replay_position": "Wiedergabe",
+        "select_piece": "{piece} auf {square} auswählen",
+        "capture_piece": "{piece} auf {square} schlagen",
+        "capture_feedback": "Geschlagen: {piece}",
+        "promotion_feedback": "Umwandlung in {piece}",
+        "shah_swap_feedback": "Schah hat den Platz getauscht",
+        "pawn_deploy_feedback": "Bauernbauer erneut eingesetzt",
+        "no_destination": "Kein legaler Zug für diese Figur"
       }
     },
     "fr": {
@@ -5066,7 +5096,17 @@
         "own_citadel": "Citadelle d’or",
         "enemy_citadel": "Citadelle turquoise",
         "server_two_players": "Les échecs de Tamerlan se jouent à deux.",
-        "server_legal_move": "Choisissez un coup autorisé."
+        "server_legal_move": "Choisissez un coup autorisé.",
+        "your_turn": "À vous · {side}",
+        "ended": "Partie terminée",
+        "replay_position": "Replay",
+        "select_piece": "Sélectionner {piece} en {square}",
+        "capture_piece": "Prendre {piece} en {square}",
+        "capture_feedback": "Prise : {piece}",
+        "promotion_feedback": "Promotion en {piece}",
+        "shah_swap_feedback": "Le shah a échangé sa place",
+        "pawn_deploy_feedback": "Pion des pions redéployé",
+        "no_destination": "Aucun coup légal pour cette pièce"
       }
     },
     "pt": {
@@ -5128,7 +5168,17 @@
         "own_citadel": "Cidadela dourada",
         "enemy_citadel": "Cidadela turquesa",
         "server_two_players": "O xadrez de Tamerlão precisa de dois jogadores.",
-        "server_legal_move": "Escolha uma jogada válida."
+        "server_legal_move": "Escolha uma jogada válida.",
+        "your_turn": "Sua vez · {side}",
+        "ended": "Partida encerrada",
+        "replay_position": "Repetição",
+        "select_piece": "Selecionar {piece} em {square}",
+        "capture_piece": "Capturar {piece} em {square}",
+        "capture_feedback": "Captura: {piece}",
+        "promotion_feedback": "Promoção a {piece}",
+        "shah_swap_feedback": "O xá trocou de lugar",
+        "pawn_deploy_feedback": "Peão dos peões reposicionado",
+        "no_destination": "Esta peça não tem jogada legal"
       }
     },
     "zh": {
@@ -5190,7 +5240,17 @@
         "own_citadel": "金方堡垒",
         "enemy_citadel": "青方堡垒",
         "server_two_players": "帖木儿象棋需要两名玩家。",
-        "server_legal_move": "请选择合法走法。"
+        "server_legal_move": "请选择合法走法。",
+        "your_turn": "轮到你 · {side}",
+        "ended": "对局已结束",
+        "replay_position": "回放",
+        "select_piece": "选择 {square} 上的{piece}",
+        "capture_piece": "吃掉 {square} 上的{piece}",
+        "capture_feedback": "已吃掉{piece}",
+        "promotion_feedback": "已升变为{piece}",
+        "shah_swap_feedback": "沙阿已换位",
+        "pawn_deploy_feedback": "兵之兵已重新部署",
+        "no_destination": "这枚棋子没有合法走法"
       }
     },
     "hi": {
@@ -5252,7 +5312,17 @@
         "own_citadel": "स्वर्ण दुर्ग",
         "enemy_citadel": "फ़िरोज़ा दुर्ग",
         "server_two_players": "तैमूर के शतरंज में दो खिलाड़ी चाहिए।",
-        "server_legal_move": "एक वैध चाल चुनें।"
+        "server_legal_move": "एक वैध चाल चुनें।",
+        "your_turn": "आपकी बारी · {side}",
+        "ended": "मुकाबला समाप्त",
+        "replay_position": "रीप्ले",
+        "select_piece": "{square} पर {piece} चुनें",
+        "capture_piece": "{square} पर {piece} को मारें",
+        "capture_feedback": "{piece} मारा गया",
+        "promotion_feedback": "{piece} में पदोन्नति",
+        "shah_swap_feedback": "शाह ने जगह बदली",
+        "pawn_deploy_feedback": "प्यादों का प्यादा फिर तैनात हुआ",
+        "no_destination": "इस गोटी की कोई वैध चाल नहीं है"
       }
     },
     "ar": {
@@ -5314,7 +5384,17 @@
         "own_citadel": "الحصن الذهبي",
         "enemy_citadel": "الحصن الفيروزي",
         "server_two_players": "تحتاج اللعبة إلى لاعبين.",
-        "server_legal_move": "اختر نقلة قانونية."
+        "server_legal_move": "اختر نقلة قانونية.",
+        "your_turn": "دورك · {side}",
+        "ended": "انتهت المباراة",
+        "replay_position": "إعادة العرض",
+        "select_piece": "اختر {piece} على {square}",
+        "capture_piece": "خذ {piece} على {square}",
+        "capture_feedback": "أُخذت قطعة {piece}",
+        "promotion_feedback": "ترقّى إلى {piece}",
+        "shah_swap_feedback": "بدّل الشاه مكانه",
+        "pawn_deploy_feedback": "أُعيد نشر بيدق البيادق",
+        "no_destination": "لا نقلة قانونية لهذه القطعة"
       }
     }
   }
