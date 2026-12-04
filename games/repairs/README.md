@@ -8,14 +8,17 @@ changed source for games whose full packages are maintained in the catalog.
 Export [pinned v1](https://buildplay.fun/games/cb4972f9-4b54-4ac6-8cc7-9ceacb59bd73/versions/1)
 as `server.js`, `ui.js`, `presentation.json` without `ui_code` or `assets`,
 `translations.json` without synthesized English, and `ui_instructions.txt`
-from `game_ui_rules`. Export `unit_tests.json` from the stored v1 authoring
-package. Write sorted two-space UTF-8 JSON and end each file with LF. Apply
+from `game_ui_rules`. Export `description.txt` from `description`,
+`tutorial.json` from `tutorial_html` and `tutorial_text` as `html` and `text`,
+and `unit_tests.json` from the stored v1 authoring package.
+Write sorted two-space UTF-8 JSON and end each file with LF. Apply
 [extinction-chess-v1.patch](extinction-chess-v1.patch) with
 `patch -p1 --fuzz=0` and rejoin the board assets.
 
 The repair centers legal targets, shows whose turn it is, names promotion
 choices, records the last move and explains extinction and draw outcomes. The
-rules now enforce the existing move schema's required promotion field.
+rules now enforce the existing move schema's required promotion field. The
+tutorial explains the board controls and the catalog describes all six types.
 
 ### Spite and Malice v4
 

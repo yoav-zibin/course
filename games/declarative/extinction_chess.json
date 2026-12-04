@@ -1,6 +1,6 @@
 {
   "name": "Extinction Chess",
-  "description": "Extinction chess is won by wiping out a whole species: capture every enemy pawn, or every knight, bishop, rook, queen, or the king. Two players command full armies on an 8 by 8 board of alternating squares.",
+  "description": "Capture every opposing piece of any one type to win. Kings can be captured, and pawns can promote to kings. Keep at least one piece of each of the six types in play.",
   "language": "en",
   "allowed_player_counts": [
     2
@@ -12,8 +12,8 @@
   "rules": "Two players start with standard chess armies. Pieces move as in chess, including the initial two-square pawn move, en passant, and castling with an unmoved original king and rook and an empty path. There is no check or checkmate: kings may move into attack, castle through attacked squares, and be captured. Pawns must promote on the last rank to a queen, rook, bishop, knight, or king. A player loses as soon as they have no pieces of any one of these six types: pawn, knight, bishop, rook, queen, king. Promoted pieces count as their new type. Promoting your last pawn therefore loses, unless the same move also extinguishes an enemy type; in that simultaneous case the mover wins. A player with every type remaining but no legal move draws. This platform variant also draws after 300 half-moves. A win pays the pot to the human winner; a draw or computer victory returns it to the humans, split equally with any remainder to the earlier seat.",
   "ui_instructions": "Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.</p>",
-    "text": "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.</p>",
+    "text": "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board."
   },
   "images": [
     {
@@ -12743,23 +12743,23 @@
   "translations": {
     "ar": {
       "display_name": "شطرنج الانقراض",
-      "short_description": "يُفاز بشطرنج الانقراض بإبادة نوع كامل: اسر كل جنود العدو, أو كل خيوله أو أساقفته أو قلاعه أو وزيره أو ملكه. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
+      "short_description": "للفوز، أسر جميع قطع الخصم من نوع واحد. يمكن أسر الملوك وترقية البيادق إلى ملوك. أبقِ على الرقعة قطعة واحدة على الأقل من كل نوع من الأنواع الستة.",
       "game_logic_rules": "يبدأ لاعبان بقطع الشطرنج المعتادة. تتحرك القطع كما في الشطرنج، بما في ذلك تقدم البيدق خانتين أول مرة، والأخذ بالتجاوز، والتبييت بالملك والرخ الأصليين إذا لم يتحركا وكان الطريق خالياً. لا يوجد كش أو كش مات: يمكن للملوك دخول الخانات المهددة والتبييت عبرها وأسرهم. عند الصف الأخير يجب ترقية البيدق إلى وزير أو رخ أو فيل أو حصان أو ملك. يخسر اللاعب فور نفاد جميع قطعه من أي نوع من الأنواع الستة: بيدق أو حصان أو فيل أو رخ أو وزير أو ملك. تُحسب القطعة المرقاة ضمن نوعها الجديد. لذلك تؤدي ترقية آخر بيدق إلى الخسارة، إلا إذا أبادت النقلة نفسها نوعاً من قطع الخصم أيضاً؛ عند الانقراض المتزامن يفوز صاحب النقلة. إذا بقيت جميع الأنواع ولم توجد نقلة قانونية فالنتيجة تعادل. تتعادل نسخة المنصة أيضاً بعد 300 نصف نقلة. يحصل الفائز البشري على مجموع الرهان؛ وعند التعادل أو فوز الحاسوب يُعاد بالتساوي إلى البشر ويذهب الباقي إلى المقعد الأسبق.",
       "game_ui_rules": "اضغط على قطعة مميزة ثم على نقطة للتحرك أو مربع أحمر للأسر. اختر القطعة الجديدة عند الترقية. تظهر آخر نقلة أسفل الرقعة.",
       "tutorial_strings": {
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.": "للفوز، اسر جميع قطع الخصم من نوع واحد. لا يوجد كش أو كش مات. يمكن أسر الملوك وترقية البيادق إلى ملوك. احتفظ ببيدق واحد على الأقل: ترقية آخر بيدق تؤدي إلى الخسارة إلا إذا أزالت النقلة نفسها نوعاً من قطع الخصم أيضاً. يُسمح بالتبييت والأخذ بالتجاوز. اضغط زر نقلة مكتوباً عليه وصفها للعب.",
-        "How to play": "كيفية اللعب"
+        "How to play": "كيفية اللعب",
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "للفوز، اسر جميع قطع الخصم من نوع واحد. لا يوجد كش أو كش مات. يمكن أسر الملوك وترقية البيادق إلى ملوك. احتفظ ببيدق واحد على الأقل: ترقية آخر بيدق تؤدي إلى الخسارة إلا إذا أزالت النقلة نفسها نوعاً من قطع الخصم أيضاً. يُسمح بالتبييت والأخذ بالتجاوز. اضغط على قطعة مميزة ثم على نقطة للتحرك أو مربع أحمر للأسر. اختر القطعة الجديدة عند الترقية. تظهر آخر نقلة أسفل الرقعة."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "ليس دورك",
-        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
-        "server_the_game_is_over": "انتهت اللعبة",
-        "title": "شطرنج الانقراض",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "chess_destination": "انتقل إلى {square}",
         "chess_promote": "رقِّ إلى {piece}",
         "chess_reset": "امسح التحديد",
+        "server_it_is_not_your_turn": "ليس دورك",
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
+        "server_the_game_is_over": "انتهت اللعبة",
+        "title": "شطرنج الانقراض",
         "white": "الأبيض",
         "black": "الأسود",
         "turn": "دور {side}",
@@ -12793,23 +12793,23 @@
     },
     "de": {
       "display_name": "Auslöschungsschach",
-      "short_description": "Auslöschungsschach gewinnt, wer eine ganze Art auslöscht: Schlage alle feindlichen Bauern oder alle Springer, Läufer, Türme, die Dame oder den König. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
+      "short_description": "Schlage alle gegnerischen Figuren einer Art, um zu gewinnen. Könige können geschlagen und Bauern in Könige umgewandelt werden. Halte von jeder der sechs Arten mindestens eine Figur im Spiel.",
       "game_logic_rules": "Zwei Spieler beginnen mit den normalen Schachfiguren. Die Figuren ziehen wie beim Schach, einschließlich des anfänglichen Doppelschritts der Bauern, en passant und der Rochade mit dem ursprünglichen, noch nicht gezogenen König und Turm bei freiem Weg. Es gibt weder Schach noch Matt: Könige dürfen angegriffene Felder betreten, durch sie rochieren und geschlagen werden. Auf der letzten Reihe muss ein Bauer in Dame, Turm, Läufer, Springer oder König umgewandelt werden. Ein Spieler verliert sofort, wenn er keine Figur einer der sechs Arten mehr hat: Bauer, Springer, Läufer, Turm, Dame oder König. Umgewandelte Figuren zählen als ihre neue Art. Die Umwandlung des letzten Bauern verliert daher, außer wenn derselbe Zug auch eine gegnerische Art auslöscht; in diesem gleichzeitigen Fall gewinnt der Ziehende. Wer alle Arten besitzt, aber keinen legalen Zug hat, erzielt ein Remis. Diese Plattformvariante endet auch nach 300 Halbzügen remis. Der menschliche Sieger erhält den Einsatzpool; bei Remis oder Computersieg wird er gleichmäßig unter den Menschen geteilt, ein Rest geht an den früheren Sitz.",
       "game_ui_rules": "Tippe auf eine markierte Figur und dann auf einen Punkt zum Ziehen oder ein rotes Feld zum Schlagen. Wähle bei der Umwandlung die neue Figur. Der letzte Zug steht unter dem Brett.",
       "tutorial_strings": {
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.": "Schlage alle gegnerischen Figuren einer Art, um zu gewinnen. Es gibt weder Schach noch Matt. Könige können geschlagen und Bauern in Könige umgewandelt werden. Behalte mindestens einen Bauern: Die Umwandlung des letzten verliert, außer wenn der Zug auch eine gegnerische Art auslöscht. Rochade und en passant sind erlaubt. Tippe zum Spielen auf eine beschriftete Zugtaste.",
-        "How to play": "So wird gespielt"
+        "How to play": "So wird gespielt",
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Schlage alle gegnerischen Figuren einer Art, um zu gewinnen. Es gibt weder Schach noch Matt. Könige können geschlagen und Bauern in Könige umgewandelt werden. Behalte mindestens einen Bauern: Die Umwandlung des letzten verliert, außer wenn der Zug auch eine gegnerische Art auslöscht. Rochade und en passant sind erlaubt. Tippe auf eine markierte Figur und dann auf einen Punkt zum Ziehen oder ein rotes Feld zum Schlagen. Wähle bei der Umwandlung die neue Figur. Der letzte Zug steht unter dem Brett."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "du bist nicht dran",
-        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
-        "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Auslöschungsschach",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "chess_destination": "Nach {square} ziehen",
         "chess_promote": "In {piece} umwandeln",
         "chess_reset": "Auswahl aufheben",
+        "server_it_is_not_your_turn": "du bist nicht dran",
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "server_the_game_is_over": "das Spiel ist vorbei",
+        "title": "Auslöschungsschach",
         "white": "Weiß",
         "black": "Schwarz",
         "turn": "{side} am Zug",
@@ -12843,23 +12843,23 @@
     },
     "es": {
       "display_name": "Ajedrez de extinción",
-      "short_description": "El ajedrez de extinción se gana eliminando una especie entera: captura todos los peones enemigos, o todos los caballos, alfiles, torres, la dama o el rey. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
+      "short_description": "Captura todas las piezas rivales de un mismo tipo para ganar. Los reyes se pueden capturar y los peones pueden coronar como reyes. Conserva al menos una pieza de cada uno de los seis tipos.",
       "game_logic_rules": "Dos jugadores comienzan con los ejércitos normales del ajedrez. Las piezas se mueven como en ajedrez, incluidos el avance inicial de dos casillas del peón, la captura al paso y el enroque con el rey y la torre originales sin mover y el camino libre. No hay jaque ni jaque mate: los reyes pueden entrar en casillas atacadas, enrocar a través de ellas y ser capturados. En la última fila, un peón debe coronar como dama, torre, alfil, caballo o rey. Un jugador pierde en cuanto no le queda ninguna pieza de uno de estos seis tipos: peón, caballo, alfil, torre, dama o rey. Las piezas coronadas cuentan como su nuevo tipo. Coronar el último peón pierde, salvo que esa misma jugada también extinga un tipo enemigo; en ese caso simultáneo gana quien mueve. Si conserva todos los tipos pero no tiene jugadas legales, es tablas. Esta variante de la plataforma también termina en tablas tras 300 medias jugadas. La victoria entrega el bote al ganador humano; las tablas o una victoria de la máquina lo devuelven a los humanos por partes iguales, con el resto para el asiento anterior.",
       "game_ui_rules": "Toca una pieza marcada y luego un punto para mover o una casilla roja para capturar. Elige la nueva pieza al promocionar. Debajo del tablero se muestra la última jugada.",
       "tutorial_strings": {
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.": "Captura todas las piezas enemigas de un tipo para ganar. No hay jaque ni jaque mate. Los reyes pueden capturarse y los peones pueden coronar como reyes. Conserva al menos un peón: coronar el último pierde, salvo que esa jugada también elimine un tipo enemigo. Se permiten el enroque y la captura al paso. Toca un botón de jugada etiquetado para jugar.",
-        "How to play": "Cómo jugar"
+        "How to play": "Cómo jugar",
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Captura todas las piezas enemigas de un tipo para ganar. No hay jaque ni jaque mate. Los reyes pueden capturarse y los peones pueden coronar como reyes. Conserva al menos un peón: coronar el último pierde, salvo que esa jugada también elimine un tipo enemigo. Se permiten el enroque y la captura al paso. Toca una pieza marcada y luego un punto para mover o una casilla roja para capturar. Elige la nueva pieza al promocionar. Debajo del tablero se muestra la última jugada."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "no es tu turno",
-        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
-        "server_the_game_is_over": "la partida terminó",
-        "title": "Ajedrez de extinción",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "chess_destination": "Mover a {square}",
         "chess_promote": "Coronar a {piece}",
         "chess_reset": "Borrar selección",
+        "server_it_is_not_your_turn": "no es tu turno",
+        "server_that_move_is_not_allowed": "ese movimiento no está permitido",
+        "server_the_game_is_over": "la partida terminó",
+        "title": "Ajedrez de extinción",
         "white": "Blancas",
         "black": "Negras",
         "turn": "Turno de {side}",
@@ -12893,23 +12893,23 @@
     },
     "fr": {
       "display_name": "Échecs d'extinction",
-      "short_description": "Les échecs d'extinction se gagnent en éliminant une espèce entière : capturez tous les pions ennemis, ou tous les cavaliers, fous, tours, la dame ou le roi. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
+      "short_description": "Prenez toutes les pièces adverses d’un même type pour gagner. Les rois peuvent être pris et les pions promus en rois. Gardez au moins une pièce de chacun des six types en jeu.",
       "game_logic_rules": "Deux joueurs commencent avec les armées habituelles des échecs. Les pièces se déplacent comme aux échecs, y compris le premier pas de deux cases du pion, la prise en passant et le roque avec le roi et la tour d'origine jamais déplacés et un chemin libre. Il n'y a ni échec ni mat : les rois peuvent aller sur des cases attaquées, roquer à travers elles et être capturés. À la dernière rangée, un pion doit être promu en dame, tour, fou, cavalier ou roi. Un joueur perd dès qu'il ne possède plus aucune pièce d'un des six types : pion, cavalier, fou, tour, dame ou roi. Une pièce promue compte pour son nouveau type. Promouvoir son dernier pion fait donc perdre, sauf si le même coup éteint aussi un type adverse ; dans ce cas simultané, le joueur qui a joué gagne. Un joueur qui conserve tous les types mais ne peut plus jouer fait nulle. Cette variante de la plateforme fait aussi nulle après 300 demi-coups. Le pot revient au gagnant humain ; en cas de nulle ou de victoire de l'ordinateur, il est partagé également entre les humains, le reste allant au premier siège.",
       "game_ui_rules": "Touchez une pièce marquée, puis un point pour avancer ou une case rouge pour prendre. Choisissez la nouvelle pièce lors de la promotion. Le dernier coup apparaît sous le plateau.",
       "tutorial_strings": {
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.": "Capturez toutes les pièces adverses d'un même type pour gagner. Il n'y a ni échec ni mat. Les rois peuvent être capturés et les pions promus en rois. Gardez au moins un pion : promouvoir le dernier fait perdre, sauf si ce coup élimine aussi un type adverse. Le roque et la prise en passant sont autorisés. Touchez un bouton de coup étiqueté pour jouer.",
-        "How to play": "Comment jouer"
+        "How to play": "Comment jouer",
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Capturez toutes les pièces adverses d'un même type pour gagner. Il n'y a ni échec ni mat. Les rois peuvent être capturés et les pions promus en rois. Gardez au moins un pion : promouvoir le dernier fait perdre, sauf si ce coup élimine aussi un type adverse. Le roque et la prise en passant sont autorisés. Touchez une pièce marquée, puis un point pour avancer ou une case rouge pour prendre. Choisissez la nouvelle pièce lors de la promotion. Le dernier coup apparaît sous le plateau."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "ce n'est pas votre tour",
-        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
-        "server_the_game_is_over": "la partie est terminée",
-        "title": "Échecs d'extinction",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "chess_destination": "Déplacer en {square}",
         "chess_promote": "Promouvoir en {piece}",
         "chess_reset": "Effacer la sélection",
+        "server_it_is_not_your_turn": "ce n'est pas votre tour",
+        "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
+        "server_the_game_is_over": "la partie est terminée",
+        "title": "Échecs d'extinction",
         "white": "Blancs",
         "black": "Noirs",
         "turn": "Trait aux {side}",
@@ -12943,23 +12943,23 @@
     },
     "hi": {
       "display_name": "एक्सटिंक्शन शतरंज",
-      "short_description": "एक्सटिंक्शन शतरंज एक पूरी प्रजाति को मिटाकर जीता जाता है: शत्रु के सारे प्यादे, या सारे घोड़े, ऊँट, रूक, वज़ीर या राजा को मारें। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
+      "short_description": "जीतने के लिए विरोधी की किसी एक प्रकार की सभी गोटियाँ लें। राजा पकड़े जा सकते हैं और प्यादे राजा बन सकते हैं। छहों प्रकार में से हर एक की कम से कम एक गोटी बोर्ड पर बचाएँ।",
       "game_logic_rules": "दो खिलाड़ी सामान्य शतरंज की सेनाओं से शुरू करते हैं। मोहरे शतरंज की तरह चलते हैं, जिनमें प्यादे की पहली दो-खाने की चाल, एन पासां और मूल राजा तथा किश्ती के पहले न चले होने और रास्ता खाली होने पर कैसलिंग शामिल है। शह या मात नहीं होती: राजा हमले वाले खाने में जा सकता है, उनके पार कैसलिंग कर सकता है और पकड़ा जा सकता है। आखिरी पंक्ति पर प्यादे को वज़ीर, किश्ती, ऊँट, घोड़े या राजा में बदलना अनिवार्य है। इन छह प्रकारों में से किसी एक का कोई मोहरा न बचने पर खिलाड़ी तुरंत हारता है: प्यादा, घोड़ा, ऊँट, किश्ती, वज़ीर, राजा। बदले हुए मोहरे अपने नए प्रकार में गिने जाते हैं। इसलिए आखिरी प्यादे को बदलना हार है, सिवाय जब उसी चाल से विरोधी का भी एक प्रकार समाप्त हो जाए; एक साथ समाप्ति होने पर चाल चलने वाला जीतता है। सभी प्रकार बचे हों लेकिन कोई वैध चाल न हो तो ड्रॉ होता है। इस प्लेटफ़ॉर्म संस्करण में 300 आधी चालों के बाद भी ड्रॉ होता है। मानव विजेता को पूरा पॉट मिलता है; ड्रॉ या कंप्यूटर की जीत पर वह मनुष्यों में बराबर लौटता है और शेष पहले स्थान को मिलता है।",
       "game_ui_rules": "चिह्नित गोटी पर टैप करें, फिर चलने के लिए बिंदु या पकड़ने के लिए लाल खाना चुनें। पदोन्नति पर नई गोटी चुनें। पिछली चाल बोर्ड के नीचे दिखती है।",
       "tutorial_strings": {
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.": "जीतने के लिए विरोधी के किसी एक प्रकार के सभी मोहरे पकड़ें। शह या मात नहीं होती। राजा पकड़ा जा सकता है और प्यादा राजा बन सकता है। कम से कम एक प्यादा बचाएँ: आखिरी प्यादे को बदलना हार है, जब तक उसी चाल से विरोधी का एक प्रकार भी समाप्त न हो। कैसलिंग और एन पासां मान्य हैं। खेलने के लिए चाल लिखे बटन को छुएँ।",
-        "How to play": "कैसे खेलें"
+        "How to play": "कैसे खेलें",
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "जीतने के लिए विरोधी के किसी एक प्रकार के सभी मोहरे पकड़ें। शह या मात नहीं होती। राजा पकड़ा जा सकता है और प्यादा राजा बन सकता है। कम से कम एक प्यादा बचाएँ: आखिरी प्यादे को बदलना हार है, जब तक उसी चाल से विरोधी का एक प्रकार भी समाप्त न हो। कैसलिंग और एन पासां मान्य हैं। चिह्नित गोटी पर टैप करें, फिर चलने के लिए बिंदु या पकड़ने के लिए लाल खाना चुनें। पदोन्नति पर नई गोटी चुनें। पिछली चाल बोर्ड के नीचे दिखती है।"
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
-        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
-        "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "एक्सटिंक्शन शतरंज",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "chess_destination": "{square} पर चलें",
         "chess_promote": "{piece} में पदोन्नति",
         "chess_reset": "चयन हटाएँ",
+        "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
+        "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
+        "server_the_game_is_over": "खेल समाप्त हो गया है",
+        "title": "एक्सटिंक्शन शतरंज",
         "white": "सफ़ेद",
         "black": "काले",
         "turn": "{side} की चाल",
@@ -12993,23 +12993,23 @@
     },
     "pt": {
       "display_name": "Xadrez de extinção",
-      "short_description": "O xadrez de extinção ganha-se eliminando uma espécie inteira: capture todos os peões inimigos, ou todos os cavalos, bispos, torres, a rainha ou o rei. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
+      "short_description": "Capture todas as peças adversárias de um mesmo tipo para vencer. Os reis podem ser capturados e os peões podem ser promovidos a reis. Mantenha em jogo pelo menos uma peça de cada um dos seis tipos.",
       "game_logic_rules": "Dois jogadores começam com os exércitos normais do xadrez. As peças movem-se como no xadrez, incluindo o avanço inicial de duas casas do peão, a captura en passant e o roque com o rei e a torre originais ainda não movidos e o caminho livre. Não há xeque nem xeque-mate: os reis podem entrar em casas atacadas, rocar através delas e ser capturados. Na última fila, um peão deve promover a dama, torre, bispo, cavalo ou rei. Um jogador perde assim que não lhe resta nenhuma peça de um dos seis tipos: peão, cavalo, bispo, torre, dama ou rei. As peças promovidas contam como o novo tipo. Promover o último peão perde, exceto se a mesma jogada também extinguir um tipo adversário; nesse caso simultâneo vence quem jogou. Um jogador que conserva todos os tipos, mas não tem jogada legal, empata. Esta variante da plataforma também empata após 300 meios-lances. O vencedor humano recebe o pote; um empate ou vitória do computador devolve-o aos humanos em partes iguais, com o resto para o assento anterior.",
       "game_ui_rules": "Toque numa peça marcada e depois num ponto para mover ou numa casa vermelha para capturar. Na promoção, escolha a nova peça. O último lance aparece abaixo do tabuleiro.",
       "tutorial_strings": {
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.": "Capture todas as peças adversárias de um tipo para vencer. Não há xeque nem xeque-mate. Reis podem ser capturados e peões podem promover a reis. Conserve pelo menos um peão: promover o último perde, exceto se essa jogada também eliminar um tipo adversário. Roque e en passant são permitidos. Toque num botão de jogada identificado para jogar.",
-        "How to play": "Como jogar"
+        "How to play": "Como jogar",
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "Capture todas as peças adversárias de um tipo para vencer. Não há xeque nem xeque-mate. Reis podem ser capturados e peões podem promover a reis. Conserve pelo menos um peão: promover o último perde, exceto se essa jogada também eliminar um tipo adversário. Roque e en passant são permitidos. Toque numa peça marcada e depois num ponto para mover ou numa casa vermelha para capturar. Na promoção, escolha a nova peça. O último lance aparece abaixo do tabuleiro."
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "não é a sua vez",
-        "server_that_move_is_not_allowed": "esse movimento não é permitido",
-        "server_the_game_is_over": "o jogo acabou",
-        "title": "Xadrez de extinção",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "chess_destination": "Mover para {square}",
         "chess_promote": "Promover a {piece}",
         "chess_reset": "Limpar seleção",
+        "server_it_is_not_your_turn": "não é a sua vez",
+        "server_that_move_is_not_allowed": "esse movimento não é permitido",
+        "server_the_game_is_over": "o jogo acabou",
+        "title": "Xadrez de extinção",
         "white": "Brancas",
         "black": "Pretas",
         "turn": "Vez das {side}",
@@ -13043,23 +13043,23 @@
     },
     "zh": {
       "display_name": "灭绝棋",
-      "short_description": "灭绝棋的获胜方式是消灭一整个种类:吃掉对方所有的兵,或所有的马、象、车、后,或王。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
+      "short_description": "吃掉对方任意一类的全部棋子即可获胜。王可以被吃掉，兵可以升变为王。六类棋子都要至少保留一个在棋盘上。",
       "game_logic_rules": "两位玩家使用标准国际象棋的初始棋子。棋子的走法与国际象棋相同，包括兵首次走两格、吃过路兵，以及原始王和车都未移动且路径为空时的王车易位。没有将军或将死：王可以走入受攻击的格子、穿过受攻击的格子易位，也可以被吃掉。兵到达最后一排时必须升变为后、车、象、马或王。某方只要缺少以下六种棋子中的任意一种，就立即输棋：兵、马、象、车、后、王。升变后的棋子按新种类计算。因此，升变最后一个兵会输棋，除非同一步也使对方某种棋子灭绝；双方同时灭绝时，走这一步的一方获胜。保有全部种类但无合法走法时为和棋。本平台版本在300个半回合后也判和棋。人类获胜者获得全部奖池；和棋或电脑获胜时，奖池平均退还给人类玩家，余数归较早的座位。",
       "game_ui_rules": "点选有标记的棋子，再点圆点移动或点红色方格吃子。升变时选择新棋子。棋盘下方会显示上一步。",
       "tutorial_strings": {
-        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a labelled move button to play.": "吃掉对方某一种类的全部棋子即可获胜。没有将军或将死。王可以被吃掉，兵也可以升变为王。至少保留一个兵：升变最后一个兵会输棋，除非同一步也消灭了对方的某种棋子。允许王车易位和吃过路兵。点击带有走法标记的按钮下棋。",
-        "How to play": "玩法"
+        "How to play": "玩法",
+        "Capture every enemy piece of one type to win. There is no check or checkmate. Kings can be captured, and pawns may promote to kings. Keep at least one pawn: promoting your last pawn loses unless that move also eliminates an enemy type. Castling and en passant are allowed. Tap a marked piece, then a dot to move or a red square to capture. Choose the new piece when promoting. The last move is shown below the board.": "吃掉对方某一种类的全部棋子即可获胜。没有将军或将死。王可以被吃掉，兵也可以升变为王。至少保留一个兵：升变最后一个兵会输棋，除非同一步也消灭了对方的某种棋子。允许王车易位和吃过路兵。点选有标记的棋子，再点圆点移动或点红色方格吃子。升变时选择新棋子。棋盘下方会显示上一步。"
       },
       "client_strings": {
-        "server_it_is_not_your_turn": "还没轮到你",
-        "server_that_move_is_not_allowed": "不允许这样走",
-        "server_the_game_is_over": "游戏已结束",
-        "title": "灭绝棋",
         "board_draw": "平局",
         "board_finished": "游戏结束",
         "chess_destination": "移到 {square}",
         "chess_promote": "升变为 {piece}",
         "chess_reset": "清除选择",
+        "server_it_is_not_your_turn": "还没轮到你",
+        "server_that_move_is_not_allowed": "不允许这样走",
+        "server_the_game_is_over": "游戏已结束",
+        "title": "灭绝棋",
         "white": "白方",
         "black": "黑方",
         "turn": "轮到{side}",
