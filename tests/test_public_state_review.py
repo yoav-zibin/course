@@ -107,7 +107,7 @@ HIDDEN_FIXTURES.update({
     "pop_up_pirate", "preference", "psychiatrist", "quadrille",
     "quartermaster_general", "ramsch", "relative_insanity", "reversis",
     "ristikontra", "russian_railroads", "san_marco", "schafkopf", "science_trivia",
-    "scissors", "scruples", "sedma", "shogun", "sic_bo", "soccer_city",
+    "scissors", "scruples", "sedma", "seven_wonders_cities", "shogun", "sic_bo", "soccer_city",
     "space_alert", "squeak_piggy_squeak", "sueca",
     "super_mastermind", "take_it_easy", "tarneeb",
     "the_extraordinary_adventures_of_baron_munchausen", "the_farmer_in_the_dell",

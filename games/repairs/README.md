@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### 7 Wonders: Cities v2
+
+Export [pinned v1](https://buildplay.fun/games/4be8cf32-692d-4e27-af3d-85cc0010338e/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `ui_instructions.txt`
+from `game_ui_rules` and `unit_tests.json` from the stored v1 authoring examples
+and schemas. Normalize line endings to LF, write sorted two-space UTF-8 JSON,
+and end each file with one LF. Apply [seven-wonders-cities-v1.patch](seven-wonders-cities-v1.patch)
+with `patch -p1 --fuzz=0`. The resulting complete package is
+[seven_wonders_cities.json](../declarative/seven_wonders_cities.json).
+
+This 3–8 player variant uses sequential drafting, reusable local resources,
+a shared card pool across three ages, simplified science scoring, automatic
+Spy debt when a player has no coins, and Embassy immunity from fights with
+immediate neighbors. The [Repos Production Cities rulebook](https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders-cities/en/7ci-en02-rules-1598902741Hvn9n.pdf)
+documents the tabletop expansion. The portrait draft shows buildable cards,
+costs, effects, Wonder progress and recent public actions. Shared matches use
+the game's seeded shuffle for hidden hands and report every top scorer in the
+terminal result.
+
 ### Golf (Face-Up Columns) v2
 
 Export [pinned v1](https://buildplay.fun/games/f8f35127-856a-4351-a28a-f42d543b0c3c/versions/1)
