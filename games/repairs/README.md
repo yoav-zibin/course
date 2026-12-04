@@ -9374,3 +9374,21 @@ trumping, undertrumping and the lone trump Jack exception follow the
 The table shows partners together, makes legal cards directly tappable, and
 shows the last trick's cards, winner and points before the next lead and at
 the end of the deal.
+
+### Firefly: The Game v2
+
+Export [pinned v1](https://buildplay.fun/games/0ac0619c-f0b6-40b9-aacb-a961d5291467/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, `rules.txt` from `game_logic_rules`, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and one trailing LF per file. Apply
+[firefly-the-game-v1.patch](firefly-the-game-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/firefly_the_game.json) embeds its English
+string table followed by [the reducer](../declarative/firefly_the_game_ui.js).
+
+BuildPlay's 2–4-player worker-placement variant uses six rounds, one action
+per seat per round, and points from building, trading, and leftover resources.
+The board shows legal action spots, blocked spots and their reasons, the last
+accepted action, and the final score breakdown. The
+[Gale Force Nine rulebook](https://firefly.gf9games.com/GF9Images/Firefly/Rulebooks/Firefly_The_Game_Rulebook.pdf#page=7)
+describes the tabletop edition's Fly, Buy, Deal and Work actions.
