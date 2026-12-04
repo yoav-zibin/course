@@ -3,6 +3,18 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Hangman, Oh Hell!, Bid Euchre
+
+- **Hangman v3.** Export [version 2](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/2) as `ui.js`.
+  Apply [hangman-v2-player-repair.patch](hangman-v2-player-repair.patch). Attach keyboard actions to the visible letter tiles.
+- **Oh Hell! v4.** Export [version 3](https://buildplay.fun/games/14f4ea16-1c8e-4526-89cb-fdb7ae3d2e93/versions/3) as `ui.js`.
+  Apply [oh-hell-v3-player-repair.patch](oh-hell-v3-player-repair.patch). Show a single current-trick counter.
+- **Bid Euchre v4.** Export [version 3](https://buildplay.fun/games/991a0540-4850-4a21-a0af-f2b822cc7663/versions/3) as `strings.json`, `translations.json`, `ui.js`.
+  Apply [bid-euchre-v3-player-repair.patch](bid-euchre-v3-player-repair.patch). Name the winning bidder alongside the team’s contract and trump.
+
+Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
+patch with `patch -p1` in its own export directory.
+
 ### Hangman, Spades, Whist, Bid Euchre, Oh Hell!, Pinochle, Black Maria, Dos, Battleship, Chutes & Ladders, Yahtzee
 
 - **Hangman v2.** Export [version 1](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/1) as `rules.txt`, `server.js`, `translations.json`, `tutorial.json`, `ui.js`, `unit_tests.json`.
