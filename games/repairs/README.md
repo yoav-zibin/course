@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Three Thirteen v2
+
+Export [pinned v1](https://buildplay.fun/games/a4dd2a36-7836-470c-8d76-b7a9d507536b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`rules.txt` and `ui_instructions.txt` from the published text. Export
+`translations.json` without synthesized English and `unit_tests.json` from
+the stored v1 authoring package. Normalize CRLF to LF and write sorted
+two-space UTF-8 JSON with a final LF. Apply
+[three-thirteen-v1.patch](three-thirteen-v1.patch) with `patch -p1 --fuzz=0`.
+
+BuildPlay uses two decks for two to four seats and eleven rounds. The wild
+rank follows the number of cards dealt, aces are low, and the lowest penalty
+total wins. Equal lowest totals tie. The five-turns-per-seat cap scores a
+round where nobody goes out. Going out on that last scheduled turn now
+gives each opponent their final turn. The board fits the hand into two rows,
+marks wild cards and go-out discards, and shows the draw or discard phase,
+public actions, round penalties and the final result.
+[Pagat rules](https://www.pagat.com/rummy/3-13.html) ·
+[Tournament Rook rules](https://www.tournament-rook.com/ThreeThirteen/rulesforplay.html)
+
 ### Dominion: Seaside v2
 
 Export [pinned v1](https://buildplay.fun/games/e9748f6a-df2a-4ba8-9694-d2ac733bf333/versions/1)
