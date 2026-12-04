@@ -3,6 +3,22 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dragon Dice v2
+
+Export [pinned v1](https://buildplay.fun/games/170b7b49-67c7-45a9-9eef-7a1710715a36/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` and
+`ui_instructions.txt` from the published text. Export `unit_tests.json`
+from the v1 authoring package. Normalize CRLF to LF, use sorted two-space
+UTF-8 JSON for the exported files and end each file with LF. Apply
+[dragon-dice-v1.patch](dragon-dice-v1.patch) with `patch -p1 --fuzz=0`.
+
+BuildPlay's dice duel uses three eight-sided dice per player, one optional
+reroll of the lowest die and a nine-round cap. Hands of equal rank compare
+by total. The board shows named hands and scores, marks the reroll die,
+and reports the previous round's result. SFR's tabletop game uses dice
+armies to capture terrain. [SFR rulebooks](https://www.dragondice.com/rules.php)
+
 ### Extinction Chess v2
 
 Export [pinned v1](https://buildplay.fun/games/cb4972f9-4b54-4ac6-8cc7-9ceacb59bd73/versions/1)
