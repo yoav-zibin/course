@@ -7657,3 +7657,24 @@ passes, and compulsory undertrumping against an opposing trump. The bidding
 pair wins by reaching its target. The repair restores the partner-winning
 exception and makes the teams, legal cards, last trick and contract result
 visible on a narrower table.
+
+### PanzerBlitz v2
+
+Export [pinned v1](https://buildplay.fun/games/119c2e69-cc15-465e-8ff7-4b44052e8fa8/versions/1)
+as `server.js` with CRLF converted to LF, and verbatim `ui.js`. Use
+`presentation.json` for
+`declarative_ui` without `ui_code`, `translations.json` without synthesized
+English, `all_state_public.json` for the visibility flag, and
+`ui_instructions.txt` for `game_ui_rules` with a final LF. Export
+`unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/3f16fa35a86b6298493bf6737d5e7c3e27c413c8/games/declarative/panzerblitz.json).
+Write sorted two-space UTF-8 JSON with a final LF. Apply
+[panzerblitz-v1.patch](panzerblitz-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/panzerblitz.json) includes this repair,
+with the [reducer](../declarative/panzerblitz_ui.js) after the inlined string table.
+
+BuildPlay uses a two-player 4×4 tactics variant with strengths 3, 2 and 1,
+one orthogonal step per turn and a 30-action limit. The board exposes legal
+unit moves for touch and drag and reports combat results and remaining army
+strength. All positions are public. Avalon Hill's original uses
+[scenario maps and objectives](https://www.mocagh.org/ah/ah-80catalog-alt.pdf#page=10).
