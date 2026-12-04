@@ -10493,3 +10493,22 @@ as `ui.js` with a final LF. Apply [the repair](king-of-the-hill-v1-centered-targ
 
 The legal origin and destination targets are centered on the board cells.
 Decorative artwork passes taps through to the legal targets.
+
+### Cucumber v2
+
+Export [pinned v1](https://buildplay.fun/games/80e7c0db-e015-4ad4-9bf3-de5c1aacc1fb/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, `ui_instructions.txt` from `game_ui_rules`, and
+`tutorial.html` from `tutorial_html`. Take `unit_tests.json` from the v1
+authoring package. Use sorted two-space UTF-8 JSON and LF line endings with
+one final LF. Apply [cucumber-v1.patch](cucumber-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is [cucumber.json](../declarative/cucumber.json).
+
+The board shows the active player, playable cards, deal and trick numbers,
+the previous trick, and penalty totals. The server keeps the final trick
+visible through redeal, uses the platform's seeded gameplay randomness, and
+awards a trick led with an ace to the leader even if another ace is forced.
+[Pagat's Agurk and Gurka rules](https://www.pagat.com/last/cucumber.html)
+document the trick-taking and ace rules. BuildPlay uses a two-player match
+of five deals, each with seven tricks, and sums last-trick penalties.
