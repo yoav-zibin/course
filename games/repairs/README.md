@@ -9315,9 +9315,7 @@ as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from
 English, `rules.txt` from `game_logic_rules`, and `ui_instructions.txt` from
 `game_ui_rules`. Use sorted two-space UTF-8 JSON, LF endings, and one final LF
 per file. Apply [falling-sky-v1.patch](falling-sky-v1.patch) with
-`patch -p1 --fuzz=0`. Keep
-[falling_sky_ui.js](../declarative/falling_sky_ui.js) synchronized with
-`declarative_ui.ui_code` in [the authoring package](../declarative/falling_sky.json).
+`patch -p1 --fuzz=0`.
 
 BuildPlay's two- to four-player variant uses nine regions, six reserve units
 per seat, and eight rounds. The map shows edge adjacency and lets players
@@ -9326,6 +9324,17 @@ scores, reserves, the last action, and the final result. The rules text
 describes the existing battle losses and ties. GMT's
 [second-edition rulebook](https://gmtwebsiteassets.s3-us-west-2.amazonaws.com/FallingSky/FS_Rules_2018.pdf)
 covers faction-specific victory conditions, card-driven eligibility, and Winter checks.
+
+### Falling Sky v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/33a6e4ee-1981-41e1-82b2-067f3b3184d2/versions/2)
+as `ui.js` with LF endings and one final LF. Apply
+[falling-sky-v2.patch](falling-sky-v2.patch) with `patch -p1 --fuzz=0`.
+[falling_sky_ui.js](../declarative/falling_sky_ui.js) matches
+`declarative_ui.ui_code` in [the authoring package](../declarative/falling_sky.json).
+
+Region artwork declares no actions so highlighted map targets receive
+placement and attack taps.
 
 ### Jass v2
 

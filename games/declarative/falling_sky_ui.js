@@ -108,7 +108,7 @@ const gameUI = {
       const region = index + 1;
       const regionLabel = t('region_summary', {region, stars, contents});
       scene.pieces.push({id: 'region_' + index, type: 'tile_3_' + item.c, board: 'table',
-        position, aria_label: regionLabel});
+        position, aria_label: regionLabel, actions: []});
       label('region_number_' + index, String(region), x - 74, y - 32, 23, '#26333b');
       label('region_stars_' + index, '★'.repeat(Number(stars)), x - 11, y - 31, 22, '#604416');
       label('region_owner_' + index, contents, x - 74, y + 4, 24, '#26333b');
