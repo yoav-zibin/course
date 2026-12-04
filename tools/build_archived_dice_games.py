@@ -235,6 +235,11 @@ def main():
             rebuild_kitsune_bakuchi(package)
         elif kind == "cookie_fu":
             package["declarative_ui"]["ui_code"] = (PACKAGES / "cookie_fu_ui.js").read_text(encoding="utf-8")
+        elif kind == "hazard":
+            spec = package["declarative_ui"]
+            words = json.dumps(spec["strings"], ensure_ascii=False, sort_keys=True)
+            source_ui = (PACKAGES / "hazard_ui.js").read_text(encoding="utf-8")
+            spec["ui_code"] = f"const WORDS = {words};\n\n" + source_ui
         else:
             rebuild(kind, package, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

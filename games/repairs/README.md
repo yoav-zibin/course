@@ -70,6 +70,25 @@ patch with `patch -p1` in its own export directory.
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Hazard v2
+
+Export [pinned v1](https://buildplay.fun/games/48ab0f18-765a-46df-8741-8fc991a7ec81/versions/1)
+as `server.js` and `ui.js`, with the other declarative fields in
+`presentation.json`. Put the rules, UI instructions, and tutorial in
+`text.json`. Export `translations.json` without synthesized English and
+take `unit_tests.json` from the original authoring package. Use sorted
+two-space UTF-8 JSON and LF endings with final newlines. Apply
+[hazard-v1.patch](hazard-v1.patch) with `patch -p1` and reassemble with the
+original import fields.
+
+The [Hazard package](../declarative/hazard.json) follows the chosen-main
+roll table described by [Gold Cup Games](https://www.goldcup.games/hazard/)
+and the [ninth-edition Encyclopædia Britannica](https://en.wikisource.org/wiki/Page:Encyclop%C3%A6dia_Britannica,_Ninth_Edition,_v._11.djvu/581).
+BuildPlay plays eight trials for points, passes the dice after three
+consecutive losses, and treats 4–4 as a draw. The new board shows the caster,
+phase targets, latest dice and point recipient. Main selections accept either
+JSON field order, and a completed match stays on trial eight.
+
 ### Parqués v2
 
 Export [pinned v1](https://buildplay.fun/games/a76fe60e-03b3-4482-a73a-08e5e8e80305/versions/1)
