@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Don't Break the Ice v3
+
+Export [pinned v2](https://buildplay.fun/games/e2ccf176-c966-4d58-8aa4-fc84fec3ed46/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `tutorial.json` from the version's tutorial
+and `unit_tests.json` from its stored authoring package. Normalize line
+endings to LF and write sorted two-space UTF-8 JSON. End each file with one
+LF. Apply [dont-break-the-ice-v2.patch](dont-break-the-ice-v2.patch) with
+`patch -p1 --fuzz=0`.
+
+This 7×7, two- to four-seat adaptation ends after the first player drops the
+polar bear. Blocks survive along an unbroken row or column, and all other
+seats win when the bear falls. Hasbro's [polar-bear edition](https://instructions.hasbro.com/en-us/instruction/do-not-break-the-ice-game)
+and [C2093 rulebook](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/59cef288-b626-4a04-b154-357bfa47e89a/C20930920_Dont_Break_the_Ice_17_INST_FAR.pdf#page=4)
+document the one-block turn and the falling figure. The repair makes the
+visible ice directly tappable, names the active player, marks the last tap
+and falling blocks, and reports the shared win in the match outcome.
+
 ### Smugglers’ Tide v2
 
 Export [pinned v1](https://buildplay.fun/games/2638335a-1a83-435b-89c1-0fd064ab75fb/versions/1)
