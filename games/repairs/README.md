@@ -8344,3 +8344,18 @@ UTF-8 JSON with a final LF and apply
 `patch -p1 --fuzz=0`. Decorative tiles and tokens are inert so the legal
 targets receive mouse, touch, and keyboard input. Darker markings keep
 selectable pieces and challenges legible on both board colors.
+
+### Petteia v2
+
+Export [pinned v1](https://buildplay.fun/games/f5fd96e8-ff0b-4851-b5f1-d3a1fa00f724/versions/1)
+as verbatim `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON with a final LF. Apply [petteia-v1.patch](petteia-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the [authoring package](../declarative/petteia.json)
+with `python3 tools/build_archived_abstract_games.py petteia`.
+
+The two-seat BuildPlay reconstruction uses eight pieces per side on an 8×8
+board. The board centers each tap target, marks legal stones and destinations,
+and shows coordinates, pieces left, and the win or draw reason.
+[Pollux 9.98](https://www.cambridge.org/core/journals/classical-quarterly/article/boardgame-analogies-in-the-stele-of-moschion/47A9C906614CE216D32D37E236017287) ·
+[NESTORGAMES rulebook](https://www.nestorgames.com/rulebooks/PETTEIA_EN.pdf)

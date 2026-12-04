@@ -1179,6 +1179,45 @@ def build_wythoff(package):
     }
 
 
+def build_petteia(package):
+    localized = json.loads((PACKAGES / "petteia_strings.json").read_text())
+    for index, language in enumerate(LOCALES):
+        if language == "en":
+            original = package["declarative_ui"]["strings"]
+        else:
+            original = package["translations"][language]["client_strings"]
+        strings = {key: value for key, value in original.items()
+                   if key.startswith("server_") or key in {"board_turn", "board_wins", "board_draw", "board_finished"}}
+        strings.update({key: values[index] for key, values in localized.items()})
+        if language == "en":
+            english = strings
+        else:
+            package["translations"][language]["client_strings"] = strings
+
+    width, height = 480, 576
+    background = "#242332"
+    source = (PACKAGES / "petteia_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "width": width, "height": height, "x": 0, "y": 0,
+             "color": background, "line_color": background},
+        ],
+        "piece_types": {
+            "empty": piece("rect", 52, "#403d50"),
+            "alternate": piece("rect", 52, "#555168"),
+            "first": piece("circle", 37, "#ffdaa3"),
+            "second": piece("circle", 37, "#c0d7e8"),
+            "legal": piece("rect", 47, "#9abbad"),
+            "selected": piece("rect", 50, "#ffda90"),
+            "destination": piece("circle", 16, "#ffe4ac"),
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -1206,6 +1245,8 @@ def main():
             build_felli(package)
         elif kind == "picaria":
             build_picaria(package)
+        elif kind == "petteia":
+            build_petteia(package)
         elif kind == "tsoro_yematatu":
             build_tsoro(package)
         elif kind == "breakthrough":
