@@ -10835,3 +10835,22 @@ raven progress and cooperative outcome. Harvested flowers leave their slots
 empty without shifting other cards. The
 [HABA 3147 rulebook](https://data.borntobekids.fr/pictures/brands/haba/data_/3147-little-orchard-instruction-6s.pdf#page=2)
 describes the one-to-four-player game and the two optional variants.
+
+### Michigan (Ascending Sequences) v2
+
+Export the [pinned v1](https://buildplay.fun/games/6b0fdaac-438f-4c85-ad3f-6ab4b6dd1ed8/versions/1)
+rules engine and reducer as `server.js` and `ui.js`, the rest of the declarative
+package as `presentation.json`, and the translations excluding synthesized
+English as `translations.json`. Use sorted two-space UTF-8 JSON with a final
+LF per file. Apply [the repair](michigan-ascending-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the [authoring package](../declarative/michigan.json)
+with `python3 tools/build_archived_trick_games.py michigan`.
+
+The board shows the four suit tracks, the required rank, the last card,
+both card counts and every card in the player's hand. Only playable cards
+offer an action. The server checks sequence legality before awarding a win.
+BuildPlay uses two seats, 26 cards per player, low aces, and no spare hand
+or betting board. The last player to complete a run can lead any suit.
+[Bicycle's Michigan rules](https://bicyclecards.com/how-to-play/michigan) and
+[Pagat's rules and variants](https://www.pagat.com/stops/michigan.html) describe
+the traditional stops mechanic and the differences between variants.

@@ -7,7 +7,7 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_ST
 
 ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "briscan", "put", "koenigrufen"}
 STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche"}
-SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "michigan", "poch"}
+SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
 ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
 CHOICE_GAMES = ACTION_GAMES | {"auction_whist", "bid_euchre", "oh_hell", "pinochle"}
@@ -18,7 +18,7 @@ STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabr
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-AUTHORED_TABLE_GAMES = {"cucu", "cucumber", "one_thousand_one"}
+AUTHORED_TABLE_GAMES = {"cucu", "cucumber", "michigan", "one_thousand_one"}
 GAMES = AUTHORED_TABLE_GAMES | CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
@@ -141,8 +141,6 @@ def rebuild(kind, package, source):
         settings.update(action_table=True, team_scores=kind in {"twenty_nine", "bisca", "bierkopf", "ruff_and_honours"})
     if kind in ARCHIVED_TABLE_GAMES:
         settings["archived_table"] = kind
-    if kind == "michigan":
-        settings["suits"] = "SHDC"
     if kind == "koenigrufen":
         settings["shared_outcome"] = True
     if kind in EXCHANGE_GAMES:
