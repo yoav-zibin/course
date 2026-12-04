@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Chowka Bhara v2
+
+Export [pinned v1](https://buildplay.fun/games/0cb6f4aa-a23a-40d8-9953-1b86451380de/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Take `unit_tests.json` from
+the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/chowka_bhara.json).
+Save `game_ui_rules` as `ui_instructions.txt`. Use sorted two-space UTF-8 JSON,
+LF endings, and a final LF. Apply [chowka-bhara-v1.patch](chowka-bhara-v1.patch)
+with `patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Regenerate the embedded reducer in the [source package](../declarative/chowka_bhara.json)
+with `python3 tools/build_archived_circuit_games.py chowka_bhara`.
+
+Numbered pawns support touch selection and drag, with separate reserves and
+home slots. The board shows the active seat, last move, extra throw and
+final home counts. A blocked 4 retains its extra throw. BuildPlay keeps the
+two-player 32-square circuit, automatic throws of 1–4, four safe corners,
+exact finishes and a 300-throw limit. The documented traditional 5×5 game
+uses a different route and cowrie scoring.
+[Roll the Dice rules](https://rollthedice.in/pages/how-to-play-chowka-bara-5-house) ·
+[Vidyaranya Kannada Kuta tournament rules](https://www.vidyaranyakannadakuta.org/downloads/2013/olympiadrules/Chowka_Bhara_Rules.pdf).
+
 ### Hive v4
 
 Export [pinned v3](https://buildplay.fun/games/cfe8dfd4-bf49-4317-9a91-9b95d0435d6b/versions/3)

@@ -25,6 +25,11 @@ TEXT = {
 
 
 def rebuild(kind, package, source):
+    if kind == "chowka_bhara":
+        spec = package["declarative_ui"]
+        source = (PACKAGES / "chowka_bhara_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + source
+        return
     length, home, safe, starts = GAMES[kind]
     span = length // 4
     unit = 552 / (span + 1)
