@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Age of Steam is a simplified railroad game for 2 to 4 players, after the classic Age of Steam board game. The map has 8 cities joined by 10 track links. Eight goods cubes start on the cities, one per city; each cube is red, blue, green or yellow, and each colour wants one city: red goods go to Chicago, blue goods to Pittsburgh, green goods to St. Louis, and yellow goods to Milwaukee. Each player starts with $20. The game plays 4 rounds. Each round starts with a bidding phase: players bid in seat order, and the highest bidder goes first and pays the bid; ties go to the earliest seat. Then, in that turn order, each player takes exactly one action: build one track link for $5 (the first link anywhere, later links must touch a city the player already reaches), deliver one good (move a good one link along track the player owns; if it reaches the city its colour wants, the good is delivered, the player earns $5 and 1 point), or pass. After four rounds the game ends. Each player's final score is their deliveries plus 1 point for every $10 of cash left. The highest score wins. All information is public; there are no hidden hands.",
-  "ui_instructions": "A railway map of 8 cities joined by 10 track links, drawn as lines between city dots; laid track is coloured by its owner, and goods cubes are shown as coloured squares on their cities. Below the map, the goods list shows each good's colour, current city and destination city. In a bidding phase, tap a bid button to bid that amount or bid $0 to pass; the highest bidder goes first and pays the bid. In an action phase, tap a build button to lay track for $5, a deliver button to move a good along your own track, or Pass. The scoreboard shows every player's cash, deliveries and final points.",
+  "ui_instructions": "Enter a bid, then tap Bid to submit it. Bid $0 to pass in the auction. When it is your turn to act, tap a gold + on the map to build track for $5, select a highlighted cargo row and choose where to move it, or tap Pass. A paying delivery is marked with $ and earns $5 plus 1 point. The numbers on built tracks match their owners on the scoreboard. Numbered cubes match the cargo list, which shows each cube’s current city and destination.",
   "unit_tests": {
     "cases": [
       {
@@ -109,7 +109,12 @@
             0
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 0,
+            "amount": 2
+          }
         },
         "expected_turn": [
           "u2"
@@ -190,7 +195,12 @@
             2,
             2
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 0,
+            "amount": 2
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -268,7 +278,12 @@
             2,
             2
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 0,
+            "amount": 2
+          }
         },
         "images": [
           {
@@ -630,7 +645,12 @@
             0
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 0,
+            "amount": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -715,7 +735,12 @@
             2,
             2
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 0,
+            "amount": 0
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -797,7 +822,12 @@
             2,
             2
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 0,
+            "amount": 0
+          }
         },
         "images": [
           {
@@ -1163,7 +1193,12 @@
             0
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 1,
+            "amount": 3
+          }
         },
         "expected_turn": [
           "u2"
@@ -1291,7 +1326,12 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastAction": {
+            "action": "bid",
+            "seat": 1,
+            "amount": 3
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -1372,7 +1412,12 @@
             2,
             1
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "bid",
+            "seat": 1,
+            "amount": 3
+          }
         },
         "images": [
           {
@@ -1727,7 +1772,12 @@
             0
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "action": "build",
+            "seat": 0,
+            "link": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -1811,7 +1861,12 @@
             1,
             2
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "build",
+            "seat": 0,
+            "link": 0
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -1932,7 +1987,12 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastAction": {
+            "action": "build",
+            "seat": 0,
+            "link": 0
+          }
         },
         "images": [
           {
@@ -2340,7 +2400,14 @@
             0
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "action": "deliver",
+            "seat": 0,
+            "good": 1,
+            "to": 7,
+            "complete": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -2424,7 +2491,14 @@
             2,
             2
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "deliver",
+            "seat": 0,
+            "good": 1,
+            "to": 7,
+            "complete": false
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -2545,7 +2619,14 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "lastAction": {
+            "action": "deliver",
+            "seat": 0,
+            "good": 1,
+            "to": 7,
+            "complete": false
+          }
         },
         "images": [
           {
@@ -3461,7 +3542,14 @@
           "seat": 1,
           "winners": [
             1
-          ]
+          ],
+          "lastAction": {
+            "action": "deliver",
+            "seat": 1,
+            "good": 7,
+            "to": 5,
+            "complete": true
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -3545,7 +3633,14 @@
             3,
             4
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "deliver",
+            "seat": 1,
+            "good": 7,
+            "to": 5,
+            "complete": true
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -3628,7 +3723,14 @@
             3,
             4
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "deliver",
+            "seat": 1,
+            "good": 7,
+            "to": 5,
+            "complete": true
+          }
         },
         "images": [
           {
@@ -4044,7 +4146,11 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "lastAction": {
+            "action": "pass",
+            "seat": 1
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -4129,7 +4235,11 @@
             3,
             3
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "pass",
+            "seat": 1
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -4213,7 +4323,11 @@
             3,
             3
           ],
-          "board_options": []
+          "board_options": [],
+          "lastAction": {
+            "action": "pass",
+            "seat": 1
+          }
         },
         "images": [
           {
@@ -4682,6 +4796,53 @@
             "type": "integer"
           },
           "type": "array"
+        },
+        "lastAction": {
+          "type": "object",
+          "required": [
+            "action",
+            "seat"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "bid",
+                "build",
+                "deliver",
+                "pass"
+              ],
+              "type": "string"
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "amount": {
+              "maximum": 99,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "link": {
+              "maximum": 9,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "good": {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          }
         }
       },
       "required": [
@@ -4871,6 +5032,53 @@
             ],
             "type": "object"
           }
+        },
+        "lastAction": {
+          "type": "object",
+          "required": [
+            "action",
+            "seat"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "bid",
+                "build",
+                "deliver",
+                "pass"
+              ],
+              "type": "string"
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "amount": {
+              "maximum": 99,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "link": {
+              "maximum": 9,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "good": {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          }
         }
       },
       "required": [
@@ -4895,7 +5103,7 @@
     }
   },
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play Age of Steam</h1><p>Bid for turn order, build track, and deliver goods to earn points.</p><p>Each round, players bid in turn; the highest bidder goes first and pays the bid.</p><p>On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.</p><p>After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.</p>",
+    "html": "<meta name=\"viewport\" content=\"width=device-width\"><h1>How to play Age of Steam</h1><p>Bid for turn order, build track, and deliver goods to earn points.</p><p>Each round, players bid in turn; the highest bidder goes first and pays the bid.</p><p>Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.</p><p>After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.</p>",
     "text": "Bid for turn order, build track, and deliver goods to earn points. Most points after four rounds wins."
   },
   "images": [
@@ -4916,21 +5124,22 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"350\" y1=\"85\" x2=\"275\" y2=\"115\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"275\" y1=\"115\" x2=\"305\" y2=\"185\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"305\" y1=\"185\" x2=\"270\" y2=\"245\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"270\" y1=\"245\" x2=\"245\" y2=\"295\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"245\" y1=\"295\" x2=\"200\" y2=\"330\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"275\" y1=\"115\" x2=\"110\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"5\"/><line x1=\"110\" y1=\"105\" x2=\"140\" y2=\"235\" stroke=\"#dc2626\" stroke-width=\"5\"/><line x1=\"140\" y1=\"235\" x2=\"270\" y2=\"245\" stroke=\"#059669\" stroke-width=\"5\"/><line x1=\"140\" y1=\"235\" x2=\"200\" y2=\"330\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"275\" y1=\"115\" x2=\"140\" y2=\"235\" stroke=\"#d97706\" stroke-width=\"5\"/><circle cx=\"350\" cy=\"85\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"305\" cy=\"185\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"245\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"295\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"330\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"235\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"105\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"115\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><rect x=\"360\" y=\"63\" width=\"12\" height=\"12\" fill=\"#3a86ff\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"280\" y=\"223\" width=\"12\" height=\"12\" fill=\"#eab308\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"255\" y=\"273\" width=\"12\" height=\"12\" fill=\"#2a9d5c\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"150\" y=\"213\" width=\"12\" height=\"12\" fill=\"#eab308\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"120\" y=\"83\" width=\"12\" height=\"12\" fill=\"#3a86ff\" stroke=\"#1c1a15\" stroke-width=\"1\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Age of Steam for BuildPlay, 2-4 players. A heavily simplified railroad\n// game after the classic Age of Steam board game (Martin Wallace).\n//\n// Map: 8 cities joined by 10 track links.\n//   cities: 0 Chicago, 1 Detroit, 2 Cleveland, 3 Pittsburgh,\n//           4 Cincinnati, 5 St. Louis, 6 Milwaukee, 7 Toledo.\n//   links:  0 Chicago-Toledo, 1 Toledo-Detroit, 2 Detroit-Cleveland,\n//           3 Cleveland-Pittsburgh, 4 Pittsburgh-Cincinnati,\n//           5 Toledo-Milwaukee, 6 Milwaukee-St. Louis,\n//           7 St. Louis-Cleveland, 8 St. Louis-Cincinnati,\n//           9 Toledo-St. Louis.\n// Goods: 8 cubes, one per city at the start. Each cube has a colour\n// (0 red, 1 blue, 2 green, 3 yellow) and a destination city:\n// red wants Chicago (0), blue wants Pittsburgh (3), green wants\n// St. Louis (5), yellow wants Milwaukee (6). Goods placement is fixed,\n// so newMatch is fully deterministic.\n//   good:    0       1       2        3         4         5        6         7\n//   starts:  Chicago Detroit Cleveland Pittsburgh Cincinnati St. Louis Milwaukee Toledo\n//   colour:  blue    red     yellow   green     red       yellow   blue      green\n//   dest:    Pittsburgh Chicago Milwaukee St. Louis Chicago Milwaukee Pittsburgh St. Louis\n// Each player starts with $20.\n//\n// Play: 4 rounds. Each round has a bidding phase and an action phase.\n// Bidding phase: players bid in seat order; the highest bidder goes\n// first and pays the bid (ties go to the earliest seat). The action\n// order is the winner first, then the other seats in order, wrapping\n// around. Action phase: each player in that order takes exactly one\n// action: build one track link for $5 (the first link anywhere, later\n// links must touch a city the player already reaches), deliver one\n// good (move a good one link along track the player owns; if it reaches\n// the city its colour wants, the good is delivered and the player earns\n// $5 and 1 point), or pass. The game ends after the fourth round.\n// Final score is deliveries plus 1 point per $10 of cash left. The\n// highest final score wins. A tie splits the pot. All information is\n// public; there are no hidden hands.\n//\n// State: { cash: [n], score: [n] (deliveries), links: [10] (-1 unlaid,\n//          else owner seat), goodCity: [8], goodDest: [8],\n//          goodColour: [8], goodDelivered: [8] (bool), bids: [n] (-1\n//          not yet bid), order: [n] (action order this round),\n//          phase: \"bid\"|\"act\", round: 1..4, seat: seat to move,\n//          actIndex: 0..n (players acted this round), over: bool,\n//          winners: [seats] }.\n\nvar CITIES = 8;\nvar LINKS = [\n  [0, 7], [7, 1], [1, 2], [2, 3], [3, 4],\n  [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]\n];\nvar START_CASH = 20;\nvar LINK_COST = 5;\nvar DELIVERY_PAY = 5;\nvar ROUNDS = 4;\nvar GOOD_CITY = [0, 1, 2, 3, 4, 5, 6, 7];\nvar GOOD_DEST = [3, 0, 6, 5, 0, 6, 3, 5];\nvar GOOD_COLOUR = [1, 0, 3, 2, 0, 3, 1, 2];\n\n// Does link l touch the player's existing network? Always true when\n// the player has laid no track yet.\nfunction linkTouchesNetwork(links, owner, l) {\n  var hasTrack = false;\n  for (var i = 0; i < LINKS.length; i++) {\n    if (links[i] === owner) { hasTrack = true; break; }\n  }\n  if (!hasTrack) return true;\n  var a = LINKS[l][0];\n  var b = LINKS[l][1];\n  for (var j = 0; j < LINKS.length; j++) {\n    if (links[j] !== owner) continue;\n    if (LINKS[j][0] === a || LINKS[j][1] === a || LINKS[j][0] === b || LINKS[j][1] === b) return true;\n  }\n  return false;\n}\n\nfunction finalScoreOf(state, seat) {\n  return state.score[seat] + Math.floor(state.cash[seat] / 10);\n}\n\nfunction finalScoresOf(state) {\n  var out = [];\n  for (var s = 0; s < state.cash.length; s++) out.push(finalScoreOf(state, s));\n  return out;\n}\n\nfunction winnersOf(state) {\n  var scores = finalScoresOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < scores.length; i++) {\n    if (scores[i] > best) best = scores[i];\n  }\n  var w = [];\n  for (var j = 0; j < scores.length; j++) {\n    if (scores[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction cloneState(state, changes) {\n  var next = {\n    cash: state.cash.slice(),\n    score: state.score.slice(),\n    links: state.links.slice(),\n    goodCity: state.goodCity.slice(),\n    goodDest: state.goodDest.slice(),\n    goodColour: state.goodColour.slice(),\n    goodDelivered: state.goodDelivered.slice(),\n    bids: state.bids.slice(),\n    order: state.order.slice(),\n    phase: state.phase,\n    round: state.round,\n    seat: state.seat,\n    actIndex: state.actIndex,\n    over: state.over,\n    winners: state.winners.slice()\n  };\n  if (changes) {\n    var keys = Object.keys(changes);\n    for (var k = 0; k < keys.length; k++) next[keys[k]] = changes[keys[k]];\n  }\n  return next;\n}\n\n// Unlaid links the player may build: affordable, and touching the\n// player's network (or any link when the player has no track yet).\nfunction buildLinks(state, seat) {\n  var out = [];\n  if (state.cash[seat] < LINK_COST) return out;\n  for (var l = 0; l < LINKS.length; l++) {\n    if (state.links[l] !== -1) continue;\n    if (!linkTouchesNetwork(state.links, seat, l)) continue;\n    out.push(l);\n  }\n  return out;\n}\n\n// Every legal delivery: an undelivered good moved one link along\n// track the player owns, from the city it sits in.\nfunction deliveries(state, seat) {\n  var out = [];\n  for (var g = 0; g < GOOD_CITY.length; g++) {\n    if (state.goodDelivered[g]) continue;\n    var city = state.goodCity[g];\n    for (var l = 0; l < LINKS.length; l++) {\n      if (state.links[l] !== seat) continue;\n      if (LINKS[l][0] === city || LINKS[l][1] === city) {\n        out.push({ action: \"deliver\", good: g, link: l });\n      }\n    }\n  }\n  return out;\n}\n\n// Advance after one action in the action phase: next player in the\n// order, the next round's bidding phase, or the end of the game.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  var actIndex = state.actIndex + 1;\n  if (actIndex < n) {\n    var next = cloneState(state, {\n      actIndex: actIndex,\n      seat: state.order[actIndex]\n    });\n    return { state: next, turn: [ctx.players[state.order[actIndex]].id] };\n  }\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state, {\n      actIndex: actIndex,\n      over: true,\n      winners: winnersOf(state)\n    });\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var bids = [];\n  for (var s = 0; s < n; s++) bids.push(-1);\n  var nextRound = cloneState(state, {\n    phase: \"bid\",\n    round: state.round + 1,\n    seat: 0,\n    actIndex: 0,\n    bids: bids,\n    order: []\n  });\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var score = [];\n    var bids = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      score.push(0);\n      bids.push(-1);\n    }\n    var links = [];\n    for (var l = 0; l < LINKS.length; l++) links.push(-1);\n    return {\n      state: {\n        cash: cash,\n        score: score,\n        links: links,\n        goodCity: GOOD_CITY.slice(),\n        goodDest: GOOD_DEST.slice(),\n        goodColour: GOOD_COLOUR.slice(),\n        goodDelivered: [false, false, false, false, false, false, false, false],\n        bids: bids,\n        order: [],\n        phase: \"bid\",\n        round: 1,\n        seat: 0,\n        actIndex: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (state.phase === \"bid\") {\n      if (move.action !== \"bid\") throw new InvalidMove(\"that move is not allowed\");\n      if (!Number.isInteger(move.amount) || move.amount < 0 || move.amount > 99 ||\n          move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (move.amount > state.cash[seat]) throw new InvalidMove(\"you cannot afford that bid\");\n      var bids = state.bids.slice();\n      bids[seat] = move.amount;\n      if (seat + 1 < ctx.players.length) {\n        var next = cloneState(state, { bids: bids, seat: seat + 1 });\n        return { state: next, turn: [ctx.players[seat + 1].id] };\n      }\n      // Last bidder: the highest bid wins the turn order and pays the\n      // bid; ties go to the earliest seat.\n      var winner = 0;\n      for (var s = 1; s < bids.length; s++) {\n        if (bids[s] > bids[winner]) winner = s;\n      }\n      var cash = state.cash.slice();\n      cash[winner] -= bids[winner];\n      var order = [];\n      for (var k = 0; k < ctx.players.length; k++) {\n        order.push((winner + k) % ctx.players.length);\n      }\n      var act = cloneState(state, {\n        cash: cash,\n        bids: bids,\n        order: order,\n        phase: \"act\",\n        seat: order[0],\n        actIndex: 0\n      });\n      return { state: act, turn: [ctx.players[order[0]].id] };\n    }\n\n    // Action phase.\n    if (move.action === \"build\") {\n      if (!Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.links[move.link] !== -1) throw new InvalidMove(\"that link is already laid\");\n      if (!linkTouchesNetwork(state.links, seat, move.link)) {\n        throw new InvalidMove(\"that link is not connected to your network\");\n      }\n      if (state.cash[seat] < LINK_COST) throw new InvalidMove(\"you cannot afford that link\");\n      var links = state.links.slice();\n      var cash2 = state.cash.slice();\n      links[move.link] = seat;\n      cash2[seat] -= LINK_COST;\n      var built = cloneState(state, { links: links, cash: cash2 });\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"deliver\") {\n      if (!Number.isInteger(move.good) || move.good < 0 || move.good >= GOOD_CITY.length ||\n          !Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.goodDelivered[move.good]) throw new InvalidMove(\"that good is already delivered\");\n      if (state.links[move.link] !== seat) throw new InvalidMove(\"that link is not your track\");\n      var from = state.goodCity[move.good];\n      if (LINKS[move.link][0] !== from && LINKS[move.link][1] !== from) {\n        throw new InvalidMove(\"that good is not on that link\");\n      }\n      var to = LINKS[move.link][0] === from ? LINKS[move.link][1] : LINKS[move.link][0];\n      var goodCity = state.goodCity.slice();\n      var goodDelivered = state.goodDelivered.slice();\n      var cash3 = state.cash.slice();\n      var score = state.score.slice();\n      goodCity[move.good] = to;\n      if (to === state.goodDest[move.good]) {\n        goodDelivered[move.good] = true;\n        cash3[seat] += DELIVERY_PAY;\n        score[seat] += 1;\n      }\n      var moved = cloneState(state, {\n        goodCity: goodCity,\n        goodDelivered: goodDelivered,\n        cash: cash3,\n        score: score\n      });\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (move.amount !== undefined || move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(state, ctx);\n    }\n\n    if (move.action === \"bid\") throw new InvalidMove(\"that move is not allowed\");\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      // Bid a little when rich, a token when middling, nothing when poor.\n      var bid = 0;\n      if (state.cash[seat] >= 10) bid = 2;\n      else if (state.cash[seat] >= 5) bid = 1;\n      return { action: \"bid\", amount: bid };\n    }\n    // Action phase: a delivery that completes first, then build a link\n    // touching an undelivered good, then any legal link, then a plain\n    // delivery, then pass.\n    var dels = deliveries(state, seat);\n    for (var i = 0; i < dels.length; i++) {\n      var d = dels[i];\n      var from = state.goodCity[d.good];\n      var to = LINKS[d.link][0] === from ? LINKS[d.link][1] : LINKS[d.link][0];\n      if (to === state.goodDest[d.good]) return d;\n    }\n    var builds = buildLinks(state, seat);\n    if (builds.length > 0) {\n      for (var j = 0; j < builds.length; j++) {\n        var a = LINKS[builds[j]][0];\n        var b = LINKS[builds[j]][1];\n        for (var g = 0; g < GOOD_CITY.length; g++) {\n          if (state.goodDelivered[g]) continue;\n          if (state.goodCity[g] === a || state.goodCity[g] === b) {\n            return { action: \"build\", link: builds[j] };\n          }\n        }\n      }\n      return { action: \"build\", link: builds[0] };\n    }\n    if (dels.length > 0) return dels[0];\n    return { action: \"pass\" };\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      var max = Math.min(state.cash[seat], 5);\n      return { action: \"bid\", amount: Math.floor(ctx.random() * (max + 1)) };\n    }\n    var options = [];\n    var builds = buildLinks(state, seat);\n    for (var b = 0; b < builds.length; b++) options.push({ action: \"build\", link: builds[b] });\n    var dels = deliveries(state, seat);\n    for (var d = 0; d < dels.length; d++) options.push(dels[d]);\n    options.push({ action: \"pass\" });\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  // No hidden information in Age of Steam: every viewer sees the same\n  // view, plus each player's final score (deliveries + $1 per $10 cash).\n  viewFor(state, playerId, ctx) {\n    return {\n      cash: state.cash.slice(),\n      score: state.score.slice(),\n      links: state.links.slice(),\n      goodCity: state.goodCity.slice(),\n      goodDest: state.goodDest.slice(),\n      goodColour: state.goodColour.slice(),\n      goodDelivered: state.goodDelivered.slice(),\n      bids: state.bids.slice(),\n      order: state.order.slice(),\n      phase: state.phase,\n      round: state.round,\n      seat: state.seat,\n      actIndex: state.actIndex,\n      over: state.over,\n      winners: state.winners.slice(),\n      finalScore: finalScoresOf(state)\n    };\n  }\n};\n\n{\n  function available(state,seat){return [...buildLinks(state,seat).map(link=>({action:\"build\",link})),...deliveries(state,seat),{action:\"pass\"}];}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!state.over && seat===state.seat && state.phase===\"act\")?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Age of Steam for BuildPlay, 2-4 players. A heavily simplified railroad\n// game after the classic Age of Steam board game (Martin Wallace).\n//\n// Map: 8 cities joined by 10 track links.\n//   cities: 0 Chicago, 1 Detroit, 2 Cleveland, 3 Pittsburgh,\n//           4 Cincinnati, 5 St. Louis, 6 Milwaukee, 7 Toledo.\n//   links:  0 Chicago-Toledo, 1 Toledo-Detroit, 2 Detroit-Cleveland,\n//           3 Cleveland-Pittsburgh, 4 Pittsburgh-Cincinnati,\n//           5 Toledo-Milwaukee, 6 Milwaukee-St. Louis,\n//           7 St. Louis-Cleveland, 8 St. Louis-Cincinnati,\n//           9 Toledo-St. Louis.\n// Goods: 8 cubes, one per city at the start. Each cube has a colour\n// (0 red, 1 blue, 2 green, 3 yellow) and a destination city:\n// red wants Chicago (0), blue wants Pittsburgh (3), green wants\n// St. Louis (5), yellow wants Milwaukee (6). Goods placement is fixed,\n// so newMatch is fully deterministic.\n//   good:    0       1       2        3         4         5        6         7\n//   starts:  Chicago Detroit Cleveland Pittsburgh Cincinnati St. Louis Milwaukee Toledo\n//   colour:  blue    red     yellow   green     red       yellow   blue      green\n//   dest:    Pittsburgh Chicago Milwaukee St. Louis Chicago Milwaukee Pittsburgh St. Louis\n// Each player starts with $20.\n//\n// Play: 4 rounds. Each round has a bidding phase and an action phase.\n// Bidding phase: players bid in seat order; the highest bidder goes\n// first and pays the bid (ties go to the earliest seat). The action\n// order is the winner first, then the other seats in order, wrapping\n// around. Action phase: each player in that order takes exactly one\n// action: build one track link for $5 (the first link anywhere, later\n// links must touch a city the player already reaches), deliver one\n// good (move a good one link along track the player owns; if it reaches\n// the city its colour wants, the good is delivered and the player earns\n// $5 and 1 point), or pass. The game ends after the fourth round.\n// Final score is deliveries plus 1 point per $10 of cash left. The\n// highest final score wins. A tie splits the pot. All information is\n// public; there are no hidden hands.\n//\n// State: { cash: [n], score: [n] (deliveries), links: [10] (-1 unlaid,\n//          else owner seat), goodCity: [8], goodDest: [8],\n//          goodColour: [8], goodDelivered: [8] (bool), bids: [n] (-1\n//          not yet bid), order: [n] (action order this round),\n//          phase: \"bid\"|\"act\", round: 1..4, seat: seat to move,\n//          actIndex: 0..n (players acted this round), over: bool,\n//          winners: [seats] }.\n\nvar CITIES = 8;\nvar LINKS = [\n  [0, 7], [7, 1], [1, 2], [2, 3], [3, 4],\n  [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]\n];\nvar START_CASH = 20;\nvar LINK_COST = 5;\nvar DELIVERY_PAY = 5;\nvar ROUNDS = 4;\nvar GOOD_CITY = [0, 1, 2, 3, 4, 5, 6, 7];\nvar GOOD_DEST = [3, 0, 6, 5, 0, 6, 3, 5];\nvar GOOD_COLOUR = [1, 0, 3, 2, 0, 3, 1, 2];\n\n// Does link l touch the player's existing network? Always true when\n// the player has laid no track yet.\nfunction linkTouchesNetwork(links, owner, l) {\n  var hasTrack = false;\n  for (var i = 0; i < LINKS.length; i++) {\n    if (links[i] === owner) { hasTrack = true; break; }\n  }\n  if (!hasTrack) return true;\n  var a = LINKS[l][0];\n  var b = LINKS[l][1];\n  for (var j = 0; j < LINKS.length; j++) {\n    if (links[j] !== owner) continue;\n    if (LINKS[j][0] === a || LINKS[j][1] === a || LINKS[j][0] === b || LINKS[j][1] === b) return true;\n  }\n  return false;\n}\n\nfunction finalScoreOf(state, seat) {\n  return state.score[seat] + Math.floor(state.cash[seat] / 10);\n}\n\nfunction finalScoresOf(state) {\n  var out = [];\n  for (var s = 0; s < state.cash.length; s++) out.push(finalScoreOf(state, s));\n  return out;\n}\n\nfunction winnersOf(state) {\n  var scores = finalScoresOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < scores.length; i++) {\n    if (scores[i] > best) best = scores[i];\n  }\n  var w = [];\n  for (var j = 0; j < scores.length; j++) {\n    if (scores[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction cloneState(state, changes) {\n  var next = {\n    cash: state.cash.slice(),\n    score: state.score.slice(),\n    links: state.links.slice(),\n    goodCity: state.goodCity.slice(),\n    goodDest: state.goodDest.slice(),\n    goodColour: state.goodColour.slice(),\n    goodDelivered: state.goodDelivered.slice(),\n    bids: state.bids.slice(),\n    order: state.order.slice(),\n    phase: state.phase,\n    round: state.round,\n    seat: state.seat,\n    actIndex: state.actIndex,\n    over: state.over,\n    winners: state.winners.slice(),\n    lastAction: state.lastAction\n  };\n  if (changes) {\n    var keys = Object.keys(changes);\n    for (var k = 0; k < keys.length; k++) next[keys[k]] = changes[keys[k]];\n  }\n  return next;\n}\n\n// Unlaid links the player may build: affordable, and touching the\n// player's network (or any link when the player has no track yet).\nfunction buildLinks(state, seat) {\n  var out = [];\n  if (state.cash[seat] < LINK_COST) return out;\n  for (var l = 0; l < LINKS.length; l++) {\n    if (state.links[l] !== -1) continue;\n    if (!linkTouchesNetwork(state.links, seat, l)) continue;\n    out.push(l);\n  }\n  return out;\n}\n\n// Every legal delivery: an undelivered good moved one link along\n// track the player owns, from the city it sits in.\nfunction deliveries(state, seat) {\n  var out = [];\n  for (var g = 0; g < GOOD_CITY.length; g++) {\n    if (state.goodDelivered[g]) continue;\n    var city = state.goodCity[g];\n    for (var l = 0; l < LINKS.length; l++) {\n      if (state.links[l] !== seat) continue;\n      if (LINKS[l][0] === city || LINKS[l][1] === city) {\n        out.push({ action: \"deliver\", good: g, link: l });\n      }\n    }\n  }\n  return out;\n}\n\n// Advance after one action in the action phase: next player in the\n// order, the next round's bidding phase, or the end of the game.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  var actIndex = state.actIndex + 1;\n  if (actIndex < n) {\n    var next = cloneState(state, {\n      actIndex: actIndex,\n      seat: state.order[actIndex]\n    });\n    return { state: next, turn: [ctx.players[state.order[actIndex]].id] };\n  }\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state, {\n      actIndex: actIndex,\n      over: true,\n      winners: winnersOf(state)\n    });\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var bids = [];\n  for (var s = 0; s < n; s++) bids.push(-1);\n  var nextRound = cloneState(state, {\n    phase: \"bid\",\n    round: state.round + 1,\n    seat: 0,\n    actIndex: 0,\n    bids: bids,\n    order: []\n  });\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var score = [];\n    var bids = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      score.push(0);\n      bids.push(-1);\n    }\n    var links = [];\n    for (var l = 0; l < LINKS.length; l++) links.push(-1);\n    return {\n      state: {\n        cash: cash,\n        score: score,\n        links: links,\n        goodCity: GOOD_CITY.slice(),\n        goodDest: GOOD_DEST.slice(),\n        goodColour: GOOD_COLOUR.slice(),\n        goodDelivered: [false, false, false, false, false, false, false, false],\n        bids: bids,\n        order: [],\n        phase: \"bid\",\n        round: 1,\n        seat: 0,\n        actIndex: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (state.phase === \"bid\") {\n      if (move.action !== \"bid\") throw new InvalidMove(\"that move is not allowed\");\n      if (!Number.isInteger(move.amount) || move.amount < 0 || move.amount > 99 ||\n          move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (move.amount > state.cash[seat]) throw new InvalidMove(\"you cannot afford that bid\");\n      var bids = state.bids.slice();\n      bids[seat] = move.amount;\n      if (seat + 1 < ctx.players.length) {\n        var next = cloneState(state, { bids: bids, seat: seat + 1, lastAction: { action: \"bid\", seat: seat, amount: move.amount } });\n        return { state: next, turn: [ctx.players[seat + 1].id] };\n      }\n      // Last bidder: the highest bid wins the turn order and pays the\n      // bid; ties go to the earliest seat.\n      var winner = 0;\n      for (var s = 1; s < bids.length; s++) {\n        if (bids[s] > bids[winner]) winner = s;\n      }\n      var cash = state.cash.slice();\n      cash[winner] -= bids[winner];\n      var order = [];\n      for (var k = 0; k < ctx.players.length; k++) {\n        order.push((winner + k) % ctx.players.length);\n      }\n      var act = cloneState(state, {\n        cash: cash,\n        bids: bids,\n        order: order,\n        phase: \"act\",\n        seat: order[0],\n        actIndex: 0,\n        lastAction: { action: \"bid\", seat: seat, amount: move.amount }\n      });\n      return { state: act, turn: [ctx.players[order[0]].id] };\n    }\n\n    // Action phase.\n    if (move.action === \"build\") {\n      if (!Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.links[move.link] !== -1) throw new InvalidMove(\"that link is already laid\");\n      if (!linkTouchesNetwork(state.links, seat, move.link)) {\n        throw new InvalidMove(\"that link is not connected to your network\");\n      }\n      if (state.cash[seat] < LINK_COST) throw new InvalidMove(\"you cannot afford that link\");\n      var links = state.links.slice();\n      var cash2 = state.cash.slice();\n      links[move.link] = seat;\n      cash2[seat] -= LINK_COST;\n      var built = cloneState(state, {\n        links: links,\n        cash: cash2,\n        lastAction: { action: \"build\", seat: seat, link: move.link }\n      });\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"deliver\") {\n      if (!Number.isInteger(move.good) || move.good < 0 || move.good >= GOOD_CITY.length ||\n          !Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.goodDelivered[move.good]) throw new InvalidMove(\"that good is already delivered\");\n      if (state.links[move.link] !== seat) throw new InvalidMove(\"that link is not your track\");\n      var from = state.goodCity[move.good];\n      if (LINKS[move.link][0] !== from && LINKS[move.link][1] !== from) {\n        throw new InvalidMove(\"that good is not on that link\");\n      }\n      var to = LINKS[move.link][0] === from ? LINKS[move.link][1] : LINKS[move.link][0];\n      var goodCity = state.goodCity.slice();\n      var goodDelivered = state.goodDelivered.slice();\n      var cash3 = state.cash.slice();\n      var score = state.score.slice();\n      goodCity[move.good] = to;\n      if (to === state.goodDest[move.good]) {\n        goodDelivered[move.good] = true;\n        cash3[seat] += DELIVERY_PAY;\n        score[seat] += 1;\n      }\n      var moved = cloneState(state, {\n        goodCity: goodCity,\n        goodDelivered: goodDelivered,\n        cash: cash3,\n        score: score,\n        lastAction: { action: \"deliver\", seat: seat, good: move.good,\n          to: to, complete: goodDelivered[move.good] }\n      });\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (move.amount !== undefined || move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(cloneState(state, { lastAction: { action: \"pass\", seat: seat } }), ctx);\n    }\n\n    if (move.action === \"bid\") throw new InvalidMove(\"that move is not allowed\");\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      // Bid a little when rich, a token when middling, nothing when poor.\n      var bid = 0;\n      if (state.cash[seat] >= 10) bid = 2;\n      else if (state.cash[seat] >= 5) bid = 1;\n      return { action: \"bid\", amount: bid };\n    }\n    // A shipment that reaches its destination pays immediately. On the last\n    // round, any other action would at best leave this seat's score unchanged.\n    // Earlier, prefer track that sets up a paying shipment.\n    var dels = deliveries(state, seat);\n    for (var i = 0; i < dels.length; i++) {\n      var d = dels[i];\n      var from = state.goodCity[d.good];\n      var to = LINKS[d.link][0] === from ? LINKS[d.link][1] : LINKS[d.link][0];\n      if (to === state.goodDest[d.good]) return d;\n    }\n    if (state.round === ROUNDS) return { action: \"pass\" };\n\n    var builds = buildLinks(state, seat);\n    for (var j = 0; j < builds.length; j++) {\n      var edge = LINKS[builds[j]];\n      for (var g = 0; g < GOOD_CITY.length; g++) {\n        if (state.goodDelivered[g]) continue;\n        var city = state.goodCity[g];\n        var destination = state.goodDest[g];\n        if ((edge[0] === city && edge[1] === destination) ||\n            (edge[1] === city && edge[0] === destination)) {\n          return { action: \"build\", link: builds[j] };\n        }\n      }\n    }\n    if (builds.length > 0) {\n      for (var j = 0; j < builds.length; j++) {\n        var a = LINKS[builds[j]][0];\n        var b = LINKS[builds[j]][1];\n        for (var g = 0; g < GOOD_CITY.length; g++) {\n          if (state.goodDelivered[g]) continue;\n          if (state.goodCity[g] === a || state.goodCity[g] === b) {\n            return { action: \"build\", link: builds[j] };\n          }\n        }\n      }\n      return { action: \"build\", link: builds[0] };\n    }\n    if (dels.length > 0) return dels[0];\n    return { action: \"pass\" };\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      var max = Math.min(state.cash[seat], 5);\n      return { action: \"bid\", amount: Math.floor(ctx.random() * (max + 1)) };\n    }\n    var options = [];\n    var builds = buildLinks(state, seat);\n    for (var b = 0; b < builds.length; b++) options.push({ action: \"build\", link: builds[b] });\n    var dels = deliveries(state, seat);\n    for (var d = 0; d < dels.length; d++) options.push(dels[d]);\n    options.push({ action: \"pass\" });\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  // No hidden information in Age of Steam: every viewer sees the same\n  // view, plus each player's final score (deliveries + $1 per $10 cash).\n  viewFor(state, playerId, ctx) {\n    return {\n      cash: state.cash.slice(),\n      score: state.score.slice(),\n      links: state.links.slice(),\n      goodCity: state.goodCity.slice(),\n      goodDest: state.goodDest.slice(),\n      goodColour: state.goodColour.slice(),\n      goodDelivered: state.goodDelivered.slice(),\n      bids: state.bids.slice(),\n      order: state.order.slice(),\n      phase: state.phase,\n      round: state.round,\n      seat: state.seat,\n      actIndex: state.actIndex,\n      over: state.over,\n      winners: state.winners.slice(),\n      ...(state.lastAction ? { lastAction: state.lastAction } : {}),\n      finalScore: finalScoresOf(state)\n    };\n  }\n};\n\n{\n  function available(state,seat){return [...buildLinks(state,seat).map(link=>({action:\"build\",link})),...deliveries(state,seat),{action:\"pass\"}];}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!state.over && seat===state.seat && state.phase===\"act\")?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "عصر البخار",
       "short_description": "زايِد على ترتيب الدور، وابنِ مسارات عبر 8 مدن، وسلّم البضائع لكسب النقاط في هذه النسخة المبسطة من عصر البخار.",
       "game_logic_rules": "عصر البخار لعبة سكك حديدية مبسطة للاعبين إلى 4 لاعبين، مستوحاة من لعبة الطاولة الكلاسيكية عصر البخار. تضم الخريطة 8 مدن تربطها 10 مقاطع مسار. تبدأ ثمانية مكعبات بضائع على المدن، مكعب واحد لكل مدينة؛ كل مكعب أحمر أو أزرق أو أخضر أو أصفر، وكل لون يريد مدينة: البضائع الحمراء تذهب إلى شيكاغو، والزرقاء إلى بيتسبرغ، والخضراء إلى سانت لويس، والصفراء إلى ميلووكي. يبدأ كل لاعب بمبلغ 20 دولارًا. تستمر اللعبة 4 جولات. تبدأ كل جولة بمرحلة مزايدة: يزايد اللاعبون بترتيب المقاعد، وصاحب أعلى مزايدة يلعب أولًا ويدفع مزايدته؛ والتعادل يذهب إلى المقعد الأقدم. ثم، وبهذا الترتيب، ينفذ كل لاعب إجراءً واحدًا بالضبط: بناء مقطع مسار مقابل 5 دولارات (المقطع الأول في أي مكان، والمقاطع اللاحقة يجب أن تلامس مدينة يصل إليها اللاعب بالفعل)، أو تسليم بضاعة (نقل بضاعة مقطعًا واحدًا على مسار يملكه اللاعب؛ فإذا وصلت إلى المدينة التي يريدها لونها، تُسلَّم البضاعة ويكسب اللاعب 5 دولارات ونقطة واحدة)، أو تمرير الدور. بعد أربع جولات تنتهي اللعبة. النتيجة النهائية لكل لاعب هي تسليماته زائد نقطة واحدة مقابل كل 10 دولارات نقدية متبقية. أعلى نتيجة تفوز. جميع المعلومات علنية؛ ولا توجد أيدٍ مخفية.",
-      "game_ui_rules": "خريطة سكك حديدية تضم 8 مدن تربطها 10 مقاطع مسار، مرسومة كخطوط بين نقاط المدن؛ المسار المبني ملوّن حسب مالكه، وتُعرض مكعبات البضائع كمربعات ملونة على مدنها. أسفل الخريطة، تعرض قائمة البضائع لون كل بضاعة ومدينتها الحالية ومدينة وجهتها. في مرحلة المزايدة، المس زر مزايدة للمزايدة بذلك المبلغ أو زايِد بمبلغ 0 دولار لتمرير الدور؛ صاحب أعلى مزايدة يلعب أولًا ويدفع مزايدته. في مرحلة الإجراء، المس زر بناء لوضع مسار مقابل 5 دولارات، أو زر تسليم لنقل بضاعة على مسارك، أو مرّر. تعرض لوحة النتائج النقود والتسليمات والنقاط النهائية لكل لاعب.",
+      "game_ui_rules": "أدخل مبلغ المزايدة واضغط زر المزايدة. زايد بمبلغ 0 $ للتمرير في المزاد. في دورك، اضغط على + الذهبي للبناء مقابل 5 $، أو اختر بضاعة مميزة وحدد وجهتها التالية، أو مرّر دورك. التسليم الذي يحمل علامة $ يكسبك 5 $ ونقطة واحدة. أرقام المسارات تشير إلى مالكيها في لوحة النتائج. تعرض قائمة البضائع المدينة الحالية ووجهة كل مكعب مرقّم.",
       "tutorial_strings": {
-        "After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.": "بعد أربع جولات، يفوز اللاعب صاحب أكبر عدد من النقاط: التسليمات زائد دولار واحد مقابل كل 10 دولارات نقدية متبقية.",
         "Bid for turn order, build track, and deliver goods to earn points.": "زايِد على ترتيب الدور، وابنِ المسارات، وسلّم البضائع لكسب النقاط.",
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "في كل جولة، يزايد اللاعبون بالتناوب؛ صاحب أعلى مزايدة يلعب أولًا ويدفع مزايدته.",
         "How to play Age of Steam": "كيفية لعب عصر البخار",
-        "On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.": "في دورك، ابنِ مقطع مسار مقابل 5 دولارات، أو سلّم بضاعة على مسارك مقابل 5 دولارات ونقطة، أو مرّر الدور."
+        "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "ابنِ مقطع مسار مقابل 5 دولارات، أو انقل بضاعة على مقطع واحد من مسارك، أو مرّر. تكسب 5 دولارات ونقطة واحدة عندما تصل البضاعة إلى وجهتها.",
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "بعد أربع جولات، يفوز صاحب أعلى مجموع. تحصل على نقطة لكل تسليم ونقطة لكل 10 دولارات كاملة متبقية."
       },
       "client_strings": {
+        "bid_amount": "مزايدتك",
         "bid_button": "زايِد بمبلغ {amount} $",
         "bid_note": "أعلى مزايدة تلعب أولًا وتدفع مزايدتها. التعادل يذهب إلى المقعد الأقدم.",
         "build_button": "ابنِ {link} مقابل {cost} $",
@@ -4981,22 +5190,42 @@
         "waiting_platform": "في انتظار المنصة…",
         "wins": "{name} يفوز!",
         "your_move": "دورك، {name}.",
-        "bid_amount": "مزايدتك"
+        "final_scores": "النتائج النهائية",
+        "score_details": "{cash} $ · {score} تسليم · {points} نقطة",
+        "bid_hint": "يدفع صاحب أعلى مزايدة ويلعب أولاً. عند التعادل يفوز المقعد الأسبق.",
+        "bid_paid": "دفع {name} مبلغ {amount} $ ليلعب أولاً.",
+        "last_bid": "زايد {name} بمبلغ {amount} $.",
+        "last_build": "بنى {name} مسار {link} مقابل 5 $.",
+        "last_ship": "نقل {name} البضاعة {good} إلى {city}.",
+        "last_delivery": "سلّم {name} البضاعة {good} إلى {city} (+5 $، +1 نقطة).",
+        "last_pass": "مرّر {name} دوره.",
+        "build_hint": "اضغط على + الذهبي لبناء مسار مقابل 5 $.",
+        "build_or_ship_hint": "اضغط على + الذهبي (5 $) أو اختر بضاعة مميزة أدناه.",
+        "cargo_hint": "اختر بضاعة مميزة أدناه أو مرّر دورك.",
+        "pass_hint": "لا يمكنك البناء أو الشحن. مرّر دورك للمتابعة.",
+        "ship_hint": "اختر مسار شحن. تشير $ إلى تسليم بمكافأة.",
+        "ship_to": "انقل البضاعة {good} إلى {city}",
+        "deliver_to": "سلّم البضاعة {good} إلى {city} (+5 $، +1 نقطة)",
+        "clear_good": "ألغِ اختيار البضاعة",
+        "arrived_at": "سُلّمت إلى {city}",
+        "cargo_route": "{cityB} ← {cityA}",
+        "bid_value": "المزايدة {amount} $"
       }
     },
     "de": {
       "display_name": "Zeitalter des Dampfes",
       "short_description": "Biete um die Zugreihenfolge, baue Gleise in 8 Städten und liefere Güter, um Punkte zu sammeln, in dieser vereinfachten Version von Age of Steam.",
       "game_logic_rules": "Age of Steam ist ein vereinfachtes Eisenbahnspiel für 2 bis 4 Spieler, nach dem klassischen Brettspiel Age of Steam. Die Karte hat 8 Städte, die durch 10 Gleisabschnitte verbunden sind. Acht Warenwürfel beginnen auf den Städten, einer pro Stadt; jeder Würfel ist rot, blau, grün oder gelb, und jede Farbe will eine Stadt: rote Waren gehen nach Chicago, blaue nach Pittsburgh, grüne nach St. Louis und gelbe nach Milwaukee. Jeder Spieler beginnt mit 20 $. Das Spiel dauert 4 Runden. Jede Runde beginnt mit einer Bietphase: Die Spieler bieten in Sitzreihenfolge, und der Höchstbietende zieht zuerst und zahlt sein Gebot; bei Gleichstand geht es an den frühesten Sitz. Dann führt jeder Spieler in dieser Reihenfolge genau eine Aktion aus: einen Gleisabschnitt für 5 $ bauen (den ersten Abschnitt überall, spätere Abschnitte müssen eine Stadt berühren, die der Spieler schon erreicht), eine Ware liefern (eine Ware einen Abschnitt entlang eigener Gleise bewegen; erreicht sie die Stadt, die ihre Farbe will, wird die Ware geliefert, der Spieler erhält 5 $ und 1 Punkt), oder passen. Nach vier Runden endet das Spiel. Die Endpunktzahl jedes Spielers ist seine Lieferungen plus 1 Punkt für je 10 $ Bargeld, das übrig ist. Die höchste Punktzahl gewinnt. Alle Informationen sind öffentlich; es gibt keine versteckten Hände.",
-      "game_ui_rules": "Eine Eisenbahnkarte mit 8 Städten, die durch 10 Gleisabschnitte verbunden sind, als Linien zwischen Stadtpunkten gezeichnet; verlegte Gleise sind nach ihrem Besitzer gefärbt, und Warenwürfel werden als farbige Quadrate auf ihren Städten gezeigt. Unter der Karte zeigt die Warenliste die Farbe, die aktuelle Stadt und die Zielstadt jeder Ware. In einer Bietphase tippe auf einen Bietknopf, um diesen Betrag zu bieten, oder biete 0 $, um zu passen; der Höchstbietende zieht zuerst und zahlt sein Gebot. In einer Aktionsphase tippe auf einen Bauknopf, um für 5 $ Gleise zu verlegen, auf einen Lieferknopf, um eine Ware auf deinen eigenen Gleisen zu bewegen, oder auf Passen. Die Punktetafel zeigt das Bargeld, die Lieferungen und die Endpunkte jedes Spielers.",
+      "game_ui_rules": "Gib dein Gebot ein und tippe auf Bieten. Mit 0 $ passt du in der Auktion. Wenn du am Zug bist, tippe auf ein goldenes + für einen Streckenbau für 5 $, wähle markierte Ware und dann das nächste Ziel oder passe. Eine mit $ markierte Lieferung bringt 5 $ und einen Punkt. Die Zahlen auf den Strecken entsprechen den Besitzern in der Wertung. Zu jedem nummerierten Würfel stehen aktueller Ort und Ziel in der Warenliste.",
       "tutorial_strings": {
-        "After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.": "Nach vier Runden gewinnt der Spieler mit den meisten Punkten: Lieferungen plus 1 $ für je 10 $ Bargeld, das übrig ist.",
         "Bid for turn order, build track, and deliver goods to earn points.": "Biete um die Zugreihenfolge, baue Gleise und liefere Güter, um Punkte zu sammeln.",
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "In jeder Runde bieten die Spieler der Reihe nach; der Höchstbietende zieht zuerst und zahlt sein Gebot.",
         "How to play Age of Steam": "So spielt man Age of Steam",
-        "On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.": "Baue in deinem Zug einen Gleisabschnitt für 5 $, liefere eine Ware auf deinen eigenen Gleisen für 5 $ und einen Punkt, oder passe."
+        "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Baue für 5 $ eine Strecke, bewege eine Ware über eine eigene Strecke oder passe. Erreicht die Ware ihr Ziel, erhältst du 5 $ und 1 Punkt.",
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Nach vier Runden gewinnt die höchste Punktzahl. Jede Lieferung und je volle 10 $ Restgeld bringen jeweils 1 Punkt."
       },
       "client_strings": {
+        "bid_amount": "Dein Gebot",
         "bid_button": "{amount} $ bieten",
         "bid_note": "Das höchste Gebot zieht zuerst und zahlt das Gebot. Bei Gleichstand geht es an den frühesten Sitz.",
         "build_button": "{link} bauen ({cost} $)",
@@ -5047,22 +5276,42 @@
         "waiting_platform": "Warten auf die Plattform…",
         "wins": "{name} gewinnt!",
         "your_move": "Du bist am Zug, {name}.",
-        "bid_amount": "Dein Gebot"
+        "final_scores": "Endstand",
+        "score_details": "{cash} $ · {score} Lief. · {points} Pkt.",
+        "bid_hint": "Höchstgebot zahlt und beginnt. Bei Gleichstand zählt die Sitzfolge.",
+        "bid_paid": "{name} zahlt {amount} $ und beginnt.",
+        "last_bid": "{name} bietet {amount} $.",
+        "last_build": "{name} baut {link} für 5 $.",
+        "last_ship": "{name} bringt Ware {good} nach {city}.",
+        "last_delivery": "{name} liefert Ware {good} in {city} (+5 $, +1 Pkt.).",
+        "last_pass": "{name} passt.",
+        "build_hint": "Tippe auf ein goldenes +, um für 5 $ zu bauen.",
+        "build_or_ship_hint": "Tippe auf ein goldenes + (5 $) oder wähle markierte Ware.",
+        "cargo_hint": "Wähle unten markierte Ware oder passe.",
+        "pass_hint": "Kein Bau und kein Transport möglich. Passe, um fortzufahren.",
+        "ship_hint": "Wähle einen Transport. $ markiert eine bezahlte Lieferung.",
+        "ship_to": "Ware {good} nach {city}",
+        "deliver_to": "Ware {good} in {city} liefern (+5 $, +1 Pkt.)",
+        "clear_good": "Warenauswahl aufheben",
+        "arrived_at": "Geliefert in {city}",
+        "cargo_route": "{cityA} → {cityB}",
+        "bid_value": "Gebot: {amount} $"
       }
     },
     "es": {
       "display_name": "La era del vapor",
       "short_description": "Puja por el orden de turno, construye vías por 8 ciudades y entrega mercancías para ganar puntos en esta versión simplificada de Age of Steam.",
       "game_logic_rules": "Age of Steam es un juego ferroviario simplificado para 2 a 4 jugadores, basado en el clásico juego de mesa Age of Steam. El mapa tiene 8 ciudades unidas por 10 tramos de vía. Ocho cubos de mercancía empiezan en las ciudades, uno por ciudad; cada cubo es rojo, azul, verde o amarillo, y cada color quiere una ciudad: las mercancías rojas van a Chicago, las azules a Pittsburgh, las verdes a San Luis y las amarillas a Milwaukee. Cada jugador empieza con $20. El juego dura 4 rondas. Cada ronda empieza con una fase de pujas: los jugadores pujan en orden de asiento, y quien más puje va primero y paga su puja; los empates van al primer asiento. Después, en ese orden de turno, cada jugador realiza exactamente una acción: construir un tramo de vía por $5 (el primer tramo en cualquier lugar, los siguientes deben tocar una ciudad a la que el jugador ya llega), entregar una mercancía (mover una mercancía un tramo por una vía propia; si llega a la ciudad que su color quiere, la mercancía se entrega, el jugador gana $5 y 1 punto), o pasar. Después de cuatro rondas termina el juego. La puntuación final de cada jugador es sus entregas más 1 punto por cada $10 de efectivo restante. Gana la puntuación más alta. Toda la información es pública; no hay manos ocultas.",
-      "game_ui_rules": "Un mapa ferroviario de 8 ciudades unidas por 10 tramos de vía, dibujados como líneas entre puntos de ciudad; la vía construida se colorea según su dueño, y los cubos de mercancía se muestran como cuadrados de colores en sus ciudades. Debajo del mapa, la lista de mercancías muestra el color, la ciudad actual y la ciudad de destino de cada mercancía. En una fase de pujas, toca un botón de puja para pujar esa cantidad o puja $0 para pasar; quien más puje va primero y paga su puja. En una fase de acción, toca un botón de construcción para tender vía por $5, un botón de entrega para mover una mercancía por tu propia vía, o Pasar. El marcador muestra el efectivo, las entregas y los puntos finales de cada jugador.",
+      "game_ui_rules": "Introduce una puja y toca Pujar para enviarla. Puja $0 para pasar en la subasta. En tu turno de acción puedes tocar un + dorado en el mapa para construir por $5, seleccionar una carga resaltada y elegir su destino inmediato, o tocar Pasar. Una entrega marcada con $ vale $5 y 1 punto. Los números de las vías corresponden a sus propietarios en el marcador. Los cubos numerados corresponden a la lista de cargas, que muestra sus ciudades actuales y sus destinos.",
       "tutorial_strings": {
-        "After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.": "Después de cuatro rondas, gana el jugador con más puntos: entregas más $1 por cada $10 de efectivo restante.",
         "Bid for turn order, build track, and deliver goods to earn points.": "Puja por el orden de turno, construye vías y entrega mercancías para ganar puntos.",
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "Cada ronda, los jugadores pujan por turnos; quien más puje va primero y paga su puja.",
         "How to play Age of Steam": "Cómo jugar a Age of Steam",
-        "On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.": "En tu turno, construye un tramo de vía por $5, entrega una mercancía por tu propia vía para ganar $5 y un punto, o pasa."
+        "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Construye un tramo por $5, mueve una mercancía un tramo por tu propia vía o pasa. Ganas $5 y 1 punto cuando la mercancía llega a su destino.",
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Tras cuatro rondas, gana la puntuación más alta. Suma 1 punto por entrega y 1 punto por cada $10 completos que te queden."
       },
       "client_strings": {
+        "bid_amount": "Tu puja",
         "bid_button": "Pujar ${amount}",
         "bid_note": "La puja más alta va primero y paga la puja. Los empates van al primer asiento.",
         "build_button": "Construir {link} (${cost})",
@@ -5113,22 +5362,42 @@
         "waiting_platform": "Esperando a la plataforma…",
         "wins": "¡{name} gana!",
         "your_move": "Tu turno, {name}.",
-        "bid_amount": "Tu puja"
+        "final_scores": "Puntuaciones finales",
+        "score_details": "${cash} · {score} entreg. · {points} pts",
+        "bid_hint": "La puja más alta paga y sale primero. En empate, el primer asiento.",
+        "bid_paid": "{name} pagó ${amount} para empezar.",
+        "last_bid": "{name} pujó ${amount}.",
+        "last_build": "{name} construyó {link} por $5.",
+        "last_ship": "{name} movió la carga {good} a {city}.",
+        "last_delivery": "{name} entregó la carga {good} en {city} (+$5, +1 pto.).",
+        "last_pass": "{name} pasó.",
+        "build_hint": "Toca un + dorado para construir por $5.",
+        "build_or_ship_hint": "Toca un + dorado ($5) o elige una carga resaltada.",
+        "cargo_hint": "Elige una carga resaltada abajo o pasa.",
+        "pass_hint": "No puedes construir ni transportar. Pasa para continuar.",
+        "ship_hint": "Elige un transporte. $ indica una entrega con recompensa.",
+        "ship_to": "Mover #{good} a {city}",
+        "deliver_to": "Entregar #{good} en {city} (+$5, +1 pto.)",
+        "clear_good": "Deseleccionar la carga",
+        "arrived_at": "Entregada en {city}",
+        "cargo_route": "{cityA} → {cityB}",
+        "bid_value": "Puja: ${amount}"
       }
     },
     "fr": {
       "display_name": "L'Âge de la vapeur",
       "short_description": "Enchérissez pour l'ordre du tour, construisez des voies dans 8 villes et livrez des marchandises pour marquer des points dans cette version simplifiée d'Age of Steam.",
       "game_logic_rules": "Age of Steam est un jeu ferroviaire simplifié pour 2 à 4 joueurs, d'après le jeu de plateau classique Age of Steam. La carte compte 8 villes reliées par 10 tronçons de voie. Huit cubes de marchandises commencent sur les villes, un par ville ; chaque cube est rouge, bleu, vert ou jaune, et chaque couleur veut une ville : les marchandises rouges vont à Chicago, les bleues à Pittsburgh, les vertes à Saint-Louis et les jaunes à Milwaukee. Chaque joueur commence avec 20 $. Le jeu dure 4 manches. Chaque manche commence par une phase d'enchères : les joueurs enchérissent dans l'ordre des sièges, et le plus offrant joue en premier et paie son enchère ; les égalités vont au premier siège. Puis, dans cet ordre, chaque joueur effectue exactement une action : construire un tronçon de voie pour 5 $ (le premier tronçon n'importe où, les suivants doivent toucher une ville que le joueur atteint déjà), livrer une marchandise (déplacer une marchandise d'un tronçon le long d'une voie du joueur ; si elle atteint la ville que sa couleur veut, la marchandise est livrée, le joueur gagne 5 $ et 1 point), ou passer. Après quatre manches, la partie se termine. Le score final de chaque joueur est ses livraisons plus 1 point pour chaque tranche de 10 $ en espèces restantes. Le score le plus élevé gagne. Toutes les informations sont publiques ; il n'y a pas de main cachée.",
-      "game_ui_rules": "Une carte ferroviaire de 8 villes reliées par 10 tronçons de voie, dessinés comme des lignes entre les points des villes ; la voie posée est colorée selon son propriétaire, et les cubes de marchandises sont représentés par des carrés colorés sur leurs villes. Sous la carte, la liste des marchandises montre la couleur, la ville actuelle et la ville de destination de chaque marchandise. Dans une phase d'enchères, touchez un bouton d'enchère pour enchérir ce montant ou enchérissez 0 $ pour passer ; le plus offrant joue en premier et paie son enchère. Dans une phase d'action, touchez un bouton de construction pour poser une voie pour 5 $, un bouton de livraison pour déplacer une marchandise le long de vos propres voies, ou Passer. Le tableau des scores montre les espèces, les livraisons et les points finaux de chaque joueur.",
+      "game_ui_rules": "Saisissez une enchère et touchez Enchérir pour la valider. Une enchère de 0 $ permet de passer. À votre tour, touchez un + doré pour construire une voie pour 5 $, sélectionnez une marchandise surlignée et choisissez son trajet, ou passez. Une livraison marquée par $ rapporte 5 $ et 1 point. Les numéros des voies correspondent aux propriétaires du tableau des scores. La liste indique la ville actuelle et la destination de chaque cube numéroté.",
       "tutorial_strings": {
-        "After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.": "Après quatre manches, le joueur avec le plus de points gagne : les livraisons plus 1 $ par tranche de 10 $ en espèces restantes.",
         "Bid for turn order, build track, and deliver goods to earn points.": "Enchérissez pour l'ordre du tour, construisez des voies et livrez des marchandises pour marquer des points.",
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "À chaque tour, les joueurs enchérissent à tour de rôle ; le plus offrant joue en premier et paie son enchère.",
         "How to play Age of Steam": "Comment jouer à Age of Steam",
-        "On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.": "À votre tour, construisez un tronçon de voie pour 5 $, livrez une marchandise le long de vos propres voies pour 5 $ et un point, ou passez."
+        "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Construisez une liaison pour 5 $, déplacez une marchandise sur une de vos liaisons, ou passez. Lorsqu’elle arrive à destination, vous gagnez 5 $ et 1 point.",
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Après quatre manches, le meilleur score gagne. Marquez 1 point par livraison et 1 point par tranche entière de 10 $ restants."
       },
       "client_strings": {
+        "bid_amount": "Votre enchère",
         "bid_button": "Enchérir {amount} $",
         "bid_note": "La plus haute enchère joue en premier et paie son enchère. Les égalités vont au premier siège.",
         "build_button": "Construire {link} ({cost} $)",
@@ -5179,22 +5448,42 @@
         "waiting_platform": "En attente de la plateforme…",
         "wins": "{name} gagne !",
         "your_move": "À vous de jouer, {name}.",
-        "bid_amount": "Votre enchère"
+        "final_scores": "Scores finaux",
+        "score_details": "{cash} $ · {score} livr. · {points} pts",
+        "bid_hint": "Le plus offrant paie et commence. En cas d’égalité, priorité au premier siège.",
+        "bid_paid": "{name} a payé {amount} $ pour commencer.",
+        "last_bid": "{name} a enchéri à {amount} $.",
+        "last_build": "{name} a construit {link} pour 5 $.",
+        "last_ship": "{name} a déplacé la marchandise {good} à {city}.",
+        "last_delivery": "{name} a livré le bien {good} à {city} (+5 $, +1 pt).",
+        "last_pass": "{name} a passé.",
+        "build_hint": "Touchez un + doré pour construire pour 5 $.",
+        "build_or_ship_hint": "Touchez un + doré (5 $) ou sélectionnez un bien surligné.",
+        "cargo_hint": "Sélectionnez un bien surligné ci-dessous ou passez.",
+        "pass_hint": "Aucune construction ni expédition possible. Passez pour continuer.",
+        "ship_hint": "Choisissez un trajet. $ marque une livraison rémunérée.",
+        "ship_to": "Déplacer nº {good} à {city}",
+        "deliver_to": "Livrer nº {good} à {city} (+5 $, +1 pt)",
+        "clear_good": "Désélectionner le bien",
+        "arrived_at": "Livré à {city}",
+        "cargo_route": "{cityA} → {cityB}",
+        "bid_value": "Enchère : {amount} $"
       }
     },
     "hi": {
       "display_name": "स्टीम का युग",
       "short_description": "बारी के क्रम के लिए बोली लगाएँ, 8 शहरों में रेल पटरी बनाएँ और अंक अर्जित करने के लिए सामान पहुँचाएँ, Age of Steam के इस सरलीकृत संस्करण में।",
       "game_logic_rules": "Age of Steam 2 से 4 खिलाड़ियों के लिए एक सरलीकृत रेलवे खेल है, जो क्लासिक बोर्ड गेम Age of Steam पर आधारित है। मानचित्र में 10 रेल खंडों से जुड़े 8 शहर हैं। आठ सामान के घन शहरों पर शुरू होते हैं, प्रति शहर एक; प्रत्येक घन लाल, नीला, हरा या पीला होता है, और प्रत्येक रंग एक शहर चाहता है: लाल सामान शिकागो जाता है, नीला पिट्सबर्ग, हरा सेंट लुइस और पीला मिल्वौकी। प्रत्येक खिलाड़ी $20 से शुरू करता है। खेल 4 दौर तक चलता है। प्रत्येक दौर बोली के चरण से शुरू होता है: खिलाड़ी सीट के क्रम में बोली लगाते हैं, और सबसे ऊँची बोली लगाने वाला पहले जाता है और अपनी बोली चुकाता है; बराबरी पर सबसे पहली सीट जाती है। फिर, उसी क्रम में, प्रत्येक खिलाड़ी ठीक एक क्रिया करता है: $5 में एक रेल खंड बनाएँ (पहला खंड कहीं भी, बाद के खंडों को उस शहर को छूना चाहिए जहाँ खिलाड़ी पहले से पहुँचता है), एक सामान पहुँचाएँ (अपनी पटरी पर एक सामान एक खंड आगे ले जाएँ; यदि वह उस शहर तक पहुँचता है जो उसके रंग को चाहिए, तो सामान पहुँच जाता है, खिलाड़ी $5 और 1 अंक अर्जित करता है), या पास करें। चार दौर के बाद खेल समाप्त हो जाता है। प्रत्येक खिलाड़ी का अंतिम स्कोर उसकी डिलीवरी और बचे हुए हर $10 नकद पर 1 अंक होता है। सबसे ज़्यादा स्कोर जीतता है। सभी जानकारी सार्वजनिक है; कोई छिपा हुआ हाथ नहीं है।",
-      "game_ui_rules": "10 रेल खंडों से जुड़े 8 शहरों का रेलवे मानचित्र, शहर के बिंदुओं के बीच रेखाओं के रूप में खींचा गया; बिछाई गई पटरी उसके मालिक के रंग में रंगी जाती है, और सामान के घन अपने शहरों पर रंगीन वर्गों के रूप में दिखाए जाते हैं। मानचित्र के नीचे, सामान की सूची प्रत्येक सामान का रंग, वर्तमान शहर और गंतव्य शहर दिखाती है। बोली के चरण में, उस राशि की बोली लगाने के लिए बोली बटन पर टैप करें या पास करने के लिए $0 की बोली लगाएँ; सबसे ऊँची बोली पहले जाती है और बोली चुकाती है। क्रिया के चरण में, $5 में पटरी बिछाने के लिए निर्माण बटन पर टैप करें, अपनी पटरी पर सामान ले जाने के लिए डिलीवरी बटन पर टैप करें, या पास करें। स्कोरबोर्ड प्रत्येक खिलाड़ी का नकद, डिलीवरी और अंतिम अंक दिखाता है।",
+      "game_ui_rules": "बोली की रकम भरकर बोली का बटन दबाएँ। नीलामी में छोड़ने के लिए $0 की बोली लगाएँ। अपनी बारी पर $5 में पटरी बनाने के लिए सुनहरा + दबाएँ, चिह्नित माल चुनकर उसकी अगली मंज़िल तय करें, या बारी छोड़ें। $ चिह्न वाली डिलीवरी से $5 और 1 अंक मिलता है। पटरियों की संख्या स्कोरबोर्ड पर उनके मालिकों से मेल खाती है। माल की सूची हर क्रमांकित घन का वर्तमान शहर और गंतव्य दिखाती है।",
       "tutorial_strings": {
-        "After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.": "चार दौर के बाद, सबसे ज़्यादा अंक वाला खिलाड़ी जीतता है: डिलीवरी के अंक और बचे हुए हर $10 नकद पर $1।",
         "Bid for turn order, build track, and deliver goods to earn points.": "बारी के क्रम के लिए बोली लगाएँ, रेल पटरी बनाएँ और अंक अर्जित करने के लिए सामान पहुँचाएँ।",
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "हर दौर में, खिलाड़ी बारी-बारी से बोली लगाते हैं; सबसे ऊँची बोली लगाने वाला पहले खेलता है और अपनी बोली चुकाता है।",
         "How to play Age of Steam": "Age of Steam कैसे खेलें",
-        "On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.": "अपनी बारी पर, $5 में एक रेल खंड बनाएँ, अपनी पटरी पर एक सामान पहुँचाकर $5 और एक अंक पाएँ, या पास करें।"
+        "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "$5 में एक रेल खंड बनाएँ, अपनी पटरी पर एक सामान एक खंड आगे बढ़ाएँ, या बारी छोड़ें। सामान अपनी मंज़िल पर पहुँचने पर आपको $5 और 1 अंक मिलता है।",
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "चार दौर के बाद सबसे ज़्यादा अंक वाला जीतता है। हर डिलीवरी और बचे हुए हर पूरे $10 पर 1 अंक मिलता है।"
       },
       "client_strings": {
+        "bid_amount": "आपकी बोली",
         "bid_button": "${amount} की बोली",
         "bid_note": "सबसे ऊँची बोली पहले जाती है और बोली चुकाती है। बराबरी पर सबसे पहली सीट जाती है।",
         "build_button": "{link} बनाएँ (${cost})",
@@ -5245,22 +5534,42 @@
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
         "wins": "{name} जीत गया!",
         "your_move": "आपकी बारी है, {name}।",
-        "bid_amount": "आपकी बोली"
+        "final_scores": "अंतिम स्कोर",
+        "score_details": "${cash} · {score} पहुँचाए · {points} अंक",
+        "bid_hint": "सबसे ऊँची बोली वाला भुगतान करके पहले खेलेगा। बराबरी पर पहली सीट जीतेगी।",
+        "bid_paid": "{name} ने पहले खेलने के लिए ${amount} दिए।",
+        "last_bid": "{name} ने ${amount} की बोली लगाई।",
+        "last_build": "{name} ने $5 में {link} बनाया।",
+        "last_ship": "{name} ने माल {good} को {city} पहुँचाया।",
+        "last_delivery": "{name} ने माल {good} को {city} में सौंपा (+$5, +1 अंक)।",
+        "last_pass": "{name} ने बारी छोड़ी।",
+        "build_hint": "$5 में पटरी बनाने के लिए सुनहरा + दबाएँ।",
+        "build_or_ship_hint": "सुनहरा + ($5) दबाएँ या नीचे चिह्नित माल चुनें।",
+        "cargo_hint": "नीचे चिह्नित माल चुनें या बारी छोड़ें।",
+        "pass_hint": "कोई पटरी या ढुलाई उपलब्ध नहीं। आगे बढ़ने के लिए बारी छोड़ें।",
+        "ship_hint": "ढुलाई चुनें। $ भुगतान वाली डिलीवरी दिखाता है।",
+        "ship_to": "माल {good} को {city} ले जाएँ",
+        "deliver_to": "माल {good} को {city} में सौंपें (+$5, +1 अंक)",
+        "clear_good": "माल का चयन हटाएँ",
+        "arrived_at": "{city} में सौंपा गया",
+        "cargo_route": "{cityA} → {cityB}",
+        "bid_value": "बोली ${amount}"
       }
     },
     "pt": {
       "display_name": "A Era do Vapor",
       "short_description": "Dê lances pela ordem do turno, construa trilhos por 8 cidades e entregue mercadorias para ganhar pontos nesta versão simplificada de Age of Steam.",
       "game_logic_rules": "Age of Steam é um jogo ferroviário simplificado para 2 a 4 jogadores, baseado no clássico jogo de tabuleiro Age of Steam. O mapa tem 8 cidades ligadas por 10 trechos de trilho. Oito cubos de mercadoria começam nas cidades, um por cidade; cada cubo é vermelho, azul, verde ou amarelo, e cada cor quer uma cidade: as mercadorias vermelhas vão para Chicago, as azuis para Pittsburgh, as verdes para St. Louis e as amarelas para Milwaukee. Cada jogador começa com $20. O jogo dura 4 rodadas. Cada rodada começa com uma fase de lances: os jogadores dão lances na ordem dos assentos, e quem der o maior lance joga primeiro e paga o lance; os empates vão para o primeiro assento. Depois, nessa ordem, cada jogador faz exatamente uma ação: construir um trecho de trilho por $5 (o primeiro trecho em qualquer lugar, os seguintes devem tocar uma cidade que o jogador já alcança), entregar uma mercadoria (mover uma mercadoria um trecho pela própria via; se ela chegar à cidade que sua cor quer, a mercadoria é entregue, o jogador ganha $5 e 1 ponto), ou passar. Após quatro rodadas o jogo termina. A pontuação final de cada jogador é suas entregas mais 1 ponto para cada $10 em dinheiro restante. Vence a maior pontuação. Todas as informações são públicas; não há mãos ocultas.",
-      "game_ui_rules": "Um mapa ferroviário de 8 cidades ligadas por 10 trechos de trilho, desenhados como linhas entre os pontos das cidades; o trilho construído é colorido conforme seu dono, e os cubos de mercadoria são mostrados como quadrados coloridos em suas cidades. Abaixo do mapa, a lista de mercadorias mostra a cor, a cidade atual e a cidade de destino de cada mercadoria. Em uma fase de lances, toque em um botão de lance para dar aquele valor ou dê lance de $0 para passar; quem der o maior lance joga primeiro e paga o lance. Em uma fase de ação, toque em um botão de construção para colocar trilho por $5, um botão de entrega para mover uma mercadoria pela sua própria via, ou Passar. O placar mostra o dinheiro, as entregas e os pontos finais de cada jogador.",
+      "game_ui_rules": "Digite um lance e toque em Dar lance. Dê um lance de $0 para passar no leilão. Na sua vez, toque em um + dourado para construir por $5, escolha uma carga destacada e para onde movê-la ou toque em Passar. Uma entrega marcada com $ rende $5 e 1 ponto. Os números nas vias indicam os proprietários no placar. A lista indica a cidade atual e o destino de cada cubo numerado.",
       "tutorial_strings": {
-        "After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.": "Após quatro rodadas, vence o jogador com mais pontos: entregas mais $1 para cada $10 em dinheiro restante.",
         "Bid for turn order, build track, and deliver goods to earn points.": "Dê lances pela ordem do turno, construa trilhos e entregue mercadorias para ganhar pontos.",
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "A cada rodada, os jogadores dão lances por vez; quem der o maior lance joga primeiro e paga o lance.",
         "How to play Age of Steam": "Como jogar Age of Steam",
-        "On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.": "No seu turno, construa um trecho de trilho por $5, entregue uma mercadoria pela sua própria via por $5 e um ponto, ou passe."
+        "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "Construa um trecho por $5, mova uma carga por um trecho da sua própria via ou passe. Você ganha $5 e 1 ponto quando a carga chega ao destino.",
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "Depois de quatro rodadas, vence a maior pontuação. Marque 1 ponto por entrega e 1 ponto a cada $10 completos que sobrarem."
       },
       "client_strings": {
+        "bid_amount": "Seu lance",
         "bid_button": "Dar lance de ${amount}",
         "bid_note": "O maior lance joga primeiro e paga o lance. Empates vão para o primeiro assento.",
         "build_button": "Construir {link} (${cost})",
@@ -5311,22 +5620,42 @@
         "waiting_platform": "Aguardando a plataforma…",
         "wins": "{name} vence!",
         "your_move": "Sua vez, {name}.",
-        "bid_amount": "Seu lance"
+        "final_scores": "Pontuações finais",
+        "score_details": "${cash} · {score} entreg. · {points} pts",
+        "bid_hint": "O maior lance paga e começa. Em empate, vale a ordem dos assentos.",
+        "bid_paid": "{name} pagou ${amount} para começar.",
+        "last_bid": "{name} deu um lance de ${amount}.",
+        "last_build": "{name} construiu {link} por $5.",
+        "last_ship": "{name} moveu a carga {good} para {city}.",
+        "last_delivery": "{name} entregou a carga {good} em {city} (+$5, +1 pt).",
+        "last_pass": "{name} passou.",
+        "build_hint": "Toque em um + dourado para construir por $5.",
+        "build_or_ship_hint": "Toque em um + dourado ($5) ou escolha uma carga destacada.",
+        "cargo_hint": "Escolha uma carga destacada abaixo ou passe.",
+        "pass_hint": "Sem construção ou transporte disponível. Passe para continuar.",
+        "ship_hint": "Escolha um transporte. $ indica uma entrega que paga.",
+        "ship_to": "Mover nº {good} para {city}",
+        "deliver_to": "Entregar nº {good} em {city} (+$5, +1 pt)",
+        "clear_good": "Limpar seleção de carga",
+        "arrived_at": "Entregue em {city}",
+        "cargo_route": "{cityA} → {cityB}",
+        "bid_value": "Lance: ${amount}"
       }
     },
     "zh": {
       "display_name": "蒸汽时代",
       "short_description": "竞标行动顺序，在 8 座城市间修建铁路并运送货物得分，尽在这款简化的《蒸汽时代》。",
       "game_logic_rules": "《蒸汽时代》是一款 2 至 4 名玩家的简化铁路游戏，改编自经典桌游《蒸汽时代》。地图上有 8 座城市，由 10 段铁路连接。8 个货物方块开局时分布在各城市，每城一个；每个方块为红色、蓝色、绿色或黄色，每种颜色对应一个目的地城市：红色货物去芝加哥，蓝色货物去匹兹堡，绿色货物去圣路易斯，黄色货物去密尔沃基。每位玩家开局拥有 20 美元。游戏共进行 4 轮。每轮以竞标阶段开始：玩家按座位顺序出价，出价最高者先行动并支付出价；平局时由座位靠前者先行。然后按该顺序，每位玩家恰好执行一个行动：修建一段铁路（5 美元；第一段可修在任意位置，之后的路段必须连接玩家已到达的城市）、运送一件货物（沿自己拥有的铁路移动一件货物一段路；若到达其颜色对应的城市，则货物送达，玩家获得 5 美元和 1 分），或跳过。四轮结束后游戏结束。每位玩家的最终得分为运送次数加上每剩余 10 美元现金得 1 分。得分最高者获胜。所有信息均为公开，没有隐藏手牌。",
-      "game_ui_rules": "一张由 10 段铁路连接 8 座城市的铁路地图，铁路画为城市圆点之间的连线；已修建的铁路按所有者着色，货物方块以彩色方块显示在其所在城市上。地图下方是货物列表，显示每件货物的颜色、当前城市和目的地城市。在竞标阶段，点击出价按钮出相应金额，或出价 0 美元跳过；出价最高者先行动并支付出价。在行动阶段，点击修建按钮花费 5 美元铺设铁路，点击运送按钮沿自己的铁路移动一件货物，或点击跳过。记分板显示每位玩家的现金、运送次数和最终得分。",
+      "game_ui_rules": "输入金额并点击出价。出价 $0 表示放弃竞价。行动时，可点击地图上的金色 + 花费 $5 铺轨，选择高亮货物并选择下一站，或点击跳过。标有 $ 的交付会奖励 $5 和 1 分。已铺轨道上的数字对应计分板中的所有者。货物清单按号码显示每个方块的当前位置和目的地。",
       "tutorial_strings": {
-        "After four rounds, the player with the most points wins: deliveries plus $1 for every $10 of cash left.": "四轮结束后，得分最高者获胜：运送次数加上每剩余 10 美元现金得 1 分。",
         "Bid for turn order, build track, and deliver goods to earn points.": "竞标行动顺序，修建铁路并运送货物得分。",
         "Each round, players bid in turn; the highest bidder goes first and pays the bid.": "每轮玩家依次出价；出价最高者先行动并支付出价。",
         "How to play Age of Steam": "如何玩《蒸汽时代》",
-        "On your turn, build one track link for $5, deliver one good along your own track for $5 and a point, or pass.": "轮到你时，修建一段铁路（5 美元）、沿自己的铁路运送一件货物（获得 5 美元和 1 分），或跳过。"
+        "Build one link for $5, move one good one link along your own track, or pass. A good earns you $5 and 1 point when it reaches its destination.": "花费 5 美元修建一段铁路，沿自己的铁路移动一件货物一站，或跳过。货物抵达目的地时，你获得 5 美元和 1 分。",
+        "After four rounds, the highest score wins. Score 1 point per delivery and 1 point for every full $10 you have left.": "四轮后得分最高者获胜。每次完成交付得 1 分，剩余现金每满 10 美元再得 1 分。"
       },
       "client_strings": {
+        "bid_amount": "你的出价",
         "bid_button": "出价 ${amount}",
         "bid_note": "出价最高者先行动并支付出价。平局时由座位靠前者先行。",
         "build_button": "修建{link}（${cost}）",
@@ -5377,335 +5706,221 @@
         "waiting_platform": "正在等待平台…",
         "wins": "{name}获胜！",
         "your_move": "轮到你了，{name}。",
-        "bid_amount": "你的出价"
+        "final_scores": "最终得分",
+        "score_details": "${cash} · 已交付 {score} · {points} 分",
+        "bid_hint": "最高出价者付款并先行动。同价时座位顺序靠前者优先。",
+        "bid_paid": "{name} 支付 ${amount} 并先行动。",
+        "last_bid": "{name} 出价 ${amount}。",
+        "last_build": "{name} 花费 $5 修建了 {link}。",
+        "last_ship": "{name} 将货物 {good} 运至 {city}。",
+        "last_delivery": "{name} 将货物 {good} 交付至 {city}（+$5，+1 分）。",
+        "last_pass": "{name} 跳过了行动。",
+        "build_hint": "点击金色 +，花费 $5 铺设轨道。",
+        "build_or_ship_hint": "点击金色 +（$5）或选择下方高亮的货物。",
+        "cargo_hint": "选择下方高亮的货物或跳过行动。",
+        "pass_hint": "无法铺轨或运货。跳过以继续。",
+        "ship_hint": "选择运输路线。$ 表示有奖励的交付。",
+        "ship_to": "将 {good} 号货物运至 {city}",
+        "deliver_to": "将 {good} 号货物交付至 {city}（+$5，+1 分）",
+        "clear_good": "取消选择货物",
+        "arrived_at": "已交付至 {city}",
+        "cargo_route": "{cityA} → {cityB}",
+        "bid_value": "出价 ${amount}"
       }
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-age_of_steam",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 680,
-      "height": 761
-    },
     "boards": [
       {
+        "color": "#374448",
+        "height": 667,
         "id": "main",
         "kind": "free",
+        "line_color": "#374448",
+        "width": 600,
         "x": 0,
-        "y": 0,
-        "width": 680,
-        "height": 761,
-        "color": "#374448",
-        "line_color": "#374448"
+        "y": 0
       },
       {
+        "color": "#4d625d",
+        "height": 238,
         "id": "field",
         "kind": "zone",
-        "x": 13,
-        "y": 185,
-        "width": 654,
-        "height": 450,
-        "color": "#4d625d",
-        "line_color": "#a09079"
+        "line_color": "#a09079",
+        "width": 584,
+        "x": 8,
+        "y": 248
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
       "town": {
-        "shape": "rect",
-        "width": 74,
-        "height": 57,
-        "color": "#b1a18a",
+        "color": "#efe0bd",
         "font_size": 18,
-        "text_color": "#2c3544"
-      },
-      "town_hot": {
-        "shape": "rect",
-        "width": 76,
-        "height": 60,
-        "color": "#a6d3b8",
-        "font_size": 20,
-        "text_color": "#2c3544"
-      },
-      "town_selected": {
-        "shape": "rect",
-        "width": 76,
-        "height": 60,
-        "color": "#e8c67d",
-        "font_size": 20,
-        "text_color": "#2c3544"
+        "height": 14,
+        "shape": "circle",
+        "text_color": "#2c3544",
+        "width": 14
       },
       "edge_hot": {
+        "color": "#ffdc8c",
+        "font_size": 20,
+        "height": 31,
         "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#dfcb94",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "grass_light": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#9ba97a",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "grass_dark": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#83946e",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "ridge": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#c3a48c",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "stream": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#8eafc3",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "rail_open": {
-        "shape": "rect",
-        "width": 42,
-        "height": 4,
-        "color": "#dbe8b2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "auction": {
-        "shape": "rect",
-        "width": 322,
-        "height": 227,
-        "color": "#ddd0b0",
-        "font_size": 64,
-        "text_color": "#2c3544"
-      },
-      "civic": {
-        "shape": "rect",
-        "width": 116,
-        "height": 133,
-        "color": "#d7c9b6",
-        "font_size": 30,
-        "text_color": "#2c3544"
-      },
-      "civic_hot": {
-        "shape": "rect",
-        "width": 116,
-        "height": 133,
-        "color": "#a6c8af",
-        "font_size": 30,
-        "text_color": "#2c3544"
-      },
-      "player_0": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#a8c5e8",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_1": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#e7a9a1",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_2": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#edce88",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_3": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#a4ccb2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_4": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#c9acdd",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_5": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#e5b08d",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_0": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#a8c5e8",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_1": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#e7a9a1",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_2": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#edce88",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_3": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#a4ccb2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_4": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#c9acdd",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_5": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#e5b08d",
-        "font_size": 15,
-        "text_color": "#2c3544"
+        "text_color": "#2c3544",
+        "width": 31
       },
       "cargo_0": {
-        "shape": "rect",
-        "width": 22,
+        "color": "#fa9b95",
+        "font_size": 16,
         "height": 22,
-        "color": "#a8c5e8",
-        "font_size": 13,
-        "text_color": "#2c3544"
+        "shape": "rect",
+        "text_color": "#2c3544",
+        "width": 22
       },
       "cargo_1": {
-        "shape": "rect",
-        "width": 22,
+        "color": "#99c8ff",
+        "font_size": 16,
         "height": 22,
-        "color": "#e7a9a1",
-        "font_size": 13,
-        "text_color": "#2c3544"
+        "shape": "rect",
+        "text_color": "#2c3544",
+        "width": 22
       },
       "cargo_2": {
-        "shape": "rect",
-        "width": 22,
+        "color": "#a6dea2",
+        "font_size": 16,
         "height": 22,
-        "color": "#edce88",
-        "font_size": 13,
-        "text_color": "#2c3544"
+        "shape": "rect",
+        "text_color": "#2c3544",
+        "width": 22
       },
       "cargo_3": {
-        "shape": "rect",
-        "width": 22,
+        "color": "#ffe07d",
+        "font_size": 16,
         "height": 22,
+        "shape": "rect",
+        "text_color": "#2c3544",
+        "width": 22
+      },
+      "player_0": {
+        "color": "#a8c5e8",
+        "font_size": 15,
+        "height": 26,
+        "shape": "circle",
+        "text_color": "#2c3544",
+        "width": 26
+      },
+      "player_1": {
+        "color": "#e7a9a1",
+        "font_size": 15,
+        "height": 26,
+        "shape": "circle",
+        "text_color": "#2c3544",
+        "width": 26
+      },
+      "player_2": {
+        "color": "#edce88",
+        "font_size": 15,
+        "height": 26,
+        "shape": "circle",
+        "text_color": "#2c3544",
+        "width": 26
+      },
+      "player_3": {
         "color": "#a4ccb2",
-        "font_size": 13,
-        "text_color": "#2c3544"
+        "font_size": 15,
+        "height": 26,
+        "shape": "circle",
+        "text_color": "#2c3544",
+        "width": 26
       },
-      "cargo_4": {
+      "good_hot": {
         "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#c9acdd",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_5": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#e5b08d",
-        "font_size": 13,
-        "text_color": "#2c3544"
+        "width": 268,
+        "height": 31,
+        "color": "#101c1d00",
+        "border_color": "#ddc37e"
       }
     },
     "strings": {
-      "title": "Age of Steam",
-      "waiting_platform": "Waiting for the platform…",
-      "replay": "Viewing move {index} of {total} · read only",
-      "wins": "{name} wins!",
-      "tie": "It's a tie.",
-      "over": "The match is over.",
-      "your_move": "Your move, {name}.",
-      "waiting_for": "Waiting for {names}.",
-      "player_label": "Player {seat}",
-      "phase_bid": "Round {round} of 4: bid for turn order.",
-      "phase_act": "Round {round} of 4: {name} acts.",
+      "bid_amount": "Your bid",
       "bid_button": "Bid ${amount}",
-      "build_button": "Build {link} (${cost})",
-      "deliver_button": "Deliver {good} via {link}",
-      "pass_button": "Pass",
-      "goods_label": "Goods",
-      "good_line": "{good}: {color} good at {city}, wants {dest}",
-      "good_delivered": "{good}: {color} good delivered",
-      "good_label": "Good {number}",
-      "link_label": "{cityA} – {cityB}",
-      "links_label": "Track",
-      "link_owned": "{link}: owned by {name}",
-      "link_open": "{link}: open",
-      "map_label": "Railway map",
-      "players_label": "Players",
-      "score_line": "{name}: ${cash}, {score} deliveries, {final} points",
       "bid_note": "Highest bid goes first and pays the bid. Ties go to the earliest seat.",
+      "build_button": "Build {link} (${cost})",
       "city_chicago": "Chicago",
-      "city_detroit": "Detroit",
-      "city_cleveland": "Cleveland",
-      "city_pittsburgh": "Pittsburgh",
       "city_cincinnati": "Cincinnati",
-      "city_stlouis": "St. Louis",
+      "city_cleveland": "Cleveland",
+      "city_detroit": "Detroit",
       "city_milwaukee": "Milwaukee",
+      "city_pittsburgh": "Pittsburgh",
+      "city_stlouis": "St. Louis",
       "city_toledo": "Toledo",
-      "color_red": "Red",
       "color_blue": "Blue",
       "color_green": "Green",
+      "color_red": "Red",
       "color_yellow": "Yellow",
-      "server_the_game_is_over": "the game is over",
+      "deliver_button": "Deliver {good} via {link}",
+      "good_delivered": "{good}: {color} good delivered",
+      "good_label": "Good {number}",
+      "good_line": "{good}: {color} good at {city}, wants {dest}",
+      "goods_label": "Goods",
+      "link_label": "{cityA} – {cityB}",
+      "link_open": "{link}: open",
+      "link_owned": "{link}: owned by {name}",
+      "links_label": "Track",
+      "map_label": "Railway map",
+      "over": "The match is over.",
+      "pass_button": "Pass",
+      "phase_act": "Round {round} of 4: {name} acts.",
+      "phase_bid": "Round {round} of 4: bid for turn order.",
+      "player_label": "Player {seat}",
+      "players_label": "Players",
+      "replay": "Viewing move {index} of {total} · read only",
+      "score_line": "{name}: ${cash}, {score} deliveries, {final} points",
       "server_send_a_valid_move": "send a valid move",
-      "server_you_are_not_in_this_match": "you are not in this match",
-      "server_that_move_is_not_allowed": "that move is not allowed",
-      "server_you_cannot_afford_that_bid": "you cannot afford that bid",
-      "server_you_cannot_afford_that_link": "you cannot afford that link",
+      "server_that_good_is_already_delivered": "that good is already delivered",
+      "server_that_good_is_not_on_that_link": "that good is not on that link",
       "server_that_link_is_already_laid": "that link is already laid",
       "server_that_link_is_not_connected_to_your_network": "that link is not connected to your network",
       "server_that_link_is_not_your_track": "that link is not your track",
-      "server_that_good_is_already_delivered": "that good is already delivered",
-      "server_that_good_is_not_on_that_link": "that good is not on that link",
-      "bid_amount": "Your bid"
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "server_the_game_is_over": "the game is over",
+      "server_you_are_not_in_this_match": "you are not in this match",
+      "server_you_cannot_afford_that_bid": "you cannot afford that bid",
+      "server_you_cannot_afford_that_link": "you cannot afford that link",
+      "tie": "It's a tie.",
+      "title": "Age of Steam",
+      "waiting_for": "Waiting for {names}.",
+      "waiting_platform": "Waiting for the platform…",
+      "wins": "{name} wins!",
+      "your_move": "Your move, {name}.",
+      "final_scores": "Final scores",
+      "score_details": "${cash} · {score} shipped · {points} pts",
+      "bid_hint": "Highest bid pays and goes first. Earliest seat wins ties.",
+      "bid_paid": "{name} paid ${amount} to go first.",
+      "last_bid": "{name} bid ${amount}.",
+      "last_build": "{name} built {link} for $5.",
+      "last_ship": "{name} moved good {good} to {city}.",
+      "last_delivery": "{name} delivered #{good} to {city} (+$5, +1 pt).",
+      "last_pass": "{name} passed.",
+      "build_hint": "Tap a gold + to build track for $5.",
+      "build_or_ship_hint": "Tap a gold + ($5) or select highlighted cargo below.",
+      "cargo_hint": "Select highlighted cargo below, or pass.",
+      "pass_hint": "No track or shipment is available. Pass to continue.",
+      "ship_hint": "Choose a shipment. $ marks a paying delivery.",
+      "ship_to": "Move #{good} to {city}",
+      "deliver_to": "Deliver #{good} to {city} (+$5, +1 pt)",
+      "clear_good": "Clear cargo selection",
+      "arrived_at": "Delivered to {city}",
+      "cargo_route": "{cityA} → {cityB}",
+      "bid_value": "Bid ${amount}"
     },
-    "ui_code": "const BOARD = {\"kind\": \"age_of_steam\", \"colors\": [\"#a8c5e8\", \"#e7a9a1\", \"#edce88\", \"#a4ccb2\", \"#c9acdd\", \"#e5b08d\"], \"nodes\": [\"city_chicago\", \"city_detroit\", \"city_cleveland\", \"city_pittsburgh\", \"city_cincinnati\", \"city_stlouis\", \"city_milwaukee\", \"city_toledo\"], \"coords\": [[105, 283], [273, 277], [465, 230], [562, 377], [550, 554], [356, 510], [136, 516], [277, 392]], \"edges\": [[0, 7], [7, 1], [1, 2], [2, 3], [3, 4], [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]]};\nconst WORDS = {\"title\": \"Age of Steam\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"Player {seat}\", \"phase_bid\": \"Round {round} of 4: bid for turn order.\", \"phase_act\": \"Round {round} of 4: {name} acts.\", \"bid_button\": \"Bid ${amount}\", \"build_button\": \"Build {link} (${cost})\", \"deliver_button\": \"Deliver {good} via {link}\", \"pass_button\": \"Pass\", \"goods_label\": \"Goods\", \"good_line\": \"{good}: {color} good at {city}, wants {dest}\", \"good_delivered\": \"{good}: {color} good delivered\", \"good_label\": \"Good {number}\", \"link_label\": \"{cityA} – {cityB}\", \"links_label\": \"Track\", \"link_owned\": \"{link}: owned by {name}\", \"link_open\": \"{link}: open\", \"map_label\": \"Railway map\", \"players_label\": \"Players\", \"score_line\": \"{name}: ${cash}, {score} deliveries, {final} points\", \"bid_note\": \"Highest bid goes first and pays the bid. Ties go to the earliest seat.\", \"city_chicago\": \"Chicago\", \"city_detroit\": \"Detroit\", \"city_cleveland\": \"Cleveland\", \"city_pittsburgh\": \"Pittsburgh\", \"city_cincinnati\": \"Cincinnati\", \"city_stlouis\": \"St. Louis\", \"city_milwaukee\": \"Milwaukee\", \"city_toledo\": \"Toledo\", \"color_red\": \"Red\", \"color_blue\": \"Blue\", \"color_green\": \"Green\", \"color_yellow\": \"Yellow\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_move\": \"send a valid move\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_cannot_afford_that_bid\": \"you cannot afford that bid\", \"server_you_cannot_afford_that_link\": \"you cannot afford that link\", \"server_that_link_is_already_laid\": \"that link is already laid\", \"server_that_link_is_not_connected_to_your_network\": \"that link is not connected to your network\", \"server_that_link_is_not_your_track\": \"that link is not your track\", \"server_that_good_is_already_delivered\": \"that good is already delivered\", \"server_that_good_is_not_on_that_link\": \"that good is not on that link\", \"bid_amount\": \"Your bid\"};\n\nconst MARK=['◆','●','▲','■','✦','✚'];\nconst MAT=['⛏','⚒','▧','⚓'];\nconst CURES=['red','blue','yellow','black'];\n\nfunction atlas(ctx) {\n  const {kind,v,t,names,actor,active,tap,local,label,piece,hit,button,scene}=ctx;\n  const coords=BOARD.coords,nodes=BOARD.nodes.map(key=>t(key));\n  const options=active?v.board_options:[];\n  const steam=kind==='age_of_steam',brass=kind==='brass_lancashire',railway=kind==='railway_1830';\n  const empire=kind==='imperial',health=kind==='pandemic_legacy';\n  const selecting=/^market_select_(\\d+)$/.exec(tap);\n  if(active&&selecting)local.slot=local.slot===+selecting[1]?null:+selecting[1];\n  if(tap==='market_reset')local.slot=null;\n  const links=v.links??[];\n  const title=steam||railway?t('phase_'+v.phase):brass?t('moves_info',{moves:v.moves,total:v.movesTotal}):\n    empire?t('phase_line',{round:v.round}):t('actions_left',{count:4-v.actions});\n  label('market_phase',title,23,102,20);\n  for(const [i,name] of names.entries()){\n    const n=steam?v.finalScore[i]:brass?v.points[i]:health?v.positions[i]+1:v.wealth[i];\n    const money=health?'':(v.cash??v.coins)[i];\n    label('account_'+i,MARK[i]+' '+name+' · '+n+(money===''?'':'  /  '+money),\n      23+i%2*327,137+Math.floor(i/2)*27,15);\n  }\n  const linksMoves=options.filter(m=>m.action==='link'||m.action==='lay'||steam&&m.action==='build');\n  const stock=options.filter(m=>m.action==='deliver');\n  const destinations=options.filter(m=>m.action==='move');\n  const starts=new Set(destinations.map(m=>m.from));\n  for(const [i,[a,b]] of BOARD.edges.entries()){\n    const [x1,y1]=coords[a],[x2,y2]=coords[b],x=(x1+x2)/2,y=(y1+y2)/2;\n    const controlled=links[i]>=0;\n    const move=linksMoves.find(m=>(m.edge??m.link)===i);\n    const transit=stock.find(m=>m.good===local.slot&&m.link===i);\n    const hot=Boolean(move||transit);\n    scene.paths.push({id:'route_'+i,points:[{x:x1,y:y1},{x:x2,y:y2}],\n      color:controlled?BOARD.colors[links[i]]:hot?'#d8e6b1':'#829c97',width:controlled?8:hot?5:3});\n    if(hot){\n      piece('rail_button_'+i,'edge_hot',x,y,transit?'⇢':'+');\n      hit(transit?'ship_'+i:'route_'+(move.action==='link'?'edge':move.action)+'_'+i,x,y,39,38,nodes[a]+' · '+nodes[b],transit??move);\n    }\n  }\n  for(const [i,[x,y]] of coords.entries()){\n    const m=health?destinations.find(m=>m.to===i):empire?destinations.find(m=>m.from===local.slot&&m.to===i):null;\n    const selectable=brass&&options.some(m=>m.action==='build'&&m.town===i)||empire&&starts.has(i);\n    piece('city_'+i,m||selectable?'town_hot':local.slot===i?'town_selected':'town',x,y);\n    label('name_'+i,Array.from(nodes[i]).slice(0,20).join(''),x-44,y+38,14);\n    if(m)hit('to_'+i,x,y,74,61,nodes[i],m);\n    else if(selectable)hit('market_select_'+i,x,y,74,61,nodes[i]);\n    if(steam){\n      const goods=v.goodCity.flatMap((at,g)=>at===i&&!v.goodDelivered[g]?[g]:[]);\n      goods.forEach((g,j)=>{\n        const px=x+(j-(goods.length-1)/2)*22;\n        piece('good_'+g,'cargo_'+v.goodColour[g],px,y,String(g+1));\n      });\n    }\n    if(brass)for(let j=0;j<2;j++){\n      const index=i*2+j;\n      if(v.slotOwner[index]>=0)piece('industry_'+index,'player_'+v.slotOwner[index],x-14+j*28,y,MAT[v.slotKind[index]]);\n    }\n    if(empire&&v.owner[i]>=0)piece('army_'+i,'player_'+v.owner[i],x,y,String(v.count[i]));\n    if(health){\n      const occupants=v.positions.flatMap((at,seat)=>at===i?[seat]:[]);\n      occupants.forEach((seat,j)=>piece('worker_'+seat,'player_'+seat,x+(j-(occupants.length-1)/2)*17,y+14,String(seat+1)));\n      piece('infection_'+i,'cargo_'+BOARD.diseases[i],x,y-11,String(v.cubes[i]));\n    }\n  }\n  if(steam){\n    for(const [g,dest] of v.goodDest.entries()){\n      if(v.goodDelivered[g])continue;\n      const description=(g+1)+' · '+nodes[v.goodCity[g]]+' ⇢ '+nodes[dest];\n      label('good_line_'+g,description,24+(g%2)*327,645+Math.floor(g/2)*23,15);\n      if(stock.some(m=>m.good===g))button('market_select_'+g,t('deliver_button',{good:g+1,link:description})+' · '+description);\n    }\n  }\n  if(railway)BOARD.companies.forEach((key,i)=>{\n    const short=t(key);\n    label('corporation_'+i,short+' · '+v.prices[i]+'  /  '+(v.treasury[i]<0?'—':v.treasury[i]),24+i*164,655,16);\n    label('shares_'+i,names.map((_,seat)=>String(v.shares[seat][i])).join(' · '),24+i*164,682,15);\n  });\n  if(empire)BOARD.companies.forEach((key,i)=>{\n    label('corporation_'+i,t(key)+' · '+v.treasury[i],24+(i%2)*327,644+Math.floor(i/2)*43,17);\n    if(v.controllers[i]>=0)label('chief_'+i,names[v.controllers[i]],24+(i%2)*327,665+Math.floor(i/2)*43,14);\n  });\n  if(brass)BOARD.industry.forEach((key,i)=>label('stock_'+i,MAT[i]+' '+t(key)+' · '+v.supply[i],24+i*164,654,15));\n  if(health){\n    label('outbreaks',t('outbreaks',{count:v.outbreaks}),24,645,18);\n    label('cards_left',t('draw_left',{count:v.drawLeft})+' · '+t('inf_left',{count:v.infLeft}),324,645,15);\n    CURES.forEach((name,i)=>label('cure_'+i,t('disease_'+name)+' '+(v.cured[i]?'✓':'–'),24+i*165,683,16));\n    label('hand',t('hand_label')+' · '+v.hand.slice(0,8).map(c=>nodes[c]).join(' / '),24,724,16);\n  }\n  if(!active)return;\n  if(local.slot!=null)button('market_reset','×');\n  for(const m of options){\n    if(linksMoves.includes(m)||m.action==='deliver'||m.action==='move')continue;\n    if(m.action==='build'&&brass){\n      if(m.town!==local.slot)continue;\n      const name=t(BOARD.industry[m.industry])+' · '+(m.slot+1);\n      button('build_'+m.town+'_'+m.slot+'_'+m.industry,name,m);\n    }else if(m.action==='buy'&&railway)button('buy_'+m.company,t('buy_button',{company:t(BOARD.companies[m.company])}),m);\n    else if(m.action==='buy'&&empire)button('buy_'+m.power+'_'+m.bond,\n      t('buy_button',{power:t(BOARD.companies[m.power]),value:BOARD.bonds[m.bond],cost:BOARD.bonds[m.bond]}),m);\n    else if(empire&&m.power!=null)button(m.action+'_'+m.power,\n      t(m.action+'_button',{power:t(BOARD.companies[m.power])}),m);\n    else if(health&&m.action==='cure')button('cure_'+m.disease,t('cure_label',{disease:t('disease_'+CURES[m.disease])}),m);\n    else if(m.action!=='bid')button(m.action,t(m.action+'_button'),m);\n  }\n}\n\nfunction frontier({v,t,names,active,label,piece,hit,button}){\n  const xy=i=>[43+(i%15)*42,228+Math.floor(i/15)*42];\n  const cities=BOARD.cities.flat();\n  const playable=new Set(active?v.legal:[]);\n  label('round',t('meta',{round:v.round,points:v.points_left,track:v.track_left,threshold:v.threshold}),24,104,19);\n  names.forEach((name,i)=>label('standing_'+i,MARK[i]+' '+name+' · '+v.scores[i],\n    24+i%3*216,146+Math.floor(i/3)*24,16));\n  BOARD.rows.forEach((row,r)=>[...row].forEach((terrain,c)=>{\n    if(terrain===' ')return;\n    const i=r*15+c,[x,y]=xy(i),mine=v.my_cities.some(id=>cities[id]===i);\n    const type=terrain==='^'?'ridge':terrain==='~'?'stream':r%2?'grass_light':'grass_dark';\n    piece('site_'+i,mine?'town_hot':type,x,y,mine?'◆':terrain==='^'?'∧':terrain==='~'?'≋':undefined);\n    if(active&&v.phase==='start')hit('start_'+i,x,y,36,36,String(r+1)+' / '+String(c+1),{start:i});\n  }));\n  const built=new Map(v.track);\n  BOARD.edges.forEach(([a,b,cost],i)=>{\n    if(!built.has(i)&&!playable.has(i))return;\n    const [x,y]=xy(a),[u,w]=xy(b),cx=(x+u)/2,cy=(y+w)/2;\n    piece('track_'+i,built.has(i)?'rail_'+built.get(i):'rail_open',cx,cy,undefined,Math.atan2(w-y,u-x)*180/Math.PI,\n      Math.hypot(u-x,w-y)/42);\n    if(playable.has(i)){\n      piece('track_point_'+i,'edge_hot',cx,cy,String(cost));\n      hit('edge_'+i,cx,cy,25,25,t('build',{cost,from:a,to:b}),{edge:i});\n    }\n  });\n  v.starts.forEach((n,i)=>{\n    if(n==null)return;\n    const [x,y]=xy(n);\n    piece('start_marker_'+i,'player_'+i,x+(i-2)*6,y-8,String(i+1));\n  });\n  if(v.my_cities.length)label('objectives',t('your_cities')+' · '+v.my_cities.map(n=>{\n    const region='YROBG'[Math.floor(n/7)];\n    return t('region_'+region)+' '+(n%7+1)+(v.connected.includes(n)?' ✓':'');\n  }).join(' / '),24,697,16);\n  if(active&&v.phase==='build'&&(v.built>0||!v.legal.length))button('end',t('end_turn'),{end:true});\n}\n\nfunction civics({kind,v,t,names,active,label,piece,hit,button}){\n  const florence=kind==='princes_of_florence';\n  if(florence){\n    label('round',t('round_label',{round:v.round,total:8,n:v.round}),24,101,20);\n    piece('auction','auction',338,303,'◆');\n    label('item',t('item_'+v.item),237,193,23,'#283940');\n    label('high_bid',v.bidder<0?t('no_bid'):t('current_bid',{bid:v.bid,amount:v.bid})+' · '+names[v.bidder],24,438,21);\n    for(const [i,name] of names.entries()){\n      const x=24+i%2*325,y=488+Math.floor(i/2)*72;\n      label('estate_'+i,MARK[i]+' '+name+' · '+v.florins[i]+'  /  '+v.points[i],x,y,17,v.passed[i]?'#b4aca6':'#fce3b7');\n      label('items_'+i,v.estates[i].slice(-4).map(key=>t('item_'+key)).join(' / ')||t('estate_empty'),x,y+28,14);\n    }\n    if(active)button('pass',t('pass_button'),{action:'pass',amount:0});\n    return;\n  }\n  label('age',t('age_line',{age:v.age,turn:v.turnsInAge,turns:v.turnsInAge}),24,102,22);\n  const income=v.food.map((f,i)=>[f,v.stone[i],v.scores[i]]);\n  for(const [i,[food,stone,score]] of income.entries()){\n    label('culture_'+i,MARK[i]+' '+names[i]+' ·  ◒ '+food+'   ◆ '+stone+'   ★ '+score,\n      24+i%2*327,144+Math.floor(i/2)*31,17);\n  }\n  const face=v.row;\n  const legal=active?v.board_options:[];\n  face.forEach((id,i)=>{\n    const x=83+i%5*129,y=307+Math.floor(i/5)*162;\n    const move=legal.find(m=>m.action==='take'&&m.card===id);\n    piece('civic_'+id,move?'civic_hot':'civic',x,y,MAT[id%4]);\n    label('civic_name_'+id,t(BOARD.cards[id]),x-52,y-49,15,'#273b43');\n    label('civic_cost_'+id,'◒ '+BOARD.food[id]+'   ◆ '+BOARD.stone[id],x-42,y+25,17,'#273b43');\n    label('civic_vp_'+id,'★ '+BOARD.points[id],x-25,y+47,17,'#273b43');\n    if(move)hit('take_'+id,x,y,118,126,t(BOARD.cards[id]),move);\n  });\n  label('tableau',t('row_label'),24,217,18);\n  names.forEach((name,i)=>{\n    const cards=v.taken[i].slice(-5).map(id=>t(BOARD.cards[id]));\n    if(cards.length)label('history_'+i,name+' · '+cards.join(' / '),24,650+i*22,14);\n  });\n  legal.filter(m=>m.action!=='take').forEach(m=>button(m.action,t(m.action+'_button'),m));\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const names=state.players.map(p=>Array.from(p.name).slice(0,13).join(''));\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,arg)=>args[arg]??'');\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,slot:null,amount:null};\n    const scene={pieces:[],targets:[],controls:[],labels:[],paths:[]},moves=new Map();\n    const label=(id,text,x,y,font_size=18,color='#f7ead4')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text,rotation,scale)=>scene.pieces.push({id,type,text,position:{x,y},board:'main',actions:[],rotation,scale});\n    const hit=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)moves.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)moves.set(id,move);\n    };\n    const kind=BOARD.kind;\n    const health=kind==='pandemic_legacy',florence=kind==='princes_of_florence',front=kind==='frontier_rails';\n    const winners=v.winners;\n    const status=state.status==='over'?health?t(v.won?'team_wins':'team_loses'):\n      winners.length===1?t(front?'player_wins':'wins',{name:names[winners[0]]}):\n      front?t('players_win',{names:winners.map(i=>names[i]).join(' · ')}):t('tie'):\n      active?t(front?v.phase==='start'?'start_hint':'build_hint':'your_move',{name:names[turn]}):\n      t(front?v.phase==='start'?'waiting_start':'waiting_build':'waiting_for',{name:names[turn],names:names[turn]});\n    label('title',t('title'),24,14,35);\n    label('status',status,24,64,19,'#f1d396');\n    const context={kind,v,state,t,names,actor,active,tap,local,label,piece,hit,button,scene};\n    if(front)frontier(context);\n    else if(florence||kind==='through_the_ages')civics(context);\n    else atlas(context);\n    if(active&&(florence||kind==='age_of_steam'&&v.phase==='bid')){\n      const wallet=(v.florins??v.cash)[actor],step=florence?10:1,min=florence?v.bid+10:0;\n      const max=Math.floor(Math.min(wallet,florence?1000:99)/step)*step;\n      if(max>=min){\n        if(event?.type==='change'&&event.id==='amount'&&Number.isFinite(event.value)){\n          local.amount=Math.max(min,Math.min(max,Math.floor(event.value/step)*step));\n        }\n        const amount=local.amount??min;\n        scene.controls.push({id:'amount',kind:'number',label:t('bid_amount'),value:amount,min,max,step});\n        button('bid',t('bid_button',{amount,bid:amount})+' · '+amount,{action:'bid',amount});\n      }\n    }\n    const move=active?moves.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "// The compact BuildPlay map. Indices match the authoritative game rules.\nconst CITIES = [\n  ['chicago', 69, 305], ['detroit', 226, 274], ['cleveland', 391, 260],\n  ['pittsburgh', 526, 333], ['cincinnati', 501, 457], ['stlouis', 316, 463],\n  ['milwaukee', 81, 449], ['toledo', 196, 373],\n];\nconst LINKS = [[0, 7], [7, 1], [1, 2], [2, 3], [3, 4], [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]];\nconst OWNERS = ['#a8c5e8', '#e7a9a1', '#edce88', '#a4ccb2'];\nconst COLORS = ['red', 'blue', 'green', 'yellow'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const actor = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = v.over || state.status === 'over';\n    const active = state.status === 'ongoing' && !over && !state.replay && actor != null && actor === turn;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const t = (key, args = {}) => (state.strings?.[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const cities = CITIES.map(([key]) => t('city_' + key));\n    const linkName = link => t('link_label', {cityA: cities[LINKS[link][0]], cityB: cities[LINKS[link][1]]});\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const key = state.move_count + ':' + actor;\n    const local = previous?.key === key ? {...previous} : {key, good: null, amount: 0};\n    const label = (id, text, x, y, font_size, color = '#f7ead4') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, text, position: {x, y}, board: 'main', actions: []});\n    const target = (id, x, y, width, height, aria_label, move) => {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      if (move) moves.set(id, move);\n    };\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n\n    label('title', t('title'), 16, 9, 30);\n    const status = state.replay ? t('replay', state.replay) : over\n      ? !v.over ? t('over') : v.winners.length === 1 ? t('wins', {name: names[v.winners[0]]}) : t('tie')\n      : active ? t('your_move', {name: names[turn]}) : t('waiting_for', {names: names[turn]});\n    label('status', status, 16, 46, 23, '#ffdc8c');\n    const phase = v.over ? t('final_scores')\n      : t('phase_' + v.phase, {round: v.round, name: names[v.seat]});\n    label('phase', phase, 16, 76, 20);\n\n    for (const [seat, name] of names.entries()) {\n      const x = 17 + seat % 2 * 289, y = 105 + Math.floor(seat / 2) * 42;\n      piece('seat_' + seat, 'player_' + seat, x + 12, y + 12, String(seat + 1));\n      label('seat_name_' + seat, name, x + 31, y, 19, seat === turn && !over ? '#ffdc8c' : '#f7ead4');\n      label('score_' + seat, t('score_details', {cash: v.cash[seat], score: v.score[seat],\n        points: v.finalScore[seat]}), x + 31, y + 21, 17);\n      if (v.bids[seat] >= 0 && !over) {\n        label('bid_' + seat, t('bid_value', {amount: v.bids[seat]}), x + 209, y, 16);\n      }\n    }\n\n    const builds = active ? v.board_options.filter(m => m.action === 'build') : [];\n    const shipments = active ? v.board_options.filter(m => m.action === 'deliver') : [];\n    const selectableGoods = new Set(shipments.map(m => m.good));\n    const pick = /^good_pick_(\\d+)$/.exec(tap);\n    if (pick && selectableGoods.has(Number(pick[1]))) {\n      const good = Number(pick[1]);\n      local.good = local.good === good ? null : good;\n    }\n    if (tap === 'clear_good' || !selectableGoods.has(local.good)) local.good = null;\n\n    if (v.lastAction) {\n      const last = v.lastAction;\n      const args = {name: names[last.seat], amount: last.amount};\n      let feedback;\n      if (last.action === 'bid' && v.phase === 'act') {\n        feedback = t('bid_paid', {name: names[v.order[0]], amount: v.bids[v.order[0]]});\n      } else if (last.action === 'build') {\n        feedback = t('last_build', {...args, link: linkName(last.link)});\n      } else if (last.action === 'deliver') {\n        feedback = t(last.complete ? 'last_delivery' : 'last_ship',\n          {...args, good: last.good + 1, city: cities[last.to]});\n      } else {\n        feedback = t('last_' + last.action, args);\n      }\n      label('feedback', feedback, 16, 193, 19, '#bde6d4');\n    }\n\n    if (active && v.phase === 'act') {\n      const hint = local.good != null ? 'ship_hint' : builds.length\n        ? selectableGoods.size ? 'build_or_ship_hint' : 'build_hint'\n        : selectableGoods.size ? 'cargo_hint' : 'pass_hint';\n      label('hint', t(hint), 16, 221, 19, '#ffdc8c');\n    } else if (v.phase === 'bid' && !over) {\n      label('hint', t('bid_hint'), 16, 221, 18);\n    }\n\n    for (const [link, [a, b]] of LINKS.entries()) {\n      const [, x1, y1] = CITIES[a], [, x2, y2] = CITIES[b];\n      const x = (x1 + x2) / 2, y = (y1 + y2) / 2;\n      const owner = v.links[link];\n      const build = local.good == null ? builds.find(m => m.link === link) : null;\n      const ship = shipments.find(m => m.good === local.good && m.link === link);\n      scene.paths.push({id: 'route_' + link, points: [{x: x1, y: y1}, {x: x2, y: y2}],\n        color: ship || build ? '#ffdc8c' : owner >= 0 ? OWNERS[owner] : '#a4b1aa',\n        width: ship ? 10 : owner >= 0 ? 7 : build ? 5 : 2});\n      if (ship) {\n        const to = v.goodCity[ship.good] === a ? b : a;\n        const complete = v.goodDest[ship.good] === to;\n        const text = t(complete ? 'deliver_to' : 'ship_to', {good: ship.good + 1, city: cities[to]});\n        piece('ship_mark_' + link, 'edge_hot', x, y, complete ? '$' : '→');\n        target('ship_' + link, x, y, 54, 54, text, ship);\n        button('ship_button_' + link, text, ship);\n      } else if (build) {\n        piece('build_mark_' + link, 'edge_hot', x, y, '+');\n        target('route_build_' + link, x, y, 54, 54, t('build_button', {link: linkName(link), cost: 5}), build);\n      } else if (owner >= 0) {\n        piece('owner_' + link, 'player_' + owner, x, y, String(owner + 1));\n      }\n    }\n\n    CITIES.forEach(([, x, y], city) => {\n      const goods = v.goodCity.flatMap((at, good) => at === city && !v.goodDelivered[good] ? [good] : []);\n      piece('city_' + city, 'town', x, y);\n      label('city_name_' + city, cities[city], x - 43, y + 14, 18);\n      goods.forEach((good, i) =>\n        piece('cargo_' + good, 'cargo_' + v.goodColour[good], x + (i - (goods.length - 1) / 2) * 24, y - 14, String(good + 1)));\n    });\n\n    label('goods_title', t('goods_label'), 16, 490, 21);\n    v.goodDest.forEach((dest, good) => {\n      const x = 16 + (good % 2) * 290, y = 520 + Math.floor(good / 2) * 37;\n      const color = t('color_' + COLORS[v.goodColour[good]]);\n      const picked = local.good === good;\n      const legal = selectableGoods.has(good);\n      if (legal) piece('good_highlight_' + good, 'good_hot', x + 134, y + 14, undefined);\n      piece('manifest_' + good, 'cargo_' + v.goodColour[good], x + 13, y + 14, String(good + 1));\n      const text = v.goodDelivered[good] ? t('arrived_at', {city: cities[dest]})\n        : t('cargo_route', {cityA: cities[v.goodCity[good]], cityB: cities[dest]});\n      label('manifest_label_' + good, (picked ? '✓ ' : '') + text, x + 32, y + 4, 18,\n        picked ? '#ffdc8c' : v.goodDelivered[good] ? '#bde6d4' : '#f7ead4');\n      if (legal) {\n        const detail = t('good_line', {good: good + 1, color, city: cities[v.goodCity[good]], dest: cities[dest]});\n        target('good_pick_' + good, x + 135, y + 14, 268, 35, detail);\n      }\n    });\n\n    if (active && v.phase === 'bid') {\n      const max = Math.min(v.cash[actor], 99);\n      if (event?.type === 'change' && event.id === 'amount' && Number.isFinite(event.value)) {\n        local.amount = Math.max(0, Math.min(max, Math.floor(event.value)));\n      }\n      scene.controls.push({id: 'amount', kind: 'number', label: t('bid_amount'), value: local.amount, min: 0, max, step: 1});\n      button('bid', t('bid_button', {amount: local.amount}), {action: 'bid', amount: local.amount});\n    } else if (active) {\n      if (local.good != null) button('clear_good', t('clear_good'));\n      button('pass', t('pass_button'), {action: 'pass'});\n    }\n    const move = active ? moves.get(tap) : null;\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 600,
+      "height": 667
+    }
   }
 }

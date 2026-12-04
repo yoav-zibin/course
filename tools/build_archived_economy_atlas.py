@@ -8,7 +8,6 @@ from build_pandemic_legacy import rebuild as pandemic_board
 
 COLORS = ("#a8c5e8", "#e7a9a1", "#edce88", "#a4ccb2", "#c9acdd", "#e5b08d")
 GAMES = {
-    "age_of_steam": ("#374448", "#4d625d", "city_", "chicago detroit cleveland pittsburgh cincinnati stlouis milwaukee toledo"),
     "brass_lancashire": ("#3f3d43", "#67564b", "town_", "0 1 2 3 4 5 6 7"),
     "railway_1830": ("#333e4c", "#4c5c64", "city_", "boston newyork philadelphia baltimore washington pittsburgh buffalo albany"),
     "imperial": ("#363e4b", "#536471", "region_", "vienna paris berlin london belgium spain italy balkans"),
