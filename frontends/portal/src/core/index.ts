@@ -1289,10 +1289,17 @@ export class PortalStore {
       data.local[id]=match;data.responses[`/games/${game.id}/versions/${game.version}`]=gamePackage;data.selectedId=id;
       return data;
     });
-    guard();this.publishData(committed);++this.selection;
+    guard();
+    const presentOpening=options.presentOpening&&computers>0&&match.move_count>0&&match.move_count<=12;
+    if(presentOpening) this.observations.set(id,[
+      {view:match.initialState,move_count:0,turn_of_player_indices:match.initialTurn},
+      ...match.moves.slice(0,-1).map(move=>({view:move.new_state,move_count:move.move_number,
+        last_move_player_index:move.player_index,turn_of_player_indices:move.next_turn_player_indices})),
+    ]);
+    this.publishData(committed);++this.selection;
     this.requestedLink={kind:'match',id};this.selectedInvite=null;this.repository.protectGame(owner,game.id,game.version);
     this.patch({selectedMatch:this.decorate(match),game,selectedGameId:game.id,history:null,replayIndex:null});
-    if(match.move_count>0)await this.recoverPresentation(match);
+    if(match.move_count>0&&!presentOpening)await this.recoverPresentation(match);
     if (!this.localOnly && this.state.account && isOnline()) void this.sync().catch(() => {}); return match;
   }
   private currentLocalTurnFeedback() {

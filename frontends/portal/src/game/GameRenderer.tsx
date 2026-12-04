@@ -370,6 +370,8 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       for(const step of steps){
         if(!alive.current||atRevision!==revision.current)return;
         latest.current=step;await apply(step,atRevision,true);await waitForMotion();
+        // Give the initial rematch position a moment on screen before the opener moves.
+        if(step.move_count===0)await new Promise(resolve=>setTimeout(resolve,420));
       }
       if(!alive.current||atRevision!==revision.current)return;
       latest.current=incoming;await apply(incoming,atRevision,true);

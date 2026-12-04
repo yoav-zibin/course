@@ -5,7 +5,7 @@ import {copyText} from '../platform/i18n';
 import {reportClientIssue} from '../core/reporting';
 
 export type MatchHistoryControls={
-  atStart:boolean;atEnd:boolean;playing:boolean;disabled:boolean;
+  atStart:boolean;atEnd:boolean;playing:boolean;disabled:boolean;endDisabled:boolean;
   onStart:()=>void;onPrevious:()=>void;onPlayPause:()=>void;onNext:()=>void;onEnd:()=>void;
   position:number;total:number;
 };
@@ -37,6 +37,10 @@ export function createMatchHistoryController(options:HistoryOptions){
     const current=options.snapshot(),total=Math.max(0,current.total),position=Math.max(0,Math.min(total,current.replayIndex??total));
     return {atStart:position<=minimum,atEnd:position===total,playing,disabled:!current.ready||pending||total<=minimum,position,total};
   };
+  const canSeekEnd=()=>{
+    const current=state();
+    return playing?options.snapshot().ready:!current.disabled&&!current.atEnd;
+  };
   const stopPlayback=()=>{epoch++;if(playing){playing=false;changed();}};
   const recordError=(reason:unknown,expectedScope:string)=>{
     if(reason instanceof AccountScopeChangedError||disposed||scope!==expectedScope||options.snapshot().scope!==expectedScope)return;
@@ -55,9 +59,14 @@ export function createMatchHistoryController(options:HistoryOptions){
     }finally{if(request===id){pending=false;changed();}}
   }
   async function seek(target:'start'|'previous'|'next'|'end'){
-    const current=state();if(current.disabled)return;
+    const current=state();
+    if(target==='end'){
+      if(!canSeekEnd())return;
+      // An explicit jump supersedes any automatic frame already loading.
+      if(playing&&pending){request++;pending=false;}
+    }else if(current.disabled)return;
     if((target==='start'||target==='previous')&&current.atStart)return;
-    if((target==='end'||target==='next')&&current.atEnd)return;
+    if(target==='next'&&current.atEnd)return;
     stopPlayback();const expectedScope=scope,token=epoch;
     const index=target==='start'?minimum:target==='previous'?Math.max(minimum,current.position-1):target==='end'||current.position+1>=current.total?null:current.position+1;
     try{
@@ -95,7 +104,7 @@ export function createMatchHistoryController(options:HistoryOptions){
     finally{if(valid(expectedScope,token)){playing=false;changed();}}
   }
   return {
-    state,error:()=>error,stopPlayback,seek,playPause,
+    state,canSeekEnd,error:()=>error,stopPlayback,seek,playPause,
     onAnimationStateChange:(expectedScope:string,busy:boolean)=>{if(!disposed&&scope===expectedScope&&options.snapshot().scope===expectedScope)motion=busy;},
     onScene:(expectedScope:string,_scene:unknown,applied:any)=>{if(!disposed&&scope===expectedScope&&options.snapshot().scope===expectedScope)painted=applied.replay?.index??null;},
     mount:()=>{disposed=false;synchronize();},
@@ -116,7 +125,7 @@ export function useMatchHistory(p:ReturnType<typeof usePortal>){
   useEffect(()=>{history.mount();return()=>history.dispose();},[history]);
   const onAnimationStateChange=useCallback((busy:boolean)=>history.onAnimationStateChange(scope,busy),[history,scope]);
   const onScene=useCallback((_scene:unknown,applied:any)=>history.onScene(scope,_scene,applied),[history,scope]);
-  const controls:MatchHistoryControls={...current,
+  const controls:MatchHistoryControls={...current,endDisabled:!history.canSeekEnd(),
     onStart:()=>{void history.seek('start');},onPrevious:()=>{void history.seek('previous');},
     onPlayPause:()=>{void history.playPause();},onNext:()=>{void history.seek('next');},onEnd:()=>{void history.seek('end');}};
   return {controls,onAnimationStateChange,onScene,stopPlayback:history.stopPlayback,error:history.error()};

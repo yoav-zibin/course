@@ -2708,6 +2708,9 @@
     "hi": "रिपोर्ट भेजें",
     "ar": "إرسال البلاغ"
   },
+  "{name} opens the rematch.": {
+    "es": "{name} empieza la revancha.", "fr": "{name} ouvre la revanche.", "de": "{name} eröffnet das Rückspiel.", "pt": "{name} começa a revanche.", "zh": "{name} 先手开始重赛。", "hi": "{name} रीमैच शुरू करते हैं।", "ar": "{name} يبدأ مباراة الإعادة."
+  },
   "Go to start": {
     "es": "Ir al inicio", "fr": "Aller au début", "de": "Zum Anfang", "pt": "Ir ao início", "zh": "跳到开始", "hi": "शुरुआत पर जाएँ", "ar": "الانتقال إلى البداية"
   },

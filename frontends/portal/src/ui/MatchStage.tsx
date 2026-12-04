@@ -122,11 +122,15 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         await openMatch(next.id);return;
       }
       const computers=match.players.filter(player=>player.kind==='computer').length;
-      const next=await p.actions.startPractice(match.game_id,{humans:match.players.length-computers,computers,
-        gameVersion:match.game_version,sourceMatchId:local?undefined:match.id,
-        humanSeat:computers?Math.floor(Math.random()*(computers+1)):0,
+      const humanSeat=computers?Math.floor(Math.random()*(computers+1)):0;
+      const next=await p.actions.startPractice(match.game_id,{humans:match.players.length-computers,computers,humanSeat,
+        gameVersion:match.game_version,sourceMatchId:local?undefined:match.id,presentOpening:true,
         ...(computers?{}:{names:match.players.map(player=>player.name||copyText('Player'))})});
       showSelectedMatch(next.id);
+      const previousHuman=match.players.find(player=>player.kind==='human');
+      const opener=next.players.find(player=>player.player_index===next.initialTurn?.[0]);
+      if(computers&&previousHuman?.player_index!==humanSeat&&opener?.name)
+        notify(copyText('{name} opens the rematch.',{name:opener.name}));
     } finally {
       rematchInFlight.current=false;
       setRematching(false);
@@ -186,6 +190,8 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       :match.awaitingHandoff?<Card style={{alignItems:'center',padding:40}}><Title small>{copyText("Pass the device")}</Title>{handoffNotice&&<Copy>{handoffNotice}</Copy>}<Copy muted>{copyText("The next player’s board stays hidden until they are ready.")}</Copy><Button onPress={()=>run(()=>p.actions.revealLocal())}>{copyText("I’m ready")}</Button></Card>
       :game?.declarative_ui&&message?<View testID="game-stage" style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}><GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} soundEnabled={Platform.OS==='web'&&soundEnabled} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/></View>
       :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
+    {!menuOpen&&!help&&!confirm&&singlePlayer&&over&&canPlayAgain&&
+      <View style={{alignItems:'center',padding:8}}>{playAgainButton}</View>}
     {rendererError&&<Notice error>{rendererError}</Notice>}
     {history.error&&history.error!==p.error&&<Notice error>{history.error}</Notice>}
     <Dialog instant visible={menuOpen||help||Boolean(confirm)} title={confirm?confirm==='resolve'?copyText("Use server version?"):confirm==='resign'?copyText('Resign this match?'):copyText("Leave this match?"):help?t('ui.game.rules','How to play'):copyText('Match menu')} onClose={()=>{if(confirm)setConfirm('');else if(help)setHelp(false);else onCloseMenu();}} onDismiss={onMenuDismissed} wide bottomClearance={96}>

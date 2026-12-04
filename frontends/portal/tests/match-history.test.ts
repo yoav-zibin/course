@@ -44,6 +44,23 @@ test('one in-flight request blocks repeated transport presses until it finishes'
   assert.equal(f.history.state().disabled,false);
 });
 
+test('go to end supersedes an automatic history request still loading',async()=>{
+  const f=fixture(12);f.setIndex(0);
+  let complete!:(value:undefined)=>void;
+  f.setReply(index=>index===null
+    ? Promise.resolve().then(()=>{f.setIndex(null);})
+    : new Promise(resolve=>{complete=resolve;}));
+  const playing=f.history.playPause();
+  assert.equal(f.history.state().disabled,true);
+  assert.equal(f.history.canSeekEnd(),true);
+  await f.history.seek('end');
+  complete(undefined);await playing;
+  assert.deepEqual(f.calls,[0,null]);
+  assert.equal(f.history.state().position,12);
+  assert.equal(f.history.state().playing,false);
+  assert.equal(f.history.canSeekEnd(),false);
+});
+
 test('autoplay from live restarts at the beginning, waits for motion, then returns to the live board',async()=>{
   const f=fixture(2);let waits=0;
   f.setDelay(async milliseconds=>{
