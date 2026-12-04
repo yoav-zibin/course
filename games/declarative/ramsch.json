@@ -9,7 +9,7 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.",
+  "rules": "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win. In this version, all players tied for the highest total lose unless all three tie, which is a draw. Jacks rank ♣, ♠, ♥, ♦ from highest to lowest and form their own suit. Other cards rank A, 10, K, Q, 9, 8, 7.",
   "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.</p>",
@@ -119,8 +119,8 @@
           "seed": 3991154729,
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 0,
+              "card": 31
             }
           ],
           "winners": [],
@@ -128,7 +128,8 @@
             0,
             0,
             0
-          ]
+          ],
+          "lastTrick": null
         },
         "expected_turn": [
           "u2"
@@ -142,8 +143,8 @@
           "seat": 1,
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 0,
+              "card": 31
             }
           ],
           "winners": [],
@@ -152,6 +153,7 @@
             0,
             0
           ],
+          "lastTrick": null,
           "hand": [
             7,
             5,
@@ -175,8 +177,8 @@
           "seat": 1,
           "trick": [
             {
-              "card": 31,
-              "seat": 0
+              "seat": 0,
+              "card": 31
             }
           ],
           "winners": [],
@@ -185,6 +187,7 @@
             0,
             0
           ],
+          "lastTrick": null,
           "hand": [
             33,
             47,
@@ -291,7 +294,8 @@
             0,
             0,
             0
-          ]
+          ],
+          "lastTrick": null
         },
         "view_of_mover": {
           "scores": [
@@ -307,6 +311,7 @@
             0,
             0
           ],
+          "lastTrick": null,
           "hand": [
             7,
             31,
@@ -378,6 +383,7 @@
             0,
             0
           ],
+          "lastTrick": null,
           "hand": [
             33,
             47,
@@ -463,8 +469,8 @@
           "seed": 3991154729,
           "trick": [
             {
-              "card": 50,
-              "seat": 2
+              "seat": 2,
+              "card": 50
             }
           ],
           "winners": [],
@@ -472,7 +478,8 @@
             1,
             1,
             3
-          ]
+          ],
+          "lastTrick": null
         },
         "expected_turn": [
           "u1"
@@ -486,8 +493,8 @@
           "seat": 0,
           "trick": [
             {
-              "card": 50,
-              "seat": 2
+              "seat": 2,
+              "card": 50
             }
           ],
           "winners": [],
@@ -496,6 +503,7 @@
             1,
             3
           ],
+          "lastTrick": null,
           "hand": [
             51,
             35,
@@ -514,8 +522,8 @@
           "seat": 0,
           "trick": [
             {
-              "card": 50,
-              "seat": 2
+              "seat": 2,
+              "card": 50
             }
           ],
           "winners": [],
@@ -524,6 +532,7 @@
             1,
             3
           ],
+          "lastTrick": null,
           "hand": [
             7,
             10,
@@ -622,7 +631,8 @@
             1,
             1,
             3
-          ]
+          ],
+          "lastTrick": null
         },
         "view_of_mover": {
           "scores": [
@@ -638,6 +648,7 @@
             1,
             3
           ],
+          "lastTrick": null,
           "hand": [
             51,
             35,
@@ -684,6 +695,7 @@
             1,
             3
           ],
+          "lastTrick": null,
           "hand": [
             7,
             10,
@@ -758,7 +770,26 @@
             1,
             4,
             5
-          ]
+          ],
+          "lastTrick": {
+            "cards": [
+              {
+                "card": 48,
+                "seat": 1
+              },
+              {
+                "card": 35,
+                "seat": 2
+              },
+              {
+                "seat": 0,
+                "card": 22
+              }
+            ],
+            "winner": 1,
+            "points": 6,
+            "skatPoints": 21
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -778,6 +809,25 @@
             4,
             5
           ],
+          "lastTrick": {
+            "cards": [
+              {
+                "card": 48,
+                "seat": 1
+              },
+              {
+                "card": 35,
+                "seat": 2
+              },
+              {
+                "seat": 0,
+                "card": 22
+              }
+            ],
+            "winner": 1,
+            "points": 6,
+            "skatPoints": 21
+          },
           "hand": [],
           "legal": [],
           "options": []
@@ -799,6 +849,25 @@
             4,
             5
           ],
+          "lastTrick": {
+            "cards": [
+              {
+                "card": 48,
+                "seat": 1
+              },
+              {
+                "card": 35,
+                "seat": 2
+              },
+              {
+                "seat": 0,
+                "card": 22
+              }
+            ],
+            "winner": 1,
+            "points": 6,
+            "skatPoints": 21
+          },
           "hand": [],
           "legal": [],
           "options": []
@@ -862,7 +931,8 @@
             1,
             3,
             5
-          ]
+          ],
+          "lastTrick": null
         },
         "view_of_mover": {
           "scores": [
@@ -887,6 +957,7 @@
             3,
             5
           ],
+          "lastTrick": null,
           "hand": [
             22
           ],
@@ -922,6 +993,7 @@
             3,
             5
           ],
+          "lastTrick": null,
           "hand": [],
           "legal": [],
           "options": []
@@ -1034,6 +1106,61 @@
           },
           "maxItems": 3,
           "type": "array"
+        },
+        "lastTrick": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "cards",
+            "winner",
+            "points",
+            "skatPoints"
+          ],
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "type": "array",
+              "minItems": 3
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "points": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 33
+            },
+            "skatPoints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 22
+            }
+          }
         }
       },
       "required": [
@@ -1044,7 +1171,8 @@
         "winners",
         "hands",
         "kitty",
-        "seed"
+        "seed",
+        "lastTrick"
       ],
       "type": "object"
     },
@@ -1142,6 +1270,61 @@
             "type": "object"
           },
           "maxItems": 40
+        },
+        "lastTrick": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "cards",
+            "winner",
+            "points",
+            "skatPoints"
+          ],
+          "properties": {
+            "cards": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "type": "array",
+              "minItems": 3
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "points": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 33
+            },
+            "skatPoints": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 22
+            }
+          }
         }
       },
       "required": [
@@ -1152,18 +1335,19 @@
         "winners",
         "hand",
         "legal",
-        "options"
+        "options",
+        "lastTrick"
       ],
       "type": "object"
     }
   },
-  "server_code": "const suit=c=>Math.floor(c/13);\nconst rank=c=>c%13+2;\nconst points={10:10,11:2,12:3,13:4,14:11};\nconst color=c=>rank(c)===11?4:suit(c);\nfunction deal(s){\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>rank(c)>=7);\n  for(let i=31;i>0;i--){\n    s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;\n    const j=s.seed%(i+1);\n    [deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  s.hands=Array.from({length:3},(_,i)=>deck.slice(i*10,i*10+10));\n  s.kitty=deck.slice(30);s.seat=0;s.trick=[];\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  const follow=s.trick.length?hand.filter(c=>color(c)===color(s.trick[0].card)):[];\n  return follow.length?follow:hand;\n}\nconst game={\n  newMatch(ctx){\n    const seed=Math.floor(ctx.random()*4294967296);\n    const state={seed:seed>>>0,scores:[0,0,0],wins:[0,0,0],winners:[]};\n    deal(state);\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).includes(m.card))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const state={...s,seat:(s.seat+1)%3,scores:[...s.scores],wins:[...s.wins],\n      hands:s.hands.map((h,i)=>i===s.seat?h.filter(c=>c!==m.card):h),\n      trick:[...s.trick,{seat:s.seat,card:m.card}]};\n    if(state.trick.length===3){\n      const lead=color(state.trick[0].card);\n      const strength=c=>color(c)===4?50+(rank(c)===11?20+[1,0,2,3][suit(c)]:rank(c)===10?13.5:rank(c)):color(c)===lead?25+(rank(c)===10?13.5:rank(c)):rank(c);\n      state.seat=state.trick.reduce((a,b)=>strength(b.card)>strength(a.card)?b:a).seat;\n      state.wins[state.seat]++;\n      state.scores[state.seat]+=state.trick.reduce((sum,p)=>sum+(points[rank(p.card)]??0),0);\n      state.trick=[];\n      if(state.hands.every(h=>!h.length)){\n        state.scores[state.seat]+=state.kitty.reduce((sum,c)=>sum+(points[rank(c)]??0),0);\n        const sweep=state.wins.indexOf(10), worst=Math.max(...state.scores);\n        state.winners=ctx.players.flatMap((_,i)=>(sweep>=0?i===sweep:state.scores[i]<worst||state.scores.every(n=>n===worst))?[i]:[]);\n        const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n        const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n        const paid=winners.length?winners:humans;\n        return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n          Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n      }\n\n    }\n    return {state,turn:[ctx.players[state.seat].id]};\n  },\n  viewFor(s,id,ctx){\n    const {hands,seed,kitty,...visible}=s;\n    const i=ctx.players.findIndex(p=>p.id===id);\n    return {...visible,hand:hands[i]??[],legal:i===s.seat?legal(s):[]};\n  },\n  computerMove(s){\n    const strength=c=>color(c)===4?50+(rank(c)===11?20+suit(c):rank(c)):rank(c);\n    return {card:[...legal(s)].sort((a,b)=>strength(a)-strength(b))[0]};\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s);\n    return {card:options[Math.floor(ctx.random()*options.length)]};\n  }\n};\n\n{\n  const project = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    const view = project.call(this, state, id, ctx);\n    const active = id === ctx.players[state.seat].id && !state.winners.length;\n    if (!active) return {...view, options: []};\n    let options = view.legal.map(card => ({card}));\n    return {...view, options};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.winners.length === roster.length ? {kind: 'draw'} : win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const suit=c=>Math.floor(c/13);\nconst rank=c=>c%13+2;\nconst points={10:10,11:2,12:3,13:4,14:11};\nconst color=c=>rank(c)===11?4:suit(c);\nconst rankStrength=c=>rank(c)===10?13.5:rank(c);\nconst jackStrength=[4,1,2,3]; // Clubs, diamonds, hearts, spades.\nconst cardPoints=cards=>cards.reduce((sum,c)=>sum+(points[rank(c)]??0),0);\nfunction strength(c,lead){\n  if(color(c)===4) return 50+jackStrength[suit(c)];\n  return (color(c)===lead?25:0)+rankStrength(c);\n}\nfunction deal(s){\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>rank(c)>=7);\n  for(let i=31;i>0;i--){\n    s.seed=(Math.imul(s.seed,1664525)+1013904223)>>>0;\n    const j=s.seed%(i+1);\n    [deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  s.hands=Array.from({length:3},(_,i)=>deck.slice(i*10,i*10+10));\n  s.kitty=deck.slice(30);s.seat=0;s.trick=[];\n}\nfunction legal(s){\n  const hand=s.hands[s.seat];\n  const follow=s.trick.length?hand.filter(c=>color(c)===color(s.trick[0].card)):[];\n  return follow.length?follow:hand;\n}\nconst game={\n  newMatch(ctx){\n    const seed=Math.floor(ctx.random()*4294967296);\n    const state={seed:seed>>>0,scores:[0,0,0],wins:[0,0,0],winners:[],lastTrick:null};\n    deal(state);\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).includes(m.card))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const state={...s,seat:(s.seat+1)%3,scores:[...s.scores],wins:[...s.wins],\n      hands:s.hands.map((h,i)=>i===s.seat?h.filter(c=>c!==m.card):h),\n      trick:[...s.trick,{seat:s.seat,card:m.card}]};\n    if(state.trick.length===3){\n      const lead=color(state.trick[0].card);\n      state.seat=state.trick.reduce((a,b)=>strength(b.card,lead)>strength(a.card,lead)?b:a).seat;\n      const trickPoints=cardPoints(state.trick.map(play=>play.card));\n      const finished=state.hands.every(h=>!h.length);\n      const skatPoints=finished?cardPoints(state.kitty):0;\n      state.wins[state.seat]++;\n      state.scores[state.seat]+=trickPoints+skatPoints;\n      state.lastTrick={cards:state.trick,winner:state.seat,points:trickPoints,skatPoints};\n      state.trick=[];\n      if(finished){\n        const sweep=state.wins.indexOf(10), worst=Math.max(...state.scores);\n        state.winners=ctx.players.flatMap((_,i)=>(sweep>=0?i===sweep:state.scores[i]<worst||state.scores.every(n=>n===worst))?[i]:[]);\n        const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n        const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n        const paid=winners.length?winners:humans;\n        return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n          Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n      }\n\n    }\n    return {state,turn:[ctx.players[state.seat].id]};\n  },\n  viewFor(s,id,ctx){\n    const {hands,seed,kitty,...visible}=s;\n    const i=ctx.players.findIndex(p=>p.id===id);\n    return {...visible,hand:hands[i]??[],legal:i===s.seat&&!s.winners.length?legal(s):[]};\n  },\n  computerMove(s){\n    return {card:[...legal(s)].sort((a,b)=>strength(a)-strength(b))[0]};\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s);\n    return {card:options[Math.floor(ctx.random()*options.length)]};\n  }\n};\n\n{\n  const project = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    const view = project.call(this, state, id, ctx);\n    const active = id === ctx.players[state.seat].id && !state.winners.length;\n    if (!active) return {...view, options: []};\n    let options = view.legal.map(card => ({card}));\n    return {...view, options};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.winners.length === roster.length ? {kind: 'draw'} : win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 590
+      "width": 360,
+      "height": 466
     },
     "boards": [
       {
@@ -1171,64 +1355,114 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 590,
-        "color": "#162f2e",
-        "line_color": "#162f2e"
+        "width": 360,
+        "height": 466,
+        "color": "#14352e",
+        "line_color": "#14352e"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
-        "color": "#29473d",
-        "line_color": "#8d7650"
+        "x": 10,
+        "y": 151,
+        "width": 340,
+        "height": 130,
+        "color": "#244a3e",
+        "line_color": "#7f7655"
       }
     ],
     "piece_types": {
       "red_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#902934"
+        "width": 56,
+        "height": 58,
+        "font_size": 23,
+        "action_outline": "none",
+        "color": "#fff6e0",
+        "border_color": "#e8ddc7",
+        "text_color": "#8f2735"
+      },
+      "red_playable": {
+        "shape": "card",
+        "width": 56,
+        "height": 58,
+        "font_size": 23,
+        "action_outline": "none",
+        "color": "#ffda82",
+        "border_color": "#fff2be",
+        "text_color": "#8f2735"
+      },
+      "red_blocked": {
+        "shape": "card",
+        "width": 56,
+        "height": 58,
+        "font_size": 23,
+        "action_outline": "none",
+        "color": "#d5d8cc",
+        "border_color": "#a4aaa0",
+        "text_color": "#652e3c"
       },
       "black_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
-        "color": "#fff5df",
-        "text_color": "#233137"
+        "width": 56,
+        "height": 58,
+        "font_size": 23,
+        "action_outline": "none",
+        "color": "#fff6e0",
+        "border_color": "#e8ddc7",
+        "text_color": "#172e29"
       },
-      "halo": {
-        "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
+      "black_playable": {
+        "shape": "card",
+        "width": 56,
+        "height": 58,
+        "font_size": 23,
+        "action_outline": "none",
+        "color": "#ffda82",
+        "border_color": "#fff2be",
+        "text_color": "#172e29"
+      },
+      "black_blocked": {
+        "shape": "card",
+        "width": 56,
+        "height": 58,
+        "font_size": 23,
+        "action_outline": "none",
+        "color": "#d5d8cc",
+        "border_color": "#a4aaa0",
+        "text_color": "#253e39"
       }
     },
     "strings": {
       "server_illegal": "Choose a legal move on your turn.",
-      "title": "Ramsch",
       "board_turn": "Your move",
       "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
       "board_draw": "Draw",
       "board_finished": "Game over",
       "table_player": "Player {n}",
       "table_play": "Play {card}",
       "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
-      "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass"
+      "trumps": "Trumps · J♣ > J♠ > J♥ > J♦",
+      "points": "{n} points",
+      "tricks": "{n} tricks",
+      "winner": "Winner",
+      "loser": "Loser",
+      "sweep": "{name} wins",
+      "all_tricks": "Sweep · all 10 tricks",
+      "results": "Deal complete",
+      "most_points_loses": "Highest point total loses",
+      "equal_points": "All players tied on points",
+      "last_trick": "Last trick · {n}/10",
+      "current_trick": "Trick {n}/10",
+      "lead": "The first card sets the suit.",
+      "took_trick": "{name} took {n} points",
+      "skat_points": "Skat adds {n} points",
+      "tap_lead": "Tap a card to lead",
+      "tap_any": "Any card · tap to play",
+      "follow_jacks": "Follow trump · tap a jack",
+      "follow_suit": "Follow {suit} · tap a highlighted card"
     },
-    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false, \"shared_outcome\": true};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Ramsch\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const selecting = active && TABLE.multi_discard && view.phase < 3;\n    const key = state.move_count + ':' + seat + ':' + view.phase;\n    let picked = selecting && previous?.key === key ? previous.picked : [];\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)\n      .map(move => [move.card ?? move.discard, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text(selecting || permitted.get(value).discard !== undefined ? 'table_discard' : 'table_play', {card: face})});\n        playable.set(target, selecting ? {select: value} : permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const tied = TABLE.shared_outcome || TABLE.auction ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n    if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {\n      const [rank, symbol] = cardFace(value);\n      label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');\n    });\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\\d+)$/.exec(message.event.id) : null;\n    if (selectionId) {\n      const value = cards[Number(selectionId[1])];\n      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];\n    }\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, selecting || permitted.has(value));\n    });\n    if (selecting) control('discard_selection', text('table_discard_selection', {n: picked.length}),\n      {discard: cards.filter(value => picked.includes(value))});\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined || move.discard !== undefined) continue;\n      const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(TABLE.multi_discard ? {local_state: {key, picked}} : {}),\n      ...(move && move.select === undefined ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"trumps\": \"Trumps · J♣ > J♠ > J♥ > J♦\", \"points\": \"{n} points\", \"tricks\": \"{n} tricks\", \"winner\": \"Winner\", \"loser\": \"Loser\", \"sweep\": \"{name} wins\", \"all_tricks\": \"Sweep · all 10 tricks\", \"results\": \"Deal complete\", \"most_points_loses\": \"Highest point total loses\", \"equal_points\": \"All players tied on points\", \"last_trick\": \"Last trick · {n}/10\", \"current_trick\": \"Trick {n}/10\", \"lead\": \"The first card sets the suit.\", \"took_trick\": \"{name} took {n} points\", \"skat_points\": \"Skat adds {n} points\", \"tap_lead\": \"Tap a card to lead\", \"tap_any\": \"Any card · tap to play\", \"follow_jacks\": \"Follow trump · tap a jack\", \"follow_suit\": \"Follow {suit} · tap a highlighted card\"};\n\nconst suitSymbols = ['♣', '♦', '♥', '♠'];\nconst jackStrength = [4, 1, 2, 3];\nconst rank = card => card % 13 + 2;\nconst suit = card => Math.floor(card / 13);\nconst cardColor = card => rank(card) === 11 ? 4 : suit(card);\nconst suitStrength = card => rank(card) === 10 ? 13.5 : rank(card);\nconst cardFace = card => (({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank(card)] || rank(card)) + suitSymbols[suit(card)];\nconst handOrder = card => rank(card) === 11 ? -jackStrength[suit(card)] : suit(card) * 16 + 14 - suitStrength(card);\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed ?? message;\n    const view = state.view ?? state.state;\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    if (!view) return {scene};\n\n    const t = (key, args = {}) => (state.strings?.[key] ?? WORDS[key])\n      .replace(/\\{(\\w+)\\}/g, (token, field) => args[field] ?? token);\n    const name = (seat, limit = 18) => {\n      const full = state.players?.[seat]?.name || t('table_player', {n: seat + 1});\n      const chars = Array.from(full);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : full;\n    };\n    const gold = '#ffdb86';\n    const muted = '#d3e6db';\n    const label = (id, str, x, y, font_size = 17, color = '#fff6df') =>\n      scene.labels.push({id, text: str, x, y, font_size, color});\n    const card = (value, x, y, legal = false, inHand = false) => {\n      const face = cardFace(value);\n      const red = suit(value) === 1 || suit(value) === 2;\n      const color = red ? 'red' : 'black';\n      const type = legal ? color + '_playable' : color + (inHand && active ? '_blocked' : '_card');\n      scene.pieces.push({id: 'card_' + value, board: 'table', type, position: {x, y},\n        text: face, actions: legal ? ['tap'] : [],\n        aria_label: legal ? t('table_play', {card: face}) : face});\n    };\n\n    const viewer = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over';\n    const active = state.status === 'ongoing' && !state.replay && viewer != null && turn === viewer;\n    const resolved = view.winners.length > 0;\n    const sweep = view.wins.indexOf(10);\n    const draw = view.winners.length === view.scores.length;\n\n    if (resolved) {\n      label('status', t(draw ? 'board_draw' : sweep >= 0 ? 'sweep' : 'results',\n        {name: name(sweep, 13)}), 14, 9, 23, gold);\n      label('guidance', t(draw ? 'equal_points' : sweep >= 0 ? 'all_tricks' : 'most_points_loses'),\n        14, 40, 16, muted);\n    } else {\n      label('status', over ? t('board_finished') : active ? t('board_turn') :\n        t('board_wait', {name: name(turn ?? view.seat)}), 14, 9, 23, gold);\n      label('guidance', t('trumps'), 14, 40, 16, muted);\n    }\n\n    view.scores.forEach((score, seat) => {\n      const x = 14 + seat * 116;\n      const current = !over && turn === seat;\n      const won = resolved && !draw && view.winners.includes(seat);\n      label('seat_' + seat, (current ? '▸ ' : '') + name(seat, 9), x, 70, 16, current || won ? gold : undefined);\n      label('points_' + seat, t('points', {n: score}), x, 91, 15, muted);\n      label('tricks_' + seat, t('tricks', {n: view.wins[seat]}), x, 111, 15, muted);\n      if (resolved && !draw) label('result_' + seat, t(won ? 'winner' : 'loser'), x, 133, 15, won ? gold : muted);\n    });\n\n    const completed = view.wins.reduce((total, count) => total + count, 0);\n    const last = view.lastTrick;\n    const showLast = last && !view.trick.length;\n    const shown = showLast ? last.cards : view.trick;\n    label('trick_title', t(showLast ? 'last_trick' : 'current_trick',\n      {n: showLast ? completed : Math.min(completed + 1, 10)}), 14, 162, 17);\n    shown.forEach(({card: value, seat}, i) => {\n      const x = 64 + i * 116;\n      card(value, x, 224);\n      label('played_' + i, (showLast && seat === last.winner ? '◆ ' : '') + name(seat, 9),\n        x - 48, 258, 14, showLast && seat === last.winner ? gold : muted);\n    });\n    if (!shown.length) label('opening', t('lead'), 14, 210, 17, muted);\n\n    if (last) {\n      label('feedback', t('took_trick', {name: name(last.winner, 13), n: last.points}), 14, 287, 16, gold);\n      if (resolved) label('skat', t('skat_points', {n: last.skatPoints}), 14, 310, 16, muted);\n    }\n\n    if (view.hand.length) {\n      const led = view.trick[0]?.card;\n      const mustFollow = led !== undefined && view.hand.some(value => cardColor(value) === cardColor(led));\n      const prompt = !active ? 'table_hand' : led === undefined ? 'tap_lead' : !mustFollow ? 'tap_any' :\n        cardColor(led) === 4 ? 'follow_jacks' : 'follow_suit';\n      label('hand', t(prompt, {suit: led === undefined ? '' : suitSymbols[suit(led)]}),\n        14, 311, 17, active ? gold : muted);\n    }\n\n    const legal = new Set(active ? view.options.map(move => move.card) : []);\n    const hand = [...view.hand].sort((a, b) => handOrder(a) - handOrder(b));\n    hand.forEach((value, i) => card(value, 46 + i % 5 * 67, 366 + Math.floor(i / 5) * 66, legal.has(value), true));\n\n    const id = message.event?.type === 'tap' ? message.event.id : '';\n    const played = hand.find(value => id === 'card_' + value && legal.has(value));\n    return {scene, ...(played === undefined ? {} : {make_move: {card: played}})};\n  },\n};\n",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
@@ -1238,183 +1472,267 @@
     "ar": {
       "display_name": "Ramsch",
       "short_description": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط.",
-      "game_logic_rules": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط.",
+      "game_logic_rules": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط. في هذه النسخة يخسر كل من يتساوى في أعلى مجموع، إلا إذا تعادل اللاعبون الثلاثة فتكون النتيجة تعادلًا. تشكل أوراق الجاك نوعًا رابحًا مستقلًا بترتيب تنازلي ♣، ♠، ♥، ♦. ترتيب باقي الأوراق هو A، 10، K، Q، 9، 8، 7.",
       "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "العب جولة رامش واتبع النوع. الأولاد وحدها أوراق الحكم. تأخذ اللفة الأخيرة السكאט. يفوز من يأخذ كل اللفات وإلا يخسر صاحب أعلى نقاط."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Ramsch",
         "board_turn": "دورك",
         "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "table_player": "اللاعب {n}",
         "table_play": "العب {card}",
         "table_hand": "أوراقك",
-        "table_trump": "الحكم {suit}",
-        "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
-        "table_pass": "مرّر"
+        "trumps": "الأوراق الرابحة · ⁦J♣ > J♠ > J♥ > J♦⁩",
+        "points": "النقاط: {n}",
+        "tricks": "الأكلات: {n}",
+        "winner": "فوز",
+        "loser": "خسارة",
+        "sweep": "{name} يفوز",
+        "all_tricks": "اكتساح · كل الأكلات العشر",
+        "results": "انتهت الجولة",
+        "most_points_loses": "صاحب أعلى مجموع يخسر",
+        "equal_points": "الجميع متعادلون في النقاط",
+        "last_trick": "الأكلة السابقة · {n}/10",
+        "current_trick": "الأكلة {n}/10",
+        "lead": "الورقة الأولى تحدد النوع.",
+        "took_trick": "{name} أخذ {n} نقطة",
+        "skat_points": "الورقتان المخفيتان تضيفان {n} نقطة",
+        "tap_lead": "اضغط على ورقة لتبدأ",
+        "tap_any": "اضغط على أي ورقة",
+        "follow_jacks": "اتبع النوع الرابح بورقة جاك",
+        "follow_suit": "اتبع {suit} بورقة مميزة"
       }
     },
     "de": {
       "display_name": "Ramsch",
       "short_description": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat.",
-      "game_logic_rules": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat.",
+      "game_logic_rules": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat. In dieser Variante verlieren bei Gleichstand alle mit der höchsten Augenzahl. Bei drei gleichen Augenzahlen endet das Spiel unentschieden. Buben bilden eine eigene Farbe und zählen absteigend ♣, ♠, ♥, ♦. Andere Karten zählen in der Reihenfolge A, 10, K, D, 9, 8, 7.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Spiele eine Runde Ramsch. Bediene die Farbe. Nur Buben sind Trumpf. Der letzte Stich erhält den Skat. Wer alle Stiche macht, gewinnt. Sonst verliert, wer die meisten Augen hat."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Ramsch",
         "board_turn": "Du bist am Zug",
         "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "table_player": "Spieler {n}",
         "table_play": "{card} spielen",
         "table_hand": "Deine Hand",
-        "table_trump": "Trumpf {suit}",
-        "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
-        "table_pass": "Passen"
+        "trumps": "Trumpf · J♣ > J♠ > J♥ > J♦",
+        "points": "{n} Augen",
+        "tricks": "{n} Stiche",
+        "winner": "Gewonnen",
+        "loser": "Verloren",
+        "sweep": "{name} gewinnt",
+        "all_tricks": "Durchmarsch · alle 10 Stiche",
+        "results": "Spiel beendet",
+        "most_points_loses": "Die meisten Augen verlieren",
+        "equal_points": "Alle haben gleich viele Augen",
+        "last_trick": "Letzter Stich · {n}/10",
+        "current_trick": "Stich {n}/10",
+        "lead": "Die erste Karte gibt die Farbe vor.",
+        "took_trick": "{name} holt {n} Augen",
+        "skat_points": "Skat zählt {n} Augen",
+        "tap_lead": "Tippe zum Ausspielen auf eine Karte",
+        "tap_any": "Spiele eine beliebige Karte",
+        "follow_jacks": "Bediene Trumpf mit einem Buben",
+        "follow_suit": "Bediene {suit} mit einer markierten Karte"
       }
     },
     "es": {
       "display_name": "Ramsch",
       "short_description": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos.",
-      "game_logic_rules": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos.",
+      "game_logic_rules": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos. En esta versión pierden todos los empatados en el total más alto. Si empatan los tres, la mano acaba en tablas. Las jotas forman un palo propio con orden descendente ♣, ♠, ♥, ♦. Las demás cartas se ordenan A, 10, K, Q, 9, 8, 7.",
       "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Juega una mano de Ramsch. Sigue el palo. Solo las jotas son triunfo. La última baza toma el skat. Quien gana todas las bazas vence. Si nadie lo consigue, pierde quien tenga más puntos."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Ramsch",
         "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "table_player": "Jugador {n}",
         "table_play": "Jugar {card}",
         "table_hand": "Tu mano",
-        "table_trump": "Triunfo {suit}",
-        "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
-        "table_pass": "Pasar"
+        "trumps": "Triunfos · J♣ > J♠ > J♥ > J♦",
+        "points": "{n} puntos",
+        "tricks": "{n} bazas",
+        "winner": "Victoria",
+        "loser": "Derrota",
+        "sweep": "Gana {name}",
+        "all_tricks": "Pleno · las 10 bazas",
+        "results": "Mano terminada",
+        "most_points_loses": "Pierde quien tenga más puntos",
+        "equal_points": "Empate a puntos entre todos",
+        "last_trick": "Última baza · {n}/10",
+        "current_trick": "Baza {n}/10",
+        "lead": "La primera carta marca el palo.",
+        "took_trick": "{name} se lleva {n} puntos",
+        "skat_points": "El skat suma {n} puntos",
+        "tap_lead": "Toca una carta para abrir",
+        "tap_any": "Toca cualquier carta",
+        "follow_jacks": "Sigue con una jota de triunfo",
+        "follow_suit": "Sigue {suit} con una carta resaltada"
       }
     },
     "fr": {
       "display_name": "Ramsch",
       "short_description": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre.",
-      "game_logic_rules": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre.",
+      "game_logic_rules": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre. Dans cette version, les joueurs à égalité au total le plus élevé perdent. Si les trois sont à égalité, la donne est nulle. Les valets forment une couleur à part et se classent ♣, ♠, ♥, ♦ du plus fort au plus faible. Les autres cartes suivent l’ordre A, 10, R, D, 9, 8, 7.",
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Jouez une donne de Ramsch. Fournissez la couleur. Seuls les valets sont atouts. Le dernier pli prend le skat. Prendre tous les plis fait gagner. Sinon, le plus de points fait perdre."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Ramsch",
         "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "table_player": "Joueur {n}",
         "table_play": "Jouer {card}",
         "table_hand": "Votre main",
-        "table_trump": "Atout {suit}",
-        "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
-        "table_pass": "Passer"
+        "trumps": "Atouts · J♣ > J♠ > J♥ > J♦",
+        "points": "{n} points",
+        "tricks": "{n} plis",
+        "winner": "Gagné",
+        "loser": "Perdu",
+        "sweep": "{name} gagne",
+        "all_tricks": "Grand chelem · les 10 plis",
+        "results": "Donne terminée",
+        "most_points_loses": "Le total le plus élevé perd",
+        "equal_points": "Tous à égalité de points",
+        "last_trick": "Dernier pli · {n}/10",
+        "current_trick": "Pli {n}/10",
+        "lead": "La première carte fixe la couleur.",
+        "took_trick": "{name} prend {n} points",
+        "skat_points": "Le skat ajoute {n} points",
+        "tap_lead": "Touchez une carte pour entamer",
+        "tap_any": "Jouez la carte de votre choix",
+        "follow_jacks": "Fournissez un valet en atout",
+        "follow_suit": "Fournissez {suit} avec une carte marquée"
       }
     },
     "hi": {
       "display_name": "Ramsch",
       "short_description": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।",
-      "game_logic_rules": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।",
+      "game_logic_rules": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है। इस रूप में सर्वाधिक अंकों पर बराबर सभी खिलाड़ी हारते हैं। तीनों के अंक बराबर हों तो खेल बराबर है। जैक अलग ट्रम्प सूट बनाते हैं और उनका घटता क्रम ♣, ♠, ♥, ♦ है। बाकी पत्तों का क्रम A, 10, K, Q, 9, 8, 7 है।",
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "रैम्श का एक दौर खेलें। सूट का पालन करें। सिर्फ गुलाम तुरुप हैं। अंतिम चाल स्काट भी लेती है। सभी चालें लेने वाला जीतता है, वरना सबसे अधिक अंक वाला हारता है।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Ramsch",
         "board_turn": "आपकी बारी",
         "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "table_player": "खिलाड़ी {n}",
         "table_play": "{card} खेलें",
         "table_hand": "आपके पत्ते",
-        "table_trump": "तुरुप {suit}",
-        "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
-        "table_pass": "पास"
+        "trumps": "ट्रम्प · J♣ > J♠ > J♥ > J♦",
+        "points": "{n} अंक",
+        "tricks": "{n} बाज़ियाँ",
+        "winner": "जीत",
+        "loser": "हार",
+        "sweep": "{name} जीते",
+        "all_tricks": "सफ़ाया · सभी 10 बाज़ियाँ",
+        "results": "हाथ पूरा हुआ",
+        "most_points_loses": "सबसे ज़्यादा अंकों वाला हारता है",
+        "equal_points": "सभी के अंक बराबर हैं",
+        "last_trick": "पिछली बाज़ी · {n}/10",
+        "current_trick": "बाज़ी {n}/10",
+        "lead": "पहला पत्ता चाल का सूट तय करता है।",
+        "took_trick": "{name} को {n} अंक मिले",
+        "skat_points": "स्काट से {n} अंक और",
+        "tap_lead": "शुरू करने के लिए पत्ता टैप करें",
+        "tap_any": "कोई भी पत्ता टैप करें",
+        "follow_jacks": "ट्रम्प चलें · जैक टैप करें",
+        "follow_suit": "{suit} चलें · चमकता पत्ता टैप करें"
       }
     },
     "pt": {
       "display_name": "Ramsch",
       "short_description": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos.",
-      "game_logic_rules": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos.",
+      "game_logic_rules": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos. Nesta versão, todos os empatados no maior total perdem. Se os três empatarem, a mão fica empatada. Os valetes formam um naipe próprio em ordem decrescente ♣, ♠, ♥, ♦. As demais cartas seguem a ordem A, 10, K, Q, 9, 8, 7.",
       "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "Joga uma mão de Ramsch. Segue o naipe. Só os valetes são trunfo. A última vaza leva o skat. Ganhar todas as vazas dá vitória. Caso contrário, perde quem fizer mais pontos."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Ramsch",
         "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "table_player": "Jogador {n}",
         "table_play": "Jogar {card}",
         "table_hand": "Sua mão",
-        "table_trump": "Trunfo {suit}",
-        "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
-        "table_pass": "Passar"
+        "trumps": "Trunfos · J♣ > J♠ > J♥ > J♦",
+        "points": "{n} pontos",
+        "tricks": "{n} vazas",
+        "winner": "Vitória",
+        "loser": "Derrota",
+        "sweep": "{name} vence",
+        "all_tricks": "Varredura · as 10 vazas",
+        "results": "Mão concluída",
+        "most_points_loses": "O maior total de pontos perde",
+        "equal_points": "Todos empataram em pontos",
+        "last_trick": "Última vaza · {n}/10",
+        "current_trick": "Vaza {n}/10",
+        "lead": "A primeira carta define o naipe.",
+        "took_trick": "{name} leva {n} pontos",
+        "skat_points": "O skat soma {n} pontos",
+        "tap_lead": "Toque numa carta para sair",
+        "tap_any": "Toque em qualquer carta",
+        "follow_jacks": "Siga o trunfo com um valete",
+        "follow_suit": "Siga {suit} com uma carta destacada"
       }
     },
     "zh": {
       "display_name": "Ramsch",
       "short_description": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。",
-      "game_logic_rules": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。",
+      "game_logic_rules": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。 此版本中，并列最高分的人都落败。三人同分则为平局。J 单独构成王牌花色，从大到小为 ♣、♠、♥、♦。其他牌从大到小为 A、10、K、Q、9、8、7。",
       "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Play one deal of Ramsch. Follow suit. Only jacks are trumps. The last trick also takes the two skat cards. Taking every trick wins outright. Otherwise the highest card-point total loses and the other players win.": "打一局 Ramsch。能跟花色就跟。只有 J 是主牌。最后一墩拿走两张底牌。赢下所有墩直接获胜，否则牌分最高者输。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Ramsch",
         "board_turn": "轮到你了",
         "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
         "table_player": "玩家 {n}",
         "table_play": "打出 {card}",
         "table_hand": "你的手牌",
-        "table_trump": "主牌 {suit}",
-        "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
-        "table_pass": "跳过"
+        "trumps": "王牌 · J♣ > J♠ > J♥ > J♦",
+        "points": "{n} 分",
+        "tricks": "{n} 墩",
+        "winner": "获胜",
+        "loser": "落败",
+        "sweep": "{name} 获胜",
+        "all_tricks": "全取 · 赢下全部 10 墩",
+        "results": "本局结束",
+        "most_points_loses": "总分最高者落败",
+        "equal_points": "所有玩家得分相同",
+        "last_trick": "上一墩 · {n}/10",
+        "current_trick": "第 {n}/10 墩",
+        "lead": "首张牌决定要跟的花色。",
+        "took_trick": "{name} 拿下 {n} 分",
+        "skat_points": "底牌另加 {n} 分",
+        "tap_lead": "点一张牌首出",
+        "tap_any": "可点任意一张牌",
+        "follow_jacks": "跟王牌 · 点一张 J",
+        "follow_suit": "跟 {suit} · 点亮起的牌"
       }
     }
   },
