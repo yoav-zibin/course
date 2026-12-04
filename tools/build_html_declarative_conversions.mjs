@@ -98,10 +98,10 @@ const TYPES = {
   king_p1:{shape:'circle',width:50,height:50,color:'#fb7185',text_color:'#ffffff'},
   white_piece:{shape:'text',width:52,height:52,color:'#f8fafc',text_color:'#101827'},
   black_piece:{shape:'text',width:52,height:52,color:'#1f2937',text_color:'#f8fafc'},
-  seat_0:{shape:'text',width:38,height:38,color:'#ef4444',text_color:'#ffffff'},
-  seat_1:{shape:'text',width:38,height:38,color:'#3b82f6',text_color:'#ffffff'},
-  seat_2:{shape:'text',width:38,height:38,color:'#22c55e',text_color:'#102814'},
-  seat_3:{shape:'text',width:38,height:38,color:'#a855f7',text_color:'#ffffff'},
+  seat_0:{shape:'image',width:38,height:38},
+  seat_1:{shape:'image',width:38,height:38},
+  seat_2:{shape:'image',width:38,height:38},
+  seat_3:{shape:'image',width:38,height:38},
   square:{shape:'rect',width:42,height:42,color:'#dce5ef',text_color:'#243244'},
   square_light:{shape:'rect',width:42,height:42,color:'#e7edf4',text_color:'#243244'},
   square_dark:{shape:'rect',width:42,height:42,color:'#73869c',text_color:'#ffffff'},
@@ -380,12 +380,31 @@ const chessShapes = [
   'M29 4h6v7h8v5h-8v8c8-8 19-4 17 5-1 6-7 11-8 14l5 5H15l5-5c-1-3-7-8-8-14-2-9 9-13 17-5v-8h-8v-5h8Z',
 ];
 
-function chessPiece(index, dark) {
-  const fill = dark ? '#182337' : '#fcf2d9';
-  const edge = dark ? '#788ba8' : '#57462f';
+function chessPieceWithColors(index, fill, edge) {
   return `<g fill="${fill}" stroke="${edge}" stroke-width="2" stroke-linejoin="round"><path d="${chessShapes[index]}"/><rect x="12" y="46" width="40" height="13" rx="4"/></g>` +
     (index === 1 ? `<circle cx="30" cy="15" r="1.8" fill="${edge}"/>` :
       index === 2 ? `<path d="m34 14-7 9" stroke="${edge}" stroke-width="2" stroke-linecap="round"/>` : '');
+}
+
+function chessPiece(index, dark) {
+  return chessPieceWithColors(index, dark ? '#182337' : '#fcf2d9', dark ? '#788ba8' : '#57462f');
+}
+
+function fourPlayerChessArtwork() {
+  const teams = [
+    {fill:'#ef4444',edge:'#7f1d1d'}, {fill:'#3b82f6',edge:'#1e3a8a'},
+    {fill:'#22c55e',edge:'#14532d'}, {fill:'#a855f7',edge:'#581c87'},
+  ];
+  const kinds = {P:0,N:1,B:2,R:3,Q:4,K:5};
+  const assets = {};
+  for (let seat = 0; seat < teams.length; seat++) for (const [kind,index] of Object.entries(kinds)) {
+    const key = `four_${seat}_${({P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'})[kind]}`;
+    const team = teams[seat];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 2 58 58" width="58" height="58">${chessPieceWithColors(index,team.fill,team.edge)}</svg>`;
+    assets[key] = {media_type:'image/svg+xml',alt:`Player ${seat+1} ${kind}`,width:58,height:58,
+      uri:'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')};
+  }
+  return assets;
 }
 
 function chessArtwork() {
@@ -436,7 +455,8 @@ function makeSpec(entry) {
   if (entry.kind === 'quoridor') { typeValues.p0 = TYPES.pawn; typeValues.p1 = TYPES.pawn_red; }
   return {format:'buildplay-ui',version:1,viewport:layout.viewport,boards:layout.boards,
     piece_types:typeValues,strings:{...ENGLISH,...sourceStrings(entry)},
-    ...(entry.kind === 'chess' ? {assets:chessArtwork()} : {}),
+    ...(entry.kind === 'chess' ? {assets:chessArtwork()} :
+      entry.kind === 'four_player_chess' ? {assets:fourPlayerChessArtwork()} : {}),
     motion:['quoridor','crazy_eights','go_fish','hearts','spades','guess_who'].includes(entry.kind)
       ? {move_ms:480,easing:'ease-out'} : undefined,
     ui_code:`const KIND=${JSON.stringify(entry.kind)};\nconst SOURCE_STRINGS=${JSON.stringify({title:entry.source + ' (Declarative)'})};\nconst SOURCE_KEYS=${JSON.stringify(STRING_KEYS)};\n` + SOURCE_UI +

@@ -239,6 +239,7 @@ const gameUI = {
       const board = KIND === 'chess' ? (s.bd || []) : s.board || {};
       const symbols = {wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};
       const fourSymbols = {K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};
+      const fourPieceNames = {K:'king',Q:'queen',R:'rook',B:'bishop',N:'knight',P:'pawn'};
       if (KIND === 'chess') {
         const pieceNames = {1:'P', 2:'N', 3:'B', 4:'R', 5:'Q', 6:'K'};
         const snapshot = board.map(piece => Number(piece) || 0);
@@ -304,7 +305,8 @@ const gameUI = {
           if (!Number.isInteger(r) || !Number.isInteger(c)) continue;
           const type = Number(piece.o) || 0;
           staticPiece(`piece_${r}_${c}`, `seat_${type}`, boardId, {x: 21 + c * 42, y: 21 + r * 42},
-            {text: fourSymbols[piece.t] || piece.t});
+            {asset:`four_${type}_${fourPieceNames[piece.t] || 'pawn'}`,
+              aria_label:`${playerNames[type] || `Player ${type + 1}`} ${fourPieceNames[piece.t] || 'piece'}`});
         }
       }
       const legalMoves = legal ? (s.legalMoves || []) : [];
@@ -453,6 +455,21 @@ const gameUI = {
     return {scene, local_state: nextLocal};
   }
 };
+
+if (KIND === 'four_player_chess') {
+  gameUI.getLastMoveAnimations = function(view, scene) {
+    const move = view?.lastMove;
+    if (!move || ![move.fr,move.fc,move.tr,move.tc].every(Number.isInteger) ||
+        [move.fr,move.fc,move.tr,move.tc].some(value => value < 0 || value >= 14)) return [];
+    const from = {x:21 + move.fc * 42,y:21 + move.fr * 42};
+    const to = {x:21 + move.tc * 42,y:21 + move.tr * 42};
+    const piece = (scene.pieces || []).find(item => item.board === 'main' &&
+      item.position?.x === to.x && item.position?.y === to.y && /^seat_[0-3]$/.test(item.type));
+    return piece ? [{piece_id:piece.id,duration_ms:260,path:[
+      {board:'main',position:from},{board:'main',position:to}
+    ]}] : [];
+  };
+}
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
