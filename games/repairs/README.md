@@ -6575,3 +6575,22 @@ race with shared clues and six guesses per seat. The repair gives shape
 and dictionary errors separate feedback, prevents case conversion from
 creating a different guess, and makes the current turn, newest clues,
 matching symbols, and final word easier to see.
+
+### Wa Shogi v2
+
+Export [pinned v1](https://buildplay.fun/games/adc729ef-74f4-4257-a682-61297b924425/versions/1)
+as `ui.js` and `presentation.json` without `ui_code` or `assets`.
+Export `translations.json` without synthesized English. Use sorted,
+two-space UTF-8 JSON and one final LF per file. Apply
+[wa-shogi-v1.patch](wa-shogi-v1.patch) with `patch -p1` and reassemble the
+package with the original assets. The [authoring package](../declarative/wa_shogi.json)
+already includes the repair.
+
+The [German Chu Shogi Association](https://www.chushogi.de/lsv/wa/lsv_wa.htm)
+describes the 11×11 variant and the uncertainty around historical drops.
+[WinBoard's variant author](https://hgm.nubati.net/ShogiVars.html) documents
+a drops-enabled implementation. BuildPlay uses the modern drop variant
+with safe kings, a three-rank promotion zone and its existing impasse and
+fourfold repetition rules. The repair keeps legal choices visible, names
+promotion and drop options, adds last-move notation, corrects White's
+center-square animation, and shows a neutral heading for early endings.

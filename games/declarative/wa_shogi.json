@@ -25,7 +25,7 @@
     "version": 1,
     "viewport": {
       "width": 660,
-      "height": 835,
+      "height": 919,
       "camera_enabled": true,
       "camera_controls": true
     },
@@ -34,7 +34,7 @@
         "id": "board",
         "kind": "grid",
         "x": 33,
-        "y": 122,
+        "y": 166,
         "width": 594,
         "height": 594,
         "rows": 11,
@@ -47,18 +47,18 @@
         "id": "opponent",
         "kind": "zone",
         "x": 33,
-        "y": 82,
+        "y": 113,
         "width": 594,
-        "height": 40,
+        "height": 53,
         "color": "#213c34"
       },
       {
         "id": "reserve",
         "kind": "zone",
         "x": 33,
-        "y": 740,
+        "y": 791,
         "width": 594,
-        "height": 93,
+        "height": 126,
         "color": "#213c34"
       }
     ],
@@ -75,14 +75,15 @@
       },
       "other_held": {
         "shape": "image",
-        "width": 35,
-        "height": 35
+        "width": 29,
+        "height": 29
       },
       "last": {
         "shape": "rect",
         "width": 53,
         "height": 53,
-        "color": "#bc904baf"
+        "color": "#f2ce65",
+        "border_color": "#80561f"
       },
       "warning": {
         "shape": "rect",
@@ -94,28 +95,28 @@
         "shape": "rect",
         "width": 53,
         "height": 53,
-        "color": "#bc8952aa",
-        "border_color": "#5d3728"
+        "color": "#fff2ac",
+        "border_color": "#57421d"
       },
       "reserve_focus": {
         "shape": "rect",
         "width": 58,
-        "height": 47,
-        "color": "#a9824a"
+        "height": 50,
+        "color": "#e4b875"
       },
       "source": {
         "shape": "circle",
-        "width": 10,
-        "height": 10,
-        "color": "#fff0b8",
-        "border_color": "#315d4d"
+        "width": 14,
+        "height": 14,
+        "color": "#fff5ba",
+        "border_color": "#204838"
       },
       "destination": {
         "shape": "circle",
-        "width": 20,
-        "height": 20,
-        "color": "#386252",
-        "border_color": "#ffeac0"
+        "width": 24,
+        "height": 24,
+        "color": "#234e3e",
+        "border_color": "#fff4ca"
       },
       "capture": {
         "shape": "image",
@@ -138,9 +139,9 @@
       "draw": "Draw",
       "your_turn": "Your turn · {side}",
       "next": "{side} to move",
-      "hint": "Choose a marked piece or a captured animal from your tray.",
+      "hint": "Choose a marked piece to move or drop.",
       "replay": "Match replay",
-      "choose_promotion": "Choose whether to promote {piece}",
+      "choose_promotion": "Promote to {piece}?",
       "choose_square": "{piece} · choose a marked square",
       "check": "{side} is in check",
       "select_piece": "Select {side} {piece} at {square}",
@@ -192,7 +193,13 @@
       "piece_15": "Cloud Eagle",
       "piece_16": "Treacherous Fox",
       "piece_17": "Running Rabbit",
-      "piece_17_promoted": "Treacherous Fox"
+      "piece_17_promoted": "Treacherous Fox",
+      "choose_drop": "{piece} · choose a drop square",
+      "wait": "Waiting for the next move",
+      "ended": "Match ended",
+      "last_move": "Last move · {squares}",
+      "last_drop": "Last drop · {piece} · {square}",
+      "reserve_label": "{side} reserve"
     },
     "assets": {
       "up_1": {
@@ -574,7 +581,7 @@
         "height": 56
       }
     },
-    "ui_code": "const PIECES = [null,{\"key\":\"crane\",\"name\":\"Crane King\",\"seal\":\"鶴\",\"rays\":[1,1,1,1,1],\"leaps\":[]},{\"key\":\"sparrow\",\"name\":\"Sparrow Pawn\",\"seal\":\"雀\",\"rays\":[1,0,0,0,0],\"promoted\":{\"name\":\"Golden Bird\",\"seal\":\"金\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"oxcart\",\"name\":\"Oxcart\",\"seal\":\"車\",\"rays\":[10,0,0,0,0],\"promoted\":{\"name\":\"Plodding Ox\",\"seal\":\"牛\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"dog\",\"name\":\"Blind Dog\",\"seal\":\"犬\",\"rays\":[0,1,1,0,1],\"promoted\":{\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"crow\",\"name\":\"Strutting Crow\",\"seal\":\"烏\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"goose\",\"name\":\"Flying Goose\",\"seal\":\"雁\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"wolf\",\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"promoted\":{\"name\":\"Bear’s Eyes\",\"seal\":\"熊\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"stag\",\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"promoted\":{\"name\":\"Roaming Boar\",\"seal\":\"猪\",\"rays\":[1,1,1,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"cock\",\"name\":\"Flying Cock\",\"seal\":\"鶏\",\"rays\":[0,1,1,0,0],\"promoted\":{\"name\":\"Raiding Falcon\",\"seal\":\"延\",\"rays\":[10,1,1,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"owl\",\"name\":\"Swooping Owl\",\"seal\":\"鴟\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"monkey\",\"name\":\"Climbing Monkey\",\"seal\":\"猿\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"horse\",\"name\":\"Liberated Horse\",\"seal\":\"馬\",\"rays\":[10,0,0,0,2],\"promoted\":{\"name\":\"Heavenly Horse\",\"seal\":\"天\",\"rays\":[0,0,0,0,0],\"leaps\":[[-2,-1],[-2,1],[2,-1],[2,1]]},\"leaps\":[]},{\"key\":\"falcon\",\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"promoted\":{\"name\":\"Tenacious Falcon\",\"seal\":\"執\",\"rays\":[10,10,1,10,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"swallow\",\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"promoted\":{\"name\":\"Gliding Swallow\",\"seal\":\"燕\",\"rays\":[10,0,10,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"eagle\",\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},{\"key\":\"fox\",\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"promoted\":null,\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},{\"key\":\"rabbit\",\"name\":\"Running Rabbit\",\"seal\":\"兎\",\"rays\":[10,1,0,1,1],\"promoted\":{\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},\"leaps\":[]}];\nconst WORDS = {\"black\":\"Black\",\"white\":\"White\",\"wins\":\"{side} wins\",\"draw\":\"Draw\",\"your_turn\":\"Your turn · {side}\",\"next\":\"{side} to move\",\"hint\":\"Choose a marked piece or a captured animal from your tray.\",\"replay\":\"Match replay\",\"choose_promotion\":\"Choose whether to promote {piece}\",\"choose_square\":\"{piece} · choose a marked square\",\"check\":\"{side} is in check\",\"select_piece\":\"Select {side} {piece} at {square}\",\"board_piece\":\"{side} {piece} at {square}\",\"capture_at\":\"Capture at {square}\",\"move_at\":\"Move to {square}\",\"reserve_empty\":\"Your reserve is empty\",\"opponent_empty\":\"Opponent’s reserve is empty\",\"your_reserve\":\"Your reserve: {n} × {piece}\",\"their_reserve\":\"Opponent’s reserve: {n} × {piece}\",\"promote\":\"Promote\",\"keep\":\"Keep original form\",\"clear\":\"Clear selection\",\"server_the_game_is_over\":\"the game is over\",\"server_it_is_not_your_turn\":\"it is not your turn\",\"server_that_move_is_not_allowed\":\"that move is not allowed\",\"server_checkmate\":\"Checkmate\",\"server_no_legal_move\":\"No legal move\",\"server_impasse\":\"Impasse\",\"server_fourfold_repetition\":\"Fourfold repetition\",\"server_perpetual_check\":\"Perpetual check\",\"piece_1\":\"Crane King\",\"piece_2\":\"Sparrow Pawn\",\"piece_2_promoted\":\"Golden Bird\",\"piece_3\":\"Oxcart\",\"piece_3_promoted\":\"Plodding Ox\",\"piece_4\":\"Blind Dog\",\"piece_4_promoted\":\"Violent Wolf\",\"piece_5\":\"Strutting Crow\",\"piece_5_promoted\":\"Flying Falcon\",\"piece_6\":\"Flying Goose\",\"piece_6_promoted\":\"Swallow’s Wings\",\"piece_7\":\"Violent Wolf\",\"piece_7_promoted\":\"Bear’s Eyes\",\"piece_8\":\"Violent Stag\",\"piece_8_promoted\":\"Roaming Boar\",\"piece_9\":\"Flying Cock\",\"piece_9_promoted\":\"Raiding Falcon\",\"piece_10\":\"Swooping Owl\",\"piece_10_promoted\":\"Cloud Eagle\",\"piece_11\":\"Climbing Monkey\",\"piece_11_promoted\":\"Violent Stag\",\"piece_12\":\"Liberated Horse\",\"piece_12_promoted\":\"Heavenly Horse\",\"piece_13\":\"Flying Falcon\",\"piece_13_promoted\":\"Tenacious Falcon\",\"piece_14\":\"Swallow’s Wings\",\"piece_14_promoted\":\"Gliding Swallow\",\"piece_15\":\"Cloud Eagle\",\"piece_16\":\"Treacherous Fox\",\"piece_17\":\"Running Rabbit\",\"piece_17_promoted\":\"Treacherous Fox\"};\nconst UNIT = 54, EDGE = 594, TOP = 122, LEFT = 33, SIZE = 11, CELLS = 121, FORMS = PIECES.length - 1;\nconst LETTERS = \"abcdefghijk\";\nconst RESULTS = {\n  \"Checkmate\": \"server_checkmate\", \"No legal move\": \"server_no_legal_move\", \"Impasse\": \"server_impasse\",\n  \"Fourfold repetition\": \"server_fourfold_repetition\", \"Perpetual check\": \"server_perpetual_check\",\n};\nconst nameFor = piece => \"piece_\" + ((Math.abs(piece) - 1) % FORMS + 1) + (Math.abs(piece) > FORMS ? \"_promoted\" : \"\");\nconst coordinate = at => (SIZE - at % SIZE) + LETTERS[Math.floor(at / SIZE)];\n\nconst gameUI = {\n  reduce(message, local) {\n    const m = message.state_changed || message;\n    const view = m.view || {};\n    const words = { ...WORDS, ...m.strings };\n    const t = (key, values = {}) => words[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const me = m.my_player_index ?? m.acting_for_player_index ?? 0;\n    const active = m.status === \"ongoing\" && !m.replay && Number.isInteger(m.acting_for_player_index);\n    const side = seat => t(seat === 0 ? \"black\" : \"white\");\n    const tiles = view.board || [];\n    const options = new Map();\n    for (const move of active ? view.moves || [] : []) {\n      const key = move.drop === undefined ? \"piece-\" + move.from : \"reserve-\" + move.drop;\n      if (!options.has(key)) options.set(key, []);\n      options.get(key).push(move);\n    }\n    const sameTurn = active && local?.ply === view.ply && local?.seat === m.acting_for_player_index;\n    let selected = sameTurn && options.has(local.selected) ? local.selected : null;\n    let promotion = selected && sameTurn ? local.promotion : null;\n    let makeMove;\n    const choose = to => {\n      const available = options.get(selected)?.filter(move => move.to === to) || [];\n      if (available.length === 1) makeMove = available[0];\n      if (available.length > 1) promotion = to;\n    };\n    const event = active ? message.event : null;\n    if (event?.type === \"tap\") {\n      const dest = /^to-(\\d+)$/.exec(event.id);\n      if (event.id === \"clear\") { selected = null; promotion = null; }\n      else if (promotion !== null && (event.id === \"promote\" || event.id === \"keep\")) {\n        makeMove = options.get(selected)?.find(move => move.to === promotion && move.promote === (event.id === \"promote\"));\n      } else if (promotion === null && options.has(event.id)) {\n        selected = selected === event.id ? null : event.id;\n      } else if (promotion === null && dest) choose(Number(dest[1]));\n    } else if (event?.type === \"drop\" && selected === (event.piece_id ?? event.id) && promotion === null) {\n      const dest = /^to-(\\d+)$/.exec(event.target_id);\n      if (dest) choose(Number(dest[1]));\n    }\n    if (makeMove) { selected = null; promotion = null; }\n\n    const scene = { pieces: [], labels: [], paths: [], targets: [], controls: [] };\n    const label = (id, text, x, y, nominal, color = \"#f4e8c9\") => {\n      const units = Array.from(text).reduce((total, character) => total + (/\\p{Mark}/u.test(character) ? 0 : /[\\u2e80-\\uffef]/u.test(character) ? 1 : 0.68), 0);\n      scene.labels.push({ id, text, x, y, font_size: Math.min(nominal, (646 - x) / Math.max(1, units)), color });\n    };\n    const divider = (id, y, color, width) =>\n      scene.paths.push({ id, color, width, points: [{ x: LEFT, y }, { x: LEFT + EDGE, y }] });\n    const piece = (id, type, board, position, z, detail = {}) =>\n      scene.pieces.push({ id, type, board, position, z, actions: [], ...detail });\n    const status = m.status === \"over\" || Number.isInteger(view.winner)\n      ? view.winner === 0 || view.winner === 1 ? t(\"wins\", { side: side(view.winner) }) : t(\"draw\")\n      : active ? t(\"your_turn\", { side: side(view.toMove) }) : t(\"next\", { side: side(view.toMove) });\n    label(\"status\", status, 33, 7, 37);\n    const selectionName = selected ? selected.startsWith(\"reserve-\")\n      ? t(nameFor(Number(selected.slice(8)))) : t(nameFor(tiles[Number(selected.slice(6))])) : \"\";\n    const detail = Number.isInteger(view.winner) && RESULTS[view.reason] ? t(RESULTS[view.reason])\n      : m.replay ? t(\"replay\")\n      : promotion !== null ? t(\"choose_promotion\", { piece: selectionName })\n      : selected ? t(\"choose_square\", { piece: selectionName })\n      : view.check ? t(\"check\", { side: side(view.toMove) }) : t(\"hint\");\n    label(\"instruction\", detail, 34, 46, 26, view.check ? \"#ffd0b4\" : \"#f2e3b6\");\n    divider(\"rule-top\", 79, \"#597a67\", 1.4);\n    divider(\"far-zone\", TOP + 3 * UNIT, \"#a47445\", 2.4);\n    divider(\"near-zone\", TOP + 8 * UNIT, \"#a47445\", 2.4);\n    divider(\"tray-separator\", 737, \"#597a67\", 1.4);\n\n    const selectable = promotion === null && !makeMove;\n    const targets = new Set(selectable ? (options.get(selected) || []).map(move => move.to) : []);\n    const targeted = [...targets].map(to => \"to-\" + to);\n    const visualSquare = square => me === 0 ? square : CELLS - 1 - square;\n    const atSquare = square => ({ cell: String(visualSquare(square)) });\n    const center = square => ({ x: (visualSquare(square) % SIZE + 0.5) * UNIT, y: (Math.floor(visualSquare(square) / SIZE) + 0.5) * UNIT });\n    const asset = (value, owner) => (owner === me ? \"up_\" : \"down_\") + Math.abs(value);\n\n    for (const [at, value] of tiles.entries()) {\n      const pos = atSquare(at), xy = center(at), id = \"piece-\" + at;\n      if (view.last && (view.last.from === at || view.last.to === at)) piece(\"last-\" + at, \"last\", \"board\", pos, 0);\n      if (view.check && view.kings?.[view.toMove] === at) piece(\"warning-\" + at, \"warning\", \"board\", pos, 1);\n      if (selected === id || promotion === at) piece(\"focus-\" + at, \"focus\", \"board\", pos, 2);\n      const ready = selectable && options.has(id);\n      if (value) {\n        const owner = value > 0 ? 0 : 1;\n        const chosen = ready && selected === id;\n        piece(id, \"token\", \"board\", pos, 3, {\n          asset: asset(value, owner), aria_label: t(ready ? \"select_piece\" : \"board_piece\",\n            { side: side(owner), piece: t(nameFor(value)), square: coordinate(at) }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n      }\n      if (ready && !selected) piece(\"available-\" + at, \"source\", \"board\", { x: xy.x - 20, y: xy.y - 20 }, 4);\n      if (targets.has(at)) {\n        const capture = Boolean(value);\n        piece(\"marker-\" + at, capture ? \"capture\" : \"destination\", \"board\", pos, 5, capture ? { asset: \"capture\" } : {});\n        scene.targets.push({ id: \"to-\" + at, board: \"board\", position: pos, color: \"#00000000\",\n          hit_area: { x: -27, y: -27, width: UNIT, height: UNIT },\n          aria_label: t(capture ? \"capture_at\" : \"move_at\", { square: coordinate(at) }) });\n      }\n    }\n\n    for (let i = 0; i < SIZE; i++) {\n      label(\"file-\" + i, String(me === 0 ? SIZE - i : i + 1), 54 + i * UNIT, 717, 17, \"#d4e0c7\");\n      label(\"rank-\" + i, LETTERS[me === 0 ? i : SIZE - 1 - i], 12, 143 + i * UNIT, 17, \"#d4e0c7\");\n    }\n    function rack(seat, own) {\n      const types = (view.hands?.[seat] || []).map((count, type) => ({ count, type })).filter(item => item.count);\n      const board = own ? \"reserve\" : \"opponent\";\n      if (!types.length) {\n        label(board + \"-empty\", t(own ? \"reserve_empty\" : \"opponent_empty\"), 34, own ? 750 : 87, 23, \"#e0e7c4\");\n        return;\n      }\n      types.forEach(({ type, count }, index) => {\n        const id = own ? \"reserve-\" + type : \"other-\" + type;\n        const columns = own ? 8 : 16;\n        const at = { x: (index % columns + 0.5) * EDGE / columns, y: own ? 25 + Math.floor(index / columns) * 46 : 20 };\n        const ready = own && selectable && options.has(id);\n        const chosen = ready && selected === id;\n        if (chosen) piece(\"reserve-focus-\" + type, \"reserve_focus\", board, at, 0);\n        piece(id, own ? \"held\" : \"other_held\", board, at, 1, {\n          asset: asset(type, seat), aria_label: t(own ? \"your_reserve\" : \"their_reserve\", { piece: t(nameFor(type)), n: count }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n        if (own && ready && !selected) piece(\"reserve-available-\" + type, \"source\", board, { x: at.x - 15, y: at.y - 15 }, 3);\n        if (count > 1) piece(board + \"-count-\" + type, \"badge\", board, { x: at.x + (own ? 17 : 10), y: at.y + 10 }, 4, { text: String(count) });\n      });\n    }\n    rack(1 - me, false);\n    rack(me, true);\n    if (promotion !== null) {\n      scene.controls.push({ id: \"promote\", kind: \"button\", label: t(\"promote\") });\n      scene.controls.push({ id: \"keep\", kind: \"button\", label: t(\"keep\") });\n    }\n    if (selected) scene.controls.push({ id: \"clear\", kind: \"button\", label: t(\"clear\") });\n    const result = { scene, local_state: { ply: view.ply, seat: m.acting_for_player_index ?? null, selected, promotion } };\n    if (makeMove) result.make_move = makeMove;\n    return result;\n  },\n  getLastMoveAnimations(view, scene) {\n    const last = view.last;\n    if (last?.from === undefined) return [];\n    const end = scene.pieces.find(piece => piece.id === \"piece-\" + last.to);\n    if (!end) return [];\n    const at = Number(end.position.cell) === last.to ? last.from : CELLS - 1 - last.from;\n    return [{ piece_id: end.id, duration_ms: 320, path: [{ board: \"board\", position: { cell: String(at) } }, { board: \"board\", position: end.position }] }];\n  },\n};\n"
+    "ui_code": "const PIECES = [null,{\"key\":\"crane\",\"name\":\"Crane King\",\"seal\":\"鶴\",\"rays\":[1,1,1,1,1],\"leaps\":[]},{\"key\":\"sparrow\",\"name\":\"Sparrow Pawn\",\"seal\":\"雀\",\"rays\":[1,0,0,0,0],\"promoted\":{\"name\":\"Golden Bird\",\"seal\":\"金\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"oxcart\",\"name\":\"Oxcart\",\"seal\":\"車\",\"rays\":[10,0,0,0,0],\"promoted\":{\"name\":\"Plodding Ox\",\"seal\":\"牛\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"dog\",\"name\":\"Blind Dog\",\"seal\":\"犬\",\"rays\":[0,1,1,0,1],\"promoted\":{\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"crow\",\"name\":\"Strutting Crow\",\"seal\":\"烏\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"goose\",\"name\":\"Flying Goose\",\"seal\":\"雁\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"wolf\",\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"promoted\":{\"name\":\"Bear’s Eyes\",\"seal\":\"熊\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"stag\",\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"promoted\":{\"name\":\"Roaming Boar\",\"seal\":\"猪\",\"rays\":[1,1,1,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"cock\",\"name\":\"Flying Cock\",\"seal\":\"鶏\",\"rays\":[0,1,1,0,0],\"promoted\":{\"name\":\"Raiding Falcon\",\"seal\":\"延\",\"rays\":[10,1,1,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"owl\",\"name\":\"Swooping Owl\",\"seal\":\"鴟\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"monkey\",\"name\":\"Climbing Monkey\",\"seal\":\"猿\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"horse\",\"name\":\"Liberated Horse\",\"seal\":\"馬\",\"rays\":[10,0,0,0,2],\"promoted\":{\"name\":\"Heavenly Horse\",\"seal\":\"天\",\"rays\":[0,0,0,0,0],\"leaps\":[[-2,-1],[-2,1],[2,-1],[2,1]]},\"leaps\":[]},{\"key\":\"falcon\",\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"promoted\":{\"name\":\"Tenacious Falcon\",\"seal\":\"執\",\"rays\":[10,10,1,10,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"swallow\",\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"promoted\":{\"name\":\"Gliding Swallow\",\"seal\":\"燕\",\"rays\":[10,0,10,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"eagle\",\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},{\"key\":\"fox\",\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"promoted\":null,\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},{\"key\":\"rabbit\",\"name\":\"Running Rabbit\",\"seal\":\"兎\",\"rays\":[10,1,0,1,1],\"promoted\":{\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},\"leaps\":[]}];\nconst WORDS = {\"black\":\"Black\",\"board_piece\":\"{side} {piece} at {square}\",\"capture_at\":\"Capture at {square}\",\"check\":\"{side} is in check\",\"choose_promotion\":\"Promote to {piece}?\",\"choose_square\":\"{piece} · choose a marked square\",\"clear\":\"Clear selection\",\"draw\":\"Draw\",\"hint\":\"Choose a marked piece to move or drop.\",\"keep\":\"Keep original form\",\"move_at\":\"Move to {square}\",\"next\":\"{side} to move\",\"opponent_empty\":\"Opponent’s reserve is empty\",\"piece_1\":\"Crane King\",\"piece_10\":\"Swooping Owl\",\"piece_10_promoted\":\"Cloud Eagle\",\"piece_11\":\"Climbing Monkey\",\"piece_11_promoted\":\"Violent Stag\",\"piece_12\":\"Liberated Horse\",\"piece_12_promoted\":\"Heavenly Horse\",\"piece_13\":\"Flying Falcon\",\"piece_13_promoted\":\"Tenacious Falcon\",\"piece_14\":\"Swallow’s Wings\",\"piece_14_promoted\":\"Gliding Swallow\",\"piece_15\":\"Cloud Eagle\",\"piece_16\":\"Treacherous Fox\",\"piece_17\":\"Running Rabbit\",\"piece_17_promoted\":\"Treacherous Fox\",\"piece_2\":\"Sparrow Pawn\",\"piece_2_promoted\":\"Golden Bird\",\"piece_3\":\"Oxcart\",\"piece_3_promoted\":\"Plodding Ox\",\"piece_4\":\"Blind Dog\",\"piece_4_promoted\":\"Violent Wolf\",\"piece_5\":\"Strutting Crow\",\"piece_5_promoted\":\"Flying Falcon\",\"piece_6\":\"Flying Goose\",\"piece_6_promoted\":\"Swallow’s Wings\",\"piece_7\":\"Violent Wolf\",\"piece_7_promoted\":\"Bear’s Eyes\",\"piece_8\":\"Violent Stag\",\"piece_8_promoted\":\"Roaming Boar\",\"piece_9\":\"Flying Cock\",\"piece_9_promoted\":\"Raiding Falcon\",\"promote\":\"Promote\",\"replay\":\"Match replay\",\"reserve_empty\":\"Your reserve is empty\",\"select_piece\":\"Select {side} {piece} at {square}\",\"server_checkmate\":\"Checkmate\",\"server_fourfold_repetition\":\"Fourfold repetition\",\"server_impasse\":\"Impasse\",\"server_it_is_not_your_turn\":\"it is not your turn\",\"server_no_legal_move\":\"No legal move\",\"server_perpetual_check\":\"Perpetual check\",\"server_that_move_is_not_allowed\":\"that move is not allowed\",\"server_the_game_is_over\":\"the game is over\",\"their_reserve\":\"Opponent’s reserve: {n} × {piece}\",\"white\":\"White\",\"wins\":\"{side} wins\",\"your_reserve\":\"Your reserve: {n} × {piece}\",\"your_turn\":\"Your turn · {side}\",\"choose_drop\":\"{piece} · choose a drop square\",\"wait\":\"Waiting for the next move\",\"ended\":\"Match ended\",\"last_move\":\"Last move · {squares}\",\"last_drop\":\"Last drop · {piece} · {square}\",\"reserve_label\":\"{side} reserve\"};\nconst UNIT = 54, EDGE = 594, TOP = 166, LEFT = 33, SIZE = 11, CELLS = 121, FORMS = PIECES.length - 1;\nconst LETTERS = \"abcdefghijk\";\nconst RESULTS = {\n  \"Checkmate\": \"server_checkmate\", \"No legal move\": \"server_no_legal_move\", \"Impasse\": \"server_impasse\",\n  \"Fourfold repetition\": \"server_fourfold_repetition\", \"Perpetual check\": \"server_perpetual_check\",\n};\nconst nameFor = piece => \"piece_\" + ((Math.abs(piece) - 1) % FORMS + 1) + (Math.abs(piece) > FORMS ? \"_promoted\" : \"\");\nconst coordinate = at => (SIZE - at % SIZE) + LETTERS[Math.floor(at / SIZE)];\n\nconst gameUI = {\n  reduce(message, local) {\n    const m = message.state_changed || message;\n    const view = m.view || {};\n    const words = { ...WORDS, ...m.strings };\n    const t = (key, values = {}) => words[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const me = m.my_player_index ?? m.acting_for_player_index ?? 0;\n    const active = m.status === \"ongoing\" && view.winner === null && !m.replay && m.acting_for_player_index === view.toMove;\n    const side = seat => t(seat === 0 ? \"black\" : \"white\");\n    const tiles = view.board || [];\n    const options = new Map();\n    for (const move of active ? view.moves || [] : []) {\n      const key = move.drop === undefined ? \"piece-\" + move.from : \"reserve-\" + move.drop;\n      if (!options.has(key)) options.set(key, []);\n      options.get(key).push(move);\n    }\n    const sameTurn = active && local?.ply === view.ply && local?.seat === m.acting_for_player_index;\n    let selected = sameTurn && options.has(local.selected) ? local.selected : null;\n    let promotion = selected && sameTurn ? local.promotion : null;\n    let makeMove;\n    const choose = to => {\n      const available = options.get(selected)?.filter(move => move.to === to) || [];\n      if (available.length === 1) makeMove = available[0];\n      if (available.length > 1) promotion = to;\n    };\n    const event = active ? message.event : null;\n    if (event?.type === \"tap\") {\n      const dest = /^to-(\\d+)$/.exec(event.id);\n      if (event.id === \"clear\") { selected = null; promotion = null; }\n      else if (promotion !== null && (event.id === \"promote\" || event.id === \"keep\")) {\n        makeMove = options.get(selected)?.find(move => move.to === promotion && move.promote === (event.id === \"promote\"));\n      } else if (promotion === null && options.has(event.id)) {\n        selected = selected === event.id ? null : event.id;\n      } else if (promotion === null && dest) choose(Number(dest[1]));\n    } else if (event?.type === \"drop\" && selected === (event.piece_id ?? event.id) && promotion === null) {\n      const dest = /^to-(\\d+)$/.exec(event.target_id);\n      if (dest) choose(Number(dest[1]));\n    }\n    if (makeMove) { selected = null; promotion = null; }\n\n    const scene = { pieces: [], labels: [], paths: [], targets: [], controls: [] };\n    const label = (id, text, x, y, nominal, color = \"#f4e8c9\") => {\n      const units = Array.from(text).reduce((total, character) => total + (/\\p{Mark}/u.test(character) ? 0 : /[\\u2e80-\\uffef]/u.test(character) ? 1 : 0.68), 0);\n      scene.labels.push({ id, text, x, y, font_size: Math.min(nominal, (646 - x) / Math.max(1, units)), color });\n    };\n    const divider = (id, y, color, width) =>\n      scene.paths.push({ id, color, width, points: [{ x: LEFT, y }, { x: LEFT + EDGE, y }] });\n    const piece = (id, type, board, position, z, detail = {}) =>\n      scene.pieces.push({ id, type, board, position, z, actions: [], ...detail });\n    const ended = m.status === \"over\" || Number.isInteger(view.winner);\n    const status = ended\n      ? view.winner === -1 ? t(\"draw\")\n        : Number.isInteger(view.winner) ? t(\"wins\", { side: side(view.winner) }) : t(\"ended\")\n      : active ? t(\"your_turn\", { side: side(view.toMove) }) : t(\"next\", { side: side(view.toMove) });\n    label(\"status\", status, LEFT, 5, 38);\n    const dropping = selected?.startsWith(\"reserve-\");\n    const selectedValue = !selected ? 0 : dropping ? Number(selected.slice(8)) : tiles[Number(selected.slice(6))];\n    const detail = ended ? (RESULTS[view.reason] ? t(RESULTS[view.reason]) : \"\")\n      : m.replay ? t(\"replay\")\n      : promotion !== null ? t(\"choose_promotion\", { piece: t(nameFor(Math.abs(selectedValue) + FORMS)) })\n      : selected ? t(dropping ? \"choose_drop\" : \"choose_square\", { piece: t(nameFor(selectedValue)) })\n      : view.check ? t(\"check\", { side: side(view.toMove) })\n      : active ? t(\"hint\") : t(\"wait\");\n    if (detail) label(\"instruction\", detail, LEFT, 48, 28, view.check ? \"#ffd0b4\" : \"#f2e3b6\");\n    const last = view.last;\n    if (last) {\n      const text = last.from === undefined\n        ? t(\"last_drop\", { piece: t(nameFor(last.drop)), square: coordinate(last.to) })\n        : t(\"last_move\", { squares: coordinate(last.from) + \" → \" + coordinate(last.to) + (last.promote ? \" +\" : \"\") });\n      label(\"last_move\", text, LEFT, 81, 25, \"#e0e7c4\");\n    }\n    divider(\"rule-top\", 111, \"#597a67\", 1.4);\n    divider(\"far-zone\", TOP + 3 * UNIT, \"#8d5730\", 3);\n    divider(\"near-zone\", TOP + 8 * UNIT, \"#8d5730\", 3);\n    divider(\"tray-separator\", TOP + EDGE + 27, \"#597a67\", 1.4);\n\n    const selectable = promotion === null && !makeMove;\n    const targets = new Set(selectable ? (options.get(selected) || []).map(move => move.to) : []);\n    const targeted = [...targets].map(to => \"to-\" + to);\n    const visualSquare = square => me === 0 ? square : CELLS - 1 - square;\n    const atSquare = square => ({ cell: String(visualSquare(square)) });\n    const center = square => ({ x: (visualSquare(square) % SIZE + 0.5) * UNIT, y: (Math.floor(visualSquare(square) / SIZE) + 0.5) * UNIT });\n    const asset = (value, owner) => (owner === me ? \"up_\" : \"down_\") + Math.abs(value);\n\n    for (const [at, value] of tiles.entries()) {\n      const pos = atSquare(at), xy = center(at), id = \"piece-\" + at;\n      if (view.last && (view.last.from === at || view.last.to === at)) piece(\"last-\" + at, \"last\", \"board\", pos, 0);\n      if (view.check && view.kings?.[view.toMove] === at) piece(\"warning-\" + at, \"warning\", \"board\", pos, 1);\n      if (selected === id || promotion === at) piece(\"focus-\" + at, \"focus\", \"board\", pos, 2);\n      const ready = selectable && options.has(id);\n      if (value) {\n        const owner = value > 0 ? 0 : 1;\n        const chosen = ready && selected === id;\n        piece(id, \"token\", \"board\", pos, 3, {\n          asset: asset(value, owner), aria_label: t(ready ? \"select_piece\" : \"board_piece\",\n            { side: side(owner), piece: t(nameFor(value)), square: coordinate(at) }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n      }\n      if (ready && selected !== id) piece(\"available-\" + at, \"source\", \"board\", { x: xy.x - 19, y: xy.y - 19 }, 4);\n      if (targets.has(at)) {\n        const capture = Boolean(value);\n        piece(\"marker-\" + at, capture ? \"capture\" : \"destination\", \"board\", pos, 5, capture ? { asset: \"capture\" } : {});\n        scene.targets.push({ id: \"to-\" + at, board: \"board\", position: pos, color: \"#00000000\",\n          hit_area: { x: -27, y: -27, width: UNIT, height: UNIT },\n          aria_label: t(capture ? \"capture_at\" : \"move_at\", { square: coordinate(at) }) });\n      }\n    }\n\n    for (let i = 0; i < SIZE; i++) {\n      label(\"file-\" + i, String(me === 0 ? SIZE - i : i + 1), 54 + i * UNIT, TOP + EDGE + 1, 20, \"#d4e0c7\");\n      label(\"rank-\" + i, LETTERS[me === 0 ? i : SIZE - 1 - i], 11, TOP + 17 + i * UNIT, 20, \"#d4e0c7\");\n    }\n    function rack(seat, own) {\n      const types = (view.hands?.[seat] || []).map((count, type) => ({ count, type })).filter(item => item.count);\n      const board = own ? \"reserve\" : \"opponent\";\n      const trayTop = own ? TOP + EDGE + 31 : 113;\n      if (!types.length) {\n        label(board + \"-empty\", t(own ? \"reserve_empty\" : \"opponent_empty\"), LEFT + 4, trayTop + 8, 25, \"#e0e7c4\");\n        return;\n      }\n      label(board + \"-label\", t(\"reserve_label\", { side: side(seat) }), LEFT + 4, trayTop + 2, 21, \"#e0e7c4\");\n      types.forEach(({ type, count }, index) => {\n        const id = own ? \"reserve-\" + type : \"other-\" + type;\n        const columns = own ? 8 : 16;\n        const at = { x: (index % columns + 0.5) * EDGE / columns, y: own ? 49 + Math.floor(index / columns) * 51 : 37 };\n        const ready = own && selectable && options.has(id);\n        const chosen = ready && selected === id;\n        if (chosen) piece(\"reserve-focus-\" + type, \"reserve_focus\", board, at, 0);\n        piece(id, own ? \"held\" : \"other_held\", board, at, 1, {\n          asset: asset(type, seat), aria_label: t(own ? \"your_reserve\" : \"their_reserve\", { piece: t(nameFor(type)), n: count }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n        if (ready && !chosen) piece(\"reserve-available-\" + type, \"source\", board, { x: at.x - 17, y: at.y - 17 }, 3);\n        if (count > 1) piece(board + \"-count-\" + type, \"badge\", board, { x: at.x + (own ? 17 : 10), y: at.y + 10 }, 4, { text: String(count) });\n      });\n    }\n    rack(1 - me, false);\n    rack(me, true);\n    if (promotion !== null) {\n      scene.controls.push({ id: \"promote\", kind: \"button\", label: t(\"promote\") });\n      scene.controls.push({ id: \"keep\", kind: \"button\", label: t(\"keep\") });\n    }\n    if (selected) scene.controls.push({ id: \"clear\", kind: \"button\", label: t(\"clear\") });\n    const result = { scene, local_state: { ply: view.ply, seat: m.acting_for_player_index ?? null, selected, promotion } };\n    if (makeMove) result.make_move = makeMove;\n    return result;\n  },\n  getLastMoveAnimations(view, scene) {\n    const last = view.last;\n    if (last?.from === undefined) return [];\n    const end = scene.pieces.find(piece => piece.id === \"piece-\" + last.to);\n    if (!end) return [];\n    const flipped = scene.labels.some(label => label.id === \"rank-0\" && label.text === LETTERS[SIZE - 1]);\n    const at = flipped ? CELLS - 1 - last.from : last.from;\n    return [{ piece_id: end.id, duration_ms: 320, path: [{ board: \"board\", position: { cell: String(at) } }, { board: \"board\", position: end.position }] }];\n  },\n};\n"
   },
   "translations": {
     "es": {
@@ -592,9 +599,9 @@
         "draw": "Tablas",
         "your_turn": "Tu turno · {side}",
         "next": "Juegan {side}",
-        "hint": "Elige una pieza marcada o un animal de tu reserva.",
+        "hint": "Elige una pieza marcada para moverla o colocarla.",
         "replay": "Repetición",
-        "choose_promotion": "Elige si promocionas {piece}",
+        "choose_promotion": "¿Promocionar a {piece}?",
         "choose_square": "{piece} · elige una casilla marcada",
         "check": "{side} en jaque",
         "select_piece": "Seleccionar {piece} {side} en {square}",
@@ -646,7 +653,13 @@
         "piece_15": "Águila de la Nube",
         "piece_16": "Zorro Traicionero",
         "piece_17": "Conejo Corredor",
-        "piece_17_promoted": "Zorro Traicionero"
+        "piece_17_promoted": "Zorro Traicionero",
+        "choose_drop": "{piece} · elige dónde colocarla",
+        "wait": "Esperando la siguiente jugada",
+        "ended": "Partida terminada",
+        "last_move": "Último movimiento · {squares}",
+        "last_drop": "Última colocación · {piece} · {square}",
+        "reserve_label": "Reserva de {side}"
       }
     },
     "fr": {
@@ -664,9 +677,9 @@
         "draw": "Nulle",
         "your_turn": "À vous · {side}",
         "next": "À {side} de jouer",
-        "hint": "Choisissez une pièce marquée ou un animal en réserve.",
+        "hint": "Choisissez une pièce marquée à déplacer ou à poser.",
         "replay": "Relecture",
-        "choose_promotion": "Décidez de promouvoir {piece}",
+        "choose_promotion": "Promouvoir en {piece} ?",
         "choose_square": "{piece} · choisissez une case marquée",
         "check": "{side} est en échec",
         "select_piece": "Choisir {piece} {side} en {square}",
@@ -718,7 +731,13 @@
         "piece_15": "Aigle des nuages",
         "piece_16": "Renard perfide",
         "piece_17": "Lapin coureur",
-        "piece_17_promoted": "Renard perfide"
+        "piece_17_promoted": "Renard perfide",
+        "choose_drop": "{piece} · choisissez une case de pose",
+        "wait": "En attente du prochain coup",
+        "ended": "Partie terminée",
+        "last_move": "Dernier déplacement · {squares}",
+        "last_drop": "Dernière pose · {piece} · {square}",
+        "reserve_label": "Réserve de {side}"
       }
     },
     "de": {
@@ -736,9 +755,9 @@
         "draw": "Remis",
         "your_turn": "Dein Zug · {side}",
         "next": "{side} zieht",
-        "hint": "Wähle eine markierte Figur oder ein Tier aus der Reserve.",
+        "hint": "Wähle eine markierte Figur zum Ziehen oder Einsetzen.",
         "replay": "Partiewiedergabe",
-        "choose_promotion": "Über die Beförderung von {piece} entscheiden",
+        "choose_promotion": "Zu {piece} befördern?",
         "choose_square": "{piece} · markiertes Feld wählen",
         "check": "{side} steht im Schach",
         "select_piece": "{side}: {piece} auf {square} wählen",
@@ -790,7 +809,13 @@
         "piece_15": "Wolkenadler",
         "piece_16": "Tückischer Fuchs",
         "piece_17": "Laufhase",
-        "piece_17_promoted": "Tückischer Fuchs"
+        "piece_17_promoted": "Tückischer Fuchs",
+        "choose_drop": "{piece} · Einsetzfeld wählen",
+        "wait": "Warten auf den nächsten Zug",
+        "ended": "Partie beendet",
+        "last_move": "Letzter Zug · {squares}",
+        "last_drop": "Zuletzt eingesetzt · {piece} · {square}",
+        "reserve_label": "Reserve von {side}"
       }
     },
     "pt": {
@@ -808,9 +833,9 @@
         "draw": "Empate",
         "your_turn": "Sua vez · {side}",
         "next": "{side} jogam",
-        "hint": "Escolha uma peça marcada ou um animal da reserva.",
+        "hint": "Escolha uma peça marcada para mover ou colocar.",
         "replay": "Repetição da partida",
-        "choose_promotion": "Escolha se promove {piece}",
+        "choose_promotion": "Promover para {piece}?",
         "choose_square": "{piece} · escolha uma casa marcada",
         "check": "{side} em xeque",
         "select_piece": "Escolher {piece} {side} em {square}",
@@ -862,7 +887,13 @@
         "piece_15": "Águia das Nuvens",
         "piece_16": "Raposa Traiçoeira",
         "piece_17": "Coelho Corredor",
-        "piece_17_promoted": "Raposa Traiçoeira"
+        "piece_17_promoted": "Raposa Traiçoeira",
+        "choose_drop": "{piece} · escolha onde colocá-la",
+        "wait": "À espera da próxima jogada",
+        "ended": "Partida encerrada",
+        "last_move": "Último movimento · {squares}",
+        "last_drop": "Última colocação · {piece} · {square}",
+        "reserve_label": "Reserva de {side}"
       }
     },
     "zh": {
@@ -880,9 +911,9 @@
         "draw": "和棋",
         "your_turn": "轮到你 · {side}",
         "next": "{side}行棋",
-        "hint": "选择有标记的棋子或盘中的持驹。",
+        "hint": "选择有标记的棋子移动或打入。",
         "replay": "对局回放",
-        "choose_promotion": "选择是否升变{piece}",
+        "choose_promotion": "升变为{piece}？",
         "choose_square": "{piece} · 选择标记格",
         "check": "{side}被将军",
         "select_piece": "选择{square}的{side}{piece}",
@@ -934,7 +965,13 @@
         "piece_15": "云鹫",
         "piece_16": "隐狐",
         "piece_17": "走兔",
-        "piece_17_promoted": "隐狐"
+        "piece_17_promoted": "隐狐",
+        "choose_drop": "{piece} · 选择打入格",
+        "wait": "等待下一步",
+        "ended": "对局已结束",
+        "last_move": "上一步 · {squares}",
+        "last_drop": "上次打入 · {piece} · {square}",
+        "reserve_label": "{side}持驹"
       }
     },
     "hi": {
@@ -952,9 +989,9 @@
         "draw": "बराबरी",
         "your_turn": "आपकी बारी · {side}",
         "next": "{side} की चाल",
-        "hint": "चिह्नित मोहरा या रिज़र्व से पशु चुनें।",
+        "hint": "चलने या रखने के लिए चिह्नित मोहरा चुनें।",
         "replay": "मैच दोबारा देखें",
-        "choose_promotion": "तय करें कि {piece} की पदोन्नति करें",
+        "choose_promotion": "क्या {piece} में पदोन्नत करें?",
         "choose_square": "{piece} · चिह्नित खाना चुनें",
         "check": "{side} को शाह",
         "select_piece": "{square} पर {side} {piece} चुनें",
@@ -1006,7 +1043,13 @@
         "piece_15": "बादल का गरुड़",
         "piece_16": "कपटी लोमड़ी",
         "piece_17": "दौड़ता खरगोश",
-        "piece_17_promoted": "कपटी लोमड़ी"
+        "piece_17_promoted": "कपटी लोमड़ी",
+        "choose_drop": "{piece} · रखने का खाना चुनें",
+        "wait": "अगली चाल की प्रतीक्षा",
+        "ended": "मैच समाप्त",
+        "last_move": "पिछली चाल · {squares}",
+        "last_drop": "पिछला रखा मोहरा · {piece} · {square}",
+        "reserve_label": "{side} का भंडार"
       }
     },
     "ar": {
@@ -1024,9 +1067,9 @@
         "draw": "تعادل",
         "your_turn": "دورك · {side}",
         "next": "دور {side}",
-        "hint": "اختر قطعة مميزة أو حيوانًا من الاحتياط.",
+        "hint": "اختر قطعة مميزة لتحريكها أو وضعها.",
         "replay": "إعادة عرض المباراة",
-        "choose_promotion": "قرّر ترقية {piece}",
+        "choose_promotion": "هل تريد الترقية إلى {piece}؟",
         "choose_square": "{piece} · اختر خانة مميزة",
         "check": "{side} في كش",
         "select_piece": "اختر {piece} {side} في {square}",
@@ -1078,7 +1121,13 @@
         "piece_15": "عقاب السحاب",
         "piece_16": "ثعلب خادع",
         "piece_17": "أرنب عدّاء",
-        "piece_17_promoted": "ثعلب خادع"
+        "piece_17_promoted": "ثعلب خادع",
+        "choose_drop": "{piece} · اختر مربعًا للوضع",
+        "wait": "بانتظار النقلة التالية",
+        "ended": "انتهت المباراة",
+        "last_move": "آخر نقلة · {squares}",
+        "last_drop": "آخر وضع · {piece} · {square}",
+        "reserve_label": "احتياطي {side}"
       }
     }
   },
