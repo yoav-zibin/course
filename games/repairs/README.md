@@ -3,6 +3,28 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Shatra v3
+
+Export [pinned v2](https://buildplay.fun/games/166ba90a-e4c8-42b4-b3fa-84305a687b98/versions/2)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON, LF line endings, and a final LF. Apply [shatra-v2.patch](shatra-v2.patch)
+with `patch -p1 --fuzz=0`. The complete authoring package is
+[shatra.json](../declarative/shatra.json).
+
+The board identifies the side continuing a capture, keeps switchable pieces
+marked, and offers explicit promotion choices when a shatra can promote in
+place. The winner's color identifies the result after blockade. Sideways
+shatra moves count toward the existing repetition and reversible-turn draws.
+
+BuildPlay uses the 62-square Altai board, reserve deployment, longest jump
+chains, and a Biy capture or blockade win. It retains its published officer
+set and allows sideways returns, a difference from the sporting code.
+[Turan Games](https://turangames.org/sports/shatra) summarizes the board
+and capture rules. [Zvezda Altaya](https://zvezdaaltaya.ru/2013/11/chto-takoe-altaj-shatra/)
+documents the history and the sporting code's restriction on immediate
+sideways returns.
+
 ### Auction Bridge v2
 
 Export [pinned v1](https://buildplay.fun/games/f4336532-0f09-446e-80b6-6a2dbca66b34/versions/1)
