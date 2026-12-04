@@ -10819,3 +10819,19 @@ attacks, the current player, scores, reserves, and the last action. A repelled
 attack costs its source one unit. A successful attack keeps the existing
 occupation rule. The [FoxMind rulebook](https://foxmind.com/wp-content/uploads/2019/10/Manhattan_Rules_Web.pdf)
 describes the tabletop game with placement cards and skyscrapers.
+
+### The Little Orchard
+
+Export [pinned v1](https://buildplay.fun/games/9c58efaa-2b1e-42e8-976b-1f64002fd4a2/versions/1)
+as `ui.js`, `presentation.json` with the remaining declarative package, and
+`translations.json` without synthesized English. Use two-space sorted UTF-8
+JSON, LF endings, and one final LF per file. Apply
+[the repair](the-little-orchard-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the board from [its source](../declarative/the_little_orchard_ui.js)
+with `python3 tools/build_archived_table_sheets.py the_little_orchard`.
+
+The board shows the active player, die result, legal flowers, reveal, basket,
+raven progress and cooperative outcome. Harvested flowers leave their slots
+empty without shifting other cards. The
+[HABA 3147 rulebook](https://data.borntobekids.fr/pictures/brands/haba/data_/3147-little-orchard-instruction-6s.pdf#page=2)
+describes the one-to-four-player game and the two optional variants.

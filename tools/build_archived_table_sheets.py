@@ -13,12 +13,13 @@ def piece(shape, width, height, color, **text):
 
 
 def rebuild(package, kind, source):
+    if kind == "orchard":
+        return rebuild_orchard(package, source)
     if kind == "yahtzee":
         return rebuild_yahtzee(package, source)
     if kind == "spellbinder":
         return rebuild_spellbinder(package, source)
-    dice = kind == "orchard"
-    height = {"orchard": 619, "nain_jaune": 640}.get(kind, 565)
+    height = {"nain_jaune": 640}.get(kind, 565)
     strings = package["declarative_ui"]["strings"]
     types = {
         "edge": piece("rect", 76, 84, "#89d0c2"),
@@ -51,13 +52,43 @@ def rebuild(package, kind, source):
             {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": height,
              "color": "#293e43", "line_color": "#506760"},
             {"id": "felt", "kind": "zone", "x": 12, "y": 185 if kind == "nain_jaune" else 138,
-             "width": 596, "height": {"nain_jaune": 441}.get(kind, 449 if dice else 400),
+             "width": 596, "height": {"nain_jaune": 441}.get(kind, 400),
              "color": "#3e5554", "line_color": "#627972"},
         ],
         "piece_types": types,
         "strings": strings,
         "ui_code": ("" if kind == "nain_jaune" else f"const BOARD = {json.dumps({'kind': kind})};\n")
                    + f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
+def rebuild_orchard(package, source):
+    width, height = 390, 590
+    strings = package["declarative_ui"]["strings"]
+    types = {
+        "edge": piece("rect", 66, 58, "#fff0a0"),
+        "empty": piece("rect", 56, 48, "#314942"),
+        "reveal": piece("rect", 66, 58, "#fff2cf", font_size=32, text_color="#1c372b"),
+        "fruit": piece("circle", 33, 33, "#314942", font_size=21, text_color="#d5e7d2"),
+        "track": piece("circle", 34, 34, "#314942", font_size=18, text_color="#f0efd9"),
+        "track_active": piece("circle", 37, 37, "#ffe3a1", font_size=18, text_color="#1c372b"),
+        "raven_marker": piece("circle", 33, 33, "#e4d7a9", font_size=24, text_color="#1c372b"),
+    }
+    for index, color in enumerate(("#f1a3a2", "#f9d879", "#a4d1f2", "#cab5ef", "#fffae8")):
+        types[f"flower_{index}"] = piece("rect", 56, 48, color, font_size=32, text_color="#203b30")
+    return {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#203b30", "line_color": "#203b30"},
+            {"id": "felt", "kind": "zone", "x": 10, "y": 164, "width": 370, "height": 185,
+             "color": "#3e5b4c", "line_color": "#58806c"},
+        ],
+        "piece_types": types,
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
     }
 
 
@@ -119,7 +150,7 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {game}")
         kind = GAMES[game]
         filename = {
-            "orchard": "archived_dice_sheets_ui.js",
+            "orchard": "the_little_orchard_ui.js",
             "yahtzee": "yahtzee_ui.js",
             "spellbinder": "spellbinder_ui.js",
             "nain_jaune": "nain_jaune_ui.js",
