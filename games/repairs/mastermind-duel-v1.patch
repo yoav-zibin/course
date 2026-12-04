@@ -1,6 +1,6 @@
 --- a/ui.js
 +++ b/ui.js
-@@ -1,132 +1,99 @@
+@@ -1,132 +1,102 @@
 -const BOARD = {"mode": "pegs", "letters": false, "pico": false};
 -const WORDS = {"title": "Mastermind Duel", "your_turn": "Your turn. Tap colors to build your guess.", "waiting": "{name} is thinking.", "won": "{name} cracked the code!", "draw": "Nobody cracked the code.", "reveal": "The code was {code}.", "set_prompt": "Your turn. Build your secret code by tapping colors. It stays hidden.", "secret_set_waiting": "Your code is set. Waiting for {name}.", "your_secret": "Your secret code is set and hidden.", "history": "{name}: {black} black, {white} white", "history_none": "{name}: no pegs match", "round_left": "Guesses left for you: {n}", "color_names": "RBGYOPNK", "server_the_game_is_over": "the game is over", "server_it_is_not_your_turn": "it is not your turn", "server_that_move_is_not_allowed": "that move is not allowed", "guess_previous": "Earlier guesses", "guess_next": "Later guesses", "guess_set": "Set code", "guess_send": "Guess", "guess_remove": "Remove last peg", "guess_color": "Color {n}", "guess_feedback": "{exact} exact · {partial} misplaced", "guess_matches": "{n} shared letters", "guess_pico": "{exact} Fermi · {partial} Pico", "guess_solution": "Solution", "guess_mark_0": "{letter} is absent", "guess_mark_1": "{letter} is in another position", "guess_mark_2": "{letter} is in the right position", "reveal_two": "The codes were {one} and {two}."};
 -
@@ -125,18 +125,20 @@
 -        code.forEach((color, i) => piece('reveal_peg_' + player + '_' + i, 'peg_' + color,
 -          40 + player * 290 + i * 37, 522, String(color + 1), t('guess_color', {n: color + 1})));
 -      });
--    }
++    const phase = setting ? 'duel_setup' : 'duel_guessing';
++    label('phase', t(over ? 'duel_result' : phase), 16, 12, 21, '#fff0d0');
++    if (view.over) {
++      const result = view.draw ? t('duel_draw') : t('won', {name: names[view.winner]});
++      label('status', result, 16, 43, 19, '#b1dfd3');
++    } else if (!over) {
++      const status = active ? t('duel_your_turn') : t('duel_turn', {name: names[view.seat]});
++      label('status', status, 16, 43, 19, '#b1dfd3');
+     }
 -    if (active && pegGame) {
 -      for (let i = 0; i < length; i++) {
 -        const color = draft[i];
 -        piece('draft_' + i, color === undefined ? 'mark_0' : 'peg_' + color,
 -          43 + i * 38, 484, color === undefined ? '·' : String(color + 1));
-+    const phase = setting ? 'duel_setup' : 'duel_guessing';
-+    label('phase', t(over ? 'duel_result' : phase), 16, 12, 21, '#fff0d0');
-+    const status = over
-+      ? view.draw || view.winner == null ? t('duel_draw') : t('won', {name: names[view.winner]})
-+      : active ? t('duel_your_turn') : t('duel_turn', {name: names[view.seat]});
-+    label('status', status, 16, 43, 19, '#b1dfd3');
 +
 +    if (active) {
 +      label('help', t(setting ? 'duel_setup_help' : 'round_left', {n: view.guesses_left}),
