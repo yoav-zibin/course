@@ -8650,3 +8650,24 @@ hand with 3–6 players, kings high and aces low, and permits any discard when
 void in the led suit. The highest trick count wins, with a draw for tied
 leaders. [Cotton-based rules reconstruction](https://jducoeur.org/game-hist/game-recon-bete.html)
 · [Seymour’s 1734 rules, adapted by Cape May Living History Association](https://cmlha.com/wp-content/uploads/2023/11/card-games-handout.pdf#page=1)
+
+### Tong-its v2
+
+Export [pinned v1](https://buildplay.fun/games/a2923d76-ba60-465c-ad3d-f0ba6fe3258f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `rules.txt` and
+`ui_instructions.txt` from `game_logic_rules` and `game_ui_rules`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[tong-its-v1.patch](tong-its-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/tong_its.json) uses
+`python3 tools/build_archived_meld_projects.py tong_its` to regenerate its presentation.
+
+BuildPlay plays a single three-player deal. Laying off opens the player's hand.
+Four of a kind held in hand or a whole hand of melds exempts an unopened
+player from being burned. If everyone is burned when the stock runs out,
+all three hands count. The board distinguishes the dealer's opening play,
+the ordinary draw step, a required meld after taking a discard, and a Draw
+challenge. It shows every exposed meld, hand counts and terminal scoring.
+The computer declares a ready Tongits hand before exposing individual melds.
+[GameZone rules](https://gzone.ph/games/poker/tongits-philippines-a-simple-guide-to-gameplay-rules-and-card-melds)
+· [Pagat rules](https://www.pagat.com/rummy/tong-its.html)
