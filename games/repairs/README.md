@@ -7071,3 +7071,25 @@ reveals the team ballots together. BuildPlay keeps its four-player format
 with one Spy, mission team sizes of 2, 2, 3, 3 and 3, and a mission loss
 after five rejected teams. The board shows phase and turn, the current team
 and legal picks, revealed ballots, anonymous mission results, and the winner.
+
+### Spit v3
+
+Export [pinned v2](https://buildplay.fun/games/ba65fa18-7c2d-4795-b3ef-2fb7e1f3386e/versions/2)
+as `server.js`, `ui.js`, `presentation.json` with the rest of the
+declarative presentation, `translations.json` without synthesized English,
+and `ui_instructions.txt` from `game_ui_rules`. Export `unit_tests.json`
+from the [v2 authoring package](https://github.com/yoav-zibin/course/blob/f8b8125/games/declarative/spit.json).
+Use sorted two-space UTF-8 JSON and a trailing LF in each file.
+Apply [spit-v2.patch](spit-v2.patch) with `patch -p1 --fuzz=0`.
+Rebuild the presentation in the [authoring package](../declarative/spit.json)
+with `python3 tools/build_archived_fast_cards.py spit`.
+
+[Pagat's Spit rules](https://www.pagat.com/patience/spit.html) describe the
+five stockpiles, two center piles and king–ace–two rank sequence.
+[Bicycle's rules](https://bicyclecards.com/how-to-play/spit) describe a
+simultaneous four-card layout variant. BuildPlay plays one deal with runs of up
+to three cards. Two consecutive passes turn up new center cards while reserves
+remain. If neither player can play and reserves are empty, fewer cards in the
+five stockpiles wins, with a draw on equal counts. The table labels the active
+player and legal actions, shows plays and passes in the board history, and
+explains why the match ended.
