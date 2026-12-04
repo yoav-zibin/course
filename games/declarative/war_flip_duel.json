@@ -1226,7 +1226,11 @@
         "request_card": "اطلب {card}",
         "blind_draw": "اسحب من {name}",
         "owe": "الأوراق المطلوبة · {n}",
-        "board_draw": "تعادل"
+        "board_draw": "تعادل",
+        "card_label": "{name}: {card}",
+        "war_pile": "أوراق الحرب: {count}",
+        "move_limit": "تم بلوغ حد كشف 300 ورقة.",
+        "higher_rank": "الورقة الأعلى تفوز بالكومة."
       }
     },
     "de": {
@@ -1265,7 +1269,11 @@
         "request_card": "{card} erfragen",
         "blind_draw": "Von {name} ziehen",
         "owe": "Ausstehende Karten · {n}",
-        "board_draw": "Unentschieden"
+        "board_draw": "Unentschieden",
+        "card_label": "{name}: {card}",
+        "war_pile": "Karten im Krieg: {count}",
+        "move_limit": "Limit von 300 aufgedeckten Karten erreicht.",
+        "higher_rank": "Die höhere Karte gewinnt den Stapel."
       }
     },
     "es": {
@@ -1304,7 +1312,11 @@
         "request_card": "Pedir {card}",
         "blind_draw": "Roba de {name}",
         "owe": "Cartas pendientes · {n}",
-        "board_draw": "Empate"
+        "board_draw": "Empate",
+        "card_label": "{name}: {card}",
+        "war_pile": "Montón de guerra: {count}",
+        "move_limit": "Se alcanzó el límite de 300 cartas.",
+        "higher_rank": "La carta más alta gana el montón."
       }
     },
     "fr": {
@@ -1343,7 +1355,11 @@
         "request_card": "Demander {card}",
         "blind_draw": "Piocher chez {name}",
         "owe": "Cartes dues · {n}",
-        "board_draw": "Match nul"
+        "board_draw": "Match nul",
+        "card_label": "{name} : {card}",
+        "war_pile": "Tas de bataille : {count}",
+        "move_limit": "Limite de 300 cartes atteinte.",
+        "higher_rank": "La carte la plus forte gagne le tas."
       }
     },
     "hi": {
@@ -1382,7 +1398,11 @@
         "request_card": "{card} माँगें",
         "blind_draw": "{name} से पत्ता लें",
         "owe": "बकाया पत्ते · {n}",
-        "board_draw": "बराबरी"
+        "board_draw": "बराबरी",
+        "card_label": "{name}: {card}",
+        "war_pile": "युद्ध का ढेर: {count}",
+        "move_limit": "300 बार पत्ते पलटने की सीमा पूरी हुई।",
+        "higher_rank": "ऊँचा पत्ता ढेर जीतता है।"
       }
     },
     "pt": {
@@ -1421,7 +1441,11 @@
         "request_card": "Pedir {card}",
         "blind_draw": "Compre de {name}",
         "owe": "Cartas devidas · {n}",
-        "board_draw": "Empate"
+        "board_draw": "Empate",
+        "card_label": "{name}: {card}",
+        "war_pile": "Pilha de guerra: {count}",
+        "move_limit": "Limite de 300 cartas atingido.",
+        "higher_rank": "A carta mais alta ganha a pilha."
       }
     },
     "zh": {
@@ -1460,110 +1484,104 @@
         "request_card": "索取 {card}",
         "blind_draw": "从 {name} 处抽牌",
         "owe": "尚需翻牌 · {n}",
-        "board_draw": "平局"
+        "board_draw": "平局",
+        "card_label": "{name}：{card}",
+        "war_pile": "战争牌堆：{count} 张",
+        "move_limit": "已达到翻牌 300 次的上限。",
+        "higher_rank": "点数较高的一方赢走牌堆。"
       }
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-war_flip_duel",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 648,
-      "height": 463
-    },
     "boards": [
       {
+        "color": "#193a37",
+        "height": 294,
         "id": "table",
         "kind": "free",
+        "line_color": "#42665f",
+        "width": 392,
         "x": 0,
-        "y": 0,
-        "width": 648,
-        "height": 463,
-        "color": "#193a37",
-        "line_color": "#42665f"
+        "y": 0
       },
       {
-        "id": "scoreboard",
+        "id": "seat_left",
         "kind": "zone",
-        "x": 13,
-        "y": 101,
-        "width": 622,
-        "height": 70,
+        "x": 8,
+        "y": 52,
+        "width": 182,
+        "height": 174,
+        "color": "#264c44",
+        "line_color": "#446f61"
+      },
+      {
+        "id": "seat_right",
+        "kind": "zone",
+        "x": 202,
+        "y": 52,
+        "width": 182,
+        "height": 174,
         "color": "#264c44",
         "line_color": "#446f61"
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
-      "face": {
-        "shape": "rect",
-        "width": 39,
-        "height": 48,
-        "color": "#f6e7cd",
-        "font_size": 15,
-        "text_color": "#253e3c"
-      },
       "face_large": {
-        "shape": "rect",
-        "width": 82,
-        "height": 109,
         "color": "#f6e7cd",
-        "font_size": 33,
-        "text_color": "#253e3c"
-      },
-      "red": {
+        "font_size": 39,
+        "height": 92,
         "shape": "rect",
-        "width": 39,
-        "height": 48,
-        "color": "#f6e7cd",
-        "font_size": 15,
-        "text_color": "#9b3548"
+        "text_color": "#253e3c",
+        "width": 72
       },
-      "back": {
+      "empty": {
         "shape": "rect",
-        "width": 39,
-        "height": 48,
-        "color": "#426c68",
-        "font_size": 15,
-        "text_color": "#dfc58d"
-      },
-      "back_large": {
-        "shape": "rect",
-        "width": 82,
-        "height": 109,
-        "color": "#426c68",
-        "font_size": 33,
-        "text_color": "#dfc58d"
+        "width": 72,
+        "height": 92,
+        "font_size": 29,
+        "color": "#305b51",
+        "text_color": "#bddbd2"
       }
     },
     "strings": {
-      "title": "War (Flip Duel)",
-      "waiting_platform": "Waiting for the platform…",
-      "replay": "Viewing move {index} of {total} · read only",
-      "flip": "Flip a card",
-      "your_move": "Your move, {name}.",
-      "waiting_for": "Waiting for {names}.",
-      "war_declared": "War! The flipped cards tie.",
-      "collects": "{name} takes the pile.",
-      "wins": "{name} wins!",
-      "draw": "It's a draw.",
-      "over": "The match is over.",
+      "blind_draw": "Draw from {name}",
+      "board_draw": "Draw",
       "cards": "{count} cards",
-      "pile": "Cards on the table: {count}",
+      "choose_card": "Choose a card to request",
+      "collects": "{name} takes the pile.",
+      "draw": "It's a draw.",
+      "flip": "Flip a card",
       "no_card": "—",
+      "over": "The match is over.",
+      "owe": "Cards owed · {n}",
+      "pile": "Cards on the table: {count}",
       "player_line": "{name}",
       "player_line_you": "{name} — you",
-      "server_the_game_is_over": "the game is over",
-      "server_send_a_flip_move": "send a flip move",
-      "server_not_your_turn": "not your turn",
-      "sets": "Sets {n}",
-      "your_cards": "Your cards",
-      "choose_card": "Choose a card to request",
+      "replay": "Viewing move {index} of {total} · read only",
       "request_card": "Request {card}",
-      "blind_draw": "Draw from {name}",
-      "owe": "Cards owed · {n}",
-      "board_draw": "Draw"
+      "server_not_your_turn": "not your turn",
+      "server_send_a_flip_move": "send a flip move",
+      "server_the_game_is_over": "the game is over",
+      "sets": "Sets {n}",
+      "title": "War (Flip Duel)",
+      "waiting_for": "Waiting for {names}.",
+      "waiting_platform": "Waiting for the platform…",
+      "war_declared": "War! The flipped cards tie.",
+      "wins": "{name} wins!",
+      "your_cards": "Your cards",
+      "your_move": "Your move, {name}.",
+      "card_label": "{name}: {card}",
+      "war_pile": "War pile: {count}",
+      "move_limit": "300-flip limit reached.",
+      "higher_rank": "Higher rank takes the pile."
     },
-    "ui_code": "const BOARD = {\"mode\": \"war\"};\nconst WORDS = {\"title\": \"War (Flip Duel)\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"flip\": \"Flip a card\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"war_declared\": \"War! The flipped cards tie.\", \"collects\": \"{name} takes the pile.\", \"wins\": \"{name} wins!\", \"draw\": \"It's a draw.\", \"over\": \"The match is over.\", \"cards\": \"{count} cards\", \"pile\": \"Cards on the table: {count}\", \"no_card\": \"—\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_flip_move\": \"send a flip move\", \"server_not_your_turn\": \"not your turn\", \"sets\": \"Sets {n}\", \"your_cards\": \"Your cards\", \"choose_card\": \"Choose a card to request\", \"request_card\": \"Request {card}\", \"blind_draw\": \"Draw from {name}\", \"owe\": \"Cards owed · {n}\", \"board_draw\": \"Draw\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const family = mode === 'family';\n    const fish = mode === 'fish';\n    const peter = mode === 'peter';\n    const maid = mode === 'maid';\n    const war = mode === 'war';\n    const beggar = mode === 'beggar';\n    const seat = view.turnSeat ?? view.seat;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const active = state.status === 'ongoing' && !state.replay && viewer != null && seat === viewer;\n    const over = state.status === 'over' || view.winner != null || view.loser != null ||\n      view.draw || view.winners?.length > 0;\n    const key = state.move_count + ':' + viewer;\n    let selected = active && key === previous?.key ? previous.selected : null;\n    const cardTap = /^pick_(\\d+)$/.exec(event);\n    if (family && cardTap && view.choices.some(move => move.card === Number(cardTap[1]))) {\n      const card = Number(cardTap[1]);\n      selected = selected === card ? null : card;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const rank = n => ['2','3','4','5','6','7','8','9','10','J','Q','K','A'][n-2] ?? '·';\n    const suit = ['♣','♦','♥','♠'];\n    const layout = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdf') =>\n      layout.labels.push({id,text,x,y,font_size,color});\n    const tile = (id, type, x, y, text, chosen = false) =>\n      layout.pieces.push({id,type,board:'table',position:{x,y},text,selected:chosen});\n    const tap = (id, x, y, aria_label, move, width = 42) => {\n      layout.targets.push({id,board:'table',position:{x,y},color:'#ffda8b99',aria_label,\n        hit_area:{x:-width/2,y:-25,width,height:50}});\n      if (move) moves.set(id,move);\n    };\n    const action = (id, label, move) => {\n      layout.controls.push({id,kind:'button',label});\n      moves.set(id,move);\n    };\n    const counts = view.counts;\n    const publicCount = count => t('cards', {count,cards:count});\n    const status = () => {\n      if (over) {\n        if (peter && view.loser != null) return t('loser', {name:names[view.loser]});\n        if (family && view.winners?.length) return t('winners', {names:view.winners.map(i => names[i]).join(' · ')});\n        if (view.winner == null) return t(peter || beggar ? 'tie' : 'board_draw');\n        if (beggar) return t('winners', {names:names[view.winner]});\n        if (maid && view.capped) return t('capped_win', {name:names[view.winner]});\n        return t('wins', {name:names[view.winner],loser:names[1-view.winner]});\n      }\n      if (family || peter || beggar) return t('turn', {name:names[seat]});\n      return active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n    };\n    label('title',t('title'),24,18,31);\n    label('status',status(),24,62,18,'#b9dcd2');\n    counts.forEach((count,i) => {\n      const x = 25 + (i % 3) * 207;\n      const y = 112 + Math.floor(i/3) * 57;\n      label('who_' + i,names[i],x,y,17,i === seat && !over ? '#ffe0a0' : '#fbefdf');\n      const book = family ? ' · ' + t('sets', {n:view.scores[i]}) :\n        fish ? ' · ' + t('books_line',{books:view.books[i].map(rank).join(' ') || t('books_none')}) : '';\n      label('details_' + i,publicCount(count)+book,x,y+23,15,'#b9dcd2');\n    });\n\n    if (fish) {\n      const ev = view.lastEvent;\n      if (ev) label('last',t(ev.got > 0 ? 'ev_got' : ev.fished && ev.fishMatched ? 'ev_fish_match' : 'ev_fish_miss',\n        {asker:names[ev.actor],other:names[1-ev.actor],rank:rank(ev.asked),count:ev.got}),25,185,17);\n      label('pond',t('pond',{count:view.pond}),25,233,18,'#eaca92');\n      const ranks = [...new Set(view.hand)].sort((a,b)=>a-b);\n      ranks.forEach((n,i) => {\n        const count = view.hand.filter(card => card === n).length;\n        const x = 47 + i*45;\n        tile('rank_' + n,'face',x,376,rank(n));\n        label('rank_count_' + n,'×' + count,x-7,409,13,'#b9dcd2');\n        if (active && !over) tap('ask_' + n,x,376,rank(n),{rank:n});\n      });\n      if (ranks.length) label('prompt', t(active ? 'ask_prompt' : 'your_hand'),25,304,18);\n    } else if (family || peter || maid) {\n      const privateHand = view.hand ?? [];\n      if (privateHand.length) label('hand_title',t('your_cards'),25,237,18,'#eaca92');\n      privateHand.forEach((card,i) => {\n        const x = 48 + (i%13)*46, y = 289 + Math.floor(i/13)*58;\n        const value = family ? Math.floor(card/4)+1+'·'+(card%4+1) : maid ?\n          rank(card.rank)+['♠','♥','♦','♣'][card.suit] : rank(card%13+2)+suit[Math.floor(card/13)];\n        const red = maid ? card.suit === 1 || card.suit === 2 : !family && [1,2].includes(Math.floor(card/13));\n        tile('private_' + i,red ? 'red' : 'face',x,y,value);\n      });\n      if (family && active && !over) {\n        const choices = [...new Set(view.choices.map(move => move.card))].sort((a,b)=>a-b);\n        if (choices.length) label('choose',t('choose_card'),25,459,18,'#eaca92');\n        choices.forEach((card,i) => {\n          const x = 47 + (i%13)*46, y = 514 + Math.floor(i/13)*56;\n          const value = Math.floor(card/4)+1+'·'+(card%4+1);\n          tile('request_' + card,'face',x,y,value,selected===card);\n          tap('pick_' + card,x,y,t('request_card',{card:value}),null);\n        });\n        if (selected !== null) {\n          const shown = Math.floor(selected/4)+1+'·'+(selected%4+1);\n          for (const move of view.choices.filter(move => move.card===selected)) {\n            action('ask_' + move.target,t('ask',{name:names[move.target],card:shown}),move);\n          }\n        }\n      }\n      if ((peter || maid) && !over) {\n        const other = peter ? view.from : viewer == null ? 1-seat : 1-viewer;\n        if (other >= 0 && counts[other]) {\n          label('blind', t('blind_draw',{name:names[other]}),25,408,18,'#eaca92');\n          for (let i=0; i<counts[other]; i++) {\n            const x = 46 + i%13*46, y = 459 + Math.floor(i/13)*57;\n            tile('back_' + i,'back',x,y,'✦');\n            if (active) tap('draw_' + i,x,y,peter ? t('draw',{number:i+1}) : t('card_back'),\n              peter ? {index:i} : {draw:i});\n          }\n        }\n        if (maid) label('pairs',t('pairs',{count:view.pairs}),25,173,16,'#b9dcd2');\n        if (maid && view.lastAction) label('last',t(view.lastAction.pair ? 'drew_pair' : 'drew',\n          {name:names[view.lastAction.seat]}),25,197,16);\n      }\n    } else {\n      if (war) {\n        (view.shown ?? view.battle).forEach((card,i) => tile('battle_' + i,card == null ? 'back_large' : 'face_large',\n          185 + 250*i,285,card == null ? '✦' : rank(card)));\n        label('pile',t('pile',{count:view.spoils + view.battle.filter(card => card != null).length}),\n          25,198,18,'#eaca92');\n        if (view.lastResult) label('result',view.lastResult === 'war' ?\n          t('war_declared') : t('collects',{name:names[view.lastResult === 'p0' ? 0 : 1]}),25,373,17);\n      } else {\n        const card = view.top;\n        tile('top','face_large',310,284,card == null ? '·' : rank(card%13+2)+suit[Math.floor(card/13)]);\n        label('pile',t('pile',{cards:view.pileCount}),25,191,18,'#eaca92');\n        if (view.debt > 0) label('debt',t('owe',{n:view.debt}),25,390,17,'#eaca92');\n      }\n      if (active && !over) action('flip',t('flip'),war ? {type:'flip'} : {flip:true});\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene:layout,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"blind_draw\": \"Draw from {name}\", \"board_draw\": \"Draw\", \"cards\": \"{count} cards\", \"choose_card\": \"Choose a card to request\", \"collects\": \"{name} takes the pile.\", \"draw\": \"It's a draw.\", \"flip\": \"Flip a card\", \"no_card\": \"—\", \"over\": \"The match is over.\", \"owe\": \"Cards owed · {n}\", \"pile\": \"Cards on the table: {count}\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"replay\": \"Viewing move {index} of {total} · read only\", \"request_card\": \"Request {card}\", \"server_not_your_turn\": \"not your turn\", \"server_send_a_flip_move\": \"send a flip move\", \"server_the_game_is_over\": \"the game is over\", \"sets\": \"Sets {n}\", \"title\": \"War (Flip Duel)\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"war_declared\": \"War! The flipped cards tie.\", \"wins\": \"{name} wins!\", \"your_cards\": \"Your cards\", \"your_move\": \"Your move, {name}.\", \"card_label\": \"{name}: {card}\", \"war_pile\": \"War pile: {count}\", \"move_limit\": \"300-flip limit reached.\", \"higher_rank\": \"Higher rank takes the pile.\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed ?? message;\n    const view = state.view;\n    const t = (key, args = {}) => (state.strings?.[key] ?? WORDS[key])\n      .replace(/\\{(\\w+)\\}/g, (_, field) => args[field] ?? '');\n    const names = state.players.map(player => {\n      const letters = Array.from(player.name);\n      return letters.length > 13 ? letters.slice(0, 12).join('') + '…' : player.name;\n    });\n    const seat = view.turnSeat;\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const live = state.status === 'ongoing' && !over && !state.replay;\n    const active = live && seat != null && state.acting_for_player_index === seat;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, size, color = '#fbefdf', width = 352) => {\n      const em = Array.from(text).reduce((total, char) =>\n        total + (/[MW@]|[^\\u0000-\\u024F]/u.test(char) ? 1 : 0.63), 0);\n      const font_size = Math.min(size, width / Math.max(1, em));\n      scene.labels.push({id, text, x, y, font_size, color});\n    };\n\n    const winner = view.winner;\n    const status = winner != null ? t('wins', {name: names[winner]}) :\n      view.draw ? t('draw') :\n      over ? t('over') :\n      state.replay ? t('replay', state.replay) :\n      active ? t('your_move', {name: names[seat]}) :\n      seat != null ? t('waiting_for', {names: names[seat]}) : t('waiting_platform');\n    label('status', status, 20, 14, 24, '#ffe2a6');\n\n    const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\n    const cards = view.shown ?? view.battle;\n    for (let i = 0; i < view.counts.length; i++) {\n      const x = 20 + 194 * i;\n      const named = i === state.my_player_index && state.local_play_mode !== 'pass'\n        ? t('player_line_you', {name: names[i]}) : names[i];\n      const highlight = i === winner || (!over && i === seat);\n      label('who_' + i, named, x, 62, 19, highlight ? '#ffe2a6' : '#fbefdf', 164);\n      label('details_' + i, t('cards', {count: view.counts[i]}), x, 89, 18, '#cbe6de');\n      const rank = cards[i] == null ? t('no_card') : ranks[cards[i] - 2];\n      scene.pieces.push({\n        id: 'battle_' + i,\n        type: cards[i] == null ? 'empty' : 'face_large',\n        board: 'table',\n        position: {x: x + 80, y: 170},\n        text: rank,\n        aria_label: t('card_label', {name: names[i], card: rank}),\n      });\n    }\n\n    const pile = view.spoils + view.battle.filter(card => card != null).length;\n    label('pile', t(view.spoils > 0 ? 'war_pile' : 'pile', {count: pile}), 20, 232, 19, '#cbe6de');\n    const capped = (winner != null || view.draw) && state.move_count === 300 &&\n      view.counts.every(count => count > 0);\n    const resultSeat = view.lastResult === 'p0' ? 0 : 1;\n    const feedback = capped ? t('move_limit') :\n      view.lastResult === 'war' ? t('war_declared') :\n      view.lastResult ? t('collects', {name: names[resultSeat]}) :\n      state.move_count === 0 ? t('higher_rank') : '';\n    if (feedback) label('result', feedback, 20, 262, 19);\n\n    if (live) scene.controls.push({id: 'flip', kind: 'button', label: t('flip'), disabled: !active});\n    const flipped = active && message.event?.type === 'tap' && message.event.id === 'flip';\n    return {scene, ...(flipped ? {make_move: {type: 'flip'}} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 392,
+      "height": 294
+    }
   }
 }

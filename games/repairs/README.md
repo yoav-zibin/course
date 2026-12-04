@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### War (Flip Duel) v2
+
+Export the [pinned v1](https://buildplay.fun/games/03da8e97-eadc-4e72-8f6c-2a2d4f70b184/versions/1)
+reducer as `ui.js`, the remaining declarative fields as `presentation.json`,
+and the translations without synthesized English as `translations.json`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[war-flip-duel-v1.patch](war-flip-duel-v1.patch) with `patch -p1 --fuzz=0`.
+The [War (Flip Duel) package](../declarative/war_flip_duel.json) holds the
+dedicated table.
+
+The compact table aligns each player and deck count with their revealed card.
+It shows when flipping is available, who took the pile, whether a war is
+underway, and when the 300-flip limit decided the result. BuildPlay uses
+sequential flips and up to three face-down cards per player in a war, reserving
+a card to reveal when possible. [Bicycle](https://bicyclecards.com/how-to-play/war/)
+documents the base game, and [Pagat](https://www.pagat.com/war/war.html)
+documents different procedures for short decks.
+
 ### The Duke v3
 
 Export [pinned v2](https://buildplay.fun/games/6052458c-a65d-4c1b-973e-e78185875373/versions/2)

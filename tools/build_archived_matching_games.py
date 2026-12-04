@@ -6,7 +6,7 @@ from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
 GAMES = {"authors": "family", "happy_families": "family", "black_peter": "peter",
          "go_fish_duel": "fish", "old_maid_blind_draw": "maid",
-         "war_flip_duel": "war", "beggar_my_neighbour": "beggar"}
+         "beggar_my_neighbour": "beggar"}
 TEXT = {
     "sets": ("Sets {n}", "Grupos {n}", "Familles {n}", "Sätze {n}", "Grupos {n}",
              "组合 {n}", "सेट {n}", "المجموعات {n}"),
