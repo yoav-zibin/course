@@ -7281,3 +7281,25 @@ reveals the code and result at the end. Opening generated guesses skip all
 five setup draws when the host reuses the setup seed.
 [Parker's printed Super Master Mind rules](https://www.ludism.fr/regles_files/fr/Super_Master_Mind_-_R%C3%A8gle_de_jeu_%28Parker_1975%29.pdf#page=1)
 describe the original codemaker and codebreaker format.
+
+### Four Card Poker v3
+
+Export [pinned v2](https://buildplay.fun/games/b0dd0074-39e4-43d5-8a01-43ff4e4ab469/versions/2)
+as `server.js` and `ui.js` with LF line endings. Export the presentation without
+`ui_code` or `assets` as `presentation.json`, the seven supplied translations
+as `translations.json`, and the published `game_ui_rules` and tutorial in
+`text.json` as `ui_instructions` and `tutorial: {html, text}`. Use sorted
+two-space UTF-8 JSON with final newlines. Apply
+[four-card-poker-v2.patch](four-card-poker-v2.patch) with `patch -p1 --fuzz=0`.
+Use the original card assets and cover SVG, then use `examples.json` as
+`unit_tests` and append the supporting images in `illustrations.json` after
+the cover.
+
+The [Scientific Games rules](https://external-helpfiles.ext.nyxop.net/us-pa/500348_en_us.html)
+and [Pennsylvania Gaming Control Board rules](https://www.pacodeandbulletin.gov/secure/pacode/data/058/chapter641a/chap641atoc.html)
+describe best-four ranking, the dealer's visible card, and settlement. BuildPlay
+keeps five hands for two to six seats, 200 starting chips, a five-chip ante,
+play wagers of five or fifteen chips, and ante bonuses without side wagers.
+The table shows the active seat, wager costs, the player's best four, the
+dealer's settled hand, and chip changes. The rules report a winner or draw
+from the final standings, including in free matches.
