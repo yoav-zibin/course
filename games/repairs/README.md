@@ -3,6 +3,30 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Tichu v4
+
+Export [pinned v3](https://buildplay.fun/games/b920cb91-0d2f-4952-a7d9-48e17ccd5e6c/versions/3)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`. Export
+`translations.json` without synthesized English and `ui_instructions.txt`
+from the published instructions. Take `unit_tests.json` from the v3
+authoring package. Use sorted two-space UTF-8 JSON, LF line endings, and a
+final LF. Apply [tichu-v3.patch](tichu-v3.patch) with `patch -p1 --fuzz=0`.
+
+The table groups partners, marks the active seat and legal card choices, and
+shows the top combination, recent trick actions, and final partnership
+scores. The rules allow every physical card selection for legal combinations,
+compare straight-flush bombs by length before rank, and restrict the Phoenix
+to ranks 2 through Ace inside combinations. The existing illustrated examples
+reflect the updated views and terminal outcome.
+
+BuildPlay uses one four-player partnership deal, scheduled calls before the
+exchange, a mandatory Mah Jong opening card, and in-turn bombs. It retains
+its published single-deal scoring and automatic Dragon gift on the last
+play. [Fata Morgana](https://fatamorgana.ch/fatamorgana/tichu/english-rules)
+and [Rio Grande Games](https://www.riograndegames.com/wp-content/uploads/2013/02/Tichu-Rules.pdf)
+document the tabletop game with wishes, out-of-turn bombs and a 1,000-point
+match.
+
 ### Acey-Deucey v2
 
 Export [pinned v1](https://buildplay.fun/games/aff5669e-5e38-49f4-b59f-208f1c74034f/versions/1)
