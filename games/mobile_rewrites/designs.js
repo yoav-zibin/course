@@ -411,16 +411,33 @@ const straight_face_studio = {
   setup:(n,R) => ({judge:0, phase:0, cue:Math.floor(R()*6), submissions:[]}),
   options:s => s.data.phase===0?[textChoice(ICONS[s.data.cue])] : picks(s.data.submissions.map(x=>x.line)),
   example:s => ICONS[s.data.cue]+" "+ICONS[(s.seat+2)%6],
-  board:s=>({wide:true,board:s.data.phase?s.data.submissions.map(x=>x.line):[ICONS[s.data.cue]],hint:s.data.phase?"choose":"write"}),
+  board(s) {
+    const d = s.data;
+    return {
+      wide:true,
+      board:d.phase ? d.submissions.map(entry => entry.line) : [ICONS[d.cue]],
+      hint:d.phase ? "choose" : "write",
+      studio:{
+        cue:ICONS[d.cue],
+        judge:d.judge,
+        submitted:d.submissions.length,
+        lastWinner:d.lastWinner ?? null,
+      },
+    };
+  },
   move(s,i,text,R) {
     const d=s.data,n=s.scores.length;
     if (!d.phase) {
+      if (!/[^\s\p{Default_Ignorable_Code_Point}\p{Cc}]/u.test(text)) {
+        throw new InvalidMove("Write a visible punchline.");
+      }
       d.submissions.splice(Math.floor(R()*(d.submissions.length+1)),0,{seat:s.seat,line:text});
       if (d.submissions.length===n-1) { d.phase=1; return {seat:d.judge}; }
       return;
     }
     const selected=d.submissions[i];
     s.scores[selected.seat]+=2;
+    d.lastWinner=selected.seat;
     record(s,selected.line);
     d.judge=(d.judge+1)%n;
     d.cue=(d.cue+1+Math.floor(R()*5))%6;

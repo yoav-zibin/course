@@ -73,12 +73,12 @@ def artwork(view, title, colors, motif):
     return {"caption": title, "svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">' + "".join(parts) + "</svg>"}
 
 
-def examples(code, game_schemas, counts, colors, motif, middle):
+def examples(code, game_schemas, counts, colors, motif, middle, stake=2):
     logic = GameLogic(code, game_schemas=game_schemas)
     seed = 31
-    roster = [{"id": f"p{i}", "display_name": name, "kind": "human", "picture_url": "", "max_loss": 2}
+    roster = [{"id": f"p{i}", "display_name": name, "kind": "human", "picture_url": "", "max_loss": stake}
               for i, name in enumerate(("Ada", "Sam", "Jules", "Ola")[:min(counts)])]
-    ctx = {"players": roster, "pot": len(roster) * 2, "move_count": 0, "seed": seed}
+    ctx = {"players": roster, "pot": len(roster) * stake, "move_count": 0, "seed": seed}
     result = logic.call("newMatch", ctx=ctx, seed=seed)
     cases = []
     while result["turn"] is not None:
@@ -180,6 +180,14 @@ def build(record, motif):
         )
         view_schema["required"].append("archive")
     middle = {i: f"Advance the game at action {i+1}" for i in (1, 3)}
+    if key == "straight_face_studio":
+        view = game_schemas["view"]
+        view["properties"]["studio"] = obj(
+            cue=string(2), judge=integer(0, 3), submitted=integer(0, 3),
+            lastWinner={"type": ["integer", "null"], "minimum": 0, "maximum": 3},
+        )
+        view["required"].append("studio")
+        middle = {1: "Reveal the anonymous entries", 2: "Award two points and rotate the judge"}
     if key == "barnyard_relay":
         view_schema = game_schemas["view"]
         view_schema["properties"]["relay"] = obj(
@@ -188,7 +196,8 @@ def build(record, motif):
         )
         view_schema["required"].append("relay")
         middle = {6: "Reveal the seventh symbol", 7: "Hide the full trail"}
-    cases = examples(code, game_schemas, player_counts, colors, motif, middle)
+    cases = examples(code, game_schemas, player_counts, colors, motif, middle,
+                     stake=0 if key == "straight_face_studio" else 2)
     case_images = [case["images"][2] for case in cases[:3]]
     bg, accent = colors
     card = {"shape": "rect", "width": 140, "height": 45, "color": accent, "text_color": bg, "font_size": 16}
@@ -412,6 +421,26 @@ def build(record, motif):
             strings=words["en"],
             ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False) + ";\n\n"
                     + (HERE / "four_seasons_commons_ui.js").read_text(),
+        )
+    if key == "straight_face_studio":
+        localized = json.loads((HERE / "straight_face_studio_strings.json").read_text())
+        words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                        **localized[lang]} for lang in LOCALES}
+        for lang, entry in translations.items():
+            entry.update(game_ui_rules=words[lang]["instructions"], client_strings=words[lang])
+        package["ui_instructions"] = words["en"]["instructions"]
+        package["declarative_ui"].update(
+            viewport={"width": 420, "height": 320},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 420, "height": 320,
+                     "color": "#302437", "line_color": "#302437"}],
+            piece_types={
+                "cue": {"shape": "rect", "width": 58, "height": 54, "font_size": 29,
+                        "color": "#f3d598", "text_color": "#302437"},
+                "divider": {"shape": "rect", "width": 384, "height": 1, "color": "#7e647e"},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "straight_face_studio_ui.js").read_text(),
         )
     return package
 

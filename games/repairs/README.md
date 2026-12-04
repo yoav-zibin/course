@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Straight Face Studio v3
+
+Export [pinned v2](https://buildplay.fun/games/197b2b06-b321-47d0-b24b-137ffe276f4e/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the v2 authoring package.
+Write sorted two-space UTF-8 JSON and end each file with one LF. Apply
+[straight-face-studio-v2.patch](straight-face-studio-v2.patch) with
+`patch -p1 --fuzz=0`. The complete generated package is
+[straight_face_studio.json](../declarative/straight_face_studio.json).
+
+The game keeps its three- or four-player symbol-prompt variant with a rotating
+judge, two points for the chosen entry, and 24 actions. The
+[PlayMonster rulebook](https://www.playmonster.com/wp-content/uploads/2019/05/UtterFamily_RULES-2.pdf#page=1)
+describes the judging mechanic that inspired the variant. The repair names the
+writer and judge, shows entry progress, labels submit and judging choices,
+reports round awards and final scores, and rejects invisible-only entries.
+
 ### Aadu Puli Attam v3
 
 Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/6c5f4697-1ed7-4d52-a2e2-ce8349c9614a/versions/2)
