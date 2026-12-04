@@ -409,7 +409,20 @@ class NativeSmoke:
         # Saved local games remain available by deep link after their navigation
         # tab was removed. Restart launches below omit the route to resume play.
         self.launch(local_list=True)
-        self.wait("Single-player matches")
+        try:
+            self.wait("Single-player matches")
+        except RuntimeError:
+            # A newly booted CI emulator can show a System UI ANR before
+            # BuildPlay opens. Let the system recover once, then still require
+            # the actual match list before running any gameplay assertions.
+            tree = ET.fromstring(self.last_xml) if self.last_xml else ET.Element("hierarchy")
+            dialog = self.find(tree, "System UI isn't responding")
+            wait_button = self.find(tree, "Wait", clickable=True)
+            if dialog is None or wait_button is None or dialog.get("package") != "android":
+                raise
+            self.tap_node(wait_button)
+            self.launch(local_list=True)
+            self.wait("Single-player matches")
         self.bug_report_from_account()
         self.tap("Pass and play")
         dock_box = self.assert_bug_control("game-dock", docked=True)
