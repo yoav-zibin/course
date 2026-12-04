@@ -75,7 +75,7 @@ def build(kind, package, source):
     if kind == "wythoff":
         translation_keys.update(("take_a", "take_b", "take_both"))
     new_strings = {key: values for key, values in STRINGS.items()
-                   if key != "board_poison" or kind == "chomp"}
+                   if key != "board_poison"}
     localizations = {"en": package["declarative_ui"]["strings"]}
     localizations.update({k: v["client_strings"] for k, v in package["translations"].items()})
     for index, language in enumerate(LOCALES):
@@ -102,8 +102,7 @@ def build(kind, package, source):
         "piece_types": {
             "empty": piece("rect", unit - 16, background),
             "recess": piece("rect", unit - 16, "#2d2023"),
-            "first": piece("rect" if kind in {"chomp", "cram"} else "circle", unit - 16, first,
-                           "#f9ebdf" if kind == "chomp" else "#231f27"),
+            "first": piece("rect" if kind == "cram" else "circle", unit - 16, first),
             "second": piece("rect" if kind == "cram" else "circle", unit - 16, second),
             "socket": piece("circle", 13, second),
             "poison": piece("rect", unit - 16, "#803f55", "#fff0db"),
@@ -821,6 +820,104 @@ def build_snort(package):
     }
 
 
+def build_chomp(package):
+    strings_by_locale = {
+        "turn_name": ("{name} to play", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug",
+                      "Vez de {name}", "轮到 {name}", "{name} की बारी", "دور {name}"),
+        "history": ("Match history", "Historial de la partida", "Historique de la partie", "Partieverlauf",
+                    "Histórico da partida", "对局记录", "खेल का रिकॉर्ड", "سجل المباراة"),
+        "bite_hint": ("Tap to bite down and right.", "Toca para morder hacia abajo y a la derecha.",
+                      "Touchez pour mordre vers le bas à droite.", "Tippe für einen Biss nach rechts unten.",
+                      "Toque para morder para baixo e à direita.", "点击一格，咬掉右下方的矩形。",
+                      "नीचे और दाईं ओर काटने के लिए टैप करें।", "اضغط للقضم نحو الأسفل واليمين."),
+        "poison_only": ("Only the poisoned square remains.", "Solo queda la casilla envenenada.",
+                        "Il ne reste que la case empoisonnée.", "Nur das Giftfeld bleibt übrig.",
+                        "Só resta a casa envenenada.", "只剩下有毒的一格。", "केवल ज़हरीला खाना बचा है।", "لم يبقَ إلا المربع المسموم."),
+        "poison_square": ("Poisoned square {square}", "Casilla envenenada {square}", "Case empoisonnée {square}",
+                          "Giftfeld {square}", "Casa envenenada {square}", "有毒格 {square}", "ज़हरीला खाना {square}", "المربع المسموم {square}"),
+        "chocolate_square": ("Chocolate at {square}", "Chocolate en {square}", "Chocolat en {square}",
+                             "Schokolade auf {square}", "Chocolate em {square}", "{square} 的巧克力", "{square} पर चॉकलेट", "شوكولاتة في {square}"),
+        "bite_square": ("Bite from {square}", "Morder desde {square}", "Mordre à partir de {square}",
+                        "Ab {square} abbeißen", "Morder a partir de {square}", "从 {square} 咬下", "{square} से काटें", "اقضم بدءًا من {square}"),
+        "last_bite": ("Squares in last bite: {n}", "Casillas del último mordisco: {n}", "Cases de la dernière bouchée : {n}",
+                      "Felder im letzten Biss: {n}", "Casas na última dentada: {n}", "上一口吃掉的格数：{n}",
+                      "पिछली बार काटे गए खाने: {n}", "عدد المربعات في آخر قضمة: {n}"),
+    }
+    rules = (
+        "Take turns biting a 5-row, 7-column chocolate bar. Choose any remaining square except the poisoned one in the top-left corner. Remove all remaining squares in the rectangle from your chosen square to the bottom-right corner of the grid. Whoever leaves only the poisoned square wins.",
+        "Por turnos, muerdan una tableta de chocolate de 5 filas y 7 columnas. Elige cualquier casilla restante salvo la envenenada, arriba a la izquierda. Retira todas las casillas que queden en el rectángulo desde la casilla elegida hasta la esquina inferior derecha de la cuadrícula. Gana quien deja solo la casilla envenenada.",
+        "À tour de rôle, mordez une tablette de chocolat de 5 lignes et 7 colonnes. Choisissez une case restante, sauf la case empoisonnée en haut à gauche. Retirez toutes les cases encore présentes dans le rectangle allant de la case choisie au coin inférieur droit de la grille. La personne qui laisse uniquement la case empoisonnée gagne.",
+        "Beißt abwechselnd von einer Schokoladentafel mit 5 Reihen und 7 Spalten ab. Wähle ein verbliebenes Feld außer dem Giftfeld oben links. Entferne alle übrigen Felder im Rechteck vom gewählten Feld bis zur rechten unteren Ecke des Gitters. Wer nur das Giftfeld übrig lässt, gewinnt.",
+        "À vez, mordam uma barra de chocolate com 5 linhas e 7 colunas. Escolhe uma casa restante, exceto a envenenada no canto superior esquerdo. Retira todas as casas que restam no retângulo entre a casa escolhida e o canto inferior direito da grelha. Ganha quem deixar apenas a casa envenenada.",
+        "两人轮流咬一块 5 行 7 列的巧克力。选择任意仍在的格子，左上角的有毒格除外。吃掉从所选格到棋盘右下角的矩形内所有剩余格子。谁咬完后只留下有毒格，谁就获胜。",
+        "बारी-बारी से 5 पंक्तियों और 7 स्तंभों वाली चॉकलेट काटें। ऊपर बाएँ ज़हरीले खाने को छोड़कर कोई भी बचा खाना चुनें। चुने हुए खाने से ग्रिड के निचले दाएँ कोने तक के आयत में बचे सभी खाने हटा दें। जो केवल ज़हरीला खाना छोड़ता है, वह जीतता है।",
+        "يتناوب اللاعبان على قضم لوح شوكولاتة من 5 صفوف و7 أعمدة. اختر أي مربع متبقٍّ سوى المربع المسموم أعلى اليسار. أزل كل المربعات المتبقية في المستطيل الممتد من المربع المختار إلى الزاوية السفلية اليمنى للشبكة. يفوز من يترك المربع المسموم وحده.",
+    )
+    instructions = (
+        "Tap a lit square to take a bite. The × marks the poisoned square.",
+        "Toca una casilla iluminada para morder. La × marca la casilla envenenada.",
+        "Touchez une case éclairée pour mordre. La case empoisonnée porte un ×.",
+        "Tippe auf ein helles Feld, um abzubeißen. Das × markiert das Giftfeld.",
+        "Toque numa casa iluminada para morder. O × marca a casa envenenada.",
+        "点击亮起的格子咬一口。× 标记有毒格。",
+        "काटने के लिए किसी चमकते खाने पर टैप करें। × ज़हरीले खाने का निशान है।",
+        "اضغط على مربع مضاء لتقضم. تشير علامة × إلى المربع المسموم.",
+    )
+    tip = (
+        "Take the last safe bite to win.", "Da el último mordisco seguro para ganar.",
+        "Prenez la dernière bouchée sans poison pour gagner.", "Mit dem letzten Biss ohne Gift gewinnst du.",
+        "Dê a última dentada segura para ganhar.", "吃掉最后一口安全的巧克力即可获胜。",
+        "जीतने के लिए आखिरी सुरक्षित टुकड़ा काटें।", "خذ آخر قضمة آمنة لتفوز.",
+    )
+    keep = {"board_turn", "board_wins", "board_draw", "board_finished", "board_poison"}
+    for index, locale in enumerate(LOCALES):
+        old = (package["declarative_ui"]["strings"] if locale == "en"
+               else package["translations"][locale]["client_strings"])
+        table = {key: old[key] for key in sorted(old) if key.startswith("server_") or key in keep}
+        table.update({key: values[index] for key, values in strings_by_locale.items()})
+        if locale == "en":
+            strings = table
+            package["rules"], package["ui_instructions"] = rules[index], instructions[index]
+            package["tutorial"] = {
+                "text": tip[index],
+                "html": '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                        f'<h1>How to play</h1><p>{tip[index]}</p>',
+            }
+        else:
+            translated = package["translations"][locale]
+            translated["client_strings"] = table
+            translated["game_logic_rules"] = rules[index]
+            translated["game_ui_rules"] = instructions[index]
+            translated["tutorial_strings"] = {
+                "How to play": translated["tutorial_strings"]["How to play"],
+                tip[0]: tip[index],
+            }
+
+    width, height = 480, 470
+    background, panel = "#301e22", "#503539"
+    source = (PACKAGES / "chomp_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "x": 12, "y": 76, "width": 456, "height": 328,
+             "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "recess": piece("rect", 58, "#25191d"),
+            "fresh_bite": piece("rect", 58, "#795350"),
+            "chocolate": piece("rect", 58, "#9d5a3b"),
+            "legal": piece("rect", 58, "#dc9c63"),
+            "poison": piece("rect", 58, "#9a3e5e", "#fff1cf"),
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0, "scene_transitions": True},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -834,6 +931,8 @@ def main():
         package = json.loads(path.read_text())
         if kind == "achi":
             build_achi(package)
+        elif kind == "chomp":
+            build_chomp(package)
         elif kind == "snort":
             build_snort(package)
         elif kind == "picaria":

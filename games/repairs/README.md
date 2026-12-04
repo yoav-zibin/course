@@ -6343,3 +6343,20 @@ BuildPlay's alternating worker placement and solo opponent. The board
 previews the move before building, including legal builds on the vacated
 square. It shows actionable workers and squares, visible tower levels, and
 whether a climb or a blocked opponent ended the match.
+
+### Chomp v2
+
+Export [pinned v1](https://buildplay.fun/games/31bf3f76-59dc-46af-a3ce-d18a2530968f/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, `rules.txt`, `ui-instructions.txt`, and `tutorial.json`.
+Use LF endings, sorted two-space UTF-8 JSON, and final newlines. Apply
+[chomp-v1.patch](chomp-v1.patch) with `patch -p1` and reassemble with the
+other original import fields. Regenerate the checked-in presentation and
+instructions with `python3 tools/build_archived_abstract_games.py chomp`.
+
+BuildPlay uses Gale's rectangular Chomp on a fixed 5-row, 7-column bar
+with poison at top left. The game awards the win when the last safe
+bite leaves only the poison. The repair corrects the rules and tutorial,
+identifies playable squares and the current seat, and shows the latest
+bite on consecutive board updates and the reason for the normal finish.
+[Gale's original rules](https://iremi.univ-reunion.fr/wp-content/uploads/2025/06/Gale2015.pdf#page=2)

@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "The bar is a 5 by 7 grid of chocolate squares, and the top-left square is poisoned. On your turn, choose any remaining square except the poisoned one and bite: that square and every square below it or to its right is eaten. The poisoned square itself can never be chosen, so the game ends when only it remains — and whoever made that last bite wins, because the opponent would be forced to eat the poison.",
-  "ui_instructions": "The bar of chocolate is drawn as shaded squares, with the poisoned square marked by a skull at the top left. On your turn, tap the square of chocolate you want to bite from; that square and every square below and to the right of it are eaten.",
+  "rules": "Take turns biting a 5-row, 7-column chocolate bar. Choose any remaining square except the poisoned one in the top-left corner. Remove all remaining squares in the rectangle from your chosen square to the bottom-right corner of the grid. Whoever leaves only the poisoned square wins.",
+  "ui_instructions": "Tap a lit square to take a bite. The × marks the poisoned square.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Leave the last safe bite for them to refuse.</p>",
-    "text": "Leave the last safe bite for them to refuse."
+    "text": "Take the last safe bite to win.",
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Take the last safe bite to win.</p>"
   },
   "images": [
     {
@@ -1804,284 +1804,294 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 532,
-      "height": 501
+      "width": 480,
+      "height": 470,
+      "camera_controls": true
     },
     "boards": [
       {
         "id": "board",
         "kind": "free",
-        "width": 532,
-        "height": 501,
         "x": 0,
         "y": 0,
-        "color": "#392628",
-        "line_color": "#392628"
+        "width": 480,
+        "height": 470,
+        "color": "#301e22",
+        "line_color": "#301e22"
       },
       {
         "id": "panel",
         "kind": "zone",
-        "width": 492,
-        "height": 356,
-        "x": 20.0,
-        "y": 83.0,
-        "color": "#4b3335",
-        "line_color": "#4b3335"
+        "x": 12,
+        "y": 76,
+        "width": 456,
+        "height": 328,
+        "color": "#503539",
+        "line_color": "#503539"
       }
     ],
     "piece_types": {
-      "empty": {
-        "shape": "rect",
-        "width": 52,
-        "height": 52,
-        "color": "#392628",
-        "font_size": 31,
-        "text_color": "#231f27"
-      },
       "recess": {
         "shape": "rect",
-        "width": 52,
-        "height": 52,
-        "color": "#2d2023",
-        "font_size": 31,
+        "width": 58,
+        "height": 58,
+        "color": "#25191d",
+        "font_size": 34,
         "text_color": "#231f27"
       },
-      "first": {
+      "fresh_bite": {
         "shape": "rect",
-        "width": 52,
-        "height": 52,
-        "color": "#af6740",
-        "font_size": 31,
-        "text_color": "#f9ebdf"
-      },
-      "second": {
-        "shape": "circle",
-        "width": 52,
-        "height": 52,
-        "color": "#e7bc8c",
-        "font_size": 31,
+        "width": 58,
+        "height": 58,
+        "color": "#795350",
+        "font_size": 34,
         "text_color": "#231f27"
       },
-      "socket": {
-        "shape": "circle",
-        "width": 13,
-        "height": 13,
-        "color": "#e7bc8c",
-        "font_size": 8,
+      "chocolate": {
+        "shape": "rect",
+        "width": 58,
+        "height": 58,
+        "color": "#9d5a3b",
+        "font_size": 34,
+        "text_color": "#231f27"
+      },
+      "legal": {
+        "shape": "rect",
+        "width": 58,
+        "height": 58,
+        "color": "#dc9c63",
+        "font_size": 34,
         "text_color": "#231f27"
       },
       "poison": {
         "shape": "rect",
-        "width": 52,
-        "height": 52,
-        "color": "#803f55",
-        "font_size": 31,
-        "text_color": "#fff0db"
-      },
-      "legal": {
-        "shape": "rect",
-        "width": 61,
-        "height": 61,
-        "color": "#a0b99e",
-        "font_size": 36,
-        "text_color": "#231f27"
-      },
-      "selected": {
-        "shape": "rect",
-        "width": 61,
-        "height": 61,
-        "color": "#fff1ad",
-        "font_size": 36,
-        "text_color": "#231f27"
+        "width": 58,
+        "height": 58,
+        "color": "#9a3e5e",
+        "font_size": 34,
+        "text_color": "#fff1cf"
       }
     },
     "strings": {
+      "board_draw": "Draw",
+      "board_finished": "Game over",
+      "board_poison": "×  Poison square",
+      "board_turn": "Your move",
+      "board_wins": "{name} wins",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_the_game_is_over": "the game is over",
-      "title": "Chomp",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
-      "board_position": "Play at position {n}",
-      "board_select": "Select position {n}",
-      "board_poison": "×  Poison square"
+      "turn_name": "{name} to play",
+      "history": "Match history",
+      "bite_hint": "Tap to bite down and right.",
+      "poison_only": "Only the poisoned square remains.",
+      "poison_square": "Poisoned square {square}",
+      "chocolate_square": "Chocolate at {square}",
+      "bite_square": "Bite from {square}",
+      "last_bite": "Squares in last bite: {n}"
     },
-    "ui_code": "const BOARD = {\"kind\": \"chomp\", \"columns\": 7, \"rows\": 5, \"unit\": 68, \"left\": 62.0, \"top\": 125.0, \"height\": 501, \"line\": \"#e7bc8c\"};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Chomp\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_poison\": \"×  Poison square\"};\n\n// Shared board interactions for the archived abstract games.\nfunction boardActions(view, active) {\n  const {kind} = BOARD;\n  if (!active) return [];\n  if (kind === 'tic_tac_toe_4x4') {\n    return (view.board || []).flatMap((mark, cell) => mark === '' ? [{point: cell, move: {cell}}] : []);\n  }\n  if (kind === 'snort') return (view.legal || []).map(cell => ({point: cell, move: {cell}}));\n  if (kind === 'cram') {\n    return (view.actions || []).flatMap(move => [\n      {from: move.a, point: move.b, move}, {from: move.b, point: move.a, move}\n    ]);\n  }\n  if (kind === 'hexapawn' || kind === 'toads_and_frogs') {\n    return (view.actions || []).map(move => ({from: move.a, point: move.b, move}));\n  }\n  if (kind === 'achi') {\n    return (view.options || []).map(move => ({from: move.from, point: move.place ?? move.to, move}));\n  }\n  if (kind === 'wythoff') {\n    return (view.options || []).map(move => {\n      const a = view.a - (move.pile !== 1 ? move.take : 0);\n      const b = view.b - (move.pile !== 0 ? move.take : 0);\n      return {point: a + BOARD.columns * b, move};\n    });\n  }\n  return (view.options || []).map(move => ({point: move.cell, move}));\n}\n\nfunction marker(view, index) {\n  const value = (view.board || view.cells || [])[index];\n  switch (BOARD.kind) {\n    case 'tic_tac_toe_4x4': return value === 'X' ? ['first', '×'] : value === 'O' ? ['second', '○'] : ['empty', ''];\n    case 'snort': return value === 0 ? ['first', '●'] : value === 1 ? ['second', '▲'] : ['empty', ''];\n    case 'achi': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['socket', ''];\n    case 'hexapawn': return value === 1 ? ['first', '♟'] : value === 2 ? ['second', '♟'] : ['empty', ''];\n    case 'toads_and_frogs': return value === 1 ? ['first', '›'] : value === 2 ? ['second', '‹'] : ['empty', ''];\n    case 'cram': return value === 1 ? ['first', '●'] : value === 2 ? ['second', '◆'] : ['empty', ''];\n    case 'treblecross': return value === 1 ? ['first', '×'] : ['empty', ''];\n    case 'chomp': return index === 0 ? ['poison', '×'] : value === 1 ? ['first', '▪'] : ['recess', ''];\n    case 'wythoff': {\n      const {columns} = BOARD;\n      if (index === view.a + columns * view.b) return ['first', '◆'];\n      return index === 0 ? ['second', '○'] : ['socket', ''];\n    }\n  }\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {kind, columns, rows, unit, left, top, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const actions = boardActions(view, active);\n    const sources = new Set(actions.flatMap(action => action.from === undefined ? [] : [action.from]));\n    const position = point => {\n      const column = point % columns, row = Math.floor(point / columns);\n      const foldedColumn = kind === 'treblecross' && row % 2 ? columns - 1 - column : column;\n      const visualRow = kind === 'wythoff' ? rows - 1 - row : row;\n      return {x: left + unit * foldedColumn, y: top + unit * visualRow};\n    };\n    const strings = {...WORDS, ...state.strings};\n    const translate = (key, parts = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, word) => parts[word] ?? token);\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const local = {move_count: state.move_count, seat, source: null};\n    if (previous?.move_count === local.move_count && previous?.seat === seat &&\n        sources.has(previous.source)) local.source = previous.source;\n\n    let move;\n    const offered = point => actions.find(action => action.point === point &&\n      (action.from === undefined || action.from === local.source));\n    if (active && message.event?.type === 'tap') {\n      const clicked = /^(point|select)_(\\d+)$/.exec(message.event.id);\n      if (clicked) {\n        const point = Number(clicked[2]);\n        if (clicked[1] === 'point') {\n          move = offered(point)?.move;\n        } else if (sources.has(point) && !offered(point)) {\n          local.source = local.source === point ? null : point;\n        }\n      }\n    }\n\n    const winner = kind === 'tic_tac_toe_4x4'\n      ? ['X', 'O'].indexOf(view.winner) : view.winner;\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const turnName = state.players?.[turn]?.name;\n    const status = state.status === 'over'\n      ? (winnerName ? translate('board_wins', {name: winnerName}) : translate(view.draw || (kind === 'tic_tac_toe_4x4' && view.moves === 16) ? 'board_draw' : 'board_finished'))\n      : active ? translate('board_turn')\n      : turnName ? translate('board_wait', {name: turnName}) : '';\n    const label = (id, text, x, y, font_size, color = '#f8f2e8') => {\n      if (text) scene.labels.push({id, text, x, y, font_size, color});\n    };\n    label('title', translate('title'), 24, 17, 30);\n    label('status', status, 25, 56, 20, '#dbebdc');\n\n    const link = (a, b, id, color = BOARD.line, lineWidth = 3) => {\n      scene.paths.push({id, points: [position(a), position(b)], color, width: lineWidth});\n    };\n    if (kind === 'achi') {\n      for (const [a, b] of [[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]]) {\n        link(a, b, `line_${a}_${b}`);\n      }\n    }\n    if (kind === 'treblecross') {\n      for (let i = 1; i < columns * rows; i++) link(i - 1, i, `strip_${i}`);\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) link(col, col + columns * (rows - 1), `column_${col}`, BOARD.line, 1);\n      for (let row = 0; row < rows; row++) link(row * columns, row * columns + columns - 1, `row_${row}`, BOARD.line, 1);\n    }\n\n    for (let point = 0; point < columns * rows; point++) {\n      const [type, text] = marker(view, point);\n      const destination = offered(point);\n      const source = sources.has(point);\n      const selected = point === local.source;\n      const pos = position(point);\n      if (destination || source || selected) {\n        scene.pieces.push({id: `halo_${point}`, type: selected ? 'selected' : 'legal', board: 'board', position: pos});\n      }\n      scene.pieces.push({id: `mark_${point}`, type, board: 'board', position: pos, text});\n      if (kind === 'treblecross') {\n        label(`number_${point}`, String(point + 1), pos.x - (point < 9 ? 4 : 8), pos.y + unit / 2, 14);\n      }\n      if (!destination && !source) continue;\n      const tip = kind === 'wythoff'\n        ? translate(['take_a', 'take_b', 'take_both'][destination.move.pile], {n: destination.move.take})\n        : translate(destination ? 'board_position' : 'board_select', {n: point + 1});\n      scene.targets.push({\n        id: `${destination ? 'point' : 'select'}_${point}`, board: 'board', position: pos,\n        hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, aria_label: tip,\n        color: '#00000000'\n      });\n    }\n    if (kind === 'wythoff') {\n      for (let col = 0; col < columns; col++) {\n        label(`axis_a_${col}`, String(col), position(col).x - 4, position(col).y + 20, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        const point = position(row * columns);\n        label(`axis_b_${row}`, String(row), point.x - 32, point.y - 8, 14);\n      }\n      label('counts', `A  ${view.a ?? '–'}     B  ${view.b ?? '–'}`, 25, height - 35, 22);\n    } else if (kind === 'chomp') {\n      label('poison', translate('board_poison'), 25, height - 32, 18, '#ffdac8');\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_poison\": \"×  Poison square\", \"board_turn\": \"Your move\", \"board_wins\": \"{name} wins\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"turn_name\": \"{name} to play\", \"history\": \"Match history\", \"bite_hint\": \"Tap to bite down and right.\", \"poison_only\": \"Only the poisoned square remains.\", \"poison_square\": \"Poisoned square {square}\", \"chocolate_square\": \"Chocolate at {square}\", \"bite_square\": \"Bite from {square}\", \"last_bite\": \"Squares in last bite: {n}\"};\n\nconst COLS = 7;\nconst ROWS = 5;\nconst STEP = 64;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const cells = view.cells || [];\n    const replay = Boolean(state.replay);\n    const over = state.status === 'over' || view.over;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = !over && !replay && state.status === 'ongoing' &&\n      turn != null && turn === state.acting_for_player_index;\n    const legal = new Set(active ? (view.options || []).map(({cell}) => cell) : []);\n\n    const words = {...WORDS, ...state.strings};\n    const t = (key, parts = {}) => words[key].replace(/\\{(\\w+)\\}/g, (token, part) => parts[part] ?? token);\n    const scene = {pieces: [], labels: []};\n    const label = (id, text, y, font_size, color) =>\n      scene.labels.push({id, text, x: 16, y, font_size, color});\n\n    let bitten = [];\n    if (previous?.cells?.length === cells.length && previous.replay === replay) {\n      if (previous.move_count + 1 === state.move_count) {\n        bitten = cells.flatMap((cell, index) => previous.cells[index] === 1 && cell === 0 ? [index] : []);\n      } else if (previous.move_count === state.move_count &&\n          cells.every((cell, index) => cell === previous.cells[index])) {\n        bitten = previous.bitten;\n      }\n    }\n\n    const winner = state.players?.[view.winner]?.name || view.winner_name;\n    const turnName = state.players?.[turn]?.name;\n    if (over) {\n      label('status', winner ? t('board_wins', {name: winner}) :\n        t(view.draw ? 'board_draw' : 'board_finished'), 11, 27, '#fff1cf');\n    } else if (replay) {\n      label('status', t('history'), 11, 27, '#fff1cf');\n    } else if (turnName || active) {\n      label('status', turnName ? t('turn_name', {name: turnName}) : t('board_turn'), 11, 27, '#fff1cf');\n    }\n    if (over && cells[0] === 1 && cells.slice(1).every(cell => cell === 0)) {\n      label('hint', t('poison_only'), 49, 22, '#f3ddd1');\n    } else if (active) {\n      label('hint', t('bite_hint'), 49, 22, '#f3ddd1');\n    }\n\n    for (let cell = 0; cell < ROWS * COLS; cell++) {\n      const column = cell % COLS;\n      const row = Math.floor(cell / COLS);\n      const position = {x: 48 + column * STEP, y: 112 + row * STEP};\n      const square = 'ABCDEFG'[column] + (row + 1);\n      const canBite = legal.has(cell);\n      scene.pieces.push({id: `recess_${cell}`, type: bitten.includes(cell) ? 'fresh_bite' : 'recess',\n        board: 'board', position, actions: []});\n      if (cells[cell] !== 1) continue;\n      const type = cell === 0 ? 'poison' : canBite ? 'legal' : 'chocolate';\n      scene.pieces.push({\n        id: `square_${cell}`, board: 'board', type, position,\n        text: cell === 0 ? '×' : '',\n        aria_label: t(cell === 0 ? 'poison_square' : canBite ? 'bite_square' : 'chocolate_square', {square}),\n        actions: canBite ? ['tap'] : []\n      });\n    }\n\n    label('poison', t('board_poison'), 406, 21, '#ffd3c6');\n    if (bitten.length) label('last_bite', t('last_bite', {n: bitten.length}), 435, 21, '#f3ddd1');\n\n    const result = {scene, local_state: {cells, replay, move_count: state.move_count, bitten}};\n    if (message.event?.type === 'tap') {\n      const match = /^square_(\\d+)$/.exec(message.event.id);\n      if (match && legal.has(Number(match[1]))) result.make_move = {cell: Number(match[1])};\n    }\n    return result;\n  }\n};\n",
     "motion": {
       "move_ms": 220,
-      "turn_pause_ms": 0
+      "turn_pause_ms": 0,
+      "scene_transitions": true
     }
   },
   "translations": {
     "ar": {
       "display_name": "تشومب",
       "short_description": "تشومب: اقضم مستطيلات من لوح شوكولاتة — من يترك المربع المسموم وحده يفوز.",
-      "game_logic_rules": "اللوح شبكة 5 في 7 من مربعات الشوكولاتة، والمربع العلوي الأيسر مسموم. في دورك، اختر أي مربع متبقٍّ عدا المسموم واقضم: يُؤكل ذلك المربع وكل مربع أسفله أو إلى يمينه. والمربع المسموم نفسه لا يمكن اختياره أبداً، لذا تنتهي المباراة حين لا يبقى سواه — ومن قام بتلك القضمة الأخيرة يفوز، لأن الخصم سيُجبَر على أكل السم.",
-      "game_ui_rules": "يُرسم لوح الشوكولاتة كمربعات مظللة، والخانة المسمومة موسومة بجمجمة في الأعلى إلى اليسار. في دورك، المس خانة الشوكولاتة التي تريد القضم منها؛ فتؤكل تلك الخانة وكل الخانات أسفلها وإلى يمينها.",
+      "game_logic_rules": "يتناوب اللاعبان على قضم لوح شوكولاتة من 5 صفوف و7 أعمدة. اختر أي مربع متبقٍّ سوى المربع المسموم أعلى اليسار. أزل كل المربعات المتبقية في المستطيل الممتد من المربع المختار إلى الزاوية السفلية اليمنى للشبكة. يفوز من يترك المربع المسموم وحده.",
+      "game_ui_rules": "اضغط على مربع مضاء لتقضم. تشير علامة × إلى المربع المسموم.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Leave the last safe bite for them to refuse.": "اترك القضمة الآمنة الأخيرة ليرفضوها."
+        "Take the last safe bite to win.": "خذ آخر قضمة آمنة لتفوز."
       },
       "client_strings": {
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
+        "board_poison": "×  خانة مسمومة",
+        "board_turn": "دورك",
+        "board_wins": "فاز {name}",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "title": "تشومب",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
-        "board_position": "العب في الموضع {n}",
-        "board_select": "حدد الموضع {n}",
-        "board_poison": "×  خانة مسمومة"
+        "turn_name": "دور {name}",
+        "history": "سجل المباراة",
+        "bite_hint": "اضغط للقضم نحو الأسفل واليمين.",
+        "poison_only": "لم يبقَ إلا المربع المسموم.",
+        "poison_square": "المربع المسموم {square}",
+        "chocolate_square": "شوكولاتة في {square}",
+        "bite_square": "اقضم بدءًا من {square}",
+        "last_bite": "عدد المربعات في آخر قضمة: {n}"
       }
     },
     "de": {
       "display_name": "Chomp",
       "short_description": "Chomp: Beiße Rechtecke aus einer Schokoladentafel — wer nur das vergiftete Feld übrig lässt, gewinnt.",
-      "game_logic_rules": "Die Tafel ist ein Gitter von 5 mal 7 Schokoladenfeldern, und das Feld oben links ist vergiftet. Wähle in deinem Zug ein beliebiges verbliebenes Feld außer dem vergifteten und beiße zu: Dieses Feld und alle Felder darunter oder rechts davon werden gegessen. Das vergiftete Feld selbst kann nie gewählt werden, also endet die Partie, wenn nur es übrig ist — und wer den letzten Biss tat, gewinnt, weil der Gegner das Gift essen müsste.",
-      "game_ui_rules": "Die Schokoladentafel ist als schattierte Felder gezeichnet, das vergiftete Feld oben links mit einem Totenkopf markiert. Tippe in deinem Zug auf das Feld, von dem du abbeißen willst; dieses Feld und alle Felder darunter und rechts davon werden gegessen.",
+      "game_logic_rules": "Beißt abwechselnd von einer Schokoladentafel mit 5 Reihen und 7 Spalten ab. Wähle ein verbliebenes Feld außer dem Giftfeld oben links. Entferne alle übrigen Felder im Rechteck vom gewählten Feld bis zur rechten unteren Ecke des Gitters. Wer nur das Giftfeld übrig lässt, gewinnt.",
+      "game_ui_rules": "Tippe auf ein helles Feld, um abzubeißen. Das × markiert das Giftfeld.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Leave the last safe bite for them to refuse.": "Lass den letzten sicheren Bissen für ihre Ablehnung."
+        "Take the last safe bite to win.": "Mit dem letzten Biss ohne Gift gewinnst du."
       },
       "client_strings": {
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
+        "board_poison": "×  Giftfeld",
+        "board_turn": "Du bist am Zug",
+        "board_wins": "{name} gewinnt",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Chomp",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
-        "board_position": "Auf Feld {n} spielen",
-        "board_select": "Feld {n} auswählen",
-        "board_poison": "×  Giftfeld"
+        "turn_name": "{name} ist am Zug",
+        "history": "Partieverlauf",
+        "bite_hint": "Tippe für einen Biss nach rechts unten.",
+        "poison_only": "Nur das Giftfeld bleibt übrig.",
+        "poison_square": "Giftfeld {square}",
+        "chocolate_square": "Schokolade auf {square}",
+        "bite_square": "Ab {square} abbeißen",
+        "last_bite": "Felder im letzten Biss: {n}"
       }
     },
     "es": {
       "display_name": "Chomp",
       "short_description": "Chomp: muerde rectángulos de una tableta de chocolate — quien deje solo el cuadrado envenenado gana.",
-      "game_logic_rules": "La tableta es una cuadrícula de 5 por 7 cuadrados de chocolate, y el cuadrado superior izquierdo está envenenado. En tu turno, elige cualquier cuadrado restante excepto el envenenado y muerde: ese cuadrado y todos los que estén debajo o a su derecha se comen. El cuadrado envenenado nunca puede elegirse, así que la partida termina cuando solo queda él — y quien dio ese último mordisco gana, porque el rival se vería obligado a comer el veneno.",
-      "game_ui_rules": "La tableta de chocolate se dibuja con casillas sombreadas, con la casilla envenenada marcada por una calavera arriba a la izquierda. En tu turno, toca la casilla de chocolate desde la que quieres morder; esa casilla y todas las de abajo y a la derecha se comen.",
+      "game_logic_rules": "Por turnos, muerdan una tableta de chocolate de 5 filas y 7 columnas. Elige cualquier casilla restante salvo la envenenada, arriba a la izquierda. Retira todas las casillas que queden en el rectángulo desde la casilla elegida hasta la esquina inferior derecha de la cuadrícula. Gana quien deja solo la casilla envenenada.",
+      "game_ui_rules": "Toca una casilla iluminada para morder. La × marca la casilla envenenada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Leave the last safe bite for them to refuse.": "Deja el último bocado seguro para que ellos lo rechacen."
+        "Take the last safe bite to win.": "Da el último mordisco seguro para ganar."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
+        "board_poison": "×  Casilla envenenada",
+        "board_turn": "Tu turno",
+        "board_wins": "Gana {name}",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
-        "title": "Chomp",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
-        "board_position": "Juega en la posición {n}",
-        "board_select": "Selecciona la posición {n}",
-        "board_poison": "×  Casilla envenenada"
+        "turn_name": "Turno de {name}",
+        "history": "Historial de la partida",
+        "bite_hint": "Toca para morder hacia abajo y a la derecha.",
+        "poison_only": "Solo queda la casilla envenenada.",
+        "poison_square": "Casilla envenenada {square}",
+        "chocolate_square": "Chocolate en {square}",
+        "bite_square": "Morder desde {square}",
+        "last_bite": "Casillas del último mordisco: {n}"
       }
     },
     "fr": {
       "display_name": "Chomp",
       "short_description": "Chomp : mordez des rectangles dans une tablette de chocolat — qui ne laisse que le carré empoisonné gagne.",
-      "game_logic_rules": "La tablette est une grille de 5 sur 7 carrés de chocolat, et le carré en haut à gauche est empoisonné. À votre tour, choisissez n'importe quel carré restant sauf l'empoisonné et mordez : ce carré et tous ceux en dessous ou à sa droite sont mangés. Le carré empoisonné ne peut jamais être choisi, donc la partie se termine quand il ne reste que lui — et l'auteur de cette dernière bouchée gagne, car l'adversaire serait forcé de manger le poison.",
-      "game_ui_rules": "La tablette de chocolat est dessinée en cases ombrées, avec la case empoisonnée marquée d'un crâne en haut à gauche. À votre tour, touchez la case de chocolat à partir de laquelle vous voulez mordre ; cette case et toutes celles en dessous et à droite sont mangées.",
+      "game_logic_rules": "À tour de rôle, mordez une tablette de chocolat de 5 lignes et 7 colonnes. Choisissez une case restante, sauf la case empoisonnée en haut à gauche. Retirez toutes les cases encore présentes dans le rectangle allant de la case choisie au coin inférieur droit de la grille. La personne qui laisse uniquement la case empoisonnée gagne.",
+      "game_ui_rules": "Touchez une case éclairée pour mordre. La case empoisonnée porte un ×.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Leave the last safe bite for them to refuse.": "Laissez la dernière bouchée sûre à leur refus."
+        "Take the last safe bite to win.": "Prenez la dernière bouchée sans poison pour gagner."
       },
       "client_strings": {
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
+        "board_poison": "×  Case empoisonnée",
+        "board_turn": "À vous de jouer",
+        "board_wins": "{name} gagne",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "title": "Chomp",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
-        "board_position": "Jouer en position {n}",
-        "board_select": "Choisir la position {n}",
-        "board_poison": "×  Case empoisonnée"
+        "turn_name": "Au tour de {name}",
+        "history": "Historique de la partie",
+        "bite_hint": "Touchez pour mordre vers le bas à droite.",
+        "poison_only": "Il ne reste que la case empoisonnée.",
+        "poison_square": "Case empoisonnée {square}",
+        "chocolate_square": "Chocolat en {square}",
+        "bite_square": "Mordre à partir de {square}",
+        "last_bite": "Cases de la dernière bouchée : {n}"
       }
     },
     "hi": {
       "display_name": "चॉम्प",
       "short_description": "चॉम्प: चॉकलेट बार से आयत काटें — जो केवल ज़हरीला खाना छोड़े, वह जीते।",
-      "game_logic_rules": "बार 5 गुणा 7 चॉकलेट खानों की ग्रिड है, और ऊपर-बाएँ वाला खाना ज़हरीला है। अपनी बारी पर, ज़हरीले के सिवा कोई भी बचा खाना चुनकर काटें: वह खाना और उसके नीचे या दाईं ओर के सभी खाने खाए जाते हैं। ज़हरीला खाना कभी चुना नहीं जा सकता, इसलिए खेल तब समाप्त होता है जब केवल वही बचे — और वह आखिरी काटने वाला जीतता है, क्योंकि प्रतिद्वंद्वी को ज़हर खाना पड़ेगा।",
-      "game_ui_rules": "चॉकलेट की पट्टी छायांकित घरों के रूप में बनी है, ऊपर बाईं ओर ज़हरीला घर खोपड़ी से चिह्नित है। अपनी बारी में, उस चॉकलेट घर को छूएँ जहाँ से आप काटना चाहते हैं; वह घर और उसके नीचे तथा दाईं ओर के सभी घर खा लिए जाते हैं।",
+      "game_logic_rules": "बारी-बारी से 5 पंक्तियों और 7 स्तंभों वाली चॉकलेट काटें। ऊपर बाएँ ज़हरीले खाने को छोड़कर कोई भी बचा खाना चुनें। चुने हुए खाने से ग्रिड के निचले दाएँ कोने तक के आयत में बचे सभी खाने हटा दें। जो केवल ज़हरीला खाना छोड़ता है, वह जीतता है।",
+      "game_ui_rules": "काटने के लिए किसी चमकते खाने पर टैप करें। × ज़हरीले खाने का निशान है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Leave the last safe bite for them to refuse.": "आखिरी सुरक्षित काट उन्हें इनकार के लिए छोड़ें।"
+        "Take the last safe bite to win.": "जीतने के लिए आखिरी सुरक्षित टुकड़ा काटें।"
       },
       "client_strings": {
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
+        "board_poison": "×  ज़हरीला खाना",
+        "board_turn": "आपकी बारी",
+        "board_wins": "{name} की जीत",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "चॉम्प",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
-        "board_position": "स्थान {n} पर खेलें",
-        "board_select": "स्थान {n} चुनें",
-        "board_poison": "×  ज़हरीला खाना"
+        "turn_name": "{name} की बारी",
+        "history": "खेल का रिकॉर्ड",
+        "bite_hint": "नीचे और दाईं ओर काटने के लिए टैप करें।",
+        "poison_only": "केवल ज़हरीला खाना बचा है।",
+        "poison_square": "ज़हरीला खाना {square}",
+        "chocolate_square": "{square} पर चॉकलेट",
+        "bite_square": "{square} से काटें",
+        "last_bite": "पिछली बार काटे गए खाने: {n}"
       }
     },
     "pt": {
       "display_name": "Chomp",
       "short_description": "Chomp: morda retângulos de uma barra de chocolate — quem deixar apenas o quadrado envenenado vence.",
-      "game_logic_rules": "A barra é uma grelha de 5 por 7 quadrados de chocolate, e o quadrado do canto superior esquerdo está envenenado. Na sua vez, escolha qualquer quadrado restante exceto o envenenado e morda: esse quadrado e todos os abaixo ou à sua direita são comidos. O quadrado envenenado nunca pode ser escolhido, por isso o jogo termina quando só ele resta — e quem deu essa última dentada vence, porque o adversário seria forçado a comer o veneno.",
-      "game_ui_rules": "A barra de chocolate é desenhada com casas sombreadas, com a casa envenenada marcada por uma caveira no canto superior esquerdo. Na sua vez, toque na casa de chocolate a partir da qual quer morder; essa casa e todas as abaixo e à direita dela são comidas.",
+      "game_logic_rules": "À vez, mordam uma barra de chocolate com 5 linhas e 7 colunas. Escolhe uma casa restante, exceto a envenenada no canto superior esquerdo. Retira todas as casas que restam no retângulo entre a casa escolhida e o canto inferior direito da grelha. Ganha quem deixar apenas a casa envenenada.",
+      "game_ui_rules": "Toque numa casa iluminada para morder. O × marca a casa envenenada.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Leave the last safe bite for them to refuse.": "Deixe a última dentada segura para eles recusarem."
+        "Take the last safe bite to win.": "Dê a última dentada segura para ganhar."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
+        "board_poison": "×  Casa envenenada",
+        "board_turn": "Sua vez",
+        "board_wins": "{name} venceu",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "title": "Chomp",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
-        "board_position": "Jogar na posição {n}",
-        "board_select": "Selecionar a posição {n}",
-        "board_poison": "×  Casa envenenada"
+        "turn_name": "Vez de {name}",
+        "history": "Histórico da partida",
+        "bite_hint": "Toque para morder para baixo e à direita.",
+        "poison_only": "Só resta a casa envenenada.",
+        "poison_square": "Casa envenenada {square}",
+        "chocolate_square": "Chocolate em {square}",
+        "bite_square": "Morder a partir de {square}",
+        "last_bite": "Casas na última dentada: {n}"
       }
     },
     "zh": {
       "display_name": "咬巧克力",
       "short_description": "咬巧克力：从巧克力板上咬出矩形——谁只留下那块有毒的方格，谁就赢。",
-      "game_logic_rules": "巧克力板是 5×7 的方格，左上角那一格有毒。轮到你时，选除有毒格外的任意剩余格咬下：该格以及它下方和右方的所有格子都被吃掉。有毒格本身永远不能选，所以当只剩它时游戏结束——咬下最后一口的人获胜，因为对方将被迫吃下毒药。",
-      "game_ui_rules": "巧克力板画成阴影格子,左上角的毒格标有骷髅。轮到你时,点击你想咬下的巧克力格;该格及其下方和右方的所有格子都会被吃掉。",
+      "game_logic_rules": "两人轮流咬一块 5 行 7 列的巧克力。选择任意仍在的格子，左上角的有毒格除外。吃掉从所选格到棋盘右下角的矩形内所有剩余格子。谁咬完后只留下有毒格，谁就获胜。",
+      "game_ui_rules": "点击亮起的格子咬一口。× 标记有毒格。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Leave the last safe bite for them to refuse.": "把最后一口安全的巧克力留到无可拒绝。"
+        "Take the last safe bite to win.": "吃掉最后一口安全的巧克力即可获胜。"
       },
       "client_strings": {
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
+        "board_poison": "×  毒块",
+        "board_turn": "轮到你了",
+        "board_wins": "{name} 获胜",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
-        "title": "咬巧克力",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
-        "board_position": "在位置 {n} 落子",
-        "board_select": "选择位置 {n}",
-        "board_poison": "×  毒块"
+        "turn_name": "轮到 {name}",
+        "history": "对局记录",
+        "bite_hint": "点击一格，咬掉右下方的矩形。",
+        "poison_only": "只剩下有毒的一格。",
+        "poison_square": "有毒格 {square}",
+        "chocolate_square": "{square} 的巧克力",
+        "bite_square": "从 {square} 咬下",
+        "last_bite": "上一口吃掉的格数：{n}"
       }
     }
   },
