@@ -8931,3 +8931,24 @@ examples are retained. [Gomocup freestyle rules][gomoku-15-freestyle] ·
 [gomoku-15-v1]: https://buildplay.fun/games/b3646c65-3485-40e3-bd4d-925f6ed9b56a/versions/1
 [gomoku-15-freestyle]: https://gomocup.org/detail-information/
 [gomoku-15-allis]: https://renju.se/rif/proof/Go-Moku.pdf
+
+### Igisoro v2
+
+Export [pinned v1](https://buildplay.fun/games/2454219c-fdd3-40e0-8c8a-efc2f5386e56/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `rules.txt` from
+`game_logic_rules`. Export `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/05c517a8e9c1320ce8aaf5a10328ca86517b5cc8/games/declarative/igisoro.json).
+Use sorted two-space UTF-8 JSON, LF endings and one final LF per file. Apply
+[igisoro-v1.patch](igisoro-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authored presentation](../declarative/igisoro.json) with
+`python3 tools/build_archived_mancala_games.py igisoro`.
+
+The [Rwanda Cultural Heritage Academy](https://artsandculture.google.com/story/igisoro-the-two-player-board-game-rwanda-cultural-heritage-academy/jgUBvDEmLDOP1w?hl=en)
+and the [KinLP Igisoro game rules](https://kinlp.com/igisoro) describe territory-only
+sowing and re-sowing captured seeds. BuildPlay's documented house variant starts
+with four seeds in every pit, sows through both sides on one ring, scores captures
+from empty inner-pit landings, and counts seeds after 360 turns if neither side
+has emptied. The repair centers the legal tap areas, identifies both players and
+the active turn, and shows the last start, landing, capture count and final
+scores. Last-move data is recorded without altering sowing or settlement.

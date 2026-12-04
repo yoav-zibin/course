@@ -32,7 +32,7 @@ INSTRUCTIONS = ("Tap one of your highlighted pits to sow its seeds. Each pit sho
                 "बीज बोने के लिए अपने किसी चमकते गड्ढे पर टैप करें। हर गड्ढा बीजों की मौजूदा गिनती दिखाता है।",
                 "اضغط على إحدى حفرك المميزة لزرع بذورها. تعرض كل حفرة عدد البذور فيها.")
 
-LAMLAMETA_STRINGS = {
+SOWING_FEEDBACK_STRINGS = {
     "pit_turn": ("{name} to move", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug",
                  "Vez de {name}", "轮到{name}", "{name} की बारी", "دور {name}"),
     "pit_choose": ("Tap a gold-rimmed pit to sow", "Toca un hoyo con borde dorado para sembrar",
@@ -50,12 +50,43 @@ LAMLAMETA_STRINGS = {
 }
 
 
+IGISORO_STRINGS = {
+    **SOWING_FEEDBACK_STRINGS,
+    "pit_captured": ("Captured seeds: {count}", "Semillas capturadas: {count}",
+                     "Graines capturées : {count}", "Erbeutete Samen: {count}",
+                     "Sementes capturadas: {count}", "捕获的种子：{count}",
+                     "कब्ज़े में लिए गए बीज: {count}", "البذور المأسورة: {count}"),
+    "pit_final": ("Final scores include seeds left in pits", "El total incluye las semillas de los hoyos",
+                  "Le total inclut les graines restées en jeu", "Endstand mit Samen aus den Mulden",
+                  "O total inclui as sementes nas casas", "最终得分包括坑中剩余的种子",
+                  "अंतिम स्कोर में गड्ढों के बचे बीज भी हैं", "تشمل النتيجة النهائية البذور المتبقية في الحفر"),
+    "pit_relay_limit": ("Relay limit reached", "Límite de relevos alcanzado",
+                        "Limite de relais atteinte", "Aussaatlimit erreicht",
+                        "Limite de relances atingido", "已达到接力播种上限",
+                        "लगातार बुवाई की सीमा पूरी हुई", "بلغ البذر المتتابع حده"),
+}
+
+IGISORO_SETUP = (
+    "In this BuildPlay variant, all 32 pits start with four seeds. Sow around the shared ring through both sides.",
+    "En esta variante de BuildPlay, los 32 hoyos empiezan con cuatro semillas. Siembra por el recorrido común que cruza ambos lados.",
+    "Dans cette variante BuildPlay, les 32 cases commencent avec quatre graines. Semez sur le circuit commun qui traverse les deux camps.",
+    "In dieser BuildPlay-Variante liegen anfangs vier Samen in jeder der 32 Mulden. Säe im gemeinsamen Ring über beide Seiten.",
+    "Nesta variante do BuildPlay, as 32 casas começam com quatro sementes. Semeie pelo circuito comum que atravessa os dois lados.",
+    "在此 BuildPlay 变体中，32 个坑起初各有四粒种子。沿经过双方区域的同一环路播种。",
+    "BuildPlay के इस रूप में सभी 32 गड्ढों में शुरू में चार बीज होते हैं। दोनों पक्षों से गुज़रने वाले साझा चक्र में बीज बोएँ।",
+    "في هذه النسخة من BuildPlay، تبدأ الحفر الـ32 بأربع بذور لكل حفرة. ازرع على المسار المشترك الذي يمر بجانبي اللوح.",
+)
+
+
 def rebuild(kind, package, source):
     columns, rows, unit, background, frame = GAMES[kind]
     width, height = max(460, columns * unit + 42), round(182 + (2 * rows - 0.5) * unit)
     if kind == "lamlameta":
         height = 324
         source = (PACKAGES / "lamlameta_ui.js").read_text()
+    if kind == "igisoro":
+        height = 449
+        source = (PACKAGES / "igisoro_ui.js").read_text()
     settings = {"columns": columns, "rowsPerSeat": rows, "unit": unit, "width": width, "height": height}
     selector = package["declarative_ui"]["strings"]
     retained = sorted(key for key in selector if key.startswith("server_") or key == "title")
@@ -64,8 +95,14 @@ def rebuild(kind, package, source):
         strings = {key: previous[key] for key in retained}
         strings.update({key: variants[i] for key, variants in STRINGS.items()})
         if kind == "lamlameta":
-            strings.update({key: variants[i] for key, variants in LAMLAMETA_STRINGS.items()})
+            strings.update({key: variants[i] for key, variants in SOWING_FEEDBACK_STRINGS.items()})
             strings["pit_score_gain"] = strings["pit_score"] + " (+{gain})"
+        if kind == "igisoro":
+            strings.update({key: variants[i] for key, variants in IGISORO_STRINGS.items()})
+            rule_key = "rules" if loc == "en" else "game_logic_rules"
+            rule_bundle = package if loc == "en" else package["translations"][loc]
+            if not rule_bundle[rule_key].startswith(IGISORO_SETUP[i]):
+                rule_bundle[rule_key] = f"{IGISORO_SETUP[i]}\n\n{rule_bundle[rule_key]}"
         if loc == "en":
             source_strings = strings
         else:
@@ -74,7 +111,7 @@ def rebuild(kind, package, source):
     package["ui_instructions"] = INSTRUCTIONS[0]
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": width, "height": height, "camera_controls": columns > 8},
+        "viewport": {"width": width, "height": height, "camera_controls": columns > 8 or kind == "igisoro"},
         "boards": [
             {"id": "board", "kind": "free", "width": width, "height": height,
              "x": 0, "y": 0, "color": background, "line_color": background},
@@ -101,6 +138,13 @@ def rebuild(kind, package, source):
                                    landing=piece("circle", 10, "#ffffff"))
         spec["piece_types"]["pit"].update(font_size=25)
         spec["piece_types"]["empty"].update(font_size=23)
+
+    if kind == "igisoro":
+        spec = package["declarative_ui"]
+        spec["boards"][1].update(y=102, height=123)
+        spec["boards"].append({**spec["boards"][1], "id": "lower_frame", "y": 235})
+        spec["piece_types"].update(start=piece("circle", 11, "#8edcff"),
+                                   landing=piece("circle", 11, "#ffffff"))
 
 
 def main():
