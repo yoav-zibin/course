@@ -1,4 +1,5 @@
 """Build the two Lost Cities editions and the Cinch partnership table."""
+import argparse
 import json
 
 from build_archived_abstract_games import PACKAGES
@@ -10,9 +11,36 @@ GAMES = {"lost_cities": ("#35453d", "#4f6853", 799),
 COLORS = {"yellow": "#f4d689", "white": "#e4ded0", "red": "#eea89b", "green": "#a2cdb1", "blue": "#a8cbe3"}
 
 
+def lost_cities_board(strings, color, field):
+    height = 698
+    types = {name: tile(69, 74, fill, 31) for name, fill in COLORS.items()}
+    types.update({f"pane_{name}": tile(126, 82, fill, 20) for name, fill in COLORS.items()})
+    types.update({f"rank_{name}": tile(20, 22, fill, 17) for name, fill in COLORS.items()})
+    types.update({
+        "available": tile(77, 82, "#91d4b7", 18),
+        "selected": tile(77, 82, "#ffd279", 18),
+        "destination": tile(134, 90, "#91d4b7", 18),
+        "empty_card": {**tile(69, 74, "#657b72", 31), "text_color": "#fff0d8"},
+    })
+    source = (PACKAGES / "lost_cities_ui.js").read_text(encoding="utf-8")
+    return {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 680, "height": height},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 680, "height": height,
+             "color": color, "line_color": color},
+            {"id": "table", "kind": "zone", "x": 0, "y": 139, "width": 680, "height": 211,
+             "color": field, "line_color": field},
+        ],
+        "piece_types": types, "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(package, kind, source):
     color, field, height = GAMES[kind]
     strings = package["declarative_ui"]["strings"]
+    if kind == "lost_cities":
+        return lost_cities_board(strings, color, field)
     types = {name: tile(53, 62, value, 25) for name, value in COLORS.items()}
     types.update({f"pane_{name}": tile(122, 77, value, 16) for name, value in COLORS.items()})
     types.update({
@@ -38,8 +66,11 @@ def rebuild(package, kind, source):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("game", nargs="?", choices=list(GAMES))
+    args = parser.parse_args()
     source = (PACKAGES / "archived_expedition_ui.js").read_text(encoding="utf-8")
-    for kind in GAMES:
+    for kind in (args.game,) if args.game else GAMES:
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         package["declarative_ui"] = rebuild(package, kind, source)

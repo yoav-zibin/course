@@ -60,6 +60,22 @@ Apply [bar-dice-v3.patch](bar-dice-v3.patch) to `ui.js` and
 [pinned v3](https://buildplay.fun/games/9c691eb7-51cb-4050-9399-7ce6550973b1/versions/3).
 Shorter names and localized prompts fit the narrow table.
 
+### Lost Cities v2
+
+Export [pinned v1](https://buildplay.fun/games/b45ff4c0-de2e-46d4-ac7a-53ae45e35de7/versions/1)
+as `ui.js`, `presentation.json` with the other declarative UI fields,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON and one final LF per
+file. Apply [lost-cities-v1.patch](lost-cities-v1.patch) with `patch -p1`.
+Regenerate the [authoring package](../declarative/lost_cities.json) with
+`python3 tools/build_archived_expeditions.py lost_cities`.
+
+The table guides players from hand selection to a legal destination and
+then to a legal draw. It shows each player's total and the completed round
+scores. BuildPlay uses the classic two-player, five-expedition, three-round
+game and retains the previous starter when the cumulative scores are tied.
+[Thames & Kosmos rulebook](https://cdn.shopify.com/s/files/1/0104/6331/3977/files/691821_LC_Card_Game.pdf?v=1780594003)
+
 ### Ghost, Anagrams, Dordle, Shiritori, Lingo
 
 - **Ghost v3.** Export [version 2](https://buildplay.fun/games/1327b91b-4d8d-4b16-9648-4b399fb60da8/versions/2) as `server.js`.
