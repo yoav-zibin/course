@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Spite and Malice v3
+
+Export [pinned v2](https://buildplay.fun/games/7cb1322e-1c9d-4d59-841d-1d52ed5c05ed/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code` or `assets`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Export `unit_tests.json` from the stored v2 authoring
+package. Normalize line endings to LF, write sorted two-space UTF-8 JSON,
+and end each file with LF. Apply [spite-and-malice-v2.patch](spite-and-malice-v2.patch)
+with `patch -p1 --fuzz=0` and rejoin the unchanged card assets.
+
+The BuildPlay variant uses two to five seats, ten-card stocks, four shared
+build piles, wild kings, and a 30-turn-per-seat limit. The board uses larger
+touch targets, shows the next rank and any king's assigned rank, and reports
+the last play and the reason the match ended. The server reports wins and
+stock-count ties even in free matches.
+[Pagat rules and variants](https://www.pagat.com/patience/spitemal.html) ·
+[SpiteNET rules and options](https://www.spitenet.com/smqhelp.htm)
+
 ### Barnyard Relay v3
 
 Export [pinned v2](https://buildplay.fun/games/42d54dbe-8543-431c-8c8c-ed2268b904d0/versions/2)
