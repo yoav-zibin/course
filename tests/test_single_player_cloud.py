@@ -249,6 +249,26 @@ def test_bundled_game_save_uses_trusted_retained_package(api: Api):
     assert retained["server_code"]
 
 
+@pytest.mark.parametrize("deleted", [False, True])
+def test_missing_bundled_version_does_not_restore_retired_game(api: Api, deleted):
+    owner = api.new_user("Owner")
+    game_id = "bundled-tictactoe"
+    assert sync(api, owner, snapshot(owner, game_id)).status_code == 200
+    if deleted:
+        api.ok("DELETE", f"/admin/games/{game_id}")
+    else:
+        api.platform.unpublish_game(game_id=game_id)
+
+    store = api.platform._store
+    retired = store.get_game(game_id)
+    new = snapshot(owner, game_id, identity="new-bundled-save")
+    new["game_version"] = 2
+    assert sync(api, owner, new).status_code == 404
+    assert store.get_game_version(game_id, 2) is None
+    assert store.get_match(new["id"]) is None
+    assert store.get_game(game_id) == retired
+
+
 @pytest.mark.parametrize("finished", [False, True])
 def test_owner_can_delete_private_match(api: Api, finished):
     owner = api.new_user("Owner")

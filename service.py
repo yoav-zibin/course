@@ -3022,7 +3022,12 @@ class GamePlatform:
 
     def _ensure_bundled_game(self, version: int) -> None:
         """Retain the exact trusted rules shipped in every app, once per store."""
-        if self._store.get_game_version("bundled-tictactoe", version) is not None:
+        game_id = "bundled-tictactoe"
+        if self._store.get_game_version(game_id, version) is not None:
+            return
+        current = self._store.get_game(game_id)
+        # Adding a version also replaces the catalog entry and its visibility flags.
+        if current is not None and (current.deleted or not current.published):
             return
         if version == 2:
             self._ensure_bundled_game(1)
