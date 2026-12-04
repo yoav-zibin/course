@@ -10112,3 +10112,29 @@ blocked, and a 400-move draw. The [Japan Shogi Association](https://www.shogi.or
 documents the shared setup and movement rules and its own edge-capture and
 victory rules. The [capture-to-one variant](https://rules.moddable.games/shogi/variants/hasami-shogi/)
 documents the corresponding corner-capture and material victory rules.
+
+### History Trivia v2
+
+Export [pinned v1](https://buildplay.fun/games/141261c6-4821-451a-93f3-6b1b8177587f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` with the remaining portable
+UI fields, `translations.json` without synthesized English, and
+`ui_instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+and a trailing LF. Apply [history-trivia-v1.patch](history-trivia-v1.patch)
+with `patch -p1 --fuzz=0`. Regenerate the authoring package's UI with
+`python3 tools/build_archived_quiz_games.py history_trivia`.
+
+The compact board identifies the active player, prompts for a blank answer,
+keeps the human's feedback visible after computer turns, and shows the top
+score at the end. The question bank specifies the Western Roman Empire,
+identifies Magellan as the expedition's original leader, and names the
+Stockton and Darlington Railway. Scoring respects negative year signs and
+accepts common Independence Day date wording and the punctuated
+abbreviation in “U.S. Civil War”.
+
+BuildPlay uses individual turns for 2–4 players, with eight English questions
+per person, ten points for a correct answer, and a draw for tied leaders.
+[University Games' Pub Trivia](https://www.universitygames.com/games/party/09183)
+· [Metropolitan Museum of Art](https://resources.metmuseum.org/resources/metpublications/pdf/Ennion_Master_of_Roman_Glass.pdf#page=32)
+· [Library of Congress](https://blogs.loc.gov/maps/2019/09/sailing-the-early-seas-with-portolan-charts/)
+· [National Railway Museum](https://blog.railwaymuseum.org.uk/2025-celebrating-200-years-of-the-stockton-darlington-railway/)
+· [National Archives](https://visit.archives.gov/whats-on/explore-exhibits/celebration)

@@ -64,7 +64,7 @@ def main():
         package = json.loads(path.read_text(encoding="utf-8"))
         if kind == "geography_trivia":
             rebuild_geography(package)
-        elif kind in {"general_knowledge_trivia", "science_trivia", "movie_trivia"}:
+        elif kind in {"general_knowledge_trivia", "history_trivia", "science_trivia", "movie_trivia"}:
             presentation = package["declarative_ui"]
             strings = json.dumps(presentation["strings"], ensure_ascii=False)
             source_name = "movie_trivia" if kind == "movie_trivia" else "general_knowledge_trivia"
