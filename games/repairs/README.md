@@ -7093,6 +7093,11 @@ with one Spy, mission team sizes of 2, 2, 3, 3 and 3, and a mission loss
 after five rejected teams. The board shows phase and turn, the current team
 and legal picks, revealed ballots, anonymous mission results, and the winner.
 
+For v3, export `ui.js` from [pinned v2](https://buildplay.fun/games/7f848a02-a886-4ef1-924d-b36d15595ce6/versions/2)
+and apply [the-resistance-v2.patch](the-resistance-v2.patch) with `patch -p1`.
+Mission markers and unavailable seats are read-only. The ballot breakdown
+stays visible when the fifth rejected team ends a mission.
+
 ### Spit v3
 
 Export [pinned v2](https://buildplay.fun/games/ba65fa18-7c2d-4795-b3ef-2fb7e1f3386e/versions/2)

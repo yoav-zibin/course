@@ -17,7 +17,7 @@ const gameUI = {
     const label = (id, text, x, y, font_size = 19, color = '#edf2f6') =>
       scene.labels.push({id, text, x, y, font_size, color});
     const piece = (id, type, x, y, details = {}) => scene.pieces.push({
-      id, type, board: 'main', position: {x, y}, ...details,
+      id, type, board: 'main', position: {x, y}, actions: [], ...details,
     });
 
     if (over) {
@@ -65,7 +65,7 @@ const gameUI = {
     }
 
     const showBallots = view.votes.length === names.length && (view.phase === 'mission' ||
-      view.proposals_failed > 0 || (over && view.last_mission?.rejected));
+      view.proposals_failed > 0 || view.last_mission?.rejected);
     for (let index = 0; index < names.length; index++) {
       const x = 121 + (index % 2) * 218;
       const y = 273 + Math.floor(index / 2) * 57;
@@ -75,7 +75,7 @@ const gameUI = {
       if (pick) moves.set(id, pick);
       piece(id, onTeam ? 'team' : pick ? 'eligible' : 'seat', x, y, pick ? {
         actions: ['tap'], aria_label: t('pick_player', {name: names[index]}),
-      } : {});
+      } : {aria_label: names[index]});
       label('name_' + index, shortName(index), x - 89, y - 21, 18);
       const tags = [];
       if (index === view.leader && !over) tags.push(t('leader'));
