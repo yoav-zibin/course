@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Auction Whist v2
+
+Export [pinned v1](https://buildplay.fun/games/5445e658-3052-4e91-b273-6b7e713bce21/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON and a final newline per file. Apply
+[auction-whist-v1.patch](auction-whist-v1.patch) with `patch -p1 --fuzz=0`.
+
+BuildPlay uses one auction and one deal, with opposite seats as partners.
+Each bid names a trump suit and commits the partnership to six tricks plus
+the bid. The last seat must bid after three passes. The table shows distinct
+legal bids, the acting player, partnership trick totals, and whether the
+contract succeeded. Bid validation accepts either JSON key order, and
+computer players can pass when raising would exceed their estimate.
+[Bicycle Whist rules](https://bicyclecards.com/how-to-play/whist) ·
+[Pagat Auction Whist group](https://www.pagat.com/auctionwhist/)
+
 ### Three Thirteen v2
 
 Export [pinned v1](https://buildplay.fun/games/a4dd2a36-7836-470c-8d76-b7a9d507536b/versions/1)
