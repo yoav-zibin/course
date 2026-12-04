@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Spirit Island: Jagged Earth v2
+
+Export [pinned v1](https://buildplay.fun/games/06b77a61-919a-447e-9cf6-f8bc18f0b171/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export the stored authoring
+examples and schemas as `unit-tests.json` and `game_ui_rules` as
+`ui-instructions.txt`. Use LF endings, sorted two-space UTF-8 JSON and one
+trailing newline per file. Apply
+[spirit-island-jagged-earth-v1.patch](spirit-island-jagged-earth-v1.patch)
+with `patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+
+The compact board identifies the spirit in play, usable powers and legal lands.
+It shows each land's counts, the last accepted action, and the outcome. The
+server reports cooperative wins and losses and rejects a stray land field in
+energy and end-turn moves.
+
+BuildPlay keeps its simplified 2–4-player game with nine lands, four shared
+powers, deterministic token effects and an automatic Invader phase. The
+[publisher's expansion rulebook](https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/spirit_island-jagged-earth-rulebook.pdf)
+and [core rulebook](https://meepletron-storage.s3.us-east-2.amazonaws.com/resources/spirit_island-rulebook.pdf)
+describe the tabletop game's distinct Spirit powers, token effects and
+cooperative objective.
+
 ### Reversis v2
 
 Export [pinned v1](https://buildplay.fun/games/6e3b767f-64f0-4eeb-b339-03788bad1898/versions/1)
