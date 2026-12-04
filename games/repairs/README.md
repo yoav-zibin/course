@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Waterloo v2
+
+Export [pinned v1](https://buildplay.fun/games/00fcd566-2b44-484b-bf92-afbac3520939/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `ui_instructions.txt`
+from `game_ui_rules` and `unit_tests.json` from the v1 authoring package.
+Normalize line endings to LF. Write sorted two-space UTF-8 JSON and end each
+file with one LF. Apply [waterloo-v1.patch](waterloo-v1.patch) with
+`patch -p1 --fuzz=0`. The complete package is
+[waterloo.json](../declarative/waterloo.json).
+
+BuildPlay's two armies retain four units each on a 5×5 board. Units step one
+square orthogonally, and the stronger unit survives a clash. Equal units
+both leave the board. Elimination or 36 actions ends the match, and total
+remaining strength decides the result. The board names the active player,
+shows legal destinations on selection or drag, and reports clashes and final
+strength. The [Avalon Hill rulebook](https://obj.vassalengine.org/images/8/87/Waterloo_2nd_Edition_Rules.pdf)
+describes the hex-map tabletop campaign.
+
 ### Stock Ticker v2
 
 Export [pinned v1](https://buildplay.fun/games/4231e4ab-8645-4377-998d-59e07184dfa1/versions/1)
