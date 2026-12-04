@@ -215,9 +215,9 @@ export function historyChanges(previous: Scene, next: Scene) {
 export function presentationSteps(previous: StateMessage | null, next: StateMessage): StateMessage[] {
   if (previous?.replay || next.replay || !Number.isSafeInteger(next.move_count)
     || previous && !Number.isSafeInteger(previous.move_count) || !Array.isArray(next.presentation_history)) return [];
-  const observations = next.presentation_history as {view: unknown; move_count: number; last_move_player_index?: number | null; turn_of_player_indices?: number[] | null}[];
+  const observations = next.presentation_history as {view: unknown; move_count: number; opening?: boolean; last_move_player_index?: number | null; turn_of_player_indices?: number[] | null}[];
   // An opening frame is supplied explicitly by the store for a new rematch.
-  if (!previous && !observations.some(item => item?.move_count === 0)) return [];
+  if (!previous && !observations.some(item => item?.move_count === 0 && item.opening === true)) return [];
   const start = previous ? previous.move_count! + 1 : 0;
   if (next.move_count! <= start) return [];
   const ordered = observations.filter(item => item && Number.isSafeInteger(item.move_count)

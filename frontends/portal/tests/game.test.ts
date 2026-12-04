@@ -123,13 +123,16 @@ test('history processing retains accepted order and grants no permissions to int
 
 test('a rematch opens at move zero before presenting the computer opening',()=>{
   const next=message({move_count:2,last_move_player_index:1,presentation_history:[
-    {view:{n:0},move_count:0,turn_of_player_indices:[1]},
+    {view:{n:0},move_count:0,turn_of_player_indices:[1],opening:true},
     {view:{n:1},move_count:1,last_move_player_index:1,turn_of_player_indices:[2]},
   ]});
   const steps=presentationSteps(null,next);
   assert.deepEqual(steps.map(step=>[step.move_count,step.turn_of_player_index,step.acting_for_player_index]),[[0,1,null],[1,2,null]]);
   assert.equal(animateUpdate(steps[1],next),true);
   assert.deepEqual(presentationSteps(null,{...next,presentation_history:[]}),[]);
+  // A multiplayer match may have been observed in a waiting lobby at move zero.
+  const joined=message({move_count:1,presentation_history:[{view:null,move_count:0}]});
+  assert.deepEqual(presentationSteps(null,joined),[]);
 });
 
 test('history effects distinguish new placements, counter changes and inert removed artwork',()=>{

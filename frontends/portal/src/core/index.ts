@@ -1292,7 +1292,7 @@ export class PortalStore {
     guard();
     const presentOpening=options.presentOpening&&computers>0&&match.move_count>0&&match.move_count<=12;
     if(presentOpening) this.observations.set(id,[
-      {view:match.initialState,move_count:0,turn_of_player_indices:match.initialTurn},
+      {view:match.initialState,move_count:0,turn_of_player_indices:match.initialTurn,opening:true},
       ...match.moves.slice(0,-1).map(move=>({view:move.new_state,move_count:move.move_number,
         last_move_player_index:move.player_index,turn_of_player_indices:move.next_turn_player_indices})),
     ]);
