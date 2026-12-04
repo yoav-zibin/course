@@ -8913,3 +8913,21 @@ as `ui.js` with one final LF and apply
 [enchanted-forest-v2.patch](enchanted-forest-v2.patch) with `patch -p1 --fuzz=0`.
 Decorative pieces explicitly disable actions. The Roll and Pass buttons
 and the highlighted castle guesses remain actionable.
+
+For Gomoku (15×15) v2, apply `gomoku-15-v1.patch` to the authoring package
+pinned at [v1][gomoku-15-v1]. Extract `ui.js` from `declarative_ui.ui_code`,
+`rules.txt` from `rules`, and `ui_instructions.txt` from `ui_instructions`.
+Serialize the remaining UI fields as `presentation.json` and the seven
+authored translations as `translations.json`. Use sorted, two-space UTF-8
+JSON and a trailing newline in each file. Apply with `patch -p1`.
+
+Gold starts on the empty 15×15 board. Five or more connected stones in a
+straight line wins, and a full board without a winner draws. The board
+names the active color, marks playable intersections and the last stone,
+and rings every stone in the winning lines. The server rules and approved
+examples are retained. [Gomocup freestyle rules][gomoku-15-freestyle] ·
+[Allis et al., Go-Moku and Threat-Space Search][gomoku-15-allis]
+
+[gomoku-15-v1]: https://buildplay.fun/games/b3646c65-3485-40e3-bd4d-925f6ed9b56a/versions/1
+[gomoku-15-freestyle]: https://gomocup.org/detail-information/
+[gomoku-15-allis]: https://renju.se/rif/proof/Go-Moku.pdf
