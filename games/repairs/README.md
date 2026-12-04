@@ -20,6 +20,29 @@ for BuildPlay's simplified variant.
 [Base rules](https://media.wizards.com/downloads/dnd/DnD_LOW_Rulebook_EN.pdf)
 · [Expansion rules](https://media.wizards.com/downloads/dnd/SOS_Rulebook.pdf)
 
+### Jaipur v5
+
+Export the server source as `server.js` from [pinned v4](https://buildplay.fun/games/71a55e91-f9cf-48bd-a53a-ba6a64d6c759/versions/4)
+and `unit_tests.json` from the v4 authoring package. Normalize line endings
+to LF and write sorted two-space UTF-8 JSON with a final LF. Apply
+[jaipur-v4.patch](jaipur-v4.patch) with `patch -p1 --fuzz=0`.
+
+The leather pile starts with nine tokens, bringing the total to 38.
+The existing examples show the corrected setup.
+[Space Cowboys setup](https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2025/11/Rules-JAIPUR-12x17-Version-EN_BD.pdf#page=3)
+
+### Jaipur v4
+
+Export [pinned v3](https://buildplay.fun/games/71a55e91-f9cf-48bd-a53a-ba6a64d6c759/versions/3)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Normalize line endings
+to LF and write sorted two-space UTF-8 JSON with a final LF. Apply
+[jaipur-v3.patch](jaipur-v3.patch) with `patch -p1 --fuzz=0`.
+
+The narrow board identifies the active trader, shows which trades and
+sales can be completed, and reports the previous round's winner and score.
+Exchange counts and sale previews update as players select cards.
+
 ### Jaipur v3
 
 Export [pinned v2](https://buildplay.fun/games/71a55e91-f9cf-48bd-a53a-ba6a64d6c759/versions/2)
