@@ -6757,6 +6757,25 @@ and required bid after three opening passes. Every trump now outranks the
 led suit. The table groups partners, shows legal actions and trick counts,
 and retains the last completed trick and contract result.
 
+### DVONN v2
+
+Export [pinned v1](https://buildplay.fun/games/7b0eae77-7151-4913-a264-afe8c087fde5/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui_instructions.txt` from `game_ui_rules`. Export
+`unit_tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/dvonn.json).
+Write sorted two-space UTF-8 JSON and end each file with one LF. Apply
+[dvonn-v1.patch](dvonn-v1.patch) with `patch -p1 --fuzz=0`. The complete
+authoring package is [dvonn.json](../declarative/dvonn.json).
+
+BuildPlay starts from a fixed, filled 37-cell board. The official game uses
+49 cells and an alternating placement phase. The repair applies the official
+six-neighbour blocking rule, adds legal tap and drag actions, and shows stack
+ownership, DVONN pieces, controlled totals, disconnects, and skipped turns.
+[GIPF Project rules](https://www.gipf.com/dvonn/rules/rules.html) ·
+[Rio Grande Games rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/DVONN-Rules.pdf)
+
 ### PÜNCT v2
 
 Export [pinned v1](https://buildplay.fun/games/c9f88673-b2c0-45f5-98c0-8e742e4ba681/versions/1)
