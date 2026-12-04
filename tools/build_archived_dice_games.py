@@ -173,6 +173,48 @@ def rebuild_kitsune_bakuchi(package):
     spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
 
 
+MACAO_COPY = {
+    "macao_pending": ("Waiting", "En espera", "En attente", "Wartet", "Aguardando", "等待中", "प्रतीक्षा", "ينتظر"),
+    "macao_total": ("Total: {n}", "Total: {n}", "Total : {n}", "Summe: {n}", "Total: {n}", "总点数：{n}", "योग: {n}", "المجموع: {n}"),
+    "macao_kept": ("Kept {n}", "Guardó {n}", "{n} gardés", "{n} behalten", "Guardou {n}", "已保留 {n} 点", "{n} रखे", "احتفظ بـ {n}"),
+    "macao_busted": ("Busted · 0", "Se pasó · 0", "Dépassé · 0", "Über 9 · 0", "Estourou · 0", "超出 · 0", "9 से ऊपर · 0", "تجاوز ٩ · ٠"),
+    "macao_bust_result": ("Over 9 · scores 0", "Pasó de 9 · puntúa 0", "Plus de 9 · score de 0", "Über 9 · 0 Punkte", "Passou de 9 · marca 0", "超过 9 · 得 0 分", "9 से ऊपर · स्कोर 0", "تجاوز ٩ · النتيجة ٠"),
+    "macao_exact": ("Exactly 9 · turn ends", "9 exactos · fin del turno", "9 pile · fin du tour", "Genau 9 · Zug endet", "9 exatos · fim da vez", "正好 9 · 回合结束", "ठीक 9 · बारी समाप्त", "٩ بالضبط · انتهى الدور"),
+    "macao_last_roll": ("Last roll", "Última tirada", "Dernier lancer", "Letzter Wurf", "Última rolagem", "上次掷骰", "पिछला रोल", "آخر رمية"),
+    "macao_face": ("Rolled {n}", "Sacó {n}", "A lancé {n}", "{n} gewürfelt", "Tirou {n}", "掷出 {n}", "{n} आया", "رمى {n}"),
+    "macao_no_roll": ("No rolls yet", "Sin tiradas aún", "Aucun lancer", "Noch kein Wurf", "Sem rolagens", "尚未掷骰", "अभी कोई रोल नहीं", "لا رميات بعد"),
+    "macao_goal": ("Aim for 9 without going over", "Acércate a 9 sin pasarte", "Approchez 9 sans le dépasser", "Nah an 9, ohne sie zu übertreffen", "Chegue perto de 9 sem passar", "尽量接近 9，但不要超过", "9 के करीब पहुँचें, उससे ऊपर नहीं", "اقترب من ٩ دون تجاوزها"),
+    "macao_keep": ("Keep {n} and end turn", "Guardar {n} y terminar turno", "Garder {n} et finir le tour", "{n} behalten und Zug beenden", "Guardar {n} e encerrar a vez", "保留 {n} 点并结束回合", "{n} रखें और बारी समाप्त करें", "احتفظ بـ {n} وأنهِ الدور"),
+}
+
+
+def rebuild_macao(package):
+    spec = package["declarative_ui"]
+    copy = {key: CROWN_COPY[key] for key in ("seat_name", "seat_turn", "match_ended")}
+    copy.update(MACAO_COPY)
+    keep = ("title", "waiting", "your_turn", "winner", "draw", "roll", "server_illegal")
+    for index, locale in enumerate(LOCALES):
+        entry = spec if locale == "en" else package["translations"][locale]
+        field = "strings" if locale == "en" else "client_strings"
+        entry[field] = {key: entry[field][key] for key in keep}
+        entry[field].update({key: variants[index] for key, variants in copy.items()})
+
+    spec["viewport"] = {"width": 360, "height": 278}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+         "color": "#163b35", "line_color": "#163b35"},
+        {"id": "score_first", "kind": "zone", "x": 12, "y": 57, "width": 336, "height": 36,
+         "color": "#235047", "line_color": "#65877f"},
+        {"id": "score_second", "kind": "zone", "x": 12, "y": 97, "width": 336, "height": 36,
+         "color": "#235047", "line_color": "#65877f"},
+        {"id": "tray", "kind": "zone", "x": 12, "y": 143, "width": 336, "height": 92,
+         "color": "#20463e", "line_color": "#65877f"},
+    ]
+    spec["piece_types"] = {"die": piece("dice", 58, "#fff1d4", "#163b35")}
+    source = (PACKAGES / "macao_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
+
+
 def rebuild(kind, package, source):
     height = 601 if kind == "keno" else 503 if kind in {"beetle", "bau_cua"} else 440
     background, panel = (
@@ -233,6 +275,8 @@ def main():
             rebuild_chuck_a_luck(package)
         elif kind == "kitsune_bakuchi":
             rebuild_kitsune_bakuchi(package)
+        elif kind == "macao":
+            rebuild_macao(package)
         elif kind == "cookie_fu":
             package["declarative_ui"]["ui_code"] = (PACKAGES / "cookie_fu_ui.js").read_text(encoding="utf-8")
         elif kind == "hazard":
