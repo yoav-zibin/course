@@ -20,6 +20,19 @@ cards on larger bid buttons, and names trick winners and tied match winners.
 [Paskievics rules](https://www.pagat.com/tarot/xx-hivas.html) ·
 [Tarokk Cup rules](https://tarokk.hu/T_tajekoztatok/Pasvievics_versenyszabalyzat_2018_mod2c.pdf)
 
+### Lords of Waterdeep: Scoundrels of Skullport v3
+
+Export [pinned v2](https://buildplay.fun/games/fd489e37-b789-4b14-8ad7-7e45a743f2ba/versions/2)
+as `ui.js` and `presentation.json` without `ui_code`. Write sorted two-space
+UTF-8 JSON and a final LF. Apply
+[scoundrels-of-skullport-v2.patch](scoundrels-of-skullport-v2.patch) with
+`patch -p1 --fuzz=0`.
+
+The board shows the current player's adventurers, highlights legal buildings
+and affordable quests, and marks missing quest resources. Long hands stay
+within the board through page controls. Blackmail and Sabotage show the target
+prompt in the status line and restrict input to legal targets and Cancel.
+
 ### Lords of Waterdeep: Scoundrels of Skullport v2
 
 Export [pinned v1](https://buildplay.fun/games/fd489e37-b789-4b14-8ad7-7e45a743f2ba/versions/1)
