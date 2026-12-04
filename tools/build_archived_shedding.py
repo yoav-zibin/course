@@ -20,15 +20,19 @@ def rebuild(package, kind, source):
         height = 622
         field_y = 289
         field_height = 143
+    width = 624
+    if kind == "crazy_eights_two_player":
+        width, height = 400, 473
+        field_y, field_height = 114, 120
     strings = package["declarative_ui"]["strings"]
     package["declarative_ui"] = {
         "format": "buildplay-ui",
         "version": 1,
-        "viewport": {"width": 624, "height": height},
+        "viewport": {"width": width, "height": height},
         "boards": [
-            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 624, "height": height,
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
              "color": "#203c3b", "line_color": "#355c58"},
-            {"id": "field", "kind": "zone", "x": 12, "y": field_y, "width": 600, "height": field_height,
+            {"id": "field", "kind": "zone", "x": 12, "y": field_y, "width": width - 24, "height": field_height,
              "color": "#294b47", "line_color": "#41655c"},
         ],
         "piece_types": {
@@ -59,6 +63,8 @@ if __name__ == "__main__":
             source = (PACKAGES / "paskahousu_ui.js").read_text(encoding="utf-8")
             ui["ui_code"] = f"const WORDS = {strings};\n\n" + source
         else:
-            source = (PACKAGES / "president_rounds_ui.js").read_text(encoding="utf-8") if kind == "president_rounds" else reducer
+            source = reducer
+            if kind in {"crazy_eights_two_player", "president_rounds"}:
+                source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
             rebuild(package, kind, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

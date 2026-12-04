@@ -7435,3 +7435,21 @@ marks private clues, explains accusations, records the public result of the
 last turn, and reveals the solution when the case ends.
 
 [clue-jr-v2-casebook]: https://buildplay.fun/games/9e450462-0dff-4a1e-b8e2-287957c79fed/versions/2
+
+### Crazy Eights (Two Players) v2
+
+Export [pinned v1](https://buildplay.fun/games/7fbf24a0-28c2-4d89-bd69-97559ef51088/versions/1)
+as verbatim `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space
+UTF-8 JSON and a trailing LF. Apply
+[crazy-eights-two-player-v1.patch](crazy-eights-two-player-v1.patch) with
+`patch -p1 --fuzz=0`. Rebuild the [authoring package](../declarative/crazy_eights_two_player.json)
+with `python3 tools/build_archived_shedding.py crazy_eights_two_player`.
+
+[Bicycle's rules](https://bicyclecards.com/how-to-play/crazy-eights/)
+describe the suit and rank matches and wild eights. [Pagat](https://www.pagat.com/eights/crazy8s.html)
+documents eight-card deals, optional draws, and how to recycle the stock.
+BuildPlay keeps an eight-card deal, the starter's printed suit, a one-card
+draw that ends the turn, and a blocked result based on hand size. The board
+labels the current player, eligible cards and suit choices, shows the last
+action, and explains blocked results.

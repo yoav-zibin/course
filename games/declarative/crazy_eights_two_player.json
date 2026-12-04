@@ -3036,7 +3036,19 @@
         "shed_demand": "اطلب {rank}",
         "shed_revolution": "ثورة · انعكاس الرتب",
         "shed_swap": "اختر ورقة من يدك ثم ورقة من الصف",
-        "shed_opening": "ابدأ بـ 3♠"
+        "shed_opening": "ابدأ بـ 3♠",
+        "blocked_tie": "تعطلت المباراة وتعادلت اليدان في عدد البطاقات.",
+        "read_only": "إعادة العرض · للقراءة فقط",
+        "one_card": "بطاقة واحدة",
+        "stock_blocked": "لا توجد بطاقات للسحب أو لإعادة الخلط.",
+        "opening_hint": "بطاقة البداية على الطاولة.",
+        "declared_suit": "لعب {name} بطاقة {card} واختار {suit}.",
+        "no_match": "لا توجد بطاقة مطابقة. اسحب لإنهاء دورك.",
+        "match_suit": "العب بطاقة من {suit} أو أي بطاقة 8.",
+        "match_card": "طابق {suit} أو {rank}، أو العب بطاقة 8.",
+        "hand_page": "بطاقاتك · {page}/{total}",
+        "end_blocked": "إنهاء المباراة المتوقفة",
+        "draw_and_end": "اسحب وأنهِ دورك"
       }
     },
     "de": {
@@ -3098,7 +3110,19 @@
         "shed_demand": "{rank} fordern",
         "shed_revolution": "Revolution · Ränge umgekehrt",
         "shed_swap": "Wähle eine Handkarte und dann eine Reihenkarte",
-        "shed_opening": "Mit 3♠ eröffnen"
+        "shed_opening": "Mit 3♠ eröffnen",
+        "blocked_tie": "Keine Karten zum Ziehen. Gleichstand.",
+        "read_only": "Wiederholung · nur Ansicht",
+        "one_card": "1 Karte",
+        "stock_blocked": "Keine Karten zum Ziehen oder Mischen.",
+        "opening_hint": "Die Startkarte liegt auf dem Tisch.",
+        "declared_suit": "{name} spielte {card} und wählte {suit}.",
+        "no_match": "Keine passende Karte. Ziehen beendet den Zug.",
+        "match_suit": "Spiele {suit} oder eine 8.",
+        "match_card": "Spiele {suit}, {rank} oder eine 8.",
+        "hand_page": "Deine Hand · {page}/{total}",
+        "end_blocked": "Blockiertes Spiel beenden",
+        "draw_and_end": "Ziehen und Zug beenden"
       }
     },
     "es": {
@@ -3160,7 +3184,19 @@
         "shed_demand": "Pedir {rank}",
         "shed_revolution": "Revolución · rangos invertidos",
         "shed_swap": "Elige una carta de la mano y otra de la fila",
-        "shed_opening": "Abre con el 3♠"
+        "shed_opening": "Abre con el 3♠",
+        "blocked_tie": "Partida bloqueada: empate con manos iguales.",
+        "read_only": "Repetición · solo lectura",
+        "one_card": "1 carta",
+        "stock_blocked": "No quedan cartas para robar ni reciclar.",
+        "opening_hint": "La carta inicial está en la mesa.",
+        "declared_suit": "{name} jugó {card} y eligió {suit}.",
+        "no_match": "No hay coincidencias. Roba para terminar el turno.",
+        "match_suit": "Juega {suit} o un 8.",
+        "match_card": "Juega {suit}, un {rank} o un 8.",
+        "hand_page": "Tu mano · {page}/{total}",
+        "end_blocked": "Terminar partida bloqueada",
+        "draw_and_end": "Robar y terminar turno"
       }
     },
     "fr": {
@@ -3222,7 +3258,19 @@
         "shed_demand": "Demander {rank}",
         "shed_revolution": "Révolution · rangs inversés",
         "shed_swap": "Choisissez une carte en main puis une carte de la rangée",
-        "shed_opening": "Ouvrez avec le 3♠"
+        "shed_opening": "Ouvrez avec le 3♠",
+        "blocked_tie": "Partie bloquée : égalité du nombre de cartes.",
+        "read_only": "Relecture · lecture seule",
+        "one_card": "1 carte",
+        "stock_blocked": "Aucune carte à piocher ou à recycler.",
+        "opening_hint": "La carte de départ est sur la table.",
+        "declared_suit": "{name} a joué {card} et choisi {suit}.",
+        "no_match": "Aucune carte jouable. Piochez pour finir le tour.",
+        "match_suit": "Jouez {suit} ou un 8.",
+        "match_card": "Jouez {suit}, un {rank} ou un 8.",
+        "hand_page": "Votre main · {page}/{total}",
+        "end_blocked": "Terminer la partie bloquée",
+        "draw_and_end": "Piocher et finir le tour"
       }
     },
     "hi": {
@@ -3284,7 +3332,19 @@
         "shed_demand": "{rank} माँगें",
         "shed_revolution": "क्रांति · रैंक उलटे हैं",
         "shed_swap": "पहले हाथ से, फिर पंक्ति से पत्ता चुनें",
-        "shed_opening": "3♠ से शुरू करें"
+        "shed_opening": "3♠ से शुरू करें",
+        "blocked_tie": "खेल रुक गया। बराबर पत्ते होने से मैच ड्रॉ।",
+        "read_only": "दोबारा देखें · केवल पढ़ें",
+        "one_card": "1 पत्ता",
+        "stock_blocked": "खींचने या वापस मिलाने के लिए पत्ते नहीं हैं।",
+        "opening_hint": "पहला पत्ता मेज़ पर है।",
+        "declared_suit": "{name} ने {card} खेला और {suit} चुना।",
+        "no_match": "कोई पत्ता नहीं मिलता। पत्ता खींचकर बारी खत्म करें।",
+        "match_suit": "{suit} का पत्ता या कोई 8 खेलें।",
+        "match_card": "{suit}, {rank} या कोई 8 खेलें।",
+        "hand_page": "आपके पत्ते · {page}/{total}",
+        "end_blocked": "रुका हुआ खेल खत्म करें",
+        "draw_and_end": "पत्ता खींचें और बारी खत्म करें"
       }
     },
     "pt": {
@@ -3346,7 +3406,19 @@
         "shed_demand": "Pedir {rank}",
         "shed_revolution": "Revolução · ordem invertida",
         "shed_swap": "Escolha uma carta da mão e depois uma da fileira",
-        "shed_opening": "Comece com o 3♠"
+        "shed_opening": "Comece com o 3♠",
+        "blocked_tie": "Partida bloqueada: empate no número de cartas.",
+        "read_only": "Repetição · apenas leitura",
+        "one_card": "1 carta",
+        "stock_blocked": "Não há cartas para comprar nem reciclar.",
+        "opening_hint": "A carta inicial está na mesa.",
+        "declared_suit": "{name} jogou {card} e escolheu {suit}.",
+        "no_match": "Sem carta válida. Compre para encerrar o turno.",
+        "match_suit": "Jogue {suit} ou um 8.",
+        "match_card": "Jogue {suit}, um {rank} ou um 8.",
+        "hand_page": "Sua mão · {page}/{total}",
+        "end_blocked": "Encerrar partida bloqueada",
+        "draw_and_end": "Comprar e encerrar turno"
       }
     },
     "zh": {
@@ -3408,7 +3480,19 @@
         "shed_demand": "要求 {rank}",
         "shed_revolution": "革命 · 牌序反转",
         "shed_swap": "先选手牌，再选行牌",
-        "shed_opening": "首轮须出 3♠"
+        "shed_opening": "首轮须出 3♠",
+        "blocked_tie": "牌局卡住，双方手牌一样多，平局。",
+        "read_only": "回放 · 只读",
+        "one_card": "1 张牌",
+        "stock_blocked": "没有牌可摸，也没有弃牌可回收。",
+        "opening_hint": "起始牌已翻开。",
+        "declared_suit": "{name} 打出了 {card}，并指定了 {suit}。",
+        "no_match": "没有可出的牌。摸一张并结束回合。",
+        "match_suit": "出 {suit} 花色的牌或任意 8。",
+        "match_card": "出 {suit} 花色的牌、{rank} 或任意 8。",
+        "hand_page": "你的手牌 · {page}/{total}",
+        "end_blocked": "结束卡住的牌局",
+        "draw_and_end": "摸牌并结束回合"
       }
     }
   },
@@ -3417,8 +3501,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 624,
-      "height": 528
+      "width": 400,
+      "height": 473
     },
     "boards": [
       {
@@ -3426,8 +3510,8 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 624,
-        "height": 528,
+        "width": 400,
+        "height": 473,
         "color": "#203c3b",
         "line_color": "#355c58"
       },
@@ -3435,9 +3519,9 @@
         "id": "field",
         "kind": "zone",
         "x": 12,
-        "y": 148,
-        "width": 600,
-        "height": 155,
+        "y": 114,
+        "width": 376,
+        "height": 120,
         "color": "#294b47",
         "line_color": "#41655c"
       }
@@ -3527,8 +3611,20 @@
       "shed_demand": "Demand {rank}",
       "shed_revolution": "Revolution · ranks reversed",
       "shed_swap": "Choose a hand card, then a row card",
-      "shed_opening": "Lead with the 3♠"
+      "shed_opening": "Lead with the 3♠",
+      "blocked_tie": "Blocked game — equal hands. Draw.",
+      "read_only": "Replay · read only",
+      "one_card": "1 card",
+      "stock_blocked": "No cards left to draw or recycle.",
+      "opening_hint": "Opening card is on the table.",
+      "declared_suit": "{name} played {card} and chose {suit}.",
+      "no_match": "No matching card. Draw to end your turn.",
+      "match_suit": "Match {suit} or play an 8.",
+      "match_card": "Match {suit} or {rank}, or play an 8.",
+      "hand_page": "Your hand · {page}/{total}",
+      "end_blocked": "End blocked game",
+      "draw_and_end": "Draw and end turn"
     },
-    "ui_code": "const WORDS = {\"title\": \"Crazy Eights (Two Players)\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"blocked_win\": \"{name} wins the blocked game with fewer cards.\", \"draw\": \"It's a draw.\", \"over\": \"The match is over.\", \"played\": \"{name} played {card}.\", \"drew\": \"{name} drew a card.\", \"draw_button\": \"Draw a card\", \"choose_suit\": \"Choose a suit for the eight:\", \"suit_button\": \"Declare {suit}\", \"top_card\": \"Top card\", \"stock_count\": \"Stock: {count}\", \"current_suit\": \"Suit to match: {suit}\", \"cards\": \"{count} cards\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"server_send_a_play_or_draw_move\": \"send a play or draw move\", \"server_the_game_is_over\": \"the game is over\", \"server_not_your_turn\": \"not your turn\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_card_does_not_match\": \"that card does not match\", \"server_declare_a_suit_for_the_eight\": \"declare a suit for the eight\", \"server_only_an_eight_declares_a_suit\": \"only an eight declares a suit\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_swap\": \"Choose a hand card, then a row card\", \"shed_opening\": \"Lead with the 3♠\"};\n\nconst SUIT = {S:'♠', H:'♥', D:'♦', C:'♣'};\n\nfunction cardKey(card) {\n  if (card && typeof card === 'object') return (card.rank ?? card.r) + ':' + (card.suit ?? card.s);\n  return card;\n}\n\nfunction face(card) {\n  if (card === 'JK') return '★';\n  if (typeof card === 'string') return card.slice(0, -1) + SUIT[card[card.length - 1]];\n  if (card.s === 'SJ') return '★';\n  if (card.s === 'BJ') return '✦';\n  const rank = typeof card === 'number' ? card % 13 + 2 : card.rank ?? card.r;\n  const suit = typeof card === 'number' ? 'CDHS'[Math.floor(card / 13)] : card.s ?? 'SHDC'[card.suit];\n  return ({11:'J', 12:'Q', 13:'K', 14:'A',15:'2'}[rank] || rank) + SUIT[suit];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const seat = state.acting_for_player_index;\n    const top = v.plays?.[v.plays.length - 1]?.cards ?? v.pile ?? [v.top ?? v.pile_top ?? v.discard_top].filter(c => c != null);\n    const hand = v.hand ?? [];\n    const turn = state.turn_of_player_indices?.[0] ?? v.seat ?? v.to_move ?? v.turnSeat;\n    const counts = v.counts ?? v.hand_counts;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const options = active ? v.portable_options : [];\n    const key = state.move_count + ':' + seat + ':' + state.replay;\n    let {page, picked, staged} = previous?.key === key ? previous : {page:0,picked:[],staged:null};\n    const left = seat ?? 0;\n    const row = v.rows?.[left] ?? [];\n    const other = 1 - left;\n    const cardIndices = new Map(hand.map((card, index) => [cardKey(card), index]));\n    const byMove = new Map(options.map(o => [o, Array.isArray(o.play) ? o.play :\n      (o.cards ?? []).map(card => cardIndices.get(cardKey(card)))]));\n    const group = o => byMove.get(o);\n    const includes = (a, b) => b.every(c => a.includes(c));\n    const matches = (a, b) => a.length === b.length && includes(a, b);\n    const maxPage = Math.max(0, Math.ceil(hand.length / 14) - 1);\n    page = Math.min(page, maxPage);\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const commands = new Map();\n    let move;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap === 'shed_previous') page = Math.max(0, page - 1);\n    if (tap === 'shed_next') page = Math.min(maxPage, page + 1);\n    if (tap === 'shed_reset') { picked = []; staged = null; }\n    const hit = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n    if (active && hit) {\n      const index = Number(hit[1]);\n      const value = hand[index];\n      if (v.phase === 'setup' && v.rows && options.some(o => o.swap?.hand === index)) staged = index;\n      else if (options.some(o => o.play === index || (o.type === 'play' && o.card === value))) {\n        const plays = options.filter(o => o.play === index || (o.type === 'play' && o.card === value));\n        if (plays.length === 1) move = plays[0];\n        else staged = index;\n      } else if (picked.includes(index)) picked = picked.filter(i => i !== index);\n      else if (options.some(o => includes(group(o), [...picked,index]))) picked = [...picked,index];\n    }\n\n    const label = (id, text, x, y, font_size, color='#f9ecd9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, text, action) => {\n      scene.controls.push({id, label:text, kind:'button'});\n      if (action) commands.set(id, action);\n    };\n    const card = (id, value, x, y, enabled = false, selected = false, action = null) => {\n      if (value == null) return;\n      const position = {x,y};\n      const text = face(value);\n      const warm = text.endsWith('♥') || text.endsWith('♦');\n      const outline = selected ? 'selected' : enabled ? 'available' : 'quiet';\n      scene.pieces.push({id:'edge_'+id,type:outline,position,board:'main',actions:[]},\n        {id:'face_'+id,type:warm?'red':'dark',position,board:'main',text,actions:[]});\n      if (enabled) {\n        scene.targets.push({id, position, board:'main', color:'#00000000', aria_label:text,\n          hit_area:{x:-34,y:-36,width:68,height:72}});\n        if (action) commands.set(id, action);\n      }\n    };\n\n    label('title', t('title'), 24, 14, 32);\n    const winner = v.winner ?? v.matchWinner;\n    const status = state.status === 'over' ?\n      winner != null ? t(v.round ? 'wins_match' : 'wins',{name:names[winner]}) :\n      v.loser != null ? t('loser',{name:names[v.loser]}) : t('shed_draw') :\n      active ? t('shed_turn') : t('shed_wait',{name:names[turn] ?? ''});\n    label('status', status, 24, 55, 21, '#b0d7ca');\n    counts.forEach((count, i) => {\n      const place = v.places?.indexOf(i) ?? -1;\n      const line = place >= 0 ? t('shed_place',{name:names[i],place:place+1}) : names[i] + ' · ' + count + (v.scores ? ' · ' + v.scores[i] : '');\n      label('count_'+i, line, 24 + i%3*200, 97+Math.floor(i/3)*25, 16,\n        i === turn ? '#f6cc80' : '#dce9e2');\n    });\n\n    label('pile', t('shed_pile'), 24, 159, 20, '#f6cc80');\n    if (!top.length) label('empty', t('shed_empty'), 24, 198, 18, '#b0d7ca');\n    top.forEach((c,i) => card('pile_'+i, c, 56+i%8*74, 234+Math.floor(i/8)*78));\n    const stock = v.stock ?? v.stock_count;\n    if (stock != null) label('stock', t('shed_stock',{count:stock}), 445, 159, 16);\n    if (v.currentSuit != null || v.top_suit) {\n      const suit = SUIT[v.top_suit || 'SHDC'[v.currentSuit]];\n      label('suit', t('shed_suit',{suit}), 445, 190, 16, '#b0d7ca');\n    }\n    if (v.round) label('round', t('round_line',{round:v.round,target:v.target}), 24, 283, 17, '#f6cc80');\n    if (v.pending_draw) label('effect', t('pending_draw',{count:v.pending_draw}), 24, 283, 17, '#f6cc80');\n    else if (v.demand_rank) label('effect', t(v.demand_rank === 'any' ? 'demand_any_text' : 'demand_rank_text',\n      {rank:v.demand_rank}), 24, 283, 17, '#f6cc80');\n    else if (v.revolution) label('effect', t('shed_revolution'), 24, top.length > 8 ? 361 : 283, 17, '#f6cc80');\n    else if (v.rows && v.phase === 'setup' && active) label('effect', t('shed_swap'), 24, 273, 17, '#f6cc80');\n    else if (v.first_move && active) label('effect', t('shed_opening'), 24, 283, 17, '#f6cc80');\n    else if (v.opening && active) label('effect', t('opening_hint'), 24, 283, 17, '#f6cc80');\n\n    if (v.rows) {\n      label('row_a', seat != null ? t('your_row') : names[left], 24, 290, 17, '#b0d7ca');\n      label('row_b', seat != null ? t('opponent_row') : names[other], 318, 290, 17, '#b0d7ca');\n      for (const [i, stack] of row.entries()) {\n        const id = 'shed_row_'+i;\n        const option = options.find(o => o.swap ? o.swap.hand === staged && o.swap.up === i :\n          !hand.length && o.cards?.length === 1 && o.cards[0] === stack.top);\n        card(id, stack.top, 55+i*74, 353, Boolean(option), false, option);\n        if (stack.size) label('size_'+i, String(stack.size), 53+i*74, 391, 14);\n      }\n      for (const [i, stack] of v.rows[other].entries()) {\n        card('other_'+i, stack.top, 350+i*74, 353);\n        if (stack.size) label('other_size_'+i, String(stack.size), 348+i*74, 391, 14);\n      }\n    }\n\n    const handY = v.rows || top.length > 8 ? 425 : 338;\n    if (hand.length) label('hand', t('shed_hand'), 24, handY, 20, '#b0d7ca');\n    hand.slice(page*14, (page+1)*14).forEach((value,i) => {\n      const index = page*14+i;\n      const selected = staged === index || picked.includes(index);\n      const legal = options.some(o => o.play === index || (o.type === 'play' && o.card === value) ||\n        o.swap?.hand === index || includes(group(o), [...picked,index]));\n      card('shed_hand_'+index, value, 63+i%7*82, handY+59+Math.floor(i/7)*82, selected || legal, selected);\n    });\n    if (page > 0) button('shed_previous',t('shed_previous'));\n    if (page < maxPage) button('shed_next',t('shed_next'));\n    if (picked.length || staged != null) button('shed_reset',t('shed_reset'));\n    const selection = picked.length ? options.find(o => matches(group(o), picked)) : null;\n    if (selection) button('shed_play',t('shed_play',{count:picked.length}),selection);\n    options.forEach((o,i) => {\n      if (o.swap || o.cards || Array.isArray(o.play)) return;\n      if (o.suit != null || o.rank != null) {\n        if (o.play !== staged && o.card !== hand[staged]) return;\n        const symbol = SUIT[typeof o.suit === 'number' ? 'SHDC'[o.suit] : o.suit];\n        button('shed_option_'+i, o.rank != null ? t('shed_demand',{rank:o.rank === 'any' ? t('rank_any') : o.rank}) :\n          t('shed_declare',{suit:symbol}), o);\n      } else if (o.draw || o.type === 'draw') button('shed_option_'+i,t('shed_draw_card'),o);\n      else if (o.take || o.pickup) button('shed_option_'+i,t('shed_take'),o);\n      else if (o.pass || o.type === 'pass') button('shed_option_'+i,t('shed_pass'),o);\n      else if (o.ready) button('shed_option_'+i,t('shed_ready'),o);\n    });\n    if (!move && active) move = commands.get(tap);\n    return {scene,local_state:{key,page,picked,staged},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Crazy Eights (Two Players)\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"blocked_win\": \"{name} wins the blocked game with fewer cards.\", \"draw\": \"It's a draw.\", \"over\": \"The match is over.\", \"played\": \"{name} played {card}.\", \"drew\": \"{name} drew a card.\", \"draw_button\": \"Draw a card\", \"choose_suit\": \"Choose a suit for the eight:\", \"suit_button\": \"Declare {suit}\", \"top_card\": \"Top card\", \"stock_count\": \"Stock: {count}\", \"current_suit\": \"Suit to match: {suit}\", \"cards\": \"{count} cards\", \"player_line\": \"{name}\", \"player_line_you\": \"{name} — you\", \"server_send_a_play_or_draw_move\": \"send a play or draw move\", \"server_the_game_is_over\": \"the game is over\", \"server_not_your_turn\": \"not your turn\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_card_does_not_match\": \"that card does not match\", \"server_declare_a_suit_for_the_eight\": \"declare a suit for the eight\", \"server_only_an_eight_declares_a_suit\": \"only an eight declares a suit\", \"shed_turn\": \"Your turn\", \"shed_wait\": \"Waiting for {name}\", \"shed_draw\": \"Draw\", \"shed_pile\": \"Play pile\", \"shed_empty\": \"The pile is empty\", \"shed_stock\": \"Stock · {count}\", \"shed_suit\": \"Suit · {suit}\", \"shed_hand\": \"Your hand\", \"shed_previous\": \"Previous cards\", \"shed_next\": \"More cards\", \"shed_reset\": \"Clear selection\", \"shed_play\": \"Play selected ({count})\", \"shed_declare\": \"Choose {suit}\", \"shed_draw_card\": \"Draw\", \"shed_take\": \"Take the pile\", \"shed_pass\": \"Pass\", \"shed_ready\": \"Ready\", \"shed_place\": \"{name} · #{place}\", \"shed_demand\": \"Demand {rank}\", \"shed_revolution\": \"Revolution · ranks reversed\", \"shed_swap\": \"Choose a hand card, then a row card\", \"shed_opening\": \"Lead with the 3♠\", \"blocked_tie\": \"Blocked game — equal hands. Draw.\", \"read_only\": \"Replay · read only\", \"one_card\": \"1 card\", \"stock_blocked\": \"No cards left to draw or recycle.\", \"opening_hint\": \"Opening card is on the table.\", \"declared_suit\": \"{name} played {card} and chose {suit}.\", \"no_match\": \"No matching card. Draw to end your turn.\", \"match_suit\": \"Match {suit} or play an 8.\", \"match_card\": \"Match {suit} or {rank}, or play an 8.\", \"hand_page\": \"Your hand · {page}/{total}\", \"end_blocked\": \"End blocked game\", \"draw_and_end\": \"Draw and end turn\"};\n\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst FACE_RANKS = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'};\nconst PAGE_SIZE = 10;\nconst rank = card => FACE_RANKS[card.rank] ?? card.rank;\nconst face = card => rank(card) + SUITS[card.suit];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.type === 'ui_event' ? message.state_changed : message;\n    const tap = message.type === 'ui_event' && message.event.type === 'tap' ? message.event.id : null;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, args = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, key) => args[key] ?? '');\n    const name = i => Array.from(state.players[i]?.name ?? '').slice(0, 18).join('');\n    const turn = state.turn_of_player_indices?.[0] ?? v.turnSeat;\n    const over = state.status === 'over' || v.winner != null || v.draw;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      turn != null && state.acting_for_player_index === turn;\n    const hand = v.hand ?? [];\n    const options = active ? v.portable_options : [];\n    const plays = new Map();\n    for (const option of options) {\n      if (option.play == null) continue;\n      if (!plays.has(option.play)) plays.set(option.play, []);\n      plays.get(option.play).push(option);\n    }\n    const draw = options.find(option => option.draw);\n    const key = JSON.stringify([state.move_count, v.you, turn, !!state.replay]);\n    let {page, selected} = previous?.key === key ? previous : {page: 0, selected: null};\n    const lastPage = Math.max(0, Math.ceil(hand.length / PAGE_SIZE) - 1);\n    page = Math.min(page, lastPage);\n    if (!plays.has(selected)) selected = null;\n\n    let move;\n    if (tap === 'shed_previous' && selected == null) page = Math.max(0, page - 1);\n    if (tap === 'shed_next' && selected == null) page = Math.min(lastPage, page + 1);\n    if (tap === 'shed_reset') selected = null;\n    if (selected != null) {\n      const suit = /^suit_([0-3])$/.exec(tap ?? '');\n      if (suit) move = plays.get(selected).find(option => option.suit === Number(suit[1]));\n    } else {\n      const card = /^shed_hand_(\\d+)$/.exec(tap ?? '');\n      if (card) {\n        const index = Number(card[1]);\n        const choices = plays.get(index);\n        if (choices && Math.floor(index / PAGE_SIZE) === page) {\n          if (choices.length === 1) move = choices[0];\n          else selected = index;\n        }\n      }\n      if (tap === 'draw_card') move = draw;\n    }\n    if (move) selected = null;\n\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, value, x, y, size, color = '#f9ecd9', width = 368) => {\n      const font_size = Math.min(size, Math.floor(width / (Math.max(1, Array.from(value).length) * 0.57)));\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    };\n    const button = (id, text) => scene.controls.push({id, label: text, kind: 'button'});\n    const card = (id, value, x, y, canPlay = false, chosen = false) => {\n      const position = {x, y};\n      const color = value.suit === 1 || value.suit === 2 ? 'red' : 'dark';\n      scene.pieces.push(\n        {id: 'edge_' + id, type: chosen ? 'selected' : canPlay ? 'available' : 'quiet', position, board: 'main', actions: []},\n        {id: 'face_' + id, type: color, position, board: 'main', text: face(value), actions: []},\n      );\n      if (canPlay) scene.targets.push({id, position, board: 'main', color: '#00000000',\n        aria_label: face(value), hit_area: {x: -33, y: -34, width: 66, height: 68}});\n    };\n\n    const outcome = v.winner != null ? t(v.blocked ? 'blocked_win' : 'wins', {name: name(v.winner)}) :\n      v.draw ? t(v.blocked ? 'blocked_tie' : 'draw') : t('over');\n    const status = over ? outcome : active ? t('shed_turn') : t('waiting_for', {names: name(turn)});\n    label('status', status, 16, 12, 23, '#f6cc80');\n    if (state.replay) label('read_only', t('read_only'), 16, 42, 16, '#b0d7ca');\n\n    const seats = v.you === 1 ? [1, 0] : [0, 1];\n    seats.forEach((seat, i) => {\n      const player = v.you === seat ? t('player_line_you', {name: name(seat)}) : name(seat);\n      const x = 16 + i * 192;\n      const color = !over && seat === turn ? '#f6cc80' : '#dce9e2';\n      label('player_' + seat, player, x, 66, 18, color, 174);\n      label('count_' + seat, t(v.counts[seat] === 1 ? 'one_card' : 'cards', {count: v.counts[seat]}), x, 88, 17, color, 174);\n    });\n\n    label('discard', t('top_card'), 22, 122, 17, '#f6cc80', 117);\n    card('discard', v.top, 59, 190);\n    label('suit', t('current_suit', {suit: SUITS[v.currentSuit]}), 114, 145, 21, '#f9ecd9', 265);\n    label('stock', t('stock_count', {count: v.stock}), 114, 177, 18, '#b0d7ca', 265);\n\n    const last = v.lastAction;\n    const feedback = v.blocked ? t('stock_blocked') :\n      !last ? t('opening_hint') : last.type === 'draw' ? t('drew', {name: name(last.seat)}) :\n      last.card.rank === 8 ? t('declared_suit', {name: name(last.seat), card: face(last.card), suit: SUITS[v.currentSuit]}) :\n      t('played', {name: name(last.seat), card: face(last.card)});\n    label('last_move', feedback, 16, 242, 17, '#dce9e2');\n\n    if (active) {\n      const hint = selected != null ? t('choose_suit') :\n        v.stock === 0 && v.discard === 1 && !plays.size ? t('stock_blocked') :\n        !plays.size ? t('no_match') :\n        v.top.rank === 8 ? t('match_suit', {suit: SUITS[v.currentSuit]}) :\n        t('match_card', {suit: SUITS[v.currentSuit], rank: rank(v.top)});\n      label('action', hint, 16, 269, 18, '#f6cc80');\n    }\n    if (hand.length) {\n      const handLabel = lastPage ? t('hand_page', {page: page + 1, total: lastPage + 1}) : t('shed_hand');\n      label('hand', handLabel, 16, 299, 17, '#b0d7ca');\n      hand.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE).forEach((value, i) => {\n        const index = page * PAGE_SIZE + i;\n        card('shed_hand_' + index, value, 47 + (i % 5) * 76, 357 + Math.floor(i / 5) * 72,\n          selected == null && plays.has(index), selected === index);\n      });\n    }\n    if (selected == null) {\n      if (draw) button('draw_card', t(v.stock === 0 && v.discard === 1 ? 'end_blocked' : 'draw_and_end'));\n      if (page > 0) button('shed_previous', t('shed_previous'));\n      if (page < lastPage) button('shed_next', t('shed_next'));\n    } else {\n      for (const option of plays.get(selected)) {\n        button('suit_' + option.suit, t('suit_button', {suit: SUITS[option.suit]}));\n      }\n      button('shed_reset', t('shed_reset'));\n    }\n\n    return {scene, local_state: {key, page, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }
