@@ -8038,3 +8038,20 @@ and shows combat totals, scores, and the result. Its rules explain the
 existing combat losses and the defender's advantage and tie rule.
 [CMON's tabletop game and rulebook](https://www.cmon.com/products/blue-moon-city/)
 describe the reconstruction and offering mechanics of the original game.
+
+### Basra v2
+
+Export [pinned v1](https://buildplay.fun/games/6ac11aac-8f3e-4d6b-9c30-79e7ca8af95b/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json`
+without synthesized English, and `ui_instructions.txt` from `game_ui_rules`.
+Write sorted two-space UTF-8 JSON and one final LF per file. Apply
+[basra-v1.patch](basra-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/basra.json) with
+`python3 tools/build_archived_pile_games.py basra`.
+
+BuildPlay uses a single 52-card Egyptian deal for two players, with no
+carryover of majority points. [Pagat](https://www.pagat.com/fishing/basra.html)
+documents capture, sweep and scoring rules. [Jawaker](https://blog.jawaker.com/en/basra-rules-en/)
+documents a two-player version with the same basic deal and capture pattern.
+The compact board highlights eligible floor cards, distinguishes a sweep from
+playing to an empty floor, and shows the latest play and the final scores.

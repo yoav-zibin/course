@@ -135,6 +135,19 @@ def capture_helpers(code, kind):
 def rebuild(kind, package, source):
     mode, wild = GAMES[kind]
     english = package["declarative_ui"]["strings"]
+    if kind == "basra":
+        ui = package["declarative_ui"]
+        ui["viewport"] = {"width": 424, "height": 434, "camera_controls": True}
+        ui["boards"][0].update(width=424, height=434)
+        ui["boards"][1].update(x=9, y=155, width=406, height=133)
+        for key in ("red", "dark"):
+            ui["piece_types"][key].update(width=50, height=54, font_size=24)
+        for key in ("hint", "selected", "highlight"):
+            ui["piece_types"][key].update(width=54, height=58)
+        ui["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + (
+            capture_helpers(package["server_code"], kind) + "\n\n" + source
+        )
+        return
     if kind == "tablanette":
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source
         return
@@ -209,7 +222,7 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind in {"last_card", "one_card", "tablanette"}:
+        if kind in {"basra", "last_card", "one_card", "tablanette"}:
             renderer = f"{kind}_ui.js"
         else:
             renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"
