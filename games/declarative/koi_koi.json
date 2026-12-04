@@ -9,8 +9,8 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Two players get eight cards each, with eight on the field and the rest as a draw deck. On your turn, play a card: if the field holds cards of the same month, you capture them all with your card; otherwise your card joins the field. Then draw the top card and match it the same way. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each. When you form or improve a yaku you may stop and score it, or call koi-koi and play on — a score of 7 or more doubles, and a koi-koi called by the eventual loser doubles the winner's score too. If the cards run out, the last player to form a yaku scores it; if nobody did, the round is a draw.",
-  "ui_instructions": "Your captured pile sits at the bottom and your hand below the field. Click one of your cards to play it; the draw from the deck matches automatically. When you form a yaku, choose stop to bank it or koi-koi to risk it for more.",
+  "rules": "A BuildPlay match lasts one round. With no cards left in your hand, you can only stop and score when offered a yaku decision. Two players get eight cards each, with eight on the field and the rest as a draw deck. On your turn, play a card: if the field holds cards of the same month, you capture them all with your card; otherwise your card joins the field. Then draw the top card and match it the same way. Captured cards build yaku: three bright cards 5 (four 7 or 8, five 10), the boar, deer and butterflies together 5, three poetry or three blue ribbons 5, any five ribbons or five animals 5, ten plain cards 1, and the sake cup with the cherry curtain or the moon 5 each; extra cards beyond a set add 1 each. When you form or improve a yaku you may stop and score it, or call koi-koi and play on — a score of 7 or more doubles, and a koi-koi called by the eventual loser doubles the winner's score too. If the cards run out, the last player to form a yaku scores it; if nobody did, the round is a draw.",
+  "ui_instructions": "Tap a card in your hand to play it. Gold edges mark same-month matches. A card with no match stays on the table. The game draws and matches the next card automatically. After a yaku, Stop shows the points you can bank.",
   "unit_tests": {
     "cases": [
       {
@@ -119,7 +119,13 @@
             0
           ],
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_play": {
+            "seat": 0,
+            "card": 27,
+            "draw": 2,
+            "captured": 4
+          }
         },
         "expected_turn": [
           "u2"
@@ -171,7 +177,13 @@
             0,
             0
           ],
-          "options": []
+          "options": [],
+          "last_play": {
+            "seat": 0,
+            "card": 27,
+            "draw": 2,
+            "captured": 4
+          }
         },
         "expected_view_of_other": {
           "your_hand": [
@@ -246,7 +258,13 @@
             {
               "card": 46
             }
-          ]
+          ],
+          "last_play": {
+            "seat": 0,
+            "card": 27,
+            "draw": 2,
+            "captured": 4
+          }
         },
         "images": [
           {
@@ -582,7 +600,13 @@
             0
           ],
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_play": {
+            "seat": 0,
+            "card": 12,
+            "draw": 16,
+            "captured": 5
+          }
         },
         "expected_turn": [
           "u2"
@@ -622,7 +646,13 @@
             0,
             0
           ],
-          "options": []
+          "options": [],
+          "last_play": {
+            "seat": 0,
+            "card": 12,
+            "draw": 16,
+            "captured": 5
+          }
         },
         "expected_view_of_other": {
           "your_hand": [
@@ -667,7 +697,13 @@
             {
               "card": 41
             }
-          ]
+          ],
+          "last_play": {
+            "seat": 0,
+            "card": 12,
+            "draw": 16,
+            "captured": 5
+          }
         },
         "images": [
           {
@@ -964,7 +1000,13 @@
             0
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "last_play": {
+            "seat": 0,
+            "card": 12,
+            "draw": 47,
+            "captured": 2
+          }
         },
         "expected_turn": [
           "u1"
@@ -1019,7 +1061,13 @@
             {
               "stop": true
             }
-          ]
+          ],
+          "last_play": {
+            "seat": 0,
+            "card": 12,
+            "draw": 47,
+            "captured": 2
+          }
         },
         "expected_view_of_other": {
           "your_hand": [
@@ -1065,7 +1113,13 @@
             0,
             0
           ],
-          "options": []
+          "options": [],
+          "last_play": {
+            "seat": 0,
+            "card": 12,
+            "draw": 47,
+            "captured": 2
+          }
         },
         "images": [
           {
@@ -1756,7 +1810,13 @@
             0
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "last_play": {
+            "seat": 0,
+            "card": 45,
+            "draw": null,
+            "captured": 0
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1793,7 +1853,13 @@
             0,
             0
           ],
-          "options": []
+          "options": [],
+          "last_play": {
+            "seat": 0,
+            "card": 45,
+            "draw": null,
+            "captured": 0
+          }
         },
         "expected_view_of_other": {
           "your_hand": [],
@@ -1829,7 +1895,13 @@
             0,
             0
           ],
-          "options": []
+          "options": [],
+          "last_play": {
+            "seat": 0,
+            "card": 45,
+            "draw": null,
+            "captured": 0
+          }
         },
         "images": [
           {
@@ -2115,6 +2187,45 @@
             "integer",
             "null"
           ]
+        },
+        "last_play": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 47
+            },
+            "draw": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 47
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "captured": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          "required": [
+            "seat",
+            "card",
+            "draw",
+            "captured"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -2264,6 +2375,45 @@
           "maximum": 1,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_play": {
+          "type": "object",
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 47
+            },
+            "draw": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 47
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "captured": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          "required": [
+            "seat",
+            "card",
+            "draw",
+            "captured"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -2308,13 +2458,13 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#fdf3e3\"/><circle cx=\"200\" cy=\"130\" r=\"58\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#b03a2e\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#b03a2e\"/></svg>"
     }
   ],
-  "server_code": "\nconst VARIANT = \"koi-koi\";\nconst MONTH = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11];\nconst KIND = [3, 1, 0, 0, 2, 1, 0, 0, 3, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 1, 0, 3, 0, 0, 0];\nconst RIBBON = [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0];\nconst VALUE = KIND.map((k) => (k === 3 ? 20 : k === 2 ? 10 : k === 1 ? 5 : 1));\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h >>> 0; }\nfunction shuffled(n, next) {\n  const ids = [];\n  for (let i = 0; i < n; i++) ids.push(i);\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const t = ids[i]; ids[i] = ids[j]; ids[j] = t;\n  }\n  return ids;\n}\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction yakuPoints(pile) {\n  const brights = pile.filter((c) => KIND[c] === 3);\n  const animals = pile.filter((c) => KIND[c] === 2);\n  const ribbons = pile.filter((c) => KIND[c] === 1);\n  const plains = pile.filter((c) => KIND[c] === 0);\n  let total = 0;\n  const nb = brights.length;\n  const hasRain = brights.some((c) => MONTH[c] === 10);\n  if (nb === 5) total += 10;\n  else if (nb === 4) total += hasRain ? 7 : 8;\n  else if (nb === 3 && !hasRain) total += 5;\n  const am = new Set(animals.map((c) => MONTH[c]));\n  if (am.has(5) && am.has(6) && am.has(9)) total += 5 + Math.max(0, animals.length - 3);\n  const poetry = ribbons.filter((c) => RIBBON[c] === 1).length;\n  const blue = ribbons.filter((c) => RIBBON[c] === 2).length;\n  if (poetry === 3) total += 5 + Math.max(0, ribbons.length - 3);\n  if (blue === 3) total += 5 + Math.max(0, ribbons.length - 3);\n  if (ribbons.length >= 5) total += 5 + (ribbons.length - 5);\n  if (animals.length >= 5) total += 5 + (animals.length - 5);\n  if (plains.length >= 10) total += 1 + (plains.length - 10);\n  const sake = pile.some((c) => MONTH[c] === 8 && KIND[c] === 2);\n  if (sake && pile.some((c) => MONTH[c] === 2 && KIND[c] === 3)) total += 5;\n  if (sake && pile.some((c) => MONTH[c] === 7 && KIND[c] === 3)) total += 5;\n  return total;\n}\nfunction pilePoints(pile) { return pile.reduce((a, c) => a + VALUE[c], 0); }\nfunction legalMoves(state) {\n  if (state.over) return [];\n  if (VARIANT === \"koi-koi\" && state.pending >= 0) return [{ koi: true }, { stop: true }];\n  return state.hands[state.seat].map((c) => ({ card: c }));\n}\nfunction sameMove(a, b) {\n  const ka = Object.keys(a).sort();\n  const kb = Object.keys(b).sort();\n  if (ka.length !== kb.length) return false;\n  return ka.every((k) => a[k] === b[k]);\n}\nfunction startState(ctx) {\n  const order = shuffled(48,ctx.random);\n  const field = order.slice(0, 8).sort((a, b) => a - b);\n  const hands = [[], []];\n  let cursor = 8;\n  for (let r = 0; r < 8; r++) for (let s = 0; s < 2; s++) { hands[s].push(order[cursor]); cursor++; }\n  hands[0].sort((a, b) => a - b);\n  hands[1].sort((a, b) => a - b);\n  const state = {\n    hands, field, deck: order.slice(cursor), piles: [[], []],\n    seat: 0, winner: null, over: false, draw: false, scores: [0, 0], plies: 0\n  };\n  if (VARIANT === \"koi-koi\") {\n    state.declared = [0, 0]; state.kois = [0, 0];\n    state.last_yaku_seat = -1; state.last_yaku_pts = 0; state.pending = -1;\n  }\n  return state;\n}\nfunction takeTurn(st, seat, card) {\n  st.hands[seat] = st.hands[seat].filter((c) => c !== card);\n  const drawn = [card];\n  if (st.deck.length) drawn.push(st.deck.shift());\n  for (const c of drawn) {\n    const match = st.field.filter((f) => MONTH[f] === MONTH[c]);\n    if (match.length) {\n      st.field = st.field.filter((f) => MONTH[f] !== MONTH[c]);\n      st.piles[seat] = st.piles[seat].concat(match, [c]).sort((a, b) => a - b);\n    } else {\n      st.field.push(c);\n      st.field.sort((a, b) => a - b);\n    }\n  }\n}\nfunction finishKoi(st, scorer, points) {\n  const loser = 1 - scorer;\n  const mult = (points >= 7 ? 2 : 1) * (st.kois[loser] > 0 ? 2 : 1);\n  st.scores = [0, 0];\n  st.scores[scorer] = points * mult;\n  st.over = true;\n  st.winner = scorer;\n}\nfunction finishPoints(st) {\n  const pts = st.piles.map((p) => pilePoints(p));\n  st.scores = pts;\n  st.over = true;\n  if (pts[0] === pts[1]) st.draw = true;\n  else st.winner = pts[0] > pts[1] ? 0 : 1;\n}\nfunction winnerId(st, ctx) { return st.winner === null ? null : ctx.players[st.winner].id; }\nconst game = {\n  newMatch(ctx) {\n    return { state: startState(ctx), turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      your_hand: yourSeat >= 0 ? state.hands[yourSeat] : [],\n      field: state.field,\n      piles: state.piles,\n      points: state.piles.map((p) => (VARIANT === \"koi-koi\" ? yakuPoints(p) : pilePoints(p))),\n      deck_count: state.deck.length,\n      seat: state.seat,\n      your_seat: yourSeat,\n      pending: VARIANT === \"koi-koi\" ? state.pending : -1,\n      kois: VARIANT === \"koi-koi\" ? state.kois : [0, 0],\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      scores: state.scores,\n      options: yourSeat>=0&&yourSeat===state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    if (VARIANT === \"koi-koi\" && st.pending >= 0) {\n      const scorer = st.pending;\n      st.pending = -1;\n      if (move.stop) {\n        finishKoi(st, scorer, yakuPoints(st.piles[scorer]));\n        return { state: st, turn: null, payouts: settle(winnerId(st, ctx), ctx) };\n      }\n      st.kois[scorer] += 1;\n      st.declared[scorer] = yakuPoints(st.piles[scorer]);\n      st.seat = 1 - scorer;\n      return { state: st, turn: [ctx.players[st.seat].id] };\n    }\n    takeTurn(st, seat, move.card);\n    if (VARIANT === \"points\") {\n      if (!st.hands[0].length && !st.hands[1].length) {\n        finishPoints(st);\n        return { state: st, turn: null, payouts: settle(winnerId(st, ctx), ctx) };\n      }\n      st.seat = 1 - seat;\n      return { state: st, turn: [ctx.players[st.seat].id] };\n    }\n    const total = yakuPoints(st.piles[seat]);\n    if (total > st.declared[seat]) { st.last_yaku_seat = seat; st.last_yaku_pts = total; }\n    if (!st.hands[0].length && !st.hands[1].length) {\n      if (st.last_yaku_seat >= 0) finishKoi(st, st.last_yaku_seat, st.last_yaku_pts);\n      else { st.over = true; st.draw = true; }\n      return { state: st, turn: null, payouts: settle(winnerId(st, ctx), ctx) };\n    }\n    if (total > st.declared[seat]) {\n      st.pending = seat;\n      return { state: st, turn: [ctx.players[seat].id] };\n    }\n    st.seat = 1 - seat;\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    if (VARIANT === \"koi-koi\" && state.pending >= 0) {\n      const pts = yakuPoints(state.piles[state.pending]);\n      return pts >= 7 ? { stop: true } : { koi: true };\n    }\n    const caps = opts.filter((o) => state.field.some((f) => MONTH[f] === MONTH[o.card]));\n    const pool = caps.length ? caps : opts;\n    return pool[Math.floor(ctx.random() * pool.length)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst VARIANT = \"koi-koi\";\nconst MONTH = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11];\nconst KIND = [3, 1, 0, 0, 2, 1, 0, 0, 3, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 1, 0, 3, 0, 0, 0];\nconst RIBBON = [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0];\nconst VALUE = KIND.map((k) => (k === 3 ? 20 : k === 2 ? 10 : k === 1 ? 5 : 1));\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h >>> 0; }\nfunction shuffled(n, next) {\n  const ids = [];\n  for (let i = 0; i < n; i++) ids.push(i);\n  for (let i = n - 1; i > 0; i--) {\n    const j = Math.floor(next() * (i + 1));\n    const t = ids[i]; ids[i] = ids[j]; ids[j] = t;\n  }\n  return ids;\n}\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction yakuPoints(pile) {\n  const brights = pile.filter((c) => KIND[c] === 3);\n  const animals = pile.filter((c) => KIND[c] === 2);\n  const ribbons = pile.filter((c) => KIND[c] === 1);\n  const plains = pile.filter((c) => KIND[c] === 0);\n  let total = 0;\n  const nb = brights.length;\n  const hasRain = brights.some((c) => MONTH[c] === 10);\n  if (nb === 5) total += 10;\n  else if (nb === 4) total += hasRain ? 7 : 8;\n  else if (nb === 3 && !hasRain) total += 5;\n  const am = new Set(animals.map((c) => MONTH[c]));\n  if (am.has(5) && am.has(6) && am.has(9)) total += 5 + Math.max(0, animals.length - 3);\n  const poetry = ribbons.filter((c) => RIBBON[c] === 1).length;\n  const blue = ribbons.filter((c) => RIBBON[c] === 2).length;\n  if (poetry === 3) total += 5 + Math.max(0, ribbons.length - 3);\n  if (blue === 3) total += 5 + Math.max(0, ribbons.length - 3);\n  if (ribbons.length >= 5) total += 5 + (ribbons.length - 5);\n  if (animals.length >= 5) total += 5 + (animals.length - 5);\n  if (plains.length >= 10) total += 1 + (plains.length - 10);\n  const sake = pile.some((c) => MONTH[c] === 8 && KIND[c] === 2);\n  if (sake && pile.some((c) => MONTH[c] === 2 && KIND[c] === 3)) total += 5;\n  if (sake && pile.some((c) => MONTH[c] === 7 && KIND[c] === 3)) total += 5;\n  return total;\n}\nfunction pilePoints(pile) { return pile.reduce((a, c) => a + VALUE[c], 0); }\nfunction legalMoves(state) {\n  if (state.over) return [];\n  if (VARIANT === \"koi-koi\" && state.pending >= 0) {\n    return state.hands[state.pending].length ? [{ koi: true }, { stop: true }] : [{ stop: true }];\n  }\n  return state.hands[state.seat].map((c) => ({ card: c }));\n}\nfunction sameMove(a, b) {\n  const ka = Object.keys(a).sort();\n  const kb = Object.keys(b).sort();\n  if (ka.length !== kb.length) return false;\n  return ka.every((k) => a[k] === b[k]);\n}\nfunction startState(ctx) {\n  const order = shuffled(48,ctx.random);\n  const field = order.slice(0, 8).sort((a, b) => a - b);\n  const hands = [[], []];\n  let cursor = 8;\n  for (let r = 0; r < 8; r++) for (let s = 0; s < 2; s++) { hands[s].push(order[cursor]); cursor++; }\n  hands[0].sort((a, b) => a - b);\n  hands[1].sort((a, b) => a - b);\n  const state = {\n    hands, field, deck: order.slice(cursor), piles: [[], []],\n    seat: 0, winner: null, over: false, draw: false, scores: [0, 0], plies: 0\n  };\n  if (VARIANT === \"koi-koi\") {\n    state.declared = [0, 0]; state.kois = [0, 0];\n    state.last_yaku_seat = -1; state.last_yaku_pts = 0; state.pending = -1;\n  }\n  return state;\n}\nfunction takeTurn(st, seat, card) {\n  st.hands[seat] = st.hands[seat].filter((c) => c !== card);\n  const drawn = [card];\n  if (st.deck.length) drawn.push(st.deck.shift());\n  let captured = 0;\n  for (const c of drawn) {\n    const match = st.field.filter((f) => MONTH[f] === MONTH[c]);\n    if (match.length) {\n      captured += match.length + 1;\n      st.field = st.field.filter((f) => MONTH[f] !== MONTH[c]);\n      st.piles[seat] = st.piles[seat].concat(match, [c]).sort((a, b) => a - b);\n    } else {\n      st.field.push(c);\n      st.field.sort((a, b) => a - b);\n    }\n  }\n  st.last_play = { seat, card, draw: drawn[1] ?? null, captured };\n}\nfunction finishKoi(st, scorer, points) {\n  const loser = 1 - scorer;\n  const mult = (points >= 7 ? 2 : 1) * (st.kois[loser] > 0 ? 2 : 1);\n  st.scores = [0, 0];\n  st.scores[scorer] = points * mult;\n  st.over = true;\n  st.winner = scorer;\n}\nfunction finishPoints(st) {\n  const pts = st.piles.map((p) => pilePoints(p));\n  st.scores = pts;\n  st.over = true;\n  if (pts[0] === pts[1]) st.draw = true;\n  else st.winner = pts[0] > pts[1] ? 0 : 1;\n}\nfunction winnerId(st, ctx) { return st.winner === null ? null : ctx.players[st.winner].id; }\nconst game = {\n  newMatch(ctx) {\n    return { state: startState(ctx), turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      your_hand: yourSeat >= 0 ? state.hands[yourSeat] : [],\n      field: state.field,\n      ...(state.last_play ? { last_play: state.last_play } : {}),\n      piles: state.piles,\n      points: state.piles.map((p) => (VARIANT === \"koi-koi\" ? yakuPoints(p) : pilePoints(p))),\n      deck_count: state.deck.length,\n      seat: state.seat,\n      your_seat: yourSeat,\n      pending: VARIANT === \"koi-koi\" ? state.pending : -1,\n      kois: VARIANT === \"koi-koi\" ? state.kois : [0, 0],\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      scores: state.scores,\n      options: yourSeat>=0&&yourSeat===state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const legal = legalMoves(state);\n    if (!legal.some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    if (VARIANT === \"koi-koi\" && st.pending >= 0) {\n      const scorer = st.pending;\n      st.pending = -1;\n      if (move.stop) {\n        finishKoi(st, scorer, yakuPoints(st.piles[scorer]));\n        return { state: st, turn: null, payouts: settle(winnerId(st, ctx), ctx) };\n      }\n      st.kois[scorer] += 1;\n      st.declared[scorer] = yakuPoints(st.piles[scorer]);\n      st.seat = 1 - scorer;\n      return { state: st, turn: [ctx.players[st.seat].id] };\n    }\n    takeTurn(st, seat, move.card);\n    if (VARIANT === \"points\") {\n      if (!st.hands[0].length && !st.hands[1].length) {\n        finishPoints(st);\n        return { state: st, turn: null, payouts: settle(winnerId(st, ctx), ctx) };\n      }\n      st.seat = 1 - seat;\n      return { state: st, turn: [ctx.players[st.seat].id] };\n    }\n    const total = yakuPoints(st.piles[seat]);\n    if (total > st.declared[seat]) { st.last_yaku_seat = seat; st.last_yaku_pts = total; }\n    if (!st.hands[0].length && !st.hands[1].length) {\n      if (st.last_yaku_seat >= 0) finishKoi(st, st.last_yaku_seat, st.last_yaku_pts);\n      else { st.over = true; st.draw = true; }\n      return { state: st, turn: null, payouts: settle(winnerId(st, ctx), ctx) };\n    }\n    if (total > st.declared[seat]) {\n      st.pending = seat;\n      return { state: st, turn: [ctx.players[seat].id] };\n    }\n    st.seat = 1 - seat;\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    if (VARIANT === \"koi-koi\" && state.pending >= 0) {\n      const pts = yakuPoints(state.piles[state.pending]);\n      return pts >= 7 || opts.length === 1 ? { stop: true } : { koi: true };\n    }\n    const caps = opts.filter((o) => state.field.some((f) => MONTH[f] === MONTH[o.card]));\n    const pool = caps.length ? caps : opts;\n    return pool[Math.floor(ctx.random() * pool.length)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "كوي-كوي",
       "short_description": "كوي-كوي: لعبة الهانافودا المحبوبة لشخصين، طابق أوراق الزهور ونادِ مجموعات الياكو.",
-      "game_logic_rules": "يحصل كل لاعب على ثماني أوراق، وثمانٍ في الساحة والباقي كومة سحب. في دورك العب ورقة: إن وُجدت في الساحة أوراق من الشهر نفسه التقطتها كلها بورقتك، وإلا انضمت ورقتك إلى الساحة. ثم اسحب الورقة العليا وطابقها بالطريقة نفسها. تكوّن الأوراق الملتقطة مجموعات ياكو: ثلاث أوراق لامعة 5 (أربع 7 أو 8، خمس 10)، والخنزير والغزال والفراشات معاً 5، وثلاثة أشرطة شعر أو ثلاثة زرقاء 5، وأي خمسة أشرطة أو خمسة حيوانات 5، وعشر أوراق عادية 1، وكأس الساكي مع ستارة الكرز أو القمر 5 لكلٍّ؛ والأوراق الزائدة تضيف 1 لكل منها. عند تكوين ياكو أو تحسينه يمكنك التوقف والتسجيل، أو مناداة كوي-كوي والمتابعة — فالنقاط 7 فأكثر تتضاعف، وكوي-كوي الخاسر يضاعف نقاط الفائز أيضاً. إذا نفدت الأوراق سجّل آخر من كوّن ياكو؛ وإن لم يفعل أحد فالجولة تعادل.",
-      "game_ui_rules": "كومتك الملتقطة في الأسفل ويدك تحت الساحة. انقر إحدى أوراقك للعبها؛ وتتطابق ورقة السحب تلقائياً. عند تكوين ياكو اختر التوقف لتأمينه أو كوي-كوي للمخاطرة بالمزيد.",
+      "game_logic_rules": "تستغرق مباراة BuildPlay جولة واحدة. إذا فرغت يدك عند اتخاذ قرار الياكو، فخيارك الوحيد هو التوقّف وتسجيل النقاط. يحصل كل لاعب على ثماني أوراق، وثمانٍ في الساحة والباقي كومة سحب. في دورك العب ورقة: إن وُجدت في الساحة أوراق من الشهر نفسه التقطتها كلها بورقتك، وإلا انضمت ورقتك إلى الساحة. ثم اسحب الورقة العليا وطابقها بالطريقة نفسها. تكوّن الأوراق الملتقطة مجموعات ياكو: ثلاث أوراق لامعة 5 (أربع 7 أو 8، خمس 10)، والخنزير والغزال والفراشات معاً 5، وثلاثة أشرطة شعر أو ثلاثة زرقاء 5، وأي خمسة أشرطة أو خمسة حيوانات 5، وعشر أوراق عادية 1، وكأس الساكي مع ستارة الكرز أو القمر 5 لكلٍّ؛ والأوراق الزائدة تضيف 1 لكل منها. عند تكوين ياكو أو تحسينه يمكنك التوقف والتسجيل، أو مناداة كوي-كوي والمتابعة — فالنقاط 7 فأكثر تتضاعف، وكوي-كوي الخاسر يضاعف نقاط الفائز أيضاً. إذا نفدت الأوراق سجّل آخر من كوّن ياكو؛ وإن لم يفعل أحد فالجولة تعادل.",
+      "game_ui_rules": "اضغط على بطاقة من يدك للعبها. الإطار الذهبي يميّز بطاقات الشهر نفسه. تبقى البطاقة دون تطابق على الطاولة. تسحب اللعبة البطاقة التالية وتطابقها تلقائيًا. بعد تكوين ياكو، يعرض زر التوقّف النقاط التي يمكنك تسجيلها.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "طابق الأشهر لالتقاط الأوراق، وكوّن ياكو، ثم قرر: توقف أو كوي-كوي."
@@ -2323,29 +2473,40 @@
         "draw": "إنه تعادل.",
         "koi_word": "كوي-كوي!",
         "months": "يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر",
-        "pile_line": "{name}: {n} أوراق، {pts} نقطة",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "stop_word": "توقف وسجّل",
-        "title": "كوي-كوي",
         "waiting_for": "في انتظار {name}.",
         "wins": "{name} يفوز!",
-        "your_move": "دورك.",
+        "your_move": "دورك",
         "floor_label": "الطاولة",
         "hand_label": "يدك",
         "stock": "الرزمة · {count}",
         "kind_bright": "لامعة",
         "kind_animal": "حيوان",
         "kind_ribbon": "شريط",
-        "kind_junk": "عادية"
+        "kind_junk": "عادية",
+        "play_prompt": "الإطار الذهبي يميّز بطاقات الشهر نفسه.",
+        "yaku_choice": "سجّل نقاط الياكو أو خاطر بقول كوي-كوي.",
+        "last_hand_choice": "لعبت آخر بطاقة. سجّل نقاط الياكو.",
+        "pile_points": "{count} بطاقات · {pts} نقطة ياكو",
+        "final_points": "النتيجة النهائية {pts}",
+        "card_name": "{month}، {kind}",
+        "capture_card": "العب {card} وطابق {count} بطاقات من الطاولة",
+        "leave_card": "ضع {card} على الطاولة",
+        "played_card": "لعب {name} بطاقة {card} وجمع {count}",
+        "drew_card": "البطاقة المسحوبة: {card}",
+        "result_multiplier": "{base} × {multiplier} = {final} نقطة",
+        "bank_points": "توقّف وسجّل {pts} نقطة",
+        "previous_table": "بطاقات الطاولة السابقة",
+        "next_table": "بطاقات أخرى على الطاولة"
       }
     },
     "de": {
       "display_name": "Koi-Koi",
       "short_description": "Koi-Koi: das beliebte Hanafuda-Spiel für zwei, mit Blumenkarten-Paaren und Yaku-Ansagen.",
-      "game_logic_rules": "Jeder erhält acht Karten, acht liegen im Feld, der Rest ist der Ziehstapel. Spiele in deinem Zug eine Karte: Liegen Karten desselben Monats im Feld, nimmst du sie alle mit deiner Karte; sonst kommt deine Karte ins Feld. Ziehe dann die oberste Karte und lege sie ebenso an. Genommene Karten bilden Yaku: drei helle Karten 5 (vier 7 oder 8, fünf 10), Eber, Hirsch und Schmetterlinge zusammen 5, drei Gedicht- oder drei blaue Bänder 5, fünf Bänder oder fünf Tiere 5, zehn einfache Karten 1, und die Sake-Schale mit dem Kirschvorhang oder dem Mond je 5; Zusatzkarten zählen je 1. Bildest oder verbesserst du ein Yaku, darfst du stoppen und werten oder Koi-koi rufen und weiterspielen — ab 7 Punkten verdoppelt sich der Wert, und ein Koi-koi des Verlierers verdoppelt den Siegwert ebenfalls. Gehen die Karten aus, wertet der Letzte mit einem Yaku; hat niemand eines, ist die Runde unentschieden.",
-      "game_ui_rules": "Dein Stapel liegt unten, deine Hand unter dem Feld. Klicke eine deiner Karten, um sie zu spielen; die gezogene Karte wird automatisch angelegt. Bildest du ein Yaku, wähle Stopp zum Sichern oder Koi-koi zum Riskieren.",
+      "game_logic_rules": "Ein BuildPlay-Match dauert eine Runde. Wenn du bei einer Yaku-Entscheidung keine Handkarten mehr hast, kannst du nur stoppen und werten. Jeder erhält acht Karten, acht liegen im Feld, der Rest ist der Ziehstapel. Spiele in deinem Zug eine Karte: Liegen Karten desselben Monats im Feld, nimmst du sie alle mit deiner Karte; sonst kommt deine Karte ins Feld. Ziehe dann die oberste Karte und lege sie ebenso an. Genommene Karten bilden Yaku: drei helle Karten 5 (vier 7 oder 8, fünf 10), Eber, Hirsch und Schmetterlinge zusammen 5, drei Gedicht- oder drei blaue Bänder 5, fünf Bänder oder fünf Tiere 5, zehn einfache Karten 1, und die Sake-Schale mit dem Kirschvorhang oder dem Mond je 5; Zusatzkarten zählen je 1. Bildest oder verbesserst du ein Yaku, darfst du stoppen und werten oder Koi-koi rufen und weiterspielen — ab 7 Punkten verdoppelt sich der Wert, und ein Koi-koi des Verlierers verdoppelt den Siegwert ebenfalls. Gehen die Karten aus, wertet der Letzte mit einem Yaku; hat niemand eines, ist die Runde unentschieden.",
+      "game_ui_rules": "Tippe auf eine Handkarte, um sie zu spielen. Goldränder zeigen Karten desselben Monats. Eine Karte ohne Gegenstück bleibt auf dem Tisch. Das Spiel zieht die nächste Karte und ordnet sie automatisch zu. Nach einem Yaku zeigt Stoppen die erzielbaren Punkte.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Lege gleiche Monate an, bilde ein Yaku und entscheide: Stopp oder Koi-koi."
@@ -2354,29 +2515,40 @@
         "draw": "Unentschieden.",
         "koi_word": "Koi-koi!",
         "months": "Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez",
-        "pile_line": "{name}: {n} Karten, {pts} Pkt.",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "stop_word": "Stopp und punkten",
-        "title": "Koi-Koi",
         "waiting_for": "Warten auf {name}.",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist dran.",
+        "your_move": "Du bist dran",
         "floor_label": "Tisch",
         "hand_label": "Deine Hand",
         "stock": "Stapel · {count}",
         "kind_bright": "Lichtkarte",
         "kind_animal": "Tierkarte",
         "kind_ribbon": "Bandkarte",
-        "kind_junk": "Einfache Karte"
+        "kind_junk": "Einfache Karte",
+        "play_prompt": "Goldränder markieren passende Monate.",
+        "yaku_choice": "Yaku werten oder mit Koi-Koi riskieren.",
+        "last_hand_choice": "Letzte Karte gespielt. Werte dein Yaku.",
+        "pile_points": "{count} Karten · {pts} Yaku-Pkt.",
+        "final_points": "{pts} Punkte am Ende",
+        "card_name": "{month}, {kind}",
+        "capture_card": "{card} spielen und {count} Tischkarten zuordnen",
+        "leave_card": "{card} auf den Tisch legen",
+        "played_card": "{name} spielte {card} · nahm {count}",
+        "drew_card": "Gezogen: {card}",
+        "result_multiplier": "{base} × {multiplier} = {final} Punkte",
+        "bank_points": "Stoppen und {pts} Punkte sichern",
+        "previous_table": "Vorige Tischkarten",
+        "next_table": "Weitere Tischkarten"
       }
     },
     "es": {
       "display_name": "Koi-Koi",
       "short_description": "Koi-Koi: el querido juego de hanafuda para dos jugadores, de emparejar cartas de flores y anunciar tus yaku.",
-      "game_logic_rules": "Cada jugador recibe ocho cartas, con ocho en el campo y el resto como mazo. En tu turno juega una carta: si el campo tiene cartas del mismo mes, las capturas todas con la tuya; si no, tu carta se une al campo. Luego roba la carta superior y emparéjala igual. Las cartas capturadas forman yaku: tres cartas brillantes 5 (cuatro 7 u 8, cinco 10), el jabalí, el ciervo y las mariposas juntos 5, tres cintas de poesía o tres azules 5, cinco cintas o cinco animales 5, diez cartas simples 1, y la copa de sake con la cortina de cerezo o la luna 5 cada uno; las cartas extra suman 1 cada una. Al formar o mejorar un yaku puedes parar y puntuarlo, o decir koi-koi y seguir: una puntuación de 7 o más se duplica, y un koi-koi del perdedor también duplica la puntuación del ganador. Si se acaban las cartas, puntúa el último que formó un yaku; si nadie lo hizo, la ronda es empate.",
-      "game_ui_rules": "Tu montón capturado está abajo y tu mano bajo el campo. Haz clic en una de tus cartas para jugarla; el robo del mazo se empareja automáticamente. Cuando formes un yaku, elige parar para asegurarlo o koi-koi para arriesgarlo por más.",
+      "game_logic_rules": "Una partida de BuildPlay dura una ronda. Si ya no tienes cartas en la mano y debes decidir sobre un yaku, solo puedes parar y puntuar. Cada jugador recibe ocho cartas, con ocho en el campo y el resto como mazo. En tu turno juega una carta: si el campo tiene cartas del mismo mes, las capturas todas con la tuya; si no, tu carta se une al campo. Luego roba la carta superior y emparéjala igual. Las cartas capturadas forman yaku: tres cartas brillantes 5 (cuatro 7 u 8, cinco 10), el jabalí, el ciervo y las mariposas juntos 5, tres cintas de poesía o tres azules 5, cinco cintas o cinco animales 5, diez cartas simples 1, y la copa de sake con la cortina de cerezo o la luna 5 cada uno; las cartas extra suman 1 cada una. Al formar o mejorar un yaku puedes parar y puntuarlo, o decir koi-koi y seguir: una puntuación de 7 o más se duplica, y un koi-koi del perdedor también duplica la puntuación del ganador. Si se acaban las cartas, puntúa el último que formó un yaku; si nadie lo hizo, la ronda es empate.",
+      "game_ui_rules": "Toca una carta de tu mano para jugarla. Los bordes dorados indican coincidencias de mes. Una carta sin pareja se queda en la mesa. El juego roba y empareja la siguiente carta automáticamente. Tras un yaku, Parar muestra los puntos que puedes cobrar.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Empareja meses para capturar cartas, forma un yaku y decide: parar o koi-koi."
@@ -2385,29 +2557,40 @@
         "draw": "Es un empate.",
         "koi_word": "¡koi-koi!",
         "months": "ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic",
-        "pile_line": "{name}: {n} cartas, {pts} pts",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
-        "stop_word": "parar y puntuar",
-        "title": "Koi-Koi",
         "waiting_for": "Esperando a {name}.",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno.",
+        "your_move": "Tu turno",
         "floor_label": "Mesa",
         "hand_label": "Tu mano",
         "stock": "Mazo · {count}",
         "kind_bright": "Brillante",
         "kind_animal": "Animal",
         "kind_ribbon": "Cinta",
-        "kind_junk": "Simple"
+        "kind_junk": "Simple",
+        "play_prompt": "El borde dorado indica el mismo mes.",
+        "yaku_choice": "Cobra tu yaku o arriésgalo con Koi-Koi.",
+        "last_hand_choice": "Jugaste tu última carta. Cobra tu yaku.",
+        "pile_points": "{count} cartas · {pts} pts de yaku",
+        "final_points": "{pts} puntos finales",
+        "card_name": "{month}, {kind}",
+        "capture_card": "Juega {card} y empareja {count} cartas de la mesa",
+        "leave_card": "Deja {card} en la mesa",
+        "played_card": "{name} jugó {card} · capturó {count}",
+        "drew_card": "Robó {card}",
+        "result_multiplier": "{base} × {multiplier} = {final} puntos",
+        "bank_points": "Parar y cobrar {pts} puntos",
+        "previous_table": "Cartas anteriores",
+        "next_table": "Más cartas de la mesa"
       }
     },
     "fr": {
       "display_name": "Koi-Koi",
       "short_description": "Koi-Koi : le jeu de hanafuda adoré à deux joueurs, où l'on apparie les cartes de fleurs et annonce ses yaku.",
-      "game_logic_rules": "Chaque joueur reçoit huit cartes, huit sont au champ et le reste forme la pioche. À votre tour, jouez une carte : si le champ contient des cartes du même mois, vous les capturez toutes avec la vôtre ; sinon votre carte rejoint le champ. Piochez ensuite la carte du dessus et appariez-la de même. Les cartes capturées forment des yaku : trois cartes lumineuses 5 (quatre 7 ou 8, cinq 10), le sanglier, le cerf et les papillons ensemble 5, trois rubans poésie ou trois bleus 5, cinq rubans ou cinq animaux 5, dix cartes simples 1, et la coupe de saké avec le rideau de cerisier ou la lune 5 chacun ; les cartes en plus ajoutent 1. Quand vous formez ou améliorez un yaku, vous pouvez stopper et le marquer, ou dire koi-koi et continuer : un score de 7 ou plus double, et un koi-koi du perdant double aussi le score du gagnant. Si les cartes s'épuisent, le dernier à avoir formé un yaku le marque ; si personne, la manche est nulle.",
-      "game_ui_rules": "Votre tas de captures est en bas et votre main sous le champ. Cliquez sur une de vos cartes pour la jouer ; la pioche s'apparie automatiquement. Quand vous formez un yaku, choisissez stop pour le garantir ou koi-koi pour le risquer.",
+      "game_logic_rules": "Un match BuildPlay dure une manche. Si votre main est vide et que vous devez décider quoi faire d’un yaku, vous pouvez seulement arrêter et marquer. Chaque joueur reçoit huit cartes, huit sont au champ et le reste forme la pioche. À votre tour, jouez une carte : si le champ contient des cartes du même mois, vous les capturez toutes avec la vôtre ; sinon votre carte rejoint le champ. Piochez ensuite la carte du dessus et appariez-la de même. Les cartes capturées forment des yaku : trois cartes lumineuses 5 (quatre 7 ou 8, cinq 10), le sanglier, le cerf et les papillons ensemble 5, trois rubans poésie ou trois bleus 5, cinq rubans ou cinq animaux 5, dix cartes simples 1, et la coupe de saké avec le rideau de cerisier ou la lune 5 chacun ; les cartes en plus ajoutent 1. Quand vous formez ou améliorez un yaku, vous pouvez stopper et le marquer, ou dire koi-koi et continuer : un score de 7 ou plus double, et un koi-koi du perdant double aussi le score du gagnant. Si les cartes s'épuisent, le dernier à avoir formé un yaku le marque ; si personne, la manche est nulle.",
+      "game_ui_rules": "Touchez une carte de votre main pour la jouer. Les bords dorés indiquent les mois identiques. Une carte sans correspondance reste sur la table. Le jeu pioche et associe la carte suivante automatiquement. Après un yaku, Arrêter indique les points à encaisser.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Appariez les mois pour capturer, formez un yaku, puis choisissez : stop ou koi-koi."
@@ -2416,29 +2599,40 @@
         "draw": "Match nul.",
         "koi_word": "koi-koi !",
         "months": "janv.|févr.|mars|avr.|mai|juin|juil.|août|sept.|oct.|nov.|déc.",
-        "pile_line": "{name} : {n} cartes, {pts} pts",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "stop_word": "stop et marquer",
-        "title": "Koi-Koi",
         "waiting_for": "En attente de {name}.",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer.",
+        "your_move": "À vous",
         "floor_label": "Table",
         "hand_label": "Votre main",
         "stock": "Pioche · {count}",
         "kind_bright": "Lumière",
         "kind_animal": "Animal",
         "kind_ribbon": "Ruban",
-        "kind_junk": "Simple"
+        "kind_junk": "Simple",
+        "play_prompt": "Le bord doré signale les mois identiques.",
+        "yaku_choice": "Encaissez le yaku ou tentez Koi-Koi.",
+        "last_hand_choice": "Dernière carte jouée. Encaissez le yaku.",
+        "pile_points": "{count} cartes · {pts} pts de yaku",
+        "final_points": "{pts} points finaux",
+        "card_name": "{month}, {kind}",
+        "capture_card": "Jouer {card} et associer {count} cartes de la table",
+        "leave_card": "Poser {card} sur la table",
+        "played_card": "{name} a joué {card} · {count} prises",
+        "drew_card": "Carte piochée : {card}",
+        "result_multiplier": "{base} × {multiplier} = {final} points",
+        "bank_points": "Arrêter et marquer {pts} points",
+        "previous_table": "Cartes précédentes",
+        "next_table": "Autres cartes de la table"
       }
     },
     "hi": {
       "display_name": "कोई-कोई",
       "short_description": "Koi-Koi: दो खिलाड़ियों का प्रिय हनाफ़ुदा खेल — फूलों वाले पत्ते मिलाएँ और अपने याकु पुकारें।",
-      "game_logic_rules": "दोनों खिलाड़ियों को आठ-आठ पत्ते मिलते हैं, आठ मैदान पर और बाकी ड्रॉ ढेर में। अपनी बारी पर एक पत्ता खेलें: यदि मैदान पर उसी महीने के पत्ते हों, तो आप अपने पत्ते के साथ वे सब जीत लेते हैं; वरना आपका पत्ता मैदान में जुड़ जाता है। फिर ऊपर का पत्ता खींचकर उसी तरह मिलाएँ। जीते पत्ते याकु बनाते हैं: तीन चमकीले पत्ते 5 (चार 7 या 8, पाँच 10), सूअर, हिरण और तितलियाँ एक साथ 5, तीन कविता या तीन नीले फीते 5, कोई भी पाँच फीते या पाँच जानवर 5, दस सादे पत्ते 1, और साके प्याला चेरी पर्दे या चाँद के साथ 5-5; अतिरिक्त पत्ते 1-1 जोड़ते हैं। याकु बनाने या बढ़ाने पर आप रुककर अंक ले सकते हैं, या कोई-कोई कहकर खेल जारी रख सकते हैं — 7 या अधिक अंक दोगुने होते हैं, और हारने वाले का कोई-कोई भी विजेता के अंक दोगुना करता है। पत्ते खत्म होने पर अंतिम याकु बनाने वाला अंक पाता है; किसी ने न बनाया हो तो ड्रॉ।",
-      "game_ui_rules": "आपका जीता ढेर नीचे है और आपका हाथ मैदान के नीचे। खेलने के लिए अपने किसी पत्ते पर क्लिक करें; ढेर से खींचा पत्ता अपने आप मिल जाता है। याकु बनने पर अंक सुरक्षित करने के लिए रुकें या और के लिए कोई-कोई कहें।",
+      "game_logic_rules": "BuildPlay का मैच एक राउंड का होता है। अगर याकु का फैसला करते समय हाथ खाली है, तो आप केवल रुककर अंक ले सकते हैं। दोनों खिलाड़ियों को आठ-आठ पत्ते मिलते हैं, आठ मैदान पर और बाकी ड्रॉ ढेर में। अपनी बारी पर एक पत्ता खेलें: यदि मैदान पर उसी महीने के पत्ते हों, तो आप अपने पत्ते के साथ वे सब जीत लेते हैं; वरना आपका पत्ता मैदान में जुड़ जाता है। फिर ऊपर का पत्ता खींचकर उसी तरह मिलाएँ। जीते पत्ते याकु बनाते हैं: तीन चमकीले पत्ते 5 (चार 7 या 8, पाँच 10), सूअर, हिरण और तितलियाँ एक साथ 5, तीन कविता या तीन नीले फीते 5, कोई भी पाँच फीते या पाँच जानवर 5, दस सादे पत्ते 1, और साके प्याला चेरी पर्दे या चाँद के साथ 5-5; अतिरिक्त पत्ते 1-1 जोड़ते हैं। याकु बनाने या बढ़ाने पर आप रुककर अंक ले सकते हैं, या कोई-कोई कहकर खेल जारी रख सकते हैं — 7 या अधिक अंक दोगुने होते हैं, और हारने वाले का कोई-कोई भी विजेता के अंक दोगुना करता है। पत्ते खत्म होने पर अंतिम याकु बनाने वाला अंक पाता है; किसी ने न बनाया हो तो ड्रॉ।",
+      "game_ui_rules": "हाथ का पत्ता खेलने के लिए उस पर टैप करें। सुनहरी किनारी समान महीने दिखाती है। बिना मेल का पत्ता मेज़ पर रहता है। खेल अगला पत्ता अपने आप खींचकर मिलाता है। याकु बनने पर रुकने का बटन बताता है कि कितने अंक मिलेंगे।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "महीने मिलाकर पत्ते जीतें, याकु बनाएँ, फिर तय करें: रुकें या कोई-कोई।"
@@ -2447,29 +2641,40 @@
         "draw": "यह बराबरी है।",
         "koi_word": "कोई-कोई!",
         "months": "जन|फ़र|मार्च|अप्रै|मई|जून|जुला|अग|सित|अक्टू|नव|दिस",
-        "pile_line": "{name}: {n} पत्ते, {pts} अंक",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "stop_word": "रुककर अंक लें",
-        "title": "कोई-कोई",
         "waiting_for": "{name} की प्रतीक्षा है।",
         "wins": "{name} जीता!",
-        "your_move": "आपकी बारी।",
+        "your_move": "आपकी बारी",
         "floor_label": "टेबल",
         "hand_label": "आपके पत्ते",
         "stock": "गड्डी · {count}",
         "kind_bright": "चमकदार",
         "kind_animal": "जानवर",
         "kind_ribbon": "फ़ीता",
-        "kind_junk": "सादा"
+        "kind_junk": "सादा",
+        "play_prompt": "सुनहरी किनारी समान महीने दिखाती है।",
+        "yaku_choice": "याकु के अंक लें या कोई-कोई का जोखिम लें।",
+        "last_hand_choice": "आखिरी पत्ता खेला। याकु के अंक लें।",
+        "pile_points": "{count} पत्ते · {pts} याकु अंक",
+        "final_points": "अंतिम अंक {pts}",
+        "card_name": "{month}, {kind}",
+        "capture_card": "{card} खेलें और मेज़ के {count} पत्ते मिलाएँ",
+        "leave_card": "{card} मेज़ पर रखें",
+        "played_card": "{name} ने {card} खेला · {count} पत्ते लिए",
+        "drew_card": "खींचा: {card}",
+        "result_multiplier": "{base} × {multiplier} = {final} अंक",
+        "bank_points": "रुकें और {pts} अंक लें",
+        "previous_table": "मेज़ के पिछले पत्ते",
+        "next_table": "मेज़ के और पत्ते"
       }
     },
     "pt": {
       "display_name": "Koi-Koi",
       "short_description": "Koi-Koi: o adorado jogo de hanafuda para dois jogadores, de combinar cartas de flores e anunciar seus yaku.",
-      "game_logic_rules": "Cada jogador recebe oito cartas, com oito no campo e o resto como monte. Na sua vez, jogue uma carta: se o campo tiver cartas do mesmo mês, você captura todas com a sua; senão, sua carta entra no campo. Depois compre a carta do topo e combine da mesma forma. As cartas capturadas formam yaku: três cartas brilhantes 5 (quatro 7 ou 8, cinco 10), o javali, o veado e as borboletas juntos 5, três fitas de poesia ou três azuis 5, cinco fitas ou cinco animais 5, dez cartas simples 1, e a taça de saquê com a cortina de cerejeira ou a lua 5 cada; cartas extras valem 1 cada. Ao formar ou melhorar um yaku, você pode parar e pontuar, ou dizer koi-koi e continuar — 7 pontos ou mais dobram, e um koi-koi do perdedor também dobra os pontos do vencedor. Se as cartas acabarem, pontua o último a formar um yaku; se ninguém formou, a rodada empata.",
-      "game_ui_rules": "Sua pilha capturada fica embaixo e sua mão abaixo do campo. Clique em uma carta sua para jogá-la; a compra do monte combina automaticamente. Ao formar um yaku, escolha parar para garantir ou koi-koi para arriscar por mais.",
+      "game_logic_rules": "Uma partida no BuildPlay dura uma ronda. Se tiveres de decidir sobre um yaku com a mão vazia, só podes parar e pontuar. Cada jogador recebe oito cartas, com oito no campo e o resto como monte. Na sua vez, jogue uma carta: se o campo tiver cartas do mesmo mês, você captura todas com a sua; senão, sua carta entra no campo. Depois compre a carta do topo e combine da mesma forma. As cartas capturadas formam yaku: três cartas brilhantes 5 (quatro 7 ou 8, cinco 10), o javali, o veado e as borboletas juntos 5, três fitas de poesia ou três azuis 5, cinco fitas ou cinco animais 5, dez cartas simples 1, e a taça de saquê com a cortina de cerejeira ou a lua 5 cada; cartas extras valem 1 cada. Ao formar ou melhorar um yaku, você pode parar e pontuar, ou dizer koi-koi e continuar — 7 pontos ou mais dobram, e um koi-koi do perdedor também dobra os pontos do vencedor. Se as cartas acabarem, pontua o último a formar um yaku; se ninguém formou, a rodada empata.",
+      "game_ui_rules": "Toca numa carta da tua mão para a jogar. Os contornos dourados assinalam cartas do mesmo mês. Uma carta sem par fica na mesa. O jogo compra e emparelha automaticamente a carta seguinte. Após um yaku, Parar mostra os pontos que podes marcar.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "Combine meses para capturar cartas, forme um yaku e decida: parar ou koi-koi."
@@ -2478,29 +2683,40 @@
         "draw": "É um empate.",
         "koi_word": "koi-koi!",
         "months": "jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez",
-        "pile_line": "{name}: {n} cartas, {pts} pts",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "stop_word": "parar e pontuar",
-        "title": "Koi-Koi",
         "waiting_for": "Aguardando {name}.",
         "wins": "{name} vence!",
-        "your_move": "Sua vez.",
+        "your_move": "A tua vez",
         "floor_label": "Mesa",
         "hand_label": "Sua mão",
         "stock": "Monte · {count}",
         "kind_bright": "Brilhante",
         "kind_animal": "Animal",
         "kind_ribbon": "Fita",
-        "kind_junk": "Simples"
+        "kind_junk": "Simples",
+        "play_prompt": "O contorno dourado assinala o mesmo mês.",
+        "yaku_choice": "Marca o yaku ou arrisca com Koi-Koi.",
+        "last_hand_choice": "Jogaste a última carta. Marca o teu yaku.",
+        "pile_points": "{count} cartas · {pts} pts de yaku",
+        "final_points": "{pts} pontos finais",
+        "card_name": "{month}, {kind}",
+        "capture_card": "Jogar {card} e emparelhar {count} cartas da mesa",
+        "leave_card": "Colocar {card} na mesa",
+        "played_card": "{name} jogou {card} · capturou {count}",
+        "drew_card": "Comprou {card}",
+        "result_multiplier": "{base} × {multiplier} = {final} pontos",
+        "bank_points": "Parar e marcar {pts} pontos",
+        "previous_table": "Cartas anteriores",
+        "next_table": "Mais cartas da mesa"
       }
     },
     "zh": {
       "display_name": "花牌来来",
       "short_description": "Koi-Koi：深受喜爱的双人花札游戏，配对花牌并喊出役牌组合。",
-      "game_logic_rules": "两名玩家各得八张牌，场上八张，其余为牌堆。轮到你时打出一张牌：若场上有同月的牌，你用这张牌捕获全部同月牌；否则这张牌留在场上。然后抽牌堆顶的一张，同样配对。捕获的牌组成役牌：三张光牌 5 分（四张 7 或 8 分，五张 10 分），猪、鹿、蝶齐全 5 分，三张短册诗句或三张青短 5 分，任意五张短册或五张种牌 5 分，十张素牌 1 分，酒杯配樱帘或月亮各 5 分；超出组合的牌每张加 1 分。形成或提升役牌时，你可以停牌计分，或喊 koi-koi 继续——7 分以上翻倍，最终输家喊过 koi-koi 也会让赢家分数翻倍。若牌打完，最后形成役牌者计分；无人形成则平局。",
-      "game_ui_rules": "你捕获的牌在下方，手牌在场地下方。点击一张手牌打出；从牌堆抽的牌会自动配对。形成役牌时，选择停牌锁定分数，或喊 koi-koi 冒险争取更多。",
+      "game_logic_rules": "BuildPlay 的一场比赛只有一局。若手牌已用完且需要决定是否为役计分，只能收手计分。 两名玩家各得八张牌，场上八张，其余为牌堆。轮到你时打出一张牌：若场上有同月的牌，你用这张牌捕获全部同月牌；否则这张牌留在场上。然后抽牌堆顶的一张，同样配对。捕获的牌组成役牌：三张光牌 5 分（四张 7 或 8 分，五张 10 分），猪、鹿、蝶齐全 5 分，三张短册诗句或三张青短 5 分，任意五张短册或五张种牌 5 分，十张素牌 1 分，酒杯配樱帘或月亮各 5 分；超出组合的牌每张加 1 分。形成或提升役牌时，你可以停牌计分，或喊 koi-koi 继续——7 分以上翻倍，最终输家喊过 koi-koi 也会让赢家分数翻倍。若牌打完，最后形成役牌者计分；无人形成则平局。",
+      "game_ui_rules": "点击手牌打出。金色边框标记同月的牌。无法配对的牌留在桌上。游戏会自动摸下一张牌并进行配对。组成役后，收手按钮会显示可获得的分数。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Match months to capture cards, build a yaku, then decide: stop or koi-koi.": "配对同月牌来捕获，组成役牌后决定：停牌还是 koi-koi。"
@@ -2509,22 +2725,33 @@
         "draw": "平局。",
         "koi_word": "继续！",
         "months": "1月|2月|3月|4月|5月|6月|7月|8月|9月|10月|11月|12月",
-        "pile_line": "{name}：{n} 张，{pts} 分",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
-        "stop_word": "停牌计分",
-        "title": "花牌来来",
         "waiting_for": "等待{name}。",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了。",
+        "your_move": "轮到你了",
         "floor_label": "场上",
         "hand_label": "你的手牌",
         "stock": "牌库 · {count}",
         "kind_bright": "光牌",
         "kind_animal": "种牌",
         "kind_ribbon": "短册",
-        "kind_junk": "皮牌"
+        "kind_junk": "皮牌",
+        "play_prompt": "金色边框标记同月的牌。",
+        "yaku_choice": "可为役计分，或喊“来来”继续冒险。",
+        "last_hand_choice": "手牌已打完。请为役计分。",
+        "pile_points": "{count} 张牌 · 役值 {pts} 分",
+        "final_points": "最终 {pts} 分",
+        "card_name": "{month}，{kind}",
+        "capture_card": "打出{card}，配对桌上的 {count} 张牌",
+        "leave_card": "将{card}打到桌上",
+        "played_card": "{name}打出{card}，收取 {count} 张牌",
+        "drew_card": "摸到{card}",
+        "result_multiplier": "{base} × {multiplier} = {final} 分",
+        "bank_points": "收手，获得 {pts} 分",
+        "previous_table": "上一页桌牌",
+        "next_table": "更多桌牌"
       }
     }
   },
@@ -2533,8 +2760,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 680,
-      "height": 754
+      "width": 396,
+      "height": 505
     },
     "boards": [
       {
@@ -2542,104 +2769,73 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 680,
-        "height": 754,
-        "color": "#42404e",
-        "line_color": "#42404e"
+        "width": 396,
+        "height": 505,
+        "color": "#252635",
+        "line_color": "#252635"
       },
       {
         "id": "table",
         "kind": "zone",
-        "x": 13,
-        "y": 139,
-        "width": 654,
-        "height": 355,
-        "color": "#605668",
-        "line_color": "#a39375"
+        "x": 9,
+        "y": 199,
+        "width": 378,
+        "height": 148,
+        "color": "#37384a",
+        "line_color": "#535368"
       }
     ],
     "piece_types": {
-      "plain": {
-        "shape": "rect",
-        "width": 55,
-        "height": 65,
-        "color": "#f3e6cc",
-        "font_size": 24,
-        "text_color": "#2c3544"
-      },
-      "red": {
-        "shape": "rect",
-        "width": 55,
-        "height": 65,
-        "color": "#f3e6cc",
-        "font_size": 24,
-        "text_color": "#a74659"
-      },
-      "build": {
-        "shape": "rect",
-        "width": 55,
-        "height": 65,
-        "color": "#aacdc9",
-        "font_size": 24,
-        "text_color": "#2c3544"
-      },
       "bright": {
         "shape": "rect",
-        "width": 57,
-        "height": 65,
+        "width": 52,
+        "height": 48,
         "color": "#efd391",
-        "font_size": 21,
+        "font_size": 23,
         "text_color": "#2c3544"
       },
       "animal": {
         "shape": "rect",
-        "width": 57,
-        "height": 65,
+        "width": 52,
+        "height": 48,
         "color": "#a8c9b1",
-        "font_size": 21,
+        "font_size": 23,
         "text_color": "#2c3544"
       },
       "ribbon": {
         "shape": "rect",
-        "width": 57,
-        "height": 65,
+        "width": 52,
+        "height": 48,
         "color": "#e3ada9",
-        "font_size": 21,
+        "font_size": 23,
         "text_color": "#2c3544"
       },
       "junk": {
         "shape": "rect",
-        "width": 57,
-        "height": 65,
+        "width": 52,
+        "height": 48,
         "color": "#dbcabf",
-        "font_size": 21,
+        "font_size": 23,
         "text_color": "#2c3544"
       },
       "available": {
         "shape": "rect",
-        "width": 63,
-        "height": 70,
-        "color": "#83b6aa",
-        "font_size": 20,
-        "text_color": "#2c3544"
+        "width": 58,
+        "height": 54,
+        "color": "#9fbdc4"
       },
-      "selected": {
+      "match": {
         "shape": "rect",
-        "width": 66,
-        "height": 74,
-        "color": "#ffe19e",
-        "font_size": 20,
-        "text_color": "#2c3544"
+        "width": 58,
+        "height": 54,
+        "color": "#ffd671"
       }
     },
     "strings": {
-      "title": "Koi-Koi",
       "months": "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec",
       "koi_word": "koi-koi!",
-      "stop_word": "stop and score",
-      "pile_line": "{name}: {n} cards, {pts} pts",
       "draw": "It's a draw.",
-      "your_move": "Your move.",
+      "your_move": "Your turn",
       "waiting_for": "Waiting for {name}.",
       "wins": "{name} wins!",
       "server_the_game_is_over": "the game is over",
@@ -2651,8 +2847,22 @@
       "kind_bright": "Bright",
       "kind_animal": "Animal",
       "kind_ribbon": "Ribbon",
-      "kind_junk": "Plain"
+      "kind_junk": "Plain",
+      "play_prompt": "Gold edges mark month matches.",
+      "yaku_choice": "Bank your yaku or risk it with Koi-Koi.",
+      "last_hand_choice": "Last card played. Bank your yaku.",
+      "pile_points": "{count} cards · {pts} yaku pts",
+      "final_points": "{pts} final points",
+      "card_name": "{month}, {kind}",
+      "capture_card": "Play {card} and match {count} table cards",
+      "leave_card": "Play {card} onto the table",
+      "played_card": "{name} played {card} · captured {count}",
+      "drew_card": "Drew {card}",
+      "result_multiplier": "{base} × {multiplier} = {final} points",
+      "bank_points": "Stop · bank {pts} points",
+      "previous_table": "Previous table cards",
+      "next_table": "More table cards"
     },
-    "ui_code": "const BOARD = {\"kind\": \"koi_koi\", \"kinds\": [3, 1, 0, 0, 2, 1, 0, 0, 3, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 1, 0, 3, 0, 0, 0]};\nconst WORDS = {\"title\": \"Koi-Koi\", \"months\": \"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec\", \"koi_word\": \"koi-koi!\", \"stop_word\": \"stop and score\", \"pile_line\": \"{name}: {n} cards, {pts} pts\", \"draw\": \"It's a draw.\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"floor_label\": \"Table\", \"hand_label\": \"Your hand\", \"stock\": \"Stock · {count}\", \"kind_bright\": \"Bright\", \"kind_animal\": \"Animal\", \"kind_ribbon\": \"Ribbon\", \"kind_junk\": \"Plain\"};\n\nconst FRENCH = {C:'♣',D:'♦',H:'♥',S:'♠'};\nconst TYPES = ['junk','ribbon','animal','bright'];\nconst FLOWERS = ['❋','✾','❀','❧','✿','❁','◇','✦','✽','❉','☂','✵'];\nconst KIND_MARK = {bright:'●',animal:'◆',ribbon:'▰',junk:'·'};\nconst KOREAN = {B:'bright',A:'animal',R:'ribbon',P:'junk'};\n\nfunction renderFishing({v,t,label,card,button,target,active,actor,tap,local,names}) {\n  const table=v.table;\n  const hand=v.hand;\n  const face=value=>value.slice(0,-1)+FRENCH[value[value.length - 1]];\n  const maxPage=Math.max(0,Math.ceil(table.length/14)-1);\n  if(tap==='fish_previous')local.page=Math.max(0,local.page-1);\n  if(tap==='fish_next')local.page=Math.min(maxPage,local.page+1);\n  const picked=/^fish_hand_(\\w+)$/.exec(tap)?.[1];\n  if(active&&picked&&hand.includes(picked)){\n    local.card=local.card===picked?null:picked;\n    local.cards=[];\n    local.builds=[];\n  }\n  if(tap==='fish_clear'){\n    local.card=null;\n    local.cards=[];\n    local.builds=[];\n  }\n  const loose=/^fish_loose_(\\w+)$/.exec(tap)?.[1];\n  const build=/^fish_build_(\\d+)$/.exec(tap)?.[1];\n  if(active&&local.card&&loose&&table.some(item=>item.card===loose)){\n    local.cards=local.cards.includes(loose)?local.cards.filter(value=>value!==loose):[...local.cards,loose];\n  }\n  if(active&&local.card&&build&&table.some(item=>item.build===+build)){\n    local.builds=local.builds.includes(+build)?local.builds.filter(value=>value!==+build):[...local.builds,+build];\n  }\n  label('floor',t('table_label'),24,146,22);\n  label('stock',t('stock',{count:v.stock_count}),464,148,18);\n  label('captures',t('captured',{mine:v.captured_counts[0],theirs:v.captured_counts[1]}),24,99,16);\n  label('sweeps',t('sweeps',{mine:v.sweeps[0],theirs:v.sweeps[1]}),324,99,16);\n  const lo=local.page*14;\n  table.slice(lo,lo+14).forEach((item,i)=>{\n    const x=53+i%7*91,y=240+Math.floor(i/7)*110;\n    const isLoose=item.card!=null,id=isLoose?'fish_loose_'+item.card:'fish_build_'+item.build;\n    const enabled=active&&local.card;\n    const selected=isLoose?local.cards.includes(item.card):local.builds.includes(item.build);\n    const text=isLoose?face(item.card):item.value+(item.multiple?'×':'');\n    card(id,text,x,y,isLoose?/[♥♦]/.test(text)?'red':'plain':'build',selected,enabled);\n    const title=isLoose?text:t(item.multiple?'build_label_multiple':'build_label',{name:names[item.last],value:item.value});\n    if(enabled)target(id,x,y,62,72,title);\n    if(!isLoose){\n      const shown=item.cards.map(face);\n      label('build_contents_'+item.build,shown.slice(0,4).join(' ')+(shown.length>4?' +' +(shown.length-4):''),x-29,y+39,12);\n    }\n  });\n  if(local.page>0)button('fish_previous','‹');\n  if(local.page<maxPage)button('fish_next','›');\n  if(hand.length)label('hand',t('hand_label'),24,436,22);\n  hand.forEach((value,i)=>{\n    const x=60+i*95,y=526;\n    const text=face(value),id='fish_hand_'+value;\n    card(id,text,x,y,/[♥♦]/.test(text)?'red':'plain',local.card===value,active);\n    if(active)target(id,x,y,62,72,t('play_card',{card:text}));\n  });\n  if(v.scores){\n    label('final',t('final_score',{mine:v.scores.points[0],theirs:v.scores.points[1]}),24,603,19);\n  }\n  if(!active||!local.card)return;\n  const hands=[[],[]];\n  hands[actor]=hand;\n  const context={phase:v.phase,to_move:actor,table,hands};\n  const cards=local.cards.length?{cards:local.cards}:{};\n  const builds=local.builds.length?{builds:local.builds}:{};\n  const emit=(id,caption,move)=>{\n    if(checkMove(context,actor,move)===null)button(id,caption,move);\n  };\n  emit('fish_capture',t('capture_button'),{action:'capture',card:local.card,...cards,...builds});\n  if(!local.cards.length&&!local.builds.length)emit('fish_trail',t('trail_button'),{action:'trail',card:local.card});\n  if(local.builds.length<=1){\n    const targetBuild=local.builds.length?{build:local.builds[0]}:{};\n    for(let value=2;value<=10;value++){\n      const caption=t('build_button')+' · '+value;\n      emit('fish_make_'+value,caption,{action:'build',card:local.card,value,...cards,...targetBuild});\n    }\n  }\n  button('fish_clear',t('cancel_button'));\n}\n\nfunction renderFlowers({v,state,t,label,card,button,target,active,tap,local,names,actor}) {\n  const koi=BOARD.kind==='koi_koi';\n  const floor=koi?v.field:v.floor;\n  const hand=koi?v.your_hand:v.hand;\n  const moves=active?(koi?v.options:v.board_choices):[];\n  const month=value=>koi?Math.floor(value/4)+1:parseInt(value,10);\n  const category=value=>koi?TYPES[BOARD.kinds[value]]:KOREAN[value.replace(/^[0-9]+/,'')[0]];\n  const monthName=i=>koi?t('months').split('|')[i-1]:t('month_'+i);\n  const face=value=>{\n    const group=category(value), n=month(value);\n    return FLOWERS[n-1]+' '+n+(group==='junk'?'':' '+KIND_MARK[group]);\n  };\n  const description=value=>monthName(month(value))+' · '+t('kind_'+category(value));\n  const handOptions=value=>moves.filter(m=>m.card===value);\n  const pick=/^flower_hand_(\\w+)$/.exec(tap)?.[1];\n  if(active&&pick!=null){\n    const value=koi?+pick:pick;\n    if(hand.includes(value)&&handOptions(value).length>1)local.card=local.card===value?null:value;\n  }\n  const current=handOptions(local.card);\n  const resolutions=moves.filter(m=>m.action==='resolve');\n  const info=koi?v.points:v.scores;\n  const capture=koi?v.piles:v.captured;\n  const shown=state.status==='over'&&koi?v.scores:info;\n  for(const [i,pile] of capture.entries()){\n    const x=24+i*327;\n    label('player_'+i,t('pile_line',{name:names[i],n:pile.length,pts:shown[i]}),x,101,17,i===actor?'#ffe39f':'#fff0d8');\n    TYPES.forEach((kind,j)=>{\n      const n=pile.filter(c=>category(c)===kind).length;\n      label('count_'+i+'_'+j,KIND_MARK[kind]+' '+n,x+j*72,132,17);\n    });\n  }\n  if(!koi){\n    label('stock',t('stock',{count:v.stock_count}),493,168,17);\n    if(v.shakes.some(set=>set.length)||v.go_count.some(n=>n))label('goes',t('goes_line',{mine:v.go_count[0],theirs:v.go_count[1]}),24,169,17);\n  }else label('stock',t('stock',{count:v.deck_count}),493,168,17);\n  label('floor',t('floor_label'),24,200,21);\n  const depict=(id,value,x,y,move,selected=false,enabled=false)=>{\n    const actionable=Boolean(move||enabled);\n    card(id,face(value),x,y,category(value),selected,actionable);\n    if(actionable)target(id,x,y,68,72,description(value),move);\n  };\n  const pageSize=24;\n  const maxPage=Math.max(0,Math.ceil(floor.length/pageSize)-1);\n  if(tap==='flower_previous')local.page=Math.max(0,local.page-1);\n  if(tap==='flower_next')local.page=Math.min(maxPage,local.page+1);\n  if(local.page)button('flower_previous','‹');\n  if(local.page<maxPage)button('flower_next','›');\n  floor.slice(local.page*pageSize,(local.page+1)*pageSize).forEach((value,i)=>{\n    const x=55+i%8*81,y=290+Math.floor(i/8)*86;\n    const move=current.find(m=>m.take===value)??resolutions.find(m=>m.take===value);\n    depict('flower_take_'+value,value,x,y,move);\n  });\n  if(!koi&&v.flipped){\n    label('flip_caption',t('flipped_label'),24,506,17);\n    depict('flipped',v.flipped,55,580,null);\n  }\n  if(hand.length)label('hand',t('hand_label'),v.flipped?156:24,557,20);\n  hand.forEach((value,i)=>{\n    const count=hand.length>8?10:8;\n    const offset=v.flipped?156:23;\n    const span=v.flipped?490:629;\n    const x=offset+32+i%count*Math.min(79,span/count);\n    const y=633+Math.floor(i/count)*78;\n    const options=handOptions(value);\n    depict('flower_hand_'+value,value,x,y,options.length===1?options[0]:null,\n      local.card===value,options.length>1);\n  });\n  if(!active)return;\n  if(current.length>1)label('hint',t('pair_hint',{month:monthName(month(local.card))}),25,713,17);\n  for(const m of moves){\n    if(m.card!=null||m.take!=null)continue;\n    const action=m.action??(m.koi?'koi':'stop');\n    const key=koi?action==='koi'?'koi_word':'stop_word':\n      action==='resolve'?'continue_button':action+'_button';\n    const id=m.month!=null?action+'_'+m.month:action;\n    button(id,t(key,{month:m.month==null?'':monthName(m.month)}),m);\n  }\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,13).join(''));\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,card:null,cards:[],builds:[],page:0};\n    const scene={pieces:[],labels:[],controls:[],targets:[]},choices=new Map();\n    const label=(id,text,x,y,font_size=18,color='#f8ebd6')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,board:'main',position:{x,y},actions:[]});\n    const card=(id,text,x,y,type,selected=false,enabled=false)=>{\n      if(selected||enabled)piece('glow_'+id,selected?'selected':'available',x,y);\n      piece('card_'+id,type,x,y,text);\n    };\n    const target=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)choices.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)choices.set(id,move);\n    };\n    const koi=BOARD.kind==='koi_koi';\n    const status=state.status==='over'?(v.winner!=null&&v.winner>=0?t('wins',{name:names[v.winner]}):\n      t(BOARD.kind==='go_stop'?'drawn':'draw')):active?t('your_move',{name:names[turn]}):\n      t('waiting_for',{name:names[turn],names:names[turn]});\n    label('title',t('title'),24,14,35);\n    label('status',status,24,58,21,'#f5d292');\n    (BOARD.kind==='casino'?renderFishing:renderFlowers)({v,state,t,actor,active,tap,local,names,label,piece,card,target,button});\n    const move=active?choices.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const CARD_KINDS = [3, 1, 0, 0, 2, 1, 0, 0, 3, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 0, 0, 2, 1, 0, 0, 2, 1, 0, 0, 3, 2, 1, 0, 3, 0, 0, 0];\nconst WORDS = {\"draw\": \"It's a draw.\", \"floor_label\": \"Table\", \"hand_label\": \"Your hand\", \"kind_animal\": \"Animal\", \"kind_bright\": \"Bright\", \"kind_junk\": \"Plain\", \"kind_ribbon\": \"Ribbon\", \"koi_word\": \"koi-koi!\", \"months\": \"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"stock\": \"Stock · {count}\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"your_move\": \"Your turn\", \"play_prompt\": \"Gold edges mark month matches.\", \"yaku_choice\": \"Bank your yaku or risk it with Koi-Koi.\", \"last_hand_choice\": \"Last card played. Bank your yaku.\", \"pile_points\": \"{count} cards · {pts} yaku pts\", \"final_points\": \"{pts} final points\", \"card_name\": \"{month}, {kind}\", \"capture_card\": \"Play {card} and match {count} table cards\", \"leave_card\": \"Play {card} onto the table\", \"played_card\": \"{name} played {card} · captured {count}\", \"drew_card\": \"Drew {card}\", \"result_multiplier\": \"{base} × {multiplier} = {final} points\", \"bank_points\": \"Stop · bank {pts} points\", \"previous_table\": \"Previous table cards\", \"next_table\": \"More table cards\"};\nconst TYPES = ['junk', 'ribbon', 'animal', 'bright'];\nconst MARKS = ['·', '▰', '◆', '●'];\nconst month = card => Math.floor(card / 4);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const { view, players, status } = state;\n    const actor = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = status === 'over' || view.over;\n    const active = !over && status === 'ongoing' && !state.replay && actor != null && actor === turn;\n    const moves = active ? view.options : [];\n    const plays = new Map(moves.filter(move => move.card != null).map(move => [move.card, move]));\n    const canStop = moves.some(move => move.stop);\n    const canContinue = moves.some(move => move.koi);\n    const strings = { ...WORDS, ...state.strings };\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const names = players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const months = strings.months.split('|');\n    const tap = event?.type === 'tap' ? event.id : '';\n    const pageSize = 12;\n    const lastPage = Math.max(0, Math.ceil(view.field.length / pageSize) - 1);\n    const key = state.move_count + ':' + actor;\n    let page = previous?.key === key ? previous.page : 0;\n    if (tap === 'table_previous') page--;\n    if (tap === 'table_next') page++;\n    page = Math.max(0, Math.min(lastPage, page));\n\n    const scene = { pieces: [], labels: [], controls: [], targets: [] };\n    const actions = new Map();\n    const label = (id, text, x, y, font_size = 16, color = '#f6eddf') =>\n      scene.labels.push({ id, text, x, y, font_size, color });\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({ id, type, text, aria_label, board: 'main', position: { x, y }, actions: [] });\n    const card = (id, value, x, y, matchCount, move) => {\n      const kind = CARD_KINDS[value];\n      const description = t('card_name', { month: months[month(value)], kind: t('kind_' + TYPES[kind]) });\n      const aria = move ? t(matchCount ? 'capture_card' : 'leave_card', { card: description, count: matchCount }) : description;\n      if (matchCount || move) piece('edge_' + id, matchCount ? 'match' : 'available', x, y);\n      piece('card_' + id, TYPES[kind], x, y, (month(value) + 1) + ' ' + MARKS[kind], description);\n      if (move) {\n        scene.targets.push({\n          id, board: 'main', position: { x, y }, aria_label: aria, color: '#00000000',\n          hit_area: { x: -29, y: -28, width: 58, height: 56 },\n        });\n        actions.set(id, move);\n      }\n    };\n    const button = (id, label, move) => {\n      scene.controls.push({ id, label, kind: 'button' });\n      if (move) actions.set(id, move);\n    };\n\n    if (over) {\n      label('status', view.winner == null ? t('draw') : t('wins', { name: names[view.winner] }), 14, 12, 26, '#ffe1a0');\n    } else {\n      label('status', active ? t('your_move') : t('waiting_for', { name: names[turn] ?? '—' }), 14, 12, 23, '#ffe1a0');\n      if (active) {\n        const prompt = canStop ? (canContinue ? 'yaku_choice' : 'last_hand_choice') : 'play_prompt';\n        label('prompt', t(prompt), 14, 44, 15);\n      }\n    }\n\n    for (const [i, pile] of view.piles.entries()) {\n      const x = 14 + i * 198;\n      label('seat_' + i, names[i], x, 76, 17, !over && i === turn ? '#ffe1a0' : '#f6eddf');\n      label('score_' + i, t(over ? 'final_points' : 'pile_points', { count: pile.length, pts: over ? view.scores[i] : view.points[i] }), x, 101, 15);\n      if (view.kois[i]) label('koi_' + i, t('koi_word'), x, 124, 15, '#ffe1a0');\n    }\n\n    if (view.last_play) {\n      const last = view.last_play;\n      const who = names[last.seat];\n      label('last_play', t('played_card', {\n        name: who, card: months[month(last.card)], count: last.captured,\n      }), 14, 151, 15);\n      if (last.draw != null) label('last_draw', t('drew_card', { card: months[month(last.draw)] }), 14, 173, 15);\n    }\n\n    if (over) {\n      if (view.winner != null) {\n        const base = view.points[view.winner];\n        const final = view.scores[view.winner];\n        if (base && final > base) label('result_multiplier', t('result_multiplier', { base, multiplier: final / base, final }), 14, 213, 19);\n      }\n    } else {\n      label('floor', t('floor_label'), 14, 207, 17);\n      if (lastPage) label('page', (page + 1) + ' / ' + (lastPage + 1), 171, 207, 16);\n      label('stock', t('stock', { count: view.deck_count }), 260, 207, 16);\n\n      const matchingMonths = new Set([...plays.keys()].map(month));\n      const fieldCounts = new Map();\n      for (const value of view.field) {\n        const m = month(value);\n        fieldCounts.set(m, (fieldCounts.get(m) ?? 0) + 1);\n      }\n      view.field.slice(page * pageSize, (page + 1) * pageSize).forEach((value, i) => {\n        card('table_' + value, value, 42 + (i % 6) * 62, 261 + Math.floor(i / 6) * 58, matchingMonths.has(month(value)));\n      });\n      if (view.your_hand.length) {\n        label('hand', t('hand_label'), 14, 357, 17);\n        view.your_hand.forEach((value, i) => {\n          const move = plays.get(value);\n          card('hand_' + value, value, 51 + (i % 4) * 98, 410 + Math.floor(i / 4) * 63,\n            move ? (fieldCounts.get(month(value)) ?? 0) : 0, move);\n        });\n      }\n      if (canStop) {\n        const base = view.points[actor];\n        const pts = base * (base >= 7 ? 2 : 1) * (view.kois[1 - actor] ? 2 : 1);\n        button('stop', t('bank_points', { pts }), { stop: true });\n      }\n      if (canContinue) button('koi', t('koi_word'), { koi: true });\n      if (page > 0) button('table_previous', t('previous_table'));\n      if (page < lastPage) button('table_next', t('next_table'));\n    }\n    const move = actions.get(tap);\n    return { scene, local_state: { key, page }, ...(move ? { make_move: move } : {}) };\n  },\n};\n"
   }
 }
