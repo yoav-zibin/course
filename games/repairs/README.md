@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Auction Bridge v2
+
+Export [pinned v1](https://buildplay.fun/games/f4336532-0f09-446e-80b6-6a2dbca66b34/versions/1)
+as `ui.js`, `presentation.json` with the remaining portable UI fields,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Use sorted two-space UTF-8 JSON and a final LF.
+Apply [auction-bridge-v1.patch](auction-bridge-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+
+The bidding table keeps the hand above the bids and displays suit values.
+During play, the table names the player controlling dummy, shows the lead
+and last trick winner, and displays the contract target. The score separates
+games won, progress toward the next game, and total points. The result
+identifies the points winner or draw alongside the rubber bonus.
+
+BuildPlay uses the [1908 Portland and Bath Auction Bridge laws](https://en.wikisource.org/wiki/Hoyle%27s_Games_Modernized/Auction_Bridge)
+and their [inherited Bridge scoring](https://en.wikisource.org/wiki/Hoyle%27s_Games_Modernized/Bridge),
+including a mandatory dealer opening, value-based overcalls, full odd-trick
+scoring on a made contract, and a 250-point rubber bonus.
+
 ### Tichu v4
 
 Export [pinned v3](https://buildplay.fun/games/b920cb91-0d2f-4952-a7d9-48e17ccd5e6c/versions/3)
