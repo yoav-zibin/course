@@ -8122,3 +8122,10 @@ hand cards, and shows the last move, final scores, and the reason play ended.
 [Rio Grande Games' Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2nd.pdf) ·
 [Plunder rules](https://www.riograndegames.com/wp-content/uploads/2022/08/DomPlunder.pdf) ·
 [Seaside rules](https://www.riograndegames.com/wp-content/uploads/2022/01/Seaside2nd.pdf)
+
+### Dominion: Plunder v3
+
+Export [pinned v2](https://buildplay.fun/games/4f166cfc-c08a-419d-9edb-270cbdda61ae/versions/2)
+using the same format and apply [dominion-plunder-v2.patch](dominion-plunder-v2.patch)
+with `patch -p1 --fuzz=0`. The board gives the fourth score line room and
+fits long card names and the French Wharf hint in their tiles.
