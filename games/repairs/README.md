@@ -3,6 +3,15 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Spite and Malice v4
+
+Export `declarative_ui.ui_code` as `ui.js` from
+[pinned v3](https://buildplay.fun/games/7cb1322e-1c9d-4d59-841d-1d52ed5c05ed/versions/3).
+Apply [spite-and-malice-v3.patch](spite-and-malice-v3.patch) with
+`patch -p1 --fuzz=0`. The card art and empty slots explicitly declare no
+actions so the portal sends taps to the legal selection and destination
+targets.
+
 ### Spite and Malice v3
 
 Export [pinned v2](https://buildplay.fun/games/7cb1322e-1c9d-4d59-841d-1d52ed5c05ed/versions/2)
