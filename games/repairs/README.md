@@ -11454,3 +11454,12 @@ the same roll budget for the reply as the opener used, and kicker tiebreaks.
 [Smithsonian Store rules](https://www.smithsonianstore.com/product_images/uploaded_images/Game_Box_Instructions.pdf#page=9) ·
 [PokerStars rules](https://www.pokerstars.com/poker/learn/news/is-it-yahtzee-is-it-poker-how-to-play-poker-dice/) ·
 [Nordic Dice Games opener rule](https://nordicdicegames.com/games/poker-dice).
+
+### Poker Dice v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/81b7807f-41b1-4755-8306-da4b0c754c9f/versions/2)
+as `ui.js`, preserving line endings. Apply [the repair](poker-dice-v2.patch)
+with `patch -p1 --fuzz=0`, then restore `ui.js` to
+`declarative_ui.ui_code`. Empty slots and dice that cannot be rerolled are
+passive, including the locked hands. Regenerate the package with
+`python3 tools/build_archived_dice_games.py poker_dice`.

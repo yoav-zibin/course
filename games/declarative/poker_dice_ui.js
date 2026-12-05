@@ -22,7 +22,8 @@ const gameUI = {
       scene.pieces.push({
         id, type, board: 'table', position: {x, y}, text: value ? FACES[value - 1] : '–',
         ...(value ? {aria_label: text(action || 'dice_value', {n: i + 1, value: FACES[value - 1]})} : {}),
-        ...(action ? {actions: ['tap'], selected} : {}),
+        actions: action ? ['tap'] : [],
+        ...(action ? {selected} : {}),
       });
 
     if (!data) {
