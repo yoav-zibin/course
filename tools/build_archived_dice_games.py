@@ -466,6 +466,56 @@ def rebuild_bau_cua(package):
     spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
 
 
+def rebuild_keno(package):
+    spec = package["declarative_ui"]
+    copy = {key: CROWN_COPY[key] for key in ("seat_name", "seat_turn", "round_progress")}
+    copy["finished"] = CROWN_COPY["match_ended"]
+    copy.update({
+        "first_draw": ("No draw yet.", "Aún no hay sorteo.", "Aucun tirage pour le moment.", "Noch keine Ziehung.", "Ainda não houve sorteio.", "尚未开奖。", "अभी तक ड्रॉ नहीं हुआ।", "لم يُجرَ السحب بعد."),
+        "last_ticket": ("{name} played {numbers}", "{name} jugó {numbers}", "{name} a joué {numbers}", "{name} spielte {numbers}", "{name} jogou {numbers}", "{name} 选了 {numbers}", "{name} ने {numbers} खेले", "لعب {name} الأرقام {numbers}"),
+        "ticket_result": ("{n}/3 matches · {delta} pts", "{n}/3 aciertos · {delta} pts", "{n}/3 numéros trouvés · {delta} pts", "{n}/3 Treffer · {delta} Pkt.", "{n}/3 acertos · {delta} pts", "命中 {n}/3 · {delta} 分", "{n}/3 मेल · {delta} अंक", "{n}/3 تطابق · {delta} نقطة"),
+        "draw_heading": ("Last draw", "Último sorteo", "Dernier tirage", "Letzte Ziehung", "Último sorteio", "上次开奖", "पिछला ड्रॉ", "السحب الأخير"),
+        "matched_number": ("Matched number {n}", "Número acertado {n}", "Numéro trouvé {n}", "Treffer: Zahl {n}", "Número acertado {n}", "命中号码 {n}", "मेल खाती संख्या {n}", "الرقم المطابق {n}"),
+        "pick_progress": ("Pick three numbers · {n}/3", "Elige tres números · {n}/3", "Choisissez trois numéros · {n}/3", "Drei Zahlen wählen · {n}/3", "Escolha três números · {n}/3", "选三个号码 · {n}/3", "तीन संख्याएँ चुनें · {n}/3", "اختر ثلاثة أرقام · {n}/3"),
+        "ready": ("Ready to draw · {numbers}", "Boleto listo · {numbers}", "Grille prête · {numbers}", "Tipp bereit · {numbers}", "Bilhete pronto · {numbers}", "号码已选好 · {numbers}", "टिकट तैयार · {numbers}", "التذكرة جاهزة · {numbers}"),
+        "pick_number": ("Select {n}", "Seleccionar {n}", "Choisir le {n}", "{n} auswählen", "Selecionar {n}", "选择 {n}", "{n} चुनें", "اختر {n}"),
+        "remove_number": ("Remove {n}", "Quitar {n}", "Retirer le {n}", "{n} abwählen", "Remover {n}", "取消选择 {n}", "{n} हटाएँ", "أزل {n}"),
+        "choose_preset": ("Ticket preset", "Boleto predefinido", "Grille prédéfinie", "Tippvorlage", "Bilhete predefinido", "预设号码", "तैयार टिकट", "تذكرة جاهزة"),
+        "custom": ("Custom ticket", "Boleto personalizado", "Grille personnalisée", "Eigener Tipp", "Bilhete personalizado", "自选号码", "अपना टिकट", "تذكرة مخصصة"),
+        "submit_draw": ("Draw 20 numbers · 1 pt", "Sortear 20 números · 1 pto.", "Tirer 20 numéros · 1 pt", "20 Zahlen ziehen · 1 Pkt.", "Sortear 20 números · 1 pt", "抽取 20 个号码 · 1 分", "20 संख्याएँ निकालें · 1 अंक", "اسحب 20 رقمًا · نقطة واحدة"),
+    })
+    for i, locale in enumerate(LOCALES):
+        strings = spec["strings"] if locale == "en" else package["translations"][locale]["client_strings"]
+        keep = ("waiting", "your_turn", "winner", "draw", "score", "replay", "server_illegal", "number")
+        table = {key: strings[key] for key in keep}
+        table.update({key: variants[i] for key, variants in copy.items()})
+        if locale == "en":
+            spec["strings"] = table
+        else:
+            package["translations"][locale]["client_strings"] = table
+
+    spec["viewport"] = {"width": 462, "height": 610, "camera_controls": True}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 462, "height": 610,
+         "color": "#202c3b", "line_color": "#202c3b"},
+        {"id": "results", "kind": "zone", "x": 10, "y": 101, "width": 442, "height": 132,
+         "color": "#2c3d4d", "line_color": "#41566a"},
+    ]
+    spec["piece_types"] = {
+        "number": dict(piece("rect", 42, "#3c5a70", "#f6f8fb"), border_color="#88b5ce", action_outline="none"),
+        "picked": dict(piece("rect", 42, "#9de4fc", "#142c3c"), border_color="#effbff", action_outline="none"),
+        "unavailable": piece("rect", 42, "#2e4051", "#b5c6d4"),
+        "board_drawn": piece("rect", 42, "#a6d0c2", "#17342e"),
+        "board_hit": dict(piece("rect", 42, "#ffe096", "#302816"), border_color="#fff4d6"),
+        "drawn": dict(piece("rect", 31, "#a6d0c2", "#17342e"), height=21, font_size=15),
+        "hit": dict(piece("rect", 35, "#ffe096", "#302816"), height=21, font_size=15),
+    }
+    spec["motion"] = {"move_ms": 250, "turn_pause_ms": 0, "scene_transitions": True}
+    words = json.dumps(spec["strings"], ensure_ascii=False)
+    source = (PACKAGES / "keno_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {words};\n\n" + source
+
+
 def rebuild_poker_dice(package):
     spec = package["declarative_ui"]
     spec["viewport"] = {"width": 450, "height": 396}
@@ -512,6 +562,8 @@ def main():
             rebuild_barbut(package)
         elif kind == "macao":
             rebuild_macao(package)
+        elif kind == "keno":
+            rebuild_keno(package)
         elif kind == "poker_dice":
             rebuild_poker_dice(package)
         elif kind == "mexico":
