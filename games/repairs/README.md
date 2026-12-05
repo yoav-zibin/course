@@ -11340,3 +11340,23 @@ one four-player deal, bids from 15 through 29, a secret trump revealed by the
 first player unable to follow suit, the Pair adjustment, and a last-trick point.
 [Pagat](https://www.pagat.com/jass/29.html) ·
 [Arkadium](https://support.arkadium.com/support/solutions/articles/44002863193--twenty-nine-how-to-play-tips-scoring)
+
+### Clabber v4
+
+Export [pinned v3](https://buildplay.fun/games/dc0ab525-18c5-4ee9-b538-bda87414fc74/versions/3)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules` as
+`ui-instructions.txt` and take `unit-tests.json` from the
+[v3 authoring package](https://github.com/yoav-zibin/course/blob/697705f/games/declarative/clabber.json).
+Use sorted two-space UTF-8 JSON and one final LF for JSON and instructions.
+Normalize the exported `ui.js` to LF and preserve the bytes of `server.js`.
+Apply [the repair](clabber-v3.patch)
+with `patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+
+The compact table identifies teams, legal bids and cards, the required play,
+the last trick winner, and the points added at the end of a deal. The trump
+ten ranks between the ace and king. BuildPlay keeps four fixed partnership
+seats, the Evansville 24-card pack, two bidding rounds, automatic melds and
+Bell, and the 500-point finish.
+[Pagat’s rules from Evansville players](https://www.pagat.com/jass/clabber.html) ·
+[Evansville Living](https://www.evansvilleliving.com/top-deck/).

@@ -14,7 +14,7 @@
     "Clobber"
   ],
   "rules": "Four players form two fixed partnerships with partners opposite. Use the nines through aces in all four suits. The dealer turns up the last card. Players to the dealer's left and onward may accept its suit. If everyone passes, they may propose a different suit. A bidder must hold a card of their proposed suit. If everyone passes again, rotate the dealer and redeal. The player to the dealer's left leads. Follow the led suit when possible. If out of that suit, trump if possible. When playing trump, beat the highest trump in the trick if possible. Highest trump wins, or highest of the led suit if there is no trump. The trick winner leads. The partnership with the highest eligible combination scores its melds. The king and queen of trump held by one player earn Bell independently. Last trick adds 10 points. The team that chose trump must outscore its opponents on the deal or record zero. At 500 or more cumulative points, the higher total wins and equal totals draw.",
-  "ui_instructions": "Read the deal and team totals at the top. Use the bid buttons while choosing trump. During a trick, only a highlighted card is playable. The central table shows the current trick, or the completed trick before the next lead. The bottom of the table shows whose turn it is and the trump suit.",
+  "ui_instructions": "The top of the table shows whose turn it is, the trump suit, and both team totals. Use the bid buttons during bidding. Play a raised, highlighted card and read the prompt to see which suit to follow. The center keeps the last completed trick visible until the next lead. After the deal, the table shows the points each team added.",
   "tutorial": {
     "text": "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.",
     "html": "<meta name='viewport' content='width=device-width,initial-scale=1'><p>Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.</p>"
@@ -258,6 +258,32 @@
           "minItems": 0,
           "maxItems": 1,
           "uniqueItems": true
+        },
+        "lastDeal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "points",
+            "setTeam"
+          ],
+          "properties": {
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "setTeam": {
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            }
+          }
         }
       }
     },
@@ -527,6 +553,32 @@
           },
           "minItems": 0,
           "maxItems": 6
+        },
+        "lastDeal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "points",
+            "setTeam"
+          ],
+          "properties": {
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "setTeam": {
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            }
+          }
         }
       }
     },
@@ -1810,7 +1862,14 @@
             [],
             []
           ],
-          "bellCandidates": []
+          "bellCandidates": [],
+          "lastDeal": {
+            "points": [
+              90,
+              72
+            ],
+            "setTeam": null
+          }
         },
         "expected_turn": null,
         "view_of_mover": {
@@ -1981,7 +2040,14 @@
             0,
             0
           ],
-          "legal": []
+          "legal": [],
+          "lastDeal": {
+            "points": [
+              90,
+              72
+            ],
+            "setTeam": null
+          }
         },
         "expected_view_of_other": {
           "dealer": 3,
@@ -2027,7 +2093,14 @@
             0,
             0
           ],
-          "legal": []
+          "legal": [],
+          "lastDeal": {
+            "points": [
+              90,
+              72
+            ],
+            "setTeam": null
+          }
         },
         "images": [
           {
@@ -2208,7 +2281,14 @@
             [],
             []
           ],
-          "bellCandidates": []
+          "bellCandidates": [],
+          "lastDeal": {
+            "points": [
+              90,
+              72
+            ],
+            "setTeam": null
+          }
         },
         "expected_turn": null,
         "view_of_mover": {
@@ -2379,7 +2459,14 @@
             0,
             0
           ],
-          "legal": []
+          "legal": [],
+          "lastDeal": {
+            "points": [
+              90,
+              72
+            ],
+            "setTeam": null
+          }
         },
         "expected_view_of_other": {
           "dealer": 3,
@@ -2425,7 +2512,14 @@
             0,
             0
           ],
-          "legal": []
+          "legal": [],
+          "lastDeal": {
+            "points": [
+              90,
+              72
+            ],
+            "setTeam": null
+          }
         },
         "images": [
           {
@@ -2457,13 +2551,13 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// The Evansville 24-card pack. IDs are grouped by suit, then 9 through ace.\nconst RANKS_PER_SUIT = 6;\nconst SIDES = 2;\nconst TRUMP_ORDER = [5, 2, 6, 1, 3, 4];\nconst PLAIN_ORDER = [1, 5, 2, 3, 4, 6];\nconst TRUMP_POINTS = [14, 10, 20, 3, 4, 11];\nconst PLAIN_POINTS = [0, 10, 2, 3, 4, 11];\nconst suitOf = (card) => Math.floor(card / RANKS_PER_SUIT);\nconst rankOf = (card) => card % RANKS_PER_SUIT;\n\nfunction trickPower(card, leadSuit, trump) {\n  const suit = suitOf(card);\n  if (suit === trump) return RANKS_PER_SUIT + TRUMP_ORDER[rankOf(card)];\n  if (suit === leadSuit) return PLAIN_ORDER[rankOf(card)];\n  return 0;\n}\n\nfunction winningPlay(trick, trump) {\n  const leadSuit = suitOf(trick[0].card);\n  return trick.reduce((winner, play) =>\n    trickPower(play.card, leadSuit, trump) > trickPower(winner.card, leadSuit, trump)\n      ? play : winner);\n}\n\nfunction legalCards(hand, trick, trump) {\n  if (trick.length === 0) return hand.slice();\n  const leadSuit = suitOf(trick[0].card);\n  const matching = hand.filter((card) => suitOf(card) === leadSuit);\n  if (leadSuit !== trump && matching.length) return matching;\n  const trumps = hand.filter((card) => suitOf(card) === trump);\n  if (!trumps.length) return hand.slice();\n  const currentPower = trickPower(winningPlay(trick, trump).card, leadSuit, trump);\n  const higher = trumps.filter((card) => trickPower(card, leadSuit, trump) > currentPower);\n  return higher.length ? higher : trumps;\n}\n\nfunction trickPoints(trick, trump, lastTrick) {\n  return trick.reduce((points, { card }) =>\n    points + (suitOf(card) === trump ? TRUMP_POINTS : PLAIN_POINTS)[rankOf(card)],\n  lastTrick ? 10 : 0);\n}\n\nfunction settleDeal(points, makers) {\n  const defenders = SIDES - 1 - makers;\n  if (points[makers] > points[defenders]) return points.slice();\n  const scores = [0, 0];\n  scores[defenders] = points[defenders];\n  return scores;\n}\r\n\n\nconst NEXT = (seat) => (seat + 1) % 4;\nconst TEAM = (seat) => seat % 2;\nconst MATCH_TARGET = 500;\nconst PACK = Array.from({ length: 24 }, (_, card) => card);\nconst FOUR_RANKS = [2, 0, 5, 1, 4, 3];\n\nfunction deal(ctx, dealer, scores, dealNumber) {\n  const deck = PACK.slice();\n  for (let index = deck.length - 1; index > 0; index--) {\n    const swap = Math.floor(ctx.random() * (index + 1));\n    [deck[index], deck[swap]] = [deck[swap], deck[index]];\n  }\n  const hands = [[], [], [], []];\n  for (let index = 0; index < deck.length; index++) {\n    hands[(dealer + 1 + index) % 4].push(deck[index]);\n  }\n  return {\n    dealer, scores, dealNumber, hands,\n    upcard: deck[23], seat: NEXT(dealer), passes: 0, bidder: null, trump: null,\n    trick: [], lastTrick: [], tricks: 0, handPoints: [0, 0], shownMelds: [],\n  };\n}\n\nfunction meldsFor(hand, trump) {\n  const unused = new Set(hand);\n  const melds = [];\n  for (const [index, rank] of FOUR_RANKS.entries()) {\n    const cards = hand.filter((card) => rankOf(card) === rank);\n    if (cards.length !== 4) continue;\n    cards.forEach((card) => unused.delete(card));\n    melds.push({ cards, points: index === 0 ? 200 : 100, power: 100 - index });\n  }\n  for (let suit = 0; suit < 4; suit++) {\n    const cards = [...unused].filter((card) => suitOf(card) === suit).sort((a, b) => a - b);\n    let run = [];\n    for (const card of [...cards, -10]) {\n      if (run.length && card !== run[run.length - 1] + 1) {\n        if (run.length >= 3) {\n          const sequence = run.slice(-5);\n          melds.push({\n            cards: sequence,\n            points: sequence.length === 5 ? 100 : sequence.length === 4 ? 50 : 20,\n            power: sequence.length * 16 + 2 * rankOf(sequence[sequence.length - 1]) + Number(suit === trump),\n          });\n        }\n        run = [];\n      }\n      if (card >= 0) run.push(card);\n    }\n  }\n  return melds;\n}\n\nfunction revealMelds(hands, trump) {\n  const entries = hands.flatMap((hand, seat) => meldsFor(hand, trump).map((meld) => ({ ...meld, seat })));\n  const highest = [0, 0];\n  entries.forEach(({ seat, power }) => { highest[TEAM(seat)] = Math.max(highest[TEAM(seat)], power); });\n  if (highest[0] === highest[1]) return [];\n  const team = Number(highest[1] > highest[0]);\n  return entries.filter(({ seat }) => TEAM(seat) === team)\n    .map(({ seat, points, cards }) => ({ seat, points, cards }));\n}\n\nfunction choices(state) {\n  if (state.seat === null) return [];\n  const hand = state.hands[state.seat];\n  if (state.trump !== null) return legalCards(hand, state.trick, state.trump).map((card) => ({ card }));\n  const upSuit = suitOf(state.upcard);\n  const suits = [...new Set(hand.map(suitOf))].filter((suit) => state.passes < 4 ? suit === upSuit : suit !== upSuit);\n  return [{ pass: true }, ...suits.map((suit) => ({ trump: suit }))];\n}\n\nfunction chooseMove(state, move) {\n  if (!move || typeof move !== \"object\" || Object.keys(move).length !== 1) return null;\n  return choices(state).find((option) => {\n    const [key] = Object.keys(option);\n    return Object.prototype.hasOwnProperty.call(move, key) && move[key] === option[key];\n  });\n}\n\nfunction resultFor(state, ctx) {\n  return { state, turn: [ctx.players[state.seat].id] };\n}\n\nfunction finishMatch(state, ctx) {\n  const [first, second] = state.scores;\n  const team = first === second ? null : Number(second > first);\n  const seats = ctx.players.map((player, seat) => ({ ...player, seat }));\n  const humans = seats.filter((player) => player.kind === \"human\" && player.active !== false);\n  const winners = team === null ? [] : seats.filter((player) => TEAM(player.seat) === team);\n  const winningHumans = humans.filter((player) => TEAM(player.seat) === team);\n  const recipients = winningHumans.length ? winningHumans : humans;\n  const payouts = Object.fromEntries(humans.map(({ id }) => [id, 0]));\n  recipients.forEach(({ id }, index) => {\n    payouts[id] = Math.floor(ctx.pot / recipients.length) + Number(index < ctx.pot % recipients.length);\n  });\n  return {\n    state: { ...state, seat: null },\n    turn: null,\n    payouts,\n    outcome: team === null ? { kind: \"draw\" } : { kind: \"win\", winner_ids: winners.map(({ id }) => id) },\n  };\n}\n\nfunction applyBid(state, move, ctx) {\n  if (move.pass) {\n    const passes = state.passes + 1;\n    if (passes === 8) return resultFor(deal(ctx, NEXT(state.dealer), state.scores, state.dealNumber + 1), ctx);\n    return resultFor({ ...state, passes, seat: NEXT(state.seat) }, ctx);\n  }\n  return resultFor({ ...state, bidder: state.seat, trump: move.trump, seat: NEXT(state.dealer) }, ctx);\n}\n\nfunction applyCard(state, card, ctx) {\n  const hands = state.hands.map((hand, seat) => seat === state.seat ? hand.filter((id) => id !== card) : hand);\n  const trick = [...state.trick, { card, seat: state.seat }];\n  if (trick.length < 4) return resultFor({ ...state, hands, trick, seat: NEXT(state.seat) }, ctx);\n\n  const winner = winningPlay(trick, state.trump).seat;\n  const tricks = state.tricks + 1;\n  const handPoints = state.handPoints.slice();\n  handPoints[TEAM(winner)] += trickPoints(trick, state.trump, tricks === 6);\n  const shownMelds = tricks === 1\n    ? revealMelds(hands.map((hand, seat) => [...hand, trick.find((play) => play.seat === seat).card]), state.trump)\n    : state.shownMelds;\n  const next = { ...state, hands, trick: [], lastTrick: trick, tricks, shownMelds, handPoints, seat: winner };\n  if (tricks < 6) return resultFor(next, ctx);\n\n  shownMelds.forEach(({ seat, points }) => { handPoints[TEAM(seat)] += points; });\n\n  // Bell is guaranteed to be exposed by the end of the deal.\n  const bellOwner = state.bellOwner;\n  if (bellOwner !== undefined) handPoints[TEAM(bellOwner)] += 20;\n  const scored = settleDeal(handPoints, TEAM(state.bidder));\n  const scores = state.scores.map((score, team) => score + scored[team]);\n  if (Math.max(...scores) >= MATCH_TARGET) return finishMatch({ ...next, scores }, ctx);\n  return resultFor(deal(ctx, NEXT(state.dealer), scores, state.dealNumber + 1), ctx);\n}\n\nconst game = {\n  newMatch(ctx) {\n    return resultFor(deal(ctx, Math.floor(ctx.random() * 4), [0, 0], 1), ctx);\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.seat === null) throw new InvalidMove(\"the game is over\");\n    if (ctx.players[state.seat].id !== playerId) throw new InvalidMove(\"it is not your turn\");\n    const accepted = chooseMove(state, move);\n    if (!accepted) throw new InvalidMove(\"that move is not allowed\");\n    if (state.trump === null) return applyBid(state, accepted, ctx);\n    const bell = state.bellCandidates ?? state.hands.flatMap((hand, seat) =>\n      [3, 4].every((rank) => hand.includes(state.trump * RANKS_PER_SUIT + rank)) ? [seat] : []);\n    const bonus = bell.length ? { bellOwner: bell[0] } : {};\n    return applyCard({ ...state, ...bonus, bellCandidates: bell }, accepted.card, ctx);\n  },\n  viewFor(state, playerId, ctx) {\n    const player = ctx.players.findIndex(({ id }) => id === playerId);\n    const { hands, bellOwner, bellCandidates, upcard, ...view } = state;\n    return {\n      ...view,\n      upcard: state.passes < 4 && state.trump === null ? upcard : null,\n      hand: hands[player] ?? [],\n      handSizes: hands.map((hand) => hand.length),\n      legal: player === state.seat ? choices(state) : [],\n    };\n  },\n  computerMove(state) {\n    const legal = choices(state);\n    if (state.trump === null) {\n      const bids = legal.filter((move) => move.trump !== undefined);\n      return bids.find(({ trump }) => state.hands[state.seat].filter((card) => suitOf(card) === trump).length >= 2) ?? legal[0] ?? null;\n    }\n    return legal[0] ?? null;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = choices(state);\n    return legal[Math.floor(ctx.random() * legal.length)] ?? null;\n  },\n};\r\n\r\n\r\n",
+  "server_code": "\"use strict\";\n\n// The Evansville 24-card pack. IDs are grouped by suit, then 9 through ace.\nconst RANKS_PER_SUIT = 6;\nconst SIDES = 2;\nconst TRUMP_ORDER = [5, 3, 6, 1, 2, 4];\nconst PLAIN_ORDER = [1, 5, 2, 3, 4, 6];\nconst TRUMP_POINTS = [14, 10, 20, 3, 4, 11];\nconst PLAIN_POINTS = [0, 10, 2, 3, 4, 11];\nconst suitOf = (card) => Math.floor(card / RANKS_PER_SUIT);\nconst rankOf = (card) => card % RANKS_PER_SUIT;\n\nfunction trickPower(card, leadSuit, trump) {\n  const suit = suitOf(card);\n  if (suit === trump) return RANKS_PER_SUIT + TRUMP_ORDER[rankOf(card)];\n  if (suit === leadSuit) return PLAIN_ORDER[rankOf(card)];\n  return 0;\n}\n\nfunction winningPlay(trick, trump) {\n  const leadSuit = suitOf(trick[0].card);\n  return trick.reduce((winner, play) =>\n    trickPower(play.card, leadSuit, trump) > trickPower(winner.card, leadSuit, trump)\n      ? play : winner);\n}\n\nfunction legalCards(hand, trick, trump) {\n  if (trick.length === 0) return hand.slice();\n  const leadSuit = suitOf(trick[0].card);\n  const matching = hand.filter((card) => suitOf(card) === leadSuit);\n  if (leadSuit !== trump && matching.length) return matching;\n  const trumps = hand.filter((card) => suitOf(card) === trump);\n  if (!trumps.length) return hand.slice();\n  const currentPower = trickPower(winningPlay(trick, trump).card, leadSuit, trump);\n  const higher = trumps.filter((card) => trickPower(card, leadSuit, trump) > currentPower);\n  return higher.length ? higher : trumps;\n}\n\nfunction trickPoints(trick, trump, lastTrick) {\n  return trick.reduce((points, { card }) =>\n    points + (suitOf(card) === trump ? TRUMP_POINTS : PLAIN_POINTS)[rankOf(card)],\n  lastTrick ? 10 : 0);\n}\n\nfunction settleDeal(points, makers) {\n  const defenders = SIDES - 1 - makers;\n  if (points[makers] > points[defenders]) return points.slice();\n  const scores = [0, 0];\n  scores[defenders] = points[defenders];\n  return scores;\n}\r\n\n\nconst NEXT = (seat) => (seat + 1) % 4;\nconst TEAM = (seat) => seat % 2;\nconst MATCH_TARGET = 500;\nconst PACK = Array.from({ length: 24 }, (_, card) => card);\nconst FOUR_RANKS = [2, 0, 5, 1, 4, 3];\n\nfunction deal(ctx, dealer, scores, dealNumber) {\n  const deck = PACK.slice();\n  for (let index = deck.length - 1; index > 0; index--) {\n    const swap = Math.floor(ctx.random() * (index + 1));\n    [deck[index], deck[swap]] = [deck[swap], deck[index]];\n  }\n  const hands = [[], [], [], []];\n  for (let index = 0; index < deck.length; index++) {\n    hands[(dealer + 1 + index) % 4].push(deck[index]);\n  }\n  return {\n    dealer, scores, dealNumber, hands,\n    upcard: deck[23], seat: NEXT(dealer), passes: 0, bidder: null, trump: null,\n    trick: [], lastTrick: [], tricks: 0, handPoints: [0, 0], shownMelds: [],\n  };\n}\n\nfunction meldsFor(hand, trump) {\n  const unused = new Set(hand);\n  const melds = [];\n  for (const [index, rank] of FOUR_RANKS.entries()) {\n    const cards = hand.filter((card) => rankOf(card) === rank);\n    if (cards.length !== 4) continue;\n    cards.forEach((card) => unused.delete(card));\n    melds.push({ cards, points: index === 0 ? 200 : 100, power: 100 - index });\n  }\n  for (let suit = 0; suit < 4; suit++) {\n    const cards = [...unused].filter((card) => suitOf(card) === suit).sort((a, b) => a - b);\n    let run = [];\n    for (const card of [...cards, -10]) {\n      if (run.length && card !== run[run.length - 1] + 1) {\n        if (run.length >= 3) {\n          const sequence = run.slice(-5);\n          melds.push({\n            cards: sequence,\n            points: sequence.length === 5 ? 100 : sequence.length === 4 ? 50 : 20,\n            power: sequence.length * 16 + 2 * rankOf(sequence[sequence.length - 1]) + Number(suit === trump),\n          });\n        }\n        run = [];\n      }\n      if (card >= 0) run.push(card);\n    }\n  }\n  return melds;\n}\n\nfunction revealMelds(hands, trump) {\n  const entries = hands.flatMap((hand, seat) => meldsFor(hand, trump).map((meld) => ({ ...meld, seat })));\n  const highest = [0, 0];\n  entries.forEach(({ seat, power }) => { highest[TEAM(seat)] = Math.max(highest[TEAM(seat)], power); });\n  if (highest[0] === highest[1]) return [];\n  const team = Number(highest[1] > highest[0]);\n  return entries.filter(({ seat }) => TEAM(seat) === team)\n    .map(({ seat, points, cards }) => ({ seat, points, cards }));\n}\n\nfunction choices(state) {\n  if (state.seat === null) return [];\n  const hand = state.hands[state.seat];\n  if (state.trump !== null) return legalCards(hand, state.trick, state.trump).map((card) => ({ card }));\n  const upSuit = suitOf(state.upcard);\n  const suits = [...new Set(hand.map(suitOf))].filter((suit) => state.passes < 4 ? suit === upSuit : suit !== upSuit);\n  return [{ pass: true }, ...suits.map((suit) => ({ trump: suit }))];\n}\n\nfunction chooseMove(state, move) {\n  if (!move || typeof move !== \"object\" || Object.keys(move).length !== 1) return null;\n  return choices(state).find((option) => {\n    const [key] = Object.keys(option);\n    return Object.prototype.hasOwnProperty.call(move, key) && move[key] === option[key];\n  });\n}\n\nfunction resultFor(state, ctx) {\n  return { state, turn: [ctx.players[state.seat].id] };\n}\n\nfunction finishMatch(state, ctx) {\n  const [first, second] = state.scores;\n  const team = first === second ? null : Number(second > first);\n  const seats = ctx.players.map((player, seat) => ({ ...player, seat }));\n  const humans = seats.filter((player) => player.kind === \"human\" && player.active !== false);\n  const winners = team === null ? [] : seats.filter((player) => TEAM(player.seat) === team);\n  const winningHumans = humans.filter((player) => TEAM(player.seat) === team);\n  const recipients = winningHumans.length ? winningHumans : humans;\n  const payouts = Object.fromEntries(humans.map(({ id }) => [id, 0]));\n  recipients.forEach(({ id }, index) => {\n    payouts[id] = Math.floor(ctx.pot / recipients.length) + Number(index < ctx.pot % recipients.length);\n  });\n  return {\n    state: { ...state, seat: null },\n    turn: null,\n    payouts,\n    outcome: team === null ? { kind: \"draw\" } : { kind: \"win\", winner_ids: winners.map(({ id }) => id) },\n  };\n}\n\nfunction applyBid(state, move, ctx) {\n  if (move.pass) {\n    const passes = state.passes + 1;\n    if (passes === 8) return resultFor(deal(ctx, NEXT(state.dealer), state.scores, state.dealNumber + 1), ctx);\n    return resultFor({ ...state, passes, seat: NEXT(state.seat) }, ctx);\n  }\n  return resultFor({ ...state, bidder: state.seat, trump: move.trump, seat: NEXT(state.dealer) }, ctx);\n}\n\nfunction applyCard(state, card, ctx) {\n  const hands = state.hands.map((hand, seat) => seat === state.seat ? hand.filter((id) => id !== card) : hand);\n  const trick = [...state.trick, { card, seat: state.seat }];\n  if (trick.length < 4) return resultFor({ ...state, hands, trick, seat: NEXT(state.seat) }, ctx);\n\n  const winner = winningPlay(trick, state.trump).seat;\n  const tricks = state.tricks + 1;\n  const handPoints = state.handPoints.slice();\n  handPoints[TEAM(winner)] += trickPoints(trick, state.trump, tricks === 6);\n  const shownMelds = tricks === 1\n    ? revealMelds(hands.map((hand, seat) => [...hand, trick.find((play) => play.seat === seat).card]), state.trump)\n    : state.shownMelds;\n  const next = { ...state, hands, trick: [], lastTrick: trick, tricks, shownMelds, handPoints, seat: winner };\n  if (tricks < 6) return resultFor(next, ctx);\n\n  shownMelds.forEach(({ seat, points }) => { handPoints[TEAM(seat)] += points; });\n\n  // Bell is guaranteed to be exposed by the end of the deal.\n  const bellOwner = state.bellOwner;\n  if (bellOwner !== undefined) handPoints[TEAM(bellOwner)] += 20;\n  const scored = settleDeal(handPoints, TEAM(state.bidder));\n  const scores = state.scores.map((score, team) => score + scored[team]);\n  const makers = TEAM(state.bidder);\n  const lastDeal = { points: scored, setTeam: handPoints[makers] <= handPoints[1 - makers] ? makers : null };\n  if (Math.max(...scores) >= MATCH_TARGET) return finishMatch({ ...next, scores, lastDeal }, ctx);\n  const followingDeal = deal(ctx, NEXT(state.dealer), scores, state.dealNumber + 1);\n  return resultFor({ ...followingDeal, lastDeal }, ctx);\n}\n\nconst game = {\n  newMatch(ctx) {\n    return resultFor(deal(ctx, Math.floor(ctx.random() * 4), [0, 0], 1), ctx);\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.seat === null) throw new InvalidMove(\"the game is over\");\n    if (ctx.players[state.seat].id !== playerId) throw new InvalidMove(\"it is not your turn\");\n    const accepted = chooseMove(state, move);\n    if (!accepted) throw new InvalidMove(\"that move is not allowed\");\n    if (state.trump === null) return applyBid(state, accepted, ctx);\n    const bell = state.bellCandidates ?? state.hands.flatMap((hand, seat) =>\n      [3, 4].every((rank) => hand.includes(state.trump * RANKS_PER_SUIT + rank)) ? [seat] : []);\n    const bonus = bell.length ? { bellOwner: bell[0] } : {};\n    return applyCard({ ...state, ...bonus, bellCandidates: bell }, accepted.card, ctx);\n  },\n  viewFor(state, playerId, ctx) {\n    const player = ctx.players.findIndex(({ id }) => id === playerId);\n    const { hands, bellOwner, bellCandidates, upcard, ...view } = state;\n    return {\n      ...view,\n      upcard: state.passes < 4 && state.trump === null ? upcard : null,\n      hand: hands[player] ?? [],\n      handSizes: hands.map((hand) => hand.length),\n      legal: player === state.seat ? choices(state) : [],\n    };\n  },\n  computerMove(state) {\n    const legal = choices(state);\n    if (state.trump === null) {\n      const bids = legal.filter((move) => move.trump !== undefined);\n      return bids.find(({ trump }) => state.hands[state.seat].filter((card) => suitOf(card) === trump).length >= 2) ?? legal[0] ?? null;\n    }\n    return legal[0] ?? null;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = choices(state);\n    return legal[Math.floor(ctx.random() * legal.length)] ?? null;\n  },\n};\r\n\r\n\r\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 720,
-      "height": 630
+      "width": 600,
+      "height": 515
     },
     "boards": [
       {
@@ -2471,8 +2565,8 @@
         "kind": "zone",
         "x": 0,
         "y": 0,
-        "width": 720,
-        "height": 630,
+        "width": 600,
+        "height": 515,
         "color": "#183d34",
         "background_asset": "felt"
       }
@@ -2498,8 +2592,8 @@
       },
       "small-ink": {
         "shape": "card",
-        "width": 57,
-        "height": 73,
+        "width": 52,
+        "height": 67,
         "color": "#f7edd7",
         "border_color": "#ad8e60",
         "text_color": "#1f302c",
@@ -2507,8 +2601,8 @@
       },
       "small-red": {
         "shape": "card",
-        "width": 57,
-        "height": 73,
+        "width": 52,
+        "height": 67,
         "color": "#f7edd7",
         "border_color": "#ad8e60",
         "text_color": "#953c32",
@@ -2536,15 +2630,30 @@
       "your_turn": "Your turn",
       "turn": "{name} to play",
       "waiting": "Preparing the table",
-      "choose_trump": "Choose trump",
       "trump": "Trump {suit}",
-      "cards_left": "{n} cards",
       "upcard": "Turned card",
       "pass": "Pass",
       "bid_suit": "Play {suit}",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
-      "server_that_move_is_not_allowed": "that move is not allowed"
+      "server_that_move_is_not_allowed": "that move is not allowed",
+      "you": "You",
+      "seat_detail": "T{team} · {n} cards",
+      "target": "Play to 500",
+      "deal_points": "Last deal  +{a} / +{b}",
+      "set": "Team {n} set",
+      "makers": "Team {n} called trump",
+      "first_round": "Round 1 · Accept the turned suit or pass",
+      "second_round": "Round 2 · Choose another suit or pass",
+      "only_pass": "Pass is your only bid",
+      "trick_winner": "{name} took the trick",
+      "lead": "Lead any highlighted card",
+      "follow": "Follow {suit}",
+      "higher_trump": "Beat the trump on the table",
+      "play_trump": "Play a {suit} trump",
+      "discard": "Discard any card",
+      "led": "{suit} led",
+      "meld": "Meld  +{a} / +{b}"
     },
     "assets": {
       "face-0": {
@@ -2698,14 +2807,14 @@
         "height": 630
       }
     },
-    "ui_code": "const WORDS = {\"west\":\"West\",\"north\":\"North\",\"east\":\"East\",\"south\":\"South\",\"score_one\":\"Team 1  {points}\",\"score_two\":\"Team 2  {points}\",\"deal\":\"Deal {n}\",\"trick_points\":\"Trick points  {a} – {b}\",\"draw\":\"Draw\",\"win_one\":\"Team 1 wins\",\"win_two\":\"Team 2 wins\",\"your_turn\":\"Your turn\",\"turn\":\"{name} to play\",\"waiting\":\"Preparing the table\",\"choose_trump\":\"Choose trump\",\"trump\":\"Trump {suit}\",\"cards_left\":\"{n} cards\",\"upcard\":\"Turned card\",\"pass\":\"Pass\",\"bid_suit\":\"Play {suit}\",\"server_the_game_is_over\":\"the game is over\",\"server_it_is_not_your_turn\":\"it is not your turn\",\"server_that_move_is_not_allowed\":\"that move is not allowed\"};\nconst SUITS = [\"♣\", \"♦\", \"♥\", \"♠\"];\nconst RANKS = [\"9\", \"10\", \"J\", \"Q\", \"K\", \"A\"];\nconst ORDER = [\"west\", \"north\", \"east\", \"south\"];\nconst POSITIONS = [{ x: 111, y: 252 }, { x: 360, y: 119 }, { x: 609, y: 252 }, { x: 360, y: 365 }];\nconst rankLabel = (card) => RANKS[card % 6] + SUITS[Math.floor(card / 6)];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const v = state.view || {};\n    const words = { ...WORDS, ...state.strings };\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const me = Number.isInteger(state.my_player_index)\n      ? state.my_player_index : state.acting_for_player_index;\n    const legal = state.status === \"ongoing\" && !state.replay &&\n      Number.isInteger(state.acting_for_player_index) ? v.legal || [] : [];\n    const layout = (seat) => (seat - (me ?? 0) + 7) % 4;\n    const pieces = [];\n    const labels = [];\n    const controls = [];\n    const paths = [];\n    const label = (id, text, x, y, font_size, color = \"#f4e8cc\") =>\n      labels.push({ id, text, x, y, font_size, color });\n    const seatName = (seat) => Array.from(state.players?.[seat]?.name || t(ORDER[layout(seat)])).slice(0, 12).join(\"\");\n    const moveId = (move) => move.pass ? \"pass\" : move.trump !== undefined ? \"trump-\" + move.trump : \"hand-\" + move.card;\n    const putCard = (id, card, position, actions = [], small = false) => {\n      const red = [1, 2].includes(Math.floor(card / 6));\n      const type = (small ? \"small-\" : \"card-\") + (red ? \"red\" : \"ink\");\n      pieces.push({\n        id, board: \"table\", type, position, actions,\n        asset: \"face-\" + card, aria_label: rankLabel(card),\n      });\n    };\n\n    paths.push({ id: \"table-rule\", points: [{x: 28, y: 53}, {x: 692, y: 53}], color: \"#8a7951\", width: 1.5 });\n    paths.push({ id: \"hand-rule\", points: [{x: 28, y: 485}, {x: 692, y: 485}], color: \"#8a7951\", width: 1.5 });\n    const seat = v.seat;\n    const result = v.scores || [0, 0];\n    label(\"score-ns\", t(\"score_one\", { points: result[0] }), 29, 18, 21, \"#f3d190\");\n    label(\"score-ew\", t(\"score_two\", { points: result[1] }), 525, 18, 21, \"#e5aa91\");\n    label(\"deal\", t(\"deal\", { n: v.dealNumber || 1 }), 317, 18, 19);\n    const phase = state.status === \"over\" ? result[0] === result[1] ? t(\"draw\")\n      : t(result[0] > result[1] ? \"win_one\" : \"win_two\")\n      : legal.length ? t(\"your_turn\") : Number.isInteger(seat) ? t(\"turn\", { name: seatName(seat) }) : t(\"waiting\");\n    label(\"phase\", phase, 24, 461, 24);\n    label(\"trump\", v.trump == null ? t(\"choose_trump\") : t(\"trump\", { suit: SUITS[v.trump] }), 482, 461, 22);\n    if (v.trump != null) {\n      const points = v.handPoints || [0, 0];\n      label(\"running\", t(\"trick_points\", { a: points[0], b: points[1] }), 240, 430, 22, \"#b9cbb9\");\n    }\n    for (let player = 0; player < 4; player++) {\n      const peg = layout(player);\n      const { x, y } = POSITIONS[peg];\n      const color = seat === player ? \"#f4cf88\" : \"#a4bead\";\n      const seatY = peg === 3 && v.upcard != null ? y + 82 : y;\n      label(\"seat-\" + player, seatName(player), x - 50, seatY - 58, 21, color);\n      const cardsLeft = v.handSizes?.[player] ?? 0;\n      label(\"count-\" + player, t(\"cards_left\", { n: cardsLeft }), x - 50, seatY - 30, 18, color);\n    }\n\n    const tableTrick = v.trick?.length ? v.trick : v.lastTrick || [];\n    for (const { seat: player, card } of tableTrick) {\n      const side = POSITIONS[layout(player)];\n      const position = { x: 360 + (side.x - 360) * 0.44, y: 244 + (side.y - 244) * 0.49 };\n      putCard(\"played-\" + player, card, position, [], true);\n    }\n    if (v.upcard != null && !tableTrick.length) {\n      putCard(\"upcard\", v.upcard, { x: 360, y: 239 });\n      label(\"upcard-label\", t(\"upcard\"), 314, 295, 18);\n    }\n    const hand = (v.hand || []).slice().sort((a, b) => a - b);\n    for (const [index, card] of hand.entries()) {\n      const id = \"hand-\" + card;\n      const on = legal.some((move) => move.card === card);\n      const position = { x: 360 + (index - (hand.length - 1) / 2) * 97, y: 555 };\n      if (on) pieces.push({ id: \"legal-\" + card, board: \"table\", type: \"highlight\", position, actions: [] });\n      putCard(id, card, position, on ? [\"tap\"] : []);\n    }\n    for (const move of legal.filter((move) => move.card === undefined)) {\n      controls.push({\n        id: moveId(move), kind: \"button\", label: move.pass ? t(\"pass\") : t(\"bid_suit\", { suit: SUITS[move.trump] }),\n      });\n    }\n    const move = message.event?.type === \"tap\" ? legal.find((candidate) => moveId(candidate) === message.event.id) : null;\n    return { scene: { pieces, labels, controls, paths }, ...(move ? { make_move: move } : {}) };\n  },\n};\r\n\r\n\r\n\r\n"
+    "ui_code": "const WORDS = {\"west\":\"West\",\"north\":\"North\",\"east\":\"East\",\"south\":\"South\",\"score_one\":\"Team 1  {points}\",\"score_two\":\"Team 2  {points}\",\"deal\":\"Deal {n}\",\"trick_points\":\"Trick points  {a} – {b}\",\"draw\":\"Draw\",\"win_one\":\"Team 1 wins\",\"win_two\":\"Team 2 wins\",\"your_turn\":\"Your turn\",\"turn\":\"{name} to play\",\"waiting\":\"Preparing the table\",\"trump\":\"Trump {suit}\",\"upcard\":\"Turned card\",\"pass\":\"Pass\",\"bid_suit\":\"Play {suit}\",\"server_the_game_is_over\":\"the game is over\",\"server_it_is_not_your_turn\":\"it is not your turn\",\"server_that_move_is_not_allowed\":\"that move is not allowed\",\"you\":\"You\",\"seat_detail\":\"T{team} · {n} cards\",\"target\":\"Play to 500\",\"deal_points\":\"Last deal  +{a} / +{b}\",\"set\":\"Team {n} set\",\"makers\":\"Team {n} called trump\",\"first_round\":\"Round 1 · Accept the turned suit or pass\",\"second_round\":\"Round 2 · Choose another suit or pass\",\"only_pass\":\"Pass is your only bid\",\"trick_winner\":\"{name} took the trick\",\"lead\":\"Lead any highlighted card\",\"follow\":\"Follow {suit}\",\"higher_trump\":\"Beat the trump on the table\",\"play_trump\":\"Play a {suit} trump\",\"discard\":\"Discard any card\",\"led\":\"{suit} led\",\"meld\":\"Meld  +{a} / +{b}\"};\nconst SUITS = [\"♣\", \"♦\", \"♥\", \"♠\"];\nconst RANKS = [\"9\", \"10\", \"J\", \"Q\", \"K\", \"A\"];\nconst DIRECTIONS = [\"west\", \"north\", \"east\", \"south\"];\nconst SEAT_LABELS = [{ x: 20, y: 197 }, { x: 246, y: 126 }, { x: 456, y: 197 }, { x: 246, y: 290 }];\nconst TRICK_POSITIONS = [{ x: 187, y: 225 }, { x: 300, y: 181 }, { x: 413, y: 225 }, { x: 300, y: 252 }];\nconst suitOf = (card) => Math.floor(card / 6);\nconst cardName = (card) => RANKS[card % 6] + SUITS[suitOf(card)];\nconst moveId = (move) => move.pass ? \"pass\" : move.trump !== undefined ? \"trump-\" + move.trump : \"hand-\" + move.card;\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const v = state.view || {};\n    const words = { ...WORDS, ...state.strings };\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const acting = state.acting_for_player_index;\n    const me = Number.isInteger(acting) ? acting : state.my_player_index;\n    const over = state.status === \"over\" || v.seat === null;\n    const legal = state.status === \"ongoing\" && !state.replay && Number.isInteger(acting) && acting === v.seat ? v.legal || [] : [];\n    const layout = (seat) => (seat - (me ?? 0) + 7) % 4;\n    const seatName = (seat) => Array.from(state.players?.[seat]?.name || t(DIRECTIONS[layout(seat)])).slice(0, 12).join(\"\");\n    const team = (seat) => (seat % 2) + 1;\n    const pieces = [];\n    const labels = [];\n    const controls = [];\n    const label = (id, text, x, y, font_size, color = \"#f4e8cc\") =>\n      labels.push({ id, text, x, y, font_size, color });\n    const putCard = (id, card, position, actions = [], small = false) => {\n      const red = [1, 2].includes(suitOf(card));\n      pieces.push({\n        id, board: \"table\", type: (small ? \"small-\" : \"card-\") + (red ? \"red\" : \"ink\"),\n        position, actions, asset: \"face-\" + card, aria_label: cardName(card),\n      });\n    };\n\n    const scores = v.scores || [0, 0];\n    label(\"score-one\", t(\"score_one\", { points: scores[0] }), 20, 14, 23, \"#ffe0a3\");\n    label(\"deal\", t(\"deal\", { n: v.dealNumber || 1 }), 246, 15, 21);\n    label(\"score-two\", t(\"score_two\", { points: scores[1] }), 434, 14, 23, \"#ffc3bc\");\n    const phase = over ? t(scores[0] === scores[1] ? \"draw\" : scores[0] > scores[1] ? \"win_one\" : \"win_two\")\n      : legal.length ? t(\"your_turn\") : Number.isInteger(v.seat) ? t(\"turn\", { name: seatName(v.seat) }) : t(\"waiting\");\n    label(\"phase\", phase, 20, 47, 26);\n    if (v.trump != null) label(\"trump\", t(\"trump\", { suit: SUITS[v.trump] }), 434, 50, 24);\n\n    if (over || v.trump == null) {\n      if (v.lastDeal) {\n        const [a, b] = v.lastDeal.points;\n        label(\"deal-points\", t(\"deal_points\", { a, b }), 20, 86, 22);\n        if (v.lastDeal.setTeam !== null) label(\"set\", t(\"set\", { n: v.lastDeal.setTeam + 1 }), 434, 88, 21);\n      } else {\n        label(\"target\", t(\"target\"), 20, 86, 22);\n      }\n    } else {\n      const [a, b] = v.handPoints;\n      label(\"running\", t(\"trick_points\", { a, b }), 20, 86, 22);\n      label(\"makers\", t(\"makers\", { n: team(v.bidder) }), 368, 89, 19);\n    }\n\n    for (let player = 0; player < 4; player++) {\n      const { x, y } = SEAT_LABELS[layout(player)];\n      const color = team(player) === 1 ? \"#ffe0a3\" : \"#ffc3bc\";\n      const name = player === me ? t(\"you\") : Array.from(seatName(player)).slice(0, 10).join(\"\");\n      label(\"seat-\" + player, (v.seat === player ? \"▸ \" : \"\") + name, x, y, 19, color);\n      label(\"seat-detail-\" + player, t(\"seat_detail\", { team: team(player), n: v.handSizes?.[player] ?? 0 }), x, y + 24, 17);\n    }\n\n    const trick = v.trick || [];\n    const tableTrick = trick.length ? trick : v.lastTrick || [];\n    for (const { seat, card } of tableTrick) {\n      putCard(\"played-\" + seat, card, TRICK_POSITIONS[layout(seat)], [], true);\n    }\n    if (v.upcard != null) {\n      putCard(\"upcard\", v.upcard, { x: 300, y: 220 }, [], true);\n      label(\"upcard-label\", t(\"upcard\"), 245, 262, 19);\n    }\n\n    if (!over && v.trump == null) {\n      const secondRound = v.passes >= 4;\n      label(\"guide\", t(secondRound ? \"second_round\" : \"first_round\"), 20, 350, 23);\n      for (const move of legal) {\n        controls.push({\n          id: moveId(move), kind: \"button\",\n          label: move.pass ? t(\"pass\") : t(\"bid_suit\", { suit: SUITS[move.trump] }),\n        });\n      }\n      if (legal.length === 1) label(\"bid-help\", t(\"only_pass\"), 20, 380, 20);\n    } else if (!over && v.trump != null) {\n      if (!trick.length && tableTrick.length) {\n        label(\"previous\", t(\"trick_winner\", { name: seatName(v.seat) }), 20, 332, 21);\n      }\n      const lead = trick.length ? suitOf(trick[0].card) : null;\n      if (legal.length) {\n        let hint = \"lead\";\n        if (lead !== null) {\n          const hand = v.hand || [];\n          if (lead !== v.trump && hand.some((card) => suitOf(card) === lead)) hint = \"follow\";\n          else if (hand.some((card) => suitOf(card) === v.trump)) {\n            const trumps = trick.filter(({ card }) => suitOf(card) === v.trump);\n            hint = trumps.length && legal.length < hand.filter((card) => suitOf(card) === v.trump).length\n              ? \"higher_trump\" : \"play_trump\";\n          } else hint = \"discard\";\n        }\n        label(\"guide\", t(hint, { suit: SUITS[hint === \"follow\" ? lead : v.trump] }), 20, 353, 23);\n      } else if (lead !== null) {\n        label(\"guide\", t(\"led\", { suit: SUITS[lead] }), 20, 353, 23);\n      }\n      if (v.shownMelds?.length) {\n        const meld = [0, 0];\n        for (const entry of v.shownMelds) meld[entry.seat % 2] += entry.points;\n        label(\"meld\", t(\"meld\", { a: meld[0], b: meld[1] }), 360, 360, 19);\n      }\n    }\n\n    const hand = (v.hand || []).slice().sort((a, b) => a - b);\n    for (const [index, card] of hand.entries()) {\n      const on = legal.some((move) => move.card === card);\n      const position = { x: 300 + (index - (hand.length - 1) / 2) * 94, y: on ? 445 : 453 };\n      if (on) pieces.push({ id: \"legal-\" + card, board: \"table\", type: \"highlight\", position, actions: [] });\n      putCard(\"hand-\" + card, card, position, on ? [\"tap\"] : []);\n    }\n    const move = message.event?.type === \"tap\" ? legal.find((candidate) => moveId(candidate) === message.event.id) : null;\n    return { scene: { pieces, labels, controls }, ...(move ? { make_move: move } : {}) };\n  },\n};\n"
   },
   "translations": {
     "es": {
       "display_name": "Clabber",
       "short_description": "Un juego de cartas por parejas de Evansville. Declara el triunfo, disputa las combinaciones y gana bazas con una baraja de 24 cartas.",
       "game_logic_rules": "Cuatro jugadores forman dos parejas fijas; los compañeros se sientan enfrente. Se usan del nueve al as de los cuatro palos. El repartidor descubre la última carta. Empezando a su izquierda, cada jugador puede aceptar el palo descubierto. Si todos pasan, pueden proponer otro palo. Quien declara debe tener una carta de ese palo. Si vuelven a pasar todos, el reparto pasa al siguiente jugador. Sale quien está a la izquierda del repartidor. Asiste al palo de salida si puedes; si no puedes, juega un triunfo si tienes. Al jugar triunfo, supera el más alto de la baza si puedes. Gana el triunfo más alto o, si no hay triunfos, la carta más alta del palo de salida. Quien gana vuelve a salir. La pareja con la combinación válida más alta puntúa sus combinaciones. El rey y la dama de triunfo en la misma mano puntúan Bell por separado. La última baza vale 10 puntos adicionales. La pareja que eligió el triunfo debe superar a la otra en esa mano o anota cero. Al alcanzarse 500 puntos acumulados, gana la pareja con más puntos; la igualdad es empate.",
-      "game_ui_rules": "Consulta el reparto y los totales de los equipos arriba. Usa los botones de declaración para elegir el triunfo. Durante una baza solo se puede jugar una carta resaltada. En el centro se muestra la baza actual o la anterior hasta la siguiente salida. Abajo se muestran el turno y el palo de triunfo.",
+      "game_ui_rules": "Arriba se muestran el turno, el palo de triunfo y el total de cada equipo. Usa los botones durante la declaración. Juega una carta elevada y resaltada y consulta el aviso para saber qué palo seguir. La última baza queda en el centro hasta la siguiente salida. Al terminar el reparto se indican los puntos sumados por cada equipo.",
       "tutorial_strings": {
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gana bazas con tu compañero. Asiste al palo si puedes. Si no puedes asistir, juega un triunfo si tienes y supera el triunfo anterior si es posible."
       },
@@ -2724,22 +2833,37 @@
         "your_turn": "Tu turno",
         "turn": "Turno de {name}",
         "waiting": "Preparando la mesa",
-        "choose_trump": "Elige triunfo",
         "trump": "Triunfo {suit}",
-        "cards_left": "Cartas: {n}",
         "upcard": "Carta descubierta",
         "pass": "Paso",
         "bid_suit": "Juego {suit}",
         "server_the_game_is_over": "la partida ha terminado",
         "server_it_is_not_your_turn": "no es tu turno",
-        "server_that_move_is_not_allowed": "esa jugada no está permitida"
+        "server_that_move_is_not_allowed": "esa jugada no está permitida",
+        "you": "Tú",
+        "seat_detail": "E{team} · {n} cartas",
+        "target": "A 500 puntos",
+        "deal_points": "Última mano  +{a} / +{b}",
+        "set": "Equipo {n}: cero",
+        "makers": "Equipo {n} eligió triunfo",
+        "first_round": "Ronda 1 · Acepta el palo revelado o pasa",
+        "second_round": "Ronda 2 · Elige otro palo o pasa",
+        "only_pass": "Solo puedes pasar",
+        "trick_winner": "{name} ganó la baza",
+        "lead": "Abre con una carta resaltada",
+        "follow": "Sigue el palo {suit}",
+        "higher_trump": "Supera el triunfo de la mesa",
+        "play_trump": "Juega un triunfo {suit}",
+        "discard": "Descarta cualquier carta",
+        "led": "Salida de {suit}",
+        "meld": "Combinaciones  +{a} / +{b}"
       }
     },
     "fr": {
       "display_name": "Clabber",
       "short_description": "Un jeu de cartes par équipes originaire d’Evansville. Annoncez l’atout, disputez les annonces et remportez des plis avec un jeu de 24 cartes.",
       "game_logic_rules": "Quatre joueurs forment deux équipes fixes; les partenaires se font face. On utilise les cartes du neuf à l’as dans les quatre couleurs. Le donneur retourne la dernière carte. En commençant à sa gauche, chacun peut accepter la couleur retournée. Si tous passent, ils peuvent proposer une autre couleur. Pour annoncer une couleur, il faut en détenir une carte. Si tous passent à nouveau, le donneur suivant redistribue. Le joueur à gauche du donneur entame. Fournissez à la couleur si possible; sinon, coupez si vous avez un atout. Lorsque vous jouez un atout, dépassez le plus fort atout du pli si possible. Le plus fort atout l’emporte ou, en l’absence d’atout, la plus forte carte de la couleur demandée. Le gagnant du pli entame le suivant. L’équipe qui détient la meilleure combinaison admissible marque ses annonces. Le roi et la dame d’atout dans une même main rapportent séparément le Bell. Le dernier pli vaut 10 points de plus. L’équipe qui choisit l’atout doit dépasser l’autre lors de cette donne, sinon elle marque zéro. Dès qu’une équipe atteint 500 points cumulés, le total le plus élevé gagne; à égalité, la partie est nulle.",
-      "game_ui_rules": "La donne et les totaux des équipes sont affichés en haut. Utilisez les boutons d’enchère pour choisir l’atout. Seule une carte surlignée peut être jouée. Au centre s’affiche le pli en cours ou le dernier pli terminé avant l’entame suivante. Le tour et la couleur d’atout sont indiqués en bas.",
+      "game_ui_rules": "Le haut de la table indique le tour, l’atout et les scores des équipes. Utilisez les boutons pour enchérir. Jouez une carte surélevée et surlignée, et consultez la consigne de jeu. Le dernier pli reste au centre jusqu’à l’entame suivante. En fin de donne, la table indique les points ajoutés par chaque équipe.",
       "tutorial_strings": {
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Remportez des plis avec votre partenaire. Fournissez à la couleur si possible. Sinon, coupez si vous le pouvez et surcoupez si possible."
       },
@@ -2758,22 +2882,37 @@
         "your_turn": "À vous",
         "turn": "Tour de {name}",
         "waiting": "Préparation de la table",
-        "choose_trump": "Choisir l’atout",
         "trump": "Atout {suit}",
-        "cards_left": "Cartes : {n}",
         "upcard": "Carte retournée",
         "pass": "Passe",
         "bid_suit": "Jouer {suit}",
         "server_the_game_is_over": "la partie est terminée",
         "server_it_is_not_your_turn": "ce n’est pas votre tour",
-        "server_that_move_is_not_allowed": "ce coup est interdit"
+        "server_that_move_is_not_allowed": "ce coup est interdit",
+        "you": "Vous",
+        "seat_detail": "É{team} · {n} cartes",
+        "target": "Objectif 500",
+        "deal_points": "Dernière donne  +{a} / +{b}",
+        "set": "Équipe {n} chutée",
+        "makers": "Équipe {n} à l’atout",
+        "first_round": "Tour 1 · Acceptez la couleur retournée ou passez",
+        "second_round": "Tour 2 · Autre couleur ou passez",
+        "only_pass": "Vous devez passer",
+        "trick_winner": "{name} a gagné le pli",
+        "lead": "Entamez avec une carte surlignée",
+        "follow": "Fournissez {suit}",
+        "higher_trump": "Montez sur l’atout en jeu",
+        "play_trump": "Jouez un atout {suit}",
+        "discard": "Défaussez une carte",
+        "led": "Entame {suit}",
+        "meld": "Annonces  +{a} / +{b}"
       }
     },
     "de": {
       "display_name": "Clabber",
       "short_description": "Ein Partnerspiel aus Evansville. Bestimmt den Trumpf, meldet Kombinationen und gewinnt Stiche mit einem Blatt aus 24 Karten.",
       "game_logic_rules": "Vier Spieler bilden zwei feste Teams mit gegenüber sitzenden Partnern. Alle vier Farben enthalten Karten von Neun bis Ass. Der Geber deckt die letzte Karte auf. Beginnend links vom Geber darf jeder die aufgedeckte Farbe annehmen. Passen alle, darf eine andere Farbe vorgeschlagen werden. Wer Trumpf ansagt, muss eine Karte dieser Farbe halten. Passen alle erneut, wechselt der Geber und teilt neu aus. Links vom Geber wird ausgespielt. Bediene wenn möglich die ausgespielte Farbe; andernfalls musst du, falls möglich, trumpfen. Beim Trumpfen musst du den höchsten Trumpf im Stich übertreffen, wenn du kannst. Der höchste Trumpf gewinnt, andernfalls die höchste Karte der angespielten Farbe. Der Stichgewinner spielt als Nächstes aus. Das Team mit der besten gültigen Kombination wertet seine Meldungen. König und Dame in Trumpf auf derselben Hand ergeben unabhängig davon Bell. Der letzte Stich zählt 10 Zusatzpunkte. Das Team, das Trumpf bestimmt, muss in der Runde mehr Punkte erzielen als die Gegenseite, sonst erhält es null Punkte. Sobald mindestens 500 Gesamtpunkte erreicht sind, gewinnt das höhere Ergebnis; Gleichstand bedeutet unentschieden.",
-      "game_ui_rules": "Oben stehen die Runde und die Teamstände. Wähle den Trumpf mit den Ansage-Schaltflächen. Im Stich sind nur hervorgehobene Karten spielbar. In der Tischmitte siehst du den aktuellen oder bis zum nächsten Ausspiel den abgeschlossenen Stich. Unten stehen der aktive Spieler und die Trumpffarbe.",
+      "game_ui_rules": "Oben stehen der aktive Spieler, der Trumpf und die Gesamtstände. Benutze zum Reizen die Schaltflächen. Spiele eine angehobene, markierte Karte und beachte den Hinweis zur geforderten Farbe. Der letzte Stich bleibt bis zum nächsten Ausspiel in der Mitte. Am Rundenende erscheinen die hinzugewonnenen Punkte beider Teams.",
       "tutorial_strings": {
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Gewinne Stiche mit deinem Partner. Bediene die Farbe, wenn möglich. Kannst du nicht bedienen, spiele möglichst Trumpf und übertrumpfe, wenn du kannst."
       },
@@ -2792,22 +2931,37 @@
         "your_turn": "Du bist dran",
         "turn": "{name} ist dran",
         "waiting": "Tisch wird vorbereitet",
-        "choose_trump": "Trumpf wählen",
         "trump": "Trumpf {suit}",
-        "cards_left": "Karten: {n}",
         "upcard": "Aufgedeckte Karte",
         "pass": "Passen",
         "bid_suit": "Spiele {suit}",
         "server_the_game_is_over": "die Partie ist beendet",
         "server_it_is_not_your_turn": "du bist nicht dran",
-        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt"
+        "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
+        "you": "Du",
+        "seat_detail": "T{team} · {n} Karten",
+        "target": "Bis 500 Punkte",
+        "deal_points": "Letzte Runde  +{a} / +{b}",
+        "set": "Team {n} ohne Punkte",
+        "makers": "Team {n} wählte Trumpf",
+        "first_round": "Runde 1 · Aufgedeckte Farbe wählen oder passen",
+        "second_round": "Runde 2 · Andere Farbe wählen oder passen",
+        "only_pass": "Du kannst nur passen",
+        "trick_winner": "{name} gewann den Stich",
+        "lead": "Spiele eine markierte Karte aus",
+        "follow": "Bediene {suit}",
+        "higher_trump": "Übertrumpfe die höchste Karte",
+        "play_trump": "Spiele {suit} als Trumpf",
+        "discard": "Wirf eine beliebige Karte ab",
+        "led": "{suit} ausgespielt",
+        "meld": "Meldung  +{a} / +{b}"
       }
     },
     "pt": {
       "display_name": "Clabber",
       "short_description": "Um jogo de cartas em duplas de Evansville. Defina o trunfo, dispute as combinações e ganhe vazas com um baralho de 24 cartas.",
       "game_logic_rules": "Quatro jogadores formam duas duplas fixas e os parceiros sentam-se frente a frente. Usam-se as cartas de nove a ás nos quatro naipes. Quem distribui vira a última carta. A partir de quem está à sua esquerda, cada jogador pode aceitar o naipe revelado. Se todos passarem, podem propor outro naipe. Quem declara trunfo precisa ter uma carta desse naipe. Se todos passarem novamente, o próximo jogador distribui. Quem está à esquerda do distribuidor abre a primeira vaza. Siga o naipe da saída se puder; caso contrário, jogue um trunfo se tiver. Ao jogar trunfo, supere o trunfo mais alto da vaza se puder. Vence o maior trunfo ou, se não houver trunfos, a maior carta do naipe da saída. Quem vence abre a vaza seguinte. A dupla com a melhor combinação válida marca suas combinações. O rei e a dama de trunfo na mesma mão valem Bell separadamente. A última vaza soma 10 pontos. A dupla que escolheu o trunfo precisa superar os adversários nessa mão para pontuar. Ao atingir 500 pontos acumulados, vence o maior total; totais iguais empatam.",
-      "game_ui_rules": "Consulte a mão e os totais das duplas no alto. Use os botões de declaração para escolher o trunfo. Durante uma vaza, só é possível jogar uma carta destacada. O centro mostra a vaza atual ou a última concluída até a próxima saída. A parte inferior mostra a vez e o naipe de trunfo.",
+      "game_ui_rules": "No alto aparecem a vez, o trunfo e os totais das equipes. Use os botões durante a declaração. Jogue uma carta elevada e destacada e leia a instrução para saber qual naipe seguir. A última vaza fica no centro até a próxima saída. Ao fim da mão, aparecem os pontos acrescentados por cada equipe.",
       "tutorial_strings": {
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "Ganhe vazas com seu parceiro. Siga o naipe quando puder. Se não puder seguir, use trunfo se tiver e supere o trunfo anterior se for possível."
       },
@@ -2826,22 +2980,37 @@
         "your_turn": "Sua vez",
         "turn": "Vez de {name}",
         "waiting": "Preparando a mesa",
-        "choose_trump": "Escolha o trunfo",
         "trump": "Trunfo {suit}",
-        "cards_left": "Cartas: {n}",
         "upcard": "Carta virada",
         "pass": "Passar",
         "bid_suit": "Jogar {suit}",
         "server_the_game_is_over": "a partida terminou",
         "server_it_is_not_your_turn": "não é a sua vez",
-        "server_that_move_is_not_allowed": "essa jogada não é permitida"
+        "server_that_move_is_not_allowed": "essa jogada não é permitida",
+        "you": "Você",
+        "seat_detail": "E{team} · {n} cartas",
+        "target": "Até 500 pontos",
+        "deal_points": "Última mão  +{a} / +{b}",
+        "set": "Equipe {n} zerou",
+        "makers": "Equipe {n} escolheu o trunfo",
+        "first_round": "Rodada 1 · Aceite o naipe revelado ou passe",
+        "second_round": "Rodada 2 · Escolha outro naipe ou passe",
+        "only_pass": "Você só pode passar",
+        "trick_winner": "{name} ganhou a vaza",
+        "lead": "Abra com uma carta destacada",
+        "follow": "Siga o naipe {suit}",
+        "higher_trump": "Supere o trunfo da mesa",
+        "play_trump": "Jogue um trunfo {suit}",
+        "discard": "Descarte qualquer carta",
+        "led": "Saída de {suit}",
+        "meld": "Combinações  +{a} / +{b}"
       }
     },
     "zh": {
       "display_name": "Clabber（克拉伯）",
       "short_description": "源自埃文斯维尔的搭档纸牌游戏。用24张牌定主、比牌组、赢牌墩。",
       "game_logic_rules": "四名玩家组成两支固定队伍，搭档相对而坐。四种花色各使用从9到A的牌。发牌者翻开最后一张牌，从其左手边开始，玩家依次选择是否接受该花色为主牌。若所有人都跳过，可另报一种花色；报主者手中必须有该花色。若再次全部跳过，由下一位发牌者重新发牌。发牌者左手边玩家先出牌。能跟首出花色时必须跟牌；不能跟牌时，如有主牌就必须出主牌。出主牌时，如能盖过当前最大主牌，就必须盖过。有主牌时最大主牌赢墩，否则首出花色的最大牌赢墩。赢墩者领出下一墩。持有最大有效组合的队伍可为本队的组合计分。同一玩家手中同时持有主牌K和Q，可单独获得钟对奖励。最后一墩加10分。定主队本局必须比对手得分更高，否则本局记零分。任一队累计达到500分后，总分较高者获胜，同分则打平。",
-      "game_ui_rules": "顶部显示当前局数和双方总分。用叫牌按钮选择主牌。打牌时只有高亮牌可以出。桌面中间显示当前牌墩，或在下一次领出前显示上一墩。底部显示当前玩家和主牌花色。",
+      "game_ui_rules": "桌面顶部显示当前玩家、主牌花色和双方总分。叫牌时使用按钮。打出上移并高亮的牌，按提示跟牌。上一墩留在桌面中央，直到下一次领牌。每局结束后会显示双方各自增加的分数。",
       "tutorial_strings": {
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "与搭档合作赢得牌墩。能跟则跟；不能跟时有主则打主，有更大的主牌时必须盖过当前最大主牌。"
       },
@@ -2860,22 +3029,37 @@
         "your_turn": "轮到你",
         "turn": "轮到{name}",
         "waiting": "正在准备牌桌",
-        "choose_trump": "选择主牌",
         "trump": "主牌 {suit}",
-        "cards_left": "手牌 {n} 张",
         "upcard": "翻开的牌",
         "pass": "跳过",
         "bid_suit": "叫 {suit}",
         "server_the_game_is_over": "对局已结束",
         "server_it_is_not_your_turn": "还没轮到你",
-        "server_that_move_is_not_allowed": "这一步不允许"
+        "server_that_move_is_not_allowed": "这一步不允许",
+        "you": "你",
+        "seat_detail": "第{team}队 · {n}张",
+        "target": "目标 500 分",
+        "deal_points": "上一局  +{a} / +{b}",
+        "set": "第{n}队本局零分",
+        "makers": "第{n}队叫主",
+        "first_round": "第 1 轮 · 接受翻牌花色或跳过",
+        "second_round": "第 2 轮 · 选其他花色或跳过",
+        "only_pass": "只能跳过",
+        "trick_winner": "{name} 赢得上一墩",
+        "lead": "领出任一高亮牌",
+        "follow": "跟出 {suit}",
+        "higher_trump": "打出更大的主牌",
+        "play_trump": "打出 {suit} 主牌",
+        "discard": "垫任意一张牌",
+        "led": "领牌花色 {suit}",
+        "meld": "牌组  +{a} / +{b}"
       }
     },
     "hi": {
       "display_name": "क्लैबर",
       "short_description": "इवांसविल का साझेदारी वाला ताश का खेल। 24 पत्तों से तुरुप तय करें, मेल की होड़ लगाएँ और बाज़ियाँ जीतें।",
       "game_logic_rules": "चार खिलाड़ी दो स्थायी जोड़ियाँ बनाते हैं; साथी आमने-सामने बैठते हैं। चारों सूटों में नौ से इक्के तक के पत्ते इस्तेमाल होते हैं। बाँटने वाला आखिरी पत्ता खोलता है। उसके बाएँ से शुरू करके खिलाड़ी खुले पत्ते का सूट स्वीकार कर सकते हैं। सभी पास करें तो कोई दूसरा सूट सुझा सकते हैं। तुरुप बताने वाले के हाथ में उस सूट का पत्ता होना चाहिए। फिर सभी पास करें तो अगला खिलाड़ी नए सिरे से बाँटता है। बाँटने वाले के बाएँ बैठा खिलाड़ी पहली चाल चलता है। संभव हो तो शुरू किए गए सूट का पत्ता डालें; वह सूट न हो तो तुरुप डालें, यदि हो। तुरुप डालते समय संभव हो तो बाज़ी में मौजूद सबसे बड़े तुरुप से बड़ा पत्ता डालें। सबसे बड़ा तुरुप जीतता है; तुरुप न हो तो शुरू किए गए सूट का सबसे बड़ा पत्ता जीतता है। बाज़ी जीतने वाला अगली चाल शुरू करता है। सबसे ऊँचा वैध मेल रखने वाली जोड़ी अपने मेलों के अंक लेती है। किसी एक खिलाड़ी के पास तुरुप का बादशाह और बेगम दोनों हों तो बेल के अलग अंक मिलते हैं। आखिरी बाज़ी के 10 अतिरिक्त अंक हैं। तुरुप चुनने वाली जोड़ी को उस दौर में विरोधियों से अधिक अंक लेने होंगे, नहीं तो उसके शून्य अंक दर्ज होंगे। किसी जोड़ी के कुल 500 अंक होने पर अधिक अंक वाली जोड़ी जीतती है; बराबर कुल पर खेल बराबर है।",
-      "game_ui_rules": "ऊपर दौर और टीमों के कुल अंक देखें। तुरुप चुनने के लिए बोली बटन इस्तेमाल करें। बाज़ी में केवल उभरा हुआ पत्ता खेला जा सकता है। बीच में मौजूदा बाज़ी या अगली चाल शुरू होने से पहले पिछली बाज़ी दिखती है। नीचे बारी और तुरुप का सूट दिखता है।",
+      "game_ui_rules": "ऊपर वर्तमान बारी, तुरुप का सूट और दोनों टीमों के कुल अंक दिखते हैं। बोली के लिए बटन इस्तेमाल करें। उभरा और चमकता पत्ता खेलें और सूट का संकेत पढ़ें। पिछली चाल अगली चाल शुरू होने तक बीच में दिखती है। बाज़ी के बाद दोनों टीमों के जुड़े अंक दिखते हैं।",
       "tutorial_strings": {
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "अपने साथी के साथ बाज़ियाँ जीतें। संभव हो तो वही सूट डालें। उस सूट का पत्ता न हो तो तुरुप डालें, और संभव हो तो पिछले तुरुप से बड़ा पत्ता डालें।"
       },
@@ -2894,22 +3078,37 @@
         "your_turn": "आपकी बारी",
         "turn": "{name} की बारी",
         "waiting": "मेज़ तैयार हो रही है",
-        "choose_trump": "तुरुप चुनें",
         "trump": "तुरुप {suit}",
-        "cards_left": "पत्ते: {n}",
         "upcard": "खुला पत्ता",
         "pass": "पास",
         "bid_suit": "{suit} खेलें",
         "server_the_game_is_over": "खेल समाप्त हो चुका है",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
-        "server_that_move_is_not_allowed": "यह चाल मान्य नहीं है"
+        "server_that_move_is_not_allowed": "यह चाल मान्य नहीं है",
+        "you": "आप",
+        "seat_detail": "टी{team} · {n} पत्ते",
+        "target": "लक्ष्य 500 अंक",
+        "deal_points": "पिछली बाज़ी  +{a} / +{b}",
+        "set": "टीम {n} को शून्य",
+        "makers": "टीम {n} ने तुरुप चुना",
+        "first_round": "दौर 1 · खुला सूट चुनें या पास करें",
+        "second_round": "दौर 2 · दूसरा सूट चुनें या पास करें",
+        "only_pass": "केवल पास कर सकते हैं",
+        "trick_winner": "{name} ने चाल जीती",
+        "lead": "कोई चमकता पत्ता चलें",
+        "follow": "{suit} सूट चलें",
+        "higher_trump": "बड़ा तुरुप चलें",
+        "play_trump": "{suit} का तुरुप चलें",
+        "discard": "कोई भी पत्ता फेंकें",
+        "led": "{suit} से चाल शुरू",
+        "meld": "मेल  +{a} / +{b}"
       }
     },
     "ar": {
       "display_name": "كلابر",
       "short_description": "لعبة ورق ثنائية الفرق من إيفانسفيل. حدّد الحكم، ونافس على التركيبات، وافز بالأكلات باستخدام 24 ورقة.",
       "game_logic_rules": "يلعب أربعة أشخاص في فريقين ثابتين، ويجلس كل شريكين متقابلين. تُستخدم الأوراق من التسعة إلى الآس في الأنواع الأربعة. يكشف الموزّع آخر ورقة، ويجوز للاعبين بدءًا من يساره قبول نوعها حكمًا. إذا مرّ الجميع، جاز لهم اقتراح نوع مختلف. يجب أن يحمل المعلن ورقة من النوع الذي يقترحه. إذا مرّ الجميع مرة أخرى، ينتقل التوزيع إلى اللاعب التالي وتُعاد القسمة. يبدأ اللاعب الجالس على يسار الموزّع. اتبع النوع المفتتح إن أمكن؛ وإلا فالعب من الحكم إذا كان معك. عند لعب الحكم، تجاوز أعلى ورقة حكم في الأكلة إن استطعت. تفوز أعلى ورقة حكم، وإذا لم يُلعب حكم تفوز أعلى ورقة من النوع المفتتح. يبدأ الفائز بالأكلة التالية. يسجّل الفريق صاحب أعلى تركيبة مؤهلة نقاط تركيباته. إذا حمل لاعب واحد ملك الحكم وملكته، احتسب لهما مكافأة بيل مستقلة. تضيف الأكلة الأخيرة 10 نقاط. على الفريق الذي اختار الحكم أن يتفوق على خصميه في الجولة وإلا سُجّل له صفر. عند بلوغ أحد الفريقين 500 نقطة تراكمية، يفوز صاحب المجموع الأعلى؛ وإذا تساويا فهذه نتيجة تعادل.",
-      "game_ui_rules": "راجع الجولة ومجموع كل فريق أعلى الشاشة. استخدم أزرار الإعلان لاختيار الحكم. أثناء الأكلة لا يمكن لعب إلا الورقة المميزة. يعرض وسط الطاولة الأكلة الحالية، أو الأكلة المكتملة حتى تبدأ التالية. يوضح أسفلها صاحب الدور ونوع الحكم.",
+      "game_ui_rules": "يظهر في أعلى الطاولة صاحب الدور ونوع الحكم ومجموع كل فريق. استخدم الأزرار أثناء الإعلان. العب ورقة مرفوعة ومميزة واقرأ التوجيه لمعرفة النوع المطلوب. تبقى اللّمة الأخيرة في الوسط حتى تبدأ التالية. بعد التوزيع تُعرض النقاط التي أضافها كل فريق.",
       "tutorial_strings": {
         "Win tricks with your partner. Follow suit when possible. If you cannot follow suit, play trump if you can, and overtrump when possible.": "افز بالأكلات مع شريكك. اتبع النوع إن أمكن. إذا تعذّر ذلك فالعب حكمًا إن كان معك، وتجاوز الحكم السابق إن استطعت."
       },
@@ -2928,15 +3127,30 @@
         "your_turn": "دورك",
         "turn": "دور {name}",
         "waiting": "جارٍ تجهيز الطاولة",
-        "choose_trump": "اختر الحكم",
         "trump": "الحكم {suit}",
-        "cards_left": "الأوراق: {n}",
         "upcard": "الورقة المكشوفة",
         "pass": "تمرير",
         "bid_suit": "العب {suit}",
         "server_the_game_is_over": "انتهت المباراة",
         "server_it_is_not_your_turn": "ليس دورك",
-        "server_that_move_is_not_allowed": "هذه الحركة غير مسموح بها"
+        "server_that_move_is_not_allowed": "هذه الحركة غير مسموح بها",
+        "you": "أنت",
+        "seat_detail": "ف{team} · {n} ورقة",
+        "target": "الهدف 500 نقطة",
+        "deal_points": "آخر توزيع  +{a} / +{b}",
+        "set": "الفريق {n} بلا نقاط",
+        "makers": "الفريق {n} اختار الحكم",
+        "first_round": "الجولة 1 · اقبل النوع المكشوف أو مرّر",
+        "second_round": "الجولة 2 · اختر نوعًا آخر أو مرّر",
+        "only_pass": "التمرير هو خيارك الوحيد",
+        "trick_winner": "فاز {name} باللّمة",
+        "lead": "ابدأ بورقة مميزة",
+        "follow": "اتبع النوع {suit}",
+        "higher_trump": "العب حكمًا أعلى",
+        "play_trump": "العب حكمًا من {suit}",
+        "discard": "العب أي ورقة",
+        "led": "النوع الأول {suit}",
+        "meld": "التوليفات  +{a} / +{b}"
       }
     }
   }
