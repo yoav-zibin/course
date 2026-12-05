@@ -2056,6 +2056,23 @@ trick and its points, and both final scores. The shuffle uses the match seed
 so rematches between the same players can have different deals.
 [The Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=364)
 
+### Ninety-Nine (Trick-Taking) v3
+
+Export [pinned v2](https://buildplay.fun/games/9679551f-f640-43fe-8a08-d7a7116e4404/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use sorted two-space UTF-8
+JSON and one final LF per file. Apply [the repair](ninety-nine-trick-v2.patch)
+with `patch -p1 --fuzz=0`. The [authoring package](../declarative/ninety_nine_trick.json)
+embeds the rules and reducer with `python3 tools/build_archived_trick_games.py ninety_nine_trick`.
+
+The table shows the live bid total, confirmed bids including zero, legal cards,
+the last trick, and deal results. The last trick stays visible at the deal
+boundary. Top-scoring seats share the reported match win. BuildPlay uses
+Parlett's three-player, 36-card rules with three deals, secret bids, no premium
+bidding, and numeric bid totals revealed after every deal.
+[David Parlett's rules](https://www.parlettgames.uk/oricards/ninety9.html) ·
+[Parlett's 1990 revision on Pagat](https://www.pagat.com/exact/99.html).
+
 ### 4 player chess, Ninety-Nine, Sniff, Bergen
 
 - **4 player chess v8.** Export [version 7](https://buildplay.fun/games/9ec4c247-3a06-4099-a529-7912e53f31fa/versions/7) as `server.js`, `unit_tests.json`.

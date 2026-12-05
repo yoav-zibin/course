@@ -6,7 +6,7 @@ import re
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
 ARCHIVED_TABLE_GAMES = {"gaigel", "triomphe", "bierkopf", "koenigrufen"}
-STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche"}
+STAGED_TABLE_GAMES = {"binokel", "bura", "julepe", "ruff_and_honours", "mouche"}
 SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
 ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
@@ -18,7 +18,7 @@ STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabr
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-AUTHORED_TABLE_GAMES = {"bisca", "boston", "briscan", "cucu", "cucumber", "ganjifa", "mariage", "michigan", "one_thousand_one", "put", "rams", "reversis", "triomphe", "twenty_nine"}
+AUTHORED_TABLE_GAMES = {"bisca", "boston", "briscan", "cucu", "cucumber", "ganjifa", "mariage", "michigan", "ninety_nine_trick", "one_thousand_one", "put", "rams", "reversis", "triomphe", "twenty_nine"}
 GAMES = AUTHORED_TABLE_GAMES | CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
@@ -85,7 +85,7 @@ def rebuild(kind, package, source):
         return
 
     if kind in AUTHORED_TABLE_GAMES:
-        if kind in {"bisca", "cucumber", "one_thousand_one", "rams"}:
+        if kind in {"bisca", "cucumber", "ninety_nine_trick", "one_thousand_one", "rams"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=True)
