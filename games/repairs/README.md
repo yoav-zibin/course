@@ -2011,6 +2011,8 @@ and the [Confa tournament rules](https://confa.co/wp-content/uploads/2025/05/Par
 
 - **Oicho-Kabu v2.** Export [version 1](https://buildplay.fun/games/0dc18390-231c-40cf-90e3-4703bd0d0be6/versions/1) as `server.js`, `ui.js`, `unit_tests.json`.
   Apply [oicho-kabu-v1-player-repair.patch](oicho-kabu-v1-player-repair.patch). Hide the player’s cards and total until reveal.
+- **Oicho-Kabu v3.** Export [version 2](https://buildplay.fun/games/0dc18390-231c-40cf-90e3-4703bd0d0be6/versions/2) as `ui.js`, the remaining declarative fields as `presentation.json`, the translations without synthesized English as `translations.json`, and the UI instructions as `ui_instructions.txt`.
+  Use sorted two-space UTF-8 JSON and LF endings with final newlines. Apply [oicho-kabu-v2-player-repair.patch](oicho-kabu-v2-player-repair.patch) with `patch -p1`. The revised table identifies the active seat, explains forced actions, and shows the round result and each seat’s score.
 - **Dots v8.** Export [version 7](https://buildplay.fun/games/9dc613de-a407-4699-9500-6bc1c1c88554/versions/7) as `server.js`, `unit_tests.json`.
   Apply [dots-v7-player-repair.patch](dots-v7-player-repair.patch). Track and enforce game-level turn ownership.
 - **Carcassonne: The River v5.** Export [version 4](https://buildplay.fun/games/7490fc55-5f88-4c05-ac55-f976b024555b/versions/4) as `server.js`, `unit_tests.json`.
