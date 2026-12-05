@@ -11849,3 +11849,11 @@ using the same four files and formatting as the v2 repair. Apply
 with `patch -p1 --fuzz=0`, then restore the resulting UI code.
 Players can also type and review a code before confirming it. The latest
 history page displays the four most recent guesses once four are available.
+
+### Bingo v10 status line
+
+Export `ui.js` from
+[pinned v9](https://buildplay.fun/games/19caa9ef-9bcf-46c4-8d3f-02fd160f13a1/versions/9).
+Use LF endings, final newlines and sorted two-space UTF-8 JSON where applicable.
+Apply [bingo-v9-single-status.patch](bingo-v9-single-status.patch) with `patch -p1`.
+Keep one accessible status banner and remove the overlapping duplicate label.
