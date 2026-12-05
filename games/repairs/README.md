@@ -142,6 +142,13 @@ actions, the active player, public move feedback, and the final scores.
 [Rio Grande Games Nocturne rules](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-Nocturne.pdf) ·
 [Dominion base game](https://www.riograndegames.com/games/dominion/)
 
+### Dominion: Nocturne v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/8320da1f-b123-48bb-adf7-4ce34b3ba720/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-nocturne-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+match random stream.
+
 ### Yaniv v2
 
 Export [pinned v1](https://buildplay.fun/games/1724a9f7-cee8-4c00-b1fe-d4326163cd47/versions/1)
