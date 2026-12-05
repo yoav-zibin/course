@@ -43,9 +43,16 @@ const gameUI = {
       if (enabled) target(id, title, x, y, width, height);
     };
 
-    const status = over
-      ? view.draw || view.winner == null ? t('draw') : t('won', {name: name(view.winner)})
-      : active ? t('turn_now', {name: name(view.seat)}) : t('waiting', {name: name(view.seat)});
+    let status;
+    if (view.over) {
+      status = view.draw ? t('draw') : t('won', {name: name(view.winner)});
+    } else if (over) {
+      const reason = state.end_reason;
+      const resigned = reason === 'player_left' && state.local_play_mode === 'computer';
+      status = t(resigned ? 'resigned' : reason === 'timed_out' ? 'timed_out' : 'match_ended');
+    } else {
+      status = active ? t('turn_now', {name: name(view.seat)}) : t('waiting', {name: name(view.seat)});
+    }
     label('status', status, 14, 13, 18, '#baf0dc');
     if (over && view.secret) {
       label('solution', t('reveal', {code: view.secret.join('')}), 14, 39, 18);

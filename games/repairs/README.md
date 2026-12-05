@@ -13556,3 +13556,11 @@ the digit and action labels.
 Regenerate the embedded reducer in the
 [authoring package](../declarative/mini_bulls_and_cows.json) with
 `python3 tools/build_archived_guess_games.py mini_bulls_and_cows`.
+
+### Mini Bulls and Cows v4
+
+Export `ui.js`, `presentation.json` and `translations.json` from
+[pinned v3](https://buildplay.fun/games/f919521f-7714-486e-b16b-7db87b26e2be/versions/3)
+as for v2. Apply [the repair](mini-bulls-and-cows-v3.patch)
+with `patch -p1 --fuzz=0`. The board distinguishes resignation and timeout
+from a draw and reveals the code only when play reaches a rules-defined ending.
