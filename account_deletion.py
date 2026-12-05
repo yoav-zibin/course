@@ -324,10 +324,10 @@ def _query_step(platform, ref):
                 store.raw_put(store.ref("verification_limits", scope), None)
                 store.raw_put(ref, {**job, "identity_index": identity_index + 1})
                 return True
+            if store.prune_user_match_index(account_id):
+                return True
             platform._record_token_movement(user, -user.token_balance, reason="account_deleted")
             store.delete_user(account_id)
-            # User records have no child documents; finish the existing cleanup
-            # contract in this same bounded transaction.
             store.raw_put(store.ref("users", account_id), None)
             store.raw_put(store.ref("cleanup", "users:" + account_id), None)
         store.raw_put(store.ref("feedback_limits", account_id), None)

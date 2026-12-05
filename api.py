@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Annotated, Final, Literal
 from urllib.parse import urlencode, urlsplit
 
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
@@ -1811,6 +1811,50 @@ def _check_master_password(
 
 
 MasterPassword = Depends(_check_master_password)
+MaintenanceAutomation = Depends(_check_admin_automation)
+
+
+def _maintenance_store(platform: Platform):
+    store = platform._store
+    if not getattr(store, "scalable", False):
+        raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "Query storage is required.")
+    return store
+
+
+@router.get("/admin/maintenance", dependencies=[MaintenanceAutomation], include_in_schema=False)
+def maintenance_health(platform: Platform):
+    store = _maintenance_store(platform)
+    if store.health() is not None:
+        raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "Query storage is unavailable.")
+    return {"mode": "check-config", "storage": "ok", "namespace": store.namespace}
+
+
+@router.post("/admin/maintenance/account-deletions", dependencies=[MaintenanceAutomation],
+             include_in_schema=False)
+def maintenance_account_deletions(
+    platform: Platform,
+    limit: int = Query(25, ge=1, le=100),
+    max_steps: int = Query(50_000, ge=1, le=100_000),
+    max_seconds: int = Query(1800, ge=1, le=3000),
+):
+    from game_platform.account_deletion_worker import sweep
+
+    _maintenance_store(platform)
+    return sweep(platform, limit=limit, max_steps=max_steps, max_seconds=max_seconds)
+
+
+@router.post("/admin/maintenance/invite-codes", dependencies=[MaintenanceAutomation],
+             include_in_schema=False)
+def maintenance_invite_codes(
+    platform: Platform,
+    page_size: int = Query(100, ge=1, le=100),
+    max_records: int = Query(100_000, ge=1, le=10_000_000),
+    max_seconds: int = Query(1800, ge=1, le=3000),
+):
+    from game_platform.invite_code_cleanup import sweep
+
+    return sweep(_maintenance_store(platform), page_size=page_size, max_records=max_records,
+                 max_seconds=max_seconds)
 
 
 @debug_router.get("/")

@@ -104,7 +104,7 @@ def index_config(namespace):
                     "indexes": [],
                 }
             )
-    for group in ("body", "moves", "entries", "unique_users", "variants", "config", "evidence"):
+    for group in ("body", "moves", "entries", "unique_users", "variants", "config", "evidence", "match_ids"):
         overrides.append({"collectionGroup": group, "fieldPath": "*", "indexes": []})
     overrides.append(
         {"collectionGroup": "referral_nodes", "fieldPath": "*", "indexes": []}

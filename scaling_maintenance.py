@@ -164,6 +164,9 @@ def cleanup(store, *, limit=100):
             if parent and not parent.get("tombstone"):
                 store.raw_put(job.reference, None)
                 continue
+            if row["kind"] == "users" and (pruned := store.prune_user_match_index(row["identity"])):
+                removed += pruned
+                continue
             remaining = False
             for name in ("body", "moves", "entries"):
                 tx = store._local.uow["tx"]

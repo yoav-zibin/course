@@ -50,16 +50,49 @@ def test_sweep_does_not_spin_when_another_worker_holds_the_lease(monkeypatch):
     assert result["passes"] == 1 and result["more_work_may_remain"]
 
 
-def test_check_config_closes_resources_and_never_starts_platform(monkeypatch, capsys):
-    closed = []
-    store = SimpleNamespace(health=lambda: None, close=lambda: closed.append("store"))
-    client = SimpleNamespace(close=lambda: closed.append("client"))
-    monkeypatch.setattr(worker, "load_config", lambda _: SimpleNamespace(
-        firestore=SimpleNamespace(namespace="test-only")))
-    monkeypatch.setattr(worker, "open_store", lambda _: (client, store))
+def test_check_config_checks_api_without_opening_firestore(monkeypatch, capsys):
+    config = object()
+    calls = []
+    monkeypatch.setattr(worker, "load_config", lambda _: config)
+    monkeypatch.setattr(worker, "open_store", lambda _: pytest.fail("opened Firestore"))
+    monkeypatch.setattr(worker, "maintenance_request", lambda *args: (
+        calls.append(args) or {"storage": "ok"}))
     assert worker.main(["--config", "unused.json", "--check-config"]) == 0
-    assert closed == ["store", "client"]
+    assert calls == [(config,)]
     assert '"storage": "ok"' in capsys.readouterr().out
+
+
+def test_maintenance_routes_share_the_serving_store_and_require_automation_auth(monkeypatch):
+    from fastapi.testclient import TestClient
+    from game_platform import invite_code_cleanup
+    from game_platform.api import create_app
+    from game_platform.tests.fake_firestore import query_store
+    from game_platform.tests.helpers import Api
+
+    with_store = query_store("maintenance_routes")
+    platform = Api(store=with_store).platform
+    client = TestClient(create_app(platform, debug_tools=False, master_password="maintenance-test"))
+    calls = []
+    monkeypatch.setattr(worker, "sweep", lambda platform, **kw: (
+        calls.append((platform._store, kw)) or {"processed": 1}))
+    monkeypatch.setattr(invite_code_cleanup, "sweep", lambda store, **kw: (
+        calls.append((store, kw)) or {"released": 1}))
+    try:
+        assert client.post("/admin/maintenance/account-deletions").status_code == 401
+        assert client.post("/admin/maintenance/invite-codes").status_code == 401
+        assert calls == []
+        auth = ("maintenance", client.app.state.master_password)
+        assert client.get("/admin/maintenance", auth=auth).json()["storage"] == "ok"
+        response = client.post("/admin/maintenance/account-deletions?max_steps=10", auth=auth)
+        assert response.json() == {"processed": 1}
+        response = client.post("/admin/maintenance/invite-codes?page_size=4", auth=auth)
+        assert response.json() == {"released": 1}
+        assert calls == [
+            (with_store, {"limit": 25, "max_steps": 10, "max_seconds": 1800}),
+            (with_store, {"page_size": 4, "max_records": 100_000, "max_seconds": 1800}),
+        ]
+    finally:
+        with_store.close()
 
 
 def test_maintenance_platform_does_not_scan_catalog_or_start_gameplay_workers(monkeypatch):

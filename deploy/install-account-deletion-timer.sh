@@ -11,8 +11,7 @@ test -f /opt/game-platform/config.json
 test -x /opt/game-platform/.venv/bin/python
 test -f "$repo_root/account_deletion_worker.py"
 
-# Read the existing private configuration; do not copy or rewrite it. This mode
-# checks the exact namespace's schema marker without scheduling/deleting anyone.
+# Check the running API's configured store without scheduling or deleting anyone.
 cd /opt/game-platform
 /opt/game-platform/.venv/bin/python -m game_platform.account_deletion_worker \
   --config /opt/game-platform/config.json --check-config

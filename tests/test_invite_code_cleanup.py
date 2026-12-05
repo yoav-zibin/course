@@ -150,16 +150,16 @@ def test_short_code_counter_tracks_reuse_and_excludes_legacy_tokens():
         store.close()
 
 
-def test_check_config_closes_resources_without_cleanup_or_logs(monkeypatch):
-    closed = []
-    store = SimpleNamespace(health=lambda: None, close=lambda: closed.append("store"))
-    client = SimpleNamespace(close=lambda: closed.append("client"))
-    monkeypatch.setattr(cleanup, "load_config", lambda _: object())
-    monkeypatch.setattr(cleanup, "open_store", lambda _: (client, store))
+def test_check_config_uses_api_without_cleanup_or_logs(monkeypatch):
+    config = object()
+    calls = []
+    monkeypatch.setattr(cleanup, "load_config", lambda _: config)
+    monkeypatch.setattr(cleanup, "maintenance_request", lambda *args: (
+        calls.append(args) or {"storage": "ok"}))
     monkeypatch.setattr(cleanup, "setup_logging", lambda *_: pytest.fail("check-only opened logs"))
     monkeypatch.setattr(cleanup, "sweep", lambda *_a, **_kw: pytest.fail("check-only reclaimed codes"))
     assert cleanup.main(["--config", "unused.json", "--check-config"]) == 0
-    assert closed == ["store", "client"]
+    assert calls == [(config,)]
 
 
 def test_worker_failure_alert_omits_private_exception_values(monkeypatch, caplog):

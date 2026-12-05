@@ -11,7 +11,7 @@ test -f /opt/game-platform/config.json
 test -x /opt/game-platform/.venv/bin/python
 test -f "$repo_root/invite_code_cleanup.py"
 
-# Check the existing namespace without rewriting configuration or releasing codes.
+# Check the running API's configured store without releasing codes.
 cd /opt/game-platform
 /opt/game-platform/.venv/bin/python -m game_platform.invite_code_cleanup \
   --config /opt/game-platform/config.json --check-config

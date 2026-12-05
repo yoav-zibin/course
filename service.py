@@ -3109,11 +3109,13 @@ class GamePlatform:
         self, *, caller_id: str, status: MatchStatus | None, game_id: str | None
     ) -> list[Match]:
         with self._lock:
+            list_visible = getattr(self._store, "list_visible_matches_involving",
+                                   self._store.list_matches_involving)
             return [
                 match
                 for match in map(
                     self._enforce_clock,
-                    (match for match in self._store.list_matches_involving(caller_id)
+                    (match for match in list_visible(caller_id)
                      if self._match_is_declarative(match))
                 )
                 if caller_id not in match.hidden_for_user_ids

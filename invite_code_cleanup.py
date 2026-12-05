@@ -7,14 +7,14 @@ after the page was read must never be removed from its new match.
 
 import argparse
 import datetime as dt
+import json
 import logging
 import re
 import time
-from contextlib import ExitStack
 from dataclasses import replace
 from pathlib import Path
 
-from game_platform.account_deletion_worker import bounded_int, open_store
+from game_platform.account_deletion_worker import bounded_int, maintenance_request
 from game_platform.config import load_config
 from game_platform.observability import log_event, setup_logging
 from game_platform.service import INVITE_CODE_CAPACITY as CODE_CAPACITY, INVITE_MAX_AGE as MAX_AGE
@@ -79,6 +79,24 @@ def sweep(store, *, now=None, page_size=100, max_records=1_000_000,
               "more_work_may_remain": True}
     from game_platform.service import ConflictError
 
+    def release(token):
+        try:
+            result["released"] += int(_release_candidate(store, token, now))
+        except ConflictError:
+            # The live record may belong to another allocation by now.
+            result["conflicts"] += 1
+        result["scanned"] += 1
+
+    due_after = None
+    while result["scanned"] < max_records and clock() < deadline:
+        limit = min(page_size, max_records - result["scanned"])
+        due = store.expired_invite_candidates(now, limit=limit, after=due_after)
+        for due_after, token in due:
+            release(token)
+        if len(due) < limit:
+            break
+
+    # Keep repairing orphans and older invites which predate the expiry index.
     while result["scanned"] < max_records and clock() < deadline:
         limit = min(page_size, max_records-result["scanned"])
         # The ordinary query cache is unnecessary in a once-daily scan. Each
@@ -88,13 +106,9 @@ def sweep(store, *, now=None, page_size=100, max_records=1_000_000,
         for doc in docs:
             row = store._decode("invites", doc.to_dict(), doc.reference)
             if row is not None:
-                try:
-                    result["released"] += int(_release_candidate(store, row.token, now))
-                except ConflictError:
-                    # An active account purge or another API write owns the
-                    # record. Never force a stale match write past its fence.
-                    result["conflicts"] += 1
-            result["scanned"] += 1
+                release(row.token)
+            else:
+                result["scanned"] += 1
         after = docs[-1].id if docs else after
         if len(docs) < limit:
             result["more_work_may_remain"] = False
@@ -125,16 +139,12 @@ def main(argv=None):
             # log policy sends capacity/cleanup alerts to configured channels.
             setup_logging(config.log_level, config.monitoring.log_format,
                           config.monitoring.log_file or "/var/log/game-platform/server.log")
-        with ExitStack() as resources:
-            client, store = open_store(config)
-            resources.callback(client.close)
-            resources.callback(store.close)
-            if store.health() is not None:
-                raise RuntimeError("Configured query storage is unavailable")
-            if args.check_config:
-                return 0
-            sweep(store, page_size=args.page_size, max_records=args.max_records,
-                  max_seconds=args.max_seconds)
+        if args.check_config:
+            result = maintenance_request(config)
+        else:
+            result = maintenance_request(config, "invite-codes", page_size=args.page_size,
+                                         max_records=args.max_records, max_seconds=args.max_seconds)
+        print(json.dumps(result, sort_keys=True))
         return 0
     except Exception as error:
         # Exception messages can contain private configuration or account data.

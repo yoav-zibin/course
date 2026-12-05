@@ -1,11 +1,14 @@
 """Run the hourly, resumable account-deletion sweep against the configured store."""
 
 import argparse
+import base64
+import http.client
+import ipaddress
 import json
 import logging
 import time
-from contextlib import ExitStack
 from pathlib import Path
+from urllib.parse import urlencode
 
 from game_platform.config import load_config
 
@@ -59,6 +62,30 @@ def bounded_int(minimum, maximum):
     return parse
 
 
+def maintenance_request(config, task=None, **arguments):
+    """Send a bounded request to the API process that owns the store."""
+    host = {"0.0.0.0": "127.0.0.1", "::": "::1"}.get(config.server.host, config.server.host)
+    if host != "localhost" and not ipaddress.ip_address(host).is_loopback:
+        raise ValueError("Maintenance automation requires a loopback API address")
+    if not config.master_password:
+        raise ValueError("Maintenance automation requires an admin API credential")
+    auth = base64.b64encode(f"maintenance:{config.master_password}".encode()).decode("ascii")
+    headers = {"Authorization": f"Basic {auth}", "Accept": "application/json"}
+    path = "/admin/maintenance"
+    if task:
+        path = f"{path}/{task}?{urlencode(arguments)}"
+    conn = http.client.HTTPConnection(host, config.server.port,
+                                     timeout=arguments.get("max_seconds", 0) + 20)
+    try:
+        conn.request("POST" if task else "GET", path, headers=headers)
+        response = conn.getresponse()
+        if response.status != 200:
+            raise RuntimeError(f"Maintenance API returned HTTP {response.status}")
+        return json.loads(response.read(16_384))
+    finally:
+        conn.close()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -71,28 +98,15 @@ def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
         config = load_config(args.config)
-        with ExitStack() as resources:
-            client, store = open_store(config)
-            resources.callback(client.close)
-            resources.callback(store.close)
-            if store.health() is not None:
-                raise RuntimeError("Configured query storage is unavailable")
-            if args.check_config:
-                print(json.dumps({"mode": "check-config", "storage": "ok",
-                                  "namespace": config.firestore.namespace}))
-                return 0
-            from game_platform.scaling_service import ScalablePlatform
-
-            # This maintenance task needs neither catalog validation nor gameplay,
-            # translation, push-delivery or HTTP workers.
-            platform = ScalablePlatform(store=store, check_game_schemas=False)
-            resources.callback(platform.close_workers)
-            result = sweep(platform, limit=args.limit, max_steps=args.max_steps,
-                           max_seconds=args.max_seconds)
-            print(json.dumps(result, sort_keys=True))
+        if args.check_config:
+            result = maintenance_request(config)
+        else:
+            result = maintenance_request(config, "account-deletions", limit=args.limit,
+                                         max_steps=args.max_steps, max_seconds=args.max_seconds)
             if result["more_work_may_remain"]:
                 logger.warning("Deletion work remains; durable progress will resume next run")
-            return 0
+        print(json.dumps(result, sort_keys=True))
+        return 0
     except Exception as error:
         # Validation errors may embed private configuration or a user record.
         # Neither configuration nor exception values belong in the journal.

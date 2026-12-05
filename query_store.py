@@ -18,6 +18,7 @@ import logging
 import re
 import threading
 from dataclasses import replace
+from itertools import islice
 
 from google.api_core.exceptions import Aborted, AlreadyExists, FailedPrecondition
 from google.cloud import firestore
@@ -50,6 +51,7 @@ from game_platform.scaling_library import LibraryEntry
 from game_platform.paging import Page, decode_cursor, encode_cursor, page_size
 from game_platform.read_cache import REFRESH_SECONDS, ReadCache
 from game_platform.translation_bundle import TranslationMemory
+from game_platform import user_match_index
 
 TYPES = {
     "translations": Translation,
@@ -73,6 +75,7 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "translation_bundles",
         "counters",
         "identities",
+        "invite_expirations",
         "endpoints",
         "requests",
         "verifications",
@@ -372,8 +375,19 @@ class QueryStore:
                     [data.get("user_id")], match_id=data.get("match_id"))
             elif kind in ("feedback", "bug_reports"):
                 self.assert_account_write_allowed([data.get("reporter_user_id")])
-        self.raw_get(ref)  # Includes absent documents in the transaction read set.
+        previous = self.raw_get(ref)  # Includes absent documents in the transaction read set.
         self._local.uow["writes"][ref.path] = (ref, data)
+        if kind == "matches" and ref.path.count("/") == 1:
+            user_match_index.update_match(self, ref.id, previous, data)
+        if kind == "invites" and ref.path.count("/") == 1:
+            old_key = (previous or {}).get("expiry_index")
+            new_key = (data or {}).get("expiry_index")
+            if old_key != new_key:
+                index = self.collection("invite_expirations")
+                if old_key:
+                    self.raw_put(index.document(old_key), None)
+                if new_key:
+                    self.raw_put(index.document(new_key), {"token": data["expiry_token"]})
         # Write through to the read cache only once the transaction commits
         # (the unit of work runs its after-callbacks solely on success), and
         # drop cached query results for the written document's kind: a cached
@@ -832,8 +846,8 @@ class QueryStore:
 
     def page(self, kind, *, filters=(), limit=50, cursor=None, scope=None):
         page_size(limit)
-        scope = [self.namespace, kind, list(filters), scope]
-        after = decode_cursor(scope, cursor)
+        query_scope = [self.namespace, kind, list(filters), scope]
+        after = decode_cursor(query_scope, cursor)
         if kind == "translations":
             rows = [
                 row
@@ -844,18 +858,26 @@ class QueryStore:
             ]
             return Page(
                 rows[:limit],
-                encode_cursor(scope, f"{rows[limit - 1].locale}@{rows[limit - 1].source_hash}")
+                encode_cursor(query_scope, f"{rows[limit - 1].locale}@{rows[limit - 1].source_hash}")
                 if len(rows) > limit
                 else None,
             )
-        docs = self._query(kind, filters, limit=limit + 1, after=after)
+        docs = None
+        if (kind == "matches" and filters and
+                tuple(filters[0]) == ("visible_to", "array_contains", scope)):
+            by_field = {field: value for field, op, value in filters[1:]
+                        if op == "==" and field in ("status", "game_id")}
+            if len(by_field) == len(filters) - 1:
+                docs = self._indexed_matches(scope, limit=limit + 1, after=after, **by_field)
+        if docs is None:
+            docs = self._query(kind, filters, limit=limit + 1, after=after)
         items = [
             self._decode(kind, doc.to_dict(), doc.reference, detail=False)
             for doc in docs[:limit]
         ]
         return Page(
             [x for x in items if x is not None],
-            encode_cursor(scope, docs[limit - 1].id) if len(docs) > limit else None,
+            encode_cursor(query_scope, docs[limit - 1].id) if len(docs) > limit else None,
         )
 
     def _collect(self, kind, filters, docs, *, detail=True, seen=None):
@@ -1060,6 +1082,11 @@ class QueryStore:
                 name_tokens = prefixes(" ".join(names))
                 description_tokens = sorted(prefixes(record.description) - name_tokens)[:1000]
                 data["search_tokens"] = sorted(name_tokens.union(description_tokens))
+            if kind == "users":
+                if not old or old.get("tombstone"):
+                    data[user_match_index.FIELD] = user_match_index.new_index()
+                elif user_match_index.FIELD in old:
+                    data[user_match_index.FIELD] = old[user_match_index.FIELD]
             self._update_counts(kind, identity, old, data)
             self.raw_put(ref, data)
 
@@ -1107,6 +1134,10 @@ class QueryStore:
             previous = self.raw_get(ref)
             self._update_counts(kind, identity, previous, None)
             tombstone = {"tombstone": True}
+            if kind == "users" and previous:
+                index = previous.get(user_match_index.FIELD, {})
+                if index.get("children"):
+                    tombstone[user_match_index.FIELD] = {"children": index["children"]}
             if kind == "matches":
                 # The body is erased now; retain only associations needed to
                 # discover and remove its remaining move children later. The
@@ -1208,6 +1239,7 @@ class QueryStore:
                 # replay source; no per-move transaction-write limit applies.
                 self._put(
                     "matches", match.id, replace(match, moves=(), state=None, initial_state=None),
+                    id=match.id,
                     move_count=len(match.moves),
                     last_move_player_index=match.moves[-1].player_index if match.moves else None,
                     participants=[match.owner_user_id], visible_to=[match.owner_user_id],
@@ -1235,6 +1267,7 @@ class QueryStore:
                 "matches",
                 match.id,
                 replace(match, moves=()),
+                id=match.id,
                 move_count=len(match.moves),
                 last_move_player_index=(new_moves[-1].player_index if new_moves
                                         else old.get("last_move_player_index")),
@@ -1276,6 +1309,38 @@ class QueryStore:
 
     def list_matches_involving(self, user_id):
         return self._list_all("matches", [("participants", "array_contains", user_id)])
+
+    def _indexed_matches(self, user_id, *, limit=None, after=None, status=None, game_id=None):
+        user, root = user_match_index.load(self, user_id)
+        if root is None:
+            return None
+        matches = self.collection("matches")
+        keys = iter(user_match_index.entries(self, user, root, after=after,
+                                             status=status, game_id=game_id))
+        docs = []
+        while limit is None or len(docs) < limit:
+            size = min(100, limit - len(docs)) if limit is not None else 100
+            refs = [matches.document(key) for key in islice(keys, size)]
+            if not refs:
+                break
+            if getattr(self._local, "uow", None) is not None:
+                rows = self._get_all(refs)
+            else:
+                fetched = self._prefetch_refs(refs)
+                rows = [fetched.get(("doc", ref.path)) for ref in refs]
+            docs.extend(
+                _CachedSnapshot(ref, row) for ref, row in zip(refs, rows)
+                if row and not row.get("tombstone") and user_id in row.get("visible_to", ())
+                and (status is None or row.get("status") == status)
+                and (game_id is None or row.get("game_id") == game_id)
+            )
+        return docs
+
+    def list_visible_matches_involving(self, user_id):
+        docs = self._indexed_matches(user_id)
+        if docs is None:
+            return self.list_matches_involving(user_id)
+        return self._collect("matches", [("visible_to", "array_contains", user_id)], docs)
 
     def iter_student_match_summaries(self, user_ids):
         """Bounded analytics reads; never hydrate compressed saves or moves.
@@ -1501,6 +1566,9 @@ class QueryStore:
             mark_deleted(self, user_id, at=dt.datetime.now(dt.UTC))
             self._delete("users", user_id)
 
+    def prune_user_match_index(self, user_id):
+        return user_match_index.prune_one_branch(self, user_id)
+
     def add_game_version(self, game):
         with self.atomic():
             current = self.get_game(game.id)
@@ -1682,8 +1750,32 @@ class QueryStore:
                 *(a.user_id for a in invite.acceptances),
                 *([invite.recipient_user_id] if invite.recipient_user_id else [])})
             self.assert_account_write_allowed(participants, match_id=invite.match_id)
+            expiry = invite.created_at if invite.revoked else invite.expires_at
             self._put("invites", invite.token, invite, participants=participants,
-                      short_code=bool(re.fullmatch(r"[a-z]{4}", invite.token)))
+                      short_code=bool(re.fullmatch(r"[a-z]{4}", invite.token)),
+                      expiry_index=(self._invite_expiry_prefix(expiry) + "_" + key(invite.token)
+                                    if expiry is not None else None),
+                      expiry_token=invite.token)
+
+    @staticmethod
+    def _invite_expiry_prefix(when):
+        return when.astimezone(dt.UTC).strftime("%Y%m%d%H%M%S%f")
+
+    def expired_invite_candidates(self, now, *, limit, after=None):
+        """Due candidates from persisted storage; reopening checks the live invite by ID."""
+        collection = self.collection("invite_expirations")
+        if hasattr(collection, "persisted"):
+            collection = collection.persisted()
+        query = collection.order_by("__name__")
+        if after is not None:
+            query = query.start_after({"__name__": collection.document(after)})
+        cutoff = self._invite_expiry_prefix(now)
+        result = []
+        for doc in query.limit(limit).stream():
+            if doc.id.split("_", 1)[0] > cutoff:
+                break
+            result.append((doc.id, doc.to_dict()["token"]))
+        return result
 
     def get_invite(self, token):
         return self._get("invites", token)

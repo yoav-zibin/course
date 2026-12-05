@@ -1,21 +1,27 @@
 """Single-owner RAM write-back adapter for an isolated Firestore client.
 
 One executor owns cache and transaction state. A separate worker persists
-accepted batches in order. Pending writes are visible to point reads and are
-pinned until they flush. This opt-in adapter intentionally loses pending writes
-on a crash and requires all writers for its namespace to use the same adapter.
+accepted batches in order. Pending writes are visible to reads and queries and
+are pinned until they flush. This opt-in adapter intentionally loses pending
+writes on a crash and requires all writers for its namespace to use the same
+adapter.
 """
 
 import copy
+import datetime as dt
 import logging
+import math
+import operator
 import queue
 import threading
 from collections import OrderedDict, deque
 from concurrent.futures import Future, ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from functools import cmp_to_key
 
 from google.api_core.exceptions import Aborted, AlreadyExists, ServiceUnavailable
 from google.cloud import firestore
+from google.cloud.firestore_v1.field_path import get_nested_value
 
 from game_platform.read_cache import estimate_size
 
@@ -167,17 +173,28 @@ class WriteBackFirestore:
         if self._pending:
             self._wait_for(self._pending[-1])
 
-    def _query(self, query, transaction, collection_path):
-        # Firestore evaluates filters, ordering, and cursors. Keep that result
-        # coherent by waiting for the last pending batch affecting this collection.
+    def _query(self, query, transaction):
         self._reap()
+        collection_path = query.collection_path
         if transaction is not None:
             transaction.queries.add(collection_path)
-        for pending in reversed(self._pending):
-            if any(path.rsplit("/", 1)[0] == collection_path for path in pending.writes):
-                self._wait_for(pending)
-                break
-        return [_Snapshot(_Document(self, row.reference), row.to_dict()) for row in query.stream()]
+        pending = {path: batch.writes[path] for path, batch in self._dirty.items()
+                   if path.rsplit("/", 1)[0] == collection_path}
+        native, spec = query.native, query.spec
+        if pending and spec.limit is not None:
+            # Each pending document can displace one remote result. Fetch that
+            # many extras so deletes and filter changes cannot underfill a page.
+            native = native.limit(spec.limit + len(pending))
+        rows = [_Snapshot(_Document(self, row.reference), row.to_dict())
+                for row in native.stream() if row.reference.path not in pending]
+        if not pending:
+            return rows
+        for ref, value in pending.values():
+            if value is not None:
+                row = _Snapshot(_Document(self, ref), value)
+                if spec.includes(row):
+                    rows.append(row)
+        return sorted(rows, key=cmp_to_key(spec.compare))[:spec.limit]
 
     def collection(self, name):
         return _Collection(self, self.native.collection(name), name)
@@ -273,30 +290,148 @@ def _merge(target, updates):
             target[field] = copy.deepcopy(value)
 
 
+def _field(row, name):
+    if name == "__name__":
+        return row.id
+    try:
+        return get_nested_value(name, row.value)
+    except KeyError:
+        return _MISS
+
+
+def _key(value):
+    """Order the Firestore value types used by indexed application fields."""
+    if value is None:
+        return (0,)
+    if isinstance(value, bool):
+        return (1, value)
+    if isinstance(value, (int, float)):
+        return (2, 0) if isinstance(value, float) and math.isnan(value) else (2, 1, value)
+    if isinstance(value, dt.datetime):
+        return (3, value)
+    if isinstance(value, str):
+        return (4, value)
+    if isinstance(value, bytes):
+        return (5, value)
+    if hasattr(value, "path"):
+        return (6, value.path)
+    if isinstance(value, (list, tuple)):
+        return (7, tuple(map(_key, value)))
+    if isinstance(value, dict):
+        return (8, tuple((k, _key(v)) for k, v in sorted(value.items())))
+    raise TypeError("Unsupported Firestore query value")
+
+
+_COMPARE = {
+    "<": operator.lt, "<=": operator.le, "==": operator.eq,
+    "!=": operator.ne, ">": operator.gt, ">=": operator.ge,
+}
+
+
+def _operator(condition):
+    op = condition.op_string
+    if isinstance(op, str):
+        return op
+    return {"IS_NULL": "==", "IS_NAN": "==", "IS_NOT_NULL": "!=",
+            "IS_NOT_NAN": "!="}[op.name]
+
+
+def _matches(row, condition):
+    field, op, expected = condition.field_path, _operator(condition), condition.value
+    actual = _field(row, field)
+    if actual is _MISS:
+        return False
+    if field == "__name__" and hasattr(expected, "id"):
+        expected = expected.id
+    if op == "!=" and actual is None:
+        return False
+    if op in _COMPARE:
+        return _COMPARE[op](_key(actual), _key(expected))
+    if op == "array_contains":
+        return isinstance(actual, list) and _key(expected) in set(map(_key, actual))
+    if op == "array_contains_any":
+        return isinstance(actual, list) and not set(map(_key, actual)).isdisjoint(map(_key, expected))
+    if op == "in":
+        return _key(actual) in set(map(_key, expected))
+    if op == "not-in":
+        return actual is not None and None not in expected and _key(actual) not in set(map(_key, expected))
+    raise ValueError(f"Unsupported Firestore filter operator {op!r}")
+
+
+@dataclass(frozen=True)
+class _QuerySpec:
+    filters: tuple = ()
+    orders: tuple = ()
+    limit: int | None = None
+    after: tuple = ()
+
+    def normalized_orders(self):
+        direction = self.orders[-1][1] if self.orders else "ASCENDING"
+        fields = {field for field, _ in self.orders}
+        implicit = {f.field_path for f in self.filters
+                    if _operator(f) in ("<", "<=", ">", ">=", "!=", "not-in")}
+        orders = self.orders + tuple((field, direction) for field in sorted(implicit - fields))
+        if "__name__" not in fields | implicit:
+            orders += (("__name__", direction),)
+        return orders
+
+    def includes(self, row):
+        orders = self.normalized_orders()
+        if any(_field(row, name) is _MISS for name, _ in orders):
+            return False
+        if not all(_matches(row, condition) for condition in self.filters):
+            return False
+        for (field, direction), cursor_value in zip(orders, self.after):
+            value = _key(_field(row, field))
+            if value != cursor_value:
+                return value < cursor_value if direction == "DESCENDING" else value > cursor_value
+        return not self.after
+
+    def compare(self, left, right):
+        for field, direction in self.normalized_orders():
+            a, b = _key(_field(left, field)), _key(_field(right, field))
+            if a != b:
+                return -1 if (a < b) != (direction == "DESCENDING") else 1
+        return 0
+
+
 class _Query:
-    def __init__(self, cache, native, collection_path):
+    def __init__(self, cache, native, collection_path, spec=None):
         self.cache, self.native = cache, native
         self.collection_path = collection_path
+        self.spec = spec or _QuerySpec()
+
+    def _with(self, native, **changes):
+        return _Query(self.cache, native, self.collection_path, replace(self.spec, **changes))
 
     def where(self, *, filter):
-        return _Query(self.cache, self.native.where(filter=filter), self.collection_path)
+        return self._with(self.native.where(filter=filter), filters=(*self.spec.filters, filter))
 
     def order_by(self, field, direction="ASCENDING"):
-        return _Query(self.cache, self.native.order_by(field, direction=direction), self.collection_path)
+        return self._with(self.native.order_by(field, direction=direction),
+                          orders=(*self.spec.orders, (field, direction)))
 
     def limit(self, count):
-        return _Query(self.cache, self.native.limit(count), self.collection_path)
+        return self._with(self.native.limit(count), limit=count)
 
     def start_after(self, cursor):
+        query = self
         if isinstance(cursor, _Snapshot):
-            cursor = {**(cursor.to_dict() or {}), "__name__": cursor.reference}
-        cursor = {field: value.native if isinstance(value, _Document) else value
-                  for field, value in cursor.items()}
-        return _Query(self.cache, self.native.start_after(cursor), self.collection_path)
+            for field, direction in self.spec.normalized_orders()[len(self.spec.orders):]:
+                query = query.order_by(field, direction)
+            cursor = {name: cursor.reference if name == "__name__" else _field(cursor, name)
+                      for name, _ in query.spec.orders}
+        values = []
+        for field, _ in query.spec.orders[:len(cursor)]:
+            value = cursor[field]
+            values.append(_key(value.id if field == "__name__" and hasattr(value, "id") else value))
+        remote = {name: value.native if isinstance(value, _Document) else value
+                  for name, value in cursor.items()}
+        return query._with(query.native.start_after(remote), after=tuple(values))
 
     def stream(self, transaction=None):
         transaction = self.cache._current_transaction(transaction)
-        return self.cache._run(self.cache._query, self.native, transaction, self.collection_path)
+        return self.cache._run(self.cache._query, self, transaction)
 
 
 class _Collection(_Query):
@@ -306,6 +441,9 @@ class _Collection(_Query):
 
     def document(self, name):
         return _Document(self.cache, self.native.document(name))
+
+    def persisted(self):
+        return self.native
 
 
 class _Transaction:

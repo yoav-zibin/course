@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 import pytest
+from google.cloud.firestore_v1.base_query import FieldFilter
 
 from game_platform.query_store import QueryStore
 from game_platform.service import ConflictError
@@ -99,3 +100,34 @@ def test_direct_reference_writes_roll_back_with_the_store_operation(ram_store):
     remote.allow_commit.set()
     cache.flush()
     assert remote.docs[ref.path] == {"state": "accepted"}
+
+
+def test_filtered_query_overlays_pending_changes_before_pagination(ram_store):
+    store, _, remote = ram_store
+    collection = store.collection("matches")
+    for name, rank in (("a", 50), ("b", 40), ("c", 30), ("d", 20)):
+        remote.docs[collection.document(name).path] = {"rank": rank, "visible_to": ["alice"]}
+    with store.atomic():
+        store.raw_put(collection.document("a"), None)
+        store.raw_put(collection.document("b"), {"rank": 40, "visible_to": ["bob"]})
+        store.raw_put(collection.document("e"), {"rank": 35, "visible_to": ["alice"]})
+    assert remote.entered_commit.wait(timeout=5)
+    query = (collection.where(filter=FieldFilter("visible_to", "array_contains", "alice"))
+             .order_by("rank", direction="DESCENDING").order_by("__name__", direction="DESCENDING"))
+    first = list(query.limit(2).stream())
+    assert [row.id for row in first] == ["e", "c"]
+    assert [row.id for row in query.start_after(first[-1]).limit(2).stream()] == ["d"]
+
+
+def test_expiry_candidates_only_use_persisted_index(ram_store):
+    import datetime as dt
+
+    store, cache, remote = ram_store
+    now = dt.datetime(2026, 12, 4, tzinfo=dt.UTC)
+    ref = store.collection("invite_expirations").document("20261204000000000000_code")
+    store.raw_put(ref, {"token": "abcd"})
+    assert remote.entered_commit.wait(timeout=5)
+    assert store.expired_invite_candidates(now, limit=10) == []
+    remote.allow_commit.set()
+    cache.flush()
+    assert store.expired_invite_candidates(now, limit=10) == [(ref.id, "abcd")]
