@@ -100,9 +100,11 @@ def rebuild_kayles(package):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     builders = {"kayles_13": rebuild_kayles, "qubic": rebuild_qubic}
-    parser.add_argument("games", nargs="*", choices=builders, default=list(builders))
+    parser.add_argument("games", nargs="*", default=list(builders))
     args = parser.parse_args()
     for kind in args.games:
+        if kind not in builders:
+            parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
         builders[kind](package)
