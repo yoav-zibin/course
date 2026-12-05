@@ -11977,3 +11977,19 @@ The 8×8 variant still allows backward captures by men, any complete capture
 route, deferred removal, flying kings crowned on the final landing, and a
 200-move draw. [FMJD variant survey](https://www.fmjd.org/downloads/variants/Checkers_families_and_rules_28-9-2018.pdf#page=16)
 · [Lipandes' Dam Haji](https://play.google.com/store/apps/details?id=com.lipandes.game.damhaji).
+
+### Would You Rather v3
+
+Export [pinned v2](https://buildplay.fun/games/9d194cfb-928d-4d05-9327-a8db5fc1bc82/versions/2)
+as `ui.js`, the rest of `declarative_ui` as `presentation.json`, and
+`translations` excluding synthesized English as `translations.json`.
+Use sorted two-space UTF-8 JSON, LF endings and one final LF per file.
+Apply [the repair](would-you-rather-v2.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/would_you_rather.json) contains the complete result.
+
+Both choices stay visible to players and spectators, with tap targets only for
+the current voter. The ballot shows vote progress, keeps choices private until
+the reveal and explains point awards beside the named results. The final board
+shows the winner or shared win with final scores and the last round's results.
+The existing six-round, 3–4-player majority-scoring variant follows the
+private voting and majority scoring seen in [Spin Master's published variant](https://www.youtube.com/watch?v=cY8y_CoYSOE).
