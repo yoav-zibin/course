@@ -90,6 +90,45 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 1
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "captured",
+            "opposite",
+            "relay_stopped"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "captured": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 48
+            },
+            "opposite": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 11
+            },
+            "relay_stopped": {
+              "type": "boolean"
+            }
+          }
         }
       }
     },
@@ -163,6 +202,45 @@
               }
             }
           }
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "captured",
+            "opposite",
+            "relay_stopped"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            "captured": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 48
+            },
+            "opposite": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 11
+            },
+            "relay_stopped": {
+              "type": "boolean"
+            }
+          }
         }
       }
     },
@@ -184,7 +262,7 @@
     "cases": [
       {
         "name": "Opening relay and capture",
-        "description": "Seat 0 sows its first hole; the sowing relays through four occupied holes and ends with a capture of 1 seed.",
+        "description": "Seat 0 sows its first hole, relays through occupied holes, and captures the last seed and one seed directly across.",
         "kind": "initial",
         "ctx": {
           "players": [
@@ -328,18 +406,25 @@
               6,
               6,
               0,
-              1,
+              0,
               6,
               6
             ]
           ],
           "captured": [
-            1,
+            2,
             0
           ],
           "winner": null,
           "over": false,
-          "to_move": 1
+          "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 2,
+            "captured": 2,
+            "opposite": 9,
+            "relay_stopped": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -358,18 +443,25 @@
               6,
               6,
               0,
-              1,
+              0,
               6,
               6
             ]
           ],
           "captured": [
-            1,
+            2,
             0
           ],
           "winner": null,
           "over": false,
           "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 2,
+            "captured": 2,
+            "opposite": 9,
+            "relay_stopped": false
+          },
           "actions": []
         },
         "expected_view_of_other": {
@@ -386,27 +478,31 @@
               6,
               6,
               0,
-              1,
+              0,
               6,
               6
             ]
           ],
           "captured": [
-            1,
+            2,
             0
           ],
           "winner": null,
           "over": false,
           "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 2,
+            "captured": 2,
+            "opposite": 9,
+            "relay_stopped": false
+          },
           "actions": [
             {
               "pit": 6
             },
             {
               "pit": 7
-            },
-            {
-              "pit": 9
             },
             {
               "pit": 10
@@ -427,11 +523,11 @@
           },
           {
             "caption": "After: Alice",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Alice</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 2 7 0 6 1 6</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 6 6 0 1 6 6</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 1 - 0</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Alice</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 2 7 0 6 1 6</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 6 6 0 0 6 6</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 2 - 0</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
           },
           {
             "caption": "After: Bob",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Bob</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 2 7 0 6 1 6</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 6 6 0 1 6 6</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 1 - 0</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Bob</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 2 7 0 6 1 6</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 6 6 0 0 6 6</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 2 - 0</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
           }
         ]
       },
@@ -580,7 +676,14 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 1
+          "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 8,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -611,6 +714,13 @@
           "winner": null,
           "over": false,
           "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 8,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          },
           "actions": []
         },
         "expected_view_of_other": {
@@ -639,6 +749,13 @@
           "winner": null,
           "over": false,
           "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 8,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          },
           "actions": [
             {
               "pit": 7
@@ -672,7 +789,7 @@
       },
       {
         "name": "Capture across the board",
-        "description": "Seat 0's last seed lands in an empty hole of its own and captures 4 seeds from across the board plus the last seed.",
+        "description": "The last seed lands in the empty second pit. It takes the two seeds directly across, leaving the four in the mirrored pit.",
         "kind": "intermediate",
         "ctx": {
           "players": [
@@ -710,7 +827,7 @@
               4,
               0,
               0,
-              0,
+              2,
               3
             ]
           ],
@@ -742,7 +859,7 @@
               4,
               0,
               0,
-              0,
+              2,
               3
             ]
           ],
@@ -777,7 +894,7 @@
               4,
               0,
               0,
-              0,
+              2,
               3
             ]
           ],
@@ -802,7 +919,7 @@
             ],
             [
               0,
-              0,
+              4,
               0,
               0,
               0,
@@ -810,12 +927,19 @@
             ]
           ],
           "captured": [
-            15,
+            13,
             10
           ],
           "winner": null,
           "over": false,
-          "to_move": 1
+          "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 1,
+            "captured": 3,
+            "opposite": 10,
+            "relay_stopped": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -832,7 +956,7 @@
             ],
             [
               0,
-              0,
+              4,
               0,
               0,
               0,
@@ -840,12 +964,19 @@
             ]
           ],
           "captured": [
-            15,
+            13,
             10
           ],
           "winner": null,
           "over": false,
           "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 1,
+            "captured": 3,
+            "opposite": 10,
+            "relay_stopped": false
+          },
           "actions": []
         },
         "expected_view_of_other": {
@@ -860,7 +991,7 @@
             ],
             [
               0,
-              0,
+              4,
               0,
               0,
               0,
@@ -868,13 +999,23 @@
             ]
           ],
           "captured": [
-            15,
+            13,
             10
           ],
           "winner": null,
           "over": false,
           "to_move": 1,
+          "last_move": {
+            "from": 0,
+            "to": 1,
+            "captured": 3,
+            "opposite": 10,
+            "relay_stopped": false
+          },
           "actions": [
+            {
+              "pit": 7
+            },
             {
               "pit": 11
             }
@@ -883,19 +1024,19 @@
         "images": [
           {
             "caption": "Before: Alice",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Before: Alice</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 1 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 4 0 0 0 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 10 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 0</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Before: Alice</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 1 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 4 0 0 2 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 10 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 0</text></svg>"
           },
           {
             "caption": "Before: Bob",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Before: Bob</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 1 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 4 0 0 0 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 10 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 0</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Before: Bob</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 1 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 4 0 0 2 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 10 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 0</text></svg>"
           },
           {
             "caption": "After: Alice",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Alice</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 0 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 0 0 0 0 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 15 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Alice</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 0 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 4 0 0 0 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 13 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
           },
           {
             "caption": "After: Bob",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Bob</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 0 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 0 0 0 0 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 15 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#faf5e9\"/><text x=\"20\" y=\"60\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">After: Bob</text><text x=\"20\" y=\"94\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 0: 0 0 0 0 0 2</text><text x=\"20\" y=\"128\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Holes seat 1: 0 4 0 0 0 3</text><text x=\"20\" y=\"162\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">Captured: 13 - 10</text><text x=\"20\" y=\"196\" font-family=\"monospace\" font-size=\"22\" fill=\"#222\">To move: seat 1</text></svg>"
           }
         ]
       },
@@ -1041,7 +1182,14 @@
           ],
           "winner": 0,
           "over": true,
-          "to_move": 0
+          "to_move": 0,
+          "last_move": {
+            "from": 5,
+            "to": 9,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -1073,6 +1221,13 @@
           "winner": 0,
           "over": true,
           "to_move": 0,
+          "last_move": {
+            "from": 5,
+            "to": 9,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          },
           "actions": []
         },
         "expected_view_of_other": {
@@ -1101,6 +1256,13 @@
           "winner": 0,
           "over": true,
           "to_move": 0,
+          "last_move": {
+            "from": 5,
+            "to": 9,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          },
           "actions": []
         },
         "images": [
@@ -1270,7 +1432,14 @@
           ],
           "winner": -1,
           "over": true,
-          "to_move": 0
+          "to_move": 0,
+          "last_move": {
+            "from": 5,
+            "to": 10,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          }
         },
         "expected_turn": null,
         "expected_payouts": {
@@ -1303,6 +1472,13 @@
           "winner": -1,
           "over": true,
           "to_move": 0,
+          "last_move": {
+            "from": 5,
+            "to": 10,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          },
           "actions": []
         },
         "expected_view_of_other": {
@@ -1331,6 +1507,13 @@
           "winner": -1,
           "over": true,
           "to_move": 0,
+          "last_move": {
+            "from": 5,
+            "to": 10,
+            "captured": 0,
+            "opposite": null,
+            "relay_stopped": false
+          },
           "actions": []
         },
         "images": [
@@ -2125,13 +2308,13 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Endodoi server code (v2 Game API).\n// Endodoi (also En Dodoi) after the Wikipedia article \"Endodoi\": a\n// two-player mancala played by the Maasai of Kenya and Tanzania.\n//   * Board: two rows of holes; the number per row varies in tradition\n//     (6, 8, 10 and 12 are documented; 12 is common). This package fixes\n//     a documented compact setup: two rows of 6 holes, 4 seeds in every\n//     hole, 48 seeds in total. There are no stores: captured seeds are\n//     taken off the board and counted for the capturer.\n//   * On a turn, a player scoops all the seeds from one of their own\n//     holes and relay-sows them counterclockwise (here: forward around\n//     the 12-hole ring), one seed per following hole, into BOTH rows.\n//   * Relay (multilap): if the last seed lands in a hole that already\n//     holds seeds, the player scoops that hole up and keeps sowing from\n//     there, inside the same move.\n//   * If the last seed lands in an empty hole on the player's own side,\n//     the player captures that seed together with every seed in the\n//     hole directly opposite, off the board; the turn then ends.\n//   * If the last seed lands in an empty hole on the opponent's side,\n//     the seed stays there and the turn simply ends. There is no extra\n//     turn in Endodoi.\n//   * The game ends when a player has no seeds left in their holes\n//     (cannot move): the opponent captures all the seeds still on the\n//     board. The player who captured the most seeds wins; 24-24 is a\n//     draw.\n// Fixed variant (documented everywhere in this package): ONE game on a\n// 2x6 board with 4 seeds per hole, alternating turns, seat 0 first.\n// Wikipedia leaves the board size and the seed count open (3-6 per\n// hole), so one concrete setup had to be fixed; 2x6 with 4 seeds is\n// the setup listed for En Dodoi in the traditional-mancala listings\n// Wikipedia's article family draws on. A portal match settles by pot:\n// the winner, if human, takes the pot; if the winner is a computer,\n// the only human gets the pot back; a draw splits the pot.\n//\n// Board layout (ring order): seat 0 holes 0..5, then seat 1 holes\n// 0..5, as a flat ring of 12 slots (ring 0..5 = seat 0, ring 6..11 =\n// seat 1). The hole opposite ring r is ring (r + 6) % 12, i.e. the\n// hole with the same index in the other row.\n// A move is {\"pit\": 0..11}: the absolute hole index, 0..5 for seat\n// 0's holes and 6..11 for seat 1's holes. The opening position is\n// fixed (4 seeds per hole), so newMatch never calls ctx.random().\n\nconst PITS_PER_SIDE = 6;\nconst SEEDS_PER_PIT = 4;\nconst RING_SIZE = 12;\nconst TOTAL_SEEDS = 2 * PITS_PER_SIDE * SEEDS_PER_PIT;\n\nfunction ringOfPit(seat, pit) {\n  return seat === 0 ? pit : 6 + pit;\n}\nfunction isOwnRing(ring, seat) {\n  return seat === 0 ? ring < 6 : ring >= 6;\n}\nfunction toRing(pits) {\n  const ring = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[0][i]);\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[1][i]);\n  return ring;\n}\nfunction fromRing(ring) {\n  return [ring.slice(0, 6), ring.slice(6, 12)];\n}\nfunction copyState(state) {\n  return {\n    pits: [state.pits[0].slice(), state.pits[1].slice()],\n    captured: [state.captured[0], state.captured[1]],\n    winner: state.winner,\n    over: state.over,\n    to_move: state.to_move,\n  };\n}\nfunction totalSeeds(state) {\n  let n = state.captured[0] + state.captured[1];\n  for (let s = 0; s < 2; s++) for (let i = 0; i < PITS_PER_SIDE; i++) n += state.pits[s][i];\n  return n;\n}\n// The holes a seat may legally sow from, as absolute pit indices.\nfunction legalPits(state, seat) {\n  const out = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) {\n    if (state.pits[seat][i] > 0) out.push(seat === 0 ? i : 6 + i);\n  }\n  return out;\n}\n// Resolve one sowing (including relay laps) on a copy of the state.\n// Returns { state, captured } where captured is the number of seeds\n// the mover captured off the board on the final landing (0 if none).\n// The caller owns the end-of-game check and the turn that follows.\n// Relay cycles: in rare positions the relay sowing is provably\n// infinite — the same ring, with the last seed on the same hole,\n// recurs, and the deterministic sowing would repeat forever. When\n// that exact position recurs, the pile is instead sown out plainly\n// (one seed per following hole, no further relay and no capture) and\n// the move ends; every seed is conserved. A generous drop budget is\n// kept as a backstop and finishes the same plain way.\nfunction resolveSow(state, seat, absPit) {\n  const next = copyState(state);\n  const ring = toRing(next.pits);\n  let pos = ringOfPit(seat, absPit < 6 ? absPit : absPit - 6);\n  let carry = ring[pos];\n  ring[pos] = 0;\n  let captured = 0;\n  let drops = 0;\n  const seen = new Set();\n  while (carry > 0) {\n    pos = (pos + 1) % RING_SIZE;\n    ring[pos] += 1;\n    carry -= 1;\n    drops += 1;\n    if (carry > 0) continue;\n    // A sowing lap has ended at pos.\n    if (ring[pos] === 1) {\n      // The hole was empty before this seed landed.\n      if (isOwnRing(pos, seat)) {\n        const opp = (pos + 6) % RING_SIZE;\n        captured = ring[opp] + 1;\n        ring[opp] = 0;\n        ring[pos] = 0;\n        next.captured[seat] += captured;\n      }\n      // An empty hole on the opponent's side: the seed stays.\n    } else {\n      // Landed in an occupied hole: scoop it up and keep sowing,\n      // unless this exact relay position already occurred in this\n      // move (a proven infinite cycle) or the budget is exhausted.\n      const sig = ring.join(\",\") + \"@\" + pos;\n      if (seen.has(sig) || drops > 100000) {\n        carry = ring[pos];\n        ring[pos] = 0;\n        while (carry > 0) {\n          pos = (pos + 1) % RING_SIZE;\n          ring[pos] += 1;\n          carry -= 1;\n        }\n      } else {\n        seen.add(sig);\n        carry = ring[pos];\n        ring[pos] = 0;\n        continue;\n      }\n    }\n    break;\n  }\n  next.pits = fromRing(ring);\n  return { state: next, captured: captured };\n}\n// End-of-game check. When a side is empty, the other player captures\n// every seed still on the board and the game ends. Returns true when\n// the game ended.\nfunction endCheck(next) {\n  const empty0 = next.pits[0].every(function (c) { return c === 0; });\n  const empty1 = next.pits[1].every(function (c) { return c === 0; });\n  if (!empty0 && !empty1) return false;\n  if (!empty0 || !empty1) {\n    // The player whose side still holds seeds captures what is left;\n    // those seeds sit on their own side.\n    const taker = empty0 ? 1 : 0;\n    let rem = 0;\n    for (let i = 0; i < PITS_PER_SIDE; i++) { rem += next.pits[taker][i]; next.pits[taker][i] = 0; }\n    next.captured[taker] += rem;\n  }\n  next.over = true;\n  next.winner = next.captured[0] > next.captured[1] ? 0\n    : next.captured[1] > next.captured[0] ? 1 : -1;\n  return true;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.winner === -1) {\n    const share = Math.floor(ctx.pot / humans.length);\n    const payouts = {};\n    humans.forEach(function (p, i) {\n      payouts[p.id] = share + (i === 0 ? ctx.pot - share * humans.length : 0);\n    });\n    return payouts;\n  }\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pits = [];\n    for (let s = 0; s < 2; s++) {\n      const row = [];\n      for (let i = 0; i < PITS_PER_SIDE; i++) row.push(SEEDS_PER_PIT);\n      pits.push(row);\n    }\n    const state = {\n      pits: pits,\n      captured: [0, 0],\n      winner: null,\n      over: false,\n      to_move: 0,\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    if (state.over) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (Object.keys(move).length !== 1 || !Number.isInteger(move.pit) || move.pit < 0 || move.pit > 11) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    const owner = move.pit < 6 ? 0 : 1;\n    if (owner !== seat) {\n      throw new InvalidMove(\"that pit is not yours\");\n    }\n    const pitIndex = move.pit < 6 ? move.pit : move.pit - 6;\n    if (state.pits[seat][pitIndex] === 0) {\n      throw new InvalidMove(\"that pit is empty\");\n    }\n    const resolved = resolveSow(state, seat, move.pit);\n    const next = resolved.state;\n    if (endCheck(next)) {\n      next.to_move = seat;\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    next.to_move = 1 - seat;\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    let best = options[0];\n    let bestScore = -1;\n    for (const pit of options) {\n      const resolved = resolveSow(state, seat, pit);\n      // Capturing is the whole game; then prefer keeping seeds in play\n      // on the computer's own side and starving the opponent's side.\n      let score = resolved.captured * 100;\n      score += resolved.state.pits[seat].reduce(function (a, b) { return a + b; }, 0) / 100;\n      score -= resolved.state.pits[1 - seat].reduce(function (a, b) { return a + b; }, 0) / 1000;\n      if (score > bestScore) { bestScore = score; best = pit; }\n    }\n    return { pit: best };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    return { pit: options[Math.floor(ctx.random() * options.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    // Endodoi has no hidden information: every viewer sees the board.\n    return {\n      pits: [state.pits[0].slice(), state.pits[1].slice()],\n      captured: [state.captured[0], state.captured[1]],\n      winner: state.winner,\n      over: state.over,\n      to_move: state.to_move,\n    };\n  },\n};\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.over && seat === state.to_move;\n    return {...view, actions: active ? legalPits(state, seat).map(pit => ({pit})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Endodoi server code (v2 Game API).\n// Endodoi (also En Dodoi) after the Wikipedia article \"Endodoi\": a\n// two-player mancala played by the Maasai of Kenya and Tanzania.\n//   * Board: two rows of holes; the number per row varies in tradition\n//     (6, 8, 10 and 12 are documented; 12 is common). This package fixes\n//     a documented compact setup: two rows of 6 holes, 4 seeds in every\n//     hole, 48 seeds in total. There are no stores: captured seeds are\n//     taken off the board and counted for the capturer.\n//   * On a turn, a player scoops all the seeds from one of their own\n//     holes and relay-sows them counterclockwise (here: forward around\n//     the 12-hole ring), one seed per following hole, into BOTH rows.\n//   * Relay (multilap): if the last seed lands in a hole that already\n//     holds seeds, the player scoops that hole up and keeps sowing from\n//     there, inside the same move.\n//   * If the last seed lands in an empty hole on the player's own side,\n//     the player captures that seed together with every seed in the\n//     hole directly opposite, off the board; the turn then ends.\n//   * If the last seed lands in an empty hole on the opponent's side,\n//     the seed stays there and the turn simply ends. There is no extra\n//     turn in Endodoi.\n//   * The game ends when a player has no seeds left in their holes\n//     (cannot move): the opponent captures all the seeds still on the\n//     board. The player who captured the most seeds wins; 24-24 is a\n//     draw.\n// Fixed variant (documented everywhere in this package): ONE game on a\n// 2x6 board with 4 seeds per hole, alternating turns, seat 0 first.\n// Wikipedia leaves the board size and the seed count open (3-6 per\n// hole), so one concrete setup had to be fixed; 2x6 with 4 seeds is\n// the setup listed for En Dodoi in the traditional-mancala listings\n// Wikipedia's article family draws on. A portal match settles by pot:\n// the winner, if human, takes the pot; if the winner is a computer,\n// the only human gets the pot back; a draw splits the pot.\n//\n// Board layout (ring order): seat 0 holes 0..5, then seat 1 holes\n// 0..5, as a flat ring of 12 slots (ring 0..5 = seat 0, ring 6..11 =\n// seat 1). The rows run in opposite directions, so pit r faces\n// pit RING_SIZE - 1 - r in the other row.\n// A move is {\"pit\": 0..11}: the absolute hole index, 0..5 for seat\n// 0's holes and 6..11 for seat 1's holes. The opening position is\n// fixed (4 seeds per hole), so newMatch never calls ctx.random().\n\nconst PITS_PER_SIDE = 6;\nconst SEEDS_PER_PIT = 4;\nconst RING_SIZE = 12;\nconst TOTAL_SEEDS = 2 * PITS_PER_SIDE * SEEDS_PER_PIT;\n\nfunction ringOfPit(seat, pit) {\n  return seat === 0 ? pit : 6 + pit;\n}\nfunction isOwnRing(ring, seat) {\n  return seat === 0 ? ring < 6 : ring >= 6;\n}\nfunction toRing(pits) {\n  const ring = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[0][i]);\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[1][i]);\n  return ring;\n}\nfunction fromRing(ring) {\n  return [ring.slice(0, 6), ring.slice(6, 12)];\n}\nfunction copyState(state) {\n  return {\n    pits: [state.pits[0].slice(), state.pits[1].slice()],\n    captured: [state.captured[0], state.captured[1]],\n    winner: state.winner,\n    over: state.over,\n    to_move: state.to_move,\n  };\n}\nfunction totalSeeds(state) {\n  let n = state.captured[0] + state.captured[1];\n  for (let s = 0; s < 2; s++) for (let i = 0; i < PITS_PER_SIDE; i++) n += state.pits[s][i];\n  return n;\n}\n// The holes a seat may legally sow from, as absolute pit indices.\nfunction legalPits(state, seat) {\n  const out = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) {\n    if (state.pits[seat][i] > 0) out.push(seat === 0 ? i : 6 + i);\n  }\n  return out;\n}\n// Resolve one sowing (including relay laps) on a copy of the state.\n// Also returns the final pit and whether the relay safeguard fired.\n// The caller owns the end-of-game check and the turn that follows.\n// Relay cycles: in rare positions the relay sowing is provably\n// infinite — the same ring, with the last seed on the same hole,\n// recurs, and the deterministic sowing would repeat forever. When\n// that exact position recurs, the pile is instead sown out plainly\n// (one seed per following hole, no further relay and no capture) and\n// the move ends; every seed is conserved. A generous drop budget is\n// kept as a backstop and finishes the same plain way.\nfunction resolveSow(state, seat, absPit) {\n  const next = copyState(state);\n  const ring = toRing(next.pits);\n  let pos = ringOfPit(seat, absPit < 6 ? absPit : absPit - 6);\n  let carry = ring[pos];\n  ring[pos] = 0;\n  let captured = 0;\n  let opposite = null;\n  let relayStopped = false;\n  let drops = 0;\n  const seen = new Set();\n  while (carry > 0) {\n    pos = (pos + 1) % RING_SIZE;\n    ring[pos] += 1;\n    carry -= 1;\n    drops += 1;\n    if (carry > 0) continue;\n    // A sowing lap has ended at pos.\n    if (ring[pos] === 1) {\n      // The hole was empty before this seed landed.\n      if (isOwnRing(pos, seat)) {\n        const opp = RING_SIZE - 1 - pos;\n        captured = ring[opp] + 1;\n        if (ring[opp] > 0) opposite = opp;\n        ring[opp] = 0;\n        ring[pos] = 0;\n        next.captured[seat] += captured;\n      }\n      // An empty hole on the opponent's side: the seed stays.\n    } else {\n      // Landed in an occupied hole: scoop it up and keep sowing,\n      // unless this exact relay position already occurred in this\n      // move (a proven infinite cycle) or the budget is exhausted.\n      const sig = ring.join(\",\") + \"@\" + pos;\n      if (seen.has(sig) || drops > 100000) {\n        relayStopped = true;\n        carry = ring[pos];\n        ring[pos] = 0;\n        while (carry > 0) {\n          pos = (pos + 1) % RING_SIZE;\n          ring[pos] += 1;\n          carry -= 1;\n        }\n      } else {\n        seen.add(sig);\n        carry = ring[pos];\n        ring[pos] = 0;\n        continue;\n      }\n    }\n    break;\n  }\n  next.pits = fromRing(ring);\n  return { state: next, captured, landing: pos, opposite, relayStopped };\n}\n// End-of-game check. When a side is empty, the other player captures\n// every seed still on the board and the game ends. Returns true when\n// the game ended.\nfunction endCheck(next) {\n  const empty0 = next.pits[0].every(function (c) { return c === 0; });\n  const empty1 = next.pits[1].every(function (c) { return c === 0; });\n  if (!empty0 && !empty1) return false;\n  if (!empty0 || !empty1) {\n    // The player whose side still holds seeds captures what is left;\n    // those seeds sit on their own side.\n    const taker = empty0 ? 1 : 0;\n    let rem = 0;\n    for (let i = 0; i < PITS_PER_SIDE; i++) { rem += next.pits[taker][i]; next.pits[taker][i] = 0; }\n    next.captured[taker] += rem;\n  }\n  next.over = true;\n  next.winner = next.captured[0] > next.captured[1] ? 0\n    : next.captured[1] > next.captured[0] ? 1 : -1;\n  return true;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.winner === -1) {\n    const share = Math.floor(ctx.pot / humans.length);\n    const payouts = {};\n    humans.forEach(function (p, i) {\n      payouts[p.id] = share + (i === 0 ? ctx.pot - share * humans.length : 0);\n    });\n    return payouts;\n  }\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pits = [];\n    for (let s = 0; s < 2; s++) {\n      const row = [];\n      for (let i = 0; i < PITS_PER_SIDE; i++) row.push(SEEDS_PER_PIT);\n      pits.push(row);\n    }\n    const state = {\n      pits: pits,\n      captured: [0, 0],\n      winner: null,\n      over: false,\n      to_move: 0,\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    if (state.over) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (Object.keys(move).length !== 1 || !Number.isInteger(move.pit) || move.pit < 0 || move.pit > 11) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    const owner = move.pit < 6 ? 0 : 1;\n    if (owner !== seat) {\n      throw new InvalidMove(\"that pit is not yours\");\n    }\n    const pitIndex = move.pit < 6 ? move.pit : move.pit - 6;\n    if (state.pits[seat][pitIndex] === 0) {\n      throw new InvalidMove(\"that pit is empty\");\n    }\n    const resolved = resolveSow(state, seat, move.pit);\n    const next = resolved.state;\n    next.last_move = {\n      from: move.pit, to: resolved.landing, captured: resolved.captured,\n      opposite: resolved.opposite, relay_stopped: resolved.relayStopped,\n    };\n    if (endCheck(next)) {\n      next.to_move = seat;\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    next.to_move = 1 - seat;\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    let best = options[0];\n    let bestScore = -1;\n    for (const pit of options) {\n      const resolved = resolveSow(state, seat, pit);\n      // Capturing is the whole game; then prefer keeping seeds in play\n      // on the computer's own side and starving the opponent's side.\n      let score = resolved.captured * 100;\n      score += resolved.state.pits[seat].reduce(function (a, b) { return a + b; }, 0) / 100;\n      score -= resolved.state.pits[1 - seat].reduce(function (a, b) { return a + b; }, 0) / 1000;\n      if (score > bestScore) { bestScore = score; best = pit; }\n    }\n    return { pit: best };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    return { pit: options[Math.floor(ctx.random() * options.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    // Endodoi has no hidden information: every viewer sees the board.\n    return {\n      pits: [state.pits[0].slice(), state.pits[1].slice()],\n      captured: [state.captured[0], state.captured[1]],\n      winner: state.winner,\n      over: state.over,\n      to_move: state.to_move,\n      ...(state.last_move ? {last_move: state.last_move} : {}),\n    };\n  },\n};\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.over && seat === state.to_move;\n    return {...view, actions: active ? legalPits(state, seat).map(pit => ({pit})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 474,
-      "height": 290,
+      "height": 347,
       "camera_controls": false
     },
     "boards": [
@@ -2139,7 +2322,7 @@
         "id": "board",
         "kind": "free",
         "width": 474,
-        "height": 290,
+        "height": 347,
         "x": 0,
         "y": 0,
         "color": "#452e36",
@@ -2149,9 +2332,9 @@
         "id": "frame",
         "kind": "zone",
         "width": 444,
-        "height": 168,
+        "height": 164,
         "x": 15.0,
-        "y": 90.0,
+        "y": 94,
         "color": "#623e48",
         "line_color": "#9a7759"
       }
@@ -2196,6 +2379,30 @@
         "color": "#412f32",
         "font_size": 34,
         "text_color": "#b5a5a0"
+      },
+      "start": {
+        "shape": "circle",
+        "width": 11,
+        "height": 11,
+        "color": "#8edcff",
+        "font_size": 6,
+        "text_color": "#231f27"
+      },
+      "landing": {
+        "shape": "circle",
+        "width": 11,
+        "height": 11,
+        "color": "#ffffff",
+        "font_size": 6,
+        "text_color": "#231f27"
+      },
+      "capture": {
+        "shape": "circle",
+        "width": 11,
+        "height": 11,
+        "color": "#ff91b5",
+        "font_size": 6,
+        "text_color": "#231f27"
       }
     },
     "strings": {
@@ -2205,16 +2412,23 @@
       "server_that_pit_is_not_yours": "that pit is not yours",
       "server_the_game_is_over": "the game is over",
       "title": "Endodoi",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
       "board_draw": "Draw",
       "board_finished": "Game over",
       "pit_player": "Player {n}",
       "pit_score": "{name} · {count} seeds scored",
-      "pit_sow": "Sow pit {n} with {count} seeds"
+      "pit_sow": "Sow pit {n} with {count} seeds",
+      "pit_turn": "{name} to move",
+      "pit_choose": "Tap a gold-rimmed pit to sow",
+      "pit_read": "{name}, pit {n}, {count} seeds",
+      "pit_captured": "Captured seeds: {count}",
+      "pit_no_capture": "No seeds captured",
+      "pit_final_score": "{name} · {count} total",
+      "pit_last": "Blue: start · White: finish · Pink: capture",
+      "pit_relay_stopped": "Repeated relay stopped",
+      "pit_final": "An empty row ended the game"
     },
-    "ui_code": "const BOARD = {\"columns\": 6, \"rowsPerSeat\": 1, \"unit\": 72, \"width\": 474, \"height\": 290};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_pit_from_0_to_11\": \"send a pit from 0 to 11\", \"server_that_pit_is_empty\": \"that pit is empty\", \"server_that_pit_is_not_yours\": \"that pit is not yours\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Endodoi\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"pit_player\": \"Player {n}\", \"pit_score\": \"{name} · {count} seeds scored\", \"pit_sow\": \"Sow pit {n} with {count} seeds\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {columns, rowsPerSeat, unit, width, height} = BOARD;\n    const actor = state.acting_for_player_index;\n    const active = !state.replay && state.status === 'ongoing' &&\n      state.turn_of_player_indices?.includes(actor);\n    const legal = new Map(active ? (view.options || view.actions || []).map(move => [move.pit, move]) : []);\n    const pits = view.pits?.flat() || [];\n    const captured = view.stores || view.captured || [0, 0];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const playerName = seat => state.players?.[seat]?.name || text('pit_player', {n: seat + 1});\n    const scene = {labels: [], pieces: [], targets: []};\n    const label = (id, content, x, y, size = 22, color = '#f6ebd5') =>\n      scene.labels.push({id, text: content, x, y, font_size: size, color});\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'board', position, ...(text === undefined ? {} : {text})});\n    label('title', text('title'), 22, 15, 30);\n    const turn = state.turn_of_player_indices?.[0];\n    if (state.status === 'over') {\n      const winner = view.winner;\n      const outcome = winner === 0 || winner === 1\n        ? text('board_wins', {name: playerName(winner)})\n        : text(view.draw || winner === -1 ? 'board_draw' : 'board_finished');\n      label('status', outcome, 23, 52);\n    } else if (active || Number.isInteger(turn)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: playerName(turn)}), 23, 52);\n    }\n    for (const seat of [1, 0]) {\n      label(`score_${seat}`, text('pit_score', {name: playerName(seat), count: captured[seat]}),\n        23, seat === 1 ? 88 : height - 33, 19, seat === 1 ? '#f0bda0' : '#b8e5d3');\n    }\n\n    const left = (width - (columns - 1) * unit) / 2;\n    for (const [pit, count] of pits.entries()) {\n      const seat = Math.floor(pit / (columns * rowsPerSeat));\n      const row = Math.floor(pit / columns) % rowsPerSeat;\n      const col = pit % columns;\n      const visualRow = seat === 1 ? row : (rowsPerSeat * 2 - 1 - row);\n      const visualCol = seat === 1 && rowsPerSeat === 1 ? columns - 1 - col : col;\n      const position = {x: left + visualCol * unit,\n        y: 129 + visualRow * unit + (seat === 0 ? 18 : 0)};\n      piece(`rim_${pit}`, legal.has(pit) ? 'available' : `rim_${seat}`, position);\n      piece(`pit_${pit}`, count ? 'pit' : 'empty', position, String(count));\n      if (legal.has(pit)) {\n        scene.targets.push({id: `sow_${pit}`, board: 'board', position,\n          hit_area: {x: 0, y: 0, width: unit - 2, height: unit - 2}, color: '#00000000',\n          aria_label: text('pit_sow', {n: pit + 1, count})});\n      }\n    }\n    const event = active && message.event?.type === 'tap' && /^sow_(\\d+)$/.exec(message.event.id);\n    const move = event ? legal.get(Number(event[1])) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const BOARD = {\"columns\": 6, \"rowsPerSeat\": 1, \"unit\": 72, \"width\": 474, \"height\": 347};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_pit_from_0_to_11\": \"send a pit from 0 to 11\", \"server_that_pit_is_empty\": \"that pit is empty\", \"server_that_pit_is_not_yours\": \"that pit is not yours\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Endodoi\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"pit_player\": \"Player {n}\", \"pit_score\": \"{name} · {count} seeds scored\", \"pit_sow\": \"Sow pit {n} with {count} seeds\", \"pit_turn\": \"{name} to move\", \"pit_choose\": \"Tap a gold-rimmed pit to sow\", \"pit_read\": \"{name}, pit {n}, {count} seeds\", \"pit_captured\": \"Captured seeds: {count}\", \"pit_no_capture\": \"No seeds captured\", \"pit_final_score\": \"{name} · {count} total\", \"pit_last\": \"Blue: start · White: finish · Pink: capture\", \"pit_relay_stopped\": \"Repeated relay stopped\", \"pit_final\": \"An empty row ended the game\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {columns, unit, width} = BOARD;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over' || view.over;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      Number.isInteger(turn) && state.acting_for_player_index === turn;\n    const legal = new Map(active ? (view.actions || []).map(move => [move.pit, move]) : []);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const playerName = seat => state.players?.[seat]?.name || text('pit_player', {n: seat + 1});\n    const shortName = seat => {\n      const characters = Array.from(playerName(seat));\n      return characters.length > 13 ? characters.slice(0, 12).join('') + '…' : characters.join('');\n    };\n    const scene = {labels: [], pieces: [], targets: [], paths: []};\n    const label = (id, content, x, y, font_size, color = '#fff0cf') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, actions: [], ...extra});\n\n    const last = view.last_move;\n    if (over) {\n      const winner = view.winner;\n      const status = winner === 0 || winner === 1\n        ? text('board_wins', {name: shortName(winner)})\n        : text(winner === -1 ? 'board_draw' : 'board_finished');\n      label('status', status, 20, 9, 31);\n      if (view.over && last) label('result', text('pit_final'), 20, 49, 22);\n    } else if (Number.isInteger(turn)) {\n      label('status', text('pit_turn', {name: shortName(turn)}), 20, 9, 31, '#ffdb8c');\n      if (active) label('hint', text('pit_choose'), 20, 49, 22);\n    }\n\n    const captured = view.captured || [0, 0];\n    const left = (width - (columns - 1) * unit) / 2;\n    for (const seat of [1, 0]) {\n      const upper = seat === 1;\n      const rowY = upper ? 130 : 222;\n      const scoreY = upper ? 80 : 262;\n      const rowColor = upper ? '#f0bda0' : '#b8e5d3';\n      label(`score_${seat}`, text(over ? 'pit_final_score' : 'pit_score', {\n        name: shortName(seat), count: captured[seat]\n      }), 20, scoreY, 21, rowColor);\n\n      const direction = upper ? -1 : 1;\n      const x = width - 38;\n      const y = scoreY + 12;\n      scene.paths.push({id: `direction_${seat}`, color: rowColor, width: 3, points: [\n        {x: x - 13 * direction, y}, {x: x + 13 * direction, y},\n        {x: x + 5 * direction, y: y - 7}, {x: x + 13 * direction, y},\n        {x: x + 5 * direction, y: y + 7}\n      ]});\n\n      for (const [col, count] of (view.pits?.[seat] || []).entries()) {\n        const pit = seat * columns + col;\n        const visualCol = upper ? columns - 1 - col : col;\n        const position = {x: left + visualCol * unit, y: rowY};\n        const available = legal.has(pit);\n        const description = text('pit_read', {name: playerName(seat), n: visualCol + 1, count});\n        piece(`rim_${pit}`, available ? 'available' : `rim_${seat}`, position);\n        piece(`pit_${pit}`, count ? 'pit' : 'empty', position, {text: String(count), aria_label: description});\n        const markerY = rowY + (upper ? 28 : -28);\n        if (last?.from === pit) piece('last_from', 'start', {x: position.x - 9, y: markerY});\n        if (last?.to === pit) piece('last_to', 'landing', {x: position.x + 9, y: markerY});\n        if (last?.opposite === pit) piece('last_opposite', 'capture', {x: position.x, y: markerY});\n        if (available) {\n          scene.targets.push({id: `sow_${pit}`, board: 'board', position,\n            hit_area: {x: -(unit - 2) / 2, y: -34, width: unit - 2, height: 68},\n            color: '#00000000', aria_label: text('pit_sow', {n: visualCol + 1, count})});\n        }\n      }\n    }\n    if (last) {\n      label('last_move', text('pit_last'), 20, 292, 20);\n      const feedback = last.relay_stopped ? 'pit_relay_stopped' : last.captured ? 'pit_captured' : 'pit_no_capture';\n      label('feedback', text(feedback, {count: last.captured}), 20, 318, 20);\n    }\n\n    const event = active && message.event?.type === 'tap' && /^sow_(\\d+)$/.exec(message.event.id);\n    const move = event ? legal.get(Number(event[1])) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
     "motion": {
       "move_ms": 220,
       "turn_pause_ms": 0
@@ -2240,14 +2454,21 @@
         "server_that_pit_is_not_yours": "ese hoyo no es tuyo",
         "server_the_game_is_over": "la partida ha terminado",
         "title": "Endodoi",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "pit_player": "Jugador {n}",
         "pit_score": "{name} · {count} semillas ganadas",
-        "pit_sow": "Siembra {count} semillas del hoyo {n}"
+        "pit_sow": "Siembra {count} semillas del hoyo {n}",
+        "pit_turn": "Turno de {name}",
+        "pit_choose": "Toca un hoyo con borde dorado para sembrar",
+        "pit_read": "{name}, hoyo {n}, {count} semillas",
+        "pit_captured": "Semillas capturadas: {count}",
+        "pit_no_capture": "Sin capturas",
+        "pit_final_score": "{name} · {count} en total",
+        "pit_last": "Azul: inicio · Blanco: final · Rosa: captura",
+        "pit_relay_stopped": "El relevo repetido terminó",
+        "pit_final": "Una fila vacía terminó la partida"
       }
     },
     "fr": {
@@ -2269,14 +2490,21 @@
         "server_that_pit_is_not_yours": "ce trou n'est pas le vôtre",
         "server_the_game_is_over": "la partie est terminée",
         "title": "Endodoi",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "pit_player": "Joueur {n}",
         "pit_score": "{name} · {count} graines marquées",
-        "pit_sow": "Semez les {count} graines de la case {n}"
+        "pit_sow": "Semez les {count} graines de la case {n}",
+        "pit_turn": "Au tour de {name}",
+        "pit_choose": "Touchez une case au bord doré pour semer",
+        "pit_read": "{name}, case {n}, {count} graines",
+        "pit_captured": "Graines capturées : {count}",
+        "pit_no_capture": "Aucune capture",
+        "pit_final_score": "{name} · {count} au total",
+        "pit_last": "Bleu : départ · Blanc : arrivée · Rose : prise",
+        "pit_relay_stopped": "Le relais répétitif s’est arrêté",
+        "pit_final": "Une rangée vide a mis fin à la partie"
       }
     },
     "de": {
@@ -2298,14 +2526,21 @@
         "server_that_pit_is_not_yours": "diese Mulde gehört dir nicht",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "title": "Endodoi",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "pit_player": "Spieler {n}",
         "pit_score": "{name} · {count} erzielte Samen",
-        "pit_sow": "Säe {count} Samen aus Mulde {n}"
+        "pit_sow": "Säe {count} Samen aus Mulde {n}",
+        "pit_turn": "{name} ist am Zug",
+        "pit_choose": "Tippe zum Säen auf eine goldumrandete Mulde",
+        "pit_read": "{name}, Mulde {n}, {count} Samen",
+        "pit_captured": "Erbeutete Samen: {count}",
+        "pit_no_capture": "Keine Samen erbeutet",
+        "pit_final_score": "{name} · {count} insgesamt",
+        "pit_last": "Blau: Start · Weiß: Ziel · Rosa: Fang",
+        "pit_relay_stopped": "Wiederholte Aussaat beendet",
+        "pit_final": "Eine leere Reihe beendete das Spiel"
       }
     },
     "pt": {
@@ -2327,14 +2562,21 @@
         "server_that_pit_is_not_yours": "esse buraco não é seu",
         "server_the_game_is_over": "o jogo acabou",
         "title": "Endodoi",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "pit_player": "Jogador {n}",
         "pit_score": "{name} · {count} sementes ganhas",
-        "pit_sow": "Semeie {count} sementes da casa {n}"
+        "pit_sow": "Semeie {count} sementes da casa {n}",
+        "pit_turn": "Vez de {name}",
+        "pit_choose": "Toque numa casa com borda dourada para semear",
+        "pit_read": "{name}, casa {n}, {count} sementes",
+        "pit_captured": "Sementes capturadas: {count}",
+        "pit_no_capture": "Nenhuma semente capturada",
+        "pit_final_score": "{name} · {count} no total",
+        "pit_last": "Azul: início · Branco: fim · Rosa: captura",
+        "pit_relay_stopped": "O ciclo de semeadura foi interrompido",
+        "pit_final": "Uma fileira vazia encerrou a partida"
       }
     },
     "zh": {
@@ -2356,14 +2598,21 @@
         "server_that_pit_is_not_yours": "这个棋洞不是你的",
         "server_the_game_is_over": "游戏已结束",
         "title": "恩多多伊",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
         "pit_player": "玩家 {n}",
         "pit_score": "{name} · 得分种子 {count}",
-        "pit_sow": "播下坑 {n} 中的 {count} 粒种子"
+        "pit_sow": "播下坑 {n} 中的 {count} 粒种子",
+        "pit_turn": "轮到{name}",
+        "pit_choose": "点击金边坑播种",
+        "pit_read": "{name}，第 {n} 坑，{count} 粒种子",
+        "pit_captured": "捕获的种子：{count}",
+        "pit_no_capture": "未捕获种子",
+        "pit_final_score": "{name} · 总计 {count}",
+        "pit_last": "蓝色：起点 · 白色：终点 · 粉色：吃子",
+        "pit_relay_stopped": "循环接力已停止",
+        "pit_final": "一排种子用尽，对局结束"
       }
     },
     "hi": {
@@ -2385,14 +2634,21 @@
         "server_that_pit_is_not_yours": "यह गड्ढा आपका नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "title": "एंडोडोई",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "pit_player": "खिलाड़ी {n}",
         "pit_score": "{name} · जीते हुए बीज {count}",
-        "pit_sow": "गड्ढे {n} के {count} बीज बोएँ"
+        "pit_sow": "गड्ढे {n} के {count} बीज बोएँ",
+        "pit_turn": "{name} की बारी",
+        "pit_choose": "बोने के लिए सुनहरे किनारे वाला गड्ढा चुनें",
+        "pit_read": "{name}, गड्ढा {n}, {count} बीज",
+        "pit_captured": "कब्ज़े में लिए गए बीज: {count}",
+        "pit_no_capture": "कोई बीज नहीं जीता",
+        "pit_final_score": "{name} · कुल {count}",
+        "pit_last": "नीला: शुरुआत · सफ़ेद: अंत · गुलाबी: कब्ज़ा",
+        "pit_relay_stopped": "दोहराती बुवाई रोक दी गई",
+        "pit_final": "एक पंक्ति खाली होने पर खेल समाप्त हुआ"
       }
     },
     "ar": {
@@ -2414,14 +2670,21 @@
         "server_that_pit_is_not_yours": "هذه الحفرة ليست لك",
         "server_the_game_is_over": "انتهت اللعبة",
         "title": "إندودوي",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "pit_player": "اللاعب {n}",
         "pit_score": "{name} · {count} بذور محتسبة",
-        "pit_sow": "ازرع {count} بذور من الحفرة {n}"
+        "pit_sow": "ازرع {count} بذور من الحفرة {n}",
+        "pit_turn": "دور {name}",
+        "pit_choose": "اضغط على حفرة بإطار ذهبي للبذر",
+        "pit_read": "{name}، الحفرة {n}، {count} بذرة",
+        "pit_captured": "البذور المأسورة: {count}",
+        "pit_no_capture": "لم تُؤسر بذور",
+        "pit_final_score": "{name} · المجموع {count}",
+        "pit_last": "الأزرق: البداية · الأبيض: النهاية · الوردي: الأسر",
+        "pit_relay_stopped": "توقف البذر المتكرر",
+        "pit_final": "انتهت اللعبة عندما فرغ أحد الصفين"
       }
     }
   },

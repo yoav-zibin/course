@@ -10494,6 +10494,27 @@ has emptied. The repair centers the legal tap areas, identifies both players and
 the active turn, and shows the last start, landing, capture count and final
 scores. Last-move data is recorded without altering sowing or settlement.
 
+### Endodoi v2
+
+Export [pinned v1](https://buildplay.fun/games/0f472d80-074d-4abe-93bd-ab934607e0e5/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `unit-tests.json`
+from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/2911aeaba391fe8e9111ae111f7b97d08f6232f1/games/declarative/endodoi.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[endodoi-v1.patch](endodoi-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authored presentation](../declarative/endodoi.json) with
+`python3 tools/build_archived_mancala_games.py endodoi`.
+
+BuildPlay plays one game on two rows of six pits with four seeds per pit,
+counterclockwise relay sowing, and a sweep for the player whose row still
+holds seeds when the other row empties. Its relay safeguard finishes a
+repeated relay with one last sow. Captures now use the pit physically
+across the board. The board centers legal tap areas, labels the active
+player and both scores, and marks the previous sow and its capture.
+[Merker, *Die Masai*, pp. 36–37](https://brema.suub.uni-bremen.de/dsdk/content/titleinfo/1797386) ·
+[Digital Ludeme Project's related En Gehé record](https://ludii.games/data.php?keyword=Maasai+Tanzania) ·
+[Board and Pieces](https://sites.google.com/site/boardandpieces/list-of-games/endodoi)
+
 ### Dominion: Empires v2
 
 Export [pinned v1](https://buildplay.fun/games/e5d8bc77-5f24-4802-acb7-fd7473060b5b/versions/1)

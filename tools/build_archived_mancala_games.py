@@ -77,6 +77,27 @@ ALEMUNGULA_STRINGS = {
                         "{name} · कुल {count}", "{name} · المجموع {count}"),
 }
 
+ENDODOI_STRINGS = {
+    **{key: ALEMUNGULA_STRINGS[key] for key in
+       ("pit_turn", "pit_choose", "pit_read", "pit_captured", "pit_no_capture", "pit_final_score")},
+    "pit_last": ("Blue: start · White: finish · Pink: capture",
+                 "Azul: inicio · Blanco: final · Rosa: captura",
+                 "Bleu : départ · Blanc : arrivée · Rose : prise",
+                 "Blau: Start · Weiß: Ziel · Rosa: Fang",
+                 "Azul: início · Branco: fim · Rosa: captura",
+                 "蓝色：起点 · 白色：终点 · 粉色：吃子",
+                 "नीला: शुरुआत · सफ़ेद: अंत · गुलाबी: कब्ज़ा",
+                 "الأزرق: البداية · الأبيض: النهاية · الوردي: الأسر"),
+    "pit_relay_stopped": ("Repeated relay stopped", "El relevo repetido terminó",
+                          "Le relais répétitif s’est arrêté", "Wiederholte Aussaat beendet",
+                          "O ciclo de semeadura foi interrompido", "循环接力已停止",
+                          "दोहराती बुवाई रोक दी गई", "توقف البذر المتكرر"),
+    "pit_final": ("An empty row ended the game", "Una fila vacía terminó la partida",
+                  "Une rangée vide a mis fin à la partie", "Eine leere Reihe beendete das Spiel",
+                  "Uma fileira vazia encerrou a partida", "一排种子用尽，对局结束",
+                  "एक पंक्ति खाली होने पर खेल समाप्त हुआ", "انتهت اللعبة عندما فرغ أحد الصفين"),
+}
+
 ALEMUNGULA_DESCRIPTIONS = (
     "Play BuildPlay's four-row relay variant of Alemungula, inspired by the traditional Ethiopian mancala.",
     "Juega a la variante de cuatro filas con relevos de BuildPlay, inspirada en el mancala tradicional etíope.",
@@ -121,6 +142,9 @@ def rebuild(kind, package, source):
     if kind == "lamlameta":
         height = 324
         source = (PACKAGES / "lamlameta_ui.js").read_text()
+    if kind == "endodoi":
+        height = 347
+        source = (PACKAGES / "endodoi_ui.js").read_text()
     if kind == "igisoro":
         height = 449
         source = (PACKAGES / "igisoro_ui.js").read_text()
@@ -143,6 +167,10 @@ def rebuild(kind, package, source):
         if kind == "lamlameta":
             strings.update({key: variants[i] for key, variants in SOWING_FEEDBACK_STRINGS.items()})
             strings["pit_score_gain"] = strings["pit_score"] + " (+{gain})"
+        if kind == "endodoi":
+            strings.update({key: variants[i] for key, variants in ENDODOI_STRINGS.items()})
+            strings.pop("board_turn")
+            strings.pop("board_wait")
         if kind == "igisoro":
             strings.update({key: variants[i] for key, variants in IGISORO_STRINGS.items()})
             rule_key = "rules" if loc == "en" else "game_logic_rules"
@@ -193,6 +221,13 @@ def rebuild(kind, package, source):
                                    landing=piece("circle", 10, "#ffffff"))
         spec["piece_types"]["pit"].update(font_size=25)
         spec["piece_types"]["empty"].update(font_size=23)
+
+    if kind == "endodoi":
+        spec = package["declarative_ui"]
+        spec["boards"][1].update(y=94, height=164)
+        spec["piece_types"].update(start=piece("circle", 11, "#8edcff"),
+                                   landing=piece("circle", 11, "#ffffff"),
+                                   capture=piece("circle", 11, "#ff91b5"))
 
     if kind == "igisoro":
         spec = package["declarative_ui"]
