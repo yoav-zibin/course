@@ -2523,6 +2523,8 @@ and the [Confa tournament rules](https://confa.co/wp-content/uploads/2025/05/Par
   Apply [dots-v7-player-repair.patch](dots-v7-player-repair.patch). Track and enforce game-level turn ownership.
 - **Carcassonne: The River v5.** Export [version 4](https://buildplay.fun/games/7490fc55-5f88-4c05-ac55-f976b024555b/versions/4) as `server.js`, `unit_tests.json`.
   Apply [carcassonne-the-river-v4-player-repair.patch](carcassonne-the-river-v4-player-repair.patch). Track and enforce game-level turn ownership.
+- **Carcassonne: The River v6.** Export `server_code` from [pinned v5](https://buildplay.fun/games/7490fc55-5f88-4c05-ac55-f976b024555b/versions/5) as `server.js`.
+  Apply [the shuffle repair](carcassonne-the-river-v5-shuffle.patch) with `patch -p1 --fuzz=0`. The opening deck uses the match random stream with the same tile inventory.
 - **Go Fish (Alternate Edition) v7.** Export [version 6](https://buildplay.fun/games/6d9d0269-1e83-4d38-9529-6735e6eb1919/versions/6) as `server.js`, `unit_tests.json`.
   Apply [go-fish-alternate-edition-v6-player-repair.patch](go-fish-alternate-edition-v6-player-repair.patch). Track and enforce game-level turn ownership.
 - **Laser Reflection v3.** Export [version 2](https://buildplay.fun/games/98088c5e-94f1-4509-b591-e49ab5811b2b/versions/2) as `server.js`, `unit_tests.json`.
