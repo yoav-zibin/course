@@ -13546,3 +13546,10 @@ undo, and a Guess action that becomes available after the third digit.
 Public guesses are shown newest first with named bull and cow columns. The
 final screen shows the winner or draw and reveals the code.
 [Usborne's three-digit rules](https://usborne.com/media/usborne/activity_sheet/file/b/u/bull_and_cows_game_activity_sheet.pdf)
+
+### Mini Bulls and Cows v3
+
+Apply [the follow-up repair](mini-bulls-and-cows-v2.patch) to `ui.js` from
+[pinned v2](https://buildplay.fun/games/f919521f-7714-486e-b16b-7db87b26e2be/versions/2).
+The tap area fill is transparent so the renderer preserves the contrast of
+the digit and action labels.
