@@ -1,4 +1,4 @@
-import type {GameSpec,Piece} from './types';
+import type {GameSpec,Piece,Scene} from './types';
 import type {MoveTrack} from './moveAnimations';
 import {trackLayer} from './moveAnimations';
 import type {SceneTrack} from './sceneAnimations';
@@ -37,4 +37,21 @@ export function pieceAnimation(spec:GameSpec,piece:Piece,previous:Piece|undefine
     elapsed<delay?delay:elapsed<delay+duration?delay+duration:Infinity;
   const z=sceneTrack?.z??movement?.z??piece.animation?.z??DEFAULT_ANIMATION_Z;
   return {next,before,newEffect,popAnimation,needsAnimation,duration,delay,z,layerActive,layerTransition};
+}
+
+// Live scenes without authored timing should unlock input when their visible
+// animations finish. A placement can pulse without travelling anywhere.
+export function liveMoveDuration(spec: GameSpec, before: Scene, after: Scene, ghosts: Piece[]): number {
+  const previous = new Map(before.pieces?.map(piece => [piece.id, piece]));
+  let duration = 0;
+  for (const piece of after.pieces ?? []) {
+    if (piece.hidden) continue;
+    const motion = pieceAnimation(spec, piece, previous.get(piece.id), {animate:true, pulseEnabled:true});
+    if (motion.needsAnimation) duration = Math.max(duration, motion.delay + motion.duration);
+  }
+  if (ghosts.length) {
+    const exit = pieceAnimation(spec, ghosts[0], ghosts[0], {animate:true, effect:'exit'});
+    duration = Math.max(duration, exit.duration);
+  }
+  return duration;
 }

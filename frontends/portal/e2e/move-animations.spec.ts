@@ -314,3 +314,29 @@ test('a piece with an authored move path keeps its size when the destination sup
   expect(scales.length).toBeGreaterThan(0);
   expect(Math.min(...scales)).toBeGreaterThanOrEqual(.999);
 });
+
+test('the next turn becomes playable when a stationary placement finishes pulsing',async({page,request})=>{
+  const game=load('tictactoe'),pkg=game.declarative_ui;
+  const example=game.unit_tests.cases[0],players=example.ctx.players;
+  await mount(page,request,pkg,state({view:example.state,players,my_player_index:1}));
+  await page.evaluate(()=>{
+    const w=window as any;
+    const observer=new MutationObserver(()=>{
+      if([...document.querySelectorAll('svg text')].some(node=>node.textContent==='X')){
+        w.__markAppeared??=performance.now();
+        const cell=document.querySelector('[role="button"][aria-label="Cell 2"]');
+        if(cell&&cell.getAttribute('aria-disabled')!=='true'&&!cell.hasAttribute('disabled')){
+          w.__placementWait=performance.now()-w.__markAppeared;
+          observer.disconnect();
+        }
+      }
+    });
+    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true});
+  });
+  await send(page,state({view:example.expected_state,players,move_count:1,
+    my_player_index:1,acting_for_player_index:1,last_move_player_index:0}));
+  await page.waitForFunction(()=>Number.isFinite((window as any).__placementWait));
+  // The inferred placement pulse lasts 400 ms. Allow time for the next
+  // rendered frame, while catching an unrelated 1,440 ms travel timer.
+  expect(await page.evaluate(()=>(window as any).__placementWait)).toBeLessThan(1000);
+});

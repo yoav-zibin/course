@@ -17,7 +17,7 @@ import {compileTimeline,inferredGroupTracks, pathsTimeline} from './composition'
 import {dragPosition} from './dragPosition';
 import {projectCanvas,scenePoint} from './boardInputGeometry';
 import {useBoardInput,type BoardInputResult} from './BoardInput';
-import {pieceAnimation,STATIC_PIECE_Z_MAX} from './pieceAnimations';
+import {liveMoveDuration,pieceAnimation,STATIC_PIECE_Z_MAX} from './pieceAnimations';
 import {animateMoveScene,moveSoundForScene} from './moveFeedback';
 import {playGameMoveSound,unlockGameSounds} from './gameSound';
 
@@ -298,10 +298,18 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       const replay=animate&&!explicit&&animations===null&&(Boolean(latest.current?.replay)||spec.motion?.scene_transitions===true);
       const moves=explicit||animations===null?undefined:moveTracks(spec,animations);
       const started=Date.now();
+      const ghosts=animate?(timeline?timelineGhosts:newMove||replay?historyChanges(before,next).removed:[]):[];
       setDisplay(old=>({scene:next,previous:before,animate,feedback:newMove&&!current.current.reducedMotion,serial:old.serial+1,replay,
-        ghosts:animate?(timeline?timelineGhosts:newMove||replay?historyChanges(before,next).removed:[]):[],moves,tracks,inferGroups,started}));
+        ghosts,moves,tracks,inferGroups,started}));
       if(animate){
-        const movement=explicit?0:animations===null?(newShot?620:spec.motion?.move_ms??1440):Math.max(0,...[...moves!.values()].map(track=>track.duration));
+        let movement=0;
+        if (!explicit) {
+          if (moves) movement=Math.max(0,...[...moves.values()].map(track=>track.duration));
+          else if (newShot) movement=620;
+          else if (newMove && !replay && !groupScene && spec.motion?.move_ms===undefined)
+            movement=liveMoveDuration(spec,before,next,ghosts);
+          else movement=spec.motion?.move_ms??1440;
+        }
         const regularDuration=explicit?Math.max(0,...[...tracks!.values()].map(track=>track.duration+track.delay)):
           Math.max(movement,...(next.pieces||[]).filter(p=>animations===null||p.animation?.kind!=='move').map(p=>(p.animation?.duration_ms??(p.animation?.kind==='roll'?spec.motion?.roll_ms??650:0))+(p.animation?.delay_ms||0)))+(spec.motion?.roll_settle_ms??0)+(spec.motion?.turn_pause_ms??0);
         const duration=timelineDuration??Math.max(newShot?620:0,regularDuration);
