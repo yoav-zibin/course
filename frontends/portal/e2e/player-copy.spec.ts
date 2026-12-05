@@ -73,3 +73,32 @@ test('legacy title tags stay hidden for cached pinned matches after the catalog 
   expect(await current.json()).toMatchObject({id:match.id,game_id:gameId,game_version:1,status:'ongoing',move_count:0});
   await page.screenshot({path:info.outputPath('legacy-pinned-title.png')});
 });
+
+test('a slow profile lookup shows a loading label until the opponent name arrives',async({page,request})=>{
+  const gameId=await createGame(request,uniqueName('Delayed player profile'));
+  const host=await createUser(request,uniqueName('Delayed opponent'));
+  const viewer=await createUser(request,uniqueName('Delayed profile viewer'));
+  const created=await request.post('/matches',{
+    headers:{'X-User-Id':host.id,'X-User-Password':host.password},
+    data:{game_id:gameId,target_player_count:2},
+  });
+  expect(created.ok()).toBeTruthy();
+  const match=await created.json();
+  const joined=await request.post(`/matches/${match.id}/join`,{
+    headers:{'X-User-Id':viewer.id,'X-User-Password':viewer.password},data:{},
+  });
+  expect(joined.ok()).toBeTruthy();
+  let releaseProfile!:()=>void;
+  const profileReady=new Promise<void>(resolve=>{releaseProfile=resolve;});
+  await page.route(url=>url.pathname==='/users'&&(url.searchParams.get('ids')??'').split(',').includes(host.id),async route=>{
+    await profileReady;
+    await route.continue();
+  });
+  await loginAs(page,viewer);
+  try{
+    await page.goto(`/portal#match=${match.id}`);
+    await expect(page.getByTestId('game-stage')).toBeVisible();
+    await expect(page.getByTestId('history-status')).toHaveText('Current turn · Loading…');
+  }finally{releaseProfile();}
+  await expect(page.getByTestId('history-status')).toHaveText(`Current turn · ${host.display_name}`);
+});

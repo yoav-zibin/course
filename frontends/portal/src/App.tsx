@@ -1,3 +1,4 @@
+import {matchPlayerLabel} from './core/player-label';
 import {AccountScopeChangedError,visibleErrorMessage} from './core/account-scope';
 import {copyText} from './platform/i18n';
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -409,8 +410,7 @@ export default function App() {
   const turnSeats=paintedTurn?.key===matchKey?paintedTurn.seats:match?.turn_of_player_indices;
   const turnNames=turnSeats?.map(index=>{
     const player=match?.players.find(seat=>seat.player_index===index);
-    return player?.name||(player?.user_id?p.profiles[player.user_id]?.display_name:undefined)||
-      copyText(player?.kind==='computer'?'Computer {v0}':'Player {v0}',{v0:index+1});
+    return player?matchPlayerLabel(player,p):copyText('Player {v0}',{v0:index+1});
   })?.join(', ');
   const matchStatus=p.replayIndex!==null?copyText('Move {v0} of {v1}',{v0:history.controls.position,v1:history.controls.total}):
     match?.status==='over'?(match.end_reason==='timed_out'?copyText('Time expired'):undefined):
