@@ -56,6 +56,7 @@
   "error.game_schemas_requires_server": "game_schemas के लिए server_code आवश्यक है",
   "error.game_schemas_required_for_server_code": "server_code के लिए game_schemas आवश्यक है",
   "error.game_schemas_required_on_create": "सर्वर कोड वाले गेम को उसके game_schemas चाहिए; गेम बनाते समय उन्हें दें",
+  "error.pass_and_play_handoff_hidden_state": "pass_and_play_handoff केवल छिपी हुई स्थिति वाले खेलों के लिए सेट किया जा सकता है",
   "error.game_schemas_required_on_update": "सर्वर कोड वाले गेम को उसके game_schemas चाहिए; गेम अपडेट करते समय उन्हें दें",
   "error.game_texts_not_translatable": "खेल के पाठ का अनुवाद नहीं किया जा सकता: {problems}",
   "error.match_not_ongoing": "मैच चल नहीं रहा है",

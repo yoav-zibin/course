@@ -90,6 +90,25 @@ Hidden-information games project state on the server for each viewer, including
 a null player ID for spectators. Keep secrets out of the returned view and its
 history frames.
 
+#### Pass-and-play handoff
+
+`pass_and_play_handoff` controls the **Pass the device** screen for
+hidden-state games. Set it to `false` if every seat may see the same
+gameplay information. Future draws and solutions may stay hidden from all
+seats. Aurora Stations, for example, keeps the research stack on the server
+and sends its size to everyone. The active player's action buttons can
+still differ.
+
+Set it to `true` or omit it if any seat sees private information, such
+as a hand, role, clue, or a concealed choice during entry. Compare the
+player views of the **same** state for every seat and across each phase.
+Distinguish informational differences from turn controls, orientation and
+labels. Omit the handoff flag when `all_state_public` is `true`.
+
+Both flags can be supplied on submission or changed with an authenticated
+game edit. The resulting version pins the policy for its matches. See the
+[game import and edit contract](agent-game-import.md#updating-a-game).
+
 ## Arguments and results
 
 | Name | Meaning |

@@ -56,6 +56,7 @@
   "error.game_schemas_requires_server": "game_schemas requer server_code",
   "error.game_schemas_required_for_server_code": "game_schemas é obrigatório para server_code",
   "error.game_schemas_required_on_create": "um jogo com código de servidor precisa dos seus game_schemas; forneça-os ao criar o jogo",
+  "error.pass_and_play_handoff_hidden_state": "pass_and_play_handoff só pode ser definido em jogos com estado oculto",
   "error.game_schemas_required_on_update": "um jogo com código de servidor precisa dos seus game_schemas; forneça-os ao atualizar o jogo",
   "error.game_texts_not_translatable": "os textos do jogo não podem ser traduzidos: {problems}",
   "error.match_not_ongoing": "a partida não está em andamento",

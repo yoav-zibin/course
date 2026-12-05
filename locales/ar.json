@@ -56,6 +56,7 @@
   "error.game_schemas_requires_server": "يتطلب game_schemas توفير server_code",
   "error.game_schemas_required_for_server_code": "يلزم توفير game_schemas لـ server_code",
   "error.game_schemas_required_on_create": "اللعبة ذات كود الخادم تحتاج إلى game_schemas الخاصة بها؛ قدمها عند إنشاء اللعبة",
+  "error.pass_and_play_handoff_hidden_state": "يمكن ضبط pass_and_play_handoff فقط للألعاب التي تتضمن حالة مخفية",
   "error.game_schemas_required_on_update": "اللعبة ذات كود الخادم تحتاج إلى game_schemas الخاصة بها؛ قدمها عند تحديث اللعبة",
   "error.game_texts_not_translatable": "لا يمكن ترجمة نصوص اللعبة: {problems}",
   "error.match_not_ongoing": "المباراة ليست جارية",
