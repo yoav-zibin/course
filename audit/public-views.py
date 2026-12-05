@@ -3,8 +3,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import signal
 import subprocess
 import tempfile
+import time
 from urllib.request import urlopen
 
 from game_platform.agent_import import GameImport
@@ -110,6 +112,10 @@ def generate_sessions(body):
     return sessions
 
 
+def _stop_game(*_):
+    raise TimeoutError('game exceeded the individual audit budget')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=['fixtures', 'live'])
@@ -117,6 +123,8 @@ def main():
     parser.add_argument('--shards', type=int, default=1)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--game', action='append')
+    parser.add_argument('--game-timeout', type=int, default=0)
+    parser.add_argument('--budget', type=int, default=0)
     args = parser.parse_args()
     if args.mode == 'fixtures':
         items = sorted((ROOT / 'games/declarative').glob('*.json'))
@@ -126,9 +134,19 @@ def main():
     if args.game:
         items = [item for item in items if (item.stem if isinstance(item, Path) else item['name']) in args.game]
     errors = []
-    for item in items[args.shard::args.shards]:
+    passed = 0
+    selected = items[args.shard::args.shards]
+    deadline = time.monotonic() + args.budget if args.budget else float('inf')
+    if args.game_timeout:
+        signal.signal(signal.SIGALRM, _stop_game)
+    for item in selected:
         name = item.stem if isinstance(item, Path) else item['name']
+        if time.monotonic() >= deadline:
+            print('Shard exceeded its audit budget. Completed proofs will still be uploaded.', flush=True)
+            break
         try:
+            if args.game_timeout:
+                signal.alarm(args.game_timeout)
             if args.mode == 'fixtures':
                 verify_fixture(item)
             else:
@@ -140,11 +158,16 @@ def main():
                     'sessions': sessions,
                 }
                 (args.output / (item['id'] + '.json')).write_text(json.dumps(report, ensure_ascii=False))
+            passed += 1
         except Exception as exc:
             errors.append(name)
             print(f'{name}: {type(exc).__name__}: {exc}', flush=True)
-    print(f'{len(items[args.shard::args.shards]) - len(errors)} passed, {len(errors)} failed', flush=True)
-    return bool(errors)
+        finally:
+            if args.game_timeout:
+                signal.alarm(0)
+    pending = len(selected) - passed - len(errors)
+    print(f'{passed} passed, {len(errors)} failed, {pending} pending', flush=True)
+    return passed != len(selected)
 
 
 if __name__ == '__main__':
