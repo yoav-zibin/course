@@ -21,7 +21,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           repository: yoav-zibin/course
-          run-id: '47538184690'
+          run-id: '47539174534'
           name: BuildPlay-web
           path: game_platform
       - working-directory: game_platform
@@ -30,4 +30,4 @@ jobs:
           pip install -r requirements.txt
           npm ci
           npx playwright install --with-deps webkit
-          npx playwright test -c frontends/portal/diagnostic.config.ts move-animations.spec.ts account-auth.spec.ts --grep "Connect Four authored paths|Google linking requires confirmation" --retries 0 --workers 1
+          npx playwright test -c frontends/portal/diagnostic.config.ts paired-timing.spec.ts --retries 0
