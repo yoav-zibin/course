@@ -49,6 +49,38 @@ def rebuild_boku(package):
     }
 
 
+def rebuild_gonnect(package):
+    unit, columns = 40, 13
+    width, height = 578, 718
+    size, left, top = 546, 16, 155
+    cells = [{"x": 33 + i % columns * unit, "y": 33 + i // columns * unit}
+             for i in range(columns ** 2)]
+    board = {"unit": unit, "columns": columns, "cells": cells, "left": left, "top": top}
+    strings = package["declarative_ui"]["strings"]
+    source = (PACKAGES / "gonnect_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "backdrop", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#282d33", "line_color": "#282d33"},
+            {"id": "play", "kind": "free", "x": left, "y": top, "width": size, "height": size,
+             "color": "#bd9566", "line_color": "#d7bd8f"},
+        ],
+        "piece_types": {
+            "first": {**piece("circle", 33, "#24232b"), "border_color": "#17151b"},
+            "second": {**piece("circle", 33, "#fff3dc"), "border_color": "#70573d"},
+            "last": {**piece("circle", 12, "#ffd871"), "border_color": "#513b1c"},
+            "winning": {**piece("circle", 27, "#00000000"), "border_color": "#d58016"},
+            "legal": piece("circle", 9, "#4e3525"),
+        },
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(board)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 180},
+    }
+
+
 def rebuild(kind, package, source):
     if kind == "boku":
         rebuild_boku(package)
@@ -57,9 +89,12 @@ def rebuild(kind, package, source):
         rebuild_y(package)
         return
 
-    gonnect = kind == "gonnect"
-    unit, columns = {"gonnect": (42, 13), "twixt": (46, 12)}[kind]
-    surface = {"gonnect": "#b79063", "twixt": "#4b564f"}[kind]
+    if kind == "gonnect":
+        rebuild_gonnect(package)
+        return
+
+    unit, columns = 46, 12
+    surface = "#4b564f"
     left, top = 22, 126
     padding = (557 - columns * unit) / 2
     cells = [{"x": padding + (i % columns + .5) * unit, "y": padding + (i // columns + .5) * unit}
@@ -78,8 +113,8 @@ def rebuild(kind, package, source):
         "piece_types": {
             "tile": piece("hex", unit, "#836c79", "#b18c8c"),
             "blocked": piece("hex", unit, "#493b50", "#e6aa9b"),
-            "first": piece("circle", unit * .82, "#35333e" if gonnect else "#f6d796", "#50404a"),
-            "second": piece("circle", unit * .82, "#faf0d7" if gonnect else "#c66c66", "#704952"),
+            "first": piece("circle", unit * .82, "#f6d796", "#50404a"),
+            "second": piece("circle", unit * .82, "#c66c66", "#704952"),
             "hole": piece("circle", unit * .26, "#65736c", "#a0a691"),
             "last": piece("circle", unit * .25, "#cb934b"),
             "remove": piece("circle", unit * .90, "#00000000", "#ffe5a3"),

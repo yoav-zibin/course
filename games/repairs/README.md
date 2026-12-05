@@ -13344,3 +13344,20 @@ can still win. The compact board shows shopping progress, who rolls next,
 the last roll and purchase, and how the game ended.
 [Hasbro's 2020 instructions](https://instructions.hasbro.com/en-us/instruction/Mall-Madness-Electronic-Shopping-Spree-Board-Game-for-Kids-Ages-9-and-Up)
 describe the tabletop game's six-item shopping race and return to parking.
+
+### Gonnect v2
+
+Export [pinned v1](https://buildplay.fun/games/42977447-e304-458d-9570-f9d898f99d21/versions/1).
+Use `declarative_ui.ui_code` as `ui.js`, the remaining presentation as
+`presentation.json`, translations without synthesized English as
+`translations.json`, and `game_ui_rules` as `ui-instructions.txt`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](gonnect-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+bundled reducer with `python3 tools/build_archived_stone_games.py gonnect`.
+
+Legal intersections have visible dots and centered tap areas. The board
+shows the colour to move, capture totals, the latest placement and the
+outcome, with rings on a winning connection. The 13×13 BuildPlay variant
+uses fixed starting colours, positional superko and a 600-move capture
+tiebreak. [João Pedro Neto’s rules](https://jpneto.github.io/world_abstract_games/gonnect.htm) ·
+[Nestorgames rulebook](https://nestorgames.com/rulebooks/GONNECT_JP.pdf)
