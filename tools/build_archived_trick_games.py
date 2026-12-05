@@ -93,7 +93,7 @@ def rebuild(kind, package, source):
         ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
         return
 
-    if kind in {"five_hundred", "bester_bube", "brisca", "brusquembille", "calabresella", "coinche", "jass", "sedma", "zwikken"}:
+    if kind in {"five_hundred", "bester_bube", "brisca", "brusquembille", "calabresella", "coinche", "jass", "schafkopf", "sedma", "zwikken"}:
         if kind in {"five_hundred", "bester_bube", "brusquembille", "coinche", "jass", "sedma", "zwikken"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
