@@ -57,6 +57,7 @@ test('match names and playable packages download without catalog entries and sur
   await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();await ensureMatchMenuClosed(page);
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();
+  await expect(page.getByTestId('history-status')).toHaveText('Saved locally · waiting to sync');
   await ensureMatchMenuOpen(page);
   await expect(page.getByText(/Your move is saved and waiting for server confirmation/)).toBeVisible();
   const queued=()=>page.evaluate(({userId,matchId,gameId,version})=>{
@@ -70,4 +71,11 @@ test('match names and playable packages download without catalog entries and sur
   await expect(page.getByText(/Your move is saved and waiting for server confirmation/)).toBeVisible();
   await expect.poll(queued).toEqual({moves:[{move:{cell:0},expected_move_count:0}],packageSaved:true});
   await page.screenshot({path:info.outputPath('downloaded-offline-match.png')});
+  offline=false;
+  await context.setOffline(false);
+  await expect.poll(async()=>{
+    const response=await request.get(`/matches/${match.id}`,{headers});
+    const current=await response.json();
+    return {count:current.move_count,turn:current.turn_of_player_indices};
+  },{timeout:30000}).toEqual({count:1,turn:[1]});
 });

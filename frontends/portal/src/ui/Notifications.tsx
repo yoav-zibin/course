@@ -42,7 +42,7 @@ export function NotificationItem({item,onOpen}: {item:InAppNotification;onOpen:(
   </Pressable>;
 }
 
-export function NotificationPrompt({inline=false}:{inline?:boolean}) {
+export function NotificationPrompt() {
   const {p, run, notificationDelivery} = useApp();
   const visible=p.notificationPrompt&&p.notificationPromptReady,title=copyText('Know when it’s your turn');
   const content=<>
@@ -51,5 +51,5 @@ export function NotificationPrompt({inline=false}:{inline?:boolean}) {
     <Button disabled={notificationDelivery.busy || !notificationDelivery.status} onPress={() => run(async () => {p.actions.dismissNotificationPrompt(); await notificationDelivery.enableDevice();})}>{copyText('Enable notifications')}</Button>
     <Button secondary onPress={p.actions.dismissNotificationPrompt}>{copyText('Not now')}</Button>
   </>;
-  return inline?visible?<Card><Title small>{title}</Title>{content}</Card>:null:<Dialog visible={visible} title={title} onClose={p.actions.dismissNotificationPrompt}>{content}</Dialog>;
+  return <Dialog visible={visible} title={title} onClose={p.actions.dismissNotificationPrompt}>{content}</Dialog>;
 }

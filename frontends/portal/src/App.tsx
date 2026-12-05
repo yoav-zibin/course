@@ -187,10 +187,10 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     for (const item of p.notifications) observed.ids.add(item.id);
   }, [p.notifications]);
   useEffect(() => {
-    if (!p.notificationPrompt || p.notificationPromptReady || !notificationDelivery.status) return;
+    if (matchMenuOpen || account || inbox || !p.notificationPrompt || p.notificationPromptReady || !notificationDelivery.status) return;
     if (notificationDelivery.status.subscribed || ['denied','unavailable'].includes(notificationDelivery.status.permission)) p.actions.dismissNotificationPrompt();
     else void p.actions.claimNotificationPrompt().catch(() => p.actions.dismissNotificationPrompt());
-  }, [p.notificationPrompt,p.notificationPromptReady,notificationDelivery.status]);
+  }, [matchMenuOpen,account,inbox,p.notificationPrompt,p.notificationPromptReady,notificationDelivery.status]);
 
   const [openingLink,setOpeningLink]=useState(false);
   const [launchLink,setLaunchLink]=useState<{url:string;attributed:boolean}|null>(null);
@@ -333,7 +333,6 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     <AccountDeletionBanner/>
     {(!p.network || p.pending>0) && <Notice>{p.network ? t('ui.offline.online','Online') : t('ui.offline.offline','Offline')} · {p.pending} {copyText('pending saves')}. {p.localMatches.some(match=>match.saving_on_device)?copyText('Saving on this device…'):p.pending ? copyText('Your progress is saved locally and will sync to the cloud when connected.') : copyText('Downloaded single-player games keep working offline; progress syncs when you reconnect.')}</Notice>}
           {notificationBanner&&!inbox&&<View style={{gap:10}}><NotificationItem item={notificationBanner} onOpen={openNotification}/>{!gameVisible&&<Button compact secondary onPress={()=>setNotificationBanner(null)}>{copyText('Dismiss')}</Button>}</View>}
-    <NotificationPrompt inline={boardVisible}/>
   </>;
   const contentBody=<>
     {(notice || p.error) && <Notice error onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
@@ -376,6 +375,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
           {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
+      {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}
     </SafeAreaView>
@@ -424,6 +424,7 @@ export default function App() {
   })?.join(', ');
   const matchStatus=p.replayIndex!==null?copyText('Move {v0} of {v1}',{v0:history.controls.position,v1:history.controls.total}):
     match?.status==='over'?(match.end_reason==='timed_out'?copyText('Time expired'):undefined):
+    match?.pending&&!isSinglePlayerMatch(match)&&!match.conflict?copyText('Saved locally · waiting to sync'):
     turnNames?`${copyText('Current turn')} · ${turnNames}`:copyText('Waiting for a move');
   const embedded=Platform.OS==='web'?document.getElementById('declarative-spec'):null;
   const EmbeddedGameHost=embedded?(require('./game/EmbeddedGameHost') as typeof import('./game/EmbeddedGameHost')).EmbeddedGameHost:null;
