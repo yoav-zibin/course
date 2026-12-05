@@ -13251,3 +13251,24 @@ all shuffles use match randomness. The compact board shows legal moves,
 prices, remaining cards, the latest card action and bonus, and the result.
 [Rio Grande Games first-edition Hinterlands rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Dominion-Hinterlands-Rules.pdf) ·
 [Dominion base rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf)
+
+### Keltis v2
+
+Export [pinned v1](https://buildplay.fun/games/13d92634-a43b-4cc6-ac31-a3518bb2da05/versions/1)
+as `server.js`, `ui.js` from `declarative_ui.ui_code`, and
+`presentation.json` from the other presentation fields. Export
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui-instructions.txt` from `game_ui_rules`. Take
+`unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/696fb339/games/declarative/keltis.json).
+Use sorted two-space UTF-8 JSON with LF line endings and one final newline.
+Apply [the repair](keltis-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/keltis.json) with
+`python3 tools/build_archived_hand_games.py keltis`.
+
+The 2–4-player BuildPlay variant uses automatic stock draws and doubles the
+first path. The compact table distinguishes legal plays from discard-only
+cards, identifies the active seat, and shows the latest action, each path's
+direction and points, and the match result. The rules offer no moves after
+the match ends.
+[KOSMOS product page](https://www.kosmos.de/products/keltis) ·
+[KOSMOS original rulebook](https://brettspiele-report.de/images/keltis/Spielregel_Keltis.pdf)

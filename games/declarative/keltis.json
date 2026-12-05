@@ -11,8 +11,8 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-  "ui_instructions": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+  "rules": "In this 2–4-player variant, each player starts with eight cards. On your turn, play a card to advance its suit’s path one step, or discard it. The stock automatically replaces the card. On each path, the first two different values set its direction. Equal values are allowed, and paths stop at step 9. From start through step 9, a path scores 0, −4, −3, −2, 1, 2, 3, 6, 7, 10. Your first path doubles its points, including losses. The game ends when the stock runs out or five paths across all players reach step 7 or higher. Highest total wins. Equal highest totals tie.",
+  "ui_instructions": "Select a card. Play it with the Play button or tap its highlighted path. Use Discard to throw it away. Grey cards can only be discarded. Each path shows the last value, its direction and its current score. The ×2 mark identifies your double-scoring path.",
   "unit_tests": {
     "cases": [
       {
@@ -211,7 +211,12 @@
             ]
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "seat": 0,
+            "card": 32,
+            "played": true
+          }
         },
         "expected_turn": [
           "u2"
@@ -281,7 +286,13 @@
             ]
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "stock": 93,
+          "lastMove": {
+            "seat": 0,
+            "card": 32,
+            "played": true
+          }
         },
         "expected_view_of_other": {
           "choices": [
@@ -397,7 +408,13 @@
             ]
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "stock": 93,
+          "lastMove": {
+            "seat": 0,
+            "card": 32,
+            "played": true
+          }
         },
         "images": [
           {
@@ -712,7 +729,8 @@
             ]
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "stock": 94
         },
         "view_of_other": {
           "choices": [],
@@ -779,7 +797,8 @@
             ]
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "stock": 94
         }
       },
       {
@@ -931,7 +950,12 @@
             ]
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "lastMove": {
+            "seat": 1,
+            "card": 63,
+            "played": true
+          }
         },
         "expected_turn": [
           "u1"
@@ -1001,7 +1025,13 @@
             ]
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "stock": 46,
+          "lastMove": {
+            "seat": 1,
+            "card": 63,
+            "played": true
+          }
         },
         "expected_view_of_other": {
           "choices": [
@@ -1096,7 +1126,13 @@
             ]
           ],
           "seat": 0,
-          "winners": []
+          "winners": [],
+          "stock": 46,
+          "lastMove": {
+            "seat": 1,
+            "card": 63,
+            "played": true
+          }
         },
         "images": [
           {
@@ -1343,7 +1379,8 @@
             ]
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "stock": 47
         },
         "view_of_other": {
           "choices": [],
@@ -1410,7 +1447,8 @@
             ]
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "stock": 47
         }
       },
       {
@@ -1520,7 +1558,12 @@
           "seat": 0,
           "winners": [
             0
-          ]
+          ],
+          "lastMove": {
+            "seat": 1,
+            "card": 9,
+            "played": true
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1590,35 +1633,16 @@
           "seat": 0,
           "winners": [
             0
-          ]
+          ],
+          "stock": 0,
+          "lastMove": {
+            "seat": 1,
+            "card": 9,
+            "played": true
+          }
         },
         "expected_view_of_other": {
-          "choices": [
-            {
-              "discard": 42
-            },
-            {
-              "discard": 24
-            },
-            {
-              "discard": 41
-            },
-            {
-              "discard": 34
-            },
-            {
-              "discard": 65
-            },
-            {
-              "discard": 40
-            },
-            {
-              "discard": 67
-            },
-            {
-              "discard": 58
-            }
-          ],
+          "choices": [],
           "dir": [
             [
               -1,
@@ -1684,7 +1708,13 @@
           "seat": 0,
           "winners": [
             0
-          ]
+          ],
+          "stock": 0,
+          "lastMove": {
+            "seat": 1,
+            "card": 9,
+            "played": true
+          }
         },
         "images": [
           {
@@ -1885,7 +1915,8 @@
             ]
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "stock": 1
         },
         "view_of_other": {
           "choices": [],
@@ -1952,7 +1983,8 @@
             ]
           ],
           "seat": 1,
-          "winners": []
+          "winners": [],
+          "stock": 1
         },
         "expected_outcome": {
           "kind": "win",
@@ -2080,6 +2112,30 @@
           },
           "maxItems": 4,
           "type": "array"
+        },
+        "lastMove": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 109
+            },
+            "played": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "seat",
+            "card",
+            "played"
+          ]
         }
       },
       "required": [
@@ -2203,6 +2259,35 @@
           },
           "maxItems": 4,
           "type": "array"
+        },
+        "lastMove": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 109
+            },
+            "played": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "seat",
+            "card",
+            "played"
+          ]
+        },
+        "stock": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 110
         }
       },
       "required": [
@@ -2213,7 +2298,8 @@
         "dir",
         "double",
         "hand",
-        "choices"
+        "choices",
+        "stock"
       ],
       "type": "object"
     }
@@ -2240,188 +2326,223 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
     }
   ],
-  "server_code": "const marks=[0,-4,-3,-2,1,2,3,6,7,10];\nconst color=c=>Math.floor(c/11)%5, rank=c=>c%11;\nfunction options(s){\n const i=s.seat;\n return [...new Set(s.hands[i])].flatMap(c=>{\n const k=color(c),r=rank(c),prev=s.last[i][k],dir=s.dir[i][k];\n const result=[{discard:c}];\n if(s.paths[i][k]<9&&(!dir||Math.sign(r-prev)===dir||r===prev))result.unshift({play:c});\n return result;\n });\n}\nconst game={\n newMatch(ctx){\n const deck=Array.from({length:110},(_,i)=>i);\n for(let i=109;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n const hands=ctx.players.map(()=>deck.splice(0,8));\n const state={hands,deck,paths:hands.map(()=>Array(5).fill(0)),last:hands.map(()=>Array(5).fill(-1)),dir:hands.map(()=>Array(5).fill(0)),double:hands.map(()=>-1),seat:0,winners:[]};\n return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n if(!m||s.winners.length||ctx.players[s.seat].id!==id||!options(s).some(o=>Object.keys(m).length===1&&Object.keys(o).every(k=>m[k]===o[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n const i=s.seat,c=m.play??m.discard,k=color(c);\n const state={...s,hands:s.hands.map(h=>[...h]),deck:[...s.deck],paths:s.paths.map(h=>[...h]),last:s.last.map(h=>[...h]),dir:s.dir.map(h=>[...h]),double:[...s.double],seat:(i+1)%s.hands.length};\n state.hands[i].splice(state.hands[i].indexOf(c),1);\n if(m.play!==undefined){\n  if(state.double[i]<0)state.double[i]=k;\n  state.paths[i][k]++;\n  if(s.last[i][k]>=0&&!s.dir[i][k])state.dir[i][k]=Math.sign(rank(c)-s.last[i][k]);\n  state.last[i][k]=rank(c);\n }\n state.hands[i].push(state.deck.shift());\n if(!state.deck.length||state.paths.flat().filter(p=>p>=7).length>=5){\n const scores=state.paths.map((a,j)=>a.reduce((v,p,b)=>v+marks[p]*(state.double[j]===b?2:1),0));\n state.winners=scores.flatMap((v,j)=>v===Math.max(...scores)?[j]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false),w=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p))),paid=w.length?w:humans;\n return {state,turn:null,payouts:Object.fromEntries(paid.map((p,j)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(j<ctx.pot%paid.length)]))};\n }\n return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){const {hands,deck,...pub}=s,i=ctx.players.findIndex(p=>p.id===id);return {...pub,hand:hands[i]??[],choices:i===s.seat?options(s):[]};},\n computerMove(s){const opts=options(s);return opts.filter(m=>m.play!==undefined).sort((a,b)=>s.paths[s.seat][color(b.play)]-s.paths[s.seat][color(a.play)])[0]??opts[0];},\n randomMove(s,id,ctx){return this.computerMove(s);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const marks=[0,-4,-3,-2,1,2,3,6,7,10];\nconst color=c=>Math.floor(c/11)%5, rank=c=>c%11;\nfunction options(s){\n if(s.winners.length)return [];\n const i=s.seat;\n return [...new Set(s.hands[i])].flatMap(c=>{\n const k=color(c),r=rank(c),prev=s.last[i][k],dir=s.dir[i][k];\n const result=[{discard:c}];\n if(s.paths[i][k]<9&&(!dir||Math.sign(r-prev)===dir||r===prev))result.unshift({play:c});\n return result;\n });\n}\nconst game={\n newMatch(ctx){\n const deck=Array.from({length:110},(_,i)=>i);\n for(let i=109;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n const hands=ctx.players.map(()=>deck.splice(0,8));\n const state={hands,deck,paths:hands.map(()=>Array(5).fill(0)),last:hands.map(()=>Array(5).fill(-1)),dir:hands.map(()=>Array(5).fill(0)),double:hands.map(()=>-1),seat:0,winners:[]};\n return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n if(!m||s.winners.length||ctx.players[s.seat].id!==id||!options(s).some(o=>Object.keys(m).length===1&&Object.keys(o).every(k=>m[k]===o[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n const i=s.seat,c=m.play??m.discard,k=color(c);\n const state={...s,hands:s.hands.map(h=>[...h]),deck:[...s.deck],paths:s.paths.map(h=>[...h]),last:s.last.map(h=>[...h]),dir:s.dir.map(h=>[...h]),double:[...s.double],seat:(i+1)%s.hands.length};\n state.hands[i].splice(state.hands[i].indexOf(c),1);\n if(m.play!==undefined){\n  if(state.double[i]<0)state.double[i]=k;\n  state.paths[i][k]++;\n  if(s.last[i][k]>=0&&!s.dir[i][k])state.dir[i][k]=Math.sign(rank(c)-s.last[i][k]);\n  state.last[i][k]=rank(c);\n }\n state.lastMove={seat:i,card:c,played:m.play!==undefined};\n state.hands[i].push(state.deck.shift());\n if(!state.deck.length||state.paths.flat().filter(p=>p>=7).length>=5){\n const scores=state.paths.map((a,j)=>a.reduce((v,p,b)=>v+marks[p]*(state.double[j]===b?2:1),0));\n state.winners=scores.flatMap((v,j)=>v===Math.max(...scores)?[j]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false),w=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p))),paid=w.length?w:humans;\n return {state,turn:null,payouts:Object.fromEntries(paid.map((p,j)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(j<ctx.pot%paid.length)]))};\n }\n return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){const {hands,deck,...pub}=s,i=ctx.players.findIndex(p=>p.id===id);return {...pub,stock:deck.length,hand:hands[i]??[],choices:i===s.seat?options(s):[]};},\n computerMove(s){const opts=options(s);return opts.filter(m=>m.play!==undefined).sort((a,b)=>s.paths[s.seat][color(b.play)]-s.paths[s.seat][color(a.play)])[0]??opts[0];},\n randomMove(s,id,ctx){return this.computerMove(s);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Keltis",
       "short_description": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_logic_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_ui_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+      "game_logic_rules": "في هذه النسخة للاعبين إلى أربعة، يبدأ كل لاعب بثماني أوراق. في دورك العب ورقة للتقدم خطوة على مسار رمزها، أو اطرحها. تعوض الرزمة الورقة تلقائيًا. يحدد أول رقميْن مختلفيْن اتجاه كل مسار. الأرقام المتساوية مسموحة، وتتوقف المسارات عند الخطوة التاسعة. من البداية إلى الخطوة التاسعة، النقاط هي 0، −4، −3، −2، 1، 2، 3، 6، 7، 10. تُضاعف نقاط مسارك الأول حتى لو كانت سالبة. تنتهي المباراة عند نفاد الرزمة أو بلوغ خمسة مسارات إجمالًا الخطوة السابعة على الأقل. يفوز صاحب أعلى مجموع، ويتعادل أصحاب أعلى مجموع متساوٍ.",
+      "game_ui_rules": "اختر ورقة. العبها بزر اللعب أو بالضغط على مسارها المميز. استخدم زر الطرح للتخلص منها. الأوراق الرمادية للطرح فقط. يظهر كل مسار آخر رقم واتجاهه ونقاطه الحالية. تشير ×2 إلى المسار الذي تتضاعف نقاطه.",
       "tutorial_strings": {
         "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game."
       },
       "client_strings": {
-        "cards": "البطاقات: {cards}",
-        "discard": "ارمِ {card}",
-        "pile": "الكومة: {cards}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Keltis",
+        "server_illegal": "اختر حركة صالحة في دورك.",
+        "your_turn": "دورك يا {name}",
         "turn": "دور {name}",
-        "winners": "الفائز: {names}",
+        "winners": "فاز {names}",
         "board_draw": "تعادل",
+        "finished": "انتهت المباراة",
+        "progress": "الرزمة {stock} · المسارات المكتملة {paths}/5",
+        "goal_end": "بلغت خمسة مسارات الخطوة السابعة",
+        "stock_end": "نفدت أوراق الرزمة",
+        "played": "لعب {name} الورقة {card}",
+        "discarded": "طرح {name} الورقة {card}",
+        "pick_card": "اختر ورقة. الأوراق الرمادية للطرح فقط.",
+        "pick_action": "العب أو اطرح {card}",
+        "discard_only": "{card} · للطرح فقط",
+        "your_hand": "أوراقك",
         "card_choice": "اختر {card}",
         "play_card": "العب {card}",
-        "play_group": "العب مجموعة {rank}",
-        "follow_rank": "الرتبة التالية · {rank}",
-        "offer_count": "اعرض {n} بطاقات",
-        "accept_offer": "بادل {n} مع {name}",
-        "commodity": "السلعة {n} · {count} في اليد"
+        "discard": "اطرح {card}",
+        "score": "{name} · {points} نقطة",
+        "path_detail": "{name}، {path}، الخطوة {step} من 9، {points} نقطة"
       }
     },
     "de": {
       "display_name": "Keltis",
       "short_description": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_logic_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_ui_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+      "game_logic_rules": "Bei dieser Variante für 2 bis 4 Spieler erhält jeder acht Karten. Spiele eine Karte, um auf ihrem Weg ein Feld vorzurücken, oder wirf sie ab. Der Stapel ersetzt die Karte automatisch. Die ersten beiden unterschiedlichen Werte bestimmen die Richtung des Weges. Gleiche Werte sind erlaubt. Bei Feld 9 endet der Weg. Vom Start bis Feld 9 lauten die Punkte 0, −4, −3, −2, 1, 2, 3, 6, 7, 10. Dein erster Weg zählt doppelt, auch bei Minuspunkten. Die Partie endet, wenn der Stapel leer ist oder insgesamt fünf Wege mindestens Feld 7 erreicht haben. Die höchste Summe gewinnt. Bei gleicher Höchstsumme gibt es ein Unentschieden.",
+      "game_ui_rules": "Wähle eine Karte. Spiele sie über Spielen oder tippe auf den markierten Weg. Mit Abwerfen legst du sie ab. Graue Karten kannst du nur abwerfen. Jeder Weg zeigt seinen letzten Wert, die Richtung und seine Punkte. ×2 markiert deinen doppelten Weg.",
       "tutorial_strings": {
         "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game."
       },
       "client_strings": {
-        "cards": "Karten: {cards}",
-        "discard": "{card} ablegen",
-        "pile": "Stapel: {cards}",
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Keltis",
+        "your_turn": "Du bist am Zug, {name}",
         "turn": "{name} ist am Zug",
-        "winners": "Gewonnen: {names}",
+        "winners": "{names} gewinnt",
         "board_draw": "Unentschieden",
+        "finished": "Partie beendet",
+        "progress": "Stapel {stock} · Wege im Ziel {paths}/5",
+        "goal_end": "Fünf Wege haben Feld 7 erreicht",
+        "stock_end": "Der Stapel ist leer",
+        "played": "{name} spielte {card}",
+        "discarded": "{name} warf {card} ab",
+        "pick_card": "Wähle eine Karte. Graue Karten nur abwerfen.",
+        "pick_action": "{card} spielen oder abwerfen",
+        "discard_only": "{card} · nur abwerfen",
+        "your_hand": "Deine Hand",
         "card_choice": "{card} wählen",
         "play_card": "{card} spielen",
-        "play_group": "Gruppe mit {rank} spielen",
-        "follow_rank": "Nächster Rang · {rank}",
-        "offer_count": "{n} Karten anbieten",
-        "accept_offer": "{n} mit {name} tauschen",
-        "commodity": "Ware {n} · {count} auf der Hand"
+        "discard": "{card} abwerfen",
+        "score": "{name} · {points} Pkt.",
+        "path_detail": "{name}, {path}, Feld {step} von 9, {points} Punkte"
       }
     },
     "es": {
       "display_name": "Keltis",
       "short_description": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_logic_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_ui_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+      "game_logic_rules": "En esta variante para 2 a 4 jugadores, cada jugador empieza con ocho cartas. Juega una carta para avanzar un paso en la ruta de su palo o descártala. El mazo repone la carta. En cada ruta, los dos primeros valores distintos fijan el sentido. Se permiten valores iguales y las rutas acaban en el paso 9. Desde el inicio hasta el paso 9, cada ruta vale 0, −4, −3, −2, 1, 2, 3, 6, 7, 10. Tu primera ruta duplica su valor, incluso si es negativo. La partida acaba cuando se agota el mazo o cinco rutas entre todos llegan al paso 7 o más. Gana el total más alto. Los mejores totales iguales empatan.",
+      "game_ui_rules": "Selecciona una carta. Juégala con Jugar o toca su ruta resaltada. Usa Descartar para desecharla. Las cartas grises solo se descartan. Cada ruta muestra su último valor, sentido y puntuación. ×2 marca la ruta de puntuación doble.",
       "tutorial_strings": {
         "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "discard": "Descartar {card}",
-        "pile": "Pila: {cards}",
         "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Keltis",
+        "your_turn": "Tu turno, {name}",
         "turn": "Turno de {name}",
-        "winners": "Gana: {names}",
+        "winners": "Gana {names}",
         "board_draw": "Empate",
+        "finished": "Partida terminada",
+        "progress": "Mazo {stock} · Rutas a meta {paths}/5",
+        "goal_end": "Cinco rutas llegaron al paso 7",
+        "stock_end": "Se agotó el mazo",
+        "played": "{name} jugó {card}",
+        "discarded": "{name} descartó {card}",
+        "pick_card": "Elige una carta. Las grises solo se descartan.",
+        "pick_action": "Juega o descarta {card}",
+        "discard_only": "{card} · solo descarte",
+        "your_hand": "Tu mano",
         "card_choice": "Elegir {card}",
         "play_card": "Jugar {card}",
-        "play_group": "Jugar el grupo de {rank}",
-        "follow_rank": "Siguiente rango · {rank}",
-        "offer_count": "Ofrecer {n} cartas",
-        "accept_offer": "Cambiar {n} con {name}",
-        "commodity": "Producto {n} · {count} en mano"
+        "discard": "Descartar {card}",
+        "score": "{name} · {points} pts",
+        "path_detail": "{name}, {path}, paso {step} de 9, {points} puntos"
       }
     },
     "fr": {
       "display_name": "Keltis",
       "short_description": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_logic_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_ui_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+      "game_logic_rules": "Dans cette variante pour 2 à 4 joueurs, chacun commence avec huit cartes. À votre tour, jouez une carte pour avancer d’une case sur son chemin ou défaussez-la. La pioche remplace la carte. Sur chaque chemin, les deux premières valeurs distinctes fixent le sens. Les valeurs égales sont autorisées et les chemins s’arrêtent à la case 9. Du départ à la case 9, un chemin vaut 0, −4, −3, −2, 1, 2, 3, 6, 7, 10. Votre premier chemin compte double, même si les points sont négatifs. La partie se termine quand la pioche est vide ou que cinq chemins au total atteignent au moins la case 7. Le meilleur total gagne. Les meilleurs totaux égaux sont ex æquo.",
+      "game_ui_rules": "Sélectionnez une carte. Jouez-la avec Jouer ou touchez son chemin surligné. Utilisez Défausser pour l’écarter. Les cartes grises sont à défausser. Chaque chemin indique sa dernière valeur, son sens et son score. ×2 marque le chemin qui compte double.",
       "tutorial_strings": {
         "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game."
       },
       "client_strings": {
-        "cards": "Cartes : {cards}",
-        "discard": "Défausser {card}",
-        "pile": "Pile : {cards}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Keltis",
-        "turn": "Tour de {name}",
-        "winners": "Victoire : {names}",
-        "board_draw": "Match nul",
+        "server_illegal": "Choisissez un coup légal pendant votre tour.",
+        "your_turn": "À vous, {name}",
+        "turn": "Au tour de {name}",
+        "winners": "{names} gagne",
+        "board_draw": "Égalité",
+        "finished": "Partie terminée",
+        "progress": "Pioche {stock} · Chemins au but {paths}/5",
+        "goal_end": "Cinq chemins ont atteint la case 7",
+        "stock_end": "La pioche est vide",
+        "played": "{name} a joué {card}",
+        "discarded": "{name} a défaussé {card}",
+        "pick_card": "Choisissez une carte. Les grises sont à défausser.",
+        "pick_action": "Jouez ou défaussez {card}",
+        "discard_only": "{card} · défausse uniquement",
+        "your_hand": "Votre main",
         "card_choice": "Choisir {card}",
         "play_card": "Jouer {card}",
-        "play_group": "Jouer le groupe de {rank}",
-        "follow_rank": "Rang suivant · {rank}",
-        "offer_count": "Offrir {n} cartes",
-        "accept_offer": "Échanger {n} avec {name}",
-        "commodity": "Marchandise {n} · {count} en main"
+        "discard": "Défausser {card}",
+        "score": "{name} · {points} pts",
+        "path_detail": "{name}, {path}, case {step} sur 9, {points} points"
       }
     },
     "hi": {
       "display_name": "Keltis",
       "short_description": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_logic_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_ui_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+      "game_logic_rules": "इस 2–4 खिलाड़ी वाले रूप में हर खिलाड़ी को आठ कार्ड मिलते हैं। बारी में कोई कार्ड खेलकर उसके चिह्न वाले पथ पर एक खाना बढ़ें, या कार्ड त्यागें। गड्डी से अपने आप नया कार्ड मिलता है। हर पथ के पहले दो अलग अंक क्रम तय करते हैं। बराबर अंक मान्य हैं और पथ नौवें खाने पर रुकता है। शुरुआत से नौवें खाने तक अंक हैं 0, −4, −3, −2, 1, 2, 3, 6, 7, 10। आपके पहले पथ के अंक दोगुने हैं, ऋणात्मक अंक भी। गड्डी खाली होने पर या सभी खिलाड़ियों को मिलाकर पाँच पथ कम से कम सातवें खाने तक पहुँचने पर खेल समाप्त होता है। सबसे अधिक कुल अंक वाले की जीत होती है। बराबर सर्वोच्च अंकों पर खेल बराबर है।",
+      "game_ui_rules": "कार्ड चुनें। खेलें बटन या उभरे पथ पर टैप करके उसे खेलें। कार्ड हटाने के लिए त्यागें दबाएँ। धूसर कार्ड सिर्फ त्याग सकते हैं। हर पथ पर पिछला अंक, दिशा और वर्तमान अंक दिखते हैं। ×2 दोगुने अंक वाले पथ का चिह्न है।",
       "tutorial_strings": {
         "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game."
       },
       "client_strings": {
-        "cards": "पत्ते: {cards}",
-        "discard": "{card} छोड़ें",
-        "pile": "ढेर: {cards}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Keltis",
+        "server_illegal": "अपनी बारी पर वैध चाल चुनें।",
+        "your_turn": "आपकी बारी, {name}",
         "turn": "{name} की बारी",
-        "winners": "विजेता: {names}",
+        "winners": "{names} जीते",
         "board_draw": "बराबरी",
+        "finished": "खेल समाप्त",
+        "progress": "गड्डी {stock} · लक्ष्य पथ {paths}/5",
+        "goal_end": "पाँच पथ सातवें खाने तक पहुँचे",
+        "stock_end": "गड्डी खाली है",
+        "played": "{name} ने {card} खेला",
+        "discarded": "{name} ने {card} त्यागा",
+        "pick_card": "कार्ड चुनें। धूसर कार्ड सिर्फ त्याग सकते हैं।",
+        "pick_action": "{card} खेलें या त्यागें",
+        "discard_only": "{card} · केवल त्यागें",
+        "your_hand": "आपके कार्ड",
         "card_choice": "{card} चुनें",
         "play_card": "{card} खेलें",
-        "play_group": "{rank} का समूह खेलें",
-        "follow_rank": "अगला रैंक · {rank}",
-        "offer_count": "{n} पत्ते पेश करें",
-        "accept_offer": "{name} से {n} बदलें",
-        "commodity": "माल {n} · हाथ में {count}"
+        "discard": "{card} त्यागें",
+        "score": "{name} · {points} अंक",
+        "path_detail": "{name}, {path}, खाना {step} / 9, {points} अंक"
       }
     },
     "pt": {
       "display_name": "Keltis",
       "short_description": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_logic_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_ui_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+      "game_logic_rules": "Nesta variante para 2 a 4 jogadores, cada jogador começa com oito cartas. No seu turno, jogue uma carta para avançar uma casa na trilha de seu naipe ou descarte-a. O monte repõe a carta. Os dois primeiros valores diferentes definem a direção de cada trilha. Valores iguais são permitidos e a trilha termina na casa 9. Do início à casa 9, os pontos são 0, −4, −3, −2, 1, 2, 3, 6, 7, 10. Sua primeira trilha vale o dobro, inclusive pontos negativos. O jogo termina quando o monte acaba ou cinco trilhas no total chegam pelo menos à casa 7. A maior soma vence. Totais máximos iguais empatam.",
+      "game_ui_rules": "Selecione uma carta. Use Jogar ou toque na trilha realçada. Use Descartar para jogá-la fora. As cartas cinzas só podem ser descartadas. Cada trilha mostra o último valor, a direção e os pontos atuais. ×2 indica a trilha de pontuação dupla.",
       "tutorial_strings": {
         "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "discard": "Descartar {card}",
-        "pile": "Pilha: {cards}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Keltis",
+        "server_illegal": "Escolha uma jogada válida no seu turno.",
+        "your_turn": "Sua vez, {name}",
         "turn": "Vez de {name}",
-        "winners": "Vitória: {names}",
+        "winners": "{names} vence",
         "board_draw": "Empate",
+        "finished": "Partida encerrada",
+        "progress": "Monte {stock} · Trilhas na meta {paths}/5",
+        "goal_end": "Cinco trilhas chegaram à casa 7",
+        "stock_end": "O monte acabou",
+        "played": "{name} jogou {card}",
+        "discarded": "{name} descartou {card}",
+        "pick_card": "Escolha uma carta. As cinzas só podem ser descartadas.",
+        "pick_action": "Jogue ou descarte {card}",
+        "discard_only": "{card} · só descarte",
+        "your_hand": "Sua mão",
         "card_choice": "Escolher {card}",
         "play_card": "Jogar {card}",
-        "play_group": "Jogar o grupo de {rank}",
-        "follow_rank": "Próximo valor · {rank}",
-        "offer_count": "Oferecer {n} cartas",
-        "accept_offer": "Trocar {n} com {name}",
-        "commodity": "Mercadoria {n} · {count} na mão"
+        "discard": "Descartar {card}",
+        "score": "{name} · {points} pts",
+        "path_detail": "{name}, {path}, casa {step} de 9, {points} pontos"
       }
     },
     "zh": {
       "display_name": "Keltis",
       "short_description": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_logic_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
-      "game_ui_rules": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.",
+      "game_logic_rules": "此版本支持 2 至 4 人，每人起手八张牌。回合中可打出一张牌，让对应花色的路径前进一步，或弃掉一张牌。牌堆会自动补牌。每条路径上最先出现的两个不同点数决定递增或递减，允许相同点数，最多前进九格。从起点到第九格依次计 0、−4、−3、−2、1、2、3、6、7、10 分。第一条路径得分翻倍，负分也翻倍。牌堆用尽或所有玩家合计有五条路径达到至少第七格时结束。总分最高者获胜，最高分相同则平局。",
+      "game_ui_rules": "选择一张牌。点击“打出”或高亮的对应路径，也可点击“弃掉”。灰色牌只能弃掉。每条路径显示上个点数、方向和当前得分。×2 表示该路径得分翻倍。",
       "tutorial_strings": {
         "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game.": "Build five color paths in ascending or descending order. Your first path scores double. Draw from the stock after playing or discarding. Five long paths or an empty stock ends the game."
       },
       "client_strings": {
-        "cards": "手牌：{cards}",
-        "discard": "弃掉 {card}",
-        "pile": "牌堆：{cards}",
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Keltis",
+        "server_illegal": "请在你的回合选择合法行动。",
+        "your_turn": "轮到你了，{name}",
         "turn": "轮到 {name}",
-        "winners": "获胜：{names}",
+        "winners": "{names} 获胜",
         "board_draw": "平局",
+        "finished": "对局已结束",
+        "progress": "牌堆 {stock} · 达标路径 {paths}/5",
+        "goal_end": "五条路径已到达第 7 格",
+        "stock_end": "牌堆已空",
+        "played": "{name} 打出了 {card}",
+        "discarded": "{name} 弃掉了 {card}",
+        "pick_card": "选择一张牌。灰色牌只能弃掉。",
+        "pick_action": "打出或弃掉 {card}",
+        "discard_only": "{card} · 只能弃掉",
+        "your_hand": "你的手牌",
         "card_choice": "选择 {card}",
         "play_card": "打出 {card}",
-        "play_group": "打出 {rank} 组合",
-        "follow_rank": "下一个点数 · {rank}",
-        "offer_count": "报价 {n} 张",
-        "accept_offer": "与 {name} 交换 {n} 张",
-        "commodity": "商品 {n} · 手中 {count} 张"
+        "discard": "弃掉 {card}",
+        "score": "{name} · {points} 分",
+        "path_detail": "{name}，{path}，第 {step}/9 格，{points} 分"
       }
     }
   },
@@ -2430,8 +2551,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 640,
-      "height": 550
+      "width": 424,
+      "height": 590,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -2439,175 +2561,124 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 640,
-        "height": 550,
+        "width": 424,
+        "height": 590,
         "color": "#294942",
         "line_color": "#698b7b"
       }
     ],
     "piece_types": {
-      "color_0": {
+      "card_suit_0": {
         "shape": "rect",
-        "width": 59,
-        "height": 63,
+        "width": 87,
+        "height": 53,
         "color": "#edb588",
-        "font_size": 35,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "font_size": 29
       },
-      "color_1": {
+      "path_suit_0": {
         "shape": "rect",
-        "width": 59,
-        "height": 63,
+        "width": 72,
+        "height": 29,
+        "color": "#edb588",
+        "text_color": "#231f27",
+        "font_size": 16
+      },
+      "card_suit_1": {
+        "shape": "rect",
+        "width": 87,
+        "height": 53,
         "color": "#a7d8c8",
-        "font_size": 35,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "font_size": 29
       },
-      "color_2": {
+      "path_suit_1": {
         "shape": "rect",
-        "width": 59,
-        "height": 63,
+        "width": 72,
+        "height": 29,
+        "color": "#a7d8c8",
+        "text_color": "#231f27",
+        "font_size": 16
+      },
+      "card_suit_2": {
+        "shape": "rect",
+        "width": 87,
+        "height": 53,
         "color": "#b4b6e9",
-        "font_size": 35,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "font_size": 29
       },
-      "color_3": {
+      "path_suit_2": {
         "shape": "rect",
-        "width": 59,
-        "height": 63,
+        "width": 72,
+        "height": 29,
+        "color": "#b4b6e9",
+        "text_color": "#231f27",
+        "font_size": 16
+      },
+      "card_suit_3": {
+        "shape": "rect",
+        "width": 87,
+        "height": 53,
         "color": "#e5a7ab",
-        "font_size": 35,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "font_size": 29
       },
-      "color_4": {
+      "path_suit_3": {
         "shape": "rect",
-        "width": 59,
-        "height": 63,
+        "width": 72,
+        "height": 29,
+        "color": "#e5a7ab",
+        "text_color": "#231f27",
+        "font_size": 16
+      },
+      "card_suit_4": {
+        "shape": "rect",
+        "width": 87,
+        "height": 53,
         "color": "#b7d6a1",
-        "font_size": 35,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "font_size": 29
       },
-      "color_5": {
+      "path_suit_4": {
         "shape": "rect",
-        "width": 59,
-        "height": 63,
-        "color": "#efdb95",
-        "font_size": 35,
-        "text_color": "#231f27"
+        "width": 72,
+        "height": 29,
+        "color": "#b7d6a1",
+        "text_color": "#231f27",
+        "font_size": 16
       },
-      "color_6": {
+      "blocked": {
         "shape": "rect",
-        "width": 59,
-        "height": 63,
-        "color": "#8fbdd2",
-        "font_size": 35,
-        "text_color": "#231f27"
-      },
-      "color_7": {
-        "shape": "rect",
-        "width": 59,
-        "height": 63,
-        "color": "#cea7d0",
-        "font_size": 35,
-        "text_color": "#231f27"
-      },
-      "region_0": {
-        "shape": "rect",
-        "width": 45,
-        "height": 43,
-        "color": "#cb7d76",
-        "font_size": 27,
-        "text_color": "#231f27"
-      },
-      "region_1": {
-        "shape": "rect",
-        "width": 45,
-        "height": 43,
-        "color": "#ddbf74",
-        "font_size": 27,
-        "text_color": "#231f27"
-      },
-      "region_2": {
-        "shape": "rect",
-        "width": 45,
-        "height": 43,
-        "color": "#8dbdce",
-        "font_size": 27,
-        "text_color": "#231f27"
-      },
-      "field": {
-        "shape": "rect",
-        "width": 45,
-        "height": 43,
-        "color": "#638379",
-        "font_size": 27,
-        "text_color": "#231f27"
-      },
-      "village": {
-        "shape": "rect",
-        "width": 45,
-        "height": 43,
-        "color": "#d0bb93",
-        "font_size": 27,
-        "text_color": "#231f27"
-      },
-      "owner_0": {
-        "shape": "circle",
-        "width": 13,
-        "height": 13,
-        "color": "#fbde99",
-        "font_size": 8,
-        "text_color": "#231f27"
-      },
-      "owner_1": {
-        "shape": "circle",
-        "width": 13,
-        "height": 13,
-        "color": "#20384b",
-        "font_size": 8,
-        "text_color": "#231f27"
-      },
-      "standard": {
-        "shape": "rect",
-        "width": 51,
-        "height": 62,
-        "color": "#f5e7d4",
-        "font_size": 17,
-        "text_color": "#2d4041"
-      },
-      "red": {
-        "shape": "rect",
-        "width": 51,
-        "height": 62,
-        "color": "#f5e7d4",
-        "font_size": 17,
-        "text_color": "#944251"
-      },
-      "special": {
-        "shape": "rect",
-        "width": 51,
-        "height": 62,
-        "color": "#d9b4d9",
-        "font_size": 30,
-        "text_color": "#3c3241"
+        "width": 87,
+        "height": 53,
+        "color": "#d3d6d3",
+        "text_color": "#333a38",
+        "font_size": 29
       }
     },
     "strings": {
-      "title": "Keltis",
-      "discard": "Discard {card}",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
-      "winners": "{names} wins",
       "server_illegal": "Choose a legal move on your turn.",
-      "board_draw": "Draw",
+      "your_turn": "Your turn, {name}",
+      "turn": "{name}’s turn",
+      "winners": "{names} wins",
+      "board_draw": "Tie",
+      "finished": "Match finished",
+      "progress": "Stock {stock} · Goal paths {paths}/5",
+      "goal_end": "Five paths reached step 7",
+      "stock_end": "The stock is empty",
+      "played": "{name} played {card}",
+      "discarded": "{name} discarded {card}",
+      "pick_card": "Choose a card. Grey cards can only be discarded.",
+      "pick_action": "Play or discard {card}",
+      "discard_only": "{card} · discard only",
+      "your_hand": "Your hand",
       "card_choice": "Choose {card}",
       "play_card": "Play {card}",
-      "play_group": "Play the group of {rank}",
-      "follow_rank": "Next rank · {rank}",
-      "offer_count": "Offer {n} cards",
-      "accept_offer": "Trade {n} with {name}",
-      "commodity": "Commodity {n} · {count} in hand"
+      "discard": "Discard {card}",
+      "score": "{name} · {points} pts",
+      "path_detail": "{name}, {path}, step {step} of 9, {points} points"
     },
-    "ui_code": "const BOARD = {\"mode\": \"keltis\", \"ink\": [\"#f9d690\", \"#b4dce4\"], \"regions\": [\"#cb7d76\", \"#ddbf74\", \"#8dbdce\"], \"villages\": [[14], [21], [17, 18], [49], [70], [101, 102], [98], [105]], \"colors\": [[0, 0], [1, 1], [2, 2], [0, 1], [0, 2], [1, 2]], \"codes\": [\"rr\", \"yy\", \"bb\", \"ry\", \"rb\", \"yb\"]};\nconst WORDS = {\"title\": \"Keltis\", \"discard\": \"Discard {card}\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_draw\": \"Draw\", \"card_choice\": \"Choose {card}\", \"play_card\": \"Play {card}\", \"play_group\": \"Play the group of {rank}\", \"follow_rank\": \"Next rank · {rank}\", \"offer_count\": \"Offer {n} cards\", \"accept_offer\": \"Trade {n} with {name}\", \"commodity\": \"Commodity {n} · {count} in hand\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const mode = BOARD.mode;\n    const qin = mode === 'qin';\n    const keltis = mode === 'keltis';\n    const pit = mode === 'pit';\n    const seat = qin ? view.to_move : view.seat;\n    const active = state.status === 'ongoing' && !state.replay && state.acting_for_player_index === seat;\n    const over = state.status === 'over' || view.winner != null || view.draw || view.winners?.length;\n    const key = state.move_count + ':' + seat;\n    let selected = active && previous?.key === key ? previous.selected : null;\n    let rot = active && previous?.key === key ? previous.rot : 0;\n    const pick = /^select_(\\d+)$/.exec(event);\n    if (active && pick) {\n      const choice = Number(pick[1]);\n      selected = selected===choice ? null : choice;\n      rot = 0;\n    }\n    if (event==='clear') selected=null;\n    if (active && qin && event==='turn_tile') rot=(rot+1)%4;\n    const strings = {...WORDS,...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label=(id,text,x,y,font_size,color='#f5ecde')=>scene.labels.push({id,text,x,y,font_size,color});\n    const position = (x,y) => ({x,y});\n    const piece=(id,type,x,y,text,selected=false)=>scene.pieces.push({\n      id,type,board:'main',position:position(x,y),text,selected,\n    });\n    const target=(id,x,y,aria_label,move,size=45,preview)=> {\n      scene.targets.push({id,board:'main',position:position(x,y),aria_label,color:'#f8df8b68',\n        hit_area:{x:-size/2,y:-size/2,width:size,height:size},...(preview?{preview}:{})});\n      if (move) moves.set(id,move);\n    };\n    const control=(id,label,move)=> {\n      scene.controls.push({id,label,kind:'button'});\n      if (move) moves.set(id,move);\n    };\n    const winnerNames = view.winners?.map(i=>names[i]).join(' · ') || (view.winner == null ? '' : names[view.winner]);\n    const status = over ? (winnerNames ? t(qin?'wins':'winners',{names:winnerNames,name:winnerNames}):\n      t('board_draw')) : t(qin ? active?'your_move':'waiting_for' : 'turn',{name:names[seat]});\n    label('title',t('title'),25,17,33);\n    label('status',status,25,60,18,'#c0ded1');\n    const labels = ['♣','◆','♠','●','✦','▲','▣','✚'];\n    if (qin) {\n      const hand = view.my_hand ?? [];\n      const terrain = BOARD.villages.flat();\n      const centers = i => ({x:49+i%12*49,y:202+Math.floor(i/12)*47});\n      names.forEach((name,i)=>label('player_'+i,t('stats_line',\n        {left:view.left[i],placed:view.placed[i],tiles:view.hand_counts[i]}),25+i*302,102,15,BOARD.ink[i]));\n      names.forEach((name,i)=>label('name_'+i,name,25+i*302,82,16,BOARD.ink[i]));\n      label('stock',t('deck_moves_line',{deck:view.deck,move:view.moves}),26,139,16,'#c0ded1');\n      for (const [i,c] of view.cells.entries()) {\n        const {x,y}=centers(i);\n        const town = terrain.includes(i);\n        const owner = view.own[i];\n        const icon = view.pg[i] ? (view.pg[i]===2?'♜':'♟') : town ? '⌂' : '';\n        piece('land_'+i,c>=0?'region_'+c:town?'village':'field',x,y,icon);\n        if (owner>=0 && view.pg[i]) piece('claim_'+i,'owner_'+owner,x+11,y-11,'');\n      }\n      let options=[];\n      if (active && selected!==null) {\n        const twin = hand.indexOf(hand[selected]);\n        options=view.options.filter(move=>move.tile===twin&&move.rot===rot);\n        for (const option of options) {\n          const a=centers(option.at),b=centers(option.at+[1,12,-1,-12][rot]);\n          const paint=BOARD.colors[hand[selected]];\n          const preview=[{position:a,color:BOARD.regions[paint[0]]},{position:b,color:BOARD.regions[paint[1]]}];\n          target('place_'+option.at,a.x,a.y,t('cell_grass',{n:option.at+1}),{...option,tile:selected},43,preview);\n        }\n      }\n      hand.forEach((code,i)=>{\n        const [a,b]=BOARD.colors[code],x=84+i*178,y=731;\n        const n=selected===i;\n        const [dx,dy]=n?[[26,0],[0,26],[-26,0],[0,-26]][rot]:[26,0];\n        piece('tile_a_'+i,'region_'+a,x-dx,y-dy,'',n);\n        piece('tile_b_'+i,'region_'+b,x+dx,y+dy,'',n);\n        if (active) target('select_'+i,x,y,t('tile_'+BOARD.codes[code]),null,95);\n      });\n      if (active && selected!==null) control('turn_tile',t('turn_button'));\n      if (active && selected!==null) control('clear',t('back_button'));\n    } else if (keltis) {\n      names.forEach((name,i)=>{\n        const x=27+(i%2)*309,y=110+Math.floor(i/2)*149;\n        label('player_'+i,name,x,y,18,i===seat?'#ffdc8f':'#f5ecde');\n        for (let c=0;c<5;c++) {\n          const last = view.last[i][c],mark=view.paths[i][c],dir=view.dir[i][c];\n          piece('track_'+i+'_'+c,'color_'+c,x+27+c*57,y+64,String(mark),view.double[i]===c);\n          if (last>=0) label('number_'+i+'_'+c,String(last)+(dir>0?'↑':dir<0?'↓':''),x+15+c*57,y+96,14,'#c0ded1');\n        }\n      });\n      const hand=view.hand;\n      hand.forEach((card,i)=>{\n        const color=Math.floor(card/11)%5,rank=card%11,x=48+i*77,y=476;\n        piece('hand_'+i,'color_'+color,x,y,String(rank),selected===card);\n        if (active) target('select_'+card,x,y,t('card_choice',{card:labels[color]+rank}),null,57);\n      });\n      if (active && selected!==null) {\n        const color=Math.floor(selected/11)%5,rank=selected%11;\n        const card=labels[color]+rank;\n        if (view.choices.some(move=>move.play===selected)) control('play',t('play_card',{card}),{play:selected});\n        if (view.choices.some(move=>move.discard===selected)) control('discard',t('discard',{card}),{discard:selected});\n      }\n    } else if (pit) {\n      names.forEach((name,i)=>{\n        const x=25+i%3*207,y=115+Math.floor(i/3)*48;\n        label('player_'+i,name+' · '+view.scores[i],x,y,16);\n        if (view.offers[i]) label('offer_'+i,t('offer_count',{n:view.offers[i]}),x,y+22,15,'#c0ded1');\n      });\n      const commodities=['◆','●','■','▲','✦','✚','⬟','⬢'];\n      view.hand.forEach((count,c)=>{\n        const x=52+c%8*76,y=313;\n        piece('commodity_'+c,'color_'+c,x,y,commodities[c]+' '+count,selected===c);\n        if (active && view.choices.some(move=>move.c===c)) target('select_'+c,x,y,\n          t('commodity',{n:c+1,count}),null,62);\n      });\n      if (active) for (const option of view.choices) {\n        if (option.corner) control('corner',t('corner'),option);\n        else if (option.c===selected) {\n          const suffix=option.target===undefined?'offer':option.target;\n          control('trade_'+option.count+'_'+suffix,option.target===undefined ?\n            t('offer_count',{n:option.count}):t('accept_offer',{name:names[option.target],n:option.count}),option);\n        }\n      }\n    } else {\n      names.forEach((name,i)=>label('player_'+i,name+' · '+t('cards',{cards:view.counts[i]}),\n        25+i%3*205,109+Math.floor(i/3)*38,16));\n      const ranks=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];\n      const suits=['♣','♦','♥','♠'];\n      if (view.need>=0) label('follow',t('follow_rank',{rank:ranks[view.need]}),25,206,19,'#f8d395');\n      view.hand.forEach((card,i)=>{\n        const x=45+i%10*60,y=301+Math.floor(i/10)*72;\n        const suit=Math.floor(card/13),face=card===52?'☄':ranks[card%13]+suits[suit];\n        piece('card_'+i,card===52?'special':suit===1||suit===2?'red':'standard',x,y,face);\n        if (active && view.choices.some(move=>move.card===card)) target('card_move_'+card,x,y,t('play_card',{card:face}),{card},49);\n      });\n      if (active) for (const move of view.choices) {\n        if (move.group!==undefined) control('group_'+move.group,t('play_group',{rank:ranks[move.group]}),move);\n        if (move.pass) control('pass',t('pass'),move);\n      }\n    }\n    const move=active && !over ? moves.get(event):null;\n    return {scene,local_state:{key,selected,rot},...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"your_turn\": \"Your turn, {name}\", \"turn\": \"{name}’s turn\", \"winners\": \"{names} wins\", \"board_draw\": \"Tie\", \"finished\": \"Match finished\", \"progress\": \"Stock {stock} · Goal paths {paths}/5\", \"goal_end\": \"Five paths reached step 7\", \"stock_end\": \"The stock is empty\", \"played\": \"{name} played {card}\", \"discarded\": \"{name} discarded {card}\", \"pick_card\": \"Choose a card. Grey cards can only be discarded.\", \"pick_action\": \"Play or discard {card}\", \"discard_only\": \"{card} · discard only\", \"your_hand\": \"Your hand\", \"card_choice\": \"Choose {card}\", \"play_card\": \"Play {card}\", \"discard\": \"Discard {card}\", \"score\": \"{name} · {points} pts\", \"path_detail\": \"{name}, {path}, step {step} of 9, {points} points\"};\n\nconst PATH_POINTS = [0, -4, -3, -2, 1, 2, 3, 6, 7, 10];\nconst SUITS = ['♣', '◆', '♠', '●', '✦'];\nconst suit = card => Math.floor(card / 11) % 5;\nconst face = card => SUITS[suit(card)] + (card % 11);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const {view} = state;\n    const event = message.event?.type === 'tap' ? message.event.id : null;\n    const ended = state.status === 'over' || view.winners.length > 0;\n    const active = !ended && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selected = active && previous?.key === key && view.hand.includes(previous.selected)\n      ? previous.selected : null;\n    const picked = /^card_(\\d+)$/.exec(event || '');\n    if (active && picked && view.hand.includes(Number(picked[1]))) {\n      const card = Number(picked[1]);\n      selected = selected === card ? null : card;\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, args = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, k) => args[k]);\n    const names = state.players.map(p => Array.from(p.name).slice(0, 12).join(''));\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size = 17, color = '#f9f5e9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label, actions = [], selected = false) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, aria_label, actions, selected});\n    const stock = view.stock;\n    const longPaths = view.paths.flat().filter(step => step >= 7).length;\n\n    const winner = names[view.winners[0]];\n    const status = ended\n      ? view.winners.length > 1 ? t('board_draw') : winner ? t('winners', {names: winner}) : t('finished')\n      : t(active ? 'your_turn' : 'turn', {name: names[view.seat]});\n    label('status', status, 16, 12, 25, '#ffe0a1');\n    const stockText = ended && view.winners.length\n      ? t(longPaths >= 5 ? 'goal_end' : 'stock_end')\n      : t('progress', {stock, paths: longPaths});\n    label('progress', stockText, 16, 45);\n    if (view.lastMove) {\n      const {seat, card, played} = view.lastMove;\n      label('feedback', t(played ? 'played' : 'discarded', {name: names[seat], card: face(card)}),\n        16, 69, 18, '#d2ece0');\n    }\n\n    let move;\n    if (!ended && view.hand.length) {\n      const plays = new Set(view.choices.flatMap(choice => choice.play === undefined ? [] : [choice.play]));\n      const canPlay = plays.has(selected);\n      const heading = active\n        ? selected === null ? t('pick_card') : t(canPlay ? 'pick_action' : 'discard_only', {card: face(selected)})\n        : t('your_hand');\n      label('hand', heading, 16, 99, 17);\n      const hand = [...view.hand].sort((a, b) => suit(a) - suit(b) || a % 11 - b % 11 || a - b);\n      hand.forEach((card, i) => {\n        const discardOnly = active && !plays.has(card);\n        piece('card_' + card, discardOnly ? 'blocked' : 'card_suit_' + suit(card),\n          59 + 102 * (i % 4), 155 + 62 * Math.floor(i / 4), face(card),\n          t(discardOnly ? 'discard_only' : 'card_choice', {card: face(card)}),\n          active ? ['tap'] : [], card === selected);\n      });\n      if (active && selected !== null) {\n        const card = face(selected);\n        const actions = view.choices.filter(choice => choice.play === selected || choice.discard === selected);\n        for (const choice of actions) {\n          const id = choice.play === undefined ? 'discard' : 'play';\n          scene.controls.push({id, kind: 'button', label: t(id === 'play' ? 'play_card' : 'discard', {card})});\n          if (event === id || (id === 'play' && event === 'path_' + view.seat + '_' + suit(selected))) {\n            move = choice;\n          }\n        }\n      }\n    }\n\n    const firstRow = ended || !view.hand.length ? 110 : 261;\n    view.paths.forEach((paths, i) => {\n      const y = firstRow + i * 82;\n      const points = paths.map((step, c) => PATH_POINTS[step] * (view.double[i] === c ? 2 : 1));\n      label('seat_' + i, t('score', {name: names[i], points: points.reduce((a, b) => a + b, 0)}),\n        16, y, 17, !ended && i === view.seat ? '#ffe0a1' : '#f9f5e9');\n      paths.forEach((step, c) => {\n        const top = step ? String(view.last[i][c]) + (view.dir[i][c] > 0 ? '↑' : view.dir[i][c] < 0 ? '↓' : '↕') : '–';\n        const double = view.double[i] === c ? ' ×2' : '';\n        const score = points[c] > 0 ? '+' + points[c] : String(points[c]);\n        const detail = step + '/9 · ' + score;\n        const id = 'path_' + i + '_' + c;\n        const chosen = active && i === view.seat && selected !== null && suit(selected) === c &&\n          view.choices.some(choice => choice.play === selected);\n        piece(id, 'path_suit_' + c, 49 + 83 * c, y + 40, SUITS[c] + top + double,\n          t('path_detail', {name: names[i], path: SUITS[c] + top + double, step, points: points[c]}),\n          chosen ? ['tap'] : [], chosen);\n        label(id + '_points', detail, 19 + 83 * c, y + 57, 15, '#d2ece0');\n      });\n    });\n    return {scene, local_state: {key, selected: move ? null : selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }

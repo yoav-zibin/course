@@ -24,13 +24,19 @@ TEXT = {
 
 
 def rebuild(package,mode,source):
+    if mode == "keltis":
+        presentation = package["declarative_ui"]
+        strings = json.dumps(presentation["strings"], ensure_ascii=False)
+        reducer = (PACKAGES / "keltis_ui.js").read_text(encoding="utf-8")
+        presentation["ui_code"] = f"const WORDS = {strings};\n\n{reducer}"
+        return
     if mode == "qin":
         presentation = package["declarative_ui"]
         strings = json.dumps(presentation["strings"], ensure_ascii=False)
         reducer = (PACKAGES / "qin_ui.js").read_text(encoding="utf-8")
         presentation["ui_code"] = f"const WORDS = {strings};\n\n{reducer}"
         return
-    height={"keltis":550,"pit":398,"comet":484}[mode]
+    height={"pit":398,"comet":484}[mode]
     english=package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
         strings=english if i==0 else package["translations"][locale]["client_strings"]
