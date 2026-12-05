@@ -11649,6 +11649,12 @@ history, and reveals the code with the result.
 [Hasbro rules](https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2)
 · [Pressman rules](https://www.gameon.cafe/Pdf/GameInstructions/Mastermind_EN.pdf#page=2)
 
+For v3, export `ui.js` from [pinned v2](https://buildplay.fun/games/4641508d-a213-4f2f-9fe6-4232147d1273/versions/2)
+and apply [mastermind-shared-code-v2.patch](mastermind-shared-code-v2.patch)
+with `patch -p1 --fuzz=0`. Transparent target fills keep peg colors and
+button text legible. In-game paging is available during an active turn.
+The Portal match history remains available to review previous turns.
+
 ### Hare and Hounds v2
 
 Export [pinned v1](https://buildplay.fun/games/9880c088-3031-4a20-b1e2-edb1772f7ff6/versions/1)
