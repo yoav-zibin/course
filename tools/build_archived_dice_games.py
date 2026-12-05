@@ -13,7 +13,6 @@ GAMES = {
 FACES = {
     "bau_cua": ["🎃", "🦀", "🐟", "🦌", "🐓", "🦐"],
     "poker_dice": ["9", "10", "J", "Q", "K", "A"],
-    "cosmic_wimpout": [None, "2", "3", "4", "5", None, None, None, None, "10"],
 }
 COPY = {
     "dice_add": ("Add one point to {face}", "Añadir un punto a {face}", "Ajouter un point à {face}", "Einen Punkt auf {face} setzen", "Adicionar um ponto a {face}", "为 {face} 加一点", "{face} पर एक अंक बढ़ाएँ", "أضف نقطة إلى {face}"),
@@ -417,6 +416,12 @@ def main():
             rebuild_macao(package)
         elif kind == "poker_dice":
             rebuild_poker_dice(package)
+        elif kind == "cosmic_wimpout":
+            spec = package["declarative_ui"]
+            words = json.dumps(spec["strings"], ensure_ascii=False)
+            ui = (PACKAGES / "cosmic_wimpout_ui.js").read_text(encoding="utf-8")
+            spec["ui_code"] = f"const WORDS = {words};\n\n" + ui
+            package["server_code"] = (PACKAGES / "cosmic_wimpout_server.js").read_text(encoding="utf-8")
         elif kind == "cookie_fu":
             package["declarative_ui"]["ui_code"] = (PACKAGES / "cookie_fu_ui.js").read_text(encoding="utf-8")
         elif kind == "hazard":

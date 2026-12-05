@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Cosmic Wimpout v2
+
+Export [pinned v1](https://buildplay.fun/games/b66852b8-b7f5-4277-a82b-f2c9bc10d86e/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `description`,
+`game_logic_rules`, `game_ui_rules`, `tutorial_text`, and `tutorial_html` as
+`description.txt`, `rules.txt`, `ui-instructions.txt`, `tutorial.txt`, and
+`tutorial.html`. Take `unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/bc4e614d65da1ddd6137832318dc0e905b77035b/games/declarative/cosmic_wimpout.json).
+Use sorted two-space UTF-8 JSON, LF endings, and a final newline. Apply
+[the repair](cosmic-wimpout-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/cosmic_wimpout.json) with
+`python3 tools/build_archived_dice_games.py cosmic_wimpout`.
+
+BuildPlay keeps its two-player race to 300, 35-point opening, and restriction
+on banking to the same total as the opponent. The table shows legal roll and
+bank actions, highlights scoring cubes, and explains compulsory rerolls and
+results. A Freight Train requires five natural matches, and the Flash clearing
+rule applies before the new roll can score or end the game.
+[Publisher overview](https://cosmicwimpout.com/) ·
+[Rules leaflet](https://c.tabletopia.com/games/cosmic-wimpout/rules/cosmic-wimpout-rules/en)
+
 ### Rock Paper Scissors v1
 
 Export [pinned v1](https://buildplay.fun/games/58cef656-7b02-4952-b400-3d922f73bb10/versions/1)
