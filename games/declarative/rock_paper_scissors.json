@@ -689,8 +689,8 @@
         "How to play": "كيفية اللعب"
       },
       "client_strings": {
-        "draw": "تعادل",
-        "last": "آخر كشف",
+        "draw": "تعادل بعد 15 جولة",
+        "last": "نتيجة الجولة {n}",
         "paper": "ورقة",
         "replay": "إعادة · للقراءة فقط",
         "rock": "حجر",
@@ -698,14 +698,19 @@
         "rules": "اختر الحجر أو الورقة أو المقص سرًا. الحجر يهزم المقص والمقص يهزم الورقة والورقة تهزم الحجر. يُكشف الخياران بعد دور اللاعب الثاني. يفوز من يكسب جولتين؛ يعاد التعادل بحد أقصى خمس عشرة جولة.",
         "rules_heading": "كيفية اللعب",
         "scissors": "مقص",
-        "score": "{name}: {n}",
-        "sealed": "الخيار الأول مخفي.",
+        "score": "النقاط {n}",
+        "sealed": "تم تثبيت الإشارة الأولى",
         "server_illegal": "اختر نقلة قانونية.",
         "title": "Rock Paper Scissors",
         "waiting": "في انتظار المنصة…",
         "waiting_turn": "بانتظار {name}",
         "winner": "فاز {name}",
-        "your_turn": "دورك"
+        "your_turn": "اختر إشارتك",
+        "target": "الفوز لمن يكسب جولتين",
+        "intro": "تبقى الإشارتان مخفيتين حتى الكشف",
+        "round_tie": "إشارتان متطابقتان · لا نقاط",
+        "round_win": "{winner} يهزم {loser}",
+        "player": "اللاعب {n}"
       }
     },
     "de": {
@@ -718,8 +723,8 @@
         "How to play": "Spielanleitung"
       },
       "client_strings": {
-        "draw": "Unentschieden",
-        "last": "Letzte Aufdeckung",
+        "draw": "Unentschieden nach 15 Runden",
+        "last": "Ergebnis der Runde {n}",
         "paper": "Papier",
         "replay": "Wiederholung · schreibgeschützt",
         "rock": "Stein",
@@ -727,14 +732,19 @@
         "rules": "Wähle geheim Stein, Papier oder Schere. Stein schlägt Schere, Schere schlägt Papier und Papier schlägt Stein. Nach der Wahl des zweiten Spielers werden beide aufgedeckt. Zwei Rundensiege gewinnen; Gleichstände werden wiederholt, höchstens fünfzehn Runden.",
         "rules_heading": "Spielanleitung",
         "scissors": "Schere",
-        "score": "{name}: {n}",
-        "sealed": "Die erste Wahl ist verdeckt.",
+        "score": "Punkte {n}",
+        "sealed": "Erstes Zeichen festgelegt",
         "server_illegal": "Wähle einen erlaubten Zug.",
         "title": "Rock Paper Scissors",
         "waiting": "Warten auf die Plattform…",
         "waiting_turn": "Warten auf {name}",
         "winner": "{name} gewinnt",
-        "your_turn": "Du bist dran"
+        "your_turn": "Wähle dein Zeichen",
+        "target": "Zwei Rundensiege gewinnen",
+        "intro": "Beide Zeichen bleiben bis zur Aufdeckung geheim",
+        "round_tie": "Gleiches Zeichen · kein Punkt",
+        "round_win": "{winner} schlägt {loser}",
+        "player": "Spieler {n}"
       }
     },
     "es": {
@@ -747,8 +757,8 @@
         "How to play": "Cómo jugar"
       },
       "client_strings": {
-        "draw": "Empate",
-        "last": "Último resultado",
+        "draw": "Empate tras 15 rondas",
+        "last": "Resultado de la ronda {n}",
         "paper": "Papel",
         "replay": "Repetición · solo lectura",
         "rock": "Piedra",
@@ -756,14 +766,19 @@
         "rules": "Elige piedra, papel o tijeras en secreto. Piedra gana a tijeras, tijeras a papel y papel a piedra. Ambas elecciones se revelan tras jugar el segundo jugador. Gana quien vence dos rondas; los empates se repiten, con empate final tras quince rondas.",
         "rules_heading": "Cómo jugar",
         "scissors": "Tijeras",
-        "score": "{name}: {n}",
-        "sealed": "La primera elección está oculta.",
+        "score": "Puntos {n}",
+        "sealed": "Primera jugada confirmada",
         "server_illegal": "Elige una jugada legal.",
         "title": "Rock Paper Scissors",
         "waiting": "Esperando la plataforma…",
         "waiting_turn": "Esperando a {name}",
         "winner": "Gana {name}",
-        "your_turn": "Tu turno"
+        "your_turn": "Elige tu jugada",
+        "target": "Gana quien vence 2 rondas",
+        "intro": "Las jugadas se ocultan hasta revelarlas juntas",
+        "round_tie": "Misma jugada · sin puntos",
+        "round_win": "{winner} gana a {loser}",
+        "player": "Jugador {n}"
       }
     },
     "fr": {
@@ -776,8 +791,8 @@
         "How to play": "Comment jouer"
       },
       "client_strings": {
-        "draw": "Égalité",
-        "last": "Dernière révélation",
+        "draw": "Match nul après 15 manches",
+        "last": "Résultat de la manche {n}",
         "paper": "Feuille",
         "replay": "Relecture · lecture seule",
         "rock": "Pierre",
@@ -785,14 +800,19 @@
         "rules": "Choisissez secrètement pierre, feuille ou ciseaux. La pierre bat les ciseaux, les ciseaux battent la feuille et la feuille bat la pierre. Les choix sont révélés après le second joueur. Deux manches gagnées donnent la victoire ; les égalités rejouent, avec une limite de quinze manches.",
         "rules_heading": "Comment jouer",
         "scissors": "Ciseaux",
-        "score": "{name} : {n}",
-        "sealed": "Le premier choix est caché.",
+        "score": "Score {n}",
+        "sealed": "Premier signe validé",
         "server_illegal": "Choisissez un coup légal.",
         "title": "Rock Paper Scissors",
         "waiting": "En attente de la plateforme…",
         "waiting_turn": "En attente de {name}",
         "winner": "{name} gagne",
-        "your_turn": "À vous"
+        "your_turn": "Choisissez votre signe",
+        "target": "2 manches pour gagner",
+        "intro": "Les deux signes restent cachés jusqu’à la révélation",
+        "round_tie": "Même signe · aucun point",
+        "round_win": "{winner} bat {loser}",
+        "player": "Joueur {n}"
       }
     },
     "hi": {
@@ -805,8 +825,8 @@
         "How to play": "कैसे खेलें"
       },
       "client_strings": {
-        "draw": "बराबरी",
-        "last": "पिछला परिणाम",
+        "draw": "15 राउंड के बाद बराबरी",
+        "last": "राउंड {n} का नतीजा",
         "paper": "कागज़",
         "replay": "रीप्ले · केवल पढ़ें",
         "rock": "पत्थर",
@@ -814,14 +834,19 @@
         "rules": "गुप्त रूप से पत्थर, कागज़ या कैंची चुनें। पत्थर कैंची को, कैंची कागज़ को और कागज़ पत्थर को हराता है। दूसरे खिलाड़ी के बाद दोनों चुनाव खुलते हैं। दो दौर जीतने वाला विजेता है; बराबरी दोहराएँ, अधिकतम पंद्रह दौर।",
         "rules_heading": "कैसे खेलें",
         "scissors": "कैंची",
-        "score": "{name}: {n}",
-        "sealed": "पहला चुनाव छिपा है।",
+        "score": "अंक {n}",
+        "sealed": "पहला इशारा तय हो गया",
         "server_illegal": "वैध चाल चुनें।",
         "title": "Rock Paper Scissors",
         "waiting": "प्लैटफ़ॉर्म की प्रतीक्षा…",
         "waiting_turn": "{name} की प्रतीक्षा",
         "winner": "{name} जीते",
-        "your_turn": "आपकी बारी"
+        "your_turn": "अपना इशारा चुनें",
+        "target": "पहले 2 राउंड जीतें",
+        "intro": "दोनों इशारे खुलने तक छिपे रहते हैं",
+        "round_tie": "एक जैसे इशारे · कोई अंक नहीं",
+        "round_win": "{winner} ने {loser} को हराया",
+        "player": "खिलाड़ी {n}"
       }
     },
     "pt": {
@@ -834,8 +859,8 @@
         "How to play": "Como jogar"
       },
       "client_strings": {
-        "draw": "Empate",
-        "last": "Última revelação",
+        "draw": "Empate após 15 rodadas",
+        "last": "Resultado da rodada {n}",
         "paper": "Papel",
         "replay": "Repetição · somente leitura",
         "rock": "Pedra",
@@ -843,14 +868,19 @@
         "rules": "Escolha pedra, papel ou tesoura em segredo. Pedra vence tesoura, tesoura vence papel e papel vence pedra. As escolhas são reveladas após o segundo jogador agir. Vence quem ganhar duas rodadas; empates repetem, com limite de quinze rodadas.",
         "rules_heading": "Como jogar",
         "scissors": "Tesoura",
-        "score": "{name}: {n}",
-        "sealed": "A primeira escolha está oculta.",
+        "score": "Pontos {n}",
+        "sealed": "Primeira jogada confirmada",
         "server_illegal": "Escolha uma jogada válida.",
         "title": "Rock Paper Scissors",
         "waiting": "Aguardando a plataforma…",
         "waiting_turn": "Aguardando {name}",
         "winner": "{name} vence",
-        "your_turn": "Sua vez"
+        "your_turn": "Escolha sua jogada",
+        "target": "Vence quem ganha 2 rodadas",
+        "intro": "As jogadas ficam ocultas até serem reveladas juntas",
+        "round_tie": "Mesma jogada · sem pontos",
+        "round_win": "{winner} vence {loser}",
+        "player": "Jogador {n}"
       }
     },
     "zh": {
@@ -863,8 +893,8 @@
         "How to play": "玩法"
       },
       "client_strings": {
-        "draw": "平局",
-        "last": "上次揭晓",
+        "draw": "15 轮后平局",
+        "last": "第 {n} 轮结果",
         "paper": "布",
         "replay": "回放 · 只读",
         "rock": "石头",
@@ -872,14 +902,19 @@
         "rules": "秘密选择石头、布或剪刀。石头胜剪刀，剪刀胜布，布胜石头。第二位玩家选择后一起揭晓。先赢两回合者获胜；平局重玩，最多十五回合。",
         "rules_heading": "玩法",
         "scissors": "剪刀",
-        "score": "{name}：{n}",
-        "sealed": "第一个选择已隐藏。",
+        "score": "得分 {n}",
+        "sealed": "第一个手势已锁定",
         "server_illegal": "请选择合法行动。",
         "title": "Rock Paper Scissors",
         "waiting": "正在等待平台…",
         "waiting_turn": "等待 {name}",
         "winner": "{name} 获胜",
-        "your_turn": "轮到你了"
+        "your_turn": "请选择手势",
+        "target": "先赢 2 轮即获胜",
+        "intro": "两个手势在揭晓前都保密",
+        "round_tie": "手势相同 · 不得分",
+        "round_win": "{winner} 胜过{loser}",
+        "player": "玩家 {n}"
       }
     }
   },
@@ -923,23 +958,28 @@
     "strings": {
       "title": "Rock Paper Scissors",
       "waiting": "Waiting for the platform…",
-      "your_turn": "Your turn",
+      "your_turn": "Choose your throw",
       "waiting_turn": "Waiting for {name}",
       "winner": "{name} wins",
-      "draw": "Draw",
+      "draw": "Draw after 15 rounds",
       "round": "Round {n}",
-      "score": "{name}: {n}",
+      "score": "Score {n}",
       "rock": "Rock",
       "paper": "Paper",
       "scissors": "Scissors",
-      "sealed": "The first choice is sealed.",
-      "last": "Last reveal",
+      "sealed": "First throw locked in",
+      "last": "Round {n} result",
       "replay": "Replay · read only",
       "rules_heading": "How to play",
       "server_illegal": "Choose a legal move.",
-      "rules": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds."
+      "rules": "Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.",
+      "target": "First to 2 wins",
+      "intro": "Both throws stay hidden until reveal",
+      "round_tie": "Same throw · no point",
+      "round_win": "{winner} beats {loser}",
+      "player": "Player {n}"
     },
-    "ui_code": "const WORDS = {\"title\": \"Rock Paper Scissors\", \"waiting\": \"Waiting for the platform…\", \"your_turn\": \"Your turn\", \"waiting_turn\": \"Waiting for {name}\", \"winner\": \"{name} wins\", \"draw\": \"Draw\", \"round\": \"Round {n}\", \"score\": \"{name}: {n}\", \"rock\": \"Rock\", \"paper\": \"Paper\", \"scissors\": \"Scissors\", \"sealed\": \"The first choice is sealed.\", \"last\": \"Last reveal\", \"replay\": \"Replay · read only\", \"rules_heading\": \"How to play\", \"server_illegal\": \"Choose a legal move.\", \"rules\": \"Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.\"};\n\nconst GESTURES = ['rock', 'paper', 'scissors'];\nconst GLYPHS = ['✊', '✋', '✌'];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f8edda') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const name = index => state.players?.[index]?.name;\n    label('title', text('title'), 25, 17, 31);\n    const winner = name(view.winner);\n    const status = state.status === 'over' ? winner ? text('winner', {name: winner}) : text('draw') :\n      active ? text('your_turn') : turn !== undefined ? text('waiting_turn', {name: name(turn)}) : '';\n    if (status) label('status', status, 25, 61, 21);\n    if (view.round) label('round', text('round', {n: Math.min(15, view.round)}), 25, 93, 17, '#efcc8e');\n    if (view.last?.length) label('reveal', text('last'), 25, 141, 19);\n    for (const [index, score] of (view.scores || []).entries()) {\n      const x = 151 + index * 282;\n      const gesture = view.last?.[index];\n      const revealed = gesture != null;\n      if (revealed) scene.pieces.push({id: 'gesture_' + index, type: index ? 'jade' : 'cream', board: 'table',\n        position: {x, y: 232}, text: GLYPHS[gesture]});\n      label('score_' + index, text('score', {name: name(index), n: score}), x - 110, 308, 21);\n      if (revealed) label('gesture_name_' + index, text(GESTURES[gesture]), x - 110, 341, 18);\n    }\n    if (view.pending) label('sealed', text('sealed'), 25, 377, 19, '#d4c0e6');\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    for (const move of active ? view.actions || [] : []) {\n      const id = move.a;\n      const index = GESTURES.indexOf(id);\n      scene.controls.push({id, kind: 'button', label: GLYPHS[index] + ' ' + text(id)});\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Rock Paper Scissors\", \"waiting\": \"Waiting for the platform…\", \"your_turn\": \"Choose your throw\", \"waiting_turn\": \"Waiting for {name}\", \"winner\": \"{name} wins\", \"draw\": \"Draw after 15 rounds\", \"round\": \"Round {n}\", \"score\": \"Score {n}\", \"rock\": \"Rock\", \"paper\": \"Paper\", \"scissors\": \"Scissors\", \"sealed\": \"First throw locked in\", \"last\": \"Round {n} result\", \"replay\": \"Replay · read only\", \"rules_heading\": \"How to play\", \"server_illegal\": \"Choose a legal move.\", \"rules\": \"Choose rock, paper or scissors secretly. Rock beats scissors, scissors beat paper, and paper beats rock. Both choices are revealed together after the second player acts. First to win two rounds wins; ties replay, with a safety draw after fifteen rounds.\", \"target\": \"First to 2 wins\", \"intro\": \"Both throws stay hidden until reveal\", \"round_tie\": \"Same throw · no point\", \"round_win\": \"{winner} beats {loser}\", \"player\": \"Player {n}\"};\n\nconst GESTURES = ['rock', 'paper', 'scissors'];\nconst GLYPHS = ['✊', '✋', '✌'];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, value, x, y, fontSize, color = '#f8edda', width = 576) => {\n      const fitted = Math.min(fontSize, width / (Math.max(1, Array.from(value).length) * 0.76));\n      scene.labels.push({id, text: value, x, y, font_size: fitted, color});\n    };\n    const name = index => {\n      const full = state.players?.[index]?.name || text('player', {n: index + 1});\n      const characters = Array.from(full);\n      return characters.length <= 18 ? full : characters.slice(0, 17).join('') + '…';\n    };\n\n    const over = view.done || state.status === 'over';\n    const status = view.done\n      ? view.winner == null ? text('draw') : text('winner', {name: name(view.winner)})\n      : state.replay ? text('replay')\n      : over ? ''\n      : active ? text('your_turn')\n      : turn !== undefined ? text('waiting_turn', {name: name(turn)})\n      : text('waiting');\n    if (view.round && !over) label('round', text('round', {n: view.round}), 22, 14, 26, '#efcc8e', 244);\n    label('target', text('target'), 320, 14, 26, '#efcc8e', 278);\n    if (status) label('status', status, 22, 53, 34);\n    if (!over) {\n      if (view.pending) label('sealed', text('sealed'), 22, 96, 25, '#d4c0e6');\n      else if (!view.last?.length) label('intro', text('intro'), 22, 96, 25, '#d4c0e6');\n    }\n\n    const [first, second] = view.last || [];\n    if (second != null) {\n      const winningGesture = (first - second + 3) % 3 === 1 ? first : second;\n      const losingGesture = winningGesture === first ? second : first;\n      const result = first === second\n        ? text('round_tie')\n        : text('round_win', {winner: text(GESTURES[winningGesture]), loser: text(GESTURES[losingGesture])});\n      label('reveal', text('last', {n: view.round - 1}), 22, 138, 24, '#efcc8e');\n      label('round_result', result, 22, 173, 30);\n    }\n\n    for (const [index, score] of (view.scores || []).entries()) {\n      const x = 22 + index * 298;\n      const gesture = view.last?.[index];\n      if (gesture != null) {\n        scene.pieces.push({id: 'gesture_' + index, type: index ? 'jade' : 'cream', board: 'table',\n          position: {x: x + 53, y: 256}, text: GLYPHS[gesture]});\n        label('gesture_name_' + index, text(GESTURES[gesture]), x + 118, 238, 26, '#f8edda', 160);\n      }\n      label('player_' + index, name(index), x, 322, 28, '#f8edda', 272);\n      label('score_' + index, text('score', {n: score}), x, 358, 32, '#efcc8e', 272);\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    let makeMove;\n    for (const move of active ? view.actions || [] : []) {\n      const id = move.a;\n      const index = GESTURES.indexOf(id);\n      scene.controls.push({id, kind: 'button', label: GLYPHS[index] + ' ' + text(id)});\n      if (event === id) makeMove = move;\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-rock_paper_scissors"
 }

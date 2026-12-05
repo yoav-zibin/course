@@ -3,6 +3,21 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Rock Paper Scissors v1
+
+Export [pinned v1](https://buildplay.fun/games/58cef656-7b02-4952-b400-3d922f73bb10/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON and LF endings
+with a final newline. Apply [the repair](rock-paper-scissors-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+The [authored reducer](../declarative/rock_paper_scissors_ui.js) follows the
+`WORDS` declaration in the [bundled package](../declarative/rock_paper_scissors.json).
+
+The table explains the secret-choice phase, exposes the score target and
+explains each revealed pair. BuildPlay keeps the first-to-two format and
+simultaneous reveal, with a draw after 15 rounds if neither player has won.
+[World Rock Paper Scissors Association](https://wrpsa.com/how-to-play)
+
 ### Gift Trap v1
 
 Export [pinned v1](https://buildplay.fun/games/b949a0af-bdc3-4f6c-91de-e4383a9abc80/versions/1)
