@@ -125,6 +125,11 @@ def main() -> None:
         help="print the effective config as JSON and exit",
     )
     parser.add_argument(
+        "--ram-write-back",
+        action="store_true",
+        help="Pilot RAM-first writes against a private Firestore emulator namespace",
+    )
+    parser.add_argument(
         "--generate-vapid-keys",
         action="store_true",
         help="generate a VAPID key pair for web push notifications and exit: the "
@@ -139,6 +144,10 @@ def main() -> None:
         print(f"public key (served to browsers by /push/config): {public_key}")
         return
     config = load_config(args.config) if args.config is not None else Config()
+    if args.ram_write_back and not (
+        config.firestore.enabled and os.environ.get("FIRESTORE_EMULATOR_HOST")
+    ):
+        parser.error("--ram-write-back requires an isolated Firestore emulator")
     if args.print_config:
         print(config.model_dump_json(indent=2))
         return
@@ -154,6 +163,7 @@ def main() -> None:
     )
     monitor = observability.Monitor(config.monitoring)
     store: SavingStore
+    ram_client = None
     if config.firestore.enabled:
         if (
             config.firestore.database == "(default)"
@@ -166,13 +176,20 @@ def main() -> None:
         from google.cloud import firestore
         from game_platform.query_store import QueryStore
 
-        store = QueryStore(
-            firestore.Client(
-                project=config.firestore.project_id or None,
-                database=config.firestore.database,
-            ),
-            namespace=config.firestore.namespace,
+        client = firestore.Client(
+            project=config.firestore.project_id or None,
+            database=config.firestore.database,
         )
+        if args.ram_write_back:
+            from game_platform.write_back_firestore import WriteBackFirestore
+
+            ram_client = WriteBackFirestore(client)
+        try:
+            store = QueryStore(ram_client or client, namespace=config.firestore.namespace)
+        except BaseException:
+            if ram_client is not None:
+                ram_client.close()
+            raise
     else:
         data_file = config.data_file.path.expanduser()
         data_file.parent.mkdir(parents=True, exist_ok=True)
@@ -277,7 +294,11 @@ def main() -> None:
         if push_notifier is not None:
             push_notifier.close()
         # Saves changes made since the last write before exiting.
-        store.close()
+        try:
+            store.close()
+        finally:
+            if ram_client is not None:
+                ram_client.close()
 
 
 if __name__ == "__main__":
