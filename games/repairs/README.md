@@ -2134,6 +2134,15 @@ and apply [continental-rummy-v2.patch](continental-rummy-v2.patch) with
 `patch -p1`. The discard pile accepts the selected card directly, and a
 single-card selection can switch to another discard candidate.
 
+### Continental Rummy v4
+
+Export `server.js` and `unit_tests.json` from
+[pinned v3](https://buildplay.fun/games/afe65585-b7ec-4943-bce8-607fe6505a4a/versions/3).
+Use LF endings, sorted two-space UTF-8 JSON, and final newlines. Apply
+[continental-rummy-v3-terminal-draw.patch](continental-rummy-v3-terminal-draw.patch)
+with `patch -p1`. The rules record when a game ends in a draw, reject any
+subsequent move, and give every player an empty move list after the draw.
+
 ### King v3
 
 Export [pinned v2](https://buildplay.fun/games/0c3d86cf-230b-49fc-990e-682faf68448c/versions/2)
