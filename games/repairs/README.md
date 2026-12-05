@@ -1877,6 +1877,23 @@ game and retains the previous starter when the cumulative scores are tied.
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Shiritori v3
+
+Export [pinned v2](https://buildplay.fun/games/0d8c5c97-68e7-4fe3-b7fc-ba308820435a/versions/2)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Obtain `unit_tests.json`
+by applying the v2 repair to the v1 authoring examples. Use sorted two-space
+UTF-8 JSON with a final LF and preserve the JavaScript line endings. Apply
+[shiritori-v2-player-repair.patch](shiritori-v2-player-repair.patch) with
+`patch -p1 --fuzz=0`. The complete package is in
+[`games/declarative/shiritori.json`](../declarative/shiritori.json).
+
+The board names the active player and shows the required kana, entry feedback
+and the last action, including elimination by pass or a word ending in ん.
+BuildPlay uses a fixed hiragana word list and a 2–10-player elimination format.
+The surviving players keep the same required kana after an elimination.
+[Traditional Japanese word-chain rules](https://www.scitepress.org/Papers/2004/11389/11389.pdf#page=1)
+
 ### Azul
 
 - **Azul v5.** Export [pinned v4](https://buildplay.fun/games/881012c7-c713-4dba-a617-0f7d9b82a48f/versions/4)

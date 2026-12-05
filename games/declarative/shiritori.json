@@ -96,6 +96,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -113,7 +119,11 @@
           "used": [
             "りんご"
           ],
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "seat": 0,
+            "word": "りんご"
+          }
         },
         "expected_turn": [
           "u2"
@@ -132,7 +142,11 @@
           "used": [
             "りんご"
           ],
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "seat": 0,
+            "word": "りんご"
+          }
         },
         "expected_view_of_other": {
           "alive": [
@@ -148,7 +162,11 @@
           "used": [
             "りんご"
           ],
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "seat": 0,
+            "word": "りんご"
+          }
         },
         "images": [
           {
@@ -203,6 +221,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -248,6 +272,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -293,6 +323,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -364,6 +400,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -391,7 +433,11 @@
             "かさ",
             "さる"
           ],
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "seat": 0,
+            "word": "さる"
+          }
         },
         "expected_turn": [
           "u2"
@@ -421,7 +467,11 @@
             "かさ",
             "さる"
           ],
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "seat": 0,
+            "word": "さる"
+          }
         },
         "expected_view_of_other": {
           "alive": [
@@ -448,7 +498,11 @@
             "かさ",
             "さる"
           ],
-          "winners": []
+          "winners": [],
+          "lastAction": {
+            "seat": 0,
+            "word": "さる"
+          }
         },
         "images": [
           {
@@ -503,6 +557,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -637,6 +697,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -676,7 +742,11 @@
           ],
           "winners": [
             1
-          ]
+          ],
+          "lastAction": {
+            "seat": 0,
+            "word": "ずかん"
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -712,7 +782,11 @@
           ],
           "winners": [
             1
-          ]
+          ],
+          "lastAction": {
+            "seat": 0,
+            "word": "ずかん"
+          }
         },
         "expected_view_of_other": {
           "alive": [
@@ -747,7 +821,11 @@
           ],
           "winners": [
             1
-          ]
+          ],
+          "lastAction": {
+            "seat": 0,
+            "word": "ずかん"
+          }
         },
         "images": [
           {
@@ -802,6 +880,12 @@
             "ぱんだ",
             "だいず",
             "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう",
+            "いぬ",
+            "とまと",
+            "うみ",
             "かえる",
             "るり",
             "りぼん",
@@ -847,7 +931,10 @@
           ],
           "letter": "ず",
           "options": [
-            "ずかん"
+            "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう"
           ],
           "seat": 0,
           "topic": "",
@@ -882,7 +969,10 @@
           ],
           "letter": "ず",
           "options": [
-            "ずかん"
+            "ずかん",
+            "ずるい",
+            "ずっと",
+            "ずつう"
           ],
           "seat": 0,
           "topic": "",
@@ -996,6 +1086,25 @@
           },
           "maxItems": 1,
           "type": "array"
+        },
+        "lastAction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "word": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          }
         }
       },
       "required": [
@@ -1058,6 +1167,25 @@
           },
           "maxItems": 1,
           "type": "array"
+        },
+        "lastAction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "word": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          }
         }
       },
       "required": [
@@ -1072,7 +1200,7 @@
       "type": "object"
     }
   },
-  "server_code": "const mode=\"shiritori\";\nconst places=\"Tokyo Osaka Athens Seoul London Nairobi Istanbul Lima Amsterdam Madrid Dublin Nice Edinburgh Hamburg Geneva Ankara Adelaide Edmonton Naples Sydney York Kyoto Oita Austin New-York Kolkata Accra Algiers Stockholm Miami Indianapolis Singapore Essen Nagoya Alexandria Atlanta Astana Austin Nottingham\".split(\" \").map(w=>w.replace(\"-\",\" \"));\nconst japanese=\"りんご ごりら らくだ だるま まり りす すいか かめ めだか かさ さる るす すずめ めがね ねこ こま まくら らっぱ ぱんだ だいず ずかん かえる るり りぼん たぬき きつね ねずみ みかん うさぎ ぎゅうにゅう うま まめ\".split(\" \");\nconst topics=[\n [\"A\",\"Animals\",\"ant ape aardvark alligator albatross anchovy angelfish armadillo alpaca axolotl anaconda antelope\"],\n [\"B\",\"Foods\",\"bread butter banana blueberry broccoli beef bacon bagel brownie burrito barley beet\"],\n [\"C\",\"Countries\",\"Canada Chile China Colombia Cuba Cyprus Cambodia Cameroon Croatia Chad Czechia Comoros\"]\n];\nconst key=s=>s.toLowerCase().trim();\nfunction choices(s){\n return [...new Set(s.pool)].filter(w=>!s.used.includes(w)&&(mode===\"categories\"||key(w).startsWith(s.letter)));\n}\nconst game={\n newMatch(ctx){\n  const topic=topics[ctx.players.length%topics.length];\n  const pool=mode===\"categories\"?topic[2].split(\" \"):mode===\"shiritori\"?japanese:places;\n  const state={pool,topic:mode===\"categories\"?topic[1]:\"\",letter:mode===\"categories\"?key(topic[0]):\"\",used:[],seat:0,alive:ctx.players.map((_,i)=>i),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const options=choices(s);\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||\n     !(m.pass===true||options.includes(m.word)))throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const lost=m.pass===true||mode===\"shiritori\"&&m.word.endsWith(\"ん\");\n  const alive=lost?s.alive.filter(i=>i!==s.seat):s.alive;\n  let seat=s.seat;\n  do{seat=(seat+1)%ctx.players.length;}while(!alive.includes(seat));\n  const state={...s,seat,alive,used:m.word?[...s.used,m.word]:s.used,letter:m.word&&mode!==\"categories\"&&!lost?key(m.word).slice(-1):s.letter,winners:alive.length===1?alive:[]};\n  if(!state.winners.length)return {state,turn:[ctx.players[seat].id]};\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const eligible=humans.filter(p=>alive.includes(ctx.players.indexOf(p)));\n  const paid=eligible.length?eligible:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n },\n viewFor(s){const {pool,...visible}=s;return {...visible,options:s.winners.length?[]:choices(s)};},\n computerMove(s){const options=choices(s);const word=options.find(w=>mode!==\"shiritori\"||!w.endsWith(\"ん\"))??options[0];return word?{word}:{pass:true};},\n randomMove(s,id,ctx){const options=choices(s);const word=options[Math.floor(ctx.random()*options.length)];return word?{word}:{pass:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const mode=\"shiritori\";\nconst places=\"Tokyo Osaka Athens Seoul London Nairobi Istanbul Lima Amsterdam Madrid Dublin Nice Edinburgh Hamburg Geneva Ankara Adelaide Edmonton Naples Sydney York Kyoto Oita Austin New-York Kolkata Accra Algiers Stockholm Miami Indianapolis Singapore Essen Nagoya Alexandria Atlanta Astana Austin Nottingham\".split(\" \").map(w=>w.replace(\"-\",\" \"));\nconst japanese=\"りんご ごりら らくだ だるま まり りす すいか かめ めだか かさ さる るす すずめ めがね ねこ こま まくら らっぱ ぱんだ だいず ずかん ずるい ずっと ずつう いぬ とまと うみ かえる るり りぼん たぬき きつね ねずみ みかん うさぎ ぎゅうにゅう うま まめ\".split(\" \");\nconst topics=[\n [\"A\",\"Animals\",\"ant ape aardvark alligator albatross anchovy angelfish armadillo alpaca axolotl anaconda antelope\"],\n [\"B\",\"Foods\",\"bread butter banana blueberry broccoli beef bacon bagel brownie burrito barley beet\"],\n [\"C\",\"Countries\",\"Canada Chile China Colombia Cuba Cyprus Cambodia Cameroon Croatia Chad Czechia Comoros\"]\n];\nconst key=s=>s.toLowerCase().trim();\nfunction choices(s){\n return [...new Set(s.pool)].filter(w=>!s.used.includes(w)&&(mode===\"categories\"||key(w).startsWith(s.letter)));\n}\nconst game={\n newMatch(ctx){\n  const topic=topics[ctx.players.length%topics.length];\n  const pool=mode===\"categories\"?topic[2].split(\" \"):mode===\"shiritori\"?japanese:places;\n  const state={pool,topic:mode===\"categories\"?topic[1]:\"\",letter:mode===\"categories\"?key(topic[0]):\"\",used:[],seat:0,alive:ctx.players.map((_,i)=>i),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const options=choices(s);\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id||\n     !(m.pass===true||options.includes(m.word)))throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const lost=m.pass===true||mode===\"shiritori\"&&m.word.endsWith(\"ん\");\n  const alive=lost?s.alive.filter(i=>i!==s.seat):s.alive;\n  let seat=s.seat;\n  do{seat=(seat+1)%ctx.players.length;}while(!alive.includes(seat));\n  const state={...s,seat,alive,used:m.word?[...s.used,m.word]:s.used,letter:m.word&&mode!==\"categories\"&&!lost?key(m.word).slice(-1):s.letter,winners:alive.length===1?alive:[]};\n  state.lastAction = m.pass === true ? {seat:s.seat} : {seat:s.seat, word:m.word};\n  if(!state.winners.length)return {state,turn:[ctx.players[seat].id]};\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const eligible=humans.filter(p=>alive.includes(ctx.players.indexOf(p)));\n  const paid=eligible.length?eligible:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n },\n viewFor(s){const {pool,...visible}=s;return {...visible,options:s.winners.length?[]:choices(s)};},\n computerMove(s){const options=choices(s);const word=options.find(w=>mode!==\"shiritori\"||!w.endsWith(\"ん\"))??options[0];return word?{word}:{pass:true};},\n randomMove(s,id,ctx){const options=choices(s);const word=options[Math.floor(ctx.random()*options.length)];return word?{word}:{pass:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Shiritori",
@@ -1083,6 +1211,10 @@
         "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "اختر كلمة يابانية جديدة تبدأ بآخر كانا. تنتهي مشاركتك عند التمرير أو اختيار كلمة تنتهي بـ ん. يفوز آخر لاعب."
       },
       "client_strings": {
+        "board_draw": "تعادل",
+        "board_turn": "دورك",
+        "board_wait": "في انتظار {name}",
+        "board_wins": "فاز {name}",
         "cards": "البطاقات: {cards}",
         "pass": "مرر",
         "pile": "الكومة: {cards}",
@@ -1090,19 +1222,28 @@
         "title": "Shiritori",
         "turn": "دور {name}",
         "winners": "الفائز: {names}",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "word_topic": "الفئة · {topic}",
-        "word_starts": "يبدأ بـ {letter}",
         "word_goal": "صل إلى {word}",
-        "word_recent": "الكلمات الأخيرة",
-        "word_input": "اكتب كلمة",
-        "word_submit": "العب الكلمة",
-        "word_prev": "الكلمات السابقة",
+        "word_input": "اكتب بالهيراغانا أو اختر كلمة",
         "word_next": "المزيد من الكلمات",
-        "word_pass": "مرّر"
+        "word_pass": "مرّر",
+        "word_prev": "الكلمات السابقة",
+        "word_recent": "الكلمات الأخيرة",
+        "word_starts": "يبدأ بـ {letter}",
+        "word_submit": "العب الكلمة",
+        "word_topic": "الفئة · {topic}",
+        "named_turn": "دور {name}",
+        "match_ended": "انتهت المباراة",
+        "start_chain": "اختر الكلمة الأولى",
+        "must_pass": "لا كلمات متبقية. مرّر لتخرج.",
+        "ends_in_n": "الكلمة التي تنتهي بـ ん تُخرجك.",
+        "last_pass": "مرّر {name} وخرج.",
+        "last_n": "خرج {name} بكلمة {word}.",
+        "last_word": "لعب {name} كلمة {word}.",
+        "remaining": "المتبقون: {count}",
+        "losing_word": "{word} (خروج)",
+        "already_used": "استُخدمت هذه الكلمة من قبل.",
+        "unlisted_word": "اختر كلمة من قائمة اللعبة.",
+        "pass_out": "مرّر واخرج"
       }
     },
     "de": {
@@ -1114,6 +1255,10 @@
         "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Wähle ein neues japanisches Wort mit dem letzten Kana des vorherigen Worts. Ein Wort auf ん oder Passen scheidet aus. Wer übrig bleibt, gewinnt."
       },
       "client_strings": {
+        "board_draw": "Unentschieden",
+        "board_turn": "Du bist am Zug",
+        "board_wait": "{name} ist am Zug",
+        "board_wins": "{name} gewinnt",
         "cards": "Karten: {cards}",
         "pass": "Passen",
         "pile": "Stapel: {cards}",
@@ -1121,19 +1266,28 @@
         "title": "Shiritori",
         "turn": "{name} ist am Zug",
         "winners": "Gewonnen: {names}",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "word_topic": "Kategorie · {topic}",
-        "word_starts": "Beginnt mit {letter}",
         "word_goal": "Erreiche {word}",
-        "word_recent": "Letzte Wörter",
-        "word_input": "Gib ein Wort ein",
-        "word_submit": "Wort spielen",
-        "word_prev": "Vorherige Wörter",
+        "word_input": "Tippe in Hiragana oder wähle ein Wort",
         "word_next": "Weitere Wörter",
-        "word_pass": "Passen"
+        "word_pass": "Passen",
+        "word_prev": "Vorherige Wörter",
+        "word_recent": "Letzte Wörter",
+        "word_starts": "Beginnt mit {letter}",
+        "word_submit": "Wort spielen",
+        "word_topic": "Kategorie · {topic}",
+        "named_turn": "{name} ist am Zug",
+        "match_ended": "Partie beendet",
+        "start_chain": "Wähle das erste Wort",
+        "must_pass": "Keine Wörter übrig. Passen scheidet aus.",
+        "ends_in_n": "Ein Wort auf ん scheidet dich aus.",
+        "last_pass": "{name} passt und scheidet aus.",
+        "last_n": "{name} scheidet mit {word} aus.",
+        "last_word": "{name} spielte {word}.",
+        "remaining": "Noch dabei: {count}",
+        "losing_word": "{word} (Ausscheiden)",
+        "already_used": "Dieses Wort wurde schon gespielt.",
+        "unlisted_word": "Wähle ein Wort aus der Spielliste.",
+        "pass_out": "Passen und ausscheiden"
       }
     },
     "es": {
@@ -1145,6 +1299,10 @@
         "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Elige una palabra japonesa nueva que empiece con el último kana. Una palabra acabada en ん o pasar te elimina. Gana el último jugador."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_turn": "Tu turno",
+        "board_wait": "Esperando a {name}",
+        "board_wins": "Gana {name}",
         "cards": "Cartas: {cards}",
         "pass": "Pasar",
         "pile": "Pila: {cards}",
@@ -1152,19 +1310,28 @@
         "title": "Shiritori",
         "turn": "Turno de {name}",
         "winners": "Gana: {names}",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "word_topic": "Categoría · {topic}",
-        "word_starts": "Empieza por {letter}",
         "word_goal": "Llega a {word}",
-        "word_recent": "Palabras recientes",
-        "word_input": "Escribe una palabra",
-        "word_submit": "Jugar palabra",
-        "word_prev": "Palabras anteriores",
+        "word_input": "Escribe en hiragana o elige una palabra",
         "word_next": "Más palabras",
-        "word_pass": "Pasar"
+        "word_pass": "Pasar",
+        "word_prev": "Palabras anteriores",
+        "word_recent": "Palabras recientes",
+        "word_starts": "Empieza por {letter}",
+        "word_submit": "Jugar palabra",
+        "word_topic": "Categoría · {topic}",
+        "named_turn": "Juega {name}",
+        "match_ended": "Partida terminada",
+        "start_chain": "Elige la primera palabra",
+        "must_pass": "No quedan palabras. Pasa para salir.",
+        "ends_in_n": "Si termina en ん, quedas fuera.",
+        "last_pass": "{name} pasó y queda fuera.",
+        "last_n": "{name} queda fuera con {word}.",
+        "last_word": "{name} jugó {word}.",
+        "remaining": "Siguen: {count}",
+        "losing_word": "{word} (quedas fuera)",
+        "already_used": "Esa palabra ya se usó.",
+        "unlisted_word": "Elige una palabra de la lista del juego.",
+        "pass_out": "Pasar y quedar fuera"
       }
     },
     "fr": {
@@ -1176,6 +1343,10 @@
         "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Choisissez un mot japonais inédit commençant par le dernier kana. Un mot finissant par ん ou passer vous élimine. Le dernier gagne."
       },
       "client_strings": {
+        "board_draw": "Match nul",
+        "board_turn": "À vous de jouer",
+        "board_wait": "En attente de {name}",
+        "board_wins": "{name} gagne",
         "cards": "Cartes : {cards}",
         "pass": "Passer",
         "pile": "Pile : {cards}",
@@ -1183,19 +1354,28 @@
         "title": "Shiritori",
         "turn": "Tour de {name}",
         "winners": "Victoire : {names}",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "word_topic": "Catégorie · {topic}",
-        "word_starts": "Commence par {letter}",
         "word_goal": "Atteignez {word}",
-        "word_recent": "Mots récents",
-        "word_input": "Saisissez un mot",
-        "word_submit": "Jouer le mot",
-        "word_prev": "Mots précédents",
+        "word_input": "Tapez en hiragana ou choisissez un mot",
         "word_next": "Plus de mots",
-        "word_pass": "Passer"
+        "word_pass": "Passer",
+        "word_prev": "Mots précédents",
+        "word_recent": "Mots récents",
+        "word_starts": "Commence par {letter}",
+        "word_submit": "Jouer le mot",
+        "word_topic": "Catégorie · {topic}",
+        "named_turn": "À {name} de jouer",
+        "match_ended": "Partie terminée",
+        "start_chain": "Choisissez le premier mot",
+        "must_pass": "Plus de mots. Passez pour sortir.",
+        "ends_in_n": "Un mot finissant par ん vous élimine.",
+        "last_pass": "{name} a passé et sort.",
+        "last_n": "{name} sort avec {word}.",
+        "last_word": "{name} a joué {word}.",
+        "remaining": "En jeu : {count}",
+        "losing_word": "{word} (élimination)",
+        "already_used": "Ce mot a déjà été joué.",
+        "unlisted_word": "Choisissez un mot de la liste du jeu.",
+        "pass_out": "Passer et sortir"
       }
     },
     "hi": {
@@ -1207,6 +1387,10 @@
         "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "पिछले शब्द के अंतिम काना से शुरू होने वाला नया जापानी शब्द चुनें। ん पर समाप्त शब्द या पास करने पर बाहर होंगे। अंतिम खिलाड़ी जीतता है।"
       },
       "client_strings": {
+        "board_draw": "बराबरी",
+        "board_turn": "आपकी बारी",
+        "board_wait": "{name} की प्रतीक्षा",
+        "board_wins": "{name} की जीत",
         "cards": "पत्ते: {cards}",
         "pass": "पास",
         "pile": "ढेर: {cards}",
@@ -1214,19 +1398,28 @@
         "title": "Shiritori",
         "turn": "{name} की बारी",
         "winners": "विजेता: {names}",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "word_topic": "श्रेणी · {topic}",
-        "word_starts": "{letter} से शुरू",
         "word_goal": "{word} तक पहुँचें",
-        "word_recent": "हाल के शब्द",
-        "word_input": "एक शब्द लिखें",
-        "word_submit": "शब्द खेलें",
-        "word_prev": "पिछले शब्द",
+        "word_input": "हिरागाना में लिखें या शब्द चुनें",
         "word_next": "और शब्द",
-        "word_pass": "पास"
+        "word_pass": "पास",
+        "word_prev": "पिछले शब्द",
+        "word_recent": "हाल के शब्द",
+        "word_starts": "{letter} से शुरू",
+        "word_submit": "शब्द खेलें",
+        "word_topic": "श्रेणी · {topic}",
+        "named_turn": "{name} की बारी",
+        "match_ended": "मैच समाप्त",
+        "start_chain": "पहला शब्द चुनें",
+        "must_pass": "कोई शब्द नहीं बचा। बाहर होने के लिए पास करें।",
+        "ends_in_n": "ん पर खत्म होने वाला शब्द आपको बाहर कर देता है।",
+        "last_pass": "{name} ने पास किया और बाहर हुए।",
+        "last_n": "{name} शब्द {word} से बाहर हुए।",
+        "last_word": "{name} ने {word} खेला।",
+        "remaining": "बाकी खिलाड़ी: {count}",
+        "losing_word": "{word} (बाहर)",
+        "already_used": "यह शब्द पहले खेला जा चुका है।",
+        "unlisted_word": "खेल की सूची से कोई शब्द चुनें।",
+        "pass_out": "पास करें और बाहर हों"
       }
     },
     "pt": {
@@ -1238,6 +1431,10 @@
         "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "Escolhe uma palavra japonesa nova que comece com o último kana. Uma palavra acabada em ん ou passar elimina-te. Vence quem ficar."
       },
       "client_strings": {
+        "board_draw": "Empate",
+        "board_turn": "Sua vez",
+        "board_wait": "Aguardando {name}",
+        "board_wins": "{name} venceu",
         "cards": "Cartas: {cards}",
         "pass": "Passar",
         "pile": "Pilha: {cards}",
@@ -1245,19 +1442,28 @@
         "title": "Shiritori",
         "turn": "Vez de {name}",
         "winners": "Vitória: {names}",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "word_topic": "Categoria · {topic}",
-        "word_starts": "Começa com {letter}",
         "word_goal": "Chegue a {word}",
-        "word_recent": "Palavras recentes",
-        "word_input": "Digite uma palavra",
-        "word_submit": "Jogar palavra",
-        "word_prev": "Palavras anteriores",
+        "word_input": "Digite em hiragana ou escolha uma palavra",
         "word_next": "Mais palavras",
-        "word_pass": "Passar"
+        "word_pass": "Passar",
+        "word_prev": "Palavras anteriores",
+        "word_recent": "Palavras recentes",
+        "word_starts": "Começa com {letter}",
+        "word_submit": "Jogar palavra",
+        "word_topic": "Categoria · {topic}",
+        "named_turn": "{name} joga agora",
+        "match_ended": "Partida encerrada",
+        "start_chain": "Escolha a primeira palavra",
+        "must_pass": "Sem palavras. Passe para sair.",
+        "ends_in_n": "Palavra que termina em ん elimina.",
+        "last_pass": "{name} passou e saiu.",
+        "last_n": "{name} saiu com {word}.",
+        "last_word": "{name} jogou {word}.",
+        "remaining": "Na partida: {count}",
+        "losing_word": "{word} (sair)",
+        "already_used": "Essa palavra já foi usada.",
+        "unlisted_word": "Escolha uma palavra da lista do jogo.",
+        "pass_out": "Passar e sair"
       }
     },
     "zh": {
@@ -1269,6 +1475,10 @@
         "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.": "选一个未用过的日语词，从上个词最后一个假名接起。以 ん 结尾或跳过即出局。最后留下的人获胜。"
       },
       "client_strings": {
+        "board_draw": "平局",
+        "board_turn": "轮到你了",
+        "board_wait": "等待 {name}",
+        "board_wins": "{name} 获胜",
         "cards": "手牌：{cards}",
         "pass": "退出竞拍",
         "pile": "牌堆：{cards}",
@@ -1276,94 +1486,106 @@
         "title": "Shiritori",
         "turn": "轮到 {name}",
         "winners": "获胜：{names}",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "word_topic": "类别 · {topic}",
-        "word_starts": "以 {letter} 开头",
         "word_goal": "到达 {word}",
-        "word_recent": "最近的词",
-        "word_input": "输入一个词",
-        "word_submit": "提交词语",
-        "word_prev": "上一组词",
+        "word_input": "输入平假名或选择一个词",
         "word_next": "更多词语",
-        "word_pass": "跳过"
+        "word_pass": "跳过",
+        "word_prev": "上一组词",
+        "word_recent": "最近的词",
+        "word_starts": "以 {letter} 开头",
+        "word_submit": "提交词语",
+        "word_topic": "类别 · {topic}",
+        "named_turn": "轮到{name}",
+        "match_ended": "对局结束",
+        "start_chain": "选择第一个词",
+        "must_pass": "没有可用词。跳过即出局。",
+        "ends_in_n": "以 ん 结尾的词会让你出局。",
+        "last_pass": "{name}跳过并出局。",
+        "last_n": "{name}因 {word} 出局。",
+        "last_word": "{name}出了 {word}。",
+        "remaining": "剩余玩家：{count}",
+        "losing_word": "{word}（出局）",
+        "already_used": "这个词已经用过了。",
+        "unlisted_word": "请选择游戏词表中的词。",
+        "pass_out": "跳过并出局"
       }
     }
   },
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 620,
-      "height": 436
-    },
     "boards": [
       {
         "id": "main",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 436,
+        "width": 440,
+        "height": 222,
         "color": "#1a3039",
         "line_color": "#1a3039"
       },
       {
         "id": "prompt",
         "kind": "zone",
-        "x": 15,
-        "y": 91,
-        "width": 590,
-        "height": 171,
+        "x": 8,
+        "y": 38,
+        "width": 424,
+        "height": 37,
         "color": "#304952",
         "line_color": "#587680"
-      },
-      {
-        "id": "recent",
-        "kind": "zone",
-        "x": 15,
-        "y": 267,
-        "width": 590,
-        "height": 156,
-        "color": "#284049",
-        "line_color": "#284049"
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
       "letter": {
-        "shape": "rect",
-        "width": 50,
-        "height": 50,
         "color": "#f0cf92",
         "font_size": 30,
-        "text_color": "#202937"
+        "height": 50,
+        "shape": "rect",
+        "text_color": "#202937",
+        "width": 50
       }
     },
     "strings": {
-      "title": "Shiritori",
-      "pass": "Pass",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
-      "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
+      "board_draw": "Draw",
       "board_turn": "Your move",
       "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "word_topic": "Category · {topic}",
-      "word_starts": "Starts with {letter}",
+      "cards": "Cards: {cards}",
+      "pass": "Pass",
+      "pile": "Pile: {cards}",
+      "server_illegal": "Choose a legal move on your turn.",
+      "title": "Shiritori",
+      "turn": "Player {name}'s turn",
+      "winners": "{names} wins",
       "word_goal": "Reach {word}",
-      "word_recent": "Recent words",
-      "word_input": "Type a word",
-      "word_submit": "Play word",
-      "word_prev": "Previous words",
+      "word_input": "Type in hiragana or choose a word",
       "word_next": "More words",
-      "word_pass": "Pass"
+      "word_pass": "Pass",
+      "word_prev": "Previous words",
+      "word_recent": "Recent words",
+      "word_starts": "Starts with {letter}",
+      "word_submit": "Play word",
+      "word_topic": "Category · {topic}",
+      "named_turn": "{name} to play",
+      "match_ended": "Match ended",
+      "start_chain": "Choose the first word",
+      "must_pass": "No words left. Pass to go out.",
+      "ends_in_n": "A word ending in ん puts you out.",
+      "last_pass": "{name} passed and is out.",
+      "last_n": "{name} is out with {word}.",
+      "last_word": "{name} played {word}.",
+      "remaining": "Still in: {count}",
+      "losing_word": "{word} (go out)",
+      "already_used": "That word was already played.",
+      "unlisted_word": "Choose a word from the game’s list.",
+      "pass_out": "Pass and go out"
     },
-    "ui_code": "const BOARD = {\"mode\": \"elimination\"};\nconst WORDS = {\"title\": \"Shiritori\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"word_topic\": \"Category · {topic}\", \"word_starts\": \"Starts with {letter}\", \"word_goal\": \"Reach {word}\", \"word_recent\": \"Recent words\", \"word_input\": \"Type a word\", \"word_submit\": \"Play word\", \"word_prev\": \"Previous words\", \"word_next\": \"More words\", \"word_pass\": \"Pass\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const s = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => s[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const over = view.over || state.status === 'over' || (view.winners && view.winners.length > 0);\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const key = (state.move_count ?? 0) + ':' + view.seat;\n    let draft = active && previous?.key === key ? previous.draft : '';\n    let group = active && previous?.key === key ? previous.group : 0;\n    if (active && event?.type === 'change' && event.id === 'word' && typeof event.value === 'string') {\n      draft = Array.from(event.value.trim()).slice(0, 60).join('');\n      group = 0;\n    }\n    const scene = {labels: [], targets: [], controls: [], pieces: []};\n    const commands = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdc') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: []});\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    label('title', t('title'), 24, 18, 29);\n    label('status', over ? winner != null && winner >= 0 ? t('board_wins', {name: names[winner]}) :\n      t('board_draw') : active ? t('board_turn') : t('board_wait', {name: names[view.seat]}),\n      24, 55, 19, '#b2e2d0');\n    if (view.topic) label('subject', t('word_topic', {topic: view.topic}), 26, 103, 19, '#efd19a');\n    if (view.letter) label('initial', t('word_starts', {letter: view.letter}), 26, 130, 19);\n    const glyphs = Array.from(view.letters || view.word || '');\n    glyphs.forEach((letter, i) => piece('letter_' + i, 'letter', 47 + i * 65, 161, letter));\n    if (BOARD.mode === 'ladder') label('target', t('word_goal', {word: 'WARM'}), 25, 103, 19, '#efd19a');\n    if (Array.isArray(view.scores)) view.scores.forEach((score, seat) =>\n      label('score_' + seat, names[seat] + ' · ' + score, 25 + seat % 2 * 290, 209 + Math.floor(seat / 2) * 24, 16));\n    if (Array.isArray(view.alive)) {\n      view.alive.forEach((seat, i) => label('seat_' + i, names[seat], 25 + i % 3 * 195,\n        179 + Math.floor(i / 3) * 24, 16, '#b2e2d0'));\n    }\n    const recent = (view.claims || view.used || []).slice(-5);\n    if (recent.length) {\n      label('recent', t('word_recent'), 25, 280, 19, '#efd19a');\n      recent.forEach((item, i) => label('recent_' + i, typeof item === 'string' ? item :\n        t('claim_line', {name: names[item.seat], word: item.word, points: item.points}),\n        29, 310 + 23 * i, 17));\n    }\n    if (active) {\n      const normalize = value => value.normalize('NFC').toLowerCase();\n      const options = view.options || [];\n      const shown = draft ? options.filter(option => normalize(option).startsWith(normalize(draft))) : options;\n      const entered = options.find(option => normalize(option) === normalize(draft));\n      const count = Math.max(1, Math.ceil(shown.length / 8));\n      if (event?.type === 'tap' && event.id === 'word_prev') group = Math.max(0, group - 1);\n      if (event?.type === 'tap' && event.id === 'word_next') group = Math.min(count - 1, group + 1);\n      scene.controls.push({id: 'word', kind: 'text', label: t('word_input'), value: draft});\n      if (entered || (BOARD.mode === 'anagrams' && draft)) {\n        button('word_submit', t('word_submit'), {word: entered ?? draft.toUpperCase()});\n      }\n      for (const [i, word] of shown.slice(group * 8, (group + 1) * 8).entries()) {\n        button('suggestion_' + i, word, {word});\n      }\n      if (group > 0) button('word_prev', t('word_prev'));\n      if (group + 1 < count) button('word_next', t('word_next'));\n      if (BOARD.mode !== 'ladder') button('word_pass', t('word_pass'), {pass: true});\n    }\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, draft, group}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\n  \"board_draw\": \"Draw\",\n  \"board_turn\": \"Your move\",\n  \"board_wait\": \"Waiting for {name}\",\n  \"board_wins\": \"{name} wins\",\n  \"cards\": \"Cards: {cards}\",\n  \"pass\": \"Pass\",\n  \"pile\": \"Pile: {cards}\",\n  \"server_illegal\": \"Choose a legal move on your turn.\",\n  \"title\": \"Shiritori\",\n  \"turn\": \"Player {name}'s turn\",\n  \"winners\": \"{names} wins\",\n  \"word_goal\": \"Reach {word}\",\n  \"word_input\": \"Type in hiragana or choose a word\",\n  \"word_next\": \"More words\",\n  \"word_pass\": \"Pass\",\n  \"word_prev\": \"Previous words\",\n  \"word_recent\": \"Recent words\",\n  \"word_starts\": \"Starts with {letter}\",\n  \"word_submit\": \"Play word\",\n  \"word_topic\": \"Category · {topic}\",\n  \"named_turn\": \"{name} to play\",\n  \"match_ended\": \"Match ended\",\n  \"start_chain\": \"Choose the first word\",\n  \"must_pass\": \"No words left. Pass to go out.\",\n  \"ends_in_n\": \"A word ending in ん puts you out.\",\n  \"last_pass\": \"{name} passed and is out.\",\n  \"last_n\": \"{name} is out with {word}.\",\n  \"last_word\": \"{name} played {word}.\",\n  \"remaining\": \"Still in: {count}\",\n  \"losing_word\": \"{word} (go out)\",\n  \"already_used\": \"That word was already played.\",\n  \"unlisted_word\": \"Choose a word from the game’s list.\",\n  \"pass_out\": \"Pass and go out\"\n};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const playerName = seat => {\n      const name = state.players.find(player => player.player_index === seat)?.name ?? String(seat + 1);\n      const chars = Array.from(name);\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : name;\n    };\n    const winner = view.winners[0];\n    const over = state.status === 'over' || winner !== undefined;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const key = (state.move_count ?? 0) + ':' + view.seat;\n    let draft = active && previous?.key === key ? previous.draft : '';\n    let page = active && previous?.key === key ? previous.page : 0;\n    if (active && event?.type === 'change' && event.id === 'word' && typeof event.value === 'string') {\n      draft = Array.from(event.value.trim().normalize('NFC')).slice(0, 60).join('');\n    }\n\n    const scene = {labels: [], targets: [], controls: [], pieces: []};\n    const commands = new Map();\n    const label = (id, text, y, font_size, color = '#fbefdc') =>\n      scene.labels.push({id, text, x: 16, y, font_size, color});\n    const button = (id, text, move) => {\n      scene.controls.push({id, label: text, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n\n    const status = over ? winner === undefined ? t('match_ended') : t('board_wins', {name: playerName(winner)}) :\n      t('named_turn', {name: playerName(view.seat)});\n    label('status', status, 10, 23, '#b2e2d0');\n    if (!over) {\n      const prompt = view.options.length === 0 ? t('must_pass') :\n        view.letter ? t('word_starts', {letter: view.letter}) : t('start_chain');\n      label('prompt', prompt, 43, 23);\n    }\n\n    const last = view.lastAction;\n    if (last) {\n      const detail = last.word === undefined ? 'last_pass' : last.word.endsWith('ん') ? 'last_n' : 'last_word';\n      label('last_action', t(detail, {name: playerName(last.seat), word: last.word}), 82, 18, '#fbd79c');\n    } else if (!over) {\n      label('hint', t('ends_in_n'), 82, 18, '#fbd79c');\n    }\n    label('remaining', t('remaining', {count: view.alive.length}), 110, 17, '#b2e2d0');\n    if (view.used.length) {\n      label('recent', t('word_recent'), 140, 16, '#b2e2d0');\n      label('chain', view.used.slice(-4).join(' · '), 162, 21);\n    }\n\n    if (active) {\n      const options = view.options.map((word, index) => ({word, index}));\n      options.sort((a, b) => Number(a.word.endsWith('ん')) - Number(b.word.endsWith('ん')));\n      const pageSize = 8;\n      const pageCount = Math.ceil(options.length / pageSize);\n      if (event?.type === 'tap' && event.id === 'word_prev') page = Math.max(0, page - 1);\n      if (event?.type === 'tap' && event.id === 'word_next') page = Math.min(pageCount - 1, page + 1);\n      if (options.length) {\n        scene.controls.push({id: 'word', kind: 'text', label: t('word_input'), value: draft});\n        if (options.some(option => option.word === draft)) {\n          button('word_submit', draft.endsWith('ん') ? t('losing_word', {word: draft}) : t('word_submit'), {word: draft});\n        } else if (draft) {\n          const reason = view.used.includes(draft) ? 'already_used' :\n            view.letter && !draft.startsWith(view.letter) ? 'word_starts' : 'unlisted_word';\n          label('entry_feedback', t(reason, {letter: view.letter}), 194, 17, '#fbd79c');\n        }\n      }\n      for (const {word, index} of options.slice(page * pageSize, (page + 1) * pageSize)) {\n        button('word_' + index, word.endsWith('ん') ? t('losing_word', {word}) : word, {word});\n      }\n      if (page > 0) button('word_prev', t('word_prev'));\n      if (page + 1 < pageCount) button('word_next', t('word_next'));\n      button('word_pass', t('pass_out'), {pass: true});\n    }\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, draft, page}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 440,
+      "height": 222
+    }
   },
   "game_addition_request_id_and_secret": "unpublished-example-shiritori"
 }
