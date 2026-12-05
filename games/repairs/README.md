@@ -11750,3 +11750,12 @@ latest trick winner. The last trick stays on the table at the end of the deal.
 BuildPlay uses the compulsory opening deal for three to five players, with
 ace-high ranks, one blind swap, and a draw when the highest trick count is
 shared. [David Parlett’s Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=185).
+
+### Connect Four v11 fall timing
+
+Export the presentation code from
+[pinned v10](https://buildplay.fun/games/e299b14e-480d-44f3-8132-74282a46cebc/versions/10)
+as `ui.js` with LF endings and a final newline. Apply
+[connect-four-v10-fall-timing.patch](connect-four-v10-fall-timing.patch)
+with `patch -p1`. The drop path keeps its original endpoints and adjusts the
+duration for each row according to the distance the disc falls.
