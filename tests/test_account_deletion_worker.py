@@ -70,6 +70,7 @@ def test_maintenance_routes_share_the_serving_store_and_require_automation_auth(
     from game_platform.tests.helpers import Api
 
     with_store = query_store("maintenance_routes")
+    monkeypatch.setattr(with_store, "health", lambda: None)
     platform = Api(store=with_store).platform
     client = TestClient(create_app(platform, debug_tools=False, master_password="maintenance-test"))
     calls = []
