@@ -13272,3 +13272,22 @@ direction and points, and the match result. The rules offer no moves after
 the match ends.
 [KOSMOS product page](https://www.kosmos.de/products/keltis) ·
 [KOSMOS original rulebook](https://brettspiele-report.de/images/keltis/Spielregel_Keltis.pdf)
+
+### Doppelkopf v2
+
+Export [pinned v1](https://buildplay.fun/games/a3628672-4987-4257-af67-d3d238ab3e65/versions/1).
+Use `server_code` as `server.js`, `declarative_ui.ui_code` as `ui.js`,
+and the rest of `declarative_ui` as `presentation.json`. Use the seven
+submitted locales as `translations.json` and export `game_logic_rules`
+and `game_ui_rules` as `rules.txt` and `ui-instructions.txt`. Take
+`unit-tests.json` from the [v1 authoring package](../declarative/doppelkopf.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](doppelkopf-v1-trump-and-table.patch) with `patch -p1 --fuzz=0`.
+
+Both heart tens count as trump when following and when deciding the winner.
+The compact table centers legal touch targets over the cards and shows the
+active seat, led suit or trump, last trick and final team scores. BuildPlay
+keeps one 48-card deal, private teams based on the club queens, a silent solo
+for the holder of both queens, and Kontra winning at 120–120. See
+[the DDV tournament rulebook](https://doko-verband.de/wp-content/uploads/2026/04/Turnierspielregeln-Stand-2026-02-21.pdf),
+sections 2.3–2.4, 4.4, 5.2–5.3 and 7.1.
