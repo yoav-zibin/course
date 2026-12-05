@@ -1286,7 +1286,7 @@ export class PortalStore {
       }
       const result = await deleteMatchesBulk(targets.filter(({match})=>!handled.has(match.id)), {
         deleteLocal:id=>{guard();return this.deleteSinglePlayer(id);},
-        leaveMatch:id=>{guard();return this.leaveMatch(id);},
+        leaveMatch:id=>{guard();return this.leaveMatch(id,true);},
       }, done=>{guard();this.patch({matchDeletion:{...progress,done:serverProcessed+done}});});
       guard();
       const deleted = serverDeleted + result.deletedIds.length;
@@ -1299,7 +1299,7 @@ export class PortalStore {
       throw error;
     }
   }
-  async leaveMatch(id?: string) {
+  async leaveMatch(id?: string, bulk = false) {
     const guard = this.capture();
     if (id && (this.data.queues[id]?.length || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
     let match: Match | null | undefined;
@@ -1321,7 +1321,19 @@ export class PortalStore {
       return;
     }
     let result: any;
-    try { result = await this.requestMatchAction(match,waiting ? 'leave' : 'playerLeft'); }
+    try {
+      if (bulk && match.status === 'ongoing') {
+        if (match.token_pot !== 0) throw new Error(copyText('Preview leaving'));
+        // The bulk dialog already confirms leaving free matches. The server
+        // still needs a current preview before it will release the seat.
+        await this.request('POST', `/matches/${encodeURIComponent(match.id)}/maybeLeave`);
+        guard();
+        if (this.data.queues[match.id]?.length || this.data.conflicts[match.id]) {
+          throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
+        }
+      }
+      result = await this.requestMatchAction(match,waiting ? 'leave' : 'playerLeft');
+    }
     catch (error) { guard(); if (isMatchNotFound(error)) { await this.purgeMissingMatch(match.id); return; } throw error; }
     guard();
     // A guest can rejoin this lobby later, so the server's membership list

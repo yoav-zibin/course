@@ -33,6 +33,7 @@ async function fixture() {
   // Server-side truth the test can change mid-flight: `registry` holds the
   // matches the server still has; losing one is what makes its id "gone".
   const registry=new Map<string,Match>(),gone=new Set<string>(),deleteStatus=new Map<string,number>(),bulkStale=new Set<string>(),calls:string[]=[];
+  const leavePreviews=new Set<string>();
   globalThis.fetch=(async(input:string|URL|Request,init:RequestInit={})=>{
     const url=new URL(String(input)),method=init.method||'GET';calls.push(method+' '+url.pathname);
     let value:any=[],status=200;
@@ -49,6 +50,16 @@ async function fixture() {
         if(gone.has(target.id)||bulkStale.has(target.id))return {id:target.id,removed:false,hide_permanently:false};
         registry.delete(target.id);return {id:target.id,removed:true,hide_permanently:true};
       });
+    }
+    else if(method==='POST'&&url.pathname.endsWith('/maybeLeave')){
+      const matchId=url.pathname.split('/')[2];
+      leavePreviews.add(matchId);
+      value=registry.get(matchId);
+    }
+    else if(method==='POST'&&url.pathname.endsWith('/playerLeft')){
+      const matchId=url.pathname.split('/')[2];
+      if(leavePreviews.delete(matchId)){value=registry.get(matchId);registry.delete(matchId);}
+      else{status=409;value={detail:'preview it with maybeLeave first'};}
     }
     else if(id&&method==='GET'){const match=registry.get(id);if(match&&!gone.has(id))value=match;else{status=404;value={detail:'match not found'};}}
     else if(id&&method==='DELETE'){
@@ -160,5 +171,23 @@ test('a bulk delete still fails a match that exists but could not be removed',as
     const deletion=f.store.getSnapshot().matchDeletion;
     assert.equal(deletion?.deleted,0);assert.equal(deletion?.failures,1);
     assert.ok(f.store.getSnapshot().myMatches.some(match=>match.id==='stale-bulk'));
+  }finally{f.restore();}
+});
+
+test('bulk removal previews a free ongoing match and leaves a staked match for individual review',async()=>{
+  const f=await fixture();
+  try{
+    const free={...cloudMatch('free'),status:'ongoing',token_pot:0};
+    const paid={...cloudMatch('paid'),status:'ongoing',token_pot:10};
+    f.registry.set(free.id,free);
+    f.registry.set(paid.id,paid);
+    await f.bootstrap();
+    await f.store.actions.deleteSelectedMatches([free,paid].map(match=>({match,local:false})));
+    assert.deepEqual(f.calls.filter(call=>/^POST \/matches\/(free|paid)\//.test(call)),[
+      'POST /matches/free/maybeLeave','POST /matches/free/playerLeft',
+    ]);
+    assert.equal(f.store.getSnapshot().matchDeletion?.deleted,1);
+    assert.equal(f.store.getSnapshot().matchDeletion?.failures,1);
+    assert.ok(f.registry.has(paid.id));
   }finally{f.restore();}
 });
