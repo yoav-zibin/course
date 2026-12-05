@@ -12,7 +12,9 @@ from game_platform.declarative_ui import verify_example_presentations
 from game_platform.game_logic import GameLogic
 from game_platform.game_traces import RESOLUTIONS
 from game_platform.public_game_state import uses_public_rules_state
-from game_platform.tools.publish_declarative_games import play_trace, publication_configurations
+from game_platform.tools.publish_declarative_games import (
+    offered_events, play_trace, publication_configurations, scene_event,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = ROOT / 'games/public-view-migration.json'
@@ -62,8 +64,20 @@ def build_candidate(entry):
     return GameImport.model_construct(**result, allowed_player_counts=game['allowed_player_counts'])
 
 
+def patchwork_event(ui, message, frame, move):
+    """Use the offered advance action when no patch has been selected."""
+    advance = {'type': 'tap', 'id': 'advance'}
+    if advance in offered_events(frame['scene']):
+        advanced = ui.reduce({'type': 'ui_event', 'event': advance, 'state_changed': message},
+                             frame.get('local_state'))
+        if advanced.get('make_move') == {'advance': True}:
+            return advanced
+    return scene_event(ui, message, frame, move)
+
+
 def generate_sessions(body):
     sessions = []
+    find_event = patchwork_event if body.name == 'Patchwork' else scene_event
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
         observation = None
         failure = None
@@ -73,7 +87,7 @@ def generate_sessions(body):
                     body, seed=903 + i + 1009 * attempt, mode=mode, human_seat=seat,
                     num_players=count, stop_after_human_move=seat is not None,
                     move_function='computerMove' if attempt == 0 else 'randomMove',
-                    alternate_ui_moves=attempt > 0,
+                    alternate_ui_moves=attempt > 0, find_event=find_event,
                 )
             except ValueError as exc:
                 failure = exc
