@@ -483,6 +483,9 @@ class QueryStore:
         row = self.raw_get(self.ref("matches", match_id))
         return bool(row and row.get("tombstone"))
 
+    def has_funnel_marker(self, marker):
+        return self._registered_key_exists("funnel_totals", marker)
+
     def get_analytics(self, kind, identity):
         analytics_query(kind)
         return copy.deepcopy(self.raw_get(self.ref(kind, identity)))
@@ -1851,6 +1854,22 @@ class QueryStore:
     def list_invites(self, *, created_by_user_id=None, match_id=None):
         if created_by_user_id is not None and match_id is None:
             return self.list_user_entities("invites", created_by_user_id)
+        if match_id is not None and getattr(self.client, "ram_first", False):
+            with self.atomic():
+                collection = self.collection("invites")
+                keys = self.client.invite_keys_for_match(collection.id, match_id)
+                filters = [("match_id", "==", match_id)]
+                if created_by_user_id is not None:
+                    filters.append(("created_by_user_id", "==", created_by_user_id))
+                eligible = []
+                for offset in range(0, len(keys), 100):
+                    refs = [collection.document(key) for key in keys[offset:offset + 100]]
+                    eligible.extend(
+                        _CachedSnapshot(ref, row)
+                        for ref, row in zip(refs, self._get_all(refs))
+                        if row and all(row.get(field) == value for field, _, value in filters)
+                    )
+                return self._collect("invites", filters, eligible)
         return self._list_all(
             "invites",
             [

@@ -57,8 +57,10 @@ class WriteBackFirestore:
         self._dirty = {}
         self._complete_keys = {}
         self._complete_documents = {}
-        self._push_queries = OrderedDict()
-        self._push_collections = set()
+        self._portal_queries = OrderedDict()
+        self._portal_query_kinds = {}
+        self._invite_matches = {}
+        self._invites_by_match = {}
         self._pending_bytes = 0
         self._active = set()
         self._transactions = threading.local()
@@ -84,12 +86,14 @@ class WriteBackFirestore:
             "invites", "invite_expirations", "matches", "account_deletion_fences",
             "match_deletion_fences", "requests", "jobs", "outbox", "token_ledger_pending",
             "invite_history", "funnel_events", "funnel_totals", "push_subscriptions",
-            "game_popularity", "matchmaking",
+            "game_popularity", "matchmaking", "cleanup", "users", "recruitment_nodes",
+            "experiments", "experiment_assignments", "experiment_events",
         ):
-            fields = ["tombstone"] if kind == "invites" else ["__name__"]
+            fields = ["tombstone", "match_id"] if kind == "invites" else ["__name__"]
             self._load_keys(f"{namespace}_{kind}", fields)
         self._load_keys(retired_matches_path, ["__name__"])
-        self._push_collections.add(f"{namespace}_push_subscriptions")
+        for kind in ("push_subscriptions", "experiments", "experiment_events"):
+            self._portal_query_kinds[f"{namespace}_{kind}"] = kind
         self._complete_documents[counters] = {
             row.id: row.to_dict()
             for row in self.native.collection(counters).stream(**self._rpc)
@@ -101,11 +105,37 @@ class WriteBackFirestore:
         query = page
         while True:
             rows = list(query.stream(**self._rpc))
-            keys.update((row.id, not (row.to_dict() or {}).get("tombstone")) for row in rows)
+            for row in rows:
+                data = row.to_dict() or {}
+                keys[row.id] = not data.get("tombstone")
+                if path.endswith("_invites") and keys[row.id]:
+                    self._update_invite_match(path, row.id, data.get("match_id"))
             if len(rows) < 1000:
                 break
             query = page.start_after({"__name__": rows[-1].reference})
         self._complete_keys[path] = keys
+
+    def _update_invite_match(self, collection, invite, match_id):
+        old_match = self._invite_matches.pop((collection, invite), None)
+        if old_match is not None:
+            old_key = (collection, old_match)
+            old_invites = self._invites_by_match[old_key]
+            old_invites.discard(invite)
+            if not old_invites:
+                del self._invites_by_match[old_key]
+        if match_id is not None:
+            self._invite_matches[collection, invite] = match_id
+            self._invites_by_match.setdefault((collection, match_id), set()).add(invite)
+
+    def invite_keys_for_match(self, collection, match_id):
+        transaction = self._current_transaction()
+
+        def lookup():
+            if transaction is not None:
+                transaction.queries.add(collection)
+            return sorted(self._invites_by_match.get((collection, match_id), ()))
+
+        return self._run(lookup)
 
     def _key_exists(self, ref, transaction):
         path = ref.path
@@ -240,6 +270,18 @@ class WriteBackFirestore:
                 other.changed = True
         self._pending_bytes += size
         self._pending.append(item)
+        invalidated = set()
+        for path, (_, value) in writes.items():
+            collection = path.rsplit("/", 1)[0]
+            kind = self._portal_query_kinds.get(collection)
+            if kind == "experiment_events":
+                previous = self._cached(path)
+                if previous is _MISS or any(
+                    record and record.get("kind") == "signup" for record in (previous, value)
+                ):
+                    invalidated.add(collection)
+            elif kind is not None:
+                invalidated.add(collection)
         self._dirty.update(dict.fromkeys(writes, item))
         for path, (_, value) in writes.items():
             collection, name = path.rsplit("/", 1)
@@ -249,14 +291,18 @@ class WriteBackFirestore:
                     keys.pop(name, None)
                 else:
                     keys[name] = not (collection.endswith("_invites") and value.get("tombstone"))
+            if collection.endswith("_invites"):
+                self._update_invite_match(collection, name, (value or {}).get("match_id"))
             if collection in self._complete_documents:
                 documents = self._complete_documents[collection]
                 if value is None:
                     documents.pop(name, None)
                 else:
                     documents[name] = value
-        if collections & self._push_collections:
-            self._push_queries.clear()
+        if invalidated:
+            for key in list(self._portal_queries):
+                if key[0] in invalidated:
+                    del self._portal_queries[key]
         self._flush_queue.put(item)
 
     def _wait_for(self, pending):
@@ -275,19 +321,21 @@ class WriteBackFirestore:
         collection_path = query.collection_path
         if transaction is not None:
             transaction.queries.add(collection_path)
-        filters = query.spec.filters
-        if (collection_path in self._push_collections and len(filters) == 1
-                and filters[0].field_path == "user_id" and _operator(filters[0]) == "=="
-                and isinstance(filters[0].value, str)):
-            spec = query.spec
-            key = (collection_path, filters[0].value, spec.orders, spec.limit, spec.after)
-            if key not in self._push_queries:
-                self._push_queries[key] = self._query_remote(query)
-                if len(self._push_queries) > 4096:
-                    self._push_queries.popitem(last=False)
-            self._push_queries.move_to_end(key)
-            return self._push_queries[key]
-        return self._query_remote(query)
+        spec = query.spec
+        kind = self._portal_query_kinds.get(collection_path)
+        if kind is None or kind == "experiment_events" and not any(
+            f.field_path == "kind" and _operator(f) == "==" and f.value == "signup"
+            for f in spec.filters
+        ):
+            return self._query_remote(query)
+        filters = tuple((f.field_path, _operator(f), _key(f.value)) for f in spec.filters)
+        key = (collection_path, filters, spec.orders, spec.limit, spec.after)
+        if key not in self._portal_queries:
+            self._portal_queries[key] = self._query_remote(query)
+            if len(self._portal_queries) > 4096:
+                self._portal_queries.popitem(last=False)
+        self._portal_queries.move_to_end(key)
+        return self._portal_queries[key]
 
     def _query_remote(self, query):
         collection_path = query.collection_path

@@ -83,6 +83,9 @@ def _count_event(store, event):
         scopes.add((None, match))
     if owner and match:
         scopes.add((owner, match))
+    has_marker = getattr(store, "has_funnel_marker", None)
+    if has_marker is None:
+        has_marker = lambda marker: store.get_analytics("funnel_totals", marker) is not None
     for owner_id, match_id in sorted(scopes, key=str):
         identity = _scope_id(owner_id, match_id)
         total = store.get_analytics("funnel_totals", identity) or {
@@ -99,7 +102,7 @@ def _count_event(store, event):
             for actor in sorted(actors):
                 source = json.dumps([identity, stage, dimension, actor], separators=(",", ":"))
                 marker = "distinct:" + hashlib.sha256(source.encode()).hexdigest()
-                if store.get_analytics("funnel_totals", marker) is None:
+                if not has_marker(marker):
                     store.put_analytics("funnel_totals", marker, {"id": marker, "seen": True})
                     total[dimension][stage] = total[dimension].get(stage, 0) + 1
         store.put_analytics("funnel_totals", identity, total)
