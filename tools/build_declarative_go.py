@@ -11,7 +11,6 @@ PACKAGES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 SIZES = (9, 13, 19)
 LOCALES = ('en', 'es', 'fr', 'de', 'pt', 'zh', 'hi', 'ar')
 TEXT = json.loads((PACKAGES / 'locales' / 'go.json').read_text())
-GUIDED_SIZES = (9, 13)
 
 
 def object_schema(**properties):
@@ -105,22 +104,27 @@ def presentation(size, strings):
                    + (PACKAGES / 'go.ui.js').read_text(),
     }
 
-    if size in GUIDED_SIZES:
-        spec['viewport']['height'] = 873
-        spec['boards'][-1]['height'] = 77
-        spec['ui_code'] += '\n' + (PACKAGES / 'go_9.ui.js').read_text()
-        spec['assets'].update(
-            black_hint=svg_asset('<circle cx="24" cy="24" r="5.5" fill="none" stroke="#302219" stroke-width="2.4"/>'),
-            white_hint=svg_asset('<circle cx="24" cy="24" r="5.5" fill="#fff6e7" stroke="#302219" stroke-width="2.4"/>'),
-            mark_hint=svg_asset('<circle cx="24" cy="24" r="20" fill="none" stroke="#28545c" stroke-width="3"/>'),
-            last_ring=svg_asset('<circle cx="24" cy="24" r="15" fill="none" stroke="#231d19" stroke-width="6"/>'
-                                '<circle cx="24" cy="24" r="15" fill="none" stroke="#ffe09a" stroke-width="3"/>'),
-        )
-        spec['piece_types'].update(
-            last_ring={'shape': 'image', 'width': step * 0.56, 'height': step * 0.56, 'asset': 'last_ring'},
-            black_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#231d19'},
-            white_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#fff6e7'},
-        )
+    spec['viewport']['height'] = 873
+    spec['boards'][-1]['height'] = 77
+    spec['ui_code'] += '\n' + (PACKAGES / 'go_9.ui.js').read_text()
+    spec['assets'].update(
+        black_hint=svg_asset('<circle cx="24" cy="24" r="5.5" fill="none" stroke="#302219" stroke-width="2.4"/>'),
+        white_hint=svg_asset('<circle cx="24" cy="24" r="5.5" fill="#fff6e7" stroke="#302219" stroke-width="2.4"/>'),
+        mark_hint=svg_asset('<circle cx="24" cy="24" r="20" fill="none" stroke="#28545c" stroke-width="3"/>'),
+        last_ring=svg_asset('<circle cx="24" cy="24" r="15" fill="none" stroke="#231d19" stroke-width="6"/>'
+                            '<circle cx="24" cy="24" r="15" fill="none" stroke="#ffe09a" stroke-width="3"/>'),
+    )
+    spec['piece_types'].update(
+        last_ring={'shape': 'image', 'width': step * 0.56, 'height': step * 0.56, 'asset': 'last_ring'},
+        black_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#231d19'},
+        white_area_square={'shape': 'rect', 'width': 17, 'height': 17, 'color': '#fff6e7'},
+    )
+    if size == 19:
+        spec['ui_code'] += '\n' + (PACKAGES / 'go_19.ui.js').read_text()
+        spec['assets']['black_hint'] = svg_asset(
+            '<circle cx="24" cy="24" r="8" fill="#e5b577" stroke="#302219" stroke-width="3"/>')
+        spec['assets']['white_hint'] = svg_asset(
+            '<circle cx="24" cy="24" r="8" fill="#fff6e7" stroke="#302219" stroke-width="3"/>')
     if size == 13:
         spec['ui_code'] += '\n' + (PACKAGES / 'go_13.ui.js').read_text()
     return spec
@@ -195,8 +199,7 @@ def examples(size, logic):
 
 def package(size):
     text = dict(TEXT)
-    if size in GUIDED_SIZES:
-        text.update(json.loads((PACKAGES / 'locales' / 'go_9.json').read_text()))
+    text.update(json.loads((PACKAGES / 'locales' / 'go_9.json').read_text()))
     translations = []
     for i in range(len(LOCALES)):
         row = {key: values[i].replace('{size}', str(size)) for key, values in text.items()}
@@ -213,9 +216,8 @@ def package(size):
             rules: translation['game_logic_rules'], instructions: translation['game_ui_rules']
         }
     server_code = f'const GO_SIZE = {size};\n' + (PACKAGES / 'go.server.js').read_text()
-    if size in GUIDED_SIZES:
-        server_code += '\n' + (PACKAGES / 'go_9.computer.js').read_text()
-    if size == 13:
+    server_code += '\n' + (PACKAGES / 'go_9.computer.js').read_text()
+    if size in (13, 19):
         server_code = report_outcome(server_code, 'winner')
     contracts = schemas(size)
     cases = list(examples(size, GameLogic(server_code, game_schemas=contracts)))
