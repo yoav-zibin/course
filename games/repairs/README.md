@@ -1212,6 +1212,8 @@ platform's seeded shuffle.
 
 - **Boggle v6.** Export [version 5](https://buildplay.fun/games/7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae/versions/5) as `server.js`, `ui.js`.
   Apply [boggle-v5-player-repair.patch](boggle-v5-player-repair.patch). Accept verified dictionary entries in both validation lists.
+- **Boggle v7.** Export `server_code` from [pinned v6](https://buildplay.fun/games/7ef83fe8-54d9-4e5b-aedc-3a22ea3a7bae/versions/6) as `server.js`.
+  Apply [the letter-grid repair](boggle-v6-shuffle.patch) with `patch -p1 --fuzz=0`. The match random stream selects and shuffles the letters.
 
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
