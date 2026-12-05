@@ -13865,3 +13865,7 @@ runs out. The board marks legal tiles and destinations, prompts for a chain
 when founding, displays the share market and holdings, and shows the latest
 action and final wealth.
 [Renegade Game Studios rulebook](https://renegadegamestudios.com/content/File%20Storage%20for%20site/Rulebooks/Acquire/Acquire_RGS_Rulebook_WEB.pdf)
+
+For v3, export `ui.js` from [pinned v2](https://buildplay.fun/games/670ba042-5a03-4459-b594-09fccd4c9804/versions/2)
+and apply [the v2 repair](acquire-v2.patch). Only the legal placement targets
+offer a tap action on the board and in the hand.

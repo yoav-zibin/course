@@ -22,7 +22,7 @@ const gameUI = {
       scene.labels.push({id, text, x, y, font_size, color});
     };
     const piece = (id, type, position, text, aria_label, selected = false) => {
-      scene.pieces.push({id, type, board: 'main', position, text, aria_label, selected});
+      scene.pieces.push({id, type, board: 'main', position, text, aria_label, selected, actions: []});
     };
     const target = (id, position, aria_label, color) => {
       scene.targets.push({id, board: 'main', position, aria_label, color,
