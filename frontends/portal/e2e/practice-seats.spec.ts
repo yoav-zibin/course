@@ -343,3 +343,30 @@ for(const portable of [false,true])test(`Play again from a finished cloud comput
   expect(retained).toMatchObject({id:originalId,status:'over',players:original.players});
   await page.screenshot({path:info.outputPath('cloud-computer-play-again.png'),fullPage:true});
 });
+
+for(const version of [10,12])test('measure local human and computer artwork movement v'+version,async({page})=>{
+  const pkg=JSON.parse(require('fs').readFileSync('/tmp/public-package-'+version+'.json','utf8'));
+  await randomSeat(page,0);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.route(url=>url.pathname==='/games/'+pkg.id||url.pathname.startsWith('/games/'+pkg.id+'/versions/'),route=>route.fulfill({json:pkg}));
+  await page.goto('/portal#game='+pkg.id);
+  await page.getByTestId('play-computer').getByRole('button').click();
+  const action=page.getByRole('button',{name:'Drop player 1 disc in column 1',exact:true});
+  await expect(action).toBeVisible();
+  await page.evaluate(()=>{
+    const ys:Record<string,number[]>={};
+    (window as any).__pieceCoordinates=ys;
+    new MutationObserver(()=>{
+      for(const node of document.querySelectorAll('g[aria-label]')){
+        const name=node.getAttribute('aria-label')||'';
+        if(!name.startsWith('Last disc of player'))continue;
+        const match=/translate\(([-\d.e]+)[ ,]+([-\d.e]+)\)/.exec(node.getAttribute('transform')||'');
+        if(match){const list=ys[name]??=[];const y=Number(match[2]);if(y!==list.at(-1))list.push(y);}
+      }
+    }).observe(document.body,{subtree:true,childList:true,attributes:true});
+  });
+  await action.click();
+  await expect.poll(()=>page.evaluate(()=>Object.keys((window as any).__pieceCoordinates).length),{timeout:20000}).toBeGreaterThanOrEqual(2);
+  await expect.poll(()=>page.evaluate(()=>Object.values((window as any).__pieceCoordinates as Record<string,number[]>).map(ys=>ys.length).every(n=>n>3)),{timeout:3000}).toBe(true);
+  console.log('Distinct vertical positions',await page.evaluate(()=>Object.fromEntries(Object.entries((window as any).__pieceCoordinates as Record<string,number[]>).map(([k,v])=>[k,[v.length,Math.min(...v),Math.max(...v)]]))));
+});

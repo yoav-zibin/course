@@ -30,4 +30,5 @@ jobs:
           pip install -r requirements.txt
           npm ci
           npx playwright install --with-deps webkit
-          npx playwright test -c frontends/portal/diagnostic.config.ts move-animations.spec.ts --grep "the destination supplies its identity" --retries 0
+          for v in 10 12; do curl -fsS --retry 3 https://buildplay.fun/games/e299b14e-480d-44f3-8132-74282a46cebc/versions/$v -o /tmp/public-package-$v.json; done
+          npx playwright test -c frontends/portal/diagnostic.config.ts practice-seats.spec.ts --grep "measure local human and computer artwork" --retries 0
