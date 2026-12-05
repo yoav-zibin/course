@@ -30,6 +30,21 @@ function amount(value:number,locale:string,compact=false){
   catch{return String(value);}
 }
 
+type NavigationProps={
+  gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;selected?:'games'|'matches';narrow?:boolean;
+};
+
+export function PortalNavigation({gamesLabel,matchesLabel,onGames,onMatches,selected,narrow=false}:NavigationProps){
+  return <View style={[s.navigation,narrow&&{gap:3}]}>{[
+      {key:'games',label:gamesLabel,onPress:onGames},{key:'matches',label:matchesLabel,onPress:onMatches},
+    ].map(link=><Pressable key={link.key} testID={`header-${link.key}`} accessibilityRole="button" accessibilityLabel={link.label} accessibilityState={{selected:selected===link.key}} {...(Platform.OS==='web'&&selected===link.key?{'aria-current':'page' as const}:{})}
+      onPress={()=>{recordDiagnosticEvent('press',{label:link.label});link.onPress();}}
+      style={({pressed,focused}:any)=>[s.navButton,link.key==='games'&&s.homeButton,narrow&&s.smallNavButton,selected===link.key&&s.selected,pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2}]}>
+      <Text numberOfLines={1} style={[s.navText,narrow&&s.smallNavText,selected===link.key&&{color:colors.accent}]}>{link.label}</Text>
+      {link.key==='games'&&<Image testID="header-games-logo" source={require('../../assets/icon.png')} style={s.homeLogo} accessible={false} aria-hidden/>}
+    </Pressable>)}</View>;
+}
+
 export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,gamesLabel,matchesLabel,selected,onGames,onMatches,onAccount,onNotifications,insideDialog=false,gameDetails=false}:{
   width:number;locale:string;baseUrl:string;account:Account|null;balance:number;unread:number;ready:boolean;gamesLabel:string;matchesLabel:string;selected:'games'|'matches';
   onGames:()=>void;onMatches:()=>void;onAccount:()=>void;onNotifications:()=>void;insideDialog?:boolean;gameDetails?:boolean;
@@ -44,14 +59,7 @@ export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,
     {gameDetails&&<HeaderButton narrow={narrow} label={copyText('Back to games')} testID="header-back-to-games" onPress={onGames}>
       <Text accessible={false} style={s.backGlyph}>{getDirection()==='rtl'?'›':'‹'}</Text>
     </HeaderButton>}
-    <View style={[s.navigation,narrow&&{gap:3}]}>{[
-      {key:'games',label:gamesLabel,onPress:onGames},{key:'matches',label:matchesLabel,onPress:onMatches},
-    ].map(link=><Pressable key={link.key} testID={`header-${link.key}`} accessibilityRole="button" accessibilityLabel={link.label} accessibilityState={{selected:selected===link.key}} {...(Platform.OS==='web'&&selected===link.key?{'aria-current':'page' as const}:{})}
-      onPress={()=>{recordDiagnosticEvent('press',{label:link.label});link.onPress();}}
-      style={({pressed,focused}:any)=>[s.navButton,link.key==='games'&&s.homeButton,narrow&&s.smallNavButton,selected===link.key&&s.selected,pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2}]}>
-      <Text numberOfLines={1} style={[s.navText,narrow&&s.smallNavText,selected===link.key&&{color:colors.accent}]}>{link.label}</Text>
-      {link.key==='games'&&<Image testID="header-games-logo" source={require('../../assets/icon.png')} style={s.homeLogo} accessible={false} aria-hidden/>}
-    </Pressable>)}</View>
+    <PortalNavigation {...{gamesLabel,matchesLabel,onGames,onMatches,selected,narrow}}/>
     <View style={s.spacer}/>
     {account&&<Text testID="header-token-balance" accessibilityLabel={`${exactBalance} ${copyText('tokens')}`} numberOfLines={1} style={[s.balance,narrow&&s.smallBalance]}>{visibleBalance} ✦</Text>}
     {account&&<HeaderButton narrow={narrow} label={copyText('Notifications')} hint={unread>0?copyText('Unread notifications: {v0}',{v0:amount(unread,locale)}):undefined} testID="header-notifications" onPress={onNotifications}>

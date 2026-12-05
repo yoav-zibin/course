@@ -34,6 +34,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   const menu=page.getByTestId('match-menu-button'),group=page.getByTestId('match-floating-controls');
   const title=page.getByRole('heading',{name:game.name,exact:true});
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  for(const destination of ['games','matches'])await expect(page.getByTestId('header-'+destination)).toHaveCount(width===1440?1:0);
   await expect(group).toHaveCount(1);await expect(group.getByRole('button')).toHaveCount(9);
   await expect(group.getByRole('button',{name:'Back to matches',exact:true})).toBeVisible();
   await expect(group.getByTestId('history-status')).toHaveCSS('overflow-wrap','anywhere');
@@ -82,6 +83,14 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await page.reload();await expect(menu).toHaveAttribute('aria-expanded','false');
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
+  if(width===1440){
+    await page.setViewportSize({width:390,height:900});
+    await expect(page.getByTestId('header-games')).toHaveCount(0);
+    await page.setViewportSize({width,height:900});
+    await page.getByTestId('header-matches').click();
+    await expect(page.getByTestId('portal-header')).toBeVisible();
+    await expect(page.getByTestId('header-matches')).toHaveAttribute('aria-current','page');
+  }
 });
 
 test('a timed match shows its countdown in live play and explains when time expires',async({page,request})=>{
