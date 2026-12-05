@@ -10,7 +10,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "The king starts on the central throne with his defenders around him; the attackers surround them and move first. Every piece slides any number of squares horizontally or vertically, like a rook, without jumping over pieces. Only the king may land on the throne or on a corner square. A piece is captured when the mover closes in on both sides of it in a row or column; the empty throne and the corners count as an enemy for this. Sliding into a trap yourself is safe. The king is captured only when all four sides around him are blocked by attackers, the throne, a corner, or the board edge, finished by an attacker's move next to him. The defenders win if the king reaches any corner; the attackers win by capturing the king. A side with no legal move loses. If 160 moves pass with no winner, the match is a draw.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square to slide it. Gold squares show the king’s escape route.",
+  "ui_instructions": "Pick a ringed piece, then tap a legal dot or drag the selected piece there. The dark attackers move first. The king escapes at a gold corner.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.</p>",
     "text": "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him."
@@ -146,7 +146,12 @@
           "over": false,
           "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 3,
+            "to": 12,
+            "captured": []
+          }
         },
         "expected_turn": [
           "u2"
@@ -463,7 +468,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 3,
+            "to": 12,
+            "captured": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -777,7 +787,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 3,
+            "to": 12,
+            "captured": []
+          }
         },
         "images": [
           {
@@ -1771,7 +1786,14 @@
           "over": false,
           "plies": 21,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 33,
+            "to": 32,
+            "captured": [
+              31
+            ]
+          }
         },
         "expected_turn": [
           "u2"
@@ -1932,7 +1954,14 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 33,
+            "to": 32,
+            "captured": [
+              31
+            ]
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2090,7 +2119,14 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 33,
+            "to": 32,
+            "captured": [
+              31
+            ]
+          }
         },
         "images": [
           {
@@ -2688,7 +2724,12 @@
           "over": true,
           "plies": 31,
           "seat": 0,
-          "winner": 1
+          "winner": 1,
+          "last_move": {
+            "from": 1,
+            "to": 0,
+            "captured": []
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2782,7 +2823,12 @@
           "seat": 0,
           "winner": 1,
           "winner_name": "Bob",
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 1,
+            "to": 0,
+            "captured": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2875,7 +2921,12 @@
           "seat": 0,
           "winner": 1,
           "winner_name": "Bob",
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 1,
+            "to": 0,
+            "captured": []
+          }
         },
         "images": [
           {
@@ -3543,7 +3594,14 @@
           "over": true,
           "plies": 45,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last_move": {
+            "from": 23,
+            "to": 21,
+            "captured": [
+              20
+            ]
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -3637,7 +3695,14 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 23,
+            "to": 21,
+            "captured": [
+              20
+            ]
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -3730,7 +3795,14 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 23,
+            "to": 21,
+            "captured": [
+              20
+            ]
+          }
         },
         "images": [
           {
@@ -4510,7 +4582,12 @@
           "over": true,
           "plies": 160,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 3,
+            "to": 12,
+            "captured": []
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -4604,7 +4681,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "from": 3,
+            "to": 12,
+            "captured": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -4697,7 +4779,12 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "from": 3,
+            "to": 12,
+            "captured": []
+          }
         },
         "images": [
           {
@@ -5636,6 +5723,36 @@
             "integer",
             "null"
           ]
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "captured"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80
+            },
+            "captured": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 80
+              },
+              "maxItems": 4
+            }
+          }
         }
       },
       "required": [
@@ -5714,6 +5831,36 @@
           "maximum": 9,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "captured"
+          ],
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80
+            },
+            "captured": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 80
+              },
+              "maxItems": 4
+            }
+          }
         }
       },
       "required": [
@@ -5730,14 +5877,14 @@
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst N = 9, CENTER = 40, BUDGET = 160;\nconst START = [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1, 1, 1, 2, 2, 3, 2, 2, 1, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];\nfunction isCorner(i) { const r = (i / N) | 0, c = i % N; return (r === 0 || r === N - 1) && (c === 0 || c === N - 1); }\nfunction sideOf(v) { return v === 1 ? 0 : (v === 2 || v === 3) ? 1 : -1; }\nfunction isHostile(board, i) { return isCorner(i) || (i === CENTER && board[i] === 0); }\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (sideOf(board[i]) !== seat) continue;\n    const r = (i / N) | 0, c = i % N;\n    for (const [dr, dc] of DIRS) {\n      let r2 = r + dr, c2 = c + dc;\n      while (r2 >= 0 && r2 < N && c2 >= 0 && c2 < N) {\n        const j = r2 * N + c2;\n        if (board[j] !== 0) break;\n        if (board[i] !== 3 && (isCorner(j) || j === CENTER)) { r2 += dr; c2 += dc; continue; }\n        out.push({ from: i, to: j });\n        r2 += dr; c2 += dc;\n      }\n    }\n  }\n  return out;\n}\nfunction capturesAfter(board, landing, seat) {\n  const caps = [];\n  const r = (landing / N) | 0, c = landing % N;\n  for (const [dr, dc] of DIRS) {\n    const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;\n    if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N || r2 < 0 || r2 >= N || c2 < 0 || c2 >= N) continue;\n    const vi = r1 * N + c1, ji = r2 * N + c2;\n    const v = board[vi];\n    if (v !== 0 && v !== 3 && sideOf(v) !== seat) {\n      const jaw = board[ji];\n      if ((jaw !== 0 && sideOf(jaw) === seat) || isHostile(board, ji)) caps.push(vi);\n    }\n  }\n  return caps;\n}\nfunction kingTaken(board, movedTo) {\n  const k = board.indexOf(3);\n  if (k < 0) return false;\n  const kr = (k / N) | 0, kc = k % N, mr = (movedTo / N) | 0, mc = movedTo % N;\n  if (Math.abs(kr - mr) + Math.abs(kc - mc) !== 1) return false;\n  for (const [dr, dc] of DIRS) {\n    const r = kr + dr, c = kc + dc;\n    if (r < 0 || r >= N || c < 0 || c >= N) continue;\n    const i = r * N + c;\n    if (board[i] === 1 || isCorner(i) || i === CENTER) continue;\n    return false;\n  }\n  return true;\n}\nfunction kingBlockedSides(board) {\n  const k = board.indexOf(3);\n  if (k < 0) return 0;\n  const kr = (k / N) | 0, kc = k % N;\n  let blocked = 0;\n  for (const [dr, dc] of DIRS) {\n    const r = kr + dr, c = kc + dc;\n    if (r < 0 || r >= N || c < 0 || c >= N) { blocked++; continue; }\n    const i = r * N + c;\n    if (board[i] === 1 || isCorner(i) || i === CENTER) blocked++;\n  }\n  return blocked;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) => m.from === move.from && m.to === move.to);\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const board = state.board.slice();\n    const piece = board[found.from];\n    board[found.from] = 0;\n    board[found.to] = piece;\n    let winner = null;\n    if (piece === 3 && isCorner(found.to)) winner = 1;\n    if (winner === null) {\n      for (const ci of capturesAfter(board, found.to, seat)) board[ci] = 0;\n      if (seat === 0 && kingTaken(board, found.to)) { board[board.indexOf(3)] = 0; winner = 0; }\n    }\n    const plies = state.plies + 1;\n    const next = { board, seat: 1 - seat, winner: null, over: false, draw: false, plies };\n    if (winner !== null) {\n      next.over = true; next.winner = winner;\n      return { state: next, turn: null, payouts: settle(ctx.players[winner].id, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    if (legalMoves(next).length === 0) {\n      next.over = true; next.winner = seat;\n      return { state: next, turn: null, payouts: settle(playerId, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const board = state.board.slice();\n      const piece = board[m.from];\n      board[m.from] = 0;\n      board[m.to] = piece;\n      let score = hashStr(JSON.stringify(board) + \"|\" + playerId) % 13;\n      if (piece === 3 && isCorner(m.to)) score += 100000;\n      const caps = capturesAfter(board, m.to, seat);\n      score += caps.length * 100;\n      for (const ci of caps) board[ci] = 0;\n      if (seat === 0 && kingTaken(board, m.to)) score += 100000;\n      const k = board.indexOf(3);\n      if (k >= 0) {\n        const kr = (k / N) | 0, kc = k % N;\n        if (seat === 1) {\n          const dist = Math.min(kr + kc, kr + (N - 1 - kc), (N - 1 - kr) + kc, (N - 1 - kr) + (N - 1 - kc));\n          score += (2 * N - dist) * 4;\n        } else {\n          score += kingBlockedSides(board) * 30;\n        }\n      }\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst N = 9, CENTER = 40, BUDGET = 160;\nconst START = [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1, 1, 1, 2, 2, 3, 2, 2, 1, 1, 1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];\nfunction isCorner(i) { const r = (i / N) | 0, c = i % N; return (r === 0 || r === N - 1) && (c === 0 || c === N - 1); }\nfunction sideOf(v) { return v === 1 ? 0 : (v === 2 || v === 3) ? 1 : -1; }\nfunction isHostile(board, i) { return isCorner(i) || (i === CENTER && board[i] === 0); }\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (sideOf(board[i]) !== seat) continue;\n    const r = (i / N) | 0, c = i % N;\n    for (const [dr, dc] of DIRS) {\n      let r2 = r + dr, c2 = c + dc;\n      while (r2 >= 0 && r2 < N && c2 >= 0 && c2 < N) {\n        const j = r2 * N + c2;\n        if (board[j] !== 0) break;\n        if (board[i] !== 3 && (isCorner(j) || j === CENTER)) { r2 += dr; c2 += dc; continue; }\n        out.push({ from: i, to: j });\n        r2 += dr; c2 += dc;\n      }\n    }\n  }\n  return out;\n}\nfunction capturesAfter(board, landing, seat) {\n  const caps = [];\n  const r = (landing / N) | 0, c = landing % N;\n  for (const [dr, dc] of DIRS) {\n    const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;\n    if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N || r2 < 0 || r2 >= N || c2 < 0 || c2 >= N) continue;\n    const vi = r1 * N + c1, ji = r2 * N + c2;\n    const v = board[vi];\n    if (v !== 0 && v !== 3 && sideOf(v) !== seat) {\n      const jaw = board[ji];\n      if ((jaw !== 0 && sideOf(jaw) === seat) || isHostile(board, ji)) caps.push(vi);\n    }\n  }\n  return caps;\n}\nfunction kingTaken(board, movedTo) {\n  const k = board.indexOf(3);\n  if (k < 0) return false;\n  const kr = (k / N) | 0, kc = k % N, mr = (movedTo / N) | 0, mc = movedTo % N;\n  if (Math.abs(kr - mr) + Math.abs(kc - mc) !== 1) return false;\n  for (const [dr, dc] of DIRS) {\n    const r = kr + dr, c = kc + dc;\n    if (r < 0 || r >= N || c < 0 || c >= N) continue;\n    const i = r * N + c;\n    if (board[i] === 1 || isCorner(i) || i === CENTER) continue;\n    return false;\n  }\n  return true;\n}\nfunction kingBlockedSides(board) {\n  const k = board.indexOf(3);\n  if (k < 0) return 0;\n  const kr = (k / N) | 0, kc = k % N;\n  let blocked = 0;\n  for (const [dr, dc] of DIRS) {\n    const r = kr + dr, c = kc + dc;\n    if (r < 0 || r >= N || c < 0 || c >= N) { blocked++; continue; }\n    const i = r * N + c;\n    if (board[i] === 1 || isCorner(i) || i === CENTER) blocked++;\n  }\n  return blocked;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) => m.from === move.from && m.to === move.to);\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const board = state.board.slice();\n    const piece = board[found.from];\n    board[found.from] = 0;\n    board[found.to] = piece;\n    let winner = null;\n    const captured = capturesAfter(board, found.to, seat);\n    for (const point of captured) board[point] = 0;\n    if (piece === 3 && isCorner(found.to)) winner = 1;\n    if (seat === 0 && kingTaken(board, found.to)) {\n      const king = board.indexOf(3);\n      captured.push(king);\n      board[king] = 0;\n      winner = 0;\n    }\n    const plies = state.plies + 1;\n    const next = {\n      board, seat: 1 - seat, winner: null, over: false, draw: false, plies,\n      last_move: { ...found, captured },\n    };\n    if (winner === null && legalMoves(next).length === 0) winner = seat;\n    if (winner !== null) {\n      next.over = true; next.winner = winner;\n      return { state: next, turn: null, payouts: settle(ctx.players[winner].id, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const board = state.board.slice();\n      const piece = board[m.from];\n      board[m.from] = 0;\n      board[m.to] = piece;\n      let score = hashStr(JSON.stringify(board) + \"|\" + playerId) % 13;\n      if (piece === 3 && isCorner(m.to)) score += 100000;\n      const caps = capturesAfter(board, m.to, seat);\n      score += caps.length * 100;\n      for (const ci of caps) board[ci] = 0;\n      if (seat === 0 && kingTaken(board, m.to)) score += 100000;\n      const k = board.indexOf(3);\n      if (k >= 0) {\n        const kr = (k / N) | 0, kc = k % N;\n        if (seat === 1) {\n          const dist = Math.min(kr + kc, kr + (N - 1 - kc), (N - 1 - kr) + kc, (N - 1 - kr) + (N - 1 - kc));\n          score += (2 * N - dist) * 4;\n        } else {\n          score += kingBlockedSides(board) * 30;\n        }\n      }\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n      ...(state.last_move ? { last_move: state.last_move } : {}),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 613,
-      "height": 695,
-      "camera_controls": false
+      "width": 623,
+      "height": 741,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -5745,16 +5892,16 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 613,
-        "height": 695,
+        "width": 623,
+        "height": 741,
         "color": "#332e32",
         "line_color": "#332e32"
       },
       {
         "id": "board",
         "kind": "grid",
-        "x": 22,
-        "y": 95,
+        "x": 28,
+        "y": 105,
         "width": 567,
         "height": 567,
         "rows": 9,
@@ -5806,20 +5953,46 @@
         "text_color": "#fbdeb1"
       },
       "focus": {
-        "shape": "rect",
-        "width": 61,
-        "height": 61,
-        "color": "#d5e5bd",
-        "font_size": 36,
+        "shape": "circle",
+        "width": 57.96,
+        "height": 57.96,
+        "color": "#b4f1da",
+        "font_size": 34,
         "text_color": "#231f27"
       },
       "hint": {
         "shape": "circle",
-        "width": 40.32,
-        "height": 40.32,
-        "color": "#a3cab0",
-        "font_size": 24,
+        "width": 17.01,
+        "height": 17.01,
+        "color": "#124438",
+        "font_size": 10,
+        "text_color": "#231f27",
+        "border_color": "#d8ffea"
+      },
+      "last": {
+        "shape": "rect",
+        "width": 59,
+        "height": 59,
+        "color": "#a9d8e680",
+        "font_size": 35,
+        "text_color": "#231f27",
+        "border_color": "#244d64"
+      },
+      "ready": {
+        "shape": "circle",
+        "width": 54.81,
+        "height": 54.81,
+        "color": "#f5e4b2",
+        "font_size": 32,
         "text_color": "#231f27"
+      },
+      "captured": {
+        "shape": "circle",
+        "width": 27.72,
+        "height": 27.72,
+        "color": "#813e40",
+        "font_size": 16,
+        "text_color": "#ffffff"
       }
     },
     "strings": {
@@ -5827,15 +6000,27 @@
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_the_game_is_over": "the game is over",
       "title": "Tablut",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
       "board_draw": "Draw",
       "board_finished": "Game over",
       "tafl_from": "Select piece on {square}",
-      "tafl_to": "Move to {square}"
+      "tafl_to": "Move to {square}",
+      "attack_turn": "Attackers to move",
+      "guard_turn": "Defenders to move",
+      "attack_goal": "Capture the king",
+      "guard_goal": "Get the king to a gold corner",
+      "pick_piece": "Select a ringed piece",
+      "pick_square": "Tap a dot or drag the piece there",
+      "attack_win": "Attackers win",
+      "guard_win": "Defenders win",
+      "king_caught": "The king was captured",
+      "king_escaped": "The king reached a corner",
+      "review": "Move history",
+      "last_slide": "Last move: {from} → {to}",
+      "draw_limit": "{n} moves reached",
+      "blocked_loss": "The other side has no legal move",
+      "captured": "Captured on {squares}"
     },
-    "ui_code": "const BOARD = {\"size\": 9, \"unit\": 63, \"marked\": [0, 8, 72, 80], \"throne\": 40};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Tablut\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"tafl_from\": \"Select piece on {square}\", \"tafl_to\": \"Move to {square}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {size, unit, marked, throne} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const moves = active ? (view.actions || view.options || []) : [];\n    const origins = new Set(moves.map(move => move.from));\n    const local = {turn: state.move_count, seat, source: null};\n    if (previous?.turn === local.turn && previous?.seat === seat && origins.has(previous.source)) {\n      local.source = previous.source;\n    }\n    let makeMove;\n    const event = active && message.event?.type === 'tap' && /^(from|to)_(\\d+)$/.exec(message.event.id);\n    if (event) {\n      const point = Number(event[2]);\n      if (event[1] === 'from' && origins.has(point)) {\n        local.source = point === local.source ? null : point;\n      } else if (event[1] === 'to') {\n        makeMove = moves.find(move => move.from === local.source && move.to === point);\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const position = point => ({x: (point % size + 0.5) * unit,\n      y: (Math.floor(point / size) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % size) + (size - Math.floor(point / size));\n    const scene = {pieces: [], labels: [], targets: []};\n    const label = (id, text, x, y, font_size = 20, color = '#f4e9d7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, point, text) =>\n      scene.pieces.push({id, type, board: 'board', position: position(point), ...(text ? {text} : {})});\n    label('title', text('title'), 22, 16, 30);\n    const name = state.players?.[state.turn_of_player_indices?.[0]]?.name;\n    const winner = state.players?.[view.winner]?.name;\n    if (state.status === 'over') {\n      label('status', winner ? text('board_wins', {name: winner}) : text(view.draw ? 'board_draw' : 'board_finished'), 22, 55);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 55);\n    }\n    for (const point of marked) piece(`escape_${point}`, 'escape', point);\n    piece('throne', 'throne', throne, '◇');\n    for (let col = 0; col < size; col++) {\n      label(`file_${col}`, String.fromCharCode(97 + col), 22 + col * unit + unit / 2 - 4, 99 + size * unit, 13);\n    }\n    const destinations = new Set(moves.filter(move => move.from === local.source).map(move => move.to));\n    for (const [point, value] of (view.board || []).entries()) {\n      const target = destinations.has(point);\n      const origin = origins.has(point);\n      if (local.source === point) piece(`focus_${point}`, 'focus', point);\n      if (target) piece(`hint_${point}`, 'hint', point);\n      if (value) piece(`piece_${point}`, ['empty', 'attack', 'guard', 'king'][value], point,\n        ['', '●', '◆', '♛'][value]);\n      if (origin || target) scene.targets.push({id: `${target ? 'to' : 'from'}_${point}`,\n        board: 'board', position: position(point), hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n        color: '#00000000', aria_label: text(target ? 'tafl_to' : 'tafl_from', {square: coordinate(point)})});\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const BOARD = {\"size\": 9, \"unit\": 63, \"marked\": [0, 8, 72, 80], \"throne\": 40};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Tablut\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"tafl_from\": \"Select piece on {square}\", \"tafl_to\": \"Move to {square}\", \"attack_turn\": \"Attackers to move\", \"guard_turn\": \"Defenders to move\", \"attack_goal\": \"Capture the king\", \"guard_goal\": \"Get the king to a gold corner\", \"pick_piece\": \"Select a ringed piece\", \"pick_square\": \"Tap a dot or drag the piece there\", \"attack_win\": \"Attackers win\", \"guard_win\": \"Defenders win\", \"king_caught\": \"The king was captured\", \"king_escaped\": \"The king reached a corner\", \"review\": \"Move history\", \"last_slide\": \"Last move: {from} → {to}\", \"draw_limit\": \"{n} moves reached\", \"blocked_loss\": \"The other side has no legal move\", \"captured\": \"Captured on {squares}\"};\n\nconst {size, unit, marked, throne} = BOARD;\nconst LEFT = 28;\nconst TOP = 105;\nconst position = point => ({\n  x: (point % size + 0.5) * unit,\n  y: (Math.floor(point / size) + 0.5) * unit,\n});\nconst coordinate = point => String.fromCharCode(97 + point % size) + (size - Math.floor(point / size));\nconst pieceId = point => `piece_${point}`;\nconst targetId = point => `to_${point}`;\nconst TYPES = ['', 'attack', 'guard', 'king'];\nconst SYMBOLS = ['', '●', '◆', '♛'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(turn) && turn === state.acting_for_player_index;\n    const moves = active ? (view.options || []) : [];\n    const origins = new Set(moves.map(move => move.from));\n    let source = previous?.turn === state.move_count && previous?.seat === turn &&\n      origins.has(previous.source) ? previous.source : null;\n    const event = message.event;\n    let makeMove;\n    if (active && event?.type === 'tap') {\n      const point = [...origins].find(square => event.id === pieceId(square));\n      if (point !== undefined) source = point === source ? null : point;\n      else makeMove = moves.find(move => move.from === source && event.id === targetId(move.to));\n    } else if (active && source !== null && event?.type === 'drop' && event.piece_id === pieceId(source)) {\n      makeMove = moves.find(move => move.from === source && event.target_id === targetId(move.to));\n    }\n    if (makeMove) source = null;\n    const destinations = new Set(moves.filter(move => move.from === source).map(move => move.to));\n\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], labels: [], targets: []};\n    const label = (id, text, y, font_size, x = LEFT, color = '#fff4e2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, point, props = {}) =>\n      scene.pieces.push({id, type, board: 'board', position: position(point), actions: [], ...props});\n\n    let status = t('title');\n    let detail;\n    if (view.over && view.draw) {\n      status = t('board_draw');\n      detail = t('draw_limit', {n: 160});\n    } else if (view.over && (view.winner === 0 || view.winner === 1)) {\n      status = t(view.winner === 0 ? 'attack_win' : 'guard_win');\n      const king = view.board.indexOf(3);\n      detail = t(king < 0 ? 'king_caught' : marked.includes(king) ? 'king_escaped' : 'blocked_loss');\n    } else if (state.status === 'over') {\n      status = t('board_finished');\n    } else if (state.replay) {\n      status = t('review');\n    } else if (Number.isInteger(turn)) {\n      status = t(turn === 0 ? 'attack_turn' : 'guard_turn');\n      detail = t(turn === 0 ? 'attack_goal' : 'guard_goal');\n      if (active) label('prompt', t(source === null ? 'pick_piece' : 'pick_square'), 76, 22, LEFT, '#a6ebd0');\n    }\n    label('status', status, 8, 31);\n    if (detail) label('detail', detail, 47, 24, LEFT, '#f3c872');\n\n    const bottom = TOP + size * unit;\n    const last = view.last_move;\n    const captured = new Set(last?.captured || []);\n    const squares = points => points.map(coordinate);\n    if (last) {\n      label('last_move', t('last_slide', {from: coordinate(last.from), to: coordinate(last.to)}), bottom + 27, 23);\n      if (captured.size) {\n        label('captured', t('captured', {squares: squares([...captured]).join(', ')}), bottom + 55, 22);\n      }\n    }\n    for (const point of marked) piece(`escape_${point}`, 'escape', point, {text: '⌑'});\n    piece('throne', 'throne', throne, {text: '◇'});\n    for (let i = 0; i < size; i++) {\n      label(`file_${i}`, String.fromCharCode(97 + i), bottom + 3, 18, LEFT + (i + 0.5) * unit - 5);\n      label(`rank_${i}`, String(size - i), TOP + position(i * size).y - 10, 18, 8);\n    }\n    for (const [point, value] of (view.board || []).entries()) {\n      const selectable = origins.has(point) && !makeMove;\n      const selected = source === point;\n      const target = destinations.has(point);\n      if (last && (point === last.from || point === last.to)) piece(`last_${point}`, 'last', point);\n      if (captured.has(point)) piece(`captured_${point}`, 'captured', point, {text: '×'});\n      if (selectable) piece(`ready_${point}`, selected ? 'focus' : 'ready', point);\n      if (target) piece(`hint_${point}`, 'hint', point);\n      if (value) piece(pieceId(point), TYPES[value], point, {\n        text: SYMBOLS[value],\n        ...(selectable ? {aria_label: t('tafl_from', {square: coordinate(point)}), actions: ['tap']} : {}),\n        ...(selected ? {selected: true, actions: ['tap', 'move'], move_targets: [...destinations].map(targetId)} : {}),\n      });\n      if (target) scene.targets.push({\n        id: targetId(point), board: 'board', position: position(point),\n        hit_area: {x: -unit / 2, y: -unit / 2, width: unit, height: unit},\n        color: '#00000000', aria_label: t('tafl_to', {square: coordinate(point)}),\n      });\n    }\n    return {scene, local_state: {turn: state.move_count, seat: turn ?? null, source},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const move = view?.last_move;\n    if (!move) return [];\n    return [{\n      piece_id: pieceId(move.to),\n      path: [move.from, move.to].map(point => ({board: 'board', position: position(point)})),\n    }];\n  },\n};\n",
     "motion": {
       "move_ms": 230,
       "turn_pause_ms": 0
@@ -5846,7 +6031,7 @@
       "display_name": "تابلت",
       "short_description": "تابلت هي أفضل ألعاب التافل توثيقًا، سُجّلت في لابلاند عام 1732. يتنازع طرفان غير متكافئين على الملك على لوحة 9 في 9: يسعى 16 مهاجمًا للإيقاع به، ويحمي 8 مدافعًا هروبه إلى ركن.",
       "game_logic_rules": "يبدأ الملك على العرش المركزي وحوله مدافعوه؛ المهاجمون يحيطون بهم ويتحركون أولاً. تنزلق كل قطعة أي عدد من الخانات أفقيًا أو عموديًا، مثل الرخ، دون قفز فوق القطع. الملك وحده يستطيع النزول على العرش أو على خانة ركن. تُؤسر القطعة عندما يغلق اللاعب المتحرك عليها من الجانبين في صف أو عمود؛ ويُعدّ العرش الفارغ والأركان عدوًا في ذلك. الانزلاق إلى فخ بنفسك آمن. لا يُؤسر الملك إلا عندما تُسدّ جوانبه الأربعة بالمهاجمين أو العرش أو ركن أو حافة اللوحة، ويكمل مهاجم الحصار بالتحرك إلى جواره. يفوز المدافعون إذا بلغ الملك أي ركن؛ ويفوز المهاجمون بأسر الملك. الطرف الذي لا يملك حركة قانونية يخسر. إذا مرت 160 حركة دون فائز، تنتهي المباراة بالتعادل.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز لتحريكها. تُظهر المربعات الذهبية مخارج الملك.",
+      "game_ui_rules": "اختر قطعة محاطة بحلقة، ثم اضغط على نقطة متاحة أو اسحب القطعة المحددة إليها. يبدأ المهاجمون ذوو القطع الداكنة. يهرب الملك عبر ركن ذهبي.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.": "انزلق مثل الرخ، واحصر القطع بين قطعتين من قطعك، وأوصل الملك إلى ركن أو حاصِره."
@@ -5856,20 +6041,32 @@
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "title": "تابلت",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "tafl_from": "حدد القطعة على {square}",
-        "tafl_to": "انتقل إلى {square}"
+        "tafl_to": "انتقل إلى {square}",
+        "attack_turn": "دور المهاجمين",
+        "guard_turn": "دور المدافعين",
+        "attack_goal": "أسر الملك",
+        "guard_goal": "أوصل الملك إلى ركن ذهبي",
+        "pick_piece": "اختر قطعة محاطة بحلقة",
+        "pick_square": "اضغط على نقطة أو اسحب القطعة إليها",
+        "attack_win": "فاز المهاجمون",
+        "guard_win": "فاز المدافعون",
+        "king_caught": "أُسر الملك",
+        "king_escaped": "وصل الملك إلى ركن",
+        "review": "سجل النقلات",
+        "last_slide": "آخر نقلة: ⁦{from} → {to}⁩",
+        "draw_limit": "بُلِغ حدّ {n} نقلة",
+        "blocked_loss": "لا توجد نقلة قانونية للطرف الآخر",
+        "captured": "أُسرت قطع في ⁦{squares}⁩"
       }
     },
     "de": {
       "display_name": "Tablut",
       "short_description": "Tablut ist das am besten dokumentierte Tafl-Spiel, 1732 in Lappland aufgezeichnet. Zwei ungleiche Seiten kämpfen auf einem 9 mal 9 Brett um den König: 16 Angreifer wollen ihn fangen, 8 Verteidiger decken seine Flucht in eine Ecke.",
       "game_logic_rules": "Der König startet auf dem zentralen Thron mit seinen Verteidigern um sich; die Angreifer umzingeln sie und ziehen zuerst. Jeder Stein gleitet beliebig viele Felder waagerecht oder senkrecht wie ein Turm, ohne Steine zu überspringen. Nur der König darf auf dem Thron oder einem Eckfeld landen. Ein Stein wird gefangen, wenn der ziehende Spieler ihn in einer Reihe oder Spalte von beiden Seiten einschließt; der leere Thron und die Ecken zählen dafür als Gegner. Selbst in eine Falle zu gleiten ist sicher. Der König ist nur gefangen, wenn alle vier Seiten um ihn durch Angreifer, den Thron, eine Ecke oder den Brettrand blockiert sind und ein Angreifer mit einem Zug neben ihm vollendet. Die Verteidiger gewinnen, wenn der König eine Ecke erreicht; die Angreifer gewinnen, indem sie den König fangen. Eine Seite ohne legalen Zug verliert. Vergehen 160 Züge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Goldene Felder zeigen die Fluchtfelder des Königs.",
+      "game_ui_rules": "Wähle eine umringte Figur und tippe auf einen erlaubten Punkt oder ziehe die Figur dorthin. Die dunklen Angreifer beginnen. Der König entkommt über eine goldene Ecke.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.": "Gleite wie ein Turm, schließe Steine zwischen zwei deiner Steine ein und bringe den König in eine Ecke oder umzingle ihn."
@@ -5879,20 +6076,32 @@
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "title": "Tablut",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "tafl_from": "Figur auf {square} auswählen",
-        "tafl_to": "Nach {square} ziehen"
+        "tafl_to": "Nach {square} ziehen",
+        "attack_turn": "Angreifer am Zug",
+        "guard_turn": "Verteidiger am Zug",
+        "attack_goal": "Fange den König",
+        "guard_goal": "Bring den König in eine goldene Ecke",
+        "pick_piece": "Wähle eine umringte Figur",
+        "pick_square": "Tippe auf einen Punkt oder ziehe die Figur dorthin",
+        "attack_win": "Die Angreifer gewinnen",
+        "guard_win": "Die Verteidiger gewinnen",
+        "king_caught": "Der König wurde gefangen",
+        "king_escaped": "Der König hat eine Ecke erreicht",
+        "review": "Zugverlauf",
+        "last_slide": "Letzter Zug: {from} → {to}",
+        "draw_limit": "{n} Züge gespielt",
+        "blocked_loss": "Die Gegenseite kann nicht ziehen",
+        "captured": "Geschlagen auf {squares}"
       }
     },
     "es": {
       "display_name": "Tablut",
       "short_description": "Tablut es el juego tafl mejor documentado, registrado en Laponia en 1732. Dos bandos desiguales luchan por el rey en un tablero de 9 por 9: 16 atacantes intentan atraparlo y 8 defensores protegen su huida hacia una esquina.",
       "game_logic_rules": "El rey empieza en el trono central con sus defensores alrededor; los atacantes los rodean y mueven primero. Cada pieza se desliza cualquier número de casillas en horizontal o vertical, como una torre, sin saltar piezas. Solo el rey puede posarse en el trono o en una esquina. Una pieza es capturada cuando el jugador que mueve la encierra por ambos lados en una fila o columna; el trono vacío y las esquinas cuentan como enemigos para esto. Deslizarse uno mismo a una trampa es seguro. El rey solo es capturado cuando sus cuatro lados están bloqueados por atacantes, el trono, una esquina o el borde del tablero, y lo remata un atacante que mueve junto a él. Los defensores ganan si el rey llega a cualquier esquina; los atacantes ganan capturando al rey. Un bando sin movimientos legales pierde. Si pasan 160 movimientos sin ganador, la partida es empate.",
-      "game_ui_rules": "Toca una pieza propia y luego una casilla resaltada para deslizarla. Las casillas doradas indican la salida del rey.",
+      "game_ui_rules": "Elige una pieza con un aro. Toca un punto permitido o arrastra la pieza seleccionada hasta él. Los atacantes oscuros empiezan. El rey escapa por una esquina dorada.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.": "Desliza como una torre, atrapa piezas entre dos de las tuyas y lleva al rey a una esquina o rodéalo."
@@ -5902,20 +6111,32 @@
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
         "title": "Tablut",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "tafl_from": "Seleccionar pieza en {square}",
-        "tafl_to": "Mover a {square}"
+        "tafl_to": "Mover a {square}",
+        "attack_turn": "Turno de los atacantes",
+        "guard_turn": "Turno de los defensores",
+        "attack_goal": "Captura al rey",
+        "guard_goal": "Lleva al rey a una esquina dorada",
+        "pick_piece": "Elige una pieza con un aro",
+        "pick_square": "Toca un punto o arrastra allí la pieza",
+        "attack_win": "Ganan los atacantes",
+        "guard_win": "Ganan los defensores",
+        "king_caught": "El rey fue capturado",
+        "king_escaped": "El rey llegó a una esquina",
+        "review": "Historial de jugadas",
+        "last_slide": "Última jugada: {from} → {to}",
+        "draw_limit": "Se alcanzaron {n} jugadas",
+        "blocked_loss": "El otro bando no puede mover",
+        "captured": "Capturas en {squares}"
       }
     },
     "fr": {
       "display_name": "Tablut",
       "short_description": "Tablut est le jeu de tafl le mieux documenté, relevé en Laponie en 1732. Deux camps inégaux s'affrontent pour le roi sur un plateau de 9 sur 9 : 16 attaquants cherchent à le piéger, 8 défenseurs protègent sa fuite vers un coin.",
       "game_logic_rules": "Le roi commence sur le trône central entouré de ses défenseurs ; les attaquants les encerclent et jouent en premier. Chaque pièce glisse d'un nombre quelconque de cases à l'horizontale ou à la verticale, comme une tour, sans sauter par-dessus les pièces. Seul le roi peut se poser sur le trône ou dans un coin. Une pièce est capturée quand le joueur qui déplace referme les deux côtés autour d'elle dans une ligne ou une colonne ; le trône vide et les coins comptent comme un ennemi pour cela. Glisser soi-même dans un piège est sans danger. Le roi n'est capturé que lorsque ses quatre côtés sont bloqués par des attaquants, le trône, un coin ou le bord du plateau, et qu'un attaquant achève en jouant à côté de lui. Les défenseurs gagnent si le roi atteint un coin ; les attaquants gagnent en capturant le roi. Un camp sans coup légal perd. Si 160 coups passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Touchez un de vos pions, puis une case en surbrillance pour le faire glisser. Les cases dorées indiquent les sorties du roi.",
+      "game_ui_rules": "Choisissez une pièce cerclée, puis touchez un point autorisé ou glissez-y la pièce choisie. Les attaquants foncés commencent. Le roi s’échappe par un coin doré.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.": "Glissez comme une tour, coincez les pièces entre deux des vôtres, et menez le roi dans un coin ou encerclez-le."
@@ -5925,20 +6146,32 @@
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
         "title": "Tablut",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "tafl_from": "Choisir la pièce en {square}",
-        "tafl_to": "Déplacer en {square}"
+        "tafl_to": "Déplacer en {square}",
+        "attack_turn": "Aux attaquants de jouer",
+        "guard_turn": "Aux défenseurs de jouer",
+        "attack_goal": "Capturez le roi",
+        "guard_goal": "Menez le roi à un coin doré",
+        "pick_piece": "Choisissez une pièce cerclée",
+        "pick_square": "Touchez un point ou glissez-y la pièce",
+        "attack_win": "Les attaquants gagnent",
+        "guard_win": "Les défenseurs gagnent",
+        "king_caught": "Le roi a été capturé",
+        "king_escaped": "Le roi a atteint un coin",
+        "review": "Historique des coups",
+        "last_slide": "Dernier coup : {from} → {to}",
+        "draw_limit": "{n} coups joués",
+        "blocked_loss": "Le camp adverse ne peut plus jouer",
+        "captured": "Prises en {squares}"
       }
     },
     "hi": {
       "display_name": "टैब्लट",
       "short_description": "टैब्लट सबसे अच्छी तरह दर्ज किया गया टाफ़ल खेल है, जो 1732 में लैपलैंड में लिखा गया था। 9 गुणा 9 बोर्ड पर दो असमान दल राजा के लिए लड़ते हैं: 16 हमलावर उसे फँसाना चाहते हैं और 8 रक्षक उसकी कोने की ओर भागने की रक्षा करते हैं।",
       "game_logic_rules": "राजा केंद्रीय सिंहासन पर अपने रक्षकों के बीच शुरू होता है; हमलावर उन्हें घेरते हैं और पहले चलते हैं। हर मोहरा रूक की तरह क्षैतिज या लंबवत किसी भी संख्या में घर सरकता है, बिना मोहरे कूदे। केवल राजा ही सिंहासन या कोने के घर पर उतर सकता है। कोई मोहरा तब पकड़ा जाता है जब चलने वाला खिलाड़ी उसे किसी पंक्ति या स्तंभ में दोनों ओर से घेर ले; खाली सिंहासन और कोने इसके लिए शत्रु माने जाते हैं। खुद जाल में सरकना सुरक्षित है। राजा तभी पकड़ा जाता है जब उसके चारों ओर हमलावरों, सिंहासन, कोने या बोर्ड के किनारे से पूरी तरह बंद हों, और कोई हमलावर उसके पास चलकर घेरा पूरा करे। यदि राजा किसी भी कोने तक पहुँच जाए तो रक्षक जीतते हैं; हमलावर राजा को पकड़कर जीतते हैं। जिस दल के पास कोई वैध चाल न हो, वह हारता है। यदि 160 चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
-      "game_ui_rules": "अपनी गोटी पर टैप करें, फिर उसे चलाने के लिए चमकते खाने पर टैप करें। सुनहरे खाने राजा के निकास दिखाते हैं।",
+      "game_ui_rules": "घेरे वाली गोटी चुनें, फिर वैध बिंदु पर टैप करें या चुनी हुई गोटी वहाँ खींचें। गहरे रंग के आक्रमणकारी पहले चलते हैं। राजा सुनहरे कोने से निकलता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.": "रूक की तरह सरकें, मोहरों को अपने दो मोहरों के बीच फँसाएँ, और राजा को कोने तक पहुँचाएँ या उसे घेर लें।"
@@ -5948,20 +6181,32 @@
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "title": "टैब्लट",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "tafl_from": "{square} की गोटी चुनें",
-        "tafl_to": "{square} पर चलें"
+        "tafl_to": "{square} पर चलें",
+        "attack_turn": "आक्रमणकारियों की बारी",
+        "guard_turn": "रक्षकों की बारी",
+        "attack_goal": "राजा को पकड़ें",
+        "guard_goal": "राजा को सुनहरे कोने तक पहुँचाएँ",
+        "pick_piece": "घेरे वाली गोटी चुनें",
+        "pick_square": "बिंदु पर टैप करें या गोटी वहाँ खींचें",
+        "attack_win": "आक्रमणकारी जीते",
+        "guard_win": "रक्षक जीते",
+        "king_caught": "राजा पकड़ा गया",
+        "king_escaped": "राजा कोने तक पहुँचा",
+        "review": "चालों का इतिहास",
+        "last_slide": "पिछली चाल: {from} → {to}",
+        "draw_limit": "{n} चालें पूरी हुईं",
+        "blocked_loss": "दूसरे पक्ष के पास कोई वैध चाल नहीं है",
+        "captured": "{squares} पर मोहरे पकड़े गए"
       }
     },
     "pt": {
       "display_name": "Tablut",
       "short_description": "Tablut é o jogo tafl mais bem documentado, registado na Lapónia em 1732. Dois lados desiguais lutam pelo rei num tabuleiro de 9 por 9: 16 atacantes tentam prendê-lo e 8 defensores protegem a sua fuga para um canto.",
       "game_logic_rules": "O rei começa no trono central com os seus defensores à volta; os atacantes rodeiam-nos e jogam primeiro. Cada peça desliza qualquer número de casas na horizontal ou na vertical, como uma torre, sem saltar peças. Só o rei pode pousar no trono ou num canto. Uma peça é capturada quando o jogador que move a fecha dos dois lados numa fila ou coluna; o trono vazio e os cantos contam como inimigo para isso. Deslizar você mesmo para uma armadilha é seguro. O rei só é capturado quando os quatro lados à sua volta estão bloqueados por atacantes, pelo trono, por um canto ou pela borda do tabuleiro, e um atacante termina jogando ao lado dele. Os defensores vencem se o rei chegar a qualquer canto; os atacantes vencem capturando o rei. Um lado sem jogada legal perde. Se passarem 160 jogadas sem vencedor, a partida empata.",
-      "game_ui_rules": "Toque numa peça sua e depois numa casa destacada para a deslizar. As casas douradas mostram as saídas do rei.",
+      "game_ui_rules": "Escolha uma peça com aro, depois toque num ponto válido ou arraste a peça selecionada até lá. Os atacantes escuros começam. O rei escapa por um canto dourado.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.": "Deslize como uma torre, prenda peças entre duas das suas e leve o rei a um canto ou cerque-o."
@@ -5971,20 +6216,32 @@
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
         "title": "Tablut",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "tafl_from": "Selecionar peça em {square}",
-        "tafl_to": "Mover para {square}"
+        "tafl_to": "Mover para {square}",
+        "attack_turn": "Vez dos atacantes",
+        "guard_turn": "Vez dos defensores",
+        "attack_goal": "Capture o rei",
+        "guard_goal": "Leve o rei a um canto dourado",
+        "pick_piece": "Escolha uma peça com um aro",
+        "pick_square": "Toque num ponto ou arraste a peça até lá",
+        "attack_win": "Os atacantes vencem",
+        "guard_win": "Os defensores vencem",
+        "king_caught": "O rei foi capturado",
+        "king_escaped": "O rei chegou a um canto",
+        "review": "Histórico de jogadas",
+        "last_slide": "Última jogada: {from} → {to}",
+        "draw_limit": "{n} jogadas disputadas",
+        "blocked_loss": "O outro lado não pode jogar",
+        "captured": "Capturas em {squares}"
       }
     },
     "zh": {
       "display_name": "塔布勒特",
       "short_description": "塔布勒特是记载最完整的维京棋类游戏,1732 年记录于拉普兰。 双方在 9 乘 9 的棋盘上争夺国王:16 名进攻者试图围困他,8 名防守者护卫他逃向角落。",
       "game_logic_rules": "国王开局位于中央王座,防守者在他周围;进攻者包围他们并先行。每枚棋子像城堡一样沿横竖方向滑动任意格,不能越子。只有国王可以落在王座或角落上。当移动方在某行或某列从两侧夹住一枚棋子时,该棋子被吃;空王座和角落在此视同敌子。自己滑入陷阱是安全的。只有当国王四周被进攻者、王座、角落或棋盘边缘全部堵住,且由进攻者走到他身旁完成围困时,国王才被吃。若国王到达任意角落,防守方获胜;进攻方吃掉国王获胜。无合法步数的一方判负。若 160 步后仍无胜者,本局平局。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格滑动棋子。金色格表示国王的逃脱位置。",
+      "game_ui_rules": "选择带圆环的棋子，再点击合法落点或将选中的棋子拖到该处。深色进攻方先行。国王抵达金色角格即可逃脱。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Slide like a rook, trap pieces between two of yours, and get the king to a corner or surround him.": "像城堡一样滑动,把棋子夹在你的两子之间,让国王逃到角落或围困他。"
@@ -5994,13 +6251,25 @@
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
         "title": "塔布勒特",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
         "tafl_from": "选择 {square} 上的棋子",
-        "tafl_to": "移到 {square}"
+        "tafl_to": "移到 {square}",
+        "attack_turn": "进攻方行动",
+        "guard_turn": "防守方行动",
+        "attack_goal": "擒获国王",
+        "guard_goal": "让国王到达金色角格",
+        "pick_piece": "选择带圆环的棋子",
+        "pick_square": "点击圆点或将棋子拖到圆点上",
+        "attack_win": "进攻方获胜",
+        "guard_win": "防守方获胜",
+        "king_caught": "国王被擒获",
+        "king_escaped": "国王到达角格",
+        "review": "走棋记录",
+        "last_slide": "上一步：{from} → {to}",
+        "draw_limit": "已走满 {n} 步",
+        "blocked_loss": "另一方无棋可走",
+        "captured": "吃子位置：{squares}"
       }
     }
   },

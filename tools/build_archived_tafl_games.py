@@ -215,7 +215,7 @@ ALEA_TEXT = {
 }
 
 
-ARD_RI_INSTRUCTIONS = (
+CORNER_TAFL_INSTRUCTIONS = (
     "Pick a ringed piece, then tap a legal dot or drag the selected piece there. The dark attackers move first. The king escapes at a gold corner.",
     "Elige una pieza con un aro. Toca un punto permitido o arrastra la pieza seleccionada hasta él. Los atacantes oscuros empiezan. El rey escapa por una esquina dorada.",
     "Choisissez une pièce cerclée, puis touchez un point autorisé ou glissez-y la pièce choisie. Les attaquants foncés commencent. Le roi s’échappe par un coin doré.",
@@ -246,7 +246,8 @@ def build(kind, package, source):
                 "throne": None if mode == "dux" else size * size // 2}
     gwyddbwyll = kind == "gwyddbwyll"
     ard_ri = kind == "ard_ri"
-    compact_tafl = kind in {"brandubh", "fidchell", "ard_ri"}
+    tablut = kind == "tablut"
+    compact_tafl = kind in {"brandubh", "fidchell", "ard_ri", "tablut"}
     alea = kind == "alea_evangelii"
     custom = gwyddbwyll or compact_tafl or alea
     text = TEXT
@@ -274,9 +275,9 @@ def build(kind, package, source):
                 package["translations"][loc]["game_ui_rules"] = INSTRUCTIONS[i]
     if not custom and mode not in {"dux", "knights"}:
         package["ui_instructions"] = INSTRUCTIONS[0]
-    if ard_ri:
-        package["ui_instructions"] = ARD_RI_INSTRUCTIONS[0]
-        for loc, instructions in zip(LOCALES[1:], ARD_RI_INSTRUCTIONS[1:]):
+    if ard_ri or tablut:
+        package["ui_instructions"] = CORNER_TAFL_INSTRUCTIONS[0]
+        for loc, instructions in zip(LOCALES[1:], CORNER_TAFL_INSTRUCTIONS[1:]):
             package["translations"][loc]["game_ui_rules"] = instructions
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,

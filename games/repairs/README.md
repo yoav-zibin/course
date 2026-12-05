@@ -12076,3 +12076,22 @@ ten-card hands, top-discard pickup, its flat 500-point meld bonus and the
 describe the traditional runs and card values. The
 [Samba League of America](https://www.sambaleagueofamerica.com/for-canasta-players.html)
 describes Modern and Super Samba.
+
+### Tablut v2
+
+Export [pinned v1](https://buildplay.fun/games/35fd4f95-d470-412b-9cba-f6c394e13ffd/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Take `unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/tablut.json).
+Use LF endings, sorted two-space UTF-8 JSON, and a final newline for each file.
+Apply [tablut-v1.patch](tablut-v1.patch) with `patch -p1 --fuzz=0` and
+retain the remaining import fields. Regenerate the shared tafl board with
+`python3 tools/build_archived_tafl_games.py tablut`.
+
+BuildPlay uses a 9×9 corner-escape variant with an armed king, a four-sided
+king capture, and a 160-move cap. The board identifies the side to move,
+highlights selectable pieces and legal destinations, and shows the last slide,
+captures, and the reason the game ended. Getting the king to a corner resolves
+any captures made by that slide. Immobilizing the other side on move 160
+wins the match. [Masters Traditional Games rules](https://www.mastersofgames.com/rules/tablut-rules.htm) ·
+[World Tafl Federation historical rules](https://aagenielsen.dk/tafl_rules.php)
