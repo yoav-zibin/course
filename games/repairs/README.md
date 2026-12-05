@@ -12011,3 +12011,12 @@ every rival there back to start. The repair aligns the legal action with the
 numbered chicken, previews the destination and shows each roll, bump and finish
 on one board. The [Rio Grande Games rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/Chicken-Cha-Cha-Cha.pdf)
 documents the tabletop memory and feather-stealing game.
+
+### Uno v14 pile captions
+
+Export the presentation code from
+[pinned v13](https://buildplay.fun/games/b167b753-0bde-4ce8-960b-063b658bcce4/versions/13)
+as `ui.js` with LF endings and a final newline. Apply
+[uno-v13-pile-captions.patch](uno-v13-pile-captions.patch) with `patch -p1`.
+Keep the pile and color captions below the card outlines and preserve a
+separate line for the turn direction.
