@@ -11982,6 +11982,25 @@ as `ui.js` with a final LF. Apply [the repair](authors-v1-roster-fit.patch) with
 
 Player names and card and set counts stay in their own scoreboard columns.
 
+### Authors v3
+
+Export [pinned v2](https://buildplay.fun/games/8a1e2afa-5445-4aea-a99d-ece1e5d35cde/versions/2)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the remaining presentation fields, `translations.json`
+without synthesized English, and `ui-instructions.txt` from `game_ui_rules`.
+Take `unit-tests.json` from the `unit_tests` field in the
+[v2 authoring baseline](https://github.com/yoav-zibin/course/blob/696fb33968ebf474c6d46d3f37608c9ac20ceb0b/games/declarative/authors.json).
+Use sorted two-space UTF-8 JSON with LF line endings and a final LF in each file.
+Apply [the repair](authors-v2.patch) with `patch -p1 --fuzz=0`.
+Regenerate the presentation with `python3 tools/build_archived_matching_games.py authors`.
+
+BuildPlay deals the full deck to 3–5 players, requires a held rank for each
+exact-card request, and scores four-card books until completion or 160
+requests. The board groups suits by rank, distinguishes held and requestable
+cards, shows the accepted request and its result, and labels a tied score as
+a draw. [Bicycle rules](https://bicyclecards.com/how-to-play/authors) ·
+[U.S. Games Systems rules compendium](https://www.usgamesinc.com/files/attachments/1527/The%20Game%20Of%20Authors%20Book_Sample.pdf#page=21)
+
 ### Blackjack v10
 
 Export [pinned v9](https://buildplay.fun/games/a51c6c5b-30f4-46b4-b061-0621ff598588/versions/9)

@@ -28,6 +28,46 @@ TEXT = {
 }
 
 
+def rebuild_authors(package):
+    localized = json.loads((PACKAGES / "locales/authors.json").read_text(encoding="utf-8"))
+    keep = ("ask", "board_draw", "request_card", "server_illegal", "turn", "winners", "your_cards")
+    for i, locale in enumerate(LOCALES):
+        bundle = package["declarative_ui"] if i == 0 else package["translations"][locale]
+        field = "strings" if i == 0 else "client_strings"
+        bundle[field] = {key: bundle[field][key] for key in keep}
+        bundle[field].update({key: values[i] for key, values in localized.items() if key != "instructions"})
+        if i == 0:
+            package["ui_instructions"] = localized["instructions"][i]
+        else:
+            bundle["game_ui_rules"] = localized["instructions"][i]
+
+    english = package["declarative_ui"]["strings"]
+    reducer = (PACKAGES / "authors_ui.js").read_text(encoding="utf-8")
+    piece_types = {
+        name: {**piece("rect", 34, fill, ink), "height": 32, "font_size": 22}
+        for name, fill, ink in (
+            ("held", "#fff3dd", "#193a37"),
+            ("held_red", "#fff3dd", "#98293b"),
+            ("request", "#c2924f", "#231d16"),
+            ("chosen", "#83ddc5", "#17332d"),
+        )
+    }
+    piece_types["player_button"] = {
+        **piece("rect", 182, "#f3c36f", "#162c29"), "height": 36, "font_size": 16,
+    }
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 414, "height": 552},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 414, "height": 552,
+             "color": "#193a37", "line_color": "#42665f"},
+            {"id": "scoreboard", "kind": "zone", "x": 7, "y": 53, "width": 400, "height": 87,
+             "color": "#264c44", "line_color": "#446f61"},
+        ],
+        "piece_types": piece_types, "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 def rebuild(package, mode, source):
     height = 674 if mode == "family" else 567 if mode in {"peter", "maid"} else 463
     english = package["declarative_ui"]["strings"]
@@ -108,6 +148,8 @@ if __name__ == "__main__":
             rebuild_beggar_my_neighbour(package)
         elif kind == "black_peter":
             rebuild_black_peter(package)
+        elif kind == "authors":
+            rebuild_authors(package)
         else:
             rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

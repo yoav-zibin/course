@@ -12,7 +12,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.",
-  "ui_instructions": "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.",
+  "ui_instructions": "Cream suits are cards you hold. Choose a gold suit to request that card, then choose a player. If they have it, you take it and ask again if you still have cards. Otherwise the turn passes. Four cards of one rank score one book.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.</p>",
     "text": "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests."
@@ -130,7 +130,14 @@
           ],
           "seat": 1,
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "lastRequest": {
+            "actor": 0,
+            "target": 1,
+            "card": 39,
+            "hit": false,
+            "book": false
+          }
         },
         "expected_turn": [
           "u2"
@@ -169,7 +176,14 @@
           ],
           "seat": 1,
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "lastRequest": {
+            "actor": 0,
+            "target": 1,
+            "card": 39,
+            "hit": false,
+            "book": false
+          }
         },
         "expected_view_of_other": {
           "choices": [
@@ -421,7 +435,14 @@
           ],
           "seat": 1,
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "lastRequest": {
+            "actor": 0,
+            "target": 1,
+            "card": 39,
+            "hit": false,
+            "book": false
+          }
         },
         "images": [
           {
@@ -829,7 +850,14 @@
           ],
           "seat": 0,
           "turns": 81,
-          "winners": []
+          "winners": [],
+          "lastRequest": {
+            "actor": 2,
+            "target": 0,
+            "card": 10,
+            "hit": false,
+            "book": false
+          }
         },
         "expected_turn": [
           "u1"
@@ -855,7 +883,14 @@
           ],
           "seat": 0,
           "turns": 81,
-          "winners": []
+          "winners": [],
+          "lastRequest": {
+            "actor": 2,
+            "target": 0,
+            "card": 10,
+            "hit": false,
+            "book": false
+          }
         },
         "expected_view_of_other": {
           "choices": [
@@ -928,7 +963,14 @@
           ],
           "seat": 0,
           "turns": 81,
-          "winners": []
+          "winners": [],
+          "lastRequest": {
+            "actor": 2,
+            "target": 0,
+            "card": 10,
+            "hit": false,
+            "book": false
+          }
         },
         "images": [
           {
@@ -1167,7 +1209,14 @@
           "winners": [
             1,
             2
-          ]
+          ],
+          "lastRequest": {
+            "actor": 0,
+            "target": 2,
+            "card": 17,
+            "hit": false,
+            "book": false
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1191,7 +1240,14 @@
           "winners": [
             1,
             2
-          ]
+          ],
+          "lastRequest": {
+            "actor": 0,
+            "target": 2,
+            "card": 17,
+            "hit": false,
+            "book": false
+          }
         },
         "expected_view_of_other": {
           "choices": [],
@@ -1218,7 +1274,14 @@
           "winners": [
             1,
             2
-          ]
+          ],
+          "lastRequest": {
+            "actor": 0,
+            "target": 2,
+            "card": 17,
+            "hit": false,
+            "book": false
+          }
         },
         "images": [
           {
@@ -1405,6 +1468,40 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "lastRequest": {
+          "additionalProperties": false,
+          "properties": {
+            "actor": {
+              "minimum": 0,
+              "maximum": 4,
+              "type": "integer"
+            },
+            "target": {
+              "minimum": 0,
+              "maximum": 4,
+              "type": "integer"
+            },
+            "card": {
+              "minimum": 0,
+              "maximum": 51,
+              "type": "integer"
+            },
+            "hit": {
+              "type": "boolean"
+            },
+            "book": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "actor",
+            "target",
+            "card",
+            "hit",
+            "book"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -1488,6 +1585,40 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "lastRequest": {
+          "additionalProperties": false,
+          "properties": {
+            "actor": {
+              "minimum": 0,
+              "maximum": 4,
+              "type": "integer"
+            },
+            "target": {
+              "minimum": 0,
+              "maximum": 4,
+              "type": "integer"
+            },
+            "card": {
+              "minimum": 0,
+              "maximum": 51,
+              "type": "integer"
+            },
+            "hit": {
+              "type": "boolean"
+            },
+            "book": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "actor",
+            "target",
+            "card",
+            "hit",
+            "book"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -1502,181 +1633,209 @@
       "type": "object"
     }
   },
-  "server_code": "function asks(s) {\n  const hand = s.hands[s.seat], families = new Set(hand.map(c => c >> 2));\n  const targets = s.hands.flatMap((cards,i)=>i!==s.seat&&cards.length?[i]:[]);\n  return [...families].flatMap(f=>Array.from({length:4},(_,i)=>4*f+i)\n    .filter(c=>!hand.includes(c)).flatMap(card=>targets.map(target=>({target,card}))));\n}\nconst game={\n  newMatch(ctx){\n    const deck=Array.from({length:52},(_,i)=>i);\n    for(let i=deck.length-1;i>0;i--){\n    const j=Math.floor(ctx.random() * (i + 1));\n      [deck[i],deck[j]]=[deck[j],deck[i]];\n    }\n    const hands=ctx.players.map((_,i)=>deck.filter((_,j)=>j%ctx.players.length===i));\n    const scores=hands.map(()=>0);\n    for(let i=0;i<hands.length;i++) for(let family=0;family<13;family++){\n      if(hands[i].filter(c=>(c>>2)===family).length===4){\n        hands[i]=hands[i].filter(c=>(c>>2)!==family);scores[i]++;\n      }\n    }\n    const seat = hands.findIndex(hand => hand.length > 0);\n    return {state:{hands,scores,seat,turns:0,winners:[]},turn:[ctx.players[seat].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==2||s.winners.length||id!==ctx.players[s.seat].id||\n       !asks(s).some(a=>a.target===m.target&&a.card===m.card))throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(h=>[...h]),scores=[...s.scores],turns=s.turns+1;\n    let seat=s.seat;\n    const from=hands[m.target],index=from.indexOf(m.card);\n    if(index>=0){\n      from.splice(index,1);\n      hands[seat].push(m.card);\n      const family=m.card>>2;\n      if(hands[seat].filter(c=>(c>>2)===family).length===4){\n        scores[seat]++;\n        hands[seat]=hands[seat].filter(c=>(c>>2)!==family);\n      }\n    }else seat=(seat+1)%hands.length;\n    if(hands.some(h=>h.length))while(!hands[seat].length)seat=(seat+1)%hands.length;\n    const terminal=scores.reduce((a,b)=>a+b,0)===13||turns===160;\n    const best=Math.max(...scores),winners=terminal?scores.flatMap((n,i)=>n===best?[i]:[]):[];\n    const state={hands,scores,seat,turns,winners};\n    if(!terminal)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const eligible=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=eligible.length?eligible:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const viewer=ctx.players.findIndex(p=>p.id===id);\n    return {seat:s.seat,scores:s.scores,turns:s.turns,winners:s.winners,counts:s.hands.map(h=>h.length),\n      hand:s.hands[viewer]??[],choices:viewer===s.seat&&!s.winners.length?asks(s):[]};\n  },\n  computerMove(s,id,ctx){return this.randomMove(s,id,ctx);},\n  randomMove(s,id,ctx){const choices=asks(s);return choices[Math.floor(ctx.random()*choices.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "function asks(s) {\n  const hand = s.hands[s.seat], families = new Set(hand.map(c => c >> 2));\n  const targets = s.hands.flatMap((cards,i)=>i!==s.seat&&cards.length?[i]:[]);\n  return [...families].flatMap(f=>Array.from({length:4},(_,i)=>4*f+i)\n    .filter(c=>!hand.includes(c)).flatMap(card=>targets.map(target=>({target,card}))));\n}\nconst game={\n  newMatch(ctx){\n    const deck=Array.from({length:52},(_,i)=>i);\n    for(let i=deck.length-1;i>0;i--){\n    const j=Math.floor(ctx.random() * (i + 1));\n      [deck[i],deck[j]]=[deck[j],deck[i]];\n    }\n    const hands=ctx.players.map((_,i)=>deck.filter((_,j)=>j%ctx.players.length===i));\n    const scores=hands.map(()=>0);\n    for(let i=0;i<hands.length;i++) for(let family=0;family<13;family++){\n      if(hands[i].filter(c=>(c>>2)===family).length===4){\n        hands[i]=hands[i].filter(c=>(c>>2)!==family);scores[i]++;\n      }\n    }\n    const seat = hands.findIndex(hand => hand.length > 0);\n    return {state:{hands,scores,seat,turns:0,winners:[]},turn:[ctx.players[seat].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==2||s.winners.length||id!==ctx.players[s.seat].id||\n       !asks(s).some(a=>a.target===m.target&&a.card===m.card))throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(h=>[...h]),scores=[...s.scores],turns=s.turns+1;\n    let seat=s.seat;\n    const from=hands[m.target],index=from.indexOf(m.card);\n    if(index>=0){\n      from.splice(index,1);\n      hands[seat].push(m.card);\n      const family=m.card>>2;\n      if(hands[seat].filter(c=>(c>>2)===family).length===4){\n        scores[seat]++;\n        hands[seat]=hands[seat].filter(c=>(c>>2)!==family);\n      }\n    }else seat=(seat+1)%hands.length;\n    if(hands.some(h=>h.length))while(!hands[seat].length)seat=(seat+1)%hands.length;\n    const terminal=scores.reduce((a,b)=>a+b,0)===13||turns===160;\n    const best=Math.max(...scores),winners=terminal?scores.flatMap((n,i)=>n===best?[i]:[]):[];\n    const lastRequest = {\n      actor:s.seat, target:m.target, card:m.card, hit:index>=0,\n      book:scores[s.seat]>s.scores[s.seat]\n    };\n    const state={hands,scores,seat,turns,winners,lastRequest};\n    if(!terminal)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const eligible=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=eligible.length?eligible:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const viewer=ctx.players.findIndex(p=>p.id===id);\n    return {seat:s.seat,scores:s.scores,turns:s.turns,winners:s.winners,counts:s.hands.map(h=>h.length),\n      hand:s.hands[viewer]??[],choices:viewer===s.seat&&!s.winners.length?asks(s):[],\n      ...(s.lastRequest ? {lastRequest:s.lastRequest} : {})};\n  },\n  computerMove(s,id,ctx){return this.randomMove(s,id,ctx);},\n  randomMove(s,id,ctx){const choices=asks(s);return choices[Math.floor(ctx.random()*choices.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Authors",
       "short_description": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
       "game_logic_rules": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
-      "game_ui_rules": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً.",
+      "game_ui_rules": "الرموز الكريمية تمثل أوراقك. اختر رمزًا ذهبيًا ثم اختر لاعبًا لتطلب منه الورقة. إن كانت معه، تأخذها وتطلب مرة أخرى إذا بقيت معك أوراق. وإلا ينتقل الدور. كل أربع أوراق من الرتبة نفسها تحسب مجموعة واحدة.",
       "tutorial_strings": {
         "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "اطلب بطاقة محددة من رتبة لديك. إذا حصلت عليها فاطلب ثانية. اجمع أربع بطاقات من الرتبة نفسها. يفوز صاحب أكبر عدد من المجموعات عند اكتمال الثلاث عشرة أو بعد 160 طلباً."
       },
       "client_strings": {
         "ask": "اطلب {card} من {name}",
-        "cards": "البطاقات: {cards}",
-        "hand": "يدك: {cards}",
+        "board_draw": "تعادل",
+        "request_card": "اطلب {card}",
         "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Authors",
         "turn": "دور {name}",
         "winners": "الفائز: {names}",
-        "sets": "المجموعات {n}",
         "your_cards": "أوراقك",
-        "choose_card": "اختر ورقة لطلبها",
-        "request_card": "اطلب {card}",
-        "blind_draw": "اسحب من {name}",
-        "owe": "الأوراق المطلوبة · {n}",
-        "board_draw": "تعادل"
+        "score": "{cards} أوراق · المجموعات: {books}",
+        "your_turn": "دورك",
+        "choose_card": "اختر رمزًا ذهبيًا لطلب الورقة",
+        "choose_player": "اختر لاعبًا لتطلب منه {card}",
+        "asked": "طلب {name} من {target} ورقة {card}",
+        "received": "تم استلام الورقة",
+        "missed": "الورقة غير متاحة · انتقل الدور",
+        "booked": "اكتملت مجموعة من أربع أوراق",
+        "ended": "انتهت المباراة",
+        "limit": "تم بلوغ حد 160 طلبًا",
+        "all_books": "اكتملت كل المجموعات الـ13"
       }
     },
     "de": {
       "display_name": "Authors",
       "short_description": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
       "game_logic_rules": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
-      "game_ui_rules": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat.",
+      "game_ui_rules": "Cremefarbene Symbole zeigen deine Karten. Wähle ein goldenes Symbol und frage dann jemanden nach dieser Karte. Wenn die Person sie hat, bekommst du sie und fragst erneut, falls du noch Karten hast. Sonst wechselt der Zug. Vier Karten gleichen Rangs zählen als Satz.",
       "tutorial_strings": {
         "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Bitte einen Mitspieler um eine bestimmte Karte eines Rangs, den du hältst. Bei Erfolg fragst du erneut. Sammle Vierergruppen gleicher Ränge. Nach allen dreizehn Gruppen oder 160 Fragen gewinnt, wer am meisten hat."
       },
       "client_strings": {
         "ask": "Bitte {name} um {card}",
-        "cards": "Karten: {cards}",
-        "hand": "Deine Hand: {cards}",
+        "board_draw": "Unentschieden",
+        "request_card": "{card} erfragen",
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Authors",
         "turn": "{name} ist am Zug",
         "winners": "Gewonnen: {names}",
-        "sets": "Sätze {n}",
         "your_cards": "Deine Karten",
-        "choose_card": "Wähle eine Karte zum Erfragen",
-        "request_card": "{card} erfragen",
-        "blind_draw": "Von {name} ziehen",
-        "owe": "Ausstehende Karten · {n}",
-        "board_draw": "Unentschieden"
+        "score": "{cards} Karten · Sätze: {books}",
+        "your_turn": "Du bist am Zug",
+        "choose_card": "Wähle ein goldenes Kartensymbol",
+        "choose_player": "Wen fragst du nach {card}?",
+        "asked": "{name} bat {target} um {card}",
+        "received": "Karte erhalten",
+        "missed": "Karte fehlt · Zug weitergegeben",
+        "booked": "Vierersatz vervollständigt",
+        "ended": "Partie beendet",
+        "limit": "Limit von 160 Anfragen erreicht",
+        "all_books": "Alle 13 Vierersätze sind vollständig"
       }
     },
     "es": {
       "display_name": "Authors",
       "short_description": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
       "game_logic_rules": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
-      "game_ui_rules": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones.",
+      "game_ui_rules": "Los palos de color crema son tus cartas. Elige un palo dorado y luego a quién pedirle esa carta. Si la tiene, tómala y vuelve a pedir si aún tienes cartas. Si no, pasa el turno. Cuatro cartas del mismo valor forman un grupo.",
       "tutorial_strings": {
         "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pide a otro jugador una carta exacta de un valor que tengas. Si aciertas, vuelve a pedir. Completa grupos de cuatro del mismo valor. Gana quien tenga más grupos al completar los trece o tras 160 peticiones."
       },
       "client_strings": {
         "ask": "Pide {card} a {name}",
-        "cards": "Cartas: {cards}",
-        "hand": "Tu mano: {cards}",
+        "board_draw": "Empate",
+        "request_card": "Pedir {card}",
         "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Authors",
         "turn": "Turno de {name}",
         "winners": "Gana: {names}",
-        "sets": "Grupos {n}",
         "your_cards": "Tus cartas",
-        "choose_card": "Elige una carta para pedir",
-        "request_card": "Pedir {card}",
-        "blind_draw": "Roba de {name}",
-        "owe": "Cartas pendientes · {n}",
-        "board_draw": "Empate"
+        "score": "{cards} cartas · Grupos: {books}",
+        "your_turn": "Tu turno",
+        "choose_card": "Elige un palo dorado para pedirlo",
+        "choose_player": "Elige a quién pedir {card}",
+        "asked": "{name} pidió {card} a {target}",
+        "received": "Carta recibida",
+        "missed": "Sin carta · pasa el turno",
+        "booked": "Grupo de cuatro completado",
+        "ended": "Partida terminada",
+        "limit": "Límite de 160 peticiones alcanzado",
+        "all_books": "Los 13 grupos están completos"
       }
     },
     "fr": {
       "display_name": "Authors",
       "short_description": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
       "game_logic_rules": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
-      "game_ui_rules": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes.",
+      "game_ui_rules": "Les symboles crème sont vos cartes. Choisissez un symbole doré puis un joueur à qui demander cette carte. S’il l’a, prenez-la et rejouez s’il vous reste des cartes. Sinon, le tour passe. Quatre cartes de même valeur forment un carré.",
       "tutorial_strings": {
         "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Demandez une carte précise d’un rang que vous possédez. Si vous réussissez, rejouez. Formez des groupes de quatre cartes de même rang. Le plus de groupes gagne quand les treize sont formés ou après 160 demandes."
       },
       "client_strings": {
         "ask": "Demander {card} à {name}",
-        "cards": "Cartes : {cards}",
-        "hand": "Votre main : {cards}",
+        "board_draw": "Match nul",
+        "request_card": "Demander {card}",
         "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Authors",
         "turn": "Tour de {name}",
         "winners": "Victoire : {names}",
-        "sets": "Familles {n}",
         "your_cards": "Vos cartes",
-        "choose_card": "Choisissez une carte à demander",
-        "request_card": "Demander {card}",
-        "blind_draw": "Piocher chez {name}",
-        "owe": "Cartes dues · {n}",
-        "board_draw": "Match nul"
+        "score": "{cards} cartes · Carrés : {books}",
+        "your_turn": "À vous de jouer",
+        "choose_card": "Choisissez une couleur dorée à demander",
+        "choose_player": "À qui demander {card} ?",
+        "asked": "{name} a demandé {card} à {target}",
+        "received": "Carte reçue",
+        "missed": "Carte absente · tour passé",
+        "booked": "Carré complété",
+        "ended": "Partie terminée",
+        "limit": "Limite de 160 demandes atteinte",
+        "all_books": "Les 13 carrés sont complets"
       }
     },
     "hi": {
       "display_name": "Authors",
       "short_description": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
       "game_logic_rules": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
-      "game_ui_rules": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।",
+      "game_ui_rules": "क्रीम रंग के सूट आपके हाथ के पत्ते हैं। सुनहरे रंग का सूट चुनें, फिर उस खिलाड़ी को चुनें जिससे पत्ता माँगना है। उसके पास पत्ता है तो वह आपको मिलता है और हाथ में पत्ते बचे हों तो फिर माँगें। नहीं तो बारी आगे जाती है। एक ही रैंक के चार पत्तों की एक चौकड़ी बनती है।",
       "tutorial_strings": {
         "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "किसी दूसरे खिलाड़ी से उस अंक का एक खास पत्ता माँगें जो आपके पास हो। मिलने पर फिर माँगें। समान अंक के चार पत्ते जुटाएँ। तेरह समूह पूरे होने या 160 माँगों के बाद सबसे अधिक समूह जीतते हैं।"
       },
       "client_strings": {
         "ask": "{name} से {card} माँगें",
-        "cards": "पत्ते: {cards}",
-        "hand": "आपके पत्ते: {cards}",
+        "board_draw": "बराबरी",
+        "request_card": "{card} माँगें",
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Authors",
         "turn": "{name} की बारी",
         "winners": "विजेता: {names}",
-        "sets": "सेट {n}",
         "your_cards": "आपके पत्ते",
-        "choose_card": "माँगने के लिए एक पत्ता चुनें",
-        "request_card": "{card} माँगें",
-        "blind_draw": "{name} से पत्ता लें",
-        "owe": "बकाया पत्ते · {n}",
-        "board_draw": "बराबरी"
+        "score": "{cards} पत्ते · चौकड़ियाँ: {books}",
+        "your_turn": "आपकी बारी",
+        "choose_card": "माँगने के लिए सुनहरे रंग का सूट चुनें",
+        "choose_player": "{card} किस खिलाड़ी से माँगें?",
+        "asked": "{name} ने {target} से {card} माँगा",
+        "received": "पत्ता मिल गया",
+        "missed": "पत्ता नहीं मिला · बारी बदली",
+        "booked": "चार समान पत्तों की चौकड़ी पूरी हुई",
+        "ended": "मैच समाप्त",
+        "limit": "160 अनुरोधों की सीमा पूरी हुई",
+        "all_books": "सभी 13 चौकड़ियाँ पूरी हुईं"
       }
     },
     "pt": {
       "display_name": "Authors",
       "short_description": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
       "game_logic_rules": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
-      "game_ui_rules": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos.",
+      "game_ui_rules": "Os naipes em creme são suas cartas. Escolha um naipe dourado e depois a pessoa a quem pedir a carta. Se ela tiver a carta, pegue-a e peça outra se ainda tiver cartas. Caso contrário, a vez passa. Quatro cartas do mesmo valor formam um grupo.",
       "tutorial_strings": {
         "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "Pede uma carta exata de um valor que tens. Se conseguires, pede outra. Forma grupos de quatro cartas do mesmo valor. Vence quem tiver mais grupos ao completar os treze ou após 160 pedidos."
       },
       "client_strings": {
         "ask": "Pede {card} a {name}",
-        "cards": "Cartas: {cards}",
-        "hand": "A tua mão: {cards}",
+        "board_draw": "Empate",
+        "request_card": "Pedir {card}",
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Authors",
         "turn": "Vez de {name}",
         "winners": "Vitória: {names}",
-        "sets": "Grupos {n}",
         "your_cards": "Suas cartas",
-        "choose_card": "Escolha uma carta para pedir",
-        "request_card": "Pedir {card}",
-        "blind_draw": "Compre de {name}",
-        "owe": "Cartas devidas · {n}",
-        "board_draw": "Empate"
+        "score": "{cards} cartas · Grupos: {books}",
+        "your_turn": "Sua vez",
+        "choose_card": "Escolha um naipe dourado para pedir",
+        "choose_player": "A quem pedir {card}?",
+        "asked": "{name} pediu {card} a {target}",
+        "received": "Carta recebida",
+        "missed": "Sem carta · vez passada",
+        "booked": "Grupo de quatro completado",
+        "ended": "Partida encerrada",
+        "limit": "Limite de 160 pedidos atingido",
+        "all_books": "Os 13 grupos foram completados"
       }
     },
     "zh": {
       "display_name": "Authors",
       "short_description": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
       "game_logic_rules": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
-      "game_ui_rules": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。",
+      "game_ui_rules": "米白色花色代表手牌。先点金色花色选定要的牌，再选一名玩家。对方有牌就交给你，你还有手牌就可以再要。否则轮到下一人。四张同点牌计为一组。",
       "tutorial_strings": {
         "Ask another player for an exact card of a rank you hold. A successful request lets you ask again. Complete books of four matching ranks. Most books wins when all thirteen books are complete or after 160 requests.": "向其他玩家索要自己持有点数的一张指定牌。索要成功可以继续问。同点数四张组成一组。集齐十三组或问满 160 次时，组数最多者获胜。"
       },
       "client_strings": {
         "ask": "向 {name} 要 {card}",
-        "cards": "手牌：{cards}",
-        "hand": "你的手牌：{cards}",
+        "board_draw": "平局",
+        "request_card": "索取 {card}",
         "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Authors",
         "turn": "轮到 {name}",
         "winners": "获胜：{names}",
-        "sets": "组合 {n}",
         "your_cards": "你的手牌",
-        "choose_card": "选择要索取的牌",
-        "request_card": "索取 {card}",
-        "blind_draw": "从 {name} 处抽牌",
-        "owe": "尚需翻牌 · {n}",
-        "board_draw": "平局"
+        "score": "{cards} 张牌 · 四张组：{books}",
+        "your_turn": "轮到你了",
+        "choose_card": "选择金色花色来要牌",
+        "choose_player": "选择向谁要 {card}",
+        "asked": "{name} 向 {target} 要了 {card}",
+        "received": "拿到牌了",
+        "missed": "没有这张牌 · 换人",
+        "booked": "凑齐四张同点牌",
+        "ended": "对局已结束",
+        "limit": "已达 160 次请求上限",
+        "all_books": "13 组四张同点牌均已集齐"
       }
     }
   },
@@ -1685,8 +1844,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 648,
-      "height": 674
+      "width": 414,
+      "height": 552
     },
     "boards": [
       {
@@ -1694,80 +1853,84 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 648,
-        "height": 674,
+        "width": 414,
+        "height": 552,
         "color": "#193a37",
         "line_color": "#42665f"
       },
       {
         "id": "scoreboard",
         "kind": "zone",
-        "x": 13,
-        "y": 101,
-        "width": 622,
-        "height": 119,
+        "x": 7,
+        "y": 53,
+        "width": 400,
+        "height": 87,
         "color": "#264c44",
         "line_color": "#446f61"
       }
     ],
     "piece_types": {
-      "face": {
+      "held": {
         "shape": "rect",
-        "width": 39,
-        "height": 48,
-        "color": "#f6e7cd",
-        "font_size": 15,
-        "text_color": "#253e3c"
+        "width": 34,
+        "height": 32,
+        "color": "#fff3dd",
+        "font_size": 22,
+        "text_color": "#193a37"
       },
-      "face_large": {
+      "held_red": {
         "shape": "rect",
-        "width": 82,
-        "height": 109,
-        "color": "#f6e7cd",
-        "font_size": 33,
-        "text_color": "#253e3c"
+        "width": 34,
+        "height": 32,
+        "color": "#fff3dd",
+        "font_size": 22,
+        "text_color": "#98293b"
       },
-      "red": {
+      "request": {
         "shape": "rect",
-        "width": 39,
-        "height": 48,
-        "color": "#f6e7cd",
-        "font_size": 15,
-        "text_color": "#9b3548"
+        "width": 34,
+        "height": 32,
+        "color": "#c2924f",
+        "font_size": 22,
+        "text_color": "#231d16"
       },
-      "back": {
+      "chosen": {
         "shape": "rect",
-        "width": 39,
-        "height": 48,
-        "color": "#426c68",
-        "font_size": 15,
-        "text_color": "#dfc58d"
+        "width": 34,
+        "height": 32,
+        "color": "#83ddc5",
+        "font_size": 22,
+        "text_color": "#17332d"
       },
-      "back_large": {
+      "player_button": {
         "shape": "rect",
-        "width": 82,
-        "height": 109,
-        "color": "#426c68",
-        "font_size": 33,
-        "text_color": "#dfc58d"
+        "width": 182,
+        "height": 36,
+        "color": "#f3c36f",
+        "font_size": 16,
+        "text_color": "#162c29"
       }
     },
     "strings": {
-      "title": "Authors",
-      "hand": "Your hand: {cards}",
       "ask": "Ask {name} for {card}",
-      "cards": "Cards: {cards}",
+      "board_draw": "Draw",
+      "request_card": "Request {card}",
+      "server_illegal": "Choose a legal move on your turn.",
       "turn": "Player {name}'s turn",
       "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
-      "sets": "Sets {n}",
       "your_cards": "Your cards",
-      "choose_card": "Choose a card to request",
-      "request_card": "Request {card}",
-      "blind_draw": "Draw from {name}",
-      "owe": "Cards owed · {n}",
-      "board_draw": "Draw"
+      "score": "{cards} cards · Books: {books}",
+      "your_turn": "Your turn",
+      "choose_card": "Choose a gold suit to request",
+      "choose_player": "Ask a player for {card}",
+      "asked": "{name} asked {target} for {card}",
+      "received": "Card received",
+      "missed": "Card unavailable · turn passed",
+      "booked": "Four of a kind completed",
+      "ended": "Match ended",
+      "limit": "160-request limit reached",
+      "all_books": "All 13 books completed"
     },
-    "ui_code": "const BOARD = {\"mode\": \"family\"};\nconst WORDS = {\"title\": \"Authors\", \"hand\": \"Your hand: {cards}\", \"ask\": \"Ask {name} for {card}\", \"cards\": \"Cards: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"sets\": \"Sets {n}\", \"your_cards\": \"Your cards\", \"choose_card\": \"Choose a card to request\", \"request_card\": \"Request {card}\", \"blind_draw\": \"Draw from {name}\", \"owe\": \"Cards owed · {n}\", \"board_draw\": \"Draw\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const family = mode === 'family';\n    const fish = mode === 'fish';\n    const peter = mode === 'peter';\n    const maid = mode === 'maid';\n    const war = mode === 'war';\n    const beggar = mode === 'beggar';\n    const seat = view.turnSeat ?? view.seat;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const active = state.status === 'ongoing' && !state.replay && viewer != null && seat === viewer;\n    const over = state.status === 'over' || view.winner != null || view.loser != null ||\n      view.draw || view.winners?.length > 0;\n    const key = state.move_count + ':' + viewer;\n    let selected = active && key === previous?.key ? previous.selected : null;\n    const cardTap = /^pick_(\\d+)$/.exec(event);\n    if (family && cardTap && view.choices.some(move => move.card === Number(cardTap[1]))) {\n      const card = Number(cardTap[1]);\n      selected = selected === card ? null : card;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const rank = n => ['2','3','4','5','6','7','8','9','10','J','Q','K','A'][n-2] ?? '·';\n    const suit = ['♣','♦','♥','♠'];\n    const layout = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdf') =>\n      layout.labels.push({id,text,x,y,font_size,color});\n    const tile = (id, type, x, y, text, chosen = false) =>\n      layout.pieces.push({id,type,board:'table',position:{x,y},text,selected:chosen});\n    const tap = (id, x, y, aria_label, move, width = 42) => {\n      layout.targets.push({id,board:'table',position:{x,y},color:'#ffda8b99',aria_label,\n        hit_area:{x:-width/2,y:-25,width,height:50}});\n      if (move) moves.set(id,move);\n    };\n    const action = (id, label, move) => {\n      layout.controls.push({id,kind:'button',label});\n      moves.set(id,move);\n    };\n    const counts = view.counts;\n    const publicCount = count => t('cards', {count,cards:count});\n    const status = () => {\n      if (over) {\n        if (peter && view.loser != null) return t('loser', {name:names[view.loser]});\n        if (family && view.winners?.length) return t('winners', {names:view.winners.map(i => names[i]).join(' · ')});\n        if (view.winner == null) return t(peter || beggar ? 'tie' : 'board_draw');\n        if (beggar) return t('winners', {names:names[view.winner]});\n        if (maid && view.capped) return t('capped_win', {name:names[view.winner]});\n        return t('wins', {name:names[view.winner],loser:names[1-view.winner]});\n      }\n      if (family || peter || beggar) return t('turn', {name:names[seat]});\n      return active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n    };\n    label('title',t('title'),24,18,31);\n    label('status',status(),24,62,18,'#b9dcd2');\n    counts.forEach((count,i) => {\n      const x = 25 + (i % 3) * 207;\n      const y = 112 + Math.floor(i/3) * 57;\n      label('who_' + i,names[i],x,y,17,i === seat && !over ? '#ffe0a0' : '#fbefdf');\n      const book = family ? ' · ' + t('sets', {n:view.scores[i]}) :\n        fish ? ' · ' + t('books_line',{books:view.books[i].map(rank).join(' ') || t('books_none')}) : '';\n      label('details_' + i,publicCount(count)+book,x,y+23,15,'#b9dcd2');\n    });\n\n    if (fish) {\n      const ev = view.lastEvent;\n      if (ev) label('last',t(ev.got > 0 ? 'ev_got' : ev.fished && ev.fishMatched ? 'ev_fish_match' : 'ev_fish_miss',\n        {asker:names[ev.actor],other:names[1-ev.actor],rank:rank(ev.asked),count:ev.got}),25,185,17);\n      label('pond',t('pond',{count:view.pond}),25,233,18,'#eaca92');\n      const ranks = [...new Set(view.hand)].sort((a,b)=>a-b);\n      ranks.forEach((n,i) => {\n        const count = view.hand.filter(card => card === n).length;\n        const x = 47 + i*45;\n        tile('rank_' + n,'face',x,376,rank(n));\n        label('rank_count_' + n,'×' + count,x-7,409,13,'#b9dcd2');\n        if (active && !over) tap('ask_' + n,x,376,rank(n),{rank:n});\n      });\n      if (ranks.length) label('prompt', t(active ? 'ask_prompt' : 'your_hand'),25,304,18);\n    } else if (family || peter || maid) {\n      const privateHand = view.hand ?? [];\n      if (privateHand.length) label('hand_title',t('your_cards'),25,237,18,'#eaca92');\n      privateHand.forEach((card,i) => {\n        const x = 48 + (i%13)*46, y = 289 + Math.floor(i/13)*58;\n        const value = family ? Math.floor(card/4)+1+'·'+(card%4+1) : maid ?\n          rank(card.rank)+['♠','♥','♦','♣'][card.suit] : rank(card%13+2)+suit[Math.floor(card/13)];\n        const red = maid ? card.suit === 1 || card.suit === 2 : !family && [1,2].includes(Math.floor(card/13));\n        tile('private_' + i,red ? 'red' : 'face',x,y,value);\n      });\n      if (family && active && !over) {\n        const choices = [...new Set(view.choices.map(move => move.card))].sort((a,b)=>a-b);\n        if (choices.length) label('choose',t('choose_card'),25,459,18,'#eaca92');\n        choices.forEach((card,i) => {\n          const x = 47 + (i%13)*46, y = 514 + Math.floor(i/13)*56;\n          const value = Math.floor(card/4)+1+'·'+(card%4+1);\n          tile('request_' + card,'face',x,y,value,selected===card);\n          tap('pick_' + card,x,y,t('request_card',{card:value}),null);\n        });\n        if (selected !== null) {\n          const shown = Math.floor(selected/4)+1+'·'+(selected%4+1);\n          for (const move of view.choices.filter(move => move.card===selected)) {\n            action('ask_' + move.target,t('ask',{name:names[move.target],card:shown}),move);\n          }\n        }\n      }\n      if ((peter || maid) && !over) {\n        const other = peter ? view.from : viewer == null ? 1-seat : 1-viewer;\n        if (other >= 0 && counts[other]) {\n          label('blind', t('blind_draw',{name:names[other]}),25,408,18,'#eaca92');\n          for (let i=0; i<counts[other]; i++) {\n            const x = 46 + i%13*46, y = 459 + Math.floor(i/13)*57;\n            tile('back_' + i,'back',x,y,'✦');\n            if (active) tap('draw_' + i,x,y,peter ? t('draw',{number:i+1}) : t('card_back'),\n              peter ? {index:i} : {draw:i});\n          }\n        }\n        if (maid) label('pairs',t('pairs',{count:view.pairs}),25,173,16,'#b9dcd2');\n        if (maid && view.lastAction) label('last',t(view.lastAction.pair ? 'drew_pair' : 'drew',\n          {name:names[view.lastAction.seat]}),25,197,16);\n      }\n    } else {\n      if (war) {\n        (view.shown ?? view.battle).forEach((card,i) => tile('battle_' + i,card == null ? 'back_large' : 'face_large',\n          185 + 250*i,285,card == null ? '✦' : rank(card)));\n        label('pile',t('pile',{count:view.spoils + view.battle.filter(card => card != null).length}),\n          25,198,18,'#eaca92');\n        if (view.lastResult) label('result',view.lastResult === 'war' ?\n          t('war_declared') : t('collects',{name:names[view.lastResult === 'p0' ? 0 : 1]}),25,373,17);\n      } else {\n        const card = view.top;\n        tile('top','face_large',310,284,card == null ? '·' : rank(card%13+2)+suit[Math.floor(card/13)]);\n        label('pile',t('pile',{cards:view.pileCount}),25,191,18,'#eaca92');\n        if (view.debt > 0) label('debt',t('owe',{n:view.debt}),25,390,17,'#eaca92');\n      }\n      if (active && !over) action('flip',t('flip'),war ? {type:'flip'} : {flip:true});\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene:layout,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"ask\": \"Ask {name} for {card}\", \"board_draw\": \"Draw\", \"request_card\": \"Request {card}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"your_cards\": \"Your cards\", \"score\": \"{cards} cards · Books: {books}\", \"your_turn\": \"Your turn\", \"choose_card\": \"Choose a gold suit to request\", \"choose_player\": \"Ask a player for {card}\", \"asked\": \"{name} asked {target} for {card}\", \"received\": \"Card received\", \"missed\": \"Card unavailable · turn passed\", \"booked\": \"Four of a kind completed\", \"ended\": \"Match ended\", \"limit\": \"160-request limit reached\", \"all_books\": \"All 13 books completed\"};\n\nconst RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst cardName = card => RANKS[card >> 2] + SUITS[card % 4];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      viewer === view.seat && view.choices.length > 0;\n    const key = state.move_count + ':' + viewer;\n    const legalCards = new Set(active ? view.choices.map(move => move.card) : []);\n    let selected = key === previous?.key && legalCards.has(previous.selected)\n      ? previous.selected : null;\n    const pick = /^pick_(\\d+)$/.exec(event);\n    if (pick && legalCards.has(Number(pick[1]))) {\n      const card = Number(pick[1]);\n      selected = selected === card ? null : card;\n    }\n\n    const words = {...WORDS, ...state.strings};\n    const text = (id, args = {}) => words[id].replace(/\\{(\\w+)\\}/g, (_, field) => args[field] ?? '');\n    const names = state.players.map(player => player.name);\n    const scene = {labels: [], pieces: [], targets: []};\n    const ink = '#fff3dd';\n    const muted = '#c6e2d9';\n    const gold = '#ffda8b';\n    const label = (id, value, x, y, size, color = ink, maxWidth = 386) => {\n      const units = Array.from(value).reduce((sum, char) =>\n        sum + (/[a-z0-9 .,:]/.test(char) ? .62 : 1), 0);\n      scene.labels.push({id, text: value, x, y, color,\n        font_size: Math.min(size, maxWidth / Math.max(1, units))});\n    };\n    const tile = (id, type, x, y, value, chosen = false) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text: value, selected: chosen});\n    const target = (id, x, y, width, height, aria_label) =>\n      scene.targets.push({id, board: 'table', position: {x, y}, aria_label,\n        color: '#ffffff00', hit_area: {x: -width / 2, y: -height / 2, width, height}});\n\n    const heading = over\n      ? view.winners.length === 1 ? text('winners', {names: names[view.winners[0]]})\n        : text(view.winners.length ? 'board_draw' : 'ended')\n      : active ? text('your_turn') : text('turn', {name: names[view.seat]});\n    label('status', heading, 14, 17, 25, gold);\n\n    view.counts.forEach((count, seat) => {\n      const x = 14 + (seat % 3) * 135;\n      const y = 60 + Math.floor(seat / 3) * 43;\n      const highlighted = over ? view.winners.includes(seat) : seat === view.seat;\n      label('player_' + seat, names[seat], x, y, 16, highlighted ? gold : ink, 121);\n      label('score_' + seat, text('score', {cards: count, books: view.scores[seat]}),\n        x, y + 18, 13, muted, 121);\n    });\n\n    const last = view.lastRequest;\n    if (last) {\n      label('last_request', text('asked', {\n        name: names[last.actor], target: names[last.target], card: cardName(last.card),\n      }), 14, 148, 16);\n      label('last_result', text(last.book ? 'booked' : last.hit ? 'received' : 'missed'),\n        14, 168, 15, muted);\n    }\n\n    if (over) {\n      if (view.winners.length) label('ending', text(view.scores.reduce((sum, score) => sum + score, 0) === 13 ? 'all_books' : 'limit'),\n        14, 202, 17, gold);\n      return {scene, local_state: {key, selected}};\n    }\n\n    if (active || view.hand.length) {\n      const instruction = selected !== null ? text('choose_player', {card: cardName(selected)})\n        : text(active ? 'choose_card' : 'your_cards');\n      label('prompt', instruction, 14, 201, 17, gold);\n    }\n\n    const hand = new Set(view.hand);\n    RANKS.forEach((rank, index) => {\n      const cards = SUITS.map((_, suit) => index * 4 + suit);\n      if (!cards.some(card => hand.has(card))) return;\n      const x = 14 + (index % 2) * 200;\n      const y = 237 + Math.floor(index / 2) * 36;\n      label('rank_' + index, rank, x, y - 9, 17);\n      cards.forEach((card, suit) => {\n        const held = hand.has(card);\n        const legal = legalCards.has(card);\n        if (!held && !legal) return;\n        const value = SUITS[suit];\n        const red = suit === 1 || suit === 2;\n        const center = x + 44 + 37 * suit;\n        const type = held ? (red ? 'held_red' : 'held') : selected === card ? 'chosen' : 'request';\n        tile('card_' + card, type, center, y, value);\n        if (legal) target('pick_' + card, center, y, 37, 36, text('request_card', {card: cardName(card)}));\n      });\n    });\n\n    let move;\n    if (selected !== null) {\n      view.choices.filter(choice => choice.card === selected).forEach((choice, index) => {\n        const id = 'ask_' + choice.target;\n        const x = 108 + 198 * (index % 2);\n        const y = 489 + 42 * Math.floor(index / 2);\n        tile('player_button_' + choice.target, 'player_button', x, y, '');\n        const name = names[choice.target];\n        label('player_button_name_' + choice.target, name, x - 83, y - 9, 17, '#162c29', 164);\n        target(id, x, y, 190, 40, text('ask', {name, card: cardName(selected)}));\n        if (event === id) move = choice;\n      });\n    }\n    return {scene, local_state: {key, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }
