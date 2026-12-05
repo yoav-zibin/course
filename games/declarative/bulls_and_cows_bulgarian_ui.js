@@ -16,7 +16,11 @@ const gameUI = {
     const editable = !ended && state.status === 'ongoing' && !state.replay && turn.includes(actor);
     const tap = event?.type === 'tap' ? event.id : null;
     const key = `${state.move_count}:${actor}:${view.phase}`;
-    let draft = editable && previous?.key === key ? previous.draft : '';
+    const sameTurn = editable && previous?.key === key;
+    let draft = sameTurn ? previous.draft : '';
+    let typing = sameTurn && previous.typing === true;
+    const validCode = code => /^[1-9][0-9]{3}$/.test(code) && new Set(code).size === 4;
+    const field = setup ? 'secret' : 'guess';
     const history = [];
     for (let round = 0; round < Math.max(view.guesses[0].length, view.guesses[1].length); round++) {
       for (const seat of [0, 1]) {
@@ -26,14 +30,22 @@ const gameUI = {
     }
 
     const lastPage = Math.max(0, Math.ceil(history.length / PAGE_SIZE) - 1);
-    let page = editable && previous?.key === key ? previous.page : lastPage;
+    let page = sameTurn ? previous.page : lastPage;
     const legalDigit = digit => draft.length < 4 && !draft.includes(digit) && (draft.length > 0 || digit !== '0');
     if (editable && tap) {
       const digit = /^digit_([0-9])$/.exec(tap)?.[1];
-      if (digit && legalDigit(digit)) draft += digit;
-      if (tap === 'erase') draft = draft.slice(0, -1);
+      if (tap === 'switch_entry') {
+        typing = !typing;
+        if (!typing && draft && !validCode(draft)) draft = '';
+      }
+      if (!typing && digit && legalDigit(digit)) draft += digit;
+      if (!typing && tap === 'erase') draft = draft.slice(0, -1);
       if (tap === 'guess_previous') page = Math.max(0, page - 1);
       if (tap === 'guess_next') page = Math.min(lastPage, page + 1);
+    }
+
+    if (typing && event?.type === 'change' && event.id === field && typeof event.value === 'string') {
+      draft = event.value.trim();
     }
 
     const scene = {pieces: [], targets: [], labels: [], controls: []};
@@ -48,7 +60,8 @@ const gameUI = {
     const status = solved ? t('winner', {name: name(view.winner)}) : ended ? t('ended') :
       editable ? t(setup ? 'sealing' : 'guessing', {name: name(actor)}) :
       turn.length === 1 ? t('waiting', {name: name(turn[0])}) : t(setup ? 'choosing' : 'ready');
-    label('status', status, 16, 13, 21, '#fff0d0');
+    const statusSize = Math.min(21, Math.floor(690 / Math.max(status.length, 1)));
+    label('status', status, 16, 13, statusSize, '#fff0d0');
 
     if (solved) {
       view.secrets.forEach((code, seat) => {
@@ -66,6 +79,17 @@ const gameUI = {
     }
 
     if (editable) {
+      button('switch_entry', t(typing ? 'show_keypad' : 'type_code'));
+      if (typing) {
+        scene.controls.push({id: field, kind: 'text', label: t('type_hint'), value: draft});
+        button('guess_submit', t(setup ? 'seal' : 'submit_guess'), !validCode(draft));
+        if (draft && !validCode(draft)) label('invalid', t('invalid_code'), 16, 95, 17, '#ffdb92');
+      }
+      if (page > 0) button('guess_previous', t('guess_previous'));
+      if (page < lastPage) button('guess_next', t('guess_next'));
+    }
+
+    if (editable && !typing) {
       for (let i = 0; i < 4; i++) tile('slot_' + i, 'slot', 81 + i * 66, 111, draft[i] ?? '·');
       for (let i = 0; i < 10; i++) {
         const digit = String((i + 1) % 10);
@@ -77,11 +101,9 @@ const gameUI = {
       tile('erase', draft.length ? 'action' : 'action_off', 98, 278, t('erase'), !!draft.length);
       tile('guess_submit', draft.length === 4 ? 'confirm' : 'action_off', 262, 278,
         t(setup ? 'seal' : 'submit_guess'), draft.length === 4);
-      if (page > 0) button('guess_previous', t('guess_previous'));
-      if (page < lastPage) button('guess_next', t('guess_next'));
     }
 
-    const top = editable ? 313 : 113;
+    const top = editable && !typing ? 313 : 126;
     label('bull_legend', t('bull_legend'), 16, top, 16, '#ffd487');
     label('cow_legend', t('cow_legend'), 16, top + 23, 16, '#b1dfd3');
     if (!history.length) {
@@ -90,8 +112,9 @@ const gameUI = {
       label('guess_header', t('code'), 135, top + 55, 15);
       label('bulls_header', t('bulls'), 208, top + 55, 15, '#ffd487');
       label('cows_header', t('cows'), 289, top + 55, 15, '#b1dfd3');
-      const start = page * PAGE_SIZE;
-      history.slice(start, start + PAGE_SIZE).forEach(({seat, code, b, c}, row) => {
+      const end = history.length - (lastPage - page) * PAGE_SIZE;
+      const start = Math.max(0, end - PAGE_SIZE);
+      history.slice(start, end).forEach(({seat, code, b, c}, row) => {
         const y = top + 79 + 25 * row;
         const latest = start + row === history.length - 1;
         const color = latest ? '#ffd487' : '#eff7f2';
@@ -103,8 +126,8 @@ const gameUI = {
       if (lastPage > 0) label('history_page', t('history_page', {page: page + 1, total: lastPage + 1}), 16, top + 178, 15);
     }
 
-    const result = {scene, local_state: {key, draft, page}};
-    if (editable && tap === 'guess_submit' && draft.length === 4) {
+    const result = {scene, local_state: {key, draft, page, typing}};
+    if (editable && tap === 'guess_submit' && validCode(draft)) {
       result.make_move = setup ? {kind: 'set_secret', secret: draft} : {kind: 'guess', guess: draft};
     }
     return result;

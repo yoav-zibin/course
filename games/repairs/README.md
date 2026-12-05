@@ -11840,3 +11840,12 @@ Export `server.js`, `rules.txt` and `translations.json` from
 Use LF endings, final newlines and sorted two-space UTF-8 JSON where applicable.
 Apply [teen-patti-v2-funded-bets.patch](teen-patti-v2-funded-bets.patch) with `patch -p1`.
 Calls, raises and shows require sufficient chips. Seats below the next boot sit out, and the match settles early when fewer than two seats can fund another hand.
+
+### Bulls and Cows (Bulgarian) v3
+
+Export [pinned v2](https://buildplay.fun/games/8d7471fa-fd7b-412c-9f81-c03dc6ab8112/versions/2)
+using the same four files and formatting as the v2 repair. Apply
+[bulls-and-cows-bulgarian-v2.patch](bulls-and-cows-bulgarian-v2.patch)
+with `patch -p1 --fuzz=0`, then restore the resulting UI code.
+Players can also type and review a code before confirming it. The latest
+history page displays the four most recent guesses once four are available.

@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.",
-  "ui_instructions": "Tap four different digits, starting with 1–9. Use Erase digit to correct the last digit. Seal your private code, then take turns submitting guesses. The clue table lists each guess and its bulls and cows. A bull is a digit in the right position. A cow is a matching digit in another position. Four bulls wins and reveals both codes.",
+  "ui_instructions": "Tap four different digits, starting with 1–9. Use Erase digit to correct the last digit. Seal your private code, then take turns submitting guesses. The clue table lists each guess and its bulls and cows. A bull is a digit in the right position. A cow is a matching digit in another position. Four bulls wins and reveals both codes. Or choose Type a code, enter it, press Enter to review, then confirm.",
   "tutorial": {
     "text": "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.",
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.</p>"
@@ -1106,7 +1106,7 @@
       "display_name": "ثيران وأبقار (القواعد البلغارية)",
       "short_description": "يختار كل لاعب رمزًا من أربعة أرقام مختلفة لا يبدأ بصفر. تناوبا في تخمين رمز الخصم. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف. تفوز بأربعة ثيران.",
       "game_logic_rules": "يختار كل لاعب رمزًا من أربعة أرقام مختلفة لا يبدأ بصفر. تناوبا في تخمين رمز الخصم. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف. تفوز بأربعة ثيران.",
-      "game_ui_rules": "اضغط على أربعة أرقام مختلفة وابدأ برقم من 1 إلى 9. استخدم زر احذف رقمًا لتصحيح الرقم الأخير. اختم رمزك السري ثم تناوبا على إرسال التخمينات. يعرض الجدول عدد الثيران والأبقار لكل تخمين. الثور رقم صحيح في موضعه. البقرة رقم صحيح في موضع آخر. عند الحصول على أربعة ثيران تفوز وتُكشف الرموز.",
+      "game_ui_rules": "اضغط على أربعة أرقام مختلفة وابدأ برقم من 1 إلى 9. استخدم زر احذف رقمًا لتصحيح الرقم الأخير. اختم رمزك السري ثم تناوبا على إرسال التخمينات. يعرض الجدول عدد الثيران والأبقار لكل تخمين. الثور رقم صحيح في موضعه. البقرة رقم صحيح في موضع آخر. عند الحصول على أربعة ثيران تفوز وتُكشف الرموز. يمكنك أيضًا اختيار اكتب رمزًا ثم الضغط على Enter للمراجعة والتأكيد.",
       "tutorial_strings": {
         "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "يختار كل لاعب رمزًا من أربعة أرقام مختلفة لا يبدأ بصفر. تناوبا في تخمين رمز الخصم. الثور رقم صحيح في موضعه والبقرة رقم صحيح في موضع مختلف. تفوز بأربعة ثيران."
       },
@@ -1142,14 +1142,18 @@
         "erase": "احذف رقمًا",
         "seal": "اختم الرمز",
         "submit_guess": "أرسل التخمين",
-        "history_page": "السجل · {page}/{total}"
+        "history_page": "السجل · {page}/{total}",
+        "type_code": "اكتب رمزًا",
+        "show_keypad": "أظهر لوحة الأرقام",
+        "type_hint": "الرمز (اضغط Enter للمراجعة)",
+        "invalid_code": "أدخل 4 أرقام مختلفة تبدأ برقم من 1 إلى 9."
       }
     },
     "de": {
       "display_name": "Bulls and Cows (Bulgarisch)",
       "short_description": "Jeder Spieler wählt einen vierstelligen Code aus verschiedenen Ziffern ohne führende Null. Erratet abwechselnd den gegnerischen Code. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte. Vier Bullen gewinnen.",
       "game_logic_rules": "Jeder Spieler wählt einen vierstelligen Code aus verschiedenen Ziffern ohne führende Null. Erratet abwechselnd den gegnerischen Code. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte. Vier Bullen gewinnen.",
-      "game_ui_rules": "Tippe auf vier verschiedene Ziffern und beginne mit 1–9. Mit Ziffer löschen kannst du die letzte Ziffer korrigieren. Versiegle deinen geheimen Code und gebt dann abwechselnd Tipps ab. Die Tabelle zeigt die Bullen und Kühe jedes Tipps. Ein Bulle ist eine richtige Ziffer am richtigen Platz. Eine Kuh ist eine richtige Ziffer am falschen Platz. Vier Bullen bringen den Sieg und decken beide Codes auf.",
+      "game_ui_rules": "Tippe auf vier verschiedene Ziffern und beginne mit 1–9. Mit Ziffer löschen kannst du die letzte Ziffer korrigieren. Versiegle deinen geheimen Code und gebt dann abwechselnd Tipps ab. Die Tabelle zeigt die Bullen und Kühe jedes Tipps. Ein Bulle ist eine richtige Ziffer am richtigen Platz. Eine Kuh ist eine richtige Ziffer am falschen Platz. Vier Bullen bringen den Sieg und decken beide Codes auf. Alternativ kannst du Code eintippen wählen, mit Enter prüfen und dann bestätigen.",
       "tutorial_strings": {
         "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Jeder Spieler wählt einen vierstelligen Code aus verschiedenen Ziffern ohne führende Null. Erratet abwechselnd den gegnerischen Code. Ein Bulle steht für eine richtig platzierte Ziffer und eine Kuh für eine falsch platzierte. Vier Bullen gewinnen."
       },
@@ -1185,14 +1189,18 @@
         "erase": "Ziffer löschen",
         "seal": "Code versiegeln",
         "submit_guess": "Tipp abgeben",
-        "history_page": "Verlauf · {page}/{total}"
+        "history_page": "Verlauf · {page}/{total}",
+        "type_code": "Code eintippen",
+        "show_keypad": "Zifferntasten zeigen",
+        "type_hint": "Code (mit Enter prüfen)",
+        "invalid_code": "Gib 4 verschiedene Ziffern ein, zuerst 1–9."
       }
     },
     "es": {
       "display_name": "Toros y vacas (Búlgaro)",
       "short_description": "Cada jugador fija un código de cuatro dígitos distintos que no empieza por cero. Adivinad por turnos el código contrario. Un toro es una coincidencia exacta y una vaca un dígito en otra posición. Gana quien consiga cuatro toros.",
       "game_logic_rules": "Cada jugador fija un código de cuatro dígitos distintos que no empieza por cero. Adivinad por turnos el código contrario. Un toro es una coincidencia exacta y una vaca un dígito en otra posición. Gana quien consiga cuatro toros.",
-      "game_ui_rules": "Toca cuatro dígitos distintos, empezando por 1–9. Usa Borrar dígito para corregir el último. Sella tu código privado y luego turnaos para enviar intentos. La tabla muestra cada intento con sus toros y vacas. Un toro es un dígito en su posición. Una vaca es un dígito coincidente en otra posición. Cuatro toros dan la victoria y revelan ambos códigos.",
+      "game_ui_rules": "Toca cuatro dígitos distintos, empezando por 1–9. Usa Borrar dígito para corregir el último. Sella tu código privado y luego turnaos para enviar intentos. La tabla muestra cada intento con sus toros y vacas. Un toro es un dígito en su posición. Una vaca es un dígito coincidente en otra posición. Cuatro toros dan la victoria y revelan ambos códigos. También puedes elegir Escribir código, pulsar Intro para revisar y confirmar.",
       "tutorial_strings": {
         "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Cada jugador fija un código de cuatro dígitos distintos que no empieza por cero. Adivinad por turnos el código contrario. Un toro es una coincidencia exacta y una vaca un dígito en otra posición. Gana quien consiga cuatro toros."
       },
@@ -1228,14 +1236,18 @@
         "erase": "Borrar dígito",
         "seal": "Sellar código",
         "submit_guess": "Enviar intento",
-        "history_page": "Historial · {page}/{total}"
+        "history_page": "Historial · {page}/{total}",
+        "type_code": "Escribir código",
+        "show_keypad": "Mostrar teclado",
+        "type_hint": "Código (pulsa Intro para revisar)",
+        "invalid_code": "Escribe 4 dígitos distintos empezando por 1–9."
       }
     },
     "fr": {
       "display_name": "Bulls and Cows (Bulgare)",
       "short_description": "Chaque joueur choisit un code de quatre chiffres distincts sans zéro initial. Devinez le code adverse à tour de rôle. Un taureau est un chiffre bien placé et une vache un chiffre mal placé. Quatre taureaux gagnent.",
       "game_logic_rules": "Chaque joueur choisit un code de quatre chiffres distincts sans zéro initial. Devinez le code adverse à tour de rôle. Un taureau est un chiffre bien placé et une vache un chiffre mal placé. Quatre taureaux gagnent.",
-      "game_ui_rules": "Touchez quatre chiffres distincts, en commençant par 1–9. Utilisez Effacer pour corriger le dernier chiffre. Scellez votre code secret, puis proposez des codes à tour de rôle. Le tableau indique les taureaux et les vaches de chaque essai. Un taureau est un chiffre bien placé. Une vache est un chiffre présent mais mal placé. Quatre taureaux donnent la victoire et révèlent les deux codes.",
+      "game_ui_rules": "Touchez quatre chiffres distincts, en commençant par 1–9. Utilisez Effacer pour corriger le dernier chiffre. Scellez votre code secret, puis proposez des codes à tour de rôle. Le tableau indique les taureaux et les vaches de chaque essai. Un taureau est un chiffre bien placé. Une vache est un chiffre présent mais mal placé. Quatre taureaux donnent la victoire et révèlent les deux codes. Vous pouvez aussi choisir Saisir un code, appuyer sur Entrée pour vérifier, puis confirmer.",
       "tutorial_strings": {
         "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Chaque joueur choisit un code de quatre chiffres distincts sans zéro initial. Devinez le code adverse à tour de rôle. Un taureau est un chiffre bien placé et une vache un chiffre mal placé. Quatre taureaux gagnent."
       },
@@ -1271,14 +1283,18 @@
         "erase": "Effacer",
         "seal": "Sceller le code",
         "submit_guess": "Valider l’essai",
-        "history_page": "Historique · {page}/{total}"
+        "history_page": "Historique · {page}/{total}",
+        "type_code": "Saisir un code",
+        "show_keypad": "Afficher le clavier",
+        "type_hint": "Code (Entrée pour vérifier)",
+        "invalid_code": "Saisissez 4 chiffres distincts, le premier de 1 à 9."
       }
     },
     "hi": {
       "display_name": "बुल्स एंड काउज़ (बल्गेरियाई)",
       "short_description": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।",
       "game_logic_rules": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।",
-      "game_ui_rules": "चार अलग अंकों पर टैप करें और 1–9 से शुरू करें। अंतिम अंक सुधारने के लिए अंक मिटाएँ दबाएँ। अपना गोपनीय कोड बंद करें, फिर बारी-बारी से अनुमान भेजें। तालिका हर अनुमान के बैल और गाय दिखाती है। बैल सही स्थान पर सही अंक है। गाय अलग स्थान पर सही अंक है। चार बैल मिलने पर जीत होती है और दोनों कोड खुल जाते हैं।",
+      "game_ui_rules": "चार अलग अंकों पर टैप करें और 1–9 से शुरू करें। अंतिम अंक सुधारने के लिए अंक मिटाएँ दबाएँ। अपना गोपनीय कोड बंद करें, फिर बारी-बारी से अनुमान भेजें। तालिका हर अनुमान के बैल और गाय दिखाती है। बैल सही स्थान पर सही अंक है। गाय अलग स्थान पर सही अंक है। चार बैल मिलने पर जीत होती है और दोनों कोड खुल जाते हैं। या कोड टाइप करें चुनें, Enter से जाँचें और फिर पुष्टि करें।",
       "tutorial_strings": {
         "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "हर खिलाड़ी चार अलग अंकों का कोड तय करे जिसकी शुरुआत शून्य से न हो। बारी-बारी से विरोधी का कोड अनुमान लगाएँ। सही जगह का अंक बुल है। गलत जगह का सही अंक काउ है। चार बुल से जीत होती है।"
       },
@@ -1314,14 +1330,18 @@
         "erase": "अंक मिटाएँ",
         "seal": "कोड बंद करें",
         "submit_guess": "अनुमान भेजें",
-        "history_page": "रिकॉर्ड · {page}/{total}"
+        "history_page": "रिकॉर्ड · {page}/{total}",
+        "type_code": "कोड टाइप करें",
+        "show_keypad": "कीपैड दिखाएँ",
+        "type_hint": "कोड (जाँचने के लिए Enter दबाएँ)",
+        "invalid_code": "चार अलग अंक डालें और 1–9 से शुरू करें।"
       }
     },
     "pt": {
       "display_name": "Bulls and Cows (Búlgaro)",
       "short_description": "Cada jogador escolhe um código com quatro dígitos distintos, sem zero inicial. Tentem adivinhar o código adversário por turnos. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição. Quatro touros vencem.",
       "game_logic_rules": "Cada jogador escolhe um código com quatro dígitos distintos, sem zero inicial. Tentem adivinhar o código adversário por turnos. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição. Quatro touros vencem.",
-      "game_ui_rules": "Toca em quatro algarismos diferentes, começando por 1–9. Usa Apagar dígito para corrigir o último algarismo. Sela o teu código secreto e depois enviem palpites à vez. A tabela mostra os touros e as vacas de cada palpite. Um touro é um algarismo na posição certa. Uma vaca é um algarismo correto noutra posição. Quatro touros dão a vitória e revelam ambos os códigos.",
+      "game_ui_rules": "Toca em quatro algarismos diferentes, começando por 1–9. Usa Apagar dígito para corrigir o último algarismo. Sela o teu código secreto e depois enviem palpites à vez. A tabela mostra os touros e as vacas de cada palpite. Um touro é um algarismo na posição certa. Uma vaca é um algarismo correto noutra posição. Quatro touros dão a vitória e revelam ambos os códigos. Também podes escolher Escrever código, premir Enter para rever e confirmar.",
       "tutorial_strings": {
         "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "Cada jogador escolhe um código com quatro dígitos distintos, sem zero inicial. Tentem adivinhar o código adversário por turnos. Um touro é um dígito na posição certa e uma vaca é um dígito em outra posição. Quatro touros vencem."
       },
@@ -1357,14 +1377,18 @@
         "erase": "Apagar dígito",
         "seal": "Selar código",
         "submit_guess": "Enviar palpite",
-        "history_page": "Histórico · {page}/{total}"
+        "history_page": "Histórico · {page}/{total}",
+        "type_code": "Escrever código",
+        "show_keypad": "Mostrar teclado",
+        "type_hint": "Código (Enter para rever)",
+        "invalid_code": "Escreve 4 algarismos distintos, começando por 1–9."
       }
     },
     "zh": {
       "display_name": "猜数字（保加利亚规则）",
       "short_description": "每位玩家设定一个四位密码，四个数字各不相同，首位不能是零。轮流猜对手的密码。数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。猜中四头公牛即获胜。",
       "game_logic_rules": "每位玩家设定一个四位密码，四个数字各不相同，首位不能是零。轮流猜对手的密码。数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。猜中四头公牛即获胜。",
-      "game_ui_rules": "依次点击四个不同的数字，首位须为 1–9。点“删除一位”可修改最后一位。锁定自己的秘密密码，然后轮流猜对手的密码。表格会显示每次猜测的公牛和母牛数量。公牛表示数字和位置均正确，母牛表示数字正确但位置不同。猜中四个公牛即获胜，双方的密码也将公开。",
+      "game_ui_rules": "依次点击四个不同的数字，首位须为 1–9。点“删除一位”可修改最后一位。锁定自己的秘密密码，然后轮流猜对手的密码。表格会显示每次猜测的公牛和母牛数量。公牛表示数字和位置均正确，母牛表示数字正确但位置不同。猜中四个公牛即获胜，双方的密码也将公开。也可选择“输入密码”，填写后按回车检查，再确认提交。",
       "tutorial_strings": {
         "Each player seals a four-digit code with distinct digits and a nonzero first digit. Take turns guessing the other code. A bull is an exact match, and a cow is a digit in a different position. Four bulls wins.": "每位玩家设定一个四位密码，四个数字各不相同，首位不能是零。轮流猜对手的密码。数字和位置都对记一头公牛，数字正确但位置不同记一头母牛。猜中四头公牛即获胜。"
       },
@@ -1400,7 +1424,11 @@
         "erase": "删除一位",
         "seal": "锁定密码",
         "submit_guess": "提交猜测",
-        "history_page": "记录 · {page}/{total}"
+        "history_page": "记录 · {page}/{total}",
+        "type_code": "输入密码",
+        "show_keypad": "显示数字键盘",
+        "type_hint": "密码（按回车检查）",
+        "invalid_code": "请输入四个不同数字，首位为 1–9。"
       }
     }
   },
@@ -1512,9 +1540,13 @@
       "erase": "Erase digit",
       "seal": "Seal code",
       "submit_guess": "Send guess",
-      "history_page": "History · {page}/{total}"
+      "history_page": "History · {page}/{total}",
+      "type_code": "Type a code",
+      "show_keypad": "Show keypad",
+      "type_hint": "Code (press Enter to review)",
+      "invalid_code": "Enter 4 distinct digits starting with 1–9."
     },
-    "ui_code": "const SOURCE = {\"bulls\": \"Bulls\", \"code\": \"Code\", \"cows\": \"Cows\", \"guess_next\": \"Later guesses\", \"guess_previous\": \"Earlier guesses\", \"server_game_over\": \"game over\", \"server_guess_must_be_4_distinct_digits_first_not_0\": \"guess must be 4 distinct digits, first != 0\", \"server_opponent_secret_not_set\": \"opponent secret not set\", \"server_secret_already_set\": \"secret already set\", \"server_secret_must_be_4_distinct_digits_first_not_0\": \"secret must be 4 distinct digits, first != 0\", \"server_send_a_guess\": \"send a guess\", \"server_set_your_secret_number_first\": \"set your secret number first\", \"server_unknown_player\": \"unknown player\", \"server_wait_for_your_turn\": \"wait for your turn\", \"waiting\": \"Waiting for {name}\", \"your_secret\": \"Your code · {code}\", \"sealing\": \"{name}, choose your code\", \"guessing\": \"{name}, guess the other code\", \"choosing\": \"Players are choosing codes\", \"ready\": \"Waiting for the match to start\", \"sealed\": \"Your code is sealed.\", \"restriction\": \"Use 4 distinct digits. Start with 1–9.\", \"winner\": \"{name} wins with 4 bulls!\", \"ended\": \"Match ended\", \"named_code\": \"{name} · {code}\", \"bull_legend\": \"Bull: right digit, right position\", \"cow_legend\": \"Cow: right digit, different position\", \"no_guesses\": \"No guesses yet\", \"erase\": \"Erase digit\", \"seal\": \"Seal code\", \"submit_guess\": \"Send guess\", \"history_page\": \"History · {page}/{total}\"};\n\nconst PAGE_SIZE = 4;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...SOURCE, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg]));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const setup = view.phase === 'setup';\n    const solved = view.phase === 'over' && view.winner != null;\n    const ended = solved || state.status === 'over';\n    const turn = state.turn_of_player_indices ?? [];\n    const actor = state.acting_for_player_index;\n    const editable = !ended && state.status === 'ongoing' && !state.replay && turn.includes(actor);\n    const tap = event?.type === 'tap' ? event.id : null;\n    const key = `${state.move_count}:${actor}:${view.phase}`;\n    let draft = editable && previous?.key === key ? previous.draft : '';\n    const history = [];\n    for (let round = 0; round < Math.max(view.guesses[0].length, view.guesses[1].length); round++) {\n      for (const seat of [0, 1]) {\n        const code = view.guesses[seat][round];\n        if (code) history.push({seat, code, ...view.feedback[seat][round]});\n      }\n    }\n\n    const lastPage = Math.max(0, Math.ceil(history.length / PAGE_SIZE) - 1);\n    let page = editable && previous?.key === key ? previous.page : lastPage;\n    const legalDigit = digit => draft.length < 4 && !draft.includes(digit) && (draft.length > 0 || digit !== '0');\n    if (editable && tap) {\n      const digit = /^digit_([0-9])$/.exec(tap)?.[1];\n      if (digit && legalDigit(digit)) draft += digit;\n      if (tap === 'erase') draft = draft.slice(0, -1);\n      if (tap === 'guess_previous') page = Math.max(0, page - 1);\n      if (tap === 'guess_next') page = Math.min(lastPage, page + 1);\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const label = (id, text, x, y, font_size = 17, color = '#eff7f2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const tile = (id, type, x, y, text, enabled = false) => scene.pieces.push({\n      id, type, position: {x, y}, board: 'main', text, actions: enabled ? ['tap'] : [],\n    });\n    const button = (id, text, disabled = false) => scene.controls.push({id, kind: 'button', label: text, disabled});\n    const viewer = state.my_player_index;\n    const name = seat => names[seat] ?? '';\n    const status = solved ? t('winner', {name: name(view.winner)}) : ended ? t('ended') :\n      editable ? t(setup ? 'sealing' : 'guessing', {name: name(actor)}) :\n      turn.length === 1 ? t('waiting', {name: name(turn[0])}) : t(setup ? 'choosing' : 'ready');\n    label('status', status, 16, 13, 21, '#fff0d0');\n\n    if (solved) {\n      view.secrets.forEach((code, seat) => {\n        if (code) label('solution_' + seat, t('named_code', {name: name(seat), code}), 16, 47 + seat * 24);\n      });\n    } else if (!ended) {\n      if (editable) {\n        label('restriction', t('restriction'), 16, 46);\n        if (!setup && view.mySecret) label('own', t('your_secret', {code: view.mySecret}), 16, 69, 16, '#b1dfd3');\n      } else if (setup && view.secretsSet[viewer]) {\n        label('sealed', t('sealed'), 16, 47);\n      } else if (!setup && view.mySecret) {\n        label('own', t('your_secret', {code: view.mySecret}), 16, 47, 16, '#b1dfd3');\n      }\n    }\n\n    if (editable) {\n      for (let i = 0; i < 4; i++) tile('slot_' + i, 'slot', 81 + i * 66, 111, draft[i] ?? '·');\n      for (let i = 0; i < 10; i++) {\n        const digit = String((i + 1) % 10);\n        const x = 50 + 65 * (i % 5);\n        const y = 169 + 54 * Math.floor(i / 5);\n        const legal = legalDigit(digit);\n        tile('digit_' + digit, legal ? 'digit' : 'unavailable', x, y, digit, legal);\n      }\n      tile('erase', draft.length ? 'action' : 'action_off', 98, 278, t('erase'), !!draft.length);\n      tile('guess_submit', draft.length === 4 ? 'confirm' : 'action_off', 262, 278,\n        t(setup ? 'seal' : 'submit_guess'), draft.length === 4);\n      if (page > 0) button('guess_previous', t('guess_previous'));\n      if (page < lastPage) button('guess_next', t('guess_next'));\n    }\n\n    const top = editable ? 313 : 113;\n    label('bull_legend', t('bull_legend'), 16, top, 16, '#ffd487');\n    label('cow_legend', t('cow_legend'), 16, top + 23, 16, '#b1dfd3');\n    if (!history.length) {\n      label('empty', t('no_guesses'), 16, top + 58);\n    } else {\n      label('guess_header', t('code'), 135, top + 55, 15);\n      label('bulls_header', t('bulls'), 208, top + 55, 15, '#ffd487');\n      label('cows_header', t('cows'), 289, top + 55, 15, '#b1dfd3');\n      const start = page * PAGE_SIZE;\n      history.slice(start, start + PAGE_SIZE).forEach(({seat, code, b, c}, row) => {\n        const y = top + 79 + 25 * row;\n        const latest = start + row === history.length - 1;\n        const color = latest ? '#ffd487' : '#eff7f2';\n        label('player_' + row, name(seat), 16, y, 15, color);\n        label('code_' + row, code, 135, y, 18, color);\n        label('bulls_' + row, String(b), 223, y, 18, color);\n        label('cows_' + row, String(c), 304, y, 18, color);\n      });\n      if (lastPage > 0) label('history_page', t('history_page', {page: page + 1, total: lastPage + 1}), 16, top + 178, 15);\n    }\n\n    const result = {scene, local_state: {key, draft, page}};\n    if (editable && tap === 'guess_submit' && draft.length === 4) {\n      result.make_move = setup ? {kind: 'set_secret', secret: draft} : {kind: 'guess', guess: draft};\n    }\n    return result;\n  },\n};\n",
+    "ui_code": "const SOURCE = {\"bulls\": \"Bulls\", \"code\": \"Code\", \"cows\": \"Cows\", \"guess_next\": \"Later guesses\", \"guess_previous\": \"Earlier guesses\", \"server_game_over\": \"game over\", \"server_guess_must_be_4_distinct_digits_first_not_0\": \"guess must be 4 distinct digits, first != 0\", \"server_opponent_secret_not_set\": \"opponent secret not set\", \"server_secret_already_set\": \"secret already set\", \"server_secret_must_be_4_distinct_digits_first_not_0\": \"secret must be 4 distinct digits, first != 0\", \"server_send_a_guess\": \"send a guess\", \"server_set_your_secret_number_first\": \"set your secret number first\", \"server_unknown_player\": \"unknown player\", \"server_wait_for_your_turn\": \"wait for your turn\", \"waiting\": \"Waiting for {name}\", \"your_secret\": \"Your code · {code}\", \"sealing\": \"{name}, choose your code\", \"guessing\": \"{name}, guess the other code\", \"choosing\": \"Players are choosing codes\", \"ready\": \"Waiting for the match to start\", \"sealed\": \"Your code is sealed.\", \"restriction\": \"Use 4 distinct digits. Start with 1–9.\", \"winner\": \"{name} wins with 4 bulls!\", \"ended\": \"Match ended\", \"named_code\": \"{name} · {code}\", \"bull_legend\": \"Bull: right digit, right position\", \"cow_legend\": \"Cow: right digit, different position\", \"no_guesses\": \"No guesses yet\", \"erase\": \"Erase digit\", \"seal\": \"Seal code\", \"submit_guess\": \"Send guess\", \"history_page\": \"History · {page}/{total}\", \"type_code\": \"Type a code\", \"show_keypad\": \"Show keypad\", \"type_hint\": \"Code (press Enter to review)\", \"invalid_code\": \"Enter 4 distinct digits starting with 1–9.\"};\n\nconst PAGE_SIZE = 4;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...SOURCE, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg]));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const setup = view.phase === 'setup';\n    const solved = view.phase === 'over' && view.winner != null;\n    const ended = solved || state.status === 'over';\n    const turn = state.turn_of_player_indices ?? [];\n    const actor = state.acting_for_player_index;\n    const editable = !ended && state.status === 'ongoing' && !state.replay && turn.includes(actor);\n    const tap = event?.type === 'tap' ? event.id : null;\n    const key = `${state.move_count}:${actor}:${view.phase}`;\n    const sameTurn = editable && previous?.key === key;\n    let draft = sameTurn ? previous.draft : '';\n    let typing = sameTurn && previous.typing === true;\n    const validCode = code => /^[1-9][0-9]{3}$/.test(code) && new Set(code).size === 4;\n    const field = setup ? 'secret' : 'guess';\n    const history = [];\n    for (let round = 0; round < Math.max(view.guesses[0].length, view.guesses[1].length); round++) {\n      for (const seat of [0, 1]) {\n        const code = view.guesses[seat][round];\n        if (code) history.push({seat, code, ...view.feedback[seat][round]});\n      }\n    }\n\n    const lastPage = Math.max(0, Math.ceil(history.length / PAGE_SIZE) - 1);\n    let page = sameTurn ? previous.page : lastPage;\n    const legalDigit = digit => draft.length < 4 && !draft.includes(digit) && (draft.length > 0 || digit !== '0');\n    if (editable && tap) {\n      const digit = /^digit_([0-9])$/.exec(tap)?.[1];\n      if (tap === 'switch_entry') {\n        typing = !typing;\n        if (!typing && draft && !validCode(draft)) draft = '';\n      }\n      if (!typing && digit && legalDigit(digit)) draft += digit;\n      if (!typing && tap === 'erase') draft = draft.slice(0, -1);\n      if (tap === 'guess_previous') page = Math.max(0, page - 1);\n      if (tap === 'guess_next') page = Math.min(lastPage, page + 1);\n    }\n\n    if (typing && event?.type === 'change' && event.id === field && typeof event.value === 'string') {\n      draft = event.value.trim();\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const label = (id, text, x, y, font_size = 17, color = '#eff7f2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const tile = (id, type, x, y, text, enabled = false) => scene.pieces.push({\n      id, type, position: {x, y}, board: 'main', text, actions: enabled ? ['tap'] : [],\n    });\n    const button = (id, text, disabled = false) => scene.controls.push({id, kind: 'button', label: text, disabled});\n    const viewer = state.my_player_index;\n    const name = seat => names[seat] ?? '';\n    const status = solved ? t('winner', {name: name(view.winner)}) : ended ? t('ended') :\n      editable ? t(setup ? 'sealing' : 'guessing', {name: name(actor)}) :\n      turn.length === 1 ? t('waiting', {name: name(turn[0])}) : t(setup ? 'choosing' : 'ready');\n    const statusSize = Math.min(21, Math.floor(690 / Math.max(status.length, 1)));\n    label('status', status, 16, 13, statusSize, '#fff0d0');\n\n    if (solved) {\n      view.secrets.forEach((code, seat) => {\n        if (code) label('solution_' + seat, t('named_code', {name: name(seat), code}), 16, 47 + seat * 24);\n      });\n    } else if (!ended) {\n      if (editable) {\n        label('restriction', t('restriction'), 16, 46);\n        if (!setup && view.mySecret) label('own', t('your_secret', {code: view.mySecret}), 16, 69, 16, '#b1dfd3');\n      } else if (setup && view.secretsSet[viewer]) {\n        label('sealed', t('sealed'), 16, 47);\n      } else if (!setup && view.mySecret) {\n        label('own', t('your_secret', {code: view.mySecret}), 16, 47, 16, '#b1dfd3');\n      }\n    }\n\n    if (editable) {\n      button('switch_entry', t(typing ? 'show_keypad' : 'type_code'));\n      if (typing) {\n        scene.controls.push({id: field, kind: 'text', label: t('type_hint'), value: draft});\n        button('guess_submit', t(setup ? 'seal' : 'submit_guess'), !validCode(draft));\n        if (draft && !validCode(draft)) label('invalid', t('invalid_code'), 16, 95, 17, '#ffdb92');\n      }\n      if (page > 0) button('guess_previous', t('guess_previous'));\n      if (page < lastPage) button('guess_next', t('guess_next'));\n    }\n\n    if (editable && !typing) {\n      for (let i = 0; i < 4; i++) tile('slot_' + i, 'slot', 81 + i * 66, 111, draft[i] ?? '·');\n      for (let i = 0; i < 10; i++) {\n        const digit = String((i + 1) % 10);\n        const x = 50 + 65 * (i % 5);\n        const y = 169 + 54 * Math.floor(i / 5);\n        const legal = legalDigit(digit);\n        tile('digit_' + digit, legal ? 'digit' : 'unavailable', x, y, digit, legal);\n      }\n      tile('erase', draft.length ? 'action' : 'action_off', 98, 278, t('erase'), !!draft.length);\n      tile('guess_submit', draft.length === 4 ? 'confirm' : 'action_off', 262, 278,\n        t(setup ? 'seal' : 'submit_guess'), draft.length === 4);\n    }\n\n    const top = editable && !typing ? 313 : 126;\n    label('bull_legend', t('bull_legend'), 16, top, 16, '#ffd487');\n    label('cow_legend', t('cow_legend'), 16, top + 23, 16, '#b1dfd3');\n    if (!history.length) {\n      label('empty', t('no_guesses'), 16, top + 58);\n    } else {\n      label('guess_header', t('code'), 135, top + 55, 15);\n      label('bulls_header', t('bulls'), 208, top + 55, 15, '#ffd487');\n      label('cows_header', t('cows'), 289, top + 55, 15, '#b1dfd3');\n      const end = history.length - (lastPage - page) * PAGE_SIZE;\n      const start = Math.max(0, end - PAGE_SIZE);\n      history.slice(start, end).forEach(({seat, code, b, c}, row) => {\n        const y = top + 79 + 25 * row;\n        const latest = start + row === history.length - 1;\n        const color = latest ? '#ffd487' : '#eff7f2';\n        label('player_' + row, name(seat), 16, y, 15, color);\n        label('code_' + row, code, 135, y, 18, color);\n        label('bulls_' + row, String(b), 223, y, 18, color);\n        label('cows_' + row, String(c), 304, y, 18, color);\n      });\n      if (lastPage > 0) label('history_page', t('history_page', {page: page + 1, total: lastPage + 1}), 16, top + 178, 15);\n    }\n\n    const result = {scene, local_state: {key, draft, page, typing}};\n    if (editable && tap === 'guess_submit' && validCode(draft)) {\n      result.make_move = setup ? {kind: 'set_secret', secret: draft} : {kind: 'guess', guess: draft};\n    }\n    return result;\n  },\n};\n",
     "version": 1,
     "viewport": {
       "width": 360,
