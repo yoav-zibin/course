@@ -13193,3 +13193,22 @@ as `all_state_public.json` with a final LF. Apply
 [the visibility repair](axis-allies-pacific-v2.patch) with `patch -p1 --fuzz=0`.
 Every seat and spectator already receives the full board. New pass-and-play
 matches can advance turns without a private-hand screen.
+
+### Dominion: Hinterlands v2
+
+Export [pinned v1](https://buildplay.fun/games/173e5e9b-081e-446d-87c3-e1d506c1475c/versions/1).
+Use `server_code` as `server.js`, `declarative_ui.ui_code` as `ui.js`,
+and the rest of `declarative_ui` as `presentation.json`. Use the stored
+import's `unit_tests` as `unit-tests.json` and translations without
+synthesized English as `translations.json`. Export `game_logic_rules`
+and `game_ui_rules` as `rules.txt` and `ui-instructions.txt`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](dominion-hinterlands-v1.patch) with `patch -p1 --fuzz=0`.
+
+The fixed eight-pile variant keeps automatic treasure spending, the
+simplified Border Village effects, immediate supply endings and the
+30-turn-per-player cap. Played Villages stay in play until cleanup, and
+all shuffles use match randomness. The compact board shows legal moves,
+prices, remaining cards, the latest card action and bonus, and the result.
+[Rio Grande Games first-edition Hinterlands rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Dominion-Hinterlands-Rules.pdf) ·
+[Dominion base rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf)
