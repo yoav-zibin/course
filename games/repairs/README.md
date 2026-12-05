@@ -8074,6 +8074,25 @@ the current decision, and carries the last trick and points across a redeal.
 A Fox played from an emptying hand advances play immediately because there
 is no card to exchange.
 
+### Burgle Bros. v2
+
+Export [pinned v1](https://buildplay.fun/games/b293f444-e995-4965-b3c2-edb517ccc388/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` with a final LF. Use sorted two-space UTF-8 JSON with a
+final LF and preserve the JavaScript line endings. Apply
+[the repair](burgle-bros-v1.patch) with `patch -p1 --fuzz=0` and restore
+`ui.js` to `declarative_ui.ui_code`. Regenerate the authored presentation with
+`python3 tools/build_archived_campaign_boards.py burgle_bros`.
+
+The floor tabs enlarge rooms and highlight legal destinations. The board gives
+the active seat, action points, guard patrol and heist progress, and decisions
+use the actual room or card name. Falling through a newly revealed Walkway
+does not charge stealth for landing on a guard. BuildPlay retains the Bank
+Job, basic specialists, the connected wall layout, and two to four seats.
+[Fowers Games](https://www.fowers.games/collections/coopgames/products/burgle-bros) ·
+[Second-printing rules](https://board-game-rules.com/wp-content/uploads/2025/01/burgle-bros_Official-Rules.pdf#page=12).
+
 ### Back to the Future: Back in Time v2
 
 Export [pinned v1](https://buildplay.fun/games/d5ea11bf-5b48-4fb2-a61d-e106d182e874/versions/1)

@@ -9,7 +9,7 @@ from build_archived_tactical_cards import tile
 GAMES = {
     "commands_and_colors_ancients": ("#443b36", 752),
     "back_to_the_future_back_in_time": ("#3b364b", 777),
-    "burgle_bros": ("#34434b", 710),
+    "burgle_bros": ("#172832", 800),
 }
 COORDS = [(101, 244), (327, 232), (550, 245), (560, 372), (552, 515), (338, 548),
           (107, 537), (103, 401), (284, 374), (407, 382)]
@@ -68,6 +68,31 @@ def rebuild(package, kind, source):
     code = package["server_code"]
     if kind == "back_to_the_future_back_in_time":
         return hill_valley(strings, code, color, height)
+    if kind == "burgle_bros":
+        width = 488
+        specs = {
+            "room": (102, 78, "#36535b", 20),
+            "sealed": (102, 78, "#293e4b", 20),
+            "safe": (102, 78, "#5c492e", 20),
+            "stairs": (102, 78, "#41455e", 20),
+            "tab": (146, 38, "#304955", 23),
+            "tab_on": (146, 38, "#416c68", 23),
+            "patrol": (22, 22, "#416373", 17),
+            "danger": (22, 22, "#963c45", 17),
+        }
+        types = {key: {**tile(w, h, fill, size), "text_color": "#f3f6f8"}
+                 for key, (w, h, fill, size) in specs.items()}
+        types.update({f"crew_{i}": tile(19, 20, fill, 14)
+                      for i, fill in enumerate(("#e9a69d", "#9cbbe7", "#edd093", "#a4cfb1"))})
+        reducer = (PACKAGES / "burgle_bros_ui.js").read_text(encoding="utf-8")
+        return {
+            "format": "buildplay-ui", "version": 1,
+            "viewport": {"width": width, "height": height, "camera_controls": True},
+            "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": width,
+                        "height": height, "color": color, "line_color": color}],
+            "piece_types": types, "strings": strings,
+            "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + reducer,
+        }
     if kind == "commands_and_colors_ancients":
         raw = json.loads(code.split("const CC_DATA=", 1)[1].split(";\n", 1)[0])
         leaders = [item["name"] for item in raw["leaders"]]
@@ -97,9 +122,6 @@ def rebuild(package, kind, source):
     if kind == "domaine":
         data["cards"] = json.loads(code.split("const DC=", 1)[1].split(";\n", 1)[0])
         data["alphabet"] = re.search(r"const DA='([^']+)'", code)[1]
-    if kind == "burgle_bros":
-        raw = code.split("const B_KINDS=", 1)[1].split(";\n", 1)[0]
-        data["rooms"] = list(range(len(json.loads(raw.replace("'", '"'))) + 2))
     specs = {
         "forest": (49, 41, "#6f986f", 21), "field": (49, 41, "#aeb388", 21),
         "village": (49, 41, "#c4ab8a", 21), "mine": (49, 41, "#b2a0ae", 20),
@@ -114,8 +136,6 @@ def rebuild(package, kind, source):
     }
     types = {key: tile(w, h, fill, size, "hex" if key.startswith("hex") else "rect")
              for key, (w, h, fill, size) in specs.items()}
-    if kind == "burgle_bros":
-        types["highlight"] = tile(48, 54, "#d7d998", 21)
     types.update({f"banner_{i}": tile(30, 25, fills, 13)
                   for i, fills in enumerate(("#e9a69d", "#9cbbe7", "#edd093", "#a4cfb1", "#d1aad8"))})
     return {
