@@ -282,3 +282,35 @@ test('Backgammon own combined moves settle all checkers immediately despite anim
   }
   await expect(page.getByRole('alert')).toHaveCount(0);await noMoves(page);
 });
+
+test('a piece with an authored move path keeps its size when the destination supplies its identity',async({page,request})=>{
+  const pkg={
+    format:'buildplay-ui',version:1,viewport:{width:400,height:400},
+    boards:[{id:'board',kind:'grid',x:0,y:0,width:400,height:400,rows:2,columns:2}],
+    piece_types:{token:{shape:'circle',width:40,height:40}},
+    ui_code:`const gameUI={
+      reduce(m){const cell=m.view.moved?'1':'0';return {scene:{pieces:[{
+        id:'token_'+cell,type:'token',board:'board',position:{cell},aria_label:'Moving token'
+      }]}};},
+      getLastMoveAnimations(view){return view.moved?[{piece_id:'token_1',duration_ms:350,
+        path:[{board:'board',position:{cell:'0'}},{board:'board',position:{cell:'1'}}]}]:[];}
+    };`,
+  };
+  await mount(page,request,pkg,state());
+  await page.evaluate(()=>{
+    const widths:number[]=[];
+    (window as any).__pieceScales=widths;
+    const observer=new MutationObserver(()=>{
+      const token=document.querySelector('g[aria-label="Moving token"]');
+      const scale=/scale\(([^ ,)]+)/.exec(token?.getAttribute('transform')||'');
+      if(scale)widths.push(Number(scale[1]));
+    });
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true});
+  });
+  await send(page,state({view:{moved:true},move_count:1,last_move_player_index:1}));
+  await painted(page,1);
+  await settled(page,'Moving token',[300,100]);
+  const scales=await page.evaluate(()=>(window as any).__pieceScales as number[]);
+  expect(scales.length).toBeGreaterThan(0);
+  expect(Math.min(...scales)).toBeGreaterThanOrEqual(.999);
+});

@@ -30,4 +30,4 @@ jobs:
           pip install -r requirements.txt
           npm ci
           npx playwright install --with-deps webkit
-          npx playwright test -c frontends/portal/diagnostic.config.ts account-auth.spec.ts --grep "linking Google survives reload" --retries 0
+          npx playwright test -c frontends/portal/diagnostic.config.ts move-animations.spec.ts --grep "the destination supplies its identity" --retries 0
