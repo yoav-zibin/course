@@ -12272,3 +12272,24 @@ forward and the server applies the full sequence of capture priorities.
 The board identifies the active side, outlines legal pieces, previews
 multi-jumps, and explains captures, promotion and results. The digital
 game retains its 200-move draw. [Federazione Italiana Dama official rules](https://www.fid.it/regolamenti/capo1.htm)
+
+### Masterpiece v2
+
+Export [pinned v1](https://buildplay.fun/games/ec7697e2-ef0d-4c51-b41f-fa942e2b7f89/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export `game_ui_rules` as `ui-instructions.txt` and the seven submitted
+locales as `translations.json`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/53d9aa3/games/declarative/masterpiece.json).
+Use sorted two-space UTF-8 JSON, trim trailing whitespace, and use LF endings
+with a final newline. Apply [the repair](masterpiece-v1-player-repair.patch)
+with `patch -p1 --fuzz=0`. The bundled server code ends with
+[the Masterpiece rules adapter](../declarative/masterpiece_server.js), and
+the presentation embeds [the reducer](../declarative/masterpiece_ui.js).
+
+The auction table shows the active bidder, the public bid count, the most
+recent sale, and each player's cash, art value, and total. The final table
+uses the same totals to highlight the winners. BuildPlay retains its six
+sealed-bid lots, two to four players, 12 starting coins, bids from zero to
+four, and earliest-bidder tiebreak. The boxed game uses a track and open
+bidding, and both versions score cash plus painting value.
+[Parker Brothers rules](https://www.gamecatalog.org/rules/ParkerBros_Masterpiece_c1970_qu.pdf)
