@@ -24,6 +24,15 @@ boxes, and a scoring player goes again while edges remain.
 [ThinkFun rules](https://legacy.thinkfun.com/wp-content/uploads/2015/10/GameNightMats-EDU0001-DotsandBoxesChallenges.pdf#page=1)
 and [Buzzard and Ciere’s account of standard play](https://math.colgate.edu/~integers/og8/og8.pdf#page=1).
 
+### Dots and Boxes (3×3) v3
+
+Export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/fe1b356a-fc75-4064-b29d-0c9f5519f07e/versions/2)
+as `ui.js` with LF endings and a final newline. Apply
+[the repair](dots-and-boxes-3x3-v2.patch) with `patch -p1 --fuzz=0`.
+Each open side uses a polygon with measurable bounds for its labeled
+interaction target. Rebuild the bundle with `python3 tools/build_archived_dots.py`.
+
 ### Put v2
 
 Export [pinned v1](https://buildplay.fun/games/b58e8007-dd7c-4b51-893d-46b84fa1f4ef/versions/1)
