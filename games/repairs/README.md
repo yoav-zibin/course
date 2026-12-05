@@ -1578,6 +1578,14 @@ move, the end condition and everyone's score.
 [Rio Grande Games' Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf) ·
 [Allies expansion rules](https://www.riograndegames.com/wp-content/uploads/2021/09/Dominion-Allies-Rules.pdf)
 
+### Dominion: Allies v3
+
+Export `server_code` from [version 2](https://buildplay.fun/games/0dbf4ad7-c153-4349-b9e4-acb8aa458c30/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-allies-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+game runtime's match-specific random stream. Card counts and schemas are
+unchanged.
+
 ### Catan: Cities & Knights v2
 
 Export [version 1](https://buildplay.fun/games/05c3a0f8-45e4-4de4-b150-eec40ddbb5c3/versions/1)
