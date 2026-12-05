@@ -5,6 +5,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
+import {IDENTITY_VIEW, publicProjection} from './public_view_format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALTERNATIVE_NAMES = JSON.parse(fs.readFileSync(path.join(ROOT, 'games', 'alternative-names.json'), 'utf8'));
@@ -438,9 +439,10 @@ const HINT_CODE = {
 
 function addHints(kind, source) {
   let code = source.server_code;
+  const publicState = source.all_state_public && code.endsWith(IDENTITY_VIEW);
   const marker = '\n// declarative-archive-view-hints';
   const existingHint = code.indexOf(marker);
-  if (HINT_CODE[kind]) {
+  if (HINT_CODE[kind] && !publicState) {
     if (existingHint >= 0) {
       const following = code.indexOf('\n', existingHint + marker.length + 1);
       code = code.slice(0, existingHint) + (following < 0 ? '' : code.slice(following));
@@ -456,7 +458,7 @@ function addHints(kind, source) {
     gobblet:{legal_moves:{type:'array',items:{type:'object',additionalProperties:true}}},
     dots_boxes:{legal_edges:{type:'array',items:{type:'integer',minimum:0,maximum:23}}}
   }[kind];
-  if (property) {
+  if (property && !publicState) {
     Object.assign(schema.properties,property);
     schema.required = [...new Set([...(schema.required || []),...Object.keys(property)])];
   }
@@ -478,6 +480,7 @@ function addHints(kind, source) {
     };
   };
   const call = (ctx,name,args,seed) => {
+    if (publicState && name === 'viewFor') return clone(args[0]);
     ctx.random=randomFor(seed); math.random=ctx.random;
     return clone(game[name](...args,ctx));
   };
@@ -616,6 +619,8 @@ function build(entry) {
       entry.kind === 'dos' ? {assets:dosAssets()} :
       entry.kind === 'gobblet' ? {assets:gobbletAssets()} : {}),
     ui_code:`const KIND=${JSON.stringify(entry.kind)};\nconst SOURCE_STRINGS=${JSON.stringify({title})};\nconst SOURCE_KEYS=${JSON.stringify(keys)};\n`+(entry.kind === 'kisolo' ? compactUi() : UI)};
+  if (source.all_state_public && code.endsWith(IDENTITY_VIEW))
+    spec.ui_code += publicProjection(source.declarative_ui?.ui_code);
   const tutorial=custom ? {text:rules,html:`<meta name="viewport" content="width=device-width,initial-scale=1"><main><h1>How to play</h1><p>${rules}</p><p>${ui}</p></main>`} : source.tutorial;
   if(custom) {
     for(const locale of LOCALES) {
@@ -625,7 +630,7 @@ function build(entry) {
     }
   }
   const payload={
-    all_state_public:['kisolo','gobblet','chutes_ladders','dots_boxes','six_mens_morris'].includes(entry.kind),
+    all_state_public:source.all_state_public,
     name:title,
     alternative_names:ALTERNATIVE_NAMES[title.replace(/ \(Declarative\)$/, '').replace(/[!?]+$/, '').toLowerCase()],
     description,allowed_player_counts:source.allowed_player_counts,

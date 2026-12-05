@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
+import {IDENTITY_VIEW, publicProjection} from './public_view_format.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALTERNATIVE_NAMES = JSON.parse(fs.readFileSync(path.join(ROOT, 'games', 'alternative-names.json'), 'utf8'));
@@ -489,7 +490,7 @@ function randomFor(seed) {
   };
 }
 
-function sampleCases(entry, code) {
+function sampleCases(entry, code, publicState) {
   const players = Array.from({length:Math.min(...entry.players)}, (_, i) => ({id:`u${i+1}`,kind:'human',
     display_name:['Alice','Bob','Casey','Drew','Evan','Fran'][i],picture_url:'',max_loss:0,active:true}));
   const ctx = {players,pot:0,move_count:0};
@@ -500,6 +501,7 @@ function sampleCases(entry, code) {
   vm.runInContext(code + '\nglobalThis.__convertedGame = game;',sandbox,{timeout:1000});
   const game = sandbox.__convertedGame, clone = value=>JSON.parse(JSON.stringify(value));
   function call(name, args, seed) {
+    if (publicState && name === 'viewFor') return clone(args[0]);
     ctx.random = randomFor(seed); math.random = ctx.random;
     return clone(game[name](...args,ctx));
   }
@@ -572,10 +574,12 @@ function packageFor(entry) {
   const source = JSON.parse(fs.readFileSync(path.join(OUT,`${entry.kind}.json`),'utf8'));
   if (typeof source.server_code !== 'string' || !source.unit_tests) throw new Error(`Missing checked-in rules for ${entry.kind}`);
   const schemas = Object.fromEntries(['state','move','view'].map(name => [name,structuredClone(source.unit_tests[`${name}_schema`])]));
-  const code = repairLegacySettlement(entry.kind,source.server_code);
+  const publicState = source.all_state_public && source.server_code.endsWith(IDENTITY_VIEW);
+  const code = repairLegacySettlement(entry.kind, source.server_code);
   const spec = makeSpec(entry);
   if (entry.kind === 'guess_who') addCharacterPortraits(spec,code);
-  const examples = sampleCases(entry,code);
+  if (publicState) spec.ui_code += publicProjection(source.declarative_ui?.ui_code);
+  const examples = sampleCases(entry, code, publicState);
   const title = `${entry.source} (Declarative)`;
   const tutorials = `<meta name="viewport" content="width=device-width,initial-scale=1"><main><h1>${title}</h1><p>${entry.rules}</p><p>${entry.ui}</p></main>`;
   const translations = {};
@@ -595,7 +599,7 @@ function packageFor(entry) {
       game_logic_rules:metadata.rules[i],game_ui_rules:metadata.ui[i],
       tutorial_strings:{[entry.rules]:metadata.rules[i],[entry.ui]:metadata.ui[i],[title]:translatedTitle},client_strings:{...strings,title:translatedTitle}};
   }
-  const payload = {all_state_public:['checkers','chess','four_player_chess','quoridor'].includes(entry.kind),
+  const payload = {all_state_public:source.all_state_public,
     name:title,
     alternative_names:ALTERNATIVE_NAMES[title.replace(/ \(Declarative\)$/, '').replace(/[!?]+$/, '').toLowerCase()],
     description:entry.rules,allowed_player_counts:entry.players,

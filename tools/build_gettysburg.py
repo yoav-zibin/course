@@ -2,7 +2,7 @@
 
 import json
 
-from build_battle_cry import PACKAGES, rebuild as build_grid_tactics
+from build_battle_cry import PACKAGES, PUBLIC_PROJECTION, rebuild as build_grid_tactics
 
 INSTRUCTIONS = {
     "en": "Select a highlighted unit, then select a marked square. The markers preview the result of moving or attacking. Select the same unit again to clear your choice.",
@@ -25,7 +25,8 @@ def rebuild(package):
     presentation["boards"][0].update(viewport)
     strings = json.dumps(presentation["strings"], ensure_ascii=False)
     source = (PACKAGES / "gettysburg_ui.js").read_text()
-    presentation["ui_code"] = f"const WORDS = {strings};\n\n{source}"
+    _, marker, projection = presentation["ui_code"].partition(PUBLIC_PROJECTION)
+    presentation["ui_code"] = f"const WORDS = {strings};\n\n{source}{marker}{projection}"
     package["all_state_public"] = True
     package["ui_instructions"] = INSTRUCTIONS["en"]
     for locale, bundle in package["translations"].items():

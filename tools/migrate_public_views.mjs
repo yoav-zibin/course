@@ -7,7 +7,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {transformSync} from 'esbuild';
 
 import {parse} from 'acorn';
-export const IDENTITY_VIEW = "\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n";
+import {IDENTITY_VIEW, PUBLIC_PROJECTION} from './public_view_format.mjs';
 
 const nameOf = node => node?.name ?? node?.value;
 const member = node => node?.type === 'MemberExpression' ? nameOf(node.property) : null;
@@ -121,7 +121,7 @@ export function migratePackage(pkg) {
       })();
       ${VIEW_ADAPTER}
     `, {treeShaking: true, minifyWhitespace: true, legalComments: 'none', target: 'es2020'}).code;
-    ui = {...ui, ui_code: ui.ui_code + '\n\n// Derive the viewer’s presentation from the public rules state.\n{\n' + projection + '}\n'};
+    ui = {...ui, ui_code: ui.ui_code + PUBLIC_PROJECTION + '{\n' + projection + '}\n'};
   }
   tests.view_schema = tests.state_schema;
   for (const test of tests.cases) {

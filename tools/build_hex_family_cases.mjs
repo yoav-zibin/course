@@ -20,6 +20,9 @@ function reseed(seed) {
   };
 }
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function playerView(state, playerID) {
+  return clone(input.all_state_public ? state : context.game.viewFor(state, playerID, ctx));
+}
 function otherSeat(seat) { return (seat + 1) % players.length; }
 
 reseed(seedBase);
@@ -33,16 +36,16 @@ for (let step = 0; step < 1400 && result.turn; step++) {
   const state = clone(result.state);
   const playerID = players[seat].id;
   const otherID = players[otherSeat(seat)].id;
-  const viewOfMover = clone(context.game.viewFor(state, playerID, ctx));
-  const viewOfOther = clone(context.game.viewFor(state, otherID, ctx));
+  const viewOfMover = playerView(state, playerID);
+  const viewOfOther = playerView(state, otherID);
   reseed(seed);
   const move = clone(context.game.computerMove(state, playerID, ctx));
   if (!move) throw new Error(`computerMove returned no move at move ${step}`);
   reseed(seed);
   const next = context.game.applyMove(state, playerID, move, ctx);
   ctx.move_count = step + 1;
-  const afterMover = clone(context.game.viewFor(next.state, playerID, ctx));
-  const afterOther = clone(context.game.viewFor(next.state, otherID, ctx));
+  const afterMover = playerView(next.state, playerID);
+  const afterOther = playerView(next.state, otherID);
   samples.push({step, seat, seed, state, move, result: clone(next), viewOfMover, viewOfOther, afterMover, afterOther});
   result = next;
 }

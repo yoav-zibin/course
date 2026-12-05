@@ -9,6 +9,7 @@ import base64
 import copy
 import html
 import json
+import subprocess
 import math
 from pathlib import Path
 
@@ -255,13 +256,15 @@ def package(kind):
 
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
+
     for kind in ("chinese_checkers", "abalone", "havannah"):
         # The Node fixture builder executes the exact package rules without
         # substituting a second rules implementation.
         server_code, ui, _, catangeom = package(kind)
-        fixture_input = {"server_code": server_code, "players": min([2] if kind != "catan" else [3, 4]), "kind": kind}
+        all_state_public = kind != "catan"
+        fixture_input = {"server_code": server_code, "players": 2 if all_state_public else 3,
+                         "kind": kind, "all_state_public": all_state_public}
         # Initial/intermediate/terminal traces are emitted by the companion JS tool.
-        import subprocess
         traces = json.loads(subprocess.check_output(["node", str(ROOT / "tools" / "build_hex_family_cases.mjs")],
                                                      input=json.dumps(fixture_input).encode(), cwd=ROOT))
         for case in traces:
@@ -287,7 +290,7 @@ def main():
             "alternative_names": reviewed_names(title),
             "game_addition_request_id_and_secret": "example-only-hex-family-" + kind + "-replace-before-publishing",
             "allowed_player_counts": [3, 4] if kind == "catan" else [2] if kind != "chinese_checkers" else [2, 3, 4, 5, 6],
-            "all_state_public": kind != "catan",
+            "all_state_public": all_state_public,
             "server_code": server_code, "declarative_ui": ui, "rules": source_rules,
             "ui_instructions": "Select your marble or stones, then choose a highlighted legal destination. Catan offers its current legal build or action choices. All game rules and move validation are authoritative on the server.",
             "tutorial": {"text": source_rules, "html": '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><main><h1>' + html.escape(title) + '</h1><p>' + html.escape(source_rules) + '</p></main>'},
@@ -297,6 +300,9 @@ def main():
         }
         target = DEST / f"{kind}.json"
         target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if all_state_public:
+            subprocess.run(["node", str(ROOT / "tools" / "migrate_public_views.mjs"), str(target)],
+                           cwd=ROOT, check=True)
         print(f"Built {target.name}: {target.stat().st_size:,} bytes")
 
 

@@ -5,6 +5,7 @@ from pathlib import Path
 
 PACKAGES = Path(__file__).resolve().parents[1] / "games" / "declarative"
 LOCALES = ("en", "es", "fr", "de", "pt", "zh", "hi", "ar")
+PUBLIC_PROJECTION = "\n\n// Derive the viewer’s presentation from the public rules state.\n"
 RETAINED_STRINGS = {
     "over_wins", "over_none", "pass", "waiting_platform",
     "server_it_is_not_your_turn", "server_that_move_is_not_allowed", "server_the_game_is_over",
@@ -42,6 +43,7 @@ def rebuild(package):
         }
     viewport = {"width": 429, "height": 517}
     source = (PACKAGES / "battle_cry_ui.js").read_text()
+    _, marker, projection = package["declarative_ui"]["ui_code"].partition(PUBLIC_PROJECTION)
     package["declarative_ui"] = {
         "format": "buildplay-ui",
         "version": 1,
@@ -50,7 +52,7 @@ def rebuild(package):
                     "color": "#202f3b", "line_color": "#202f3b"}],
         "piece_types": piece_types,
         "strings": strings,
-        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n{source}",
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n{source}{marker}{projection}",
         "motion": {"move_ms": 500, "scene_transitions": True},
     }
 
