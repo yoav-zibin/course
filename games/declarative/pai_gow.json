@@ -3263,7 +3263,9 @@
         "watching": "مشاهد / إعادة: للقراءة فقط.",
         "win": "فوز",
         "wong": "وونغ {name}",
-        "yes": "نعم"
+        "yes": "نعم",
+        "your_turn": "دورك",
+        "goal": "تغلّب على يدي الدار لتفوز."
       }
     },
     "de": {
@@ -3332,7 +3334,9 @@
         "watching": "Zuschauer / Wiederholung: nur Ansicht.",
         "win": "Gewinn",
         "wong": "{name} Wong",
-        "yes": "Ja"
+        "yes": "Ja",
+        "your_turn": "Du bist dran",
+        "goal": "Schlage beide Hände der Bank."
       }
     },
     "es": {
@@ -3401,7 +3405,9 @@
         "watching": "Espectador / repetición: solo lectura.",
         "win": "Victoria",
         "wong": "Wong {name}",
-        "yes": "Sí"
+        "yes": "Sí",
+        "your_turn": "Tu turno",
+        "goal": "Supera las dos manos de la casa para ganar."
       }
     },
     "fr": {
@@ -3470,7 +3476,9 @@
         "watching": "Spectateur / rediffusion : lecture seule.",
         "win": "Gain",
         "wong": "Wong {name}",
-        "yes": "Oui"
+        "yes": "Oui",
+        "your_turn": "À vous de jouer",
+        "goal": "Battez les deux mains de la banque."
       }
     },
     "hi": {
@@ -3539,7 +3547,9 @@
         "watching": "दर्शक / रीप्ले: केवल देखने के लिए।",
         "win": "जीत",
         "wong": "{name} वोंग",
-        "yes": "हाँ"
+        "yes": "हाँ",
+        "your_turn": "आपकी बारी",
+        "goal": "जीतने के लिए हाउस के दोनों हाथ हराएँ।"
       }
     },
     "pt": {
@@ -3608,7 +3618,9 @@
         "watching": "Espectador / repetição: só leitura.",
         "win": "Vitória",
         "wong": "Wong {name}",
-        "yes": "Sim"
+        "yes": "Sim",
+        "your_turn": "Sua vez",
+        "goal": "Supere as duas mãos da casa para vencer."
       }
     },
     "zh": {
@@ -3677,7 +3689,9 @@
         "watching": "旁观／回放：仅供查看。",
         "win": "赢",
         "wong": "{name}王",
-        "yes": "是"
+        "yes": "是",
+        "your_turn": "轮到你了",
+        "goal": "高低两手都胜过庄家才算赢。"
       }
     }
   },
@@ -3686,8 +3700,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 680,
-      "height": 966
+      "width": 400,
+      "height": 446
     },
     "boards": [
       {
@@ -3695,77 +3709,27 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 680,
-        "height": 966,
+        "width": 400,
+        "height": 446,
         "color": "#273d38",
         "line_color": "#273d38"
-      },
-      {
-        "id": "field",
-        "kind": "zone",
-        "x": 14,
-        "y": 107,
-        "width": 652,
-        "height": 398,
-        "color": "#37564b",
-        "line_color": "#aa997a"
       }
     ],
     "piece_types": {
       "domino": {
         "shape": "rect",
-        "width": 46,
-        "height": 68,
+        "width": 39,
+        "height": 48,
         "color": "#eadebe",
-        "font_size": 21,
+        "font_size": 19,
         "text_color": "#2c3544"
       },
       "low": {
         "shape": "rect",
-        "width": 46,
-        "height": 68,
+        "width": 39,
+        "height": 48,
         "color": "#b1cabe",
-        "font_size": 21,
-        "text_color": "#2c3544"
-      },
-      "dark": {
-        "shape": "rect",
-        "width": 53,
-        "height": 67,
-        "color": "#f4e8d1",
-        "font_size": 24,
-        "text_color": "#2c3544"
-      },
-      "red": {
-        "shape": "rect",
-        "width": 53,
-        "height": 67,
-        "color": "#f4e8d1",
-        "font_size": 24,
-        "text_color": "#a94559"
-      },
-      "trump": {
-        "shape": "rect",
-        "width": 53,
-        "height": 67,
-        "color": "#e2c1a7",
-        "font_size": 22,
-        "text_color": "#2c3544"
-      },
-      "available": {
-        "shape": "rect",
-        "width": 59,
-        "height": 73,
-        "color": "#96c8c0",
-        "font_size": 18,
-        "text_color": "#2c3544"
-      },
-      "selected": {
-        "shape": "rect",
-        "width": 63,
-        "height": 78,
-        "color": "#f4c57b",
-        "font_size": 18,
+        "font_size": 19,
         "text_color": "#2c3544"
       }
     },
@@ -3822,8 +3786,10 @@
       "reference": "All32 tiles and their individual ranks",
       "reference_hint": "Individual rank1 is strongest. Pair order: Gee Jun, then ranks1–15. Special high hands: Teen Wong, Day Wong, Teen Gong, Day Gong, Teen High Nine, Day High Nine, then ordinary9 to0.",
       "server_illegal_action": "Illegal action",
-      "server_player_count": "Player count"
+      "server_player_count": "Player count",
+      "your_turn": "Your turn",
+      "goal": "Beat both of the House’s hands to win."
     },
-    "ui_code": "const BOARD = {\"kind\": \"pai_gow\", \"faces\": {\"A\": [6, 6], \"B\": [6, 6], \"C\": [1, 1], \"D\": [1, 1], \"E\": [4, 4], \"F\": [4, 4], \"G\": [1, 3], \"H\": [1, 3], \"I\": [5, 5], \"J\": [5, 5], \"K\": [3, 3], \"L\": [3, 3], \"M\": [2, 2], \"N\": [2, 2], \"O\": [5, 6], \"P\": [5, 6], \"Q\": [4, 6], \"R\": [4, 6], \"S\": [1, 6], \"T\": [1, 6], \"U\": [1, 5], \"V\": [1, 5], \"W\": [3, 6], \"X\": [4, 5], \"Y\": [2, 6], \"Z\": [3, 5], \"a\": [2, 5], \"b\": [3, 4], \"c\": [1, 4], \"d\": [2, 3], \"e\": [4, 2], \"f\": [1, 2]}};\nconst WORDS = {\"title\": \"Pai Gow\", \"subtitle\": \"ACT 2023 · Complete opening House-bank round · 32 tiles · 1–7 seats\", \"seat\": \"Seat {n}\", \"box\": \"Box {n}\", \"waiting\": \"Waiting for the acting seat.\", \"watching\": \"Spectator / replay: read-only.\", \"status\": \"{player} · {phase}\", \"p_wager\": \"Place wagers\", \"p_laja\": \"La Ja choice\", \"p_set\": \"Set two high, two low\", \"p_over\": \"Round fully settled\", \"recommend\": \"Suggested complete decision\", \"legal\": \"Every legal decision\", \"house\": \"The House · Bank\", \"hidden\": \"Concealed until every setting is committed\", \"hand\": \"Your four tiles\", \"none\": \"No tiles to display\", \"own_low\": \"Your committed low: {tiles}\", \"wager\": \"Wager {n} credits\", \"laja_yes\": \"Request the one additional La Ja shuffle\", \"laja_no\": \"Keep the shuffle; continue\", \"houseway\": \"Ask the dealer to set House Way\", \"concede\": \"Concede this wager without revealing your tiles\", \"set_action\": \"Low: {low} · High: {high}\", \"tile\": \"{name} · {pips} pips · rank {rank}\", \"ordinary\": \"{n} points\", \"pair\": \"{name} pair\", \"wong\": \"{name} Wong\", \"gong\": \"{name} Gong\", \"highnine\": \"{name} High Nine\", \"low\": \"Low hand\", \"high\": \"High hand\", \"table_limits\": \"Virtual table: 20–200 credits, multiples of 20. Starting balance 1000. Winning profit pays 95%.\", \"ledger\": \"Per-seat casino ledger\", \"bankroll\": \"Balance {n} · wager {wager}\", \"committed\": \"Setting locked\", \"uncommitted\": \"Setting pending\", \"win\": \"Win\", \"loss\": \"Loss\", \"push\": \"Push\", \"conceded\": \"Conceded; tiles remain private\", \"settlement\": \"Net {net} · commission {fee}\", \"comparisons\": \"Low won: {low} · high won: {high}\", \"yes\": \"Yes\", \"no\": \"No\", \"deal\": \"Dice {dice} · first box {box} · {n} retrieved tiles\", \"privacy\": \"Other hands and all committed splits stay hidden until every seat is ready.\", \"tokens\": \"Room tokens return to each active human’s committed stake. Casino wins and losses are recorded only in the virtual ledger.\", \"how\": \"Rules and House Way reference\", \"reference\": \"All32 tiles and their individual ranks\", \"reference_hint\": \"Individual rank1 is strongest. Pair order: Gee Jun, then ranks1–15. Special high hands: Teen Wong, Day Wong, Teen Gong, Day Gong, Teen High Nine, Day High Nine, then ordinary9 to0.\", \"server_illegal_action\": \"Illegal action\", \"server_player_count\": \"Player count\"};\n\nconst TAROCK = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz01';\nconst SUITS = ['♣','♦','♥','♠'];\nconst PIPS = '⚀⚁⚂⚃⚄⚅';\nconst BIDS = ['', 'dreier','unterer','oberer','solo'];\n\nfunction tarockFace(ch) {\n  const index=TAROCK.indexOf(ch);\n  if(index<22)return index===21?'★':'▲'+(index+1);\n  const suit=Math.floor((index-22)/8);\n  const ranks=suit===0||suit===3?['7','8','9','10','J','C','Q','K']:['4','3','2','A','J','C','Q','K'];\n  return ranks[(index-22)%8]+SUITS[suit];\n}\n\nfunction renderPaiGow({v,t,names,active,label,piece,button,legal}) {\n  const faces = text => [...text].map(ch=>BOARD.faces[ch].join('·')).join('  ');\n  const row = (id,tiles,x,y,low='') => {\n    [...tiles].sort((a,b)=>Number(low.includes(b))-Number(low.includes(a))).forEach((ch,i)=>{\n      piece(id+'_'+i,low.includes(ch)?'low':'domino',x+i*53,y,faces(ch));\n    });\n  };\n  for(const [i,wager] of v.wagers.entries()){\n    const x=22+i%4*161,y=123+Math.floor(i/4)*92;\n    const result=v.results[i];\n    label('name_'+i,names[i],x,y,17,i===v.seat?'#efce8b':'#fff0d7');\n    label('result_'+i,result?t('bankroll',{n:result.balance,wager}):t('wager',{n:wager}),x,y+25,14);\n    if(result)label('net_'+i,t(result.outcome)+' · '+(result.net>0?'+':'')+result.net,x,y+48,15);\n    else if(v.committed[i]==='1')label('net_'+i,t('committed'),x,y+48,15);\n  }\n  if(v.dice.length)label('dice',t('deal',{dice:v.dice.map(n=>PIPS[n-1]).join(' '),box:v.firstBox+1,n:v.retrievedCount}),\n    22,307,19);\n  if(v.phase==='over'){\n    label('bank',t('house'),22,359,22);\n    row('bank_tiles',v.bank,51,438,v.bankLow);\n    label('bank_low',t('low'),22,493,16);\n    label('bank_high',t('high'),129,493,16);\n    const r=v.results[v.mine];\n    if(r)label('settlement',t('settlement',{net:r.net,fee:r.commission}),339,493,17);\n  }\n  if(v.ownHand){\n    label('hand',t('hand'),22,548,22);\n    row('hand_tile',v.ownHand,51,623,v.ownLow);\n    if(v.ownLow)label('committed_low',t('own_low',{tiles:faces(v.ownLow)}),256,578,17);\n  }\n  if(v.phase==='over')for(const [i,hand] of v.visibleHands.entries()){\n    if(!hand||i===v.mine)continue;\n    const x=23+i%3*219,y=694+Math.floor(i/3)*90;\n    label('reveal_name_'+i,names[i],x,y,16);\n    row('reveal_'+i,hand,x+24,y+49,v.visibleLows[i]);\n  }\n  if(active)for(const action of legal){\n    const [kind,value]=action.split(':');\n    let caption;\n    if(kind==='wager')caption=t(kind,{n:value});\n    else if(kind==='laja')caption=t(value==='1'?'laja_yes':'laja_no');\n    else if(kind==='set')caption=t('set_action',{low:faces(value),high:faces([...v.ownHand].filter(ch=>!value.includes(ch)).join(''))});\n    else caption=t(kind);\n    button(kind+(value==null?'':'_'+value),caption,{action});\n  }\n}\n\nfunction renderTarock({v,t,names,active,label,piece,button,target,tap,local,legal}) {\n  const faces=text=>[...text].map(tarockFace).join(' ');\n  const bid=t(BIDS[v.bid]||'no_bid');\n  const hand=[...v.ownHand].sort((a,b)=>TAROCK.indexOf(a)-TAROCK.indexOf(b));\n  const discard=v.phase==='discard';\n  const discardChoices=discard?legal.map(action=>action.split(':')[1]):[];\n  const nextPick=/^contract_hand_(.)$/.exec(tap)?.[1];\n  if(active&&discard&&nextPick&&hand.includes(nextPick)){\n    if(local.picked.includes(nextPick))local.picked=local.picked.filter(ch=>ch!==nextPick);\n    else if(discardChoices.some(option=>[...local.picked,nextPick].every(ch=>option.includes(ch)))){\n      local.picked=[...local.picked,nextPick];\n    }\n  }\n  if(tap==='clear')local.picked=[];\n  label('dealer',t('dealer',{player:names[v.dealer],forehand:names[v.forehand]}),23,100,17);\n  label('contract',v.bid?t('contract',{player:names[v.bidder],bid,main:v.mainFactor,pagat:v.pagatFactor}):bid,23,129,18);\n  for(const [i,score] of v.score.entries()){\n    const x=23+i*218;\n    label('player_'+i,names[i],x,176,22,i===v.seat?'#efce8b':'#fff0d7');\n    label('ledger_'+i,t('ledger',{score,hand:v.handCounts[i],tricks:v.wonCounts[i]}),x,207,14);\n  }\n  const show=(id,ch,x,y,aria=null,move=null,selected=false)=>{\n    if(aria||selected)piece('border_'+id,selected?'selected':'available',x,y);\n    const value=tarockFace(ch);\n    piece('card_'+id,value.startsWith('▲')||value==='★'?'trump':/[♥♦]/.test(value)?'red':'dark',x,y,value);\n    if(aria)target(id,x,y,62,78,aria,move);\n  };\n  const current=v.trick||v.lastTrick;\n  const leader=v.trick?v.leader:v.lastLeader;\n  label('trick',v.trick?t('table'):v.lastTrick?t('last_trick',{player:names[v.lastWinner]}):t('table'),23,251,20);\n  [...current].forEach((ch,i)=>{\n    const x=50+i*68;\n    show('trick_'+i,ch,x,328);\n    label('trick_name_'+i,names[(leader-i+3)%3],x-26,373,14);\n  });\n  const visible=v.visibleTalon;\n  if(visible){\n    label('talon',t('talon'),293,249,18);\n    [...visible].forEach((ch,i)=>show('talon_'+i,ch,324+i*61,327));\n  }\n  if(v.openDiscard)label('open',t('open_discard',{cards:faces(v.openDiscard)}),23,405,16);\n  if(v.ownSkat)label('skat',t('own_skat',{cards:faces(v.ownSkat)}),333,405,16);\n  if(v.phase==='claim'||v.phase==='over'){\n    label('settlement',t('settlement',{points:v.current.points,main:v.current.main,pagat:v.current.pagat}),23,445,17);\n    v.claimsProof.forEach((proof,i)=>{if(proof)label('proof_'+i,t('honour_proof',{player:names[i],cards:faces(proof)}),23,476+i*26,15);});\n  }\n  if(v.history.length){\n    label('history',t('history'),23,514,18);\n    v.history.forEach((item,i)=>label('history_'+i,t('history_line',{n:i+1,player:names[item.declarer],\n      bid:t(BIDS[item.bid]),delta:item.delta.join(' · ')}),23,546+i*24,15));\n  }\n  if(hand.length)label('hand',t(discard?'p_discard':'hand'),23,632,19);\n  hand.forEach((ch,i)=>{\n    const x=52+i%9*71,y=704+Math.floor(i/9)*89;\n    const canPlay=legal.includes('play:'+ch);\n    const selected=local.picked.includes(ch);\n    const selectable=discard&&(selected||discardChoices.some(option=>[...local.picked,ch].every(j=>option.includes(j))));\n    show('contract_hand_'+ch,ch,x,y,canPlay||selectable?t('card_action',{card:tarockFace(ch)}):null,\n      canPlay?{action:'play:'+ch}:null,selected);\n  });\n  if(!active)return;\n  if(local.picked.length){\n    button('clear',t('clear'));\n    const choice=[...local.picked].sort((a,b)=>TAROCK.indexOf(a)-TAROCK.indexOf(b)).join('');\n    if(discardChoices.includes(choice))button('contract_discard',t('discard_submit'),{action:'discard:'+choice});\n  }\n  legal.forEach(action=>{\n    const [kind,value]=action.split(':');\n    if(kind==='play'||kind==='discard')return;\n    let caption;\n    if(kind==='bid')caption=t(kind,{bid:t(BIDS[+value])});\n    else if(kind==='hold')caption=t(kind,{bid});\n    else if(kind==='take')caption=t(kind,{n:Number(value)+1,cards:faces(v.exposed.slice(+value*3,+value*3+3))});\n    else caption=t(value==null?kind:kind+'_'+value,{feature:t(v.announced&2?'main_valat':'main_game')});\n    button(kind+(value==null?'':'_'+value),caption,{action});\n  });\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index;\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===v.seat;\n    const words={...WORDS,...state.strings};\n    const t=(key,args={})=>(words[key]??key).replace(/\\{(\\w+)\\}/g,(_,name)=>args[name]??'');\n    const names=state.players.map(p=>Array.from(p.name).slice(0,13).join(''));\n    const legal=active&&v.legal?v.legal.split('|'):[];\n    const scene={pieces:[],labels:[],controls:[],targets:[]};\n    const tap=event?.type==='tap'?event.id:'';\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,picked:[]};\n    const commands=new Map();\n    const label=(id,text,x,y,font_size=18,color='#fff0d7')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text)=>scene.pieces.push({id,type,text,board:'main',position:{x,y},actions:[]});\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)commands.set(id,move);\n    };\n    const target=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)commands.set(id,move);\n    };\n    const pai=BOARD.kind==='pai_gow';\n    const phase=t('p_'+v.phase);\n    const status=v.phase==='over'?pai?phase:t('winner',{players:v.winners.map(i=>names[i]).join(' · ')}):\n      t('status',{player:names[v.seat],phase,n:v.settled});\n    label('title',t('title'),23,15,36);\n    label('status',status,23,66,20,'#efce8b');\n    (pai?renderPaiGow:renderTarock)({v,t,names,active,label,piece,button,target,tap,local,legal});\n    const make_move=active?commands.get(tap):null;\n    return {scene,local_state:local,...(make_move?{make_move}:{})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"kind\": \"pai_gow\", \"faces\": {\"A\": [6, 6], \"B\": [6, 6], \"C\": [1, 1], \"D\": [1, 1], \"E\": [4, 4], \"F\": [4, 4], \"G\": [1, 3], \"H\": [1, 3], \"I\": [5, 5], \"J\": [5, 5], \"K\": [3, 3], \"L\": [3, 3], \"M\": [2, 2], \"N\": [2, 2], \"O\": [5, 6], \"P\": [5, 6], \"Q\": [4, 6], \"R\": [4, 6], \"S\": [1, 6], \"T\": [1, 6], \"U\": [1, 5], \"V\": [1, 5], \"W\": [3, 6], \"X\": [4, 5], \"Y\": [2, 6], \"Z\": [3, 5], \"a\": [2, 5], \"b\": [3, 4], \"c\": [1, 4], \"d\": [2, 3], \"e\": [4, 2], \"f\": [1, 2]}};\nconst WORDS = {\"title\": \"Pai Gow\", \"subtitle\": \"ACT 2023 · Complete opening House-bank round · 32 tiles · 1–7 seats\", \"seat\": \"Seat {n}\", \"box\": \"Box {n}\", \"waiting\": \"Waiting for the acting seat.\", \"watching\": \"Spectator / replay: read-only.\", \"status\": \"{player} · {phase}\", \"p_wager\": \"Place wagers\", \"p_laja\": \"La Ja choice\", \"p_set\": \"Set two high, two low\", \"p_over\": \"Round fully settled\", \"recommend\": \"Suggested complete decision\", \"legal\": \"Every legal decision\", \"house\": \"The House · Bank\", \"hidden\": \"Concealed until every setting is committed\", \"hand\": \"Your four tiles\", \"none\": \"No tiles to display\", \"own_low\": \"Your committed low: {tiles}\", \"wager\": \"Wager {n} credits\", \"laja_yes\": \"Request the one additional La Ja shuffle\", \"laja_no\": \"Keep the shuffle; continue\", \"houseway\": \"Ask the dealer to set House Way\", \"concede\": \"Concede this wager without revealing your tiles\", \"set_action\": \"Low: {low} · High: {high}\", \"tile\": \"{name} · {pips} pips · rank {rank}\", \"ordinary\": \"{n} points\", \"pair\": \"{name} pair\", \"wong\": \"{name} Wong\", \"gong\": \"{name} Gong\", \"highnine\": \"{name} High Nine\", \"low\": \"Low hand\", \"high\": \"High hand\", \"table_limits\": \"Virtual table: 20–200 credits, multiples of 20. Starting balance 1000. Winning profit pays 95%.\", \"ledger\": \"Per-seat casino ledger\", \"bankroll\": \"Balance {n} · wager {wager}\", \"committed\": \"Setting locked\", \"uncommitted\": \"Setting pending\", \"win\": \"Win\", \"loss\": \"Loss\", \"push\": \"Push\", \"conceded\": \"Conceded; tiles remain private\", \"settlement\": \"Net {net} · commission {fee}\", \"comparisons\": \"Low won: {low} · high won: {high}\", \"yes\": \"Yes\", \"no\": \"No\", \"deal\": \"Dice {dice} · first box {box} · {n} retrieved tiles\", \"privacy\": \"Other hands and all committed splits stay hidden until every seat is ready.\", \"tokens\": \"Room tokens return to each active human’s committed stake. Casino wins and losses are recorded only in the virtual ledger.\", \"how\": \"Rules and House Way reference\", \"reference\": \"All32 tiles and their individual ranks\", \"reference_hint\": \"Individual rank1 is strongest. Pair order: Gee Jun, then ranks1–15. Special high hands: Teen Wong, Day Wong, Teen Gong, Day Gong, Teen High Nine, Day High Nine, then ordinary9 to0.\", \"server_illegal_action\": \"Illegal action\", \"server_player_count\": \"Player count\", \"your_turn\": \"Your turn\", \"goal\": \"Beat both of the House’s hands to win.\"};\n\nconst DICE = '⚀⚁⚂⚃⚄⚅';\nconst CREAM = '#fff0d7';\nconst GOLD = '#efce8b';\n\nconst highTiles = (hand, low) => [...hand].filter(tile => !low.includes(tile)).join('');\nconst face = tile => BOARD.faces[tile].join('·');\nconst faces = hand => [...hand].map(face).join('  ');\n\nfunction drawHand(scene, id, tiles, low, x, y) {\n  const ordered = low ? low + highTiles(tiles, low) : tiles;\n  [...ordered].forEach((tile, index) => {\n    const gap = low && index >= 2 ? 8 : 0;\n    scene.pieces.push({\n      id: id + '_' + index,\n      type: low.includes(tile) ? 'low' : 'domino',\n      text: face(tile),\n      board: 'main',\n      position: {x: x + 20 + index * 43 + gap, y},\n      actions: [],\n    });\n  });\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const over = v.phase === 'over';\n    const active = state.status === 'ongoing' && !state.replay && state.acting_for_player_index === v.seat;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 13).join(''));\n    const scene = {pieces: [], labels: [], controls: []};\n    const label = (id, text, x, y, font_size, color = CREAM) =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const phase = t('p_' + v.phase);\n    const heading = over ? phase : t('status', {player: active ? t('your_turn') : names[v.seat], phase});\n    label('title', t('title'), 14, 10, 29);\n    label('status', heading, 14, 46, 17, GOLD);\n    label('context', over ? t('house') : t('goal'), 14, 71, 15);\n\n    const result = v.results[v.mine];\n    if (over) {\n      label('bank_low', t('low'), 14, 96, 14);\n      label('bank_high', t('high'), 108, 96, 14);\n      drawHand(scene, 'bank', v.bank, v.bankLow, 14, 143);\n    }\n\n    if (result && result.outcome !== 'conceded') {\n      label('player_hand', t('hand'), 207, 71, 15);\n      label('player_low', t('low'), 207, 96, 14);\n      label('player_high', t('high'), 301, 96, 14);\n      drawHand(scene, 'own', v.ownHand, v.ownLow, 207, 143);\n      label('comparisons', t('comparisons', {\n        low: t(result.lowWin ? 'yes' : 'no'),\n        high: t(result.highWin ? 'yes' : 'no'),\n      }), 14, 177, 15, GOLD);\n    } else if (!over && v.ownHand && v.conceded[v.mine] !== '1') {\n      if (v.ownLow) {\n        label('own_low', t('low'), 14, 96, 14);\n        label('own_high', t('high'), 108, 96, 14);\n      } else {\n        label('player_hand', t('hand'), 14, 96, 14);\n      }\n      drawHand(scene, 'own', v.ownHand, v.ownLow, 14, 143);\n    }\n\n    if (result) {\n      const net = result.net > 0 ? '+' + result.net : result.net;\n      label('settlement', t('settlement', {net, fee: result.commission}), 14, 199, 15, GOLD);\n    } else if (v.dice.length) {\n      label('dice', t('deal', {\n        dice: v.dice.map(value => DICE[value - 1]).join(' '),\n        box: v.firstBox + 1,\n        n: v.retrievedCount,\n      }), 14, 199, 14);\n    }\n\n    const ledgerTop = over || v.phase === 'set' ? 224 : 103;\n    const rowHeight = over ? 56 : 49;\n    for (const [i, wager] of v.wagers.entries()) {\n      const x = 14 + (i % 2) * 193;\n      const y = ledgerTop + Math.floor(i / 2) * rowHeight;\n      const settled = v.results[i];\n      const conceded = v.conceded[i] === '1';\n      const isActor = !over && i === v.seat;\n      label('name_' + i, names[i], x, y, 16, isActor || i === v.mine ? GOLD : CREAM);\n      if (settled) {\n        const net = settled.net > 0 ? '+' + settled.net : settled.net;\n        label('ledger_' + i, t(settled.outcome) + ' · ' + net, x, y + 17, 13);\n        label('balance_' + i, t('bankroll', {n: settled.balance, wager}), x, y + 31, 12);\n        if (v.visibleHands[i]) {\n          const low = v.visibleLows[i];\n          label('reveal_' + i, t('set_action', {\n            low: faces(low), high: faces(highTiles(v.visibleHands[i], low)),\n          }), x, y + 44, 11);\n        }\n      } else if (v.phase === 'set' && v.committed[i] === '1') {\n        label('ledger_' + i, t(conceded ? 'conceded' : 'committed'), x, y + 20, 13);\n      } else {\n        label('ledger_' + i, wager ? t('wager', {n: wager}) : '—', x, y + 20, 13);\n      }\n    }\n\n    if (!over && !active && v.mine < 0) {\n      label('watching', t('watching'), 14, 423, 13);\n    } else if (!over && !active && v.phase !== 'set') {\n      label('waiting', t('waiting'), 14, 423, 13);\n    }\n\n    let make_move;\n    if (active && v.legal) {\n      for (const action of v.legal.split('|')) {\n        const [kind, value] = action.split(':');\n        const id = value === undefined ? kind : kind + '_' + value;\n        let caption;\n        if (kind === 'wager') caption = t(kind, {n: value});\n        else if (kind === 'laja') caption = t(value === '1' ? 'laja_yes' : 'laja_no');\n        else if (kind === 'set') caption = t('set_action', {\n          low: faces(value), high: faces(highTiles(v.ownHand, value)),\n        });\n        else caption = t(kind);\n        scene.controls.push({id, kind: 'button', label: caption});\n        if (event?.type === 'tap' && event.id === id) make_move = {action};\n      }\n    }\n    return {scene, ...(make_move ? {make_move} : {})};\n  },\n};\n"
   }
 }
