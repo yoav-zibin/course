@@ -41,7 +41,7 @@
     "طلب {name} من {target} ورقة {card}"
   ],
   "received": ["Card received", "Carta recibida", "Carte reçue", "Karte erhalten", "Carta recebida", "拿到牌了", "पत्ता मिल गया", "تم استلام الورقة"],
-  "missed": ["Card unavailable · turn passed", "Sin carta · pasa el turno", "Carte absente · tour passé", "Karte fehlt · Zug weitergegeben", "Sem carta · vez passada", "没有这张牌 · 换人", "पत्ता नहीं मिला · बारी बदली", "الورقة غير متاحة · انتقل الدور"],
+  "missed": ["Card unavailable", "Carta no disponible", "Carte absente", "Karte fehlt", "Carta indisponível", "没有这张牌", "पत्ता नहीं मिला", "الورقة غير متاحة"],
   "booked": ["Four of a kind completed", "Grupo de cuatro completado", "Carré complété", "Vierersatz vervollständigt", "Grupo de quatro completado", "凑齐四张同点牌", "चार समान पत्तों की चौकड़ी पूरी हुई", "اكتملت مجموعة من أربع أوراق"],
   "ended": ["Match ended", "Partida terminada", "Partie terminée", "Partie beendet", "Partida encerrada", "对局已结束", "मैच समाप्त", "انتهت المباراة"],
   "limit": ["160-request limit reached", "Límite de 160 peticiones alcanzado", "Limite de 160 demandes atteinte", "Limit von 160 Anfragen erreicht", "Limite de 160 pedidos atingido", "已达 160 次请求上限", "160 अनुरोधों की सीमा पूरी हुई", "تم بلوغ حد 160 طلبًا"],
