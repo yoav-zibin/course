@@ -16,8 +16,16 @@ def inputs(kind):
     body=GameImport.model_validate(json.loads((EXAMPLES/(kind+'.json')).read_text()))
     case=body.unit_tests['cases'][0]
     view=case['view_of_mover']
+    ctx = case['ctx']
+    seat = next(i for i, player in enumerate(ctx['players']) if player['id'] == case['player_id'])
+    players = [
+        {'player_id': player['id'], 'player_index': index, 'kind': player['kind'],
+         'name': player.get('display_name', '')}
+        for index, player in enumerate(ctx['players'])
+    ]
     message={'type':'state_changed','state':view,'view':view,'status':'ongoing',
-             'acting_for_player_index':0,'my_player_index':0,'move_count':0}
+             'players':players,'turn_of_player_indices':[seat],
+             'acting_for_player_index':seat,'my_player_index':seat,'move_count':ctx['move_count']}
     return DeclarativeLogic(body.declarative_ui),message
 
 

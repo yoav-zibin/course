@@ -35,8 +35,28 @@
       $("scene").textContent=JSON.stringify(result.scene,null,2);status(t("ui.declarative.validated", {}, "QuickJS accepted the reducer result and all scene references."));
     }catch(error){status(error.message,true);}
   });
+  function loadPackage(body) {
+    const spec = body.declarative_ui || body;
+    $("spec").value = JSON.stringify(spec, null, 2);
+    const first = body.unit_tests?.cases?.[0];
+    if (!first) return;
+    const ctx = first.ctx;
+    const players = ctx.players.map((player, i) => ({
+      player_id: player.id, player_index: i, kind: player.kind, name: player.display_name || '',
+    }));
+    const mover = players.find(player => player.player_id === first.player_id)?.player_index ?? null;
+    const turn = (first.turn || [first.player_id]).map(id => players.find(player => player.player_id === id)?.player_index);
+    const publicState = body.all_state_public === true &&
+      body.server_code?.endsWith("\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n");
+    const view = publicState ? first.state : first.view_of_mover;
+    $("message").value = JSON.stringify({
+      type: "state_changed", state: view, view, players, turn_of_player_indices: turn,
+      my_player_index: mover, acting_for_player_index: mover, status: "ongoing",
+      move_count: ctx.move_count, token_pot: ctx.pot ?? 0, strings: spec.strings || {},
+    }, null, 2);
+  }
   $("package-file").addEventListener("change",async event=>{
-    try {const file=event.target.files[0];if(!file)return;if(file.size>900000)throw new Error(t("ui.declarative.file_limit", {}, "JSON file exceeds 900000 bytes"));const value=JSON.parse(await file.text());$("spec").value=JSON.stringify(value.declarative_ui || value,null,2);preview();}
+    try {const file=event.target.files[0];if(!file)return;if(file.size>900000)throw new Error(t("ui.declarative.file_limit", {}, "JSON file exceeds 900000 bytes"));const value=JSON.parse(await file.text());loadPackage(value);preview();}
     catch(error){status(error.message,true);}
   });
   fetch("/games/declarative/examples").then(response=>response.json()).then(data=>{
@@ -45,10 +65,7 @@
   $("load-example").addEventListener("click",async()=>{
     try {
       const url=$("example").value;if(!url)return;const response=await fetch(url);if(!response.ok)throw new Error(t("ui.declarative.example_unavailable", {}, "Example unavailable"));
-      const body=await response.json();$("spec").value=JSON.stringify(body.declarative_ui,null,2);
-      const first=body.unit_tests.cases[0],ctx=first.ctx;
-      const view=first.view_of_mover;
-      $("message").value=JSON.stringify({type:"state_changed",state:view,view,players:ctx.players.map((player,i)=>({player_id:player.id,player_index:i,kind:player.kind,name:player.display_name})),turn_of_player_indices:[0],my_player_index:0,acting_for_player_index:0,status:"ongoing",move_count:0,strings:body.declarative_ui.strings},null,2);
+      loadPackage(await response.json());
       preview();
     }catch(error){status(error.message,true);}
   });
