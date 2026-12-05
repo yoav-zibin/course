@@ -1763,19 +1763,25 @@ class QueryStore:
 
     def expired_invite_candidates(self, now, *, limit, after=None):
         """Due candidates from persisted storage; reopening checks the live invite by ID."""
-        collection = self.collection("invite_expirations")
+        cutoff = self._invite_expiry_prefix(now)
+        result = []
+        for doc in self._persisted_invite_page("invite_expirations", limit=limit, after=after):
+            if doc.id.split("_", 1)[0] > cutoff:
+                break
+            result.append((doc.id, doc.to_dict()["token"]))
+        return result
+
+    def persisted_invite_repair_page(self, *, limit, after):
+        return list(self._persisted_invite_page("invites", limit=limit, after=after))
+
+    def _persisted_invite_page(self, kind, *, limit, after):
+        collection = self.collection(kind)
         if hasattr(collection, "persisted"):
             collection = collection.persisted()
         query = collection.order_by("__name__")
         if after is not None:
             query = query.start_after({"__name__": collection.document(after)})
-        cutoff = self._invite_expiry_prefix(now)
-        result = []
-        for doc in query.limit(limit).stream():
-            if doc.id.split("_", 1)[0] > cutoff:
-                break
-            result.append((doc.id, doc.to_dict()["token"]))
-        return result
+        return query.limit(limit).stream()
 
     def get_invite(self, token):
         return self._get("invites", token)

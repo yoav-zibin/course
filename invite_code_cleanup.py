@@ -101,8 +101,7 @@ def sweep(store, *, now=None, page_size=100, max_records=1_000_000,
         limit = min(page_size, max_records-result["scanned"])
         # The ordinary query cache is unnecessary in a once-daily scan. Each
         # query is bounded and ordered by document ID, including tombstones.
-        docs = store._run_query("invites", (), limit=limit, after=after,
-                                transaction=None)
+        docs = store.persisted_invite_repair_page(limit=limit, after=after)
         for doc in docs:
             row = store._decode("invites", doc.to_dict(), doc.reference)
             if row is not None:
