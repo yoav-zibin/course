@@ -11685,3 +11685,12 @@ result. This Classic-style variant keeps the 1–15 deck, 2–6 players, four sh
 piles, four personal side piles, no Flinch challenge, and a limit of 30 turns
 per player. The smallest stock determines the result at that limit.
 [Winning Moves publisher rules](https://winning-moves.com/images/Flinch_Rules_2022.pdf)
+
+### Flinch v3
+
+Export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/8686f021-da72-4be7-b177-5fa5cd9b84c5/versions/2)
+as `ui.js`. Apply [the repair](flinch-v2.patch) with
+`patch -p1 --fuzz=0`, then restore `ui.js` to `declarative_ui.ui_code`.
+Card art and empty slots explicitly disable legacy tap behavior. Legal card
+and destination targets receive the input.

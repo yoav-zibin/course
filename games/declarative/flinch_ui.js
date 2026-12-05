@@ -108,7 +108,7 @@ const gameUI = {
       const emphasis = (panel === "piles" && last?.kind === "play" && last.pile === i)
         || (panel === "side" && last?.kind === "discard" && last.seat === seat && last.pile === i);
       const entry = {id: key, type: item.c ? "card" : "slot", board: "table", position: {x, y},
-        aria_label: aria, selected: selected === key};
+        aria_label: aria, actions: [], selected: selected === key};
       if (item.c) entry.asset = item.c;
       if (emphasis && !m.replay) entry.animation = {kind: "pulse", key: "move-" + m.move_count};
       pieces.push(entry);
