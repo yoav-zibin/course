@@ -985,7 +985,7 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
         if result is not None:
             return result
     if (isinstance(move, dict) and isinstance(move.get("word"), str)
-            and (message.get("view") or {}).get("mode") == "boggle"):
+            and (ui.presentation_view(message) or {}).get("mode") == "boggle"):
         return _boggle_match_event(ui, message, frame, move["word"])
     if isinstance(move, dict) and any(target["id"].startswith("guess_peg_")
                                      for target in frame["scene"].get("targets", ())):

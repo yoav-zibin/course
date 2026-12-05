@@ -77,19 +77,23 @@ def patchwork_event(ui, message, frame, move):
     return scene_event(ui, message, frame, move)
 
 
+def tap(ui, message, frame, identifier):
+    event = {'type': 'tap', 'id': identifier}
+    if event not in offered_events(frame['scene']):
+        return None
+    return ui.reduce({'type': 'ui_event', 'event': event, 'state_changed': message},
+                     frame.get('local_state'))
+
+
 def tap_path(ui, message, frame, move, steps):
     selected = frame
     for choices in steps:
-        offered = {event['id'] for event in offered_events(selected['scene']) if event['type'] == 'tap'}
-        identifier = next((choice for choice in choices if choice in offered), None)
-        if identifier is None:
+        response = next((result for choice in choices if (result := tap(ui, message, selected, choice))), None)
+        if response is None:
             break
-        selected = ui.reduce(
-            {'type': 'ui_event', 'event': {'type': 'tap', 'id': identifier}, 'state_changed': message},
-            selected.get('local_state'),
-        )
-        if selected.get('make_move') == move:
-            return selected
+        selected = response
+        if response.get('make_move') == move:
+            return response
     return scene_event(ui, message, frame, move)
 
 
@@ -99,8 +103,8 @@ def board_event(ui, message, frame, move):
         steps = [(f"khet_piece_{move['rotate']}",), ('rotate_left' if move['dir'] < 0 else 'rotate_right',)]
     elif isinstance(move, dict) and 'from' in move and 'to' in move:
         source, destination = move['from'], move['to']
-        steps = [(f'khet_piece_{source}', f'source_{source}', f'tile-{source}'),
-                 (f'khet_target_{destination}', f'to_{destination}', f'tile-{destination}')]
+        steps = [(f'khet_piece_{source}', f'source_{source}', f'tile-{source}', f'cell-{source}'),
+                 (f'khet_target_{destination}', f'to_{destination}', f'tile-{destination}', f'cell-{destination}')]
     else:
         return scene_event(ui, message, frame, move)
     return tap_path(ui, message, frame, move, steps)
@@ -131,11 +135,69 @@ def battle_sheep_event(ui, message, frame, move):
     return tap_path(ui, message, frame, move, steps)
 
 
+def stack_duel_event(ui, message, frame, move):
+    selected = frame
+    for _ in range(4):
+        if selected['local_state']['rot'] == move['rot']:
+            return tap_path(ui, message, selected, move, [(f"col_{move['col']}",), ('drop',)])
+        selected = tap(ui, message, selected, 'rotate')
+        if selected is None:
+            break
+    return scene_event(ui, message, frame, move)
+
+
+def caravan_event(ui, message, frame, move):
+    if move['action'] == 'setup':
+        return tap_path(ui, message, frame, move, [(f"cell-{move['cell']}",), ('confirm',)])
+    selected = frame
+    for color, cell in move['moves']:
+        if selected['local_state']['color'] != color:
+            selected = tap(ui, message, selected, f'col-{color}')
+        if selected:
+            selected = tap(ui, message, selected, f'cell-{cell}')
+        if not selected:
+            return scene_event(ui, message, frame, move)
+    confirm = 'confirm' if move['moves'] else 'pass'
+    return tap_path(ui, message, selected, move, [(confirm,)])
+
+
+def yahtzee_event(ui, message, frame, move):
+    if move['action'] == 'score':
+        steps = [(f"score_{move['category']}",)]
+    elif move['action'] == 'roll':
+        holds = frame['local_state']['holds']
+        steps = [(f'die_{index}',) for index, held in enumerate(move.get('dice', holds))
+                 if held != holds[index]] + [('roll',)]
+    else:
+        return scene_event(ui, message, frame, move)
+    return tap_path(ui, message, frame, move, steps)
+
+
+def rumis_event(ui, message, frame, move):
+    selected = tap(ui, message, frame, f"pc-{move['p']}")
+    for _ in range(24):
+        if selected is None:
+            break
+        if selected['local_state']['o'] == move['o']:
+            for item in selected['scene']['targets']:
+                if not item['id'].startswith('t-cell-'):
+                    continue
+                aimed = tap(ui, message, selected, item['id'])
+                placed = tap(ui, message, aimed, 'confirm_place') if aimed else None
+                if placed and placed.get('make_move') == move:
+                    return placed
+            break
+        selected = tap(ui, message, selected, 'rotate_btn')
+    return scene_event(ui, message, frame, move)
+
+
 def generate_sessions(body):
     sessions = []
     find_event = {
         'Patchwork': patchwork_event, 'Khet': board_event, 'Petteia': board_event,
-        'Tamerlane Chess': board_event, 'Tak': tak_event, 'Battle Sheep': battle_sheep_event,
+        'Tamerlane Chess': board_event, 'Three Kingdoms Chess': board_event,
+        'Tak': tak_event, 'Battle Sheep': battle_sheep_event, 'Stack Duel': stack_duel_event,
+        'Through the Desert': caravan_event, 'Yahtzee': yahtzee_event, 'Rumis': rumis_event,
     }.get(body.name, scene_event)
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
         observation = None
