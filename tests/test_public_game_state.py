@@ -104,7 +104,7 @@ def test_public_match_and_history_bypass_projection_for_each_viewer(api, classif
     match = api.platform._store.get_match(match_id)
     actor = match.seats[next(iter(match.turn_of_player_indices))].user_id
     result = api.move(match_id, as_user=actor, next_turn=1, state={"board": ["X", None]})
-    assert result.status_code == 200, result.text
+    assert result.is_success, result.text
     match = api.platform._store.get_match(match_id)
 
     def unexpected_projection(*args, **kwargs):

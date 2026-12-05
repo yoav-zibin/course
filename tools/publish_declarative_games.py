@@ -1074,7 +1074,7 @@ def _direct_ui_move(ui, message, frame, *, end_turn_only=False):
         response = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
                              frame.get("local_state"))
         move = response.get("make_move")
-        if move is not None and (not end_turn_only or move.get("type") == "end"):
+        if move is not None and (not end_turn_only or isinstance(move, dict) and move.get("type") == "end"):
             return response
     return None
 
