@@ -11817,6 +11817,14 @@ a limit of six virtual points per roll, at most three per symbol.
 [Thanh Thùy Secondary School's account of the traditional game](https://thcsthanhthuy.xatamhung.edu.vn/giao-duc-trung-hoc-co-so/tro-choi-dan-gian-trong-ket-noi-duong-dai-113.html)
 describes the six symbols and scoring from three dice.
 
+For the v2 metadata follow-up, apply
+[the description and tutorial repair](bau-cua-v2-metadata.patch) to the result
+of the first patch. Export v1's `description` as `description.txt` with a final
+LF, and export `tutorial_text` and `tutorial_html` as the `text` and `html`
+fields of `tutorial.json` using the same JSON format. Keep the
+`translations.json` produced by the first patch. The updated description and
+tutorial explain the stake editor and its limits in every supported language.
+
 ### Crazy Eights v10 pending-card selection
 
 Export `ui.js` from

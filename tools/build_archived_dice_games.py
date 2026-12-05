@@ -310,8 +310,18 @@ def rebuild_bau_cua(package):
         if locale != "en":
             entry["game_ui_rules"] = instructions[index]
             entry["game_logic_rules"] = rules[index]
+            entry["short_description"] = rules[index]
+            heading = entry["tutorial_strings"]["How to play"]
+            entry["tutorial_strings"] = {"How to play": heading, instructions[0]: instructions[index]}
     package["ui_instructions"] = instructions[0]
     package["rules"] = rules[0]
+    package["description"] = rules[0]
+    package["tutorial"] = {
+        "text": instructions[0],
+        "html": ('<meta name="viewport" content="width=device-width,initial-scale=1">'
+                 '<main style="font:18px system-ui;max-width:48rem;margin:auto;padding:24px">'
+                 f'<h1>How to play</h1><p>{instructions[0]}</p></main>'),
+    }
 
     spec["viewport"] = {"width": 360, "height": 480}
     spec["boards"] = [
