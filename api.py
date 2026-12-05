@@ -33,6 +33,7 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter
 from game_platform.invariants import InvariantRequest, InvariantReport, check_invariants
 from game_platform import i18n, observability, ratings
 from game_platform.game_input_metrics import game_input_metrics
+from game_platform.public_payload import PublicPayload, cached_public_payload
 from game_platform.models import Match, MatchStatus, User
 from game_platform.schemas import (
     BatchSubRequest,
@@ -1031,10 +1032,12 @@ def get_legacy_game(
 
 
 _GAME_SUMMARY_LIST = TypeAdapter(list[GameSummaryOut])
+_GAME_VERSION_LIST = TypeAdapter(list[GameOut])
 
 
 @router.get("/games")
 def list_games(
+    request: Request,
     platform: Platform,
     q: str = "",
 ) -> list[GameSummaryOut]:
@@ -1046,18 +1049,21 @@ def list_games(
         games = platform.list_games(query=q, include_code=False)
         return [GameSummaryOut.of(game) for game in games]
 
-    cache = getattr(platform._store, "public_game_payload", None)
-    if cache is None or len(q) > 128:
+    if len(q) > 128:
         return summaries()
     query = tuple(q.casefold().split())
-    body = cache(("catalog-list", query), lambda: _GAME_SUMMARY_LIST.dump_json(summaries()))
-    return Response(body, media_type="application/json")
+    payload = cached_public_payload(platform, ("catalog-list", query),
+                                    lambda: PublicPayload.build(_GAME_SUMMARY_LIST.dump_json(summaries())))
+    return payload.response(request)
 
 
 @router.get("/games/popular", include_in_schema=False)
-def list_popular_games(platform: Platform, limit: int = 8) -> list[GameSummaryOut]:
+def list_popular_games(request: Request, platform: Platform, limit: int = 8) -> list[GameSummaryOut]:
     """Featured games followed by the most-played games, up to the requested limit."""
-    return [GameSummaryOut.of(game) for game in platform.list_popular_games(limit=limit)]
+    def render():
+        summaries = [GameSummaryOut.of(game) for game in platform.list_popular_games(limit=limit)]
+        return PublicPayload.build(_GAME_SUMMARY_LIST.dump_json(summaries))
+    return cached_public_payload(platform, ("catalog-popular", "legacy", limit), render).response(request)
 
 
 @router.get("/games/{game_id}/popularity", include_in_schema=False)
@@ -1075,7 +1081,7 @@ def game_popularity_score(
 
 @router.get("/games/versions")
 def list_game_versions(
-    platform: Platform, caller_id: OptionalCallerId, refs: str = ""
+    request: Request, platform: Platform, caller_id: OptionalCallerId, refs: str = ""
 ) -> list[GameOut]:
     """Full games for the comma-separated [refs] query parameter, each ref of the
     form `game_id@version`, in request order. The portal loads every visible
@@ -1100,10 +1106,15 @@ def list_game_versions(
             wanted.append(ref)
     if len(wanted) > 200:
         raise InvalidRequestError("at most 200 game versions per request")
-    return [
-        GameOut.of(game)
-        for game in platform.get_game_versions(wanted, caller_id=caller_id)
-    ]
+    games = platform.get_game_versions(wanted, caller_id=caller_id)
+    if len(games) != len(wanted) or any(not game.published or game.deleted for game in games):
+        return Response(_GAME_VERSION_LIST.dump_json([GameOut.of(game) for game in games]),
+                        media_type="application/json", headers={"Cache-Control": "private, no-store"})
+    payload = cached_public_payload(
+        platform, ("game-version-batch", tuple(wanted)),
+        lambda: PublicPayload.build(_GAME_VERSION_LIST.dump_json([GameOut.of(game) for game in games])),
+    )
+    return payload.response(request)
 
 
 @router.post("/games/{game_id}/unpublish")
@@ -1112,13 +1123,21 @@ def unpublish_game(platform: Platform, capability: GameWriteCapability, game_id:
 
 
 @router.get("/games/{game_id}")
-def get_game(platform: Platform, game_id: str, caller_id: OptionalCallerId) -> GameOut:
-    return GameOut.of(platform.get_game(game_id, caller_id=caller_id))
+def get_game(request: Request, platform: Platform, game_id: str, caller_id: OptionalCallerId) -> GameOut:
+    def render():
+        game = platform.get_game(game_id, caller_id=caller_id)
+        return PublicPayload.build(GameOut.of(game).model_dump_json().encode())
+    return cached_public_payload(platform, ("game-detail", game_id), render).response(request)
 
 
 @router.get("/games/{game_id}/versions/{version}")
-def get_game_version(platform: Platform, game_id: str, version: int, caller_id: OptionalCallerId) -> GameOut:
-    return GameOut.of(platform.get_game_version(game_id, version, caller_id=caller_id))
+def get_game_version(request: Request, platform: Platform, game_id: str, version: int, caller_id: OptionalCallerId) -> GameOut:
+    game = platform.get_game_version(game_id, version, caller_id=caller_id)
+    if not game.published or game.deleted:
+        return GameOut.of(game)
+    payload = cached_public_payload(platform, ("game-version", game_id, version),
+                                    lambda: PublicPayload.build(GameOut.of(game).model_dump_json().encode()))
+    return payload.response(request)
 
 
 @router.get("/games/{game_id}/versions/{version}/strings")
@@ -1134,9 +1153,19 @@ def get_game_strings(
     language, else Accept-Language): its name, description and the game's own string
     table. A text is translated the first time it is asked for, then remembered. What
     cannot be translated comes back as the game wrote it, so a game can always show it."""
-    return GameStringsOut.of(
-        platform.game_strings(game_id, version, request.state.locale, caller_id=caller_id)
+    locale = request.state.locale
+
+    def strings():
+        return GameStringsOut.of(platform.game_strings(game_id, version, locale, caller_id=caller_id))
+
+    game = platform.get_game_version(game_id, version, caller_id=caller_id, include_code=False)
+    if not game.published or game.deleted:
+        return strings()
+    payload = cached_public_payload(
+        platform, ("i18n-game-version", locale, game_id, version),
+        lambda: PublicPayload.build(strings().model_dump_json().encode()),
     )
+    return payload.response(request)
 
 
 @router.get("/games/{game_id}/versions/{version}/cover")
@@ -1163,6 +1192,9 @@ def get_game_cover(
         "ETag": etag,
     }
     # Resolve visibility before accepting a validator from an earlier response.
+    if game.published and not game.deleted:
+        payload = _public_cover_payload(svg)
+        return payload.response(request, media_type="image/svg+xml", headers=headers)
     if _etag_matches(request.headers.get("if-none-match"), etag):
         return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=headers)
     return Response(svg, media_type="image/svg+xml", headers=headers)
@@ -1172,6 +1204,11 @@ def get_game_cover(
 def _validated_cover(svg: str, caption: str) -> tuple[bytes, str]:
     """Validate and encode a cover once per exact image, after visibility checks."""
     return _encode_cover({"svg": svg, "caption": caption})
+
+
+@lru_cache(maxsize=64)
+def _public_cover_payload(svg: bytes) -> PublicPayload:
+    return PublicPayload.build(svg)
 
 
 def _encode_cover(image) -> tuple[bytes, str]:
@@ -1532,17 +1569,21 @@ i18n_router = APIRouter(prefix="/i18n")
 
 
 @i18n_router.get("/locales")
-def list_locales() -> LocalesOut:
+def list_locales(request: Request) -> LocalesOut:
     """The supported languages: the code to pass as `lang` (or to save on a user), the
     language's own name for a picker, and its writing direction."""
-    return LocalesOut(
-        default=i18n.DEFAULT_LOCALE,
-        locales=[LocaleOut.of(locale) for locale in i18n.LOCALES],
-    )
+    return _locale_payload().response(request)
+
+
+@lru_cache(maxsize=1)
+def _locale_payload() -> PublicPayload:
+    locales = LocalesOut(default=i18n.DEFAULT_LOCALE,
+                         locales=[LocaleOut.of(locale) for locale in i18n.LOCALES])
+    return PublicPayload.build(locales.model_dump_json().encode())
 
 
 @i18n_router.get("/games/{locale}")
-def get_games_text(platform: Platform, locale: str) -> GamesTextOut:
+def get_games_text(request: Request, platform: Platform, locale: str) -> GamesTextOut:
     """The names and descriptions of every published game in [locale], for a portal's game
     cards. Translated the first time they are asked for, then remembered; whatever cannot be
     translated is as its author wrote it."""
@@ -1551,21 +1592,15 @@ def get_games_text(platform: Platform, locale: str) -> GamesTextOut:
         raise NotFoundError(f"language not supported: {locale}")
     def render():
         status, games = platform.games_text(code)
-        return GamesTextOut(
+        result = GamesTextOut(
             locale=code,
             direction=i18n.get_locale(code).direction,
             status=status,  # type: ignore[arg-type]
             games={game_id: GameTextOut(**text) for game_id, text in games.items()},
         )
+        return PublicPayload.build(result.model_dump_json().encode())
 
-    return _public_game_payload(platform, ("i18n-games", code), render)
-
-
-def _public_game_payload(platform, key, render):
-    cache = getattr(platform._store, "public_game_payload", None)
-    if cache is not None and platform._bundle_games_ttl_seconds > 0:
-        return cache(key, render)
-    return render()
+    return cached_public_payload(platform, ("i18n-games", code), render).response(request)
 
 
 def _etag_matches(header: str | None, etag: str) -> bool:
@@ -1593,13 +1628,10 @@ def get_bundle(request: Request, platform: Platform, locale: str) -> Response:
     code = i18n.normalize_locale(locale)
     if code is None:
         raise NotFoundError(f"language not supported: {locale}")
-    body, etag = _public_game_payload(
+    payload = cached_public_payload(
         platform, ("i18n-bundle", code), lambda: _render_game_bundle(platform, code),
     )
-    headers = {"ETag": etag, "Cache-Control": "no-cache"}
-    if _etag_matches(request.headers.get("if-none-match"), etag):
-        return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=headers)
-    return Response(content=body, media_type="application/json", headers=headers)
+    return payload.response(request)
 
 
 def preload_language_bundles(platform: GamePlatform) -> int:
@@ -1620,11 +1652,11 @@ def preload_language_bundles(platform: GamePlatform) -> int:
     return loaded
 
 
-def _render_game_bundle(platform: GamePlatform, code: str) -> tuple[bytes, str]:
+def _render_game_bundle(platform: GamePlatform, code: str) -> PublicPayload:
     return _encode_game_bundle(platform.translation_bundle(code), code)
 
 
-def _encode_game_bundle(bundle, code: str) -> tuple[bytes, str]:
+def _encode_game_bundle(bundle, code: str) -> PublicPayload:
     catalog = CatalogOut(
         locale=code,
         direction=i18n.get_locale(code).direction,
@@ -1637,7 +1669,7 @@ def _encode_game_bundle(bundle, code: str) -> tuple[bytes, str]:
         sort_keys=True,
         separators=(",", ":"),
     ).encode()
-    return body, '"' + hashlib.sha256(body).hexdigest()[:32] + '"'
+    return PublicPayload.build(body)
 
 
 @i18n_router.get("/{locale}", response_model=CatalogOut)
@@ -1652,19 +1684,19 @@ def get_catalog(
     code = i18n.normalize_locale(locale)
     if code is None:
         raise NotFoundError(f"language not supported: {locale}")
+    if len(prefix) > 128:
+        payload, version = _catalog_payload.__wrapped__(code, prefix, fallback)
+    else:
+        payload, version = _catalog_payload(code, prefix, fallback)
+    return payload.response(request, headers={"ETag": f'"{version}"'})
+
+
+@lru_cache(maxsize=64)
+def _catalog_payload(code: str, prefix: str, fallback: bool) -> tuple[PublicPayload, str]:
     version = i18n.catalog_version(code, fallback=fallback, prefix=prefix)
-    # no-cache: browsers keep a copy but ask (a cheap 304) before each use, so a new
-    # translation shows right after a deploy.
-    headers = {"ETag": f'"{version}"', "Cache-Control": "no-cache"}
-    if request.headers.get("if-none-match") == headers["ETag"]:
-        return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=headers)
-    body = CatalogOut(
-        locale=code,
-        direction=i18n.get_locale(code).direction,
-        version=version,
-        messages=i18n.messages(code, fallback=fallback, prefix=prefix),
-    )
-    return JSONResponse(body.model_dump(), headers=headers)
+    body = CatalogOut(locale=code, direction=i18n.get_locale(code).direction, version=version,
+                      messages=i18n.messages(code, fallback=fallback, prefix=prefix))
+    return PublicPayload.build(body.model_dump_json().encode()), version
 
 
 # Web push notifications: browsers register subscriptions; the platform notifies them.

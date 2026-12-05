@@ -4,6 +4,7 @@ from dataclasses import replace
 from unittest.mock import Mock, patch
 import threading
 import json
+import gzip
 from concurrent.futures import ThreadPoolExecutor
 
 from game_platform import i18n
@@ -76,6 +77,51 @@ def test_startup_preloads_all_public_bundles_without_calling_translator():
                 }).status_code == 304
         assert scheduled
         assert not translator.method_calls
+    finally:
+        store.close()
+
+
+def test_preloaded_bundle_serves_the_cached_gzip_and_negotiates_the_etag():
+    store = query_store()
+    api = Api(store=store)
+    try:
+        owner = api.new_user("Bundle owner")
+        api.new_game(owner=owner)
+        preload_language_bundles(api.platform)
+        path = "/i18n/bundle/ar"
+        with (
+            patch("game_platform.public_payload.gzip.compress", side_effect=AssertionError("recompressed")),
+            patch.object(api.platform, "translation_bundle", side_effect=AssertionError("rerendered")),
+        ):
+            with api.client.stream("GET", path, headers={"Accept-Encoding": "gzip"}) as first:
+                coded = b"".join(first.iter_raw())
+                etag = first.headers["etag"]
+                assert first.headers["content-encoding"] == "gzip"
+                assert "accept-encoding" in first.headers["vary"].lower()
+            identity = api.client.get(path, headers={"Accept-Encoding": "gzip;q=0, identity"})
+            assert gzip.decompress(coded) == identity.content
+            assert identity.headers["etag"] != etag
+            assert api.client.get(path, headers={"Accept-Encoding": "gzip",
+                                                 "If-None-Match": etag}).status_code == 304
+            assert api.client.get(path, headers={"Accept-Encoding": "identity",
+                                                 "If-None-Match": etag}).status_code == 200
+    finally:
+        store.close()
+
+
+def test_public_game_payload_is_invalidated_when_the_game_is_unpublished():
+    store = query_store()
+    api = Api(store=store)
+    try:
+        owner = api.new_user("Game owner")
+        game_id = api.new_game(owner=owner)
+        path = f"/games/{game_id}"
+        first = api.client.get(path)
+        assert first.status_code == 200
+        with patch.object(api.platform, "get_game", side_effect=AssertionError("rebuilt public game")):
+            assert api.client.get(path, headers={"If-None-Match": first.headers["etag"]}).status_code == 304
+        api.ok("POST", f"/games/{game_id}/unpublish", as_user=owner)
+        assert api.client.get(path, headers={"If-None-Match": first.headers["etag"]}).status_code == 404
     finally:
         store.close()
 

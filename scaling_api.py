@@ -2,12 +2,14 @@
 
 import re
 from dataclasses import replace
-from fastapi import HTTPException, Query, Response
+from fastapi import HTTPException, Query, Request, Response
+from fastapi.responses import JSONResponse
 from game_platform.schemas import (
     CursorPageOut, GameSummaryOut, MatchOut, UserOut, UserWithPasswordOut, MoveOut,
 )
 from game_platform.game_catalog import game_categories
 from game_platform.move_history import history_prefix
+from game_platform.public_payload import PublicPayload, cached_public_payload
 
 
 def install(app, *, debug_tools):
@@ -45,29 +47,40 @@ def install(app, *, debug_tools):
             "search": "word-prefix" if enabled else "substring",
         }
 
-    @app.get("/v2/games/popular", response_model=CursorPageOut[GameSummaryOut])
-    def popular_games(platform: Platform, limit: int = Query(8, ge=1, le=100),
+    game_page_out = CursorPageOut[GameSummaryOut]
+    category_manifest = PublicPayload.build(JSONResponse(
+        [{"id": row.id, "title": row.title} for row in game_categories()]
+    ).body)
+
+    @app.get("/v2/games/popular", response_model=game_page_out)
+    def popular_games(request: Request, platform: Platform, limit: int = Query(8, ge=1, le=100),
                       cursor: str | None = None):
-        try:
-            result = platform.page_popular_games(limit=limit, cursor=cursor)
-        except ValueError as exc:
-            raise HTTPException(400, str(exc)) from exc
-        return {"items": [GameSummaryOut.of(game) for game in result.items],
-                "next_cursor": result.next_cursor}
+        def render():
+            try:
+                result = platform.page_popular_games(limit=limit, cursor=cursor)
+            except ValueError as exc:
+                raise HTTPException(400, str(exc)) from exc
+            payload = game_page_out(items=[GameSummaryOut.of(game) for game in result.items],
+                                    next_cursor=result.next_cursor)
+            return PublicPayload.build(payload.model_dump_json().encode())
+        return cached_public_payload(platform, ("catalog-popular", limit, cursor), render).response(request)
 
     @app.get("/v2/games/carousels")
-    def catalog_carousels():
-        return [{"id": row.id, "title": row.title} for row in game_categories()]
+    def catalog_carousels(request: Request):
+        return category_manifest.response(request)
 
-    @app.get("/v2/games/carousels/{category}", response_model=CursorPageOut[GameSummaryOut])
-    def category_games(platform: Platform, category: str,
+    @app.get("/v2/games/carousels/{category}", response_model=game_page_out)
+    def category_games(request: Request, platform: Platform, category: str,
                        limit: int = Query(20, ge=1, le=100), cursor: str | None = None):
-        try:
-            result = platform.page_game_category(category, limit=limit, cursor=cursor)
-        except ValueError as exc:
-            raise HTTPException(400, str(exc)) from exc
-        return {"items": [GameSummaryOut.of(game, include_schemas=False) for game in result.items],
-                "next_cursor": result.next_cursor}
+        def render():
+            try:
+                result = platform.page_game_category(category, limit=limit, cursor=cursor)
+            except ValueError as exc:
+                raise HTTPException(400, str(exc)) from exc
+            payload = game_page_out(items=[GameSummaryOut.of(game, include_schemas=False)
+                                           for game in result.items], next_cursor=result.next_cursor)
+            return PublicPayload.build(payload.model_dump_json().encode())
+        return cached_public_payload(platform, ("catalog-category", category, limit, cursor), render).response(request)
 
     @app.get("/v2/users/me/recent-games", response_model=CursorPageOut[GameSummaryOut])
     def recent_games(platform: Platform, caller_id: CallerId,
@@ -79,8 +92,9 @@ def install(app, *, debug_tools):
         return {"items": [GameSummaryOut.of(game) for game in result.items],
                 "next_cursor": result.next_cursor}
 
-    @app.get("/v2/games", response_model=CursorPageOut[GameSummaryOut])
+    @app.get("/v2/games", response_model=game_page_out)
     def games(
+        request: Request,
         platform: Platform,
         q: str = "",
         limit: int = Query(50, ge=1, le=100),
@@ -88,6 +102,7 @@ def install(app, *, debug_tools):
     ):
         store = store_of(platform)
         filters = [("deleted", "==", False), ("published", "==", True)]
+        token = ""
         if q:
             from unicodedata import normalize
 
@@ -97,22 +112,23 @@ def install(app, *, debug_tools):
                     400, "search requires one word prefix of 2 to 24 characters"
                 )
             filters.append(("search_tokens", "array_contains", token))
-        result = page(
-            store, "games", filters=filters, limit=limit, cursor=cursor, scope="public"
-        )
-        return {
-            "items": [GameSummaryOut.of(x) for x in result.items if x.is_declarative],
-            "next_cursor": result.next_cursor,
-        }
 
-    @app.get("/v2/builder/games", response_model=CursorPageOut[GameSummaryOut])
+        def render():
+            result = page(store, "games", filters=filters, limit=limit, cursor=cursor, scope="public")
+            payload = game_page_out(items=[GameSummaryOut.of(x) for x in result.items if x.is_declarative],
+                                    next_cursor=result.next_cursor)
+            return PublicPayload.build(payload.model_dump_json().encode())
+        return cached_public_payload(platform, ("catalog-page", token, limit, cursor), render).response(request)
+
+    @app.get("/v2/builder/games", response_model=game_page_out)
     def platform_games(
+        request: Request,
         platform: Platform,
         limit: int = Query(50, ge=1, le=100),
         cursor: str | None = None,
     ):
         """Legacy catalog alias; all games belong to the platform."""
-        return games(platform=platform, limit=limit, cursor=cursor)
+        return games(request, platform=platform, limit=limit, cursor=cursor)
 
     @app.get("/v2/users/me/referred-users")
     def referred_users(
