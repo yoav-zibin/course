@@ -13508,3 +13508,22 @@ cards of the last completed trick. Running out of stock now shuffles the
 previous discards before dealing replacements.
 [Pagat rules](https://www.pagat.com/last/chicago.html) ·
 [Poker-SM tournament rules](https://pokersm.com/wp-content/uploads/2025/06/chicago-regler-juni-2025.pdf)
+
+### Go-Stop v2
+
+Export [pinned v1](https://buildplay.fun/games/f7f283e4-c640-4ad5-8f6e-fd12a26b5eee/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+and `presentation.json` from the rest of `declarative_ui`. Export
+`game_ui_rules` as `ui-instructions.txt` and `translations.json` without
+synthesized English. Use sorted two-space UTF-8 JSON and one final LF in
+every file. Apply [the repair](go-stop-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the reducer in the [authoring package](../declarative/go_stop.json)
+with `python3 tools/build_archived_capture_tables.py go_stop`.
+
+BuildPlay plays one two-player Matgo round with a seven-point goal, no jokers,
+and a high-score finish when the cards run out. The compact board guides
+hand and stock pair choices, shows captures and junk transfers, and explains
+the round result with both scoring breakdowns and the settled points. A
+turn that captures two stacks credits the junk bonus for both stacks.
+[Pagat's scoring and capture rules](https://www.pagat.com/fishing/gostop.html) ·
+[National Folk Museum of Korea](https://folkency.nfm.go.kr/en/topic/detail/1648)

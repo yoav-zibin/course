@@ -1,4 +1,5 @@
 """Build the Casino, Koi-Koi, and Go-Stop tabletop scenes."""
+import argparse
 import json
 import re
 
@@ -7,7 +8,7 @@ from build_archived_tactical_cards import tile
 
 GAMES = {"casino": ("#284440", "#3c6055", 644),
          "koi_koi": ("#42404e", "#605668", 754),
-         "go_stop": ("#3e393b", "#62534b", 754)}
+         "go_stop": ("#362326", "#573335", 554)}
 
 
 def rebuild_casino(strings, shared_rules, source):
@@ -45,6 +46,29 @@ def rebuild(package, kind, source):
                  ("function looseCards", "function scoreMatch"), ("function checkMove", "// --- move application")]
         shared_rules = "\n".join(code[code.index(a):code.index(b)] for a, b in spans)
         return rebuild_casino(strings, shared_rules, source)
+    if kind == "go_stop":
+        return {
+            "format": "buildplay-ui", "version": 1,
+            "viewport": {"width": 424, "height": height, "camera_controls": True},
+            "boards": [
+                {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 424, "height": height,
+                 "color": color, "line_color": color},
+                {"id": "table", "kind": "zone", "x": 8, "y": 149, "width": 408, "height": 180,
+                 "color": field, "line_color": "#8a5c4d"},
+            ],
+            "piece_types": {
+                "bright": tile(57, 49, "#efd391", 20),
+                "animal": tile(57, 49, "#a8c9b1", 20),
+                "ribbon": tile(57, 49, "#e3ada9", 20),
+                "junk": tile(57, 49, "#dbcabf", 20),
+                "available": tile(64, 56, "#83b6aa", 20),
+                "selected": tile(64, 56, "#ffe19e", 20),
+                "recent": {"shape": "rect", "width": 62, "height": 54, "color": "#ad8361"},
+                "stack": {**tile(25, 17, "#74484b", 12), "text_color": "#fff3e5"},
+            },
+            "strings": strings,
+            "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        }
     return {
         "format": "buildplay-ui", "version": 1,
         "viewport": {"width": 680, "height": height},
@@ -72,8 +96,13 @@ def rebuild(package, kind, source):
 
 
 if __name__ == "__main__":
-    for kind in GAMES:
-        source_file = "casino_ui.js" if kind == "casino" else "archived_capture_tables_ui.js"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("games", nargs="*", default=sorted(GAMES))
+    args = parser.parse_args()
+    for kind in args.games:
+        if kind not in GAMES:
+            parser.error(f"Unknown game: {kind}")
+        source_file = "archived_capture_tables_ui.js" if kind == "koi_koi" else f"{kind}_ui.js"
         source = (PACKAGES / source_file).read_text(encoding="utf-8")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
