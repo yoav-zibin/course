@@ -5234,6 +5234,12 @@ splits up to four hands, dealer stands on soft 17 and up to ten rounds.
 · [Bicycle blackjack rules](https://bicyclecards.com/how-to-play/blackjack/)
 · [Massachusetts Gaming Commission blackjack rules](https://massgaming.com/wp-content/uploads/RULES-Blackjack-4-9-26.pdf)
 
+For Blackjack Table v3, export [pinned v2](https://buildplay.fun/games/1f89dbe5-4ea8-4248-9637-c8afcdb43097/versions/2)
+as `server.js` with its original line endings and apply
+[the wager validation repair](blackjack-table-v2-bet-bounds.patch) with
+`patch -p1 --fuzz=0`. The server enforces the table's whole-chip wager
+range. A stack below ten chips can still go all-in.
+
 For Six Men’s Morris v10 (`98ce6990-74bf-49c9-a830-c11c0a4af1ee`), export
 the pinned v9 authoring package. Write its server code, UI code and
 instructions to `server.js`, `ui.js` and `ui_instructions.txt`. Serialize
