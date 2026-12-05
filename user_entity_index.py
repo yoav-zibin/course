@@ -24,7 +24,6 @@ INDEXES = {
                    filters=(("replaced_by_user_id", "==", None),)),
 }
 LEAF_SIZE = 128
-BACKFILL_PAGE = 64
 
 
 def new_index():
@@ -121,35 +120,17 @@ def update(store, kind, doc_key, before, after):
 
 
 def load(store, kind, user_id):
-    """Advance legacy backfill by one page. A partial index never serves reads."""
+    from game_platform.service import StorageUnavailableError
+
     index = INDEXES[kind]
     user = store.ref("users", user_id)
     data = store.raw_get(user)
     if not data or data.get("tombstone"):
-        return user, None
+        return user, new_index()
     root = data.get(index.field)
-    if root and root.get("ready"):
-        return user, root
-    with store.atomic():
-        data = store.raw_get(user)
-        if not data or data.get("tombstone"):
-            return user, None
-        root = data.get(index.field) or {"ready": False, "entries": {}}
-        if root.get("ready"):
-            return user, root
-        docs = store._query(kind, [(index.owner_field, index.operator, user_id)],
-                            after=root.get("backfill_after"), limit=BACKFILL_PAGE)
-        for doc in docs:
-            row = doc.to_dict()
-            if user_id in owners(index, row) and (entry := _value(kind, index, row)):
-                root = _edit(store, user, index, root, "", doc.id, entry)
-        if len(docs) == BACKFILL_PAGE:
-            root = {**root, "backfill_after": docs[-1].id}
-        else:
-            root = {**root, "ready": True}
-            root.pop("backfill_after", None)
-        store.raw_put(user, {**data, index.field: root})
-        return user, root if root["ready"] else None
+    if not root or not root.get("ready"):
+        raise StorageUnavailableError("This account's entity index is unavailable.")
+    return user, root
 
 
 def entries(store, user, index, node, *, after=None, status=None, game_id=None):

@@ -9,7 +9,7 @@ import secrets
 import subprocess
 import time
 
-from game_platform import game_browser_audit as audit, game_traces
+from game_platform import firestore_write_mode, game_browser_audit as audit, game_traces
 from game_platform.account_deletion_worker import open_store
 from game_platform.config import load_config
 
@@ -118,6 +118,8 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
         config = load_config(args.config)
+        if not args.check_config and firestore_write_mode.ram_first_enabled(args.config):
+            raise ValueError("The browser audit worker requires the API to own its writes")
         if config.server.public_base_url.rstrip("/") != "https://buildplay.fun":
             raise ValueError("The VM worker requires the production audit configuration")
         client, store = open_store(config)

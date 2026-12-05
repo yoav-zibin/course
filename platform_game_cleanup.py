@@ -185,6 +185,10 @@ def run_cli(argv, *, operation, description):
     try:
         from game_platform.config import load_config
         from game_platform.account_deletion_worker import open_store
+        from game_platform.firestore_write_mode import ram_first_enabled
+
+        if args.apply and ram_first_enabled(args.config):
+            raise ValueError("Direct Firestore repair requires synchronous mode")
 
         config = load_config(args.config)
         actual = config.firestore

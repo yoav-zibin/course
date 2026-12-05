@@ -106,6 +106,7 @@ from game_platform.service import (
     NotFoundError,
     PlatformError,
     TooManyRequestsError,
+    StorageUnavailableError,
     UnauthorizedError,
     AccountDeletionInProgressError,
 )
@@ -122,6 +123,7 @@ _STATUS_OF_ERROR: Final[tuple[tuple[type[PlatformError], HTTPStatus], ...]] = (
     (InvalidRequestError, HTTPStatus.BAD_REQUEST),
     (ConflictError, HTTPStatus.CONFLICT),
     (TooManyRequestsError, HTTPStatus.TOO_MANY_REQUESTS),
+    (StorageUnavailableError, HTTPStatus.SERVICE_UNAVAILABLE),
 )
 
 
@@ -1826,7 +1828,8 @@ def maintenance_health(platform: Platform):
     store = _maintenance_store(platform)
     if store.health() is not None:
         raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "Query storage is unavailable.")
-    return {"mode": "check-config", "storage": "ok", "namespace": store.namespace}
+    return {"mode": "check-config", "storage": "ok", "namespace": store.namespace,
+            "write_mode": "ram-first" if getattr(store.client, "ram_first", False) else "synchronous"}
 
 
 @router.post("/admin/maintenance/account-deletions", dependencies=[MaintenanceAutomation],

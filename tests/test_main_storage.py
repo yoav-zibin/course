@@ -47,12 +47,14 @@ def test_data_file_server_has_no_demo_routes(tmp_path):
             assert client.get(path).status_code == 404
 
 
-@pytest.mark.parametrize("allow_production", [False, True])
+@pytest.mark.parametrize(("allow_production", "ram_first"), [(False, False), (True, False), (True, True)])
 def test_firestore_in_default_database_needs_deliberate_opt_in(
-    tmp_path, monkeypatch, allow_production
+    tmp_path, monkeypatch, allow_production, ram_first
 ):
     monkeypatch.delenv("FIRESTORE_EMULATOR_HOST", raising=False)
     config = tmp_path / "query.json"
+    if ram_first:
+        config.with_name("ram-write-back.enabled").touch()
     config.write_text(
         json.dumps(
             {
@@ -76,6 +78,7 @@ def test_firestore_in_default_database_needs_deliberate_opt_in(
         patch("sys.argv", ["game_platform.main", "--config", str(config)]),
         patch("google.cloud.firestore.Client") as client,
         patch("game_platform.query_store.QueryStore", return_value=store) as query,
+        patch("game_platform.write_back_firestore.WriteBackFirestore") as write_back,
         patch.object(main.GamePlatform, "game_catalog", side_effect=warm_catalog),
         patch.object(main.uvicorn, "run", side_effect=lambda *args, **kwargs: startup.append('serve')),
     ):
@@ -84,6 +87,12 @@ def test_firestore_in_default_database_needs_deliberate_opt_in(
             assert query.call_args.kwargs["namespace"] == "production_v1"
             assert client.call_args.kwargs["database"] == "(default)"
             assert startup == ['warm', 'serve']
+            if ram_first:
+                write_back.assert_called_once_with(client.return_value)
+                assert query.call_args.args[0] is write_back.return_value
+                write_back.return_value.close.assert_called_once_with()
+            else:
+                write_back.assert_not_called()
         else:
             with pytest.raises(ValueError, match="opt-in"):
                 main.main()

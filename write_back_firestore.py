@@ -1,4 +1,4 @@
-"""Single-owner RAM write-back adapter for an isolated Firestore client.
+"""Single-owner RAM write-back adapter for Firestore.
 
 One executor owns cache and transaction state. A separate worker persists
 accepted batches in order. Pending writes are visible to reads and queries and
@@ -14,6 +14,7 @@ import math
 import operator
 import queue
 import threading
+import time
 from collections import OrderedDict, deque
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, replace
@@ -34,14 +35,18 @@ class _Pending:
     writes: dict
     size: int
     flushed: Future
+    queued_at: float
 
 
 class WriteBackFirestore:
     """A RAM commit makes one complete store operation visible at once."""
 
+    ram_first = True
+
     def __init__(self, client, *, max_cache_bytes=64 * 1024 * 1024,
                  max_pending_bytes=64 * 1024 * 1024, flush_timeout=10):
         self.native = client
+        self._rpc = {"timeout": 5, "retry": None} if isinstance(client, firestore.Client) else {}
         self._cache = OrderedDict()
         self._cache_bytes = 0
         self._max_cache_bytes = max_cache_bytes
@@ -75,7 +80,7 @@ class WriteBackFirestore:
                             batch.delete(ref)
                         else:
                             batch.set(ref, value)
-                    batch.commit()
+                    batch.commit(**self._rpc)
                 except Exception as error:
                     logger.warning("RAM write-back retry after %s", type(error).__name__)
                     self._stopping.wait(delay)
@@ -108,15 +113,24 @@ class WriteBackFirestore:
         if path in self._dirty:
             return self._dirty[path].writes[path][1]
         if path in self._cache:
+            value, size = self._cache[path]
+            # Firestore TTL removes these records independently of this process.
+            collection = path.split("/", 1)[0]
+            if (value and collection.endswith(("_requests", "_verifications", "_verification_limits"))
+                    and isinstance(value.get("expires_at"), dt.datetime)
+                    and value["expires_at"] <= dt.datetime.now(dt.UTC)):
+                del self._cache[path]
+                self._cache_bytes -= size
+                return _MISS
             self._cache.move_to_end(path)
-            return self._cache[path][0]
+            return value
         return _MISS
 
     def _read(self, ref, kwargs):
         self._reap()
         value = self._cached(ref.path)
         if value is _MISS:
-            value = ref.get(**kwargs).to_dict()
+            value = ref.get(**{**self._rpc, **kwargs}).to_dict()
             self._remember(ref.path, value)
         return value
 
@@ -137,7 +151,7 @@ class WriteBackFirestore:
         missing = {ref.path: ref.native for ref in refs if values[ref.path] is _MISS}
         if missing:
             fetched = {row.reference.path: row.to_dict()
-                       for row in self.native.get_all(list(missing.values()))}
+                       for row in self.native.get_all(list(missing.values()), **self._rpc)}
             for path in missing:
                 values[path] = fetched.get(path)
                 self._remember(path, values[path])
@@ -150,7 +164,7 @@ class WriteBackFirestore:
         size = sum(len(path) + estimate_size(value) for path, (_, value) in writes.items())
         if self._pending_bytes + size > self._max_pending_bytes:
             raise ServiceUnavailable("Firestore write-back queue is full")
-        item = _Pending(writes, size, Future())
+        item = _Pending(writes, size, Future(), time.monotonic())
         collections = {path.rsplit("/", 1)[0] for path in writes}
         for other in self._active:
             if other is not transaction and (
@@ -186,7 +200,7 @@ class WriteBackFirestore:
             # many extras so deletes and filter changes cannot underfill a page.
             native = native.limit(spec.limit + len(pending))
         rows = [_Snapshot(_Document(self, row.reference), row.to_dict())
-                for row in native.stream() if row.reference.path not in pending]
+                for row in native.stream(**self._rpc) if row.reference.path not in pending]
         if not pending:
             return rows
         for ref, value in pending.values():
@@ -210,6 +224,19 @@ class WriteBackFirestore:
 
     def flush(self):
         self._run(self._drain)
+
+    def write_back_health(self):
+        def check():
+            self._reap()
+            if self._pending and time.monotonic() - self._pending[0].queued_at >= 30:
+                return "Firestore write-back is behind"
+            return None
+        pending = self._owner.submit(check)
+        try:
+            return pending.result(timeout=5)
+        except TimeoutError:
+            pending.cancel()
+            return "Firestore cache owner is unavailable"
 
     def close(self):
         try:

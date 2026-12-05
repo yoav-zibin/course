@@ -7,6 +7,14 @@ on:
         description: Fully successful push-to-main CI/CD run whose exact revision and web artifact to deploy
         required: true
         type: string
+      firestore_write_mode:
+        description: Firestore write mode to use on the production VM
+        type: choice
+        default: keep
+        options:
+          - keep
+          - ram-first
+          - synchronous
 
 concurrency:
   group: workflow-deploy-tested
@@ -88,8 +96,10 @@ jobs:
           VM_HOST: ${{ secrets.GCP_VM_HOST }}
           VM_USER: ${{ secrets.GCP_VM_USER }}
           VM_SSH_KEY: ${{ secrets.GCP_VM_SSH_KEY }}
+          FIRESTORE_WRITE_MODE: ${{ inputs.firestore_write_mode }}
         run: |
           set -Eeuo pipefail
+          case "$FIRESTORE_WRITE_MODE" in keep|ram-first|synchronous) ;; *) exit 1 ;; esac
           umask 077
           install -m 700 -d ~/.ssh
           key="$RUNNER_TEMP/deploy-tested-key"
@@ -100,9 +110,13 @@ jobs:
           [[ "$staging" =~ ^/tmp/buildplay-tested\.[A-Za-z0-9]{8}$ ]]
           scp -i "$key" portal-web.tar.gz "$VM_USER@$VM_HOST:$staging/portal-web.tar.gz"
           ssh -i "$key" "$VM_USER@$VM_HOST" \
-            "sudo bash -s -- '$TESTED_SHA' '$ARCHIVE_SHA' '$CI_RUN_ID' '$staging' '$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT'" <<'REMOTE'
+            "sudo bash -s -- '$TESTED_SHA' '$ARCHIVE_SHA' '$CI_RUN_ID' '$staging' '$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT' '$FIRESTORE_WRITE_MODE'" <<'REMOTE'
           set -Eeuo pipefail
-          sha=$1; archive_sha=$2; ci_run=$3; staging=$4; deployment=$5
+          sha=$1; archive_sha=$2; ci_run=$3; staging=$4; deployment=$5; write_mode=$6
+          case "$write_mode" in keep|ram-first|synchronous) ;; *) exit 1 ;; esac
+          mode_marker=/opt/game-platform/ram-write-back.enabled
+          previous_ram_first=false
+          if [ -f "$mode_marker" ]; then previous_ram_first=true; fi
           [[ "$sha" =~ ^[0-9a-f]{40}$ && "$archive_sha" =~ ^[0-9a-f]{64}$ && "$ci_run" =~ ^[0-9]+$ ]]
           [[ "$staging" =~ ^/tmp/buildplay-tested\.[A-Za-z0-9]{8}$ && "$deployment" =~ ^[0-9]+-[0-9]+$ ]]
           cd /opt/game-platform/game_platform
@@ -110,6 +124,13 @@ jobs:
           git diff --cached --quiet
           git fetch --quiet origin main >/dev/null 2>&1 || { echo 'Production source fetch failed.'; exit 1; }
           git merge-base --is-ancestor "$sha" origin/main
+          if [ "$write_mode" = ram-first ]; then
+            git cat-file -e "$sha:firestore_write_mode.py"
+            if systemctl is-active --quiet game-platform-browser-audit.service; then
+              echo 'Stop the direct-writing browser audit worker before changing Firestore ownership.'
+              exit 1
+            fi
+          fi
           previous=$(git rev-parse HEAD)
           git merge-base --is-ancestor "$previous" "$sha" || { echo 'Refusing to roll production back or cross unrelated history.'; exit 1; }
           test -L static/app
@@ -140,6 +161,13 @@ jobs:
               exit "$status"
             fi
             restored=true
+            if [ "$write_mode" != keep ]; then
+              if [ "$previous_ram_first" = true ]; then
+                install -m 644 /dev/null "$mode_marker" || restored=false
+              else
+                rm -f "$mode_marker" || restored=false
+              fi
+            fi
             git -c core.hooksPath=/dev/null checkout --quiet --detach "$previous" || restored=false
             ln -s "$previous_app" "static/.app-rollback-$deployment" || restored=false
             mv -Tf "static/.app-rollback-$deployment" static/app || restored=false
@@ -156,6 +184,10 @@ jobs:
           git diff --quiet
           git diff --cached --quiet
           git -c core.hooksPath=/dev/null checkout --quiet --detach "$sha"
+          case "$write_mode" in
+            ram-first) install -m 644 /dev/null "$mode_marker" ;;
+            synchronous) rm -f "$mode_marker" ;;
+          esac
           ln -s "$release/app" "static/.app-tested-$deployment"
           mv -Tf "static/.app-tested-$deployment" static/app
           systemctl restart game-platform.service
@@ -163,8 +195,8 @@ jobs:
           test "$(readlink static/app)" = "$release/app"
           git diff --quiet
           git diff --cached --quiet
-          EXPECTED_REVISION="$sha" python3 - <<'PY'
-          import json, os, re, time, urllib.request
+          EXPECTED_REVISION="$sha" EXPECTED_WRITE_MODE="$write_mode" python3 - <<'PY'
+          import base64, http.client, json, os, re, time, urllib.request
           def read(path):
               with urllib.request.urlopen('https://buildplay.fun' + path, timeout=10) as response:
                   return response.read()
@@ -178,6 +210,23 @@ jobs:
                   asset = json.loads(read('/static/app/entry.json'))['scripts'][0]
                   assert re.fullmatch(r'/static/app/_expo/static/js/web/[A-Za-z0-9._-]+\.js', asset)
                   read(asset)
+                  mode = os.environ['EXPECTED_WRITE_MODE']
+                  if mode != 'keep':
+                      with open('/opt/game-platform/config.json') as stream:
+                          config = json.load(stream)
+                      port = config.get('server', {}).get('port', 8000)
+                      password = ('maintenance:' + config['master_password']).encode()
+                      connection = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+                      try:
+                          connection.request('GET', '/admin/maintenance', headers={
+                              'Authorization': 'Basic ' + base64.b64encode(password).decode(),
+                              'Accept': 'application/json',
+                          })
+                          reply = connection.getresponse()
+                          assert reply.status == 200 and json.load(reply)['write_mode'] == mode
+                      finally:
+                          connection.close()
+                      print('Verified Firestore write mode:', mode)
                   print('Verified exact deployed revision, health, portal asset and public-state API schema.')
                   break
               except Exception:

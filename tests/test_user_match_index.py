@@ -3,6 +3,8 @@
 from dataclasses import replace
 from unittest.mock import patch
 
+import pytest
+
 from game_platform import user_entity_index
 from game_platform.tests.fake_firestore import query_store
 from game_platform.tests.helpers import Api
@@ -39,28 +41,20 @@ def test_index_pages_and_updates_match_visibility_without_collection_queries(mon
         store.close()
 
 
-def test_existing_users_backfill_without_switching_to_a_partial_index(monkeypatch):
-    monkeypatch.setattr(user_entity_index, "BACKFILL_PAGE", 2)
-    store = query_store("match_index_backfill")
-    api = Api(store=store)
+def test_missing_index_fails_without_falling_back_to_the_collection_query():
+    from game_platform.service import StorageUnavailableError
+
+    store = query_store("missing_user_index")
     try:
-        user = api.new_user("Legacy user")
-        game = api.new_game(owner=user)
-        expected = {api.new_match(owner=user, game_id=game) for _ in range(3)}
+        user = Api(store=store).new_user("Missing index")
         user_ref = store.ref("users", user)
         row = store.raw_get(user_ref)
         row.pop("match_ids")
         store.raw_put(user_ref, row)
         filters = [("visible_to", "array_contains", user)]
-        first = store.page("matches", filters=filters, scope=user)
-        assert {match.id for match in first.items} == expected
-        assert not store.raw_get(user_ref)["match_ids"]["ready"]
-        second = store.page("matches", filters=filters, scope=user)
-        assert {match.id for match in second.items} == expected
-        assert store.raw_get(user_ref)["match_ids"]["ready"]
         with patch.object(store, "_query", side_effect=AssertionError("collection query")):
-            filtered = store.page("matches", filters=filters + [("game_id", "==", game)], scope=user)
-            assert {match.id for match in filtered.items} == expected
+            with pytest.raises(StorageUnavailableError, match="index is unavailable"):
+                store.page("matches", filters=filters, scope=user)
     finally:
         store.close()
 

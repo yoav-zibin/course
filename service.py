@@ -202,6 +202,10 @@ class TooManyRequestsError(PlatformError):
     """The caller did this too often; trying again later works."""
 
 
+class StorageUnavailableError(PlatformError):
+    """A storage dependency needs recovery before this operation can proceed."""
+
+
 # Feedback: the text's length after trimming, and how many messages one person can
 # send in a rolling 24 hours (sending the same kind of feedback on the same target
 # again within 24 hours updates it instead), and how many the admin listing shows.

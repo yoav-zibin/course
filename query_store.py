@@ -1319,8 +1319,6 @@ class QueryStore:
     def _user_indexed_docs(self, kind, user_id, *, limit=None, after=None, status=None, game_id=None):
         index = user_entity_index.INDEXES[kind]
         user, root = user_entity_index.load(self, kind, user_id)
-        if root is None:
-            return None
         collection = self.collection(kind)
         keys = user_entity_index.entries(self, user, index, root, after=after,
                                         status=status, game_id=game_id)
@@ -1345,14 +1343,12 @@ class QueryStore:
 
     def list_visible_matches_involving(self, user_id):
         docs = self._user_indexed_docs("matches", user_id)
-        if docs is None:
-            return self.list_matches_involving(user_id)
         return self._collect("matches", [("visible_to", "array_contains", user_id)], docs)
 
     def list_user_entities(self, kind, user_id):
         filters = user_entity_index.INDEXES[kind].user_filters(user_id)
         docs = self._user_indexed_docs(kind, user_id)
-        return self._list_all(kind, filters) if docs is None else self._collect(kind, filters, docs)
+        return self._collect(kind, filters, docs)
 
     def iter_student_match_summaries(self, user_ids):
         """Bounded analytics reads; never hydrate compressed saves or moves.
@@ -1530,9 +1526,15 @@ class QueryStore:
         )
 
     def health(self):
-        """A bounded live read, not the status of a nonexistent background saver."""
+        """Check the live schema and whether accepted RAM writes are draining."""
         try:
-            marker = self.collection("meta").document("schema").get(timeout=5)
+            collection = self.collection("meta")
+            if getattr(self.client, "ram_first", False):
+                error = self.client.write_back_health()
+                if error:
+                    return error
+                collection = collection.persisted()
+            marker = collection.document("schema").get(timeout=5)
             return (
                 None
                 if marker.exists and marker.to_dict().get("version") == SCHEMA

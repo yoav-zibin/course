@@ -9,7 +9,7 @@ from pathlib import Path
 
 import uvicorn
 
-from game_platform import metrics, observability
+from game_platform import firestore_write_mode, metrics, observability
 from game_platform.api import create_app
 from game_platform.config import Config, load_config
 from game_platform.json_file_store import JsonFileStore
@@ -148,6 +148,11 @@ def main() -> None:
         config.firestore.enabled and os.environ.get("FIRESTORE_EMULATOR_HOST")
     ):
         parser.error("--ram-write-back requires an isolated Firestore emulator")
+    ram_write_back = args.ram_write_back or firestore_write_mode.ram_first_enabled(args.config)
+    if ram_write_back and not config.firestore.enabled:
+        parser.error("RAM-first writes require Firestore")
+    if ram_write_back and args.purge_example_data:
+        parser.error("The offline data purge requires synchronous mode")
     if args.print_config:
         print(config.model_dump_json(indent=2))
         return
@@ -180,7 +185,7 @@ def main() -> None:
             project=config.firestore.project_id or None,
             database=config.firestore.database,
         )
-        if args.ram_write_back:
+        if ram_write_back:
             from game_platform.write_back_firestore import WriteBackFirestore
 
             ram_client = WriteBackFirestore(client)
@@ -271,7 +276,8 @@ def main() -> None:
             f"serving on {config.server.host}:{config.server.port}",
             host=config.server.host,
             port=config.server.port,
-            store="firestore" if config.firestore.enabled else "data_file",
+            store=("firestore_ram_first" if ram_write_back else
+                   "firestore" if config.firestore.enabled else "data_file"),
             log_format=config.monitoring.log_format,
             translation=config.translation.provider,
         )
