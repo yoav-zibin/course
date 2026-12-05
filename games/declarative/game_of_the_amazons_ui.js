@@ -1,5 +1,5 @@
 const SIZE = 10, CELL = 55, BOARD_X = 25, BOARD_Y = 95;
-const ORIGIN = /^from_0_(\d+)$/;
+const ORIGIN = /^(?:from_0_|queen_)(\d+)$/;
 const TARGET = /^to_0_(\d+)$/;
 
 const gameUI = {
@@ -67,7 +67,7 @@ const gameUI = {
     const label = (id, value, x, y, font_size, color = '#f6efe0') =>
       scene.labels.push({id, text: value, x, y, font_size, color});
     const piece = (id, type, point, extra = {}) =>
-      scene.pieces.push({id, type, board: 'board_0', position: position(point), ...extra});
+      scene.pieces.push({id, type, board: 'board_0', position: position(point), actions: [], ...extra});
     const over = state.status === 'over';
     const winner = view.winner;
     const winnerName = playerName(winner);
@@ -119,6 +119,7 @@ const gameUI = {
       } else if (value === 1 || value === 2) {
         piece(`queen_${aiming && point === to ? from : point}`, 'chess_piece', point, {
           asset: value === 1 ? 'white_5' : 'black_5',
+          ...(source ? {actions: ['tap'], aria_label: text('chess_origin', {square: coordinate(point)})} : {}),
           ...(!aiming && point === from ? {move_targets: [...destinations].map(cell => `to_0_${cell}`)} : {}),
         });
       }

@@ -2543,6 +2543,17 @@ preceding position is available, and the winner when a side runs out of moves.
 BuildPlay uses the standard 10×10 starting arrangement and queen-line moves.
 [International Computer Games Association rules](https://wiki.icga.org/index.php?title=Amazons)
 
+### Game of the Amazons v4
+
+Export `declarative_ui.ui_code` from
+[pinned v3](https://buildplay.fun/games/5251f8a9-0461-40aa-b263-f389cbd9af63/versions/3)
+as `ui.js` with a final LF and apply
+[amazons-v3-piece-input.patch](amazons-v3-piece-input.patch) with
+`patch -p1 --fuzz=0`. Regenerate with
+`python3 tools/build_archived_chess_family.py game_of_the_amazons`.
+The reducer accepts taps on either the amazon or its square, and board markers
+have no piece actions so landing and arrow taps reach their square targets.
+
 ### Turkish Draughts v2
 
 Export [pinned v1][turkish-draughts-v1] as `server.js`, `ui.js`,
