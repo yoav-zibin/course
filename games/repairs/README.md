@@ -11311,3 +11311,22 @@ reachable tiles, and shows the active player, last action, and winner.
 BuildPlay uses the standard 7×7, 2–4-player, private ordered treasure race
 with numbered treasures, fixed starting seats, and a return-home finish.
 [Ravensburger rulebook](https://product-files.ravensburger.cloud/manuals/664586.pdf).
+
+### Twenty-nine v2
+
+Export [pinned v1](https://buildplay.fun/games/d540a603-fd0c-4c39-8821-2fb7436ca29f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules` as
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and one final LF
+per file. Apply [the repair](twenty-nine-v1.patch) with `patch -p1 --fuzz=0`,
+then restore `ui.js` to `declarative_ui.ui_code`. Regenerate the bundled
+[reducer](../declarative/twenty_nine_ui.js) with
+`python3 tools/build_archived_trick_games.py twenty_nine`.
+
+The table shows the acting player, legal bids and cards, both partnerships'
+points and tricks, the contract target, and the result of the previous trick.
+After three opening passes the dealer's only legal bid is 15. BuildPlay uses
+one four-player deal, bids from 15 through 29, a secret trump revealed by the
+first player unable to follow suit, the Pair adjustment, and a last-trick point.
+[Pagat](https://www.pagat.com/jass/29.html) ·
+[Arkadium](https://support.arkadium.com/support/solutions/articles/44002863193--twenty-nine-how-to-play-tips-scoring)
