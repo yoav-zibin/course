@@ -2,8 +2,8 @@
 +++ b/server.js
 @@ -1275,4 +1275,28 @@
  // ---- end of area control, grid tactics, worker placement and property engines ----
- 
- 
+
+
 -const game = defineGame(gridSpec({ cols: 4, rows: 4, units: [3,3,1], limit: 30, title: "board_title" }));
 +const conflictOfHeroes = gridSpec({ cols: 4, rows: 4, units: [3, 3, 1], limit: 30, title: "board_title" });
 +const game = defineGame({
@@ -66,7 +66,7 @@
 +  "last_repelled": "{from} → {to}: the defender held.",
 +  "last_pass": "Army {side} passed."
 +};
- 
+
 -const MARGIN = 24;
 -const WIDTH = 620;
 -const BODY_WIDTH = WIDTH - 2 * MARGIN;
@@ -78,7 +78,7 @@
 +const CELL_SIZE = 96;
 +const BOARD_X = 24;
 +const BOARD_Y = 146;
- 
+
 -function words(text, width) {
 -  const lines = [];
 -  let line = '';
@@ -97,7 +97,7 @@
 +function square(cell) {
 +  return {cell: String(cell)};
  }
- 
+
 -function plan(panels, text) {
 -  const pages = [[]];
 -  let y = START;
@@ -136,7 +136,7 @@
 +  return [{x, y}, {x: x + edge, y}, {x: x + edge, y: y + edge},
 +    {x, y: y + edge}, {x, y}];
  }
- 
+
  const gameUI = {
 @@ -58,110 +58,126 @@
      const event = message.type === 'ui_event' ? message.event : null;
@@ -191,7 +191,7 @@
 +      selected = null;
 +    }
 +    if (move) selected = null;
- 
+
      const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};
 -    const moves = new Map();
 -    const control = (id, label, move) => {
@@ -220,7 +220,7 @@
 +      }
 +      label(id + '-' + row, line, 24, y + row * (size + 3), size, color);
      };
- 
+
 -    lines('title', t('title'), MARGIN, 15, 25, 45, 2, '#fff3d9');
 -    const done = view.over || state.status === 'over';
 -    const winners = view.winners.map(seat => names[seat]).join(', ');
@@ -260,7 +260,7 @@
 +      ? t(view.scores.includes(0) ? 'elimination' : 'limit_reached')
 +      : remaining != null ? t('remaining', {count: remaining}) : '';
 +    if (detail) wrap('detail', detail, 112, 16, '#c4d6da');
- 
+
 -    const attached = new Map();
 -    legal.forEach((entry, index) => {
 -      const location = entry.at?.join(':');
@@ -324,7 +324,7 @@
      });
 -    if (page > 0) control('panel_previous', t('panel_previous'));
 -    if (page + 1 < pages.length) control('panel_next', t('panel_next'));
- 
+
 -    const move = active && event?.type === 'tap' ? moves.get(event.id) : null;
 -    return {scene, local_state: {key, page}, ...(move ? {make_move: move} : {})};
 +    const destinations = new Set(legal.flatMap(action => action.pass ? [] : [action.to]));
