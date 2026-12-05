@@ -9,8 +9,8 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.",
-  "ui_instructions": "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.",
+  "rules": "Each player starts with 26 face-down cards. Take turns flipping the top card. A jack, queen, king or ace makes the other player try to pay 1, 2, 3 or 4 cards. Flip them one at a time. Any jack, queen, king or ace cancels the old payment and starts a new one for the other player. If the payment is completed with number cards, the last challenger puts the pile under their stack and flips next. If you have no card when you must flip, you lose. The 500th flip ends the game in a draw.",
+  "ui_instructions": "On your turn, tap your highlighted deck or Flip top card. When you owe cards, flip one at a time. The table shows how many cards you still owe and who took the pile.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.</p>",
     "text": "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw."
@@ -124,7 +124,12 @@
             36
           ],
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "lastFlip": {
+            "card": 36,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -134,24 +139,34 @@
             25,
             26
           ],
-          "debt": 2,
-          "moves": 1,
+          "top": 36,
           "pileCount": 1,
           "seat": 1,
-          "top": 36,
-          "winner": null
+          "debt": 2,
+          "moves": 1,
+          "winner": null,
+          "lastFlip": {
+            "card": 36,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "expected_view_of_other": {
           "counts": [
             25,
             26
           ],
-          "debt": 2,
-          "moves": 1,
+          "top": 36,
           "pileCount": 1,
           "seat": 1,
-          "top": 36,
-          "winner": null
+          "debt": 2,
+          "moves": 1,
+          "winner": null,
+          "lastFlip": {
+            "card": 36,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "images": [
           {
@@ -241,31 +256,34 @@
           "moves": 0,
           "pile": [],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "lastFlip": null
         },
         "view_of_mover": {
           "counts": [
             26,
             26
           ],
-          "debt": 0,
-          "moves": 0,
+          "top": null,
           "pileCount": 0,
           "seat": 0,
-          "top": null,
-          "winner": null
+          "debt": 0,
+          "moves": 0,
+          "winner": null,
+          "lastFlip": null
         },
         "view_of_other": {
           "counts": [
             26,
             26
           ],
-          "debt": 0,
-          "moves": 0,
+          "top": null,
           "pileCount": 0,
           "seat": 0,
-          "top": null,
-          "winner": null
+          "debt": 0,
+          "moves": 0,
+          "winner": null,
+          "lastFlip": null
         }
       },
       {
@@ -357,7 +375,12 @@
             46
           ],
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "lastFlip": {
+            "card": 46,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -367,24 +390,34 @@
             11,
             37
           ],
-          "debt": 0,
-          "moves": 23,
+          "top": 46,
           "pileCount": 4,
           "seat": 1,
-          "top": 46,
-          "winner": null
+          "debt": 0,
+          "moves": 23,
+          "winner": null,
+          "lastFlip": {
+            "card": 46,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "expected_view_of_other": {
           "counts": [
             11,
             37
           ],
-          "debt": 0,
-          "moves": 23,
+          "top": 46,
           "pileCount": 4,
           "seat": 1,
-          "top": 46,
-          "winner": null
+          "debt": 0,
+          "moves": 23,
+          "winner": null,
+          "lastFlip": {
+            "card": 46,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "images": [
           {
@@ -475,31 +508,46 @@
             13
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "lastFlip": {
+            "card": 13,
+            "actor": 1,
+            "collected": 0
+          }
         },
         "view_of_mover": {
           "counts": [
             12,
             37
           ],
-          "debt": 0,
-          "moves": 22,
+          "top": 13,
           "pileCount": 3,
           "seat": 0,
-          "top": 13,
-          "winner": null
+          "debt": 0,
+          "moves": 22,
+          "winner": null,
+          "lastFlip": {
+            "card": 13,
+            "actor": 1,
+            "collected": 0
+          }
         },
         "view_of_other": {
           "counts": [
             12,
             37
           ],
-          "debt": 0,
-          "moves": 22,
+          "top": 13,
           "pileCount": 3,
           "seat": 0,
-          "top": 13,
-          "winner": null
+          "debt": 0,
+          "moves": 22,
+          "winner": null,
+          "lastFlip": {
+            "card": 13,
+            "actor": 1,
+            "collected": 0
+          }
         }
       },
       {
@@ -526,16 +574,15 @@
           "pot": 0,
           "seed": 1
         },
-        "description": "Apply the selected legal card move.",
+        "description": "The final card is a number card. One payment remains, so the player who owes it loses immediately.",
         "expected_payouts": {
           "u2": 0
         },
         "expected_state": {
-          "debt": 2,
+          "debt": 1,
           "hands": [
             [],
             [
-              1,
               41,
               50,
               51,
@@ -590,35 +637,51 @@
           ],
           "moves": 45,
           "pile": [
-            23
+            23,
+            1
           ],
           "seat": 0,
-          "winner": 1
+          "winner": 1,
+          "lastFlip": {
+            "card": 1,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
           "counts": [
             0,
-            51
+            50
           ],
-          "debt": 2,
-          "moves": 45,
-          "pileCount": 1,
+          "top": 1,
+          "pileCount": 2,
           "seat": 0,
-          "top": 23,
-          "winner": 1
+          "debt": 1,
+          "moves": 45,
+          "winner": 1,
+          "lastFlip": {
+            "card": 1,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "expected_view_of_other": {
           "counts": [
             0,
-            51
+            50
           ],
-          "debt": 2,
-          "moves": 45,
-          "pileCount": 1,
+          "top": 1,
+          "pileCount": 2,
           "seat": 0,
-          "top": 23,
-          "winner": 1
+          "debt": 1,
+          "moves": 45,
+          "winner": 1,
+          "lastFlip": {
+            "card": 1,
+            "actor": 0,
+            "collected": 0
+          }
         },
         "images": [
           {
@@ -648,9 +711,10 @@
         "state": {
           "debt": 2,
           "hands": [
-            [],
             [
-              1,
+              1
+            ],
+            [
               41,
               50,
               51,
@@ -708,31 +772,46 @@
             23
           ],
           "seat": 0,
-          "winner": null
+          "winner": null,
+          "lastFlip": {
+            "card": 23,
+            "actor": 1,
+            "collected": 0
+          }
         },
         "view_of_mover": {
           "counts": [
-            0,
-            51
+            1,
+            50
           ],
-          "debt": 2,
-          "moves": 44,
+          "top": 23,
           "pileCount": 1,
           "seat": 0,
-          "top": 23,
-          "winner": null
+          "debt": 2,
+          "moves": 44,
+          "winner": null,
+          "lastFlip": {
+            "card": 23,
+            "actor": 1,
+            "collected": 0
+          }
         },
         "view_of_other": {
           "counts": [
-            0,
-            51
+            1,
+            50
           ],
-          "debt": 2,
-          "moves": 44,
+          "top": 23,
           "pileCount": 1,
           "seat": 0,
-          "top": 23,
-          "winner": null
+          "debt": 2,
+          "moves": 44,
+          "winner": null,
+          "lastFlip": {
+            "card": 23,
+            "actor": 1,
+            "collected": 0
+          }
         },
         "expected_outcome": {
           "kind": "win",
@@ -805,6 +884,39 @@
               "type": "null"
             }
           ]
+        },
+        "lastFlip": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "card": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 51
+                },
+                "actor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "collected": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                }
+              },
+              "required": [
+                "card",
+                "actor",
+                "collected"
+              ]
+            }
+          ]
         }
       },
       "required": [
@@ -813,7 +925,8 @@
         "debt",
         "winner",
         "hands",
-        "pile"
+        "pile",
+        "lastFlip"
       ],
       "type": "object"
     },
@@ -872,6 +985,39 @@
               "type": "null"
             }
           ]
+        },
+        "lastFlip": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "card": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 51
+                },
+                "actor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "collected": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                }
+              },
+              "required": [
+                "card",
+                "actor",
+                "collected"
+              ]
+            }
+          ]
         }
       },
       "required": [
@@ -881,193 +1027,194 @@
         "winner",
         "counts",
         "pileCount",
-        "top"
+        "top",
+        "lastFlip"
       ],
       "type": "object"
     }
   },
-  "server_code": "const payment = card => card % 13 === 12 ? 4 : Math.max(0, card % 13 - 8);\nconst game = {\n  newMatch(ctx) {\n    const cards = Array.from({length:52}, (_,i)=>i);\n    for (let i=51;i>0;i--) {\n    \n      const j=Math.floor(ctx.random() * (i + 1));\n      [cards[i],cards[j]]=[cards[j],cards[i]];\n    }\n    return {state:{hands:[cards.slice(0,26),cards.slice(26)],pile:[],seat:0,debt:0,moves:0,winner:null},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx) {\n    if(s.winner!==null||s.moves===500||ctx.players[s.seat].id!==id||!m||\n       Object.keys(m).length!==1||m.flip!==true) throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(hand=>[...hand]);\n    let pile=[...s.pile],seat=s.seat,debt=s.debt,winner=null;\n    if(!hands[seat].length) winner=1-seat;\n    else {\n      const card=hands[seat].shift();\n      pile.push(card);\n      const pay=payment(card);\n      if(pay){debt=pay;seat=1-seat;}\n      else if(debt===1){seat=1-seat;hands[seat].push(...pile);pile=[];debt=0;}\n      else if(debt>1)debt--;\n      else seat=1-seat;\n    }\n    const moves=s.moves+1;\n    const state={hands,pile,seat,debt,moves,winner};\n    if(winner===null&&moves<500)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const winningHuman=winner!==null&&humans.includes(ctx.players[winner])?ctx.players[winner]:null;\n    const paid=winningHuman?[winningHuman]:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s){return {counts:s.hands.map(h=>h.length),top:s.pile[s.pile.length-1]??null,pileCount:s.pile.length,seat:s.seat,debt:s.debt,moves:s.moves,winner:s.winner};},\n  computerMove(){return {flip:true};},\n  randomMove(){return {flip:true};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const FLIP_LIMIT = 500;\nconst payment = card => card % 13 === 12 ? 4 : Math.max(0, card % 13 - 8);\n\nconst game = {\n  newMatch(ctx) {\n    const cards = Array.from({length: 52}, (_, card) => card);\n    for (let i = cards.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [cards[i], cards[j]] = [cards[j], cards[i]];\n    }\n    return {\n      state: {hands: [cards.slice(0, 26), cards.slice(26)], pile: [],\n        seat: 0, debt: 0, moves: 0, winner: null, lastFlip: null},\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove(s, id, move, ctx) {\n    const actor = s.seat;\n    if (s.winner !== null || s.moves >= FLIP_LIMIT || ctx.players[actor].id !== id ||\n        !s.hands[actor].length || !move || Object.keys(move).length !== 1 || move.flip !== true) {\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    }\n\n    const hands = s.hands.map(hand => [...hand]);\n    let pile = [...s.pile];\n    const card = hands[actor].shift();\n    pile.push(card);\n    const lastFlip = {card, actor, collected: 0};\n    const pay = payment(card);\n    let seat = 1 - actor;\n    let debt = pay;\n    if (!pay && s.debt > 1) {\n      seat = actor;\n      debt = s.debt - 1;\n    } else if (!pay && s.debt === 1) {\n      lastFlip.collected = pile.length;\n      hands[seat].push(...pile);\n      pile = [];\n    }\n\n    const moves = s.moves + 1;\n    // Check only the seat that must act after the payment or collection is resolved.\n    const winner = moves < FLIP_LIMIT && !hands[seat].length ? 1 - seat : null;\n    const state = {hands, pile, seat, debt, moves, winner, lastFlip};\n    if (winner === null && moves < FLIP_LIMIT) return {state, turn: [ctx.players[seat].id]};\n\n    const humans = ctx.players.filter(player => player.kind === \"human\" && player.active !== false);\n    const winningPlayer = ctx.players[winner];\n    const paid = humans.includes(winningPlayer) ? [winningPlayer] : humans;\n    return {\n      state, turn: null,\n      payouts: Object.fromEntries(paid.map((player, i) =>\n        [player.id, Math.floor(ctx.pot / paid.length) + (i < ctx.pot % paid.length ? 1 : 0)])),\n      outcome: winningPlayer ? {kind: \"win\", winner_ids: [winningPlayer.id]} : {kind: \"draw\"},\n    };\n  },\n\n  viewFor(s) {\n    return {\n      counts: s.hands.map(hand => hand.length), top: s.pile[s.pile.length - 1] ?? null,\n      pileCount: s.pile.length, seat: s.seat, debt: s.debt, moves: s.moves,\n      winner: s.winner, lastFlip: s.lastFlip,\n    };\n  },\n  computerMove() { return {flip: true}; },\n  randomMove() { return {flip: true}; },\n};\n",
   "translations": {
     "ar": {
       "display_name": "Beggar-My-Neighbour",
       "short_description": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل.",
-      "game_logic_rules": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل.",
-      "game_ui_rules": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل.",
+      "game_logic_rules": "يبدأ كل لاعب بـ26 ورقة مقلوبة. تناوبا على قلب الورقة العلوية. عند ظهور ولد أو بنت أو ملك أو آس، يدفع الخصم 1 أو 2 أو 3 أو 4 أوراق على الترتيب، واحدة تلو الأخرى. ظهور ولد أو بنت أو ملك أو آس جديد يلغي الدفع السابق وينقل الدفع إلى اللاعب الآخر. إذا اكتمل الدفع بأوراق رقمية، يضع آخر من طلب الدفع كومة الوسط أسفل رزمته ويقلب الورقة التالية. إذا وجب عليك قلب ورقة ولم تبق لديك أوراق، تخسر. تنتهي المباراة بالتعادل عند قلب الورقة رقم 500.",
+      "game_ui_rules": "في دورك، اضغط على رزمتك المميزة أو على «اقلب الورقة العلوية». ادفع ورقة واحدة في كل مرة. تعرض الطاولة عدد الأوراق المتبقية للدفع ومن أخذ كومة الوسط.",
       "tutorial_strings": {
         "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "اقلب أعلى بطاقة. يطلب الولد والملكة والملك والآس من الخصم قلب بطاقة أو اثنتين أو ثلاث أو أربع. تعكس بطاقة تحد جديدة الدور. بعد اكتمال الدفع يأخذ المتحدي الكومة. من يعجز عن القلب يخسر. بعد 500 قلب يكون التعادل."
       },
       "client_strings": {
-        "cards": "البطاقات: {cards}",
-        "flip": "اقلب",
-        "pile": "الكومة: {cards}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "tie": "تعادل",
-        "title": "Beggar-My-Neighbour",
         "turn": "دور {name}",
-        "winners": "الفائز: {names}",
-        "sets": "المجموعات {n}",
-        "your_cards": "أوراقك",
-        "choose_card": "اختر ورقة لطلبها",
-        "request_card": "اطلب {card}",
-        "blind_draw": "اسحب من {name}",
-        "owe": "الأوراق المطلوبة · {n}",
-        "board_draw": "تعادل"
+        "flip": "اقلب الورقة العلوية",
+        "cards": "الأوراق: {cards}",
+        "pile": "أوراق الوسط: {cards}",
+        "owe": "الأوراق الواجب دفعها: {n}",
+        "ordinary_turn": "اقلب ورقة واحدة",
+        "flipped": "آخر من قلب ورقة: {name}",
+        "collected": "أخذ {name} كومة الوسط ({n})",
+        "out_of_cards": "نفدت أوراق {name}",
+        "cap_draw": "تعادل بعد 500 قلبة",
+        "ready": "بانتظار البدء",
+        "opening": "لم تُقلب أي ورقة بعد",
+        "board_wins": "فاز {name}",
+        "board_finished": "انتهت اللعبة",
+        "server_illegal": "اختر حركة قانونية في دورك."
       }
     },
     "de": {
       "display_name": "Beggar-My-Neighbour",
       "short_description": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden.",
-      "game_logic_rules": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden.",
-      "game_ui_rules": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden.",
+      "game_logic_rules": "Beide beginnen mit 26 verdeckten Karten. Deckt abwechselnd die oberste Karte auf. Bei Bube, Dame, König oder Ass muss der andere Spieler 1, 2, 3 oder 4 Karten einzeln aufdecken. Jeder neue Bube, jede Dame, jeder König und jedes Ass hebt die alte Zahlung auf und verlangt eine neue vom anderen Spieler. Wird vollständig mit Zahlenkarten gezahlt, legt der letzte Fordernde den Stapel unter seine Karten und deckt als Nächstes auf. Wer aufdecken muss und keine Karte mehr hat, verliert. Nach der 500. aufgedeckten Karte endet das Spiel unentschieden.",
+      "game_ui_rules": "Tippe am Zug auf deinen markierten Stapel oder auf Karte aufdecken. Zahle Karte für Karte. Die Anzeige zeigt, wie viele Karten noch fehlen und wer den Stapel genommen hat.",
       "tutorial_strings": {
         "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Decke die oberste Karte auf. Bube, Dame, König und Ass verlangen vom Gegner eine, zwei, drei oder vier Karten. Eine neue Strafkarte kehrt die Forderung um. Nach vollständiger Zahlung erhält der Fordernde den Stapel. Wer nicht aufdecken kann, verliert. Nach 500 Karten endet die Partie unentschieden."
       },
       "client_strings": {
-        "cards": "Karten: {cards}",
-        "flip": "Aufdecken",
-        "pile": "Stapel: {cards}",
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "tie": "Unentschieden",
-        "title": "Beggar-My-Neighbour",
         "turn": "{name} ist am Zug",
-        "winners": "Gewonnen: {names}",
-        "sets": "Sätze {n}",
-        "your_cards": "Deine Karten",
-        "choose_card": "Wähle eine Karte zum Erfragen",
-        "request_card": "{card} erfragen",
-        "blind_draw": "Von {name} ziehen",
-        "owe": "Ausstehende Karten · {n}",
-        "board_draw": "Unentschieden"
+        "flip": "Karte aufdecken",
+        "cards": "Karten: {cards}",
+        "pile": "Karten im Stapel: {cards}",
+        "owe": "Zu zahlen: {n}",
+        "ordinary_turn": "Eine Karte aufdecken",
+        "flipped": "Zuletzt aufgedeckt: {name}",
+        "collected": "{name} nimmt den Stapel ({n})",
+        "out_of_cards": "{name} hat keine Karte mehr",
+        "cap_draw": "Remis nach 500 Karten",
+        "ready": "Warten auf Spielbeginn",
+        "opening": "Noch keine Karte aufgedeckt",
+        "board_wins": "{name} gewinnt",
+        "board_finished": "Spiel beendet",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist."
       }
     },
     "es": {
       "display_name": "Beggar-My-Neighbour",
       "short_description": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate.",
-      "game_logic_rules": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate.",
-      "game_ui_rules": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate.",
+      "game_logic_rules": "Cada jugador empieza con 26 cartas boca abajo. Por turnos, volteen la carta superior. Una jota, reina, rey o as exige al rival pagar 1, 2, 3 o 4 cartas. Se voltean de una en una. Si aparece otra jota, reina, rey o as, anula el pago anterior y el rival debe pagar el nuevo. Si se completa el pago con cartas numéricas, quien lanzó el último reto pone el montón debajo de su mazo y voltea la carta siguiente. Si te toca voltear y no tienes cartas, pierdes. Al voltear la carta número 500, la partida acaba en empate.",
+      "game_ui_rules": "En tu turno, toca tu mazo resaltado o Voltear carta. Si debes cartas, voltéalas de una en una. La mesa indica cuántas faltan y quién se llevó el montón.",
       "tutorial_strings": {
         "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Voltea tu primera carta. J, Q, K y A obligan al rival a voltear una, dos, tres o cuatro cartas. Otra figura invierte el reto. Si se completa el pago, quien retó toma la pila. Pierde quien no puede voltear. Tras 500 cartas hay empate."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "flip": "Voltear",
-        "pile": "Pila: {cards}",
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "tie": "Empate",
-        "title": "Beggar-My-Neighbour",
         "turn": "Turno de {name}",
-        "winners": "Gana: {names}",
-        "sets": "Grupos {n}",
-        "your_cards": "Tus cartas",
-        "choose_card": "Elige una carta para pedir",
-        "request_card": "Pedir {card}",
-        "blind_draw": "Roba de {name}",
-        "owe": "Cartas pendientes · {n}",
-        "board_draw": "Empate"
+        "flip": "Voltear carta",
+        "cards": "Cartas: {cards}",
+        "pile": "Cartas en la mesa: {cards}",
+        "owe": "Cartas por pagar: {n}",
+        "ordinary_turn": "Voltea una carta",
+        "flipped": "Último giro: {name}",
+        "collected": "{name} se llevó el montón ({n})",
+        "out_of_cards": "{name} no tiene cartas",
+        "cap_draw": "Empate tras 500 giros",
+        "ready": "La partida aún no empieza",
+        "opening": "Aún no se ha volteado ninguna carta",
+        "board_wins": "Gana {name}",
+        "board_finished": "Partida terminada",
+        "server_illegal": "Elige una jugada válida en tu turno."
       }
     },
     "fr": {
       "display_name": "Beggar-My-Neighbour",
       "short_description": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité.",
-      "game_logic_rules": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité.",
-      "game_ui_rules": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité.",
+      "game_logic_rules": "Chaque joueur commence avec 26 cartes face cachée. Chacun retourne à son tour la carte du dessus. Un valet, une dame, un roi ou un as oblige l’adversaire à payer 1, 2, 3 ou 4 cartes, une par une. Tout nouveau valet, dame, roi ou as annule le paiement précédent et en impose un nouveau à l’autre joueur. Si le paiement est effectué avec des cartes numériques, le dernier joueur à l’avoir réclamé ramasse le tas, le place sous sa pile et retourne la carte suivante. Si vous devez retourner une carte et que vous n’en avez plus, vous perdez. La 500e carte retournée donne un match nul.",
+      "game_ui_rules": "À votre tour, touchez votre pile en surbrillance ou Retourner la carte. Payez une carte à la fois. La table indique le reste à payer et qui a pris le tas.",
       "tutorial_strings": {
         "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Retournez la première carte. Valet, dame, roi et as imposent un, deux, trois ou quatre retournements. Une autre carte de ce type inverse le défi. Quand le paiement est terminé, le lanceur prend la pile. Qui ne peut jouer perd. Après 500 cartes, égalité."
       },
       "client_strings": {
+        "turn": "Au tour de {name}",
+        "flip": "Retourner la carte",
         "cards": "Cartes : {cards}",
-        "flip": "Retourner",
-        "pile": "Pile : {cards}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "tie": "Égalité",
-        "title": "Beggar-My-Neighbour",
-        "turn": "Tour de {name}",
-        "winners": "Victoire : {names}",
-        "sets": "Familles {n}",
-        "your_cards": "Vos cartes",
-        "choose_card": "Choisissez une carte à demander",
-        "request_card": "Demander {card}",
-        "blind_draw": "Piocher chez {name}",
-        "owe": "Cartes dues · {n}",
-        "board_draw": "Match nul"
+        "pile": "Cartes au centre : {cards}",
+        "owe": "Cartes à payer : {n}",
+        "ordinary_turn": "Retournez une carte",
+        "flipped": "Dernière carte : {name}",
+        "collected": "{name} prend le tas ({n})",
+        "out_of_cards": "{name} n'a plus de carte",
+        "cap_draw": "Nul après 500 cartes",
+        "ready": "En attente du début",
+        "opening": "Aucune carte retournée",
+        "board_wins": "{name} gagne",
+        "board_finished": "Partie terminée",
+        "server_illegal": "Choisissez un coup légal à votre tour."
       }
     },
     "hi": {
       "display_name": "Beggar-My-Neighbour",
       "short_description": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।",
-      "game_logic_rules": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।",
-      "game_ui_rules": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।",
+      "game_logic_rules": "दोनों खिलाड़ी 26 उलटे पत्तों से शुरू करते हैं। बारी-बारी से ऊपर का पत्ता पलटें। गुलाम, बेगम, बादशाह या इक्का आने पर दूसरे खिलाड़ी को क्रमशः 1, 2, 3 या 4 पत्ते एक-एक करके पलटने होते हैं। इनमें फिर से गुलाम, बेगम, बादशाह या इक्का आए तो पुराना भुगतान रद्द होता है और दूसरे खिलाड़ी को नया भुगतान करना होता है। अंक वाले पत्तों से भुगतान पूरा होने पर आखिरी चुनौती देने वाला बीच का ढेर अपने पत्तों के नीचे रखकर अगला पत्ता पलटता है। जब आपको पत्ता पलटना हो और आपके पास कोई पत्ता न हो, आप हार जाते हैं। 500वाँ पत्ता पलटने पर खेल बराबर होता है।",
+      "game_ui_rules": "अपनी बारी में चमकते ढेर या ‘ऊपर का पत्ता पलटें’ पर टैप करें। देने के पत्ते एक-एक करके पलटें। मेज़ पर शेष भुगतान और ढेर लेने वाला खिलाड़ी दिखते हैं।",
       "tutorial_strings": {
         "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "ऊपर का पत्ता पलटें। गुलाम, रानी, राजा और इक्का दूसरे खिलाड़ी से एक, दो, तीन या चार पत्ते पलटवाते हैं। नया चुनौती वाला पत्ता चुनौती उलट देता है। भुगतान पूरा होने पर चुनौती देने वाला ढेर लेता है। पत्ता न हो तो हार है। 500 पलटों के बाद बराबरी है।"
       },
       "client_strings": {
-        "cards": "पत्ते: {cards}",
-        "flip": "पलटें",
-        "pile": "ढेर: {cards}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "tie": "बराबरी",
-        "title": "Beggar-My-Neighbour",
         "turn": "{name} की बारी",
-        "winners": "विजेता: {names}",
-        "sets": "सेट {n}",
-        "your_cards": "आपके पत्ते",
-        "choose_card": "माँगने के लिए एक पत्ता चुनें",
-        "request_card": "{card} माँगें",
-        "blind_draw": "{name} से पत्ता लें",
-        "owe": "बकाया पत्ते · {n}",
-        "board_draw": "बराबरी"
+        "flip": "ऊपर का पत्ता पलटें",
+        "cards": "पत्ते: {cards}",
+        "pile": "ढेर में पत्ते: {cards}",
+        "owe": "देने को बचे पत्ते: {n}",
+        "ordinary_turn": "एक पत्ता पलटें",
+        "flipped": "पिछला पत्ता: {name}",
+        "collected": "{name} ने ढेर लिया ({n})",
+        "out_of_cards": "{name} के पास पलटने को पत्ता नहीं है",
+        "cap_draw": "500 बार पलटने पर बराबरी",
+        "ready": "खेल शुरू होने की प्रतीक्षा",
+        "opening": "अभी कोई पत्ता नहीं पलटा",
+        "board_wins": "{name} की जीत",
+        "board_finished": "खेल समाप्त",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।"
       }
     },
     "pt": {
       "display_name": "Beggar-My-Neighbour",
       "short_description": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate.",
-      "game_logic_rules": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate.",
-      "game_ui_rules": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate.",
+      "game_logic_rules": "Cada jogador começa com 26 cartas viradas para baixo. Alternem-se a virar a carta do topo. Um valete, uma dama, um rei ou um ás obriga o adversário a pagar 1, 2, 3 ou 4 cartas, uma de cada vez. Outro valete, dama, rei ou ás anula o pagamento anterior e passa a cobrança ao outro jogador. Se o pagamento terminar com cartas numeradas, quem fez a última cobrança coloca o monte sob seu baralho e vira a próxima carta. Se precisar virar uma carta e não tiver nenhuma, você perde. A 500ª carta virada encerra a partida em empate.",
+      "game_ui_rules": "Na sua vez, toque no baralho destacado ou em Virar carta. Pague uma carta por vez. A mesa mostra quantas faltam e quem levou o monte.",
       "tutorial_strings": {
         "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "Vira a primeira carta. Valete, dama, rei e ás obrigam o rival a virar uma, duas, três ou quatro cartas. Outra dessas cartas inverte o desafio. Após o pagamento, quem desafiou leva a pilha. Quem não pode virar perde. Após 500 cartas há empate."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "flip": "Virar",
-        "pile": "Pilha: {cards}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "tie": "Empate",
-        "title": "Beggar-My-Neighbour",
         "turn": "Vez de {name}",
-        "winners": "Vitória: {names}",
-        "sets": "Grupos {n}",
-        "your_cards": "Suas cartas",
-        "choose_card": "Escolha uma carta para pedir",
-        "request_card": "Pedir {card}",
-        "blind_draw": "Compre de {name}",
-        "owe": "Cartas devidas · {n}",
-        "board_draw": "Empate"
+        "flip": "Virar carta",
+        "cards": "Cartas: {cards}",
+        "pile": "Cartas na mesa: {cards}",
+        "owe": "Cartas a pagar: {n}",
+        "ordinary_turn": "Vire uma carta",
+        "flipped": "Última virada: {name}",
+        "collected": "{name} levou o monte ({n})",
+        "out_of_cards": "{name} ficou sem cartas",
+        "cap_draw": "Empate após 500 viradas",
+        "ready": "Aguardando o início",
+        "opening": "Nenhuma carta virada",
+        "board_wins": "{name} venceu",
+        "board_finished": "Fim da partida",
+        "server_illegal": "Escolhe uma jogada válida na tua vez."
       }
     },
     "zh": {
       "display_name": "Beggar-My-Neighbour",
       "short_description": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。",
-      "game_logic_rules": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。",
-      "game_ui_rules": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。",
+      "game_logic_rules": "每人从 26 张背面朝上的牌开始。轮流翻开顶牌。翻出 J、Q、K 或 A 时，对手须依次翻 1、2、3 或 4 张牌来支付。若翻出新的 J、Q、K 或 A，原支付立即取消，改由另一方支付。若用数字牌付足，最后发起挑战的人把中央牌堆放到自己牌叠底下，并翻下一张牌。轮到你翻牌却无牌可翻时，你输。翻出第 500 张牌后，本局以平局结束。",
+      "game_ui_rules": "轮到你时，轻点高亮的牌叠或“翻开顶牌”。需要支付时逐张翻牌。牌桌会显示还需支付的张数和收走牌堆的人。",
       "tutorial_strings": {
         "Flip your top card. A jack, queen, king or ace makes the other player flip one, two, three or four cards. A new face card reverses the challenge. If the payment finishes, the challenger takes the pile. Running out when asked to flip loses. After 500 flips, the game is a draw.": "翻开牌库顶牌。J、Q、K、A 分别要求对手翻一、二、三、四张牌。翻出新的挑战牌会反转挑战。付完后发起挑战者收走牌堆。轮到翻牌时无牌则输。500 次后平局。"
       },
       "client_strings": {
-        "cards": "手牌：{cards}",
-        "flip": "翻牌",
-        "pile": "牌堆：{cards}",
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "tie": "平局",
-        "title": "Beggar-My-Neighbour",
         "turn": "轮到 {name}",
-        "winners": "获胜：{names}",
-        "sets": "组合 {n}",
-        "your_cards": "你的手牌",
-        "choose_card": "选择要索取的牌",
-        "request_card": "索取 {card}",
-        "blind_draw": "从 {name} 处抽牌",
-        "owe": "尚需翻牌 · {n}",
-        "board_draw": "平局"
+        "flip": "翻开顶牌",
+        "cards": "余牌：{cards}",
+        "pile": "中央牌堆：{cards}",
+        "owe": "还需支付：{n} 张",
+        "ordinary_turn": "翻开一张牌",
+        "flipped": "上次翻牌：{name}",
+        "collected": "{name} 收走了牌堆（{n} 张）",
+        "out_of_cards": "{name} 无牌可翻",
+        "cap_draw": "翻牌达 500 次，平局",
+        "ready": "等待开始",
+        "opening": "还未翻牌",
+        "board_wins": "{name} 获胜",
+        "board_finished": "游戏结束",
+        "server_illegal": "请在自己的回合选择合法走法。"
       }
     }
   },
@@ -1076,8 +1223,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 648,
-      "height": 463
+      "width": 360,
+      "height": 401
     },
     "boards": [
       {
@@ -1085,81 +1232,91 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 648,
-        "height": 463,
+        "width": 360,
+        "height": 401,
         "color": "#193a37",
         "line_color": "#42665f"
       },
       {
-        "id": "scoreboard",
+        "id": "stock_0",
         "kind": "zone",
-        "x": 13,
-        "y": 101,
-        "width": 622,
-        "height": 70,
-        "color": "#264c44",
-        "line_color": "#446f61"
+        "x": 10,
+        "y": 77,
+        "width": 164,
+        "height": 119,
+        "color": "#254843",
+        "line_color": "#42665f"
+      },
+      {
+        "id": "stock_1",
+        "kind": "zone",
+        "x": 186,
+        "y": 77,
+        "width": 164,
+        "height": 119,
+        "color": "#254843",
+        "line_color": "#42665f"
       }
     ],
     "piece_types": {
+      "deck": {
+        "shape": "rect",
+        "width": 76,
+        "height": 58,
+        "color": "#426c68",
+        "text_color": "#f6e7cd",
+        "font_size": 34
+      },
+      "active_deck": {
+        "shape": "rect",
+        "width": 76,
+        "height": 58,
+        "color": "#a67437",
+        "text_color": "#fff6d9",
+        "font_size": 34
+      },
+      "empty": {
+        "shape": "rect",
+        "width": 76,
+        "height": 58,
+        "color": "#1b3530",
+        "text_color": "#91afa5",
+        "font_size": 34
+      },
       "face": {
         "shape": "rect",
-        "width": 39,
-        "height": 48,
+        "width": 78,
+        "height": 92,
         "color": "#f6e7cd",
-        "font_size": 15,
-        "text_color": "#253e3c"
-      },
-      "face_large": {
-        "shape": "rect",
-        "width": 82,
-        "height": 109,
-        "color": "#f6e7cd",
-        "font_size": 33,
-        "text_color": "#253e3c"
+        "text_color": "#253e3c",
+        "font_size": 34
       },
       "red": {
         "shape": "rect",
-        "width": 39,
-        "height": 48,
+        "width": 78,
+        "height": 92,
         "color": "#f6e7cd",
-        "font_size": 15,
-        "text_color": "#9b3548"
-      },
-      "back": {
-        "shape": "rect",
-        "width": 39,
-        "height": 48,
-        "color": "#426c68",
-        "font_size": 15,
-        "text_color": "#dfc58d"
-      },
-      "back_large": {
-        "shape": "rect",
-        "width": 82,
-        "height": 109,
-        "color": "#426c68",
-        "font_size": 33,
-        "text_color": "#dfc58d"
+        "text_color": "#9b3548",
+        "font_size": 34
       }
     },
     "strings": {
-      "title": "Beggar-My-Neighbour",
-      "flip": "Flip",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
-      "tie": "Draw",
-      "winners": "{names} wins",
       "server_illegal": "Choose a legal move on your turn.",
-      "sets": "Sets {n}",
-      "your_cards": "Your cards",
-      "choose_card": "Choose a card to request",
-      "request_card": "Request {card}",
-      "blind_draw": "Draw from {name}",
-      "owe": "Cards owed · {n}",
-      "board_draw": "Draw"
+      "turn": "{name}'s turn",
+      "flip": "Flip top card",
+      "cards": "Cards: {cards}",
+      "pile": "Cards in pile: {cards}",
+      "owe": "Cards to pay: {n}",
+      "ordinary_turn": "Flip one card",
+      "flipped": "Last flip: {name}",
+      "collected": "{name} took the pile ({n})",
+      "out_of_cards": "{name} has no card to flip",
+      "cap_draw": "Draw after 500 flips",
+      "ready": "Waiting to start",
+      "opening": "No cards flipped yet",
+      "board_wins": "{name} wins",
+      "board_finished": "Game over"
     },
-    "ui_code": "const BOARD = {\"mode\": \"beggar\"};\nconst WORDS = {\"title\": \"Beggar-My-Neighbour\", \"flip\": \"Flip\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"tie\": \"Draw\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"sets\": \"Sets {n}\", \"your_cards\": \"Your cards\", \"choose_card\": \"Choose a card to request\", \"request_card\": \"Request {card}\", \"blind_draw\": \"Draw from {name}\", \"owe\": \"Cards owed · {n}\", \"board_draw\": \"Draw\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const family = mode === 'family';\n    const fish = mode === 'fish';\n    const peter = mode === 'peter';\n    const maid = mode === 'maid';\n    const war = mode === 'war';\n    const beggar = mode === 'beggar';\n    const seat = view.turnSeat ?? view.seat;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const active = state.status === 'ongoing' && !state.replay && viewer != null && seat === viewer;\n    const over = state.status === 'over' || view.winner != null || view.loser != null ||\n      view.draw || view.winners?.length > 0;\n    const key = state.move_count + ':' + viewer;\n    let selected = active && key === previous?.key ? previous.selected : null;\n    const cardTap = /^pick_(\\d+)$/.exec(event);\n    if (family && cardTap && view.choices.some(move => move.card === Number(cardTap[1]))) {\n      const card = Number(cardTap[1]);\n      selected = selected === card ? null : card;\n    }\n    const w = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => w[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const rank = n => ['2','3','4','5','6','7','8','9','10','J','Q','K','A'][n-2] ?? '·';\n    const suit = ['♣','♦','♥','♠'];\n    const layout = {labels:[],pieces:[],targets:[],controls:[]};\n    const moves = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdf') =>\n      layout.labels.push({id,text,x,y,font_size,color});\n    const tile = (id, type, x, y, text, chosen = false) =>\n      layout.pieces.push({id,type,board:'table',position:{x,y},text,selected:chosen});\n    const tap = (id, x, y, aria_label, move, width = 42) => {\n      layout.targets.push({id,board:'table',position:{x,y},color:'#ffda8b99',aria_label,\n        hit_area:{x:-width/2,y:-25,width,height:50}});\n      if (move) moves.set(id,move);\n    };\n    const action = (id, label, move) => {\n      layout.controls.push({id,kind:'button',label});\n      moves.set(id,move);\n    };\n    const counts = view.counts;\n    const publicCount = count => t('cards', {count,cards:count});\n    const status = () => {\n      if (over) {\n        if (peter && view.loser != null) return t('loser', {name:names[view.loser]});\n        if (family && view.winners?.length) return t('winners', {names:view.winners.map(i => names[i]).join(' · ')});\n        if (view.winner == null) return t(peter || beggar ? 'tie' : 'board_draw');\n        if (beggar) return t('winners', {names:names[view.winner]});\n        if (maid && view.capped) return t('capped_win', {name:names[view.winner]});\n        return t('wins', {name:names[view.winner],loser:names[1-view.winner]});\n      }\n      if (family || peter || beggar) return t('turn', {name:names[seat]});\n      return active ? t('your_move',{name:names[seat]}) : t('waiting_for',{names:names[seat]});\n    };\n    label('title',t('title'),24,18,31);\n    label('status',status(),24,62,18,'#b9dcd2');\n    counts.forEach((count,i) => {\n      const x = 25 + (i % 3) * 207;\n      const y = 112 + Math.floor(i/3) * 57;\n      label('who_' + i,names[i],x,y,17,i === seat && !over ? '#ffe0a0' : '#fbefdf');\n      const book = family ? ' · ' + t('sets', {n:view.scores[i]}) :\n        fish ? ' · ' + t('books_line',{books:view.books[i].map(rank).join(' ') || t('books_none')}) : '';\n      label('details_' + i,publicCount(count)+book,x,y+23,15,'#b9dcd2');\n    });\n\n    if (fish) {\n      const ev = view.lastEvent;\n      if (ev) label('last',t(ev.got > 0 ? 'ev_got' : ev.fished && ev.fishMatched ? 'ev_fish_match' : 'ev_fish_miss',\n        {asker:names[ev.actor],other:names[1-ev.actor],rank:rank(ev.asked),count:ev.got}),25,185,17);\n      label('pond',t('pond',{count:view.pond}),25,233,18,'#eaca92');\n      const ranks = [...new Set(view.hand)].sort((a,b)=>a-b);\n      ranks.forEach((n,i) => {\n        const count = view.hand.filter(card => card === n).length;\n        const x = 47 + i*45;\n        tile('rank_' + n,'face',x,376,rank(n));\n        label('rank_count_' + n,'×' + count,x-7,409,13,'#b9dcd2');\n        if (active && !over) tap('ask_' + n,x,376,rank(n),{rank:n});\n      });\n      if (ranks.length) label('prompt', t(active ? 'ask_prompt' : 'your_hand'),25,304,18);\n    } else if (family || peter || maid) {\n      const privateHand = view.hand ?? [];\n      if (privateHand.length) label('hand_title',t('your_cards'),25,237,18,'#eaca92');\n      privateHand.forEach((card,i) => {\n        const x = 48 + (i%13)*46, y = 289 + Math.floor(i/13)*58;\n        const value = family ? Math.floor(card/4)+1+'·'+(card%4+1) : maid ?\n          rank(card.rank)+['♠','♥','♦','♣'][card.suit] : rank(card%13+2)+suit[Math.floor(card/13)];\n        const red = maid ? card.suit === 1 || card.suit === 2 : !family && [1,2].includes(Math.floor(card/13));\n        tile('private_' + i,red ? 'red' : 'face',x,y,value);\n      });\n      if (family && active && !over) {\n        const choices = [...new Set(view.choices.map(move => move.card))].sort((a,b)=>a-b);\n        if (choices.length) label('choose',t('choose_card'),25,459,18,'#eaca92');\n        choices.forEach((card,i) => {\n          const x = 47 + (i%13)*46, y = 514 + Math.floor(i/13)*56;\n          const value = Math.floor(card/4)+1+'·'+(card%4+1);\n          tile('request_' + card,'face',x,y,value,selected===card);\n          tap('pick_' + card,x,y,t('request_card',{card:value}),null);\n        });\n        if (selected !== null) {\n          const shown = Math.floor(selected/4)+1+'·'+(selected%4+1);\n          for (const move of view.choices.filter(move => move.card===selected)) {\n            action('ask_' + move.target,t('ask',{name:names[move.target],card:shown}),move);\n          }\n        }\n      }\n      if ((peter || maid) && !over) {\n        const other = peter ? view.from : viewer == null ? 1-seat : 1-viewer;\n        if (other >= 0 && counts[other]) {\n          label('blind', t('blind_draw',{name:names[other]}),25,408,18,'#eaca92');\n          for (let i=0; i<counts[other]; i++) {\n            const x = 46 + i%13*46, y = 459 + Math.floor(i/13)*57;\n            tile('back_' + i,'back',x,y,'✦');\n            if (active) tap('draw_' + i,x,y,peter ? t('draw',{number:i+1}) : t('card_back'),\n              peter ? {index:i} : {draw:i});\n          }\n        }\n        if (maid) label('pairs',t('pairs',{count:view.pairs}),25,173,16,'#b9dcd2');\n        if (maid && view.lastAction) label('last',t(view.lastAction.pair ? 'drew_pair' : 'drew',\n          {name:names[view.lastAction.seat]}),25,197,16);\n      }\n    } else {\n      if (war) {\n        (view.shown ?? view.battle).forEach((card,i) => tile('battle_' + i,card == null ? 'back_large' : 'face_large',\n          185 + 250*i,285,card == null ? '✦' : rank(card)));\n        label('pile',t('pile',{count:view.spoils + view.battle.filter(card => card != null).length}),\n          25,198,18,'#eaca92');\n        if (view.lastResult) label('result',view.lastResult === 'war' ?\n          t('war_declared') : t('collects',{name:names[view.lastResult === 'p0' ? 0 : 1]}),25,373,17);\n      } else {\n        const card = view.top;\n        tile('top','face_large',310,284,card == null ? '·' : rank(card%13+2)+suit[Math.floor(card/13)]);\n        label('pile',t('pile',{cards:view.pileCount}),25,191,18,'#eaca92');\n        if (view.debt > 0) label('debt',t('owe',{n:view.debt}),25,390,17,'#eaca92');\n      }\n      if (active && !over) action('flip',t('flip'),war ? {type:'flip'} : {flip:true});\n    }\n    const move = active && !over ? moves.get(event) : null;\n    return {scene:layout,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"turn\": \"{name}'s turn\", \"flip\": \"Flip top card\", \"cards\": \"Cards: {cards}\", \"pile\": \"Cards in pile: {cards}\", \"owe\": \"Cards to pay: {n}\", \"ordinary_turn\": \"Flip one card\", \"flipped\": \"Last flip: {name}\", \"collected\": \"{name} took the pile ({n})\", \"out_of_cards\": \"{name} has no card to flip\", \"cap_draw\": \"Draw after 500 flips\", \"ready\": \"Waiting to start\", \"opening\": \"No cards flipped yet\", \"board_wins\": \"{name} wins\", \"board_finished\": \"Game over\"};\n\nconst DECK_POSITIONS = [{x: 90, y: 162}, {x: 270, y: 162}];\nconst LAST_CARD_POSITION = {x: 180, y: 290};\nconst RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\nconst SUITS = ['♣', '♦', '♥', '♠'];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const drawingSeat = view.seat;\n    const winner = view.winner;\n    const capped = view.moves === 500 && winner == null;\n    const over = state.status === 'over' || winner != null || capped;\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const active = state.status === 'ongoing' && !over && !state.replay &&\n      viewer === drawingSeat && view.counts[drawingSeat] > 0 &&\n      (state.turn_of_player_indices ?? [drawingSeat]).includes(drawingSeat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : player.name;\n    });\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size = 18, color = '#f8efdb') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, attrs = {}) =>\n      scene.pieces.push({id, type, board: 'table', position, actions: [], ...attrs});\n\n    const status = winner != null ? t('board_wins', {name: names[winner]}) :\n      capped ? t('cap_draw') : over ? t('board_finished') :\n      state.status !== 'ongoing' ? t('ready') : t('turn', {name: names[drawingSeat]});\n    label('status', status, 18, 14, 23, '#ffe0a0');\n    if (winner != null) {\n      label('phase', t('out_of_cards', {name: names[1 - winner]}), 18, 48);\n    } else if (state.status === 'ongoing' && !over) {\n      label('phase', view.debt > 0 ? t('owe', {n: view.debt}) : t('ordinary_turn'), 18, 48);\n    }\n\n    view.counts.forEach((count, seat) => {\n      const left = seat * 180;\n      const hasTurn = state.status === 'ongoing' && seat === drawingSeat && !over;\n      const ink = hasTurn ? '#ffe0a0' : '#f8efdb';\n      label('seat_' + seat, names[seat], left + 18, 83, 17, ink);\n      label('count_' + seat, t('cards', {cards: count}), left + 18, 108, 16, '#b9dcd2');\n      piece('deck_' + seat, count === 0 ? 'empty' : hasTurn ? 'active_deck' : 'deck',\n        DECK_POSITIONS[seat], {\n          text: count ? '✦' : '–',\n          ...(active && hasTurn ? {actions: ['tap'], aria_label: t('flip')} : {}),\n        });\n    });\n\n    const last = view.lastFlip;\n    if (last) {\n      const suit = Math.floor(last.card / 13);\n      piece('card_' + last.card, suit === 1 || suit === 2 ? 'red' : 'face',\n        LAST_CARD_POSITION, {text: RANKS[last.card % 13] + SUITS[suit]});\n      label('last', t('flipped', {name: names[last.actor]}), 18, 212);\n      if (last.collected) {\n        label('collection', t('collected', {name: names[1 - last.actor], n: last.collected}), 18, 344);\n      }\n    } else {\n      label('last', t('opening'), 18, 212);\n    }\n    label('pile', t('pile', {cards: view.pileCount}), 18, 372, 16, '#b9dcd2');\n\n    if (active) scene.controls.push({id: 'flip', kind: 'button', label: t('flip')});\n    const event = message.event;\n    const tappedFlip = event?.type === 'tap' && (event.id === 'flip' || event.id === 'deck_' + drawingSeat);\n    return active && tappedFlip ? {scene, make_move: {flip: true}} : {scene};\n  },\n\n  getLastMoveAnimations(view) {\n    if (!view.lastFlip) return [];\n    const {card, actor} = view.lastFlip;\n    return [{\n      piece_id: 'card_' + card,\n      path: [\n        {board: 'table', position: DECK_POSITIONS[actor]},\n        {board: 'table', position: LAST_CARD_POSITION},\n      ],\n    }];\n  },\n};\n"
   }
 }

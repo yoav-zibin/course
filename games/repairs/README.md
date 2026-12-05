@@ -11857,3 +11857,21 @@ Export `ui.js` from
 Use LF endings, final newlines and sorted two-space UTF-8 JSON where applicable.
 Apply [bingo-v9-single-status.patch](bingo-v9-single-status.patch) with `patch -p1`.
 Keep one accessible status banner and remove the overlapping duplicate label.
+
+### Beggar-My-Neighbour v2
+
+Export [pinned v1](https://buildplay.fun/games/24a7f114-8567-49ea-b4cf-e24481c8c991/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export the English rules and UI instructions as `rules.txt` and
+`ui-instructions.txt`, the seven submitted locales as `translations.json`,
+and the pinned authoring examples and schemas as `unit-tests.json`.
+Use sorted, two-space UTF-8 JSON, trim trailing whitespace, and use LF
+endings with a final newline. Apply [the repair](beggar-my-neighbour-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the repository package with
+`python3 tools/build_archived_matching_games.py beggar_my_neighbour`.
+
+The two-player deal, payment values, challenge reversals, pile order,
+and 500-flip draw limit are preserved. The loss resolves when the next
+required flip cannot happen. The table keeps the last card visible after
+collection and identifies the turn, remaining payment, and pile recipient.
+[Pagat's rules](https://www.pagat.com/war/beggar_my_neighbour.html).

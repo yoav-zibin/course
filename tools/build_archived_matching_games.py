@@ -3,6 +3,7 @@ import argparse
 import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
+from build_beggar_my_neighbour import rebuild as rebuild_beggar_my_neighbour
 
 GAMES = {"authors": "family", "happy_families": "family", "black_peter": "peter",
          "go_fish_duel": "fish", "old_maid_blind_draw": "maid",
@@ -63,5 +64,8 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        rebuild(package, GAMES[kind], source)
+        if kind == "beggar_my_neighbour":
+            rebuild_beggar_my_neighbour(package)
+        else:
+            rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
