@@ -72,9 +72,17 @@ test('Walled Meadows: a full game against the computer, with tile rotation and f
     }
     // Wait until the move is in (the tiles-left count changes), so the next
     // turn never acts on this turn's squares.
-    const deck=stage.getByText(/^\d+ tiles left$/),before=await deck.textContent().catch(()=>'');
+    const deck=stage.getByText(/^\d+ tiles left$/);
+    const [before]=await deck.allTextContents();
+    expect(before).toBeDefined();
     await press(page,'Place tile',isMobile);
-    await expect.poll(async()=>(await outcome.isVisible())||(await deck.textContent().catch(()=>''))!==before,{timeout:30000}).toBe(true);
+    // The final move removes the counter. Read without waiting for it to
+    // return so the poll can still observe the result on its next iteration.
+    await expect.poll(async()=>{
+      if (await outcome.isVisible()) return true;
+      const [remaining]=await deck.allTextContents();
+      return remaining!==undefined&&remaining!==before;
+    },{timeout:30000}).toBe(true);
     if(turns===14){await page.waitForTimeout(1500);await shot(page,'3-midgame',info.project.name);}
   }
   await expect(outcome).toBeVisible({timeout:60000});
