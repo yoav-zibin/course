@@ -31,7 +31,7 @@ import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCa
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ sendingMoveIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -148,6 +148,7 @@ export class PortalStore {
   private turnCheckpoint?:Promise<void>;
   private get turnSaveError(){return copyText('Move is in memory. Device storage could not save it yet. Keep the app open while it retries.');}
   private volatileResponses = new Map<string,Map<string,any>>();
+  private sendingMoves = new Map<string, symbol>();
   private unknownOnlineMoves = new Map<string,{moveCount:number;message:string}>();
   getSnapshot = () => this.state;
   subscribe = (fn: () => void) => { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; };
@@ -183,6 +184,19 @@ export class PortalStore {
     try { return await run(); }
     catch (error) { guard();const message=visibleErrorMessage(error);if(message!==null&&!(error instanceof InactiveSignInError))this.patch({ error: message }); throw error; }
     finally { if (loading) { try { guard(); this.patch({ loading: false }); } catch { /* The new account owns its loading state. */ } } }
+  }
+  private startSendingMove(id: string) {
+    const token = Symbol();
+    this.sendingMoves.set(id, token);
+    this.patch({sendingMoveIds: [...this.sendingMoves.keys()]});
+    return () => {
+      if (this.sendingMoves.get(id) !== token) return;
+      this.sendingMoves.delete(id);
+      this.patch({sendingMoveIds: [...this.sendingMoves.keys()]});
+    };
+  }
+  private requireNoSendingMove(id: string) {
+    if (this.sendingMoves.has(id)) throw new Error(copyText('Sending move…'));
   }
   private awaitingLocalHandoff(match: LocalMatch | undefined, data = this.data): boolean {
     if (!match?.awaitingHandoff) return false;
@@ -965,14 +979,16 @@ export class PortalStore {
     if (initialMatch?.single_player_state) {
       await this.cache(`/matches/${encodeURIComponent(id)}`,initialMatch); guard();
     }
-    const match = this.data.local[id] || fetched;
-    const packageMatches = this.state.game?.id === match.game_id && this.state.game.version === match.game_version;
+    let match = this.data.local[id] || fetched;
     try { await this.repository.mutate(this.identity(), data => { guard(); if (token === this.selection) {
       if(removedSavedMatch(data,id))throw new RemovedSavedMatchError();
-      data.selectedId = id; if(!data.local[id])data.responses[`/matches/${id}`]=match;
+      const saved = data.responses[matchPath];
+      if (saved && (data.queues[id]?.length || data.conflicts[id] || saved.move_count > match.move_count)) match = saved;
+      data.selectedId = id; if(!data.local[id])data.responses[matchPath]=match;
     } },{optionalCache:true}); }
     catch (error) { guard(); if(error instanceof RemovedSavedMatchError)throw error;reportCacheFailure('selection',error); }
     guard(); if (token !== this.selection) return;
+    const packageMatches = this.state.game?.id === match.game_id && this.state.game.version === match.game_version;
     this.patch({ selectedMatch: this.decorate(match), game: packageMatches ? this.state.game : null, selectedGameId: match.game_id, replayIndex: null, history: null });
     this.repository.protectGame(this.identity(),match.game_id,match.game_version);
     const game = await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id,prefetched);
@@ -1029,7 +1045,7 @@ export class PortalStore {
     await this.writeSelection(id,current).catch(()=>{});current();
     const target=loginAttribution??await newAccountAttribution(this.state.accounts);current();
     const { ready, baseUrl, accounts, authConfig, locale, storageError } = this.state;
-    this.unknownOnlineMoves.clear();
+    this.unknownOnlineMoves.clear(); this.sendingMoves.clear();
     this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts, authConfig, account, locale, storageError, network: !this.localOnly && isOnline() }); const guard = this.capture(); await this.reloadData(); guard();
     this.patch({ games: savedList(this.data.responses['/games']), myMatches: savedList(this.data.responses['/matches']), ...cachedCarousels(this.data.responses, true) }); await this.refresh(); guard();
     await this.completeLinkLogin(target);guard();
@@ -1068,7 +1084,7 @@ export class PortalStore {
     await saveAccounts(accounts,this.state.baseUrl).catch(warning);guard();
     // Follow any older selection write; it must not resurrect another login.
     await this.writeSelection('visitor',guard).catch(warning);guard();const { ready, baseUrl, authConfig, locale,storageError } = this.state;
-    this.unknownOnlineMoves.clear();
+    this.unknownOnlineMoves.clear(); this.sendingMoves.clear();
     this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts,authConfig, locale,storageError, network: !this.localOnly && isOnline() }); await this.reloadData();guard();this.patch(cachedCarousels(this.data.responses, false));await this.refresh();guard();
   }
   private async attribution(): Promise<any> {if(this.bootstrapPromise&&!this.state.ready)await this.bootstrapPromise;return newAccountAttribution(this.state.accounts);}
@@ -1165,7 +1181,7 @@ export class PortalStore {
     this.patch({myMatches:unique([match, ...this.state.myMatches])});
     return match;
   }
-  private async requestMatchAction(match: Match, action: string, body?: any) { const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&!match.can_accept_opponent_invite&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
+  private async requestMatchAction(match: Match, action: string, body?: any) { this.requireNoSendingMove(match.id); const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&!match.can_accept_opponent_invite&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
   async matchAction(action: string, body?: any) { const match = this.state.selectedMatch; if (!match) throw new Error('Choose a match first'); return this.requestMatchAction(match,action,body); }
   async removePlayer(userId: string) { const match = this.state.selectedMatch; if (!match) return; const token = this.selection; const result = await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}/players/${encodeURIComponent(userId)}`); await this.cache(`/matches/${result.id}`, result); if (token === this.selection) this.patch({ selectedMatch: this.decorate(result) }); }
   async archiveMatch(id: string, { deleted = false, hidePermanently = true, onlySynced = false, cloudOnly = false }: { deleted?: boolean; hidePermanently?: boolean; onlySynced?: boolean; cloudOnly?: boolean } = {}) {
@@ -1286,6 +1302,7 @@ export class PortalStore {
       catch (error) { guard(); if (isMatchNotFound(error)) { await this.purgeMissingMatch(id); return; } throw error; }
     } else match = this.state.selectedMatch;
     guard(); if (!match) return;
+    this.requireNoSendingMove(match.id);
     if (id && (this.data.queues[id]?.length || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before leaving or deleting this match.'));
     const waiting = match.status === 'waiting_for_players', over = match.status === 'over';
     if (over || waiting && !match.random_opponent && match.owner_user_id === this.state.account?.id) {
@@ -1312,12 +1329,36 @@ export class PortalStore {
     else if (id) {await this.reloadData();guard();}
     return result;
   }
-  private async sync(freshRequestId?: string, matchId?: string): Promise<void> {
+  private async sync(freshRequestId?: string, matchId?: string, finishFreshMove?: () => void): Promise<void> {
     if (this.localOnly || !this.state.account || !isOnline() || (!freshRequestId && Date.now() < Math.max(this.retryAfter,this.syncCompatibilityRetryAfter))) return;
-    if (this.syncPromise) { await this.syncPromise; return this.sync(freshRequestId,matchId); }
+    if (this.syncPromise) { await this.syncPromise; return this.sync(freshRequestId,matchId,finishFreshMove); }
     const account = this.state.account; const guard = this.capture();
     const confirmed: {before: Match; after: Match}[] = [];
-    const pending = syncAccount(this.api, this.repository, account, { paginated: this.paginated, guard, freshRequestId, matchId, onConfirmed: (before, after) => confirmed.push({before, after}) }).then(async data => { guard(); const previous = this.state.selectedMatch; this.syncCompatibilityRetryAfter=0;this.patch({ network: isOnline() }); this.publishData(data); const selected = this.state.selectedMatch; if (selected && selected.move_count !== previous?.move_count) { await this.recoverPresentation(selected, previous || undefined).catch(() => {}); guard(); await this.refreshProfile().catch(() => {}); } for (const {before, after} of confirmed) {guard(); await this.offerNotificationPrompt(before, after);} }).catch(error => {
+    const finishSending = new Map<string, () => void>();
+    if (matchId && finishFreshMove) finishSending.set(matchId, finishFreshMove);
+    const finishMoves = () => {
+      for (const finish of finishSending.values()) finish();
+      finishSending.clear();
+    };
+    const pending = syncAccount(this.api, this.repository, account, {
+      paginated: this.paginated, guard, freshRequestId, matchId,
+      onSending: id => { if (!this.sendingMoves.has(id)) finishSending.set(id, this.startSendingMove(id)); },
+      onConfirmed: (before, after) => confirmed.push({before, after}),
+    }).then(async data => {
+      guard();
+      const previous = this.state.selectedMatch;
+      this.syncCompatibilityRetryAfter=0;
+      this.patch({network: isOnline()});
+      this.publishData(data);
+      finishMoves();
+      const selected = this.state.selectedMatch;
+      if (selected && selected.move_count !== previous?.move_count) {
+        await this.recoverPresentation(selected, previous || undefined).catch(() => {});
+        guard();
+        await this.refreshProfile().catch(() => {});
+      }
+      for (const {before, after} of confirmed) {guard(); await this.offerNotificationPrompt(before, after);}
+    }).catch(error => {
       guard();
       if (error instanceof RetryableSyncCompatibilityError) {
         this.syncCompatibilityRetryAfter = Date.now() + 10000;
@@ -1330,7 +1371,12 @@ export class PortalStore {
         }
       }
       throw error;
-    }).finally(() => { if (this.syncPromise === pending) this.syncPromise = null; }); this.syncPromise = pending; return pending;
+    }).finally(() => {
+      if (this.syncPromise === pending) this.syncPromise = null;
+      finishMoves();
+    });
+    this.syncPromise = pending;
+    return pending;
   }
   async submitMove(move: any) {
     const match = this.state.selectedMatch; if (!match) return;
@@ -1342,38 +1388,48 @@ export class PortalStore {
     const seat = match.players.find(p => p.user_id === account.id && p.active !== false);
     if (!seat || match.status !== 'ongoing' || !match.turn_of_player_indices?.includes(seat.player_index)) throw new Error('It is not your turn');
     const guard = this.capture(); const entry = { requestId: requestId(), body: { move, expected_move_count: match.move_count }, baseState: match.state, baseTurn: match.turn_of_player_indices, savedAt: new Date().toISOString() };
-    const packagePath=`/games/${match.game_id}/versions/${match.game_version}`,gamePackage=this.exactPackage(match.game_id,match.game_version);
-    try { await this.repository.mutate(account.id, data => { if (data.queues[match.id]?.length || data.conflicts[match.id]) throw new Error('Wait for the pending action to sync or resolve its conflict'); const saved = data.responses[`/matches/${match.id}`]; if (saved && saved.move_count !== match.move_count) throw new Error('The match changed in another window; refresh before moving');if(!data.responses[packagePath]){if(!gamePackage)throw new Error('Exact downloaded game rules are unavailable for an offline queue.');data.responses[packagePath]=gamePackage;} data.responses[`/matches/${match.id}`] = match; data.queues[match.id] = [entry]; }); }
-    catch (error) {
-      guard();
-      if (!isOnline() || this.data.queues[match.id]?.length || this.data.conflicts[match.id] || !/quota|storage|disk|denied|unavailable/i.test(`${(error as Error).name} ${(error as Error).message}`) || /pending action|another window/.test((error as Error).message)) throw error;
-      // Storage-denied browsers may still play online. This is one fresh POST;
-      // uncertainty freezes play until the server board is reconciled.
-      reportCacheFailure('online-action',error);
-      let updated: Match;
-      try {
-        updated = await this.api.request<Match>('POST', `/matches/${encodeURIComponent(match.id)}/moves`, entry.body, account, entry.requestId);
-      } catch (requestError) {
-        guard();
-        this.unknownOnlineMoves.set(match.id,{moveCount:match.move_count,
-          message: 'The outcome of this unsaved action is unknown. Use the server version to continue.'});
-        this.publishData(this.data);
-        throw requestError;
-      }
-      guard(); await this.cache(`/matches/${match.id}`, updated);
-      this.patch({ selectedMatch: this.decorate(updated) }); await this.refreshProfile().catch(() => {});
-      guard(); await this.offerNotificationPrompt(match, updated); return;
-    }
-    guard(); await this.reloadData();
-    // A fresh online post needs no preliminary GET. Any retry reconciles history.
+    this.requireNoSendingMove(match.id);
+    const finishMove = singlePlayerKind(match) ? () => {} : this.startSendingMove(match.id);
     try {
-      await this.sync(entry.requestId, match.id);
-    } catch (error) {
-      if (error instanceof ApiError && error.status !== 409 && error.status < 500) throw error;
-      this.patch({ error: 'Action saved on this device. It will sync after reconnecting.' });
+      const packagePath=`/games/${match.game_id}/versions/${match.game_version}`,gamePackage=this.exactPackage(match.game_id,match.game_version);
+      try { await this.repository.mutate(account.id, data => { if (data.queues[match.id]?.length || data.conflicts[match.id]) throw new Error('Wait for the pending action to sync or resolve its conflict'); const saved = data.responses[`/matches/${match.id}`]; if (saved && saved.move_count !== match.move_count) throw new Error('The match changed in another window; refresh before moving');if(!data.responses[packagePath]){if(!gamePackage)throw new Error('Exact downloaded game rules are unavailable for an offline queue.');data.responses[packagePath]=gamePackage;} data.responses[`/matches/${match.id}`] = match; data.queues[match.id] = [entry]; }); }
+      catch (error) {
+        guard();
+        if (!isOnline() || this.data.queues[match.id]?.length || this.data.conflicts[match.id] || !/quota|storage|disk|denied|unavailable/i.test(`${(error as Error).name} ${(error as Error).message}`) || /pending action|another window/.test((error as Error).message)) throw error;
+        // Storage-denied browsers may still play online. This is one fresh POST;
+        // uncertainty freezes play until the server board is reconciled.
+        reportCacheFailure('online-action',error);
+        let updated: Match;
+        try {
+          updated = await this.api.request<Match>('POST', `/matches/${encodeURIComponent(match.id)}/moves`, entry.body, account, entry.requestId);
+        } catch (requestError) {
+          guard();
+          this.unknownOnlineMoves.set(match.id,{moveCount:match.move_count,
+            message: 'The outcome of this unsaved action is unknown. Use the server version to continue.'});
+          this.publishData(this.data);
+          throw requestError;
+        }
+        guard(); updated = await this.cache(`/matches/${match.id}`, updated);
+        if (this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(updated) });
+        finishMove();
+        await this.refreshProfile().catch(() => {});
+        guard(); await this.offerNotificationPrompt(match, updated); return;
+      }
+      guard(); await this.reloadData();
+      // A fresh online post needs no preliminary GET. Any retry reconciles history.
+      try {
+        await this.sync(entry.requestId, match.id, finishMove);
+      } catch (error) {
+        if (error instanceof ApiError && error.status !== 409 && error.status < 500) throw error;
+        guard();
+        if (this.state.selectedMatch?.id === match.id) this.patch({ error: 'Action saved on this device. It will sync after reconnecting.' });
+      }
+    } finally {
+      finishMove();
     }
   }
   async resolveConflict(id: string) {
+    this.requireNoSendingMove(id);
     const guard = this.capture(), unknown = this.unknownOnlineMoves.get(id);
     if (unknown && !this.data.conflicts[id]) {
       // The player can explicitly accept a freshly fetched server copy even
@@ -1724,7 +1780,7 @@ export class PortalStore {
     // Local pass-and-play snapshots contain the next human's private view.
     // During replay its viewer must follow that frame, not the live match turn.
     const local = this.data.local[match.id]; const seat = local ? local.localMode === 'pass' ? view.turn_of_player_indices?.find(i => match.players[i].kind === 'human') ?? localHumanSeat(match) : localHumanSeat(match) : match.players.find(p => p.user_id === this.state.account?.id && p.active !== false)?.player_index ?? null;
-    const allowed = replay === null && !match.pending && (local || !match.conflict) && (!local || this.state.account || this.localOnly) && !this.awaitingLocalHandoff(local) && view.status === 'ongoing' && seat !== null && view.turn_of_player_indices?.includes(seat);
+    const allowed = replay === null && !this.sendingMoves.has(match.id) && !match.pending && (local || !match.conflict) && (!local || this.state.account || this.localOnly) && !this.awaitingLocalHandoff(local) && view.status === 'ongoing' && seat !== null && view.turn_of_player_indices?.includes(seat);
     const texts = this.state.game ? gameTexts(this.state.game) : null;
     return { type: 'state_changed', state: view.state ?? null, view: view.state ?? null, players: match.players.map(p => ({ player_index: p.player_index, player_id: p.id, kind: p.kind, name: p.name || (p.user_id ? this.state.profiles[p.user_id]?.display_name || (p.user_id === this.state.account?.id ? this.state.account.display_name : `Player ${p.player_index + 1}`) : `Computer ${p.player_index + 1}`), picture_url: p.user_id ? this.state.profiles[p.user_id]?.picture_url || '' : '' })), turn_of_player_indices: view.turn_of_player_indices, turn_of_player_index: view.turn_of_player_indices?.[0] ?? null, my_player_index: seat, acting_for_player_index: allowed ? seat : null, status: view.status, end_reason: view.end_reason, local_play_mode: match.localMode ?? null, move_count: view.move_count, last_move_player_index: replay === null ? match.last_move_player_index ?? null : replayActor, token_pot: view.token_pot || 0, replay: replay === null ? null : { index: replay, total: match.move_count }, presentation_history: this.presentationHistory().slice(-12), locale: getLocale(), direction: getDirection(), strings: texts?.strings || this.state.game?.declarative_ui?.strings || {} };
   }

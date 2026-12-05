@@ -1,6 +1,6 @@
 import {copyText} from '../platform/i18n';
-import React,{useEffect,useRef,useState,type ReactNode} from 'react';
-import {Image,Platform,View,useWindowDimensions} from 'react-native';
+import React,{useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
+import {ActivityIndicator,Image,Platform,StyleSheet,View,useWindowDimensions} from 'react-native';
 import {shareInvite} from '../platform/share';
 import {matchInviteUrl} from '../core/links';
 import {performInviteShare,type InviteShareChannel} from '../core/invite-sharing';
@@ -53,6 +53,10 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     return ()=>cancelIdleCallback(idle);
   },[game,fittedBoard]);
   const singlePlayer=isSinglePlayerMatch(match),randomOpponent=Boolean(match.random_opponent);
+  const sendingMove=!singlePlayer&&p.sendingMoveIds.includes(match.id);
+  const boardInput=useCallback((view:View|null)=>{
+    if(Platform.OS==='web'&&view) (view as unknown as HTMLElement).inert=sendingMove;
+  },[sendingMove]);
   const owner=Boolean(p.account&&[p.account.id,p.account.canonical_user_id,p.profile?.id].includes(match.owner_user_id)),local=Boolean(match.localMode),seat=match.players.find(player=>player.active!==false&&(match.localMode==='computer'?player.kind==='human':player.user_id===p.account?.id)),participant=local||Boolean(seat),waiting=match.status==='waiting_for_players',over=match.status==='over';
   const canPlayAgain=over&&(singlePlayer?(owner||local):participant);
   const canDeletePrivate=singlePlayer&&(owner||local);
@@ -126,7 +130,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   const playAgainLabel=singlePlayer?copyText('Play again')
     :match.rematch_match_id?copyText('Open rematch')
     :match.bet_per_player?copyText('Rematch · {v0} tokens',{v0:match.bet_per_player}):copyText('Play again');
-  const playAgainButton=canPlayAgain?<Button compact disabled={rematching||p.loading||(!singlePlayer&&(Boolean(match.cloud_pending)||!p.network))} onPress={playAgain}>
+  const playAgainButton=canPlayAgain?<Button compact disabled={sendingMove||rematching||p.loading||(!singlePlayer&&(Boolean(match.cloud_pending)||!p.network))} onPress={playAgain}>
     {playAgainLabel}</Button>:null;
   const privateMatchActions=canDeletePrivate&&<Row>
     <Button compact secondary onPress={()=>navigate('matches')}>{copyText('Back to matches')}</Button>
@@ -151,7 +155,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       {!singlePlayer&&player.user_id&&player.user_id!==p.account?.id&&<Row>{owner&&waiting&&!awaitingRematch&&!randomOpponent&&<Button danger compact onPress={()=>run(()=>p.actions.removePlayer(player.user_id!))}>{copyText("Remove")}</Button>}</Row>}
     </Card>;})}</Row>
     {conflict&&<Notice error>{conflict.message}</Notice>}
-    {conflict&&<Button danger onPress={()=>setConfirm('resolve')}>{copyText("Use server version…")}</Button>}
+    {conflict&&<Button danger disabled={sendingMove} onPress={()=>setConfirm('resolve')}>{copyText("Use server version…")}</Button>}
     {singlePlayer&&<RemoveSavedMatch match={match} onRemoved={()=>navigate('matches')}/>}
     {!singlePlayer&&pending>0&&<Notice>{copyText("Your move is saved and waiting for server confirmation. The board stays paused so another action cannot conflict with it.")}</Notice>}
     {!singlePlayer&&<Card style={{padding:16}}><Row><Copy style={{fontWeight:'700'}}>{match.bet_per_player?copyText("{v0} tokens per person",{v0:match.bet_per_player}):copyText("Free match")}</Copy><View style={{flex:1}}/><Copy muted>{match.token_pot||0} {copyText("tokens in the pot")}</Copy></Row>{over&&match.token_payouts&&seat&&<Copy style={{color:colors.accent}}>{copyText("Your payout:")} {match.token_payouts[String(seat.player_index)]||0} {copyText("tokens")}</Copy>}
@@ -160,7 +164,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         {awaitingRematch?copyText('Accept rematch'):match.can_accept_opponent_invite?copyText('Accept invitation'):p.account?t('ui.match.join','Join match'):copyText('Log in to join')}</Button>}
         {awaitingRematch&&match.can_respond_to_rematch&&<Button secondary disabled={p.loading||!p.network} onPress={()=>run(async()=>{await p.actions.matchAction('decline-rematch');navigate('matches');})}>{copyText('Decline rematch')}</Button>}
         {waiting&&owner&&!awaitingRematch&&!randomOpponent&&<Button disabled={Boolean(match.cloud_pending)||!p.network||activePlayers<2||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}
-        {(participant||canLeave)&&<Button danger disabled={!canLeave||Boolean(match.cloud_pending)||!p.network} onPress={()=>setConfirm('leave')}>{t('ui.match.leave','Leave match')}</Button>}
+        {(participant||canLeave)&&<Button danger disabled={sendingMove||!canLeave||Boolean(match.cloud_pending)||!p.network} onPress={()=>setConfirm('leave')}>{t('ui.match.leave','Leave match')}</Button>}
         {playAgainButton}
       </Row>
     </Card>}
@@ -195,8 +199,17 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         <Button onPress={p.actions.dismissLocalTurnFeedback}>{copyText("Pass the device")}</Button>
       </Card>
       :match.awaitingHandoff?<Card style={{alignItems:'center',padding:40}}><Title small>{copyText("Pass the device")}</Title>{handoffNotice&&<Copy>{handoffNotice}</Copy>}<Copy muted>{copyText("The next player’s board stays hidden until they are ready.")}</Copy><Button onPress={()=>run(()=>p.actions.revealLocal())}>{copyText("I’m ready")}</Button></Card>
-      :game?.declarative_ui&&message?<View testID="game-stage" style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}><GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} soundEnabled={Platform.OS==='web'&&soundEnabled} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/></View>
-      :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
+      :(game?.declarative_ui&&message||sendingMove)?<View testID={game?.declarative_ui&&message?'game-stage':undefined} style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}>
+        <View ref={boardInput} pointerEvents={sendingMove?'none':'auto'} accessibilityElementsHidden={sendingMove}
+          importantForAccessibility={sendingMove?'no-hide-descendants':'auto'} style={fittedBoard?{flex:1,minHeight:0}:undefined}>
+          {game?.declarative_ui&&message?<GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} soundEnabled={Platform.OS==='web'&&soundEnabled} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/>
+            :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
+        </View>
+        {sendingMove&&<View testID="sending-move" style={styles.moveOverlay} accessible accessibilityRole="progressbar"
+          accessibilityLabel={copyText('Sending move…')} accessibilityLiveRegion="polite">
+          <View style={styles.moveSpinner}><ActivityIndicator color={colors.accent} size="large"/></View>
+        </View>}
+      </View>:<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
     {rendererError&&<Notice error>{rendererError}</Notice>}
     {history.error&&history.error!==p.error&&<Notice error>{history.error}</Notice>}
     <Dialog instant visible={menuOpen||help||Boolean(confirm)} title={confirm?confirm==='resolve'?copyText("Use server version?"):confirm==='resign'?copyText('Resign this match?'):confirm==='delete'?copyText('Delete this match?'):copyText('Leave this match?'):help?t('ui.game.rules','How to play'):copyText('Match menu')} onClose={()=>{if(confirm)setConfirm('');else if(help)setHelp(false);else onCloseMenu();}} onDismiss={onMenuDismissed} wide bottomClearance={96}>
@@ -209,9 +222,14 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       </>:confirm?<>
       <Copy>{confirm==='resolve'?copyText("Your pending branch will be kept in an archive before loading the server board."):over?copyText("This removes the match from your list. Other players can still see it."):waiting&&randomOpponent?copyText("Your seat will become available to another player."):waiting&&owner?copyText("Leaving closes this lobby for everyone and refunds any tokens."):copyText("Your seat will leave the match. The server calculates any token settlement.")}</Copy>
       {confirm==='leave'&&!waiting&&!over&&match.pending_leave_payout!==null&&match.pending_leave_payout!==undefined&&<Copy>{copyText("Your payout:")} {match.pending_leave_payout} {copyText("tokens")}</Copy>}
-      <Button danger onPress={()=>run(async()=>{if(confirm==='resolve')await p.actions.resolveConflict(match.id);else if(waiting||over){await p.actions.leaveMatch();navigate('matches');}else if(match.pending_leave_player_id)await p.actions.leaveMatch();else{await p.actions.matchAction('maybeLeave');return;}setConfirm('');})}>{confirm==='resolve'?copyText("Use server version"):!waiting&&!over&&!match.pending_leave_player_id?copyText("Preview leaving"):copyText("Confirm leaving")}</Button>
+      <Button danger disabled={sendingMove} onPress={()=>run(async()=>{if(confirm==='resolve')await p.actions.resolveConflict(match.id);else if(waiting||over){await p.actions.leaveMatch();navigate('matches');}else if(match.pending_leave_player_id)await p.actions.leaveMatch();else{await p.actions.matchAction('maybeLeave');return;}setConfirm('');})}>{confirm==='resolve'?copyText("Use server version"):!waiting&&!over&&!match.pending_leave_player_id?copyText("Preview leaving"):copyText("Confirm leaving")}</Button>
       </>:help&&game?<GameInstructions game={game} summaryFirst/>:<>{menuHeader}{menuExtras}{privateMatchActions}{Platform.OS==='web'&&<View style={{gap:6}}><Button testID="match-sound-toggle" compact secondary selected={soundEnabled} disabled={!soundPreferenceLoaded} onPress={toggleGameSounds}>{soundEnabled?copyText('Sound on'):copyText('Sound off')}</Button><Copy small muted>{copyText('Sound effects are quiet and only play for new moves.')}</Copy></View>}{details}</>}
     </Dialog>
   </View>;
 }
+const styles=StyleSheet.create({
+  moveOverlay: {...StyleSheet.absoluteFillObject, alignItems:'center', justifyContent:'center', zIndex:1},
+  moveSpinner: {padding:12, borderRadius:30, backgroundColor:colors.surface},
+});
+
 export {preparePresentationRuntime};

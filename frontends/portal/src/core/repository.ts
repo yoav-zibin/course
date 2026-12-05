@@ -17,6 +17,7 @@ export interface StorageAdapter { turnStorage?: TurnStorage; supportsBrowserImpo
 export const emptyAccountData = (): AccountData => ({ version: 1, responses: {}, queues: {}, conflicts: {}, local: {}, archives: [], archivedMatches: [], selectedId: null });
 export {equal} from './account-data';
 export {requestId} from './random-id';
+const moveSyncs = new Map<string, Promise<unknown>>();
 const RECOVERABLE_BUDGET = 1_000_000, MATCH_BUDGET = 20_000_000, QUOTA_RETRIES = 8;
 const LOCAL_BUDGET = 2_000_000, ARCHIVE_BUDGET = 1_000_000, PRUNE_ON_LOAD_BYTES = 3_000_000;
 function entryBytes(key: string, value: unknown): number { return utf8Size(JSON.stringify(value)) + utf8Size(JSON.stringify(key)) + 2; }
@@ -106,6 +107,16 @@ export class AccountRepository {
     return this.adapter.exclusive(this.key(id),async()=>{
       if(journal?.hasPending)await journal.persist();
       return run();
+    });
+  }
+  lockMoveSync<T>(id: string, run: () => Promise<T>): Promise<T> {
+    const key = `buildplay-move-sync:${this.key(id)}`;
+    const locks = globalThis.navigator?.locks;
+    if (locks) return locks.request(key, run);
+    const pending = (moveSyncs.get(key) ?? Promise.resolve()).then(run, run);
+    moveSyncs.set(key, pending);
+    return pending.finally(() => {
+      if (moveSyncs.get(key) === pending) moveSyncs.delete(key);
     });
   }
   async read(id:string):Promise<AccountData> {

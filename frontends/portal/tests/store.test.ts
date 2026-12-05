@@ -432,6 +432,60 @@ test('an exact RAM-only package is committed atomically with a durable pending a
   }finally{restore();}
 });
 
+test('one multiplayer move can be sent while history and another match remain usable', {timeout: 5000}, async () => {
+  browserStorage(true);
+  const initial = {board: Array(9).fill(null)};
+  const match = {
+    id: 'sending-match', game_id: 'bundled-tictactoe', game_version: 1, match_kind: 'multiplayer', status: 'ongoing',
+    players: [{id: 'visitor', user_id: 'visitor', kind: 'human', player_index: 0}],
+    state: {board: [null,0,...Array(7).fill(null)]}, turn_of_player_indices: [0], move_count: 1,
+  };
+  const other = {...match,id:'other-match'};
+  const updated = {...match,move_count:2,state:{board:[0,0,...Array(7).fill(null)]}};
+  let started!: () => void, release!: () => void, posts = 0;
+  const requestStarted = new Promise<void>(resolve => {started = resolve;});
+  const responseReady = new Promise<void>(resolve => {release = resolve;});
+  const restore = mockedFetch(async (url, init) => {
+    if (url.pathname === '/matches/sending-match/moves' && init.method === 'POST') {
+      posts++;
+      started();
+      await responseReady;
+      return updated;
+    }
+    if (url.pathname === '/matches/sending-match/history')
+      return {initial_state:initial,initial_turn_player_indices:[0],moves:[]};
+    if (url.pathname === '/matches/sending-match') return match;
+    if (url.pathname === '/matches/other-match') return other;
+  });
+  try {
+    const store = new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    await store.actions.selectMatch(match.id);
+    const sending = store.actions.submitMove({cell: 0});
+    await requestStarted;
+    assert.deepEqual(store.getSnapshot().sendingMoveIds, [match.id]);
+    assert.equal(store.getSnapshot().loading, false);
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, null);
+    await assert.rejects(store.actions.submitMove({cell: 2}), /Sending move/);
+    await assert.rejects(store.actions.matchAction('maybeLeave'), /Sending move/);
+    assert.equal(await store.actions.replay(0), 0);
+    assert.deepEqual(store.actions.presentationMessage().state, initial);
+    await store.actions.selectMatch(other.id);
+    assert.equal(store.getSnapshot().selectedMatch?.id, other.id);
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, 0);
+    release();
+    await sending;
+    assert.equal(posts, 1);
+    assert.deepEqual(store.getSnapshot().sendingMoveIds, []);
+    assert.equal(store.getSnapshot().selectedMatch?.id, other.id);
+    const saved = await new AccountRepository('https://local.test').read('visitor');
+    assert.equal(saved.responses[`/matches/${match.id}`].move_count, 2);
+  } finally {
+    release();
+    restore();
+  }
+});
+
 test('gateway errors back off a durable move and retry with the same request key', async t => {
   t.mock.timers.enable({apis: ['Date'], now: Date.parse('2026-12-01T12:00:00Z')});
   browserStorage(true);
@@ -463,6 +517,7 @@ test('gateway errors back off a durable move and retry with the same request key
     const [pending] = (await repo.read('visitor')).queues[match.id];
     assert.ok(pending.requestId);
     assert.equal(store.getSnapshot().network, false);
+    assert.deepEqual(store.getSnapshot().sendingMoveIds, []);
     assert.match(store.getSnapshot().error || '', /saved on this device/i);
     await store.actions.refreshMatch();
     await store.actions.refreshMatch();

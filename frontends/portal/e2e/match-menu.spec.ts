@@ -128,6 +128,71 @@ test('a timed match shows its countdown in live play and explains when time expi
   await expect(matchMenu(page).getByTestId('match-outcome')).toHaveText('Time expired');
 });
 
+test('a multiplayer move blocks board input while the remote can review and leave',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Slow move host'));
+  const guest=await createUser(request,uniqueName('Slow move guest'));
+  const gameId=await createGame(request,uniqueName('Slow move game'));
+  const headers=(user:typeof owner)=>({'X-User-Id':user.id,'X-User-Password':user.password});
+  const creation=await request.post('/matches',{headers:headers(owner),data:{game_id:gameId,target_player_count:2}});
+  expect(creation.ok(),await creation.text()).toBeTruthy();
+  const {id}=await creation.json();
+  const join=await request.post(`/matches/${id}/join`,{headers:headers(guest),data:{}});
+  expect(join.ok(),await join.text()).toBeTruthy();
+  const started=await join.json();
+  const playerToMove=(match:typeof started)=>match.players.find((player:{player_index:number})=>
+    match.turn_of_player_indices.includes(player.player_index)).user_id===owner.id?owner:guest;
+  const path=`/matches/${id}/moves`;
+  const opening=await request.post(path,{headers:headers(playerToMove(started)),data:{move:{cell:0},expected_move_count:0}});
+  expect(opening.ok(),await opening.text()).toBeTruthy();
+  await loginAs(page,playerToMove(await opening.json()));
+  await page.goto(`/portal#match=${id}`);
+
+  let release!:()=>void, posts=0;
+  const held=new Promise<void>(resolve=>{release=resolve;});
+  const isMove=(url:URL)=>url.pathname===path;
+  await page.route(isMove,async route=>{
+    if(route.request().method()!=='POST'){await route.continue();return;}
+    posts++;
+    await held;
+    await route.continue();
+  });
+  try{
+    const stage=page.getByTestId('game-stage');
+    const nextCell=stage.getByRole('button',{name:'Cell 3',exact:true});
+    await expect(nextCell).toBeVisible();
+    const cell=await nextCell.boundingBox();
+    expect(cell).not.toBeNull();
+    await stage.getByRole('button',{name:'Cell 2',exact:true}).click();
+    const spinner=stage.getByTestId('sending-move');
+    await expect(spinner).toBeVisible();
+    await expect(spinner).toHaveAccessibleName('Sending move…');
+    await expect(stage.locator('[inert]')).toHaveCount(1);
+    const x=cell!.x+cell!.width/2,y=cell!.y+cell!.height/2;
+    await page.mouse.click(x,y);
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+25,y+25,{steps:3});
+    await page.mouse.up();
+    await expect.poll(()=>posts).toBe(1);
+
+    await page.getByTestId('history-previous').click();
+    await expect(page.getByTestId('history-status')).toHaveText('Move 0 of 1');
+    await expect(spinner).toBeVisible();
+    await page.getByTestId('history-end').click();
+    await page.getByTestId('match-menu-button').click();
+    await matchMenu(page).getByTestId('header-matches').click();
+    await expect(page).toHaveURL(/#matches$/);
+    await expect(spinner).toHaveCount(0);
+
+    const acknowledged=page.waitForResponse(response=>isMove(new URL(response.url()))&&response.request().method()==='POST');
+    release();
+    const reply=await acknowledged;
+    expect(reply.ok(),await reply.text()).toBeTruthy();
+    await expect(page).toHaveURL(/#matches$/);
+    expect(posts).toBe(1);
+  }finally{release();}
+});
+
 test('floating history remote disables empty history, seeks frames and returns to live after playback',async({page,request})=>{
   await loginAs(page,await createUser(request,uniqueName('Remote history owner')));
   await page.goto('/portal#local');await page.getByRole('button',{name:'Pass and play',exact:true}).click();
@@ -141,6 +206,7 @@ test('floating history remote disables empty history, seeks frames and returns t
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   for(const cell of [1,4,2]){
     const target=page.getByRole('button',{name:`Cell ${cell}`,exact:true});await target.click();await expect(target).toHaveCount(0);
+    await expect(page.getByTestId('sending-move')).toHaveCount(0);
   }
   await expect(page.getByTestId('history-start')).toBeEnabled();await expect(page.getByTestId('history-previous')).toBeEnabled();
   await expect(page.getByTestId('history-next')).toBeDisabled();await expect(page.getByTestId('history-end')).toBeDisabled();
