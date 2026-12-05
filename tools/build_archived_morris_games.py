@@ -66,23 +66,45 @@ ELEVEN_INSTRUCTIONS = (
 )
 
 
-def eleven_presentation(package, points, links):
+LASKER_TEXT = {
+    "morris_place_or_move": ("Place a piece or select one to move", "Coloca una ficha o elige una para moverla", "Posez une pièce ou choisissez-en une à déplacer", "Setze oder wähle einen Stein zum Ziehen", "Coloque uma peça ou escolha uma para mover", "落子，或选择一枚棋子移动", "गोटी रखें या चलाने के लिए गोटी चुनें", "ضع قطعة أو اختر واحدة لتحريكها"),
+    "morris_fly_now": ("Three pieces left · select one to fly", "Quedan tres fichas · elige una para saltar", "Trois pièces · choisissez-en une pour sauter", "Drei Steine · wähle einen zum Springen", "Restam três peças · escolha uma para saltar", "仅剩三枚棋子 · 选择一枚跳至空点", "तीन गोटियाँ बचीं · उड़ान के लिए एक चुनें", "بقيت ثلاث قطع · اختر واحدة للقفز"),
+    "morris_fly_to": ("Fly to any marked empty point", "Salta a cualquier punto vacío marcado", "Sautez sur un point libre marqué", "Springe auf einen beliebigen markierten Punkt", "Salte para qualquer ponto vazio marcado", "跳至任意标记的空点", "किसी भी चिह्नित खाली बिंदु पर उड़ें", "اقفز إلى أي نقطة فارغة معلّمة"),
+    "morris_moved": ("Moved from {from} to {to}", "Movimiento de {from} a {to}", "Déplacement de {from} à {to}", "Zug von {from} nach {to}", "Movimento de {from} para {to}", "从 {from} 移到 {to}", "{from} से {to} तक चली चाल", "نُقلت قطعة من {from} إلى {to}"),
+}
+LASKER_INSTRUCTIONS = (
+    "Ivory starts. Tap a marked empty point to place a reserve piece, or select a highlighted piece and tap a marked destination to move it. Tap the selected piece again or clear the selection to return to placement. With three pieces left and none in reserve, you can fly to any empty point. When you form a mill, tap a marked opposing piece to capture it. Rings mark the last action. Both sides' reserve and board counts are shown.",
+    "Empieza el marfil. Toca un punto vacío marcado para colocar una ficha de reserva, o elige una ficha resaltada y toca un destino marcado para moverla. Toca de nuevo la ficha seleccionada o borra la selección para volver a colocar. Con tres fichas y ninguna en reserva, puedes saltar a cualquier punto vacío. Si formas un molino, toca una ficha rival marcada para capturarla. Los aros señalan la última acción. Se muestran las fichas en reserva y en juego de ambos lados.",
+    "Le camp ivoire commence. Touchez un point libre marqué pour poser une pièce de la réserve, ou choisissez une pièce en surbrillance puis touchez une destination marquée pour la déplacer. Touchez de nouveau la pièce choisie ou annulez la sélection pour revenir à la pose. Avec trois pièces et aucune en réserve, vous pouvez sauter sur tout point libre. Si vous formez un moulin, prenez une pièce adverse marquée. Les anneaux indiquent la dernière action. Les réserves et les pièces en jeu des deux camps sont affichées.",
+    "Elfenbein beginnt. Tippe zum Setzen auf einen markierten freien Punkt oder wähle einen markierten Stein und tippe auf ein markiertes Ziel. Tippe erneut auf den gewählten Stein oder hebe die Auswahl auf, um wieder zu setzen. Mit drei Steinen und leerem Vorrat darfst du auf jeden freien Punkt springen. Schlage nach einer Mühle einen markierten gegnerischen Stein. Ringe zeigen die letzte Aktion. Vorrat und Steine auf dem Brett sind für beide Seiten sichtbar.",
+    "O marfim começa. Toque num ponto vazio marcado para colocar uma peça da reserva, ou selecione uma peça destacada e toque num destino marcado para a mover. Toque novamente na peça selecionada ou limpe a seleção para voltar a colocar. Com três peças e nenhuma na reserva, pode saltar para qualquer ponto vazio. Ao formar um moinho, toque numa peça adversária marcada para a capturar. Os anéis assinalam a última ação. São mostradas as peças na reserva e no tabuleiro de ambos os lados.",
+    "象牙色方先行。点击标记的空点放置备用棋子，或选择一枚高亮棋子并点击标记的目标点移动。再次点击所选棋子或清除选择可返回落子。仅剩三枚棋子且没有备用棋子时，可以跳到任意空点。连成三枚后，点击标记的对手棋子将其吃掉。圆环标记上一步。界面显示双方待放和在盘棋子数。",
+    "हाथीदाँत रंग पहले चलता है। भंडार से गोटी रखने के लिए चिह्नित खाली बिंदु पर टैप करें या हाइलाइट की गई गोटी चुनकर चिह्नित लक्ष्य पर टैप करें। गोटी रखने पर लौटने के लिए चुनी हुई गोटी पर फिर टैप करें या चयन हटाएँ। तीन गोटियाँ बचने और भंडार खाली होने पर किसी भी खाली बिंदु पर उड़ सकते हैं। मिल बनने पर विरोधी की चिह्नित गोटी हटाएँ। घेरे पिछली चाल दिखाते हैं। दोनों पक्षों की बोर्ड और भंडार की गोटियाँ गिनी जाती हैं।",
+    "يبدأ العاجي. المس نقطة فارغة معلّمة لوضع قطعة من الاحتياط، أو اختر قطعة مميزة والمس وجهة معلّمة لتحريكها. المس القطعة المختارة مرة أخرى أو ألغِ التحديد للعودة إلى الوضع. عندما تبقى لك ثلاث قطع وينفد احتياطك يمكنك القفز إلى أي نقطة فارغة. عند إكمال صف من ثلاث قطع، المس قطعة خصم معلّمة لأسرها. تبيّن الحلقات آخر حركة. تُعرض أعداد قطع الطرفين في الاحتياط وعلى اللوحة.",
+)
+
+
+def detailed_morris_presentation(kind, package, points, links):
+    lasker = kind == "lasker_morris"
+    instructions = LASKER_INSTRUCTIONS if lasker else ELEVEN_INSTRUCTIONS
+    words_by_key = {**ELEVEN_TEXT, **LASKER_TEXT} if lasker else ELEVEN_TEXT
     mills = [[ring + k, ring + (k + 1) % 8, ring + (k + 2) % 8]
              for ring in (0, 8, 16) for k in (0, 2, 4, 6)]
-    mills.extend([k, 8 + k, 16 + k] for k in range(8))
+    spokes = range(1, 8, 2) if lasker else range(8)
+    mills.extend([k, 8 + k, 16 + k] for k in spokes)
     width, height = 544, 740
     layout = {"points": points, "links": links, "mills": mills, "x": 0, "y": 145,
               "margin": 38, "unit": 78}
     ui = package["declarative_ui"]
     for i, locale in enumerate(LOCALES):
         if locale == "en":
-            package["ui_instructions"] = ELEVEN_INSTRUCTIONS[i]
+            package["ui_instructions"] = instructions[i]
             words = ui["strings"]
         else:
             entry = package["translations"][locale]
-            entry["game_ui_rules"] = ELEVEN_INSTRUCTIONS[i]
+            entry["game_ui_rules"] = instructions[i]
             words = entry["client_strings"]
-        words.update({key: versions[i] for key, versions in ELEVEN_TEXT.items()})
+        words.update({key: versions[i] for key, versions in words_by_key.items()})
 
     rings = {}
     for name, radius, color in (("destination", 19, "#ffdb83"), ("movable", 32, "#79ead4"),
@@ -93,7 +115,7 @@ def eleven_presentation(package, points, links):
         rings[name] = {"media_type": "image/svg+xml",
                        "uri": "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()}
 
-    reducer = (PACKAGES / "eleven_mens_morris_ui.js").read_text(encoding="utf-8")
+    reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
     ui.update(
         viewport={"width": width, "height": height, "camera_controls": True},
         assets=rings,
@@ -120,8 +142,8 @@ def eleven_presentation(package, points, links):
 
 def rebuild(kind, package, source):
     points, links = graph(kind)
-    if kind == "eleven_mens_morris":
-        eleven_presentation(package, points, links)
+    if kind in {"eleven_mens_morris", "lasker_morris"}:
+        detailed_morris_presentation(kind, package, points, links)
         return
     if kind == "shax":
         ui = package["declarative_ui"]

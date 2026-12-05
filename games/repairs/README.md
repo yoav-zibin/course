@@ -7558,6 +7558,27 @@ last action and result. A mill on move 400 can no longer start a 401st move.
 the eleven-piece game with flying. [Masters Traditional Games](https://www.mastersofgames.com/rules/morris-rules.htm)
 documents the diagonal layout, optional flying and the usual win conditions.
 
+### Lasker Morris v2
+
+Export the [pinned v1 package](https://buildplay.fun/games/cd6c5be7-2959-4c2c-a0f4-c4bf0bc06931/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui_instructions.txt`
+from `game_ui_rules`. Take `unit_tests.json` from the
+[original authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/lasker_morris.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](lasker-morris-v1.patch) with `patch -p1 --fuzz=0`, then
+restore `ui.js` to `declarative_ui.ui_code`. Rebuild the bundled
+presentation with `python3 tools/build_archived_morris_games.py lasker_morris`.
+
+Both players start with ten pieces, may place or slide from their first turn,
+and can fly once down to three pieces with an empty reserve. BuildPlay allows
+one capture even for a double mill, protects pieces in mills while any
+opposing piece is outside a mill, and draws at 400 actions if nobody has won.
+The board highlights legal placements, moves, and captures, shows the last
+action and result, and stops at the limit even if action 400 forms a mill.
+[Stahlhacke's study and translation of Lasker](https://althofer.de/stahlhacke-lasker-morris-2003.pdf#page=2) ·
+[Morris manual](https://www.nine-mens-morris.net/manual.html)
+
 ### Quartets v2
 
 Export [pinned v1](https://buildplay.fun/games/567dfdb9-ed60-4ec8-a04b-0987e4ada219/versions/1)
