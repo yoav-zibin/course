@@ -29,5 +29,5 @@ jobs:
           tar -xzf portal-web.tar.gz -C static
           pip install -r requirements.txt
           npm ci
-          npx playwright install --with-deps --only-shell chromium
-          npx playwright test -c frontends/portal/playwright.config.ts offline-matches.spec.ts --project mobile --retries 0
+          npx playwright install --with-deps webkit
+          npx playwright test -c frontends/portal/diagnostic.config.ts move-animations.spec.ts account-auth.spec.ts --grep "Connect Four authored paths|Google linking requires confirmation" --retries 0 --workers 1
