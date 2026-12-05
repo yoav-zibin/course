@@ -12053,3 +12053,26 @@ as `ui.js` with LF endings and a final newline. Apply
 [uno-v13-pile-captions.patch](uno-v13-pile-captions.patch) with `patch -p1`.
 Keep the pile and color captions below the card outlines and preserve a
 separate line for the turn direction.
+
+### Samba v2
+
+Export [pinned v1](https://buildplay.fun/games/5de7dcd7-97a0-41fa-a376-b4b84686d714/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Save the English rules and instructions as `rules.txt` and
+`ui-instructions.txt`, and the submitted locales as `translations.json`
+without synthesized English. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/696fb33/games/declarative/samba.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline per file.
+Apply [the repair](samba-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/samba.json) with
+`python3 tools/build_archived_rummy_games.py samba`.
+
+The table shows legal draws, highlights cards that can form or extend a meld,
+and records the latest action. It shows each seat's public meld points during
+play and the final scores at the end. Suited runs close at seven, and eights
+count for ten points. BuildPlay retains the individual 2–4-player round,
+ten-card hands, top-discard pickup, its flat 500-point meld bonus and the
+75-action limit. [Pagat's three-deck Samba rules](https://www.pagat.com/rummy/samba.html)
+describe the traditional runs and card values. The
+[Samba League of America](https://www.sambaleagueofamerica.com/for-canasta-players.html)
+describes Modern and Super Samba.

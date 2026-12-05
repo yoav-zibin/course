@@ -11,8 +11,8 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-  "ui_instructions": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+  "rules": "Play one individual round with 2–4 players, ten cards each, and three decks including six jokers. Draw two from stock (one if only one remains) or take the top discard. Then you may lay three cards of the same rank or three consecutive natural cards of one suit. Twos and jokers are wild in sets only, with at least two natural cards per wild and at most two wild cards in a set. You can extend your melds one card at a time. A suited run closes at seven cards. Discard one card to pass the turn. The round ends when a hand empties, a player tries to draw from an empty stock, or 75 actions have been played. Score the value of melded cards, plus 500 per meld of seven or more, minus the value of cards left in hand. Jokers are worth 50, aces and twos 20, eights through kings 10, and threes through sevens 5. Highest score wins; equal top scores are a draw.",
+  "ui_instructions": "Tap the stock or the visible discard to draw. Tap hand cards to select them. A green border marks cards that can start or extend a meld. Show a meld selects a legal play for you to review. Choose a displayed meld or discard action to confirm. The table shows public meld points during play and net scores at the end.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.</p>",
     "text": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
@@ -246,7 +246,12 @@
             23
           ],
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "kind": "stock",
+            "count": 2
+          }
         },
         "expected_turn": [
           "u1"
@@ -323,18 +328,18 @@
             10
           ],
           "hand": [
-            68,
-            84,
-            28,
             52,
-            142,
-            8,
-            35,
+            104,
             55,
             6,
+            8,
+            62,
+            68,
             76,
-            104,
-            62
+            28,
+            84,
+            35,
+            142
           ],
           "melds": [
             [],
@@ -344,7 +349,17 @@
           "seat": 0,
           "top": 36,
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "stock_count": 139,
+          "table_points": [
+            0,
+            0
+          ],
+          "last": {
+            "seat": 0,
+            "kind": "stock",
+            "count": 2
+          }
         },
         "expected_view_of_other": {
           "choices": [],
@@ -353,16 +368,16 @@
             10
           ],
           "hand": [
-            14,
-            100,
-            146,
-            136,
-            82,
-            154,
-            78,
-            96,
             7,
-            59
+            59,
+            14,
+            78,
+            82,
+            136,
+            146,
+            96,
+            100,
+            154
           ],
           "melds": [
             [],
@@ -372,7 +387,17 @@
           "seat": 0,
           "top": 36,
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "stock_count": 139,
+          "table_points": [
+            0,
+            0
+          ],
+          "last": {
+            "seat": 0,
+            "kind": "stock",
+            "count": 2
+          }
         },
         "images": [
           {
@@ -599,16 +624,16 @@
             10
           ],
           "hand": [
-            68,
-            84,
-            28,
             52,
-            142,
-            8,
-            35,
             55,
             6,
-            76
+            8,
+            68,
+            76,
+            28,
+            84,
+            35,
+            142
           ],
           "melds": [
             [],
@@ -618,7 +643,12 @@
           "seat": 0,
           "top": 36,
           "turns": 0,
-          "winners": []
+          "winners": [],
+          "stock_count": 141,
+          "table_points": [
+            0,
+            0
+          ]
         },
         "view_of_other": {
           "choices": [],
@@ -627,16 +657,16 @@
             10
           ],
           "hand": [
-            14,
-            100,
-            146,
-            136,
-            82,
-            154,
-            78,
-            96,
             7,
-            59
+            59,
+            14,
+            78,
+            82,
+            136,
+            146,
+            96,
+            100,
+            154
           ],
           "melds": [
             [],
@@ -646,7 +676,12 @@
           "seat": 0,
           "top": 36,
           "turns": 0,
-          "winners": []
+          "winners": [],
+          "stock_count": 141,
+          "table_points": [
+            0,
+            0
+          ]
         }
       },
       {
@@ -870,7 +905,14 @@
             23
           ],
           "turns": 38,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 1,
+            "kind": "discard",
+            "cards": [
+              77
+            ]
+          }
         },
         "expected_turn": [
           "u1"
@@ -883,11 +925,11 @@
           ],
           "hand": [
             14,
-            100,
-            146,
+            119,
             82,
+            146,
             96,
-            119
+            100
           ],
           "melds": [
             [
@@ -929,7 +971,19 @@
           "seat": 0,
           "top": 77,
           "turns": 38,
-          "winners": []
+          "winners": [],
+          "stock_count": 113,
+          "table_points": [
+            110,
+            130
+          ],
+          "last": {
+            "seat": 1,
+            "kind": "discard",
+            "cards": [
+              77
+            ]
+          }
         },
         "expected_view_of_other": {
           "choices": [
@@ -945,12 +999,12 @@
             6
           ],
           "hand": [
-            28,
-            142,
             8,
-            35,
             76,
+            28,
             134,
+            35,
+            142,
             38,
             93
           ],
@@ -994,7 +1048,19 @@
           "seat": 0,
           "top": 77,
           "turns": 38,
-          "winners": []
+          "winners": [],
+          "stock_count": 113,
+          "table_points": [
+            110,
+            130
+          ],
+          "last": {
+            "seat": 1,
+            "kind": "discard",
+            "cards": [
+              77
+            ]
+          }
         },
         "images": [
           {
@@ -1249,12 +1315,12 @@
           ],
           "hand": [
             14,
-            100,
-            146,
-            82,
-            96,
             119,
-            77
+            77,
+            82,
+            146,
+            96,
+            100
           ],
           "melds": [
             [
@@ -1296,7 +1362,12 @@
           "seat": 1,
           "top": 60,
           "turns": 37,
-          "winners": []
+          "winners": [],
+          "stock_count": 113,
+          "table_points": [
+            110,
+            130
+          ]
         },
         "view_of_other": {
           "choices": [],
@@ -1305,12 +1376,12 @@
             7
           ],
           "hand": [
-            28,
-            142,
             8,
-            35,
             76,
+            28,
             134,
+            35,
+            142,
             38,
             93
           ],
@@ -1354,7 +1425,12 @@
           "seat": 1,
           "top": 60,
           "turns": 37,
-          "winners": []
+          "winners": [],
+          "stock_count": 113,
+          "table_points": [
+            110,
+            130
+          ]
         }
       },
       {
@@ -1587,7 +1663,15 @@
           "turns": 75,
           "winners": [
             0
-          ]
+          ],
+          "last": {
+            "seat": 0,
+            "kind": "discard",
+            "cards": [
+              93
+            ]
+          },
+          "end": "limit"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1597,10 +1681,10 @@
             8
           ],
           "hand": [
-            28,
-            35,
             76,
-            134
+            28,
+            134,
+            35
           ],
           "melds": [
             [
@@ -1663,30 +1747,40 @@
           "turns": 75,
           "winners": [
             0
+          ],
+          "stock_count": 87,
+          "table_points": [
+            750,
+            710
+          ],
+          "last": {
+            "seat": 0,
+            "kind": "discard",
+            "cards": [
+              93
+            ]
+          },
+          "end": "limit",
+          "scores": [
+            720,
+            660
           ]
         },
         "expected_view_of_other": {
-          "choices": [
-            {
-              "draw": 0
-            },
-            {
-              "draw": 1
-            }
-          ],
+          "choices": [],
           "counts": [
             4,
             8
           ],
           "hand": [
             14,
-            100,
-            146,
-            82,
-            96,
             119,
+            82,
+            140,
             144,
-            140
+            146,
+            96,
+            100
           ],
           "melds": [
             [
@@ -1749,6 +1843,23 @@
           "turns": 75,
           "winners": [
             0
+          ],
+          "stock_count": 87,
+          "table_points": [
+            750,
+            710
+          ],
+          "last": {
+            "seat": 0,
+            "kind": "discard",
+            "cards": [
+              93
+            ]
+          },
+          "end": "limit",
+          "scores": [
+            720,
+            660
           ]
         },
         "images": [
@@ -2001,10 +2112,10 @@
             8
           ],
           "hand": [
-            28,
-            35,
             76,
+            28,
             134,
+            35,
             93
           ],
           "melds": [
@@ -2066,7 +2177,12 @@
           "seat": 0,
           "top": 74,
           "turns": 74,
-          "winners": []
+          "winners": [],
+          "stock_count": 87,
+          "table_points": [
+            750,
+            710
+          ]
         },
         "view_of_other": {
           "choices": [],
@@ -2076,13 +2192,13 @@
           ],
           "hand": [
             14,
-            100,
-            146,
-            82,
-            96,
             119,
+            82,
+            140,
             144,
-            140
+            146,
+            96,
+            100
           ],
           "melds": [
             [
@@ -2143,7 +2259,12 @@
           "seat": 0,
           "top": 74,
           "turns": 74,
-          "winners": []
+          "winners": [],
+          "stock_count": 87,
+          "table_points": [
+            750,
+            710
+          ]
         },
         "expected_outcome": {
           "kind": "win",
@@ -2348,6 +2469,57 @@
           },
           "maxItems": 1,
           "type": "array"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "kind"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "kind": {
+              "enum": [
+                "stock",
+                "take",
+                "discard",
+                "append",
+                "meld"
+              ]
+            },
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 161
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "group": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 36
+            }
+          }
+        },
+        "end": {
+          "enum": [
+            "empty",
+            "stock",
+            "limit"
+          ]
         }
       },
       "required": [
@@ -2541,6 +2713,78 @@
           },
           "maxItems": 1,
           "type": "array"
+        },
+        "last": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "kind"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "kind": {
+              "enum": [
+                "stock",
+                "take",
+                "discard",
+                "append",
+                "meld"
+              ]
+            },
+            "cards": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 161
+              },
+              "minItems": 1,
+              "maxItems": 3
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "group": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 36
+            }
+          }
+        },
+        "end": {
+          "enum": [
+            "empty",
+            "stock",
+            "limit"
+          ]
+        },
+        "table_points": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 4
+        },
+        "stock_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 162
         }
       },
       "required": [
@@ -2552,35 +2796,31 @@
         "hand",
         "counts",
         "top",
-        "choices"
+        "choices",
+        "table_points",
+        "stock_count"
       ],
       "type": "object"
     }
   },
-  "server_code": "const mode=\"samba\", conquian=mode===\"conquian\", continental=mode===\"continental-rummy\", biriba=mode===\"biriba\", samba=mode===\"samba\";\nconst size=biriba||continental?11:10;\nconst rank=c=>c>=156?-1:c%13;\nconst suit=c=>Math.floor(c%52/13);\nconst wild=c=>c>=156||rank(c)===0;\nfunction meld(cards){\n if(cards.length<3)return false;\n const natural=cards.filter(c=>!wild(c)),w=cards.length-natural.length;\n if(natural.length<2||w>Math.min(2,Math.floor(natural.length/2)))return false;\n if(natural.every(c=>rank(c)===rank(natural[0])))return !conquian||new Set(natural.map(suit)).size===natural.length;\n if(w||!natural.every(c=>suit(c)===suit(natural[0])))return false;\n for(const lowAce of [false,true]){\n  const ranks=natural.map(c=>rank(c)===12&&lowAce?-1:conquian&&rank(c)>=9?rank(c)-3:rank(c));\n  if(new Set(ranks).size===ranks.length&&Math.max(...ranks)-Math.min(...ranks)<cards.length&&cards.length<=13)return true;\n }\n return false;\n}\nfunction groups(hand){\n const out=[];\n for(let a=0;a<hand.length;a++)for(let b=a+1;b<hand.length;b++)for(let c=b+1;c<hand.length;c++){\n  const group=[hand[a],hand[b],hand[c]];\n  if(meld(group))out.push(group);\n }\n return out;\n}\nfunction layout(hand){\n if(!hand.length)return [];\n for(let mask=1;mask<2**hand.length;mask+=2){\n  const group=hand.filter((_,i)=>mask&(1<<i));\n  if(!meld(group))continue;\n  const rest=layout(hand.filter((_,i)=>!(mask&(1<<i))));\n  if(rest)return [group,...rest];\n }\n return null;\n}\nfunction finish(s,ctx,winner){\n s.winners=winner>=0?[winner]:[];\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const paid=winner>=0&&humans.includes(ctx.players[winner])?[ctx.players[winner]]:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nfunction scored(s,ctx){\n const points=c=>c>=156?50:rank(c)===0?20:rank(c)===12?20:rank(c)>=7?10:5;\n const score=s.hands.map((h,i)=>s.melds[i].reduce((sum,g)=>sum+g.reduce((v,c)=>v+points(c),0)+(g.length>=7?500:0),0)-h.reduce((sum,c)=>sum+points(c),0));\n return finish(s,ctx,score.filter(v=>v===Math.max(...score)).length===1?score.indexOf(Math.max(...score)):-1);\n}\nfunction moves(s){\n const hand=s.hands[s.seat], pile=s.pile, top=pile[pile.length-1];\n if(s.phase===0){\n  if(conquian){\n   const options=groups([...hand,top]).filter(g=>g.includes(top)).map(cards=>({cards}));\n   s.melds[s.seat].forEach((g,i)=>{if(meld([...g,top]))options.push({extend:i});});\n   return [...options,{pass:true}];\n  }\n  return [{draw:0},...(pile.length?[{draw:1}]:[])];\n }\n if(!continental&&!biriba&&!conquian&&!samba){\n  const close=hand.find(c=>layout(hand.filter(x=>x!==c)));\n  return [...(close===undefined?[]:[{close}]),...hand.map(discard=>({discard}))];\n }\n const options=hand.map(discard=>({discard}));\n if(continental&&!s.melds[s.seat].length){\n  const sets=groups(hand).filter(g=>g.filter(c=>!wild(c)).every(c=>rank(c)===rank(g.find(c=>!wild(c)))));\n  for(const a of sets)for(const b of sets)if(a[0]<b[0]&&a.every(c=>!b.includes(c)))options.unshift({cards:[...a,...b]});\n }else if(!conquian){\n  for(const cards of groups(hand))options.unshift({cards});\n  s.melds[s.seat].forEach((g,i)=>hand.forEach(c=>{if(meld([...g,c]))options.unshift({append:[i,c]});}));\n }\n return options;\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:162},(_,i)=>i).filter(c=>!conquian||![6,7,8].includes(rank(c)));\n  for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  const hands=ctx.players.map((_,i)=>deck.slice(i*size,i*size+size)),stock=deck.slice(hands.length*size);\n  const reserve=biriba?hands.map(()=>stock.splice(0,11)):hands.map(()=>[]);\n  return {state:{hands,stock,reserve,pile:[stock.shift()],melds:hands.map(()=>[]),seat:0,phase:0,turns:0,winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[s.seat].id!==id)fail();\n  const i=s.seat;\n  const options=moves(s);\n  if(!options.some(o=>JSON.stringify(o)===JSON.stringify(m)))fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],pile:[...s.pile],reserve:s.reserve.map(h=>[...h]),melds:s.melds.map(gs=>gs.map(g=>[...g])),turns:s.turns+1};\n  let hand=state.hands[i];\n  if(m.pass){\n   if(!state.stock.length)return finish(state,ctx,-1);\n   state.pile=[state.stock.shift()];state.seat=1-i;\n  }else if(m.draw!==undefined){\n   if(m.draw===0&&!state.stock.length)return scored(state,ctx);\n   if(m.draw&&biriba)hand.push(...state.pile.splice(0));\n   else if(m.draw)hand.push(state.pile.pop());else hand.push(...state.stock.splice(0,2));\n   state.phase=1;\n  }else if(m.close!==undefined)return finish(state,ctx,i);\n  else if(m.discard!==undefined){\n   hand.splice(hand.indexOf(m.discard),1);state.pile.push(m.discard);\n   state.phase=0;state.seat=(i+1)%state.hands.length;\n  }else{\n   if(conquian){\n    const up=state.pile.pop();\n    if(m.extend!==undefined)state.melds[i][m.extend].push(up);\n    else {state.melds[i].push(m.cards);hand=state.hands[i]=hand.filter(c=>!m.cards.includes(c));}\n    state.phase=1;\n   }else if(m.append){\n    const [group,c]=m.append;state.melds[i][group].push(c);hand.splice(hand.indexOf(c),1);\n   }else{\n    state.melds[i].push(...(m.cards.length===6?[m.cards.slice(0,3),m.cards.slice(3)]:[m.cards]));\n    hand=state.hands[i]=hand.filter(c=>!m.cards.includes(c));\n   }\n  }\n  if(conquian&&state.melds[i].flat().length>=11)return finish(state,ctx,i);\n  if(!hand.length&&!conquian){\n   if(state.reserve[i].length){state.hands[i]=state.reserve[i];state.reserve[i]=[];}\n   else return scored(state,ctx);\n\n  }\n  if(state.turns>=75)return scored(state,ctx);\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,reserve,pile,...visible}=s,i=ctx.players.findIndex(p=>p.id===id);\n  return {...visible,hand:hands[i]??[],counts:hands.map(h=>h.length),top:pile[pile.length-1]??-1,choices:i===s.seat?moves(s):[]};\n },\n computerMove(s){\n  const options=moves(s);\n  if(conquian)return options[0];\n  if(s.phase===0)return {draw:0};\n  return options.find(m=>m.cards||m.append||m.close!==undefined)??options[options.length-1];\n },\n randomMove(s){return this.computerMove(s);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const HAND_SIZE = 10;\nconst ACTION_LIMIT = 75;\nconst rank = card => card >= 156 ? -1 : card % 13;\nconst suit = card => Math.floor(card % 52 / 13);\nconst wild = card => card >= 156 || rank(card) === 0;\n\nfunction isMeld(cards) {\n  if (cards.length < 3) return false;\n  const natural = cards.filter(card => !wild(card));\n  const wildCount = cards.length - natural.length;\n  if (natural.length < 2 || wildCount > Math.min(2, Math.floor(natural.length / 2))) return false;\n  if (natural.every(card => rank(card) === rank(natural[0]))) return true;\n  if (wildCount || cards.length > 7 || !natural.every(card => suit(card) === suit(natural[0]))) return false;\n  return [false, true].some(aceLow => {\n    const ranks = natural.map(card => aceLow && rank(card) === 12 ? -1 : rank(card));\n    return new Set(ranks).size === ranks.length && Math.max(...ranks) - Math.min(...ranks) === ranks.length - 1;\n  });\n}\n\nfunction choices(state) {\n  if (state.end) return [];\n  if (state.phase === 0) return state.pile.length ? [{draw: 0}, {draw: 1}] : [{draw: 0}];\n  const hand = state.hands[state.seat];\n  const options = hand.map(discard => ({discard}));\n  for (let a = 0; a < hand.length; a++) {\n    for (let b = a + 1; b < hand.length; b++) {\n      for (let c = b + 1; c < hand.length; c++) {\n        const cards = [hand[a], hand[b], hand[c]];\n        if (isMeld(cards)) options.unshift({cards});\n      }\n    }\n  }\n  state.melds[state.seat].forEach((group, index) => {\n    for (const card of hand) {\n      if (isMeld([...group, card])) options.unshift({append: [index, card]});\n    }\n  });\n  return options;\n}\n\nfunction cardPoints(card) {\n  if (card >= 156) return 50;\n  const value = rank(card);\n  if (value === 0 || value === 12) return 20;\n  return value >= 6 ? 10 : 5;\n}\n\nfunction tablePoints(melds) {\n  return melds.map(groups => groups.reduce((sum, group) =>\n    sum + group.reduce((total, card) => total + cardPoints(card), 0) + (group.length >= 7 ? 500 : 0), 0));\n}\n\nfunction scores(state) {\n  return tablePoints(state.melds).map((points, seat) =>\n    points - state.hands[seat].reduce((sum, card) => sum + cardPoints(card), 0));\n}\n\nfunction finish(state, ctx, reason) {\n  const totals = scores(state);\n  const top = Math.max(...totals);\n  const leaders = totals.flatMap((score, seat) => score === top ? [seat] : []);\n  const winner = leaders.length === 1 ? ctx.players[leaders[0]] : null;\n  const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n  const paid = humans.includes(winner) ? [winner] : humans;\n  state.end = reason;\n  state.winners = winner ? leaders : [];\n  return {\n    state, turn: null,\n    outcome: winner ? {kind: 'win', winner_ids: [winner.id]} : {kind: 'draw'},\n    payouts: Object.fromEntries(paid.map((player, index) =>\n      [player.id, Math.floor(ctx.pot / paid.length) + Number(index < ctx.pot % paid.length)])),\n  };\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = Array.from({length: 162}, (_, card) => card);\n    for (let index = deck.length - 1; index > 0; index--) {\n      const swap = Math.floor(ctx.random() * (index + 1));\n      [deck[index], deck[swap]] = [deck[swap], deck[index]];\n    }\n    const hands = ctx.players.map((_, seat) => deck.slice(seat * HAND_SIZE, (seat + 1) * HAND_SIZE));\n    const stock = deck.slice(hands.length * HAND_SIZE);\n    return {\n      state: {hands, stock, reserve: hands.map(() => []), pile: [stock.shift()],\n              melds: hands.map(() => []), seat: 0, phase: 0, turns: 0, winners: []},\n      turn: [ctx.players[0].id],\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    const seat = state.seat;\n    if (ctx.players[seat].id !== playerId ||\n        !choices(state).some(option => JSON.stringify(option) === JSON.stringify(move))) {\n      throw new InvalidMove('Choose a legal move on your turn.');\n    }\n    const next = {\n      ...state, hands: state.hands.map(hand => [...hand]), stock: [...state.stock],\n      pile: [...state.pile], melds: state.melds.map(groups => groups.map(group => [...group])),\n      turns: state.turns + 1,\n    };\n    const hand = next.hands[seat];\n    const groups = next.melds[seat];\n    if (move.draw === 0) {\n      const drawn = next.stock.splice(0, 2);\n      next.last = {seat, kind: 'stock', count: drawn.length};\n      if (!drawn.length) return finish(next, ctx, 'stock');\n      hand.push(...drawn);\n      next.phase = 1;\n    } else if (move.draw === 1) {\n      const card = next.pile.pop();\n      next.last = {seat, kind: 'take', cards: [card]};\n      hand.push(card);\n      next.phase = 1;\n    } else if (move.discard !== undefined) {\n      const card = move.discard;\n      hand.splice(hand.indexOf(card), 1);\n      next.pile.push(card);\n      next.last = {seat, kind: 'discard', cards: [card]};\n      next.phase = 0;\n      next.seat = (seat + 1) % next.hands.length;\n    } else if (move.append) {\n      const [index, card] = move.append;\n      groups[index].push(card);\n      hand.splice(hand.indexOf(card), 1);\n      next.last = {seat, kind: 'append', cards: [card], group: index + 1};\n    } else {\n      groups.push(move.cards);\n      next.hands[seat] = hand.filter(card => !move.cards.includes(card));\n      next.last = {seat, kind: 'meld', cards: move.cards, group: groups.length};\n    }\n    if (!next.hands[seat].length) return finish(next, ctx, 'empty');\n    if (next.turns >= ACTION_LIMIT) return finish(next, ctx, 'limit');\n    return {state: next, turn: [ctx.players[next.seat].id]};\n  },\n\n  viewFor(state, playerId, ctx) {\n    const {hands, stock, reserve, pile, ...visible} = state;\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const hand = [...(hands[seat] ?? [])].sort((left, right) =>\n      Number(left >= 156) - Number(right >= 156) || suit(left) - suit(right) || rank(left) - rank(right));\n    return {\n      ...visible, hand, counts: hands.map(cards => cards.length),\n      stock_count: stock.length, top: pile[pile.length - 1] ?? -1,\n      table_points: tablePoints(state.melds), ...(state.end ? {scores: scores(state)} : {}),\n      choices: seat === state.seat ? choices(state) : [],\n    };\n  },\n\n  computerMove(state) {\n    if (state.phase === 0) return {draw: 0};\n    const options = choices(state);\n    return options.find(move => move.cards || move.append) ?? options[options.length - 1];\n  },\n\n  randomMove(state) {\n    return this.computerMove(state);\n  },\n};\n",
   "translations": {
     "ar": {
       "display_name": "Samba",
       "short_description": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_logic_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_ui_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+      "game_logic_rules": "العب جولة فردية من لاعبين إلى أربعة، بعشر أوراق لكل لاعب وثلاث رزم تضم ستة جوكرات. اسحب ورقتين من الكومة (ورقة واحدة إن بقيت واحدة) أو خذ آخر ورقة مرمية. يمكنك وضع ثلاث أوراق من نفس الرتبة أو ثلاث أوراق طبيعية متتالية من نفس النوع. الاثنان والجوكر ورقتان بديلتان في المجموعات المتساوية فقط، مع ورقتين طبيعيتين على الأقل لكل بديل وبديلين على الأكثر في المجموعة. أضف إلى مجموعاتك ورقة في كل مرة. تنغلق السلسلة عند سبع أوراق. ارمِ ورقة لينتقل الدور. تنتهي الجولة عند نفاد أوراق أحد اللاعبين أو محاولة السحب من كومة فارغة أو إتمام 75 حركة. اجمع قيمة الأوراق الموضوعة و500 نقطة لكل مجموعة من سبع أوراق فأكثر، ثم اطرح قيمة الأوراق الباقية في يدك. الجوكر 50 نقطة، والآس والاثنان 20، ومن الثمانية إلى الملك 10، ومن الثلاثة إلى السبعة 5. يفوز صاحب أعلى رصيد، وإذا تساوى أعلى رصيد فالنتيجة تعادل.",
+      "game_ui_rules": "اضغط على كومة السحب أو الورقة المكشوفة للسحب. اضغط على أوراق يدك لاختيارها. يشير الإطار الأخضر إلى ورقة تصلح لبدء مجموعة أو توسيعها. يحدد زر عرض مجموعة ممكنة حركة قانونية لمراجعتها. اختر إجراءً معروضًا لتأكيد المجموعة أو الرمي. تظهر نقاط الأوراق الموضوعة أثناء اللعب والأرصدة الصافية في النهاية.",
       "tutorial_strings": {
         "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
       },
       "client_strings": {
         "append": "أضف {card} إلى المجموعة {number}",
-        "cards": "البطاقات: {cards}",
-        "close": "أغلق باستخدام {card}",
         "discard": "ارمِ {card}",
         "meld": "ادمج {cards}",
-        "pass": "مرر",
-        "pile": "الكومة: {cards}",
         "server_illegal": "اختر حركة قانونية في دورك.",
-        "stock": "اسحب بطاقة",
-        "take": "خذ البطاقة المرمية",
+        "stock": "اسحب {count}",
+        "take": "خذ الورقة المكشوفة",
         "tie": "تعادل",
-        "title": "Samba",
-        "turn": "دور {name}",
         "winners": "الفائز: {names}",
         "board_turn": "دورك",
         "board_wait": "في انتظار {name}",
@@ -2591,31 +2831,41 @@
         "rummy_hand_prev": "الأوراق السابقة",
         "rummy_hand_next": "أوراق أخرى",
         "rummy_melds_prev": "المجموعات السابقة",
-        "rummy_melds_next": "مجموعات أخرى"
+        "rummy_melds_next": "مجموعات أخرى",
+        "samba_score": "أنه الجولة واحسب النقاط",
+        "samba_discard_pile": "كومة الرمي",
+        "samba_final": "الرصيد النهائي: {score}",
+        "samba_seat": "{count} أوراق · {score} على الطاولة",
+        "samba_draw_hint": "اختر كومة السحب أو آخر ورقة مرمية.",
+        "samba_meld_hint": "اختر أوراقًا لتكوين مجموعة أو للرمي.",
+        "samba_discard_hint": "اختر ورقة واحدة لرميها.",
+        "samba_suggest": "اعرض مجموعة ممكنة",
+        "samba_last_stock": "سحب {name} {count} من الأوراق.",
+        "samba_last_take": "أخذ {name} {cards}.",
+        "samba_last_discard": "رمى {name} {cards}.",
+        "samba_last_meld": "وضع {name} مجموعة {cards}.",
+        "samba_last_append": "أضاف {name} {cards} إلى المجموعة {group}.",
+        "samba_end_empty": "نفدت أوراق أحد اللاعبين. انتهت الجولة.",
+        "samba_end_limit": "بلغت الجولة الحد الأقصى للحركات.",
+        "samba_end_stock": "نفدت كومة السحب. انتهت الجولة."
       }
     },
     "de": {
       "display_name": "Samba",
       "short_description": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_logic_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_ui_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+      "game_logic_rules": "Eine Einzelrunde für 2–4 Personen mit je zehn Karten, drei Kartenspielen und sechs Jokern. Ziehe zwei Karten (eine, wenn nur eine übrig ist) oder nimm die oberste Ablagekarte. Du kannst drei gleichrangige Karten oder drei aufeinanderfolgende natürliche Karten derselben Farbe melden. Zweien und Joker gelten nur in Gruppen als Ersatz. Pro Ersatzkarte braucht es mindestens zwei natürliche Karten; höchstens zwei Ersatzkarten sind erlaubt. Ergänze Meldungen jeweils um eine Karte. Eine Folge ist mit sieben Karten abgeschlossen. Wirf eine Karte ab, um den Zug abzugeben. Die Runde endet bei einer leeren Hand, beim versuchten Ziehen vom leeren Stapel oder nach 75 Aktionen. Die Kartenwerte der Meldungen und 500 Punkte je Meldung mit mindestens sieben Karten zählen positiv, die Handkarten negativ. Joker zählen 50, Asse und Zweien 20, Acht bis König 10 und Drei bis Sieben 5. Der höchste Punktestand gewinnt, bei Gleichstand an der Spitze endet die Runde unentschieden.",
+      "game_ui_rules": "Tippe zum Ziehen auf den Stapel oder die offene Ablagekarte. Wähle Handkarten durch Antippen. Grün umrandete Karten können eine Meldung beginnen oder ergänzen. Meldung zeigen wählt einen erlaubten Zug zur Ansicht aus. Bestätige eine angebotene Meldung oder einen Abwurf. Auf dem Tisch stehen die Punkte ausgelegter Karten und am Ende die Endstände.",
       "tutorial_strings": {
         "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
       },
       "client_strings": {
         "append": "{card} an Gruppe {number} legen",
-        "cards": "Karten: {cards}",
-        "close": "Mit {card} schließen",
         "discard": "{card} ablegen",
         "meld": "{cards} auslegen",
-        "pass": "Passen",
-        "pile": "Stapel: {cards}",
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "stock": "Ziehen",
-        "take": "Ablage nehmen",
+        "stock": "{count} ziehen",
+        "take": "Abwurf nehmen",
         "tie": "Unentschieden",
-        "title": "Samba",
-        "turn": "{name} ist am Zug",
         "winners": "Gewonnen: {names}",
         "board_turn": "Du bist am Zug",
         "board_wait": "{name} ist am Zug",
@@ -2626,31 +2876,41 @@
         "rummy_hand_prev": "Vorherige Karten",
         "rummy_hand_next": "Weitere Karten",
         "rummy_melds_prev": "Vorherige Meldungen",
-        "rummy_melds_next": "Weitere Meldungen"
+        "rummy_melds_next": "Weitere Meldungen",
+        "samba_score": "Abrechnen",
+        "samba_discard_pile": "Ablagestapel",
+        "samba_final": "Endstand: {score} Pkt.",
+        "samba_seat": "{count} Karten · {score} ausgelegt",
+        "samba_draw_hint": "Wähle den Stapel oder die Ablage.",
+        "samba_meld_hint": "Wähle Karten zum Melden oder Abwerfen.",
+        "samba_discard_hint": "Wähle eine Karte zum Abwerfen.",
+        "samba_suggest": "Meldung zeigen",
+        "samba_last_stock": "{name} zog {count} Karte(n).",
+        "samba_last_take": "{name} nahm {cards}.",
+        "samba_last_discard": "{name} warf {cards} ab.",
+        "samba_last_meld": "{name} meldete {cards}.",
+        "samba_last_append": "{name} legte {cards} an Nr. {group} an.",
+        "samba_end_empty": "Eine Hand ist leer. Die Runde ist vorbei.",
+        "samba_end_limit": "Aktionslimit erreicht. Rundenende.",
+        "samba_end_stock": "Zugstapel leer. Rundenende."
       }
     },
     "es": {
       "display_name": "Samba",
       "short_description": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_logic_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_ui_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+      "game_logic_rules": "Una ronda individual para 2–4 jugadores, con diez cartas por jugador y tres barajas con seis comodines. Roba dos cartas del mazo (una si solo queda una) o toma el último descarte. Puedes bajar tres cartas del mismo valor o tres cartas naturales consecutivas del mismo palo. Los doses y comodines solo sustituyen cartas en grupos, con al menos dos naturales por comodín y como máximo dos comodines por grupo. Amplía tus combinaciones de una en una. Una escalera se cierra al llegar a siete. Descarta una carta para ceder el turno. La ronda termina al vaciarse una mano, al intentar robar de un mazo vacío o tras 75 acciones. Suma el valor de las cartas bajadas y 500 por combinación de siete o más, y resta el valor de las cartas en mano. Los comodines valen 50, los ases y doses 20, del ocho al rey 10 y del tres al siete 5. Gana la puntuación más alta; si hay igualdad en cabeza, hay empate.",
+      "game_ui_rules": "Toca el mazo o el descarte visible para robar. Toca cartas de tu mano para seleccionarlas. El borde verde indica cartas que pueden iniciar o ampliar una combinación. Mostrar jugada selecciona una opción legal para revisarla. Confirma con una acción de combinar o descartar. La mesa muestra los puntos de las combinaciones y, al final, las puntuaciones netas.",
       "tutorial_strings": {
         "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
       },
       "client_strings": {
         "append": "Añadir {card} al grupo {number}",
-        "cards": "Cartas: {cards}",
-        "close": "Cerrar con {card}",
         "discard": "Descartar {card}",
         "meld": "Combinar {cards}",
-        "pass": "Pasar",
-        "pile": "Pila: {cards}",
         "server_illegal": "Elige una jugada válida en tu turno.",
-        "stock": "Robar",
+        "stock": "Robar {count}",
         "take": "Tomar descarte",
         "tie": "Empate",
-        "title": "Samba",
-        "turn": "Turno de {name}",
         "winners": "Gana: {names}",
         "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
@@ -2661,31 +2921,41 @@
         "rummy_hand_prev": "Cartas anteriores",
         "rummy_hand_next": "Más cartas",
         "rummy_melds_prev": "Combinaciones anteriores",
-        "rummy_melds_next": "Más combinaciones"
+        "rummy_melds_next": "Más combinaciones",
+        "samba_score": "Cerrar y puntuar",
+        "samba_discard_pile": "Pila de descartes",
+        "samba_final": "Total: {score} pts",
+        "samba_seat": "{count} cartas · {score} en mesa",
+        "samba_draw_hint": "Elige el mazo o el último descarte.",
+        "samba_meld_hint": "Elige cartas para combinar o descartar.",
+        "samba_discard_hint": "Elige una carta para descartar.",
+        "samba_suggest": "Mostrar jugada",
+        "samba_last_stock": "{name} robó {count} del mazo.",
+        "samba_last_take": "{name} tomó {cards}.",
+        "samba_last_discard": "{name} descartó {cards}.",
+        "samba_last_meld": "{name} combinó {cards}.",
+        "samba_last_append": "{name} añadió {cards} al grupo #{group}.",
+        "samba_end_empty": "Una mano se vació. Fin de la ronda.",
+        "samba_end_limit": "Límite de acciones. Fin de la ronda.",
+        "samba_end_stock": "Mazo agotado. Fin de la ronda."
       }
     },
     "fr": {
       "display_name": "Samba",
       "short_description": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_logic_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_ui_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+      "game_logic_rules": "Jouez une manche individuelle à 2–4, avec dix cartes par personne et trois jeux comprenant six jokers. Piochez deux cartes (une s’il n’en reste qu’une) ou prenez le dernier rejet. Vous pouvez poser trois cartes de même rang ou trois cartes naturelles consécutives de même couleur. Les deux et les jokers ne remplacent des cartes que dans les groupes, avec au moins deux cartes naturelles par carte de remplacement et au plus deux remplacements par groupe. Complétez vos combinaisons une carte à la fois. Une suite est fermée à sept cartes. Défaussez une carte pour passer la main. La manche se termine quand une main se vide, quand on tente de piocher dans une pioche vide ou après 75 actions. Additionnez la valeur des cartes posées et 500 par combinaison d’au moins sept cartes, puis retranchez la valeur des cartes en main. Les jokers valent 50, les as et deux 20, du huit au roi 10, et du trois au sept 5. Le meilleur total gagne, avec égalité si plusieurs joueurs sont en tête.",
+      "game_ui_rules": "Touchez la pioche ou le rejet visible pour tirer une carte. Touchez les cartes de votre main pour les sélectionner. Une bordure verte signale les cartes qui peuvent commencer ou compléter une combinaison. Voir une combinaison sélectionne un coup valide à examiner. Confirmez en choisissant une action proposée. La table affiche les points des cartes posées, puis les scores nets à la fin.",
       "tutorial_strings": {
         "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
       },
       "client_strings": {
         "append": "Ajouter {card} au groupe {number}",
-        "cards": "Cartes : {cards}",
-        "close": "Fermer avec {card}",
         "discard": "Défausser {card}",
         "meld": "Combiner {cards}",
-        "pass": "Passer",
-        "pile": "Pile : {cards}",
         "server_illegal": "Choisissez un coup légal à votre tour.",
-        "stock": "Piocher",
-        "take": "Prendre la défausse",
+        "stock": "Piocher {count}",
+        "take": "Prendre le rejet",
         "tie": "Égalité",
-        "title": "Samba",
-        "turn": "Tour de {name}",
         "winners": "Victoire : {names}",
         "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
@@ -2696,31 +2966,41 @@
         "rummy_hand_prev": "Cartes précédentes",
         "rummy_hand_next": "Plus de cartes",
         "rummy_melds_prev": "Combinaisons précédentes",
-        "rummy_melds_next": "Autres combinaisons"
+        "rummy_melds_next": "Autres combinaisons",
+        "samba_score": "Fin et décompte",
+        "samba_discard_pile": "Défausse",
+        "samba_final": "Total : {score} pts",
+        "samba_seat": "{count} cartes · {score} sur table",
+        "samba_draw_hint": "Choisissez la pioche ou le dernier rejet.",
+        "samba_meld_hint": "Choisissez des cartes à poser ou à jeter.",
+        "samba_discard_hint": "Choisissez une carte à jeter.",
+        "samba_suggest": "Voir une combinaison",
+        "samba_last_stock": "{name} a pioché {count} carte(s).",
+        "samba_last_take": "{name} a pris {cards}.",
+        "samba_last_discard": "{name} a jeté {cards}.",
+        "samba_last_meld": "{name} a posé {cards}.",
+        "samba_last_append": "{name} a ajouté {cards} au groupe nº {group}.",
+        "samba_end_empty": "Une main est vide. Manche terminée.",
+        "samba_end_limit": "Limite d’actions atteinte. Fin de la manche.",
+        "samba_end_stock": "Pioche épuisée. Fin de la manche."
       }
     },
     "hi": {
       "display_name": "Samba",
       "short_description": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_logic_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_ui_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+      "game_logic_rules": "2–4 लोग एक व्यक्तिगत दौर खेलते हैं। तीन गड्डियों में छह जोकर हैं और हर खिलाड़ी को दस पत्ते मिलते हैं। ढेरी से दो पत्ते लें (केवल एक बचा हो तो एक) या ऊपर का फेंका पत्ता लें। एक ही अंक के तीन पत्ते या एक ही सूट के तीन लगातार असली पत्ते रख सकते हैं। 2 और जोकर सिर्फ़ समान अंक वाले मेल में किसी पत्ते की जगह ले सकते हैं। हर ऐसे पत्ते के लिए कम से कम दो असली पत्ते चाहिए और एक मेल में अधिकतम दो ऐसे पत्ते हो सकते हैं। अपने मेल में एक बार में एक पत्ता जोड़ें। क्रम सात पर बंद हो जाता है। बारी देने के लिए एक पत्ता फेंकें। किसी का हाथ खाली हो, कोई खाली ढेरी से लेने की कोशिश करे, या 75 क्रियाएँ पूरी हों तो दौर खत्म होता है। रखे हुए पत्तों के अंक और सात या अधिक पत्तों वाले हर मेल के 500 अंक जोड़ें, फिर हाथ में बचे पत्तों के अंक घटाएँ। जोकर के 50, इक्के और 2 के 20, 8 से बादशाह तक के 10 और 3 से 7 के 5 अंक हैं। सर्वाधिक अंक वाला जीतता है; बराबर सर्वोच्च अंक पर मुकाबला बराबर है।",
+      "game_ui_rules": "पत्ता लेने के लिए ढेरी या ऊपर दिख रहा फेंका पत्ता टैप करें। अपने पत्ते टैप करके चुनें। हरी सीमा बताती है कि पत्ता मेल बना सकता है या उसमें जुड़ सकता है। एक मेल दिखाएँ से एक वैध मेल देखने के लिए चुना जाता है। पुष्टि के लिए दिखाई गई क्रिया चुनें। मेज़ पर रखे पत्तों के अंक और अंत में कुल अंक दिखते हैं।",
       "tutorial_strings": {
         "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
       },
       "client_strings": {
         "append": "{card} समूह {number} में जोड़ें",
-        "cards": "पत्ते: {cards}",
-        "close": "{card} से बंद करें",
         "discard": "{card} छोड़ें",
         "meld": "{cards} मिलाएँ",
-        "pass": "पास",
-        "pile": "ढेर: {cards}",
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "stock": "पत्ता खींचें",
-        "take": "छोड़ा पत्ता लें",
+        "stock": "{count} पत्ते लें",
+        "take": "फेंका पत्ता लें",
         "tie": "बराबरी",
-        "title": "Samba",
-        "turn": "{name} की बारी",
         "winners": "विजेता: {names}",
         "board_turn": "आपकी बारी",
         "board_wait": "{name} की प्रतीक्षा",
@@ -2731,31 +3011,41 @@
         "rummy_hand_prev": "पिछले पत्ते",
         "rummy_hand_next": "और पत्ते",
         "rummy_melds_prev": "पिछले मेल",
-        "rummy_melds_next": "और मेल"
+        "rummy_melds_next": "और मेल",
+        "samba_score": "अंक गिनें",
+        "samba_discard_pile": "फेंके गए पत्ते",
+        "samba_final": "अंतिम अंक: {score}",
+        "samba_seat": "{count} पत्ते · मेज़ पर {score} अंक",
+        "samba_draw_hint": "ढेरी या ऊपर का फेंका पत्ता चुनें।",
+        "samba_meld_hint": "मेल बनाने या फेंकने के लिए पत्ते चुनें।",
+        "samba_discard_hint": "फेंकने के लिए एक पत्ता चुनें।",
+        "samba_suggest": "एक मेल दिखाएँ",
+        "samba_last_stock": "{name} ने ढेरी से {count} पत्ते लिए।",
+        "samba_last_take": "{name} ने {cards} लिया।",
+        "samba_last_discard": "{name} ने {cards} फेंका।",
+        "samba_last_meld": "{name} ने {cards} का मेल रखा।",
+        "samba_last_append": "{name} ने मेल {group} में {cards} जोड़ा।",
+        "samba_end_empty": "एक हाथ खाली हुआ। दौर समाप्त।",
+        "samba_end_limit": "चालों की सीमा पूरी। दौर समाप्त।",
+        "samba_end_stock": "ढेरी खाली है। दौर समाप्त।"
       }
     },
     "pt": {
       "display_name": "Samba",
       "short_description": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_logic_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_ui_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+      "game_logic_rules": "Jogue uma rodada individual de 2–4 pessoas com dez cartas por pessoa e três baralhos com seis curingas. Compre duas cartas (uma se só restar uma) ou pegue o último descarte. Você pode baixar três cartas do mesmo valor ou três cartas naturais consecutivas do mesmo naipe. Dois e curingas servem de substitutos apenas nos grupos, com pelo menos duas cartas naturais por substituto e no máximo dois substitutos. Amplie suas combinações uma carta por vez. Uma sequência fecha com sete. Descarte uma carta para passar a vez. A rodada termina quando uma mão fica vazia, alguém tenta comprar de um monte vazio ou se completam 75 ações. Some o valor das cartas baixadas e 500 por combinação de pelo menos sete cartas, e subtraia o valor das cartas na mão. Curingas valem 50, ases e dois 20, de oito a rei 10 e de três a sete 5. A maior pontuação vence; igualdade na liderança dá empate.",
+      "game_ui_rules": "Toque no monte ou no descarte visível para comprar. Toque nas cartas da mão para selecioná-las. A borda verde indica cartas que podem iniciar ou ampliar uma combinação. Mostrar combinação seleciona uma jogada válida para você conferir. Confirme com uma ação exibida. A mesa mostra os pontos das combinações e, no fim, o saldo de cada jogador.",
       "tutorial_strings": {
         "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
       },
       "client_strings": {
         "append": "Juntar {card} ao grupo {number}",
-        "cards": "Cartas: {cards}",
-        "close": "Fechar com {card}",
         "discard": "Descartar {card}",
         "meld": "Combinar {cards}",
-        "pass": "Passar",
-        "pile": "Pilha: {cards}",
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "stock": "Comprar",
-        "take": "Tomar descarte",
+        "stock": "Comprar {count}",
+        "take": "Pegar descarte",
         "tie": "Empate",
-        "title": "Samba",
-        "turn": "Vez de {name}",
         "winners": "Vitória: {names}",
         "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
@@ -2766,31 +3056,41 @@
         "rummy_hand_prev": "Cartas anteriores",
         "rummy_hand_next": "Mais cartas",
         "rummy_melds_prev": "Combinações anteriores",
-        "rummy_melds_next": "Mais combinações"
+        "rummy_melds_next": "Mais combinações",
+        "samba_score": "Encerrar e pontuar",
+        "samba_discard_pile": "Pilha de descarte",
+        "samba_final": "Total: {score} pts",
+        "samba_seat": "{count} cartas · {score} na mesa",
+        "samba_draw_hint": "Escolha o monte ou o último descarte.",
+        "samba_meld_hint": "Selecione cartas para baixar ou descartar.",
+        "samba_discard_hint": "Selecione uma carta para descartar.",
+        "samba_suggest": "Mostrar combinação",
+        "samba_last_stock": "{name} comprou {count} carta(s).",
+        "samba_last_take": "{name} pegou {cards}.",
+        "samba_last_discard": "{name} descartou {cards}.",
+        "samba_last_meld": "{name} baixou {cards}.",
+        "samba_last_append": "{name} adicionou {cards} ao grupo nº {group}.",
+        "samba_end_empty": "Uma mão ficou vazia. Fim da rodada.",
+        "samba_end_limit": "Limite de ações atingido. Fim da rodada.",
+        "samba_end_stock": "Monte vazio. Fim da rodada."
       }
     },
     "zh": {
       "display_name": "Samba",
       "short_description": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_logic_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
-      "game_ui_rules": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.",
+      "game_logic_rules": "2–4 人各自计分，只玩一轮。使用三副牌，共有六张王牌；每人发十张。每回合从牌堆摸两张（剩一张时摸一张），或拿走最上面的弃牌。可以摆出三张同点数的牌，或三张同花色且点数连续的自然牌。2 和王牌只能在同点数组合中充当替牌，每张替牌至少配两张自然牌，一组最多两张替牌。每次可向自己的组合加一张牌。同花顺最多七张。弃一张牌后换人。有人出完手牌、尝试从空牌堆摸牌，或完成 75 次操作时，本轮结束。计分时，累加已摆牌的分值，每个至少七张的组合加 500 分，再扣除手中余牌的分值。王牌 50 分，A 和 2 各 20 分，8 到 K 各 10 分，3 到 7 各 5 分。最高分获胜，最高分相同则为平局。",
+      "game_ui_rules": "点按牌堆或明面的弃牌来摸牌。点按手牌进行选择。绿边表示这张牌可用来新建或扩展组合。「显示可用组合」会选中一种合法组合供你查看。点按显示的组合或弃牌按钮来确认。游戏中显示各玩家已摆牌的分数，结束后显示净得分。",
       "tutorial_strings": {
         "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins.": "Short individual Samba. Draw two cards from the stock or take the top discard, then lay sets or natural suited sequences. Extend them to seven cards for a bonus. The most points at the end wins."
       },
       "client_strings": {
         "append": "把 {card} 加入第 {number} 组",
-        "cards": "手牌：{cards}",
-        "close": "以 {card} 结束",
         "discard": "弃掉 {card}",
         "meld": "组合 {cards}",
-        "pass": "退出竞拍",
-        "pile": "牌堆：{cards}",
         "server_illegal": "请在自己的回合选择合法走法。",
-        "stock": "摸牌",
-        "take": "取弃牌",
+        "stock": "摸 {count} 张",
+        "take": "拿弃牌",
         "tie": "平局",
-        "title": "Samba",
-        "turn": "轮到 {name}",
         "winners": "获胜：{names}",
         "board_turn": "轮到你了",
         "board_wait": "等待 {name}",
@@ -2801,7 +3101,23 @@
         "rummy_hand_prev": "上一组牌",
         "rummy_hand_next": "更多牌",
         "rummy_melds_prev": "上一组组合",
-        "rummy_melds_next": "更多组合"
+        "rummy_melds_next": "更多组合",
+        "samba_score": "结束并计分",
+        "samba_discard_pile": "弃牌堆",
+        "samba_final": "最终得分：{score}",
+        "samba_seat": "{count} 张牌 · 桌面 {score} 分",
+        "samba_draw_hint": "从牌堆摸牌，或拿最上面的弃牌。",
+        "samba_meld_hint": "选择要组合或弃掉的牌。",
+        "samba_discard_hint": "选择一张牌弃掉。",
+        "samba_suggest": "显示可用组合",
+        "samba_last_stock": "{name} 从牌堆摸了 {count} 张。",
+        "samba_last_take": "{name} 拿了 {cards}。",
+        "samba_last_discard": "{name} 弃掉了 {cards}。",
+        "samba_last_meld": "{name} 摆出了 {cards}。",
+        "samba_last_append": "{name} 将 {cards} 加到第 {group} 组。",
+        "samba_end_empty": "有玩家出完了手牌。本轮结束。",
+        "samba_end_limit": "达到操作次数上限。本轮结束。",
+        "samba_end_stock": "牌堆已空。本轮结束。"
       }
     }
   },
@@ -2809,8 +3125,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 547
+      "width": 450,
+      "height": 530,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -2818,58 +3135,64 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 547,
-        "color": "#20332c",
-        "line_color": "#20332c"
-      },
-      {
-        "id": "felt",
-        "kind": "zone",
-        "x": 16,
-        "y": 135,
-        "width": 588,
-        "height": 151,
-        "color": "#3a5140",
-        "line_color": "#817250"
+        "width": 450,
+        "height": 530,
+        "color": "#172f28",
+        "line_color": "#172f28"
       }
     ],
     "piece_types": {
       "red": {
         "shape": "card",
-        "width": 68,
-        "height": 82,
-        "font_size": 24,
+        "width": 48,
+        "height": 60,
+        "font_size": 21,
         "color": "#fff2d7",
         "text_color": "#912d3b"
       },
       "dark": {
         "shape": "card",
-        "width": 68,
-        "height": 82,
-        "font_size": 24,
+        "width": 48,
+        "height": 60,
+        "font_size": 21,
         "color": "#fff2d7",
         "text_color": "#28333e"
       },
-      "halo": {
+      "stock_back": {
+        "shape": "card",
+        "width": 48,
+        "height": 60,
+        "font_size": 21,
+        "color": "#315575",
+        "text_color": "#ffffff"
+      },
+      "empty": {
+        "shape": "card",
+        "width": 48,
+        "height": 60,
+        "font_size": 21,
+        "color": "#304f42",
+        "text_color": "#fff2d7"
+      },
+      "gold": {
         "shape": "rect",
-        "width": 76,
-        "height": 90,
-        "color": "#f0c770"
+        "width": 56,
+        "height": 68,
+        "color": "#ffd588"
+      },
+      "mint": {
+        "shape": "rect",
+        "width": 56,
+        "height": 68,
+        "color": "#8cdcc0"
       }
     },
     "strings": {
-      "title": "Samba",
-      "stock": "Draw stock",
+      "stock": "Draw {count}",
       "take": "Take discard",
       "meld": "Meld {cards}",
       "discard": "Discard {card}",
-      "close": "Close with {card}",
       "append": "Add {card} to group {number}",
-      "pass": "Pass",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
       "tie": "Draw",
       "winners": "{names} wins",
       "server_illegal": "Choose a legal move on your turn.",
@@ -2882,9 +3205,25 @@
       "rummy_hand_prev": "Previous cards",
       "rummy_hand_next": "More cards",
       "rummy_melds_prev": "Previous melds",
-      "rummy_melds_next": "More melds"
+      "rummy_melds_next": "More melds",
+      "samba_score": "End & score",
+      "samba_discard_pile": "Discard pile",
+      "samba_final": "Final: {score} pts",
+      "samba_seat": "{count} cards · {score} on table",
+      "samba_draw_hint": "Choose the stock or top discard.",
+      "samba_meld_hint": "Select cards to meld or discard.",
+      "samba_discard_hint": "Select one card to discard.",
+      "samba_suggest": "Show a meld",
+      "samba_last_stock": "{name} drew {count} from stock.",
+      "samba_last_take": "{name} took {cards}.",
+      "samba_last_discard": "{name} discarded {cards}.",
+      "samba_last_meld": "{name} melded {cards}.",
+      "samba_last_append": "{name} added {cards} to #{group}.",
+      "samba_end_empty": "A hand is empty. Round complete.",
+      "samba_end_limit": "Action limit reached. Round complete.",
+      "samba_end_stock": "The stock is empty. Round complete."
     },
-    "ui_code": "const TABLE = {\"jokers\": 156};\nconst WORDS = {\"title\": \"Samba\", \"stock\": \"Draw stock\", \"take\": \"Take discard\", \"meld\": \"Meld {cards}\", \"discard\": \"Discard {card}\", \"close\": \"Close with {card}\", \"append\": \"Add {card} to group {number}\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"tie\": \"Draw\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"rummy_hand\": \"Your hand\", \"rummy_melds\": \"Melds on the table\", \"rummy_select\": \"Select {card}\", \"rummy_reset\": \"Clear selection\", \"rummy_hand_prev\": \"Previous cards\", \"rummy_hand_next\": \"More cards\", \"rummy_melds_prev\": \"Previous melds\", \"rummy_melds_next\": \"More melds\"};\n\nfunction face(card) {\n  if (card >= TABLE.jokers) return '★';\n  const ranks = '23456789TJQKA';\n  const rank = ranks[card % 13];\n  return (rank === 'T' ? '10' : rank) + '♣♦♥♠'[Math.floor(card % 52 / 13)];\n}\n\nfunction cardsUsed(move) {\n  if (move.cards) return move.cards;\n  if (move.append) return [move.append[1]];\n  if (move.discard !== undefined) return [move.discard];\n  if (move.close !== undefined) return [move.close];\n  return [];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const over = state.status === 'over' || view.winners.length > 0;\n    const seat = state.acting_for_player_index;\n    const active = !over && state.status === 'ongoing' && !state.replay && seat === view.seat;\n    const choices = active ? view.choices : [];\n    const key = view.turns + ':' + seat;\n    const local = previous?.key === key ? previous : {key, picked: [], page: 0, table: 0};\n    const hand = view.hand;\n    const pageCount = Math.max(1, Math.ceil(hand.length / 14));\n    const rows = view.melds.flatMap((groups, player) => groups.map((group, index) => ({group, player, index})));\n    const tableCount = Math.max(1, Math.ceil(rows.length / 4));\n    let page = Math.min(local.page, pageCount - 1);\n    let table = Math.min(local.table, tableCount - 1);\n    let picked = active ? local.picked : [];\n    const allUsable = new Set(choices.flatMap(cardsUsed));\n    if (event?.type === 'tap') {\n      if (event.id === 'rummy_next') page = Math.min(page + 1, pageCount - 1);\n      if (event.id === 'rummy_prev') page = Math.max(page - 1, 0);\n      if (event.id === 'melds_next') table = Math.min(table + 1, tableCount - 1);\n      if (event.id === 'melds_prev') table = Math.max(table - 1, 0);\n      if (event.id === 'rummy_reset') picked = [];\n      const match = /^rummy_pick_(\\d+)$/.exec(event.id);\n      if (match && allUsable.has(Number(match[1]))) {\n        const card = Number(match[1]);\n        if (picked.includes(card)) picked = picked.filter(value => value !== card);\n        else if (choices.some(move => [card, ...picked].every(value => cardsUsed(move).includes(value)))) {\n          picked = [...picked, card];\n        } else picked = [card];\n      }\n    }\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const commands = new Map();\n    const label = (id, text, x, y, font_size = 18, color = '#fff2d6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n    const piece = (id, type, position, text) =>\n      scene.pieces.push({id, type, board: 'main', position, text, actions: []});\n    const card = (id, value, x, y, highlight = false) => {\n      const text = face(value);\n      const type = text.endsWith('♥') || text.endsWith('♦') ? 'red' : 'dark';\n      const position = {x, y};\n      if (highlight) piece('highlight_' + id, 'halo', position);\n      piece(id, type, position, text);\n      return position;\n    };\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    label('title', t('title'), 25, 16, 30);\n    label('status', over ? view.winners.length ? t('winners', {names: view.winners.map(i => names[i]).join(', ')}) :\n      t('tie') : active ? t('board_turn') : t('board_wait', {name: names[view.seat]}), 25, 56, 19, '#b0e0c8');\n    view.counts.forEach((count, i) => label('count_' + i, names[i] + ' · ' + count,\n      25 + (i % 3) * 193, 92 + Math.floor(i / 3) * 23, 15));\n    label('pool', t('pile', {cards: view.top >= 0 ? face(view.top) : '—'}), 25, 147, 19, '#efd19a');\n    if (view.top >= 0) card('discard_pile', view.top, 62, 218);\n    if (rows.length) {\n      label('meld_title', t('rummy_melds'), 132, 147, 19, '#efd19a');\n      rows.slice(table * 4, (table + 1) * 4).forEach((row, i) => {\n        let text = names[row.player] + ' · ' + (row.index + 1) + '   ' + row.group.map(face).join(' ');\n        if (text.length > 50) text = text.slice(0, 49) + '…';\n        label('meld_' + i, text, 132, 179 + i * 26, 17);\n      });\n    }\n    if (hand.length) label('hand', t('rummy_hand'), 25, 306, 20, '#b0e0c8');\n    hand.slice(page * 14, (page + 1) * 14).forEach((value, i) => {\n      const position = card('hand_' + value, value, 59 + (i % 7) * 83, 384 + Math.floor(i / 7) * 96,\n        picked.includes(value));\n      if (allUsable.has(value)) scene.targets.push({\n        id: 'rummy_pick_' + value, board: 'main', position, aria_label: t('rummy_select', {card: face(value)}),\n        color: '#00000000', hit_area: {x: 0, y: 0, width: 75, height: 88},\n      });\n    });\n\n    if (page > 0) button('rummy_prev', t('rummy_hand_prev'));\n    if (page + 1 < pageCount) button('rummy_next', t('rummy_hand_next'));\n    if (table > 0) button('melds_prev', t('rummy_melds_prev'));\n    if (table + 1 < tableCount) button('melds_next', t('rummy_melds_next'));\n    if (picked.length) button('rummy_reset', t('rummy_reset'));\n    choices.forEach((move, index) => {\n      const attached = cardsUsed(move);\n      if (attached.length && (attached.length !== picked.length || !picked.every(value => attached.includes(value)))) return;\n      let label;\n      if (move.draw !== undefined) label = t(move.draw === 0 ? 'stock' : 'take');\n      else if (move.append) label = t('append', {card: face(move.append[1]), number: move.append[0] + 1});\n      else if (move.close !== undefined) label = t('close', {card: face(move.close)});\n      else if (move.discard !== undefined) label = t('discard', {card: face(move.discard)});\n      else if (move.cards) label = t('meld', {cards: move.cards.map(face).join(' ')});\n      else if (move.pass) label = t('pass');\n      if (label) button('rummy_action_' + index, label, move);\n    });\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, picked, page, table}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"stock\": \"Draw {count}\", \"take\": \"Take discard\", \"meld\": \"Meld {cards}\", \"discard\": \"Discard {card}\", \"append\": \"Add {card} to group {number}\", \"tie\": \"Draw\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"rummy_hand\": \"Your hand\", \"rummy_melds\": \"Melds on the table\", \"rummy_select\": \"Select {card}\", \"rummy_reset\": \"Clear selection\", \"rummy_hand_prev\": \"Previous cards\", \"rummy_hand_next\": \"More cards\", \"rummy_melds_prev\": \"Previous melds\", \"rummy_melds_next\": \"More melds\", \"samba_score\": \"End & score\", \"samba_discard_pile\": \"Discard pile\", \"samba_final\": \"Final: {score} pts\", \"samba_seat\": \"{count} cards · {score} on table\", \"samba_draw_hint\": \"Choose the stock or top discard.\", \"samba_meld_hint\": \"Select cards to meld or discard.\", \"samba_discard_hint\": \"Select one card to discard.\", \"samba_suggest\": \"Show a meld\", \"samba_last_stock\": \"{name} drew {count} from stock.\", \"samba_last_take\": \"{name} took {cards}.\", \"samba_last_discard\": \"{name} discarded {cards}.\", \"samba_last_meld\": \"{name} melded {cards}.\", \"samba_last_append\": \"{name} added {cards} to #{group}.\", \"samba_end_empty\": \"A hand is empty. Round complete.\", \"samba_end_limit\": \"Action limit reached. Round complete.\", \"samba_end_stock\": \"The stock is empty. Round complete.\"};\n\nconst HAND_PAGE_SIZE = 14;\nconst TABLE_PAGE_SIZE = 4;\nconst RANKS = '23456789TJQKA';\nconst SUITS = '♣♦♥♠';\n\nfunction face(card) {\n  if (card >= 156) return '★';\n  const rank = RANKS[card % 13];\n  return (rank === 'T' ? '10' : rank) + SUITS[Math.floor(card % 52 / 13)];\n}\n\nfunction cardsOf(move) {\n  if (move.cards) return move.cards;\n  if (move.append) return [move.append[1]];\n  return move.discard === undefined ? [] : [move.discard];\n}\n\nfunction meldFaces(cards) {\n  if (cards.some(card => card >= 156 || card % 13 === 0)) return cards.map(face);\n  return [...cards].sort((left, right) => left % 13 - right % 13).map(face);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    if (!view) return {scene};\n\n    const over = state.status === 'over' || Boolean(view.end);\n    const seat = state.acting_for_player_index;\n    const active = !over && state.status === 'ongoing' && !state.replay && seat === view.seat;\n    const choices = active ? view.choices : [];\n    const hand = view.hand;\n    const rows = view.melds.flatMap((groups, player) =>\n      groups.map((group, index) => ({group, player, number: index + 1})));\n    const pages = Math.max(1, Math.ceil(hand.length / HAND_PAGE_SIZE));\n    const tables = Math.max(1, Math.ceil(rows.length / TABLE_PAGE_SIZE));\n    const key = view.turns + ':' + seat;\n    const tap = event?.type === 'tap' ? event.id : null;\n    const local = previous?.key === key ? previous : {picked: [], page: 0, table: 0};\n    let page = Math.min(previous?.seat === seat ? (previous?.page ?? 0) : local.page, pages - 1);\n    let table = Math.min(previous?.table ?? local.table, tables - 1);\n    let picked = active ? local.picked : [];\n    const meldMoves = choices.filter(move => move.cards || move.append);\n    const meldCards = new Set(meldMoves.flatMap(cardsOf));\n    const usable = new Set(choices.flatMap(cardsOf));\n    const suggestion = meldMoves[0];\n    if (tap === 'rummy_next') page = Math.min(page + 1, pages - 1);\n    if (tap === 'rummy_prev') page = Math.max(page - 1, 0);\n    if (tap === 'melds_next') table = Math.min(table + 1, tables - 1);\n    if (tap === 'melds_prev') table = Math.max(table - 1, 0);\n    if (tap === 'rummy_reset') picked = [];\n    if (tap === 'samba_suggest' && suggestion) {\n      picked = cardsOf(suggestion);\n      page = Math.floor(hand.indexOf(picked[0]) / HAND_PAGE_SIZE);\n    }\n    const pick = /^rummy_pick_(\\d+)$/.exec(tap ?? '');\n    if (pick && usable.has(Number(pick[1]))) {\n      const card = Number(pick[1]);\n      if (picked.includes(card)) picked = picked.filter(value => value !== card);\n      else if (meldMoves.some(move => [...picked, card].every(value => cardsOf(move).includes(value)))) {\n        picked = [...picked, card];\n      } else picked = [card];\n    }\n    const matching = choices.filter(move => {\n      const cards = cardsOf(move);\n      return cards.length && cards.length === picked.length && picked.every(card => cards.includes(card));\n    });\n    const append = matching.find(move => move.append);\n    if (append && (pick || tap === 'samba_suggest')) {\n      const row = rows.findIndex(entry => entry.player === seat && entry.number === append.append[0] + 1);\n      if (row >= 0) table = Math.floor(row / TABLE_PAGE_SIZE);\n    }\n\n    const cmds = new Map();\n    const label = (id, text, x, y, font_size = 17, color = '#fff1d6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: []});\n    const target = (id, text, x, y, width, height, move) => {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label: text,\n                          color: '#00000000', hit_area: {x: 0, y: 0, width, height}});\n      if (move) cmds.set(id, move);\n    };\n    const button = (id, text, move) => {\n      scene.controls.push({id, label: text, kind: 'button'});\n      if (move) cmds.set(id, move);\n    };\n    const card = (id, value, x, y, highlight) => {\n      const text = face(value);\n      if (highlight) piece('rim_' + id, highlight, x, y);\n      piece(id, /[♥♦]$/.test(text) ? 'red' : 'dark', x, y, text);\n    };\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : player.name;\n    });\n\n    const status = over ? (view.winners.length ? t('winners', {names: names[view.winners[0]]}) : t('tie')) :\n      active ? t('board_turn') : t('board_wait', {name: names[view.seat]});\n    label('status', status, 15, 10, 24);\n    const last = view.last;\n    if (last && last.count !== 0) {\n      label('last_move', t('samba_last_' + last.kind, {\n        name: names[last.seat], count: last.count, cards: last.cards?.map(face).join(' '), group: last.group,\n      }), 15, 42, 17, '#b6e5d2');\n    }\n    view.counts.forEach((count, index) => {\n      const turn = !over && index === view.seat;\n      const name = (turn ? '▶ ' : '') + names[index];\n      const score = over && view.scores ? view.scores[index] : view.table_points[index];\n      const x = 15 + (index % 2) * 222;\n      const y = 70 + Math.floor(index / 2) * 42;\n      label('name_' + index, name, x, y, 17, turn ? '#ffd588' : '#fff1d6');\n      label('score_' + index, t(over ? 'samba_final' : 'samba_seat', {count, score}),\n        x, y + 19, 15, '#b6e5d2');\n    });\n\n    const draw = choices.find(move => move.draw === 0);\n    const take = choices.find(move => move.draw === 1);\n    const drawText = t(view.stock_count ? 'stock' : 'samba_score', {count: Math.min(2, view.stock_count)});\n    const takeText = t('take');\n    if (draw) piece('stock_rim', 'gold', 48, 199);\n    piece('stock', 'stock_back', 48, 199, String(view.stock_count));\n    if (draw) target('samba_draw', drawText, 48, 199, 56, 66, draw);\n    if (view.top >= 0) card('discard_pile', view.top, 48, 280, take ? 'gold' : null);\n    else piece('discard_empty', 'empty', 48, 280, '–');\n    if (take) target('samba_take', takeText + ' · ' + face(view.top), 48, 280, 56, 66, take);\n    label('stock_caption', drawText, 86, 179, 15);\n    label('discard_caption', take ? takeText : t('samba_discard_pile'), 86, 254, 15);\n    if (draw) button('rummy_action_stock', drawText, draw);\n    if (take) button('rummy_action_take', takeText + ' · ' + face(view.top), take);\n\n    const pageText = (index, count) => count > 1 ? ' · ' + (index + 1) + '/' + count : '';\n    label('table', t('rummy_melds') + pageText(table, tables), 230, 157, 17, '#b6e5d2');\n    if (!rows.length) label('no_melds', '–', 230, 185, 17);\n    rows.slice(table * TABLE_PAGE_SIZE, (table + 1) * TABLE_PAGE_SIZE).forEach((row, index) => {\n      const faces = meldFaces(row.group);\n      const y = 184 + index * 35;\n      const highlighted = last?.seat === row.player && last?.group === row.number;\n      label('meld_owner_' + index, names[row.player] + ' · #' + row.number,\n        230, y, 14, highlighted ? '#ffd588' : '#b6e5d2');\n      const shown = faces.slice(0, 7).join(' ') + (faces.length > 7 ? ' +' + (faces.length - 7) : '');\n      label('meld_' + index, shown, 230, y + 15, 15);\n    });\n\n    if (over && view.end) label('phase', t('samba_end_' + view.end), 15, 327, 18, '#ffd588');\n    else if (active && view.phase === 1) {\n      const prompt = picked.length ? picked.map(face).join('  ') :\n        t(suggestion ? 'samba_meld_hint' : 'samba_discard_hint');\n      label('phase', prompt, 15, 327, 18, '#ffd588');\n    } else if (active) label('phase', t('samba_draw_hint'), 15, 327, 18, '#ffd588');\n    if (hand.length) label('hand', t('rummy_hand') + pageText(page, pages), 15, 354, 17, '#b6e5d2');\n    hand.slice(page * HAND_PAGE_SIZE, (page + 1) * HAND_PAGE_SIZE).forEach((value, index) => {\n      const x = 39 + (index % 7) * 62;\n      const y = 410 + Math.floor(index / 7) * 76;\n      const highlight = picked.includes(value) ? 'gold' : meldCards.has(value) ? 'mint' : null;\n      card('hand_' + value, value, x, y, highlight);\n      if (usable.has(value)) {\n        target('rummy_pick_' + value, t('rummy_select', {card: face(value)}), x, y, 56, 66);\n      }\n    });\n\n    matching.forEach((move, index) => {\n      let text;\n      if (move.append) text = t('append', {card: face(move.append[1]), number: move.append[0] + 1});\n      else if (move.cards) text = t('meld', {cards: meldFaces(move.cards).join(' ')});\n      else text = t('discard', {card: face(move.discard)});\n      button('rummy_action_' + index, text, move);\n    });\n    if (picked.length) button('rummy_reset', t('rummy_reset'));\n    else if (suggestion) button('samba_suggest', t('samba_suggest'));\n    if (page > 0) button('rummy_prev', t('rummy_hand_prev'));\n    if (page + 1 < pages) button('rummy_next', t('rummy_hand_next'));\n    if (table > 0) button('melds_prev', t('rummy_melds_prev'));\n    if (table + 1 < tables) button('melds_next', t('rummy_melds_next'));\n\n    const move = cmds.get(tap);\n    return {scene, local_state: {key, seat, picked, page, table}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-samba"
 }
