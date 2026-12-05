@@ -12025,6 +12025,13 @@ Experiment, Projects and Flag effects, and a 30-turn-per-player cap.
 [Rio Grande Games' Renaissance rules](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-Renaissance.pdf) ·
 [Base Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2nd.pdf)
 
+### Dominion: Renaissance v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/15caad5c-330c-400e-aed0-0091b887f74f/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-renaissance-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+match random stream.
+
 ### Would You Rather v2
 
 Export [pinned v1](https://buildplay.fun/games/9d194cfb-928d-4d05-9327-a8db5fc1bc82/versions/1)
