@@ -13527,3 +13527,22 @@ the round result with both scoring breakdowns and the settled points. A
 turn that captures two stacks credits the junk bonus for both stacks.
 [Pagat's scoring and capture rules](https://www.pagat.com/fishing/gostop.html) ·
 [National Folk Museum of Korea](https://folkency.nfm.go.kr/en/topic/detail/1648)
+
+
+### Mini Bulls and Cows v2
+
+Export [pinned v1](https://buildplay.fun/games/f919521f-7714-486e-b16b-7db87b26e2be/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the
+remaining presentation, `translations.json` without synthesized English,
+`rules.txt` from `game_logic_rules`, and `ui-instructions.txt` from
+`game_ui_rules`. Use `tutorial.json` from the `tutorial` object in the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/696fb339/games/declarative/mini_bulls_and_cows.json).
+Use sorted two-space UTF-8 JSON and one final LF in each file. Apply
+[the repair](mini-bulls-and-cows-v1.patch) with `patch -p1 --fuzz=0`.
+
+The shared-code variant supports 2–4 players and eight guesses per player.
+The board displays whose turn it is and offers a keypad with distinct digits,
+undo, and a Guess action that becomes available after the third digit.
+Public guesses are shown newest first with named bull and cow columns. The
+final screen shows the winner or draw and reveals the code.
+[Usborne's three-digit rules](https://usborne.com/media/usborne/activity_sheet/file/b/u/bull_and_cows_game_activity_sheet.pdf)
