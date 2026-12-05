@@ -77,9 +77,32 @@ def patchwork_event(ui, message, frame, move):
     return scene_event(ui, message, frame, move)
 
 
+def board_event(ui, message, frame, move):
+    """Follow the source and destination controls on the reviewed board."""
+    if isinstance(move, dict) and 'rotate' in move:
+        steps = (f"khet_piece_{move['rotate']}", 'rotate_left' if move['dir'] < 0 else 'rotate_right')
+    elif isinstance(move, dict) and 'from' in move and 'to' in move:
+        source, destination = move['from'], move['to']
+        current_ids = {event['id'] for event in offered_events(frame['scene'])}
+        steps = ((f'khet_piece_{source}', f'khet_target_{destination}')
+                 if f'khet_piece_{source}' in current_ids else (f'source_{source}', f'to_{destination}'))
+    else:
+        return scene_event(ui, message, frame, move)
+    selected = frame
+    for identifier in steps:
+        tap = {'type': 'tap', 'id': identifier}
+        if tap not in offered_events(selected['scene']):
+            return scene_event(ui, message, frame, move)
+        selected = ui.reduce({'type': 'ui_event', 'event': tap, 'state_changed': message},
+                             selected.get('local_state'))
+    return selected if selected.get('make_move') == move else scene_event(ui, message, frame, move)
+
+
 def generate_sessions(body):
     sessions = []
-    find_event = patchwork_event if body.name == 'Patchwork' else scene_event
+    find_event = {'Patchwork': patchwork_event, 'Khet': board_event, 'Petteia': board_event}.get(
+        body.name, scene_event,
+    )
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
         observation = None
         failure = None
