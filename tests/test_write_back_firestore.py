@@ -81,3 +81,21 @@ def test_rejects_an_operation_that_read_an_older_local_revision(ram_store):
                 concurrent_writer.submit(store.raw_put, ref, {"turn": 1}).result(timeout=5)
                 store.raw_put(ref, {"turn": 2})
     assert ref.get().to_dict() == {"turn": 1}
+
+
+def test_direct_reference_writes_roll_back_with_the_store_operation(ram_store):
+    store, cache, remote = ram_store
+    ref = store.ref("meta", "direct")
+    with pytest.raises(ValueError, match="roll back"):
+        with store.atomic():
+            ref.set({"state": "provisional"})
+            ref.set({"extra": True}, merge=True)
+            assert ref.get().to_dict() == {"state": "provisional", "extra": True}
+            raise ValueError("roll back")
+    assert not ref.get().exists
+    with store.atomic():
+        ref.set({"state": "accepted"})
+    assert ref.get().to_dict() == {"state": "accepted"}
+    remote.allow_commit.set()
+    cache.flush()
+    assert remote.docs[ref.path] == {"state": "accepted"}

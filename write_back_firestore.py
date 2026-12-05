@@ -20,6 +20,7 @@ from google.cloud import firestore
 from game_platform.read_cache import estimate_size
 
 logger = logging.getLogger(__name__)
+_MISS = object()
 
 
 @dataclass
@@ -43,6 +44,7 @@ class WriteBackFirestore:
         self._dirty = {}
         self._pending_bytes = 0
         self._active = set()
+        self._transactions = threading.local()
         self._flush_timeout = flush_timeout
         self._owner = ThreadPoolExecutor(max_workers=1, thread_name_prefix="firestore-cache")
         self._flush_queue = queue.SimpleQueue()
@@ -96,21 +98,44 @@ class WriteBackFirestore:
                     del self._dirty[path]
                     self._remember(path, value)
 
+    def _cached(self, path):
+        if path in self._dirty:
+            return self._dirty[path].writes[path][1]
+        if path in self._cache:
+            self._cache.move_to_end(path)
+            return self._cache[path][0]
+        return _MISS
+
     def _read(self, ref, kwargs):
         self._reap()
-        if ref.path in self._dirty:
-            return self._dirty[ref.path].writes[ref.path][1]
-        if ref.path in self._cache:
-            self._cache.move_to_end(ref.path)
-            return self._cache[ref.path][0]
-        value = ref.get(**kwargs).to_dict()
-        self._remember(ref.path, value)
+        value = self._cached(ref.path)
+        if value is _MISS:
+            value = ref.get(**kwargs).to_dict()
+            self._remember(ref.path, value)
         return value
 
     def _read_for(self, ref, transaction, kwargs):
         if transaction is not None:
+            if ref.path in transaction.writes:
+                return transaction.writes[ref.path][1]
             transaction.reads.add(ref.path)
         return self._read(ref, kwargs)
+
+    def _read_many(self, refs, transaction):
+        self._reap()
+        if transaction is not None:
+            transaction.reads.update(ref.path for ref in refs)
+        values = {ref.path: self._cached(ref.path) for ref in refs}
+        if transaction is not None:
+            values.update({path: data for path, (_, data) in transaction.writes.items() if path in values})
+        missing = {ref.path: ref.native for ref in refs if values[ref.path] is _MISS}
+        if missing:
+            fetched = {row.reference.path: row.to_dict()
+                       for row in self.native.get_all(list(missing.values()))}
+            for path in missing:
+                values[path] = fetched.get(path)
+                self._remember(path, values[path])
+        return [_Snapshot(ref, values[ref.path]) for ref in refs]
 
     def _publish(self, writes, transaction=None):
         if transaction is not None and transaction.changed:
@@ -161,7 +186,10 @@ class WriteBackFirestore:
         return _Transaction(self)
 
     def get_all(self, refs, transaction=None):
-        return [ref.get(transaction=transaction) for ref in refs]
+        return self._run(self._read_many, list(refs), self._current_transaction(transaction))
+
+    def _current_transaction(self, transaction=None):
+        return transaction if transaction is not None else getattr(self._transactions, "current", None)
 
     def flush(self):
         self._run(self._drain)
@@ -202,9 +230,19 @@ class _Document:
         return _Collection(self.cache, self.native.collection(name), f"{self.path}/{name}")
 
     def get(self, transaction=None, **kwargs):
+        transaction = self.cache._current_transaction(transaction)
         return _Snapshot(self, self.cache._run(self.cache._read_for, self.native, transaction, kwargs))
 
     def set(self, value, merge=False):
+        transaction = self.cache._current_transaction()
+        if transaction is not None:
+            if merge:
+                existing = self.get().to_dict() or {}
+                _merge(existing, value)
+                value = existing
+            transaction.set(self, value)
+            return
+
         def save():
             if merge:
                 existing = copy.deepcopy(self.cache._read(self.native, {}) or {})
@@ -214,6 +252,10 @@ class _Document:
         return self.cache._run(save)
 
     def delete(self):
+        transaction = self.cache._current_transaction()
+        if transaction is not None:
+            transaction.delete(self)
+            return
         return self.cache._run(self.cache._publish, {self.path: (self.native, None)})
 
 
@@ -253,6 +295,7 @@ class _Query:
         return _Query(self.cache, self.native.start_after(cursor), self.collection_path)
 
     def stream(self, transaction=None):
+        transaction = self.cache._current_transaction(transaction)
         return self.cache._run(self.cache._query, self.native, transaction, self.collection_path)
 
 
@@ -281,7 +324,12 @@ class _Transaction:
 
     def _begin(self, retry_id=None):
         self.cache._run(self.cache._active.add, self)
+        self.cache._transactions.current = self
         self.in_progress = True
+
+    @property
+    def has_direct_writes(self):
+        return bool(self.writes)
 
     def set(self, ref, value):
         self.writes[ref.path] = (ref.native, copy.deepcopy(value))
@@ -307,6 +355,7 @@ class _Transaction:
 
     def _clean_up(self):
         self.cache._run(self.cache._active.discard, self)
+        self.cache._transactions.current = None
         self.writes = {}
         self.creates.clear()
         self.reads.clear()

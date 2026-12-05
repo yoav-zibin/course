@@ -312,7 +312,7 @@ class QueryStore:
                     tx.create(ref, data)
                 else:
                     tx.set(ref, data)
-            if uow["writes"]:
+            if uow["writes"] or getattr(tx, "has_direct_writes", False):
                 tx._commit()
             else:
                 tx._rollback()
