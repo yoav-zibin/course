@@ -10505,6 +10505,19 @@ from other seats. An exhausted stock is replenished by shuffling the discard
 pile. See [Bicycle Cards](https://bicyclecards.com/how-to-play/spoons) and
 [Pagat](https://www.pagat.com/passing/pig.html#spoons) for tabletop rules.
 
+### Spoons v3
+
+Export [pinned v2](https://buildplay.fun/games/df474c8a-f7c8-4c6c-8f32-90c7d58b0e37/versions/2)
+as `server.js`, `ui.js`, `rules.txt`, `allowed_player_counts.json`, and
+`translations.json` without synthesized English. Use sorted two-space
+UTF-8 JSON with a final LF. Apply [the four-player repair](spoons-v2-four-players.patch)
+with `patch -p1 --fuzz=0`.
+
+The table supports three or four players. Each deal uses one fewer spoon
+than players, and the final player's pass goes to the discard pile.
+[Bicycle's rules](https://bicyclecards.com/how-to-play/spoons) describe the
+traditional variable-size table.
+
 ### Anagrams v3
 
 Export [pinned v2](https://buildplay.fun/games/803d10a8-be41-4d08-a70b-ea14c355fae3/versions/2)
