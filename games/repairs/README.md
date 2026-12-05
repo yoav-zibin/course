@@ -1732,6 +1732,13 @@ and the final scores. [Rio Grande Games’ Dominion rulebook](https://www.riogra
 and [Dark Ages rulebook](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-DarkAges.pdf)
 describe the tabletop game.
 
+### Dominion: Dark Ages v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/2dbee60c-cf14-4d97-a5d7-b475455ee65f/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-dark-ages-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+match-specific random stream, with the same cards and state schemas.
+
 ### Dominion: Adventures v2
 
 Export [version 1](https://buildplay.fun/games/ccc9d64a-91f6-4f35-ad19-c3f1a7f120d4/versions/1)
