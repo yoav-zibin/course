@@ -18,6 +18,16 @@ explains each revealed pair. BuildPlay keeps the first-to-two format and
 simultaneous reveal, with a draw after 15 rounds if neither player has won.
 [World Rock Paper Scissors Association](https://wrpsa.com/how-to-play)
 
+
+### Rock Paper Scissors v2
+
+Export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/58cef656-7b02-4952-b400-3d922f73bb10/versions/2)
+as `ui.js`. Apply [the repair](rock-paper-scissors-v2.patch) with
+`patch -p1 --fuzz=0` and restore the file to `declarative_ui.ui_code`.
+Revealed throws are display-only so the three throw buttons are the only
+game actions.
+
 ### Gift Trap v1
 
 Export [pinned v1](https://buildplay.fun/games/b949a0af-bdc3-4f6c-91de-e4383a9abc80/versions/1)
