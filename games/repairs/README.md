@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Tak v5
+
+Export the [pinned v4 package](https://buildplay.fun/games/11eadbfd-1a96-4881-b31a-4a684860dd32/versions/4).
+Use `server_code` as `server.js`, `declarative_ui.ui_code` as `ui.js`, and the
+remaining `declarative_ui` fields as `presentation.json`. Export the existing
+`unit_tests` as `unit-tests.json`, translations without synthesized English
+as `translations.json`, and the rules and UI instructions as `rules.txt` and
+`ui-instructions.txt`. Use sorted two-space UTF-8 JSON with LF endings and a
+final newline. Apply [the repair](tak-v4.patch) with `patch -p1 --fuzz=0`.
+
+BuildPlay retains two-player 5×5 play with 21 stones, one capstone per player,
+no komi, and a 250-move limit. Each player opens by placing the opponent's flat
+stone. Capstones contribute to roads and score zero in a flat-count finish.
+The board highlights legal moves, marks drafted drops and the last move,
+and displays the winning road or flat count at the finish.
+[Publisher rules](https://crabfragmentlabs.com/tak) ·
+[US Tak Association rules](https://ustak.org/play-beautiful-game-tak/)
+
 ### Medina v2
 
 Export [pinned v1](https://buildplay.fun/games/bbad2d78-c567-4b0a-9b35-41d481619d07/versions/1)
