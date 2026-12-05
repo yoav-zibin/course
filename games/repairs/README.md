@@ -12379,3 +12379,24 @@ to four players, automatic treasure, simplified Horse, Camel Train, and Way
 effects, and a 30-turn limit per player.
 [Rio Grande Games’ Menagerie rules](https://www.riograndegames.com/wp-content/uploads/2020/01/Dominion-Menagerie-Rules.pdf#page=1) ·
 [Base Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2nd.pdf)
+
+### Couch of Power v2
+
+Export [pinned v1](https://buildplay.fun/games/af159f4e-a6a7-4835-9fe0-f84f5bb62b4e/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_ui_rules`
+as `ui-instructions.txt`. Use `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/d2a5c20e4fc367dcd583155d1c9e41d6ba65f2ee/games/declarative/couch_of_power.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline. Apply
+[the repair](couch-of-power-v1.patch) with `patch -p1 --fuzz=0` and
+restore `ui.js` to `declarative_ui.ui_code` in the
+[authoring package](../declarative/couch_of_power.json).
+
+BuildPlay uses a two- to four-player card draft. Take one of eight seats
+each turn, add three points for each complete pair, and share the top
+score on a tie. Column letters identify pairs without relying on colour,
+and the board shows the active player, legal picks, the last claim, card
+owners and the score breakdown. The computer counts the full pair bonus
+when choosing a card. [Ultimate Camp Resource](https://ultimatecampresource.com/ice-breakers/name-games/four-on-the-couch/)
+and [Penn State’s printable instructions](https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/8/138840/files/2021/09/Four-on-the-Couch-Printable-Instructions.pdf#page=1)
+document the traditional names-and-seating game that shares the title.
