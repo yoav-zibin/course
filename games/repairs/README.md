@@ -13890,3 +13890,11 @@ action and final wealth.
 For v3, export `ui.js` from [pinned v2](https://buildplay.fun/games/670ba042-5a03-4459-b594-09fccd4c9804/versions/2)
 and apply [the v2 repair](acquire-v2.patch). Only the legal placement targets
 offer a tap action on the board and in the hand.
+
+### Jungle v13
+
+Export `declarative_ui.ui_code` from [Jungle v12](https://buildplay.fun/games/b2fd2252-182a-4946-b61f-e687acb2b825/versions/12) as `ui.js` and apply [the footer repair](jungle-v12-footer.patch). At game end the final move uses the terrain-legend row, leaving the winner and capture details on separate rows.
+
+### Dominion: Seaside v3
+
+Export `server_code` from [Dominion: Seaside v2](https://buildplay.fun/games/e9748f6a-df2a-4ba8-9694-d2ac733bf333/versions/2) as `server.js` and apply [the shuffle repair](dominion-seaside-v2-shuffle.patch). Opening hands and discard reshuffles use the match random stream, so rematches can deal different cards and a given seed still replays the same deal.
