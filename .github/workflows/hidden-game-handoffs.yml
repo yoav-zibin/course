@@ -1,6 +1,10 @@
 name: Hidden game handoff audit
 on:
   workflow_dispatch:
+    inputs:
+      shards:
+        description: Optional JSON list of shard numbers to retry
+        type: string
 
 permissions:
   contents: read
@@ -12,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        shard: ${{ fromJSON(inputs.shards || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}
     defaults:
       run:
         working-directory: game_platform

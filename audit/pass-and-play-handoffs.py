@@ -14,14 +14,14 @@ BASE = "https://buildplay.fun"
 
 
 def read(path):
-    for attempt in range(5):
+    for attempt in range(7):
         try:
             with urlopen(BASE + path, timeout=45) as response:
                 return json.load(response)
         except (URLError, TimeoutError):
-            if attempt == 4:
+            if attempt == 6:
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(min(35, 5 * 2 ** attempt))
 
 
 def hidden_games():
