@@ -13089,3 +13089,19 @@ The rules retain the Russian partnership game with permanent elimination on
 checkmate. BuildPlay's reconstruction keeps its documented wall, promotion
 and draw conventions. See [Ludii’s board and reconstruction](https://ludii.games/details.php?keyword=Russian+Fortress+Chess)
 and [Georgi Markov’s comparison with Petrov’s historical rules](https://www.academia.edu/82329604/The_role_of_the_dice_in_board_games_history).
+
+### Chinese Dominoes: Tien Gow v4
+
+Export [pinned v3](https://buildplay.fun/games/4aa8b9c1-c484-49c2-b3c8-10daf806e7b7/versions/3)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use LF endings with one
+trailing newline and sorted two-space UTF-8 JSON. Apply
+[the repair](tien-gow-v3.patch) with `patch -p1 --fuzz=0`. The complete
+[authoring package](../declarative/tien_gow.json) retains the other fields.
+
+The board highlights legal lead continuations and face-up replies, prompts for
+the required count, and marks the active seat and winning tiles. The final trick
+and its settlement remain visible through the next deal until the new lead.
+The four-hand BuildPlay variant keeps Gee Joon, final-singleton forfeits, banker
+doubling, and its existing bonuses. See [Pagat's Tien Gow rules](https://www.pagat.com/domino/trick/tiengow.html)
+and the [Online Domino Games rules](https://www.onlinedominogames.com/tien-gow).
