@@ -6086,6 +6086,25 @@ are passive. Legal plays dispatch directly from the visible card.
 
 [vint-v2]: https://buildplay.fun/games/52ad8dbd-6acf-4dd7-ae21-a4eceec98c8c/versions/2
 
+### Lost Cities (Single Round) v2
+
+Export the reducer and rules from [pinned v1](https://buildplay.fun/games/ffd96f36-90fb-4ef4-87db-1d8f75e6a409/versions/1)
+as `ui.js` and `server.js`, the remaining board specification as
+`presentation.json`, and the seven authored locales as `translations.json`.
+Use sorted two-space UTF-8 JSON and one final newline for each file. Apply
+[the repair](lost-cities-single-round-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the authored board with
+`python3 tools/build_archived_expeditions.py lost_cities_single_round`.
+
+The board highlights the matching legal route and discard pile, then the
+available draws. It names the acting player and shows the last action, both
+scores and the reason the round ended. The rules expose only the top of
+each discard pile while retaining the full stacks for future draws.
+BuildPlay keeps its five colors, single round, number cards, flat expedition
+cost and 128-turn limit. The
+[Thames & Kosmos manual](https://cdn.shopify.com/s/files/1/0104/6331/3977/files/691821_LC_Card_Game.pdf?v=1780594003#page=3)
+documents the base game's play, draw and discard visibility rules.
+
 ### 3 Minute Chess v2
 
 Export [pinned v1][three-minute-chess-v1] as `server.js`, `ui.js`,

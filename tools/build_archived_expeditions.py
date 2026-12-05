@@ -36,9 +36,43 @@ def lost_cities_board(strings, color, field):
     }
 
 
+def single_round_board(strings):
+    width, height = 480, 438
+    types = {name: tile(49, 48, fill, 25) for name, fill in COLORS.items()}
+    types.update({f"route_{name}": tile(68, 50, fill, 16) for name, fill in COLORS.items()})
+    types.update({f"rank_{name}": tile(14, 14, fill, 14) for name, fill in COLORS.items()})
+    types.update({
+        "hand_hint": tile(53, 52, "#e3eddf", 18),
+        "card_hint": tile(59, 54, "#93e1ae", 18),
+        "selected": tile(57, 56, "#ffd279", 18),
+        "route_hint": tile(74, 56, "#93e1ae", 18),
+        "empty": {**tile(49, 48, "#445b52", 24), "text_color": "#ecf1e7"},
+        "deck": {**tile(49, 48, "#2b4267", 24), "text_color": "#ecf1e7"},
+        "blocked": {**tile(17, 17, "#813932", 16, "circle"), "text_color": "#fff3da"},
+    })
+    source = (PACKAGES / "lost_cities_single_round_ui.js").read_text(encoding="utf-8")
+    return {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#20342d", "line_color": "#20342d"},
+            {"id": "table", "kind": "zone", "x": 5, "y": 168, "width": 470, "height": 97,
+             "color": "#374d41", "line_color": "#849d8d"},
+        ],
+        "piece_types": types, "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(package, kind, source):
     color, field, height = GAMES[kind]
     strings = package["declarative_ui"]["strings"]
+    if kind == "lost_cities_single_round":
+        additions = json.loads((PACKAGES / "lost_cities_single_round_strings.json").read_text(encoding="utf-8"))
+        for locale, translated in package["translations"].items():
+            translated["client_strings"].update(additions[locale])
+        return single_round_board({**strings, **additions["en"]})
     if kind == "lost_cities":
         return lost_cities_board(strings, color, field)
     types = {name: tile(53, 62, value, 25) for name, value in COLORS.items()}
