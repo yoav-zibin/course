@@ -4495,6 +4495,12 @@ generates the server-code edit, verifies its version, and submits it through
 the browser audit and PATCH API. Poker reports completion without naming a
 match winner.
 
+For Splendor v4, export `server_code` from
+[pinned v3](https://buildplay.fun/games/56db43a3-4ec6-4707-aa76-cdc53c46cf5f/versions/3)
+as `server.js` and apply [the outcome repair](splendor-v3-outcome.patch)
+with `patch -p1 --fuzz=0`. The terminal response reports a win, draw, or
+solo defeat using the existing standings and tiebreaker.
+
 | Game | Base version | Game ID |
 | --- | --- | --- |
 | Beat the Landlord | 5 | `096152e8-296d-49cc-b662-23a006f7c2ce` |
