@@ -1,6 +1,6 @@
 {
   "name": "Hexagonal Chess",
-  "description": "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.",
+  "description": "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.",
   "language": "en",
   "allowed_player_counts": [
     2
@@ -9,11 +9,11 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. On the hex board, rooks slide along the six straight lines through a cell's edges, bishops along the six diagonals (staying on their colour), and queens both. Knights leap in the hex pattern and kings step one cell in any of the twelve directions. Pawns step straight up their file, capture one step diagonally forward, may step two cells from their starting cells, and promote on the far edge; there is no castling and no en passant in this implementation. If 200 half-moves pass with no winner, the match is a draw.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "rules": "White moves first. Rooks slide through cell edges, bishops through corners, and queens can do both. Knights leap and kings can move one step in any of the twelve directions. Pawns advance along their file and capture one step along a forward bishop diagonal. A pawn on any of its side’s starting pawn cells can advance two cells if both are empty. A pawn promotes to a queen, rook, bishop or knight on the last cell of its file, including on a capture. There is no castling or en passant. You must protect your king. Checkmate wins. Stalemate, bare kings or 200 half-moves result in a draw.",
+  "ui_instructions": "Select a marked piece, then a highlighted hex. A dot marks an empty destination and a ring marks a capture. If a pawn promotes, choose its new piece.",
   "tutorial": {
-    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.</p>",
-    "text": "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares."
+    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.</p>",
+    "text": "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops."
   },
   "images": [
     {
@@ -186,7 +186,12 @@
           "over": false,
           "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 89,
+            "to": 78,
+            "promo": ""
+          }
         },
         "expected_turn": [
           "u2"
@@ -458,7 +463,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": false,
+          "last_move": {
+            "from": 89,
+            "to": 78,
+            "promo": ""
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -727,7 +738,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": false,
+          "last_move": {
+            "from": 89,
+            "to": 78,
+            "promo": ""
+          }
         },
         "images": [
           {
@@ -1153,7 +1170,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": false
         },
         "view_of_other": {
           "board": [
@@ -1422,7 +1440,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": false
         }
       },
       {
@@ -1576,7 +1595,12 @@
           "over": false,
           "plies": 21,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 60,
+            "to": 50,
+            "promo": ""
+          }
         },
         "expected_turn": [
           "u2"
@@ -1728,7 +1752,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": false,
+          "last_move": {
+            "from": 60,
+            "to": 50,
+            "promo": ""
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1877,7 +1907,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": false,
+          "last_move": {
+            "from": 60,
+            "to": 50,
+            "promo": ""
+          }
         },
         "images": [
           {
@@ -2393,7 +2429,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": false
         },
         "view_of_other": {
           "board": [
@@ -2752,7 +2789,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": false
         }
       },
       {
@@ -2910,7 +2948,12 @@
           "over": true,
           "plies": 48,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "last_move": {
+            "from": 38,
+            "to": 27,
+            "promo": ""
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -3044,7 +3087,13 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": true,
+          "last_move": {
+            "from": 38,
+            "to": 27,
+            "promo": ""
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -3177,7 +3226,13 @@
           "seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": true,
+          "last_move": {
+            "from": 38,
+            "to": 27,
+            "promo": ""
+          }
         },
         "images": [
           {
@@ -3650,11 +3705,6 @@
             {
               "from": 38,
               "promo": "",
-              "to": 5
-            },
-            {
-              "from": 38,
-              "promo": "",
               "to": 37
             },
             {
@@ -3758,7 +3808,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": false
         },
         "view_of_other": {
           "board": [
@@ -4074,11 +4125,6 @@
             {
               "from": 38,
               "promo": "",
-              "to": 5
-            },
-            {
-              "from": 38,
-              "promo": "",
               "to": 37
             },
             {
@@ -4182,7 +4228,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": false
         },
         "expected_outcome": {
           "kind": "win",
@@ -4346,7 +4393,12 @@
           "over": true,
           "plies": 200,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 89,
+            "to": 78,
+            "promo": ""
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -4480,7 +4532,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": false,
+          "last_move": {
+            "from": 89,
+            "to": 78,
+            "promo": ""
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -4613,7 +4671,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": false,
+          "last_move": {
+            "from": 89,
+            "to": 78,
+            "promo": ""
+          }
         },
         "images": [
           {
@@ -5039,7 +5103,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "in_check": false
         },
         "view_of_other": {
           "board": [
@@ -5308,7 +5373,8 @@
           "seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "in_check": false
         },
         "expected_outcome": {
           "kind": "draw"
@@ -5389,6 +5455,37 @@
           "type": [
             "integer",
             "null"
+          ]
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 120,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "R",
+                "B",
+                "N"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 120,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "promo"
           ]
         }
       },
@@ -5491,6 +5588,40 @@
           "maximum": 9,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 120,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "R",
+                "B",
+                "N"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 120,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "promo"
+          ]
+        },
+        "in_check": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -5502,18 +5633,19 @@
         "over",
         "draw",
         "plies_left",
-        "options"
+        "options",
+        "in_check"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst BUDGET = 200;\nconst ORTHO = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]], DIAG = [[1,1],[2,-1],[1,-2],[-1,-1],[-2,1],[-1,2]], LEAPS = [[2,1],[3,-1],[3,-2],[2,-3],[1,-3],[-1,-2],[-2,-1],[-3,1],[-3,2],[-2,3],[-1,3],[1,2]];\nconst HOME0 = [89, 90, 91, 92, 93, 102, 103, 104, 105], HOME1 = [15, 16, 17, 18, 27, 28, 29, 30, 31];\nconst START = [\"#\", \"#\", \"#\", \"#\", \"#\", \"r\", \"q\", \"k\", \"b\", \"n\", \"r\", \"#\", \"#\", \"#\", \"#\", \"p\", \"p\", \"p\", \"p\", \"b\", \"b\", \"n\", \"#\", \"#\", \"#\", \".\", \".\", \"p\", \"p\", \"p\", \"p\", \"p\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \"P\", \"P\", \"P\", \"P\", \"P\", \".\", \".\", \"#\", \"#\", \"#\", \"N\", \"B\", \"B\", \"P\", \"P\", \"P\", \"P\", \"#\", \"#\", \"#\", \"#\", \"R\", \"N\", \"B\", \"K\", \"Q\", \"R\", \"#\", \"#\", \"#\", \"#\", \"#\"];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0 };\nfunction qr(i) { return [ (i % 11) - 5, ((i / 11) | 0) - 5 ]; }\nfunction idx(q, r) { return (r + 5) * 11 + (q + 5); }\nfunction valid(q, r) { return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= 5; }\nfunction seatOf(p) { return (p === \".\" || p === \"#\") ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction kingSq(board, seat) { return board.indexOf(seat === 0 ? \"K\" : \"k\"); }\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\nfunction attacked(board, sq, by) {\n  const [q, r] = qr(sq);\n  for (const [group, types] of [[ORTHO, \"RQ\"], [DIAG, \"BQ\"]]) {\n    for (const [dq, dr] of group) {\n      let qq = q + dq, rr = r + dr;\n      while (valid(qq, rr)) {\n        const p = board[idx(qq, rr)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        qq += dq; rr += dr;\n      }\n    }\n  }\n  for (const [dq, dr] of LEAPS) {\n    const qq = q + dq, rr = r + dr;\n    if (valid(qq, rr) && board[idx(qq, rr)] === (by === 0 ? \"N\" : \"n\")) return true;\n  }\n  for (const [dq, dr] of ORTHO.concat(DIAG)) {\n    const qq = q + dq, rr = r + dr;\n    if (valid(qq, rr) && board[idx(qq, rr)] === (by === 0 ? \"K\" : \"k\")) return true;\n  }\n  const caps = by === 0 ? [[1, 1], [-1, 2]] : [[-1, -1], [1, -2]];\n  for (const [dq, dr] of caps) {\n    const qq = q + dq, rr = r + dr;\n    if (valid(qq, rr) && board[idx(qq, rr)] === (by === 0 ? \"P\" : \"p\")) return true;\n  }\n  return false;\n}\nfunction pseudoMoves(board, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < 121; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p);\n    const [q, r] = qr(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? -1 : 1;\n      const last = seat === 0 ? -5 : 5;\n      const home = seat === 0 ? HOME0 : HOME1;\n      const j1 = idx(q, r + dir);\n      if (valid(q, r + dir) && board[j1] === \".\") {\n        if (r + dir === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\"]) push(i, j1, pr); }\n        else push(i, j1);\n        const j2 = idx(q, r + 2 * dir);\n        if (home.includes(i) && valid(q, r + 2 * dir) && board[j2] === \".\") push(i, j2);\n      }\n      const capDirs = seat === 0 ? [[-1, -1], [1, -2]] : [[1, 1], [-1, 2]];\n      for (const [dq, dr] of capDirs) {\n        const qq = q + dq, rr = r + dr;\n        if (!valid(qq, rr)) continue;\n        const j = idx(qq, rr);\n        if (seatOf(board[j]) === enemy) {\n          if (rr === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\"]) push(i, j, pr); }\n          else push(i, j);\n        }\n      }\n    } else if (t === \"N\" || t === \"K\") {\n      const steps = t === \"N\" ? LEAPS : ORTHO.concat(DIAG);\n      for (const [dq, dr] of steps) {\n        const qq = q + dq, rr = r + dr;\n        if (!valid(qq, rr)) continue;\n        const j = idx(qq, rr);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n    } else {\n      const groups = [];\n      if (t === \"B\" || t === \"Q\") groups.push(DIAG);\n      if (t === \"R\" || t === \"Q\") groups.push(ORTHO);\n      for (const group of groups) {\n        for (const [dq, dr] of group) {\n          let qq = q + dq, rr = r + dr;\n          while (valid(qq, rr)) {\n            const j = idx(qq, rr);\n            const target = board[j];\n            if (target === \".\") push(i, j);\n            else { if (seatOf(target) === enemy) push(i, j); break; }\n            qq += dq; rr += dr;\n          }\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction applyOn(board, seat, move) {\n  const b = board.slice();\n  const piece = b[move.from];\n  b[move.from] = \".\";\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return b;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  return pseudoMoves(state.board, seat).filter((m) => {\n    const nb = applyOn(state.board, seat, m);\n    const k = kingSq(nb, seat);\n    return k >= 0 && !attacked(nb, k, 1 - seat);\n  });\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const nb = applyOn(state.board, seat, found);\n    const opp = 1 - seat;\n    const plies = state.plies + 1;\n    const next = { board: nb, seat: opp, winner: null, over: false, draw: false, plies };\n    if (legalMoves(next).length === 0) {\n      next.over = true;\n      const k = kingSq(nb, opp);\n      if (k >= 0 && attacked(nb, k, seat)) {\n        next.winner = seat;\n        return { state: next, turn: null, payouts: settle(playerId, ctx) };\n      }\n      next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    let total = 0;\n    for (const p of nb) if (p !== \".\" && p !== \"#\") total++;\n    if (total === 2 || plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[opp].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const nb = applyOn(state.board, seat, m);\n      const score = (material(nb, seat) - material(nb, 1 - seat)) * 2 + (hashStr(JSON.stringify(nb) + \"|\" + playerId) % 13);\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst BUDGET = 200;\nconst ORTHO = [[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]], DIAG = [[1,1],[2,-1],[1,-2],[-1,-1],[-2,1],[-1,2]], LEAPS = [[2,1],[3,-1],[3,-2],[2,-3],[1,-3],[-1,-2],[-2,-1],[-3,1],[-3,2],[-2,3],[-1,3],[1,2]];\nconst HOME0 = [89, 90, 91, 92, 93, 102, 103, 104, 105], HOME1 = [15, 16, 17, 18, 27, 28, 29, 30, 31];\nconst START = [\"#\", \"#\", \"#\", \"#\", \"#\", \"r\", \"q\", \"k\", \"b\", \"n\", \"r\", \"#\", \"#\", \"#\", \"#\", \"p\", \"p\", \"p\", \"p\", \"b\", \"b\", \"n\", \"#\", \"#\", \"#\", \".\", \".\", \"p\", \"p\", \"p\", \"p\", \"p\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \"P\", \"P\", \"P\", \"P\", \"P\", \".\", \".\", \"#\", \"#\", \"#\", \"N\", \"B\", \"B\", \"P\", \"P\", \"P\", \"P\", \"#\", \"#\", \"#\", \"#\", \"R\", \"N\", \"B\", \"K\", \"Q\", \"R\", \"#\", \"#\", \"#\", \"#\", \"#\"];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0 };\nfunction qr(i) { return [ (i % 11) - 5, ((i / 11) | 0) - 5 ]; }\nfunction idx(q, r) { return (r + 5) * 11 + (q + 5); }\nfunction valid(q, r) { return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= 5; }\nfunction seatOf(p) { return (p === \".\" || p === \"#\") ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction kingSq(board, seat) { return board.indexOf(seat === 0 ? \"K\" : \"k\"); }\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\nfunction attacked(board, sq, by) {\n  const [q, r] = qr(sq);\n  for (const [group, types] of [[ORTHO, \"RQ\"], [DIAG, \"BQ\"]]) {\n    for (const [dq, dr] of group) {\n      let qq = q + dq, rr = r + dr;\n      while (valid(qq, rr)) {\n        const p = board[idx(qq, rr)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        qq += dq; rr += dr;\n      }\n    }\n  }\n  for (const [dq, dr] of LEAPS) {\n    const qq = q + dq, rr = r + dr;\n    if (valid(qq, rr) && board[idx(qq, rr)] === (by === 0 ? \"N\" : \"n\")) return true;\n  }\n  for (const [dq, dr] of ORTHO.concat(DIAG)) {\n    const qq = q + dq, rr = r + dr;\n    if (valid(qq, rr) && board[idx(qq, rr)] === (by === 0 ? \"K\" : \"k\")) return true;\n  }\n  const caps = by === 0 ? [[1, 1], [-1, 2]] : [[-1, -1], [1, -2]];\n  for (const [dq, dr] of caps) {\n    const qq = q + dq, rr = r + dr;\n    if (valid(qq, rr) && board[idx(qq, rr)] === (by === 0 ? \"P\" : \"p\")) return true;\n  }\n  return false;\n}\nfunction pseudoMoves(board, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < 121; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p);\n    const [q, r] = qr(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? -1 : 1;\n      const home = seat === 0 ? HOME0 : HOME1;\n      const pushPawn = (qq, rr) => {\n        const to = idx(qq, rr);\n        if (valid(qq, rr + dir)) push(i, to);\n        else for (const promo of [\"Q\", \"R\", \"B\", \"N\"]) push(i, to, promo);\n      };\n      const j1 = idx(q, r + dir);\n      if (valid(q, r + dir) && board[j1] === \".\") {\n        pushPawn(q, r + dir);\n        const j2 = idx(q, r + 2 * dir);\n        if (home.includes(i) && valid(q, r + 2 * dir) && board[j2] === \".\") pushPawn(q, r + 2 * dir);\n      }\n      const capDirs = seat === 0 ? [[-1, -1], [1, -2]] : [[1, 1], [-1, 2]];\n      for (const [dq, dr] of capDirs) {\n        const qq = q + dq, rr = r + dr;\n        if (!valid(qq, rr)) continue;\n        const j = idx(qq, rr);\n        if (seatOf(board[j]) === enemy) pushPawn(qq, rr);\n      }\n    } else if (t === \"N\" || t === \"K\") {\n      const steps = t === \"N\" ? LEAPS : ORTHO.concat(DIAG);\n      for (const [dq, dr] of steps) {\n        const qq = q + dq, rr = r + dr;\n        if (!valid(qq, rr)) continue;\n        const j = idx(qq, rr);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n    } else {\n      const groups = [];\n      if (t === \"B\" || t === \"Q\") groups.push(DIAG);\n      if (t === \"R\" || t === \"Q\") groups.push(ORTHO);\n      for (const group of groups) {\n        for (const [dq, dr] of group) {\n          let qq = q + dq, rr = r + dr;\n          while (valid(qq, rr)) {\n            const j = idx(qq, rr);\n            const target = board[j];\n            if (target === \".\") push(i, j);\n            else { if (seatOf(target) === enemy) push(i, j); break; }\n            qq += dq; rr += dr;\n          }\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction applyOn(board, seat, move) {\n  const b = board.slice();\n  const piece = b[move.from];\n  b[move.from] = \".\";\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return b;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  return pseudoMoves(state.board, seat).filter((m) => {\n    if (typeOf(state.board[m.to]) === \"K\") return false;\n    const nb = applyOn(state.board, seat, m);\n    const k = kingSq(nb, seat);\n    return k >= 0 && !attacked(nb, k, 1 - seat);\n  });\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const nb = applyOn(state.board, seat, found);\n    const opp = 1 - seat;\n    const plies = state.plies + 1;\n    const next = { board: nb, seat: opp, winner: null, over: false, draw: false, plies, last_move: found };\n    if (legalMoves(next).length === 0) {\n      next.over = true;\n      const k = kingSq(nb, opp);\n      if (k >= 0 && attacked(nb, k, seat)) {\n        next.winner = seat;\n        return { state: next, turn: null, payouts: settle(playerId, ctx) };\n      }\n      next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    let total = 0;\n    for (const p of nb) if (p !== \".\" && p !== \"#\") total++;\n    if (total === 2 || plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[opp].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const nb = applyOn(state.board, seat, m);\n      const score = (material(nb, seat) - material(nb, 1 - seat)) * 2 + (hashStr(JSON.stringify(nb) + \"|\" + playerId) % 13);\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const king = kingSq(state.board, state.seat);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n      in_check: king >= 0 && attacked(state.board, king, 1 - state.seat),\n      ...(state.last_move ? {last_move: state.last_move} : {}),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 598,
-      "height": 701,
+      "height": 617,
       "camera_controls": true
     },
     "boards": [
@@ -5523,106 +5655,92 @@
         "x": 0,
         "y": 0,
         "width": 598,
-        "height": 701,
+        "height": 617,
         "color": "#26313b",
         "line_color": "#26313b"
       },
       {
         "id": "board_0",
         "kind": "free",
-        "x": 25,
-        "y": 95,
+        "x": 24,
+        "y": 116,
         "width": 550,
-        "height": 550,
+        "height": 491,
         "color": "#26313b",
         "line_color": "#26313b"
       }
     ],
     "piece_types": {
       "selected": {
-        "shape": "rect",
-        "width": 48,
-        "height": 48,
-        "color": "#f2ce76",
-        "font_size": 28,
-        "text_color": "#231f27"
+        "shape": "hex",
+        "width": 54,
+        "height": 54,
+        "color": "#fff1b7",
+        "border_color": "#503621"
       },
       "hint": {
         "shape": "circle",
-        "width": 36.0,
-        "height": 36.0,
-        "color": "#adcab8",
-        "font_size": 21,
-        "text_color": "#231f27"
-      },
-      "void": {
-        "shape": "rect",
-        "width": 50,
-        "height": 50,
-        "color": "#26313b",
-        "font_size": 30,
-        "text_color": "#231f27"
-      },
-      "light_man": {
-        "shape": "circle",
-        "width": 36.5,
-        "height": 36.5,
-        "color": "#f7dba2",
-        "font_size": 22,
-        "text_color": "#3d2d2e"
-      },
-      "dark_man": {
-        "shape": "circle",
-        "width": 36.5,
-        "height": 36.5,
-        "color": "#352e42",
-        "font_size": 22,
-        "text_color": "#f7e1ad"
-      },
-      "white_fairy": {
-        "shape": "circle",
-        "width": 36.0,
-        "height": 36.0,
-        "color": "#f5e8c8",
-        "font_size": 21,
-        "text_color": "#292b35"
-      },
-      "black_fairy": {
-        "shape": "circle",
-        "width": 36.0,
-        "height": 36.0,
-        "color": "#2d3042",
-        "font_size": 21,
-        "text_color": "#f8e3b2"
+        "width": 15,
+        "height": 15,
+        "color": "#fff1b7",
+        "border_color": "#383127"
       },
       "chess_piece": {
         "shape": "image",
-        "width": 46.0,
-        "height": 46.0
+        "width": 37,
+        "height": 37
       },
       "surface_0": {
         "shape": "hex",
-        "width": 50,
-        "height": 50,
+        "width": 57.73502691896258,
+        "height": 57.73502691896258,
         "color": "#d6c2a0",
         "font_size": 30,
         "text_color": "#231f27"
       },
       "surface_1": {
         "shape": "hex",
-        "width": 50,
-        "height": 50,
+        "width": 57.73502691896258,
+        "height": 57.73502691896258,
         "color": "#637872",
         "font_size": 30,
         "text_color": "#231f27"
       },
       "surface_2": {
         "shape": "hex",
-        "width": 50,
-        "height": 50,
+        "width": 57.73502691896258,
+        "height": 57.73502691896258,
         "color": "#9a715f",
         "font_size": 30,
         "text_color": "#231f27"
+      },
+      "capture": {
+        "shape": "circle",
+        "width": 45,
+        "height": 45,
+        "color": "#00000000",
+        "border_color": "#fff1b7"
+      },
+      "origin": {
+        "shape": "hex",
+        "width": 49,
+        "height": 49,
+        "color": "#00000000",
+        "border_color": "#162d35"
+      },
+      "last_move": {
+        "shape": "hex",
+        "width": 54,
+        "height": 54,
+        "color": "#b2d9e3",
+        "border_color": "#267188"
+      },
+      "checked": {
+        "shape": "hex",
+        "width": 54,
+        "height": 54,
+        "color": "#ffbdab",
+        "border_color": "#8a2e23"
       }
     },
     "assets": {
@@ -5704,19 +5822,28 @@
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_the_game_is_over": "the game is over",
       "title": "Hexagonal Chess",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
       "board_draw": "Draw",
       "board_finished": "Game over",
       "chess_origin": "Select piece on {square}",
       "chess_destination": "Move to {square}",
-      "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
+      "chess_reset": "Clear selection",
+      "white": "White",
+      "black": "Black",
+      "your_turn": "Your turn · {color}",
+      "color_turn": "{color} to move",
+      "color_wins": "{color} wins",
+      "check": "Check",
+      "checkmate": "Checkmate",
+      "choose_piece": "Select a marked piece",
+      "choose_destination": "Choose a highlighted hex",
+      "choose_promotion": "Choose a promotion piece",
+      "capture_on": "Capture on {square}",
+      "queen": "Queen",
+      "rook": "Rook",
+      "bishop": "Bishop",
+      "knight": "Knight"
     },
-    "ui_code": "const BOARD = {\"mode\": \"letters\", \"columns\": 11, \"rows\": 11, \"unit\": 50, \"reverseRanks\": true, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 701, \"geometry\": \"hex\"};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Hexagonal Chess\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    const local = {count: state.move_count, seat, board: 0, path: [],\n      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (BOARD.drawControls && event === 'offer_draw') {\n      local.offer = !local.offer;\n    } else if (BOARD.drawControls && event === 'confirm_resign') {\n      local.resign = !local.resign;\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => {\n      if (geometry === 'ring') {\n        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);\n        const radius = 93 + 45 * (point % 4);\n        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};\n      }\n      const row = Math.floor(point / columns);\n      if (geometry === 'hex') {\n        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,\n          y: (1 + (rows - 1 - row) * 0.85) * unit};\n      }\n      return {x: (point % columns + 0.5) * unit,\n        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};\n    };\n    const coordinate = point => geometry === 'ring' ? `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}` :\n      String.fromCharCode(97 + point % columns) +\n        (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const rawBoard = boards[boardIndex] || [];\n      const boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; !geometry && col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; !geometry && row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        if (geometry && value === '#') continue;\n        const pos = position(point);\n        if (geometry) {\n          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :\n            (point + Math.floor(point / 4)) % 2;\n          piece(`surface_${point}`, 'surface_' + tone, board, pos);\n        }\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.' && value !== '_') {\n          if (mode === 'tower') {\n            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,\n              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});\n          } else if (mode === 'runners') {\n            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);\n          } else if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (typeof move.promote === 'string' ? move.promote :\n          move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    if (active && BOARD.drawControls) {\n      const drawActions = [];\n      const variant = BOARD.drawControls;\n      const type = (type, action) => variant === 'three' ? {action} : {type};\n      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;\n      if (variant === 'three') {\n        for (const claim of view.claims) {\n          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;\n          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);\n        }\n      } else {\n        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);\n        for (const entry of view.claim_moves) {\n          const move = variant === 'embassy' ? view.moves[entry] : entry;\n          if (!move) continue;\n          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};\n          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;\n          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);\n        }\n      }\n      const plies = view.ply ?? 300 - view.plies_left;\n      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {\n        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);\n      }\n      if (local.resign) {\n        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);\n        control('confirm_resign', text('chess_reset'));\n      } else control('confirm_resign', text('resign'));\n      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));\n      drawActions.forEach(([label, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, label);\n        if (event === id) makeMove = move;\n      });\n      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {\n        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_destination\": \"Move to {square}\", \"chess_origin\": \"Select piece on {square}\", \"chess_reset\": \"Clear selection\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Hexagonal Chess\", \"white\": \"White\", \"black\": \"Black\", \"your_turn\": \"Your turn · {color}\", \"color_turn\": \"{color} to move\", \"color_wins\": \"{color} wins\", \"check\": \"Check\", \"checkmate\": \"Checkmate\", \"choose_piece\": \"Select a marked piece\", \"choose_destination\": \"Choose a highlighted hex\", \"choose_promotion\": \"Choose a promotion piece\", \"capture_on\": \"Capture on {square}\", \"queen\": \"Queen\", \"rook\": \"Rook\", \"bishop\": \"Bishop\", \"knight\": \"Knight\"};\nconst BOARD = 'board_0';\nconst SIZE = 11;\nconst STEP = 50;\nconst HEX_HEIGHT = 2 * STEP / Math.sqrt(3);\nconst PROMOTION = {Q: 'queen', R: 'rook', B: 'bishop', N: 'knight'};\n\nfunction position(point) {\n  const row = Math.floor(point / SIZE);\n  return {\n    x: (0.5 + point % SIZE + (row - 5) / 2) * STEP,\n    y: HEX_HEIGHT / 2 + row * HEX_HEIGHT * 0.75\n  };\n}\n\nfunction coordinate(point) {\n  const file = point % SIZE;\n  const row = Math.floor(point / SIZE);\n  return 'abcdefghikl'[file] + (SIZE - row - Math.max(0, file - 5));\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && seat === turn && turn !== undefined;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || []) : [];\n    const origins = new Set(moves.map(move => move.from));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    let from = current && origins.has(previous.from) ? previous.from : null;\n    let to = from !== null && moves.some(move => move.from === from && move.to === previous.to) ? previous.to : null;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const target = /^(from|to)_0_(\\d+)$/.exec(event);\n    let makeMove;\n    if (target) {\n      const point = Number(target[2]);\n      if (target[1] === 'from' && to === null && origins.has(point)) {\n        from = from === point ? null : point;\n      } else if (target[1] === 'to' && to === null && from !== null) {\n        const choices = moves.filter(move => move.from === from && move.to === point);\n        if (choices.length === 1) makeMove = choices[0];\n        else if (choices.length > 1) to = point;\n      }\n    } else if (event === 'reset') {\n      from = null;\n      to = null;\n    } else if (event.startsWith('promote_') && to !== null) {\n      makeMove = moves.find(move => move.from === from && move.to === to && move.promo === event.slice(8));\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, y, font_size, color = '#fff5dd') =>\n      scene.labels.push({id, text: value, x: 24, y, font_size, color});\n    const piece = (id, type, cell, extra = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position: position(cell), actions: [], ...extra});\n    const control = (id, name) => scene.controls.push({id, label: name, kind: 'button'});\n    const color = player => text(player === 0 ? 'white' : 'black');\n\n    if (state.status === 'over' || view.over) {\n      if (view.winner === 0 || view.winner === 1) {\n        label('status', text('color_wins', {color: color(view.winner)}), 17, 29);\n        if (view.in_check) label('instruction', text('checkmate'), 55, 23);\n      } else {\n        label('status', text(view.draw ? 'board_draw' : 'board_finished'), 17, 29);\n      }\n    } else if (turn !== undefined) {\n      label('status', text(active ? 'your_turn' : 'color_turn', {color: color(turn)}), 17, 29);\n      if (view.in_check) label('check', text('check'), 55, 23, '#ffd2ad');\n      if (active) label('instruction', text(to !== null ? 'choose_promotion' :\n        from !== null ? 'choose_destination' : 'choose_piece'), view.in_check ? 84 : 55, 23);\n    }\n\n    const destinations = new Set(to === null && from !== null\n      ? moves.filter(move => move.from === from).map(move => move.to) : []);\n    for (const [point, value] of board.entries()) {\n      if (value === '#') continue;\n      const tone = (point % SIZE + 2 * Math.floor(point / SIZE)) % 3;\n      piece(`surface_${point}`, `surface_${tone}`, point);\n      if (point === view.last_move?.from || point === view.last_move?.to) piece(`last_${point}`, 'last_move', point);\n      if (view.in_check && value === (view.seat === 0 ? 'K' : 'k')) piece(`check_${point}`, 'checked', point);\n      const destination = destinations.has(point);\n      const source = to === null && origins.has(point);\n      if (point === from || point === to) piece(`selected_${point}`, 'selected', point);\n      else if (source) piece(`origin_${point}`, 'origin', point);\n      if (value !== '.') {\n        const token = value.toUpperCase();\n        const color = value === token ? 'white' : 'black';\n        piece(`man_0_${point}`, 'chess_piece', point, {asset: `${color}_${'.PNBRQK'.indexOf(token)}`});\n      }\n      if (destination) piece(`hint_${point}`, value === '.' ? 'hint' : 'capture', point);\n      if (destination || source) {\n        scene.targets.push({\n          id: `${destination ? 'to' : 'from'}_0_${point}`,\n          board: BOARD, position: position(point),\n          hit_area: {x: -24.5, y: -21, width: 49, height: 42},\n          color: '#00000000',\n          aria_label: text(destination ? (value === '.' ? 'chess_destination' : 'capture_on') : 'chess_origin',\n            {square: coordinate(point)})\n        });\n      }\n    }\n    if (to !== null) {\n      for (const move of moves.filter(move => move.from === from && move.to === to)) {\n        control(`promote_${move.promo}`, text(PROMOTION[move.promo]));\n      }\n    }\n    if (from !== null) control('reset', text('chess_reset'));\n    return {scene, local_state: {count: state.move_count, seat, from, to}, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view, scene) {\n    if (!view.last_move) return [];\n    const {from, to} = view.last_move;\n    const piece = scene.pieces.find(piece => piece.id === `man_0_${to}`);\n    return piece ? [{piece_id: piece.id, path: [from, to].map(point => ({board: BOARD, position: position(point)}))}] : [];\n  }\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
@@ -5725,191 +5852,254 @@
   "translations": {
     "ar": {
       "display_name": "الشطرنج السداسي",
-      "short_description": "الشطرنج السداسي ينشر الجيوش على سداسي من 91 خانة سداسية الشكل, حيث تنزلق الأساقفة على الأقطار وتكسب كل قطعة خطوط هجوم جديدة. يقود لاعبان جيوشًا كاملة على لوحة 11 في 11 ذات خانات متناوبة.",
-      "game_logic_rules": "لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. على اللوحة السداسية, تنزلق القلاع على الخطوط المستقيمة الستة المارة بجوانب الخانة, والأساقفة على الأقطار الستة (باقين على لونهم), والوزراء على كليهما. تقفز الخيول بالنمط السداسي ويخطو الملوك خانة واحدة في أي من الاتجاهات الاثني عشر. يتقدم الجنود مباشرة في عمودهم, ويأسرون خطوة واحدة قطريًا إلى الأمام, ويمكنهم التقدم خانتين من خانات بدايتهم, ويُرقَّون على الحافة البعيدة; لا قلعة ولا أسر بالمرور في هذا التنفيذ. إذا مرت 200 نصف حركة دون فائز, تنتهي المباراة بالتعادل.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "short_description": "العب نسخة من الشطرنج السداسي على 91 خانة بثلاثة ألوان. يبدأ كل طرف بتسعة بيادق وثلاثة أفيال.",
+      "game_logic_rules": "يبدأ الأبيض. تتحرك القلعة عبر أضلاع الخانات، والفيل عبر زواياها، والوزير بالطريقتين. يقفز الحصان ويتحرك الملك خطوة في أي من الاتجاهات الاثني عشر. يتقدم البيدق في عموده ويأسر بخطوة على قطر الفيل إلى الأمام. يمكن للبيدق الموجود على أي خانة بداية لبيادق طرفه أن يتقدم خانتين إذا كانتا فارغتين. يترقى إلى وزير أو قلعة أو فيل أو حصان عند بلوغ آخر خانة في عموده، ولو بالأسر. لا توجد حركة تبييت أو أسر بالتجاوز. احمِ ملكك. يفوز من يحقق كش مات. وتنتهي المباراة بالتعادل عند الردب أو بقاء الملكين وحدهما أو بعد 200 نصف نقلة.",
+      "game_ui_rules": "اختر قطعة عليها علامة ثم خانة سداسية مميزة. تشير النقطة إلى خانة فارغة والحلقة إلى الأسر. عند ترقية بيدق، اختر القطعة الجديدة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "الشطرنج السداسي ينشر الجيوش على سداسي من 91 خانة سداسية الشكل, حيث تنزلق الأساقفة على الأقطار وتكسب كل قطعة خطوط هجوم جديدة. يقود لاعبان جيوشًا كاملة على لوحة 11 في 11 ذات خانات متناوبة."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "العب نسخة من الشطرنج السداسي على 91 خانة بثلاثة ألوان. يبدأ كل طرف بتسعة بيادق وثلاثة أفيال."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "title": "الشطرنج السداسي",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "chess_origin": "حدد القطعة على {square}",
         "chess_destination": "انتقل إلى {square}",
-        "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "chess_reset": "امسح التحديد",
+        "white": "الأبيض",
+        "black": "الأسود",
+        "your_turn": "دورك · {color}",
+        "color_turn": "الدور على {color}",
+        "color_wins": "فاز {color}",
+        "check": "كش",
+        "checkmate": "كش مات",
+        "choose_piece": "اختر قطعة عليها علامة",
+        "choose_destination": "اختر خانة سداسية مميزة",
+        "choose_promotion": "اختر قطعة الترقية",
+        "capture_on": "أسر في {square}",
+        "queen": "وزير",
+        "rook": "قلعة",
+        "bishop": "فيل",
+        "knight": "حصان"
       }
     },
     "de": {
       "display_name": "Sechseckschach",
-      "short_description": "Hexagonalschach verteilt die Armeen über ein Sechseck aus 91 sechseckigen Feldern, auf dem Läufer auf Diagonalen gleiten und jede Figur neue Angriffslinien gewinnt. Zwei Spieler befehligen volle Armeen auf einem 11-mal-11-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Auf dem Hexbrett gleiten Türme entlang der sechs geraden Linien durch die Kanten eines Feldes, Läufer entlang der sechs Diagonalen (auf ihrer Farbe bleibend) und Damen beides. Springer springen im Hexmuster und Könige gehen ein Feld in jede der zwölf Richtungen. Bauern ziehen geradeaus in ihrer Linie, schlagen einen Schritt diagonal vorwärts, dürfen von ihren Startfeldern zwei Felder ziehen und wandeln an der fernen Kante um; in dieser Umsetzung gibt es keine Rochade und kein En passant. Vergehen 200 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "short_description": "Spiele eine Hexagonalschach-Variante auf 91 Feldern in drei Farben. Beide Seiten beginnen mit neun Bauern und drei Läufern.",
+      "game_logic_rules": "Weiß beginnt. Türme ziehen über Feldkanten, Läufer über Ecken und Damen in beiden Richtungen. Springer springen und Könige ziehen je einen Schritt in eine der zwölf Richtungen. Bauern ziehen auf ihrer Linie vor und schlagen einen Schritt auf einer vorwärts gerichteten Läuferdiagonale. Auf einem Bauernstartfeld der eigenen Seite dürfen sie zwei Felder vorrücken, wenn beide frei sind. Auf dem letzten Feld ihrer Linie werden sie auch nach einem Schlag in Dame, Turm, Läufer oder Springer umgewandelt. Es gibt weder Rochade noch Schlagen en passant. Schütze deinen König. Schachmatt gewinnt. Patt, zwei alleinige Könige oder 200 Halbzüge ergeben ein Remis.",
+      "game_ui_rules": "Wähle eine markierte Figur und dann ein markiertes Feld. Ein Punkt zeigt ein freies Zielfeld, ein Ring einen Schlag. Wähle bei einer Bauernumwandlung die neue Figur.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "Hexagonalschach verteilt die Armeen über ein Sechseck aus 91 sechseckigen Feldern, auf dem Läufer auf Diagonalen gleiten und jede Figur neue Angriffslinien gewinnt. Zwei Spieler befehligen volle Armeen auf einem 11-mal-11-Brett mit abwechselnden Feldern."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Spiele eine Hexagonalschach-Variante auf 91 Feldern in drei Farben. Beide Seiten beginnen mit neun Bauern und drei Läufern."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "title": "Sechseckschach",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "chess_origin": "Figur auf {square} auswählen",
         "chess_destination": "Nach {square} ziehen",
-        "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "chess_reset": "Auswahl aufheben",
+        "white": "Weiß",
+        "black": "Schwarz",
+        "your_turn": "Du bist am Zug · {color}",
+        "color_turn": "{color} ist am Zug",
+        "color_wins": "{color} gewinnt",
+        "check": "Schach",
+        "checkmate": "Schachmatt",
+        "choose_piece": "Wähle eine markierte Figur",
+        "choose_destination": "Wähle ein markiertes Feld",
+        "choose_promotion": "Wähle eine Figur zur Umwandlung",
+        "capture_on": "Auf {square} schlagen",
+        "queen": "Dame",
+        "rook": "Turm",
+        "bishop": "Läufer",
+        "knight": "Springer"
       }
     },
     "es": {
       "display_name": "Ajedrez hexagonal",
-      "short_description": "El ajedrez hexagonal despliega los ejércitos sobre un hexágono de 91 casillas con forma de hexágono, donde los alfiles se deslizan por diagonales y cada pieza gana nuevas líneas de ataque. Dos jugadores comandan ejércitos completos en un tablero de 11 por 11 de casillas alternas.",
-      "game_logic_rules": "Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. En el tablero hexagonal, las torres se deslizan por las seis líneas rectas que pasan por los lados de una casilla, los alfiles por las seis diagonales (permaneciendo en su color), y las damas por ambas. Los caballos saltan en el patrón hexagonal y los reyes avanzan una casilla en cualquiera de las doce direcciones. Los peones avanzan rectos por su columna, capturan un paso en diagonal hacia adelante, pueden avanzar dos casillas desde sus casillas iniciales, y coronan en el borde lejano; no hay enroque ni captura al paso en esta implementación. Si pasan 200 medias jugadas sin ganador, la partida es empate.",
-      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "short_description": "Juega a una variante de ajedrez hexagonal con 91 casillas de tres colores. Cada bando empieza con nueve peones y tres alfiles.",
+      "game_logic_rules": "Las blancas juegan primero. Las torres se deslizan por los lados de las casillas, los alfiles por los vértices y las damas en ambos sentidos. Los caballos saltan y los reyes avanzan un paso en cualquiera de las doce direcciones. Los peones avanzan por su columna y capturan un paso por una diagonal de alfil hacia delante. Un peón en cualquiera de las casillas iniciales de su bando puede avanzar dos si ambas están vacías. Al llegar a la última casilla de su columna, incluso al capturar, se corona como dama, torre, alfil o caballo. No hay enroque ni captura al paso. Debes proteger a tu rey. El jaque mate gana. El ahogado, los reyes solos o 200 medias jugadas dan tablas.",
+      "game_ui_rules": "Selecciona una pieza marcada y después un hexágono resaltado. Un punto indica un destino vacío y un anillo indica una captura. Si un peón corona, elige su nueva pieza.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "El ajedrez hexagonal despliega los ejércitos sobre un hexágono de 91 casillas con forma de hexágono, donde los alfiles se deslizan por diagonales y cada pieza gana nuevas líneas de ataque. Dos jugadores comandan ejércitos completos en un tablero de 11 por 11 de casillas alternas."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Juega a una variante de ajedrez hexagonal con 91 casillas de tres colores. Cada bando empieza con nueve peones y tres alfiles."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
         "title": "Ajedrez hexagonal",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "chess_origin": "Seleccionar pieza en {square}",
         "chess_destination": "Mover a {square}",
-        "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "chess_reset": "Borrar selección",
+        "white": "Blancas",
+        "black": "Negras",
+        "your_turn": "Tu turno · {color}",
+        "color_turn": "Juegan: {color}",
+        "color_wins": "Ganan: {color}",
+        "check": "Jaque",
+        "checkmate": "Jaque mate",
+        "choose_piece": "Selecciona una pieza marcada",
+        "choose_destination": "Elige un hexágono resaltado",
+        "choose_promotion": "Elige una pieza para coronar",
+        "capture_on": "Capturar en {square}",
+        "queen": "Dama",
+        "rook": "Torre",
+        "bishop": "Alfil",
+        "knight": "Caballo"
       }
     },
     "fr": {
       "display_name": "Échecs hexagonaux",
-      "short_description": "Les échecs hexagonaux déploient les armées sur un hexagone de 91 cases en forme d'hexagone, où les fous glissent sur les diagonales et chaque pièce gagne de nouvelles lignes d'attaque. Deux joueurs commandent des armées complètes sur un plateau de 11 sur 11 aux cases alternées.",
-      "game_logic_rules": "Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Sur le plateau hexagonal, les tours glissent le long des six lignes droites traversant les côtés d'une case, les fous le long des six diagonales (en restant sur leur couleur), et les dames des deux façons. Les cavaliers sautent selon le motif hexagonal et les rois avancent d'une case dans chacune des douze directions. Les pions avancent droit dans leur colonne, capturent un pas en diagonale vers l'avant, peuvent avancer de deux cases depuis leurs cases de départ, et sont promus sur le bord opposé ; ni roque ni prise en passant dans cette implémentation. Si 200 demi-coups passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "short_description": "Jouez à une variante des échecs hexagonaux sur 91 cases de trois couleurs. Chaque camp commence avec neuf pions et trois fous.",
+      "game_logic_rules": "Les Blancs jouent en premier. Les tours glissent par les côtés des cases, les fous par les sommets et la dame dans les deux directions. Les cavaliers sautent et les rois avancent d’un pas dans l’une des douze directions. Les pions avancent dans leur colonne et prennent en avançant d’un pas sur une diagonale de fou. Un pion sur l’une des cases de départ de son camp peut avancer de deux cases si elles sont libres. Sur la dernière case de sa colonne, même après une prise, il se promeut en dame, tour, fou ou cavalier. Il n’y a ni roque ni prise en passant. Protégez votre roi. Le mat donne la victoire. Le pat, deux rois seuls ou 200 demi-coups donnent la nulle.",
+      "game_ui_rules": "Sélectionnez une pièce marquée, puis une case en surbrillance. Un point indique une case vide et un anneau une prise. Lors d’une promotion, choisissez la nouvelle pièce.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "Les échecs hexagonaux déploient les armées sur un hexagone de 91 cases en forme d'hexagone, où les fous glissent sur les diagonales et chaque pièce gagne de nouvelles lignes d'attaque. Deux joueurs commandent des armées complètes sur un plateau de 11 sur 11 aux cases alternées."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Jouez à une variante des échecs hexagonaux sur 91 cases de trois couleurs. Chaque camp commence avec neuf pions et trois fous."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
         "title": "Échecs hexagonaux",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "chess_origin": "Choisir la pièce en {square}",
         "chess_destination": "Déplacer en {square}",
-        "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "chess_reset": "Effacer la sélection",
+        "white": "Blancs",
+        "black": "Noirs",
+        "your_turn": "À vous · {color}",
+        "color_turn": "Trait aux {color}",
+        "color_wins": "Victoire des {color}",
+        "check": "Échec",
+        "checkmate": "Échec et mat",
+        "choose_piece": "Sélectionnez une pièce marquée",
+        "choose_destination": "Choisissez une case en surbrillance",
+        "choose_promotion": "Choisissez une pièce de promotion",
+        "capture_on": "Prendre en {square}",
+        "queen": "Dame",
+        "rook": "Tour",
+        "bishop": "Fou",
+        "knight": "Cavalier"
       }
     },
     "hi": {
       "display_name": "हेक्सागोनल शतरंज",
-      "short_description": "हेक्सागोनल शतरंज सेनाओं को 91 षट्भुज आकार के घरों के षट्भुज पर फैलाता है, जहाँ ऊँट तिरछे फिसलते हैं और हर मोहरा हमले की नई रेखाएँ पाता है। दो खिलाड़ी 11 गुणा 11 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। हेक्स बोर्ड पर, रूक किसी घर के किनारों से जाने वाली छह सीधी रेखाओं पर फिसलते हैं, ऊँट छह तिरछों पर (अपने रंग पर रहते हुए), और वज़ीर दोनों पर। घोड़े हेक्स पैटर्न में कूदते हैं और राजा बारह दिशाओं में से किसी में एक घर चलते हैं। प्यादे अपनी फ़ाइल में सीधे आगे बढ़ते हैं, एक कदम तिरछे आगे मारते हैं, अपने शुरुआती घरों से दो घर चल सकते हैं, और दूर किनारे पर पदोन्नत होते हैं; इस संस्करण में कोई कैसलिंग और एन पैसां नहीं है। यदि 200 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
-      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "short_description": "तीन रंगों के 91 खानों पर षट्कोणीय शतरंज का एक रूप खेलें। दोनों पक्ष नौ प्यादों और तीन ऊँटों से शुरू करते हैं।",
+      "game_logic_rules": "सफ़ेद पहले चलता है। हाथी खानों की भुजाओं की ओर, ऊँट कोनों की ओर और रानी दोनों तरह से चलती है। घोड़ा छलाँग लगाता है और राजा बारह दिशाओं में से किसी एक में एक कदम चलता है। प्यादा अपनी फ़ाइल में आगे बढ़ता है और ऊँट की आगे की तिरछी दिशा में एक कदम चलकर मारता है। अपने पक्ष के किसी प्यादे के शुरुआती खाने पर खड़ा प्यादा दो खाने बढ़ सकता है, अगर दोनों खाली हों। फ़ाइल के आखिरी खाने तक पहुँचने पर, मारकर पहुँचने पर भी, प्यादा रानी, हाथी, ऊँट या घोड़ा बनता है। कैसलिंग और एन पासाँ नहीं हैं। अपने राजा की रक्षा करें। शह-मात से जीत होती है। गतिरोध, केवल दोनों राजाओं के बचने या 200 अर्धचालों पर खेल बराबर होता है।",
+      "game_ui_rules": "निशान वाला मोहरा चुनें, फिर उभरा हुआ खाना चुनें। बिंदु खाली खाने को और घेरा मारने की चाल को दिखाता है। प्यादे की पदोन्नति पर नया मोहरा चुनें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "हेक्सागोनल शतरंज सेनाओं को 91 षट्भुज आकार के घरों के षट्भुज पर फैलाता है, जहाँ ऊँट तिरछे फिसलते हैं और हर मोहरा हमले की नई रेखाएँ पाता है। दो खिलाड़ी 11 गुणा 11 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "तीन रंगों के 91 खानों पर षट्कोणीय शतरंज का एक रूप खेलें। दोनों पक्ष नौ प्यादों और तीन ऊँटों से शुरू करते हैं।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "title": "हेक्सागोनल शतरंज",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "chess_origin": "{square} की गोटी चुनें",
         "chess_destination": "{square} पर चलें",
-        "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "chess_reset": "चयन हटाएँ",
+        "white": "सफ़ेद",
+        "black": "काला",
+        "your_turn": "आपकी बारी · {color}",
+        "color_turn": "{color} की चाल",
+        "color_wins": "{color} की जीत",
+        "check": "शह",
+        "checkmate": "शह-मात",
+        "choose_piece": "निशान वाला मोहरा चुनें",
+        "choose_destination": "उभरा हुआ खाना चुनें",
+        "choose_promotion": "प्यादे के लिए नया मोहरा चुनें",
+        "capture_on": "{square} पर मोहरा मारें",
+        "queen": "रानी",
+        "rook": "हाथी",
+        "bishop": "ऊँट",
+        "knight": "घोड़ा"
       }
     },
     "pt": {
       "display_name": "Xadrez hexagonal",
-      "short_description": "O xadrez hexagonal espalha os exércitos por um hexágono de 91 casas em forma de hexágono, onde os bispos deslizam nas diagonais e cada peça ganha novas linhas de ataque. Dois jogadores comandam exércitos completos num tabuleiro de 11 por 11 de casas alternadas.",
-      "game_logic_rules": "Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. No tabuleiro hexagonal, as torres deslizam pelas seis linhas retas que atravessam os lados de uma casa, os bispos pelas seis diagonais (mantendo a sua cor), e as rainhas por ambas. Os cavalos saltam no padrão hexagonal e os reis andam uma casa em qualquer das doze direções. Os peões avançam direitos na sua coluna, capturam um passo em diagonal para a frente, podem avançar duas casas a partir das casas iniciais, e promovem na borda mais distante; sem roque nem en passant nesta implementação. Se passarem 200 meios-lances sem vencedor, a partida empata.",
-      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "short_description": "Jogue uma variante de xadrez hexagonal em 91 casas de três cores. Cada lado começa com nove peões e três bispos.",
+      "game_logic_rules": "As brancas começam. As torres deslizam pelas arestas das casas, os bispos pelos vértices e a dama de ambas as formas. Os cavalos saltam e os reis dão um passo em qualquer uma das doze direções. Os peões avançam na sua coluna e capturam um passo na diagonal do bispo para a frente. Um peão numa casa inicial dos peões do seu lado pode avançar duas casas se ambas estiverem livres. Na última casa da sua coluna, mesmo numa captura, o peão é promovido a dama, torre, bispo ou cavalo. Não há roque nem captura en passant. Proteja o seu rei. Xeque-mate vence. Afogamento, só os reis ou 200 meios-lances dão empate.",
+      "game_ui_rules": "Selecione uma peça marcada e depois um hexágono destacado. Um ponto indica um destino vazio e um anel indica uma captura. Se um peão for promovido, escolha a nova peça.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "O xadrez hexagonal espalha os exércitos por um hexágono de 91 casas em forma de hexágono, onde os bispos deslizam nas diagonais e cada peça ganha novas linhas de ataque. Dois jogadores comandam exércitos completos num tabuleiro de 11 por 11 de casas alternadas."
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "Jogue uma variante de xadrez hexagonal em 91 casas de três cores. Cada lado começa com nove peões e três bispos."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
         "title": "Xadrez hexagonal",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "chess_origin": "Selecionar peça em {square}",
         "chess_destination": "Mover para {square}",
-        "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "chess_reset": "Limpar seleção",
+        "white": "Brancas",
+        "black": "Pretas",
+        "your_turn": "Sua vez · {color}",
+        "color_turn": "{color} a jogar",
+        "color_wins": "{color} vencem",
+        "check": "Xeque",
+        "checkmate": "Xeque-mate",
+        "choose_piece": "Selecione uma peça marcada",
+        "choose_destination": "Escolha um hexágono destacado",
+        "choose_promotion": "Escolha uma peça para a promoção",
+        "capture_on": "Capturar em {square}",
+        "queen": "Dama",
+        "rook": "Torre",
+        "bishop": "Bispo",
+        "knight": "Cavalo"
       }
     },
     "zh": {
       "display_name": "六角棋",
-      "short_description": "六角棋将双方军队铺展在由 91 个六边形格子组成的六边形上,象沿对角线滑动,每个棋子都获得新的进攻线路。 两名玩家在 11 乘 11 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。在六角棋盘上,车沿穿过格子边的六条直线滑动,象沿六条对角线滑动(保持其颜色),后两者皆可。马按六角模式跳跃,王可向十二个方向中的任意一个走一格。兵沿其纵线直行,向前斜一格吃子,可以从起始格走两格,并在远端边缘升变;本实现没有王车易位和吃过路兵。 若 200 半步后仍无胜者,本局平局。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "short_description": "在由三种颜色的91个格子组成的棋盘上玩六角国际象棋变体。双方开局各有九个兵和三个象。",
+      "game_logic_rules": "白方先走。车沿六边形的边穿行，象沿顶点方向移动，后可以按这两种方式移动。马可以跳跃，王可向十二个方向之一走一步。兵沿所在列前进，沿象的前进斜线走一步吃子。兵位于本方任一兵的起始格时，若前方两格均为空，可前进两格。兵到达所在列的最后一格时升变为后、车、象或马，吃子到达也一样。没有王车易位或吃过路兵。必须保护自己的王。将死获胜。逼和、棋盘上仅剩双王或走满200个半回合时判和。",
+      "game_ui_rules": "选择有标记的棋子，再选择高亮的六边形格。圆点表示空格，圆环表示可吃子。有兵升变时，选择新的棋子。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Hexagonal Chess spreads the armies over a hexagon of 91 hex-shaped cells, where bishops glide on diagonals and every piece gains new lines of attack. Two players command full armies on an 11 by 11 board of alternating squares.": "六角棋将双方军队铺展在由 91 个六边形格子组成的六边形上,象沿对角线滑动,每个棋子都获得新的进攻线路。 两名玩家在 11 乘 11 的黑白相间棋盘上指挥完整的军队。"
+        "Play a custom hexagonal chess variant on 91 cells in three colors. Each side starts with nine pawns and three bishops.": "在由三种颜色的91个格子组成的棋盘上玩六角国际象棋变体。双方开局各有九个兵和三个象。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
         "title": "六角棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
         "chess_origin": "选择 {square} 上的棋子",
         "chess_destination": "移到 {square}",
-        "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "chess_reset": "清除选择",
+        "white": "白方",
+        "black": "黑方",
+        "your_turn": "轮到你 · {color}",
+        "color_turn": "轮到{color}走棋",
+        "color_wins": "{color}获胜",
+        "check": "将军",
+        "checkmate": "将死",
+        "choose_piece": "选择有标记的棋子",
+        "choose_destination": "选择高亮的六边形格",
+        "choose_promotion": "选择升变后的棋子",
+        "capture_on": "在{square}吃子",
+        "queen": "后",
+        "rook": "车",
+        "bishop": "象",
+        "knight": "马"
       }
     }
   },

@@ -11180,6 +11180,18 @@ as `ui.js` with a final LF. Apply [the repair](hexagonal-chess-v1-centered-targe
 The legal origin and destination targets are centered on the board cells.
 Decorative artwork passes taps through to the legal targets. Hexagonal targets fit within the staggered rows.
 
+### Hexagonal Chess v3
+
+The [complete authoring package](../declarative/hexagonal_chess.json) contains
+the repair to [pinned v2](https://buildplay.fun/games/e53bb1ba-df74-4508-b9fe-70a052443afc/versions/2).
+It places White at the bottom, marks legal origins, distinguishes quiet moves
+from captures, and shows check, promotion choices and the previous move.
+Pawns promote on the final cell of every file and legal moves exclude king
+captures. The custom nine-pawn setup uses McCooey-style diagonal pawn captures,
+stalemate draws, and a 200-half-move limit. See the published comparisons for
+[McCooey's chess](https://www.greenchess.net/en/rules.php?v=mccooey) and
+[Gliński's chess](https://www.greenchess.net/en/rules.php?v=glinski).
+
 ### King of the Hill v2
 
 Export [pinned v1](https://buildplay.fun/games/449079b8-48c7-4e1a-b843-d94427561957/versions/1)
