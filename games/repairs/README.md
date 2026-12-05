@@ -11664,3 +11664,24 @@ shows the active player, launch spots, aiming distances, the last shot, the
 queen's status, and the final score. The 9×9 grid, straight pushes, next-shot
 queen cover, scoring, and 200-turn limit remain the BuildPlay variant.
 [International Carrom Federation laws](https://icf-media.beepworld.de/laws-of-carrom.htm).
+
+### Flinch v2
+
+Export [pinned v1](https://buildplay.fun/games/8686f021-da72-4be7-b177-5fa5cd9b84c5/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` and export the pinned authoring examples as
+`unit-tests.json`. Use sorted two-space UTF-8 JSON with a final LF. Normalize
+the JavaScript to LF and apply [the repair](flinch-v1.patch) with
+`patch -p1 --fuzz=0`. Restore CRLF in `server.js` from its start through the
+`// ---- end of kit ----` line, leaving the three new `const outcome`
+lines as LF. Restore `ui.js` to
+`declarative_ui.ui_code`. The bundled reducer prepends the English
+string table as `SOURCE` to [the reducer source](../declarative/flinch_ui.js).
+
+The compact table distinguishes building from setting a card aside, shows each
+stock’s top card and remaining count, and reports the last action and final
+result. This Classic-style variant keeps the 1–15 deck, 2–6 players, four shared
+piles, four personal side piles, no Flinch challenge, and a limit of 30 turns
+per player. The smallest stock determines the result at that limit.
+[Winning Moves publisher rules](https://winning-moves.com/images/Flinch_Rules_2022.pdf)
