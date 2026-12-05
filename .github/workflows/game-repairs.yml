@@ -27,4 +27,6 @@ jobs:
           name: decision-traces
           path: game_platform/diagnostic-results
       - working-directory: game_platform
-        run: node audit/decision-browser.cjs
+        run: |
+          node audit/decision-rules.cjs
+          node audit/decision-browser.cjs

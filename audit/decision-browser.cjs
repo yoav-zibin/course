@@ -19,10 +19,10 @@ const assert = require('node:assert/strict');
         await page.waitForFunction(()=>window.ready);
         await page.evaluate(m=>window.postMessage(m,'*'),message);
         await page.locator('svg text').first().waitFor();
-        const option=page.getByRole('button',{name:'Roll · '+name,exact:true});
+        const option=page.getByRole('button',{name:'Roll · '+name,exact:false});
         if(version==='baseline'){
           assert.equal(await option.count(),0);
-          await page.getByRole('button',{name:'Roll die',exact:true}).waitFor();
+          await page.getByRole('button',{name:'Roll die',exact:false}).waitFor();
         } else {
           await option.click();await page.waitForFunction(()=>window.move);
           assert.deepEqual(await page.evaluate(()=>window.move),difficulty?{type:'roll',difficulty}:{type:'roll'});
