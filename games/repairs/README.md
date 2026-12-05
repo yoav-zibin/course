@@ -13013,3 +13013,19 @@ round. Its estates score matching types and leftover florins. The board
 shows lot values, current bids, previous actions and auction settlements.
 The [Rio Grande rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/The-Princes-of-Florence-Rules.pdf)
 describes the tabletop edition with an auction phase and an action phase.
+
+### Tablanet v2
+
+Export [pinned v1](https://buildplay.fun/games/61ad178e-ded1-4435-b04b-fc789a15cb75/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui-instructions.txt` from `game_ui_rules`. Use LF
+endings, sorted two-space UTF-8 JSON, and final newlines. Apply
+[tablanet-v1.patch](tablanet-v1.patch) with `patch -p1` and retain the other
+authoring fields. Regenerate the package with
+`python3 tools/build_archived_pile_games.py tablanet`.
+
+[Pagat’s Serbian Tablić rules](https://www.pagat.com/fishing/tablic.html)
+describe optional captures of disjoint matching groups, card values, tablas,
+and scoring. BuildPlay plays a single 52-card deal for two players. The repair
+centers tap areas, highlights cards that can belong to a capture, keeps the
+whole table accessible by paging, and displays the last play and final scores.
