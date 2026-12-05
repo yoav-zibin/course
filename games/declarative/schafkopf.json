@@ -9,7 +9,7 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Partners sit opposite: the teams are seats 0 and 2 against seats 1 and 3. The trumps, high to low, are the four Obers (queens), the four Unters (jacks), then hearts running ace, ten, king, nine, eight, seven; other suits run ace, ten, king, nine, eight, seven. Obers, Unters and hearts all count as trump when following suit. Card points: ace 11, ten 10, king 4, Ober 3, Unter 2. Eight tricks are played; the side with more of the 120 points wins, and 60-all is a draw.",
+  "rules": "Play one eight-trick deal with fixed partners in opposite seats: 1 and 3 against 2 and 4. Play starts immediately with a lead. Follow the led suit if you can, treating all queens (Obers), jacks (Unters) and hearts as a single trump suit. If you cannot follow, play any card. The highest trump wins the trick, or the highest card of the led suit if nobody played trump. The winner leads next. From high to low, the trumps are the queens, then the jacks, in club, spade, heart, diamond order, followed by the hearts in ace, ten, king, nine, eight, seven order. Plain suits follow the same ace-to-seven order. Aces score 11, tens 10, kings 4, queens 3 and jacks 2. The team with more of the 120 points wins. A 60–60 tie is a draw.",
   "ui_instructions": "Play a highlighted card on your turn. Stars mark trumps: every queen (Ober), jack (Unter) and heart. Opposite seats are partners. The team scores count the points in tricks already won.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Count the Obers and Unters first: they outrank every heart.</p>",
@@ -2218,7 +2218,7 @@
     "ar": {
       "display_name": "شافكوف",
       "short_description": "شافكوف هي لعبة بافاريا المحبوبة لأربعة لاعبين، حيث كل أوبر وأونتر حكم فوق القلوب.",
-      "game_logic_rules": "يجلس الشريكان متقابلين: الفريقان هما المقعدان 0+2 ضد 1+3. الأحكام من الأعلى إلى الأدنى هي الأوبرات الأربع (الملكات)، ثم الأونترات الأربع (الأولاد)، ثم القلوب من الآس نزولًا؛ والألوان الأخرى تسير آس، عشرة، ملك، تسعة، ثمانية، سبعة. الأوبر والأونتر والقلوب كلها تُعدّ حكمًا عند اتباع اللون. النقاط: الآس 11، العشرة 10، الملك 4، الأوبر 3، الأونتر 2. تُلعب ثماني أكلات؛ والجانب صاحب النقاط الأكثر من 120 يفوز، و60 مقابل 60 تعادل.",
+      "game_logic_rules": "تلعب توزيعة واحدة من ثماني أكلات. الشريكان ثابتان ومتقابلان: 1 و3 ضد 2 و4. يبدأ اللعب مباشرة بأول ورقة. اتبع فئة أول ورقة إن أمكن. كل أوراق Q (Ober) وJ (Unter) والقلوب تُعد فئة حكم واحدة. إن لم تستطع الاتباع فالعب أي ورقة. تفوز أعلى ورقة حكم بالأكلة، أو أعلى ورقة من الفئة الأولى عند غياب الحكم. يبدأ الفائز الأكلة التالية. ترتيب الحكم من الأعلى هو أوراق Q ثم أوراق J، وكل منها بالترتيب ♣ ثم ♠ ثم ♥ ثم ♦، وبعدها قلوب A ثم 10 ثم K ثم 9 ثم 8 ثم 7. تتبع الفئات العادية ترتيب A إلى 7 نفسه. قيمة A هي 11 نقطة، و10 تساوي 10، وK تساوي 4، وQ تساوي 3، وJ تساوي 2. يفوز الفريق الذي يجمع النصيب الأكبر من 120 نقطة، وتكون نتيجة 60–60 تعادلًا.",
       "game_ui_rules": "العب ورقة مميزة في دورك. تشير النجوم إلى أوراق الحكم: كل أوراق Q (Ober) وJ (Unter) والقلوب. اللاعبان المتقابلان شريكان. يجمع رصيد الفريق نقاط الأكلات التي فاز بها.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "عدّ الأوبرات والأونترات أولًا: فهي تفوق كل القلوب.",
@@ -2254,7 +2254,7 @@
     "de": {
       "display_name": "Schafkopf",
       "short_description": "Schafkopf ist das beliebte bayerische Spiel zu viert, bei dem jeder Ober und Unter ein Trumpf über den Herzen ist.",
-      "game_logic_rules": "Partner sitzen gegenüber: Die Teams sind die Sitze 0+2 gegen 1+3. Die Trümpfe von hoch nach niedrig sind die vier Ober, die vier Unter, dann Herz vom Ass abwärts; andere Farben laufen Ass, Zehn, König, Neun, Acht, Sieben. Ober, Unter und Herz zählen beim Bedienen als Trumpf. Punkte: Ass 11, Zehn 10, König 4, Ober 3, Unter 2. Acht Stiche werden gespielt; die Seite mit mehr von den 120 Punkten gewinnt, und 60 zu 60 ist unentschieden.",
+      "game_logic_rules": "Gespielt wird eine Hand mit acht Stichen und festen Partnern an gegenüberliegenden Plätzen: 1 und 3 gegen 2 und 4. Das Spiel beginnt direkt mit dem Ausspiel. Bediene die ausgespielte Farbe, wenn du kannst. Alle Damen (Ober), Buben (Unter) und Herzen bilden zusammen die Trumpffarbe. Wer nicht bedienen kann, darf jede Karte spielen. Der höchste Trumpf gewinnt den Stich, ohne Trumpf die höchste Karte der ausgespielten Farbe. Wer den Stich gewinnt, spielt als Nächstes aus. Die Trümpfe sind absteigend Ober, Unter (jeweils Kreuz, Pik, Herz, Karo), dann die Herzen in der Reihenfolge Ass, Zehn, König, Neun, Acht, Sieben. Die Fehlfarben folgen derselben Reihenfolge von Ass bis Sieben. Asse zählen 11 Augen, Zehnen 10, Könige 4, Ober 3 und Unter 2. Von 120 Augen gewinnt das Team mit mehr Augen. Bei 60–60 endet das Spiel unentschieden.",
       "game_ui_rules": "Spiele in deinem Zug eine markierte Karte. Sterne kennzeichnen Trümpfe: alle Damen (Ober), Buben (Unter) und Herzen. Die Plätze gegenüber bilden ein Team. Der Spielstand zählt die Augen aus gewonnenen Stichen.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Zähle zuerst die Ober und Unter: Sie schlagen jedes Herz.",
@@ -2290,7 +2290,7 @@
     "es": {
       "display_name": "Schafkopf",
       "short_description": "Schafkopf es el querido juego bávaro de cuatro jugadores, donde cada Ober y Unter es un triunfo por encima de los corazones.",
-      "game_logic_rules": "Las parejas se sientan enfrente: los equipos son los asientos 0+2 contra 1+3. Los triunfos, de mayor a menor, son los cuatro Ober (reinas), los cuatro Unter (jotas) y luego corazones desde el as; los demás palos van as, diez, rey, nueve, ocho, siete. Ober, Unter y corazones cuentan como triunfo al seguir el palo. Puntos: as 11, diez 10, rey 4, Ober 3, Unter 2. Se juegan ocho bazas; el bando con más de los 120 puntos gana, y 60 a 60 es empate.",
+      "game_logic_rules": "Se juega una mano de ocho bazas con parejas fijas en asientos opuestos: 1 y 3 contra 2 y 4. La primera carta se juega de inmediato. Sigue el palo de salida si puedes. Las reinas (Obers), jotas (Unters) y corazones forman un solo palo de triunfo. Si no puedes seguir, juega cualquier carta. Gana la baza el triunfo más alto o, si no hay triunfos, la carta más alta del palo de salida. Quien gana sale en la siguiente baza. De mayor a menor, los triunfos son las reinas, las jotas (ambas en orden tréboles, picas, corazones y diamantes), y los corazones en orden as, diez, rey, nueve, ocho y siete. Los demás palos siguen ese mismo orden del as al siete. Los ases valen 11 puntos, los dieces 10, los reyes 4, las reinas 3 y las jotas 2. Gana el equipo con más de los 120 puntos. Un 60–60 es empate.",
       "game_ui_rules": "Juega una carta resaltada en tu turno. Las estrellas marcan los triunfos: las reinas (Ober), las jotas (Unter) y los corazones. Los asientos opuestos son compañeros. El marcador suma los puntos de las bazas ganadas.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Cuenta primero los Ober y los Unter: superan a todos los corazones.",
@@ -2326,7 +2326,7 @@
     "fr": {
       "display_name": "Schafkopf",
       "short_description": "Schafkopf est le jeu bavarois adoré à quatre joueurs, où chaque Ober et Unter est un atout au-dessus des cœurs.",
-      "game_logic_rules": "Les partenaires se font face : les équipes sont les sièges 0+2 contre 1+3. Les atouts, du plus fort au plus faible, sont les quatre Ober (dames), les quatre Unter (valets), puis les cœurs de l'as vers le bas ; les autres couleurs vont as, dix, roi, neuf, huit, sept. Les Ober, les Unter et les cœurs comptent comme atout pour fournir. Points : as 11, dix 10, roi 4, Ober 3, Unter 2. Huit levées sont jouées ; le camp avec le plus des 120 points gagne, et 60 partout est une partie nulle.",
+      "game_logic_rules": "Jouez une donne de huit plis avec des partenaires fixes assis face à face : 1 et 3 contre 2 et 4. La partie commence directement par une entame. Fournissez la couleur demandée si possible. Les dames (Obers), les valets (Unters) et les cœurs forment une seule couleur d’atout. À défaut, jouez la carte de votre choix. Le plus fort atout remporte le pli. En l’absence d’atout, la plus forte carte de la couleur demandée l’emporte. Le gagnant entame le pli suivant. Les atouts décroissent ainsi : dames, valets (dans les deux cas, trèfle, pique, cœur, carreau), puis les cœurs dans l’ordre as, dix, roi, neuf, huit, sept. Les autres couleurs suivent ce même ordre de l’as au sept. Les as valent 11 points, les dix 10, les rois 4, les dames 3 et les valets 2. L’équipe qui marque le plus des 120 points gagne. À 60–60, il y a match nul.",
       "game_ui_rules": "Jouez une carte en surbrillance à votre tour. Les étoiles indiquent les atouts : dames (Ober), valets (Unter) et cœurs. Les partenaires se font face. Le score des équipes cumule les points des plis remportés.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Comptez d'abord les Ober et les Unter : ils battent tous les cœurs.",
@@ -2362,7 +2362,7 @@
     "hi": {
       "display_name": "शाफ़कॉफ़",
       "short_description": "शाफ़कॉफ़ बवेरिया का प्रिय चार-खिलाड़ी खेल है, जहाँ हर ओबर और उन्टर दिलों के ऊपर का तुरुप है।",
-      "game_logic_rules": "साझेदार आमने-सामने बैठते हैं: टीम सीट 0+2 बनाम 1+3 हैं। तुरुप, बड़े से छोटे, चार ओबर (रानियाँ), चार उन्टर (गुलाम), फिर दिल A से नीचे; अन्य रंग A, 10, राजा, 9, 8, 7 चलते हैं। रंग का अनुसरण करते समय ओबर, उन्टर और दिल सभी तुरुप माने जाते हैं। अंक: A 11, 10 10, राजा 4, ओबर 3, उन्टर 2। आठ चालें खेली जाती हैं; 120 अंकों में से अधिक वाला दल जीतता है, और 60-60 ड्रॉ है।",
+      "game_logic_rules": "आठ चालों की एक बाज़ी खेलें। आमने-सामने की सीटों के साझेदार तय हैं: 1 और 3 बनाम 2 और 4। खेल सीधे पहले पत्ते से शुरू होता है। संभव हो तो पहले पत्ते की रंगत का पत्ता चलें। सभी रानियाँ (Ober), गुलाम (Unter) और पान एक ही तुरुप रंगत में गिने जाते हैं। रंगत न हो तो कोई भी पत्ता चलें। सबसे बड़ा तुरुप चाल जीतता है। तुरुप न हो तो पहले पत्ते की रंगत का सबसे बड़ा पत्ता जीतता है। विजेता अगली चाल शुरू करता है। तुरुप में ऊपर से रानियाँ और फिर गुलाम हैं, दोनों में क्रम चिड़ी, हुकुम, पान, ईंट है। उनके बाद पान के इक्का, दस, बादशाह, नौ, आठ और सात हैं। बाकी रंगतों में भी इक्के से सात तक यही क्रम है। इक्का 11, दस 10, बादशाह 4, रानी 3 और गुलाम 2 अंक देता है। कुल 120 अंकों में अधिक अंक वाली टीम जीतती है। 60–60 पर बराबरी है।",
       "game_ui_rules": "अपनी बारी में चमकता हुआ पत्ता खेलें। सितारे तुरुप दिखाते हैं: सभी रानियाँ (Ober), गुलाम (Unter) और पान। आमने-सामने बैठे खिलाड़ी साझेदार हैं। टीम का स्कोर जीती हुई चालों के अंकों का योग है।",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "पहले ओबर और उन्टर गिनें: वे हर दिल से बड़े हैं।",
@@ -2398,7 +2398,7 @@
     "pt": {
       "display_name": "Schafkopf",
       "short_description": "Schafkopf é o adorado jogo bávaro para quatro jogadores, onde cada Ober e Unter é um trunfo acima das copas.",
-      "game_logic_rules": "Os parceiros sentam-se em frente: as equipas são os lugares 0+2 contra 1+3. Os trunfos, do maior ao menor, são os quatro Ober (damas), os quatro Unter (valetes) e depois copas do ás para baixo; os outros naipes vão ás, dez, rei, nove, oito, sete. Ober, Unter e copas contam como trunfo ao seguir o naipe. Pontos: ás 11, dez 10, rei 4, Ober 3, Unter 2. Jogam-se oito vazas; o lado com mais dos 120 pontos vence, e 60 a 60 é empate.",
+      "game_logic_rules": "Joga-se uma mão de oito vazas com parceiros fixos nos lugares opostos: 1 e 3 contra 2 e 4. O jogo começa com a saída da primeira carta. Siga o naipe de saída quando possível. Damas (Obers), valetes (Unters) e copas formam um único naipe de trunfo. Se não puder seguir, jogue qualquer carta. Ganha a vaza o trunfo mais alto ou, na ausência de trunfos, a carta mais alta do naipe de saída. Quem ganha começa a vaza seguinte. Os trunfos em ordem decrescente são as damas, os valetes (ambos em ordem paus, espadas, copas, ouros) e as copas em ordem ás, dez, rei, nove, oito e sete. Os demais naipes seguem essa mesma ordem do ás ao sete. Ases valem 11 pontos, dez valem 10, reis 4, damas 3 e valetes 2. Ganha a equipe com mais dos 120 pontos. Um placar de 60–60 é empate.",
       "game_ui_rules": "Jogue uma carta destacada na sua vez. As estrelas identificam os trunfos: damas (Ober), valetes (Unter) e copas. Os lugares opostos são parceiros. O placar soma os pontos das vazas ganhas.",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "Conte primeiro os Ober e os Unter: eles superam todas as copas.",
@@ -2434,7 +2434,7 @@
     "zh": {
       "display_name": "羊头牌",
       "short_description": "羊头牌是巴伐利亚深受喜爱的四人游戏,每张 Ober 和 Unter 都是高于红桃的主牌。",
-      "game_logic_rules": "搭档对面而坐:队伍为 0 号与 2 号座对 1 号与 3 号座。主牌从大到小为四张 Ober(王后)、四张 Unter(杰克),然后是红桃从 A 往下;其他花色为 A、10、K、9、8、7。跟牌时 Ober、Unter 和红桃都算主牌。牌面分:A 11 分,10 10 分,K 4 分,Ober 3 分,Unter 2 分。共打八墩;120 分中得分多的一方获胜,60 比 60 为平局。",
+      "game_logic_rules": "每局打八墩，对座为固定搭档：1 和 3 号对 2 和 4 号。发牌后直接领出。能跟首引花色时必须跟牌。所有 Q（Ober）、J（Unter）和红桃视为同一主牌花色。无法跟牌时可打任意牌。有主牌时最大主牌赢墩，否则首引花色中的最大牌赢墩。赢墩者领出下一墩。主牌依次为四张 Q、四张 J（各按梅花、黑桃、红桃、方块排序），再是红桃 A、10、K、9、8、7。其他花色同样按 A 至 7 的顺序比较。A 值 11 分、10 值 10 分、K 值 4 分、Q 值 3 分、J 值 2 分。全局共 120 分，得分较高的一队获胜，60 比 60 为平局。",
       "game_ui_rules": "轮到你时，打出一张高亮牌。星号标记主牌：所有 Q（Ober）、J（Unter）和红桃。对座是搭档。队伍得分是已赢牌墩中的分值之和。",
       "tutorial_strings": {
         "Count the Obers and Unters first: they outrank every heart.": "先数 Ober 和 Unter:它们大过每一张红桃。",

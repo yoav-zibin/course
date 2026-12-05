@@ -13788,7 +13788,7 @@ Export [pinned v1](https://buildplay.fun/games/0e61b6e3-f79e-4d9e-a6cf-6d6e6a999
 as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
 `presentation.json` from the other presentation fields, and
 `translations.json` without synthesized English. Export `game_ui_rules` to
-`ui-instructions.txt` and take `unit-tests.json` from the
+`ui-instructions.txt`, export `game_logic_rules` to `rules.txt`, and take `unit-tests.json` from the
 [v1 authoring package](https://github.com/yoav-zibin/course/blob/ee122e8d/games/declarative/schafkopf.json).
 Use sorted two-space UTF-8 JSON and one final LF per file. Apply
 [the repair](schafkopf-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
