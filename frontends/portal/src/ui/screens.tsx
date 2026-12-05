@@ -154,9 +154,8 @@ export function GameDetail() {
   const defaultPlayers=multiplayerCounts.length?Math.min(...multiplayerCounts):counts[0];
   const players=selectedPlayers!==null&&counts.includes(selectedPlayers)?selectedPlayers:defaultPlayers;
   const solo=players===1;
-  const wide=width>=600;
-  const modeCard=wide?s.column:undefined;
-  const modeDescription=wide?s.modeDescription:undefined;
+  const columns=width>=1160?4:width>=600?2:1;
+  const modeCard=columns>1?s.modeCard:undefined;
   const computerTitle=copyText('Play against the computer');
   const multiplayerTitle=copyText('Multiplayer');
   const passTitle=t('ui.practice.pass','Pass and play');
@@ -193,6 +192,22 @@ export function GameDetail() {
       setOnlineSetup(true);
     }else return run(()=>start(mode));
   };
+  const modes=[
+    !solo&&<Card key="computer" testID="play-computer" style={modeCard}><Title small>{computerTitle}</Title><Copy muted>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
+        {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
+        <Button disabled={Boolean(starting)} onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
+    </Card>,
+    <Card key="online" testID="play-online" style={modeCard}><Title small>{multiplayerTitle}</Title><Copy muted>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
+        <Button disabled={solo||Boolean(starting)} onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
+    </Card>,
+    <Card key="pass" testID="play-pass" style={modeCard}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
+        {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
+        <Button disabled={Boolean(starting)} onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
+    </Card>,
+    !solo&&<Card key="random" testID="play-random" style={modeCard}><Title small>{randomLabel}</Title><Copy muted>{randomHint}</Copy>
+        <Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('random')}>{starting==='random'?copyText('Finding a match…'):randomLabel}</Button>
+    </Card>,
+  ].filter(Boolean);
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Title>{game.name}</Title><Copy muted>{game.description}</Copy>
@@ -207,21 +222,9 @@ export function GameDetail() {
         : <Copy small style={{color:colors.blue}}>{counts[0]} {copyText("players")}</Copy>}
     </Card>
     <Title small>{t('ui.portal.choose_play_mode','How would you like to play?')}</Title>
-    <View style={wide?s.columns:s.modeStack}>
-      {!solo&&<Card testID="play-computer" style={modeCard}><Title small>{computerTitle}</Title><Copy muted style={modeDescription}>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
-        {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
-        <Button disabled={Boolean(starting)} onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
-      </Card>}
-      <Card testID="play-online" style={modeCard}><Title small>{multiplayerTitle}</Title><Copy muted style={modeDescription}>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
-        <Button disabled={solo||Boolean(starting)} onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
-      </Card>
-      <Card testID="play-pass" style={modeCard}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted style={modeDescription}>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
-        {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
-        <Button disabled={Boolean(starting)} onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
-      </Card>
-      {!solo&&<Card testID="play-random" style={modeCard}><Title small>{randomLabel}</Title><Copy muted style={modeDescription}>{randomHint}</Copy>
-        <Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('random')}>{starting==='random'?copyText('Finding a match…'):randomLabel}</Button>
-      </Card>}
+    <View style={s.modeStack}>
+      {Array.from({length:Math.ceil(modes.length/columns)},(_,row)=>
+        <View key={row} style={columns>1?s.modeRow:undefined}>{modes.slice(row*columns,(row+1)*columns)}</View>)}
     </View>
     {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
       <Choices label={t('ui.stakes.entry_per_player','Tokens per person')} value={stake} options={[0,1,5,10,50,100].map(value=>({value,label:value?`${value} ✦`:t('ui.stakes.free','Free')}))} onChange={setStake}/>
@@ -378,4 +381,4 @@ export function LocalMatches() {
   </>;
 }
 
-const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},columns:{flexDirection:'row',flexWrap:'wrap',gap:18},modeStack:{gap:18},column:{flex:1,minWidth:260},modeDescription:{flexGrow:1}});
+const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},modeStack:{gap:18},modeRow:{flexDirection:'row',alignItems:'flex-start',gap:18},modeCard:{flexGrow:1,flexBasis:0,minWidth:0,padding:16,gap:10}});

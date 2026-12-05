@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {createUser,loginAs,uniqueName} from './helpers';
+import {createGame,createUser,loginAs,uniqueName} from './helpers';
 
 test('destination navigation resets scrolling after a long saved-game list without a footer',async({page,request,baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Navigation checks require a disposable loopback server.');
@@ -26,4 +26,30 @@ test('destination navigation resets scrolling after a long saved-game list witho
   await page.goto('/portal#settings');
   await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Preferences',exact:true})).toHaveCount(0);
+});
+
+test('game details keep all play options reachable at tablet widths',async({page,request,baseURL})=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Navigation checks require a disposable loopback server.');
+  const game=await createGame(request,uniqueName('Tablet scroll fixture'));
+  await loginAs(page,await createUser(request,uniqueName('Tablet scroll player')));
+  await page.setViewportSize({width:820,height:1180});
+  await page.goto(`/portal#game=${game}`);
+  const scroll=page.getByTestId('game-detail-scroll');
+  const pass=page.getByTestId('play-pass').getByRole('button');
+  const random=page.getByTestId('play-random').getByRole('button');
+  await expect(pass).toBeInViewport({ratio:1});
+  await expect(random).toBeInViewport({ratio:1});
+  const first=await page.getByTestId('play-computer').boundingBox();
+  const second=await page.getByTestId('play-pass').boundingBox();
+  expect(second!.y-first!.y).toBeLessThan(285);
+
+  // A shorter viewport still has to scroll all the way past the second row.
+  await page.setViewportSize({width:820,height:390});
+  await expect(random).not.toBeInViewport({ratio:1});
+  const area=(await scroll.boundingBox())!;
+  await page.mouse.move(area.x+area.width/2,area.y+area.height/2);
+  await page.mouse.wheel(0,1500);
+  await expect(pass).toBeInViewport({ratio:1});
+  await expect(random).toBeInViewport({ratio:1});
+  await expect.poll(()=>scroll.evaluate(node=>Math.abs(node.scrollHeight-node.clientHeight-node.scrollTop))).toBeLessThan(2);
 });

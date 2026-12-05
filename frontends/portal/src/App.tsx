@@ -313,6 +313,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const gameVisible = p.selectedMatch !== null;
   const MatchStage=gameVisible?(require('./ui/MatchStage') as typeof import('./ui/MatchStage')).MatchStage:null;
   const showDetails = !boardVisible;
+  const gameDetails = !gameVisible && screen === 'games' && Boolean(p.selectedGameId);
   // New destinations start at the top; updates within a match keep its position.
   const contentKey = gameVisible ? `match:${p.selectedMatch!.id}` : screen === 'games' && p.selectedGameId ? `game:${p.selectedGameId}` : screen;
   const catalogViewport = useMemo(() => new CatalogViewport(
@@ -326,7 +327,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const menuDismissed=()=>{const destination=menuDestination;setMenuDestination(null);if(destination==='account')setAccount(true);else if(destination==='inbox')setInbox(true);};
   const header=<PortalHeader width={boardVisible?Math.min(width-80,700):width} insideDialog={boardVisible} locale={p.locale} baseUrl={p.baseUrl} account={p.account} balance={p.profile?.token_balance??p.account?.token_balance??0} unread={p.unreadNotifications} ready={p.ready}
         gamesLabel={t('ui.portal.nav_games','Games')} matchesLabel={t('ui.portal.nav_matches','Matches')} selected={screen==='games'?'games':'matches'}
-        gameDetails={!gameVisible&&screen==='games'&&Boolean(p.selectedGameId)}
+        gameDetails={gameDetails}
         onGames={()=>navigate('games')} onMatches={()=>navigate('matches')} onAccount={()=>openHeaderDialog('account')} onNotifications={()=>openHeaderDialog('inbox')}/>;
   const extras=<>
     <AccountDeletionBanner/>
@@ -359,11 +360,20 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
       {boardVisible&&!matchFocused&&<View style={s.matchDockSpace}/>}
       <View style={{flex:1,flexDirection:'row',minHeight:0}}>
         {backgammonStage||fillBoard?<View style={s.boardFrame}>{contentBody}</View>:
-        <ScrollView ref={content} key={contentKey} style={{flex:1,minWidth:0}} scrollEnabled={!fittedBoard} contentContainerStyle={[s.content,gameVisible&&{maxWidth:1500},fittedBoard?s.fittedBoard:{padding:gameVisible?0:width<600?14:28}]} keyboardShouldPersistTaps="handled"
-          onLayout={contentKey==='games' ? event=>catalogViewport.resize(event.nativeEvent.layout.height) : undefined}
+        <ScrollView ref={content} key={contentKey} testID={gameDetails?'game-detail-scroll':undefined} style={{flex:1,minWidth:0}} scrollEnabled={!fittedBoard}
+          contentContainerStyle={gameDetails?s.detailScrollContent:[s.content,gameVisible&&{maxWidth:1500},fittedBoard?s.fittedBoard:{padding:gameVisible?0:width<600?14:28}]}
+          keyboardShouldPersistTaps="handled"
+          onLayout={contentKey==='games' ? event=>catalogViewport.resize(event.nativeEvent.layout.height)
+            : gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{layout}})=>recordDiagnosticEvent('game_detail_viewport',{
+              height:Math.round(layout.height),width:Math.round(layout.width),
+            }) : undefined}
           onScroll={contentKey==='games' ? event=>catalogViewport.update(event.nativeEvent.contentOffset.y,event.nativeEvent.layoutMeasurement.height) : undefined}
+          onContentSizeChange={gameDetails&&Platform.OS!=='web' ? (_,height)=>recordDiagnosticEvent('game_detail_content_size',{height:Math.round(height)}) : undefined}
+          onScrollEndDrag={gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{contentOffset,contentSize,layoutMeasurement}})=>recordDiagnosticEvent('game_detail_scroll',{
+            offset:Math.round(contentOffset.y),contentHeight:Math.round(contentSize.height),viewportHeight:Math.round(layoutMeasurement.height),
+          }) : undefined}
           scrollEventThrottle={32}>
-          {contentBody}
+          {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
       {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
@@ -438,5 +448,7 @@ const s = StyleSheet.create({
   safe:{flex:1,backgroundColor:colors.background},
   boardFrame:{flex:1,minWidth:0,minHeight:0},matchDockSpace:{height:MATCH_DOCK_CLEARANCE},
   fittedBoard:{height:'100%',maxWidth:'100%',gap:0},
+  detailScrollContent:{alignItems:'center'},
+  detailContent:{flexGrow:0,flexShrink:0},
   content:{width:'100%',maxWidth:1240,alignSelf:'center',gap:22,flexGrow:1},loading:{minHeight:300,alignItems:'center',justifyContent:'center',gap:20},
 });
