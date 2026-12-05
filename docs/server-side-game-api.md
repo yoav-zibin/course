@@ -18,7 +18,7 @@ uses invites and notifications. See [match kinds and cloud saves](match-kinds.md
 | A move | Client sends a small game-defined `move`; the server calls `applyMove` |
 | Validation | `applyMove` rejects illegal moves with `InvalidMove` (HTTP 400) |
 | Computer opponents | `computerMove` supplies moves in private computer matches and validation walks |
-| What clients see | `viewFor(state, playerId)`; multiplayer full state stays server-side, private offline snapshots are owner-only |
+| What clients see | Shared rules state for new public-state versions. Hidden-information games return `viewFor(state, playerId)`. Owner-only offline snapshots contain full state. |
 | Randomness | Seeded by the server per call (`ctx.random`), so reproducible |
 | Tokens | Each human stakes up to `max_loss`; server code pays out the pot |
 | Testing | Random walks + fuzzing whenever `server_code` changes; only passing versions publish |
@@ -61,7 +61,35 @@ const game = {
 };
 ```
 
-### Arguments and results
+#### Public rules state and private projections
+
+Set `all_state_public: true` when every seat can know the entire rules state at
+every step. Public rolls generated on demand qualify. Private hands, face-down
+cards, unrevealed answers, concealed deck order and stored secret random seeds
+require `all_state_public: false`.
+
+End the public version’s server source with this identity callback.
+
+```js
+Object.defineProperty(game, 'viewFor', {value: function (state) { return state; }});
+```
+
+Keep its own line and final newline. The platform uses this declaration with the
+Boolean to identify the shared-state wire format. Set `view_schema` to the
+same schema as `state_schema` and use the exact before/after states for the view
+fields in unit-test cases. The server and offline player pass the rules state
+through directly. Older pinned versions keep their original wire format.
+
+Compute legal highlights, orientation, viewer labels and other derived display
+data in the declarative reducer. Use the supplied `my_player_index`, the player
+roster and the current frame’s move count. Treat replay and spectator messages
+as read-only. The server still applies and validates every submitted move.
+
+Hidden-information games project state on the server for each viewer, including
+a null player ID for spectators. Keep secrets out of the returned view and its
+history frames.
+
+## Arguments and results
 
 | Name | Meaning |
 |---|---|
@@ -427,7 +455,7 @@ settle its pot; they never convert a human seat to a computer.
 
 ### Privacy of history and randomness
 
-Every history state is projected through the caller's `viewFor`. Raw move
+Public versions return the original rules state in each history frame. Hidden-information games project each frame through the caller’s `viewFor`. Raw move
 payloads can contain private bids or card choices, so history only returns
 `move` to the authenticated human who submitted it; all other callers receive
 `null`. This applies to `/moves`, `/history`, and paginated v2 history, including

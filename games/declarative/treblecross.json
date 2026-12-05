@@ -115,71 +115,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 10
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 14
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 19,
+          "plies": 1,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last_cell": 9
         },
         "expected_view_of_other": {
@@ -206,71 +145,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 10
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 14
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 19,
+          "plies": 1,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last_cell": 9
         },
         "images": [
@@ -351,74 +229,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 9
-            },
-            {
-              "cell": 10
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 14
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 20,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "cells": [
@@ -444,74 +258,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 9
-            },
-            {
-              "cell": 10
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 14
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 20,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -596,13 +346,10 @@
             0
           ],
           "draw": false,
-          "options": [],
           "over": true,
-          "plies_left": 16,
+          "plies": 4,
           "seat": 0,
           "winner": 1,
-          "winner_name": "Bob",
-          "your_seat": 1,
           "last_cell": 8
         },
         "expected_view_of_other": {
@@ -629,13 +376,10 @@
             0
           ],
           "draw": false,
-          "options": [],
           "over": true,
-          "plies_left": 16,
+          "plies": 4,
           "seat": 0,
           "winner": 1,
-          "winner_name": "Bob",
-          "your_seat": 0,
           "last_cell": 8
         },
         "images": [
@@ -716,65 +460,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 17,
+          "plies": 3,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "view_of_other": {
           "cells": [
@@ -800,65 +489,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 17,
+          "plies": 3,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "expected_outcome": {
           "kind": "win",
@@ -947,62 +581,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 16,
+          "plies": 4,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last_cell": 0
         },
         "expected_view_of_other": {
@@ -1029,62 +611,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 16,
+          "plies": 4,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last_cell": 0
         },
         "images": [
@@ -1165,65 +695,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 17,
+          "plies": 3,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "cells": [
@@ -1249,65 +724,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "cell": 0
-            },
-            {
-              "cell": 1
-            },
-            {
-              "cell": 2
-            },
-            {
-              "cell": 3
-            },
-            {
-              "cell": 4
-            },
-            {
-              "cell": 5
-            },
-            {
-              "cell": 6
-            },
-            {
-              "cell": 7
-            },
-            {
-              "cell": 8
-            },
-            {
-              "cell": 11
-            },
-            {
-              "cell": 12
-            },
-            {
-              "cell": 13
-            },
-            {
-              "cell": 15
-            },
-            {
-              "cell": 16
-            },
-            {
-              "cell": 17
-            },
-            {
-              "cell": 18
-            },
-            {
-              "cell": 19
-            }
-          ],
           "over": false,
-          "plies_left": 17,
+          "plies": 3,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       }
     ],
@@ -1394,28 +814,10 @@
         "draw": {
           "type": "boolean"
         },
-        "options": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "cell": {
-                "maximum": 19,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "cell"
-            ],
-            "type": "object"
-          },
-          "maxItems": 20,
-          "type": "array"
-        },
         "over": {
           "type": "boolean"
         },
-        "plies_left": {
+        "plies": {
           "maximum": 20,
           "minimum": 0,
           "type": "integer"
@@ -1433,17 +835,6 @@
             "null"
           ]
         },
-        "winner_name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "your_seat": {
-          "maximum": 1,
-          "minimum": -1,
-          "type": "integer"
-        },
         "last_cell": {
           "type": "integer",
           "minimum": 0,
@@ -1453,18 +844,15 @@
       "required": [
         "cells",
         "seat",
-        "your_seat",
         "winner",
-        "winner_name",
         "over",
         "draw",
-        "plies_left",
-        "options"
+        "plies"
       ],
       "type": "object"
     }
   },
-  "server_code": "\nconst N = 20, BUDGET = 20;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [];\n  state.cells.forEach((v, i) => { if (v === 0) moves.push({ cell: i }); });\n  return moves;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: Array(N).fill(0), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      cells: state.cells, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies, options: legalMoves(state),\n      ...(state.last_cell === undefined ? {} : {last_cell: state.last_cell})\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.cell === move.cell)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    st.cells[move.cell] = 1;\n    st.last_cell = move.cell;\n    st.seat = 1 - seat;\n    for (let i = 0; i + 2 < N; i++) {\n      if (st.cells[i] === 1 && st.cells[i + 1] === 1 && st.cells[i + 2] === 1) {\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    for (const o of opts) {\n      const cells = state.cells.slice();\n      cells[o.cell] = 1;\n      let wins = false;\n      for (let i = 0; i + 2 < N; i++) if (cells[i] === 1 && cells[i + 1] === 1 && cells[i + 2] === 1) wins = true;\n      if (wins) return o;\n    }\n    return opts[Math.floor(opts.length / 2)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst N = 20, BUDGET = 20;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const moves = [];\n  state.cells.forEach((v, i) => { if (v === 0) moves.push({ cell: i }); });\n  return moves;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { cells: Array(N).fill(0), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.cell === move.cell)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    st.cells[move.cell] = 1;\n    st.last_cell = move.cell;\n    st.seat = 1 - seat;\n    for (let i = 0; i + 2 < N; i++) {\n      if (st.cells[i] === 1 && st.cells[i + 1] === 1 && st.cells[i + 2] === 1) {\n        st.winner = seat;\n        st.over = true;\n        return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n      }\n    }\n    if (st.plies >= BUDGET) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    for (const o of opts) {\n      const cells = state.cells.slice();\n      cells[o.cell] = 1;\n      let wins = false;\n      for (let i = 0; i + 2 < N; i++) if (cells[i] === 1 && cells[i + 1] === 1 && cells[i + 2] === 1) wins = true;\n      if (wins) return o;\n    }\n    return opts[Math.floor(opts.length / 2)];\n  },\n  randomMove(state, playerId, ctx) {\n    const opts = legalMoves(state);\n    return opts[Math.floor(ctx.random() * opts.length)];\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "boards": [
       {
@@ -1542,7 +930,7 @@
       "last_cell": "Last move: cell {n}",
       "strip": "Follow the strip from 1 to 20"
     },
-    "ui_code": "const WORDS = {\"board_position\": \"Play at position {n}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"player\": \"Player {n}\", \"turn\": \"{name} to play\", \"replay\": \"Replay\", \"waiting\": \"Waiting to start\", \"completed\": \"Three consecutive Xs\", \"place\": \"Tap a lit cell to place X\", \"goal\": \"Connect three consecutive Xs\", \"last_by\": \"{name} played at {n}\", \"last_cell\": \"Last move: cell {n}\", \"strip\": \"Follow the strip from 1 to 20\"};\n\nconst COLUMNS = 5;\nconst CELL_SIZE = 73;\n\nfunction position(cell) {\n  const row = Math.floor(cell / COLUMNS);\n  const index = cell % COLUMNS;\n  const column = row % 2 === 0 ? index : COLUMNS - 1 - index;\n  return {x: 50 + CELL_SIZE * column, y: 126 + CELL_SIZE * row};\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const cells = view.cells || [];\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name]));\n    const nameOf = index => {\n      const name = state.players?.[index]?.name || t('player', {n: index + 1});\n      const letters = Array.from(name);\n      return letters.length > 20 ? letters.slice(0, 19).join('') + '…' : name;\n    };\n    const ended = state.status === 'over' || view.over;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !ended && !state.replay &&\n      Number.isInteger(turn) && turn === state.acting_for_player_index;\n    const moves = new Map((active ? view.options || [] : []).map(move => [`point_${move.cell}`, move]));\n    const recent = view.last_cell;\n    const winning = new Set();\n    const winningLinks = new Set();\n    if (Number.isInteger(view.winner)) {\n      // A move can finish two overlapping runs. Show each completed link.\n      for (let cell = 0; cell + 2 < cells.length; cell++) {\n        if (cells[cell] && cells[cell + 1] && cells[cell + 2]) {\n          for (let offset = 0; offset < 3; offset++) winning.add(cell + offset);\n          winningLinks.add(cell + 1);\n          winningLinks.add(cell + 2);\n        }\n      }\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, x, y, size, color = '#fff7ef') => {\n      const font_size = Math.min(size, 350 / (Math.max(1, Array.from(value).length) * 0.84));\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    };\n    let status = t('board_finished');\n    if (ended) {\n      if (Number.isInteger(view.winner)) status = t('board_wins', {name: nameOf(view.winner)});\n      else if (view.draw) status = t('board_draw');\n    } else if (state.replay) {\n      status = t('replay');\n    } else if (Number.isInteger(turn)) {\n      status = t('turn', {name: nameOf(turn)});\n    } else {\n      status = t('waiting');\n    }\n\n    label('status', status, 20, 18, 25, winning.size ? '#ffda88' : '#fff7ef');\n    label('instruction', t(winning.size ? 'completed' : active ? 'place' : 'goal'),\n      20, 53, 19, '#e5d9f5');\n\n    for (let cell = 1; cell < cells.length; cell++) {\n      const won = winningLinks.has(cell);\n      scene.paths.push({id: `link_${cell}`, points: [position(cell - 1), position(cell)],\n        width: won ? 9 : 4, color: won ? '#ffcf70' : '#a894bf'});\n    }\n    for (let cell = 0; cell < cells.length; cell++) {\n      const pos = position(cell);\n      const id = `point_${cell}`;\n      const playable = moves.has(id);\n      const won = winning.has(cell);\n      const type = won ? 'winning' : cells[cell] ? 'cross' : playable ? 'legal' : 'empty';\n      if (cell === recent) {\n        scene.pieces.push({id: 'latest', type: 'recent', board: 'board', position: pos, actions: []});\n      }\n      scene.pieces.push({id: `cell_${cell}`, type, board: 'board', position: pos, actions: []});\n      if (cells[cell]) {\n        scene.pieces.push({id: `cross_${cell}`, type: 'mark', board: 'board',\n          position: {x: pos.x, y: pos.y - 6}, text: '×', actions: []});\n      }\n      label(`number_${cell}`, String(cell + 1), pos.x - (cell < 9 ? 5 : 10),\n        pos.y + (cells[cell] ? 10 : -11), cells[cell] ? 15 : 22,\n        type === 'empty' ? '#f4e8fd' : '#241933');\n      if (playable) {\n        scene.targets.push({id, board: 'board', position: pos,\n          hit_area: {x: 0, y: 0, width: 66, height: 66},\n          aria_label: t('board_position', {n: cell + 1}), color: '#00000000'});\n      }\n    }\n    const lastPlayer = state.last_move_player_index;\n    const detail = Number.isInteger(recent)\n      ? Number.isInteger(lastPlayer)\n        ? t('last_by', {name: nameOf(lastPlayer), n: recent + 1})\n        : t('last_cell', {n: recent + 1})\n      : t('strip');\n    label('detail', detail, 20, 391, 19, '#a2ede3');\n\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_position\": \"Play at position {n}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"player\": \"Player {n}\", \"turn\": \"{name} to play\", \"replay\": \"Replay\", \"waiting\": \"Waiting to start\", \"completed\": \"Three consecutive Xs\", \"place\": \"Tap a lit cell to place X\", \"goal\": \"Connect three consecutive Xs\", \"last_by\": \"{name} played at {n}\", \"last_cell\": \"Last move: cell {n}\", \"strip\": \"Follow the strip from 1 to 20\"};\n\nconst COLUMNS = 5;\nconst CELL_SIZE = 73;\n\nfunction position(cell) {\n  const row = Math.floor(cell / COLUMNS);\n  const index = cell % COLUMNS;\n  const column = row % 2 === 0 ? index : COLUMNS - 1 - index;\n  return {x: 50 + CELL_SIZE * column, y: 126 + CELL_SIZE * row};\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const cells = view.cells || [];\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name]));\n    const nameOf = index => {\n      const name = state.players?.[index]?.name || t('player', {n: index + 1});\n      const letters = Array.from(name);\n      return letters.length > 20 ? letters.slice(0, 19).join('') + '…' : name;\n    };\n    const ended = state.status === 'over' || view.over;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !ended && !state.replay &&\n      Number.isInteger(turn) && turn === state.acting_for_player_index;\n    const moves = new Map((active ? view.options || [] : []).map(move => [`point_${move.cell}`, move]));\n    const recent = view.last_cell;\n    const winning = new Set();\n    const winningLinks = new Set();\n    if (Number.isInteger(view.winner)) {\n      // A move can finish two overlapping runs. Show each completed link.\n      for (let cell = 0; cell + 2 < cells.length; cell++) {\n        if (cells[cell] && cells[cell + 1] && cells[cell + 2]) {\n          for (let offset = 0; offset < 3; offset++) winning.add(cell + offset);\n          winningLinks.add(cell + 1);\n          winningLinks.add(cell + 2);\n        }\n      }\n    }\n\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, x, y, size, color = '#fff7ef') => {\n      const font_size = Math.min(size, 350 / (Math.max(1, Array.from(value).length) * 0.84));\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    };\n    let status = t('board_finished');\n    if (ended) {\n      if (Number.isInteger(view.winner)) status = t('board_wins', {name: nameOf(view.winner)});\n      else if (view.draw) status = t('board_draw');\n    } else if (state.replay) {\n      status = t('replay');\n    } else if (Number.isInteger(turn)) {\n      status = t('turn', {name: nameOf(turn)});\n    } else {\n      status = t('waiting');\n    }\n\n    label('status', status, 20, 18, 25, winning.size ? '#ffda88' : '#fff7ef');\n    label('instruction', t(winning.size ? 'completed' : active ? 'place' : 'goal'),\n      20, 53, 19, '#e5d9f5');\n\n    for (let cell = 1; cell < cells.length; cell++) {\n      const won = winningLinks.has(cell);\n      scene.paths.push({id: `link_${cell}`, points: [position(cell - 1), position(cell)],\n        width: won ? 9 : 4, color: won ? '#ffcf70' : '#a894bf'});\n    }\n    for (let cell = 0; cell < cells.length; cell++) {\n      const pos = position(cell);\n      const id = `point_${cell}`;\n      const playable = moves.has(id);\n      const won = winning.has(cell);\n      const type = won ? 'winning' : cells[cell] ? 'cross' : playable ? 'legal' : 'empty';\n      if (cell === recent) {\n        scene.pieces.push({id: 'latest', type: 'recent', board: 'board', position: pos, actions: []});\n      }\n      scene.pieces.push({id: `cell_${cell}`, type, board: 'board', position: pos, actions: []});\n      if (cells[cell]) {\n        scene.pieces.push({id: `cross_${cell}`, type: 'mark', board: 'board',\n          position: {x: pos.x, y: pos.y - 6}, text: '×', actions: []});\n      }\n      label(`number_${cell}`, String(cell + 1), pos.x - (cell < 9 ? 5 : 10),\n        pos.y + (cells[cell] ? 10 : -11), cells[cell] ? 15 : 22,\n        type === 'empty' ? '#f4e8fd' : '#241933');\n      if (playable) {\n        scene.targets.push({id, board: 'board', position: pos,\n          hit_area: {x: 0, y: 0, width: 66, height: 66},\n          aria_label: t('board_position', {n: cell + 1}), color: '#00000000'});\n      }\n    }\n    const lastPlayer = state.last_move_player_index;\n    const detail = Number.isInteger(recent)\n      ? Number.isInteger(lastPlayer)\n        ? t('last_by', {name: nameOf(lastPlayer), n: recent + 1})\n        : t('last_cell', {n: recent + 1})\n      : t('strip');\n    label('detail', detail, 20, 391, 19, '#a2ede3');\n\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : null;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const N=20,BUDGET=20;function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function legalMoves(state){if(state.over)return[];const moves=[];state.cells.forEach((v,i)=>{if(v===0)moves.push({cell:i})});return moves}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{cells:state.cells,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,plies_left:BUDGET-state.plies,options:legalMoves(state),...state.last_cell===void 0?{}:{last_cell:state.last_cell}}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "width": 392,

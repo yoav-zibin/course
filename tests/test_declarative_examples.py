@@ -11,6 +11,7 @@ from game_platform.agent_import import GameImport, prepare
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_contract import verify_examples
 from game_platform.game_logic import GameLogic, InvalidMoveError
+from game_platform.public_game_state import uses_public_rules_state
 from game_platform.tests.game_cases import game_cases
 from game_platform.tools.declarative_demo import KINDS
 from game_platform.tools.publish_declarative_games import scene_event
@@ -84,7 +85,8 @@ def test_love_letter_target_outlines_leave_card_names_readable():
 
 
 def message(logic, result, ctx, viewer):
-    view=logic.call('viewFor',result['state'],viewer,ctx=ctx,seed=17)
+    state = result['state']
+    view = state if uses_public_rules_state(True, logic._server_code) else logic.call('viewFor', state, viewer, ctx=ctx, seed=17)
     seat=next((i for i,p in enumerate(ctx['players']) if p['id']==viewer),None)
     return {'type':'state_changed','state':view,'view':view,'players':[
         {'player_index':i,'player_id':p['id'],'kind':p['kind'],'name':p['display_name']}

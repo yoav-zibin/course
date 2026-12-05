@@ -22,6 +22,8 @@ game, follow the partial-update instructions below.
    player IDs, `draw` for a tie, `loss` for a solo or cooperative defeat, or
    `finished` for a game that ends without a competitive result.
 2. Define state, move and view schemas and complete initial, intermediate and terminal examples.
+   For public games, use the [identity view contract](docs/server-side-game-api.md#public-rules-state-and-private-projections)
+   and derive player-specific display data inside the presentation reducer.
    Include `expected_outcome` in the terminal examples. Cover a zero-token
    ending and any ties or other distinct endings supported by the game.
 3. Build a `declarative_ui` package conforming to [the schema](schemas/declarative-ui.schema.json).

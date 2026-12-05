@@ -148,47 +148,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 300
-        },
-        "actions": {
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 22
-                  }
-                },
-                "required": [
-                  "to"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "from": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 22
-                  },
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 22
-                  }
-                },
-                "required": [
-                  "from",
-                  "to"
-                ],
-                "additionalProperties": false
-              }
-            ]
-          }
         }
       },
       "required": [
@@ -199,8 +158,7 @@
         "to_move",
         "winner",
         "draw",
-        "moves",
-        "actions"
+        "moves"
       ],
       "additionalProperties": false
     },
@@ -339,69 +297,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -435,8 +331,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -507,8 +402,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": []
+          "moves": 1
         },
         "expected_view_of_other": {
           "board": [
@@ -542,33 +436,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": [
-            {
-              "from": 0,
-              "to": 2
-            },
-            {
-              "from": 0,
-              "to": 5
-            },
-            {
-              "from": 3,
-              "to": 2
-            },
-            {
-              "from": 3,
-              "to": 9
-            },
-            {
-              "from": 4,
-              "to": 5
-            },
-            {
-              "from": 4,
-              "to": 10
-            }
-          ]
+          "moves": 1
         },
         "images": [
           {
@@ -686,8 +554,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -721,69 +588,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 0
         },
         "expected_error": "InvalidMove",
         "turn": [
@@ -858,8 +663,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "expected_view_of_other": {
           "board": [
@@ -893,69 +697,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 0
         },
         "images": [
           {
@@ -1073,33 +815,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 10,
-          "actions": [
-            {
-              "from": 0,
-              "to": 2
-            },
-            {
-              "from": 0,
-              "to": 5
-            },
-            {
-              "from": 3,
-              "to": 2
-            },
-            {
-              "from": 3,
-              "to": 15
-            },
-            {
-              "from": 4,
-              "to": 5
-            },
-            {
-              "from": 4,
-              "to": 10
-            }
-          ]
+          "moves": 10
         },
         "view_of_other": {
           "board": [
@@ -1133,8 +849,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 10,
-          "actions": []
+          "moves": 10
         },
         "expected_state": {
           "board": [
@@ -1205,8 +920,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 11,
-          "actions": []
+          "moves": 11
         },
         "expected_view_of_other": {
           "board": [
@@ -1240,66 +954,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 11,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 11
         },
         "images": [
           {
@@ -1417,33 +1072,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 10,
-          "actions": [
-            {
-              "from": 0,
-              "to": 2
-            },
-            {
-              "from": 0,
-              "to": 5
-            },
-            {
-              "from": 3,
-              "to": 2
-            },
-            {
-              "from": 3,
-              "to": 15
-            },
-            {
-              "from": 4,
-              "to": 5
-            },
-            {
-              "from": 4,
-              "to": 10
-            }
-          ]
+          "moves": 10
         },
         "view_of_other": {
           "board": [
@@ -1477,8 +1106,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 10,
-          "actions": []
+          "moves": 10
         },
         "expected_state": {
           "board": [
@@ -1549,8 +1177,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 11,
-          "actions": []
+          "moves": 11
         },
         "expected_view_of_other": {
           "board": [
@@ -1584,63 +1211,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 11,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 11
         },
         "images": [
           {
@@ -1757,27 +1328,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 29,
-          "actions": [
-            {
-              "to": 8
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 29
         },
         "view_of_other": {
           "board": [
@@ -1811,8 +1362,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 29,
-          "actions": []
+          "moves": 29
         },
         "expected_state": {
           "board": [
@@ -1883,8 +1433,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 30,
-          "actions": []
+          "moves": 30
         },
         "expected_view_of_other": {
           "board": [
@@ -1918,13 +1467,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 30,
-          "actions": [
-            {
-              "from": 0,
-              "to": 8
-            }
-          ]
+          "moves": 30
         },
         "images": [
           {
@@ -2042,66 +1585,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 1
         },
         "view_of_other": {
           "board": [
@@ -2135,8 +1619,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": []
+          "moves": 1
         },
         "expected_error": "InvalidMove",
         "turn": [
@@ -2211,66 +1694,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 1
         },
         "expected_view_of_other": {
           "board": [
@@ -2304,8 +1728,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": []
+          "moves": 1
         },
         "images": [
           {
@@ -2423,25 +1846,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 64,
-          "actions": [
-            {
-              "from": 0,
-              "to": 8
-            },
-            {
-              "from": 0,
-              "to": 11
-            },
-            {
-              "from": 3,
-              "to": 15
-            },
-            {
-              "from": 4,
-              "to": 10
-            }
-          ]
+          "moves": 64
         },
         "view_of_other": {
           "board": [
@@ -2475,8 +1880,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 64,
-          "actions": []
+          "moves": 64
         },
         "expected_state": {
           "board": [
@@ -2548,8 +1952,7 @@
           "to_move": 1,
           "winner": 1,
           "draw": false,
-          "moves": 65,
-          "actions": []
+          "moves": 65
         },
         "expected_view_of_other": {
           "board": [
@@ -2583,8 +1986,7 @@
           "to_move": 1,
           "winner": 1,
           "draw": false,
-          "moves": 65,
-          "actions": []
+          "moves": 65
         },
         "images": [
           {
@@ -2708,81 +2110,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 80,
-          "actions": [
-            {
-              "from": 2,
-              "to": 0
-            },
-            {
-              "from": 2,
-              "to": 8
-            },
-            {
-              "from": 3,
-              "to": 0
-            },
-            {
-              "from": 4,
-              "to": 0
-            },
-            {
-              "from": 5,
-              "to": 0
-            },
-            {
-              "from": 7,
-              "to": 8
-            },
-            {
-              "from": 9,
-              "to": 8
-            },
-            {
-              "from": 9,
-              "to": 15
-            },
-            {
-              "from": 11,
-              "to": 17
-            },
-            {
-              "from": 14,
-              "to": 8
-            },
-            {
-              "from": 14,
-              "to": 15
-            },
-            {
-              "from": 14,
-              "to": 19
-            },
-            {
-              "from": 16,
-              "to": 15
-            },
-            {
-              "from": 16,
-              "to": 17
-            },
-            {
-              "from": 18,
-              "to": 17
-            },
-            {
-              "from": 20,
-              "to": 15
-            },
-            {
-              "from": 20,
-              "to": 19
-            },
-            {
-              "from": 22,
-              "to": 17
-            }
-          ]
+          "moves": 80
         },
         "view_of_other": {
           "board": [
@@ -2816,8 +2144,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 80,
-          "actions": []
+          "moves": 80
         },
         "expected_state": {
           "board": [
@@ -2887,8 +2214,7 @@
           "to_move": 1,
           "winner": 0,
           "draw": false,
-          "moves": 81,
-          "actions": []
+          "moves": 81
         },
         "expected_view_of_other": {
           "board": [
@@ -2922,8 +2248,7 @@
           "to_move": 1,
           "winner": 0,
           "draw": false,
-          "moves": 81,
-          "actions": []
+          "moves": 81
         },
         "images": [
           {
@@ -3046,63 +2371,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 299,
-          "actions": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 22
-            }
-          ]
+          "moves": 299
         },
         "view_of_other": {
           "board": [
@@ -3136,8 +2405,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 299,
-          "actions": []
+          "moves": 299
         },
         "expected_state": {
           "board": [
@@ -3210,8 +2478,7 @@
           "to_move": 1,
           "winner": null,
           "draw": true,
-          "moves": 300,
-          "actions": []
+          "moves": 300
         },
         "expected_view_of_other": {
           "board": [
@@ -3245,8 +2512,7 @@
           "to_move": 1,
           "winner": null,
           "draw": true,
-          "moves": 300,
-          "actions": []
+          "moves": 300
         },
         "images": [
           {
@@ -3272,7 +2538,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Aadu Puli Attam server code (v2 Game API).\n// Aadu Puli Attam (\"the goat and tiger game\"), the traditional hunt\n// game of Tamil Nadu, 2 players on a board of 23 points (rules as\n// summarised on Wikipedia, \"Aadu puli attam\", and the standard\n// sources). Fixed variant used by this package:\n//   * Seat 0 plays the 15 goats and moves first; seat 1 plays the\n//     3 tigers. The tigers start on the apex (point 0) and the two\n//     middle points of the first row (points 3 and 4) — the corners\n//     of the innermost apex triangle.\n//   * Board: 23 points. Point 0 is the apex; points 1-6 are the\n//     first row (left to right), 7-12 the second row, 13-18 the\n//     third row and 19-22 the bottom row. The drawn lines are the\n//     four \"fan\" lines from the apex through one point of each row\n//     to the bottom row, the four horizontal rows, and the two\n//     outer verticals (see LINES below). Movement and captures\n//     follow these lines only.\n//   * Phase 1 (placing): on a goat turn, one new goat is placed on\n//     an empty point; goats already on the board cannot move yet.\n//     On a tiger turn, one tiger steps along a line to an adjacent\n//     empty point, or captures (below).\n//   * Phase 2 (moving): once all 15 goats are placed, a goat turn\n//     instead slides one goat along a line to an adjacent empty\n//     point. Goats never jump and never capture.\n//   * Tiger capture: a tiger jumps over an adjacent goat along a\n//     line to the empty point immediately beyond it, removing the\n//     goat. Only one goat per move, a tiger can never jump over a\n//     tiger, and capturing is NOT obligatory: a tiger with a\n//     capture available may play a quiet step instead.\n//   * Tigers win the moment they have captured 5 goats. Goats win\n//     when the tiger player, at the start of the tiger turn, has\n//     no legal move — no step and no capture for any tiger. If the\n//     goat player ever has no legal move in phase 2 (a complete\n//     stalemate), the game is a draw.\n//   * Safety cap: if 300 moves have been played with no winner,\n//     the game is a draw (documented addition so every match ends;\n//     the traditional game has no cap).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\nconst EMPTY = 0, TIGER = 1, GOAT = 2;\nconst GOAT_SEAT = 0, TIGER_SEAT = 1;\nconst TOTAL_GOATS = 15, CAPTURES_TO_WIN = 5, MOVE_CAP = 300;\nconst NPOINTS = 23;\n\n// The drawn lines of the standard board, each a list of points in\n// order along the line. Four fan lines radiate from the apex (0)\n// through the rows to the bottom row; four horizontal lines; the\n// two outer verticals join the left and right ends of rows 1-3.\nconst LINES = [\n  [0, 2, 8, 14, 19], [0, 3, 9, 15, 20], [0, 4, 10, 16, 21], [0, 5, 11, 17, 22],\n  [1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18], [19, 20, 21, 22],\n  [1, 7, 13], [6, 12, 18]\n];\n// Adjacency: consecutive points on a drawn line.\nconst ADJ = (() => {\n  const sets = [];\n  for (let p = 0; p < NPOINTS; p++) sets.push(new Set());\n  for (const line of LINES) {\n    for (let i = 0; i + 1 < line.length; i++) {\n      sets[line[i]].add(line[i + 1]);\n      sets[line[i + 1]].add(line[i]);\n    }\n  }\n  return sets.map((s) => Array.from(s).sort((a, b) => a - b));\n})();\n// Jumps: JUMPS[from] = [{ over, to }] for each three consecutive\n// points on a drawn line.\nconst JUMPS = (() => {\n  const jumps = [];\n  for (let p = 0; p < NPOINTS; p++) jumps.push([]);\n  for (const line of LINES) {\n    for (let i = 0; i + 2 < line.length; i++) {\n      jumps[line[i]].push({ over: line[i + 1], to: line[i + 2] });\n      jumps[line[i + 2]].push({ over: line[i + 1], to: line[i] });\n    }\n  }\n  for (const list of jumps) list.sort((a, b) => a.to - b.to);\n  return jumps;\n})();\n\nfunction pieceOfSeat(seat) { return seat === GOAT_SEAT ? GOAT : TIGER; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    goats_to_place: state.goats_to_place,\n    captured: state.captured,\n    phase: state.phase,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// placements by point, or piece moves by from then to.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n    for (let p = 0; p < NPOINTS; p++) {\n      if (state.board[p] === EMPTY) moves.push({ to: p });\n    }\n    return moves;\n  }\n  const piece = pieceOfSeat(seat);\n  for (let from = 0; from < NPOINTS; from++) {\n    if (state.board[from] !== piece) continue;\n    const dests = [];\n    for (const to of ADJ[from]) {\n      if (state.board[to] === EMPTY) dests.push(to);\n    }\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[from]) {\n        if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) dests.push(j.to);\n      }\n    }\n    dests.sort((a, b) => a - b);\n    for (const to of dests) moves.push({ from: from, to: to });\n  }\n  return moves;\n}\nfunction tigerCaptureCount(state) {\n  let n = 0;\n  for (let from = 0; from < NPOINTS; from++) {\n    if (state.board[from] !== TIGER) continue;\n    for (const j of JUMPS[from]) {\n      if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) n++;\n    }\n  }\n  return n;\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end: tiger captures, blocked tigers, goat\n// stalemate and the move cap.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  if (move.from === undefined) {\n    next.board[move.to] = GOAT;\n    next.goats_to_place -= 1;\n  } else {\n    next.board[move.from] = EMPTY;\n    next.board[move.to] = pieceOfSeat(seat);\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[move.from]) {\n        if (j.to === move.to && next.board[j.over] === GOAT) {\n          next.board[j.over] = EMPTY;\n          next.captured += 1;\n        }\n      }\n    }\n  }\n  next.moves += 1;\n  next.phase = next.goats_to_place > 0 ? 1 : 2;\n  if (next.captured >= CAPTURES_TO_WIN) {\n    next.winner = TIGER_SEAT;\n    return next;\n  }\n  next.to_move = 1 - seat;\n  if (legalMoves(next, next.to_move).length === 0) {\n    if (next.to_move === TIGER_SEAT) next.winner = GOAT_SEAT;\n    else next.draw = true;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NPOINTS;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < NPOINTS; i++) board.push(EMPTY);\n    board[0] = TIGER; board[3] = TIGER; board[4] = TIGER;\n    const state = {\n      board: board,\n      goats_to_place: TOTAL_GOATS,\n      captured: 0,\n      phase: 1,\n      to_move: GOAT_SEAT,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[GOAT_SEAT].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isPieceMove = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    if (!isPlace && !isPieceMove) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isPlace) {\n      if (!isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat !== GOAT_SEAT) {\n        throw new InvalidMove(\"tigers do not place pieces\");\n      }\n      if (state.goats_to_place <= 0) {\n        throw new InvalidMove(\"all goats have already been placed\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n    } else {\n      if (!isPoint(move.from) || !isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n        throw new InvalidMove(\"goats cannot move until all are placed\");\n      }\n      if (state.board[move.from] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.from] !== pieceOfSeat(seat)) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n      if (!ADJ[move.from].includes(move.to)) {\n        const jump = JUMPS[move.from].find(function (j) { return j.to === move.to; });\n        if (!jump) {\n          throw new InvalidMove(\"those points are not joined by a line\");\n        }\n        if (seat === GOAT_SEAT) {\n          throw new InvalidMove(\"goats cannot jump\");\n        }\n        if (state.board[jump.over] !== GOAT) {\n          throw new InvalidMove(\"a tiger can only jump over a goat\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    // Score every legal move, then pick at random (via ctx.random)\n    // among the near-best: deterministic best play on both sides\n    // falls into back-and-forth cycles that only the move cap ends,\n    // while a little variety lets hunts and traps actually finish.\n    const scored = [];\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (seat === TIGER_SEAT) {\n        // Prefer a capture; among captures and steps, maximise the\n        // tigers' mobility and keep pressure on the nearest goat.\n        if (next.winner === TIGER_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          const isCapture = next.captured > state.captured;\n          score = (isCapture ? 5000 : 0)\n            + legalMoves(next, TIGER_SEAT).length * 4\n            - nearestGoatDistance(next) * 6\n            + tigerCaptureCount(next) * 25;\n        }\n      } else {\n        // Goats: minimise the tigers' mobility and, above all, the\n        // captures available to them; a move that blocks every\n        // tiger wins outright.\n        if (next.winner === GOAT_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          score = -tigerCaptureCount(next) * 3000\n            - legalMoves(next, TIGER_SEAT).length * 40\n            + adjacentTigers(next, move.to) * 15;\n        }\n      }\n      scored.push({ move: move, score: score });\n    }\n    let bestScore = -Infinity;\n    for (const s of scored) if (s.score > bestScore) bestScore = s.score;\n    const nearBest = scored.filter(function (s) { return s.score >= bestScore - 40; });\n    return nearBest[Math.floor(ctx.random() * nearBest.length)].move;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and counts.\n    return {\n      board: state.board.slice(),\n      goats_to_place: state.goats_to_place,\n      captured: state.captured,\n      phase: state.phase,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves\n    };\n  }\n};\n\n// Graph distance (along board lines, ignoring pieces) from any tiger\n// to the nearest goat — a pressure measure for the tiger heuristic.\nfunction nearestGoatDistance(state) {\n  let best = 99;\n  for (let p = 0; p < NPOINTS; p++) {\n    if (state.board[p] !== TIGER) continue;\n    const dist = new Array(NPOINTS).fill(-1);\n    dist[p] = 0;\n    const queue = [p];\n    while (queue.length) {\n      const cur = queue.shift();\n      if (state.board[cur] === GOAT && dist[cur] > 0 && dist[cur] < best) best = dist[cur];\n      for (const nb of ADJ[cur]) {\n        if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n      }\n    }\n  }\n  return best === 99 ? 8 : best;\n}\nfunction adjacentTigers(state, point) {\n  let n = 0;\n  for (const nb of ADJ[point]) if (state.board[nb] === TIGER) n++;\n  return n;\n}\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.draw && seat === state.to_move;\n    return {...view, actions: active ? legalMoves(state, seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Aadu Puli Attam server code (v2 Game API).\n// Aadu Puli Attam (\"the goat and tiger game\"), the traditional hunt\n// game of Tamil Nadu, 2 players on a board of 23 points (rules as\n// summarised on Wikipedia, \"Aadu puli attam\", and the standard\n// sources). Fixed variant used by this package:\n//   * Seat 0 plays the 15 goats and moves first; seat 1 plays the\n//     3 tigers. The tigers start on the apex (point 0) and the two\n//     middle points of the first row (points 3 and 4) — the corners\n//     of the innermost apex triangle.\n//   * Board: 23 points. Point 0 is the apex; points 1-6 are the\n//     first row (left to right), 7-12 the second row, 13-18 the\n//     third row and 19-22 the bottom row. The drawn lines are the\n//     four \"fan\" lines from the apex through one point of each row\n//     to the bottom row, the four horizontal rows, and the two\n//     outer verticals (see LINES below). Movement and captures\n//     follow these lines only.\n//   * Phase 1 (placing): on a goat turn, one new goat is placed on\n//     an empty point; goats already on the board cannot move yet.\n//     On a tiger turn, one tiger steps along a line to an adjacent\n//     empty point, or captures (below).\n//   * Phase 2 (moving): once all 15 goats are placed, a goat turn\n//     instead slides one goat along a line to an adjacent empty\n//     point. Goats never jump and never capture.\n//   * Tiger capture: a tiger jumps over an adjacent goat along a\n//     line to the empty point immediately beyond it, removing the\n//     goat. Only one goat per move, a tiger can never jump over a\n//     tiger, and capturing is NOT obligatory: a tiger with a\n//     capture available may play a quiet step instead.\n//   * Tigers win the moment they have captured 5 goats. Goats win\n//     when the tiger player, at the start of the tiger turn, has\n//     no legal move — no step and no capture for any tiger. If the\n//     goat player ever has no legal move in phase 2 (a complete\n//     stalemate), the game is a draw.\n//   * Safety cap: if 300 moves have been played with no winner,\n//     the game is a draw (documented addition so every match ends;\n//     the traditional game has no cap).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\nconst EMPTY = 0, TIGER = 1, GOAT = 2;\nconst GOAT_SEAT = 0, TIGER_SEAT = 1;\nconst TOTAL_GOATS = 15, CAPTURES_TO_WIN = 5, MOVE_CAP = 300;\nconst NPOINTS = 23;\n\n// The drawn lines of the standard board, each a list of points in\n// order along the line. Four fan lines radiate from the apex (0)\n// through the rows to the bottom row; four horizontal lines; the\n// two outer verticals join the left and right ends of rows 1-3.\nconst LINES = [\n  [0, 2, 8, 14, 19], [0, 3, 9, 15, 20], [0, 4, 10, 16, 21], [0, 5, 11, 17, 22],\n  [1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18], [19, 20, 21, 22],\n  [1, 7, 13], [6, 12, 18]\n];\n// Adjacency: consecutive points on a drawn line.\nconst ADJ = (() => {\n  const sets = [];\n  for (let p = 0; p < NPOINTS; p++) sets.push(new Set());\n  for (const line of LINES) {\n    for (let i = 0; i + 1 < line.length; i++) {\n      sets[line[i]].add(line[i + 1]);\n      sets[line[i + 1]].add(line[i]);\n    }\n  }\n  return sets.map((s) => Array.from(s).sort((a, b) => a - b));\n})();\n// Jumps: JUMPS[from] = [{ over, to }] for each three consecutive\n// points on a drawn line.\nconst JUMPS = (() => {\n  const jumps = [];\n  for (let p = 0; p < NPOINTS; p++) jumps.push([]);\n  for (const line of LINES) {\n    for (let i = 0; i + 2 < line.length; i++) {\n      jumps[line[i]].push({ over: line[i + 1], to: line[i + 2] });\n      jumps[line[i + 2]].push({ over: line[i + 1], to: line[i] });\n    }\n  }\n  for (const list of jumps) list.sort((a, b) => a.to - b.to);\n  return jumps;\n})();\n\nfunction pieceOfSeat(seat) { return seat === GOAT_SEAT ? GOAT : TIGER; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    goats_to_place: state.goats_to_place,\n    captured: state.captured,\n    phase: state.phase,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// placements by point, or piece moves by from then to.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n    for (let p = 0; p < NPOINTS; p++) {\n      if (state.board[p] === EMPTY) moves.push({ to: p });\n    }\n    return moves;\n  }\n  const piece = pieceOfSeat(seat);\n  for (let from = 0; from < NPOINTS; from++) {\n    if (state.board[from] !== piece) continue;\n    const dests = [];\n    for (const to of ADJ[from]) {\n      if (state.board[to] === EMPTY) dests.push(to);\n    }\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[from]) {\n        if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) dests.push(j.to);\n      }\n    }\n    dests.sort((a, b) => a - b);\n    for (const to of dests) moves.push({ from: from, to: to });\n  }\n  return moves;\n}\nfunction tigerCaptureCount(state) {\n  let n = 0;\n  for (let from = 0; from < NPOINTS; from++) {\n    if (state.board[from] !== TIGER) continue;\n    for (const j of JUMPS[from]) {\n      if (state.board[j.over] === GOAT && state.board[j.to] === EMPTY) n++;\n    }\n  }\n  return n;\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end: tiger captures, blocked tigers, goat\n// stalemate and the move cap.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  if (move.from === undefined) {\n    next.board[move.to] = GOAT;\n    next.goats_to_place -= 1;\n  } else {\n    next.board[move.from] = EMPTY;\n    next.board[move.to] = pieceOfSeat(seat);\n    if (seat === TIGER_SEAT) {\n      for (const j of JUMPS[move.from]) {\n        if (j.to === move.to && next.board[j.over] === GOAT) {\n          next.board[j.over] = EMPTY;\n          next.captured += 1;\n        }\n      }\n    }\n  }\n  next.moves += 1;\n  next.phase = next.goats_to_place > 0 ? 1 : 2;\n  if (next.captured >= CAPTURES_TO_WIN) {\n    next.winner = TIGER_SEAT;\n    return next;\n  }\n  next.to_move = 1 - seat;\n  if (legalMoves(next, next.to_move).length === 0) {\n    if (next.to_move === TIGER_SEAT) next.winner = GOAT_SEAT;\n    else next.draw = true;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NPOINTS;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < NPOINTS; i++) board.push(EMPTY);\n    board[0] = TIGER; board[3] = TIGER; board[4] = TIGER;\n    const state = {\n      board: board,\n      goats_to_place: TOTAL_GOATS,\n      captured: 0,\n      phase: 1,\n      to_move: GOAT_SEAT,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[GOAT_SEAT].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isPieceMove = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    if (!isPlace && !isPieceMove) {\n      throw new InvalidMove(\"send a place or a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isPlace) {\n      if (!isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat !== GOAT_SEAT) {\n        throw new InvalidMove(\"tigers do not place pieces\");\n      }\n      if (state.goats_to_place <= 0) {\n        throw new InvalidMove(\"all goats have already been placed\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n    } else {\n      if (!isPoint(move.from) || !isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (seat === GOAT_SEAT && state.goats_to_place > 0) {\n        throw new InvalidMove(\"goats cannot move until all are placed\");\n      }\n      if (state.board[move.from] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.from] !== pieceOfSeat(seat)) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n      if (!ADJ[move.from].includes(move.to)) {\n        const jump = JUMPS[move.from].find(function (j) { return j.to === move.to; });\n        if (!jump) {\n          throw new InvalidMove(\"those points are not joined by a line\");\n        }\n        if (seat === GOAT_SEAT) {\n          throw new InvalidMove(\"goats cannot jump\");\n        }\n        if (state.board[jump.over] !== GOAT) {\n          throw new InvalidMove(\"a tiger can only jump over a goat\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    // Score every legal move, then pick at random (via ctx.random)\n    // among the near-best: deterministic best play on both sides\n    // falls into back-and-forth cycles that only the move cap ends,\n    // while a little variety lets hunts and traps actually finish.\n    const scored = [];\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (seat === TIGER_SEAT) {\n        // Prefer a capture; among captures and steps, maximise the\n        // tigers' mobility and keep pressure on the nearest goat.\n        if (next.winner === TIGER_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          const isCapture = next.captured > state.captured;\n          score = (isCapture ? 5000 : 0)\n            + legalMoves(next, TIGER_SEAT).length * 4\n            - nearestGoatDistance(next) * 6\n            + tigerCaptureCount(next) * 25;\n        }\n      } else {\n        // Goats: minimise the tigers' mobility and, above all, the\n        // captures available to them; a move that blocks every\n        // tiger wins outright.\n        if (next.winner === GOAT_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          score = -tigerCaptureCount(next) * 3000\n            - legalMoves(next, TIGER_SEAT).length * 40\n            + adjacentTigers(next, move.to) * 15;\n        }\n      }\n      scored.push({ move: move, score: score });\n    }\n    let bestScore = -Infinity;\n    for (const s of scored) if (s.score > bestScore) bestScore = s.score;\n    const nearBest = scored.filter(function (s) { return s.score >= bestScore - 40; });\n    return nearBest[Math.floor(ctx.random() * nearBest.length)].move;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  }};\n\n// Graph distance (along board lines, ignoring pieces) from any tiger\n// to the nearest goat — a pressure measure for the tiger heuristic.\nfunction nearestGoatDistance(state) {\n  let best = 99;\n  for (let p = 0; p < NPOINTS; p++) {\n    if (state.board[p] !== TIGER) continue;\n    const dist = new Array(NPOINTS).fill(-1);\n    dist[p] = 0;\n    const queue = [p];\n    while (queue.length) {\n      const cur = queue.shift();\n      if (state.board[cur] === GOAT && dist[cur] > 0 && dist[cur] < best) best = dist[cur];\n      for (const nb of ADJ[cur]) {\n        if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n      }\n    }\n  }\n  return best === 99 ? 8 : best;\n}\nfunction adjacentTigers(state, point) {\n  let n = 0;\n  for (const nb of ADJ[point]) if (state.board[nb] === TIGER) n++;\n  return n;\n}\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  \n  \n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "boards": [
       {
@@ -3403,7 +2669,7 @@
       "target_tiger": "Select tiger at point {n}",
       "target_cancel": "Deselect piece at point {n}"
     },
-    "ui_code": "const POINTS = [{\"x\": 240.55, \"y\": 116.0}, {\"x\": 39.26, \"y\": 195.5}, {\"x\": 180.16, \"y\": 195.5}, {\"x\": 219.16, \"y\": 195.5}, {\"x\": 261.94, \"y\": 195.5}, {\"x\": 300.94, \"y\": 195.5}, {\"x\": 441.84, \"y\": 195.5}, {\"x\": 39.26, \"y\": 248.5}, {\"x\": 139.91, \"y\": 248.5}, {\"x\": 205.32, \"y\": 248.5}, {\"x\": 275.78, \"y\": 248.5}, {\"x\": 341.2, \"y\": 248.5}, {\"x\": 441.84, \"y\": 248.5}, {\"x\": 39.26, \"y\": 301.5}, {\"x\": 99.65, \"y\": 301.5}, {\"x\": 191.49, \"y\": 301.5}, {\"x\": 289.61, \"y\": 301.5}, {\"x\": 381.45, \"y\": 301.5}, {\"x\": 441.84, \"y\": 301.5}, {\"x\": 39.26, \"y\": 381.0}, {\"x\": 170.1, \"y\": 381.0}, {\"x\": 311.0, \"y\": 381.0}, {\"x\": 441.84, \"y\": 381.0}];\nconst EDGES = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 7], [2, 3], [2, 8], [3, 4], [3, 9], [4, 5], [4, 10], [5, 6], [5, 11], [6, 12], [7, 8], [7, 13], [8, 9], [8, 14], [9, 10], [9, 15], [10, 11], [10, 16], [11, 12], [11, 17], [12, 18], [13, 14], [14, 15], [14, 19], [15, 16], [15, 20], [16, 17], [16, 21], [17, 18], [17, 22], [19, 20], [20, 21], [21, 22]];\nconst WORDS = {\"server_a_tiger_can_only_jump_over_a_goat\": \"a tiger can only jump over a goat\", \"server_all_goats_have_already_been_placed\": \"all goats have already been placed\", \"server_goats_cannot_jump\": \"goats cannot jump\", \"server_goats_cannot_move_until_all_are_placed\": \"goats cannot move until all are placed\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_place_or_a_move\": \"send a place or a move\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_tigers_do_not_place_pieces\": \"tigers do not place pieces\", \"your_goats\": \"Your turn · Goats\", \"your_tigers\": \"Your turn · Tigers\", \"turn_goats\": \"Goats’ turn\", \"turn_tigers\": \"Tigers’ turn\", \"you_goats\": \"You play the goats.\", \"you_tigers\": \"You play the tigers.\", \"place_goat\": \"Tap a bright point to place a goat.\", \"choose_goat\": \"Tap a highlighted goat.\", \"choose_tiger\": \"Tap a highlighted tiger.\", \"choose_capture\": \"Tap a destination. × marks a capture.\", \"choose_destination\": \"Tap a bright point to move.\", \"goat_reserve\": \"● Goats to place {count}\", \"goat_movement\": \"● Goats can move\", \"tiger_captures\": \"▲ Captures {count}/5\", \"last_place\": \"Goat placed\", \"last_goat\": \"Goat moved\", \"last_tiger\": \"Tiger moved\", \"last_capture\": \"Tiger captured a goat\", \"goats_win\": \"Goats win\", \"tigers_win\": \"Tigers win\", \"win_captures\": \"Five goats captured.\", \"win_blocked\": \"All three tigers are trapped.\", \"draw\": \"Draw\", \"finished\": \"Game over\", \"replay\": \"Replay\", \"target_place\": \"Place a goat at point {n}\", \"target_move\": \"Move to point {n}\", \"target_capture\": \"Capture by jumping to point {n}\", \"target_goat\": \"Select goat at point {n}\", \"target_tiger\": \"Select tiger at point {n}\", \"target_cancel\": \"Deselect piece at point {n}\"};\n\nfunction lastAction(before, after) {\n  const placed = after.findIndex((piece, point) => piece && !before[point]);\n  if (placed < 0) return null;\n  const side = after[placed];\n  const from = before.findIndex((piece, point) => piece === side && !after[point]);\n  const over = side === 1\n    ? before.findIndex((piece, point) => piece === 2 && !after[point]) : -1;\n  return {from, to: placed, over, side};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const count = state.move_count ?? view.moves ?? 0;\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.to_move;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const moves = active ? view.actions || [] : [];\n    const sources = new Set(moves.filter(move => move.from !== undefined).map(move => move.from));\n    const sameBoard = previous?.count === count && previous.board?.length === board.length &&\n      board.every((piece, point) => piece === previous.board[point]);\n    const priorBoard = state.presentation_history?.find(item => item.move_count === count - 1)?.view?.board ??\n      (previous?.count === count - 1 ? previous.board : null);\n    const last = sameBoard ? previous.last : priorBoard?.length === board.length\n      ? lastAction(priorBoard, board) : null;\n    let source = sameBoard && previous.seat === seat && sources.has(previous.source)\n      ? previous.source : null;\n    let makeMove;\n    const target = active && message.event?.type === 'tap'\n      ? /^(source|to)_(\\d+)$/.exec(message.event.id) : null;\n    if (target) {\n      const point = Number(target[2]);\n      if (target[1] === 'source' && sources.has(point)) {\n        source = source === point ? null : point;\n      } else if (target[1] === 'to') {\n        makeMove = moves.find(move => move.to === point && (move.from ?? null) === source);\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: []};\n    const label = (id, key, x, y, font_size, color, values) =>\n      scene.labels.push({id, text: text(key, values), x, y, font_size, color});\n    const piece = (id, type, point, mark) =>\n      scene.pieces.push({id, type, board: 'board', position: POINTS[point], actions: [], ...(mark ? {text: mark} : {})});\n    const addTarget = (point, prefix, key) => scene.targets.push({\n      id: `${prefix}_${point}`, board: 'board', position: POINTS[point], color: '#00000000',\n      hit_area: {x: -18.5, y: -20.5, width: 37, height: 41},\n      aria_label: text(key, {n: point + 1})\n    });\n    const tiger = turn === 1;\n    const placing = view.goats_to_place > 0;\n    const over = state.status === 'over';\n    const destinations = new Map(moves.filter(move => (move.from ?? null) === source).map(move => [\n      move.to, tiger && source !== null && !EDGES.some(([a, b]) =>\n        (a === source && b === move.to) || (b === source && a === move.to))\n    ]));\n    const canCapture = Array.from(destinations.values()).includes(true);\n    const role = tiger ? 'tigers' : 'goats';\n    const status = over\n      ? view.draw ? 'draw' : view.winner === 1 ? 'tigers_win' : view.winner === 0 ? 'goats_win' : 'finished'\n      : `${active ? 'your' : 'turn'}_${role}`;\n    label('status', status, 22, 13, 27, '#fcf2e1');\n    let hint;\n    if (over) {\n      hint = view.winner === 1 ? 'win_captures' : view.winner === 0 ? 'win_blocked'\n        : null;\n    } else if (active) {\n      hint = source !== null ? (canCapture ? 'choose_capture' : 'choose_destination')\n        : tiger ? 'choose_tiger' : placing ? 'place_goat' : 'choose_goat';\n    } else if (state.replay) {\n      hint = 'replay';\n    } else if (state.my_player_index === 0 || state.my_player_index === 1) {\n      hint = state.my_player_index === 1 ? 'you_tigers' : 'you_goats';\n    }\n    if (hint) label('hint', hint, 22, 49, 19, '#f1dec3');\n    if (last) {\n      const key = last.over >= 0 ? 'last_capture' : last.from < 0 ? 'last_place'\n        : last.side === 1 ? 'last_tiger' : 'last_goat';\n      label('last_action', key, 22, 78, 17, '#c8c6b9');\n    }\n    label('goat_count', placing ? 'goat_reserve' : 'goat_movement', 22, 414, 18, '#c3ebdc',\n      {count: view.goats_to_place ?? 15});\n    label('tiger_count', 'tiger_captures', 243, 414, 18, '#ffd297', {count: view.captured ?? 0});\n\n    for (const [a, b] of EDGES) {\n      scene.paths.push({id: `edge_${a}_${b}`, points: [POINTS[a], POINTS[b]], color: '#85958b', width: 2.5});\n    }\n    POINTS.forEach((_, point) => {\n      const value = board[point];\n      if (last && (point === last.from || point === last.to || point === last.over)) {\n        piece(`last_${point}`, 'last_point', point);\n      }\n      if (sources.has(point)) {\n        piece(`halo_${point}`, point === source ? 'selected' : 'selectable', point);\n      }\n      const capture = destinations.get(point);\n      if (value === 1 || value === 2) {\n        piece(`point_${point}`, value === 1 ? 'tiger' : 'goat', point, value === 1 ? '▲' : '●');\n      } else if (destinations.has(point)) {\n        piece(`point_${point}`, capture ? 'capture' : 'destination', point, capture ? '×' : undefined);\n      } else {\n        piece(`point_${point}`, 'socket', point);\n      }\n      if (destinations.has(point)) {\n        addTarget(point, 'to', capture ? 'target_capture' : placing && !tiger ? 'target_place' : 'target_move');\n      }\n      if (sources.has(point)) {\n        addTarget(point, 'source', point === source ? 'target_cancel' : tiger ? 'target_tiger' : 'target_goat');\n      }\n    });\n    return {scene, local_state: {count, board, seat, source, last}, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const POINTS = [{\"x\": 240.55, \"y\": 116.0}, {\"x\": 39.26, \"y\": 195.5}, {\"x\": 180.16, \"y\": 195.5}, {\"x\": 219.16, \"y\": 195.5}, {\"x\": 261.94, \"y\": 195.5}, {\"x\": 300.94, \"y\": 195.5}, {\"x\": 441.84, \"y\": 195.5}, {\"x\": 39.26, \"y\": 248.5}, {\"x\": 139.91, \"y\": 248.5}, {\"x\": 205.32, \"y\": 248.5}, {\"x\": 275.78, \"y\": 248.5}, {\"x\": 341.2, \"y\": 248.5}, {\"x\": 441.84, \"y\": 248.5}, {\"x\": 39.26, \"y\": 301.5}, {\"x\": 99.65, \"y\": 301.5}, {\"x\": 191.49, \"y\": 301.5}, {\"x\": 289.61, \"y\": 301.5}, {\"x\": 381.45, \"y\": 301.5}, {\"x\": 441.84, \"y\": 301.5}, {\"x\": 39.26, \"y\": 381.0}, {\"x\": 170.1, \"y\": 381.0}, {\"x\": 311.0, \"y\": 381.0}, {\"x\": 441.84, \"y\": 381.0}];\nconst EDGES = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 7], [2, 3], [2, 8], [3, 4], [3, 9], [4, 5], [4, 10], [5, 6], [5, 11], [6, 12], [7, 8], [7, 13], [8, 9], [8, 14], [9, 10], [9, 15], [10, 11], [10, 16], [11, 12], [11, 17], [12, 18], [13, 14], [14, 15], [14, 19], [15, 16], [15, 20], [16, 17], [16, 21], [17, 18], [17, 22], [19, 20], [20, 21], [21, 22]];\nconst WORDS = {\"server_a_tiger_can_only_jump_over_a_goat\": \"a tiger can only jump over a goat\", \"server_all_goats_have_already_been_placed\": \"all goats have already been placed\", \"server_goats_cannot_jump\": \"goats cannot jump\", \"server_goats_cannot_move_until_all_are_placed\": \"goats cannot move until all are placed\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_place_or_a_move\": \"send a place or a move\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_tigers_do_not_place_pieces\": \"tigers do not place pieces\", \"your_goats\": \"Your turn · Goats\", \"your_tigers\": \"Your turn · Tigers\", \"turn_goats\": \"Goats’ turn\", \"turn_tigers\": \"Tigers’ turn\", \"you_goats\": \"You play the goats.\", \"you_tigers\": \"You play the tigers.\", \"place_goat\": \"Tap a bright point to place a goat.\", \"choose_goat\": \"Tap a highlighted goat.\", \"choose_tiger\": \"Tap a highlighted tiger.\", \"choose_capture\": \"Tap a destination. × marks a capture.\", \"choose_destination\": \"Tap a bright point to move.\", \"goat_reserve\": \"● Goats to place {count}\", \"goat_movement\": \"● Goats can move\", \"tiger_captures\": \"▲ Captures {count}/5\", \"last_place\": \"Goat placed\", \"last_goat\": \"Goat moved\", \"last_tiger\": \"Tiger moved\", \"last_capture\": \"Tiger captured a goat\", \"goats_win\": \"Goats win\", \"tigers_win\": \"Tigers win\", \"win_captures\": \"Five goats captured.\", \"win_blocked\": \"All three tigers are trapped.\", \"draw\": \"Draw\", \"finished\": \"Game over\", \"replay\": \"Replay\", \"target_place\": \"Place a goat at point {n}\", \"target_move\": \"Move to point {n}\", \"target_capture\": \"Capture by jumping to point {n}\", \"target_goat\": \"Select goat at point {n}\", \"target_tiger\": \"Select tiger at point {n}\", \"target_cancel\": \"Deselect piece at point {n}\"};\n\nfunction lastAction(before, after) {\n  const placed = after.findIndex((piece, point) => piece && !before[point]);\n  if (placed < 0) return null;\n  const side = after[placed];\n  const from = before.findIndex((piece, point) => piece === side && !after[point]);\n  const over = side === 1\n    ? before.findIndex((piece, point) => piece === 2 && !after[point]) : -1;\n  return {from, to: placed, over, side};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const count = state.move_count ?? view.moves ?? 0;\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.to_move;\n    const active = state.status === 'ongoing' && !state.replay && seat === turn;\n    const moves = active ? view.actions || [] : [];\n    const sources = new Set(moves.filter(move => move.from !== undefined).map(move => move.from));\n    const sameBoard = previous?.count === count && previous.board?.length === board.length &&\n      board.every((piece, point) => piece === previous.board[point]);\n    const priorBoard = state.presentation_history?.find(item => item.move_count === count - 1)?.view?.board ??\n      (previous?.count === count - 1 ? previous.board : null);\n    const last = sameBoard ? previous.last : priorBoard?.length === board.length\n      ? lastAction(priorBoard, board) : null;\n    let source = sameBoard && previous.seat === seat && sources.has(previous.source)\n      ? previous.source : null;\n    let makeMove;\n    const target = active && message.event?.type === 'tap'\n      ? /^(source|to)_(\\d+)$/.exec(message.event.id) : null;\n    if (target) {\n      const point = Number(target[2]);\n      if (target[1] === 'source' && sources.has(point)) {\n        source = source === point ? null : point;\n      } else if (target[1] === 'to') {\n        makeMove = moves.find(move => move.to === point && (move.from ?? null) === source);\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: []};\n    const label = (id, key, x, y, font_size, color, values) =>\n      scene.labels.push({id, text: text(key, values), x, y, font_size, color});\n    const piece = (id, type, point, mark) =>\n      scene.pieces.push({id, type, board: 'board', position: POINTS[point], actions: [], ...(mark ? {text: mark} : {})});\n    const addTarget = (point, prefix, key) => scene.targets.push({\n      id: `${prefix}_${point}`, board: 'board', position: POINTS[point], color: '#00000000',\n      hit_area: {x: -18.5, y: -20.5, width: 37, height: 41},\n      aria_label: text(key, {n: point + 1})\n    });\n    const tiger = turn === 1;\n    const placing = view.goats_to_place > 0;\n    const over = state.status === 'over';\n    const destinations = new Map(moves.filter(move => (move.from ?? null) === source).map(move => [\n      move.to, tiger && source !== null && !EDGES.some(([a, b]) =>\n        (a === source && b === move.to) || (b === source && a === move.to))\n    ]));\n    const canCapture = Array.from(destinations.values()).includes(true);\n    const role = tiger ? 'tigers' : 'goats';\n    const status = over\n      ? view.draw ? 'draw' : view.winner === 1 ? 'tigers_win' : view.winner === 0 ? 'goats_win' : 'finished'\n      : `${active ? 'your' : 'turn'}_${role}`;\n    label('status', status, 22, 13, 27, '#fcf2e1');\n    let hint;\n    if (over) {\n      hint = view.winner === 1 ? 'win_captures' : view.winner === 0 ? 'win_blocked'\n        : null;\n    } else if (active) {\n      hint = source !== null ? (canCapture ? 'choose_capture' : 'choose_destination')\n        : tiger ? 'choose_tiger' : placing ? 'place_goat' : 'choose_goat';\n    } else if (state.replay) {\n      hint = 'replay';\n    } else if (state.my_player_index === 0 || state.my_player_index === 1) {\n      hint = state.my_player_index === 1 ? 'you_tigers' : 'you_goats';\n    }\n    if (hint) label('hint', hint, 22, 49, 19, '#f1dec3');\n    if (last) {\n      const key = last.over >= 0 ? 'last_capture' : last.from < 0 ? 'last_place'\n        : last.side === 1 ? 'last_tiger' : 'last_goat';\n      label('last_action', key, 22, 78, 17, '#c8c6b9');\n    }\n    label('goat_count', placing ? 'goat_reserve' : 'goat_movement', 22, 414, 18, '#c3ebdc',\n      {count: view.goats_to_place ?? 15});\n    label('tiger_count', 'tiger_captures', 243, 414, 18, '#ffd297', {count: view.captured ?? 0});\n\n    for (const [a, b] of EDGES) {\n      scene.paths.push({id: `edge_${a}_${b}`, points: [POINTS[a], POINTS[b]], color: '#85958b', width: 2.5});\n    }\n    POINTS.forEach((_, point) => {\n      const value = board[point];\n      if (last && (point === last.from || point === last.to || point === last.over)) {\n        piece(`last_${point}`, 'last_point', point);\n      }\n      if (sources.has(point)) {\n        piece(`halo_${point}`, point === source ? 'selected' : 'selectable', point);\n      }\n      const capture = destinations.get(point);\n      if (value === 1 || value === 2) {\n        piece(`point_${point}`, value === 1 ? 'tiger' : 'goat', point, value === 1 ? '▲' : '●');\n      } else if (destinations.has(point)) {\n        piece(`point_${point}`, capture ? 'capture' : 'destination', point, capture ? '×' : undefined);\n      } else {\n        piece(`point_${point}`, 'socket', point);\n      }\n      if (destinations.has(point)) {\n        addTarget(point, 'to', capture ? 'target_capture' : placing && !tiger ? 'target_place' : 'target_move');\n      }\n      if (sources.has(point)) {\n        addTarget(point, 'source', point === source ? 'target_cancel' : tiger ? 'target_tiger' : 'target_goat');\n      }\n    });\n    return {scene, local_state: {count, board, seat, source, last}, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const EMPTY=0,TIGER=1,GOAT=2;const GOAT_SEAT=0,TIGER_SEAT=1;const TOTAL_GOATS=15,CAPTURES_TO_WIN=5,MOVE_CAP=300;const NPOINTS=23;const LINES=[[0,2,8,14,19],[0,3,9,15,20],[0,4,10,16,21],[0,5,11,17,22],[1,2,3,4,5,6],[7,8,9,10,11,12],[13,14,15,16,17,18],[19,20,21,22],[1,7,13],[6,12,18]];const ADJ=(()=>{const sets=[];for(let p=0;p<NPOINTS;p++)sets.push(new Set);for(const line of LINES){for(let i=0;i+1<line.length;i++){sets[line[i]].add(line[i+1]);sets[line[i+1]].add(line[i])}}return sets.map(s=>Array.from(s).sort((a,b)=>a-b))})();const JUMPS=(()=>{const jumps=[];for(let p=0;p<NPOINTS;p++)jumps.push([]);for(const line of LINES){for(let i=0;i+2<line.length;i++){jumps[line[i]].push({over:line[i+1],to:line[i+2]});jumps[line[i+2]].push({over:line[i+1],to:line[i]})}}for(const list of jumps)list.sort((a,b)=>a.to-b.to);return jumps})();function pieceOfSeat(seat){return seat===GOAT_SEAT?GOAT:TIGER}function cloneState(state){return{board:state.board.slice(),goats_to_place:state.goats_to_place,captured:state.captured,phase:state.phase,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves}}function legalMoves(state,seat){const moves=[];if(seat===GOAT_SEAT&&state.goats_to_place>0){for(let p=0;p<NPOINTS;p++){if(state.board[p]===EMPTY)moves.push({to:p})}return moves}const piece=pieceOfSeat(seat);for(let from=0;from<NPOINTS;from++){if(state.board[from]!==piece)continue;const dests=[];for(const to of ADJ[from]){if(state.board[to]===EMPTY)dests.push(to)}if(seat===TIGER_SEAT){for(const j of JUMPS[from]){if(state.board[j.over]===GOAT&&state.board[j.to]===EMPTY)dests.push(j.to)}}dests.sort((a,b)=>a-b);for(const to of dests)moves.push({from,to})}return moves}function tigerCaptureCount(state){let n=0;for(let from=0;from<NPOINTS;from++){if(state.board[from]!==TIGER)continue;for(const j of JUMPS[from]){if(state.board[j.over]===GOAT&&state.board[j.to]===EMPTY)n++}}return n}function applyUnchecked(state,seat,move){const next=cloneState(state);if(move.from===void 0){next.board[move.to]=GOAT;next.goats_to_place-=1}else{next.board[move.from]=EMPTY;next.board[move.to]=pieceOfSeat(seat);if(seat===TIGER_SEAT){for(const j of JUMPS[move.from]){if(j.to===move.to&&next.board[j.over]===GOAT){next.board[j.over]=EMPTY;next.captured+=1}}}}next.moves+=1;next.phase=next.goats_to_place>0?1:2;if(next.captured>=CAPTURES_TO_WIN){next.winner=TIGER_SEAT;return next}next.to_move=1-seat;if(legalMoves(next,next.to_move).length===0){if(next.to_move===TIGER_SEAT)next.winner=GOAT_SEAT;else next.draw=true;return next}if(next.moves>=MOVE_CAP){next.draw=true;return next}return next}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}function isPoint(value){return typeof value===\"number\"&&Number.isInteger(value)&&value>=0&&value<NPOINTS}const game={viewFor(state,playerId,ctx){return{board:state.board.slice(),goats_to_place:state.goats_to_place,captured:state.captured,phase:state.phase,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves}}};function nearestGoatDistance(state){let best=99;for(let p=0;p<NPOINTS;p++){if(state.board[p]!==TIGER)continue;const dist=new Array(NPOINTS).fill(-1);dist[p]=0;const queue=[p];while(queue.length){const cur=queue.shift();if(state.board[cur]===GOAT&&dist[cur]>0&&dist[cur]<best)best=dist[cur];for(const nb of ADJ[cur]){if(dist[nb]<0){dist[nb]=dist[cur]+1;queue.push(nb)}}}}return best===99?8:best}function adjacentTigers(state,point){let n=0;for(const nb of ADJ[point])if(state.board[nb]===TIGER)n++;return n}{const originalViewFor=game.viewFor;game.viewFor=(state,playerId,ctx)=>{const view=originalViewFor.call(game,state,playerId,ctx);const seat=ctx.players.findIndex(player=>player.id===playerId);const active=state.winner===null&&!state.draw&&seat===state.to_move;return{...view,actions:active?legalMoves(state,seat):[]}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "width": 480,

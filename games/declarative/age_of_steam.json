@@ -9,7 +9,7 @@
   ],
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
   "rules": "Age of Steam is a simplified railroad game for 2 to 4 players, after the classic Age of Steam board game. The map has 8 cities joined by 10 track links. Eight goods cubes start on the cities, one per city; each cube is red, blue, green or yellow, and each colour wants one city: red goods go to Chicago, blue goods to Pittsburgh, green goods to St. Louis, and yellow goods to Milwaukee. Each player starts with $20. The game plays 4 rounds. Each round starts with a bidding phase: players bid in seat order, and the highest bidder goes first and pays the bid; ties go to the earliest seat. Then, in that turn order, each player takes exactly one action: build one track link for $5 (the first link anywhere, later links must touch a city the player already reaches), deliver one good (move a good one link along track the player owns; if it reaches the city its colour wants, the good is delivered, the player earns $5 and 1 point), or pass. After four rounds the game ends. Each player's final score is their deliveries plus 1 point for every $10 of cash left. The highest score wins. All information is public; there are no hidden hands.",
   "ui_instructions": "Enter a bid, then tap Bid to submit it. Bid $0 to pass in the auction. When it is your turn to act, tap a gold + on the map to build track for $5, select a highlighted cargo row and choose where to move it, or tap Pass. A paying delivery is marked with $ and earns $5 plus 1 point. The numbers on built tracks match their owners on the scoreboard. Numbered cubes match the cargo list, which shows each cube’s current city and destination.",
@@ -120,25 +120,14 @@
           "u2"
         ],
         "expected_view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -149,16 +138,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -180,22 +159,38 @@
             false,
             false
           ],
-          "bids": [
-            2,
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 1,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": [],
+          "seat": 1,
+          "winners": [],
           "lastAction": {
             "action": "bid",
             "seat": 0,
@@ -203,25 +198,14 @@
           }
         },
         "expected_view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -232,16 +216,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -263,22 +237,38 @@
             false,
             false
           ],
-          "bids": [
-            2,
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 1,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": [],
+          "seat": 1,
+          "winners": [],
           "lastAction": {
             "action": "bid",
             "seat": 0,
@@ -385,25 +375,14 @@
           "winners": []
         },
         "view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -414,16 +393,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -445,43 +414,48 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -492,16 +466,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -523,22 +487,38 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         }
       },
       {
@@ -656,27 +636,16 @@
           "u2"
         ],
         "expected_view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            0,
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20,
             20
-          ],
-          "score": [
-            0,
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -687,16 +656,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -718,24 +677,39 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 1,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2,
-            2
+          "score": [
+            0,
+            0,
+            0
           ],
-          "board_options": [],
+          "seat": 1,
+          "winners": [],
           "lastAction": {
             "action": "bid",
             "seat": 0,
@@ -743,27 +717,16 @@
           }
         },
         "expected_view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            0,
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20,
             20
-          ],
-          "score": [
-            0,
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -774,16 +737,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -805,24 +758,39 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 1,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2,
-            2
+          "score": [
+            0,
+            0,
+            0
           ],
-          "board_options": [],
+          "seat": 1,
+          "winners": [],
           "lastAction": {
             "action": "bid",
             "seat": 0,
@@ -932,27 +900,16 @@
           "winners": []
         },
         "view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20,
             20
-          ],
-          "score": [
-            0,
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -963,16 +920,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -994,47 +941,51 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2,
-            2
+          "score": [
+            0,
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20,
             20
-          ],
-          "score": [
-            0,
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -1045,16 +996,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -1076,24 +1017,39 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2,
-            2
+          "score": [
+            0,
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         }
       },
       {
@@ -1204,25 +1160,14 @@
           "u2"
         ],
         "expected_view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             17
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -1233,16 +1178,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -1264,69 +1199,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             1,
             0
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
+          "score": [
+            0,
+            0
+          ],
           "seat": 1,
-          "actIndex": 0,
-          "over": false,
           "winners": [],
-          "finalScore": [
-            2,
-            1
-          ],
-          "board_options": [
-            {
-              "action": "build",
-              "link": 0
-            },
-            {
-              "action": "build",
-              "link": 1
-            },
-            {
-              "action": "build",
-              "link": 2
-            },
-            {
-              "action": "build",
-              "link": 3
-            },
-            {
-              "action": "build",
-              "link": 4
-            },
-            {
-              "action": "build",
-              "link": 5
-            },
-            {
-              "action": "build",
-              "link": 6
-            },
-            {
-              "action": "build",
-              "link": 7
-            },
-            {
-              "action": "build",
-              "link": 8
-            },
-            {
-              "action": "build",
-              "link": 9
-            },
-            {
-              "action": "pass"
-            }
-          ],
           "lastAction": {
             "action": "bid",
             "seat": 1,
@@ -1334,25 +1241,14 @@
           }
         },
         "expected_view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             17
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -1363,16 +1259,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -1394,25 +1280,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             1,
             0
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
-          "seat": 1,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            1
+          "score": [
+            0,
+            0
           ],
-          "board_options": [],
+          "seat": 1,
+          "winners": [],
           "lastAction": {
             "action": "bid",
             "seat": 1,
@@ -1519,25 +1421,14 @@
           "winners": []
         },
         "view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -1548,16 +1439,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -1579,43 +1460,48 @@
             false,
             false
           ],
-          "bids": [
-            2,
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 1,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 1,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -1626,16 +1512,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -1657,22 +1533,38 @@
             false,
             false
           ],
-          "bids": [
-            2,
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 1,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 1,
+          "winners": []
         }
       },
       {
@@ -1783,25 +1675,14 @@
           "u2"
         ],
         "expected_view_of_mover": {
+          "actIndex": 1,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             15,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -1812,16 +1693,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -1843,25 +1714,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
-          "seat": 1,
-          "actIndex": 1,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            1,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": [],
+          "seat": 1,
+          "winners": [],
           "lastAction": {
             "action": "build",
             "seat": 0,
@@ -1869,25 +1756,14 @@
           }
         },
         "expected_view_of_other": {
+          "actIndex": 1,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             15,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -1898,16 +1774,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -1929,65 +1795,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
+          "score": [
+            0,
+            0
+          ],
           "seat": 1,
-          "actIndex": 1,
-          "over": false,
           "winners": [],
-          "finalScore": [
-            1,
-            2
-          ],
-          "board_options": [
-            {
-              "action": "build",
-              "link": 1
-            },
-            {
-              "action": "build",
-              "link": 2
-            },
-            {
-              "action": "build",
-              "link": 3
-            },
-            {
-              "action": "build",
-              "link": 4
-            },
-            {
-              "action": "build",
-              "link": 5
-            },
-            {
-              "action": "build",
-              "link": 6
-            },
-            {
-              "action": "build",
-              "link": 7
-            },
-            {
-              "action": "build",
-              "link": 8
-            },
-            {
-              "action": "build",
-              "link": 9
-            },
-            {
-              "action": "pass"
-            }
-          ],
           "lastAction": {
             "action": "build",
             "seat": 0,
@@ -2097,25 +1939,14 @@
           "winners": []
         },
         "view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -2126,16 +1957,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -2157,90 +1978,51 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": [
-            {
-              "action": "build",
-              "link": 0
-            },
-            {
-              "action": "build",
-              "link": 1
-            },
-            {
-              "action": "build",
-              "link": 2
-            },
-            {
-              "action": "build",
-              "link": 3
-            },
-            {
-              "action": "build",
-              "link": 4
-            },
-            {
-              "action": "build",
-              "link": 5
-            },
-            {
-              "action": "build",
-              "link": 6
-            },
-            {
-              "action": "build",
-              "link": 7
-            },
-            {
-              "action": "build",
-              "link": 8
-            },
-            {
-              "action": "build",
-              "link": 9
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "seat": 0,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -2251,16 +2033,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -2282,25 +2054,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         }
       },
       {
@@ -2413,25 +2201,14 @@
           "u2"
         ],
         "expected_view_of_mover": {
+          "actIndex": 1,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -2442,16 +2219,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -2473,25 +2240,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
-          "seat": 1,
-          "actIndex": 1,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": [],
+          "seat": 1,
+          "winners": [],
           "lastAction": {
             "action": "deliver",
             "seat": 0,
@@ -2501,25 +2284,14 @@
           }
         },
         "expected_view_of_other": {
+          "actIndex": 1,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -2530,16 +2302,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -2561,65 +2323,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
+          "score": [
+            0,
+            0
+          ],
           "seat": 1,
-          "actIndex": 1,
-          "over": false,
           "winners": [],
-          "finalScore": [
-            2,
-            2
-          ],
-          "board_options": [
-            {
-              "action": "build",
-              "link": 0
-            },
-            {
-              "action": "build",
-              "link": 2
-            },
-            {
-              "action": "build",
-              "link": 3
-            },
-            {
-              "action": "build",
-              "link": 4
-            },
-            {
-              "action": "build",
-              "link": 5
-            },
-            {
-              "action": "build",
-              "link": 6
-            },
-            {
-              "action": "build",
-              "link": 7
-            },
-            {
-              "action": "build",
-              "link": 8
-            },
-            {
-              "action": "build",
-              "link": 9
-            },
-            {
-              "action": "pass"
-            }
-          ],
           "lastAction": {
             "action": "deliver",
             "seat": 0,
@@ -2732,25 +2470,14 @@
           "winners": []
         },
         "view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -2761,16 +2488,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -2792,76 +2509,51 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": [
-            {
-              "action": "build",
-              "link": 0
-            },
-            {
-              "action": "build",
-              "link": 2
-            },
-            {
-              "action": "build",
-              "link": 5
-            },
-            {
-              "action": "build",
-              "link": 9
-            },
-            {
-              "action": "deliver",
-              "good": 1,
-              "link": 1
-            },
-            {
-              "action": "deliver",
-              "good": 7,
-              "link": 1
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "seat": 0,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            2,
+            3
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -2872,16 +2564,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -2903,25 +2585,41 @@
             false,
             false
           ],
-          "bids": [
-            2,
-            3
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         }
       },
       {
@@ -3025,25 +2723,14 @@
           "u1"
         ],
         "expected_view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -3054,16 +2741,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -3085,43 +2762,48 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         },
         "expected_view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -3132,16 +2814,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -3163,22 +2835,38 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         },
         "images": [
           {
@@ -3283,25 +2971,14 @@
           "u1"
         ],
         "view_of_mover": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -3312,16 +2989,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -3343,43 +3010,48 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 0,
+          "bids": [
+            -1,
+            -1
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            0,
-            0
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -3390,16 +3062,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -3421,22 +3083,38 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
+            0,
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
             -1,
             -1
           ],
           "order": [],
+          "over": false,
           "phase": "bid",
           "round": 1,
-          "seat": 0,
-          "actIndex": 0,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            2,
-            2
+          "score": [
+            0,
+            0
           ],
-          "board_options": []
+          "seat": 0,
+          "winners": []
         }
       },
       {
@@ -3553,25 +3231,14 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "actIndex": 2,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            1,
-            2
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            1
           ],
           "goodCity": [
             0,
@@ -3581,16 +3248,6 @@
             4,
             5,
             6,
-            5
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
             5
           ],
           "goodColour": [
@@ -3613,27 +3270,43 @@
             false,
             true
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
           ],
           "order": [
             0,
             1
           ],
+          "over": true,
           "phase": "act",
           "round": 4,
+          "score": [
+            1,
+            2
+          ],
           "seat": 1,
-          "actIndex": 2,
-          "over": true,
           "winners": [
             1
           ],
-          "finalScore": [
-            3,
-            4
-          ],
-          "board_options": [],
           "lastAction": {
             "action": "deliver",
             "seat": 1,
@@ -3643,25 +3316,14 @@
           }
         },
         "expected_view_of_other": {
+          "actIndex": 2,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            1,
-            2
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            1
           ],
           "goodCity": [
             0,
@@ -3671,16 +3333,6 @@
             4,
             5,
             6,
-            5
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
             5
           ],
           "goodColour": [
@@ -3703,27 +3355,43 @@
             false,
             true
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
           ],
           "order": [
             0,
             1
           ],
+          "over": true,
           "phase": "act",
           "round": 4,
+          "score": [
+            1,
+            2
+          ],
           "seat": 1,
-          "actIndex": 2,
-          "over": true,
           "winners": [
             1
           ],
-          "finalScore": [
-            3,
-            4
-          ],
-          "board_options": [],
           "lastAction": {
             "action": "deliver",
             "seat": 1,
@@ -3836,25 +3504,14 @@
           "winners": []
         },
         "view_of_mover": {
+          "actIndex": 1,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             15
-          ],
-          "score": [
-            1,
-            1
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            1
           ],
           "goodCity": [
             0,
@@ -3865,16 +3522,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -3896,84 +3543,51 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 4,
-          "seat": 1,
-          "actIndex": 1,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            3,
-            2
+          "score": [
+            1,
+            1
           ],
-          "board_options": [
-            {
-              "action": "build",
-              "link": 0
-            },
-            {
-              "action": "build",
-              "link": 1
-            },
-            {
-              "action": "build",
-              "link": 5
-            },
-            {
-              "action": "build",
-              "link": 6
-            },
-            {
-              "action": "build",
-              "link": 7
-            },
-            {
-              "action": "build",
-              "link": 8
-            },
-            {
-              "action": "deliver",
-              "good": 5,
-              "link": 9
-            },
-            {
-              "action": "deliver",
-              "good": 7,
-              "link": 9
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "seat": 1,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 1,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             15
-          ],
-          "score": [
-            1,
-            1
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            1
           ],
           "goodCity": [
             0,
@@ -3984,16 +3598,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -4015,25 +3619,41 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 4,
-          "seat": 1,
-          "actIndex": 1,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            3,
-            2
+          "score": [
+            1,
+            1
           ],
-          "board_options": []
+          "seat": 1,
+          "winners": []
         },
         "expected_outcome": {
           "kind": "win",
@@ -4154,25 +3774,14 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "actIndex": 2,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            1,
-            1
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -4183,16 +3792,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -4214,53 +3813,58 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": true,
           "phase": "act",
           "round": 4,
+          "score": [
+            1,
+            1
+          ],
           "seat": 1,
-          "actIndex": 2,
-          "over": true,
           "winners": [
             0,
             1
           ],
-          "finalScore": [
-            3,
-            3
-          ],
-          "board_options": [],
           "lastAction": {
             "action": "pass",
             "seat": 1
           }
         },
         "expected_view_of_other": {
+          "actIndex": 2,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            1,
-            1
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -4271,16 +3875,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -4302,28 +3896,44 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": true,
           "phase": "act",
           "round": 4,
+          "score": [
+            1,
+            1
+          ],
           "seat": 1,
-          "actIndex": 2,
-          "over": true,
           "winners": [
             0,
             1
           ],
-          "finalScore": [
-            3,
-            3
-          ],
-          "board_options": [],
           "lastAction": {
             "action": "pass",
             "seat": 1
@@ -4431,25 +4041,14 @@
           "winners": []
         },
         "view_of_mover": {
+          "actIndex": 1,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            1,
-            1
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -4460,16 +4059,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -4491,90 +4080,51 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 4,
-          "seat": 1,
-          "actIndex": 1,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            3,
-            3
+          "score": [
+            1,
+            1
           ],
-          "board_options": [
-            {
-              "action": "build",
-              "link": 0
-            },
-            {
-              "action": "build",
-              "link": 1
-            },
-            {
-              "action": "build",
-              "link": 2
-            },
-            {
-              "action": "build",
-              "link": 3
-            },
-            {
-              "action": "build",
-              "link": 4
-            },
-            {
-              "action": "build",
-              "link": 5
-            },
-            {
-              "action": "build",
-              "link": 6
-            },
-            {
-              "action": "build",
-              "link": 7
-            },
-            {
-              "action": "build",
-              "link": 8
-            },
-            {
-              "action": "build",
-              "link": 9
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "seat": 1,
+          "winners": []
         },
         "view_of_other": {
+          "actIndex": 1,
+          "bids": [
+            0,
+            0
+          ],
           "cash": [
             20,
             20
-          ],
-          "score": [
-            1,
-            1
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
           ],
           "goodCity": [
             0,
@@ -4585,16 +4135,6 @@
             5,
             6,
             7
-          ],
-          "goodDest": [
-            3,
-            0,
-            6,
-            5,
-            0,
-            6,
-            3,
-            5
           ],
           "goodColour": [
             1,
@@ -4616,25 +4156,41 @@
             false,
             false
           ],
-          "bids": [
+          "goodDest": [
+            3,
             0,
-            0
+            6,
+            5,
+            0,
+            6,
+            3,
+            5
+          ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
           ],
           "order": [
             0,
             1
           ],
+          "over": false,
           "phase": "act",
           "round": 4,
-          "seat": 1,
-          "actIndex": 1,
-          "over": false,
-          "winners": [],
-          "finalScore": [
-            3,
-            3
+          "score": [
+            1,
+            1
           ],
-          "board_options": []
+          "seat": 1,
+          "winners": []
         },
         "expected_outcome": {
           "kind": "draw"
@@ -4891,15 +4447,6 @@
           "minItems": 2,
           "type": "array"
         },
-        "finalScore": {
-          "items": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 4,
-          "minItems": 2,
-          "type": "array"
-        },
         "goodCity": {
           "items": {
             "maximum": 7,
@@ -4996,43 +4543,6 @@
           },
           "type": "array"
         },
-        "board_options": {
-          "type": "array",
-          "maxItems": 128,
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "action": {
-                "enum": [
-                  "bid",
-                  "build",
-                  "deliver",
-                  "pass"
-                ],
-                "type": "string"
-              },
-              "amount": {
-                "maximum": 99,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "good": {
-                "maximum": 7,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "link": {
-                "maximum": 9,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "action"
-            ],
-            "type": "object"
-          }
-        },
         "lastAction": {
           "type": "object",
           "required": [
@@ -5096,8 +4606,7 @@
         "seat",
         "actIndex",
         "over",
-        "winners",
-        "finalScore"
+        "winners"
       ],
       "type": "object"
     }
@@ -5124,7 +4633,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"350\" y1=\"85\" x2=\"275\" y2=\"115\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"275\" y1=\"115\" x2=\"305\" y2=\"185\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"305\" y1=\"185\" x2=\"270\" y2=\"245\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"270\" y1=\"245\" x2=\"245\" y2=\"295\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"245\" y1=\"295\" x2=\"200\" y2=\"330\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"275\" y1=\"115\" x2=\"110\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"5\"/><line x1=\"110\" y1=\"105\" x2=\"140\" y2=\"235\" stroke=\"#dc2626\" stroke-width=\"5\"/><line x1=\"140\" y1=\"235\" x2=\"270\" y2=\"245\" stroke=\"#059669\" stroke-width=\"5\"/><line x1=\"140\" y1=\"235\" x2=\"200\" y2=\"330\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"275\" y1=\"115\" x2=\"140\" y2=\"235\" stroke=\"#d97706\" stroke-width=\"5\"/><circle cx=\"350\" cy=\"85\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"305\" cy=\"185\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"245\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"295\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"330\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"235\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"105\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"115\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><rect x=\"360\" y=\"63\" width=\"12\" height=\"12\" fill=\"#3a86ff\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"280\" y=\"223\" width=\"12\" height=\"12\" fill=\"#eab308\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"255\" y=\"273\" width=\"12\" height=\"12\" fill=\"#2a9d5c\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"150\" y=\"213\" width=\"12\" height=\"12\" fill=\"#eab308\" stroke=\"#1c1a15\" stroke-width=\"1\"/><rect x=\"120\" y=\"83\" width=\"12\" height=\"12\" fill=\"#3a86ff\" stroke=\"#1c1a15\" stroke-width=\"1\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Age of Steam for BuildPlay, 2-4 players. A heavily simplified railroad\n// game after the classic Age of Steam board game (Martin Wallace).\n//\n// Map: 8 cities joined by 10 track links.\n//   cities: 0 Chicago, 1 Detroit, 2 Cleveland, 3 Pittsburgh,\n//           4 Cincinnati, 5 St. Louis, 6 Milwaukee, 7 Toledo.\n//   links:  0 Chicago-Toledo, 1 Toledo-Detroit, 2 Detroit-Cleveland,\n//           3 Cleveland-Pittsburgh, 4 Pittsburgh-Cincinnati,\n//           5 Toledo-Milwaukee, 6 Milwaukee-St. Louis,\n//           7 St. Louis-Cleveland, 8 St. Louis-Cincinnati,\n//           9 Toledo-St. Louis.\n// Goods: 8 cubes, one per city at the start. Each cube has a colour\n// (0 red, 1 blue, 2 green, 3 yellow) and a destination city:\n// red wants Chicago (0), blue wants Pittsburgh (3), green wants\n// St. Louis (5), yellow wants Milwaukee (6). Goods placement is fixed,\n// so newMatch is fully deterministic.\n//   good:    0       1       2        3         4         5        6         7\n//   starts:  Chicago Detroit Cleveland Pittsburgh Cincinnati St. Louis Milwaukee Toledo\n//   colour:  blue    red     yellow   green     red       yellow   blue      green\n//   dest:    Pittsburgh Chicago Milwaukee St. Louis Chicago Milwaukee Pittsburgh St. Louis\n// Each player starts with $20.\n//\n// Play: 4 rounds. Each round has a bidding phase and an action phase.\n// Bidding phase: players bid in seat order; the highest bidder goes\n// first and pays the bid (ties go to the earliest seat). The action\n// order is the winner first, then the other seats in order, wrapping\n// around. Action phase: each player in that order takes exactly one\n// action: build one track link for $5 (the first link anywhere, later\n// links must touch a city the player already reaches), deliver one\n// good (move a good one link along track the player owns; if it reaches\n// the city its colour wants, the good is delivered and the player earns\n// $5 and 1 point), or pass. The game ends after the fourth round.\n// Final score is deliveries plus 1 point per $10 of cash left. The\n// highest final score wins. A tie splits the pot. All information is\n// public; there are no hidden hands.\n//\n// State: { cash: [n], score: [n] (deliveries), links: [10] (-1 unlaid,\n//          else owner seat), goodCity: [8], goodDest: [8],\n//          goodColour: [8], goodDelivered: [8] (bool), bids: [n] (-1\n//          not yet bid), order: [n] (action order this round),\n//          phase: \"bid\"|\"act\", round: 1..4, seat: seat to move,\n//          actIndex: 0..n (players acted this round), over: bool,\n//          winners: [seats] }.\n\nvar CITIES = 8;\nvar LINKS = [\n  [0, 7], [7, 1], [1, 2], [2, 3], [3, 4],\n  [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]\n];\nvar START_CASH = 20;\nvar LINK_COST = 5;\nvar DELIVERY_PAY = 5;\nvar ROUNDS = 4;\nvar GOOD_CITY = [0, 1, 2, 3, 4, 5, 6, 7];\nvar GOOD_DEST = [3, 0, 6, 5, 0, 6, 3, 5];\nvar GOOD_COLOUR = [1, 0, 3, 2, 0, 3, 1, 2];\n\n// Does link l touch the player's existing network? Always true when\n// the player has laid no track yet.\nfunction linkTouchesNetwork(links, owner, l) {\n  var hasTrack = false;\n  for (var i = 0; i < LINKS.length; i++) {\n    if (links[i] === owner) { hasTrack = true; break; }\n  }\n  if (!hasTrack) return true;\n  var a = LINKS[l][0];\n  var b = LINKS[l][1];\n  for (var j = 0; j < LINKS.length; j++) {\n    if (links[j] !== owner) continue;\n    if (LINKS[j][0] === a || LINKS[j][1] === a || LINKS[j][0] === b || LINKS[j][1] === b) return true;\n  }\n  return false;\n}\n\nfunction finalScoreOf(state, seat) {\n  return state.score[seat] + Math.floor(state.cash[seat] / 10);\n}\n\nfunction finalScoresOf(state) {\n  var out = [];\n  for (var s = 0; s < state.cash.length; s++) out.push(finalScoreOf(state, s));\n  return out;\n}\n\nfunction winnersOf(state) {\n  var scores = finalScoresOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < scores.length; i++) {\n    if (scores[i] > best) best = scores[i];\n  }\n  var w = [];\n  for (var j = 0; j < scores.length; j++) {\n    if (scores[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction cloneState(state, changes) {\n  var next = {\n    cash: state.cash.slice(),\n    score: state.score.slice(),\n    links: state.links.slice(),\n    goodCity: state.goodCity.slice(),\n    goodDest: state.goodDest.slice(),\n    goodColour: state.goodColour.slice(),\n    goodDelivered: state.goodDelivered.slice(),\n    bids: state.bids.slice(),\n    order: state.order.slice(),\n    phase: state.phase,\n    round: state.round,\n    seat: state.seat,\n    actIndex: state.actIndex,\n    over: state.over,\n    winners: state.winners.slice(),\n    lastAction: state.lastAction\n  };\n  if (changes) {\n    var keys = Object.keys(changes);\n    for (var k = 0; k < keys.length; k++) next[keys[k]] = changes[keys[k]];\n  }\n  return next;\n}\n\n// Unlaid links the player may build: affordable, and touching the\n// player's network (or any link when the player has no track yet).\nfunction buildLinks(state, seat) {\n  var out = [];\n  if (state.cash[seat] < LINK_COST) return out;\n  for (var l = 0; l < LINKS.length; l++) {\n    if (state.links[l] !== -1) continue;\n    if (!linkTouchesNetwork(state.links, seat, l)) continue;\n    out.push(l);\n  }\n  return out;\n}\n\n// Every legal delivery: an undelivered good moved one link along\n// track the player owns, from the city it sits in.\nfunction deliveries(state, seat) {\n  var out = [];\n  for (var g = 0; g < GOOD_CITY.length; g++) {\n    if (state.goodDelivered[g]) continue;\n    var city = state.goodCity[g];\n    for (var l = 0; l < LINKS.length; l++) {\n      if (state.links[l] !== seat) continue;\n      if (LINKS[l][0] === city || LINKS[l][1] === city) {\n        out.push({ action: \"deliver\", good: g, link: l });\n      }\n    }\n  }\n  return out;\n}\n\n// Advance after one action in the action phase: next player in the\n// order, the next round's bidding phase, or the end of the game.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  var actIndex = state.actIndex + 1;\n  if (actIndex < n) {\n    var next = cloneState(state, {\n      actIndex: actIndex,\n      seat: state.order[actIndex]\n    });\n    return { state: next, turn: [ctx.players[state.order[actIndex]].id] };\n  }\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state, {\n      actIndex: actIndex,\n      over: true,\n      winners: winnersOf(state)\n    });\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var bids = [];\n  for (var s = 0; s < n; s++) bids.push(-1);\n  var nextRound = cloneState(state, {\n    phase: \"bid\",\n    round: state.round + 1,\n    seat: 0,\n    actIndex: 0,\n    bids: bids,\n    order: []\n  });\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var score = [];\n    var bids = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      score.push(0);\n      bids.push(-1);\n    }\n    var links = [];\n    for (var l = 0; l < LINKS.length; l++) links.push(-1);\n    return {\n      state: {\n        cash: cash,\n        score: score,\n        links: links,\n        goodCity: GOOD_CITY.slice(),\n        goodDest: GOOD_DEST.slice(),\n        goodColour: GOOD_COLOUR.slice(),\n        goodDelivered: [false, false, false, false, false, false, false, false],\n        bids: bids,\n        order: [],\n        phase: \"bid\",\n        round: 1,\n        seat: 0,\n        actIndex: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (state.phase === \"bid\") {\n      if (move.action !== \"bid\") throw new InvalidMove(\"that move is not allowed\");\n      if (!Number.isInteger(move.amount) || move.amount < 0 || move.amount > 99 ||\n          move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (move.amount > state.cash[seat]) throw new InvalidMove(\"you cannot afford that bid\");\n      var bids = state.bids.slice();\n      bids[seat] = move.amount;\n      if (seat + 1 < ctx.players.length) {\n        var next = cloneState(state, { bids: bids, seat: seat + 1, lastAction: { action: \"bid\", seat: seat, amount: move.amount } });\n        return { state: next, turn: [ctx.players[seat + 1].id] };\n      }\n      // Last bidder: the highest bid wins the turn order and pays the\n      // bid; ties go to the earliest seat.\n      var winner = 0;\n      for (var s = 1; s < bids.length; s++) {\n        if (bids[s] > bids[winner]) winner = s;\n      }\n      var cash = state.cash.slice();\n      cash[winner] -= bids[winner];\n      var order = [];\n      for (var k = 0; k < ctx.players.length; k++) {\n        order.push((winner + k) % ctx.players.length);\n      }\n      var act = cloneState(state, {\n        cash: cash,\n        bids: bids,\n        order: order,\n        phase: \"act\",\n        seat: order[0],\n        actIndex: 0,\n        lastAction: { action: \"bid\", seat: seat, amount: move.amount }\n      });\n      return { state: act, turn: [ctx.players[order[0]].id] };\n    }\n\n    // Action phase.\n    if (move.action === \"build\") {\n      if (!Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.links[move.link] !== -1) throw new InvalidMove(\"that link is already laid\");\n      if (!linkTouchesNetwork(state.links, seat, move.link)) {\n        throw new InvalidMove(\"that link is not connected to your network\");\n      }\n      if (state.cash[seat] < LINK_COST) throw new InvalidMove(\"you cannot afford that link\");\n      var links = state.links.slice();\n      var cash2 = state.cash.slice();\n      links[move.link] = seat;\n      cash2[seat] -= LINK_COST;\n      var built = cloneState(state, {\n        links: links,\n        cash: cash2,\n        lastAction: { action: \"build\", seat: seat, link: move.link }\n      });\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"deliver\") {\n      if (!Number.isInteger(move.good) || move.good < 0 || move.good >= GOOD_CITY.length ||\n          !Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.goodDelivered[move.good]) throw new InvalidMove(\"that good is already delivered\");\n      if (state.links[move.link] !== seat) throw new InvalidMove(\"that link is not your track\");\n      var from = state.goodCity[move.good];\n      if (LINKS[move.link][0] !== from && LINKS[move.link][1] !== from) {\n        throw new InvalidMove(\"that good is not on that link\");\n      }\n      var to = LINKS[move.link][0] === from ? LINKS[move.link][1] : LINKS[move.link][0];\n      var goodCity = state.goodCity.slice();\n      var goodDelivered = state.goodDelivered.slice();\n      var cash3 = state.cash.slice();\n      var score = state.score.slice();\n      goodCity[move.good] = to;\n      if (to === state.goodDest[move.good]) {\n        goodDelivered[move.good] = true;\n        cash3[seat] += DELIVERY_PAY;\n        score[seat] += 1;\n      }\n      var moved = cloneState(state, {\n        goodCity: goodCity,\n        goodDelivered: goodDelivered,\n        cash: cash3,\n        score: score,\n        lastAction: { action: \"deliver\", seat: seat, good: move.good,\n          to: to, complete: goodDelivered[move.good] }\n      });\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (move.amount !== undefined || move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(cloneState(state, { lastAction: { action: \"pass\", seat: seat } }), ctx);\n    }\n\n    if (move.action === \"bid\") throw new InvalidMove(\"that move is not allowed\");\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      // Bid a little when rich, a token when middling, nothing when poor.\n      var bid = 0;\n      if (state.cash[seat] >= 10) bid = 2;\n      else if (state.cash[seat] >= 5) bid = 1;\n      return { action: \"bid\", amount: bid };\n    }\n    // A shipment that reaches its destination pays immediately. On the last\n    // round, any other action would at best leave this seat's score unchanged.\n    // Earlier, prefer track that sets up a paying shipment.\n    var dels = deliveries(state, seat);\n    for (var i = 0; i < dels.length; i++) {\n      var d = dels[i];\n      var from = state.goodCity[d.good];\n      var to = LINKS[d.link][0] === from ? LINKS[d.link][1] : LINKS[d.link][0];\n      if (to === state.goodDest[d.good]) return d;\n    }\n    if (state.round === ROUNDS) return { action: \"pass\" };\n\n    var builds = buildLinks(state, seat);\n    for (var j = 0; j < builds.length; j++) {\n      var edge = LINKS[builds[j]];\n      for (var g = 0; g < GOOD_CITY.length; g++) {\n        if (state.goodDelivered[g]) continue;\n        var city = state.goodCity[g];\n        var destination = state.goodDest[g];\n        if ((edge[0] === city && edge[1] === destination) ||\n            (edge[1] === city && edge[0] === destination)) {\n          return { action: \"build\", link: builds[j] };\n        }\n      }\n    }\n    if (builds.length > 0) {\n      for (var j = 0; j < builds.length; j++) {\n        var a = LINKS[builds[j]][0];\n        var b = LINKS[builds[j]][1];\n        for (var g = 0; g < GOOD_CITY.length; g++) {\n          if (state.goodDelivered[g]) continue;\n          if (state.goodCity[g] === a || state.goodCity[g] === b) {\n            return { action: \"build\", link: builds[j] };\n          }\n        }\n      }\n      return { action: \"build\", link: builds[0] };\n    }\n    if (dels.length > 0) return dels[0];\n    return { action: \"pass\" };\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      var max = Math.min(state.cash[seat], 5);\n      return { action: \"bid\", amount: Math.floor(ctx.random() * (max + 1)) };\n    }\n    var options = [];\n    var builds = buildLinks(state, seat);\n    for (var b = 0; b < builds.length; b++) options.push({ action: \"build\", link: builds[b] });\n    var dels = deliveries(state, seat);\n    for (var d = 0; d < dels.length; d++) options.push(dels[d]);\n    options.push({ action: \"pass\" });\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  // No hidden information in Age of Steam: every viewer sees the same\n  // view, plus each player's final score (deliveries + $1 per $10 cash).\n  viewFor(state, playerId, ctx) {\n    return {\n      cash: state.cash.slice(),\n      score: state.score.slice(),\n      links: state.links.slice(),\n      goodCity: state.goodCity.slice(),\n      goodDest: state.goodDest.slice(),\n      goodColour: state.goodColour.slice(),\n      goodDelivered: state.goodDelivered.slice(),\n      bids: state.bids.slice(),\n      order: state.order.slice(),\n      phase: state.phase,\n      round: state.round,\n      seat: state.seat,\n      actIndex: state.actIndex,\n      over: state.over,\n      winners: state.winners.slice(),\n      ...(state.lastAction ? { lastAction: state.lastAction } : {}),\n      finalScore: finalScoresOf(state)\n    };\n  }\n};\n\n{\n  function available(state,seat){return [...buildLinks(state,seat).map(link=>({action:\"build\",link})),...deliveries(state,seat),{action:\"pass\"}];}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!state.over && seat===state.seat && state.phase===\"act\")?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Age of Steam for BuildPlay, 2-4 players. A heavily simplified railroad\n// game after the classic Age of Steam board game (Martin Wallace).\n//\n// Map: 8 cities joined by 10 track links.\n//   cities: 0 Chicago, 1 Detroit, 2 Cleveland, 3 Pittsburgh,\n//           4 Cincinnati, 5 St. Louis, 6 Milwaukee, 7 Toledo.\n//   links:  0 Chicago-Toledo, 1 Toledo-Detroit, 2 Detroit-Cleveland,\n//           3 Cleveland-Pittsburgh, 4 Pittsburgh-Cincinnati,\n//           5 Toledo-Milwaukee, 6 Milwaukee-St. Louis,\n//           7 St. Louis-Cleveland, 8 St. Louis-Cincinnati,\n//           9 Toledo-St. Louis.\n// Goods: 8 cubes, one per city at the start. Each cube has a colour\n// (0 red, 1 blue, 2 green, 3 yellow) and a destination city:\n// red wants Chicago (0), blue wants Pittsburgh (3), green wants\n// St. Louis (5), yellow wants Milwaukee (6). Goods placement is fixed,\n// so newMatch is fully deterministic.\n//   good:    0       1       2        3         4         5        6         7\n//   starts:  Chicago Detroit Cleveland Pittsburgh Cincinnati St. Louis Milwaukee Toledo\n//   colour:  blue    red     yellow   green     red       yellow   blue      green\n//   dest:    Pittsburgh Chicago Milwaukee St. Louis Chicago Milwaukee Pittsburgh St. Louis\n// Each player starts with $20.\n//\n// Play: 4 rounds. Each round has a bidding phase and an action phase.\n// Bidding phase: players bid in seat order; the highest bidder goes\n// first and pays the bid (ties go to the earliest seat). The action\n// order is the winner first, then the other seats in order, wrapping\n// around. Action phase: each player in that order takes exactly one\n// action: build one track link for $5 (the first link anywhere, later\n// links must touch a city the player already reaches), deliver one\n// good (move a good one link along track the player owns; if it reaches\n// the city its colour wants, the good is delivered and the player earns\n// $5 and 1 point), or pass. The game ends after the fourth round.\n// Final score is deliveries plus 1 point per $10 of cash left. The\n// highest final score wins. A tie splits the pot. All information is\n// public; there are no hidden hands.\n//\n// State: { cash: [n], score: [n] (deliveries), links: [10] (-1 unlaid,\n//          else owner seat), goodCity: [8], goodDest: [8],\n//          goodColour: [8], goodDelivered: [8] (bool), bids: [n] (-1\n//          not yet bid), order: [n] (action order this round),\n//          phase: \"bid\"|\"act\", round: 1..4, seat: seat to move,\n//          actIndex: 0..n (players acted this round), over: bool,\n//          winners: [seats] }.\n\nvar CITIES = 8;\nvar LINKS = [\n  [0, 7], [7, 1], [1, 2], [2, 3], [3, 4],\n  [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]\n];\nvar START_CASH = 20;\nvar LINK_COST = 5;\nvar DELIVERY_PAY = 5;\nvar ROUNDS = 4;\nvar GOOD_CITY = [0, 1, 2, 3, 4, 5, 6, 7];\nvar GOOD_DEST = [3, 0, 6, 5, 0, 6, 3, 5];\nvar GOOD_COLOUR = [1, 0, 3, 2, 0, 3, 1, 2];\n\n// Does link l touch the player's existing network? Always true when\n// the player has laid no track yet.\nfunction linkTouchesNetwork(links, owner, l) {\n  var hasTrack = false;\n  for (var i = 0; i < LINKS.length; i++) {\n    if (links[i] === owner) { hasTrack = true; break; }\n  }\n  if (!hasTrack) return true;\n  var a = LINKS[l][0];\n  var b = LINKS[l][1];\n  for (var j = 0; j < LINKS.length; j++) {\n    if (links[j] !== owner) continue;\n    if (LINKS[j][0] === a || LINKS[j][1] === a || LINKS[j][0] === b || LINKS[j][1] === b) return true;\n  }\n  return false;\n}\n\nfunction finalScoreOf(state, seat) {\n  return state.score[seat] + Math.floor(state.cash[seat] / 10);\n}\n\nfunction finalScoresOf(state) {\n  var out = [];\n  for (var s = 0; s < state.cash.length; s++) out.push(finalScoreOf(state, s));\n  return out;\n}\n\nfunction winnersOf(state) {\n  var scores = finalScoresOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < scores.length; i++) {\n    if (scores[i] > best) best = scores[i];\n  }\n  var w = [];\n  for (var j = 0; j < scores.length; j++) {\n    if (scores[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\nfunction cloneState(state, changes) {\n  var next = {\n    cash: state.cash.slice(),\n    score: state.score.slice(),\n    links: state.links.slice(),\n    goodCity: state.goodCity.slice(),\n    goodDest: state.goodDest.slice(),\n    goodColour: state.goodColour.slice(),\n    goodDelivered: state.goodDelivered.slice(),\n    bids: state.bids.slice(),\n    order: state.order.slice(),\n    phase: state.phase,\n    round: state.round,\n    seat: state.seat,\n    actIndex: state.actIndex,\n    over: state.over,\n    winners: state.winners.slice(),\n    lastAction: state.lastAction\n  };\n  if (changes) {\n    var keys = Object.keys(changes);\n    for (var k = 0; k < keys.length; k++) next[keys[k]] = changes[keys[k]];\n  }\n  return next;\n}\n\n// Unlaid links the player may build: affordable, and touching the\n// player's network (or any link when the player has no track yet).\nfunction buildLinks(state, seat) {\n  var out = [];\n  if (state.cash[seat] < LINK_COST) return out;\n  for (var l = 0; l < LINKS.length; l++) {\n    if (state.links[l] !== -1) continue;\n    if (!linkTouchesNetwork(state.links, seat, l)) continue;\n    out.push(l);\n  }\n  return out;\n}\n\n// Every legal delivery: an undelivered good moved one link along\n// track the player owns, from the city it sits in.\nfunction deliveries(state, seat) {\n  var out = [];\n  for (var g = 0; g < GOOD_CITY.length; g++) {\n    if (state.goodDelivered[g]) continue;\n    var city = state.goodCity[g];\n    for (var l = 0; l < LINKS.length; l++) {\n      if (state.links[l] !== seat) continue;\n      if (LINKS[l][0] === city || LINKS[l][1] === city) {\n        out.push({ action: \"deliver\", good: g, link: l });\n      }\n    }\n  }\n  return out;\n}\n\n// Advance after one action in the action phase: next player in the\n// order, the next round's bidding phase, or the end of the game.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  var actIndex = state.actIndex + 1;\n  if (actIndex < n) {\n    var next = cloneState(state, {\n      actIndex: actIndex,\n      seat: state.order[actIndex]\n    });\n    return { state: next, turn: [ctx.players[state.order[actIndex]].id] };\n  }\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state, {\n      actIndex: actIndex,\n      over: true,\n      winners: winnersOf(state)\n    });\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var bids = [];\n  for (var s = 0; s < n; s++) bids.push(-1);\n  var nextRound = cloneState(state, {\n    phase: \"bid\",\n    round: state.round + 1,\n    seat: 0,\n    actIndex: 0,\n    bids: bids,\n    order: []\n  });\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var score = [];\n    var bids = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      score.push(0);\n      bids.push(-1);\n    }\n    var links = [];\n    for (var l = 0; l < LINKS.length; l++) links.push(-1);\n    return {\n      state: {\n        cash: cash,\n        score: score,\n        links: links,\n        goodCity: GOOD_CITY.slice(),\n        goodDest: GOOD_DEST.slice(),\n        goodColour: GOOD_COLOUR.slice(),\n        goodDelivered: [false, false, false, false, false, false, false, false],\n        bids: bids,\n        order: [],\n        phase: \"bid\",\n        round: 1,\n        seat: 0,\n        actIndex: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (state.phase === \"bid\") {\n      if (move.action !== \"bid\") throw new InvalidMove(\"that move is not allowed\");\n      if (!Number.isInteger(move.amount) || move.amount < 0 || move.amount > 99 ||\n          move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (move.amount > state.cash[seat]) throw new InvalidMove(\"you cannot afford that bid\");\n      var bids = state.bids.slice();\n      bids[seat] = move.amount;\n      if (seat + 1 < ctx.players.length) {\n        var next = cloneState(state, { bids: bids, seat: seat + 1, lastAction: { action: \"bid\", seat: seat, amount: move.amount } });\n        return { state: next, turn: [ctx.players[seat + 1].id] };\n      }\n      // Last bidder: the highest bid wins the turn order and pays the\n      // bid; ties go to the earliest seat.\n      var winner = 0;\n      for (var s = 1; s < bids.length; s++) {\n        if (bids[s] > bids[winner]) winner = s;\n      }\n      var cash = state.cash.slice();\n      cash[winner] -= bids[winner];\n      var order = [];\n      for (var k = 0; k < ctx.players.length; k++) {\n        order.push((winner + k) % ctx.players.length);\n      }\n      var act = cloneState(state, {\n        cash: cash,\n        bids: bids,\n        order: order,\n        phase: \"act\",\n        seat: order[0],\n        actIndex: 0,\n        lastAction: { action: \"bid\", seat: seat, amount: move.amount }\n      });\n      return { state: act, turn: [ctx.players[order[0]].id] };\n    }\n\n    // Action phase.\n    if (move.action === \"build\") {\n      if (!Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.links[move.link] !== -1) throw new InvalidMove(\"that link is already laid\");\n      if (!linkTouchesNetwork(state.links, seat, move.link)) {\n        throw new InvalidMove(\"that link is not connected to your network\");\n      }\n      if (state.cash[seat] < LINK_COST) throw new InvalidMove(\"you cannot afford that link\");\n      var links = state.links.slice();\n      var cash2 = state.cash.slice();\n      links[move.link] = seat;\n      cash2[seat] -= LINK_COST;\n      var built = cloneState(state, {\n        links: links,\n        cash: cash2,\n        lastAction: { action: \"build\", seat: seat, link: move.link }\n      });\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"deliver\") {\n      if (!Number.isInteger(move.good) || move.good < 0 || move.good >= GOOD_CITY.length ||\n          !Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n          move.amount !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (state.goodDelivered[move.good]) throw new InvalidMove(\"that good is already delivered\");\n      if (state.links[move.link] !== seat) throw new InvalidMove(\"that link is not your track\");\n      var from = state.goodCity[move.good];\n      if (LINKS[move.link][0] !== from && LINKS[move.link][1] !== from) {\n        throw new InvalidMove(\"that good is not on that link\");\n      }\n      var to = LINKS[move.link][0] === from ? LINKS[move.link][1] : LINKS[move.link][0];\n      var goodCity = state.goodCity.slice();\n      var goodDelivered = state.goodDelivered.slice();\n      var cash3 = state.cash.slice();\n      var score = state.score.slice();\n      goodCity[move.good] = to;\n      if (to === state.goodDest[move.good]) {\n        goodDelivered[move.good] = true;\n        cash3[seat] += DELIVERY_PAY;\n        score[seat] += 1;\n      }\n      var moved = cloneState(state, {\n        goodCity: goodCity,\n        goodDelivered: goodDelivered,\n        cash: cash3,\n        score: score,\n        lastAction: { action: \"deliver\", seat: seat, good: move.good,\n          to: to, complete: goodDelivered[move.good] }\n      });\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (move.amount !== undefined || move.link !== undefined || move.good !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(cloneState(state, { lastAction: { action: \"pass\", seat: seat } }), ctx);\n    }\n\n    if (move.action === \"bid\") throw new InvalidMove(\"that move is not allowed\");\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      // Bid a little when rich, a token when middling, nothing when poor.\n      var bid = 0;\n      if (state.cash[seat] >= 10) bid = 2;\n      else if (state.cash[seat] >= 5) bid = 1;\n      return { action: \"bid\", amount: bid };\n    }\n    // A shipment that reaches its destination pays immediately. On the last\n    // round, any other action would at best leave this seat's score unchanged.\n    // Earlier, prefer track that sets up a paying shipment.\n    var dels = deliveries(state, seat);\n    for (var i = 0; i < dels.length; i++) {\n      var d = dels[i];\n      var from = state.goodCity[d.good];\n      var to = LINKS[d.link][0] === from ? LINKS[d.link][1] : LINKS[d.link][0];\n      if (to === state.goodDest[d.good]) return d;\n    }\n    if (state.round === ROUNDS) return { action: \"pass\" };\n\n    var builds = buildLinks(state, seat);\n    for (var j = 0; j < builds.length; j++) {\n      var edge = LINKS[builds[j]];\n      for (var g = 0; g < GOOD_CITY.length; g++) {\n        if (state.goodDelivered[g]) continue;\n        var city = state.goodCity[g];\n        var destination = state.goodDest[g];\n        if ((edge[0] === city && edge[1] === destination) ||\n            (edge[1] === city && edge[0] === destination)) {\n          return { action: \"build\", link: builds[j] };\n        }\n      }\n    }\n    if (builds.length > 0) {\n      for (var j = 0; j < builds.length; j++) {\n        var a = LINKS[builds[j]][0];\n        var b = LINKS[builds[j]][1];\n        for (var g = 0; g < GOOD_CITY.length; g++) {\n          if (state.goodDelivered[g]) continue;\n          if (state.goodCity[g] === a || state.goodCity[g] === b) {\n            return { action: \"build\", link: builds[j] };\n          }\n        }\n      }\n      return { action: \"build\", link: builds[0] };\n    }\n    if (dels.length > 0) return dels[0];\n    return { action: \"pass\" };\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"bid\") {\n      var max = Math.min(state.cash[seat], 5);\n      return { action: \"bid\", amount: Math.floor(ctx.random() * (max + 1)) };\n    }\n    var options = [];\n    var builds = buildLinks(state, seat);\n    for (var b = 0; b < builds.length; b++) options.push({ action: \"build\", link: builds[b] });\n    var dels = deliveries(state, seat);\n    for (var d = 0; d < dels.length; d++) options.push(dels[d]);\n    options.push({ action: \"pass\" });\n    return options[Math.floor(ctx.random() * options.length)];\n  }};\n\n{\n  function available(state,seat){return [...buildLinks(state,seat).map(link=>({action:\"build\",link})),...deliveries(state,seat),{action:\"pass\"}];}\n  \n  \n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "عصر البخار",
@@ -5916,7 +5425,7 @@
       "cargo_route": "{cityA} → {cityB}",
       "bid_value": "Bid ${amount}"
     },
-    "ui_code": "// The compact BuildPlay map. Indices match the authoritative game rules.\nconst CITIES = [\n  ['chicago', 69, 305], ['detroit', 226, 274], ['cleveland', 391, 260],\n  ['pittsburgh', 526, 333], ['cincinnati', 501, 457], ['stlouis', 316, 463],\n  ['milwaukee', 81, 449], ['toledo', 196, 373],\n];\nconst LINKS = [[0, 7], [7, 1], [1, 2], [2, 3], [3, 4], [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]];\nconst OWNERS = ['#a8c5e8', '#e7a9a1', '#edce88', '#a4ccb2'];\nconst COLORS = ['red', 'blue', 'green', 'yellow'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const actor = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = v.over || state.status === 'over';\n    const active = state.status === 'ongoing' && !over && !state.replay && actor != null && actor === turn;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const t = (key, args = {}) => (state.strings?.[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const cities = CITIES.map(([key]) => t('city_' + key));\n    const linkName = link => t('link_label', {cityA: cities[LINKS[link][0]], cityB: cities[LINKS[link][1]]});\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const key = state.move_count + ':' + actor;\n    const local = previous?.key === key ? {...previous} : {key, good: null, amount: 0};\n    const label = (id, text, x, y, font_size, color = '#f7ead4') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, text, position: {x, y}, board: 'main', actions: []});\n    const target = (id, x, y, width, height, aria_label, move) => {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      if (move) moves.set(id, move);\n    };\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n\n    label('title', t('title'), 16, 9, 30);\n    const status = state.replay ? t('replay', state.replay) : over\n      ? !v.over ? t('over') : v.winners.length === 1 ? t('wins', {name: names[v.winners[0]]}) : t('tie')\n      : active ? t('your_move', {name: names[turn]}) : t('waiting_for', {names: names[turn]});\n    label('status', status, 16, 46, 23, '#ffdc8c');\n    const phase = v.over ? t('final_scores')\n      : t('phase_' + v.phase, {round: v.round, name: names[v.seat]});\n    label('phase', phase, 16, 76, 20);\n\n    for (const [seat, name] of names.entries()) {\n      const x = 17 + seat % 2 * 289, y = 105 + Math.floor(seat / 2) * 42;\n      piece('seat_' + seat, 'player_' + seat, x + 12, y + 12, String(seat + 1));\n      label('seat_name_' + seat, name, x + 31, y, 19, seat === turn && !over ? '#ffdc8c' : '#f7ead4');\n      label('score_' + seat, t('score_details', {cash: v.cash[seat], score: v.score[seat],\n        points: v.finalScore[seat]}), x + 31, y + 21, 17);\n      if (v.bids[seat] >= 0 && !over) {\n        label('bid_' + seat, t('bid_value', {amount: v.bids[seat]}), x + 209, y, 16);\n      }\n    }\n\n    const builds = active ? v.board_options.filter(m => m.action === 'build') : [];\n    const shipments = active ? v.board_options.filter(m => m.action === 'deliver') : [];\n    const selectableGoods = new Set(shipments.map(m => m.good));\n    const pick = /^good_pick_(\\d+)$/.exec(tap);\n    if (pick && selectableGoods.has(Number(pick[1]))) {\n      const good = Number(pick[1]);\n      local.good = local.good === good ? null : good;\n    }\n    if (tap === 'clear_good' || !selectableGoods.has(local.good)) local.good = null;\n\n    if (v.lastAction) {\n      const last = v.lastAction;\n      const args = {name: names[last.seat], amount: last.amount};\n      let feedback;\n      if (last.action === 'bid' && v.phase === 'act') {\n        feedback = t('bid_paid', {name: names[v.order[0]], amount: v.bids[v.order[0]]});\n      } else if (last.action === 'build') {\n        feedback = t('last_build', {...args, link: linkName(last.link)});\n      } else if (last.action === 'deliver') {\n        feedback = t(last.complete ? 'last_delivery' : 'last_ship',\n          {...args, good: last.good + 1, city: cities[last.to]});\n      } else {\n        feedback = t('last_' + last.action, args);\n      }\n      label('feedback', feedback, 16, 193, 19, '#bde6d4');\n    }\n\n    if (active && v.phase === 'act') {\n      const hint = local.good != null ? 'ship_hint' : builds.length\n        ? selectableGoods.size ? 'build_or_ship_hint' : 'build_hint'\n        : selectableGoods.size ? 'cargo_hint' : 'pass_hint';\n      label('hint', t(hint), 16, 221, 19, '#ffdc8c');\n    } else if (v.phase === 'bid' && !over) {\n      label('hint', t('bid_hint'), 16, 221, 18);\n    }\n\n    for (const [link, [a, b]] of LINKS.entries()) {\n      const [, x1, y1] = CITIES[a], [, x2, y2] = CITIES[b];\n      const x = (x1 + x2) / 2, y = (y1 + y2) / 2;\n      const owner = v.links[link];\n      const build = local.good == null ? builds.find(m => m.link === link) : null;\n      const ship = shipments.find(m => m.good === local.good && m.link === link);\n      scene.paths.push({id: 'route_' + link, points: [{x: x1, y: y1}, {x: x2, y: y2}],\n        color: ship || build ? '#ffdc8c' : owner >= 0 ? OWNERS[owner] : '#a4b1aa',\n        width: ship ? 10 : owner >= 0 ? 7 : build ? 5 : 2});\n      if (ship) {\n        const to = v.goodCity[ship.good] === a ? b : a;\n        const complete = v.goodDest[ship.good] === to;\n        const text = t(complete ? 'deliver_to' : 'ship_to', {good: ship.good + 1, city: cities[to]});\n        piece('ship_mark_' + link, 'edge_hot', x, y, complete ? '$' : '→');\n        target('ship_' + link, x, y, 54, 54, text, ship);\n        button('ship_button_' + link, text, ship);\n      } else if (build) {\n        piece('build_mark_' + link, 'edge_hot', x, y, '+');\n        target('route_build_' + link, x, y, 54, 54, t('build_button', {link: linkName(link), cost: 5}), build);\n      } else if (owner >= 0) {\n        piece('owner_' + link, 'player_' + owner, x, y, String(owner + 1));\n      }\n    }\n\n    CITIES.forEach(([, x, y], city) => {\n      const goods = v.goodCity.flatMap((at, good) => at === city && !v.goodDelivered[good] ? [good] : []);\n      piece('city_' + city, 'town', x, y);\n      label('city_name_' + city, cities[city], x - 43, y + 14, 18);\n      goods.forEach((good, i) =>\n        piece('cargo_' + good, 'cargo_' + v.goodColour[good], x + (i - (goods.length - 1) / 2) * 24, y - 14, String(good + 1)));\n    });\n\n    label('goods_title', t('goods_label'), 16, 490, 21);\n    v.goodDest.forEach((dest, good) => {\n      const x = 16 + (good % 2) * 290, y = 520 + Math.floor(good / 2) * 37;\n      const color = t('color_' + COLORS[v.goodColour[good]]);\n      const picked = local.good === good;\n      const legal = selectableGoods.has(good);\n      if (legal) piece('good_highlight_' + good, 'good_hot', x + 134, y + 14, undefined);\n      piece('manifest_' + good, 'cargo_' + v.goodColour[good], x + 13, y + 14, String(good + 1));\n      const text = v.goodDelivered[good] ? t('arrived_at', {city: cities[dest]})\n        : t('cargo_route', {cityA: cities[v.goodCity[good]], cityB: cities[dest]});\n      label('manifest_label_' + good, (picked ? '✓ ' : '') + text, x + 32, y + 4, 18,\n        picked ? '#ffdc8c' : v.goodDelivered[good] ? '#bde6d4' : '#f7ead4');\n      if (legal) {\n        const detail = t('good_line', {good: good + 1, color, city: cities[v.goodCity[good]], dest: cities[dest]});\n        target('good_pick_' + good, x + 135, y + 14, 268, 35, detail);\n      }\n    });\n\n    if (active && v.phase === 'bid') {\n      const max = Math.min(v.cash[actor], 99);\n      if (event?.type === 'change' && event.id === 'amount' && Number.isFinite(event.value)) {\n        local.amount = Math.max(0, Math.min(max, Math.floor(event.value)));\n      }\n      scene.controls.push({id: 'amount', kind: 'number', label: t('bid_amount'), value: local.amount, min: 0, max, step: 1});\n      button('bid', t('bid_button', {amount: local.amount}), {action: 'bid', amount: local.amount});\n    } else if (active) {\n      if (local.good != null) button('clear_good', t('clear_good'));\n      button('pass', t('pass_button'), {action: 'pass'});\n    }\n    const move = active ? moves.get(tap) : null;\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "// The compact BuildPlay map. Indices match the authoritative game rules.\nconst CITIES = [\n  ['chicago', 69, 305], ['detroit', 226, 274], ['cleveland', 391, 260],\n  ['pittsburgh', 526, 333], ['cincinnati', 501, 457], ['stlouis', 316, 463],\n  ['milwaukee', 81, 449], ['toledo', 196, 373],\n];\nconst LINKS = [[0, 7], [7, 1], [1, 2], [2, 3], [3, 4], [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]];\nconst OWNERS = ['#a8c5e8', '#e7a9a1', '#edce88', '#a4ccb2'];\nconst COLORS = ['red', 'blue', 'green', 'yellow'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const actor = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = v.over || state.status === 'over';\n    const active = state.status === 'ongoing' && !over && !state.replay && actor != null && actor === turn;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const t = (key, args = {}) => (state.strings?.[key] ?? key).replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const names = state.players.map(p => Array.from(p.name).slice(0, 13).join(''));\n    const cities = CITIES.map(([key]) => t('city_' + key));\n    const linkName = link => t('link_label', {cityA: cities[LINKS[link][0]], cityB: cities[LINKS[link][1]]});\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const key = state.move_count + ':' + actor;\n    const local = previous?.key === key ? {...previous} : {key, good: null, amount: 0};\n    const label = (id, text, x, y, font_size, color = '#f7ead4') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, text, position: {x, y}, board: 'main', actions: []});\n    const target = (id, x, y, width, height, aria_label, move) => {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      if (move) moves.set(id, move);\n    };\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n\n    label('title', t('title'), 16, 9, 30);\n    const status = state.replay ? t('replay', state.replay) : over\n      ? !v.over ? t('over') : v.winners.length === 1 ? t('wins', {name: names[v.winners[0]]}) : t('tie')\n      : active ? t('your_move', {name: names[turn]}) : t('waiting_for', {names: names[turn]});\n    label('status', status, 16, 46, 23, '#ffdc8c');\n    const phase = v.over ? t('final_scores')\n      : t('phase_' + v.phase, {round: v.round, name: names[v.seat]});\n    label('phase', phase, 16, 76, 20);\n\n    for (const [seat, name] of names.entries()) {\n      const x = 17 + seat % 2 * 289, y = 105 + Math.floor(seat / 2) * 42;\n      piece('seat_' + seat, 'player_' + seat, x + 12, y + 12, String(seat + 1));\n      label('seat_name_' + seat, name, x + 31, y, 19, seat === turn && !over ? '#ffdc8c' : '#f7ead4');\n      label('score_' + seat, t('score_details', {cash: v.cash[seat], score: v.score[seat],\n        points: v.finalScore[seat]}), x + 31, y + 21, 17);\n      if (v.bids[seat] >= 0 && !over) {\n        label('bid_' + seat, t('bid_value', {amount: v.bids[seat]}), x + 209, y, 16);\n      }\n    }\n\n    const builds = active ? v.board_options.filter(m => m.action === 'build') : [];\n    const shipments = active ? v.board_options.filter(m => m.action === 'deliver') : [];\n    const selectableGoods = new Set(shipments.map(m => m.good));\n    const pick = /^good_pick_(\\d+)$/.exec(tap);\n    if (pick && selectableGoods.has(Number(pick[1]))) {\n      const good = Number(pick[1]);\n      local.good = local.good === good ? null : good;\n    }\n    if (tap === 'clear_good' || !selectableGoods.has(local.good)) local.good = null;\n\n    if (v.lastAction) {\n      const last = v.lastAction;\n      const args = {name: names[last.seat], amount: last.amount};\n      let feedback;\n      if (last.action === 'bid' && v.phase === 'act') {\n        feedback = t('bid_paid', {name: names[v.order[0]], amount: v.bids[v.order[0]]});\n      } else if (last.action === 'build') {\n        feedback = t('last_build', {...args, link: linkName(last.link)});\n      } else if (last.action === 'deliver') {\n        feedback = t(last.complete ? 'last_delivery' : 'last_ship',\n          {...args, good: last.good + 1, city: cities[last.to]});\n      } else {\n        feedback = t('last_' + last.action, args);\n      }\n      label('feedback', feedback, 16, 193, 19, '#bde6d4');\n    }\n\n    if (active && v.phase === 'act') {\n      const hint = local.good != null ? 'ship_hint' : builds.length\n        ? selectableGoods.size ? 'build_or_ship_hint' : 'build_hint'\n        : selectableGoods.size ? 'cargo_hint' : 'pass_hint';\n      label('hint', t(hint), 16, 221, 19, '#ffdc8c');\n    } else if (v.phase === 'bid' && !over) {\n      label('hint', t('bid_hint'), 16, 221, 18);\n    }\n\n    for (const [link, [a, b]] of LINKS.entries()) {\n      const [, x1, y1] = CITIES[a], [, x2, y2] = CITIES[b];\n      const x = (x1 + x2) / 2, y = (y1 + y2) / 2;\n      const owner = v.links[link];\n      const build = local.good == null ? builds.find(m => m.link === link) : null;\n      const ship = shipments.find(m => m.good === local.good && m.link === link);\n      scene.paths.push({id: 'route_' + link, points: [{x: x1, y: y1}, {x: x2, y: y2}],\n        color: ship || build ? '#ffdc8c' : owner >= 0 ? OWNERS[owner] : '#a4b1aa',\n        width: ship ? 10 : owner >= 0 ? 7 : build ? 5 : 2});\n      if (ship) {\n        const to = v.goodCity[ship.good] === a ? b : a;\n        const complete = v.goodDest[ship.good] === to;\n        const text = t(complete ? 'deliver_to' : 'ship_to', {good: ship.good + 1, city: cities[to]});\n        piece('ship_mark_' + link, 'edge_hot', x, y, complete ? '$' : '→');\n        target('ship_' + link, x, y, 54, 54, text, ship);\n        button('ship_button_' + link, text, ship);\n      } else if (build) {\n        piece('build_mark_' + link, 'edge_hot', x, y, '+');\n        target('route_build_' + link, x, y, 54, 54, t('build_button', {link: linkName(link), cost: 5}), build);\n      } else if (owner >= 0) {\n        piece('owner_' + link, 'player_' + owner, x, y, String(owner + 1));\n      }\n    }\n\n    CITIES.forEach(([, x, y], city) => {\n      const goods = v.goodCity.flatMap((at, good) => at === city && !v.goodDelivered[good] ? [good] : []);\n      piece('city_' + city, 'town', x, y);\n      label('city_name_' + city, cities[city], x - 43, y + 14, 18);\n      goods.forEach((good, i) =>\n        piece('cargo_' + good, 'cargo_' + v.goodColour[good], x + (i - (goods.length - 1) / 2) * 24, y - 14, String(good + 1)));\n    });\n\n    label('goods_title', t('goods_label'), 16, 490, 21);\n    v.goodDest.forEach((dest, good) => {\n      const x = 16 + (good % 2) * 290, y = 520 + Math.floor(good / 2) * 37;\n      const color = t('color_' + COLORS[v.goodColour[good]]);\n      const picked = local.good === good;\n      const legal = selectableGoods.has(good);\n      if (legal) piece('good_highlight_' + good, 'good_hot', x + 134, y + 14, undefined);\n      piece('manifest_' + good, 'cargo_' + v.goodColour[good], x + 13, y + 14, String(good + 1));\n      const text = v.goodDelivered[good] ? t('arrived_at', {city: cities[dest]})\n        : t('cargo_route', {cityA: cities[v.goodCity[good]], cityB: cities[dest]});\n      label('manifest_label_' + good, (picked ? '✓ ' : '') + text, x + 32, y + 4, 18,\n        picked ? '#ffdc8c' : v.goodDelivered[good] ? '#bde6d4' : '#f7ead4');\n      if (legal) {\n        const detail = t('good_line', {good: good + 1, color, city: cities[v.goodCity[good]], dest: cities[dest]});\n        target('good_pick_' + good, x + 135, y + 14, 268, 35, detail);\n      }\n    });\n\n    if (active && v.phase === 'bid') {\n      const max = Math.min(v.cash[actor], 99);\n      if (event?.type === 'change' && event.id === 'amount' && Number.isFinite(event.value)) {\n        local.amount = Math.max(0, Math.min(max, Math.floor(event.value)));\n      }\n      scene.controls.push({id: 'amount', kind: 'number', label: t('bid_amount'), value: local.amount, min: 0, max, step: 1});\n      button('bid', t('bid_button', {amount: local.amount}), {action: 'bid', amount: local.amount});\n    } else if (active) {\n      if (local.good != null) button('clear_good', t('clear_good'));\n      button('pass', t('pass_button'), {action: 'pass'});\n    }\n    const move = active ? moves.get(tap) : null;\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";var CITIES=8;var LINKS=[[0,7],[7,1],[1,2],[2,3],[3,4],[7,6],[6,5],[5,2],[5,4],[7,5]];var START_CASH=20;var LINK_COST=5;var DELIVERY_PAY=5;var ROUNDS=4;var GOOD_CITY=[0,1,2,3,4,5,6,7];var GOOD_DEST=[3,0,6,5,0,6,3,5];var GOOD_COLOUR=[1,0,3,2,0,3,1,2];function linkTouchesNetwork(links,owner,l){var hasTrack=false;for(var i=0;i<LINKS.length;i++){if(links[i]===owner){hasTrack=true;break}}if(!hasTrack)return true;var a=LINKS[l][0];var b=LINKS[l][1];for(var j=0;j<LINKS.length;j++){if(links[j]!==owner)continue;if(LINKS[j][0]===a||LINKS[j][1]===a||LINKS[j][0]===b||LINKS[j][1]===b)return true}return false}function finalScoreOf(state,seat){return state.score[seat]+Math.floor(state.cash[seat]/10)}function finalScoresOf(state){var out=[];for(var s=0;s<state.cash.length;s++)out.push(finalScoreOf(state,s));return out}function winnersOf(state){var scores=finalScoresOf(state);var best=-Infinity;for(var i=0;i<scores.length;i++){if(scores[i]>best)best=scores[i]}var w=[];for(var j=0;j<scores.length;j++){if(scores[j]===best)w.push(j)}return w}function endPayouts(state,ctx){var humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};var winners=winnersOf(state);var humanWinners=[];for(var i=0;i<winners.length;i++){if(ctx.players[winners[i]]&&ctx.players[winners[i]].kind===\"human\"){humanWinners.push(ctx.players[winners[i]])}}var recipients=humanWinners.length>0?humanWinners:humans;var payouts={};for(var h=0;h<humans.length;h++)payouts[humans[h].id]=0;var share=Math.floor(ctx.pot/recipients.length);for(var r=0;r<recipients.length;r++){payouts[recipients[r].id]=share+(r<ctx.pot-share*recipients.length?1:0)}return payouts}function cloneState(state,changes){var next={cash:state.cash.slice(),score:state.score.slice(),links:state.links.slice(),goodCity:state.goodCity.slice(),goodDest:state.goodDest.slice(),goodColour:state.goodColour.slice(),goodDelivered:state.goodDelivered.slice(),bids:state.bids.slice(),order:state.order.slice(),phase:state.phase,round:state.round,seat:state.seat,actIndex:state.actIndex,over:state.over,winners:state.winners.slice(),lastAction:state.lastAction};if(changes){var keys=Object.keys(changes);for(var k=0;k<keys.length;k++)next[keys[k]]=changes[keys[k]]}return next}function buildLinks(state,seat){var out=[];if(state.cash[seat]<LINK_COST)return out;for(var l=0;l<LINKS.length;l++){if(state.links[l]!==-1)continue;if(!linkTouchesNetwork(state.links,seat,l))continue;out.push(l)}return out}function deliveries(state,seat){var out=[];for(var g=0;g<GOOD_CITY.length;g++){if(state.goodDelivered[g])continue;var city=state.goodCity[g];for(var l=0;l<LINKS.length;l++){if(state.links[l]!==seat)continue;if(LINKS[l][0]===city||LINKS[l][1]===city){out.push({action:\"deliver\",good:g,link:l})}}}return out}function advance(state,ctx){var n=ctx.players.length;var actIndex=state.actIndex+1;if(actIndex<n){var next=cloneState(state,{actIndex,seat:state.order[actIndex]});return{state:next,turn:[ctx.players[state.order[actIndex]].id]}}if(state.round>=ROUNDS){var end=cloneState(state,{actIndex,over:true,winners:winnersOf(state)});return{state:end,turn:null,payouts:endPayouts(end,ctx)}}var bids=[];for(var s=0;s<n;s++)bids.push(-1);var nextRound=cloneState(state,{phase:\"bid\",round:state.round+1,seat:0,actIndex:0,bids,order:[]});return{state:nextRound,turn:[ctx.players[0].id]}}const game={viewFor(state,playerId,ctx){return{cash:state.cash.slice(),score:state.score.slice(),links:state.links.slice(),goodCity:state.goodCity.slice(),goodDest:state.goodDest.slice(),goodColour:state.goodColour.slice(),goodDelivered:state.goodDelivered.slice(),bids:state.bids.slice(),order:state.order.slice(),phase:state.phase,round:state.round,seat:state.seat,actIndex:state.actIndex,over:state.over,winners:state.winners.slice(),...state.lastAction?{lastAction:state.lastAction}:{},finalScore:finalScoresOf(state)}}};{let available2=function(state,seat){return[...buildLinks(state,seat).map(link=>({action:\"build\",link})),...deliveries(state,seat),{action:\"pass\"}]};var available=available2;const viewFor=game.viewFor;game.viewFor=function(state,id,ctx){const view=viewFor.call(this,state,id,ctx);const seat=ctx.players.findIndex(p=>p.id===id);return{...view,board_options:seat>=0&&(!state.over&&seat===state.seat&&state.phase===\"act\")?available2(state,seat):[]}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(winnersOf(state))};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "width": 600,

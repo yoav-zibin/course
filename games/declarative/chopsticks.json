@@ -11,7 +11,7 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "server_code": "const game = {\n newMatch(ctx) {\n  const state = { hands: [[1,1],[1,1]], turnIndex: 0, status: 'active', winnerIndex: null };\n  return { state, turn: [ctx.players[0].id] };\n },\n _isSwap(a,b,left,right){return (left===b&&right===a&&a!==b);},\n _validateSplit(cur, left, right) {\n  if (!Number.isInteger(left) || !Number.isInteger(right)) throw new InvalidMove(\"Illegal move\");\n  const [a,b] = cur;\n  if (a <= 0 || b <= 0) throw new InvalidMove(\"Illegal move\");\n  if (a<0||a>4||b<0||b>4) throw new InvalidMove(\"Illegal move\");\n  if (left < 1 || left > 4 || right < 1 || right > 4) throw new InvalidMove(\"Illegal move\");\n  if (left + right !== a + b) throw new InvalidMove(\"Illegal move\");\n  if (left === a && right === b) throw new InvalidMove(\"Illegal move\");\n  if (this._isSwap(a,b,left,right)) throw new InvalidMove(\"Illegal move\");\n  return true;\n },\n _legalMoves(state) {\n  if (state.status !== 'active') return [];\n  const me = state.turnIndex, op = me === 0 ? 1 : 0;\n  const moves = [];\n  const mh = state.hands[me], oh = state.hands[op];\n  for (let f=0; f<2; f++) for (let t=0; t<2; t++)\n   if (mh[f] > 0 && oh[t] > 0) moves.push({kind:'attack',from:f,to:t});\n  const [a,b] = mh;\n  if (a>0 && b>0) {\n   const total=a+b;\n   for (let l=1;l<=4;l++){const r=total-l;if(r<1||r>4)continue;if(l===a&&r===b)continue;if(l===b&&r===a&&a!==b)continue;moves.push({kind:'split',left:l,right:r});}\n  }\n  return moves;\n },\n applyMove(state, playerId, move, ctx) {\n  if (state.status !== 'active') throw new InvalidMove(\"Illegal move\");\n  if (!move || typeof move !== 'object') throw new InvalidMove(\"Illegal move\");\n  const curId = ctx.players[state.turnIndex] ? ctx.players[state.turnIndex].id : null;\n  if (playerId !== curId) throw new InvalidMove(\"Illegal move\");\n  const me = state.turnIndex, op = me === 0 ? 1 : 0;\n  const hands = [state.hands[0].slice(), state.hands[1].slice()];\n  let last_move;\n  if (move.kind === 'attack') {\n   const {from,to} = move;\n   if (from!==0&&from!==1) throw new InvalidMove(\"Illegal move\");\n   if (to!==0&&to!==1) throw new InvalidMove(\"Illegal move\");\n   if (hands[me][from]===0) throw new InvalidMove(\"Illegal move\");\n   if (hands[op][to]===0) throw new InvalidMove(\"Illegal move\");\n   const added = hands[me][from];\n   const total = hands[op][to] + added;\n   hands[op][to] = total >= 5 ? 0 : total;\n   last_move = {kind: 'attack', actor: me, from, to, added};\n  } else if (move.kind === 'split') {\n   this._validateSplit(hands[me], move.left, move.right);\n   hands[me]=[move.left,move.right];\n   last_move = {kind: 'split', actor: me};\n  } else throw new InvalidMove(\"Illegal move\");\n  if (hands[op][0]===0 && hands[op][1]===0) {\n   const ns={hands,turnIndex:me,status:'won',winnerIndex:me,last_move};\n   const payouts={};\n   const humans=ctx.players.filter(p=>p.kind==='human' && p.active !== false);\n   const wid=ctx.players[me]?ctx.players[me].id:null;\n   const wIsHuman=humans.some(h=>h.id===wid);\n   if(wIsHuman){humans.forEach(h=>{payouts[h.id]=h.id===wid?ctx.pot:0;});}\n   else{const n=humans.length;if(n>0){const each=Math.floor(ctx.pot/n);let rem=ctx.pot-each*n;humans.forEach(h=>{payouts[h.id]=each+(rem-->0?1:0);});}}\n   return {state:ns,turn:null,payouts};\n  }\n  const ns={hands,turnIndex:op,status:'active',winnerIndex:null,last_move};\n  return {state:ns,turn:[ctx.players[op].id]};\n },\n computerMove(state, playerId, ctx) {\n  const moves=this._legalMoves(state);\n  if(!moves.length)return {kind:'attack',from:0,to:0};\n  const me=state.turnIndex,op=me===0?1:0;\n  for(const m of moves){if(m.kind==='attack'){const t=state.hands[op][m.to]+state.hands[me][m.from];if(t>=5){const nh=state.hands[op].slice();nh[m.to]=0;if(nh[1-m.to]===0)return m;}}}\n  for(const m of moves){if(m.kind==='attack'){const t=state.hands[op][m.to]+state.hands[me][m.from];if(t>=5)return m;}}\n  const atk=moves.filter(m=>m.kind==='attack');\n  if(atk.length&&moves.length>atk.length&&ctx.random()<0.85){return atk[Math.floor(ctx.random()*atk.length)%atk.length];}\n  const i=Math.floor(ctx.random()*moves.length)%moves.length;\n  return moves[i];\n },\n randomMove(state, playerId, ctx) {\n  const moves=this._legalMoves(state);\n  if(!moves.length) throw new InvalidMove(\"Illegal move\");\n  return moves[Math.floor(ctx.random()*moves.length)%moves.length];\n },\n viewFor(state, playerId, ctx) {\n  const seat = ctx.players.findIndex(p => p.id === playerId);\n  const options = seat === state.turnIndex ? this._legalMoves(state) : [];\n  return {options, hands: [state.hands[0].slice(),state.hands[1].slice()], turnIndex: state.turnIndex,\n   status: state.status, winnerIndex: state.winnerIndex,\n   ...(state.last_move ? {last_move: state.last_move} : {})};\n },\n\n playerLeft(state, playerId, ctx) {\n  if (state.status !== 'active') {\n   const eligible = ctx.players.filter(p => p.kind === 'human' && p.active !== false);\n   const recipient = eligible.find(p => p.id === ctx.players[state.winnerIndex]?.id) ?? eligible[0];\n   const payouts = recipient && ctx.pot ? {[recipient.id]:ctx.pot} : {};\n   return {state, turn:null, payouts};\n  }\n  const roster = ctx.players;\n  const leaving = roster.findIndex(player => player.id === playerId);\n  const winnerIndex = 1 - leaving;\n  const opponent = roster[winnerIndex];\n  const otherHuman = opponent?.kind === 'human' && opponent.active !== false;\n  const payout = otherHuman && ctx.pot > 0\n    ? Math.floor(ctx.pot * ctx.estimateWinChance(state, playerId)) : ctx.pot;\n  const payouts = otherHuman ? {[playerId]: payout, [opponent.id]: ctx.pot - payout} : {[playerId]: payout};\n  return {state: {...state, status: 'won', winnerIndex, last_move: null}, turn: null, payouts,\n    outcome: {kind: 'win', winner_ids: [opponent.id]}};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winnerIndex);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const game = {\n newMatch(ctx) {\n  const state = { hands: [[1,1],[1,1]], turnIndex: 0, status: 'active', winnerIndex: null };\n  return { state, turn: [ctx.players[0].id] };\n },\n _isSwap(a,b,left,right){return (left===b&&right===a&&a!==b);},\n _validateSplit(cur, left, right) {\n  if (!Number.isInteger(left) || !Number.isInteger(right)) throw new InvalidMove(\"Illegal move\");\n  const [a,b] = cur;\n  if (a <= 0 || b <= 0) throw new InvalidMove(\"Illegal move\");\n  if (a<0||a>4||b<0||b>4) throw new InvalidMove(\"Illegal move\");\n  if (left < 1 || left > 4 || right < 1 || right > 4) throw new InvalidMove(\"Illegal move\");\n  if (left + right !== a + b) throw new InvalidMove(\"Illegal move\");\n  if (left === a && right === b) throw new InvalidMove(\"Illegal move\");\n  if (this._isSwap(a,b,left,right)) throw new InvalidMove(\"Illegal move\");\n  return true;\n },\n _legalMoves(state) {\n  if (state.status !== 'active') return [];\n  const me = state.turnIndex, op = me === 0 ? 1 : 0;\n  const moves = [];\n  const mh = state.hands[me], oh = state.hands[op];\n  for (let f=0; f<2; f++) for (let t=0; t<2; t++)\n   if (mh[f] > 0 && oh[t] > 0) moves.push({kind:'attack',from:f,to:t});\n  const [a,b] = mh;\n  if (a>0 && b>0) {\n   const total=a+b;\n   for (let l=1;l<=4;l++){const r=total-l;if(r<1||r>4)continue;if(l===a&&r===b)continue;if(l===b&&r===a&&a!==b)continue;moves.push({kind:'split',left:l,right:r});}\n  }\n  return moves;\n },\n applyMove(state, playerId, move, ctx) {\n  if (state.status !== 'active') throw new InvalidMove(\"Illegal move\");\n  if (!move || typeof move !== 'object') throw new InvalidMove(\"Illegal move\");\n  const curId = ctx.players[state.turnIndex] ? ctx.players[state.turnIndex].id : null;\n  if (playerId !== curId) throw new InvalidMove(\"Illegal move\");\n  const me = state.turnIndex, op = me === 0 ? 1 : 0;\n  const hands = [state.hands[0].slice(), state.hands[1].slice()];\n  let last_move;\n  if (move.kind === 'attack') {\n   const {from,to} = move;\n   if (from!==0&&from!==1) throw new InvalidMove(\"Illegal move\");\n   if (to!==0&&to!==1) throw new InvalidMove(\"Illegal move\");\n   if (hands[me][from]===0) throw new InvalidMove(\"Illegal move\");\n   if (hands[op][to]===0) throw new InvalidMove(\"Illegal move\");\n   const added = hands[me][from];\n   const total = hands[op][to] + added;\n   hands[op][to] = total >= 5 ? 0 : total;\n   last_move = {kind: 'attack', actor: me, from, to, added};\n  } else if (move.kind === 'split') {\n   this._validateSplit(hands[me], move.left, move.right);\n   hands[me]=[move.left,move.right];\n   last_move = {kind: 'split', actor: me};\n  } else throw new InvalidMove(\"Illegal move\");\n  if (hands[op][0]===0 && hands[op][1]===0) {\n   const ns={hands,turnIndex:me,status:'won',winnerIndex:me,last_move};\n   const payouts={};\n   const humans=ctx.players.filter(p=>p.kind==='human' && p.active !== false);\n   const wid=ctx.players[me]?ctx.players[me].id:null;\n   const wIsHuman=humans.some(h=>h.id===wid);\n   if(wIsHuman){humans.forEach(h=>{payouts[h.id]=h.id===wid?ctx.pot:0;});}\n   else{const n=humans.length;if(n>0){const each=Math.floor(ctx.pot/n);let rem=ctx.pot-each*n;humans.forEach(h=>{payouts[h.id]=each+(rem-->0?1:0);});}}\n   return {state:ns,turn:null,payouts};\n  }\n  const ns={hands,turnIndex:op,status:'active',winnerIndex:null,last_move};\n  return {state:ns,turn:[ctx.players[op].id]};\n },\n computerMove(state, playerId, ctx) {\n  const moves=this._legalMoves(state);\n  if(!moves.length)return {kind:'attack',from:0,to:0};\n  const me=state.turnIndex,op=me===0?1:0;\n  for(const m of moves){if(m.kind==='attack'){const t=state.hands[op][m.to]+state.hands[me][m.from];if(t>=5){const nh=state.hands[op].slice();nh[m.to]=0;if(nh[1-m.to]===0)return m;}}}\n  for(const m of moves){if(m.kind==='attack'){const t=state.hands[op][m.to]+state.hands[me][m.from];if(t>=5)return m;}}\n  const atk=moves.filter(m=>m.kind==='attack');\n  if(atk.length&&moves.length>atk.length&&ctx.random()<0.85){return atk[Math.floor(ctx.random()*atk.length)%atk.length];}\n  const i=Math.floor(ctx.random()*moves.length)%moves.length;\n  return moves[i];\n },\n randomMove(state, playerId, ctx) {\n  const moves=this._legalMoves(state);\n  if(!moves.length) throw new InvalidMove(\"Illegal move\");\n  return moves[Math.floor(ctx.random()*moves.length)%moves.length];\n },\n playerLeft(state, playerId, ctx) {\n  if (state.status !== 'active') {\n   const eligible = ctx.players.filter(p => p.kind === 'human' && p.active !== false);\n   const recipient = eligible.find(p => p.id === ctx.players[state.winnerIndex]?.id) ?? eligible[0];\n   const payouts = recipient && ctx.pot ? {[recipient.id]:ctx.pot} : {};\n   return {state, turn:null, payouts};\n  }\n  const roster = ctx.players;\n  const leaving = roster.findIndex(player => player.id === playerId);\n  const winnerIndex = 1 - leaving;\n  const opponent = roster[winnerIndex];\n  const otherHuman = opponent?.kind === 'human' && opponent.active !== false;\n  const payout = otherHuman && ctx.pot > 0\n    ? Math.floor(ctx.pot * ctx.estimateWinChance(state, playerId)) : ctx.pot;\n  const payouts = otherHuman ? {[playerId]: payout, [opponent.id]: ctx.pot - payout} : {[playerId]: payout};\n  return {state: {...state, status: 'won', winnerIndex, last_move: null}, turn: null, payouts,\n    outcome: {kind: 'win', winner_ids: [opponent.id]}};\n }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winnerIndex);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "game_addition_request_id_and_secret": "unpublished-example-chopsticks",
   "declarative_ui": {
     "format": "buildplay-ui",
@@ -123,7 +123,7 @@
       "hand_last_out": "Last tap · {side} +{added} → out",
       "hand_last_split": "Last split · {left} left, {right} right"
     },
-    "ui_code": "const WORDS = {\"title\": \"Chopsticks\", \"server_illegal_move\": \"Illegal move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"hand_choose\": \"Tap one of your outlined hands\", \"hand_attack\": \"Tap a highlighted rival hand\", \"hand_left\": \"Left\", \"hand_right\": \"Right\", \"select_named\": \"Select {side} hand · {fingers}\", \"hand_split\": \"Split to {left} left, {right} right\", \"hand_clear\": \"Clear selection\", \"board_finished\": \"Game over\", \"hand_player\": \"Player {number}\", \"hand_turn\": \"{name} to move\", \"hand_goal\": \"Knock out both opposing hands\", \"hand_replay\": \"Move history\", \"hand_choose_or_split\": \"Tap your hand or choose a split\", \"hand_out\": \"Out\", \"hand_attack_result\": \"Attack {side}: {fingers} to {total}\", \"hand_knockout\": \"Knock out {side} hand ({total})\", \"hand_last_attack\": \"Last tap · {side} +{added} → {count}\", \"hand_last_out\": \"Last tap · {side} +{added} → out\", \"hand_last_split\": \"Last split · {left} left, {right} right\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && turn != null && turn === seat;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const options = active ? view.options || [] : [];\n    const attacks = options.filter(move => move.kind === 'attack');\n    const splits = options.filter(move => move.kind === 'split');\n    const key = state.move_count + ':' + seat;\n    const canSelect = hand => attacks.some(move => move.from === hand);\n    const local = {key, from: key === previous?.key && canSelect(previous.from) ? previous.from : null};\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const selection = /^hand_([01])$/.exec(event);\n    if (selection && canSelect(Number(selection[1]))) {\n      const hand = Number(selection[1]);\n      local.from = hand === local.from ? null : hand;\n    }\n    if (event === 'clear') local.from = null;\n\n    const scene = {labels: [], pieces: [], controls: [], targets: []};\n    const label = (id, text, x, y, font_size, color = '#f9edd7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, z = 0) => scene.pieces.push({\n      id, type, board: 'table', position: {x, y}, z, actions: []\n    });\n    const target = (id, x, y, aria_label) => scene.targets.push({\n      id, board: 'table', position: {x, y}, color: '#00000000', aria_label,\n      hit_area: {x: -104, y: -43, width: 208, height: 86}\n    });\n    const button = (id, text) => scene.controls.push({id, kind: 'button', label: text});\n    const name = i => state.players?.[i]?.name || t('hand_player', {number: i + 1});\n    const shortName = i => {\n      const letters = Array.from(name(i));\n      return letters.length > 16 ? letters.slice(0, 15).join('') + '…' : letters.join('');\n    };\n    const side = hand => t(hand ? 'hand_right' : 'hand_left');\n    const last = view.last_move;\n    const winner = view.winnerIndex;\n    const over = state.status === 'over';\n    const status = winner != null ? t('board_wins', {name: shortName(winner)}) :\n      over ? t('board_finished') :\n      state.replay ? t('hand_replay') :\n      turn != null ? t(active ? 'hand_turn' : 'board_wait', {name: shortName(turn)}) : '';\n    label('status', status, 22, 16, 27);\n    const hint = active ? t(local.from !== null ? 'hand_attack' : splits.length ? 'hand_choose_or_split' : 'hand_choose') :\n      !over && !state.replay ? t('hand_goal') : '';\n    if (hint) label('hint', hint, 22, 50, 18, '#e0e9f4');\n\n    let makeMove;\n    for (const [i, counts] of (view.hands || []).entries()) {\n      const y = 147 + i * 126;\n      label('player_' + i, shortName(i), 22, y - 69, 22, i ? '#c4e5fb' : '#f1d199');\n      for (const [hand, fingers] of counts.entries()) {\n        const x = 128 + 224 * hand;\n        const id = `card_${i}_${hand}`;\n        const own = i === seat && canSelect(hand);\n        const selected = own && local.from === hand;\n        const strike = i === 1 - seat && attacks.find(move => move.from === local.from && move.to === hand);\n        const updated = last && (last.kind === 'split' ? i === last.actor : i === 1 - last.actor && hand === last.to);\n        if (own || strike || updated) piece(`frame_${i}_${hand}`, selected || strike ? 'bright' : own ? 'ready' : 'changed', x, y, -2);\n        piece(id, fingers ? i ? 'blue' : 'gold' : 'dead', x, y, -1);\n        const total = strike ? fingers + view.hands[seat][local.from] : null;\n        const count = total == null ? String(fingers) :\n          total < 5 ? `${fingers} → ${total}` : `${fingers} → 0`;\n        label(`side_${i}_${hand}`, side(hand), x - 84, y - 12, 18, '#24323e');\n        label(`count_${i}_${hand}`, fingers ? count : t('hand_out'), x - (strike ? 12 : 20), y - 12,\n          fingers ? 27 : 21, '#182536');\n        for (let finger = 0; finger < 4; finger++) {\n          piece(`pin_${i}_${hand}_${finger}`, finger < fingers ? 'raised' : 'lowered',\n            x - 75 + finger * 16, y + 17);\n        }\n        if (own) target('hand_' + hand, x, y, t(selected ? 'hand_clear' : 'select_named', {side: side(hand), fingers}));\n        if (strike) {\n          target('attack_' + hand, x, y, t(total < 5 ? 'hand_attack_result' : 'hand_knockout',\n            {side: side(hand), fingers, total}));\n          if (event === 'attack_' + hand) makeMove = strike;\n        }\n      }\n    }\n    if (last?.kind === 'attack') {\n      const count = view.hands[1 - last.actor][last.to];\n      label('last_move', t(count ? 'hand_last_attack' : 'hand_last_out',\n        {side: side(last.to), added: last.added, count}), 22, 338, 19);\n    } else if (last?.kind === 'split') {\n      const [left, right] = view.hands[last.actor];\n      label('last_move', t('hand_last_split', {left, right}), 22, 338, 19);\n    }\n    for (const move of splits) {\n      const id = `split_${move.left}_${move.right}`;\n      button(id, t('hand_split', move));\n      if (event === id) makeMove = move;\n    }\n    if (local.from !== null) button('clear', t('hand_clear'));\n    if (makeMove) local.from = null;\n    const response = {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n    if (last && message.type === 'state_changed') {\n      const ids = last.kind === 'split' ? [`card_${last.actor}_0`, `card_${last.actor}_1`] :\n        [`card_${1 - last.actor}_${last.to}`];\n      response.animations = ids.map(id => ({\n        piece_id: id, key: `tap_${state.move_count}_${id}`, z: -1, duration_ms: 270, from: {scale: 0.94}\n      }));\n    }\n    return response;\n  }\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Chopsticks\", \"server_illegal_move\": \"Illegal move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"hand_choose\": \"Tap one of your outlined hands\", \"hand_attack\": \"Tap a highlighted rival hand\", \"hand_left\": \"Left\", \"hand_right\": \"Right\", \"select_named\": \"Select {side} hand · {fingers}\", \"hand_split\": \"Split to {left} left, {right} right\", \"hand_clear\": \"Clear selection\", \"board_finished\": \"Game over\", \"hand_player\": \"Player {number}\", \"hand_turn\": \"{name} to move\", \"hand_goal\": \"Knock out both opposing hands\", \"hand_replay\": \"Move history\", \"hand_choose_or_split\": \"Tap your hand or choose a split\", \"hand_out\": \"Out\", \"hand_attack_result\": \"Attack {side}: {fingers} to {total}\", \"hand_knockout\": \"Knock out {side} hand ({total})\", \"hand_last_attack\": \"Last tap · {side} +{added} → {count}\", \"hand_last_out\": \"Last tap · {side} +{added} → out\", \"hand_last_split\": \"Last split · {left} left, {right} right\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && turn != null && turn === seat;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const options = active ? view.options || [] : [];\n    const attacks = options.filter(move => move.kind === 'attack');\n    const splits = options.filter(move => move.kind === 'split');\n    const key = state.move_count + ':' + seat;\n    const canSelect = hand => attacks.some(move => move.from === hand);\n    const local = {key, from: key === previous?.key && canSelect(previous.from) ? previous.from : null};\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const selection = /^hand_([01])$/.exec(event);\n    if (selection && canSelect(Number(selection[1]))) {\n      const hand = Number(selection[1]);\n      local.from = hand === local.from ? null : hand;\n    }\n    if (event === 'clear') local.from = null;\n\n    const scene = {labels: [], pieces: [], controls: [], targets: []};\n    const label = (id, text, x, y, font_size, color = '#f9edd7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, z = 0) => scene.pieces.push({\n      id, type, board: 'table', position: {x, y}, z, actions: []\n    });\n    const target = (id, x, y, aria_label) => scene.targets.push({\n      id, board: 'table', position: {x, y}, color: '#00000000', aria_label,\n      hit_area: {x: -104, y: -43, width: 208, height: 86}\n    });\n    const button = (id, text) => scene.controls.push({id, kind: 'button', label: text});\n    const name = i => state.players?.[i]?.name || t('hand_player', {number: i + 1});\n    const shortName = i => {\n      const letters = Array.from(name(i));\n      return letters.length > 16 ? letters.slice(0, 15).join('') + '…' : letters.join('');\n    };\n    const side = hand => t(hand ? 'hand_right' : 'hand_left');\n    const last = view.last_move;\n    const winner = view.winnerIndex;\n    const over = state.status === 'over';\n    const status = winner != null ? t('board_wins', {name: shortName(winner)}) :\n      over ? t('board_finished') :\n      state.replay ? t('hand_replay') :\n      turn != null ? t(active ? 'hand_turn' : 'board_wait', {name: shortName(turn)}) : '';\n    label('status', status, 22, 16, 27);\n    const hint = active ? t(local.from !== null ? 'hand_attack' : splits.length ? 'hand_choose_or_split' : 'hand_choose') :\n      !over && !state.replay ? t('hand_goal') : '';\n    if (hint) label('hint', hint, 22, 50, 18, '#e0e9f4');\n\n    let makeMove;\n    for (const [i, counts] of (view.hands || []).entries()) {\n      const y = 147 + i * 126;\n      label('player_' + i, shortName(i), 22, y - 69, 22, i ? '#c4e5fb' : '#f1d199');\n      for (const [hand, fingers] of counts.entries()) {\n        const x = 128 + 224 * hand;\n        const id = `card_${i}_${hand}`;\n        const own = i === seat && canSelect(hand);\n        const selected = own && local.from === hand;\n        const strike = i === 1 - seat && attacks.find(move => move.from === local.from && move.to === hand);\n        const updated = last && (last.kind === 'split' ? i === last.actor : i === 1 - last.actor && hand === last.to);\n        if (own || strike || updated) piece(`frame_${i}_${hand}`, selected || strike ? 'bright' : own ? 'ready' : 'changed', x, y, -2);\n        piece(id, fingers ? i ? 'blue' : 'gold' : 'dead', x, y, -1);\n        const total = strike ? fingers + view.hands[seat][local.from] : null;\n        const count = total == null ? String(fingers) :\n          total < 5 ? `${fingers} → ${total}` : `${fingers} → 0`;\n        label(`side_${i}_${hand}`, side(hand), x - 84, y - 12, 18, '#24323e');\n        label(`count_${i}_${hand}`, fingers ? count : t('hand_out'), x - (strike ? 12 : 20), y - 12,\n          fingers ? 27 : 21, '#182536');\n        for (let finger = 0; finger < 4; finger++) {\n          piece(`pin_${i}_${hand}_${finger}`, finger < fingers ? 'raised' : 'lowered',\n            x - 75 + finger * 16, y + 17);\n        }\n        if (own) target('hand_' + hand, x, y, t(selected ? 'hand_clear' : 'select_named', {side: side(hand), fingers}));\n        if (strike) {\n          target('attack_' + hand, x, y, t(total < 5 ? 'hand_attack_result' : 'hand_knockout',\n            {side: side(hand), fingers, total}));\n          if (event === 'attack_' + hand) makeMove = strike;\n        }\n      }\n    }\n    if (last?.kind === 'attack') {\n      const count = view.hands[1 - last.actor][last.to];\n      label('last_move', t(count ? 'hand_last_attack' : 'hand_last_out',\n        {side: side(last.to), added: last.added, count}), 22, 338, 19);\n    } else if (last?.kind === 'split') {\n      const [left, right] = view.hands[last.actor];\n      label('last_move', t('hand_last_split', {left, right}), 22, 338, 19);\n    }\n    for (const move of splits) {\n      const id = `split_${move.left}_${move.right}`;\n      button(id, t('hand_split', move));\n      if (event === id) makeMove = move;\n    }\n    if (local.from !== null) button('clear', t('hand_clear'));\n    if (makeMove) local.from = null;\n    const response = {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n    if (last && message.type === 'state_changed') {\n      const ids = last.kind === 'split' ? [`card_${last.actor}_0`, `card_${last.actor}_1`] :\n        [`card_${1 - last.actor}_${last.to}`];\n      response.animations = ids.map(id => ({\n        piece_id: id, key: `tap_${state.move_count}_${id}`, z: -1, duration_ms: 270, from: {scale: 0.94}\n      }));\n    }\n    return response;\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const game={_isSwap(a,b,left,right){return left===b&&right===a&&a!==b},_validateSplit(cur,left,right){if(!Number.isInteger(left)||!Number.isInteger(right))throw new InvalidMove(\"Illegal move\");const[a,b]=cur;if(a<=0||b<=0)throw new InvalidMove(\"Illegal move\");if(a<0||a>4||b<0||b>4)throw new InvalidMove(\"Illegal move\");if(left<1||left>4||right<1||right>4)throw new InvalidMove(\"Illegal move\");if(left+right!==a+b)throw new InvalidMove(\"Illegal move\");if(left===a&&right===b)throw new InvalidMove(\"Illegal move\");if(this._isSwap(a,b,left,right))throw new InvalidMove(\"Illegal move\");return true},_legalMoves(state){if(state.status!==\"active\")return[];const me=state.turnIndex,op=me===0?1:0;const moves=[];const mh=state.hands[me],oh=state.hands[op];for(let f=0;f<2;f++)for(let t=0;t<2;t++)if(mh[f]>0&&oh[t]>0)moves.push({kind:\"attack\",from:f,to:t});const[a,b]=mh;if(a>0&&b>0){const total=a+b;for(let l=1;l<=4;l++){const r=total-l;if(r<1||r>4)continue;if(l===a&&r===b)continue;if(l===b&&r===a&&a!==b)continue;moves.push({kind:\"split\",left:l,right:r})}}return moves},viewFor(state,playerId,ctx){const seat=ctx.players.findIndex(p=>p.id===playerId);const options=seat===state.turnIndex?this._legalMoves(state):[];return{options,hands:[state.hands[0].slice(),state.hands[1].slice()],turnIndex:state.turnIndex,status:state.status,winnerIndex:state.winnerIndex,...state.last_move?{last_move:state.last_move}:{}}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winnerIndex)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "tutorial": {
     "text": "Each hand starts with one finger. Tap an opposing hand to add your attacking hand’s fingers. Five or more disables that hand. You may split two live hands without changing their total. Disable both opposing hands to win.",
@@ -324,62 +324,6 @@
             1
           ]
         },
-        "options": {
-          "type": "array",
-          "items": {
-            "oneOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "const": "attack"
-                  },
-                  "from": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1
-                  },
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 1
-                  }
-                },
-                "required": [
-                  "kind",
-                  "from",
-                  "to"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "const": "split"
-                  },
-                  "left": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 4
-                  },
-                  "right": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 4
-                  }
-                },
-                "required": [
-                  "kind",
-                  "left",
-                  "right"
-                ],
-                "additionalProperties": false
-              }
-            ]
-          },
-          "maxItems": 8
-        },
         "last_move": {
           "oneOf": [
             {
@@ -435,6 +379,9 @@
                 "actor"
               ],
               "additionalProperties": false
+            },
+            {
+              "type": "null"
             }
           ]
         }
@@ -443,8 +390,7 @@
         "hands",
         "turnIndex",
         "status",
-        "winnerIndex",
-        "options"
+        "winnerIndex"
       ],
       "additionalProperties": false
     },
@@ -524,28 +470,6 @@
           "u2"
         ],
         "view_of_mover": {
-          "options": [
-            {
-              "kind": "attack",
-              "from": 0,
-              "to": 0
-            },
-            {
-              "kind": "attack",
-              "from": 0,
-              "to": 1
-            },
-            {
-              "kind": "attack",
-              "from": 1,
-              "to": 0
-            },
-            {
-              "kind": "attack",
-              "from": 1,
-              "to": 1
-            }
-          ],
           "hands": [
             [
               1,
@@ -561,7 +485,6 @@
           "winnerIndex": null
         },
         "view_of_other": {
-          "options": [],
           "hands": [
             [
               1,
@@ -577,7 +500,6 @@
           "winnerIndex": null
         },
         "expected_view_of_mover": {
-          "options": [],
           "hands": [
             [
               1,
@@ -600,7 +522,6 @@
           }
         },
         "expected_view_of_other": {
-          "options": [],
           "hands": [
             [
               1,
@@ -716,18 +637,6 @@
           "u2"
         ],
         "view_of_mover": {
-          "options": [
-            {
-              "kind": "attack",
-              "from": 1,
-              "to": 0
-            },
-            {
-              "kind": "attack",
-              "from": 1,
-              "to": 1
-            }
-          ],
           "hands": [
             [
               0,
@@ -743,7 +652,6 @@
           "winnerIndex": null
         },
         "view_of_other": {
-          "options": [],
           "hands": [
             [
               0,
@@ -759,7 +667,6 @@
           "winnerIndex": null
         },
         "expected_view_of_mover": {
-          "options": [],
           "hands": [
             [
               0,
@@ -782,7 +689,6 @@
           }
         },
         "expected_view_of_other": {
-          "options": [],
           "hands": [
             [
               0,
@@ -896,13 +802,6 @@
         },
         "expected_turn": null,
         "view_of_mover": {
-          "options": [
-            {
-              "kind": "attack",
-              "from": 1,
-              "to": 1
-            }
-          ],
           "hands": [
             [
               0,
@@ -918,7 +817,6 @@
           "winnerIndex": null
         },
         "view_of_other": {
-          "options": [],
           "hands": [
             [
               0,
@@ -934,7 +832,6 @@
           "winnerIndex": null
         },
         "expected_view_of_mover": {
-          "options": [],
           "hands": [
             [
               0,
@@ -957,7 +854,6 @@
           }
         },
         "expected_view_of_other": {
-          "options": [],
           "hands": [
             [
               0,

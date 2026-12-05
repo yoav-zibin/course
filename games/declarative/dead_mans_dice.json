@@ -133,7 +133,7 @@
       "skull_rule": "Skulls stay locked for the turn",
       "roll_one": "Reroll 1 die"
     },
-    "ui_code": "const SOURCE_STRINGS = {\n  \"bank\": \"Bank\",\n  \"die_empty\": \"Die {index}: not rolled yet\",\n  \"die_face\": \"Die {index}: {value}\",\n  \"die_skull\": \"Die {index}: skull\",\n  \"over\": \"The match is over.\",\n  \"player_line\": \"{name}\",\n  \"player_line_you\": \"{name} — you\",\n  \"replay\": \"Viewing move {index} of {total} · read only\",\n  \"server_it_is_not_your_turn\": \"it is not your turn\",\n  \"server_send_action_roll_or_bank\": \"send {action: roll or bank}\",\n  \"server_the_game_is_over\": \"the game is over\",\n  \"server_you_must_roll_before_you_bank\": \"you must roll before you bank\",\n  \"turn_score\": \"Turn score: {count}\",\n  \"waiting_platform\": \"Waiting for the platform…\",\n  \"wins\": \"{name} wins!\",\n  \"player\": \"Player {count}\",\n  \"to_play\": \"{name}’s turn\",\n  \"banked_score\": \"Banked {points} / 100\",\n  \"locked\": \"Skulls {count} / 5\",\n  \"roll_five\": \"Roll 5 dice\",\n  \"roll_count\": \"Reroll · {count} dice\",\n  \"bank_points\": \"Bank {points}\",\n  \"lost_turn\": \"{name} lost {points} turn points\",\n  \"banked_turn\": \"{name} banked {points}\",\n  \"all_skulls\": \"All five dice became skulls\",\n  \"roll_points\": \"+{points} from this roll\",\n  \"roll_first\": \"Roll once to unlock Bank\",\n  \"skull_rule\": \"Skulls stay locked for the turn\",\n  \"roll_one\": \"Reroll 1 die\"\n};\n\n// Dead Man's Dice uses five dice and ends at 100 banked points.\nconst FACES = ['', '☠', '⚁', '⚂', '⚃', '⚄', '⚅'];\n\nfunction compactName(name) {\n  const letters = Array.from(name);\n  return letters.length > 9 ? letters.slice(0, 8).join('') + '…' : name;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const m = event ? message.state_changed : message;\n    const view = m.view ?? m.state;\n    const strings = {...SOURCE_STRINGS, ...m.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const scene = {pieces: [], targets: [], controls: []};\n    const turn = m.turn_of_player_indices?.[0];\n    const ongoing = m.status === 'ongoing';\n    const canPlay = ongoing && !m.replay && turn != null && m.acting_for_player_index === turn;\n    const fullName = seat => (m.players ?? []).find(player => player.player_index === seat)?.name\n      || t('player', {count: seat + 1});\n    const name = seat => compactName(fullName(seat));\n\n    function piece(id, type, x, y, text, ariaLabel = text) {\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label: ariaLabel, actions: []});\n    }\n\n    if (!view) {\n      piece('status', 'status', 180, 23, t('waiting_platform'));\n      return {scene};\n    }\n\n    function status(playerName) {\n      if (view.winner != null) return t('wins', {name: playerName(view.winner)});\n      if (m.status === 'over') return t('over');\n      if (turn == null) return t('waiting_platform');\n      return t('to_play', {name: playerName(turn)});\n    }\n    piece('status', 'status', 180, 23, status(name), status(fullName));\n\n    for (let seat = 0; seat < 2; seat++) {\n      const x = 92 + 176 * seat;\n      const type = ongoing && turn === seat ? 'seat_current' : 'seat';\n      const key = m.local_play_mode !== 'pass' && seat === m.my_player_index ? 'player_line_you' : 'player_line';\n      piece('seat_' + seat, type, x, 64, t(key, {name: name(seat)}), t(key, {name: fullName(seat)}));\n      piece('score_' + seat, type, x, 96, t('banked_score', {points: view.scores[seat]}));\n    }\n\n    view.dice.forEach((face, index) => {\n      const type = face === 0 ? 'empty' : face === 1 ? 'skull' : 'die';\n      const key = face === 0 ? 'die_empty' : face === 1 ? 'die_skull' : 'die_face';\n      piece('die_' + index, type, 48 + 66 * index, 154, FACES[face], t(key, {index: index + 1, value: face}));\n    });\n\n    if (ongoing) {\n      const skulls = view.dice.filter(face => face === 1).length;\n      piece('turn_score', 'detail', 92, 205, t('turn_score', {count: view.turnScore}));\n      piece('skulls', 'detail', 268, 205, t('locked', {count: skulls}));\n      if (canPlay) {\n        const rollKey = !view.rolled ? 'roll_five' : skulls === 4 ? 'roll_one' : 'roll_count';\n        const rollLabel = t(rollKey, {count: 5 - skulls});\n        scene.controls.push({id: 'roll', kind: 'button', label: rollLabel});\n        scene.controls.push({id: 'bank', kind: 'button',\n          label: view.rolled ? t('bank_points', {points: view.turnScore}) : t('bank'), disabled: !view.rolled});\n      }\n    }\n\n    const last = view.lastTurn;\n    if (last) {\n      const key = last.kind === 'bust' ? 'lost_turn' : 'banked_turn';\n      piece('feedback', last.kind === 'bust' ? 'bust' : 'feedback', 180, 239,\n        t(key, {name: name(last.seat), points: last.points}),\n        t(key, {name: fullName(last.seat), points: last.points}));\n      if (last.kind === 'bust') {\n        piece('context', 'feedback', 180, 266, t('all_skulls'));\n      }\n    } else if (view.rolled) {\n      const gained = view.dice.reduce((sum, face) => sum + (face > 1 ? face : 0), 0);\n      piece('feedback', 'feedback', 180, 239, t('roll_points', {points: gained}));\n    } else if (ongoing) {\n      piece('feedback', 'feedback', 180, 239, t('roll_first'));\n      piece('context', 'feedback', 180, 266, t('skull_rule'));\n    }\n    if (m.replay) {\n      piece('replay', 'feedback', 180, 294, t('replay', {index: m.replay.index, total: m.replay.total}));\n    }\n\n    const result = {scene};\n    if (canPlay && event?.type === 'tap' && (event.id === 'roll' || (event.id === 'bank' && view.rolled))) {\n      result.make_move = {action: event.id};\n    }\n    return result;\n  }\n};\n",
+    "ui_code": "const SOURCE_STRINGS = {\n  \"bank\": \"Bank\",\n  \"die_empty\": \"Die {index}: not rolled yet\",\n  \"die_face\": \"Die {index}: {value}\",\n  \"die_skull\": \"Die {index}: skull\",\n  \"over\": \"The match is over.\",\n  \"player_line\": \"{name}\",\n  \"player_line_you\": \"{name} — you\",\n  \"replay\": \"Viewing move {index} of {total} · read only\",\n  \"server_it_is_not_your_turn\": \"it is not your turn\",\n  \"server_send_action_roll_or_bank\": \"send {action: roll or bank}\",\n  \"server_the_game_is_over\": \"the game is over\",\n  \"server_you_must_roll_before_you_bank\": \"you must roll before you bank\",\n  \"turn_score\": \"Turn score: {count}\",\n  \"waiting_platform\": \"Waiting for the platform…\",\n  \"wins\": \"{name} wins!\",\n  \"player\": \"Player {count}\",\n  \"to_play\": \"{name}’s turn\",\n  \"banked_score\": \"Banked {points} / 100\",\n  \"locked\": \"Skulls {count} / 5\",\n  \"roll_five\": \"Roll 5 dice\",\n  \"roll_count\": \"Reroll · {count} dice\",\n  \"bank_points\": \"Bank {points}\",\n  \"lost_turn\": \"{name} lost {points} turn points\",\n  \"banked_turn\": \"{name} banked {points}\",\n  \"all_skulls\": \"All five dice became skulls\",\n  \"roll_points\": \"+{points} from this roll\",\n  \"roll_first\": \"Roll once to unlock Bank\",\n  \"skull_rule\": \"Skulls stay locked for the turn\",\n  \"roll_one\": \"Reroll 1 die\"\n};\n\n// Dead Man's Dice uses five dice and ends at 100 banked points.\nconst FACES = ['', '☠', '⚁', '⚂', '⚃', '⚄', '⚅'];\n\nfunction compactName(name) {\n  const letters = Array.from(name);\n  return letters.length > 9 ? letters.slice(0, 8).join('') + '…' : name;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const m = event ? message.state_changed : message;\n    const view = m.view ?? m.state;\n    const strings = {...SOURCE_STRINGS, ...m.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const scene = {pieces: [], targets: [], controls: []};\n    const turn = m.turn_of_player_indices?.[0];\n    const ongoing = m.status === 'ongoing';\n    const canPlay = ongoing && !m.replay && turn != null && m.acting_for_player_index === turn;\n    const fullName = seat => (m.players ?? []).find(player => player.player_index === seat)?.name\n      || t('player', {count: seat + 1});\n    const name = seat => compactName(fullName(seat));\n\n    function piece(id, type, x, y, text, ariaLabel = text) {\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label: ariaLabel, actions: []});\n    }\n\n    if (!view) {\n      piece('status', 'status', 180, 23, t('waiting_platform'));\n      return {scene};\n    }\n\n    function status(playerName) {\n      if (view.winner != null) return t('wins', {name: playerName(view.winner)});\n      if (m.status === 'over') return t('over');\n      if (turn == null) return t('waiting_platform');\n      return t('to_play', {name: playerName(turn)});\n    }\n    piece('status', 'status', 180, 23, status(name), status(fullName));\n\n    for (let seat = 0; seat < 2; seat++) {\n      const x = 92 + 176 * seat;\n      const type = ongoing && turn === seat ? 'seat_current' : 'seat';\n      const key = m.local_play_mode !== 'pass' && seat === m.my_player_index ? 'player_line_you' : 'player_line';\n      piece('seat_' + seat, type, x, 64, t(key, {name: name(seat)}), t(key, {name: fullName(seat)}));\n      piece('score_' + seat, type, x, 96, t('banked_score', {points: view.scores[seat]}));\n    }\n\n    view.dice.forEach((face, index) => {\n      const type = face === 0 ? 'empty' : face === 1 ? 'skull' : 'die';\n      const key = face === 0 ? 'die_empty' : face === 1 ? 'die_skull' : 'die_face';\n      piece('die_' + index, type, 48 + 66 * index, 154, FACES[face], t(key, {index: index + 1, value: face}));\n    });\n\n    if (ongoing) {\n      const skulls = view.dice.filter(face => face === 1).length;\n      piece('turn_score', 'detail', 92, 205, t('turn_score', {count: view.turnScore}));\n      piece('skulls', 'detail', 268, 205, t('locked', {count: skulls}));\n      if (canPlay) {\n        const rollKey = !view.rolled ? 'roll_five' : skulls === 4 ? 'roll_one' : 'roll_count';\n        const rollLabel = t(rollKey, {count: 5 - skulls});\n        scene.controls.push({id: 'roll', kind: 'button', label: rollLabel});\n        scene.controls.push({id: 'bank', kind: 'button',\n          label: view.rolled ? t('bank_points', {points: view.turnScore}) : t('bank'), disabled: !view.rolled});\n      }\n    }\n\n    const last = view.lastTurn;\n    if (last) {\n      const key = last.kind === 'bust' ? 'lost_turn' : 'banked_turn';\n      piece('feedback', last.kind === 'bust' ? 'bust' : 'feedback', 180, 239,\n        t(key, {name: name(last.seat), points: last.points}),\n        t(key, {name: fullName(last.seat), points: last.points}));\n      if (last.kind === 'bust') {\n        piece('context', 'feedback', 180, 266, t('all_skulls'));\n      }\n    } else if (view.rolled) {\n      const gained = view.dice.reduce((sum, face) => sum + (face > 1 ? face : 0), 0);\n      piece('feedback', 'feedback', 180, 239, t('roll_points', {points: gained}));\n    } else if (ongoing) {\n      piece('feedback', 'feedback', 180, 239, t('roll_first'));\n      piece('context', 'feedback', 180, 266, t('skull_rule'));\n    }\n    if (m.replay) {\n      piece('replay', 'feedback', 180, 294, t('replay', {index: m.replay.index, total: m.replay.total}));\n    }\n\n    const result = {scene};\n    if (canPlay && event?.type === 'tap' && (event.id === 'roll' || (event.id === 'bank' && view.rolled))) {\n      result.make_move = {action: event.id};\n    }\n    return result;\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";function skullsOf(dice){return dice.filter(function(d){return d===1}).length}const game={viewFor(state,playerId,ctx){return{scores:state.scores.slice(),turnScore:state.turnScore,dice:state.dice.slice(),rolled:state.rolled,seat:state.seat,winner:state.winner,skulls:skullsOf(state.dice),...state.lastTurn?{lastTurn:{...state.lastTurn}}:{}}}};function hashSeed(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}function mulberry32(seed){let a=seed>>>0;return function(){a=a+1831565813|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}function payoutsFor(ctx,winnerSeat){const humans=ctx.players.filter(function(p){return p.kind===\"human\"});const out={};for(const h of humans)out[h.id]=0;if(humans.length===0)return out;if(winnerSeat===null||winnerSeat===void 0){const share2=Math.floor(ctx.pot/humans.length);humans.forEach(function(h,i){out[h.id]=share2+(i<ctx.pot-share2*humans.length?1:0)});return out}const w=ctx.players[winnerSeat];if(w&&w.kind===\"human\"){out[w.id]=ctx.pot;return out}const share=Math.floor(ctx.pot/humans.length);humans.forEach(function(h,i){out[h.id]=share+(i<ctx.pot-share*humans.length?1:0)});return out}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "width": 360,
@@ -141,7 +141,7 @@
       "camera_enabled": false
     }
   },
-  "server_code": "\"use strict\";\n// Dead Man's Dice (digital adaptation).\n// Five d6. A 1 is a skull: it locks for the rest of the turn and is never\n// re-rolled. Other dice add their face value to the turn score when rolled.\n// Roll again (re-roll non-skulls, add new values) or bank the turn score.\n// All five skulls = bust, turn score lost. First to bank 100 wins.\nfunction skullsOf(dice) { return dice.filter(function (d) { return d === 1; }).length; }\nconst game = {\n  newMatch(ctx) {\n    return { state: { scores: [0, 0], turnScore: 0, dice: [0, 0, 0, 0, 0], rolled: false, seat: 0, winner: null },\n             turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || (move.action !== \"roll\" && move.action !== \"bank\")) {\n      throw new InvalidMove(\"send {action: roll or bank}\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n    if (move.action === \"bank\" && !state.rolled) throw new InvalidMove(\"you must roll before you bank\");\n    if (move.action === \"roll\") {\n      const dice = state.dice.slice();\n      let gained = 0;\n      for (let i = 0; i < 5; i++) {\n        if (dice[i] === 1) continue;\n        dice[i] = 1 + Math.floor(ctx.random() * 6);\n        if (dice[i] !== 1) gained += dice[i];\n      }\n      if (skullsOf(dice) === 5) {\n        const next = { scores: state.scores.slice(), turnScore: 0, dice: [0, 0, 0, 0, 0], rolled: false,\n                       seat: (seat + 1) % ctx.players.length, winner: null,\n                       lastTurn: { kind: \"bust\", seat, points: state.turnScore } };\n        return { state: next, turn: [ctx.players[next.seat].id] };\n      }\n      const next = { scores: state.scores.slice(), turnScore: state.turnScore + gained, dice: dice,\n                     rolled: true, seat: seat, winner: null };\n      return { state: next, turn: [ctx.players[seat].id] };\n    }\n    const scores = state.scores.slice();\n    scores[seat] += state.turnScore;\n    const won = scores[seat] >= 100;\n    const next = { scores: scores, turnScore: 0, dice: [0, 0, 0, 0, 0], rolled: false,\n                   seat: won ? seat : (seat + 1) % ctx.players.length, winner: won ? seat : null,\n                   lastTurn: { kind: \"bank\", seat, points: state.turnScore } };\n    return { state: next, turn: won ? null : [ctx.players[next.seat].id],\n             ...(won ? { payouts: payoutsFor(ctx, seat) } : {}) };\n  },\n  computerMove(state, playerId, ctx) {\n    if (!state.rolled) return { action: \"roll\" };\n    if (state.turnScore >= 20 || skullsOf(state.dice) >= 3) return { action: \"bank\" };\n    return { action: \"roll\" };\n  },\n  randomMove(state, playerId, ctx) {\n    if (!state.rolled) return { action: \"roll\" };\n    return { action: ctx.random() < 0.5 ? \"roll\" : \"bank\" };\n  },\n  viewFor(state, playerId, ctx) {\n    return { scores: state.scores.slice(), turnScore: state.turnScore, dice: state.dice.slice(),\n             rolled: state.rolled, seat: state.seat, winner: state.winner, skulls: skullsOf(state.dice),\n             ...(state.lastTurn ? { lastTurn: { ...state.lastTurn } } : {}) };\n  },\n};\n\nfunction hashSeed(text) {\n  let h = 2166136261;\n  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }\n  return h >>> 0;\n}\nfunction mulberry32(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction payoutsFor(ctx, winnerSeat) {\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  const out = {};\n  for (const h of humans) out[h.id] = 0;\n  if (humans.length === 0) return out;\n  if (winnerSeat === null || winnerSeat === undefined) {\n    const share = Math.floor(ctx.pot / humans.length);\n    humans.forEach(function (h, i) { out[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n    return out;\n  }\n  const w = ctx.players[winnerSeat];\n  if (w && w.kind === \"human\") { out[w.id] = ctx.pot; return out; }\n  const share = Math.floor(ctx.pot / humans.length);\n  humans.forEach(function (h, i) { out[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return out;\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n// Dead Man's Dice (digital adaptation).\n// Five d6. A 1 is a skull: it locks for the rest of the turn and is never\n// re-rolled. Other dice add their face value to the turn score when rolled.\n// Roll again (re-roll non-skulls, add new values) or bank the turn score.\n// All five skulls = bust, turn score lost. First to bank 100 wins.\nfunction skullsOf(dice) { return dice.filter(function (d) { return d === 1; }).length; }\nconst game = {\n  newMatch(ctx) {\n    return { state: { scores: [0, 0], turnScore: 0, dice: [0, 0, 0, 0, 0], rolled: false, seat: 0, winner: null },\n             turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || (move.action !== \"roll\" && move.action !== \"bank\")) {\n      throw new InvalidMove(\"send {action: roll or bank}\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n    if (move.action === \"bank\" && !state.rolled) throw new InvalidMove(\"you must roll before you bank\");\n    if (move.action === \"roll\") {\n      const dice = state.dice.slice();\n      let gained = 0;\n      for (let i = 0; i < 5; i++) {\n        if (dice[i] === 1) continue;\n        dice[i] = 1 + Math.floor(ctx.random() * 6);\n        if (dice[i] !== 1) gained += dice[i];\n      }\n      if (skullsOf(dice) === 5) {\n        const next = { scores: state.scores.slice(), turnScore: 0, dice: [0, 0, 0, 0, 0], rolled: false,\n                       seat: (seat + 1) % ctx.players.length, winner: null,\n                       lastTurn: { kind: \"bust\", seat, points: state.turnScore } };\n        return { state: next, turn: [ctx.players[next.seat].id] };\n      }\n      const next = { scores: state.scores.slice(), turnScore: state.turnScore + gained, dice: dice,\n                     rolled: true, seat: seat, winner: null };\n      return { state: next, turn: [ctx.players[seat].id] };\n    }\n    const scores = state.scores.slice();\n    scores[seat] += state.turnScore;\n    const won = scores[seat] >= 100;\n    const next = { scores: scores, turnScore: 0, dice: [0, 0, 0, 0, 0], rolled: false,\n                   seat: won ? seat : (seat + 1) % ctx.players.length, winner: won ? seat : null,\n                   lastTurn: { kind: \"bank\", seat, points: state.turnScore } };\n    return { state: next, turn: won ? null : [ctx.players[next.seat].id],\n             ...(won ? { payouts: payoutsFor(ctx, seat) } : {}) };\n  },\n  computerMove(state, playerId, ctx) {\n    if (!state.rolled) return { action: \"roll\" };\n    if (state.turnScore >= 20 || skullsOf(state.dice) >= 3) return { action: \"bank\" };\n    return { action: \"roll\" };\n  },\n  randomMove(state, playerId, ctx) {\n    if (!state.rolled) return { action: \"roll\" };\n    return { action: ctx.random() < 0.5 ? \"roll\" : \"bank\" };\n  }};\n\nfunction hashSeed(text) {\n  let h = 2166136261;\n  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }\n  return h >>> 0;\n}\nfunction mulberry32(seed) {\n  let a = seed >>> 0;\n  return function () {\n    a = (a + 0x6d2b79f5) | 0;\n    let t = Math.imul(a ^ (a >>> 15), 1 | a);\n    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;\n    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;\n  };\n}\nfunction payoutsFor(ctx, winnerSeat) {\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  const out = {};\n  for (const h of humans) out[h.id] = 0;\n  if (humans.length === 0) return out;\n  if (winnerSeat === null || winnerSeat === undefined) {\n    const share = Math.floor(ctx.pot / humans.length);\n    humans.forEach(function (h, i) { out[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n    return out;\n  }\n  const w = ctx.players[winnerSeat];\n  if (w && w.kind === \"human\") { out[w.id] = ctx.pot; return out; }\n  const share = Math.floor(ctx.pot / humans.length);\n  humans.forEach(function (h, i) { out[h.id] = share + (i < ctx.pot - share * humans.length ? 1 : 0); });\n  return out;\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "language": "en",
   "rules": "Dead Man's Dice is a pirate push-your-luck dice game. Two players alternate turns rolling five six-sided dice.\n\nDIGITAL ADAPTATION - READ THIS FIRST: this version uses plain six-sided dice with one exact rule set, so it plays the same on every screen. A roll of 1 is a skull. Skulls are dead dice: once a die shows a skull it stays a skull for the rest of the turn and is never re-rolled. Every other die shows treasure worth its face value (2 to 6 points).\n\nOn your turn, roll all five dice. The face values of the dice that are not skulls are added to your turn score. You may then roll again - only the dice that are not skulls are re-rolled, and their new values are added to your turn score - or bank: your turn score is added to your total score and your turn ends. You must roll at least once before you can bank.\n\nIf a roll leaves all five dice showing skulls, you bust: your whole turn score is lost, nothing is banked, and your turn ends at once. The first player to bank a total score of 100 points or more wins the match and takes the pot. The computer banks when its turn score reaches 20 or when three or more dice are skulls.",
   "ui_instructions": "The scoreboard shows each player’s banked points toward 100 and highlights the active seat. Select Roll 5 dice to start a turn. On later rolls only dice without skulls roll again. Bank saves the displayed turn points and passes play. Five skulls lose the turn points. The board reports the bank or bust and shows the winner when the match ends.",
@@ -227,7 +227,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         },
@@ -245,7 +244,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         },
@@ -308,7 +306,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         },
@@ -326,7 +323,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         }
@@ -388,7 +384,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         },
@@ -406,7 +401,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         },
@@ -466,7 +460,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         },
@@ -484,7 +477,6 @@
             0
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null
         }
@@ -551,7 +543,6 @@
             35
           ],
           "seat": 1,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null,
           "lastTurn": {
@@ -574,7 +565,6 @@
             35
           ],
           "seat": 1,
-          "skulls": 0,
           "turnScore": 0,
           "winner": null,
           "lastTurn": {
@@ -639,7 +629,6 @@
             35
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 30,
           "winner": null
         },
@@ -657,7 +646,6 @@
             35
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 30,
           "winner": null
         }
@@ -720,7 +708,6 @@
             35
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 30,
           "winner": null
         },
@@ -738,7 +725,6 @@
             35
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 30,
           "winner": null
         },
@@ -801,7 +787,6 @@
             35
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 30,
           "winner": null
         },
@@ -819,7 +804,6 @@
             35
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 30,
           "winner": null
         }
@@ -888,7 +872,6 @@
             60
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": 0,
           "lastTurn": {
@@ -911,7 +894,6 @@
             60
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": 0,
           "lastTurn": {
@@ -976,7 +958,6 @@
             60
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 25,
           "winner": null
         },
@@ -994,7 +975,6 @@
             60
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 25,
           "winner": null
         },
@@ -1068,7 +1048,6 @@
             40
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": 0,
           "lastTurn": {
@@ -1091,7 +1070,6 @@
             40
           ],
           "seat": 0,
-          "skulls": 0,
           "turnScore": 0,
           "winner": 0,
           "lastTurn": {
@@ -1156,7 +1134,6 @@
             40
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 15,
           "winner": null
         },
@@ -1174,7 +1151,6 @@
             40
           ],
           "seat": 0,
-          "skulls": 2,
           "turnScore": 15,
           "winner": null
         },
@@ -1315,11 +1291,6 @@
           "minimum": 0,
           "type": "integer"
         },
-        "skulls": {
-          "maximum": 5,
-          "minimum": 0,
-          "type": "integer"
-        },
         "turnScore": {
           "minimum": 0,
           "type": "integer"
@@ -1369,8 +1340,7 @@
         "dice",
         "rolled",
         "seat",
-        "winner",
-        "skulls"
+        "winner"
       ],
       "type": "object"
     }

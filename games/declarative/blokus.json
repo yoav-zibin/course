@@ -8,10 +8,10 @@
     2,
     4
   ],
-  "all_state_public": false,
+  "all_state_public": true,
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "server_code": "var SIZE=20;\nvar SHAPES=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,1],[0,2],[1,0],[1,1],[2,1]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[1,1],[2,1],[3,1]],[[0,0],[0,1],[0,2],[1,1],[2,1]],[[0,0],[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[2,1],[2,2]],[[0,0],[1,0],[1,1],[2,1],[2,2]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[2,0],[3,0],[2,1]],[[0,0],[0,1],[1,1],[2,1],[2,2]]];\nfunction norm(c){var mr=c[0][0],mc=c[0][1],i;for(i=1;i<c.length;i++){if(c[i][0]<mr)mr=c[i][0];if(c[i][1]<mc)mc=c[i][1]}var o=[];for(i=0;i<c.length;i++)o.push([c[i][0]-mr,c[i][1]-mc]);o.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});return o}\nfunction rotS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][1],-c[i][0]]);return norm(t)}\nfunction flipS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][0],-c[i][1]]);return norm(t)}\nfunction orisOf(s){var out=[],seen={},f,r,cur,key;for(f=0;f<2;f++){cur=f===0?norm(s):flipS(s);for(r=0;r<4;r++){key=JSON.stringify(cur);if(!seen[key]){seen[key]=1;out.push(cur)}cur=rotS(cur)}}return out}\nvar ORIENTS=[];for(var _i=0;_i<SHAPES.length;_i++)ORIENTS.push(orisOf(SHAPES[_i]));\nvar CORNERS=[[0,0],[0,SIZE-1],[SIZE-1,SIZE-1],[SIZE-1,0]];\nfunction ownersFor(n){if(n===2)return [0,1,0,1];return [0,1,2,3]}\nfunction emptyBoard(){var b=[],r,c;for(r=0;r<SIZE;r++){var row=[];for(c=0;c<SIZE;c++)row.push(-1);b.push(row)}return b}\nfunction emptyAvail(){var a=[],c,p;for(c=0;c<4;c++){var r2=[];for(p=0;p<SHAPES.length;p++)r2.push(true);a.push(r2)}return a}\nfunction inside(r,c){return r>=0&&r<SIZE&&c>=0&&c<SIZE}\nfunction colorHas(b,color){for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(b[r][c]===color)return true;return false}\nfunction isLegal(b,avail,owners,color,pi,shape,sr,sc){if(color<0||color>3||owners[color]<0)return false;if(pi<0||pi>=SHAPES.length||!avail[color][pi])return false;var cr=CORNERS[color][0],cc=CORNERS[color][1];var first=!colorHas(b,color);var touch=false,cover=false;for(var i=0;i<shape.length;i++){var r=shape[i][0]+sr,c=shape[i][1]+sc;if(!inside(r,c))return false;if(b[r][c]!==-1)return false;if(r===cr&&c===cc)cover=true;if(b[r-1]&&b[r-1][c]===color)return false;if(b[r+1]&&b[r+1][c]===color)return false;if(inside(r,c-1)&&b[r][c-1]===color)return false;if(inside(r,c+1)&&b[r][c+1]===color)return false;if(inside(r-1,c-1)&&b[r-1][c-1]===color)touch=true;if(inside(r-1,c+1)&&b[r-1][c+1]===color)touch=true;if(inside(r+1,c-1)&&b[r+1][c-1]===color)touch=true;if(inside(r+1,c+1)&&b[r+1][c+1]===color)touch=true}if(first)return cover;return touch}\nfunction colorScore(avail,last,color){if(last===undefined)last=null;var rem=0,pieces=0;for(var p=0;p<SHAPES.length;p++){if(avail[color][p]){rem+=SHAPES[p].length;pieces++}}var s=-rem;if(pieces===0){s+=15;if(last===0)s+=5}return s}\nfunction playerScores(st){var sc=[];for(var i=0;i<st.playerCount;i++)sc.push(0);for(var c=0;c<4;c++){var o=st.colorOwners[c];if(o>=0)sc[o]+=colorScore(st.available,st.lastPlayed?st.lastPlayed[c]:null,c)}return sc}\nfunction determineWinners(st){var sc=playerScores(st),best=sc[0],i;for(i=1;i<sc.length;i++)if(sc[i]>best)best=sc[i];var w=[];for(i=0;i<sc.length;i++)if(sc[i]===best)w.push(i);return {scores:sc,winners:w}}\nfunction finishState(st){st.finished=true;var r=determineWinners(st);st.scores=r.scores;st.winners=r.winners;st.winner=r.winners.length===1?r.winners[0]:null;return st}\nfunction nextOf(st,cur){for(var k=1;k<=st.playerCount;k++){var c=(cur+k)%st.playerCount;if(!st.passed[c])return c}return -1}\nfunction payoutsFor(st,ctx){var pot=ctx.pot||0;var out={};if(pot<=0)return out;var humans=[];for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].kind===\"human\")humans.push(ctx.players[i].id);if(!humans.length)return out;var sc=playerScores(st);var pIdx={};for(var j=0;j<ctx.players.length;j++)pIdx[ctx.players[j].id]=j;var best=null;for(var h=0;h<humans.length;h++){var si=pIdx[humans[h]];var s=sc[si];if(best===null||s>best)best=s}var top=[];for(var h2=0;h2<humans.length;h2++){if(sc[pIdx[humans[h2]]]===best)top.push(humans[h2])}var share=Math.floor(pot/top.length),rem=pot-share*top.length;for(var t=0;t<top.length;t++)out[top[t]]=share+(t<rem?1:0);return out}\nfunction turnFor(st,ctx){if(st.finished)return null;return [ctx.players[st.currentPlayer].id]}\nfunction availList(avail,color){var l=[];for(var p=0;p<SHAPES.length;p++)if(avail[color][p])l.push(p);return l}\nfunction sampleMove(st,color,rnd){var b=st.board,av=st.available,ow=st.colorOwners;var list=availList(av,color);if(!list.length)return null;var first=!colorHas(b,color);var cr=CORNERS[color][0],cc=CORNERS[color][1];var att,i;if(first){for(att=0;att<40;att++){var pi=list[Math.floor(rnd()*list.length)];var oo=ORIENTS[pi];var oi=Math.floor(rnd()*oo.length);var sh=oo[oi];var k=Math.floor(rnd()*sh.length);var r=cr-sh[k][0],c=cc-sh[k][1];if(isLegal(b,av,ow,color,pi,sh,r,c))return {color:color,piece:pi,ori:oi,row:r,col:c}}for(i=0;i<list.length;i++){var p2=list[i],o2=ORIENTS[p2];for(var q=0;q<o2.length;q++){var s2=o2[q];for(var a=0;a<s2.length;a++){var r2=cr-s2[a][0],c2=cc-s2[a][1];if(isLegal(b,av,ow,color,p2,s2,r2,c2))return {color:color,piece:p2,ori:q,row:r2,col:c2}}}}return null}\nvar frontier=[];var seen={};for(var rr=0;rr<SIZE;rr++){for(var cc2=0;cc2<SIZE;cc2++){if(b[rr][cc2]!==color)continue;var dd=[[-1,-1],[-1,1],[1,-1],[1,1]];for(var d=0;d<4;d++){var nr=rr+dd[d][0],nc=cc2+dd[d][1];if(!inside(nr,nc)||b[nr][nc]!==-1)continue;var kk=nr+\",\"+nc;if(!seen[kk]){seen[kk]=1;frontier.push([nr,nc])}}}}if(!frontier.length)return null;var N=frontier.length>60?60:frontier.length;for(att=0;att<N;att++){var pi2=list[Math.floor(rnd()*list.length)];var oo2=ORIENTS[pi2];var oi2=Math.floor(rnd()*oo2.length);var sh2=oo2[oi2];var tgt=frontier[Math.floor(rnd()*frontier.length)];var kk2=Math.floor(rnd()*sh2.length);var r3=tgt[0]-sh2[kk2][0],c3=tgt[1]-sh2[kk2][1];if(r3<-4||c3<-4||r3>=SIZE||c3>=SIZE)continue;if(isLegal(b,av,ow,color,pi2,sh2,r3,c3))return {color:color,piece:pi2,ori:oi2,row:r3,col:c3}}return null}\n// Every legal placement covers an available corner-touching frontier square.\n// Check each such anchor exactly; a missed random sample must never retire a seat.\nfunction findMove(st,color){\n var b=st.board,allowed=[],frontier=[],first=!colorHas(b,color);\n for(var r=0;r<SIZE;r++){\n  allowed[r]=[];\n  for(var c=0;c<SIZE;c++){\n   var ok=b[r][c]===-1&&!(r>0&&b[r-1][c]===color)&&!(r+1<SIZE&&b[r+1][c]===color)&&!(c>0&&b[r][c-1]===color)&&!(c+1<SIZE&&b[r][c+1]===color);\n   allowed[r][c]=ok;\n   if(ok&&(first?(r===CORNERS[color][0]&&c===CORNERS[color][1]):((r>0&&c>0&&b[r-1][c-1]===color)||(r>0&&c+1<SIZE&&b[r-1][c+1]===color)||(r+1<SIZE&&c>0&&b[r+1][c-1]===color)||(r+1<SIZE&&c+1<SIZE&&b[r+1][c+1]===color))))frontier.push([r,c]);\n  }\n }\n for(var p=0;p<SHAPES.length;p++)if(st.available[color][p]){\n  for(var o=0;o<ORIENTS[p].length;o++){\n   var sh=ORIENTS[p][o],seen={};\n   for(var f=0;f<frontier.length;f++)for(var a=0;a<sh.length;a++){\n    var sr=frontier[f][0]-sh[a][0],sc=frontier[f][1]-sh[a][1];\n    if(sr<0||sc<0||sr>=SIZE||sc>=SIZE)continue;\n    var key=sr*SIZE+sc;if(seen[key])continue;seen[key]=true;\n    var legal=true;\n    for(var k=0;k<sh.length;k++){var rr=sr+sh[k][0],cc=sc+sh[k][1];if(rr>=SIZE||cc>=SIZE||!allowed[rr][cc]){legal=false;break;}}\n    if(legal)return {color:color,piece:p,ori:o,row:sr,col:sc};\n   }\n  }\n }\n return null;\n}\nfunction pickColorFor(st,seat,rnd){var cols=[];for(var c=0;c<4;c++)if(st.colorOwners[c]===seat)cols.push(c);if(!cols.length)return -1;var start=Math.floor(rnd()*cols.length);for(var i=0;i<cols.length;i++){var col=cols[(start+i)%cols.length];var has=false;for(var p=0;p<SHAPES.length;p++)if(st.available[col][p]){has=true;break}if(has&&!st.colorDone[col])return col}for(var j=0;j<cols.length;j++){for(var p2=0;p2<SHAPES.length;p2++)if(st.available[cols[j]][p2])return cols[j]}return -1}\nvar game={newMatch:function(ctx){var n=ctx.players.length;if(n!==2&&n!==4)n=(n<3?2:4);var st={board:emptyBoard(),available:emptyAvail(),colorOwners:ownersFor(n),playerCount:n,currentPlayer:0,passed:[],colorDone:[false,false,false,false],lastPlayed:[null,null,null,null],moveNumber:0,finished:false,winners:null,winner:null,scores:[0,0,0,0]};for(var i=0;i<n;i++)st.passed.push(false);var dw=determineWinners(st);st.scores=dw.scores;return {state:st,turn:[ctx.players[0].id]}},applyMove:function(state,playerId,move,ctx){var seat=-1;for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i;if(seat<0)throw new InvalidMove(\"unknown player\");if(state.finished)throw new InvalidMove(\"game over\");if(seat!==state.currentPlayer)throw new InvalidMove(\"not your turn\");move=move||{};var st={board:state.board.map(function(r){return r.slice()}),available:state.available.map(function(r){return r.slice()}),colorOwners:state.colorOwners.slice(),playerCount:state.playerCount,currentPlayer:state.currentPlayer,passed:state.passed.slice(),colorDone:state.colorDone.slice(),lastPlayed:state.lastPlayed.slice(),moveNumber:state.moveNumber,finished:false,winners:null,winner:null,scores:null};if(move.pass){st.passed[seat]=true;var nx=nextOf(st,seat);if(nx<0||st.moveNumber>=400){finishState(st);var dw=determineWinners(st);st.scores=dw.scores;st.winners=dw.winners;st.winner=dw.winners.length===1?dw.winners[0]:null;return {state:st,turn:null,payouts:payoutsFor(st,ctx)}}st.currentPlayer=nx;var d2=determineWinners(st);st.scores=d2.scores;st.winners=null;return {state:st,turn:turnFor(st,ctx)}}var color=move.color,pi=move.piece,oi=move.ori,row=move.row,col=move.col;if(!Number.isInteger(color)||!Number.isInteger(pi)||!Number.isInteger(oi)||!Number.isInteger(row)||!Number.isInteger(col))throw new InvalidMove(\"bad move\");if(color<0||color>3||st.colorOwners[color]!==seat)throw new InvalidMove(\"not your color\");if(pi<0||pi>=SHAPES.length||!st.available[color][pi])throw new InvalidMove(\"piece used\");var oo=ORIENTS[pi];if(oi<0||oi>=oo.length)throw new InvalidMove(\"bad orientation\");var sh=oo[oi];if(!isLegal(st.board,st.available,st.colorOwners,color,pi,sh,row,col))throw new InvalidMove(\"illegal placement\");for(var k=0;k<sh.length;k++)st.board[sh[k][0]+row][sh[k][1]+col]=color;st.available[color][pi]=false;st.lastPlayed[color]=pi;var left=false;for(var p=0;p<SHAPES.length;p++)if(st.available[color][p]){left=true;break}if(!left)st.colorDone[color]=true;st.moveNumber++;st.passed[seat]=false;var allDone=true;for(var c=0;c<4;c++){if(st.colorOwners[c]<0)continue;var any=false;for(var q=0;q<SHAPES.length;q++)if(st.available[c][q]){any=true;break}if(any){allDone=false;break}}var nxt=nextOf(st,seat);if(allDone||nxt<0||st.moveNumber>=400){finishState(st);return {state:st,turn:null,payouts:payoutsFor(st,ctx)}}st.currentPlayer=nxt;var dd=determineWinners(st);st.scores=dd.scores;return {state:st,turn:[ctx.players[nxt].id]}},computerMove:function(state,playerId,ctx){var seat=-1;for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i;if(seat<0)return {pass:true};var rnd=ctx.random;var cols=[];for(var c=0;c<4;c++)if(state.colorOwners[c]===seat)cols.push(c);var best=null;for(var t=0;t<24;t++){var col=cols[Math.floor(rnd()*cols.length)];var m=sampleMove(state,col,rnd);if(m){var sz=SHAPES[m.piece].length;if(!best||sz>SHAPES[best.piece].length||(sz===SHAPES[best.piece].length&&rnd()<0.3))best=m;if(sz===5&&rnd()<0.7)break}}if(best)return best;for(var f=0;f<cols.length;f++){var exact=findMove(state,cols[f]);if(exact)return exact}return {pass:true}},randomMove:function(state,playerId,ctx){var seat=-1;for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i;if(seat<0)return {pass:true};var rnd=ctx.random;var cols=[];for(var c=0;c<4;c++)if(state.colorOwners[c]===seat)cols.push(c);var start=Math.floor(rnd()*cols.length);for(var i=0;i<cols.length;i++){var col=cols[(start+i)%cols.length];var m=sampleMove(state,col,rnd);if(m)return m}for(var f=0;f<cols.length;f++){var exact=findMove(state,cols[f]);if(exact)return exact}return {pass:true}},viewFor:function(state,playerId,ctx){if(!state||!state.board)return {board:emptyBoard(),available:emptyAvail(),colorOwners:[0,1,0,1],playerCount:2,currentPlayer:0,finished:true,scores:[0,0],winners:[],winner:null};var seat=-1;if(playerId){for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i}return {board:state.board.map(function(r){return r.slice()}),available:state.available.map(function(r){return r.slice()}),colorOwners:state.colorOwners.slice(),playerCount:state.playerCount,currentPlayer:state.currentPlayer,finished:!!state.finished,winners:state.winners?state.winners.slice():null,winner:state.winner!==undefined?state.winner:null,scores:state.scores?state.scores.slice():playerScores(state),moveNumber:state.moveNumber,seat:seat}}};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "var SIZE=20;\nvar SHAPES=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,1],[0,2],[1,0],[1,1],[2,1]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[1,1],[2,1],[3,1]],[[0,0],[0,1],[0,2],[1,1],[2,1]],[[0,0],[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[2,1],[2,2]],[[0,0],[1,0],[1,1],[2,1],[2,2]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[2,0],[3,0],[2,1]],[[0,0],[0,1],[1,1],[2,1],[2,2]]];\nfunction norm(c){var mr=c[0][0],mc=c[0][1],i;for(i=1;i<c.length;i++){if(c[i][0]<mr)mr=c[i][0];if(c[i][1]<mc)mc=c[i][1]}var o=[];for(i=0;i<c.length;i++)o.push([c[i][0]-mr,c[i][1]-mc]);o.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});return o}\nfunction rotS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][1],-c[i][0]]);return norm(t)}\nfunction flipS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][0],-c[i][1]]);return norm(t)}\nfunction orisOf(s){var out=[],seen={},f,r,cur,key;for(f=0;f<2;f++){cur=f===0?norm(s):flipS(s);for(r=0;r<4;r++){key=JSON.stringify(cur);if(!seen[key]){seen[key]=1;out.push(cur)}cur=rotS(cur)}}return out}\nvar ORIENTS=[];for(var _i=0;_i<SHAPES.length;_i++)ORIENTS.push(orisOf(SHAPES[_i]));\nvar CORNERS=[[0,0],[0,SIZE-1],[SIZE-1,SIZE-1],[SIZE-1,0]];\nfunction ownersFor(n){if(n===2)return [0,1,0,1];return [0,1,2,3]}\nfunction emptyBoard(){var b=[],r,c;for(r=0;r<SIZE;r++){var row=[];for(c=0;c<SIZE;c++)row.push(-1);b.push(row)}return b}\nfunction emptyAvail(){var a=[],c,p;for(c=0;c<4;c++){var r2=[];for(p=0;p<SHAPES.length;p++)r2.push(true);a.push(r2)}return a}\nfunction inside(r,c){return r>=0&&r<SIZE&&c>=0&&c<SIZE}\nfunction colorHas(b,color){for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(b[r][c]===color)return true;return false}\nfunction isLegal(b,avail,owners,color,pi,shape,sr,sc){if(color<0||color>3||owners[color]<0)return false;if(pi<0||pi>=SHAPES.length||!avail[color][pi])return false;var cr=CORNERS[color][0],cc=CORNERS[color][1];var first=!colorHas(b,color);var touch=false,cover=false;for(var i=0;i<shape.length;i++){var r=shape[i][0]+sr,c=shape[i][1]+sc;if(!inside(r,c))return false;if(b[r][c]!==-1)return false;if(r===cr&&c===cc)cover=true;if(b[r-1]&&b[r-1][c]===color)return false;if(b[r+1]&&b[r+1][c]===color)return false;if(inside(r,c-1)&&b[r][c-1]===color)return false;if(inside(r,c+1)&&b[r][c+1]===color)return false;if(inside(r-1,c-1)&&b[r-1][c-1]===color)touch=true;if(inside(r-1,c+1)&&b[r-1][c+1]===color)touch=true;if(inside(r+1,c-1)&&b[r+1][c-1]===color)touch=true;if(inside(r+1,c+1)&&b[r+1][c+1]===color)touch=true}if(first)return cover;return touch}\nfunction colorScore(avail,last,color){if(last===undefined)last=null;var rem=0,pieces=0;for(var p=0;p<SHAPES.length;p++){if(avail[color][p]){rem+=SHAPES[p].length;pieces++}}var s=-rem;if(pieces===0){s+=15;if(last===0)s+=5}return s}\nfunction playerScores(st){var sc=[];for(var i=0;i<st.playerCount;i++)sc.push(0);for(var c=0;c<4;c++){var o=st.colorOwners[c];if(o>=0)sc[o]+=colorScore(st.available,st.lastPlayed?st.lastPlayed[c]:null,c)}return sc}\nfunction determineWinners(st){var sc=playerScores(st),best=sc[0],i;for(i=1;i<sc.length;i++)if(sc[i]>best)best=sc[i];var w=[];for(i=0;i<sc.length;i++)if(sc[i]===best)w.push(i);return {scores:sc,winners:w}}\nfunction finishState(st){st.finished=true;var r=determineWinners(st);st.scores=r.scores;st.winners=r.winners;st.winner=r.winners.length===1?r.winners[0]:null;return st}\nfunction nextOf(st,cur){for(var k=1;k<=st.playerCount;k++){var c=(cur+k)%st.playerCount;if(!st.passed[c])return c}return -1}\nfunction payoutsFor(st,ctx){var pot=ctx.pot||0;var out={};if(pot<=0)return out;var humans=[];for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].kind===\"human\")humans.push(ctx.players[i].id);if(!humans.length)return out;var sc=playerScores(st);var pIdx={};for(var j=0;j<ctx.players.length;j++)pIdx[ctx.players[j].id]=j;var best=null;for(var h=0;h<humans.length;h++){var si=pIdx[humans[h]];var s=sc[si];if(best===null||s>best)best=s}var top=[];for(var h2=0;h2<humans.length;h2++){if(sc[pIdx[humans[h2]]]===best)top.push(humans[h2])}var share=Math.floor(pot/top.length),rem=pot-share*top.length;for(var t=0;t<top.length;t++)out[top[t]]=share+(t<rem?1:0);return out}\nfunction turnFor(st,ctx){if(st.finished)return null;return [ctx.players[st.currentPlayer].id]}\nfunction availList(avail,color){var l=[];for(var p=0;p<SHAPES.length;p++)if(avail[color][p])l.push(p);return l}\nfunction sampleMove(st,color,rnd){var b=st.board,av=st.available,ow=st.colorOwners;var list=availList(av,color);if(!list.length)return null;var first=!colorHas(b,color);var cr=CORNERS[color][0],cc=CORNERS[color][1];var att,i;if(first){for(att=0;att<40;att++){var pi=list[Math.floor(rnd()*list.length)];var oo=ORIENTS[pi];var oi=Math.floor(rnd()*oo.length);var sh=oo[oi];var k=Math.floor(rnd()*sh.length);var r=cr-sh[k][0],c=cc-sh[k][1];if(isLegal(b,av,ow,color,pi,sh,r,c))return {color:color,piece:pi,ori:oi,row:r,col:c}}for(i=0;i<list.length;i++){var p2=list[i],o2=ORIENTS[p2];for(var q=0;q<o2.length;q++){var s2=o2[q];for(var a=0;a<s2.length;a++){var r2=cr-s2[a][0],c2=cc-s2[a][1];if(isLegal(b,av,ow,color,p2,s2,r2,c2))return {color:color,piece:p2,ori:q,row:r2,col:c2}}}}return null}\nvar frontier=[];var seen={};for(var rr=0;rr<SIZE;rr++){for(var cc2=0;cc2<SIZE;cc2++){if(b[rr][cc2]!==color)continue;var dd=[[-1,-1],[-1,1],[1,-1],[1,1]];for(var d=0;d<4;d++){var nr=rr+dd[d][0],nc=cc2+dd[d][1];if(!inside(nr,nc)||b[nr][nc]!==-1)continue;var kk=nr+\",\"+nc;if(!seen[kk]){seen[kk]=1;frontier.push([nr,nc])}}}}if(!frontier.length)return null;var N=frontier.length>60?60:frontier.length;for(att=0;att<N;att++){var pi2=list[Math.floor(rnd()*list.length)];var oo2=ORIENTS[pi2];var oi2=Math.floor(rnd()*oo2.length);var sh2=oo2[oi2];var tgt=frontier[Math.floor(rnd()*frontier.length)];var kk2=Math.floor(rnd()*sh2.length);var r3=tgt[0]-sh2[kk2][0],c3=tgt[1]-sh2[kk2][1];if(r3<-4||c3<-4||r3>=SIZE||c3>=SIZE)continue;if(isLegal(b,av,ow,color,pi2,sh2,r3,c3))return {color:color,piece:pi2,ori:oi2,row:r3,col:c3}}return null}\n// Every legal placement covers an available corner-touching frontier square.\n// Check each such anchor exactly; a missed random sample must never retire a seat.\nfunction findMove(st,color){\n var b=st.board,allowed=[],frontier=[],first=!colorHas(b,color);\n for(var r=0;r<SIZE;r++){\n  allowed[r]=[];\n  for(var c=0;c<SIZE;c++){\n   var ok=b[r][c]===-1&&!(r>0&&b[r-1][c]===color)&&!(r+1<SIZE&&b[r+1][c]===color)&&!(c>0&&b[r][c-1]===color)&&!(c+1<SIZE&&b[r][c+1]===color);\n   allowed[r][c]=ok;\n   if(ok&&(first?(r===CORNERS[color][0]&&c===CORNERS[color][1]):((r>0&&c>0&&b[r-1][c-1]===color)||(r>0&&c+1<SIZE&&b[r-1][c+1]===color)||(r+1<SIZE&&c>0&&b[r+1][c-1]===color)||(r+1<SIZE&&c+1<SIZE&&b[r+1][c+1]===color))))frontier.push([r,c]);\n  }\n }\n for(var p=0;p<SHAPES.length;p++)if(st.available[color][p]){\n  for(var o=0;o<ORIENTS[p].length;o++){\n   var sh=ORIENTS[p][o],seen={};\n   for(var f=0;f<frontier.length;f++)for(var a=0;a<sh.length;a++){\n    var sr=frontier[f][0]-sh[a][0],sc=frontier[f][1]-sh[a][1];\n    if(sr<0||sc<0||sr>=SIZE||sc>=SIZE)continue;\n    var key=sr*SIZE+sc;if(seen[key])continue;seen[key]=true;\n    var legal=true;\n    for(var k=0;k<sh.length;k++){var rr=sr+sh[k][0],cc=sc+sh[k][1];if(rr>=SIZE||cc>=SIZE||!allowed[rr][cc]){legal=false;break;}}\n    if(legal)return {color:color,piece:p,ori:o,row:sr,col:sc};\n   }\n  }\n }\n return null;\n}\nfunction pickColorFor(st,seat,rnd){var cols=[];for(var c=0;c<4;c++)if(st.colorOwners[c]===seat)cols.push(c);if(!cols.length)return -1;var start=Math.floor(rnd()*cols.length);for(var i=0;i<cols.length;i++){var col=cols[(start+i)%cols.length];var has=false;for(var p=0;p<SHAPES.length;p++)if(st.available[col][p]){has=true;break}if(has&&!st.colorDone[col])return col}for(var j=0;j<cols.length;j++){for(var p2=0;p2<SHAPES.length;p2++)if(st.available[cols[j]][p2])return cols[j]}return -1}\nvar game={newMatch:function(ctx){var n=ctx.players.length;if(n!==2&&n!==4)n=(n<3?2:4);var st={board:emptyBoard(),available:emptyAvail(),colorOwners:ownersFor(n),playerCount:n,currentPlayer:0,passed:[],colorDone:[false,false,false,false],lastPlayed:[null,null,null,null],moveNumber:0,finished:false,winners:null,winner:null,scores:[0,0,0,0]};for(var i=0;i<n;i++)st.passed.push(false);var dw=determineWinners(st);st.scores=dw.scores;return {state:st,turn:[ctx.players[0].id]}},applyMove:function(state,playerId,move,ctx){var seat=-1;for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i;if(seat<0)throw new InvalidMove(\"unknown player\");if(state.finished)throw new InvalidMove(\"game over\");if(seat!==state.currentPlayer)throw new InvalidMove(\"not your turn\");move=move||{};var st={board:state.board.map(function(r){return r.slice()}),available:state.available.map(function(r){return r.slice()}),colorOwners:state.colorOwners.slice(),playerCount:state.playerCount,currentPlayer:state.currentPlayer,passed:state.passed.slice(),colorDone:state.colorDone.slice(),lastPlayed:state.lastPlayed.slice(),moveNumber:state.moveNumber,finished:false,winners:null,winner:null,scores:null};if(move.pass){st.passed[seat]=true;var nx=nextOf(st,seat);if(nx<0||st.moveNumber>=400){finishState(st);var dw=determineWinners(st);st.scores=dw.scores;st.winners=dw.winners;st.winner=dw.winners.length===1?dw.winners[0]:null;return {state:st,turn:null,payouts:payoutsFor(st,ctx)}}st.currentPlayer=nx;var d2=determineWinners(st);st.scores=d2.scores;st.winners=null;return {state:st,turn:turnFor(st,ctx)}}var color=move.color,pi=move.piece,oi=move.ori,row=move.row,col=move.col;if(!Number.isInteger(color)||!Number.isInteger(pi)||!Number.isInteger(oi)||!Number.isInteger(row)||!Number.isInteger(col))throw new InvalidMove(\"bad move\");if(color<0||color>3||st.colorOwners[color]!==seat)throw new InvalidMove(\"not your color\");if(pi<0||pi>=SHAPES.length||!st.available[color][pi])throw new InvalidMove(\"piece used\");var oo=ORIENTS[pi];if(oi<0||oi>=oo.length)throw new InvalidMove(\"bad orientation\");var sh=oo[oi];if(!isLegal(st.board,st.available,st.colorOwners,color,pi,sh,row,col))throw new InvalidMove(\"illegal placement\");for(var k=0;k<sh.length;k++)st.board[sh[k][0]+row][sh[k][1]+col]=color;st.available[color][pi]=false;st.lastPlayed[color]=pi;var left=false;for(var p=0;p<SHAPES.length;p++)if(st.available[color][p]){left=true;break}if(!left)st.colorDone[color]=true;st.moveNumber++;st.passed[seat]=false;var allDone=true;for(var c=0;c<4;c++){if(st.colorOwners[c]<0)continue;var any=false;for(var q=0;q<SHAPES.length;q++)if(st.available[c][q]){any=true;break}if(any){allDone=false;break}}var nxt=nextOf(st,seat);if(allDone||nxt<0||st.moveNumber>=400){finishState(st);return {state:st,turn:null,payouts:payoutsFor(st,ctx)}}st.currentPlayer=nxt;var dd=determineWinners(st);st.scores=dd.scores;return {state:st,turn:[ctx.players[nxt].id]}},computerMove:function(state,playerId,ctx){var seat=-1;for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i;if(seat<0)return {pass:true};var rnd=ctx.random;var cols=[];for(var c=0;c<4;c++)if(state.colorOwners[c]===seat)cols.push(c);var best=null;for(var t=0;t<24;t++){var col=cols[Math.floor(rnd()*cols.length)];var m=sampleMove(state,col,rnd);if(m){var sz=SHAPES[m.piece].length;if(!best||sz>SHAPES[best.piece].length||(sz===SHAPES[best.piece].length&&rnd()<0.3))best=m;if(sz===5&&rnd()<0.7)break}}if(best)return best;for(var f=0;f<cols.length;f++){var exact=findMove(state,cols[f]);if(exact)return exact}return {pass:true}},randomMove:function(state,playerId,ctx){var seat=-1;for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i;if(seat<0)return {pass:true};var rnd=ctx.random;var cols=[];for(var c=0;c<4;c++)if(state.colorOwners[c]===seat)cols.push(c);var start=Math.floor(rnd()*cols.length);for(var i=0;i<cols.length;i++){var col=cols[(start+i)%cols.length];var m=sampleMove(state,col,rnd);if(m)return m}for(var f=0;f<cols.length;f++){var exact=findMove(state,cols[f]);if(exact)return exact}return {pass:true}}};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -100,7 +100,7 @@
       "blokus_red": "Red",
       "blokus_green": "Green"
     },
-    "ui_code": "const BLOKUS_WORDS = {\"server_unknown_player\": \"unknown player\", \"server_game_over\": \"game over\", \"server_not_your_turn\": \"not your turn\", \"server_bad_move\": \"bad move\", \"server_not_your_color\": \"not your color\", \"server_piece_used\": \"piece used\", \"server_bad_orientation\": \"bad orientation\", \"server_illegal_placement\": \"illegal placement\", \"blokus_game_over\": \"Game over\", \"blokus_turn\": \"Your turn\", \"blokus_wait\": \"Waiting for {name}\", \"blokus_place\": \"Tap a highlighted square to place\", \"blokus_choose\": \"Choose a piece below the board\", \"blokus_square\": \"Row {row}, column {col}\", \"blokus_rotate\": \"Rotate\", \"blokus_flip\": \"Flip\", \"blokus_pass\": \"Pass for the rest of the match\", \"blokus_blue\": \"Blue\", \"blokus_gold\": \"Gold\", \"blokus_red\": \"Red\", \"blokus_green\": \"Green\"};\nconst KIND = \"blokus\";\nvar SIZE=20;\nvar SHAPES=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,1],[0,2],[1,0],[1,1],[2,1]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[1,1],[2,1],[3,1]],[[0,0],[0,1],[0,2],[1,1],[2,1]],[[0,0],[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[2,1],[2,2]],[[0,0],[1,0],[1,1],[2,1],[2,2]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[2,0],[3,0],[2,1]],[[0,0],[0,1],[1,1],[2,1],[2,2]]];\nfunction norm(c){var mr=c[0][0],mc=c[0][1],i;for(i=1;i<c.length;i++){if(c[i][0]<mr)mr=c[i][0];if(c[i][1]<mc)mc=c[i][1]}var o=[];for(i=0;i<c.length;i++)o.push([c[i][0]-mr,c[i][1]-mc]);o.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});return o}\nfunction rotS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][1],-c[i][0]]);return norm(t)}\nfunction flipS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][0],-c[i][1]]);return norm(t)}\nfunction orisOf(s){var out=[],seen={},f,r,cur,key;for(f=0;f<2;f++){cur=f===0?norm(s):flipS(s);for(r=0;r<4;r++){key=JSON.stringify(cur);if(!seen[key]){seen[key]=1;out.push(cur)}cur=rotS(cur)}}return out}\nvar ORIENTS=[];for(var _i=0;_i<SHAPES.length;_i++)ORIENTS.push(orisOf(SHAPES[_i]));\nvar CORNERS=[[0,0],[0,SIZE-1],[SIZE-1,SIZE-1],[SIZE-1,0]];\nfunction ownersFor(n){if(n===2)return [0,1,0,1];return [0,1,2,3]}\nfunction emptyBoard(){var b=[],r,c;for(r=0;r<SIZE;r++){var row=[];for(c=0;c<SIZE;c++)row.push(-1);b.push(row)}return b}\nfunction emptyAvail(){var a=[],c,p;for(c=0;c<4;c++){var r2=[];for(p=0;p<SHAPES.length;p++)r2.push(true);a.push(r2)}return a}\nfunction inside(r,c){return r>=0&&r<SIZE&&c>=0&&c<SIZE}\nfunction colorHas(b,color){for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(b[r][c]===color)return true;return false}\nfunction isLegal(b,avail,owners,color,pi,shape,sr,sc){if(color<0||color>3||owners[color]<0)return false;if(pi<0||pi>=SHAPES.length||!avail[color][pi])return false;var cr=CORNERS[color][0],cc=CORNERS[color][1];var first=!colorHas(b,color);var touch=false,cover=false;for(var i=0;i<shape.length;i++){var r=shape[i][0]+sr,c=shape[i][1]+sc;if(!inside(r,c))return false;if(b[r][c]!==-1)return false;if(r===cr&&c===cc)cover=true;if(b[r-1]&&b[r-1][c]===color)return false;if(b[r+1]&&b[r+1][c]===color)return false;if(inside(r,c-1)&&b[r][c-1]===color)return false;if(inside(r,c+1)&&b[r][c+1]===color)return false;if(inside(r-1,c-1)&&b[r-1][c-1]===color)touch=true;if(inside(r-1,c+1)&&b[r-1][c+1]===color)touch=true;if(inside(r+1,c-1)&&b[r+1][c-1]===color)touch=true;if(inside(r+1,c+1)&&b[r+1][c+1]===color)touch=true}if(first)return cover;return touch}\nfunction colorScore(avail,last,color){if(last===undefined)last=null;var rem=0,pieces=0;for(var p=0;p<SHAPES.length;p++){if(avail[color][p]){rem+=SHAPES[p].length;pieces++}}var s=-rem;if(pieces===0){s+=15;if(last===0)s+=5}return s}\nfunction playerScores(st){var sc=[];for(var i=0;i<st.playerCount;i++)sc.push(0);for(var c=0;c<4;c++){var o=st.colorOwners[c];if(o>=0)sc[o]+=colorScore(st.available,st.lastPlayed?st.lastPlayed[c]:null,c)}return sc}\nfunction determineWinners(st){var sc=playerScores(st),best=sc[0],i;for(i=1;i<sc.length;i++)if(sc[i]>best)best=sc[i];var w=[];for(i=0;i<sc.length;i++)if(sc[i]===best)w.push(i);return {scores:sc,winners:w}}\nfunction finishState(st){st.finished=true;var r=determineWinners(st);st.scores=r.scores;st.winners=r.winners;st.winner=r.winners.length===1?r.winners[0]:null;return st}\nfunction nextOf(st,cur){for(var k=1;k<=st.playerCount;k++){var c=(cur+k)%st.playerCount;if(!st.passed[c])return c}return -1}\nfunction payoutsFor(st,ctx){var pot=ctx.pot||0;var out={};if(pot<=0)return out;var humans=[];for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].kind===\"human\")humans.push(ctx.players[i].id);if(!humans.length)return out;var sc=playerScores(st);var pIdx={};for(var j=0;j<ctx.players.length;j++)pIdx[ctx.players[j].id]=j;var best=null;for(var h=0;h<humans.length;h++){var si=pIdx[humans[h]];var s=sc[si];if(best===null||s>best)best=s}var top=[];for(var h2=0;h2<humans.length;h2++){if(sc[pIdx[humans[h2]]]===best)top.push(humans[h2])}var share=Math.floor(pot/top.length),rem=pot-share*top.length;for(var t=0;t<top.length;t++)out[top[t]]=share+(t<rem?1:0);return out}\nfunction turnFor(st,ctx){if(st.finished)return null;return [ctx.players[st.currentPlayer].id]}\nfunction availList(avail,color){var l=[];for(var p=0;p<SHAPES.length;p++)if(avail[color][p])l.push(p);return l}\nfunction sampleMove(st,color,rnd){var b=st.board,av=st.available,ow=st.colorOwners;var list=availList(av,color);if(!list.length)return null;var first=!colorHas(b,color);var cr=CORNERS[color][0],cc=CORNERS[color][1];var att,i;if(first){for(att=0;att<40;att++){var pi=list[Math.floor(rnd()*list.length)];var oo=ORIENTS[pi];var oi=Math.floor(rnd()*oo.length);var sh=oo[oi];var k=Math.floor(rnd()*sh.length);var r=cr-sh[k][0],c=cc-sh[k][1];if(isLegal(b,av,ow,color,pi,sh,r,c))return {color:color,piece:pi,ori:oi,row:r,col:c}}for(i=0;i<list.length;i++){var p2=list[i],o2=ORIENTS[p2];for(var q=0;q<o2.length;q++){var s2=o2[q];for(var a=0;a<s2.length;a++){var r2=cr-s2[a][0],c2=cc-s2[a][1];if(isLegal(b,av,ow,color,p2,s2,r2,c2))return {color:color,piece:p2,ori:q,row:r2,col:c2}}}}return null}\nvar frontier=[];var seen={};for(var rr=0;rr<SIZE;rr++){for(var cc2=0;cc2<SIZE;cc2++){if(b[rr][cc2]!==color)continue;var dd=[[-1,-1],[-1,1],[1,-1],[1,1]];for(var d=0;d<4;d++){var nr=rr+dd[d][0],nc=cc2+dd[d][1];if(!inside(nr,nc)||b[nr][nc]!==-1)continue;var kk=nr+\",\"+nc;if(!seen[kk]){seen[kk]=1;frontier.push([nr,nc])}}}}if(!frontier.length)return null;var N=frontier.length>60?60:frontier.length;for(att=0;att<N;att++){var pi2=list[Math.floor(rnd()*list.length)];var oo2=ORIENTS[pi2];var oi2=Math.floor(rnd()*oo2.length);var sh2=oo2[oi2];var tgt=frontier[Math.floor(rnd()*frontier.length)];var kk2=Math.floor(rnd()*sh2.length);var r3=tgt[0]-sh2[kk2][0],c3=tgt[1]-sh2[kk2][1];if(r3<-4||c3<-4||r3>=SIZE||c3>=SIZE)continue;if(isLegal(b,av,ow,color,pi2,sh2,r3,c3))return {color:color,piece:pi2,ori:oi2,row:r3,col:c3}}return null}\n// Every legal placement covers an available corner-touching frontier square.\n// Check each such anchor exactly; a missed random sample must never retire a seat.\nfunction findMove(st,color){\n var b=st.board,allowed=[],frontier=[],first=!colorHas(b,color);\n for(var r=0;r<SIZE;r++){\n  allowed[r]=[];\n  for(var c=0;c<SIZE;c++){\n   var ok=b[r][c]===-1&&!(r>0&&b[r-1][c]===color)&&!(r+1<SIZE&&b[r+1][c]===color)&&!(c>0&&b[r][c-1]===color)&&!(c+1<SIZE&&b[r][c+1]===color);\n   allowed[r][c]=ok;\n   if(ok&&(first?(r===CORNERS[color][0]&&c===CORNERS[color][1]):((r>0&&c>0&&b[r-1][c-1]===color)||(r>0&&c+1<SIZE&&b[r-1][c+1]===color)||(r+1<SIZE&&c>0&&b[r+1][c-1]===color)||(r+1<SIZE&&c+1<SIZE&&b[r+1][c+1]===color))))frontier.push([r,c]);\n  }\n }\n for(var p=0;p<SHAPES.length;p++)if(st.available[color][p]){\n  for(var o=0;o<ORIENTS[p].length;o++){\n   var sh=ORIENTS[p][o],seen={};\n   for(var f=0;f<frontier.length;f++)for(var a=0;a<sh.length;a++){\n    var sr=frontier[f][0]-sh[a][0],sc=frontier[f][1]-sh[a][1];\n    if(sr<0||sc<0||sr>=SIZE||sc>=SIZE)continue;\n    var key=sr*SIZE+sc;if(seen[key])continue;seen[key]=true;\n    var legal=true;\n    for(var k=0;k<sh.length;k++){var rr=sr+sh[k][0],cc=sc+sh[k][1];if(rr>=SIZE||cc>=SIZE||!allowed[rr][cc]){legal=false;break;}}\n    if(legal)return {color:color,piece:p,ori:o,row:sr,col:sc};\n   }\n  }\n }\n return null;\n}\nfunction pickColorFor(st,seat,rnd){var cols=[];for(var c=0;c<4;c++)if(st.colorOwners[c]===seat)cols.push(c);if(!cols.length)return -1;var start=Math.floor(rnd()*cols.length);for(var i=0;i<cols.length;i++){var col=cols[(start+i)%cols.length];var has=false;for(var p=0;p<SHAPES.length;p++)if(st.available[col][p]){has=true;break}if(has&&!st.colorDone[col])return col}for(var j=0;j<cols.length;j++){for(var p2=0;p2<SHAPES.length;p2++)if(st.available[cols[j]][p2])return cols[j]}return -1}\n\nconst baseBlokusGameUI = {\n  reduce(message, previous) {\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const view = match.view || match.state;\n    const click = message.event?.type === \"tap\" ? message.event.id : \"\";\n    const actor = match.acting_for_player_index;\n    const words = {...BLOKUS_WORDS, ...match.strings};\n    const t = (key,args={}) => words[key].replace(/\\{(\\w+)\\}/g,(_, name)=>args[name] ?? \"\");\n    const turn = view.currentPlayer;\n    const over = match.status === \"over\" || view.finished;\n    const active = !over && !match.replay && actor === turn &&\n      match.turn_of_player_indices?.includes(actor);\n    const name = seat => match.players?.[seat]?.name || \"Player \" + (seat + 1);\n    const scene = {pieces:[], targets:[], controls:[], labels:[]};\n    const offers = new Map();\n    const label = (id,text,y,font_size) => scene.labels.push({id,text,x:12,y,font_size});\n    const button = (id,text,move) => {\n      scene.controls.push({id,kind:\"button\",label:text});\n      if (move) offers.set(id,move);\n    };\n    const piece = (id,type,board,cell,extra = {}) => scene.pieces.push({\n      id,type,board,position:{cell:String(cell)},actions:[],...extra\n    });\n    const target = (cell,move,preview) => {\n      const id = \"to_\"+cell;\n      const aria_label = KIND === \"last_floe\" ? \"Floe \" + (cell+1) :\n        t(\"blokus_square\",{row:Math.floor(cell/SIZE)+1,col:cell%SIZE+1});\n      scene.targets.push({id,board:\"board\",position:{cell:String(cell)},label:\"•\",aria_label,\n        ...(preview ? {preview} : {})});\n      offers.set(id,move);\n    };\n    label(\"turn\",over ? (view.winners || []).map(name).join(\", \") || t(\"blokus_game_over\") :\n      active ? name(turn)+\" · \"+t(\"blokus_turn\") : t(\"blokus_wait\",{name:name(turn)}),14,24);\n    label(\"scores\",(view.scores || []).slice(0,match.players?.length).map((score,i) =>\n      name(i)+\": \"+score).join(\"  ·  \"),46,16);\n    const local = previous?.moveCount === match.move_count && previous.actor === actor\n      ? {...previous} : {moveCount:match.move_count,actor};\n    if (KIND === \"last_floe\") {\n      const legal = view.legal || {placements:[],moves:{}};\n      const sources = legal.moves || {};\n      if (active && /^penguin_\\d+$/.test(click || \"\")) {\n        const source = Number(click.slice(8));\n        if (sources[source]?.length) local.from = source;\n      }\n      label(\"phase\",view.phase === \"placement\" ? \"Place on a one-fish floe\" :\n        local.from == null ? \"Select a penguin\" : \"Select a destination\",75,17);\n      for (const tile of view.tiles) {\n        if (tile.removed) continue;\n        piece(\"tile_\"+tile.id,\"ice\",\"board\",tile.id,{text:String(tile.fish)});\n        if (tile.penguin >= 0) piece(\"penguin_\"+tile.id,\"seat\"+tile.penguin,\"board\",tile.id,{\n          text:String(tile.fish),z:2,selected:tile.id === local.from,\n          actions:active && sources[tile.id]?.length ? [\"tap\"] : []\n        });\n      }\n      if (active && view.phase === \"placement\") {\n        for (const id of legal.placements) target(id,{kind:\"place\",id});\n      } else if (active) {\n        for (const to of sources[local.from] || []) target(to,{kind:\"move\",from:local.from,to});\n        if (!Object.keys(sources).length) button(\"pass\",\"No slides left — pass\",{kind:\"pass\"});\n      }\n    } else {\n      for (const [row,line] of view.board.entries()) {\n        for (const [col,color] of line.entries()) {\n          if (color >= 0) piece(\"square_\"+row+\"_\"+col,\"seat\"+color,\"board\",row*SIZE+col);\n        }\n      }\n      if (active) {\n        const pick = /^pick_(\\d+)_(\\d+)$/.exec(click || \"\");\n        if (pick && view.colorOwners[Number(pick[1])] === turn && view.available[Number(pick[1])][Number(pick[2])]) {\n          local.color = Number(pick[1]);\n          local.piece = Number(pick[2]);\n          local.ori = 0;\n        }\n        const orientations = ORIENTS[local.piece];\n        label(\"phase\",orientations ? t(\"blokus_place\") : t(\"blokus_choose\"),75,17);\n        if (orientations) {\n          if (click === \"rotate\" || click === \"flip\") {\n            const transform = click === \"rotate\" ? rotS : flipS;\n            const next = JSON.stringify(transform(orientations[local.ori]));\n            local.ori = orientations.findIndex(shape => JSON.stringify(shape) === next);\n          }\n          button(\"rotate\",t(\"blokus_rotate\"));\n          button(\"flip\",t(\"blokus_flip\"));\n          const shape = orientations[local.ori];\n          for (const [r,c] of shape) piece(\"preview_\"+r+\"_\"+c,\"seat\"+local.color,\"tray\",r*5+c);\n          for (let row=0;row<SIZE;row++) for(let col=0;col<SIZE;col++) {\n            if (isLegal(view.board,view.available,view.colorOwners,local.color,local.piece,shape,row,col)) {\n              const preview = shape.map(([r,c]) => ({\n                position:{cell:String((row+r)*SIZE+col+c)},color:\"#90D9B3\"\n              }));\n              target(row*SIZE+col,{color:local.color,piece:local.piece,ori:local.ori,row,col},preview);\n            }\n          }\n        }\n        const colors = [\"blue\",\"gold\",\"red\",\"green\"].map(color=>t(\"blokus_\"+color));\n        view.colorOwners.forEach((owner,color) => {\n          if (owner !== turn) return;\n          view.available[color].forEach((available,index) => {\n            if (available) button(\"pick_\"+color+\"_\"+index,colors[color]+\" \"+(index+1));\n          });\n        });\n        button(\"pass\",t(\"blokus_pass\"),{pass:true});\n      }\n    }\n    const result = {scene,local_state:local};\n    if (offers.has(click)) result.make_move = offers.get(click);\n    return result;\n  }\n};\n\n\n// BLokus_MOTION_BEGIN\nconst gameUI = {\n  reduce(message, previous) {\n    const frame = baseBlokusGameUI.reduce(message, previous);\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const viewer = match.my_player_index;\n    const adjacent = message.type === \"state_changed\" &&\n      Number.isSafeInteger(previous?.motion_move_count) &&\n      Number.isSafeInteger(match.move_count) &&\n      previous.motion_move_count + 1 === match.move_count &&\n      previous.motion_viewer === viewer;\n    const old = previous?.motion_positions || {};\n    const animations = [];\n    if (adjacent) {\n      const previews = Object.entries(old).filter(([id]) => /^preview_/.test(id));\n      const placed = (frame.scene.pieces || []).filter(piece =>\n        /^square_/.test(piece.id) && !old[piece.id]);\n      placed.forEach((piece, index) => {\n        const source = previews.length ? previews[index % previews.length][1] : null;\n        animations.push({piece_id:piece.id,key:`blokus-place-${match.move_count}-${piece.id}`,\n          from:source\n            ?{board:\"tray\",position:source.position,scale:.12,opacity:0}\n            :{board:\"board\",position:piece.position,scale:.08,opacity:0},\n          duration_ms:520});\n      });\n    }\n    if (animations.length) frame.animations = animations;\n    const positions = Object.fromEntries((frame.scene.pieces || []).map(piece =>\n      [piece.id,{board:piece.board,position:{...(piece.position || {})}}]));\n    frame.local_state = {...(frame.local_state || {}),motion_move_count:match.move_count,\n      motion_viewer:viewer,motion_positions:positions};\n    return frame;\n  }\n};\n",
+    "ui_code": "const BLOKUS_WORDS = {\"server_unknown_player\": \"unknown player\", \"server_game_over\": \"game over\", \"server_not_your_turn\": \"not your turn\", \"server_bad_move\": \"bad move\", \"server_not_your_color\": \"not your color\", \"server_piece_used\": \"piece used\", \"server_bad_orientation\": \"bad orientation\", \"server_illegal_placement\": \"illegal placement\", \"blokus_game_over\": \"Game over\", \"blokus_turn\": \"Your turn\", \"blokus_wait\": \"Waiting for {name}\", \"blokus_place\": \"Tap a highlighted square to place\", \"blokus_choose\": \"Choose a piece below the board\", \"blokus_square\": \"Row {row}, column {col}\", \"blokus_rotate\": \"Rotate\", \"blokus_flip\": \"Flip\", \"blokus_pass\": \"Pass for the rest of the match\", \"blokus_blue\": \"Blue\", \"blokus_gold\": \"Gold\", \"blokus_red\": \"Red\", \"blokus_green\": \"Green\"};\nconst KIND = \"blokus\";\nvar SIZE=20;\nvar SHAPES=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,1],[0,2],[1,0],[1,1],[2,1]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[1,1],[2,1],[3,1]],[[0,0],[0,1],[0,2],[1,1],[2,1]],[[0,0],[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[2,1],[2,2]],[[0,0],[1,0],[1,1],[2,1],[2,2]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[2,0],[3,0],[2,1]],[[0,0],[0,1],[1,1],[2,1],[2,2]]];\nfunction norm(c){var mr=c[0][0],mc=c[0][1],i;for(i=1;i<c.length;i++){if(c[i][0]<mr)mr=c[i][0];if(c[i][1]<mc)mc=c[i][1]}var o=[];for(i=0;i<c.length;i++)o.push([c[i][0]-mr,c[i][1]-mc]);o.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});return o}\nfunction rotS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][1],-c[i][0]]);return norm(t)}\nfunction flipS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][0],-c[i][1]]);return norm(t)}\nfunction orisOf(s){var out=[],seen={},f,r,cur,key;for(f=0;f<2;f++){cur=f===0?norm(s):flipS(s);for(r=0;r<4;r++){key=JSON.stringify(cur);if(!seen[key]){seen[key]=1;out.push(cur)}cur=rotS(cur)}}return out}\nvar ORIENTS=[];for(var _i=0;_i<SHAPES.length;_i++)ORIENTS.push(orisOf(SHAPES[_i]));\nvar CORNERS=[[0,0],[0,SIZE-1],[SIZE-1,SIZE-1],[SIZE-1,0]];\nfunction ownersFor(n){if(n===2)return [0,1,0,1];return [0,1,2,3]}\nfunction emptyBoard(){var b=[],r,c;for(r=0;r<SIZE;r++){var row=[];for(c=0;c<SIZE;c++)row.push(-1);b.push(row)}return b}\nfunction emptyAvail(){var a=[],c,p;for(c=0;c<4;c++){var r2=[];for(p=0;p<SHAPES.length;p++)r2.push(true);a.push(r2)}return a}\nfunction inside(r,c){return r>=0&&r<SIZE&&c>=0&&c<SIZE}\nfunction colorHas(b,color){for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(b[r][c]===color)return true;return false}\nfunction isLegal(b,avail,owners,color,pi,shape,sr,sc){if(color<0||color>3||owners[color]<0)return false;if(pi<0||pi>=SHAPES.length||!avail[color][pi])return false;var cr=CORNERS[color][0],cc=CORNERS[color][1];var first=!colorHas(b,color);var touch=false,cover=false;for(var i=0;i<shape.length;i++){var r=shape[i][0]+sr,c=shape[i][1]+sc;if(!inside(r,c))return false;if(b[r][c]!==-1)return false;if(r===cr&&c===cc)cover=true;if(b[r-1]&&b[r-1][c]===color)return false;if(b[r+1]&&b[r+1][c]===color)return false;if(inside(r,c-1)&&b[r][c-1]===color)return false;if(inside(r,c+1)&&b[r][c+1]===color)return false;if(inside(r-1,c-1)&&b[r-1][c-1]===color)touch=true;if(inside(r-1,c+1)&&b[r-1][c+1]===color)touch=true;if(inside(r+1,c-1)&&b[r+1][c-1]===color)touch=true;if(inside(r+1,c+1)&&b[r+1][c+1]===color)touch=true}if(first)return cover;return touch}\nfunction colorScore(avail,last,color){if(last===undefined)last=null;var rem=0,pieces=0;for(var p=0;p<SHAPES.length;p++){if(avail[color][p]){rem+=SHAPES[p].length;pieces++}}var s=-rem;if(pieces===0){s+=15;if(last===0)s+=5}return s}\nfunction playerScores(st){var sc=[];for(var i=0;i<st.playerCount;i++)sc.push(0);for(var c=0;c<4;c++){var o=st.colorOwners[c];if(o>=0)sc[o]+=colorScore(st.available,st.lastPlayed?st.lastPlayed[c]:null,c)}return sc}\nfunction determineWinners(st){var sc=playerScores(st),best=sc[0],i;for(i=1;i<sc.length;i++)if(sc[i]>best)best=sc[i];var w=[];for(i=0;i<sc.length;i++)if(sc[i]===best)w.push(i);return {scores:sc,winners:w}}\nfunction finishState(st){st.finished=true;var r=determineWinners(st);st.scores=r.scores;st.winners=r.winners;st.winner=r.winners.length===1?r.winners[0]:null;return st}\nfunction nextOf(st,cur){for(var k=1;k<=st.playerCount;k++){var c=(cur+k)%st.playerCount;if(!st.passed[c])return c}return -1}\nfunction payoutsFor(st,ctx){var pot=ctx.pot||0;var out={};if(pot<=0)return out;var humans=[];for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].kind===\"human\")humans.push(ctx.players[i].id);if(!humans.length)return out;var sc=playerScores(st);var pIdx={};for(var j=0;j<ctx.players.length;j++)pIdx[ctx.players[j].id]=j;var best=null;for(var h=0;h<humans.length;h++){var si=pIdx[humans[h]];var s=sc[si];if(best===null||s>best)best=s}var top=[];for(var h2=0;h2<humans.length;h2++){if(sc[pIdx[humans[h2]]]===best)top.push(humans[h2])}var share=Math.floor(pot/top.length),rem=pot-share*top.length;for(var t=0;t<top.length;t++)out[top[t]]=share+(t<rem?1:0);return out}\nfunction turnFor(st,ctx){if(st.finished)return null;return [ctx.players[st.currentPlayer].id]}\nfunction availList(avail,color){var l=[];for(var p=0;p<SHAPES.length;p++)if(avail[color][p])l.push(p);return l}\nfunction sampleMove(st,color,rnd){var b=st.board,av=st.available,ow=st.colorOwners;var list=availList(av,color);if(!list.length)return null;var first=!colorHas(b,color);var cr=CORNERS[color][0],cc=CORNERS[color][1];var att,i;if(first){for(att=0;att<40;att++){var pi=list[Math.floor(rnd()*list.length)];var oo=ORIENTS[pi];var oi=Math.floor(rnd()*oo.length);var sh=oo[oi];var k=Math.floor(rnd()*sh.length);var r=cr-sh[k][0],c=cc-sh[k][1];if(isLegal(b,av,ow,color,pi,sh,r,c))return {color:color,piece:pi,ori:oi,row:r,col:c}}for(i=0;i<list.length;i++){var p2=list[i],o2=ORIENTS[p2];for(var q=0;q<o2.length;q++){var s2=o2[q];for(var a=0;a<s2.length;a++){var r2=cr-s2[a][0],c2=cc-s2[a][1];if(isLegal(b,av,ow,color,p2,s2,r2,c2))return {color:color,piece:p2,ori:q,row:r2,col:c2}}}}return null}\nvar frontier=[];var seen={};for(var rr=0;rr<SIZE;rr++){for(var cc2=0;cc2<SIZE;cc2++){if(b[rr][cc2]!==color)continue;var dd=[[-1,-1],[-1,1],[1,-1],[1,1]];for(var d=0;d<4;d++){var nr=rr+dd[d][0],nc=cc2+dd[d][1];if(!inside(nr,nc)||b[nr][nc]!==-1)continue;var kk=nr+\",\"+nc;if(!seen[kk]){seen[kk]=1;frontier.push([nr,nc])}}}}if(!frontier.length)return null;var N=frontier.length>60?60:frontier.length;for(att=0;att<N;att++){var pi2=list[Math.floor(rnd()*list.length)];var oo2=ORIENTS[pi2];var oi2=Math.floor(rnd()*oo2.length);var sh2=oo2[oi2];var tgt=frontier[Math.floor(rnd()*frontier.length)];var kk2=Math.floor(rnd()*sh2.length);var r3=tgt[0]-sh2[kk2][0],c3=tgt[1]-sh2[kk2][1];if(r3<-4||c3<-4||r3>=SIZE||c3>=SIZE)continue;if(isLegal(b,av,ow,color,pi2,sh2,r3,c3))return {color:color,piece:pi2,ori:oi2,row:r3,col:c3}}return null}\n// Every legal placement covers an available corner-touching frontier square.\n// Check each such anchor exactly; a missed random sample must never retire a seat.\nfunction findMove(st,color){\n var b=st.board,allowed=[],frontier=[],first=!colorHas(b,color);\n for(var r=0;r<SIZE;r++){\n  allowed[r]=[];\n  for(var c=0;c<SIZE;c++){\n   var ok=b[r][c]===-1&&!(r>0&&b[r-1][c]===color)&&!(r+1<SIZE&&b[r+1][c]===color)&&!(c>0&&b[r][c-1]===color)&&!(c+1<SIZE&&b[r][c+1]===color);\n   allowed[r][c]=ok;\n   if(ok&&(first?(r===CORNERS[color][0]&&c===CORNERS[color][1]):((r>0&&c>0&&b[r-1][c-1]===color)||(r>0&&c+1<SIZE&&b[r-1][c+1]===color)||(r+1<SIZE&&c>0&&b[r+1][c-1]===color)||(r+1<SIZE&&c+1<SIZE&&b[r+1][c+1]===color))))frontier.push([r,c]);\n  }\n }\n for(var p=0;p<SHAPES.length;p++)if(st.available[color][p]){\n  for(var o=0;o<ORIENTS[p].length;o++){\n   var sh=ORIENTS[p][o],seen={};\n   for(var f=0;f<frontier.length;f++)for(var a=0;a<sh.length;a++){\n    var sr=frontier[f][0]-sh[a][0],sc=frontier[f][1]-sh[a][1];\n    if(sr<0||sc<0||sr>=SIZE||sc>=SIZE)continue;\n    var key=sr*SIZE+sc;if(seen[key])continue;seen[key]=true;\n    var legal=true;\n    for(var k=0;k<sh.length;k++){var rr=sr+sh[k][0],cc=sc+sh[k][1];if(rr>=SIZE||cc>=SIZE||!allowed[rr][cc]){legal=false;break;}}\n    if(legal)return {color:color,piece:p,ori:o,row:sr,col:sc};\n   }\n  }\n }\n return null;\n}\nfunction pickColorFor(st,seat,rnd){var cols=[];for(var c=0;c<4;c++)if(st.colorOwners[c]===seat)cols.push(c);if(!cols.length)return -1;var start=Math.floor(rnd()*cols.length);for(var i=0;i<cols.length;i++){var col=cols[(start+i)%cols.length];var has=false;for(var p=0;p<SHAPES.length;p++)if(st.available[col][p]){has=true;break}if(has&&!st.colorDone[col])return col}for(var j=0;j<cols.length;j++){for(var p2=0;p2<SHAPES.length;p2++)if(st.available[cols[j]][p2])return cols[j]}return -1}\n\nconst baseBlokusGameUI = {\n  reduce(message, previous) {\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const view = match.view || match.state;\n    const click = message.event?.type === \"tap\" ? message.event.id : \"\";\n    const actor = match.acting_for_player_index;\n    const words = {...BLOKUS_WORDS, ...match.strings};\n    const t = (key,args={}) => words[key].replace(/\\{(\\w+)\\}/g,(_, name)=>args[name] ?? \"\");\n    const turn = view.currentPlayer;\n    const over = match.status === \"over\" || view.finished;\n    const active = !over && !match.replay && actor === turn &&\n      match.turn_of_player_indices?.includes(actor);\n    const name = seat => match.players?.[seat]?.name || \"Player \" + (seat + 1);\n    const scene = {pieces:[], targets:[], controls:[], labels:[]};\n    const offers = new Map();\n    const label = (id,text,y,font_size) => scene.labels.push({id,text,x:12,y,font_size});\n    const button = (id,text,move) => {\n      scene.controls.push({id,kind:\"button\",label:text});\n      if (move) offers.set(id,move);\n    };\n    const piece = (id,type,board,cell,extra = {}) => scene.pieces.push({\n      id,type,board,position:{cell:String(cell)},actions:[],...extra\n    });\n    const target = (cell,move,preview) => {\n      const id = \"to_\"+cell;\n      const aria_label = KIND === \"last_floe\" ? \"Floe \" + (cell+1) :\n        t(\"blokus_square\",{row:Math.floor(cell/SIZE)+1,col:cell%SIZE+1});\n      scene.targets.push({id,board:\"board\",position:{cell:String(cell)},label:\"•\",aria_label,\n        ...(preview ? {preview} : {})});\n      offers.set(id,move);\n    };\n    label(\"turn\",over ? (view.winners || []).map(name).join(\", \") || t(\"blokus_game_over\") :\n      active ? name(turn)+\" · \"+t(\"blokus_turn\") : t(\"blokus_wait\",{name:name(turn)}),14,24);\n    label(\"scores\",(view.scores || []).slice(0,match.players?.length).map((score,i) =>\n      name(i)+\": \"+score).join(\"  ·  \"),46,16);\n    const local = previous?.moveCount === match.move_count && previous.actor === actor\n      ? {...previous} : {moveCount:match.move_count,actor};\n    if (KIND === \"last_floe\") {\n      const legal = view.legal || {placements:[],moves:{}};\n      const sources = legal.moves || {};\n      if (active && /^penguin_\\d+$/.test(click || \"\")) {\n        const source = Number(click.slice(8));\n        if (sources[source]?.length) local.from = source;\n      }\n      label(\"phase\",view.phase === \"placement\" ? \"Place on a one-fish floe\" :\n        local.from == null ? \"Select a penguin\" : \"Select a destination\",75,17);\n      for (const tile of view.tiles) {\n        if (tile.removed) continue;\n        piece(\"tile_\"+tile.id,\"ice\",\"board\",tile.id,{text:String(tile.fish)});\n        if (tile.penguin >= 0) piece(\"penguin_\"+tile.id,\"seat\"+tile.penguin,\"board\",tile.id,{\n          text:String(tile.fish),z:2,selected:tile.id === local.from,\n          actions:active && sources[tile.id]?.length ? [\"tap\"] : []\n        });\n      }\n      if (active && view.phase === \"placement\") {\n        for (const id of legal.placements) target(id,{kind:\"place\",id});\n      } else if (active) {\n        for (const to of sources[local.from] || []) target(to,{kind:\"move\",from:local.from,to});\n        if (!Object.keys(sources).length) button(\"pass\",\"No slides left — pass\",{kind:\"pass\"});\n      }\n    } else {\n      for (const [row,line] of view.board.entries()) {\n        for (const [col,color] of line.entries()) {\n          if (color >= 0) piece(\"square_\"+row+\"_\"+col,\"seat\"+color,\"board\",row*SIZE+col);\n        }\n      }\n      if (active) {\n        const pick = /^pick_(\\d+)_(\\d+)$/.exec(click || \"\");\n        if (pick && view.colorOwners[Number(pick[1])] === turn && view.available[Number(pick[1])][Number(pick[2])]) {\n          local.color = Number(pick[1]);\n          local.piece = Number(pick[2]);\n          local.ori = 0;\n        }\n        const orientations = ORIENTS[local.piece];\n        label(\"phase\",orientations ? t(\"blokus_place\") : t(\"blokus_choose\"),75,17);\n        if (orientations) {\n          if (click === \"rotate\" || click === \"flip\") {\n            const transform = click === \"rotate\" ? rotS : flipS;\n            const next = JSON.stringify(transform(orientations[local.ori]));\n            local.ori = orientations.findIndex(shape => JSON.stringify(shape) === next);\n          }\n          button(\"rotate\",t(\"blokus_rotate\"));\n          button(\"flip\",t(\"blokus_flip\"));\n          const shape = orientations[local.ori];\n          for (const [r,c] of shape) piece(\"preview_\"+r+\"_\"+c,\"seat\"+local.color,\"tray\",r*5+c);\n          for (let row=0;row<SIZE;row++) for(let col=0;col<SIZE;col++) {\n            if (isLegal(view.board,view.available,view.colorOwners,local.color,local.piece,shape,row,col)) {\n              const preview = shape.map(([r,c]) => ({\n                position:{cell:String((row+r)*SIZE+col+c)},color:\"#90D9B3\"\n              }));\n              target(row*SIZE+col,{color:local.color,piece:local.piece,ori:local.ori,row,col},preview);\n            }\n          }\n        }\n        const colors = [\"blue\",\"gold\",\"red\",\"green\"].map(color=>t(\"blokus_\"+color));\n        view.colorOwners.forEach((owner,color) => {\n          if (owner !== turn) return;\n          view.available[color].forEach((available,index) => {\n            if (available) button(\"pick_\"+color+\"_\"+index,colors[color]+\" \"+(index+1));\n          });\n        });\n        button(\"pass\",t(\"blokus_pass\"),{pass:true});\n      }\n    }\n    const result = {scene,local_state:local};\n    if (offers.has(click)) result.make_move = offers.get(click);\n    return result;\n  }\n};\n\n\n// BLokus_MOTION_BEGIN\nconst gameUI = {\n  reduce(message, previous) {\n    const frame = baseBlokusGameUI.reduce(message, previous);\n    const match = message.type === \"ui_event\" ? message.state_changed : message;\n    const viewer = match.my_player_index;\n    const adjacent = message.type === \"state_changed\" &&\n      Number.isSafeInteger(previous?.motion_move_count) &&\n      Number.isSafeInteger(match.move_count) &&\n      previous.motion_move_count + 1 === match.move_count &&\n      previous.motion_viewer === viewer;\n    const old = previous?.motion_positions || {};\n    const animations = [];\n    if (adjacent) {\n      const previews = Object.entries(old).filter(([id]) => /^preview_/.test(id));\n      const placed = (frame.scene.pieces || []).filter(piece =>\n        /^square_/.test(piece.id) && !old[piece.id]);\n      placed.forEach((piece, index) => {\n        const source = previews.length ? previews[index % previews.length][1] : null;\n        animations.push({piece_id:piece.id,key:`blokus-place-${match.move_count}-${piece.id}`,\n          from:source\n            ?{board:\"tray\",position:source.position,scale:.12,opacity:0}\n            :{board:\"board\",position:piece.position,scale:.08,opacity:0},\n          duration_ms:520});\n      });\n    }\n    if (animations.length) frame.animations = animations;\n    const positions = Object.fromEntries((frame.scene.pieces || []).map(piece =>\n      [piece.id,{board:piece.board,position:{...(piece.position || {})}}]));\n    frame.local_state = {...(frame.local_state || {}),motion_move_count:match.move_count,\n      motion_viewer:viewer,motion_positions:positions};\n    return frame;\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}var SIZE=20;var SHAPES=[[[0,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,1]],[[0,0],[0,1],[1,1],[1,2]],[[0,1],[0,2],[1,0],[1,1],[2,1]],[[0,0],[0,1],[0,2],[0,3],[0,4]],[[0,0],[1,0],[2,0],[3,0],[3,1]],[[0,0],[0,1],[1,0],[1,1],[2,0]],[[0,0],[1,0],[1,1],[2,1],[3,1]],[[0,0],[0,1],[0,2],[1,1],[2,1]],[[0,0],[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[2,1],[2,2]],[[0,0],[1,0],[1,1],[2,1],[2,2]],[[0,1],[1,0],[1,1],[1,2],[2,1]],[[0,0],[1,0],[2,0],[3,0],[2,1]],[[0,0],[0,1],[1,1],[2,1],[2,2]]];function norm(c){var mr=c[0][0],mc=c[0][1],i;for(i=1;i<c.length;i++){if(c[i][0]<mr)mr=c[i][0];if(c[i][1]<mc)mc=c[i][1]}var o=[];for(i=0;i<c.length;i++)o.push([c[i][0]-mr,c[i][1]-mc]);o.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});return o}function rotS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][1],-c[i][0]]);return norm(t)}function flipS(c){var t=[];for(var i=0;i<c.length;i++)t.push([c[i][0],-c[i][1]]);return norm(t)}function orisOf(s){var out=[],seen={},f,r,cur,key;for(f=0;f<2;f++){cur=f===0?norm(s):flipS(s);for(r=0;r<4;r++){key=JSON.stringify(cur);if(!seen[key]){seen[key]=1;out.push(cur)}cur=rotS(cur)}}return out}var ORIENTS=[];for(var _i=0;_i<SHAPES.length;_i++)ORIENTS.push(orisOf(SHAPES[_i]));var CORNERS=[[0,0],[0,SIZE-1],[SIZE-1,SIZE-1],[SIZE-1,0]];function ownersFor(n){if(n===2)return[0,1,0,1];return[0,1,2,3]}function emptyBoard(){var b=[],r,c;for(r=0;r<SIZE;r++){var row=[];for(c=0;c<SIZE;c++)row.push(-1);b.push(row)}return b}function emptyAvail(){var a=[],c,p;for(c=0;c<4;c++){var r2=[];for(p=0;p<SHAPES.length;p++)r2.push(true);a.push(r2)}return a}function inside(r,c){return r>=0&&r<SIZE&&c>=0&&c<SIZE}function colorHas(b,color){for(var r=0;r<SIZE;r++)for(var c=0;c<SIZE;c++)if(b[r][c]===color)return true;return false}function isLegal(b,avail,owners,color,pi,shape,sr,sc){if(color<0||color>3||owners[color]<0)return false;if(pi<0||pi>=SHAPES.length||!avail[color][pi])return false;var cr=CORNERS[color][0],cc=CORNERS[color][1];var first=!colorHas(b,color);var touch=false,cover=false;for(var i=0;i<shape.length;i++){var r=shape[i][0]+sr,c=shape[i][1]+sc;if(!inside(r,c))return false;if(b[r][c]!==-1)return false;if(r===cr&&c===cc)cover=true;if(b[r-1]&&b[r-1][c]===color)return false;if(b[r+1]&&b[r+1][c]===color)return false;if(inside(r,c-1)&&b[r][c-1]===color)return false;if(inside(r,c+1)&&b[r][c+1]===color)return false;if(inside(r-1,c-1)&&b[r-1][c-1]===color)touch=true;if(inside(r-1,c+1)&&b[r-1][c+1]===color)touch=true;if(inside(r+1,c-1)&&b[r+1][c-1]===color)touch=true;if(inside(r+1,c+1)&&b[r+1][c+1]===color)touch=true}if(first)return cover;return touch}function colorScore(avail,last,color){if(last===void 0)last=null;var rem=0,pieces=0;for(var p=0;p<SHAPES.length;p++){if(avail[color][p]){rem+=SHAPES[p].length;pieces++}}var s=-rem;if(pieces===0){s+=15;if(last===0)s+=5}return s}function playerScores(st){var sc=[];for(var i=0;i<st.playerCount;i++)sc.push(0);for(var c=0;c<4;c++){var o=st.colorOwners[c];if(o>=0)sc[o]+=colorScore(st.available,st.lastPlayed?st.lastPlayed[c]:null,c)}return sc}function determineWinners(st){var sc=playerScores(st),best=sc[0],i;for(i=1;i<sc.length;i++)if(sc[i]>best)best=sc[i];var w=[];for(i=0;i<sc.length;i++)if(sc[i]===best)w.push(i);return{scores:sc,winners:w}}function finishState(st){st.finished=true;var r=determineWinners(st);st.scores=r.scores;st.winners=r.winners;st.winner=r.winners.length===1?r.winners[0]:null;return st}function nextOf(st,cur){for(var k=1;k<=st.playerCount;k++){var c=(cur+k)%st.playerCount;if(!st.passed[c])return c}return-1}function payoutsFor(st,ctx){var pot=ctx.pot||0;var out={};if(pot<=0)return out;var humans=[];for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].kind===\"human\")humans.push(ctx.players[i].id);if(!humans.length)return out;var sc=playerScores(st);var pIdx={};for(var j=0;j<ctx.players.length;j++)pIdx[ctx.players[j].id]=j;var best=null;for(var h=0;h<humans.length;h++){var si=pIdx[humans[h]];var s=sc[si];if(best===null||s>best)best=s}var top=[];for(var h2=0;h2<humans.length;h2++){if(sc[pIdx[humans[h2]]]===best)top.push(humans[h2])}var share=Math.floor(pot/top.length),rem=pot-share*top.length;for(var t=0;t<top.length;t++)out[top[t]]=share+(t<rem?1:0);return out}function turnFor(st,ctx){if(st.finished)return null;return[ctx.players[st.currentPlayer].id]}function availList(avail,color){var l=[];for(var p=0;p<SHAPES.length;p++)if(avail[color][p])l.push(p);return l}function sampleMove(st,color,rnd){var b=st.board,av=st.available,ow=st.colorOwners;var list=availList(av,color);if(!list.length)return null;var first=!colorHas(b,color);var cr=CORNERS[color][0],cc=CORNERS[color][1];var att,i;if(first){for(att=0;att<40;att++){var pi=list[Math.floor(rnd()*list.length)];var oo=ORIENTS[pi];var oi=Math.floor(rnd()*oo.length);var sh=oo[oi];var k=Math.floor(rnd()*sh.length);var r=cr-sh[k][0],c=cc-sh[k][1];if(isLegal(b,av,ow,color,pi,sh,r,c))return{color,piece:pi,ori:oi,row:r,col:c}}for(i=0;i<list.length;i++){var p2=list[i],o2=ORIENTS[p2];for(var q=0;q<o2.length;q++){var s2=o2[q];for(var a=0;a<s2.length;a++){var r2=cr-s2[a][0],c2=cc-s2[a][1];if(isLegal(b,av,ow,color,p2,s2,r2,c2))return{color,piece:p2,ori:q,row:r2,col:c2}}}}return null}var frontier=[];var seen={};for(var rr=0;rr<SIZE;rr++){for(var cc2=0;cc2<SIZE;cc2++){if(b[rr][cc2]!==color)continue;var dd=[[-1,-1],[-1,1],[1,-1],[1,1]];for(var d=0;d<4;d++){var nr=rr+dd[d][0],nc=cc2+dd[d][1];if(!inside(nr,nc)||b[nr][nc]!==-1)continue;var kk=nr+\",\"+nc;if(!seen[kk]){seen[kk]=1;frontier.push([nr,nc])}}}}if(!frontier.length)return null;var N=frontier.length>60?60:frontier.length;for(att=0;att<N;att++){var pi2=list[Math.floor(rnd()*list.length)];var oo2=ORIENTS[pi2];var oi2=Math.floor(rnd()*oo2.length);var sh2=oo2[oi2];var tgt=frontier[Math.floor(rnd()*frontier.length)];var kk2=Math.floor(rnd()*sh2.length);var r3=tgt[0]-sh2[kk2][0],c3=tgt[1]-sh2[kk2][1];if(r3<-4||c3<-4||r3>=SIZE||c3>=SIZE)continue;if(isLegal(b,av,ow,color,pi2,sh2,r3,c3))return{color,piece:pi2,ori:oi2,row:r3,col:c3}}return null}function findMove(st,color){var b=st.board,allowed=[],frontier=[],first=!colorHas(b,color);for(var r=0;r<SIZE;r++){allowed[r]=[];for(var c=0;c<SIZE;c++){var ok=b[r][c]===-1&&!(r>0&&b[r-1][c]===color)&&!(r+1<SIZE&&b[r+1][c]===color)&&!(c>0&&b[r][c-1]===color)&&!(c+1<SIZE&&b[r][c+1]===color);allowed[r][c]=ok;if(ok&&(first?r===CORNERS[color][0]&&c===CORNERS[color][1]:r>0&&c>0&&b[r-1][c-1]===color||r>0&&c+1<SIZE&&b[r-1][c+1]===color||r+1<SIZE&&c>0&&b[r+1][c-1]===color||r+1<SIZE&&c+1<SIZE&&b[r+1][c+1]===color))frontier.push([r,c])}}for(var p=0;p<SHAPES.length;p++)if(st.available[color][p]){for(var o=0;o<ORIENTS[p].length;o++){var sh=ORIENTS[p][o],seen={};for(var f=0;f<frontier.length;f++)for(var a=0;a<sh.length;a++){var sr=frontier[f][0]-sh[a][0],sc=frontier[f][1]-sh[a][1];if(sr<0||sc<0||sr>=SIZE||sc>=SIZE)continue;var key=sr*SIZE+sc;if(seen[key])continue;seen[key]=true;var legal=true;for(var k=0;k<sh.length;k++){var rr=sr+sh[k][0],cc=sc+sh[k][1];if(rr>=SIZE||cc>=SIZE||!allowed[rr][cc]){legal=false;break}}if(legal)return{color,piece:p,ori:o,row:sr,col:sc}}}}return null}function pickColorFor(st,seat,rnd){var cols=[];for(var c=0;c<4;c++)if(st.colorOwners[c]===seat)cols.push(c);if(!cols.length)return-1;var start=Math.floor(rnd()*cols.length);for(var i=0;i<cols.length;i++){var col=cols[(start+i)%cols.length];var has=false;for(var p=0;p<SHAPES.length;p++)if(st.available[col][p]){has=true;break}if(has&&!st.colorDone[col])return col}for(var j=0;j<cols.length;j++){for(var p2=0;p2<SHAPES.length;p2++)if(st.available[cols[j]][p2])return cols[j]}return-1}var game={viewFor:function(state,playerId,ctx){if(!state||!state.board)return{board:emptyBoard(),available:emptyAvail(),colorOwners:[0,1,0,1],playerCount:2,currentPlayer:0,finished:true,scores:[0,0],winners:[],winner:null};var seat=-1;if(playerId){for(var i=0;i<ctx.players.length;i++)if(ctx.players[i].id===playerId)seat=i}return{board:state.board.map(function(r){return r.slice()}),available:state.available.map(function(r){return r.slice()}),colorOwners:state.colorOwners.slice(),playerCount:state.playerCount,currentPlayer:state.currentPlayer,finished:!!state.finished,winners:state.winners?state.winners.slice():null,winner:state.winner!==void 0?state.winner:null,scores:state.scores?state.scores.slice():playerScores(state),moveNumber:state.moveNumber,seat}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(state.winners)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 520,
       "easing": "ease-out"
@@ -260,6 +260,12 @@
             "null"
           ]
         },
+        "colorDone": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "colorOwners": {
           "type": [
             "array",
@@ -278,10 +284,22 @@
             "null"
           ]
         },
+        "lastPlayed": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "moveNumber": {
           "type": [
             "null",
             "number"
+          ]
+        },
+        "passed": {
+          "type": [
+            "array",
+            "null"
           ]
         },
         "playerCount": {
@@ -294,12 +312,6 @@
           "type": [
             "array",
             "null"
-          ]
-        },
-        "seat": {
-          "type": [
-            "null",
-            "number"
           ]
         },
         "winner": {
@@ -1469,15 +1481,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 0,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -178,
             -178
-          ],
-          "moveNumber": 0,
-          "seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -2024,15 +2051,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 0,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -178,
             -178
-          ],
-          "moveNumber": 0,
-          "seat": 1
+          ]
         },
         "expected_state": {
           "board": [
@@ -3152,15 +3194,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            19,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 1,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -173,
             -178
-          ],
-          "moveNumber": 1,
-          "seat": 0
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -3707,15 +3764,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            19,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 1,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -173,
             -178
-          ],
-          "moveNumber": 1,
-          "seat": 1
+          ]
         },
         "images": [
           {
@@ -4887,15 +4959,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            13,
+            20,
+            10,
+            12
+          ],
+          "moveNumber": 10,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -153,
             -153
-          ],
-          "moveNumber": 10,
-          "seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -5442,15 +5529,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            13,
+            20,
+            10,
+            12
+          ],
+          "moveNumber": 10,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -153,
             -153
-          ],
-          "moveNumber": 10,
-          "seat": 1
+          ]
         },
         "expected_state": {
           "board": [
@@ -6570,15 +6672,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            20,
+            20,
+            10,
+            12
+          ],
+          "moveNumber": 11,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -148,
             -153
-          ],
-          "moveNumber": 11,
-          "seat": 0
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -7125,15 +7242,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            20,
+            20,
+            10,
+            12
+          ],
+          "moveNumber": 11,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -148,
             -153
-          ],
-          "moveNumber": 11,
-          "seat": 1
+          ]
         },
         "images": [
           {
@@ -8301,15 +8433,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            true,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            9,
+            19,
+            2,
+            2
+          ],
+          "moveNumber": 62,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -48,
             -50
-          ],
-          "moveNumber": 62,
-          "seat": 1
+          ]
         },
         "view_of_other": {
           "board": [
@@ -8856,15 +9003,30 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            true,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            9,
+            19,
+            2,
+            2
+          ],
+          "moveNumber": 62,
           "finished": false,
           "winners": null,
           "winner": null,
           "scores": [
             -48,
             -50
-          ],
-          "moveNumber": 62,
-          "seat": 0
+          ]
         },
         "expected_state": {
           "board": [
@@ -9984,6 +10146,23 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            true,
+            true
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            9,
+            19,
+            2,
+            2
+          ],
+          "moveNumber": 62,
           "finished": true,
           "winners": [
             0
@@ -9992,9 +10171,7 @@
           "scores": [
             -48,
             -50
-          ],
-          "moveNumber": 62,
-          "seat": 1
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -10541,6 +10718,23 @@
           ],
           "playerCount": 2,
           "currentPlayer": 1,
+          "passed": [
+            true,
+            true
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            9,
+            19,
+            2,
+            2
+          ],
+          "moveNumber": 62,
           "finished": true,
           "winners": [
             0
@@ -10549,9 +10743,7 @@
           "scores": [
             -48,
             -50
-          ],
-          "moveNumber": 62,
-          "seat": 0
+          ]
         },
         "images": [
           {
@@ -11744,6 +11936,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 0,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -11752,9 +11963,7 @@
             -89,
             -89,
             -89
-          ],
-          "moveNumber": 0,
-          "seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -12301,6 +12510,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 0,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -12309,9 +12537,7 @@
             -89,
             -89,
             -89
-          ],
-          "moveNumber": 0,
-          "seat": 1
+          ]
         },
         "expected_state": {
           "board": [
@@ -13435,6 +13661,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 1,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            10,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 1,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -13443,9 +13688,7 @@
             -89,
             -89,
             -89
-          ],
-          "moveNumber": 1,
-          "seat": 0
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -13992,6 +14235,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 1,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            10,
+            null,
+            null,
+            null
+          ],
+          "moveNumber": 1,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -14000,9 +14262,7 @@
             -89,
             -89,
             -89
-          ],
-          "moveNumber": 1,
-          "seat": 1
+          ]
         },
         "images": [
           {
@@ -15194,6 +15454,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 2,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            12,
+            20,
+            15,
+            19
+          ],
+          "moveNumber": 10,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -15202,9 +15481,7 @@
             -74,
             -79,
             -79
-          ],
-          "moveNumber": 10,
-          "seat": 2
+          ]
         },
         "view_of_other": {
           "board": [
@@ -15751,6 +16028,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 2,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            12,
+            20,
+            15,
+            19
+          ],
+          "moveNumber": 10,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -15759,9 +16055,7 @@
             -74,
             -79,
             -79
-          ],
-          "moveNumber": 10,
-          "seat": 0
+          ]
         },
         "expected_state": {
           "board": [
@@ -16885,6 +17179,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 3,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            12,
+            20,
+            18,
+            19
+          ],
+          "moveNumber": 11,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -16893,9 +17206,7 @@
             -74,
             -74,
             -79
-          ],
-          "moveNumber": 11,
-          "seat": 2
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -17442,6 +17753,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 3,
+          "passed": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            12,
+            20,
+            18,
+            19
+          ],
+          "moveNumber": 11,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -17450,9 +17780,7 @@
             -74,
             -74,
             -79
-          ],
-          "moveNumber": 11,
-          "seat": 0
+          ]
         },
         "images": [
           {
@@ -18640,6 +18968,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            3,
+            3,
+            1,
+            6
+          ],
+          "moveNumber": 62,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -18648,9 +18995,7 @@
             -26,
             -38,
             -17
-          ],
-          "moveNumber": 62,
-          "seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -19197,6 +19542,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 0,
+          "passed": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            3,
+            3,
+            1,
+            6
+          ],
+          "moveNumber": 62,
           "finished": false,
           "winners": null,
           "winner": null,
@@ -19205,9 +19569,7 @@
             -26,
             -38,
             -17
-          ],
-          "moveNumber": 62,
-          "seat": 1
+          ]
         },
         "expected_state": {
           "board": [
@@ -20331,6 +20693,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 0,
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            3,
+            3,
+            1,
+            6
+          ],
+          "moveNumber": 62,
           "finished": true,
           "winners": [
             0
@@ -20341,9 +20722,7 @@
             -26,
             -38,
             -17
-          ],
-          "moveNumber": 62,
-          "seat": 0
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -20890,6 +21269,25 @@
           ],
           "playerCount": 4,
           "currentPlayer": 0,
+          "passed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "colorDone": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "lastPlayed": [
+            3,
+            3,
+            1,
+            6
+          ],
+          "moveNumber": 62,
           "finished": true,
           "winners": [
             0
@@ -20900,9 +21298,7 @@
             -26,
             -38,
             -17
-          ],
-          "moveNumber": 62,
-          "seat": 1
+          ]
         },
         "images": [
           {

@@ -11,6 +11,7 @@ from game_platform.agent_import import GameImport, GameUpdate
 from game_platform.declarative_ui import client_document
 from game_platform.json_file_store import read_snapshot, write_snapshot
 from game_platform.models import GameRules
+from game_platform.public_game_state import IDENTITY_VIEW
 from game_platform.tests.helpers import (
     ECHO_SERVER_CODE, TEST_DECLARATIVE_UI, TEST_GAME_SCHEMAS, TEST_GAME_SECRET,
 )
@@ -52,6 +53,7 @@ def test_public_state_requires_a_boolean(value):
 def test_public_state_import_is_exposed_by_detail_version_and_catalog(api, endpoint):
     body = payload()
     body["all_state_public"] = True
+    body["server_code"] += IDENTITY_VIEW
     created = api.client.post(endpoint, json=body)
     assert created.status_code == 201, created.text
     game = created.json()

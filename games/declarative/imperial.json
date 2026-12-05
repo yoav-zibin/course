@@ -140,10 +140,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "cash": [
-            10,
-            12
-          ],
           "bonds": [
             [
               [
@@ -198,21 +194,9 @@
               ]
             ]
           ],
-          "treasury": [
-            12,
+          "cash": [
             10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -224,21 +208,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [],
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            12,
+            10,
+            10,
+            10
+          ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -249,10 +238,6 @@
           }
         },
         "expected_view_of_other": {
-          "cash": [
-            10,
-            12
-          ],
           "bonds": [
             [
               [
@@ -307,21 +292,9 @@
               ]
             ]
           ],
-          "treasury": [
-            12,
+          "cash": [
             10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -333,100 +306,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 3
-            },
-            {
-              "action": "pass"
-            }
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            12,
+            10,
+            10,
+            10
           ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -554,10 +453,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "cash": [
-            12,
-            12
-          ],
           "bonds": [
             [
               [
@@ -612,21 +507,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            12
           ],
           "count": [
             1,
@@ -638,111 +521,28 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
+            0,
+            1,
+            2,
+            3,
             -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 3
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            12,
-            12
-          ],
           "bonds": [
             [
               [
@@ -797,21 +597,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            12
           ],
           "count": [
             1,
@@ -823,21 +611,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
+            0,
+            1,
+            2,
+            3,
             -1,
             -1,
             -1,
             -1
           ],
-          "board_options": []
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         }
       },
       {
@@ -1033,12 +826,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "cash": [
-            3,
-            12,
-            12,
-            12
-          ],
           "bonds": [
             [
               [
@@ -1145,21 +932,11 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            19
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12,
+            12,
+            12
           ],
           "count": [
             1,
@@ -1171,23 +948,26 @@
             0,
             0
           ],
+          "over": false,
+          "owner": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
           "round": 1,
           "seat": 1,
-          "over": false,
+          "treasury": [
+            10,
+            10,
+            10,
+            19
+          ],
           "winners": [],
-          "wealth": [
-            12,
-            12,
-            12,
-            12
-          ],
-          "controllers": [
-            -1,
-            -1,
-            -1,
-            0
-          ],
-          "board_options": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -1198,12 +978,6 @@
           }
         },
         "expected_view_of_other": {
-          "cash": [
-            3,
-            12,
-            12,
-            12
-          ],
           "bonds": [
             [
               [
@@ -1310,21 +1084,11 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            19
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12,
+            12,
+            12
           ],
           "count": [
             1,
@@ -1336,102 +1100,26 @@
             0,
             0
           ],
+          "over": false,
+          "owner": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
           "round": 1,
           "seat": 1,
-          "over": false,
+          "treasury": [
+            10,
+            10,
+            10,
+            19
+          ],
           "winners": [],
-          "wealth": [
-            12,
-            12,
-            12,
-            12
-          ],
-          "controllers": [
-            -1,
-            -1,
-            -1,
-            0
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "pass"
-            }
-          ],
           "last_move": {
             "seat": 0,
             "move": {
@@ -1613,12 +1301,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "cash": [
-            12,
-            12,
-            12,
-            12
-          ],
           "bonds": [
             [
               [
@@ -1725,21 +1407,11 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            12,
+            12,
+            12
           ],
           "count": [
             1,
@@ -1751,115 +1423,28 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12,
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
+            0,
+            1,
+            2,
+            3,
             -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 3
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            12,
-            12,
-            12,
-            12
-          ],
           "bonds": [
             [
               [
@@ -1966,21 +1551,11 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            12,
+            12,
+            12
           ],
           "count": [
             1,
@@ -1992,23 +1567,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12,
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
+            0,
+            1,
+            2,
+            3,
             -1,
             -1,
             -1,
             -1
           ],
-          "board_options": []
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         }
       },
       {
@@ -2135,10 +1713,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "cash": [
-            5,
-            8
-          ],
           "bonds": [
             [
               [
@@ -2193,21 +1767,9 @@
               ]
             ]
           ],
-          "treasury": [
-            12,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            5,
+            8
           ],
           "count": [
             1,
@@ -2219,21 +1781,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            20,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [],
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            12,
+            10,
+            10,
+            10
+          ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -2243,10 +1810,6 @@
           }
         },
         "expected_view_of_other": {
-          "cash": [
-            5,
-            8
-          ],
           "bonds": [
             [
               [
@@ -2301,21 +1864,9 @@
               ]
             ]
           ],
-          "treasury": [
-            12,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            5,
+            8
           ],
           "count": [
             1,
@@ -2327,75 +1878,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            20,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "pass"
-            }
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            12,
+            10,
+            10,
+            10
           ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -2521,10 +2023,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "cash": [
-            5,
-            8
-          ],
           "bonds": [
             [
               [
@@ -2579,21 +2077,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            5,
+            8
           ],
           "count": [
             1,
@@ -2605,86 +2091,28 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            20,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 6
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 7
-            },
-            {
-              "action": "build",
-              "power": 0
-            },
-            {
-              "action": "tax",
-              "power": 0
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            5,
-            8
-          ],
           "bonds": [
             [
               [
@@ -2739,21 +2167,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            5,
+            8
           ],
           "count": [
             1,
@@ -2765,21 +2181,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            20,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": []
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         }
       },
       {
@@ -2908,10 +2329,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -2966,21 +2383,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            -1,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            0,
-            -1
+            12
           ],
           "count": [
             0,
@@ -2992,21 +2397,26 @@
             1,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
+            -1,
+            1,
+            2,
+            3,
+            -1,
+            -1,
             0,
-            -1,
-            -1,
             -1
           ],
-          "board_options": [],
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -3018,10 +2428,6 @@
           }
         },
         "expected_view_of_other": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -3076,21 +2482,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            -1,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            0,
-            -1
+            12
           ],
           "count": [
             0,
@@ -3102,100 +2496,26 @@
             1,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
+            -1,
+            1,
+            2,
+            3,
+            -1,
+            -1,
             0,
-            -1,
-            -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 3
-            },
-            {
-              "action": "pass"
-            }
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
           ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -3325,10 +2645,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -3383,21 +2699,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -3409,71 +2713,28 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 6
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 7
-            },
-            {
-              "action": "build",
-              "power": 0
-            },
-            {
-              "action": "tax",
-              "power": 0
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -3528,21 +2789,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -3554,21 +2803,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": []
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         }
       },
       {
@@ -3695,10 +2949,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -3753,21 +3003,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            7,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -3779,21 +3017,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
-            -1,
-            -1,
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
             -1
           ],
-          "board_options": [],
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            7,
+            10
+          ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -3803,10 +3046,6 @@
           }
         },
         "expected_view_of_other": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -3861,21 +3100,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            7,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -3887,100 +3114,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
-            -1,
-            -1,
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 3
-            },
-            {
-              "action": "pass"
-            }
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            7,
+            10
           ],
+          "winners": [],
           "last_move": {
             "seat": 0,
             "move": {
@@ -4106,10 +3259,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -4164,21 +3313,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -4190,71 +3327,28 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
-            -1,
-            -1,
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "move",
-              "power": 2,
-              "from": 2,
-              "to": 4
-            },
-            {
-              "action": "move",
-              "power": 2,
-              "from": 2,
-              "to": 7
-            },
-            {
-              "action": "build",
-              "power": 2
-            },
-            {
-              "action": "tax",
-              "power": 2
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            3,
-            12
-          ],
           "bonds": [
             [
               [
@@ -4309,21 +3403,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
+          "cash": [
             3,
-            -1,
-            -1,
-            -1,
-            -1
+            12
           ],
           "count": [
             1,
@@ -4335,21 +3417,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 0,
           "over": false,
-          "winners": [],
-          "wealth": [
-            12,
-            12
-          ],
-          "controllers": [
-            -1,
-            -1,
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
             -1
           ],
-          "board_options": []
+          "round": 1,
+          "seat": 0,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         }
       },
       {
@@ -4470,10 +3557,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "cash": [
-            12,
-            1
-          ],
           "bonds": [
             [
               [
@@ -4528,21 +3611,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            1
           ],
           "count": [
             1,
@@ -4554,31 +3625,28 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            1
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "expected_view_of_other": {
-          "cash": [
-            12,
-            1
-          ],
           "bonds": [
             [
               [
@@ -4633,21 +3701,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            1
           ],
           "count": [
             1,
@@ -4659,21 +3715,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            1
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": []
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "images": [
           {
@@ -4796,10 +3857,6 @@
           "u2"
         ],
         "view_of_mover": {
-          "cash": [
-            12,
-            1
-          ],
           "bonds": [
             [
               [
@@ -4854,21 +3911,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            1
           ],
           "count": [
             1,
@@ -4880,31 +3925,28 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            1
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            12,
-            1
-          ],
           "bonds": [
             [
               [
@@ -4959,21 +4001,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            1
           ],
           "count": [
             1,
@@ -4985,21 +4015,26 @@
             0,
             0
           ],
-          "round": 1,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            1
-          ],
-          "controllers": [
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
             -1,
             -1,
             -1
           ],
-          "board_options": []
+          "round": 1,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         }
       },
       {
@@ -5129,10 +4164,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "cash": [
-            16,
-            25
-          ],
           "bonds": [
             [
               [
@@ -5187,21 +4218,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            16,
+            25
           ],
           "count": [
             1,
@@ -5213,23 +4232,28 @@
             0,
             0
           ],
+          "over": true,
+          "owner": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
           "round": 4,
           "seat": 1,
-          "over": true,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
           "winners": [
             1
           ],
-          "wealth": [
-            25,
-            35
-          ],
-          "controllers": [
-            1,
-            0,
-            1,
-            -1
-          ],
-          "board_options": [],
           "last_move": {
             "seat": 1,
             "move": {
@@ -5238,10 +4262,6 @@
           }
         },
         "expected_view_of_other": {
-          "cash": [
-            16,
-            25
-          ],
           "bonds": [
             [
               [
@@ -5296,21 +4316,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            16,
+            25
           ],
           "count": [
             1,
@@ -5322,23 +4330,28 @@
             0,
             0
           ],
+          "over": true,
+          "owner": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
           "round": 4,
           "seat": 1,
-          "over": true,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
           "winners": [
             1
           ],
-          "wealth": [
-            25,
-            35
-          ],
-          "controllers": [
-            1,
-            0,
-            1,
-            -1
-          ],
-          "board_options": [],
           "last_move": {
             "seat": 1,
             "move": {
@@ -5462,10 +4475,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "cash": [
-            12,
-            20
-          ],
           "bonds": [
             [
               [
@@ -5520,21 +4529,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            20
           ],
           "count": [
             1,
@@ -5546,136 +4543,28 @@
             0,
             0
           ],
-          "round": 4,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            30
-          ],
-          "controllers": [
-            1,
+          "owner": [
             0,
             1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 3
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 6
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 7
-            },
-            {
-              "action": "build",
-              "power": 0
-            },
-            {
-              "action": "tax",
-              "power": 0
-            },
-            {
-              "action": "move",
-              "power": 2,
-              "from": 2,
-              "to": 4
-            },
-            {
-              "action": "move",
-              "power": 2,
-              "from": 2,
-              "to": 7
-            },
-            {
-              "action": "build",
-              "power": 2
-            },
-            {
-              "action": "tax",
-              "power": 2
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 4,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            12,
-            20
-          ],
           "bonds": [
             [
               [
@@ -5730,21 +4619,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            12,
+            20
           ],
           "count": [
             1,
@@ -5756,21 +4633,26 @@
             0,
             0
           ],
-          "round": 4,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            30
-          ],
-          "controllers": [
-            1,
+          "owner": [
             0,
             1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
             -1
           ],
-          "board_options": []
+          "round": 4,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "expected_outcome": {
           "kind": "win",
@@ -5907,10 +4789,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "cash": [
-            18,
-            18
-          ],
           "bonds": [
             [
               [
@@ -5965,21 +4843,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            18,
+            18
           ],
           "count": [
             1,
@@ -5991,24 +4857,29 @@
             0,
             0
           ],
+          "over": true,
+          "owner": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
           "round": 4,
           "seat": 1,
-          "over": true,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
           "winners": [
             0,
             1
           ],
-          "wealth": [
-            24,
-            24
-          ],
-          "controllers": [
-            1,
-            0,
-            -1,
-            -1
-          ],
-          "board_options": [],
           "last_move": {
             "seat": 1,
             "move": {
@@ -6017,10 +4888,6 @@
           }
         },
         "expected_view_of_other": {
-          "cash": [
-            18,
-            18
-          ],
           "bonds": [
             [
               [
@@ -6075,21 +4942,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            18,
+            18
           ],
           "count": [
             1,
@@ -6101,24 +4956,29 @@
             0,
             0
           ],
+          "over": true,
+          "owner": [
+            0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
           "round": 4,
           "seat": 1,
-          "over": true,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
           "winners": [
             0,
             1
           ],
-          "wealth": [
-            24,
-            24
-          ],
-          "controllers": [
-            1,
-            0,
-            -1,
-            -1
-          ],
-          "board_options": [],
           "last_move": {
             "seat": 1,
             "move": {
@@ -6242,10 +5102,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "cash": [
-            15,
-            15
-          ],
           "bonds": [
             [
               [
@@ -6300,21 +5156,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            15,
+            15
           ],
           "count": [
             1,
@@ -6326,121 +5170,28 @@
             0,
             0
           ],
-          "round": 4,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            21
-          ],
-          "controllers": [
-            1,
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
             -1,
             -1
           ],
-          "board_options": [
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 0,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 1,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 2,
-              "bond": 3
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 0
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 1
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 2
-            },
-            {
-              "action": "buy",
-              "power": 3,
-              "bond": 3
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 6
-            },
-            {
-              "action": "move",
-              "power": 0,
-              "from": 0,
-              "to": 7
-            },
-            {
-              "action": "build",
-              "power": 0
-            },
-            {
-              "action": "tax",
-              "power": 0
-            },
-            {
-              "action": "pass"
-            }
-          ]
+          "round": 4,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "view_of_other": {
-          "cash": [
-            15,
-            15
-          ],
           "bonds": [
             [
               [
@@ -6495,21 +5246,9 @@
               ]
             ]
           ],
-          "treasury": [
-            10,
-            10,
-            10,
-            10
-          ],
-          "owner": [
-            0,
-            1,
-            2,
-            3,
-            -1,
-            -1,
-            -1,
-            -1
+          "cash": [
+            15,
+            15
           ],
           "count": [
             1,
@@ -6521,21 +5260,26 @@
             0,
             0
           ],
-          "round": 4,
-          "seat": 1,
           "over": false,
-          "winners": [],
-          "wealth": [
-            21,
-            21
-          ],
-          "controllers": [
-            1,
+          "owner": [
             0,
+            1,
+            2,
+            3,
+            -1,
+            -1,
             -1,
             -1
           ],
-          "board_options": []
+          "round": 4,
+          "seat": 1,
+          "treasury": [
+            10,
+            10,
+            10,
+            10
+          ],
+          "winners": []
         },
         "expected_outcome": {
           "kind": "draw"
@@ -6763,16 +5507,6 @@
           "minItems": 2,
           "type": "array"
         },
-        "controllers": {
-          "items": {
-            "maximum": 3,
-            "minimum": -1,
-            "type": "integer"
-          },
-          "maxItems": 4,
-          "minItems": 4,
-          "type": "array"
-        },
         "count": {
           "items": {
             "maximum": 9,
@@ -6815,15 +5549,6 @@
           "minItems": 4,
           "type": "array"
         },
-        "wealth": {
-          "items": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 4,
-          "minItems": 2,
-          "type": "array"
-        },
         "winners": {
           "items": {
             "maximum": 3,
@@ -6831,49 +5556,6 @@
             "type": "integer"
           },
           "type": "array"
-        },
-        "board_options": {
-          "type": "array",
-          "maxItems": 128,
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "action": {
-                "enum": [
-                  "buy",
-                  "move",
-                  "build",
-                  "tax",
-                  "pass"
-                ],
-                "type": "string"
-              },
-              "bond": {
-                "maximum": 3,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "from": {
-                "maximum": 7,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "power": {
-                "maximum": 3,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "to": {
-                "maximum": 7,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "action"
-            ],
-            "type": "object"
-          }
         },
         "last_move": {
           "type": "object",
@@ -6939,9 +5621,7 @@
         "round",
         "seat",
         "over",
-        "winners",
-        "wealth",
-        "controllers"
+        "winners"
       ],
       "type": "object"
     }
@@ -6968,7 +5648,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"290\" y1=\"240\" x2=\"235\" y2=\"135\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"290\" y1=\"240\" x2=\"300\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"290\" y1=\"240\" x2=\"335\" y2=\"170\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"235\" y2=\"135\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"165\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"95\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"75\" y2=\"105\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"235\" y1=\"135\" x2=\"165\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"235\" y1=\"135\" x2=\"335\" y2=\"170\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"75\" y1=\"105\" x2=\"165\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"165\" y1=\"165\" x2=\"95\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"95\" y1=\"305\" x2=\"300\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"300\" y1=\"305\" x2=\"335\" y2=\"170\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><circle cx=\"290\" cy=\"240\" r=\"16\" fill=\"#dc2626\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"284.4\" cy=\"234.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"295.6\" cy=\"234.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"110\" cy=\"230\" r=\"16\" fill=\"#2563eb\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"104.4\" cy=\"224.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"235\" cy=\"135\" r=\"16\" fill=\"#374151\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"229.4\" cy=\"129.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"240.6\" cy=\"129.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"75\" cy=\"105\" r=\"16\" fill=\"#059669\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"69.4\" cy=\"99.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"165\" cy=\"165\" r=\"16\" fill=\"#dc2626\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"159.4\" cy=\"159.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"95\" cy=\"305\" r=\"16\" fill=\"#2563eb\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"89.4\" cy=\"299.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"300\" cy=\"305\" r=\"16\" fill=\"#374151\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"294.4\" cy=\"299.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"335\" cy=\"170\" r=\"16\" fill=\"#dc2626\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"329.4\" cy=\"164.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"340.6\" cy=\"164.4\" r=\"2.56\" fill=\"#fffdf6\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Imperial for BuildPlay, 2-4 players. A heavily simplified investment\n// game after the classic Imperial board game (Mac Gerdts).\n//\n// Map: 8 regions.\n//   regions: 0 Vienna (Austria-Hungary home), 1 Paris (France home),\n//            2 Berlin (Germany home), 3 London (Britain home),\n//            4 Belgium, 5 Spain, 6 Italy, 7 Balkans (neutral).\n//   links:  0-2, 0-6, 0-7, 1-2, 1-4, 1-5, 1-3, 2-4, 2-7, 3-4, 4-5, 5-6, 6-7.\n// Powers (fixed): 0 Austria-Hungary, 1 France, 2 Germany, 3 Britain.\n// Each power starts with a treasury of $10 and one army in its home\n// region. Each player starts with $12 cash.\n// Bonds: each power issues four bonds worth $2, $4, $6 and $9; each\n// bond exists once. Buying a bond pays its value into that power's\n// treasury. A player controls a power when they hold more bond value\n// in it than any other player; ties go to the earliest seat. A power\n// with no bonds has no controller.\n//\n// Play: 4 rounds. In each round every player in seat order takes\n// exactly ONE action:\n//   buy  - buy an available bond of a power (pay its value from cash\n//          into that power's treasury).\n//   move - with a power you control, move one army to an adjacent\n//          region that is empty or holds your own armies.\n//   build - with a power you control, pay $3 from its treasury to\n//          place one army in its home region (only if the home region\n//          is empty or holds that power's armies).\n//   tax  - with a power you control, add $2 per region it occupies\n//          to its treasury.\n//   pass - take no action.\n// At the end of each round every bond pays interest from the bank:\n// $1 for a $2 bond, $2 for a $4 bond, $3 for a $6 bond, $4 for a $9\n// bond. The game ends after the 4th round. Richest player wins:\n// cash + bond values. Money left in a power's treasury does not\n// count. A tie splits the pot. All information is public; there are\n// no hidden hands.\n//\n// State: { cash: [n], bonds: [[[4] x 4] per seat] (0/1),\n//          treasury: [4], owner: [8] (-1 empty, else power),\n//          count: [8] (armies in the region), round: 1..4,\n//          seat: seat to move, over: bool, winners: [seats] }.\n\nvar REGIONS = 8;\nvar POWERS = 4;\nvar BOND_VALUES = [2, 4, 6, 9];\nvar BOND_INTEREST = [1, 2, 3, 4];\nvar HOME = [0, 1, 2, 3];\nvar ADJ = [\n  [2, 6, 7],\n  [2, 4, 5, 3],\n  [0, 1, 4, 7],\n  [1, 4],\n  [1, 2, 3, 5],\n  [1, 4, 6],\n  [0, 5, 7],\n  [0, 2, 6]\n];\nvar START_CASH = 12;\nvar START_TREASURY = 10;\nvar BUILD_COST = 3;\nvar TAX_PER_REGION = 2;\nvar ROUNDS = 4;\n\nfunction cloneState(state) {\n  return {\n    cash: state.cash.slice(),\n    bonds: state.bonds.map(function (row) {\n      return row.map(function (r) { return r.slice(); });\n    }),\n    treasury: state.treasury.slice(),\n    owner: state.owner.slice(),\n    count: state.count.slice(),\n    round: state.round,\n    seat: state.seat,\n    over: state.over,\n    winners: state.winners.slice()\n  };\n}\n\n// Total bond value a seat holds in a power.\nfunction bondValueOf(state, seat, power) {\n  var total = 0;\n  for (var b = 0; b < 4; b++) {\n    if (state.bonds[seat][power][b]) total += BOND_VALUES[b];\n  }\n  return total;\n}\n\n// Seat holding a bond certificate, or -1 when it is unowned.\nfunction bondOwner(state, power, bond) {\n  for (var s = 0; s < state.cash.length; s++) {\n    if (state.bonds[s][power][bond]) return s;\n  }\n  return -1;\n}\n\n// Seat controlling a power: most bond value, ties to the earliest\n// seat. -1 when nobody holds any bond in the power.\nfunction controllerOf(state, power) {\n  var best = 0;\n  var seat = -1;\n  for (var s = 0; s < state.cash.length; s++) {\n    var value = bondValueOf(state, s, power);\n    if (value > best) {\n      best = value;\n      seat = s;\n    }\n  }\n  return seat;\n}\n\nfunction controllersOf(state) {\n  var out = [];\n  for (var p = 0; p < POWERS; p++) out.push(controllerOf(state, p));\n  return out;\n}\n\n// Regions occupied by a power (at least one army there).\nfunction regionsOf(state, power) {\n  var n = 0;\n  for (var r = 0; r < REGIONS; r++) {\n    if (state.owner[r] === power) n++;\n  }\n  return n;\n}\n\n// Interest one seat earns from all their bonds in one round.\nfunction interestOf(bondsRow) {\n  var total = 0;\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondsRow[p][b]) total += BOND_INTEREST[b];\n    }\n  }\n  return total;\n}\n\nfunction wealthOf(state) {\n  var wealth = [];\n  for (var s = 0; s < state.cash.length; s++) {\n    var w = state.cash[s];\n    for (var p = 0; p < POWERS; p++) w += bondValueOf(state, s, p);\n    wealth.push(w);\n  }\n  return wealth;\n}\n\nfunction winnersOf(state) {\n  var wealth = wealthOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < wealth.length; i++) {\n    if (wealth[i] > best) best = wealth[i];\n  }\n  var w = [];\n  for (var j = 0; j < wealth.length; j++) {\n    if (wealth[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\n// Advance after the acting player's move: next seat in the round, or\n// pay interest and start the next round, or end the game after round 4.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  if (state.seat + 1 < n) {\n    var next = cloneState(state);\n    next.seat = state.seat + 1;\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  var cash = state.cash.slice();\n  for (var s = 0; s < n; s++) cash[s] += interestOf(state.bonds[s]);\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state);\n    end.cash = cash;\n    end.over = true;\n    end.winners = winnersOf(end);\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var nextRound = cloneState(state);\n  nextRound.cash = cash;\n  nextRound.round = state.round + 1;\n  nextRound.seat = 0;\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nfunction hasExtraKeys(move, allowed) {\n  for (var key in move) {\n    if (allowed.indexOf(key) === -1) return true;\n  }\n  return false;\n}\n\nfunction isIntIn(value, lo, hi) {\n  return Number.isInteger(value) && value >= lo && value <= hi;\n}\n\n// Every legal move for a seat (pass is always available).\nfunction legalMoves(state, seat) {\n  var moves = [];\n  var cash = state.cash[seat];\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondOwner(state, p, b) === -1 && cash >= BOND_VALUES[b]) {\n        moves.push({ action: \"buy\", power: p, bond: b });\n      }\n    }\n  }\n  for (var q = 0; q < POWERS; q++) {\n    if (controllerOf(state, q) !== seat) continue;\n    for (var f = 0; f < REGIONS; f++) {\n      if (state.owner[f] !== q || state.count[f] <= 0) continue;\n      for (var k = 0; k < ADJ[f].length; k++) {\n        var to = ADJ[f][k];\n        if (state.owner[to] === -1 || state.owner[to] === q) {\n          moves.push({ action: \"move\", power: q, from: f, to: to });\n        }\n      }\n    }\n    var home = HOME[q];\n    if (state.treasury[q] >= BUILD_COST &&\n        (state.owner[home] === -1 || state.owner[home] === q)) {\n      moves.push({ action: \"build\", power: q });\n    }\n    moves.push({ action: \"tax\", power: q });\n  }\n  moves.push({ action: \"pass\" });\n  return moves;\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var bonds = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      bonds.push([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);\n    }\n    return {\n      state: {\n        cash: cash,\n        bonds: bonds,\n        treasury: [START_TREASURY, START_TREASURY, START_TREASURY, START_TREASURY],\n        owner: [0, 1, 2, 3, -1, -1, -1, -1],\n        count: [1, 1, 1, 1, 0, 0, 0, 0],\n        round: 1,\n        seat: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (move.action === \"buy\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"bond\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) || !isIntIn(move.bond, 0, 3)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (bondOwner(state, move.power, move.bond) !== -1) {\n        throw new InvalidMove(\"that bond is not available\");\n      }\n      var price = BOND_VALUES[move.bond];\n      if (state.cash[seat] < price) throw new InvalidMove(\"you cannot afford that bond\");\n      var bought = cloneState(state);\n      bought.cash[seat] -= price;\n      bought.bonds[seat][move.power][move.bond] = 1;\n      bought.treasury[move.power] += price;\n      return advance(bought, ctx);\n    }\n\n    if (move.action === \"move\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"from\", \"to\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) ||\n          !isIntIn(move.from, 0, REGIONS - 1) || !isIntIn(move.to, 0, REGIONS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      if (state.owner[move.from] !== move.power || state.count[move.from] <= 0) {\n        throw new InvalidMove(\"there is no army of that power there\");\n      }\n      if (ADJ[move.from].indexOf(move.to) === -1) {\n        throw new InvalidMove(\"those regions are not adjacent\");\n      }\n      if (state.owner[move.to] !== -1 && state.owner[move.to] !== move.power) {\n        throw new InvalidMove(\"that region is occupied by another power\");\n      }\n      var moved = cloneState(state);\n      moved.count[move.from] -= 1;\n      if (moved.count[move.from] === 0) moved.owner[move.from] = -1;\n      if (moved.owner[move.to] === -1) {\n        moved.owner[move.to] = move.power;\n        moved.count[move.to] = 1;\n      } else {\n        moved.count[move.to] += 1;\n      }\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"build\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var home = HOME[move.power];\n      if (state.owner[home] !== -1 && state.owner[home] !== move.power) {\n        throw new InvalidMove(\"your home region is occupied by another power\");\n      }\n      if (state.treasury[move.power] < BUILD_COST) {\n        throw new InvalidMove(\"your power cannot afford an army\");\n      }\n      var built = cloneState(state);\n      built.treasury[move.power] -= BUILD_COST;\n      if (built.owner[home] === -1) {\n        built.owner[home] = move.power;\n        built.count[home] = 1;\n      } else {\n        built.count[home] += 1;\n      }\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"tax\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var taxed = cloneState(state);\n      taxed.treasury[move.power] += TAX_PER_REGION * regionsOf(state, move.power);\n      return advance(taxed, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (hasExtraKeys(move, [\"action\"])) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(cloneState(state), ctx);\n    }\n\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    // Bonds earn interest and keep their face value in the final score.\n    // Military actions change only board positions or national treasuries.\n    var best = { action: \"pass\" };\n    for (var move of legalMoves(state, seat)) {\n      if (move.action === \"buy\" && (best.action === \"pass\" ||\n          BOND_INTEREST[move.bond] > BOND_INTEREST[best.bond])) {\n        best = move;\n      }\n    }\n    return best;\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var options = legalMoves(state, seat);\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  // No hidden information in Imperial: every viewer sees the same view.\n  viewFor(state, playerId, ctx) {\n    return {\n      cash: state.cash.slice(),\n      bonds: state.bonds.map(function (row) {\n        return row.map(function (r) { return r.slice(); });\n      }),\n      treasury: state.treasury.slice(),\n      owner: state.owner.slice(),\n      count: state.count.slice(),\n      round: state.round,\n      seat: state.seat,\n      over: state.over,\n      winners: state.winners.slice(),\n      ...(state.last_move ? { last_move: state.last_move } : {}),\n      wealth: wealthOf(state),\n      controllers: controllersOf(state)\n    };\n  }\n};\n\n{\n  function available(state,seat){return legalMoves(state,seat);}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!state.over && seat===state.seat)?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    result.state.last_move = { seat: state.seat, move: { ...move } };\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Imperial for BuildPlay, 2-4 players. A heavily simplified investment\n// game after the classic Imperial board game (Mac Gerdts).\n//\n// Map: 8 regions.\n//   regions: 0 Vienna (Austria-Hungary home), 1 Paris (France home),\n//            2 Berlin (Germany home), 3 London (Britain home),\n//            4 Belgium, 5 Spain, 6 Italy, 7 Balkans (neutral).\n//   links:  0-2, 0-6, 0-7, 1-2, 1-4, 1-5, 1-3, 2-4, 2-7, 3-4, 4-5, 5-6, 6-7.\n// Powers (fixed): 0 Austria-Hungary, 1 France, 2 Germany, 3 Britain.\n// Each power starts with a treasury of $10 and one army in its home\n// region. Each player starts with $12 cash.\n// Bonds: each power issues four bonds worth $2, $4, $6 and $9; each\n// bond exists once. Buying a bond pays its value into that power's\n// treasury. A player controls a power when they hold more bond value\n// in it than any other player; ties go to the earliest seat. A power\n// with no bonds has no controller.\n//\n// Play: 4 rounds. In each round every player in seat order takes\n// exactly ONE action:\n//   buy  - buy an available bond of a power (pay its value from cash\n//          into that power's treasury).\n//   move - with a power you control, move one army to an adjacent\n//          region that is empty or holds your own armies.\n//   build - with a power you control, pay $3 from its treasury to\n//          place one army in its home region (only if the home region\n//          is empty or holds that power's armies).\n//   tax  - with a power you control, add $2 per region it occupies\n//          to its treasury.\n//   pass - take no action.\n// At the end of each round every bond pays interest from the bank:\n// $1 for a $2 bond, $2 for a $4 bond, $3 for a $6 bond, $4 for a $9\n// bond. The game ends after the 4th round. Richest player wins:\n// cash + bond values. Money left in a power's treasury does not\n// count. A tie splits the pot. All information is public; there are\n// no hidden hands.\n//\n// State: { cash: [n], bonds: [[[4] x 4] per seat] (0/1),\n//          treasury: [4], owner: [8] (-1 empty, else power),\n//          count: [8] (armies in the region), round: 1..4,\n//          seat: seat to move, over: bool, winners: [seats] }.\n\nvar REGIONS = 8;\nvar POWERS = 4;\nvar BOND_VALUES = [2, 4, 6, 9];\nvar BOND_INTEREST = [1, 2, 3, 4];\nvar HOME = [0, 1, 2, 3];\nvar ADJ = [\n  [2, 6, 7],\n  [2, 4, 5, 3],\n  [0, 1, 4, 7],\n  [1, 4],\n  [1, 2, 3, 5],\n  [1, 4, 6],\n  [0, 5, 7],\n  [0, 2, 6]\n];\nvar START_CASH = 12;\nvar START_TREASURY = 10;\nvar BUILD_COST = 3;\nvar TAX_PER_REGION = 2;\nvar ROUNDS = 4;\n\nfunction cloneState(state) {\n  return {\n    cash: state.cash.slice(),\n    bonds: state.bonds.map(function (row) {\n      return row.map(function (r) { return r.slice(); });\n    }),\n    treasury: state.treasury.slice(),\n    owner: state.owner.slice(),\n    count: state.count.slice(),\n    round: state.round,\n    seat: state.seat,\n    over: state.over,\n    winners: state.winners.slice()\n  };\n}\n\n// Total bond value a seat holds in a power.\nfunction bondValueOf(state, seat, power) {\n  var total = 0;\n  for (var b = 0; b < 4; b++) {\n    if (state.bonds[seat][power][b]) total += BOND_VALUES[b];\n  }\n  return total;\n}\n\n// Seat holding a bond certificate, or -1 when it is unowned.\nfunction bondOwner(state, power, bond) {\n  for (var s = 0; s < state.cash.length; s++) {\n    if (state.bonds[s][power][bond]) return s;\n  }\n  return -1;\n}\n\n// Seat controlling a power: most bond value, ties to the earliest\n// seat. -1 when nobody holds any bond in the power.\nfunction controllerOf(state, power) {\n  var best = 0;\n  var seat = -1;\n  for (var s = 0; s < state.cash.length; s++) {\n    var value = bondValueOf(state, s, power);\n    if (value > best) {\n      best = value;\n      seat = s;\n    }\n  }\n  return seat;\n}\n\nfunction controllersOf(state) {\n  var out = [];\n  for (var p = 0; p < POWERS; p++) out.push(controllerOf(state, p));\n  return out;\n}\n\n// Regions occupied by a power (at least one army there).\nfunction regionsOf(state, power) {\n  var n = 0;\n  for (var r = 0; r < REGIONS; r++) {\n    if (state.owner[r] === power) n++;\n  }\n  return n;\n}\n\n// Interest one seat earns from all their bonds in one round.\nfunction interestOf(bondsRow) {\n  var total = 0;\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondsRow[p][b]) total += BOND_INTEREST[b];\n    }\n  }\n  return total;\n}\n\nfunction wealthOf(state) {\n  var wealth = [];\n  for (var s = 0; s < state.cash.length; s++) {\n    var w = state.cash[s];\n    for (var p = 0; p < POWERS; p++) w += bondValueOf(state, s, p);\n    wealth.push(w);\n  }\n  return wealth;\n}\n\nfunction winnersOf(state) {\n  var wealth = wealthOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < wealth.length; i++) {\n    if (wealth[i] > best) best = wealth[i];\n  }\n  var w = [];\n  for (var j = 0; j < wealth.length; j++) {\n    if (wealth[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\n// Advance after the acting player's move: next seat in the round, or\n// pay interest and start the next round, or end the game after round 4.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  if (state.seat + 1 < n) {\n    var next = cloneState(state);\n    next.seat = state.seat + 1;\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  var cash = state.cash.slice();\n  for (var s = 0; s < n; s++) cash[s] += interestOf(state.bonds[s]);\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state);\n    end.cash = cash;\n    end.over = true;\n    end.winners = winnersOf(end);\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var nextRound = cloneState(state);\n  nextRound.cash = cash;\n  nextRound.round = state.round + 1;\n  nextRound.seat = 0;\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nfunction hasExtraKeys(move, allowed) {\n  for (var key in move) {\n    if (allowed.indexOf(key) === -1) return true;\n  }\n  return false;\n}\n\nfunction isIntIn(value, lo, hi) {\n  return Number.isInteger(value) && value >= lo && value <= hi;\n}\n\n// Every legal move for a seat (pass is always available).\nfunction legalMoves(state, seat) {\n  var moves = [];\n  var cash = state.cash[seat];\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondOwner(state, p, b) === -1 && cash >= BOND_VALUES[b]) {\n        moves.push({ action: \"buy\", power: p, bond: b });\n      }\n    }\n  }\n  for (var q = 0; q < POWERS; q++) {\n    if (controllerOf(state, q) !== seat) continue;\n    for (var f = 0; f < REGIONS; f++) {\n      if (state.owner[f] !== q || state.count[f] <= 0) continue;\n      for (var k = 0; k < ADJ[f].length; k++) {\n        var to = ADJ[f][k];\n        if (state.owner[to] === -1 || state.owner[to] === q) {\n          moves.push({ action: \"move\", power: q, from: f, to: to });\n        }\n      }\n    }\n    var home = HOME[q];\n    if (state.treasury[q] >= BUILD_COST &&\n        (state.owner[home] === -1 || state.owner[home] === q)) {\n      moves.push({ action: \"build\", power: q });\n    }\n    moves.push({ action: \"tax\", power: q });\n  }\n  moves.push({ action: \"pass\" });\n  return moves;\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var bonds = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      bonds.push([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);\n    }\n    return {\n      state: {\n        cash: cash,\n        bonds: bonds,\n        treasury: [START_TREASURY, START_TREASURY, START_TREASURY, START_TREASURY],\n        owner: [0, 1, 2, 3, -1, -1, -1, -1],\n        count: [1, 1, 1, 1, 0, 0, 0, 0],\n        round: 1,\n        seat: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (move.action === \"buy\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"bond\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) || !isIntIn(move.bond, 0, 3)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (bondOwner(state, move.power, move.bond) !== -1) {\n        throw new InvalidMove(\"that bond is not available\");\n      }\n      var price = BOND_VALUES[move.bond];\n      if (state.cash[seat] < price) throw new InvalidMove(\"you cannot afford that bond\");\n      var bought = cloneState(state);\n      bought.cash[seat] -= price;\n      bought.bonds[seat][move.power][move.bond] = 1;\n      bought.treasury[move.power] += price;\n      return advance(bought, ctx);\n    }\n\n    if (move.action === \"move\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"from\", \"to\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) ||\n          !isIntIn(move.from, 0, REGIONS - 1) || !isIntIn(move.to, 0, REGIONS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      if (state.owner[move.from] !== move.power || state.count[move.from] <= 0) {\n        throw new InvalidMove(\"there is no army of that power there\");\n      }\n      if (ADJ[move.from].indexOf(move.to) === -1) {\n        throw new InvalidMove(\"those regions are not adjacent\");\n      }\n      if (state.owner[move.to] !== -1 && state.owner[move.to] !== move.power) {\n        throw new InvalidMove(\"that region is occupied by another power\");\n      }\n      var moved = cloneState(state);\n      moved.count[move.from] -= 1;\n      if (moved.count[move.from] === 0) moved.owner[move.from] = -1;\n      if (moved.owner[move.to] === -1) {\n        moved.owner[move.to] = move.power;\n        moved.count[move.to] = 1;\n      } else {\n        moved.count[move.to] += 1;\n      }\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"build\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var home = HOME[move.power];\n      if (state.owner[home] !== -1 && state.owner[home] !== move.power) {\n        throw new InvalidMove(\"your home region is occupied by another power\");\n      }\n      if (state.treasury[move.power] < BUILD_COST) {\n        throw new InvalidMove(\"your power cannot afford an army\");\n      }\n      var built = cloneState(state);\n      built.treasury[move.power] -= BUILD_COST;\n      if (built.owner[home] === -1) {\n        built.owner[home] = move.power;\n        built.count[home] = 1;\n      } else {\n        built.count[home] += 1;\n      }\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"tax\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var taxed = cloneState(state);\n      taxed.treasury[move.power] += TAX_PER_REGION * regionsOf(state, move.power);\n      return advance(taxed, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (hasExtraKeys(move, [\"action\"])) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(cloneState(state), ctx);\n    }\n\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    // Bonds earn interest and keep their face value in the final score.\n    // Military actions change only board positions or national treasuries.\n    var best = { action: \"pass\" };\n    for (var move of legalMoves(state, seat)) {\n      if (move.action === \"buy\" && (best.action === \"pass\" ||\n          BOND_INTEREST[move.bond] > BOND_INTEREST[best.bond])) {\n        best = move;\n      }\n    }\n    return best;\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var options = legalMoves(state, seat);\n    return options[Math.floor(ctx.random() * options.length)];\n  }};\n\n{\n  function available(state,seat){return legalMoves(state,seat);}\n  \n  \n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    result.state.last_move = { seat: state.seat, move: { ...move } };\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "إمبريال",
@@ -7775,6 +6455,6 @@
       "last_pass": "{name} passed.",
       "time_expired": "Time expired."
     },
-    "ui_code": "const EDGES = [[0, 2], [0, 6], [0, 7], [1, 2], [1, 4], [1, 5], [1, 3], [2, 4], [2, 7], [3, 4], [4, 5], [5, 6], [6, 7]];\nconst BONDS = [2, 4, 6, 9];\nconst INTEREST = [1, 2, 3, 4];\nconst WORDS = {\"title\": \"Imperial\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"Player {seat}\", \"phase_line\": \"Round {round} of 4.\", \"buy_button\": \"Buy {power} ${value} bond\", \"build_button\": \"Build an army for {power} ($3)\", \"tax_button\": \"Tax with {power}\", \"pass_button\": \"Pass\", \"move_hint\": \"Tap one of your armies, then tap an adjacent region to move it.\", \"no_control_hint\": \"Buy bonds to control a power, then you can move its armies, build and tax.\", \"move_from\": \"Moving an army from {region}. Tap an adjacent region.\", \"power_line\": \"{power}: treasury ${treasury}, controlled by {controller}, {regions} regions\", \"power_uncontrolled\": \"{power}: treasury ${treasury}, no controller yet, {regions} regions\", \"bond_owned_by\": \"{power} ${value} bond: owned by {name}\", \"region_empty\": \"{region}: empty\", \"region_armies\": \"{region}: {count} {power} armies\", \"map_label\": \"Map of Europe\", \"powers_label\": \"Powers\", \"players_label\": \"Players\", \"wealth_line\": \"{name}: ${cash} cash, wealth ${wealth}\", \"bonds_part\": \"{power} {value}\", \"no_bonds\": \"no bonds\", \"region_vienna\": \"Vienna\", \"region_paris\": \"Paris\", \"region_berlin\": \"Berlin\", \"region_london\": \"London\", \"region_belgium\": \"Belgium\", \"region_spain\": \"Spain\", \"region_italy\": \"Italy\", \"region_balkans\": \"Balkans\", \"power_austria\": \"Austria-Hungary\", \"power_france\": \"France\", \"power_germany\": \"Germany\", \"power_britain\": \"Britain\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_move\": \"send a valid move\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_cannot_afford_that_bond\": \"you cannot afford that bond\", \"server_that_bond_is_not_available\": \"that bond is not available\", \"server_you_do_not_control_that_power\": \"you do not control that power\", \"server_those_regions_are_not_adjacent\": \"those regions are not adjacent\", \"server_there_is_no_army_of_that_power_there\": \"there is no army of that power there\", \"server_that_region_is_occupied_by_another_power\": \"that region is occupied by another power\", \"server_your_power_cannot_afford_an_army\": \"your power cannot afford an army\", \"server_your_home_region_is_occupied_by_another_power\": \"your home region is occupied by another power\", \"account\": \"Cash {cash} · Total {wealth}\", \"opening_hint\": \"Choose a power, then buy a bond.\", \"source_hint\": \"Select a highlighted army to move.\", \"destination_hint\": \"{region}: choose a green destination.\", \"source_label\": \"Select army in {region}\", \"destination_label\": \"Move army to {region}\", \"market_heading\": \"{power} · Bonds / interest\", \"uncontrolled\": \"No controller\", \"market_open\": \"Unsold\", \"build_short\": \"Build −$3\", \"tax_short\": \"Tax +${value}\", \"last_buy\": \"{name} bought a ${value} bond · {power}\", \"last_move\": \"{name} moved an army · {from} → {to}\", \"last_build\": \"{name} built an army · {power}\", \"last_tax\": \"{name} collected taxes · {power}\", \"last_pass\": \"{name} passed.\", \"time_expired\": \"Time expired.\"};\n\nconst POWERS = ['power_austria', 'power_france', 'power_germany', 'power_britain'];\nconst REGIONS = [\n  'region_vienna', 'region_paris', 'region_berlin', 'region_london',\n  'region_belgium', 'region_spain', 'region_italy', 'region_balkans',\n];\nconst POSITIONS = [\n  [281, 270], [96, 269], [283, 210], [55, 210],\n  [172, 209], [57, 334], [199, 334], [339, 334],\n];\nconst MARKS = ['◆', '●', '▲', '■'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && actor === turn;\n    const options = active ? view.board_options : [];\n    const key = state.move_count + ':' + actor;\n    const local = {key, power: previous?.power ?? 0, from: previous?.key === key ? previous.from : null};\n    const scene = {labels: [], paths: [], pieces: [], targets: []};\n    const tap = event?.type === 'tap' ? event.id : '';\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, values = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const name = seat => Array.from(state.players[seat]?.name || t('player_label', {seat: seat + 1}))\n      .slice(0, 13).join('');\n    const power = index => t(POWERS[index]);\n    const region = index => t(REGIONS[index]);\n    const dollars = value => '$' + value;\n    const moves = options.filter(move => move.action === 'move');\n    const starts = new Set(moves.map(move => move.from));\n    const powerPick = /^power_([0-3])$/.exec(tap);\n    const sourcePick = /^from_([0-7])$/.exec(tap);\n    if (powerPick) {\n      local.power = Number(powerPick[1]);\n      local.from = null;\n    }\n    if (sourcePick && starts.has(Number(sourcePick[1]))) {\n      const source = Number(sourcePick[1]);\n      local.from = local.from === source ? null : source;\n      local.power = view.owner[source];\n    }\n    if (!starts.has(local.from)) local.from = null;\n    const destinations = new Map(moves.filter(move => move.from === local.from).map(move => [move.to, move]));\n    const pending = new Map();\n\n    function label(id, text, x, y, font_size = 16, color = '#f6efdf') {\n      scene.labels.push({id, text, x, y, font_size, color});\n    }\n    function piece(id, type, x, y, text) {\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: []});\n    }\n    function target(id, x, y, width, height, aria_label, move) {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      if (move) pending.set(id, move);\n    }\n    function button(id, x, y, width, text, move) {\n      piece(id + '_face', move ? 'button' : 'button_off', x, y, text);\n      if (move) target(id, x, y, width, 42, text, move);\n    }\n\n    let status;\n    if (view.over) {\n      status = view.winners.length === 1 ? t('wins', {name: name(view.winners[0])}) : t('tie');\n    } else if (state.status === 'over') {\n      status = t(state.end_reason === 'timed_out' ? 'time_expired' : 'over');\n    } else {\n      status = t(active ? 'your_move' : 'waiting_for', {name: name(turn), names: name(turn)});\n    }\n    label('status', status, 14, 10, 21, '#ffda91');\n    label('round', t('phase_line', {round: view.round}), 14, 38);\n    if (view.last_move) {\n      const {seat, move} = view.last_move;\n      const details = {name: name(seat)};\n      if (move.power != null) details.power = power(move.power);\n      if (move.action === 'buy') details.value = BONDS[move.bond];\n      if (move.action === 'move') {\n        details.from = region(move.from);\n        details.to = region(move.to);\n      }\n      label('last_action', t('last_' + move.action, details), 14, 62, 15);\n    } else if (active) {\n      label('start', t('opening_hint'), 14, 62, 15);\n    }\n    view.wealth.forEach((wealth, seat) => {\n      const x = 14 + (seat % 2) * 194;\n      const y = 91 + Math.floor(seat / 2) * 41;\n      const color = view.over ? view.winners.includes(seat) : state.status === 'ongoing' && seat === turn;\n      label('seat_' + seat, (color ? '▸ ' : '') + name(seat), x, y, 16, color ? '#ffda91' : '#f6efdf');\n      label('wealth_' + seat, t('account', {cash: dollars(view.cash[seat]), wealth: dollars(wealth)}), x, y + 19, 14);\n    });\n\n    for (const [a, b] of EDGES) {\n      const highlight = a === local.from && destinations.has(b) || b === local.from && destinations.has(a);\n      scene.paths.push({id: 'route_' + a + '_' + b,\n        points: [a, b].map(i => ({x: POSITIONS[i][0], y: POSITIONS[i][1]})),\n        width: highlight ? 5 : 2, color: highlight ? '#8ee2b7' : '#80968e'});\n    }\n    for (const [index, [x, y]] of POSITIONS.entries()) {\n      const owner = view.owner[index];\n      const move = destinations.get(index);\n      const source = starts.has(index);\n      const type = index === local.from ? 'chosen' : move ? 'destination' : source ? 'source' : 'region';\n      piece('city_' + index, type, x, y, region(index));\n      if (owner >= 0) piece('army_' + index, 'army_' + owner, x, y + 25, MARKS[owner] + ' ' + view.count[index]);\n      if (move) {\n        target('to_' + index, x, y, 90, 42, t('destination_label', {region: region(index)}), move);\n      } else if (source) {\n        target('from_' + index, x, y, 90, 42, t('source_label', {region: region(index)}));\n      }\n    }\n    if (active && local.from != null) {\n      label('map_hint', t('destination_hint', {region: region(local.from)}), 14, 374, 15);\n    } else if (active && starts.size) {\n      label('map_hint', t('source_hint'), 14, 374, 15);\n    }\n\n    for (const [index, translation] of POWERS.entries()) {\n      const x = 103 + (index % 2) * 194;\n      const y = 422 + Math.floor(index / 2) * 55;\n      const controller = view.controllers[index];\n      const heading = MARKS[index] + ' ' + t(translation);\n      piece('power_card_' + index, local.power === index ? 'power_chosen' : 'power_card', x, y);\n      label('power_title_' + index, heading, x - 83, y - 19, 15);\n      label('power_details_' + index, dollars(view.treasury[index]) + ' · ' +\n        (controller >= 0 ? name(controller) : t('uncontrolled')), x - 83, y + 2, 14);\n      target('power_' + index, x, y, 182, 49, heading);\n    }\n    const selected = local.power;\n    label('market', t('market_heading', {power: power(selected)}), 14, 508, 17);\n    for (const [bond, price] of BONDS.entries()) {\n      const move = options.find(option => option.action === 'buy' && option.power === selected && option.bond === bond);\n      const owner = view.bonds.findIndex(holdings => holdings[selected][bond]);\n      const x = 55 + bond * 96;\n      piece('bond_' + bond, move ? 'bond' : 'bond_off', x, 552);\n      label('bond_value_' + bond, dollars(price) + ' · +' + dollars(INTEREST[bond]), x - 38, 535, 15,\n        move ? '#132821' : '#f6efdf');\n      label('bond_owner_' + bond, owner >= 0 ? name(owner) : t('market_open'),\n        x - 38, 554, 12, move ? '#132821' : '#f6efdf');\n      if (move) target('buy_' + selected + '_' + bond, x, 552, 88, 42,\n        t('buy_button', {power: power(selected), value: price}), move);\n    }\n    if (active) {\n      const build = options.find(move => move.action === 'build' && move.power === selected);\n      const tax = options.find(move => move.action === 'tax' && move.power === selected);\n      const taxValue = view.owner.filter(owner => owner === selected).length * 2;\n      button('build_' + selected, 69, 609, 116, t('build_short'), build);\n      button('tax_' + selected, 200, 609, 116, t('tax_short', {value: taxValue}), tax);\n      button('pass', 331, 609, 116, t('pass_button'), options.find(move => move.action === 'pass'));\n    }\n    const move = pending.get(tap);\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const EDGES = [[0, 2], [0, 6], [0, 7], [1, 2], [1, 4], [1, 5], [1, 3], [2, 4], [2, 7], [3, 4], [4, 5], [5, 6], [6, 7]];\nconst BONDS = [2, 4, 6, 9];\nconst INTEREST = [1, 2, 3, 4];\nconst WORDS = {\"title\": \"Imperial\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"Player {seat}\", \"phase_line\": \"Round {round} of 4.\", \"buy_button\": \"Buy {power} ${value} bond\", \"build_button\": \"Build an army for {power} ($3)\", \"tax_button\": \"Tax with {power}\", \"pass_button\": \"Pass\", \"move_hint\": \"Tap one of your armies, then tap an adjacent region to move it.\", \"no_control_hint\": \"Buy bonds to control a power, then you can move its armies, build and tax.\", \"move_from\": \"Moving an army from {region}. Tap an adjacent region.\", \"power_line\": \"{power}: treasury ${treasury}, controlled by {controller}, {regions} regions\", \"power_uncontrolled\": \"{power}: treasury ${treasury}, no controller yet, {regions} regions\", \"bond_owned_by\": \"{power} ${value} bond: owned by {name}\", \"region_empty\": \"{region}: empty\", \"region_armies\": \"{region}: {count} {power} armies\", \"map_label\": \"Map of Europe\", \"powers_label\": \"Powers\", \"players_label\": \"Players\", \"wealth_line\": \"{name}: ${cash} cash, wealth ${wealth}\", \"bonds_part\": \"{power} {value}\", \"no_bonds\": \"no bonds\", \"region_vienna\": \"Vienna\", \"region_paris\": \"Paris\", \"region_berlin\": \"Berlin\", \"region_london\": \"London\", \"region_belgium\": \"Belgium\", \"region_spain\": \"Spain\", \"region_italy\": \"Italy\", \"region_balkans\": \"Balkans\", \"power_austria\": \"Austria-Hungary\", \"power_france\": \"France\", \"power_germany\": \"Germany\", \"power_britain\": \"Britain\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_move\": \"send a valid move\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_cannot_afford_that_bond\": \"you cannot afford that bond\", \"server_that_bond_is_not_available\": \"that bond is not available\", \"server_you_do_not_control_that_power\": \"you do not control that power\", \"server_those_regions_are_not_adjacent\": \"those regions are not adjacent\", \"server_there_is_no_army_of_that_power_there\": \"there is no army of that power there\", \"server_that_region_is_occupied_by_another_power\": \"that region is occupied by another power\", \"server_your_power_cannot_afford_an_army\": \"your power cannot afford an army\", \"server_your_home_region_is_occupied_by_another_power\": \"your home region is occupied by another power\", \"account\": \"Cash {cash} · Total {wealth}\", \"opening_hint\": \"Choose a power, then buy a bond.\", \"source_hint\": \"Select a highlighted army to move.\", \"destination_hint\": \"{region}: choose a green destination.\", \"source_label\": \"Select army in {region}\", \"destination_label\": \"Move army to {region}\", \"market_heading\": \"{power} · Bonds / interest\", \"uncontrolled\": \"No controller\", \"market_open\": \"Unsold\", \"build_short\": \"Build −$3\", \"tax_short\": \"Tax +${value}\", \"last_buy\": \"{name} bought a ${value} bond · {power}\", \"last_move\": \"{name} moved an army · {from} → {to}\", \"last_build\": \"{name} built an army · {power}\", \"last_tax\": \"{name} collected taxes · {power}\", \"last_pass\": \"{name} passed.\", \"time_expired\": \"Time expired.\"};\n\nconst POWERS = ['power_austria', 'power_france', 'power_germany', 'power_britain'];\nconst REGIONS = [\n  'region_vienna', 'region_paris', 'region_berlin', 'region_london',\n  'region_belgium', 'region_spain', 'region_italy', 'region_balkans',\n];\nconst POSITIONS = [\n  [281, 270], [96, 269], [283, 210], [55, 210],\n  [172, 209], [57, 334], [199, 334], [339, 334],\n];\nconst MARKS = ['◆', '●', '▲', '■'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && actor === turn;\n    const options = active ? view.board_options : [];\n    const key = state.move_count + ':' + actor;\n    const local = {key, power: previous?.power ?? 0, from: previous?.key === key ? previous.from : null};\n    const scene = {labels: [], paths: [], pieces: [], targets: []};\n    const tap = event?.type === 'tap' ? event.id : '';\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, values = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const name = seat => Array.from(state.players[seat]?.name || t('player_label', {seat: seat + 1}))\n      .slice(0, 13).join('');\n    const power = index => t(POWERS[index]);\n    const region = index => t(REGIONS[index]);\n    const dollars = value => '$' + value;\n    const moves = options.filter(move => move.action === 'move');\n    const starts = new Set(moves.map(move => move.from));\n    const powerPick = /^power_([0-3])$/.exec(tap);\n    const sourcePick = /^from_([0-7])$/.exec(tap);\n    if (powerPick) {\n      local.power = Number(powerPick[1]);\n      local.from = null;\n    }\n    if (sourcePick && starts.has(Number(sourcePick[1]))) {\n      const source = Number(sourcePick[1]);\n      local.from = local.from === source ? null : source;\n      local.power = view.owner[source];\n    }\n    if (!starts.has(local.from)) local.from = null;\n    const destinations = new Map(moves.filter(move => move.from === local.from).map(move => [move.to, move]));\n    const pending = new Map();\n\n    function label(id, text, x, y, font_size = 16, color = '#f6efdf') {\n      scene.labels.push({id, text, x, y, font_size, color});\n    }\n    function piece(id, type, x, y, text) {\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: []});\n    }\n    function target(id, x, y, width, height, aria_label, move) {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      if (move) pending.set(id, move);\n    }\n    function button(id, x, y, width, text, move) {\n      piece(id + '_face', move ? 'button' : 'button_off', x, y, text);\n      if (move) target(id, x, y, width, 42, text, move);\n    }\n\n    let status;\n    if (view.over) {\n      status = view.winners.length === 1 ? t('wins', {name: name(view.winners[0])}) : t('tie');\n    } else if (state.status === 'over') {\n      status = t(state.end_reason === 'timed_out' ? 'time_expired' : 'over');\n    } else {\n      status = t(active ? 'your_move' : 'waiting_for', {name: name(turn), names: name(turn)});\n    }\n    label('status', status, 14, 10, 21, '#ffda91');\n    label('round', t('phase_line', {round: view.round}), 14, 38);\n    if (view.last_move) {\n      const {seat, move} = view.last_move;\n      const details = {name: name(seat)};\n      if (move.power != null) details.power = power(move.power);\n      if (move.action === 'buy') details.value = BONDS[move.bond];\n      if (move.action === 'move') {\n        details.from = region(move.from);\n        details.to = region(move.to);\n      }\n      label('last_action', t('last_' + move.action, details), 14, 62, 15);\n    } else if (active) {\n      label('start', t('opening_hint'), 14, 62, 15);\n    }\n    view.wealth.forEach((wealth, seat) => {\n      const x = 14 + (seat % 2) * 194;\n      const y = 91 + Math.floor(seat / 2) * 41;\n      const color = view.over ? view.winners.includes(seat) : state.status === 'ongoing' && seat === turn;\n      label('seat_' + seat, (color ? '▸ ' : '') + name(seat), x, y, 16, color ? '#ffda91' : '#f6efdf');\n      label('wealth_' + seat, t('account', {cash: dollars(view.cash[seat]), wealth: dollars(wealth)}), x, y + 19, 14);\n    });\n\n    for (const [a, b] of EDGES) {\n      const highlight = a === local.from && destinations.has(b) || b === local.from && destinations.has(a);\n      scene.paths.push({id: 'route_' + a + '_' + b,\n        points: [a, b].map(i => ({x: POSITIONS[i][0], y: POSITIONS[i][1]})),\n        width: highlight ? 5 : 2, color: highlight ? '#8ee2b7' : '#80968e'});\n    }\n    for (const [index, [x, y]] of POSITIONS.entries()) {\n      const owner = view.owner[index];\n      const move = destinations.get(index);\n      const source = starts.has(index);\n      const type = index === local.from ? 'chosen' : move ? 'destination' : source ? 'source' : 'region';\n      piece('city_' + index, type, x, y, region(index));\n      if (owner >= 0) piece('army_' + index, 'army_' + owner, x, y + 25, MARKS[owner] + ' ' + view.count[index]);\n      if (move) {\n        target('to_' + index, x, y, 90, 42, t('destination_label', {region: region(index)}), move);\n      } else if (source) {\n        target('from_' + index, x, y, 90, 42, t('source_label', {region: region(index)}));\n      }\n    }\n    if (active && local.from != null) {\n      label('map_hint', t('destination_hint', {region: region(local.from)}), 14, 374, 15);\n    } else if (active && starts.size) {\n      label('map_hint', t('source_hint'), 14, 374, 15);\n    }\n\n    for (const [index, translation] of POWERS.entries()) {\n      const x = 103 + (index % 2) * 194;\n      const y = 422 + Math.floor(index / 2) * 55;\n      const controller = view.controllers[index];\n      const heading = MARKS[index] + ' ' + t(translation);\n      piece('power_card_' + index, local.power === index ? 'power_chosen' : 'power_card', x, y);\n      label('power_title_' + index, heading, x - 83, y - 19, 15);\n      label('power_details_' + index, dollars(view.treasury[index]) + ' · ' +\n        (controller >= 0 ? name(controller) : t('uncontrolled')), x - 83, y + 2, 14);\n      target('power_' + index, x, y, 182, 49, heading);\n    }\n    const selected = local.power;\n    label('market', t('market_heading', {power: power(selected)}), 14, 508, 17);\n    for (const [bond, price] of BONDS.entries()) {\n      const move = options.find(option => option.action === 'buy' && option.power === selected && option.bond === bond);\n      const owner = view.bonds.findIndex(holdings => holdings[selected][bond]);\n      const x = 55 + bond * 96;\n      piece('bond_' + bond, move ? 'bond' : 'bond_off', x, 552);\n      label('bond_value_' + bond, dollars(price) + ' · +' + dollars(INTEREST[bond]), x - 38, 535, 15,\n        move ? '#132821' : '#f6efdf');\n      label('bond_owner_' + bond, owner >= 0 ? name(owner) : t('market_open'),\n        x - 38, 554, 12, move ? '#132821' : '#f6efdf');\n      if (move) target('buy_' + selected + '_' + bond, x, 552, 88, 42,\n        t('buy_button', {power: power(selected), value: price}), move);\n    }\n    if (active) {\n      const build = options.find(move => move.action === 'build' && move.power === selected);\n      const tax = options.find(move => move.action === 'tax' && move.power === selected);\n      const taxValue = view.owner.filter(owner => owner === selected).length * 2;\n      button('build_' + selected, 69, 609, 116, t('build_short'), build);\n      button('tax_' + selected, 200, 609, 116, t('tax_short', {value: taxValue}), tax);\n      button('pass', 331, 609, 116, t('pass_button'), options.find(move => move.action === 'pass'));\n    }\n    const move = pending.get(tap);\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";var REGIONS=8;var POWERS=4;var BOND_VALUES=[2,4,6,9];var BOND_INTEREST=[1,2,3,4];var HOME=[0,1,2,3];var ADJ=[[2,6,7],[2,4,5,3],[0,1,4,7],[1,4],[1,2,3,5],[1,4,6],[0,5,7],[0,2,6]];var START_CASH=12;var START_TREASURY=10;var BUILD_COST=3;var TAX_PER_REGION=2;var ROUNDS=4;function cloneState(state){return{cash:state.cash.slice(),bonds:state.bonds.map(function(row){return row.map(function(r){return r.slice()})}),treasury:state.treasury.slice(),owner:state.owner.slice(),count:state.count.slice(),round:state.round,seat:state.seat,over:state.over,winners:state.winners.slice()}}function bondValueOf(state,seat,power){var total=0;for(var b=0;b<4;b++){if(state.bonds[seat][power][b])total+=BOND_VALUES[b]}return total}function bondOwner(state,power,bond){for(var s=0;s<state.cash.length;s++){if(state.bonds[s][power][bond])return s}return-1}function controllerOf(state,power){var best=0;var seat=-1;for(var s=0;s<state.cash.length;s++){var value=bondValueOf(state,s,power);if(value>best){best=value;seat=s}}return seat}function controllersOf(state){var out=[];for(var p=0;p<POWERS;p++)out.push(controllerOf(state,p));return out}function regionsOf(state,power){var n=0;for(var r=0;r<REGIONS;r++){if(state.owner[r]===power)n++}return n}function interestOf(bondsRow){var total=0;for(var p=0;p<POWERS;p++){for(var b=0;b<4;b++){if(bondsRow[p][b])total+=BOND_INTEREST[b]}}return total}function wealthOf(state){var wealth=[];for(var s=0;s<state.cash.length;s++){var w=state.cash[s];for(var p=0;p<POWERS;p++)w+=bondValueOf(state,s,p);wealth.push(w)}return wealth}function winnersOf(state){var wealth=wealthOf(state);var best=-Infinity;for(var i=0;i<wealth.length;i++){if(wealth[i]>best)best=wealth[i]}var w=[];for(var j=0;j<wealth.length;j++){if(wealth[j]===best)w.push(j)}return w}function endPayouts(state,ctx){var humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};var winners=winnersOf(state);var humanWinners=[];for(var i=0;i<winners.length;i++){if(ctx.players[winners[i]]&&ctx.players[winners[i]].kind===\"human\"){humanWinners.push(ctx.players[winners[i]])}}var recipients=humanWinners.length>0?humanWinners:humans;var payouts={};for(var h=0;h<humans.length;h++)payouts[humans[h].id]=0;var share=Math.floor(ctx.pot/recipients.length);for(var r=0;r<recipients.length;r++){payouts[recipients[r].id]=share+(r<ctx.pot-share*recipients.length?1:0)}return payouts}function advance(state,ctx){var n=ctx.players.length;if(state.seat+1<n){var next=cloneState(state);next.seat=state.seat+1;return{state:next,turn:[ctx.players[next.seat].id]}}var cash=state.cash.slice();for(var s=0;s<n;s++)cash[s]+=interestOf(state.bonds[s]);if(state.round>=ROUNDS){var end=cloneState(state);end.cash=cash;end.over=true;end.winners=winnersOf(end);return{state:end,turn:null,payouts:endPayouts(end,ctx)}}var nextRound=cloneState(state);nextRound.cash=cash;nextRound.round=state.round+1;nextRound.seat=0;return{state:nextRound,turn:[ctx.players[0].id]}}function hasExtraKeys(move,allowed){for(var key in move){if(allowed.indexOf(key)===-1)return true}return false}function isIntIn(value,lo,hi){return Number.isInteger(value)&&value>=lo&&value<=hi}function legalMoves(state,seat){var moves=[];var cash=state.cash[seat];for(var p=0;p<POWERS;p++){for(var b=0;b<4;b++){if(bondOwner(state,p,b)===-1&&cash>=BOND_VALUES[b]){moves.push({action:\"buy\",power:p,bond:b})}}}for(var q=0;q<POWERS;q++){if(controllerOf(state,q)!==seat)continue;for(var f=0;f<REGIONS;f++){if(state.owner[f]!==q||state.count[f]<=0)continue;for(var k=0;k<ADJ[f].length;k++){var to=ADJ[f][k];if(state.owner[to]===-1||state.owner[to]===q){moves.push({action:\"move\",power:q,from:f,to})}}}var home=HOME[q];if(state.treasury[q]>=BUILD_COST&&(state.owner[home]===-1||state.owner[home]===q)){moves.push({action:\"build\",power:q})}moves.push({action:\"tax\",power:q})}moves.push({action:\"pass\"});return moves}const game={viewFor(state,playerId,ctx){return{cash:state.cash.slice(),bonds:state.bonds.map(function(row){return row.map(function(r){return r.slice()})}),treasury:state.treasury.slice(),owner:state.owner.slice(),count:state.count.slice(),round:state.round,seat:state.seat,over:state.over,winners:state.winners.slice(),...state.last_move?{last_move:state.last_move}:{},wealth:wealthOf(state),controllers:controllersOf(state)}}};{let available2=function(state,seat){return legalMoves(state,seat)};var available=available2;const viewFor=game.viewFor;game.viewFor=function(state,id,ctx){const view=viewFor.call(this,state,id,ctx);const seat=ctx.players.findIndex(p=>p.id===id);return{...view,board_options:seat>=0&&(!state.over&&seat===state.seat)?available2(state,seat):[]}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(winnersOf(state))};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   }
 }

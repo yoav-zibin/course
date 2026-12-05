@@ -102,6 +102,29 @@
             500,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               1,
@@ -122,67 +145,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [],
-          "over": false,
           "winners": [],
-          "wealth": [
-            600,
-            600
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "buy",
             "company": 0,
@@ -195,6 +158,29 @@
             500,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               1,
@@ -215,67 +201,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [],
-          "over": false,
           "winners": [],
-          "wealth": [
-            600,
-            600
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "buy",
             "company": 0,
@@ -364,6 +290,29 @@
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -384,74 +333,36 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            600,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -472,68 +383,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            600,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         }
       },
       {
@@ -636,6 +486,29 @@
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               0,
@@ -662,68 +535,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [],
-          "over": false,
           "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "pass",
             "seat": 0
@@ -735,6 +547,29 @@
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               0,
@@ -761,68 +596,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [],
-          "over": false,
           "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "pass",
             "seat": 0
@@ -916,6 +690,29 @@
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -942,69 +739,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
@@ -1012,6 +747,29 @@
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -1038,69 +796,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         }
       },
       {
@@ -1209,6 +905,33 @@
             510,
             520
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0,
+            1,
+            2
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               1,
@@ -1235,96 +958,7 @@
             300,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [
-            0,
-            1,
-            2
-          ],
-          "over": false,
           "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            0,
-            1,
-            2,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 0
-            },
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "buy",
             "company": 2,
@@ -1338,6 +972,33 @@
             510,
             520
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0,
+            1,
+            2
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               1,
@@ -1364,96 +1025,7 @@
             300,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [
-            0,
-            1,
-            2
-          ],
-          "over": false,
           "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            0,
-            1,
-            2,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 0
-            },
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "buy",
             "company": 2,
@@ -1550,6 +1122,29 @@
             510,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 2,
           "shares": [
             [
               1,
@@ -1576,69 +1171,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 2,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
@@ -1646,6 +1179,29 @@
             510,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 2,
           "shares": [
             [
               1,
@@ -1672,69 +1228,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 2,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            600,
-            600,
-            600
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "buy",
-              "company": 0
-            },
-            {
-              "action": "buy",
-              "company": 1
-            },
-            {
-              "action": "buy",
-              "company": 2
-            },
-            {
-              "action": "buy",
-              "company": 3
-            },
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         }
       },
       {
@@ -1827,6 +1321,31 @@
             620,
             610
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               2,
@@ -1847,89 +1366,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [
-            1
-          ],
-          "over": false,
           "winners": [],
-          "wealth": [
-            820,
-            800
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "lay",
             "link": 0,
@@ -1943,6 +1380,31 @@
             620,
             610
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               2,
@@ -1963,89 +1425,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [
-            1
-          ],
-          "over": false,
           "winners": [],
-          "wealth": [
-            820,
-            800
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "lay",
             "link": 0,
@@ -2138,6 +1518,32 @@
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0,
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -2158,101 +1564,39 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [
-            0,
-            1
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            800,
-            790
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 0
-            },
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
             600,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0,
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -2273,95 +1617,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [
-            0,
-            1
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            800,
-            790
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 0
-            },
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         }
       },
       {
@@ -2453,6 +1709,31 @@
             630,
             615
           ],
+          "links": [
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               2,
@@ -2473,85 +1754,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [
-            1
-          ],
-          "over": false,
           "winners": [],
-          "wealth": [
-            830,
-            805
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            15,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "run",
             "seat": 0,
@@ -2564,6 +1767,31 @@
             630,
             615
           ],
+          "links": [
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 1,
           "shares": [
             [
               2,
@@ -2584,85 +1812,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 1,
-          "opQueue": [
-            1
-          ],
-          "over": false,
           "winners": [],
-          "wealth": [
-            830,
-            805
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 3
-            },
-            {
-              "action": "lay",
-              "link": 4
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 6
-            },
-            {
-              "action": "lay",
-              "link": 7
-            },
-            {
-              "action": "lay",
-              "link": 8
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            15,
-            0,
-            0,
-            0
-          ],
           "lastMove": {
             "action": "run",
             "seat": 0,
@@ -2753,6 +1903,32 @@
             600,
             600
           ],
+          "links": [
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0,
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -2773,73 +1949,39 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [
-            0,
-            1
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            800,
-            790
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            15,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
             600,
             600
           ],
+          "links": [
+            0,
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0,
+            1
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -2860,67 +2002,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [
-            0,
-            1
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            800,
-            790
-          ],
-          "presidents": [
-            0,
-            1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 2
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            15,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         }
       },
       {
@@ -3014,6 +2096,29 @@
             730,
             660
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": true,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               3,
@@ -3034,47 +2139,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [],
-          "over": true,
           "winners": [
-            0
-          ],
-          "wealth": [
-            1030,
-            760
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [],
-          "dividends": [
-            10,
-            0,
-            0,
             0
           ],
           "lastMove": {
@@ -3089,6 +2154,29 @@
             730,
             660
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": true,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               3,
@@ -3109,47 +2197,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [],
-          "over": true,
           "winners": [
-            0
-          ],
-          "wealth": [
-            1030,
-            760
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [],
-          "dividends": [
-            10,
-            0,
-            0,
             0
           ],
           "lastMove": {
@@ -3241,6 +2289,31 @@
             700,
             650
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               3,
@@ -3261,72 +2334,38 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [
-            0
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            1000,
-            750
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
             700,
             650
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               3,
@@ -3347,66 +2386,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [
-            0
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            1000,
-            750
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "expected_outcome": {
           "kind": "win",
@@ -3507,6 +2487,29 @@
             720,
             720
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": true,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -3527,49 +2530,9 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [],
-          "over": true,
           "winners": [
             0,
             1
-          ],
-          "wealth": [
-            920,
-            920
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
           ],
           "lastMove": {
             "action": "run",
@@ -3583,6 +2546,29 @@
             720,
             720
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": true,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -3603,49 +2589,9 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [],
-          "over": true,
           "winners": [
             0,
             1
-          ],
-          "wealth": [
-            920,
-            920
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
           ],
           "lastMove": {
             "action": "run",
@@ -3736,6 +2682,31 @@
             700,
             700
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -3756,72 +2727,38 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [
-            0
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            900,
-            900
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
             700,
             700
           ],
+          "links": [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [
+            0
+          ],
+          "over": false,
+          "phase": "operate",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 4,
+          "seat": 0,
           "shares": [
             [
               2,
@@ -3842,66 +2779,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            0,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "operate",
-          "round": 4,
-          "seat": 0,
-          "opQueue": [
-            0
-          ],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            900,
-            900
-          ],
-          "presidents": [
-            0,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "lay",
-              "link": 1
-            },
-            {
-              "action": "lay",
-              "link": 5
-            },
-            {
-              "action": "lay",
-              "link": 9
-            },
-            {
-              "action": "run"
-            }
-          ],
-          "dividends": [
-            10,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "expected_outcome": {
           "kind": "draw"
@@ -3989,6 +2867,29 @@
             50,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -4009,58 +2910,36 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            50,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "expected_view_of_other": {
           "cash": [
             50,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -4081,52 +2960,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            50,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "images": [
           {
@@ -4212,6 +3046,29 @@
             50,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -4232,58 +3089,36 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            50,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         },
         "view_of_other": {
           "cash": [
             50,
             600
           ],
+          "links": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "opQueue": [],
+          "over": false,
+          "phase": "stock",
+          "prices": [
+            100,
+            90,
+            80,
+            70
+          ],
+          "round": 1,
+          "seat": 0,
           "shares": [
             [
               0,
@@ -4304,52 +3139,7 @@
             -1,
             -1
           ],
-          "prices": [
-            100,
-            90,
-            80,
-            70
-          ],
-          "links": [
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "phase": "stock",
-          "round": 1,
-          "seat": 0,
-          "opQueue": [],
-          "over": false,
-          "winners": [],
-          "wealth": [
-            50,
-            600
-          ],
-          "presidents": [
-            -1,
-            -1,
-            -1,
-            -1
-          ],
-          "board_options": [
-            {
-              "action": "pass"
-            }
-          ],
-          "dividends": [
-            0,
-            0,
-            0,
-            0
-          ],
-          "lastMove": null
+          "winners": []
         }
       }
     ],
@@ -4574,16 +3364,6 @@
           ],
           "type": "string"
         },
-        "presidents": {
-          "items": {
-            "maximum": 3,
-            "minimum": -1,
-            "type": "integer"
-          },
-          "maxItems": 4,
-          "minItems": 4,
-          "type": "array"
-        },
         "prices": {
           "items": {
             "minimum": 1,
@@ -4627,15 +3407,6 @@
           "minItems": 4,
           "type": "array"
         },
-        "wealth": {
-          "items": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 4,
-          "minItems": 2,
-          "type": "array"
-        },
         "winners": {
           "items": {
             "maximum": 3,
@@ -4644,95 +3415,46 @@
           },
           "type": "array"
         },
-        "board_options": {
-          "type": "array",
-          "maxItems": 128,
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "action": {
-                "enum": [
-                  "buy",
-                  "pass",
-                  "lay",
-                  "run"
-                ],
-                "type": "string"
-              },
-              "company": {
-                "maximum": 3,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "link": {
-                "maximum": 9,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "action"
-            ],
-            "type": "object"
-          }
-        },
         "lastMove": {
-          "anyOf": [
-            {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "action",
-                "seat"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "seat"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "buy",
+                "pass",
+                "lay",
+                "run"
               ],
-              "properties": {
-                "action": {
-                  "enum": [
-                    "buy",
-                    "pass",
-                    "lay",
-                    "run"
-                  ],
-                  "type": "string"
-                },
-                "company": {
-                  "maximum": 3,
-                  "minimum": 0,
-                  "type": "integer"
-                },
-                "link": {
-                  "maximum": 9,
-                  "minimum": 0,
-                  "type": "integer"
-                },
-                "seat": {
-                  "maximum": 3,
-                  "minimum": 0,
-                  "type": "integer"
-                },
-                "founded": {
-                  "type": "boolean"
-                },
-                "dividend": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 40
-                }
-              }
+              "type": "string"
             },
-            {
-              "type": "null"
+            "company": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "link": {
+              "maximum": 9,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "seat": {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "founded": {
+              "type": "boolean"
+            },
+            "dividend": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40
             }
-          ]
-        },
-        "dividends": {
-          "type": "array",
-          "minItems": 4,
-          "maxItems": 4,
-          "items": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 40
           }
         }
       },
@@ -4747,11 +3469,7 @@
         "seat",
         "opQueue",
         "over",
-        "winners",
-        "wealth",
-        "presidents",
-        "lastMove",
-        "dividends"
+        "winners"
       ],
       "type": "object"
     }
@@ -4778,7 +3496,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"350\" y1=\"85\" x2=\"275\" y2=\"115\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"275\" y1=\"115\" x2=\"305\" y2=\"185\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"305\" y1=\"185\" x2=\"270\" y2=\"245\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"270\" y1=\"245\" x2=\"245\" y2=\"295\" stroke=\"#2563eb\" stroke-width=\"5\"/><line x1=\"245\" y1=\"295\" x2=\"200\" y2=\"330\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"275\" y1=\"115\" x2=\"110\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"5\"/><line x1=\"110\" y1=\"105\" x2=\"140\" y2=\"235\" stroke=\"#dc2626\" stroke-width=\"5\"/><line x1=\"140\" y1=\"235\" x2=\"270\" y2=\"245\" stroke=\"#059669\" stroke-width=\"5\"/><line x1=\"140\" y1=\"235\" x2=\"200\" y2=\"330\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"275\" y1=\"115\" x2=\"140\" y2=\"235\" stroke=\"#d97706\" stroke-width=\"5\"/><circle cx=\"350\" cy=\"85\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"305\" cy=\"185\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"270\" cy=\"245\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"245\" cy=\"295\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"330\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"235\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"105\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"275\" cy=\"115\" r=\"7\" fill=\"#fffdf6\" stroke=\"#1c1a15\" stroke-width=\"2\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// 1830 for BuildPlay, 2-4 players. A heavily simplified railroad stock\n// game after the classic 1830 board game (Francis Tresham).\n//\n// Map: 8 cities joined by 10 track links.\n//   cities: 0 Boston, 1 New York, 2 Philadelphia, 3 Baltimore,\n//           4 Washington, 5 Pittsburgh, 6 Buffalo, 7 Albany.\n//   links:  0 Boston-Albany, 1 Albany-New York, 2 New York-Philadelphia,\n//           3 Philadelphia-Baltimore, 4 Baltimore-Washington,\n//           5 Albany-Buffalo, 6 Buffalo-Pittsburgh,\n//           7 Pittsburgh-Philadelphia, 8 Pittsburgh-Washington,\n//           9 Albany-Pittsburgh.\n// Companies (fixed share prices, 10 shares each):\n//   0 B&O $100, 1 New York Central $90, 2 Pennsylvania $80, 3 C&O $70.\n// Each player starts with $600. Buying the first share of a company\n// founds it, gives it a $300 treasury, and makes the buyer president\n// (most shares wins; ties go to the earliest seat).\n//\n// Play: 4 stock rounds alternating with 4 operating rounds.\n// Stock round: each player in seat order buys ONE share or passes.\n// Operating round: each founded company, in share-price order from\n// highest to lowest, takes one turn run by its president: lay one\n// track link for $50 from the company treasury (the first link\n// anywhere; later links must touch a city the company already\n// reaches) or run without laying track. It then earns revenue: a\n// dividend of $5 per share for each city in its largest connected\n// network of track, paid to every shareholder from the bank.\n// The game ends after the fourth operating round. Richest player\n// wins: cash + shares at their fixed prices. A tie splits the pot.\n// All information is public; there are no hidden hands.\n//\n// State: { cash: [n], shares: [[n] x 4], treasury: [4] (-1 unfounded),\n//          prices: [100, 90, 80, 70], links: [10] (-1 unlaid, else\n//          company), phase: \"stock\"|\"operate\", round: 1..4,\n//          seat: seat to move, opQueue: [companies left to operate\n//          this round, price order], over: bool, winners: [seats] }.\n\nvar CITIES = 8;\nvar LINKS = [\n  [0, 7], [7, 1], [1, 2], [2, 3], [3, 4],\n  [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]\n];\nvar COMPANIES = 4;\nvar PRICES = [100, 90, 80, 70];\nvar SHARES_PER_COMPANY = 10;\nvar START_CASH = 600;\nvar FOUND_TREASURY = 300;\nvar LINK_COST = 50;\nvar DIVIDEND_PER_CITY = 5;\nvar ROUNDS = 4;\n\n// Size of the largest connected network of cities joined by this\n// company's links. A company with no links connects 0 cities.\nfunction connectedCities(links, company) {\n  var adj = [];\n  for (var i = 0; i < CITIES; i++) adj.push([]);\n  var touched = [];\n  for (var c = 0; c < CITIES; c++) touched.push(false);\n  for (var l = 0; l < LINKS.length; l++) {\n    if (links[l] !== company) continue;\n    var a = LINKS[l][0];\n    var b = LINKS[l][1];\n    adj[a].push(b);\n    adj[b].push(a);\n    touched[a] = true;\n    touched[b] = true;\n  }\n  var best = 0;\n  var seen = [];\n  for (var s = 0; s < CITIES; s++) seen.push(false);\n  for (var start = 0; start < CITIES; start++) {\n    if (!touched[start] || seen[start]) continue;\n    var size = 0;\n    var stack = [start];\n    seen[start] = true;\n    while (stack.length > 0) {\n      var cur = stack.pop();\n      size++;\n      for (var k = 0; k < adj[cur].length; k++) {\n        var n = adj[cur][k];\n        if (!seen[n]) {\n          seen[n] = true;\n          stack.push(n);\n        }\n      }\n    }\n    if (size > best) best = size;\n  }\n  return best;\n}\n\n// Does link l touch the company's existing network? Always true when\n// the company has laid no track yet.\nfunction linkTouchesNetwork(links, company, l) {\n  var hasTrack = false;\n  for (var i = 0; i < LINKS.length; i++) {\n    if (links[i] === company) { hasTrack = true; break; }\n  }\n  if (!hasTrack) return true;\n  var a = LINKS[l][0];\n  var b = LINKS[l][1];\n  for (var j = 0; j < LINKS.length; j++) {\n    if (links[j] !== company) continue;\n    if (LINKS[j][0] === a || LINKS[j][1] === a || LINKS[j][0] === b || LINKS[j][1] === b) return true;\n  }\n  return false;\n}\n\n// Seat holding the most shares of a company; ties go to the earliest\n// seat. -1 when the company is unfounded.\nfunction presidentOf(state, company) {\n  if (state.treasury[company] < 0) return -1;\n  var best = 0;\n  var seat = -1;\n  for (var s = 0; s < state.cash.length; s++) {\n    if (state.shares[s][company] > best) {\n      best = state.shares[s][company];\n      seat = s;\n    }\n  }\n  return seat;\n}\n\nfunction presidentsOf(state) {\n  var out = [];\n  for (var c = 0; c < COMPANIES; c++) out.push(presidentOf(state, c));\n  return out;\n}\n\nfunction wealthOf(state) {\n  var wealth = [];\n  for (var s = 0; s < state.cash.length; s++) {\n    var w = state.cash[s];\n    for (var c = 0; c < COMPANIES; c++) w += state.shares[s][c] * state.prices[c];\n    wealth.push(w);\n  }\n  return wealth;\n}\n\nfunction winnersOf(state) {\n  var wealth = wealthOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < wealth.length; i++) {\n    if (wealth[i] > best) best = wealth[i];\n  }\n  var w = [];\n  for (var j = 0; j < wealth.length; j++) {\n    if (wealth[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\n// Founded companies in share-price order (prices are fixed, so this\n// is company order 0, 1, 2, 3 filtered to founded ones).\nfunction foundedInPriceOrder(state) {\n  var out = [];\n  for (var c = 0; c < COMPANIES; c++) {\n    if (state.treasury[c] >= 0) out.push(c);\n  }\n  return out;\n}\n\n// Start the operating round for the current round, or move on to the\n// next stock round / end the game when there is nothing to operate.\nfunction beginOperating(state, ctx) {\n  var queue = foundedInPriceOrder(state);\n  if (queue.length === 0) return nextStockRound(state, ctx);\n  var next = {\n    cash: state.cash.slice(),\n    shares: state.shares.map(function (s) { return s.slice(); }),\n    treasury: state.treasury.slice(),\n    prices: state.prices.slice(),\n    links: state.links.slice(),\n    phase: \"operate\",\n    round: state.round,\n    seat: presidentOf(state, queue[0]),\n    opQueue: queue,\n    over: false,\n    winners: []\n  };\n  return { state: next, turn: [ctx.players[next.seat].id] };\n}\n\nfunction nextStockRound(state, ctx) {\n  if (state.round >= ROUNDS) {\n    var end = {\n      cash: state.cash.slice(),\n      shares: state.shares.map(function (s) { return s.slice(); }),\n      treasury: state.treasury.slice(),\n      prices: state.prices.slice(),\n      links: state.links.slice(),\n      phase: \"operate\",\n      round: state.round,\n      seat: state.seat,\n      opQueue: [],\n      over: true,\n      winners: winnersOf(state)\n    };\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var next = {\n    cash: state.cash.slice(),\n    shares: state.shares.map(function (s) { return s.slice(); }),\n    treasury: state.treasury.slice(),\n    prices: state.prices.slice(),\n    links: state.links.slice(),\n    phase: \"stock\",\n    round: state.round + 1,\n    seat: 0,\n    opQueue: [],\n    over: false,\n    winners: []\n  };\n  return { state: next, turn: [ctx.players[0].id] };\n}\n\n// Pay the operating company's dividend, then advance to the next\n// company in the queue (or the next stock round / end of game).\nfunction finishOperating(state, company, ctx) {\n  var cash = state.cash.slice();\n  var cities = connectedCities(state.links, company);\n  var perShare = DIVIDEND_PER_CITY * cities;\n  if (perShare > 0) {\n    for (var s = 0; s < cash.length; s++) {\n      cash[s] += state.shares[s][company] * perShare;\n    }\n  }\n  var queue = state.opQueue.slice(1);\n  var base = {\n    cash: cash,\n    shares: state.shares.map(function (sh) { return sh.slice(); }),\n    treasury: state.treasury.slice(),\n    prices: state.prices.slice(),\n    links: state.links.slice(),\n    phase: \"operate\",\n    round: state.round,\n    seat: state.seat,\n    opQueue: queue,\n    over: false,\n    winners: []\n  };\n  if (queue.length === 0) return nextStockRound(base, ctx);\n  base.seat = presidentOf(base, queue[0]);\n  return { state: base, turn: [ctx.players[base.seat].id] };\n}\n\nfunction totalIssued(state, company) {\n  var total = 0;\n  for (var s = 0; s < state.cash.length; s++) total += state.shares[s][company];\n  return total;\n}\n\nfunction legalLayLinks(state, company) {\n  var out = [];\n  for (var l = 0; l < LINKS.length; l++) {\n    if (state.links[l] !== -1) continue;\n    if (state.treasury[company] < LINK_COST) continue;\n    if (!linkTouchesNetwork(state.links, company, l)) continue;\n    out.push(l);\n  }\n  return out;\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var shares = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      shares.push([0, 0, 0, 0]);\n    }\n    var links = [];\n    for (var l = 0; l < LINKS.length; l++) links.push(-1);\n    return {\n      state: {\n        cash: cash,\n        shares: shares,\n        treasury: [-1, -1, -1, -1],\n        prices: PRICES.slice(),\n        links: links,\n        phase: \"stock\",\n        round: 1,\n        seat: 0,\n        opQueue: [],\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\" ||\n        Object.keys(move).some(function (key) { return ![\"action\", \"company\", \"link\"].includes(key); })) {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (move.action === \"buy\" || move.action === \"pass\") {\n      if (state.phase !== \"stock\") throw new InvalidMove(\"that move is not allowed\");\n      var cash = state.cash.slice();\n      var shares = state.shares.map(function (s) { return s.slice(); });\n      var treasury = state.treasury.slice();\n      if (move.action === \"buy\") {\n        if (!Number.isInteger(move.company) || move.company < 0 || move.company >= COMPANIES ||\n            move.link !== undefined) {\n          throw new InvalidMove(\"send a valid move\");\n        }\n        var price = state.prices[move.company];\n        if (cash[seat] < price) throw new InvalidMove(\"you cannot afford that share\");\n        if (totalIssued(state, move.company) >= SHARES_PER_COMPANY) {\n          throw new InvalidMove(\"that share is not available\");\n        }\n        cash[seat] -= price;\n        shares[seat][move.company] += 1;\n        if (treasury[move.company] < 0) treasury[move.company] = FOUND_TREASURY;\n      } else {\n        if (move.company !== undefined || move.link !== undefined) {\n          throw new InvalidMove(\"send a valid move\");\n        }\n      }\n      var nextSeat = seat + 1;\n      if (nextSeat < ctx.players.length) {\n        var next = {\n          cash: cash,\n          shares: shares,\n          treasury: treasury,\n          prices: state.prices.slice(),\n          links: state.links.slice(),\n          phase: \"stock\",\n          round: state.round,\n          seat: nextSeat,\n          opQueue: [],\n          over: false,\n          winners: []\n        };\n        return { state: next, turn: [ctx.players[nextSeat].id] };\n      }\n      var done = {\n        cash: cash,\n        shares: shares,\n        treasury: treasury,\n        prices: state.prices.slice(),\n        links: state.links.slice(),\n        phase: \"stock\",\n        round: state.round,\n        seat: seat,\n        opQueue: [],\n        over: false,\n        winners: []\n      };\n      return beginOperating(done, ctx);\n    }\n\n    if (move.action === \"lay\" || move.action === \"run\") {\n      if (state.phase !== \"operate\") throw new InvalidMove(\"that move is not allowed\");\n      var company = state.opQueue[0];\n      if (move.action === \"lay\") {\n        if (!Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n            move.company !== undefined) {\n          throw new InvalidMove(\"send a valid move\");\n        }\n        if (state.links[move.link] !== -1) throw new InvalidMove(\"that link is already laid\");\n        if (!linkTouchesNetwork(state.links, company, move.link)) {\n          throw new InvalidMove(\"that link is not connected to your network\");\n        }\n        if (state.treasury[company] < LINK_COST) {\n          throw new InvalidMove(\"your company cannot afford that link\");\n        }\n        var links = state.links.slice();\n        var treas = state.treasury.slice();\n        links[move.link] = company;\n        treas[company] -= LINK_COST;\n        var laid = {\n          cash: state.cash.slice(),\n          shares: state.shares.map(function (s) { return s.slice(); }),\n          treasury: treas,\n          prices: state.prices.slice(),\n          links: links,\n          phase: \"operate\",\n          round: state.round,\n          seat: state.seat,\n          opQueue: state.opQueue.slice(),\n          over: false,\n          winners: []\n        };\n        return finishOperating(laid, company, ctx);\n      }\n      if (move.company !== undefined || move.link !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return finishOperating(state, company, ctx);\n    }\n\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"stock\") {\n      // Buy the cheapest share of the company with the largest\n      // connected network that the player can afford; else pass.\n      var best = -1;\n      var bestCities = -1;\n      var bestPrice = Infinity;\n      for (var c = 0; c < COMPANIES; c++) {\n        if (state.cash[seat] < state.prices[c]) continue;\n        if (totalIssued(state, c) >= SHARES_PER_COMPANY) continue;\n        var cities = connectedCities(state.links, c);\n        if (cities > bestCities || (cities === bestCities && state.prices[c] < bestPrice)) {\n          best = c;\n          bestCities = cities;\n          bestPrice = state.prices[c];\n        }\n      }\n      if (best === -1) return { action: \"pass\" };\n      return { action: \"buy\", company: best };\n    }\n    // Operating round: lay the link that connects the most new\n    // cities; else run without laying track.\n    var company = state.opQueue[0];\n    var options = legalLayLinks(state, company);\n    if (options.length === 0) return { action: \"run\" };\n    var before = connectedCities(state.links, company);\n    var bestLink = -1;\n    var bestGain = -1;\n    for (var k = 0; k < options.length; k++) {\n      var trial = state.links.slice();\n      trial[options[k]] = company;\n      var gain = connectedCities(trial, company) - before;\n      if (gain > bestGain) {\n        bestGain = gain;\n        bestLink = options[k];\n      }\n    }\n    return { action: \"lay\", link: bestLink };\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"stock\") {\n      var options = [];\n      for (var c = 0; c < COMPANIES; c++) {\n        if (state.cash[seat] >= state.prices[c] && totalIssued(state, c) < SHARES_PER_COMPANY) {\n          options.push(c);\n        }\n      }\n      if (options.length === 0 || ctx.random() < 0.3) return { action: \"pass\" };\n      return { action: \"buy\", company: options[Math.floor(ctx.random() * options.length)] };\n    }\n    var company = state.opQueue[0];\n    var links = legalLayLinks(state, company);\n    if (links.length > 0 && ctx.random() < 0.7) {\n      return { action: \"lay\", link: links[Math.floor(ctx.random() * links.length)] };\n    }\n    return { action: \"run\" };\n  },\n\n  // No hidden information in 1830: every viewer sees the same view.\n  viewFor(state, playerId, ctx) {\n    return {\n      cash: state.cash.slice(),\n      shares: state.shares.map(function (s) { return s.slice(); }),\n      treasury: state.treasury.slice(),\n      prices: state.prices.slice(),\n      links: state.links.slice(),\n      phase: state.phase,\n      round: state.round,\n      seat: state.seat,\n      opQueue: state.opQueue.slice(),\n      over: state.over,\n      winners: state.winners.slice(),\n      wealth: wealthOf(state),\n      presidents: presidentsOf(state)\n    };\n  }\n};\n\n// Legal actions and the last accepted move can be shared with every seat.\n{\n  function available(state) {\n    if (state.over) return [];\n    if (state.phase === \"stock\") {\n      const buys = [];\n      for (let company = 0; company < COMPANIES; company++) {\n        if (state.cash[state.seat] >= state.prices[company] &&\n            totalIssued(state, company) < SHARES_PER_COMPANY) {\n          buys.push({action: \"buy\", company});\n        }\n      }\n      return [...buys, {action: \"pass\"}];\n    }\n    return [...legalLayLinks(state, state.opQueue[0]).map(link => ({action: \"lay\", link})), {action: \"run\"}];\n  }\n\n  const viewFor = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    return {\n      ...viewFor.call(this, state, id, ctx),\n      board_options: available(state),\n      dividends: PRICES.map((_, company) => DIVIDEND_PER_CITY * connectedCities(state.links, company)),\n      lastMove: state.lastMove ?? null,\n    };\n  };\n\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, id, move, ctx) {\n    const result = applyMove.call(this, state, id, move, ctx);\n    const last = {action: move.action, seat: state.seat};\n    if (move.action === \"buy\") {\n      last.company = move.company;\n      last.founded = state.treasury[move.company] < 0;\n    } else if (state.phase === \"operate\") {\n      last.company = state.opQueue[0];\n      last.dividend = DIVIDEND_PER_CITY * connectedCities(result.state.links, last.company);\n      if (move.action === \"lay\") last.link = move.link;\n    }\n    result.state.lastMove = last;\n    return result;\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// 1830 for BuildPlay, 2-4 players. A heavily simplified railroad stock\n// game after the classic 1830 board game (Francis Tresham).\n//\n// Map: 8 cities joined by 10 track links.\n//   cities: 0 Boston, 1 New York, 2 Philadelphia, 3 Baltimore,\n//           4 Washington, 5 Pittsburgh, 6 Buffalo, 7 Albany.\n//   links:  0 Boston-Albany, 1 Albany-New York, 2 New York-Philadelphia,\n//           3 Philadelphia-Baltimore, 4 Baltimore-Washington,\n//           5 Albany-Buffalo, 6 Buffalo-Pittsburgh,\n//           7 Pittsburgh-Philadelphia, 8 Pittsburgh-Washington,\n//           9 Albany-Pittsburgh.\n// Companies (fixed share prices, 10 shares each):\n//   0 B&O $100, 1 New York Central $90, 2 Pennsylvania $80, 3 C&O $70.\n// Each player starts with $600. Buying the first share of a company\n// founds it, gives it a $300 treasury, and makes the buyer president\n// (most shares wins; ties go to the earliest seat).\n//\n// Play: 4 stock rounds alternating with 4 operating rounds.\n// Stock round: each player in seat order buys ONE share or passes.\n// Operating round: each founded company, in share-price order from\n// highest to lowest, takes one turn run by its president: lay one\n// track link for $50 from the company treasury (the first link\n// anywhere; later links must touch a city the company already\n// reaches) or run without laying track. It then earns revenue: a\n// dividend of $5 per share for each city in its largest connected\n// network of track, paid to every shareholder from the bank.\n// The game ends after the fourth operating round. Richest player\n// wins: cash + shares at their fixed prices. A tie splits the pot.\n// All information is public; there are no hidden hands.\n//\n// State: { cash: [n], shares: [[n] x 4], treasury: [4] (-1 unfounded),\n//          prices: [100, 90, 80, 70], links: [10] (-1 unlaid, else\n//          company), phase: \"stock\"|\"operate\", round: 1..4,\n//          seat: seat to move, opQueue: [companies left to operate\n//          this round, price order], over: bool, winners: [seats] }.\n\nvar CITIES = 8;\nvar LINKS = [\n  [0, 7], [7, 1], [1, 2], [2, 3], [3, 4],\n  [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]\n];\nvar COMPANIES = 4;\nvar PRICES = [100, 90, 80, 70];\nvar SHARES_PER_COMPANY = 10;\nvar START_CASH = 600;\nvar FOUND_TREASURY = 300;\nvar LINK_COST = 50;\nvar DIVIDEND_PER_CITY = 5;\nvar ROUNDS = 4;\n\n// Size of the largest connected network of cities joined by this\n// company's links. A company with no links connects 0 cities.\nfunction connectedCities(links, company) {\n  var adj = [];\n  for (var i = 0; i < CITIES; i++) adj.push([]);\n  var touched = [];\n  for (var c = 0; c < CITIES; c++) touched.push(false);\n  for (var l = 0; l < LINKS.length; l++) {\n    if (links[l] !== company) continue;\n    var a = LINKS[l][0];\n    var b = LINKS[l][1];\n    adj[a].push(b);\n    adj[b].push(a);\n    touched[a] = true;\n    touched[b] = true;\n  }\n  var best = 0;\n  var seen = [];\n  for (var s = 0; s < CITIES; s++) seen.push(false);\n  for (var start = 0; start < CITIES; start++) {\n    if (!touched[start] || seen[start]) continue;\n    var size = 0;\n    var stack = [start];\n    seen[start] = true;\n    while (stack.length > 0) {\n      var cur = stack.pop();\n      size++;\n      for (var k = 0; k < adj[cur].length; k++) {\n        var n = adj[cur][k];\n        if (!seen[n]) {\n          seen[n] = true;\n          stack.push(n);\n        }\n      }\n    }\n    if (size > best) best = size;\n  }\n  return best;\n}\n\n// Does link l touch the company's existing network? Always true when\n// the company has laid no track yet.\nfunction linkTouchesNetwork(links, company, l) {\n  var hasTrack = false;\n  for (var i = 0; i < LINKS.length; i++) {\n    if (links[i] === company) { hasTrack = true; break; }\n  }\n  if (!hasTrack) return true;\n  var a = LINKS[l][0];\n  var b = LINKS[l][1];\n  for (var j = 0; j < LINKS.length; j++) {\n    if (links[j] !== company) continue;\n    if (LINKS[j][0] === a || LINKS[j][1] === a || LINKS[j][0] === b || LINKS[j][1] === b) return true;\n  }\n  return false;\n}\n\n// Seat holding the most shares of a company; ties go to the earliest\n// seat. -1 when the company is unfounded.\nfunction presidentOf(state, company) {\n  if (state.treasury[company] < 0) return -1;\n  var best = 0;\n  var seat = -1;\n  for (var s = 0; s < state.cash.length; s++) {\n    if (state.shares[s][company] > best) {\n      best = state.shares[s][company];\n      seat = s;\n    }\n  }\n  return seat;\n}\n\nfunction presidentsOf(state) {\n  var out = [];\n  for (var c = 0; c < COMPANIES; c++) out.push(presidentOf(state, c));\n  return out;\n}\n\nfunction wealthOf(state) {\n  var wealth = [];\n  for (var s = 0; s < state.cash.length; s++) {\n    var w = state.cash[s];\n    for (var c = 0; c < COMPANIES; c++) w += state.shares[s][c] * state.prices[c];\n    wealth.push(w);\n  }\n  return wealth;\n}\n\nfunction winnersOf(state) {\n  var wealth = wealthOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < wealth.length; i++) {\n    if (wealth[i] > best) best = wealth[i];\n  }\n  var w = [];\n  for (var j = 0; j < wealth.length; j++) {\n    if (wealth[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\n// Founded companies in share-price order (prices are fixed, so this\n// is company order 0, 1, 2, 3 filtered to founded ones).\nfunction foundedInPriceOrder(state) {\n  var out = [];\n  for (var c = 0; c < COMPANIES; c++) {\n    if (state.treasury[c] >= 0) out.push(c);\n  }\n  return out;\n}\n\n// Start the operating round for the current round, or move on to the\n// next stock round / end the game when there is nothing to operate.\nfunction beginOperating(state, ctx) {\n  var queue = foundedInPriceOrder(state);\n  if (queue.length === 0) return nextStockRound(state, ctx);\n  var next = {\n    cash: state.cash.slice(),\n    shares: state.shares.map(function (s) { return s.slice(); }),\n    treasury: state.treasury.slice(),\n    prices: state.prices.slice(),\n    links: state.links.slice(),\n    phase: \"operate\",\n    round: state.round,\n    seat: presidentOf(state, queue[0]),\n    opQueue: queue,\n    over: false,\n    winners: []\n  };\n  return { state: next, turn: [ctx.players[next.seat].id] };\n}\n\nfunction nextStockRound(state, ctx) {\n  if (state.round >= ROUNDS) {\n    var end = {\n      cash: state.cash.slice(),\n      shares: state.shares.map(function (s) { return s.slice(); }),\n      treasury: state.treasury.slice(),\n      prices: state.prices.slice(),\n      links: state.links.slice(),\n      phase: \"operate\",\n      round: state.round,\n      seat: state.seat,\n      opQueue: [],\n      over: true,\n      winners: winnersOf(state)\n    };\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var next = {\n    cash: state.cash.slice(),\n    shares: state.shares.map(function (s) { return s.slice(); }),\n    treasury: state.treasury.slice(),\n    prices: state.prices.slice(),\n    links: state.links.slice(),\n    phase: \"stock\",\n    round: state.round + 1,\n    seat: 0,\n    opQueue: [],\n    over: false,\n    winners: []\n  };\n  return { state: next, turn: [ctx.players[0].id] };\n}\n\n// Pay the operating company's dividend, then advance to the next\n// company in the queue (or the next stock round / end of game).\nfunction finishOperating(state, company, ctx) {\n  var cash = state.cash.slice();\n  var cities = connectedCities(state.links, company);\n  var perShare = DIVIDEND_PER_CITY * cities;\n  if (perShare > 0) {\n    for (var s = 0; s < cash.length; s++) {\n      cash[s] += state.shares[s][company] * perShare;\n    }\n  }\n  var queue = state.opQueue.slice(1);\n  var base = {\n    cash: cash,\n    shares: state.shares.map(function (sh) { return sh.slice(); }),\n    treasury: state.treasury.slice(),\n    prices: state.prices.slice(),\n    links: state.links.slice(),\n    phase: \"operate\",\n    round: state.round,\n    seat: state.seat,\n    opQueue: queue,\n    over: false,\n    winners: []\n  };\n  if (queue.length === 0) return nextStockRound(base, ctx);\n  base.seat = presidentOf(base, queue[0]);\n  return { state: base, turn: [ctx.players[base.seat].id] };\n}\n\nfunction totalIssued(state, company) {\n  var total = 0;\n  for (var s = 0; s < state.cash.length; s++) total += state.shares[s][company];\n  return total;\n}\n\nfunction legalLayLinks(state, company) {\n  var out = [];\n  for (var l = 0; l < LINKS.length; l++) {\n    if (state.links[l] !== -1) continue;\n    if (state.treasury[company] < LINK_COST) continue;\n    if (!linkTouchesNetwork(state.links, company, l)) continue;\n    out.push(l);\n  }\n  return out;\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var shares = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      shares.push([0, 0, 0, 0]);\n    }\n    var links = [];\n    for (var l = 0; l < LINKS.length; l++) links.push(-1);\n    return {\n      state: {\n        cash: cash,\n        shares: shares,\n        treasury: [-1, -1, -1, -1],\n        prices: PRICES.slice(),\n        links: links,\n        phase: \"stock\",\n        round: 1,\n        seat: 0,\n        opQueue: [],\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\" ||\n        Object.keys(move).some(function (key) { return ![\"action\", \"company\", \"link\"].includes(key); })) {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (move.action === \"buy\" || move.action === \"pass\") {\n      if (state.phase !== \"stock\") throw new InvalidMove(\"that move is not allowed\");\n      var cash = state.cash.slice();\n      var shares = state.shares.map(function (s) { return s.slice(); });\n      var treasury = state.treasury.slice();\n      if (move.action === \"buy\") {\n        if (!Number.isInteger(move.company) || move.company < 0 || move.company >= COMPANIES ||\n            move.link !== undefined) {\n          throw new InvalidMove(\"send a valid move\");\n        }\n        var price = state.prices[move.company];\n        if (cash[seat] < price) throw new InvalidMove(\"you cannot afford that share\");\n        if (totalIssued(state, move.company) >= SHARES_PER_COMPANY) {\n          throw new InvalidMove(\"that share is not available\");\n        }\n        cash[seat] -= price;\n        shares[seat][move.company] += 1;\n        if (treasury[move.company] < 0) treasury[move.company] = FOUND_TREASURY;\n      } else {\n        if (move.company !== undefined || move.link !== undefined) {\n          throw new InvalidMove(\"send a valid move\");\n        }\n      }\n      var nextSeat = seat + 1;\n      if (nextSeat < ctx.players.length) {\n        var next = {\n          cash: cash,\n          shares: shares,\n          treasury: treasury,\n          prices: state.prices.slice(),\n          links: state.links.slice(),\n          phase: \"stock\",\n          round: state.round,\n          seat: nextSeat,\n          opQueue: [],\n          over: false,\n          winners: []\n        };\n        return { state: next, turn: [ctx.players[nextSeat].id] };\n      }\n      var done = {\n        cash: cash,\n        shares: shares,\n        treasury: treasury,\n        prices: state.prices.slice(),\n        links: state.links.slice(),\n        phase: \"stock\",\n        round: state.round,\n        seat: seat,\n        opQueue: [],\n        over: false,\n        winners: []\n      };\n      return beginOperating(done, ctx);\n    }\n\n    if (move.action === \"lay\" || move.action === \"run\") {\n      if (state.phase !== \"operate\") throw new InvalidMove(\"that move is not allowed\");\n      var company = state.opQueue[0];\n      if (move.action === \"lay\") {\n        if (!Number.isInteger(move.link) || move.link < 0 || move.link >= LINKS.length ||\n            move.company !== undefined) {\n          throw new InvalidMove(\"send a valid move\");\n        }\n        if (state.links[move.link] !== -1) throw new InvalidMove(\"that link is already laid\");\n        if (!linkTouchesNetwork(state.links, company, move.link)) {\n          throw new InvalidMove(\"that link is not connected to your network\");\n        }\n        if (state.treasury[company] < LINK_COST) {\n          throw new InvalidMove(\"your company cannot afford that link\");\n        }\n        var links = state.links.slice();\n        var treas = state.treasury.slice();\n        links[move.link] = company;\n        treas[company] -= LINK_COST;\n        var laid = {\n          cash: state.cash.slice(),\n          shares: state.shares.map(function (s) { return s.slice(); }),\n          treasury: treas,\n          prices: state.prices.slice(),\n          links: links,\n          phase: \"operate\",\n          round: state.round,\n          seat: state.seat,\n          opQueue: state.opQueue.slice(),\n          over: false,\n          winners: []\n        };\n        return finishOperating(laid, company, ctx);\n      }\n      if (move.company !== undefined || move.link !== undefined) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return finishOperating(state, company, ctx);\n    }\n\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"stock\") {\n      // Buy the cheapest share of the company with the largest\n      // connected network that the player can afford; else pass.\n      var best = -1;\n      var bestCities = -1;\n      var bestPrice = Infinity;\n      for (var c = 0; c < COMPANIES; c++) {\n        if (state.cash[seat] < state.prices[c]) continue;\n        if (totalIssued(state, c) >= SHARES_PER_COMPANY) continue;\n        var cities = connectedCities(state.links, c);\n        if (cities > bestCities || (cities === bestCities && state.prices[c] < bestPrice)) {\n          best = c;\n          bestCities = cities;\n          bestPrice = state.prices[c];\n        }\n      }\n      if (best === -1) return { action: \"pass\" };\n      return { action: \"buy\", company: best };\n    }\n    // Operating round: lay the link that connects the most new\n    // cities; else run without laying track.\n    var company = state.opQueue[0];\n    var options = legalLayLinks(state, company);\n    if (options.length === 0) return { action: \"run\" };\n    var before = connectedCities(state.links, company);\n    var bestLink = -1;\n    var bestGain = -1;\n    for (var k = 0; k < options.length; k++) {\n      var trial = state.links.slice();\n      trial[options[k]] = company;\n      var gain = connectedCities(trial, company) - before;\n      if (gain > bestGain) {\n        bestGain = gain;\n        bestLink = options[k];\n      }\n    }\n    return { action: \"lay\", link: bestLink };\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (state.phase === \"stock\") {\n      var options = [];\n      for (var c = 0; c < COMPANIES; c++) {\n        if (state.cash[seat] >= state.prices[c] && totalIssued(state, c) < SHARES_PER_COMPANY) {\n          options.push(c);\n        }\n      }\n      if (options.length === 0 || ctx.random() < 0.3) return { action: \"pass\" };\n      return { action: \"buy\", company: options[Math.floor(ctx.random() * options.length)] };\n    }\n    var company = state.opQueue[0];\n    var links = legalLayLinks(state, company);\n    if (links.length > 0 && ctx.random() < 0.7) {\n      return { action: \"lay\", link: links[Math.floor(ctx.random() * links.length)] };\n    }\n    return { action: \"run\" };\n  }};\n\n// Legal actions and the last accepted move can be shared with every seat.\n{\n  function available(state) {\n    if (state.over) return [];\n    if (state.phase === \"stock\") {\n      const buys = [];\n      for (let company = 0; company < COMPANIES; company++) {\n        if (state.cash[state.seat] >= state.prices[company] &&\n            totalIssued(state, company) < SHARES_PER_COMPANY) {\n          buys.push({action: \"buy\", company});\n        }\n      }\n      return [...buys, {action: \"pass\"}];\n    }\n    return [...legalLayLinks(state, state.opQueue[0]).map(link => ({action: \"lay\", link})), {action: \"run\"}];\n  }\n\n  \n  \n\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, id, move, ctx) {\n    const result = applyMove.call(this, state, id, move, ctx);\n    const last = {action: move.action, seat: state.seat};\n    if (move.action === \"buy\") {\n      last.company = move.company;\n      last.founded = state.treasury[move.company] < 0;\n    } else if (state.phase === \"operate\") {\n      last.company = state.opQueue[0];\n      last.dividend = DIVIDEND_PER_CITY * connectedCities(result.state.links, last.company);\n      if (move.action === \"lay\") last.link = move.link;\n    }\n    result.state.lastMove = last;\n    return result;\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "1830",
@@ -5481,6 +4199,6 @@
       "cash_caption": "Cash",
       "wealth_caption": "Wealth"
     },
-    "ui_code": "const BOARD = {\"nodes\": [\"city_boston\", \"city_newyork\", \"city_philadelphia\", \"city_baltimore\", \"city_washington\", \"city_pittsburgh\", \"city_buffalo\", \"city_albany\"], \"edges\": [[0, 7], [7, 1], [1, 2], [2, 3], [3, 4], [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]], \"linkCost\": 50, \"colors\": [\"#a8c5e8\", \"#e7a9a1\", \"#edce88\", \"#a4ccb2\"], \"companies\": [\"company_bo\", \"company_nyc\", \"company_prr\", \"company_co\"], \"coords\": [[386, 178], [342, 252], [300, 316], [347, 366], [268, 405], [120, 349], [61, 239], [225, 215]], \"cityLabels\": [[333, 153], [354, 244], [313, 306], [358, 357], [282, 406], [47, 368], [23, 211], [178, 188]]};\nconst WORDS = {\"title\": \"1830\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"Player {seat}\", \"phase_stock\": \"Stock round {round} of 4: buy one share or pass.\", \"phase_operate\": \"Operating round {round} of 4: {company} operates.\", \"buy_button\": \"Buy {company} (${price})\", \"pass_button\": \"Pass\", \"lay_button\": \"Lay {link} (${cost})\", \"run_button\": \"Run trains (no new track)\", \"company_line\": \"{company}: ${price} a share, treasury ${treasury}, {cities} cities connected, ${dividend} a share\", \"company_unfounded\": \"{company}: not founded yet, ${price} a share\", \"president_line\": \"President: {name}\", \"no_president\": \"No president yet\", \"wealth_line\": \"{name}: ${cash} cash, wealth ${wealth}\", \"shares_part\": \"{company} {count}\", \"no_shares\": \"no shares\", \"link_label\": \"{cityA} – {cityB}\", \"map_label\": \"Railway map\", \"companies_label\": \"Companies\", \"players_label\": \"Players\", \"link_owned\": \"{link}: owned by {company}\", \"link_open\": \"{link}: open\", \"city_boston\": \"Boston\", \"city_newyork\": \"New York\", \"city_philadelphia\": \"Philadelphia\", \"city_baltimore\": \"Baltimore\", \"city_washington\": \"Washington\", \"city_pittsburgh\": \"Pittsburgh\", \"city_buffalo\": \"Buffalo\", \"city_albany\": \"Albany\", \"company_bo\": \"B&O\", \"company_nyc\": \"NYC\", \"company_prr\": \"PRR\", \"company_co\": \"C&O\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_move\": \"send a valid move\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_cannot_afford_that_share\": \"you cannot afford that share\", \"server_that_share_is_not_available\": \"that share is not available\", \"server_that_link_is_already_laid\": \"that link is already laid\", \"server_that_link_is_not_connected_to_your_network\": \"that link is not connected to your network\", \"server_your_company_cannot_afford_that_link\": \"your company cannot afford that link\", \"final_caption\": \"Final wealth · cash plus shares\", \"build_help\": \"Tap + to build track ($50).\", \"run_help\": \"No track to build. Run for ${amount}/share.\", \"dividend_caption\": \"Dividend  ${amount} per share\", \"last_found\": \"{name} founded {company}.\", \"last_buy\": \"{name} bought {company} for ${price}.\", \"last_pass\": \"{name} passed.\", \"last_lay\": \"New {company} track: {link}\", \"last_run\": \"{company} ran without building.\", \"price_caption\": \"Price\", \"treasury_caption\": \"Treasury\", \"yield_caption\": \"Per share\", \"president_caption\": \"President\", \"cash_caption\": \"Cash\", \"wealth_caption\": \"Wealth\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const over = v.over || state.status === 'over';\n    const turn = state.turn_of_player_indices?.[0];\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !over && !state.replay && actor != null && actor === turn;\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : player.name;\n    });\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const companies = BOARD.companies.map(key => t(key));\n    const cities = BOARD.nodes.map(key => t(key));\n    const company = v.opQueue[0];\n    const options = active ? v.board_options : [];\n    const scene = {pieces: [], labels: [], paths: [], controls: []};\n    const moves = new Map();\n    const gold = '#F7D382';\n    const paper = '#FFF4DF';\n\n    function label(id, text, x, y, font_size = 17, color = paper) {\n      scene.labels.push({id, text, x, y, font_size, color});\n    }\n    function piece(id, type, x, y, text, aria_label, move) {\n      scene.pieces.push({id, type, text, aria_label, board: 'main', position: {x, y},\n        actions: move ? ['tap'] : []});\n      if (move) moves.set(id, move);\n    }\n    function control(id, key, args, move) {\n      scene.controls.push({id, kind: 'button', label: t(key, args)});\n      moves.set(id, move);\n    }\n    function linkName(index) {\n      const [a, b] = BOARD.edges[index];\n      return t('link_label', {cityA: cities[a], cityB: cities[b]});\n    }\n\n    const status = over\n      ? v.winners.length === 1 ? t('wins', {name: names[v.winners[0]]}) : t('tie')\n      : active ? t('your_move', {name: names[turn]}) : t('waiting_for', {names: names[turn]});\n    label('status', status, 16, 13, 25, gold);\n    label('phase', over ? t('final_caption') :\n      t(v.phase === 'stock' ? 'phase_stock' : 'phase_operate',\n        {round: v.round, company: companies[company]}), 16, 46, 17);\n\n    const last = v.lastMove;\n    if (last) {\n      const args = {name: names[last.seat], company: companies[last.company], price: v.prices[last.company]};\n      if (last.action === 'lay') args.link = linkName(last.link);\n      label('feedback', t(last.founded ? 'last_found' : 'last_' + last.action, args), 16, 74);\n      if (last.dividend != null) {\n        label('dividend_feedback', t('dividend_caption', {amount: last.dividend}), 16, 96, 16);\n      }\n    }\n\n    const legalLinks = new Map(options.filter(move => move.action === 'lay').map(move => [move.link, move]));\n    if (active && v.phase === 'operate') {\n      label('operating_help', t(legalLinks.size ? 'build_help' : 'run_help',\n        {amount: v.dividends[company]}), 16, 127, 17, gold);\n    } else {\n      label('map_heading', t('map_label'), 16, 127, 17, gold);\n    }\n\n    BOARD.edges.forEach(([a, b], link) => {\n      const [x1, y1] = BOARD.coords[a], [x2, y2] = BOARD.coords[b];\n      const owner = v.links[link], move = legalLinks.get(link);\n      const points = [{x: x1, y: y1}, {x: x2, y: y2}];\n      if (last?.action === 'lay' && last.link === link) {\n        scene.paths.push({id: 'latest_route', points, color: paper, width: 13});\n      }\n      scene.paths.push({id: 'route_' + link, points, color: owner >= 0 ? BOARD.colors[owner] :\n        move ? gold : '#839590', width: owner >= 0 ? 7 : move ? 5 : 3});\n      if (move) {\n        piece('lay_' + link, 'build', (x1 + x2) / 2, (y1 + y2) / 2, '+',\n          t('lay_button', {link: linkName(link), cost: BOARD.linkCost}), move);\n      } else if (owner >= 0) {\n        piece('owner_' + link, 'rail_' + owner, (x1 + x2) / 2, (y1 + y2) / 2,\n          companies[owner], t('link_owned', {link: linkName(link), company: companies[owner]}));\n      }\n    });\n    BOARD.coords.forEach(([x, y], city) => {\n      const [labelX, labelY] = BOARD.cityLabels[city];\n      piece('city_' + city, 'station', x, y);\n      label('city_name_' + city, cities[city], labelX, labelY, 16);\n    });\n\n    label('market', t('companies_label'), 16, 441, 18, gold);\n    label('price', t('price_caption'), 100, 443, 15);\n    label('treasury', t('treasury_caption'), 169, 443, 15);\n    label('yield', t('yield_caption'), 260, 443, 15);\n    label('president', t('president_caption'), 349, 443, 15);\n    companies.forEach((companyName, index) => {\n      const y = 475 + 25 * index;\n      const founded = v.treasury[index] >= 0;\n      piece('company_' + index, 'rail_' + index, 42, y + 7, companyName);\n      label('price_' + index, '$' + v.prices[index], 101, y, 17);\n      label('treasury_' + index, founded ? '$' + v.treasury[index] : '–', 175, y, 17);\n      label('yield_' + index, founded ? '$' + v.dividends[index] : '–', 267, y, 17);\n      label('president_' + index, founded ? '#' + (v.presidents[index] + 1) : '–', 359, y, 17);\n    });\n\n    label('players', t('players_label'), 16, 583, 18, gold);\n    label('cash', t('cash_caption'), 160, 585, 15);\n    label('wealth', t('wealth_caption'), 225, 585, 15);\n    companies.forEach((name, index) => label('holding_' + index, name, 297 + index * 36, 585, 15, BOARD.colors[index]));\n    names.forEach((name, seat) => {\n      const y = 611 + seat * 24;\n      const color = (over ? v.winners.includes(seat) : seat === turn) ? gold : paper;\n      label('player_' + seat, '#' + (seat + 1) + ' ' + name, 16, y, 17, color);\n      label('cash_' + seat, '$' + v.cash[seat], 159, y, 17, color);\n      label('wealth_' + seat, '$' + v.wealth[seat], 223, y, 17, color);\n      v.shares[seat].forEach((count, index) => label('holding_' + seat + '_' + index,\n        String(count), 306 + index * 36, y, 17, color));\n    });\n\n    for (const move of options) {\n      if (move.action === 'buy') {\n        control('buy_' + move.company, 'buy_button',\n          {company: companies[move.company], price: v.prices[move.company]}, move);\n      } else if (move.action !== 'lay') {\n        control(move.action, move.action + '_button', {}, move);\n      }\n    }\n    const move = event?.type === 'tap' ? moves.get(event.id) : null;\n    return move ? {scene, make_move: move} : {scene};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"nodes\": [\"city_boston\", \"city_newyork\", \"city_philadelphia\", \"city_baltimore\", \"city_washington\", \"city_pittsburgh\", \"city_buffalo\", \"city_albany\"], \"edges\": [[0, 7], [7, 1], [1, 2], [2, 3], [3, 4], [7, 6], [6, 5], [5, 2], [5, 4], [7, 5]], \"linkCost\": 50, \"colors\": [\"#a8c5e8\", \"#e7a9a1\", \"#edce88\", \"#a4ccb2\"], \"companies\": [\"company_bo\", \"company_nyc\", \"company_prr\", \"company_co\"], \"coords\": [[386, 178], [342, 252], [300, 316], [347, 366], [268, 405], [120, 349], [61, 239], [225, 215]], \"cityLabels\": [[333, 153], [354, 244], [313, 306], [358, 357], [282, 406], [47, 368], [23, 211], [178, 188]]};\nconst WORDS = {\"title\": \"1830\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"Player {seat}\", \"phase_stock\": \"Stock round {round} of 4: buy one share or pass.\", \"phase_operate\": \"Operating round {round} of 4: {company} operates.\", \"buy_button\": \"Buy {company} (${price})\", \"pass_button\": \"Pass\", \"lay_button\": \"Lay {link} (${cost})\", \"run_button\": \"Run trains (no new track)\", \"company_line\": \"{company}: ${price} a share, treasury ${treasury}, {cities} cities connected, ${dividend} a share\", \"company_unfounded\": \"{company}: not founded yet, ${price} a share\", \"president_line\": \"President: {name}\", \"no_president\": \"No president yet\", \"wealth_line\": \"{name}: ${cash} cash, wealth ${wealth}\", \"shares_part\": \"{company} {count}\", \"no_shares\": \"no shares\", \"link_label\": \"{cityA} – {cityB}\", \"map_label\": \"Railway map\", \"companies_label\": \"Companies\", \"players_label\": \"Players\", \"link_owned\": \"{link}: owned by {company}\", \"link_open\": \"{link}: open\", \"city_boston\": \"Boston\", \"city_newyork\": \"New York\", \"city_philadelphia\": \"Philadelphia\", \"city_baltimore\": \"Baltimore\", \"city_washington\": \"Washington\", \"city_pittsburgh\": \"Pittsburgh\", \"city_buffalo\": \"Buffalo\", \"city_albany\": \"Albany\", \"company_bo\": \"B&O\", \"company_nyc\": \"NYC\", \"company_prr\": \"PRR\", \"company_co\": \"C&O\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_move\": \"send a valid move\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_cannot_afford_that_share\": \"you cannot afford that share\", \"server_that_share_is_not_available\": \"that share is not available\", \"server_that_link_is_already_laid\": \"that link is already laid\", \"server_that_link_is_not_connected_to_your_network\": \"that link is not connected to your network\", \"server_your_company_cannot_afford_that_link\": \"your company cannot afford that link\", \"final_caption\": \"Final wealth · cash plus shares\", \"build_help\": \"Tap + to build track ($50).\", \"run_help\": \"No track to build. Run for ${amount}/share.\", \"dividend_caption\": \"Dividend  ${amount} per share\", \"last_found\": \"{name} founded {company}.\", \"last_buy\": \"{name} bought {company} for ${price}.\", \"last_pass\": \"{name} passed.\", \"last_lay\": \"New {company} track: {link}\", \"last_run\": \"{company} ran without building.\", \"price_caption\": \"Price\", \"treasury_caption\": \"Treasury\", \"yield_caption\": \"Per share\", \"president_caption\": \"President\", \"cash_caption\": \"Cash\", \"wealth_caption\": \"Wealth\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const over = v.over || state.status === 'over';\n    const turn = state.turn_of_player_indices?.[0];\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !over && !state.replay && actor != null && actor === turn;\n    const names = state.players.map(player => {\n      const chars = Array.from(player.name);\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : player.name;\n    });\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => args[arg] ?? '');\n    const companies = BOARD.companies.map(key => t(key));\n    const cities = BOARD.nodes.map(key => t(key));\n    const company = v.opQueue[0];\n    const options = active ? v.board_options : [];\n    const scene = {pieces: [], labels: [], paths: [], controls: []};\n    const moves = new Map();\n    const gold = '#F7D382';\n    const paper = '#FFF4DF';\n\n    function label(id, text, x, y, font_size = 17, color = paper) {\n      scene.labels.push({id, text, x, y, font_size, color});\n    }\n    function piece(id, type, x, y, text, aria_label, move) {\n      scene.pieces.push({id, type, text, aria_label, board: 'main', position: {x, y},\n        actions: move ? ['tap'] : []});\n      if (move) moves.set(id, move);\n    }\n    function control(id, key, args, move) {\n      scene.controls.push({id, kind: 'button', label: t(key, args)});\n      moves.set(id, move);\n    }\n    function linkName(index) {\n      const [a, b] = BOARD.edges[index];\n      return t('link_label', {cityA: cities[a], cityB: cities[b]});\n    }\n\n    const status = over\n      ? v.winners.length === 1 ? t('wins', {name: names[v.winners[0]]}) : t('tie')\n      : active ? t('your_move', {name: names[turn]}) : t('waiting_for', {names: names[turn]});\n    label('status', status, 16, 13, 25, gold);\n    label('phase', over ? t('final_caption') :\n      t(v.phase === 'stock' ? 'phase_stock' : 'phase_operate',\n        {round: v.round, company: companies[company]}), 16, 46, 17);\n\n    const last = v.lastMove;\n    if (last) {\n      const args = {name: names[last.seat], company: companies[last.company], price: v.prices[last.company]};\n      if (last.action === 'lay') args.link = linkName(last.link);\n      label('feedback', t(last.founded ? 'last_found' : 'last_' + last.action, args), 16, 74);\n      if (last.dividend != null) {\n        label('dividend_feedback', t('dividend_caption', {amount: last.dividend}), 16, 96, 16);\n      }\n    }\n\n    const legalLinks = new Map(options.filter(move => move.action === 'lay').map(move => [move.link, move]));\n    if (active && v.phase === 'operate') {\n      label('operating_help', t(legalLinks.size ? 'build_help' : 'run_help',\n        {amount: v.dividends[company]}), 16, 127, 17, gold);\n    } else {\n      label('map_heading', t('map_label'), 16, 127, 17, gold);\n    }\n\n    BOARD.edges.forEach(([a, b], link) => {\n      const [x1, y1] = BOARD.coords[a], [x2, y2] = BOARD.coords[b];\n      const owner = v.links[link], move = legalLinks.get(link);\n      const points = [{x: x1, y: y1}, {x: x2, y: y2}];\n      if (last?.action === 'lay' && last.link === link) {\n        scene.paths.push({id: 'latest_route', points, color: paper, width: 13});\n      }\n      scene.paths.push({id: 'route_' + link, points, color: owner >= 0 ? BOARD.colors[owner] :\n        move ? gold : '#839590', width: owner >= 0 ? 7 : move ? 5 : 3});\n      if (move) {\n        piece('lay_' + link, 'build', (x1 + x2) / 2, (y1 + y2) / 2, '+',\n          t('lay_button', {link: linkName(link), cost: BOARD.linkCost}), move);\n      } else if (owner >= 0) {\n        piece('owner_' + link, 'rail_' + owner, (x1 + x2) / 2, (y1 + y2) / 2,\n          companies[owner], t('link_owned', {link: linkName(link), company: companies[owner]}));\n      }\n    });\n    BOARD.coords.forEach(([x, y], city) => {\n      const [labelX, labelY] = BOARD.cityLabels[city];\n      piece('city_' + city, 'station', x, y);\n      label('city_name_' + city, cities[city], labelX, labelY, 16);\n    });\n\n    label('market', t('companies_label'), 16, 441, 18, gold);\n    label('price', t('price_caption'), 100, 443, 15);\n    label('treasury', t('treasury_caption'), 169, 443, 15);\n    label('yield', t('yield_caption'), 260, 443, 15);\n    label('president', t('president_caption'), 349, 443, 15);\n    companies.forEach((companyName, index) => {\n      const y = 475 + 25 * index;\n      const founded = v.treasury[index] >= 0;\n      piece('company_' + index, 'rail_' + index, 42, y + 7, companyName);\n      label('price_' + index, '$' + v.prices[index], 101, y, 17);\n      label('treasury_' + index, founded ? '$' + v.treasury[index] : '–', 175, y, 17);\n      label('yield_' + index, founded ? '$' + v.dividends[index] : '–', 267, y, 17);\n      label('president_' + index, founded ? '#' + (v.presidents[index] + 1) : '–', 359, y, 17);\n    });\n\n    label('players', t('players_label'), 16, 583, 18, gold);\n    label('cash', t('cash_caption'), 160, 585, 15);\n    label('wealth', t('wealth_caption'), 225, 585, 15);\n    companies.forEach((name, index) => label('holding_' + index, name, 297 + index * 36, 585, 15, BOARD.colors[index]));\n    names.forEach((name, seat) => {\n      const y = 611 + seat * 24;\n      const color = (over ? v.winners.includes(seat) : seat === turn) ? gold : paper;\n      label('player_' + seat, '#' + (seat + 1) + ' ' + name, 16, y, 17, color);\n      label('cash_' + seat, '$' + v.cash[seat], 159, y, 17, color);\n      label('wealth_' + seat, '$' + v.wealth[seat], 223, y, 17, color);\n      v.shares[seat].forEach((count, index) => label('holding_' + seat + '_' + index,\n        String(count), 306 + index * 36, y, 17, color));\n    });\n\n    for (const move of options) {\n      if (move.action === 'buy') {\n        control('buy_' + move.company, 'buy_button',\n          {company: companies[move.company], price: v.prices[move.company]}, move);\n      } else if (move.action !== 'lay') {\n        control(move.action, move.action + '_button', {}, move);\n      }\n    }\n    const move = event?.type === 'tap' ? moves.get(event.id) : null;\n    return move ? {scene, make_move: move} : {scene};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";var CITIES=8;var LINKS=[[0,7],[7,1],[1,2],[2,3],[3,4],[7,6],[6,5],[5,2],[5,4],[7,5]];var COMPANIES=4;var PRICES=[100,90,80,70];var SHARES_PER_COMPANY=10;var START_CASH=600;var FOUND_TREASURY=300;var LINK_COST=50;var DIVIDEND_PER_CITY=5;var ROUNDS=4;function connectedCities(links,company){var adj=[];for(var i=0;i<CITIES;i++)adj.push([]);var touched=[];for(var c=0;c<CITIES;c++)touched.push(false);for(var l=0;l<LINKS.length;l++){if(links[l]!==company)continue;var a=LINKS[l][0];var b=LINKS[l][1];adj[a].push(b);adj[b].push(a);touched[a]=true;touched[b]=true}var best=0;var seen=[];for(var s=0;s<CITIES;s++)seen.push(false);for(var start=0;start<CITIES;start++){if(!touched[start]||seen[start])continue;var size=0;var stack=[start];seen[start]=true;while(stack.length>0){var cur=stack.pop();size++;for(var k=0;k<adj[cur].length;k++){var n=adj[cur][k];if(!seen[n]){seen[n]=true;stack.push(n)}}}if(size>best)best=size}return best}function linkTouchesNetwork(links,company,l){var hasTrack=false;for(var i=0;i<LINKS.length;i++){if(links[i]===company){hasTrack=true;break}}if(!hasTrack)return true;var a=LINKS[l][0];var b=LINKS[l][1];for(var j=0;j<LINKS.length;j++){if(links[j]!==company)continue;if(LINKS[j][0]===a||LINKS[j][1]===a||LINKS[j][0]===b||LINKS[j][1]===b)return true}return false}function presidentOf(state,company){if(state.treasury[company]<0)return-1;var best=0;var seat=-1;for(var s=0;s<state.cash.length;s++){if(state.shares[s][company]>best){best=state.shares[s][company];seat=s}}return seat}function presidentsOf(state){var out=[];for(var c=0;c<COMPANIES;c++)out.push(presidentOf(state,c));return out}function wealthOf(state){var wealth=[];for(var s=0;s<state.cash.length;s++){var w=state.cash[s];for(var c=0;c<COMPANIES;c++)w+=state.shares[s][c]*state.prices[c];wealth.push(w)}return wealth}function winnersOf(state){var wealth=wealthOf(state);var best=-Infinity;for(var i=0;i<wealth.length;i++){if(wealth[i]>best)best=wealth[i]}var w=[];for(var j=0;j<wealth.length;j++){if(wealth[j]===best)w.push(j)}return w}function endPayouts(state,ctx){var humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};var winners=winnersOf(state);var humanWinners=[];for(var i=0;i<winners.length;i++){if(ctx.players[winners[i]]&&ctx.players[winners[i]].kind===\"human\"){humanWinners.push(ctx.players[winners[i]])}}var recipients=humanWinners.length>0?humanWinners:humans;var payouts={};for(var h=0;h<humans.length;h++)payouts[humans[h].id]=0;var share=Math.floor(ctx.pot/recipients.length);for(var r=0;r<recipients.length;r++){payouts[recipients[r].id]=share+(r<ctx.pot-share*recipients.length?1:0)}return payouts}function foundedInPriceOrder(state){var out=[];for(var c=0;c<COMPANIES;c++){if(state.treasury[c]>=0)out.push(c)}return out}function beginOperating(state,ctx){var queue=foundedInPriceOrder(state);if(queue.length===0)return nextStockRound(state,ctx);var next={cash:state.cash.slice(),shares:state.shares.map(function(s){return s.slice()}),treasury:state.treasury.slice(),prices:state.prices.slice(),links:state.links.slice(),phase:\"operate\",round:state.round,seat:presidentOf(state,queue[0]),opQueue:queue,over:false,winners:[]};return{state:next,turn:[ctx.players[next.seat].id]}}function nextStockRound(state,ctx){if(state.round>=ROUNDS){var end={cash:state.cash.slice(),shares:state.shares.map(function(s){return s.slice()}),treasury:state.treasury.slice(),prices:state.prices.slice(),links:state.links.slice(),phase:\"operate\",round:state.round,seat:state.seat,opQueue:[],over:true,winners:winnersOf(state)};return{state:end,turn:null,payouts:endPayouts(end,ctx)}}var next={cash:state.cash.slice(),shares:state.shares.map(function(s){return s.slice()}),treasury:state.treasury.slice(),prices:state.prices.slice(),links:state.links.slice(),phase:\"stock\",round:state.round+1,seat:0,opQueue:[],over:false,winners:[]};return{state:next,turn:[ctx.players[0].id]}}function finishOperating(state,company,ctx){var cash=state.cash.slice();var cities=connectedCities(state.links,company);var perShare=DIVIDEND_PER_CITY*cities;if(perShare>0){for(var s=0;s<cash.length;s++){cash[s]+=state.shares[s][company]*perShare}}var queue=state.opQueue.slice(1);var base={cash,shares:state.shares.map(function(sh){return sh.slice()}),treasury:state.treasury.slice(),prices:state.prices.slice(),links:state.links.slice(),phase:\"operate\",round:state.round,seat:state.seat,opQueue:queue,over:false,winners:[]};if(queue.length===0)return nextStockRound(base,ctx);base.seat=presidentOf(base,queue[0]);return{state:base,turn:[ctx.players[base.seat].id]}}function totalIssued(state,company){var total=0;for(var s=0;s<state.cash.length;s++)total+=state.shares[s][company];return total}function legalLayLinks(state,company){var out=[];for(var l=0;l<LINKS.length;l++){if(state.links[l]!==-1)continue;if(state.treasury[company]<LINK_COST)continue;if(!linkTouchesNetwork(state.links,company,l))continue;out.push(l)}return out}const game={viewFor(state,playerId,ctx){return{cash:state.cash.slice(),shares:state.shares.map(function(s){return s.slice()}),treasury:state.treasury.slice(),prices:state.prices.slice(),links:state.links.slice(),phase:state.phase,round:state.round,seat:state.seat,opQueue:state.opQueue.slice(),over:state.over,winners:state.winners.slice(),wealth:wealthOf(state),presidents:presidentsOf(state)}}};{let available2=function(state){if(state.over)return[];if(state.phase===\"stock\"){const buys=[];for(let company=0;company<COMPANIES;company++){if(state.cash[state.seat]>=state.prices[company]&&totalIssued(state,company)<SHARES_PER_COMPANY){buys.push({action:\"buy\",company})}}return[...buys,{action:\"pass\"}]}return[...legalLayLinks(state,state.opQueue[0]).map(link=>({action:\"lay\",link})),{action:\"run\"}]};var available=available2;const viewFor=game.viewFor;game.viewFor=function(state,id,ctx){return{...viewFor.call(this,state,id,ctx),board_options:available2(state),dividends:PRICES.map((_,company)=>DIVIDEND_PER_CITY*connectedCities(state.links,company)),lastMove:state.lastMove??null}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(winnersOf(state))};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   }
 }

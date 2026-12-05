@@ -70,8 +70,7 @@
       "type": "object",
       "required": [
         "board",
-        "moves",
-        "winner"
+        "moves"
       ],
       "additionalProperties": false,
       "properties": {
@@ -91,17 +90,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 16
-        },
-        "winner": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "enum": [
-            "X",
-            "O",
-            null
-          ]
         },
         "last_cell": {
           "type": "integer",
@@ -190,8 +178,7 @@
             "",
             ""
           ],
-          "moves": 0,
-          "winner": null
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -212,8 +199,7 @@
             "",
             ""
           ],
-          "moves": 0,
-          "winner": null
+          "moves": 0
         },
         "player_id": "u1",
         "other_player_id": "u2",
@@ -265,7 +251,6 @@
             ""
           ],
           "moves": 1,
-          "winner": null,
           "last_cell": 5
         },
         "expected_view_of_other": {
@@ -288,7 +273,6 @@
             ""
           ],
           "moves": 1,
-          "winner": null,
           "last_cell": 5
         },
         "images": [
@@ -375,8 +359,7 @@
             "",
             ""
           ],
-          "moves": 4,
-          "winner": null
+          "moves": 4
         },
         "view_of_other": {
           "board": [
@@ -397,8 +380,7 @@
             "",
             ""
           ],
-          "moves": 4,
-          "winner": null
+          "moves": 4
         },
         "player_id": "u1",
         "other_player_id": "u2",
@@ -450,7 +432,6 @@
             ""
           ],
           "moves": 5,
-          "winner": null,
           "last_cell": 2
         },
         "expected_view_of_other": {
@@ -473,7 +454,6 @@
             ""
           ],
           "moves": 5,
-          "winner": null,
           "last_cell": 2
         },
         "images": [
@@ -560,8 +540,7 @@
             "",
             ""
           ],
-          "moves": 6,
-          "winner": null
+          "moves": 6
         },
         "view_of_other": {
           "board": [
@@ -582,8 +561,7 @@
             "",
             ""
           ],
-          "moves": 6,
-          "winner": null
+          "moves": 6
         },
         "player_id": "u1",
         "other_player_id": "u2",
@@ -633,7 +611,6 @@
             ""
           ],
           "moves": 7,
-          "winner": "X",
           "last_cell": 3
         },
         "expected_view_of_other": {
@@ -656,7 +633,6 @@
             ""
           ],
           "moves": 7,
-          "winner": "X",
           "last_cell": 3
         },
         "images": [
@@ -753,8 +729,7 @@
             "X",
             ""
           ],
-          "moves": 15,
-          "winner": null
+          "moves": 15
         },
         "view_of_other": {
           "board": [
@@ -775,8 +750,7 @@
             "X",
             ""
           ],
-          "moves": 15,
-          "winner": null
+          "moves": 15
         },
         "player_id": "u2",
         "other_player_id": "u1",
@@ -826,7 +800,6 @@
             "O"
           ],
           "moves": 16,
-          "winner": null,
           "last_cell": 15
         },
         "expected_view_of_other": {
@@ -849,7 +822,6 @@
             "O"
           ],
           "moves": 16,
-          "winner": null,
           "last_cell": 15
         },
         "images": [
@@ -880,7 +852,7 @@
       }
     ]
   },
-  "server_code": "const LINES = [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];\nfunction winnerOf(board) {\n  for (const line of LINES) {\n    const v = board[line[0]];\n    if (v && line.every((i) => board[i] === v)) return v;\n  }\n  return null;\n}\nfunction terminalPayouts(ctx, winnerId) {\n  const pot = ctx.pot;\n  const humans = ctx.players.filter((p) => p.kind === 'human' && p.active !== false).map((p) => p.id);\n  const out = {};\n  if (!humans.length) return out;\n  if (winnerId && humans.includes(winnerId)) {\n    for (const id of humans) out[id] = id === winnerId ? pot : 0;\n    return out;\n  }\n  const share = Math.floor(pot / humans.length);\n  let extra = pot - share * humans.length;\n  for (const id of humans) { out[id] = share + (extra > 0 ? 1 : 0); if (extra > 0) extra--; }\n  return out;\n}\nfunction bestCell(board, mark, other) {\n  for (const line of LINES) {\n    const cells = line.map((i) => board[i]);\n    if (cells.filter((v) => v === mark).length === 3 && cells.includes('')) return line[cells.indexOf('')];\n  }\n  for (const line of LINES) {\n    const cells = line.map((i) => board[i]);\n    if (cells.filter((v) => v === other).length === 3 && cells.includes('')) return line[cells.indexOf('')];\n  }\n  for (const i of [5, 6, 9, 10, 0, 3, 12, 15, 1, 2, 4, 7, 8, 11, 13, 14]) {\n    if (board[i] === '') return i;\n  }\n  return -1;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: Array(16).fill(''), moves: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (winnerOf(state.board) || state.moves === 16) throw new InvalidMove('The game has ended.');\n    if (seat < 0) throw new InvalidMove('Not a player');\n    if (!move || !Number.isInteger(move.cell) || move.cell < 0 || move.cell > 15) throw new InvalidMove('Pick a cell');\n    if (state.moves % 2 !== seat) throw new InvalidMove('Not your turn');\n    if (state.board[move.cell] !== '') throw new InvalidMove('Cell is taken');\n    const board = state.board.slice();\n    board[move.cell] = seat === 0 ? 'X' : 'O';\n    const next = { board, moves: state.moves + 1, last_cell: move.cell };\n    if (winnerOf(board)) return { state: next, turn: null, payouts: terminalPayouts(ctx, playerId) };\n    if (next.moves === 16) return { state: next, turn: null, payouts: terminalPayouts(ctx, null) };\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    return { board: state.board, moves: state.moves, winner: winnerOf(state.board),\n      ...(state.last_cell === undefined ? {} : { last_cell: state.last_cell }) };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const mark = seat === 0 ? 'X' : 'O';\n    return { cell: bestCell(state.board, mark, mark === 'X' ? 'O' : 'X') };\n  },\n  randomMove(state, playerId, ctx) {\n    const empty = [];\n    state.board.forEach((v, i) => { if (v === '') empty.push(i); });\n    return { cell: empty[Math.floor(ctx.random() * empty.length)] };\n  },\n};\ngame.winnerSeat = state => ['X', 'O'].indexOf(winnerOf(state.board));\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(game.winnerSeat(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const LINES = [[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];\nfunction winnerOf(board) {\n  for (const line of LINES) {\n    const v = board[line[0]];\n    if (v && line.every((i) => board[i] === v)) return v;\n  }\n  return null;\n}\nfunction terminalPayouts(ctx, winnerId) {\n  const pot = ctx.pot;\n  const humans = ctx.players.filter((p) => p.kind === 'human' && p.active !== false).map((p) => p.id);\n  const out = {};\n  if (!humans.length) return out;\n  if (winnerId && humans.includes(winnerId)) {\n    for (const id of humans) out[id] = id === winnerId ? pot : 0;\n    return out;\n  }\n  const share = Math.floor(pot / humans.length);\n  let extra = pot - share * humans.length;\n  for (const id of humans) { out[id] = share + (extra > 0 ? 1 : 0); if (extra > 0) extra--; }\n  return out;\n}\nfunction bestCell(board, mark, other) {\n  for (const line of LINES) {\n    const cells = line.map((i) => board[i]);\n    if (cells.filter((v) => v === mark).length === 3 && cells.includes('')) return line[cells.indexOf('')];\n  }\n  for (const line of LINES) {\n    const cells = line.map((i) => board[i]);\n    if (cells.filter((v) => v === other).length === 3 && cells.includes('')) return line[cells.indexOf('')];\n  }\n  for (const i of [5, 6, 9, 10, 0, 3, 12, 15, 1, 2, 4, 7, 8, 11, 13, 14]) {\n    if (board[i] === '') return i;\n  }\n  return -1;\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: Array(16).fill(''), moves: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (winnerOf(state.board) || state.moves === 16) throw new InvalidMove('The game has ended.');\n    if (seat < 0) throw new InvalidMove('Not a player');\n    if (!move || !Number.isInteger(move.cell) || move.cell < 0 || move.cell > 15) throw new InvalidMove('Pick a cell');\n    if (state.moves % 2 !== seat) throw new InvalidMove('Not your turn');\n    if (state.board[move.cell] !== '') throw new InvalidMove('Cell is taken');\n    const board = state.board.slice();\n    board[move.cell] = seat === 0 ? 'X' : 'O';\n    const next = { board, moves: state.moves + 1, last_cell: move.cell };\n    if (winnerOf(board)) return { state: next, turn: null, payouts: terminalPayouts(ctx, playerId) };\n    if (next.moves === 16) return { state: next, turn: null, payouts: terminalPayouts(ctx, null) };\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const mark = seat === 0 ? 'X' : 'O';\n    return { cell: bestCell(state.board, mark, mark === 'X' ? 'O' : 'X') };\n  },\n  randomMove(state, playerId, ctx) {\n    const empty = [];\n    state.board.forEach((v, i) => { if (v === '') empty.push(i); });\n    return { cell: empty[Math.floor(ctx.random() * empty.length)] };\n  },\n};\ngame.winnerSeat = state => ['X', 'O'].indexOf(winnerOf(state.board));\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(game.winnerSeat(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -977,7 +949,7 @@
       "board_occupied": "{mark} in row {row}, column {col}",
       "board_last": "Last move: {mark}, row {row}, column {col}"
     },
-    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn_mark\": \"{name} ({mark}) to play\", \"board_winner_mark\": \"{name} ({mark}) wins\", \"board_place\": \"Choose an empty square\", \"board_four\": \"Four in a line\", \"board_full\": \"All 16 squares are filled\", \"board_square\": \"Place {mark} in row {row}, column {col}\", \"board_occupied\": \"{mark} in row {row}, column {col}\", \"board_last\": \"Last move: {mark}, row {row}, column {col}\"};\nconst MARKS = ['X', 'O'];\nconst STEP = 104;\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const {board = Array(16).fill(''), moves, winner, last_cell} = state.view || state.state || {};\n    const event = message.event;\n    const t = (key, values = {}) =>\n      (state.strings?.[key] ?? WORDS[key]).replace(/\\{(\\w+)\\}/g, (_, word) => values[word]);\n    const terminal = state.status === 'over' || winner != null || moves === 16;\n    const turn = state.turn_of_player_indices?.[0];\n    const mark = MARKS[turn];\n    const active = !terminal && state.status === 'ongoing' && !state.replay &&\n      turn !== undefined && state.acting_for_player_index === turn;\n    const scene = {pieces: [], targets: [], labels: []};\n    const label = (id, text, y, font_size, color = '#fff5e9') =>\n      scene.labels.push({id, text, x: 22, y, font_size, color});\n    const statusLabel = text => {\n      const widthInEm = Array.from(text).reduce((width, char) =>\n        width + (/[MW@]|[^\\x00-\\xff]/.test(char) ? 1 : .66), 0);\n      label('status', text, 14, Math.min(27, Math.floor(415 / widthInEm)));\n    };\n    const playerName = seat => {\n      const name = Array.from(state.players?.[seat]?.name || '');\n      return name.length > 16 ? name.slice(0, 15).join('') + '…' : name.join('');\n    };\n\n    if (terminal) {\n      const seat = MARKS.indexOf(winner);\n      const name = playerName(seat) || winner;\n      const status = winner ? t('board_winner_mark', {name, mark: winner}) :\n        t(moves === 16 ? 'board_draw' : 'board_finished');\n      statusLabel(status);\n      if (winner) label('hint', t('board_four'), 49, 20);\n      else if (moves === 16) label('hint', t('board_full'), 49, 20);\n    } else if (mark) {\n      const name = playerName(turn) || mark;\n      statusLabel(t('board_turn_mark', {name, mark}));\n      if (active) label('hint', t('board_place'), 49, 20);\n    }\n\n    // Highlight every completed line, including both lines of a double win.\n    const winning = new Set();\n    if (winner) {\n      const lines = [[0, 5, 10, 15], [3, 6, 9, 12]];\n      for (let i = 0; i < 4; i++) {\n        lines.push([4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3], [i, i + 4, i + 8, i + 12]);\n      }\n      for (const line of lines) {\n        if (line.every(cell => board[cell] === winner)) line.forEach(cell => winning.add(cell));\n      }\n    }\n\n    const coordinates = cell => ({col: cell % 4 + 1, row: Math.floor(cell / 4) + 1});\n    const position = cell => ({x: STEP / 2 + (cell % 4) * STEP, y: STEP / 2 + Math.floor(cell / 4) * STEP});\n    let move;\n    const addPiece = (id, type, pos, details = {}) =>\n      scene.pieces.push({id, type, board: 'grid', position: pos, actions: [], ...details});\n\n    board.forEach((value, cell) => {\n      const pos = position(cell);\n      const available = active && value === '';\n      const latest = cell === last_cell;\n      const tile = winning.has(cell) ? 'winning' : latest ? 'latest' : available ? 'legal' : 'empty';\n      addPiece('cell_' + cell, tile, pos);\n      if (value) {\n        addPiece('mark_' + cell, value === 'X' ? 'first' : 'second', pos, {\n          text: value, aria_label: t('board_occupied', {...coordinates(cell), mark: value})\n        });\n      } else if (available) {\n        addPiece('dot_' + cell, 'dot', pos);\n        const id = 'point_' + cell;\n        scene.targets.push({\n          id, board: 'grid', position: pos, color: '#00000000',\n          hit_area: {x: -STEP / 2, y: -STEP / 2, width: STEP, height: STEP},\n          aria_label: t('board_square', {...coordinates(cell), mark})\n        });\n        if (event?.type === 'tap' && event.id === id) move = {cell};\n      }\n    });\n\n    if (Number.isInteger(last_cell)) {\n      label('last_move', t('board_last', {...coordinates(last_cell), mark: board[last_cell]}), 512, 20);\n    }\n    return move ? {scene, make_move: move} : {scene};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn_mark\": \"{name} ({mark}) to play\", \"board_winner_mark\": \"{name} ({mark}) wins\", \"board_place\": \"Choose an empty square\", \"board_four\": \"Four in a line\", \"board_full\": \"All 16 squares are filled\", \"board_square\": \"Place {mark} in row {row}, column {col}\", \"board_occupied\": \"{mark} in row {row}, column {col}\", \"board_last\": \"Last move: {mark}, row {row}, column {col}\"};\nconst MARKS = ['X', 'O'];\nconst STEP = 104;\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const {board = Array(16).fill(''), moves, winner, last_cell} = state.view || state.state || {};\n    const event = message.event;\n    const t = (key, values = {}) =>\n      (state.strings?.[key] ?? WORDS[key]).replace(/\\{(\\w+)\\}/g, (_, word) => values[word]);\n    const terminal = state.status === 'over' || winner != null || moves === 16;\n    const turn = state.turn_of_player_indices?.[0];\n    const mark = MARKS[turn];\n    const active = !terminal && state.status === 'ongoing' && !state.replay &&\n      turn !== undefined && state.acting_for_player_index === turn;\n    const scene = {pieces: [], targets: [], labels: []};\n    const label = (id, text, y, font_size, color = '#fff5e9') =>\n      scene.labels.push({id, text, x: 22, y, font_size, color});\n    const statusLabel = text => {\n      const widthInEm = Array.from(text).reduce((width, char) =>\n        width + (/[MW@]|[^\\x00-\\xff]/.test(char) ? 1 : .66), 0);\n      label('status', text, 14, Math.min(27, Math.floor(415 / widthInEm)));\n    };\n    const playerName = seat => {\n      const name = Array.from(state.players?.[seat]?.name || '');\n      return name.length > 16 ? name.slice(0, 15).join('') + '…' : name.join('');\n    };\n\n    if (terminal) {\n      const seat = MARKS.indexOf(winner);\n      const name = playerName(seat) || winner;\n      const status = winner ? t('board_winner_mark', {name, mark: winner}) :\n        t(moves === 16 ? 'board_draw' : 'board_finished');\n      statusLabel(status);\n      if (winner) label('hint', t('board_four'), 49, 20);\n      else if (moves === 16) label('hint', t('board_full'), 49, 20);\n    } else if (mark) {\n      const name = playerName(turn) || mark;\n      statusLabel(t('board_turn_mark', {name, mark}));\n      if (active) label('hint', t('board_place'), 49, 20);\n    }\n\n    // Highlight every completed line, including both lines of a double win.\n    const winning = new Set();\n    if (winner) {\n      const lines = [[0, 5, 10, 15], [3, 6, 9, 12]];\n      for (let i = 0; i < 4; i++) {\n        lines.push([4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3], [i, i + 4, i + 8, i + 12]);\n      }\n      for (const line of lines) {\n        if (line.every(cell => board[cell] === winner)) line.forEach(cell => winning.add(cell));\n      }\n    }\n\n    const coordinates = cell => ({col: cell % 4 + 1, row: Math.floor(cell / 4) + 1});\n    const position = cell => ({x: STEP / 2 + (cell % 4) * STEP, y: STEP / 2 + Math.floor(cell / 4) * STEP});\n    let move;\n    const addPiece = (id, type, pos, details = {}) =>\n      scene.pieces.push({id, type, board: 'grid', position: pos, actions: [], ...details});\n\n    board.forEach((value, cell) => {\n      const pos = position(cell);\n      const available = active && value === '';\n      const latest = cell === last_cell;\n      const tile = winning.has(cell) ? 'winning' : latest ? 'latest' : available ? 'legal' : 'empty';\n      addPiece('cell_' + cell, tile, pos);\n      if (value) {\n        addPiece('mark_' + cell, value === 'X' ? 'first' : 'second', pos, {\n          text: value, aria_label: t('board_occupied', {...coordinates(cell), mark: value})\n        });\n      } else if (available) {\n        addPiece('dot_' + cell, 'dot', pos);\n        const id = 'point_' + cell;\n        scene.targets.push({\n          id, board: 'grid', position: pos, color: '#00000000',\n          hit_area: {x: -STEP / 2, y: -STEP / 2, width: STEP, height: STEP},\n          aria_label: t('board_square', {...coordinates(cell), mark})\n        });\n        if (event?.type === 'tap' && event.id === id) move = {cell};\n      }\n    });\n\n    if (Number.isInteger(last_cell)) {\n      label('last_move', t('board_last', {...coordinates(last_cell), mark: board[last_cell]}), 512, 20);\n    }\n    return move ? {scene, make_move: move} : {scene};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const LINES=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],[0,5,10,15],[3,6,9,12]];function winnerOf(board){for(const line of LINES){const v=board[line[0]];if(v&&line.every(i=>board[i]===v))return v}return null}function terminalPayouts(ctx,winnerId){const pot=ctx.pot;const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false).map(p=>p.id);const out={};if(!humans.length)return out;if(winnerId&&humans.includes(winnerId)){for(const id of humans)out[id]=id===winnerId?pot:0;return out}const share=Math.floor(pot/humans.length);let extra=pot-share*humans.length;for(const id of humans){out[id]=share+(extra>0?1:0);if(extra>0)extra--}return out}function bestCell(board,mark,other){for(const line of LINES){const cells=line.map(i=>board[i]);if(cells.filter(v=>v===mark).length===3&&cells.includes(\"\"))return line[cells.indexOf(\"\")]}for(const line of LINES){const cells=line.map(i=>board[i]);if(cells.filter(v=>v===other).length===3&&cells.includes(\"\"))return line[cells.indexOf(\"\")]}for(const i of[5,6,9,10,0,3,12,15,1,2,4,7,8,11,13,14]){if(board[i]===\"\")return i}return-1}const game={viewFor(state,playerId,ctx){return{board:state.board,moves:state.moves,winner:winnerOf(state.board),...state.last_cell===void 0?{}:{last_cell:state.last_cell}}}};game.winnerSeat=state=>[\"X\",\"O\"].indexOf(winnerOf(state.board));{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(game.winnerSeat(state))};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 220,
       "turn_pause_ms": 0

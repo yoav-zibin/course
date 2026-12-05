@@ -60,6 +60,7 @@ from game_platform.models import (
     UserNotification,
     WebPushSubscription,
 )
+from game_platform.public_game_state import uses_public_rules_state
 from game_platform.game_logic import (
     TIME_LIMIT_SECONDS,
     GameLogic,
@@ -2955,7 +2956,7 @@ class GamePlatform:
             self._require_user(caller_id)
             game_id = snapshot.get("game_id")
             version = snapshot.get("game_version")
-            if game_id == "bundled-tictactoe" and type(version) is int and version in (1, 2):
+            if game_id == "bundled-tictactoe" and type(version) is int and version in (1, 2, 3):
                 self._ensure_bundled_game(version)
             if not isinstance(game_id, str) or type(version) is not int:
                 raise InvalidRequestError("game_id and game_version are required")
@@ -3027,12 +3028,15 @@ class GamePlatform:
         # Adding a version also replaces the catalog entry and its visibility flags.
         if current is not None and (current.deleted or not current.published):
             return
-        if version == 2:
-            self._ensure_bundled_game(1)
+        if version > 1:
+            self._ensure_bundled_game(version - 1)
         from pathlib import Path
         source = Path(__file__).parent / "frontends/portal/src/core"
         package = json.loads((source / "bundled-tictactoe.json").read_text())
-        if version != package["version"]:
+        if version == 3:
+            package.update(json.loads((source / "bundled-tictactoe-public.json").read_text()))
+            package["game_schemas"]["view"] = package["game_schemas"]["state"]
+        elif version == 2:
             update = json.loads((source / "bundled-tictactoe-outcome.json").read_text())
             assert version == update["version"]
             package["version"] = version
@@ -4274,14 +4278,7 @@ class GamePlatform:
         timer.start()
 
     def view_state(self, match: Match, caller_id: str | None) -> JsonValue:
-        """The state a caller may see of a match: the game's own viewFor
-        for that caller, so private information (another player's cards)
-        never leaves the server. A seated player sees their own view;
-        anyone without a seat, including a spectator,
-        sees the game's spectator view (viewFor with no player), which
-        every game must define for exactly this purpose. The full state
-        itself is never shown to anyone. A failing viewFor is recorded
-        and shows no state rather than leaking the full one."""
+        """Return public rules state or the projection for this seated player or spectator."""
         if match.effective_match_kind != "multiplayer" and caller_id != match.owner_user_id:
             return None
         if match.single_player_state is not None:
@@ -4296,6 +4293,8 @@ class GamePlatform:
             # No server code, no view (every game has server code; this
             # covers records that predate that requirement).
             return None
+        if uses_public_rules_state(game.all_state_public, game.server_code):
+            return match.state
         seat = match.seat_of(caller_id) if caller_id else None
         # Whose eyes: an active seat (or a seat in a finished match) sees
         # through its own viewFor; everyone else — no seat, or a seat
@@ -4322,14 +4321,11 @@ class GamePlatform:
     def view_history(
         self, match: Match, caller_id: str | None
     ) -> tuple[JsonValue, list[JsonValue]]:
-        """The caller's views of a match's history: the initial state and
-        the state after each move, each passed through viewFor for the
-        caller exactly like the live state (see [view_state]) — a full
-        state never leaves the server, not even in the history, and a
-        caller without a seat gets the game's spectator views. Each
-        historical state is viewed with the move count it was
-        recorded at, so its viewFor gets the same viewer-specific random stream
-        as the corresponding live view."""
+        """Use the live visibility policy for the initial state and each move.
+
+        Private projections use the original historical move count and the
+        caller's seat, including the spectator projection for callers without one.
+        """
         if match.single_player_state is not None:
             self._check_match_viewer(match, caller_id)
             snapshot = match.single_player_state

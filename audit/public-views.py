@@ -1,0 +1,125 @@
+"""Check the public state migration and prepare reusable authoring traces."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+from urllib.request import urlopen
+
+from game_platform.agent_import import GameImport
+from game_platform.declarative_ui import verify_example_presentations
+from game_platform.game_logic import GameLogic
+from game_platform.game_traces import RESOLUTIONS
+from game_platform.public_game_state import uses_public_rules_state
+from game_platform.tools.publish_declarative_games import play_trace, publication_configurations
+
+ROOT = Path(__file__).resolve().parents[1]
+REVIEW = ROOT / 'games/public-view-migration.json'
+
+
+def verify_fixture(path):
+    package = json.loads(path.read_text())
+    if not package.get('all_state_public'):
+        return
+    body = GameImport.model_validate(package)
+    if not uses_public_rules_state(body.all_state_public, body.server_code):
+        raise ValueError('missing identity view')
+    schemas = body.game_schemas()
+    if schemas['view'] != schemas['state']:
+        raise ValueError('public view schema differs from the state schema')
+    logic = GameLogic(body.server_code, game_schemas=schemas)
+    for case in body.unit_tests['cases']:
+        ctx = case['ctx']
+        for name in ('state', 'expected_state'):
+            if name not in case:
+                continue
+            state = case[name]
+            for viewer in [None, *(player['id'] for player in ctx['players'])]:
+                if logic.call('viewFor', state, viewer, ctx=ctx) != state:
+                    raise ValueError(f"{case['name']}: viewer received a different state")
+    verify_example_presentations(body.declarative_ui, body.unit_tests['cases'])
+
+
+def build_candidate(entry):
+    with urlopen(f"https://buildplay.fun/games/{entry['id']}/versions/{entry['version']}", timeout=60) as response:
+        game = json.load(response)
+    if hashlib.sha256(game['server_code'].encode()).hexdigest() != entry['server_code_sha256']:
+        raise ValueError('reviewed runtime source changed')
+    # CI can exercise the server and UI from the public pinned version. The
+    # publisher converts the stored illustrated examples with the same tool.
+    candidate = {
+        'name': game['name'], 'all_state_public': True,
+        'server_code': game['server_code'], 'declarative_ui': game['declarative_ui'],
+        'unit_tests': {name + '_schema': schema for name, schema in game['game_schemas'].items()} | {'cases': []},
+    }
+    with tempfile.TemporaryDirectory() as directory:
+        file = Path(directory) / 'public-game.json'
+        file.write_text(json.dumps(candidate, ensure_ascii=False, indent=2))
+        subprocess.run(['node', str(ROOT / 'tools/migrate_public_views.mjs'), str(file)], check=True)
+        result = json.loads(file.read_text())
+    return GameImport.model_construct(**result, allowed_player_counts=game['allowed_player_counts'])
+
+
+def generate_sessions(body):
+    sessions = []
+    for i, (mode, count, seat) in enumerate(publication_configurations(body)):
+        observation = None
+        for attempt in range(6):
+            trace, observations = play_trace(body, seed=903 + i + 1009 * attempt, mode=mode,
+                                             human_seat=seat, num_players=count)
+            if seat is None:
+                break
+            observation = next((item for item in observations if item['player_index'] == seat), None)
+            if observation is not None:
+                break
+        else:
+            raise ValueError(f'no move for seat {seat} in a {count}-seat trace')
+        sessions.append({
+            'mode': mode, 'trace': trace, 'observation': observation,
+            'config': {'num_players': count, 'human_player_index': seat,
+                       'resolution': RESOLUTIONS[i % len(RESOLUTIONS)]['label'],
+                       'orientation': 'horizontal' if i % 2 else 'vertical'},
+        })
+    return sessions
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['fixtures', 'live'])
+    parser.add_argument('--shard', type=int, default=0)
+    parser.add_argument('--shards', type=int, default=1)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--game', action='append')
+    args = parser.parse_args()
+    if args.mode == 'fixtures':
+        items = sorted((ROOT / 'games/declarative').glob('*.json'))
+    else:
+        items = [row for row in json.loads(REVIEW.read_text())['games'] if row['all_state_public']]
+        args.output.mkdir(parents=True, exist_ok=True)
+    if args.game:
+        items = [item for item in items if (item.stem if isinstance(item, Path) else item['name']) in args.game]
+    errors = []
+    for item in items[args.shard::args.shards]:
+        name = item.stem if isinstance(item, Path) else item['name']
+        try:
+            if args.mode == 'fixtures':
+                verify_fixture(item)
+            else:
+                body = build_candidate(item)
+                sessions = generate_sessions(body)
+                report = {
+                    'server_sha256': hashlib.sha256(body.server_code.encode()).hexdigest(),
+                    'ui_sha256': hashlib.sha256(body.declarative_ui['ui_code'].encode()).hexdigest(),
+                    'sessions': sessions,
+                }
+                (args.output / (item['id'] + '.json')).write_text(json.dumps(report, ensure_ascii=False))
+        except Exception as exc:
+            errors.append(name)
+            print(f'{name}: {type(exc).__name__}: {exc}', flush=True)
+    print(f'{len(items[args.shard::args.shards]) - len(errors)} passed, {len(errors)} failed', flush=True)
+    return bool(errors)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

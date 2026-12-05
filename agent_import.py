@@ -284,6 +284,15 @@ def prepare(body, *, changed_fields=None):
     """Validate without writes. Run in a killable process, including user schemas."""
     creating = changed_fields is None
     changed = set(GameImport.model_fields) if creating else set(changed_fields)
+    from game_platform.public_game_state import uses_public_rules_state
+    public_rules_state = uses_public_rules_state(body.all_state_public, body.server_code)
+    if creating and body.game_id is None and body.all_state_public and not public_rules_state:
+        raise InvalidRequestError('New public games must declare the identity viewFor described in the server-side game API')
+    if ((creating or changed & (LOGIC_FIELDS | {'all_state_public'}))
+            and public_rules_state
+            and body.unit_tests.get('view_schema') != body.unit_tests.get('state_schema')):
+        raise InvalidRequestError('Public rules state uses the same schema for state and view')
+
     for code in (body.client_code, body.server_code):
         if len(code.encode('utf-8')) > MAX_CODE_BYTES:
             raise InvalidRequestError('Each code field must be at most 200000 UTF-8 bytes')

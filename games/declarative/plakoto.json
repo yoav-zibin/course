@@ -144,7 +144,7 @@
       "server_the_game_is_over": "the game is over",
       "title": "Plakoto"
     },
-    "ui_code": "const BOARD_TOP = 113;\nconst SEAT_COLORS = ['#fff1cc', '#f2bd82'];\nconst ORIGIN = '#ffd176';\nconst DESTINATION = '#b2ffd6';\nconst LAST = '#aacbff';\n\nfunction pointAt(point) {\n  const upper = point >= 12;\n  const column = upper ? point - 12 : 11 - point;\n  return {\n    x: 36 + column * 40 + (column >= 6 ? 24 : 0),\n    y: BOARD_TOP + (upper ? 33 : 407),\n    direction: upper ? 1 : -1,\n  };\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const m = event ? message.state_changed : message;\n    const view = m.view || m.state;\n    const t = (key, values = {}) => m.strings[key].replace(/\\{(\\w+)\\}/g, (_, k) => String(values[k]));\n    const names = [0, 1].map(seat => {\n      const chars = Array.from(m.players[seat]?.name || t('seat', {n: seat + 1}));\n      return chars.length > 18 ? chars.slice(0, 17).join('') + '…' : chars.join('');\n    });\n    const board = view.panels.find(panel => panel.id === 'pts');\n    const points = board.items;\n    const roll = view.panels.find(panel => panel.id === 'roll');\n    const done = view.over || m.status === 'over';\n    const active = !done && !m.replay && m.status === 'ongoing' && m.acting_for_player_index === view.cur;\n    const legal = active ? view.legal : [];\n    const moves = new Map();\n    for (const action of legal) {\n      const point = action.move.from;\n      const choices = moves.get(point) || [];\n      choices.push(action);\n      moves.set(point, choices);\n    }\n\n    const key = m.move_count + ':' + view.cur;\n    let selected = previous?.key === key && moves.has(previous.selected) ? previous.selected : null;\n    if (event?.type === 'tap' && event.id.startsWith('from_')) {\n      const point = Number(event.id.slice(5));\n      if (moves.has(point)) selected = selected === point ? null : point;\n    }\n    const choices = moves.get(selected) || [];\n    const destinations = new Map(choices.map(action =>\n      ['to_' + action.at[1] + '_' + action.move.die, action]));\n    let move;\n    if (event?.type === 'tap') move = destinations.get(event.id)?.move;\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    function label(id, text, x, y, size, color = '#fff8ea', maxWidth = 584 - x) {\n      const units = Array.from(text).reduce((width, char) =>\n        width + (/\\p{Script=Han}/u.test(char) ? 1 : 0.63), 0);\n      scene.labels.push({id, text, x, y, font_size: Math.min(size, maxWidth / (units || 1)), color});\n    }\n    function piece(id, type, x, y, fields = {}) {\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, actions: [], ...fields});\n    }\n    function target(id, x, y, width, height, aria_label, color) {\n      scene.targets.push({id, board: 'table', position: {x, y}, aria_label, color,\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    }\n    function box(id, x, y, width, height, color, lineWidth) {\n      const left = x - width / 2, right = x + width / 2;\n      const top = y - height / 2, bottom = y + height / 2;\n      scene.paths.push({id, color, width: lineWidth, points: [\n        {x: left, y: top}, {x: right, y: top}, {x: right, y: bottom},\n        {x: left, y: bottom}, {x: left, y: top},\n      ]});\n    }\n\n    const winner = view.winners.length === 1 ? view.winners[0] : null;\n    const status = m.replay ? t('replay', m.replay) : done\n      ? winner !== null ? t('over_wins', {name: names[winner]})\n      : view.over ? t('race_draw') : t('over_none')\n      : t('race_turn', {name: names[view.cur]});\n    label('status', status, 16, 7, 30, !done ? SEAT_COLORS[view.cur] : ORIGIN);\n    const prompt = done && view.over\n      ? t({bear_off: 'race_finished', mother: 'mother_win', both_mothers: 'mothers_draw',\n          blocked: 'blocked_finish', limit: 'race_limit'}[board.reason] || 'over_none')\n      : active ? t(selected === null ? 'race_origin' : 'race_destination') : '';\n    if (prompt) label('prompt', prompt, 16, 43, 22);\n    for (const seat of [0, 1]) {\n      const x = 16 + 291 * seat;\n      piece('color_' + seat, 'checker' + seat, x + 17, 88);\n      label('score_' + seat, t('race_score', {name: names[seat], count: view.scores[seat]}),\n        x + 42, 76, 22, SEAT_COLORS[seat], 236);\n    }\n\n    piece('board', 'bgboard', 300, BOARD_TOP + 220, {asset: 'bgboard', aria_label: t('board')});\n    const endPoints = [23, 0];\n    for (const seat of [0, 1]) {\n      const homeEnd = pointAt(endPoints[seat]);\n      const left = homeEnd.x - 218;\n      const y = BOARD_TOP + (seat === 0 ? 197 : 237);\n      piece('home_plate_' + seat, 'home_plate', left + 116, y);\n      label('home_' + seat, t(seat === 0 ? 'race_ivory_home' : 'race_dark_home'),\n        left + 13, y - 11, 18, '#fff8ea', 201);\n    }\n    label('off_tray', t('race_off'), 542, BOARD_TOP + 130, 16, '#fff8ea', 48);\n\n    for (let point = 0; point < 24; point++) {\n      const {x, y, direction} = pointAt(point);\n      const stack = points[point];\n      const origin = moves.has(point);\n      label('point_' + point, String(point + 1), x - 8,\n        BOARD_TOP + (direction === 1 ? 5 : 420), 14, '#fff8ea');\n      if (view.last?.from === point || view.last?.to === point) {\n        box('last_' + point, x, y + direction * 51, 37, 136, LAST, 2);\n      }\n      if (!stack.n) continue;\n      const values = {name: names[stack.o], count: stack.n, point: point + 1, pinned: names[stack.pin]};\n      const name = t(stack.pin >= 0 ? 'pinned_stack' : 'race_stack', values);\n      if (stack.n > 1) piece('stack_' + point, 'checker' + stack.o, x, y + direction * 8);\n      piece('checker_' + point, 'checker' + stack.o, x, y, {text: String(stack.n), aria_label: name});\n      if (stack.pin >= 0) {\n        piece('pinned_' + point, 'pin' + stack.pin, x, y + direction * 32,\n          {text: '×', aria_label: name});\n      }\n      if (origin) {\n        box('origin_' + point, x, y + direction * 11, 38, 64, ORIGIN, selected === point ? 4 : 2.5);\n        target('from_' + point, x, y + direction * 11, 39, 64, name, ORIGIN);\n      }\n    }\n    for (const [id, action] of destinations) {\n      const point = action.at[1];\n      if (point === 24) continue;\n      const die = action.move.die;\n      const {x, y, direction} = pointAt(point);\n      // Leave an occupied destination's outer checker available as a different origin.\n      const origin = moves.has(point);\n      const center = y + direction * (origin ? 108 : 77);\n      const height = origin ? 112 : 166;\n      box('dest_' + point, x, center, 37, height - 4, DESTINATION, 3);\n      piece('pip_' + point, 'pip', x, y + direction * 124,\n        {asset: 'die' + die, aria_label: t('die', {n: die})});\n      target(id, x, center, 39, height, t(points[point].o === 1 - view.cur ? 'pin_move' : 'race_move', {point: point + 1, die}), DESTINATION);\n    }\n    const off = [...destinations].filter(([, action]) => action.at[1] === 24);\n    if (view.last?.to === 24) box('last_off', 562, BOARD_TOP + 220, 45, 141, LAST, 2);\n    off.forEach(([id, action], index) => {\n      const die = action.move.die;\n      const y = BOARD_TOP + (off.length === 1 ? 220 : 184 + 72 * index);\n      box('dest_off_' + index, 562, y, 42, 64, DESTINATION, 3);\n      label('pip_off_' + index, '+' + die, 551, y - 12, 21, DESTINATION);\n      target(id, 562, y, 44, 68, t('bear_off', {d: die}), DESTINATION);\n    });\n\n    if (!done && roll) {\n      label('dice', t('race_dice'), 16, 565, 23, '#fff8ea', 166);\n      roll.remaining.forEach((d, i) => piece('die_' + i, 'die', 204 + i * 46, 579,\n        {asset: 'die' + d, aria_label: t('die', {n: d})}));\n    }\n    if (view.last) {\n      const {seat, from, to, die, blocked, pinned, released} = view.last;\n      const values = {name: names[seat], from: from + 1, to: to + 1, die};\n      label('last', t(to === 24 ? 'race_last_off' : 'race_last_move', values), 16, done ? 568 : 605, 20, LAST);\n      const feedback = [\n        pinned ? t('did_pin') : '',\n        released ? t('did_release') : '',\n        blocked && !done ? t('blocked_roll') : '',\n      ].filter(Boolean);\n      if (feedback.length) label('feedback', feedback.join(' · '), 16, done ? 600 : 632, 19);\n\n    }\n    return {scene, local_state: {key, selected: move ? null : selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const BOARD_TOP = 113;\nconst SEAT_COLORS = ['#fff1cc', '#f2bd82'];\nconst ORIGIN = '#ffd176';\nconst DESTINATION = '#b2ffd6';\nconst LAST = '#aacbff';\n\nfunction pointAt(point) {\n  const upper = point >= 12;\n  const column = upper ? point - 12 : 11 - point;\n  return {\n    x: 36 + column * 40 + (column >= 6 ? 24 : 0),\n    y: BOARD_TOP + (upper ? 33 : 407),\n    direction: upper ? 1 : -1,\n  };\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const m = event ? message.state_changed : message;\n    const view = m.view || m.state;\n    const t = (key, values = {}) => m.strings[key].replace(/\\{(\\w+)\\}/g, (_, k) => String(values[k]));\n    const names = [0, 1].map(seat => {\n      const chars = Array.from(m.players[seat]?.name || t('seat', {n: seat + 1}));\n      return chars.length > 18 ? chars.slice(0, 17).join('') + '…' : chars.join('');\n    });\n    const board = view.panels.find(panel => panel.id === 'pts');\n    const points = board.items;\n    const roll = view.panels.find(panel => panel.id === 'roll');\n    const done = view.over || m.status === 'over';\n    const active = !done && !m.replay && m.status === 'ongoing' && m.acting_for_player_index === view.cur;\n    const legal = active ? view.legal : [];\n    const moves = new Map();\n    for (const action of legal) {\n      const point = action.move.from;\n      const choices = moves.get(point) || [];\n      choices.push(action);\n      moves.set(point, choices);\n    }\n\n    const key = m.move_count + ':' + view.cur;\n    let selected = previous?.key === key && moves.has(previous.selected) ? previous.selected : null;\n    if (event?.type === 'tap' && event.id.startsWith('from_')) {\n      const point = Number(event.id.slice(5));\n      if (moves.has(point)) selected = selected === point ? null : point;\n    }\n    const choices = moves.get(selected) || [];\n    const destinations = new Map(choices.map(action =>\n      ['to_' + action.at[1] + '_' + action.move.die, action]));\n    let move;\n    if (event?.type === 'tap') move = destinations.get(event.id)?.move;\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    function label(id, text, x, y, size, color = '#fff8ea', maxWidth = 584 - x) {\n      const units = Array.from(text).reduce((width, char) =>\n        width + (/\\p{Script=Han}/u.test(char) ? 1 : 0.63), 0);\n      scene.labels.push({id, text, x, y, font_size: Math.min(size, maxWidth / (units || 1)), color});\n    }\n    function piece(id, type, x, y, fields = {}) {\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, actions: [], ...fields});\n    }\n    function target(id, x, y, width, height, aria_label, color) {\n      scene.targets.push({id, board: 'table', position: {x, y}, aria_label, color,\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    }\n    function box(id, x, y, width, height, color, lineWidth) {\n      const left = x - width / 2, right = x + width / 2;\n      const top = y - height / 2, bottom = y + height / 2;\n      scene.paths.push({id, color, width: lineWidth, points: [\n        {x: left, y: top}, {x: right, y: top}, {x: right, y: bottom},\n        {x: left, y: bottom}, {x: left, y: top},\n      ]});\n    }\n\n    const winner = view.winners.length === 1 ? view.winners[0] : null;\n    const status = m.replay ? t('replay', m.replay) : done\n      ? winner !== null ? t('over_wins', {name: names[winner]})\n      : view.over ? t('race_draw') : t('over_none')\n      : t('race_turn', {name: names[view.cur]});\n    label('status', status, 16, 7, 30, !done ? SEAT_COLORS[view.cur] : ORIGIN);\n    const prompt = done && view.over\n      ? t({bear_off: 'race_finished', mother: 'mother_win', both_mothers: 'mothers_draw',\n          blocked: 'blocked_finish', limit: 'race_limit'}[board.reason] || 'over_none')\n      : active ? t(selected === null ? 'race_origin' : 'race_destination') : '';\n    if (prompt) label('prompt', prompt, 16, 43, 22);\n    for (const seat of [0, 1]) {\n      const x = 16 + 291 * seat;\n      piece('color_' + seat, 'checker' + seat, x + 17, 88);\n      label('score_' + seat, t('race_score', {name: names[seat], count: view.scores[seat]}),\n        x + 42, 76, 22, SEAT_COLORS[seat], 236);\n    }\n\n    piece('board', 'bgboard', 300, BOARD_TOP + 220, {asset: 'bgboard', aria_label: t('board')});\n    const endPoints = [23, 0];\n    for (const seat of [0, 1]) {\n      const homeEnd = pointAt(endPoints[seat]);\n      const left = homeEnd.x - 218;\n      const y = BOARD_TOP + (seat === 0 ? 197 : 237);\n      piece('home_plate_' + seat, 'home_plate', left + 116, y);\n      label('home_' + seat, t(seat === 0 ? 'race_ivory_home' : 'race_dark_home'),\n        left + 13, y - 11, 18, '#fff8ea', 201);\n    }\n    label('off_tray', t('race_off'), 542, BOARD_TOP + 130, 16, '#fff8ea', 48);\n\n    for (let point = 0; point < 24; point++) {\n      const {x, y, direction} = pointAt(point);\n      const stack = points[point];\n      const origin = moves.has(point);\n      label('point_' + point, String(point + 1), x - 8,\n        BOARD_TOP + (direction === 1 ? 5 : 420), 14, '#fff8ea');\n      if (view.last?.from === point || view.last?.to === point) {\n        box('last_' + point, x, y + direction * 51, 37, 136, LAST, 2);\n      }\n      if (!stack.n) continue;\n      const values = {name: names[stack.o], count: stack.n, point: point + 1, pinned: names[stack.pin]};\n      const name = t(stack.pin >= 0 ? 'pinned_stack' : 'race_stack', values);\n      if (stack.n > 1) piece('stack_' + point, 'checker' + stack.o, x, y + direction * 8);\n      piece('checker_' + point, 'checker' + stack.o, x, y, {text: String(stack.n), aria_label: name});\n      if (stack.pin >= 0) {\n        piece('pinned_' + point, 'pin' + stack.pin, x, y + direction * 32,\n          {text: '×', aria_label: name});\n      }\n      if (origin) {\n        box('origin_' + point, x, y + direction * 11, 38, 64, ORIGIN, selected === point ? 4 : 2.5);\n        target('from_' + point, x, y + direction * 11, 39, 64, name, ORIGIN);\n      }\n    }\n    for (const [id, action] of destinations) {\n      const point = action.at[1];\n      if (point === 24) continue;\n      const die = action.move.die;\n      const {x, y, direction} = pointAt(point);\n      // Leave an occupied destination's outer checker available as a different origin.\n      const origin = moves.has(point);\n      const center = y + direction * (origin ? 108 : 77);\n      const height = origin ? 112 : 166;\n      box('dest_' + point, x, center, 37, height - 4, DESTINATION, 3);\n      piece('pip_' + point, 'pip', x, y + direction * 124,\n        {asset: 'die' + die, aria_label: t('die', {n: die})});\n      target(id, x, center, 39, height, t(points[point].o === 1 - view.cur ? 'pin_move' : 'race_move', {point: point + 1, die}), DESTINATION);\n    }\n    const off = [...destinations].filter(([, action]) => action.at[1] === 24);\n    if (view.last?.to === 24) box('last_off', 562, BOARD_TOP + 220, 45, 141, LAST, 2);\n    off.forEach(([id, action], index) => {\n      const die = action.move.die;\n      const y = BOARD_TOP + (off.length === 1 ? 220 : 184 + 72 * index);\n      box('dest_off_' + index, 562, y, 42, 64, DESTINATION, 3);\n      label('pip_off_' + index, '+' + die, 551, y - 12, 21, DESTINATION);\n      target(id, 562, y, 44, 68, t('bear_off', {d: die}), DESTINATION);\n    });\n\n    if (!done && roll) {\n      label('dice', t('race_dice'), 16, 565, 23, '#fff8ea', 166);\n      roll.remaining.forEach((d, i) => piece('die_' + i, 'die', 204 + i * 46, 579,\n        {asset: 'die' + d, aria_label: t('die', {n: d})}));\n    }\n    if (view.last) {\n      const {seat, from, to, die, blocked, pinned, released} = view.last;\n      const values = {name: names[seat], from: from + 1, to: to + 1, die};\n      label('last', t(to === 24 ? 'race_last_off' : 'race_last_move', values), 16, done ? 568 : 605, 20, LAST);\n      const feedback = [\n        pinned ? t('did_pin') : '',\n        released ? t('did_release') : '',\n        blocked && !done ? t('blocked_roll') : '',\n      ].filter(Boolean);\n      if (feedback.length) label('feedback', feedback.join(' · '), 16, done ? 600 : 632, 19);\n\n    }\n    return {scene, local_state: {key, selected: move ? null : selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const MSG_OVER=\"the game is over\";const MSG_TURN=\"it is not your turn\";const MSG_MOVE=\"that move is not allowed\";function illegal(message){throw new InvalidMove(message)}function clone(x){return JSON.parse(JSON.stringify(x))}function range(n){const out=[];for(let i=0;i<n;i++)out.push(i);return out}function pick(list,R){return list[Math.floor(R()*list.length)]}function roll(R,sides){return 1+Math.floor(R()*(sides||6))}function endPayouts(winners,ctx){const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);const winning=humans.filter(p=>winners.indexOf(ctx.players.indexOf(p))>=0);const takers=winning.length>0?winning:humans;const payouts={};for(const h of humans)payouts[h.id]=0;if(takers.length===0)return payouts;const share=Math.floor(ctx.pot/takers.length);let rest=ctx.pot-share*takers.length;for(const t of takers){payouts[t.id]=share+(rest>0?1:0);if(rest>0)rest--}return payouts}function defineGame(spec){function finish(S,ctx){S.over=true;S.cur=null;S.winners=spec.winners?spec.winners(S):S.winners||[];const outcome=S.winners.length===1?{kind:\"win\",winner_ids:[ctx.players[S.winners[0]].id]}:{kind:\"draw\"};return{state:S,turn:null,payouts:endPayouts(S.winners,ctx),outcome}}function settle(S,ctx){if(S.over||S.cur===null)return finish(S,ctx);let tries=0;while(spec.legal(S,S.cur).length===0){if(++tries>S.n)return finish(S,ctx);if(spec.stuck)spec.stuck(S,S.cur);else S.cur=(S.cur+1)%S.n;if(S.over||S.cur===null)return finish(S,ctx)}return{state:S,turn:[ctx.players[S.cur].id]}}const game2={viewFor(state,playerId,ctx){const seat=ctx.players.findIndex(p=>p.id===playerId);const me=playerId===null||seat<0?null:seat;const mine=!state.over&&me!==null&&me===state.cur;return{n:state.n,cur:state.cur,over:state.over,winners:state.winners,scores:spec.scores?spec.scores(state):null,status:spec.status&&!state.over?spec.status(state):null,last:state.last===void 0?null:state.last,panels:spec.panels(state,me),legal:mine?spec.legal(state,me).map(l=>{const o={move:l.move};if(l.k)o.k=l.k;if(l.p)o.p=l.p;if(l.t!==void 0)o.t=l.t;if(l.at)o.at=l.at;if(l.from)o.from=l.from;return o}):[]}}};return game2}function topSeats(scores,low){const target=(low?Math.min:Math.max).apply(null,scores);return range(scores.length).filter(i=>scores[i]===target)}function plakotoSpec(){const abs=(s,r)=>s===0?r:23-r;const rel=(s,a)=>s===0?a:23-a;const mine=(S,s)=>range(24).filter(r=>{const p=S.pt[abs(s,r)];return p.o===s&&p.n>0});const pinned=(S,s)=>range(24).filter(r=>S.pt[abs(s,r)].pin===s);function open(S,s,a){const p=S.pt[a];if(p.n===0||p.o===s)return true;return p.n===1&&p.pin<0}function moves(S,s,die){const own=mine(S,s),out=[];const farthest=Math.min(...own,...pinned(S,s));for(const r of own){const to=r+die;if(to>=24){if(farthest>=18&&(to===24||r===farthest))out.push({from:r,to:24})}else if(open(S,s,abs(s,to)))out.push({from:r,to})}return out}function step(S,s,from,to){const a=S.pt[abs(s,from)];a.n--;if(a.n===0){if(a.pin>=0){a.o=a.pin;a.n=1;a.pin=-1}else a.o=-1}if(to===24)S.off[s]++;else{const b=S.pt[abs(s,to)];if(b.n>0&&b.o!==s){b.pin=b.o;b.o=s;b.n=1}else{b.o=s;b.n++}}}function ending(S,s){if(S.off[s]===15)return{reason:\"bear_off\",winners:[s]};const starts=[S.pt[abs(0,0)],S.pt[abs(1,0)]];if(starts[0].pin===0&&starts[1].pin===1){return{reason:\"both_mothers\",winners:[0,1]}}for(const seat of[0,1]){const other=1-seat;if(starts[other].pin===other&&starts[seat].n===0){return{reason:\"mother\",winners:[seat]}}}return null}function finish(S,result){S.over=true;S.cur=null;S.winners=result.winners;S.reason=result.reason}function options(S,s){const memo=new Map;function candidates(position,dice){const list2=[];for(const die of new Set(dice)){const rest=dice.slice();rest.splice(rest.indexOf(die),1);for(const m of moves(position,s,die)){const next={pt:position.pt.map(p=>({...p})),off:position.off.slice()};step(next,s,m.from,m.to);const depth=!rest.length||ending(next,s)?dice.length:1+reach(next,rest);list2.push({...m,die,depth});if(dice!==S.dice&&depth===dice.length)return list2}}return list2}function reach(position,dice){const key=dice.join(\"\")+\":\"+position.pt.map(p=>p.o+\",\"+p.n+\",\"+p.pin).join(\";\");if(!memo.has(key)){memo.set(key,Math.max(0,...candidates(position,dice).map(m=>m.depth)))}return memo.get(key)}const list=candidates(S,S.dice);const most=Math.max(0,...list.map(m=>m.depth));const best=list.filter(m=>m.depth===most);const high=Math.max(0,...best.map(m=>m.die));return most===1?best.filter(m=>m.die===high):best}function roll2(S,R){const a=roll(R),b=roll(R);S.rolled=[a,b];S.dice=a===b?[a,a,a,a]:[a,b]}function advance(S,R){for(let guard=0;guard<200;guard++){if(options(S,S.cur).length)return;if(S.dice.length&&S.last)S.last.blocked=true;S.cur=1-S.cur;roll2(S,R)}finish(S,{reason:\"blocked\",winners:topSeats(S.off)})}return{setup({R}){const S={n:2,pt:range(24).map(()=>({o:-1,n:0,pin:-1})),off:[0,0],played:0,cur:0,reason:null};for(let s=0;s<2;s++)S.pt[abs(s,0)]={o:s,n:15,pin:-1};roll2(S,R);advance(S,R);return S},legal(S,seat){return options(S,seat).map(m=>({move:{from:abs(seat,m.from),die:m.die},from:[\"pts\",abs(seat,m.from)],at:[\"pts\",m.to===24?24:abs(seat,m.to)],k:m.to===24?\"bear_off\":\"move_die\",p:{d:m.die}}))},apply(S,seat,move,R){const from=rel(seat,move.from);const m=options(S,seat).find(x=>x.from===from&&x.die===move.die);const to=m.to===24?24:abs(seat,m.to);const origin=S.pt[move.from];const target=S.pt[to];S.last={seat,from:move.from,to,die:move.die,blocked:false,released:origin.n===1&&origin.pin>=0,pinned:!!target&&target.n===1&&target.o===1-seat};step(S,seat,m.from,m.to);S.dice.splice(S.dice.indexOf(m.die),1);S.played++;const result=ending(S,seat);if(result){finish(S,result);return}if(S.played>=700){finish(S,{reason:\"limit\",winners:topSeats(S.off)});return}advance(S,R)},scores:S=>S.off,panels(S){return[{id:\"roll\",kind:\"dice\",items:(S.rolled||[]).map(d=>({d})),remaining:S.dice},{id:\"pts\",kind:\"points\",items:S.pt,reason:S.reason||null}]},ai(S,seat,legal){let best=0,score=-1e9;legal.forEach((l,i)=>{const from=rel(seat,l.move.from),to=from+l.move.die;let v=to>=24?100:l.move.die+(23-from)*.1;if(to<24){const b=S.pt[abs(seat,to)];if(b.n===1&&b.o!==seat)v+=30;if(b.o===seat&&b.n===1)v+=8;if(b.n===0)v-=6}if(v>score){score=v;best=i}});return best}}}const game=defineGame(plakotoSpec());return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "height": 663,
@@ -174,7 +174,7 @@
   "language": "en",
   "name": "Plakoto",
   "rules": "2 players with 15 checkers each, starting at opposite ends and moving toward each other. Move one checker per die; doubles give four moves. A lone enemy checker may be pinned by landing on it and cannot move until you leave. Two or more checkers block a point. Use as many dice as possible. Pinning the last checker on the opponent's starting point wins at once if your own starting point is empty. Otherwise bear off all 15 from the final six points first. If both last starting checkers are pinned, the match is a draw. When only one of two different dice can be used, you must play the higher die if it is legal. A pinned checker still counts when deciding whether you can bear off with an oversized die.",
-  "server_code": "\"use strict\";\n// ---- BuildPlay shared kit (prepended to every kit-based game's server code) ----\n// A game supplies a spec; defineGame(spec) builds the platform's global `game` object.\n//   spec.setup({n, R})            -> initial state object (plain JSON)\n//   spec.legal(S, seat)           -> [{move, k?, p?, t?, at?:[panelId, index]}]  (never empty while the seat is to move)\n//   spec.apply(S, seat, move, R)  -> mutates S: sets S.cur (next seat or null) and optionally S.over / S.winners / S.last\n//   spec.panels(S, viewerSeat)    -> [{id, kind, title?, cols?, items:[{t?, k?, p?, c?, h?}]}]  (viewer-specific: hide secrets here)\n//   spec.winners(S)               -> [seats]   (optional; defaults to S.winners)\n//   spec.status(S)                -> {k, p}    (optional)\n//   spec.ai(S, seat, legal, R)    -> index into legal (optional; default random)\nconst MSG_OVER = \"the game is over\";\nconst MSG_TURN = \"it is not your turn\";\nconst MSG_MOVE = \"that move is not allowed\";\nfunction illegal(message) { throw new InvalidMove(message); }\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction range(n) { const out = []; for (let i = 0; i < n; i++) out.push(i); return out; }\nfunction pick(list, R) { return list[Math.floor(R() * list.length)]; }\nfunction roll(R, sides) { return 1 + Math.floor(R() * (sides || 6)); }\n// The pot goes to the human winner(s), split evenly (remainder to the earliest seat). If only\n// computers won, it is split among all the humans so a human playing only computers is repaid.\nfunction endPayouts(winners, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\" && p.active !== false);\n  const winning = humans.filter((p) => winners.indexOf(ctx.players.indexOf(p)) >= 0);\n  const takers = winning.length > 0 ? winning : humans;\n  const payouts = {};\n  for (const h of humans) payouts[h.id] = 0;\n  if (takers.length === 0) return payouts;\n  const share = Math.floor(ctx.pot / takers.length);\n  let rest = ctx.pot - share * takers.length;\n  for (const t of takers) { payouts[t.id] = share + (rest > 0 ? 1 : 0); if (rest > 0) rest--; }\n  return payouts;\n}\n\nfunction defineGame(spec) {\n  function finish(S, ctx) {\n    S.over = true;\n    S.cur = null;\n    S.winners = spec.winners ? spec.winners(S) : (S.winners || []);\n    const outcome = S.winners.length === 1\n      ? {kind: \"win\", winner_ids: [ctx.players[S.winners[0]].id]}\n      : {kind: \"draw\"};\n    return {state: S, turn: null, payouts: endPayouts(S.winners, ctx), outcome};\n  }\n  function settle(S, ctx) {\n    if (S.over || S.cur === null) return finish(S, ctx);\n    let tries = 0;\n    while (spec.legal(S, S.cur).length === 0) {\n      if (++tries > S.n) return finish(S, ctx);\n      if (spec.stuck) spec.stuck(S, S.cur); else S.cur = (S.cur + 1) % S.n;\n      if (S.over || S.cur === null) return finish(S, ctx);\n    }\n    return { state: S, turn: [ctx.players[S.cur].id] };\n  }\n  const game = {\n    newMatch(ctx) {\n      const R = () => ctx.random();\n      const S = spec.setup({ n: ctx.players.length, R });\n      S.n = ctx.players.length;\n      if (S.cur === undefined) S.cur = 0;\n      S.over = false;\n      S.winners = [];\n      if (S.last === undefined) S.last = null;\n      const r = settle(S, ctx);\n      return { state: r.state, turn: r.turn };\n    },\n    applyMove(state, playerId, move, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      if (state.over) illegal(MSG_OVER);\n      if (seat < 0 || seat !== state.cur) illegal(MSG_TURN);\n      const canon = (x) => x && typeof x === \"object\" && !Array.isArray(x) ? JSON.stringify(Object.keys(x).sort().map((k) => [k, x[k]])) : JSON.stringify(x);\n      const key = canon(move);\n      const found = spec.legal(state, seat).find((l) => canon(l.move) === key);\n      if (!found) illegal(MSG_MOVE);\n      const S = clone(state);\n      spec.apply(S, seat, found.move, () => ctx.random());\n      return settle(S, ctx);\n    },\n    viewFor(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const me = playerId === null || seat < 0 ? null : seat;\n      const mine = !state.over && me !== null && me === state.cur;\n      return {\n        n: state.n,\n        cur: state.cur,\n        over: state.over,\n        winners: state.winners,\n        scores: spec.scores ? spec.scores(state) : null,\n        status: spec.status && !state.over ? spec.status(state) : null,\n        last: state.last === undefined ? null : state.last,\n        panels: spec.panels(state, me),\n        legal: mine ? spec.legal(state, me).map((l) => {\n          const o = { move: l.move };\n          if (l.k) o.k = l.k;\n          if (l.p) o.p = l.p;\n          if (l.t !== undefined) o.t = l.t;\n          if (l.at) o.at = l.at;\n          if (l.from) o.from = l.from;\n          return o;\n        }) : [],\n      };\n    },\n    computerMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const legal = spec.legal(state, seat);\n      const R = () => ctx.random();\n      if (spec.ai) { const i = spec.ai(state, seat, legal, R); if (i >= 0 && i < legal.length) return legal[i].move; }\n      return pick(legal, R).move;\n    },\n    randomMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      return pick(spec.legal(state, seat), () => ctx.random()).move;\n    },\n  };\n  return game;\n}\n// ---- end of kit ----\n\nfunction topSeats(scores, low) { const target = (low ? Math.min : Math.max).apply(null, scores); return range(scores.length).filter((i) => scores[i] === target); }\n\n// Plakoto uses opposite directions on the shared board.\n// Each player thinks in relative points 0..23; abs() maps them onto the shared board.\nfunction plakotoSpec() {\n  const abs = (s, r) => s === 0 ? r : 23 - r;\n  const rel = (s, a) => s === 0 ? a : 23 - a;\n  const mine = (S, s) => range(24).filter((r) => { const p = S.pt[abs(s, r)]; return p.o === s && p.n > 0; });\n  const pinned = (S, s) => range(24).filter((r) => S.pt[abs(s, r)].pin === s);\n  function open(S, s, a) {\n    const p = S.pt[a];\n    if (p.n === 0 || p.o === s) return true;\n    return p.n === 1 && p.pin < 0;\n  }\n  function moves(S, s, die) {\n    const own = mine(S, s), out = [];\n    const farthest = Math.min(...own, ...pinned(S, s));\n    for (const r of own) {\n      const to = r + die;\n      if (to >= 24) { if (farthest >= 18 && (to === 24 || r === farthest)) out.push({from: r, to: 24}); }\n      else if (open(S, s, abs(s, to))) out.push({from: r, to});\n    }\n    return out;\n  }\n  function step(S, s, from, to) {\n    const a = S.pt[abs(s, from)];\n    a.n--;\n    if (a.n === 0) { if (a.pin >= 0) { a.o = a.pin; a.n = 1; a.pin = -1; } else a.o = -1; }\n    if (to === 24) S.off[s]++;\n    else {\n      const b = S.pt[abs(s, to)];\n      if (b.n > 0 && b.o !== s) { b.pin = b.o; b.o = s; b.n = 1; } else { b.o = s; b.n++; }\n    }\n  }\n  function ending(S, s) {\n    if (S.off[s] === 15) return {reason: \"bear_off\", winners: [s]};\n    const starts = [S.pt[abs(0, 0)], S.pt[abs(1, 0)]];\n    if (starts[0].pin === 0 && starts[1].pin === 1) {\n      return {reason: \"both_mothers\", winners: [0, 1]};\n    }\n    for (const seat of [0, 1]) {\n      const other = 1 - seat;\n      if (starts[other].pin === other && starts[seat].n === 0) {\n        return {reason: \"mother\", winners: [seat]};\n      }\n    }\n    return null;\n  }\n  function finish(S, result) {\n    S.over = true; S.cur = null; S.winners = result.winners; S.reason = result.reason;\n  }\n  // Search only the current roll. A decisive move may leave dice unused.\n  function options(S, s) {\n    const memo = new Map();\n    function candidates(position, dice) {\n      const list = [];\n      for (const die of new Set(dice)) {\n        const rest = dice.slice();\n        rest.splice(rest.indexOf(die), 1);\n        for (const m of moves(position, s, die)) {\n          const next = {pt: position.pt.map(p => ({...p})), off: position.off.slice()};\n          step(next, s, m.from, m.to);\n          const depth = !rest.length || ending(next, s) ? dice.length : 1 + reach(next, rest);\n          list.push({...m, die, depth});\n          if (dice !== S.dice && depth === dice.length) return list;\n        }\n      }\n      return list;\n    }\n    function reach(position, dice) {\n      const key = dice.join(\"\") + \":\" + position.pt.map(p => p.o + \",\" + p.n + \",\" + p.pin).join(\";\");\n      if (!memo.has(key)) {\n        memo.set(key, Math.max(0, ...candidates(position, dice).map(m => m.depth)));\n      }\n      return memo.get(key);\n    }\n    const list = candidates(S, S.dice);\n    const most = Math.max(0, ...list.map(m => m.depth));\n    const best = list.filter(m => m.depth === most);\n    const high = Math.max(0, ...best.map(m => m.die));\n    return most === 1 ? best.filter(m => m.die === high) : best;\n  }\n  function roll2(S, R) {\n    const a = roll(R), b = roll(R);\n    S.rolled = [a, b];\n    S.dice = a === b ? [a, a, a, a] : [a, b];\n  }\n  function advance(S, R) {\n    for (let guard = 0; guard < 200; guard++) {\n      if (options(S, S.cur).length) return;\n      if (S.dice.length && S.last) S.last.blocked = true;\n      S.cur = 1 - S.cur;\n      roll2(S, R);\n    }\n    finish(S, {reason: \"blocked\", winners: topSeats(S.off)});\n  }\n  return {\n    setup({R}) {\n      const S = {n: 2, pt: range(24).map(() => ({o: -1, n: 0, pin: -1})), off: [0, 0], played: 0, cur: 0, reason: null};\n      for (let s = 0; s < 2; s++) S.pt[abs(s, 0)] = {o: s, n: 15, pin: -1};\n      roll2(S, R);\n      advance(S, R);\n      return S;\n    },\n    legal(S, seat) {\n      return options(S, seat).map((m) => ({move: {from: abs(seat, m.from), die: m.die}, from: [\"pts\", abs(seat, m.from)], at: [\"pts\", m.to === 24 ? 24 : abs(seat, m.to)], k: m.to === 24 ? \"bear_off\" : \"move_die\", p: {d: m.die}}));\n    },\n    apply(S, seat, move, R) {\n      const from = rel(seat, move.from);\n      const m = options(S, seat).find((x) => x.from === from && x.die === move.die);\n      const to = m.to === 24 ? 24 : abs(seat, m.to);\n      const origin = S.pt[move.from];\n      const target = S.pt[to];\n      S.last = {\n        seat, from: move.from, to, die: move.die, blocked: false,\n        released: origin.n === 1 && origin.pin >= 0,\n        pinned: !!target && target.n === 1 && target.o === 1 - seat,\n      };\n      step(S, seat, m.from, m.to);\n      S.dice.splice(S.dice.indexOf(m.die), 1);\n      S.played++;\n      const result = ending(S, seat);\n      if (result) { finish(S, result); return; }\n      if (S.played >= 700) { finish(S, {reason: \"limit\", winners: topSeats(S.off)}); return; }\n      advance(S, R);\n    },\n    scores: (S) => S.off,\n    panels(S) {\n      return [\n        {id: \"roll\", kind: \"dice\", items: (S.rolled || []).map(d => ({d})), remaining: S.dice},\n        {id: \"pts\", kind: \"points\", items: S.pt, reason: S.reason || null},\n      ];\n    },\n    ai(S, seat, legal) {\n      let best = 0, score = -1e9;\n      legal.forEach((l, i) => {\n        const from = rel(seat, l.move.from), to = from + l.move.die;\n        let v = to >= 24 ? 100 : l.move.die + (23 - from) * 0.1;\n        if (to < 24) {\n          const b = S.pt[abs(seat, to)];\n          if (b.n === 1 && b.o !== seat) v += 30;\n          if (b.o === seat && b.n === 1) v += 8;\n          if (b.n === 0) v -= 6;\n        }\n        if (v > score) { score = v; best = i; }\n      });\n      return best;\n    },\n  };\n}\n\nconst game = defineGame(plakotoSpec());\n",
+  "server_code": "\"use strict\";\n// ---- BuildPlay shared kit (prepended to every kit-based game's server code) ----\n// A game supplies a spec; defineGame(spec) builds the platform's global `game` object.\n//   spec.setup({n, R})            -> initial state object (plain JSON)\n//   spec.legal(S, seat)           -> [{move, k?, p?, t?, at?:[panelId, index]}]  (never empty while the seat is to move)\n//   spec.apply(S, seat, move, R)  -> mutates S: sets S.cur (next seat or null) and optionally S.over / S.winners / S.last\n//   spec.panels(S, viewerSeat)    -> [{id, kind, title?, cols?, items:[{t?, k?, p?, c?, h?}]}]  (viewer-specific: hide secrets here)\n//   spec.winners(S)               -> [seats]   (optional; defaults to S.winners)\n//   spec.status(S)                -> {k, p}    (optional)\n//   spec.ai(S, seat, legal, R)    -> index into legal (optional; default random)\nconst MSG_OVER = \"the game is over\";\nconst MSG_TURN = \"it is not your turn\";\nconst MSG_MOVE = \"that move is not allowed\";\nfunction illegal(message) { throw new InvalidMove(message); }\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction range(n) { const out = []; for (let i = 0; i < n; i++) out.push(i); return out; }\nfunction pick(list, R) { return list[Math.floor(R() * list.length)]; }\nfunction roll(R, sides) { return 1 + Math.floor(R() * (sides || 6)); }\n// The pot goes to the human winner(s), split evenly (remainder to the earliest seat). If only\n// computers won, it is split among all the humans so a human playing only computers is repaid.\nfunction endPayouts(winners, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\" && p.active !== false);\n  const winning = humans.filter((p) => winners.indexOf(ctx.players.indexOf(p)) >= 0);\n  const takers = winning.length > 0 ? winning : humans;\n  const payouts = {};\n  for (const h of humans) payouts[h.id] = 0;\n  if (takers.length === 0) return payouts;\n  const share = Math.floor(ctx.pot / takers.length);\n  let rest = ctx.pot - share * takers.length;\n  for (const t of takers) { payouts[t.id] = share + (rest > 0 ? 1 : 0); if (rest > 0) rest--; }\n  return payouts;\n}\n\nfunction defineGame(spec) {\n  function finish(S, ctx) {\n    S.over = true;\n    S.cur = null;\n    S.winners = spec.winners ? spec.winners(S) : (S.winners || []);\n    const outcome = S.winners.length === 1\n      ? {kind: \"win\", winner_ids: [ctx.players[S.winners[0]].id]}\n      : {kind: \"draw\"};\n    return {state: S, turn: null, payouts: endPayouts(S.winners, ctx), outcome};\n  }\n  function settle(S, ctx) {\n    if (S.over || S.cur === null) return finish(S, ctx);\n    let tries = 0;\n    while (spec.legal(S, S.cur).length === 0) {\n      if (++tries > S.n) return finish(S, ctx);\n      if (spec.stuck) spec.stuck(S, S.cur); else S.cur = (S.cur + 1) % S.n;\n      if (S.over || S.cur === null) return finish(S, ctx);\n    }\n    return { state: S, turn: [ctx.players[S.cur].id] };\n  }\n  const game = {\n    newMatch(ctx) {\n      const R = () => ctx.random();\n      const S = spec.setup({ n: ctx.players.length, R });\n      S.n = ctx.players.length;\n      if (S.cur === undefined) S.cur = 0;\n      S.over = false;\n      S.winners = [];\n      if (S.last === undefined) S.last = null;\n      const r = settle(S, ctx);\n      return { state: r.state, turn: r.turn };\n    },\n    applyMove(state, playerId, move, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      if (state.over) illegal(MSG_OVER);\n      if (seat < 0 || seat !== state.cur) illegal(MSG_TURN);\n      const canon = (x) => x && typeof x === \"object\" && !Array.isArray(x) ? JSON.stringify(Object.keys(x).sort().map((k) => [k, x[k]])) : JSON.stringify(x);\n      const key = canon(move);\n      const found = spec.legal(state, seat).find((l) => canon(l.move) === key);\n      if (!found) illegal(MSG_MOVE);\n      const S = clone(state);\n      spec.apply(S, seat, found.move, () => ctx.random());\n      return settle(S, ctx);\n    },\n    computerMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const legal = spec.legal(state, seat);\n      const R = () => ctx.random();\n      if (spec.ai) { const i = spec.ai(state, seat, legal, R); if (i >= 0 && i < legal.length) return legal[i].move; }\n      return pick(legal, R).move;\n    },\n    randomMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      return pick(spec.legal(state, seat), () => ctx.random()).move;\n    },\n  };\n  return game;\n}\n// ---- end of kit ----\n\nfunction topSeats(scores, low) { const target = (low ? Math.min : Math.max).apply(null, scores); return range(scores.length).filter((i) => scores[i] === target); }\n\n// Plakoto uses opposite directions on the shared board.\n// Each player thinks in relative points 0..23; abs() maps them onto the shared board.\nfunction plakotoSpec() {\n  const abs = (s, r) => s === 0 ? r : 23 - r;\n  const rel = (s, a) => s === 0 ? a : 23 - a;\n  const mine = (S, s) => range(24).filter((r) => { const p = S.pt[abs(s, r)]; return p.o === s && p.n > 0; });\n  const pinned = (S, s) => range(24).filter((r) => S.pt[abs(s, r)].pin === s);\n  function open(S, s, a) {\n    const p = S.pt[a];\n    if (p.n === 0 || p.o === s) return true;\n    return p.n === 1 && p.pin < 0;\n  }\n  function moves(S, s, die) {\n    const own = mine(S, s), out = [];\n    const farthest = Math.min(...own, ...pinned(S, s));\n    for (const r of own) {\n      const to = r + die;\n      if (to >= 24) { if (farthest >= 18 && (to === 24 || r === farthest)) out.push({from: r, to: 24}); }\n      else if (open(S, s, abs(s, to))) out.push({from: r, to});\n    }\n    return out;\n  }\n  function step(S, s, from, to) {\n    const a = S.pt[abs(s, from)];\n    a.n--;\n    if (a.n === 0) { if (a.pin >= 0) { a.o = a.pin; a.n = 1; a.pin = -1; } else a.o = -1; }\n    if (to === 24) S.off[s]++;\n    else {\n      const b = S.pt[abs(s, to)];\n      if (b.n > 0 && b.o !== s) { b.pin = b.o; b.o = s; b.n = 1; } else { b.o = s; b.n++; }\n    }\n  }\n  function ending(S, s) {\n    if (S.off[s] === 15) return {reason: \"bear_off\", winners: [s]};\n    const starts = [S.pt[abs(0, 0)], S.pt[abs(1, 0)]];\n    if (starts[0].pin === 0 && starts[1].pin === 1) {\n      return {reason: \"both_mothers\", winners: [0, 1]};\n    }\n    for (const seat of [0, 1]) {\n      const other = 1 - seat;\n      if (starts[other].pin === other && starts[seat].n === 0) {\n        return {reason: \"mother\", winners: [seat]};\n      }\n    }\n    return null;\n  }\n  function finish(S, result) {\n    S.over = true; S.cur = null; S.winners = result.winners; S.reason = result.reason;\n  }\n  // Search only the current roll. A decisive move may leave dice unused.\n  function options(S, s) {\n    const memo = new Map();\n    function candidates(position, dice) {\n      const list = [];\n      for (const die of new Set(dice)) {\n        const rest = dice.slice();\n        rest.splice(rest.indexOf(die), 1);\n        for (const m of moves(position, s, die)) {\n          const next = {pt: position.pt.map(p => ({...p})), off: position.off.slice()};\n          step(next, s, m.from, m.to);\n          const depth = !rest.length || ending(next, s) ? dice.length : 1 + reach(next, rest);\n          list.push({...m, die, depth});\n          if (dice !== S.dice && depth === dice.length) return list;\n        }\n      }\n      return list;\n    }\n    function reach(position, dice) {\n      const key = dice.join(\"\") + \":\" + position.pt.map(p => p.o + \",\" + p.n + \",\" + p.pin).join(\";\");\n      if (!memo.has(key)) {\n        memo.set(key, Math.max(0, ...candidates(position, dice).map(m => m.depth)));\n      }\n      return memo.get(key);\n    }\n    const list = candidates(S, S.dice);\n    const most = Math.max(0, ...list.map(m => m.depth));\n    const best = list.filter(m => m.depth === most);\n    const high = Math.max(0, ...best.map(m => m.die));\n    return most === 1 ? best.filter(m => m.die === high) : best;\n  }\n  function roll2(S, R) {\n    const a = roll(R), b = roll(R);\n    S.rolled = [a, b];\n    S.dice = a === b ? [a, a, a, a] : [a, b];\n  }\n  function advance(S, R) {\n    for (let guard = 0; guard < 200; guard++) {\n      if (options(S, S.cur).length) return;\n      if (S.dice.length && S.last) S.last.blocked = true;\n      S.cur = 1 - S.cur;\n      roll2(S, R);\n    }\n    finish(S, {reason: \"blocked\", winners: topSeats(S.off)});\n  }\n  return {\n    setup({R}) {\n      const S = {n: 2, pt: range(24).map(() => ({o: -1, n: 0, pin: -1})), off: [0, 0], played: 0, cur: 0, reason: null};\n      for (let s = 0; s < 2; s++) S.pt[abs(s, 0)] = {o: s, n: 15, pin: -1};\n      roll2(S, R);\n      advance(S, R);\n      return S;\n    },\n    legal(S, seat) {\n      return options(S, seat).map((m) => ({move: {from: abs(seat, m.from), die: m.die}, from: [\"pts\", abs(seat, m.from)], at: [\"pts\", m.to === 24 ? 24 : abs(seat, m.to)], k: m.to === 24 ? \"bear_off\" : \"move_die\", p: {d: m.die}}));\n    },\n    apply(S, seat, move, R) {\n      const from = rel(seat, move.from);\n      const m = options(S, seat).find((x) => x.from === from && x.die === move.die);\n      const to = m.to === 24 ? 24 : abs(seat, m.to);\n      const origin = S.pt[move.from];\n      const target = S.pt[to];\n      S.last = {\n        seat, from: move.from, to, die: move.die, blocked: false,\n        released: origin.n === 1 && origin.pin >= 0,\n        pinned: !!target && target.n === 1 && target.o === 1 - seat,\n      };\n      step(S, seat, m.from, m.to);\n      S.dice.splice(S.dice.indexOf(m.die), 1);\n      S.played++;\n      const result = ending(S, seat);\n      if (result) { finish(S, result); return; }\n      if (S.played >= 700) { finish(S, {reason: \"limit\", winners: topSeats(S.off)}); return; }\n      advance(S, R);\n    },\n    scores: (S) => S.off,\n    panels(S) {\n      return [\n        {id: \"roll\", kind: \"dice\", items: (S.rolled || []).map(d => ({d})), remaining: S.dice},\n        {id: \"pts\", kind: \"points\", items: S.pt, reason: S.reason || null},\n      ];\n    },\n    ai(S, seat, legal) {\n      let best = 0, score = -1e9;\n      legal.forEach((l, i) => {\n        const from = rel(seat, l.move.from), to = from + l.move.die;\n        let v = to >= 24 ? 100 : l.move.die + (23 - from) * 0.1;\n        if (to < 24) {\n          const b = S.pt[abs(seat, to)];\n          if (b.n === 1 && b.o !== seat) v += 30;\n          if (b.o === seat && b.n === 1) v += 8;\n          if (b.n === 0) v -= 6;\n        }\n        if (v > score) { score = v; best = i; }\n      });\n      return best;\n    },\n  };\n}\n\nconst game = defineGame(plakotoSpec());\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "client_strings": {
@@ -695,6 +695,11 @@
         ],
         "expected_view_of_mover": {
           "cur": 0,
+          "dice": [
+            1,
+            1,
+            1
+          ],
           "last": {
             "blocked": false,
             "die": 1,
@@ -704,201 +709,149 @@
             "seat": 0,
             "to": 1
           },
-          "legal": [
-            {
-              "at": [
-                "pts",
-                1
-              ],
-              "from": [
-                "pts",
-                0
-              ],
-              "k": "move_die",
-              "move": {
-                "die": 1,
-                "from": 0
-              },
-              "p": {
-                "d": 1
-              }
-            },
-            {
-              "at": [
-                "pts",
-                2
-              ],
-              "from": [
-                "pts",
-                1
-              ],
-              "k": "move_die",
-              "move": {
-                "die": 1,
-                "from": 1
-              },
-              "p": {
-                "d": 1
-              }
-            }
-          ],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                1,
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 14,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 1,
+          "pt": [
+            {
+              "n": 14,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         },
         "expected_view_of_other": {
           "cur": 0,
+          "dice": [
+            1,
+            1,
+            1
+          ],
           "last": {
             "blocked": false,
             "die": 1,
@@ -908,160 +861,140 @@
             "seat": 0,
             "to": 1
           },
-          "legal": [],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                1,
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 14,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 1,
+          "pt": [
+            {
+              "n": 14,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         },
         "images": [
@@ -1237,341 +1170,292 @@
         },
         "view_of_mover": {
           "cur": 0,
+          "dice": [
+            1,
+            1,
+            1,
+            1
+          ],
           "last": null,
-          "legal": [
-            {
-              "at": [
-                "pts",
-                1
-              ],
-              "from": [
-                "pts",
-                0
-              ],
-              "k": "move_die",
-              "move": {
-                "die": 1,
-                "from": 0
-              },
-              "p": {
-                "d": 1
-              }
-            }
-          ],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                1,
-                1,
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 15,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 0,
+          "pt": [
+            {
+              "n": 15,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         },
         "view_of_other": {
           "cur": 0,
-          "last": null,
-          "legal": [],
-          "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                1,
-                1,
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 15,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
+          "dice": [
+            1,
+            1,
+            1,
+            1
           ],
-          "scores": [
+          "last": null,
+          "n": 2,
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 0,
+          "pt": [
+            {
+              "n": 15,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         }
       },
@@ -1758,6 +1642,12 @@
         ],
         "expected_view_of_mover": {
           "cur": 1,
+          "dice": [
+            1,
+            1,
+            1,
+            1
+          ],
           "last": {
             "blocked": false,
             "die": 1,
@@ -1767,165 +1657,150 @@
             "seat": 0,
             "to": 10
           },
-          "legal": [],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                1,
-                1,
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 2,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": 1
-                },
-                {
-                  "n": 12,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 8,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 6,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 292,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 2,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": 1
+            },
+            {
+              "n": 12,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 8,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 6,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         },
         "expected_view_of_other": {
           "cur": 1,
+          "dice": [
+            1,
+            1,
+            1,
+            1
+          ],
           "last": {
             "blocked": false,
             "die": 1,
@@ -1935,198 +1810,140 @@
             "seat": 0,
             "to": 10
           },
-          "legal": [
-            {
-              "at": [
-                "pts",
-                13
-              ],
-              "from": [
-                "pts",
-                14
-              ],
-              "k": "move_die",
-              "move": {
-                "die": 1,
-                "from": 14
-              },
-              "p": {
-                "d": 1
-              }
-            },
-            {
-              "at": [
-                "pts",
-                12
-              ],
-              "from": [
-                "pts",
-                13
-              ],
-              "k": "move_die",
-              "move": {
-                "die": 1,
-                "from": 13
-              },
-              "p": {
-                "d": 1
-              }
-            }
-          ],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                1,
-                1,
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 2,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": 1
-                },
-                {
-                  "n": 12,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 8,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 6,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 292,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 2,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": 1
+            },
+            {
+              "n": 12,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 8,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 6,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         },
         "images": [
@@ -2299,353 +2116,286 @@
         },
         "view_of_mover": {
           "cur": 0,
+          "dice": [
+            1
+          ],
           "last": null,
-          "legal": [
-            {
-              "at": [
-                "pts",
-                10
-              ],
-              "from": [
-                "pts",
-                9
-              ],
-              "k": "move_die",
-              "move": {
-                "die": 1,
-                "from": 9
-              },
-              "p": {
-                "d": 1
-              }
-            },
-            {
-              "at": [
-                "pts",
-                12
-              ],
-              "from": [
-                "pts",
-                11
-              ],
-              "k": "move_die",
-              "move": {
-                "die": 1,
-                "from": 11
-              },
-              "p": {
-                "d": 1
-              }
-            }
-          ],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 3,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 12,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 8,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 6,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 291,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 3,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 12,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 8,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 6,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         },
         "view_of_other": {
           "cur": 0,
-          "last": null,
-          "legal": [],
-          "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 1
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 3,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 12,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 8,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 6,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
+          "dice": [
+            1
           ],
-          "scores": [
+          "last": null,
+          "n": 2,
+          "off": [
             0,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 291,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 3,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 12,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 8,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 6,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            1
+          ],
           "winners": []
         }
       },
@@ -2839,6 +2589,9 @@
         "expected_turn": null,
         "expected_view_of_mover": {
           "cur": null,
+          "dice": [
+            3
+          ],
           "last": {
             "blocked": false,
             "die": 1,
@@ -2848,164 +2601,149 @@
             "seat": 1,
             "to": 24
           },
-          "legal": [],
           "n": 2,
-          "over": true,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 3
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                3
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": "bear_off"
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             15
           ],
-          "status": null,
+          "over": true,
+          "played": 582,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": "bear_off",
+          "rolled": [
+            1,
+            3
+          ],
           "winners": [
             1
           ]
         },
         "expected_view_of_other": {
           "cur": null,
+          "dice": [
+            3
+          ],
           "last": {
             "blocked": false,
             "die": 1,
@@ -3015,158 +2753,140 @@
             "seat": 1,
             "to": 24
           },
-          "legal": [],
           "n": 2,
-          "over": true,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 3
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                3
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": "bear_off"
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             15
           ],
-          "status": null,
+          "over": true,
+          "played": 582,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": "bear_off",
+          "rolled": [
+            1,
+            3
+          ],
           "winners": [
             1
           ]
@@ -3342,355 +3062,288 @@
         },
         "view_of_mover": {
           "cur": 1,
+          "dice": [
+            1,
+            3
+          ],
           "last": null,
-          "legal": [
-            {
-              "at": [
-                "pts",
-                24
-              ],
-              "from": [
-                "pts",
-                0
-              ],
-              "k": "bear_off",
-              "move": {
-                "die": 1,
-                "from": 0
-              },
-              "p": {
-                "d": 1
-              }
-            },
-            {
-              "at": [
-                "pts",
-                24
-              ],
-              "from": [
-                "pts",
-                0
-              ],
-              "k": "bear_off",
-              "move": {
-                "die": 3,
-                "from": 0
-              },
-              "p": {
-                "d": 3
-              }
-            }
-          ],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 3
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                3
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             0,
             14
           ],
-          "status": null,
+          "over": false,
+          "played": 581,
+          "pt": [
+            {
+              "n": 1,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            3
+          ],
           "winners": []
         },
         "view_of_other": {
           "cur": 1,
-          "last": null,
-          "legal": [],
-          "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 3
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                3
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 15,
-                  "o": 0,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
+          "dice": [
+            1,
+            3
           ],
-          "scores": [
+          "last": null,
+          "n": 2,
+          "off": [
             0,
             14
           ],
-          "status": null,
+          "over": false,
+          "played": 581,
+          "pt": [
+            {
+              "n": 1,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 15,
+              "o": 0,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            3
+          ],
           "winners": []
         }
       },
@@ -3868,337 +3521,288 @@
         ],
         "expected_view_of_mover": {
           "cur": 0,
+          "dice": [
+            1,
+            6
+          ],
           "last": null,
-          "legal": [
-            {
-              "at": [
-                "pts",
-                24
-              ],
-              "from": [
-                "pts",
-                23
-              ],
-              "k": "bear_off",
-              "move": {
-                "die": 1,
-                "from": 23
-              },
-              "p": {
-                "d": 1
-              }
-            }
-          ],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 6
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                6
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": 0
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 14,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             13,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 291,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 1,
+              "pin": 0
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 14,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            6
+          ],
           "winners": []
         },
         "expected_view_of_other": {
           "cur": 0,
-          "last": null,
-          "legal": [],
-          "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 6
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                6
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": 0
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 14,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
+          "dice": [
+            1,
+            6
           ],
-          "scores": [
+          "last": null,
+          "n": 2,
+          "off": [
             13,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 291,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 1,
+              "pin": 0
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 14,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            6
+          ],
           "winners": []
         },
         "images": [
@@ -4375,337 +3979,288 @@
         ],
         "view_of_mover": {
           "cur": 0,
+          "dice": [
+            1,
+            6
+          ],
           "last": null,
-          "legal": [
-            {
-              "at": [
-                "pts",
-                24
-              ],
-              "from": [
-                "pts",
-                23
-              ],
-              "k": "bear_off",
-              "move": {
-                "die": 1,
-                "from": 23
-              },
-              "p": {
-                "d": 1
-              }
-            }
-          ],
           "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 6
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                6
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": 0
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 14,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
-          ],
-          "scores": [
+          "off": [
             13,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 291,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 1,
+              "pin": 0
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 14,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            6
+          ],
           "winners": []
         },
         "view_of_other": {
           "cur": 0,
-          "last": null,
-          "legal": [],
-          "n": 2,
-          "over": false,
-          "panels": [
-            {
-              "id": "roll",
-              "items": [
-                {
-                  "d": 1
-                },
-                {
-                  "d": 6
-                }
-              ],
-              "kind": "dice",
-              "remaining": [
-                1,
-                6
-              ]
-            },
-            {
-              "id": "pts",
-              "items": [
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 1,
-                  "pin": 0
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 0,
-                  "o": -1,
-                  "pin": -1
-                },
-                {
-                  "n": 14,
-                  "o": 1,
-                  "pin": -1
-                },
-                {
-                  "n": 1,
-                  "o": 0,
-                  "pin": -1
-                }
-              ],
-              "kind": "points",
-              "reason": null
-            }
+          "dice": [
+            1,
+            6
           ],
-          "scores": [
+          "last": null,
+          "n": 2,
+          "off": [
             13,
             0
           ],
-          "status": null,
+          "over": false,
+          "played": 291,
+          "pt": [
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 1,
+              "pin": 0
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 0,
+              "o": -1,
+              "pin": -1
+            },
+            {
+              "n": 14,
+              "o": 1,
+              "pin": -1
+            },
+            {
+              "n": 1,
+              "o": 0,
+              "pin": -1
+            }
+          ],
+          "reason": null,
+          "rolled": [
+            1,
+            6
+          ],
           "winners": []
         }
       }
@@ -4752,31 +4307,13 @@
             "null"
           ]
         },
-        "legal": {
-          "items": {
-            "required": [
-              "move"
-            ],
-            "type": "object"
-          },
-          "type": "array"
-        },
         "n": {
+          "maximum": 10,
+          "minimum": 1,
           "type": "integer"
         },
         "over": {
           "type": "boolean"
-        },
-        "panels": {
-          "items": {
-            "required": [
-              "id",
-              "kind",
-              "items"
-            ],
-            "type": "object"
-          },
-          "type": "array"
         },
         "winners": {
           "items": {
@@ -4789,9 +4326,7 @@
         "n",
         "cur",
         "over",
-        "winners",
-        "panels",
-        "legal"
+        "winners"
       ],
       "type": "object"
     }

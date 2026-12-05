@@ -210,62 +210,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                16,
-                24
-              ]
-            },
-            {
-              "path": [
-                17,
-                25
-              ]
-            },
-            {
-              "path": [
-                18,
-                26
-              ]
-            },
-            {
-              "path": [
-                19,
-                27
-              ]
-            },
-            {
-              "path": [
-                20,
-                28
-              ]
-            },
-            {
-              "path": [
-                21,
-                29
-              ]
-            },
-            {
-              "path": [
-                22,
-                30
-              ]
-            },
-            {
-              "path": [
-                23,
-                31
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 199,
+          "plies": 1,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last": {
             "path": [
               40,
@@ -343,62 +291,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                16,
-                24
-              ]
-            },
-            {
-              "path": [
-                17,
-                25
-              ]
-            },
-            {
-              "path": [
-                18,
-                26
-              ]
-            },
-            {
-              "path": [
-                19,
-                27
-              ]
-            },
-            {
-              "path": [
-                20,
-                28
-              ]
-            },
-            {
-              "path": [
-                21,
-                29
-              ]
-            },
-            {
-              "path": [
-                22,
-                30
-              ]
-            },
-            {
-              "path": [
-                23,
-                31
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 199,
+          "plies": 1,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last": {
             "path": [
               40,
@@ -577,62 +473,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                40,
-                32
-              ]
-            },
-            {
-              "path": [
-                41,
-                33
-              ]
-            },
-            {
-              "path": [
-                42,
-                34
-              ]
-            },
-            {
-              "path": [
-                43,
-                35
-              ]
-            },
-            {
-              "path": [
-                44,
-                36
-              ]
-            },
-            {
-              "path": [
-                45,
-                37
-              ]
-            },
-            {
-              "path": [
-                46,
-                38
-              ]
-            },
-            {
-              "path": [
-                47,
-                39
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 200,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -702,62 +546,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                40,
-                32
-              ]
-            },
-            {
-              "path": [
-                41,
-                33
-              ]
-            },
-            {
-              "path": [
-                42,
-                34
-              ]
-            },
-            {
-              "path": [
-                43,
-                35
-              ]
-            },
-            {
-              "path": [
-                44,
-                36
-              ]
-            },
-            {
-              "path": [
-                45,
-                37
-              ]
-            },
-            {
-              "path": [
-                46,
-                38
-              ]
-            },
-            {
-              "path": [
-                47,
-                39
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 200,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -935,26 +727,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                7,
-                6
-              ]
-            },
-            {
-              "path": [
-                7,
-                15
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 175,
+          "plies": 25,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last": {
             "path": [
               35,
@@ -1032,26 +808,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                7,
-                6
-              ]
-            },
-            {
-              "path": [
-                7,
-                15
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 175,
+          "plies": 25,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last": {
             "path": [
               35,
@@ -1230,20 +990,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                35,
-                37
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 176,
+          "plies": 24,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -1313,20 +1063,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                35,
-                37
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 176,
+          "plies": 24,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -1505,26 +1245,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                7,
-                6
-              ]
-            },
-            {
-              "path": [
-                7,
-                15
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 168,
+          "plies": 32,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last": {
             "path": [
               33,
@@ -1603,26 +1327,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                7,
-                6
-              ]
-            },
-            {
-              "path": [
-                7,
-                15
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 168,
+          "plies": 32,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last": {
             "path": [
               33,
@@ -1803,21 +1511,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                33,
-                35,
-                37
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 169,
+          "plies": 31,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -1887,21 +1584,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                33,
-                35,
-                37
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 169,
+          "plies": 31,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -2087,13 +1773,10 @@
             0
           ],
           "draw": false,
-          "options": [],
           "over": true,
-          "plies_left": 147,
+          "plies": 53,
           "seat": 1,
           "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 0,
           "last": {
             "path": [
               35,
@@ -2171,13 +1854,10 @@
             0
           ],
           "draw": false,
-          "options": [],
           "over": true,
-          "plies_left": 147,
+          "plies": 53,
           "seat": 1,
           "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 1,
           "last": {
             "path": [
               35,
@@ -2356,20 +2036,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                35,
-                37
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 148,
+          "plies": 52,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -2439,20 +2109,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                35,
-                37
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 148,
+          "plies": 52,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -2635,13 +2295,10 @@
             0
           ],
           "draw": true,
-          "options": [],
           "over": true,
-          "plies_left": 0,
+          "plies": 200,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last": {
             "path": [
               40,
@@ -2719,13 +2376,10 @@
             0
           ],
           "draw": true,
-          "options": [],
           "over": true,
-          "plies_left": 0,
+          "plies": 200,
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last": {
             "path": [
               40,
@@ -2904,62 +2558,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                40,
-                32
-              ]
-            },
-            {
-              "path": [
-                41,
-                33
-              ]
-            },
-            {
-              "path": [
-                42,
-                34
-              ]
-            },
-            {
-              "path": [
-                43,
-                35
-              ]
-            },
-            {
-              "path": [
-                44,
-                36
-              ]
-            },
-            {
-              "path": [
-                45,
-                37
-              ]
-            },
-            {
-              "path": [
-                46,
-                38
-              ]
-            },
-            {
-              "path": [
-                47,
-                39
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 1,
+          "plies": 199,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -3029,62 +2631,10 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "path": [
-                40,
-                32
-              ]
-            },
-            {
-              "path": [
-                41,
-                33
-              ]
-            },
-            {
-              "path": [
-                42,
-                34
-              ]
-            },
-            {
-              "path": [
-                43,
-                35
-              ]
-            },
-            {
-              "path": [
-                44,
-                36
-              ]
-            },
-            {
-              "path": [
-                45,
-                37
-              ]
-            },
-            {
-              "path": [
-                46,
-                38
-              ]
-            },
-            {
-              "path": [
-                47,
-                39
-              ]
-            }
-          ],
           "over": false,
-          "plies_left": 1,
+          "plies": 199,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       }
     ],
@@ -3197,29 +2747,10 @@
         "draw": {
           "type": "boolean"
         },
-        "options": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "path": {
-                "items": {
-                  "maximum": 63,
-                  "minimum": 0,
-                  "type": "integer"
-                },
-                "maxItems": 64,
-                "minItems": 2,
-                "type": "array"
-              }
-            },
-            "type": "object"
-          },
-          "type": "array"
-        },
         "over": {
           "type": "boolean"
         },
-        "plies_left": {
+        "plies": {
           "maximum": 200,
           "minimum": 0,
           "type": "integer"
@@ -3236,17 +2767,6 @@
             "integer",
             "null"
           ]
-        },
-        "winner_name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "your_seat": {
-          "maximum": 9,
-          "minimum": -1,
-          "type": "integer"
         },
         "last": {
           "type": "object",
@@ -3281,18 +2801,15 @@
       "required": [
         "board",
         "seat",
-        "your_seat",
         "winner",
-        "winner_name",
         "over",
         "draw",
-        "plies_left",
-        "options"
+        "plies"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst N = 8, BUDGET = 200;\nconst START = [0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst ORTHO = [[-1, 0], [1, 0], [0, -1], [0, 1]];\nfunction owner(v) { return v === 0 ? -1 : (v <= 2 ? 0 : 1); }\nfunction isKing(v) { return v === 2 || v === 4; }\nfunction fwd(seat) { return seat === 0 ? -1 : 1; }\nfunction promoRow(seat) { return seat === 0 ? 0 : N - 1; }\nfunction inside(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }\nfunction manDirs(seat) {\n  const forward = [fwd(seat), 0];\n  return seat === 0 ? [forward, [0, -1], [0, 1]] : [[0, -1], [0, 1], forward];\n}\n\nfunction captureOptions(board, pos, kind, seat, lastDirection) {\n  const out = [];\n  const r = (pos / N) | 0, c = pos % N;\n  if (kind === \"man\") {\n    for (const [dr, dc] of manDirs(seat)) {\n      const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;\n      if (!inside(r2, c2)) continue;\n      const vi = r1 * N + c1, li = r2 * N + c2;\n      const v = board[vi];\n      if (v === 0 || owner(v) === seat) continue;\n      if (board[li] !== 0) continue;\n      out.push({ victim: vi, land: li });\n    }\n  } else {\n    for (const [dr, dc] of ORTHO) {\n      if (lastDirection && dr === -lastDirection[0] && dc === -lastDirection[1]) continue;\n      let r1 = r + dr, c1 = c + dc;\n      while (inside(r1, c1) && board[r1 * N + c1] === 0) { r1 += dr; c1 += dc; }\n      if (!inside(r1, c1)) continue;\n      const vi = r1 * N + c1;\n      if (owner(board[vi]) === seat) continue;\n      let r2 = r1 + dr, c2 = c1 + dc;\n      while (inside(r2, c2) && board[r2 * N + c2] === 0) {\n        out.push({ victim: vi, land: r2 * N + c2, direction: [dr, dc] });\n        r2 += dr; c2 += dc;\n      }\n    }\n  }\n  return out;\n}\nfunction extendCaptures(board, pos, kind, seat, count, path, out, enemiesLeft, best, lastDirection) {\n  if (count + enemiesLeft < best.value) return;\n  const opts = captureOptions(board, pos, kind, seat, lastDirection);\n  if (opts.length === 0) {\n    if (path.length > 1) {\n      out.push({ path: path.slice(), count });\n      if (count > best.value) best.value = count;\n    }\n    return;\n  }\n  for (const o of opts) {\n    const saved = board[o.victim];\n    board[o.victim] = 0;\n    path.push(o.land);\n    extendCaptures(board, o.land, kind, seat, count + 1, path, out, enemiesLeft - 1, best, o.direction);\n    path.pop();\n    board[o.victim] = saved;\n  }\n}\nfunction allCaptures(state) {\n  const seat = state.seat, out = [];\n  let enemies = 0;\n  for (const v of state.board) if (owner(v) === 1 - seat) enemies++;\n  const best = { value: 0 };\n  for (let i = 0; i < state.board.length; i++) {\n    if (owner(state.board[i]) !== seat) continue;\n    const board = state.board.slice();\n    board[i] = 0;\n    extendCaptures(board, i, isKing(state.board[i]) ? \"king\" : \"man\", seat, 0, [i], out, enemies, best);\n  }\n  return out.filter((route) => route.count === best.value).map((route) => ({ path: route.path }));\n}\nfunction quietMoves(state) {\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (owner(board[i]) !== seat) continue;\n    const r = (i / N) | 0, c = i % N;\n    if (!isKing(board[i])) {\n      for (const [dr, dc] of manDirs(seat)) {\n        const r1 = r + dr, c1 = c + dc;\n        if (inside(r1, c1) && board[r1 * N + c1] === 0) out.push({ path: [i, r1 * N + c1] });\n      }\n    } else {\n      for (const [dr, dc] of ORTHO) {\n        let r1 = r + dr, c1 = c + dc;\n        while (inside(r1, c1) && board[r1 * N + c1] === 0) {\n          out.push({ path: [i, r1 * N + c1] });\n          r1 += dr; c1 += dc;\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const caps = allCaptures(state);\n  return caps.length ? caps : quietMoves(state);\n}\nfunction samePath(a, b) {\n  return Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]);\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || !Array.isArray(move.path)) throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) => samePath(m.path, move.path));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const path = found.path;\n    const board = state.board.slice();\n    const piece = board[path[0]];\n    board[path[0]] = 0;\n    let captures = 0;\n    for (let s = 0; s + 1 < path.length; s++) {\n      const a = path[s], b = path[s + 1];\n      const ar = (a / N) | 0, ac = a % N, br = (b / N) | 0, bc = b % N;\n      const dr = Math.sign(br - ar), dc = Math.sign(bc - ac);\n      let r = ar + dr, c = ac + dc;\n      while (r !== br || c !== bc) {\n        const i = r * N + c;\n        if (board[i] !== 0 && owner(board[i]) !== seat) { board[i] = 0; captures++; break; }\n        r += dr; c += dc;\n      }\n    }\n    let newPiece = piece;\n    if (!isKing(piece) && ((path[path.length - 1] / N) | 0) === promoRow(seat)) {\n      newPiece = seat === 0 ? 2 : 4;\n    }\n    board[path[path.length - 1]] = newPiece;\n    const plies = state.plies + 1;\n    const next = {\n      board, seat: 1 - seat, winner: null, over: false, draw: false, plies,\n      last: { path, captures, promoted: newPiece !== piece }\n    };\n    if (legalMoves(next).length === 0) {\n      next.over = true; next.winner = seat;\n      return { state: next, turn: null, payouts: settle(playerId, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const score = hashStr(JSON.stringify(m.path) + \"|\" + playerId) % 13 + (m.path.length - 2) * 100;\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n      ...(state.last ? { last: state.last } : {}),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst N = 8, BUDGET = 200;\nconst START = [0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\n\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst ORTHO = [[-1, 0], [1, 0], [0, -1], [0, 1]];\nfunction owner(v) { return v === 0 ? -1 : (v <= 2 ? 0 : 1); }\nfunction isKing(v) { return v === 2 || v === 4; }\nfunction fwd(seat) { return seat === 0 ? -1 : 1; }\nfunction promoRow(seat) { return seat === 0 ? 0 : N - 1; }\nfunction inside(r, c) { return r >= 0 && r < N && c >= 0 && c < N; }\nfunction manDirs(seat) {\n  const forward = [fwd(seat), 0];\n  return seat === 0 ? [forward, [0, -1], [0, 1]] : [[0, -1], [0, 1], forward];\n}\n\nfunction captureOptions(board, pos, kind, seat, lastDirection) {\n  const out = [];\n  const r = (pos / N) | 0, c = pos % N;\n  if (kind === \"man\") {\n    for (const [dr, dc] of manDirs(seat)) {\n      const r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;\n      if (!inside(r2, c2)) continue;\n      const vi = r1 * N + c1, li = r2 * N + c2;\n      const v = board[vi];\n      if (v === 0 || owner(v) === seat) continue;\n      if (board[li] !== 0) continue;\n      out.push({ victim: vi, land: li });\n    }\n  } else {\n    for (const [dr, dc] of ORTHO) {\n      if (lastDirection && dr === -lastDirection[0] && dc === -lastDirection[1]) continue;\n      let r1 = r + dr, c1 = c + dc;\n      while (inside(r1, c1) && board[r1 * N + c1] === 0) { r1 += dr; c1 += dc; }\n      if (!inside(r1, c1)) continue;\n      const vi = r1 * N + c1;\n      if (owner(board[vi]) === seat) continue;\n      let r2 = r1 + dr, c2 = c1 + dc;\n      while (inside(r2, c2) && board[r2 * N + c2] === 0) {\n        out.push({ victim: vi, land: r2 * N + c2, direction: [dr, dc] });\n        r2 += dr; c2 += dc;\n      }\n    }\n  }\n  return out;\n}\nfunction extendCaptures(board, pos, kind, seat, count, path, out, enemiesLeft, best, lastDirection) {\n  if (count + enemiesLeft < best.value) return;\n  const opts = captureOptions(board, pos, kind, seat, lastDirection);\n  if (opts.length === 0) {\n    if (path.length > 1) {\n      out.push({ path: path.slice(), count });\n      if (count > best.value) best.value = count;\n    }\n    return;\n  }\n  for (const o of opts) {\n    const saved = board[o.victim];\n    board[o.victim] = 0;\n    path.push(o.land);\n    extendCaptures(board, o.land, kind, seat, count + 1, path, out, enemiesLeft - 1, best, o.direction);\n    path.pop();\n    board[o.victim] = saved;\n  }\n}\nfunction allCaptures(state) {\n  const seat = state.seat, out = [];\n  let enemies = 0;\n  for (const v of state.board) if (owner(v) === 1 - seat) enemies++;\n  const best = { value: 0 };\n  for (let i = 0; i < state.board.length; i++) {\n    if (owner(state.board[i]) !== seat) continue;\n    const board = state.board.slice();\n    board[i] = 0;\n    extendCaptures(board, i, isKing(state.board[i]) ? \"king\" : \"man\", seat, 0, [i], out, enemies, best);\n  }\n  return out.filter((route) => route.count === best.value).map((route) => ({ path: route.path }));\n}\nfunction quietMoves(state) {\n  const board = state.board, seat = state.seat, out = [];\n  for (let i = 0; i < board.length; i++) {\n    if (owner(board[i]) !== seat) continue;\n    const r = (i / N) | 0, c = i % N;\n    if (!isKing(board[i])) {\n      for (const [dr, dc] of manDirs(seat)) {\n        const r1 = r + dr, c1 = c + dc;\n        if (inside(r1, c1) && board[r1 * N + c1] === 0) out.push({ path: [i, r1 * N + c1] });\n      }\n    } else {\n      for (const [dr, dc] of ORTHO) {\n        let r1 = r + dr, c1 = c + dc;\n        while (inside(r1, c1) && board[r1 * N + c1] === 0) {\n          out.push({ path: [i, r1 * N + c1] });\n          r1 += dr; c1 += dc;\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const caps = allCaptures(state);\n  return caps.length ? caps : quietMoves(state);\n}\nfunction samePath(a, b) {\n  return Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]);\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || !Array.isArray(move.path)) throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) => samePath(m.path, move.path));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const path = found.path;\n    const board = state.board.slice();\n    const piece = board[path[0]];\n    board[path[0]] = 0;\n    let captures = 0;\n    for (let s = 0; s + 1 < path.length; s++) {\n      const a = path[s], b = path[s + 1];\n      const ar = (a / N) | 0, ac = a % N, br = (b / N) | 0, bc = b % N;\n      const dr = Math.sign(br - ar), dc = Math.sign(bc - ac);\n      let r = ar + dr, c = ac + dc;\n      while (r !== br || c !== bc) {\n        const i = r * N + c;\n        if (board[i] !== 0 && owner(board[i]) !== seat) { board[i] = 0; captures++; break; }\n        r += dr; c += dc;\n      }\n    }\n    let newPiece = piece;\n    if (!isKing(piece) && ((path[path.length - 1] / N) | 0) === promoRow(seat)) {\n      newPiece = seat === 0 ? 2 : 4;\n    }\n    board[path[path.length - 1]] = newPiece;\n    const plies = state.plies + 1;\n    const next = {\n      board, seat: 1 - seat, winner: null, over: false, draw: false, plies,\n      last: { path, captures, promoted: newPiece !== piece }\n    };\n    if (legalMoves(next).length === 0) {\n      next.over = true; next.winner = seat;\n      return { state: next, turn: null, payouts: settle(playerId, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const score = hashStr(JSON.stringify(m.path) + \"|\" + playerId) % 13 + (m.path.length - 2) * 100;\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  }};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "assets": {},
     "boards": [
@@ -3409,7 +2926,7 @@
       "last_capture": "{route} · Captured: {count}",
       "last_crowned": "{route} · Crowned a king"
     },
-    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wins\": \"{name} wins\", \"chess_continue\": \"Choose the next landing square\", \"chess_destination\": \"Move to {square}\", \"chess_origin\": \"Select piece on {square}\", \"chess_reset\": \"Clear selection\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Turkish Draughts\", \"light_side\": \"Light\", \"dark_side\": \"Dark\", \"side_turn\": \"{side} to move · {name}\", \"select_prompt\": \"Choose a marked piece\", \"capture_prompt\": \"Capture required · Choose a marked piece\", \"jump_prompt\": \"Choose a landing for the jump\", \"land_prompt\": \"Choose a marked square\", \"jump_target\": \"Jump to {square}\", \"move_ready\": \"Playing move…\", \"draw_limit\": \"200-move limit reached\", \"all_taken\": \"All opposing pieces captured\", \"blocked\": \"The opponent has no legal move\", \"last_move\": \"Last move · {route}\", \"last_capture\": \"{route} · Captured: {count}\", \"last_crowned\": \"{route} · Crowned a king\"};\n\nconst UNIT = 69;\nconst BOARD_X = 25;\nconst BOARD_Y = 142;\n\nfunction position(point) {\n  return {x: (point % 8 + .5) * UNIT, y: (Math.floor(point / 8) + .5) * UNIT};\n}\n\nfunction square(point) {\n  return String.fromCharCode(97 + point % 8) + (8 - Math.floor(point / 8));\n}\n\nfunction victimOn(board, from, to) {\n  const step = Math.floor(from / 8) === Math.floor(to / 8)\n    ? Math.sign(to - from) : 8 * Math.sign(to - from);\n  for (let point = from + step; point !== to; point += step) {\n    if (board[point]) return point;\n  }\n  return -1;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || [];\n    const actor = state.acting_for_player_index;\n    const playing = state.status === 'ongoing';\n    const active = playing && !state.replay && state.turn_of_player_indices?.includes(actor);\n    const options = active ? view.options || [] : [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const matches = path => options.filter(move => path.every((point, index) => move.path[index] === point));\n    const sources = new Set(options.map(move => move.path[0]));\n    let path = previous && previous.count === state.move_count && previous.actor === actor &&\n      previous.path?.length && matches(previous.path).length ? previous.path.slice() : [];\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const target = /^(from|to)_0_(\\d+)$/.exec(event);\n    let makeMove;\n    if (event === 'reset') path = [];\n    if (target) {\n      const point = Number(target[2]);\n      if (target[1] === 'from' && path.length < 2 && sources.has(point)) {\n        path = path[0] === point ? [] : [point];\n      }\n      if (target[1] === 'to' && path.length) {\n        const next = [...path, point];\n        const routes = matches(next);\n        if (routes.length) {\n          path = next;\n          makeMove = routes.find(move => move.path.length === path.length);\n        }\n      }\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 24, color = '#faf2df') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, point, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board_0', position: position(point), actions: [], ...extra});\n    const capture = options.length > 0 && victimOn(board, ...options[0].path.slice(0, 2)) >= 0;\n    const routes = path.length ? matches(path) : [];\n    const landings = new Set(routes.map(move => move.path[path.length]).filter(Number.isInteger));\n    const selected = path[path.length - 1];\n    const draft = board.slice();\n    if (path.length > 1 && !makeMove) {\n      const movingPiece = draft[path[0]];\n      draft[path[0]] = 0;\n      for (let index = 1; index < path.length; index++) {\n        const victim = victimOn(draft, path[index - 1], path[index]);\n        if (victim >= 0) draft[victim] = 0;\n      }\n      draft[selected] = movingPiece;\n    }\n\n    const sides = [text('light_side'), text('dark_side')];\n    const playerName = seat => {\n      const name = state.players?.[seat]?.name || (seat === view.winner && view.winner_name) || sides[seat];\n      if (!name) return '';\n      const letters = Array.from(name);\n      return letters.length > 22 ? letters.slice(0, 21).join('') + '…' : name;\n    };\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    if (state.status === 'over') {\n      const name = playerName(view.winner);\n      label('status', view.draw ? text('board_draw') : name ? text('board_wins', {name}) : text('board_finished'), BOARD_X, 8, 30);\n      if (view.draw) label('phase', text('draw_limit'), BOARD_X, 46);\n      else if (view.winner === 0 || view.winner === 1) {\n        const lostAll = !board.some(value => value && (value > 2 ? 1 : 0) === 1 - view.winner);\n        label('phase', text(lostAll ? 'all_taken' : 'blocked'), BOARD_X, 46);\n      }\n    } else if (playing && sides[turn]) {\n      label('status', text('side_turn', {name: playerName(turn), side: sides[turn]}), BOARD_X, 8, 28);\n      if (active) {\n        const prompt = makeMove ? 'move_ready' : path.length > 1 ? 'chess_continue' :\n          path.length ? (capture ? 'jump_prompt' : 'land_prompt') : capture ? 'capture_prompt' : 'select_prompt';\n        label('phase', text(prompt), BOARD_X, 46);\n      }\n    } else {\n      label('status', text('title'), BOARD_X, 8, 30);\n    }\n\n    const count = board.reduce((total, value) => {\n      if (value) total[value > 2 ? 1 : 0]++;\n      return total;\n    }, [0, 0]);\n    label('counts', `${sides[0]} ${count[0]}   ·   ${sides[1]} ${count[1]}`, BOARD_X, 76, 22);\n    const recent = view.last?.path || [];\n    if (recent.length) {\n      const from = square(recent[0]), to = square(recent[recent.length - 1]);\n      const route = `${from} → ${to}`;\n      label('last', text(view.last.promoted ? 'last_crowned' : view.last.captures ? 'last_capture' : 'last_move',\n        {route, count: view.last.captures}), BOARD_X, 105, 22);\n    }\n    for (let i = 0; i < 8; i++) {\n      label(`file_${i}`, String.fromCharCode(97 + i), BOARD_X + position(i).x - 5, BOARD_Y + UNIT * 8 + 3, 18);\n      label(`rank_${i}`, String(8 - i), BOARD_X - 17, BOARD_Y + position(i * 8).y - 10, 18);\n    }\n\n    for (const [point, value] of draft.entries()) {\n      const destination = !makeMove && landings.has(point);\n      const source = !makeMove && path.length < 2 && sources.has(point);\n      if (!path.length && (point === recent[0] || point === recent[recent.length - 1])) {\n        piece(`recent_${point}`, 'recent', point);\n      }\n      if (point === selected) piece(`selected_${point}`, 'selected', point);\n      else if (source) piece(`source_${point}`, 'source', point);\n      if (value) {\n        piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', point,\n          value % 2 === 0 ? {text: '◆'} : {});\n      }\n      if (destination) piece(`landing_${point}`, capture ? 'jump' : 'hint', point);\n      if (destination || source) {\n        scene.targets.push({\n          id: `${destination ? 'to' : 'from'}_0_${point}`, board: 'board_0', position: position(point),\n          hit_area: {x: -UNIT / 2, y: -UNIT / 2, width: UNIT, height: UNIT},\n          color: '#00000000',\n          aria_label: text(destination ? (capture ? 'jump_target' : 'chess_destination') : 'chess_origin', {square: square(point)})\n        });\n      }\n    }\n    if (path.length > 1 && !makeMove) {\n      scene.paths.push({id: 'route', color: '#fce5a8', width: 4, points: path.map(point => {\n        const pos = position(point);\n        return {x: BOARD_X + pos.x, y: BOARD_Y + pos.y};\n      })});\n    }\n    if (path.length && !makeMove) scene.controls.push({id: 'reset', label: text('chess_reset'), kind: 'button'});\n    return {scene, local_state: {count: state.move_count, actor: actor ?? null, path},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wins\": \"{name} wins\", \"chess_continue\": \"Choose the next landing square\", \"chess_destination\": \"Move to {square}\", \"chess_origin\": \"Select piece on {square}\", \"chess_reset\": \"Clear selection\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Turkish Draughts\", \"light_side\": \"Light\", \"dark_side\": \"Dark\", \"side_turn\": \"{side} to move · {name}\", \"select_prompt\": \"Choose a marked piece\", \"capture_prompt\": \"Capture required · Choose a marked piece\", \"jump_prompt\": \"Choose a landing for the jump\", \"land_prompt\": \"Choose a marked square\", \"jump_target\": \"Jump to {square}\", \"move_ready\": \"Playing move…\", \"draw_limit\": \"200-move limit reached\", \"all_taken\": \"All opposing pieces captured\", \"blocked\": \"The opponent has no legal move\", \"last_move\": \"Last move · {route}\", \"last_capture\": \"{route} · Captured: {count}\", \"last_crowned\": \"{route} · Crowned a king\"};\n\nconst UNIT = 69;\nconst BOARD_X = 25;\nconst BOARD_Y = 142;\n\nfunction position(point) {\n  return {x: (point % 8 + .5) * UNIT, y: (Math.floor(point / 8) + .5) * UNIT};\n}\n\nfunction square(point) {\n  return String.fromCharCode(97 + point % 8) + (8 - Math.floor(point / 8));\n}\n\nfunction victimOn(board, from, to) {\n  const step = Math.floor(from / 8) === Math.floor(to / 8)\n    ? Math.sign(to - from) : 8 * Math.sign(to - from);\n  for (let point = from + step; point !== to; point += step) {\n    if (board[point]) return point;\n  }\n  return -1;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || [];\n    const actor = state.acting_for_player_index;\n    const playing = state.status === 'ongoing';\n    const active = playing && !state.replay && state.turn_of_player_indices?.includes(actor);\n    const options = active ? view.options || [] : [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const matches = path => options.filter(move => path.every((point, index) => move.path[index] === point));\n    const sources = new Set(options.map(move => move.path[0]));\n    let path = previous && previous.count === state.move_count && previous.actor === actor &&\n      previous.path?.length && matches(previous.path).length ? previous.path.slice() : [];\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const target = /^(from|to)_0_(\\d+)$/.exec(event);\n    let makeMove;\n    if (event === 'reset') path = [];\n    if (target) {\n      const point = Number(target[2]);\n      if (target[1] === 'from' && path.length < 2 && sources.has(point)) {\n        path = path[0] === point ? [] : [point];\n      }\n      if (target[1] === 'to' && path.length) {\n        const next = [...path, point];\n        const routes = matches(next);\n        if (routes.length) {\n          path = next;\n          makeMove = routes.find(move => move.path.length === path.length);\n        }\n      }\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 24, color = '#faf2df') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, point, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board_0', position: position(point), actions: [], ...extra});\n    const capture = options.length > 0 && victimOn(board, ...options[0].path.slice(0, 2)) >= 0;\n    const routes = path.length ? matches(path) : [];\n    const landings = new Set(routes.map(move => move.path[path.length]).filter(Number.isInteger));\n    const selected = path[path.length - 1];\n    const draft = board.slice();\n    if (path.length > 1 && !makeMove) {\n      const movingPiece = draft[path[0]];\n      draft[path[0]] = 0;\n      for (let index = 1; index < path.length; index++) {\n        const victim = victimOn(draft, path[index - 1], path[index]);\n        if (victim >= 0) draft[victim] = 0;\n      }\n      draft[selected] = movingPiece;\n    }\n\n    const sides = [text('light_side'), text('dark_side')];\n    const playerName = seat => {\n      const name = state.players?.[seat]?.name || (seat === view.winner && view.winner_name) || sides[seat];\n      if (!name) return '';\n      const letters = Array.from(name);\n      return letters.length > 22 ? letters.slice(0, 21).join('') + '…' : name;\n    };\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    if (state.status === 'over') {\n      const name = playerName(view.winner);\n      label('status', view.draw ? text('board_draw') : name ? text('board_wins', {name}) : text('board_finished'), BOARD_X, 8, 30);\n      if (view.draw) label('phase', text('draw_limit'), BOARD_X, 46);\n      else if (view.winner === 0 || view.winner === 1) {\n        const lostAll = !board.some(value => value && (value > 2 ? 1 : 0) === 1 - view.winner);\n        label('phase', text(lostAll ? 'all_taken' : 'blocked'), BOARD_X, 46);\n      }\n    } else if (playing && sides[turn]) {\n      label('status', text('side_turn', {name: playerName(turn), side: sides[turn]}), BOARD_X, 8, 28);\n      if (active) {\n        const prompt = makeMove ? 'move_ready' : path.length > 1 ? 'chess_continue' :\n          path.length ? (capture ? 'jump_prompt' : 'land_prompt') : capture ? 'capture_prompt' : 'select_prompt';\n        label('phase', text(prompt), BOARD_X, 46);\n      }\n    } else {\n      label('status', text('title'), BOARD_X, 8, 30);\n    }\n\n    const count = board.reduce((total, value) => {\n      if (value) total[value > 2 ? 1 : 0]++;\n      return total;\n    }, [0, 0]);\n    label('counts', `${sides[0]} ${count[0]}   ·   ${sides[1]} ${count[1]}`, BOARD_X, 76, 22);\n    const recent = view.last?.path || [];\n    if (recent.length) {\n      const from = square(recent[0]), to = square(recent[recent.length - 1]);\n      const route = `${from} → ${to}`;\n      label('last', text(view.last.promoted ? 'last_crowned' : view.last.captures ? 'last_capture' : 'last_move',\n        {route, count: view.last.captures}), BOARD_X, 105, 22);\n    }\n    for (let i = 0; i < 8; i++) {\n      label(`file_${i}`, String.fromCharCode(97 + i), BOARD_X + position(i).x - 5, BOARD_Y + UNIT * 8 + 3, 18);\n      label(`rank_${i}`, String(8 - i), BOARD_X - 17, BOARD_Y + position(i * 8).y - 10, 18);\n    }\n\n    for (const [point, value] of draft.entries()) {\n      const destination = !makeMove && landings.has(point);\n      const source = !makeMove && path.length < 2 && sources.has(point);\n      if (!path.length && (point === recent[0] || point === recent[recent.length - 1])) {\n        piece(`recent_${point}`, 'recent', point);\n      }\n      if (point === selected) piece(`selected_${point}`, 'selected', point);\n      else if (source) piece(`source_${point}`, 'source', point);\n      if (value) {\n        piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', point,\n          value % 2 === 0 ? {text: '◆'} : {});\n      }\n      if (destination) piece(`landing_${point}`, capture ? 'jump' : 'hint', point);\n      if (destination || source) {\n        scene.targets.push({\n          id: `${destination ? 'to' : 'from'}_0_${point}`, board: 'board_0', position: position(point),\n          hit_area: {x: -UNIT / 2, y: -UNIT / 2, width: UNIT, height: UNIT},\n          color: '#00000000',\n          aria_label: text(destination ? (capture ? 'jump_target' : 'chess_destination') : 'chess_origin', {square: square(point)})\n        });\n      }\n    }\n    if (path.length > 1 && !makeMove) {\n      scene.paths.push({id: 'route', color: '#fce5a8', width: 4, points: path.map(point => {\n        const pos = position(point);\n        return {x: BOARD_X + pos.x, y: BOARD_Y + pos.y};\n      })});\n    }\n    if (path.length && !makeMove) scene.controls.push({id: 'reset', label: text('chess_reset'), kind: 'button'});\n    return {scene, local_state: {count: state.move_count, actor: actor ?? null, path},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const N=8,BUDGET=200;const START=[0,0,0,0,0,0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0];function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=h*31+s.charCodeAt(i)>>>0}return h}const ORTHO=[[-1,0],[1,0],[0,-1],[0,1]];function owner(v){return v===0?-1:v<=2?0:1}function isKing(v){return v===2||v===4}function fwd(seat){return seat===0?-1:1}function promoRow(seat){return seat===0?0:N-1}function inside(r,c){return r>=0&&r<N&&c>=0&&c<N}function manDirs(seat){const forward=[fwd(seat),0];return seat===0?[forward,[0,-1],[0,1]]:[[0,-1],[0,1],forward]}function captureOptions(board,pos,kind,seat,lastDirection){const out=[];const r=pos/N|0,c=pos%N;if(kind===\"man\"){for(const[dr,dc]of manDirs(seat)){const r1=r+dr,c1=c+dc,r2=r+2*dr,c2=c+2*dc;if(!inside(r2,c2))continue;const vi=r1*N+c1,li=r2*N+c2;const v=board[vi];if(v===0||owner(v)===seat)continue;if(board[li]!==0)continue;out.push({victim:vi,land:li})}}else{for(const[dr,dc]of ORTHO){if(lastDirection&&dr===-lastDirection[0]&&dc===-lastDirection[1])continue;let r1=r+dr,c1=c+dc;while(inside(r1,c1)&&board[r1*N+c1]===0){r1+=dr;c1+=dc}if(!inside(r1,c1))continue;const vi=r1*N+c1;if(owner(board[vi])===seat)continue;let r2=r1+dr,c2=c1+dc;while(inside(r2,c2)&&board[r2*N+c2]===0){out.push({victim:vi,land:r2*N+c2,direction:[dr,dc]});r2+=dr;c2+=dc}}}return out}function extendCaptures(board,pos,kind,seat,count,path,out,enemiesLeft,best,lastDirection){if(count+enemiesLeft<best.value)return;const opts=captureOptions(board,pos,kind,seat,lastDirection);if(opts.length===0){if(path.length>1){out.push({path:path.slice(),count});if(count>best.value)best.value=count}return}for(const o of opts){const saved=board[o.victim];board[o.victim]=0;path.push(o.land);extendCaptures(board,o.land,kind,seat,count+1,path,out,enemiesLeft-1,best,o.direction);path.pop();board[o.victim]=saved}}function allCaptures(state){const seat=state.seat,out=[];let enemies=0;for(const v of state.board)if(owner(v)===1-seat)enemies++;const best={value:0};for(let i=0;i<state.board.length;i++){if(owner(state.board[i])!==seat)continue;const board=state.board.slice();board[i]=0;extendCaptures(board,i,isKing(state.board[i])?\"king\":\"man\",seat,0,[i],out,enemies,best)}return out.filter(route=>route.count===best.value).map(route=>({path:route.path}))}function quietMoves(state){const board=state.board,seat=state.seat,out=[];for(let i=0;i<board.length;i++){if(owner(board[i])!==seat)continue;const r=i/N|0,c=i%N;if(!isKing(board[i])){for(const[dr,dc]of manDirs(seat)){const r1=r+dr,c1=c+dc;if(inside(r1,c1)&&board[r1*N+c1]===0)out.push({path:[i,r1*N+c1]})}}else{for(const[dr,dc]of ORTHO){let r1=r+dr,c1=c+dc;while(inside(r1,c1)&&board[r1*N+c1]===0){out.push({path:[i,r1*N+c1]});r1+=dr;c1+=dc}}}}return out}function legalMoves(state){if(state.over)return[];const caps=allCaptures(state);return caps.length?caps:quietMoves(state)}function samePath(a,b){return Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>x===b[i])}const game={viewFor(state,playerId,ctx){const seat=ctx.players.findIndex(p=>p.id===playerId);return{board:state.board,seat:state.seat,your_seat:seat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,plies_left:BUDGET-state.plies,options:legalMoves(state),...state.last?{last:state.last}:{}}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "camera_controls": true,

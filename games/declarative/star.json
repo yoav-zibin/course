@@ -71,38 +71,6 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "players": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 2,
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "type": "string",
-                "minLength": 1
-              },
-              "index": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 1
-              },
-              "display_name": {
-                "type": "string"
-              },
-              "is_computer": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "id",
-              "index",
-              "display_name",
-              "is_computer"
-            ]
-          }
-        },
         "board": {
           "type": "string",
           "pattern": "^[012]{75}$"
@@ -141,23 +109,9 @@
           ],
           "minimum": 0,
           "maximum": 74
-        },
-        "score_b": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 31
-        },
-        "score_w": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 31
-        },
-        "can_swap": {
-          "type": "boolean"
         }
       },
       "required": [
-        "players",
         "board",
         "to_move",
         "swapped",
@@ -165,10 +119,7 @@
         "winner",
         "draw",
         "moves",
-        "last",
-        "score_b",
-        "score_w",
-        "can_swap"
+        "last"
       ]
     },
     "move_schema": {
@@ -231,20 +182,6 @@
           "at": 0
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "000000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -252,26 +189,9 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "score_b": 0,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "000000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -279,10 +199,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "score_b": 0,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "expected_state": {
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -298,20 +215,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -319,26 +222,9 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "last": 0,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": true
+          "last": 0
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -346,10 +232,7 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "last": 0,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": true
+          "last": 0
         },
         "images": [
           {
@@ -411,20 +294,6 @@
           "at": 0
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "000000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -432,26 +301,9 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "score_b": 0,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "000000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -459,10 +311,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "score_b": 0,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "expected_error": "InvalidMove",
         "expected_state": {
@@ -482,20 +331,6 @@
           "u1"
         ],
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "000000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -503,26 +338,9 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "score_b": 0,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "000000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -530,10 +348,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "score_b": 0,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "images": [
           {
@@ -595,20 +410,6 @@
           "swap": true
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -616,26 +417,9 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "last": 0,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": true
+          "last": 0
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -643,10 +427,7 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "last": 0,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": true
+          "last": 0
         },
         "expected_state": {
           "board": "200000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -662,20 +443,6 @@
           "u1"
         ],
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "200000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": true,
@@ -683,26 +450,9 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 0,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": 0
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "200000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": true,
@@ -710,10 +460,7 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 0,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": 0
         },
         "images": [
           {
@@ -775,20 +522,6 @@
           "at": 0
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "010000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 0,
           "swapped": false,
@@ -796,26 +529,9 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 74,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": 74
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "010000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 0,
           "swapped": false,
@@ -823,10 +539,7 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 74,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": 74
         },
         "expected_state": {
           "board": "110000000000000000000000000000000000000000000000000000000000000000000000002",
@@ -842,20 +555,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "110000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 1,
           "swapped": false,
@@ -863,26 +562,9 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": 0,
-          "score_b": 2,
-          "score_w": 1,
-          "can_swap": false
+          "last": 0
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "110000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 1,
           "swapped": false,
@@ -890,10 +572,7 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": 0,
-          "score_b": 2,
-          "score_w": 1,
-          "can_swap": false
+          "last": 0
         },
         "images": [
           {
@@ -955,20 +634,6 @@
           "pass": true
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "201000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -976,26 +641,9 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 0,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": 0
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "201000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -1003,10 +651,7 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 0,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": 0
         },
         "expected_state": {
           "board": "201000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -1022,20 +667,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "201000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -1043,26 +674,9 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": null,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": null
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "201000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -1070,10 +684,7 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": null,
-          "score_b": 0,
-          "score_w": 1,
-          "can_swap": false
+          "last": null
         },
         "images": [
           {
@@ -1135,20 +746,6 @@
           "at": 0
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -1156,26 +753,9 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 1,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": 1
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -1183,10 +763,7 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 1,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": 1
         },
         "expected_error": "InvalidMove",
         "expected_state": {
@@ -1206,20 +783,6 @@
           "u1"
         ],
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -1227,26 +790,9 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 1,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": 1
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -1254,10 +800,7 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "last": 1,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": 1
         },
         "images": [
           {
@@ -1319,20 +862,6 @@
           "at": 18
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "111111111111211111022111112222111112222211112222211122222112222212222222222",
           "to_move": 0,
           "swapped": false,
@@ -1340,26 +869,9 @@
           "winner": null,
           "draw": false,
           "moves": 74,
-          "last": 74,
-          "score_b": 16,
-          "score_w": 15,
-          "can_swap": false
+          "last": 74
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "111111111111211111022111112222111112222211112222211122222112222212222222222",
           "to_move": 0,
           "swapped": false,
@@ -1367,10 +879,7 @@
           "winner": null,
           "draw": false,
           "moves": 74,
-          "last": 74,
-          "score_b": 16,
-          "score_w": 15,
-          "can_swap": false
+          "last": 74
         },
         "expected_state": {
           "board": "111111111111211111122111112222111112222211112222211122222112222212222222222",
@@ -1384,20 +893,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "111111111111211111122111112222111112222211112222211122222112222212222222222",
           "to_move": 1,
           "swapped": false,
@@ -1405,26 +900,9 @@
           "winner": 0,
           "draw": false,
           "moves": 75,
-          "last": 18,
-          "score_b": 16,
-          "score_w": 15,
-          "can_swap": false
+          "last": 18
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "111111111111211111122111112222111112222211112222211122222112222212222222222",
           "to_move": 1,
           "swapped": false,
@@ -1432,10 +910,7 @@
           "winner": 0,
           "draw": false,
           "moves": 75,
-          "last": 18,
-          "score_b": 16,
-          "score_w": 15,
-          "can_swap": false
+          "last": 18
         },
         "expected_payouts": {
           "u1": 20
@@ -1506,20 +981,6 @@
           "pass": true
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -1527,26 +988,9 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": null,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 1,
           "swapped": false,
@@ -1554,10 +998,7 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": null,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "expected_state": {
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -1571,20 +1012,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -1592,26 +1019,9 @@
           "winner": 0,
           "draw": false,
           "moves": 4,
-          "last": null,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "120000000000000000000000000000000000000000000000000000000000000000000000000",
           "to_move": 0,
           "swapped": false,
@@ -1619,10 +1029,7 @@
           "winner": 0,
           "draw": false,
           "moves": 4,
-          "last": null,
-          "score_b": 1,
-          "score_w": 0,
-          "can_swap": false
+          "last": null
         },
         "expected_payouts": {
           "u1": 20
@@ -1693,20 +1100,6 @@
           "pass": true
         },
         "view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 1,
           "swapped": false,
@@ -1714,26 +1107,9 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": null,
-          "score_b": 1,
-          "score_w": 1,
-          "can_swap": false
+          "last": null
         },
         "view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 1,
           "swapped": false,
@@ -1741,10 +1117,7 @@
           "winner": null,
           "draw": false,
           "moves": 3,
-          "last": null,
-          "score_b": 1,
-          "score_w": 1,
-          "can_swap": false
+          "last": null
         },
         "expected_state": {
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000002",
@@ -1758,20 +1131,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 0,
           "swapped": false,
@@ -1779,26 +1138,9 @@
           "winner": null,
           "draw": true,
           "moves": 4,
-          "last": null,
-          "score_b": 1,
-          "score_w": 1,
-          "can_swap": false
+          "last": null
         },
         "expected_view_of_other": {
-          "players": [
-            {
-              "id": "u1",
-              "index": 0,
-              "display_name": "Alice",
-              "is_computer": false
-            },
-            {
-              "id": "u2",
-              "index": 1,
-              "display_name": "Bob",
-              "is_computer": false
-            }
-          ],
           "board": "100000000000000000000000000000000000000000000000000000000000000000000000002",
           "to_move": 0,
           "swapped": false,
@@ -1806,10 +1148,7 @@
           "winner": null,
           "draw": true,
           "moves": 4,
-          "last": null,
-          "score_b": 1,
-          "score_w": 1,
-          "can_swap": false
+          "last": null
         },
         "expected_payouts": {
           "u1": 10,
@@ -1865,7 +1204,7 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 560\"><rect width=\"800\" height=\"560\" fill=\"#f4f1ea\"/><circle cx=\"231\" cy=\"26\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"212\" cy=\"58\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"193\" cy=\"91\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"174\" cy=\"124\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"155\" cy=\"157\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"136\" cy=\"190\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"269\" cy=\"26\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"155\" cy=\"223\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"307\" cy=\"26\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"174\" cy=\"256\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"345\" cy=\"26\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"193\" cy=\"289\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"383\" cy=\"26\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"212\" cy=\"322\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"421\" cy=\"26\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"231\" cy=\"355\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"459\" cy=\"26\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"250\" cy=\"388\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"478\" cy=\"58\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"288\" cy=\"388\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"497\" cy=\"91\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"326\" cy=\"388\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"516\" cy=\"124\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"364\" cy=\"388\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"535\" cy=\"157\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"402\" cy=\"388\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"554\" cy=\"190\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"535\" cy=\"223\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"516\" cy=\"256\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"497\" cy=\"289\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"478\" cy=\"322\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"459\" cy=\"355\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"440\" cy=\"388\" r=\"6\" fill=\"#d4a017\"/><circle cx=\"250\" cy=\"58\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"288\" cy=\"58\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"326\" cy=\"58\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"364\" cy=\"58\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"402\" cy=\"58\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"58\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"231\" cy=\"91\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"269\" cy=\"91\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"307\" cy=\"91\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"345\" cy=\"91\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"383\" cy=\"91\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"421\" cy=\"91\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"459\" cy=\"91\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"212\" cy=\"124\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"124\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"288\" cy=\"124\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"326\" cy=\"124\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"364\" cy=\"124\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"402\" cy=\"124\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"124\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"478\" cy=\"124\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"193\" cy=\"157\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"231\" cy=\"157\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"269\" cy=\"157\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"307\" cy=\"157\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"345\" cy=\"157\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"383\" cy=\"157\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"421\" cy=\"157\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"459\" cy=\"157\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"497\" cy=\"157\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"174\" cy=\"190\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"212\" cy=\"190\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"190\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"288\" cy=\"190\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"326\" cy=\"190\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"364\" cy=\"190\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"402\" cy=\"190\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"190\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"478\" cy=\"190\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"516\" cy=\"190\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"193\" cy=\"223\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"231\" cy=\"223\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"269\" cy=\"223\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"307\" cy=\"223\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"345\" cy=\"223\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"383\" cy=\"223\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"421\" cy=\"223\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"459\" cy=\"223\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"497\" cy=\"223\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"212\" cy=\"256\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"256\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"288\" cy=\"256\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"326\" cy=\"256\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"364\" cy=\"256\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"402\" cy=\"256\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"256\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"478\" cy=\"256\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"231\" cy=\"289\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"269\" cy=\"289\" r=\"16\" fill=\"#191919\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"307\" cy=\"289\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"345\" cy=\"289\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"383\" cy=\"289\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"421\" cy=\"289\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"459\" cy=\"289\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"322\" r=\"16\" fill=\"#191919\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"288\" cy=\"322\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"326\" cy=\"322\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"364\" cy=\"322\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"402\" cy=\"322\" r=\"16\" fill=\"#ffffff\" stroke=\"#8a8378\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"322\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"269\" cy=\"355\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"307\" cy=\"355\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"345\" cy=\"355\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"383\" cy=\"355\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/><circle cx=\"421\" cy=\"355\" r=\"16\" fill=\"#ffffff\" stroke=\"#b8860b\" stroke-width=\"1.5\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Star server code (v2 Game API).\n// Star, invented by Craige Schensted (now Ea Ea) and first\n// published in Games magazine, September 1983 (rules as stated on\n// Wikipedia, \"Star (board game)\", cross-checked against the AiAi\n// implementation report). Fixed variant used by this package:\n//   * 2 players on the 5x6 Star board: a hexagon of hex cells\n//     whose sides alternate 5 and 6 cells. The board has 75\n//     playable cells in 10 columns (A-J) and 10 rows; around it\n//     sit 33 partial-hex border cells that no stone may occupy\n//     and that exist only for scoring. Seat 0 plays Black and\n//     moves first; seat 1 plays White.\n//   * Cells are kept in (column, row) lattice coordinates: column\n//     q (0..9, letters A..J) holds the rows max(0, q-5) through\n//     min(9, q+4). Cells are numbered row by row from the top:\n//     A1 is index 0 and J10 is index 74. Columns run down the\n//     page and consecutive columns are offset, so the neighbours\n//     of (q, r) are (q+1, r+1), (q+1, r), (q, r-1), (q-1, r),\n//     (q-1, r-1) and (q, r+1). The six corner cells (A1, A5, F1,\n//     F10, J5, J10) each touch 3 border cells; every other\n//     perimeter cell touches 2; interior cells touch none. The\n//     geometry was verified three ways: the article's corner\n//     list, its border count of 33, and the scoring invariant\n//     below holding on thousands of random full boards.\n//   * A turn places one stone of the mover's colour on an empty\n//     cell. There are no captures and no movement.\n//   * Pie rule: after Black's opening placement, White may swap\n//     instead of placing — the opening stone becomes White's and\n//     Black moves again. Modelled as the move {swap: true},\n//     available only in that one position.\n//   * Passing: a player may pass ({pass: true}); the game ends\n//     when both players pass one after the other, or when the\n//     board is full. A 200-move safety cap also ends the game\n//     (unreachable in normal play: at most 75 placements, one\n//     swap and 77 passes can ever occur).\n//   * Scoring: a \"star\" is a connected group (edge adjacency) of\n//     one colour that touches at least three border cells; a\n//     star scores (border cells touched) - 2. A player's score\n//     is the sum over their stars; groups touching fewer than\n//     three border cells score nothing. The higher score wins;\n//     equal scores draw. On a full board the two scores always\n//     sum to 31 (the 33 border cells, less two), so a full board\n//     can never tie; a game ended early by passes can.\n//   * State encoding: the board is one string of 75 characters,\n//     \"0\" empty, \"1\" black, \"2\" white. The whole board is public.\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn\n//     game splits the pot between the humans.\n// The opening position is fixed (empty board), so newMatch needs\n// no randomness and never calls ctx.random().\n\nconst LETTERS = \"ABCDEFGHIJ\";\n// Build the cell list row by row (row r holds the columns whose\n// row range covers r), plus the lattice index of each (q, r).\nconst CELLS = [];\nconst INDEX = {};\n(function buildCells() {\n  for (let r = 0; r < 10; r++) {\n    for (let q = 0; q < 10; q++) {\n      const lo = Math.max(0, q - 5), hi = Math.min(9, q + 4);\n      if (r < lo || r > hi) continue;\n      INDEX[q + \",\" + r] = CELLS.length;\n      CELLS.push({ q: q, r: r });\n    }\n  }\n})();\nconst NCELLS = CELLS.length; // 75\nconst DIRS = [[1, 1], [1, 0], [0, -1], [-1, 0], [-1, -1], [0, 1]];\nconst NB = CELLS.map(function (c) {\n  const out = [];\n  for (const d of DIRS) {\n    const v = INDEX[(c.q + d[0]) + \",\" + (c.r + d[1])];\n    if (v !== undefined) out.push(v);\n  }\n  return out;\n});\n// Border cells: the partial hexagons outside the board. Each is\n// identified by the lattice key of the outside position it sits\n// on; TOUCH[i] lists the border-cell ids cell i touches.\nconst BORDER_ID = {};\nconst TOUCH = CELLS.map(function (c) {\n  const out = [];\n  for (const d of DIRS) {\n    const k = (c.q + d[0]) + \",\" + (c.r + d[1]);\n    if (INDEX[k] === undefined) {\n      if (BORDER_ID[k] === undefined) {\n        BORDER_ID[k] = Object.keys(BORDER_ID).length;\n      }\n      out.push(BORDER_ID[k]);\n    }\n  }\n  return out;\n});\nconst NBORDER = Object.keys(BORDER_ID).length; // 33\nconst MOVE_CAP = 200;\n\nfunction stoneOf(seat) { return seat === 0 ? \"1\" : \"2\"; }\nfunction cloneState(state) {\n  return {\n    board: state.board,\n    to_move: state.to_move,\n    swapped: state.swapped,\n    last_pass: state.last_pass,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves,\n    last: state.last\n  };\n}\n// Scores of a board string: [blackScore, whiteScore]. A group is\n// a connected same-colour region; its touches are the distinct\n// border cells adjacent to any of its cells; a group touching at\n// least three border cells is a star worth touches - 2.\nconst _seen = new Uint8Array(NCELLS);\nconst _tStamp = new Int32Array(NBORDER);\nconst _stack = new Int16Array(NCELLS);\nlet _gen = 0;\nfunction scoresOf(board) {\n  _seen.fill(0);\n  let black = 0, white = 0;\n  for (let i = 0; i < NCELLS; i++) {\n    const ch = board[i];\n    if (ch === \"0\" || _seen[i]) continue;\n    const stamp = ++_gen;\n    let touches = 0;\n    let sp = 0;\n    _stack[sp++] = i;\n    _seen[i] = 1;\n    while (sp > 0) {\n      const u = _stack[--sp];\n      for (const b of TOUCH[u]) {\n        if (_tStamp[b] !== stamp) { _tStamp[b] = stamp; touches++; }\n      }\n      for (const v of NB[u]) {\n        if (!_seen[v] && board[v] === ch) { _seen[v] = 1; _stack[sp++] = v; }\n      }\n    }\n    if (touches >= 3) {\n      if (ch === \"1\") black += touches - 2; else white += touches - 2;\n    }\n  }\n  return [black, white];\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n// Terminal resolution: score the position as it stands.\nfunction finish(next, ctx) {\n  const sc = scoresOf(next.board);\n  if (sc[0] > sc[1]) { next.winner = 0; next.draw = false; }\n  else if (sc[1] > sc[0]) { next.winner = 1; next.draw = false; }\n  else { next.winner = null; next.draw = true; }\n  return { state: next, turn: null, payouts: settle(next, ctx) };\n}\nfunction ongoing(next, ctx) {\n  return { state: next, turn: [ctx.players[next.to_move].id] };\n}\n// The lone-stone position in which the pie swap is available:\n// exactly one stone on the board, a black one, not yet swapped.\nfunction swapStone(state) {\n  if (state.moves !== 1 || state.swapped) return -1;\n  let found = -1, count = 0;\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.board[i] !== \"0\") { count++; found = i; }\n  }\n  if (count !== 1 || state.board[found] !== \"1\") return -1;\n  return found;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {\n      board: \"0\".repeat(NCELLS),\n      to_move: 0,\n      swapped: false,\n      last_pass: false,\n      winner: null,\n      draw: false,\n      moves: 0,\n      last: null\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 1 || (keys[0] !== \"at\" && keys[0] !== \"pass\" && keys[0] !== \"swap\")) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    if (keys[0] === \"pass\" && move.pass !== true) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    if (keys[0] === \"swap\" && move.swap !== true) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (keys[0] === \"swap\") {\n      const at = swapStone(state);\n      if (at < 0 || seat !== 1) {\n        throw new InvalidMove(\"the swap is no longer available\");\n      }\n      const next = cloneState(state);\n      next.board = state.board.slice(0, at) + \"2\" + state.board.slice(at + 1);\n      next.swapped = true;\n      next.to_move = 0;\n      next.last_pass = false;\n      next.moves += 1;\n      next.last = at;\n      return ongoing(next, ctx);\n    }\n    if (keys[0] === \"pass\") {\n      const next = cloneState(state);\n      next.to_move = 1 - seat;\n      next.last_pass = true;\n      next.moves += 1;\n      next.last = null;\n      if (state.last_pass || next.moves >= MOVE_CAP) return finish(next, ctx);\n      return ongoing(next, ctx);\n    }\n    const at = move.at;\n    if (typeof at !== \"number\" || !Number.isInteger(at) || at < 0 || at >= NCELLS) {\n      throw new InvalidMove(\"that cell is not on the board\");\n    }\n    if (state.board[at] !== \"0\") {\n      throw new InvalidMove(\"that cell is not empty\");\n    }\n    const next = cloneState(state);\n    next.board = state.board.slice(0, at) + stoneOf(seat) + state.board.slice(at + 1);\n    next.to_move = 1 - seat;\n    next.last_pass = false;\n    next.moves += 1;\n    next.last = at;\n    if (next.board.indexOf(\"0\") === -1 || next.moves >= MOVE_CAP) return finish(next, ctx);\n    return ongoing(next, ctx);\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const before = scoresOf(state.board);\n    const myBefore = before[seat], foeBefore = before[1 - seat];\n    // Best placement by the resulting score difference, with\n    // deterministic tie-breaks: own score, then the placed\n    // cell's own border reach, then the lowest cell index.\n    let bestAt = -1, bestDiff = -Infinity, bestMine = -Infinity, bestReach = -1;\n    for (let at = 0; at < NCELLS; at++) {\n      if (state.board[at] !== \"0\") continue;\n      const board = state.board.slice(0, at) + stoneOf(seat) + state.board.slice(at + 1);\n      const sc = scoresOf(board);\n      const diff = sc[seat] - sc[1 - seat];\n      const reach = TOUCH[at].length;\n      if (diff > bestDiff\n        || (diff === bestDiff && sc[seat] > bestMine)\n        || (diff === bestDiff && sc[seat] === bestMine && reach > bestReach)) {\n        bestAt = at; bestDiff = diff; bestMine = sc[seat]; bestReach = reach;\n      }\n    }\n    // The pie swap, when it is on the table: taking over the\n    // opening stone hands the mover that stone's score.\n    const sw = seat === 1 ? swapStone(state) : -1;\n    if (sw >= 0) {\n      const board = state.board.slice(0, sw) + \"2\" + state.board.slice(sw + 1);\n      const sc = scoresOf(board);\n      const swapDiff = sc[seat] - sc[1 - seat];\n      if (swapDiff > bestDiff && swapDiff > myBefore - foeBefore) return { swap: true };\n    }\n    if (bestAt >= 0 && bestDiff >= myBefore - foeBefore) return { at: bestAt };\n    if (bestAt < 0) return { pass: true }; // no empty cell: unreachable on a live state\n    // Every placement would lower the mover's difference (a merge\n    // that wastes border touches): pass instead.\n    return { pass: true };\n  },\n\n  randomMove(state, playerId, ctx) {\n    // Uniformly random placement on an empty cell: genuinely\n    // legal, and the board fills within 75 placements, so\n    // random games always terminate well inside the cap.\n    const empty = [];\n    for (let at = 0; at < NCELLS; at++) {\n      if (state.board[at] === \"0\") empty.push(at);\n    }\n    if (!empty.length) return { pass: true }; // unreachable on a live state\n    return { at: empty[Math.floor(ctx.random() * empty.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and the live scores.\n    const sc = scoresOf(state.board);\n    return {\n      players: ctx.players.map(function (p, i) {\n        return {\n          id: p.id,\n          index: i,\n          display_name: p.display_name || p.id,\n          is_computer: p.kind === \"computer\"\n        };\n      }),\n      board: state.board,\n      to_move: state.to_move,\n      swapped: state.swapped,\n      last_pass: state.last_pass,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      last: state.last,\n      score_b: sc[0],\n      score_w: sc[1]\n    };\n  }\n};\n\n{\n  const originalView = game.viewFor;\n  game.viewFor = function(state, viewer, ctx) {\n    const view = originalView.call(this, state, viewer, ctx);\n    return {...view, can_swap: state.to_move === 1 && swapStone(state) >= 0};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Star server code (v2 Game API).\n// Star, invented by Craige Schensted (now Ea Ea) and first\n// published in Games magazine, September 1983 (rules as stated on\n// Wikipedia, \"Star (board game)\", cross-checked against the AiAi\n// implementation report). Fixed variant used by this package:\n//   * 2 players on the 5x6 Star board: a hexagon of hex cells\n//     whose sides alternate 5 and 6 cells. The board has 75\n//     playable cells in 10 columns (A-J) and 10 rows; around it\n//     sit 33 partial-hex border cells that no stone may occupy\n//     and that exist only for scoring. Seat 0 plays Black and\n//     moves first; seat 1 plays White.\n//   * Cells are kept in (column, row) lattice coordinates: column\n//     q (0..9, letters A..J) holds the rows max(0, q-5) through\n//     min(9, q+4). Cells are numbered row by row from the top:\n//     A1 is index 0 and J10 is index 74. Columns run down the\n//     page and consecutive columns are offset, so the neighbours\n//     of (q, r) are (q+1, r+1), (q+1, r), (q, r-1), (q-1, r),\n//     (q-1, r-1) and (q, r+1). The six corner cells (A1, A5, F1,\n//     F10, J5, J10) each touch 3 border cells; every other\n//     perimeter cell touches 2; interior cells touch none. The\n//     geometry was verified three ways: the article's corner\n//     list, its border count of 33, and the scoring invariant\n//     below holding on thousands of random full boards.\n//   * A turn places one stone of the mover's colour on an empty\n//     cell. There are no captures and no movement.\n//   * Pie rule: after Black's opening placement, White may swap\n//     instead of placing — the opening stone becomes White's and\n//     Black moves again. Modelled as the move {swap: true},\n//     available only in that one position.\n//   * Passing: a player may pass ({pass: true}); the game ends\n//     when both players pass one after the other, or when the\n//     board is full. A 200-move safety cap also ends the game\n//     (unreachable in normal play: at most 75 placements, one\n//     swap and 77 passes can ever occur).\n//   * Scoring: a \"star\" is a connected group (edge adjacency) of\n//     one colour that touches at least three border cells; a\n//     star scores (border cells touched) - 2. A player's score\n//     is the sum over their stars; groups touching fewer than\n//     three border cells score nothing. The higher score wins;\n//     equal scores draw. On a full board the two scores always\n//     sum to 31 (the 33 border cells, less two), so a full board\n//     can never tie; a game ended early by passes can.\n//   * State encoding: the board is one string of 75 characters,\n//     \"0\" empty, \"1\" black, \"2\" white. The whole board is public.\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn\n//     game splits the pot between the humans.\n// The opening position is fixed (empty board), so newMatch needs\n// no randomness and never calls ctx.random().\n\nconst LETTERS = \"ABCDEFGHIJ\";\n// Build the cell list row by row (row r holds the columns whose\n// row range covers r), plus the lattice index of each (q, r).\nconst CELLS = [];\nconst INDEX = {};\n(function buildCells() {\n  for (let r = 0; r < 10; r++) {\n    for (let q = 0; q < 10; q++) {\n      const lo = Math.max(0, q - 5), hi = Math.min(9, q + 4);\n      if (r < lo || r > hi) continue;\n      INDEX[q + \",\" + r] = CELLS.length;\n      CELLS.push({ q: q, r: r });\n    }\n  }\n})();\nconst NCELLS = CELLS.length; // 75\nconst DIRS = [[1, 1], [1, 0], [0, -1], [-1, 0], [-1, -1], [0, 1]];\nconst NB = CELLS.map(function (c) {\n  const out = [];\n  for (const d of DIRS) {\n    const v = INDEX[(c.q + d[0]) + \",\" + (c.r + d[1])];\n    if (v !== undefined) out.push(v);\n  }\n  return out;\n});\n// Border cells: the partial hexagons outside the board. Each is\n// identified by the lattice key of the outside position it sits\n// on; TOUCH[i] lists the border-cell ids cell i touches.\nconst BORDER_ID = {};\nconst TOUCH = CELLS.map(function (c) {\n  const out = [];\n  for (const d of DIRS) {\n    const k = (c.q + d[0]) + \",\" + (c.r + d[1]);\n    if (INDEX[k] === undefined) {\n      if (BORDER_ID[k] === undefined) {\n        BORDER_ID[k] = Object.keys(BORDER_ID).length;\n      }\n      out.push(BORDER_ID[k]);\n    }\n  }\n  return out;\n});\nconst NBORDER = Object.keys(BORDER_ID).length; // 33\nconst MOVE_CAP = 200;\n\nfunction stoneOf(seat) { return seat === 0 ? \"1\" : \"2\"; }\nfunction cloneState(state) {\n  return {\n    board: state.board,\n    to_move: state.to_move,\n    swapped: state.swapped,\n    last_pass: state.last_pass,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves,\n    last: state.last\n  };\n}\n// Scores of a board string: [blackScore, whiteScore]. A group is\n// a connected same-colour region; its touches are the distinct\n// border cells adjacent to any of its cells; a group touching at\n// least three border cells is a star worth touches - 2.\nconst _seen = new Uint8Array(NCELLS);\nconst _tStamp = new Int32Array(NBORDER);\nconst _stack = new Int16Array(NCELLS);\nlet _gen = 0;\nfunction scoresOf(board) {\n  _seen.fill(0);\n  let black = 0, white = 0;\n  for (let i = 0; i < NCELLS; i++) {\n    const ch = board[i];\n    if (ch === \"0\" || _seen[i]) continue;\n    const stamp = ++_gen;\n    let touches = 0;\n    let sp = 0;\n    _stack[sp++] = i;\n    _seen[i] = 1;\n    while (sp > 0) {\n      const u = _stack[--sp];\n      for (const b of TOUCH[u]) {\n        if (_tStamp[b] !== stamp) { _tStamp[b] = stamp; touches++; }\n      }\n      for (const v of NB[u]) {\n        if (!_seen[v] && board[v] === ch) { _seen[v] = 1; _stack[sp++] = v; }\n      }\n    }\n    if (touches >= 3) {\n      if (ch === \"1\") black += touches - 2; else white += touches - 2;\n    }\n  }\n  return [black, white];\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n// Terminal resolution: score the position as it stands.\nfunction finish(next, ctx) {\n  const sc = scoresOf(next.board);\n  if (sc[0] > sc[1]) { next.winner = 0; next.draw = false; }\n  else if (sc[1] > sc[0]) { next.winner = 1; next.draw = false; }\n  else { next.winner = null; next.draw = true; }\n  return { state: next, turn: null, payouts: settle(next, ctx) };\n}\nfunction ongoing(next, ctx) {\n  return { state: next, turn: [ctx.players[next.to_move].id] };\n}\n// The lone-stone position in which the pie swap is available:\n// exactly one stone on the board, a black one, not yet swapped.\nfunction swapStone(state) {\n  if (state.moves !== 1 || state.swapped) return -1;\n  let found = -1, count = 0;\n  for (let i = 0; i < NCELLS; i++) {\n    if (state.board[i] !== \"0\") { count++; found = i; }\n  }\n  if (count !== 1 || state.board[found] !== \"1\") return -1;\n  return found;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {\n      board: \"0\".repeat(NCELLS),\n      to_move: 0,\n      swapped: false,\n      last_pass: false,\n      winner: null,\n      draw: false,\n      moves: 0,\n      last: null\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 1 || (keys[0] !== \"at\" && keys[0] !== \"pass\" && keys[0] !== \"swap\")) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    if (keys[0] === \"pass\" && move.pass !== true) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    if (keys[0] === \"swap\" && move.swap !== true) {\n      throw new InvalidMove(\"send a cell, a pass, or a swap\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (keys[0] === \"swap\") {\n      const at = swapStone(state);\n      if (at < 0 || seat !== 1) {\n        throw new InvalidMove(\"the swap is no longer available\");\n      }\n      const next = cloneState(state);\n      next.board = state.board.slice(0, at) + \"2\" + state.board.slice(at + 1);\n      next.swapped = true;\n      next.to_move = 0;\n      next.last_pass = false;\n      next.moves += 1;\n      next.last = at;\n      return ongoing(next, ctx);\n    }\n    if (keys[0] === \"pass\") {\n      const next = cloneState(state);\n      next.to_move = 1 - seat;\n      next.last_pass = true;\n      next.moves += 1;\n      next.last = null;\n      if (state.last_pass || next.moves >= MOVE_CAP) return finish(next, ctx);\n      return ongoing(next, ctx);\n    }\n    const at = move.at;\n    if (typeof at !== \"number\" || !Number.isInteger(at) || at < 0 || at >= NCELLS) {\n      throw new InvalidMove(\"that cell is not on the board\");\n    }\n    if (state.board[at] !== \"0\") {\n      throw new InvalidMove(\"that cell is not empty\");\n    }\n    const next = cloneState(state);\n    next.board = state.board.slice(0, at) + stoneOf(seat) + state.board.slice(at + 1);\n    next.to_move = 1 - seat;\n    next.last_pass = false;\n    next.moves += 1;\n    next.last = at;\n    if (next.board.indexOf(\"0\") === -1 || next.moves >= MOVE_CAP) return finish(next, ctx);\n    return ongoing(next, ctx);\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const before = scoresOf(state.board);\n    const myBefore = before[seat], foeBefore = before[1 - seat];\n    // Best placement by the resulting score difference, with\n    // deterministic tie-breaks: own score, then the placed\n    // cell's own border reach, then the lowest cell index.\n    let bestAt = -1, bestDiff = -Infinity, bestMine = -Infinity, bestReach = -1;\n    for (let at = 0; at < NCELLS; at++) {\n      if (state.board[at] !== \"0\") continue;\n      const board = state.board.slice(0, at) + stoneOf(seat) + state.board.slice(at + 1);\n      const sc = scoresOf(board);\n      const diff = sc[seat] - sc[1 - seat];\n      const reach = TOUCH[at].length;\n      if (diff > bestDiff\n        || (diff === bestDiff && sc[seat] > bestMine)\n        || (diff === bestDiff && sc[seat] === bestMine && reach > bestReach)) {\n        bestAt = at; bestDiff = diff; bestMine = sc[seat]; bestReach = reach;\n      }\n    }\n    // The pie swap, when it is on the table: taking over the\n    // opening stone hands the mover that stone's score.\n    const sw = seat === 1 ? swapStone(state) : -1;\n    if (sw >= 0) {\n      const board = state.board.slice(0, sw) + \"2\" + state.board.slice(sw + 1);\n      const sc = scoresOf(board);\n      const swapDiff = sc[seat] - sc[1 - seat];\n      if (swapDiff > bestDiff && swapDiff > myBefore - foeBefore) return { swap: true };\n    }\n    if (bestAt >= 0 && bestDiff >= myBefore - foeBefore) return { at: bestAt };\n    if (bestAt < 0) return { pass: true }; // no empty cell: unreachable on a live state\n    // Every placement would lower the mover's difference (a merge\n    // that wastes border touches): pass instead.\n    return { pass: true };\n  },\n\n  randomMove(state, playerId, ctx) {\n    // Uniformly random placement on an empty cell: genuinely\n    // legal, and the board fills within 75 placements, so\n    // random games always terminate well inside the cap.\n    const empty = [];\n    for (let at = 0; at < NCELLS; at++) {\n      if (state.board[at] === \"0\") empty.push(at);\n    }\n    if (!empty.length) return { pass: true }; // unreachable on a live state\n    return { at: empty[Math.floor(ctx.random() * empty.length)] };\n  }};\n\n{\n  \n  \n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "es": {
       "display_name": "Star",
@@ -2409,6 +1748,6 @@
       "star_placed": "{color} played at {cell}.",
       "star_scoring": "Star = 3+ gold cells · Points = cells − 2"
     },
-    "ui_code": "const CELLS = [{\"name\": \"A1\", \"x\": 155.5, \"y\": 50, \"edge\": true}, {\"name\": \"B1\", \"x\": 200.5, \"y\": 50, \"edge\": true}, {\"name\": \"C1\", \"x\": 245.5, \"y\": 50, \"edge\": true}, {\"name\": \"D1\", \"x\": 290.5, \"y\": 50, \"edge\": true}, {\"name\": \"E1\", \"x\": 335.5, \"y\": 50, \"edge\": true}, {\"name\": \"F1\", \"x\": 380.5, \"y\": 50, \"edge\": true}, {\"name\": \"A2\", \"x\": 133.0, \"y\": 89, \"edge\": true}, {\"name\": \"B2\", \"x\": 178.0, \"y\": 89, \"edge\": false}, {\"name\": \"C2\", \"x\": 223.0, \"y\": 89, \"edge\": false}, {\"name\": \"D2\", \"x\": 268.0, \"y\": 89, \"edge\": false}, {\"name\": \"E2\", \"x\": 313.0, \"y\": 89, \"edge\": false}, {\"name\": \"F2\", \"x\": 358.0, \"y\": 89, \"edge\": false}, {\"name\": \"G2\", \"x\": 403.0, \"y\": 89, \"edge\": true}, {\"name\": \"A3\", \"x\": 110.5, \"y\": 128, \"edge\": true}, {\"name\": \"B3\", \"x\": 155.5, \"y\": 128, \"edge\": false}, {\"name\": \"C3\", \"x\": 200.5, \"y\": 128, \"edge\": false}, {\"name\": \"D3\", \"x\": 245.5, \"y\": 128, \"edge\": false}, {\"name\": \"E3\", \"x\": 290.5, \"y\": 128, \"edge\": false}, {\"name\": \"F3\", \"x\": 335.5, \"y\": 128, \"edge\": false}, {\"name\": \"G3\", \"x\": 380.5, \"y\": 128, \"edge\": false}, {\"name\": \"H3\", \"x\": 425.5, \"y\": 128, \"edge\": true}, {\"name\": \"A4\", \"x\": 88.0, \"y\": 167, \"edge\": true}, {\"name\": \"B4\", \"x\": 133.0, \"y\": 167, \"edge\": false}, {\"name\": \"C4\", \"x\": 178.0, \"y\": 167, \"edge\": false}, {\"name\": \"D4\", \"x\": 223.0, \"y\": 167, \"edge\": false}, {\"name\": \"E4\", \"x\": 268.0, \"y\": 167, \"edge\": false}, {\"name\": \"F4\", \"x\": 313.0, \"y\": 167, \"edge\": false}, {\"name\": \"G4\", \"x\": 358.0, \"y\": 167, \"edge\": false}, {\"name\": \"H4\", \"x\": 403.0, \"y\": 167, \"edge\": false}, {\"name\": \"I4\", \"x\": 448.0, \"y\": 167, \"edge\": true}, {\"name\": \"A5\", \"x\": 65.5, \"y\": 206, \"edge\": true}, {\"name\": \"B5\", \"x\": 110.5, \"y\": 206, \"edge\": false}, {\"name\": \"C5\", \"x\": 155.5, \"y\": 206, \"edge\": false}, {\"name\": \"D5\", \"x\": 200.5, \"y\": 206, \"edge\": false}, {\"name\": \"E5\", \"x\": 245.5, \"y\": 206, \"edge\": false}, {\"name\": \"F5\", \"x\": 290.5, \"y\": 206, \"edge\": false}, {\"name\": \"G5\", \"x\": 335.5, \"y\": 206, \"edge\": false}, {\"name\": \"H5\", \"x\": 380.5, \"y\": 206, \"edge\": false}, {\"name\": \"I5\", \"x\": 425.5, \"y\": 206, \"edge\": false}, {\"name\": \"J5\", \"x\": 470.5, \"y\": 206, \"edge\": true}, {\"name\": \"B6\", \"x\": 88.0, \"y\": 245, \"edge\": true}, {\"name\": \"C6\", \"x\": 133.0, \"y\": 245, \"edge\": false}, {\"name\": \"D6\", \"x\": 178.0, \"y\": 245, \"edge\": false}, {\"name\": \"E6\", \"x\": 223.0, \"y\": 245, \"edge\": false}, {\"name\": \"F6\", \"x\": 268.0, \"y\": 245, \"edge\": false}, {\"name\": \"G6\", \"x\": 313.0, \"y\": 245, \"edge\": false}, {\"name\": \"H6\", \"x\": 358.0, \"y\": 245, \"edge\": false}, {\"name\": \"I6\", \"x\": 403.0, \"y\": 245, \"edge\": false}, {\"name\": \"J6\", \"x\": 448.0, \"y\": 245, \"edge\": true}, {\"name\": \"C7\", \"x\": 110.5, \"y\": 284, \"edge\": true}, {\"name\": \"D7\", \"x\": 155.5, \"y\": 284, \"edge\": false}, {\"name\": \"E7\", \"x\": 200.5, \"y\": 284, \"edge\": false}, {\"name\": \"F7\", \"x\": 245.5, \"y\": 284, \"edge\": false}, {\"name\": \"G7\", \"x\": 290.5, \"y\": 284, \"edge\": false}, {\"name\": \"H7\", \"x\": 335.5, \"y\": 284, \"edge\": false}, {\"name\": \"I7\", \"x\": 380.5, \"y\": 284, \"edge\": false}, {\"name\": \"J7\", \"x\": 425.5, \"y\": 284, \"edge\": true}, {\"name\": \"D8\", \"x\": 133.0, \"y\": 323, \"edge\": true}, {\"name\": \"E8\", \"x\": 178.0, \"y\": 323, \"edge\": false}, {\"name\": \"F8\", \"x\": 223.0, \"y\": 323, \"edge\": false}, {\"name\": \"G8\", \"x\": 268.0, \"y\": 323, \"edge\": false}, {\"name\": \"H8\", \"x\": 313.0, \"y\": 323, \"edge\": false}, {\"name\": \"I8\", \"x\": 358.0, \"y\": 323, \"edge\": false}, {\"name\": \"J8\", \"x\": 403.0, \"y\": 323, \"edge\": true}, {\"name\": \"E9\", \"x\": 155.5, \"y\": 362, \"edge\": true}, {\"name\": \"F9\", \"x\": 200.5, \"y\": 362, \"edge\": false}, {\"name\": \"G9\", \"x\": 245.5, \"y\": 362, \"edge\": false}, {\"name\": \"H9\", \"x\": 290.5, \"y\": 362, \"edge\": false}, {\"name\": \"I9\", \"x\": 335.5, \"y\": 362, \"edge\": false}, {\"name\": \"J9\", \"x\": 380.5, \"y\": 362, \"edge\": true}, {\"name\": \"F10\", \"x\": 178.0, \"y\": 401, \"edge\": true}, {\"name\": \"G10\", \"x\": 223.0, \"y\": 401, \"edge\": true}, {\"name\": \"H10\", \"x\": 268.0, \"y\": 401, \"edge\": true}, {\"name\": \"I10\", \"x\": 313.0, \"y\": 401, \"edge\": true}, {\"name\": \"J10\", \"x\": 358.0, \"y\": 401, \"edge\": true}];\nconst HIT_HEX = [{\"x\": 0.0, \"y\": -24.96}, {\"x\": 21.599999999999998, \"y\": -12.48}, {\"x\": 21.599999999999998, \"y\": 12.48}, {\"x\": 0.0, \"y\": 24.96}, {\"x\": -21.599999999999998, \"y\": 12.48}, {\"x\": -21.599999999999998, \"y\": -12.48}];\nconst WORDS = {\"title\": \"Star\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Replay — this match has ended.\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}…\", \"wins\": \"{name} wins!\", \"draw\": \"The game is drawn.\", \"over\": \"Game over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Star board\", \"black_player\": \"{name} · Black\", \"white_player\": \"{name} · White\", \"score_count\": \"Star score — Black {black} · White {white}\", \"stones_count\": \"Stones — Black {black} · White {white}\", \"moves_count\": \"Move {count}\", \"place_hint\": \"Place a stone on an empty cell. A group of your stones that touches at least three gold-ringed edge cells is a star and scores.\", \"swap_hint\": \"You may swap sides: take over the opening stone as White's and hand the move back.\", \"pass_button\": \"Pass\", \"swap_button\": \"Swap sides\", \"place_on_cell\": \"Place a stone on {cell}\", \"place_on_edge_cell\": \"Place a stone on edge cell {cell}\", \"black_on_cell\": \"Black stone on {cell}\", \"white_on_cell\": \"White stone on {cell}\", \"black_on_edge_cell\": \"Black stone on edge cell {cell}\", \"white_on_edge_cell\": \"White stone on edge cell {cell}\", \"server_send_a_cell_a_pass_or_a_swap\": \"send a cell, a pass, or a swap\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_cell_is_not_on_the_board\": \"that cell is not on the board\", \"server_that_cell_is_not_empty\": \"that cell is not empty\", \"server_the_swap_is_no_longer_available\": \"the swap is no longer available\", \"board_cell\": \"Square {cell}\", \"board_cancel\": \"Clear selection\", \"star_black\": \"Black\", \"star_white\": \"White\", \"star_your_turn\": \"Your turn · {color}\", \"star_turn\": \"{name} to play · {color}\", \"star_score\": \"{color} · {name} · {points} pts\", \"star_place\": \"Tap a highlighted hex to place a stone.\", \"star_last_pass_hint\": \"Place or pass to end the game.\", \"star_opening_choice\": \"Place, pass, or swap.\", \"star_passed\": \"{color} passed.\", \"star_two_passes\": \"Both players passed.\", \"star_swapped\": \"{color} took the opening stone at {cell}.\", \"star_placed\": \"{color} played at {cell}.\", \"star_scoring\": \"Star = 3+ gold cells · Points = cells − 2\"};\n\n// The generator prefixes the board geometry and source-language strings.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 16).join(''));\n    const colors = [t('star_black'), t('star_white')];\n    const seat = view.to_move;\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === seat;\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const moves = new Map();\n    const label = (id, text, y, size, color) => {\n      const length = Array.from(text).length;\n      scene.labels.push({id, text, x: 18, y, font_size: Math.min(size, 500 / (length * 0.63)), color});\n    };\n\n    let status;\n    if (view.winner != null) status = t('wins', {name: names[view.winner]});\n    else if (view.draw) status = t('draw');\n    else if (over) status = t('over');\n    else if (state.status !== 'ongoing') status = t('waiting_platform');\n    else status = t(active ? 'star_your_turn' : 'star_turn', {name: names[seat], color: colors[seat]});\n    label('status', status, 12, 29, '#f5f2de');\n\n    if (active) {\n      const hint = view.can_swap ? 'star_opening_choice' : view.last_pass ? 'star_last_pass_hint' : 'star_place';\n      label('hint', t(hint), 49, 22, '#b8e8d9');\n    }\n    label('black', t('star_score', {color: colors[0], name: names[0], points: view.score_b}), 78, 23, '#e3eceb');\n    label('white', t('star_score', {color: colors[1], name: names[1], points: view.score_w}), 108, 23, '#fff2c6');\n    if (view.last_pass) {\n      label('feedback', over && (view.draw || view.winner != null) ? t('star_two_passes') :\n        t('star_passed', {color: colors[1 - seat]}), 138, 21, '#b8e8d9');\n    } else if (view.last != null) {\n      const swapped = view.swapped && view.moves === 2;\n      const color = colors[Number(view.board[view.last]) - 1];\n      label('feedback', t(swapped ? 'star_swapped' : 'star_placed', {color, cell: CELLS[view.last].name}), 138, 21, '#b8e8d9');\n    }\n\n    for (const [index, stone] of Array.from(view.board).entries()) {\n      const {name, edge, x, y} = CELLS[index];\n      const position = {x, y};\n      if (stone !== '0') {\n        scene.pieces.push({\n          id: 'stone_' + index, type: 'stone_' + stone, board: 'main', position,\n          actions: [],\n          aria_label: t(stone === '1' ? 'black_on_cell' : 'white_on_cell', {cell: name}),\n        });\n        if (view.last === index) {\n          scene.pieces.push({id: 'latest_' + index, type: 'last_ring', board: 'main', position, actions: [], z: 1});\n        }\n      } else if (active) {\n        const id = 'cell_' + index;\n        scene.targets.push({\n          id, board: 'main', position, color: '#c6f0b326',\n          hit_shape: {kind: 'polygon', points: HIT_HEX},\n          aria_label: t(edge ? 'place_on_edge_cell' : 'place_on_cell', {cell: name}),\n        });\n        moves.set(id, {at: index});\n      }\n    }\n\n    if (active) {\n      scene.controls.push({id: 'pass', kind: 'button', label: t('pass_button')});\n      moves.set('pass', {pass: true});\n      if (view.can_swap) {\n        scene.controls.push({id: 'swap', kind: 'button', label: t('swap_button')});\n        moves.set('swap', {swap: true});\n      }\n    }\n    label('scoring', t('star_scoring'), 622, 22, '#f4d68c');\n\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const CELLS = [{\"name\": \"A1\", \"x\": 155.5, \"y\": 50, \"edge\": true}, {\"name\": \"B1\", \"x\": 200.5, \"y\": 50, \"edge\": true}, {\"name\": \"C1\", \"x\": 245.5, \"y\": 50, \"edge\": true}, {\"name\": \"D1\", \"x\": 290.5, \"y\": 50, \"edge\": true}, {\"name\": \"E1\", \"x\": 335.5, \"y\": 50, \"edge\": true}, {\"name\": \"F1\", \"x\": 380.5, \"y\": 50, \"edge\": true}, {\"name\": \"A2\", \"x\": 133.0, \"y\": 89, \"edge\": true}, {\"name\": \"B2\", \"x\": 178.0, \"y\": 89, \"edge\": false}, {\"name\": \"C2\", \"x\": 223.0, \"y\": 89, \"edge\": false}, {\"name\": \"D2\", \"x\": 268.0, \"y\": 89, \"edge\": false}, {\"name\": \"E2\", \"x\": 313.0, \"y\": 89, \"edge\": false}, {\"name\": \"F2\", \"x\": 358.0, \"y\": 89, \"edge\": false}, {\"name\": \"G2\", \"x\": 403.0, \"y\": 89, \"edge\": true}, {\"name\": \"A3\", \"x\": 110.5, \"y\": 128, \"edge\": true}, {\"name\": \"B3\", \"x\": 155.5, \"y\": 128, \"edge\": false}, {\"name\": \"C3\", \"x\": 200.5, \"y\": 128, \"edge\": false}, {\"name\": \"D3\", \"x\": 245.5, \"y\": 128, \"edge\": false}, {\"name\": \"E3\", \"x\": 290.5, \"y\": 128, \"edge\": false}, {\"name\": \"F3\", \"x\": 335.5, \"y\": 128, \"edge\": false}, {\"name\": \"G3\", \"x\": 380.5, \"y\": 128, \"edge\": false}, {\"name\": \"H3\", \"x\": 425.5, \"y\": 128, \"edge\": true}, {\"name\": \"A4\", \"x\": 88.0, \"y\": 167, \"edge\": true}, {\"name\": \"B4\", \"x\": 133.0, \"y\": 167, \"edge\": false}, {\"name\": \"C4\", \"x\": 178.0, \"y\": 167, \"edge\": false}, {\"name\": \"D4\", \"x\": 223.0, \"y\": 167, \"edge\": false}, {\"name\": \"E4\", \"x\": 268.0, \"y\": 167, \"edge\": false}, {\"name\": \"F4\", \"x\": 313.0, \"y\": 167, \"edge\": false}, {\"name\": \"G4\", \"x\": 358.0, \"y\": 167, \"edge\": false}, {\"name\": \"H4\", \"x\": 403.0, \"y\": 167, \"edge\": false}, {\"name\": \"I4\", \"x\": 448.0, \"y\": 167, \"edge\": true}, {\"name\": \"A5\", \"x\": 65.5, \"y\": 206, \"edge\": true}, {\"name\": \"B5\", \"x\": 110.5, \"y\": 206, \"edge\": false}, {\"name\": \"C5\", \"x\": 155.5, \"y\": 206, \"edge\": false}, {\"name\": \"D5\", \"x\": 200.5, \"y\": 206, \"edge\": false}, {\"name\": \"E5\", \"x\": 245.5, \"y\": 206, \"edge\": false}, {\"name\": \"F5\", \"x\": 290.5, \"y\": 206, \"edge\": false}, {\"name\": \"G5\", \"x\": 335.5, \"y\": 206, \"edge\": false}, {\"name\": \"H5\", \"x\": 380.5, \"y\": 206, \"edge\": false}, {\"name\": \"I5\", \"x\": 425.5, \"y\": 206, \"edge\": false}, {\"name\": \"J5\", \"x\": 470.5, \"y\": 206, \"edge\": true}, {\"name\": \"B6\", \"x\": 88.0, \"y\": 245, \"edge\": true}, {\"name\": \"C6\", \"x\": 133.0, \"y\": 245, \"edge\": false}, {\"name\": \"D6\", \"x\": 178.0, \"y\": 245, \"edge\": false}, {\"name\": \"E6\", \"x\": 223.0, \"y\": 245, \"edge\": false}, {\"name\": \"F6\", \"x\": 268.0, \"y\": 245, \"edge\": false}, {\"name\": \"G6\", \"x\": 313.0, \"y\": 245, \"edge\": false}, {\"name\": \"H6\", \"x\": 358.0, \"y\": 245, \"edge\": false}, {\"name\": \"I6\", \"x\": 403.0, \"y\": 245, \"edge\": false}, {\"name\": \"J6\", \"x\": 448.0, \"y\": 245, \"edge\": true}, {\"name\": \"C7\", \"x\": 110.5, \"y\": 284, \"edge\": true}, {\"name\": \"D7\", \"x\": 155.5, \"y\": 284, \"edge\": false}, {\"name\": \"E7\", \"x\": 200.5, \"y\": 284, \"edge\": false}, {\"name\": \"F7\", \"x\": 245.5, \"y\": 284, \"edge\": false}, {\"name\": \"G7\", \"x\": 290.5, \"y\": 284, \"edge\": false}, {\"name\": \"H7\", \"x\": 335.5, \"y\": 284, \"edge\": false}, {\"name\": \"I7\", \"x\": 380.5, \"y\": 284, \"edge\": false}, {\"name\": \"J7\", \"x\": 425.5, \"y\": 284, \"edge\": true}, {\"name\": \"D8\", \"x\": 133.0, \"y\": 323, \"edge\": true}, {\"name\": \"E8\", \"x\": 178.0, \"y\": 323, \"edge\": false}, {\"name\": \"F8\", \"x\": 223.0, \"y\": 323, \"edge\": false}, {\"name\": \"G8\", \"x\": 268.0, \"y\": 323, \"edge\": false}, {\"name\": \"H8\", \"x\": 313.0, \"y\": 323, \"edge\": false}, {\"name\": \"I8\", \"x\": 358.0, \"y\": 323, \"edge\": false}, {\"name\": \"J8\", \"x\": 403.0, \"y\": 323, \"edge\": true}, {\"name\": \"E9\", \"x\": 155.5, \"y\": 362, \"edge\": true}, {\"name\": \"F9\", \"x\": 200.5, \"y\": 362, \"edge\": false}, {\"name\": \"G9\", \"x\": 245.5, \"y\": 362, \"edge\": false}, {\"name\": \"H9\", \"x\": 290.5, \"y\": 362, \"edge\": false}, {\"name\": \"I9\", \"x\": 335.5, \"y\": 362, \"edge\": false}, {\"name\": \"J9\", \"x\": 380.5, \"y\": 362, \"edge\": true}, {\"name\": \"F10\", \"x\": 178.0, \"y\": 401, \"edge\": true}, {\"name\": \"G10\", \"x\": 223.0, \"y\": 401, \"edge\": true}, {\"name\": \"H10\", \"x\": 268.0, \"y\": 401, \"edge\": true}, {\"name\": \"I10\", \"x\": 313.0, \"y\": 401, \"edge\": true}, {\"name\": \"J10\", \"x\": 358.0, \"y\": 401, \"edge\": true}];\nconst HIT_HEX = [{\"x\": 0.0, \"y\": -24.96}, {\"x\": 21.599999999999998, \"y\": -12.48}, {\"x\": 21.599999999999998, \"y\": 12.48}, {\"x\": 0.0, \"y\": 24.96}, {\"x\": -21.599999999999998, \"y\": 12.48}, {\"x\": -21.599999999999998, \"y\": -12.48}];\nconst WORDS = {\"title\": \"Star\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Replay — this match has ended.\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}…\", \"wins\": \"{name} wins!\", \"draw\": \"The game is drawn.\", \"over\": \"Game over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Star board\", \"black_player\": \"{name} · Black\", \"white_player\": \"{name} · White\", \"score_count\": \"Star score — Black {black} · White {white}\", \"stones_count\": \"Stones — Black {black} · White {white}\", \"moves_count\": \"Move {count}\", \"place_hint\": \"Place a stone on an empty cell. A group of your stones that touches at least three gold-ringed edge cells is a star and scores.\", \"swap_hint\": \"You may swap sides: take over the opening stone as White's and hand the move back.\", \"pass_button\": \"Pass\", \"swap_button\": \"Swap sides\", \"place_on_cell\": \"Place a stone on {cell}\", \"place_on_edge_cell\": \"Place a stone on edge cell {cell}\", \"black_on_cell\": \"Black stone on {cell}\", \"white_on_cell\": \"White stone on {cell}\", \"black_on_edge_cell\": \"Black stone on edge cell {cell}\", \"white_on_edge_cell\": \"White stone on edge cell {cell}\", \"server_send_a_cell_a_pass_or_a_swap\": \"send a cell, a pass, or a swap\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_cell_is_not_on_the_board\": \"that cell is not on the board\", \"server_that_cell_is_not_empty\": \"that cell is not empty\", \"server_the_swap_is_no_longer_available\": \"the swap is no longer available\", \"board_cell\": \"Square {cell}\", \"board_cancel\": \"Clear selection\", \"star_black\": \"Black\", \"star_white\": \"White\", \"star_your_turn\": \"Your turn · {color}\", \"star_turn\": \"{name} to play · {color}\", \"star_score\": \"{color} · {name} · {points} pts\", \"star_place\": \"Tap a highlighted hex to place a stone.\", \"star_last_pass_hint\": \"Place or pass to end the game.\", \"star_opening_choice\": \"Place, pass, or swap.\", \"star_passed\": \"{color} passed.\", \"star_two_passes\": \"Both players passed.\", \"star_swapped\": \"{color} took the opening stone at {cell}.\", \"star_placed\": \"{color} played at {cell}.\", \"star_scoring\": \"Star = 3+ gold cells · Points = cells − 2\"};\n\n// The generator prefixes the board geometry and source-language strings.\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 16).join(''));\n    const colors = [t('star_black'), t('star_white')];\n    const seat = view.to_move;\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === seat;\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const moves = new Map();\n    const label = (id, text, y, size, color) => {\n      const length = Array.from(text).length;\n      scene.labels.push({id, text, x: 18, y, font_size: Math.min(size, 500 / (length * 0.63)), color});\n    };\n\n    let status;\n    if (view.winner != null) status = t('wins', {name: names[view.winner]});\n    else if (view.draw) status = t('draw');\n    else if (over) status = t('over');\n    else if (state.status !== 'ongoing') status = t('waiting_platform');\n    else status = t(active ? 'star_your_turn' : 'star_turn', {name: names[seat], color: colors[seat]});\n    label('status', status, 12, 29, '#f5f2de');\n\n    if (active) {\n      const hint = view.can_swap ? 'star_opening_choice' : view.last_pass ? 'star_last_pass_hint' : 'star_place';\n      label('hint', t(hint), 49, 22, '#b8e8d9');\n    }\n    label('black', t('star_score', {color: colors[0], name: names[0], points: view.score_b}), 78, 23, '#e3eceb');\n    label('white', t('star_score', {color: colors[1], name: names[1], points: view.score_w}), 108, 23, '#fff2c6');\n    if (view.last_pass) {\n      label('feedback', over && (view.draw || view.winner != null) ? t('star_two_passes') :\n        t('star_passed', {color: colors[1 - seat]}), 138, 21, '#b8e8d9');\n    } else if (view.last != null) {\n      const swapped = view.swapped && view.moves === 2;\n      const color = colors[Number(view.board[view.last]) - 1];\n      label('feedback', t(swapped ? 'star_swapped' : 'star_placed', {color, cell: CELLS[view.last].name}), 138, 21, '#b8e8d9');\n    }\n\n    for (const [index, stone] of Array.from(view.board).entries()) {\n      const {name, edge, x, y} = CELLS[index];\n      const position = {x, y};\n      if (stone !== '0') {\n        scene.pieces.push({\n          id: 'stone_' + index, type: 'stone_' + stone, board: 'main', position,\n          actions: [],\n          aria_label: t(stone === '1' ? 'black_on_cell' : 'white_on_cell', {cell: name}),\n        });\n        if (view.last === index) {\n          scene.pieces.push({id: 'latest_' + index, type: 'last_ring', board: 'main', position, actions: [], z: 1});\n        }\n      } else if (active) {\n        const id = 'cell_' + index;\n        scene.targets.push({\n          id, board: 'main', position, color: '#c6f0b326',\n          hit_shape: {kind: 'polygon', points: HIT_HEX},\n          aria_label: t(edge ? 'place_on_edge_cell' : 'place_on_cell', {cell: name}),\n        });\n        moves.set(id, {at: index});\n      }\n    }\n\n    if (active) {\n      scene.controls.push({id: 'pass', kind: 'button', label: t('pass_button')});\n      moves.set('pass', {pass: true});\n      if (view.can_swap) {\n        scene.controls.push({id: 'swap', kind: 'button', label: t('swap_button')});\n        moves.set('swap', {swap: true});\n      }\n    }\n    label('scoring', t('star_scoring'), 622, 22, '#f4d68c');\n\n    const move = message.event?.type === 'tap' ? moves.get(message.event.id) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const LETTERS=\"ABCDEFGHIJ\";const CELLS=[];const INDEX={};(function buildCells(){for(let r=0;r<10;r++){for(let q=0;q<10;q++){const lo=Math.max(0,q-5),hi=Math.min(9,q+4);if(r<lo||r>hi)continue;INDEX[q+\",\"+r]=CELLS.length;CELLS.push({q,r})}}})();const NCELLS=CELLS.length;const DIRS=[[1,1],[1,0],[0,-1],[-1,0],[-1,-1],[0,1]];const NB=CELLS.map(function(c){const out=[];for(const d of DIRS){const v=INDEX[c.q+d[0]+\",\"+(c.r+d[1])];if(v!==void 0)out.push(v)}return out});const BORDER_ID={};const TOUCH=CELLS.map(function(c){const out=[];for(const d of DIRS){const k=c.q+d[0]+\",\"+(c.r+d[1]);if(INDEX[k]===void 0){if(BORDER_ID[k]===void 0){BORDER_ID[k]=Object.keys(BORDER_ID).length}out.push(BORDER_ID[k])}}return out});const NBORDER=Object.keys(BORDER_ID).length;const MOVE_CAP=200;function stoneOf(seat){return seat===0?\"1\":\"2\"}function cloneState(state){return{board:state.board,to_move:state.to_move,swapped:state.swapped,last_pass:state.last_pass,winner:state.winner,draw:state.draw,moves:state.moves,last:state.last}}const _seen=new Uint8Array(NCELLS);const _tStamp=new Int32Array(NBORDER);const _stack=new Int16Array(NCELLS);let _gen=0;function scoresOf(board){_seen.fill(0);let black=0,white=0;for(let i=0;i<NCELLS;i++){const ch=board[i];if(ch===\"0\"||_seen[i])continue;const stamp=++_gen;let touches=0;let sp=0;_stack[sp++]=i;_seen[i]=1;while(sp>0){const u=_stack[--sp];for(const b of TOUCH[u]){if(_tStamp[b]!==stamp){_tStamp[b]=stamp;touches++}}for(const v of NB[u]){if(!_seen[v]&&board[v]===ch){_seen[v]=1;_stack[sp++]=v}}}if(touches>=3){if(ch===\"1\")black+=touches-2;else white+=touches-2}}return[black,white]}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}function finish(next,ctx){const sc=scoresOf(next.board);if(sc[0]>sc[1]){next.winner=0;next.draw=false}else if(sc[1]>sc[0]){next.winner=1;next.draw=false}else{next.winner=null;next.draw=true}return{state:next,turn:null,payouts:settle(next,ctx)}}function ongoing(next,ctx){return{state:next,turn:[ctx.players[next.to_move].id]}}function swapStone(state){if(state.moves!==1||state.swapped)return-1;let found=-1,count=0;for(let i=0;i<NCELLS;i++){if(state.board[i]!==\"0\"){count++;found=i}}if(count!==1||state.board[found]!==\"1\")return-1;return found}const game={viewFor(state,playerId,ctx){const sc=scoresOf(state.board);return{players:ctx.players.map(function(p,i){return{id:p.id,index:i,display_name:p.display_name||p.id,is_computer:p.kind===\"computer\"}}),board:state.board,to_move:state.to_move,swapped:state.swapped,last_pass:state.last_pass,winner:state.winner,draw:state.draw,moves:state.moves,last:state.last,score_b:sc[0],score_w:sc[1]}}};{const originalView=game.viewFor;game.viewFor=function(state,viewer,ctx){const view=originalView.call(this,state,viewer,ctx);return{...view,can_swap:state.to_move===1&&swapStone(state)>=0}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   }
 }

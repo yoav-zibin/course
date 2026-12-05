@@ -1,3 +1,4 @@
+import {usesPublicRulesState} from '../../frontends/portal/src/core/public-game-state';
 // Create repeatable positions with published rules. All moves in the test are sent by real touch input.
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -36,7 +37,12 @@ function makeCase(slug:string,game:any,mode:string,level:number,setup=false,midg
   const ctx={players:players.map(p=>({...p,display_name:p.name,picture_url:'',max_loss:0})),pot:0,random:()=>rolls[ri++%rolls.length],now:Date.parse(date),move_count:0};
   let result=rules.newMatch(ctx);
   const seat=()=>players.findIndex(p=>p.id===result.turn[0]);
-  const view=()=>structuredClone(rules.viewFor(result.state,result.turn[0],ctx));
+  const publicState=usesPublicRulesState(game);
+  const wireState=(state:any,player:string,context:typeof ctx)=>
+    publicState?state:rules.viewFor(state,player,context);
+  const displayState=(state:any,player:string,context:typeof ctx)=>
+    publicState&&ui.presentView?ui.presentView(state,player,context):state;
+  const view=()=>structuredClone(wireState(result.state,result.turn[0],ctx));
   const initialState=view(),initialTurn=[seat()],moves:any[]=[];
   let previous:number|null=null;
   function move(action:any){previous=seat();result=rules.applyMove(result.state,result.turn[0],action,ctx);ctx.move_count++;
@@ -47,12 +53,12 @@ function makeCase(slug:string,game:any,mode:string,level:number,setup=false,midg
   }
   // End the human turn with the measured checker so every computer level actually replies.
   if(bg&&computer&&!setup){
-    const first=view().legalMoves[0];move({action:'move',from:first.from,to:first.to});
+    const first=displayState(view(),result.turn[0],ctx).legalMoves[0];move({action:'move',from:first.from,to:first.to});
   }
   if(midgame){
     // Run real turns up to a midgame position with two playable checkers.
     for(let i=0;i<60;i++){
-      const v=view(),first=v.legalMoves?.find((m:any)=>typeof m.from==='number');
+      const v=displayState(view(),result.turn[0],ctx),first=v.legalMoves?.find((m:any)=>typeof m.from==='number');
       if(ctx.move_count>=22 && first && v.moves?.length>=2)break;
       if(first)move({action:'move',from:first.from,to:first.to});
       else move(rules.computerMove(result.state,result.turn[0],ctx));
@@ -82,10 +88,10 @@ function makeCase(slug:string,game:any,mode:string,level:number,setup=false,midg
       expectedMoves=[];
       let simulated=structuredClone(result);
       for(let step=0;step<2;step++){
-        const player=simulated.turn[0],v=rules.viewFor(simulated.state,player,ctx);
+        const player=simulated.turn[0],v=wireState(simulated.state,player,ctx);
         const board=(v:any)=>ui.reduce({...message,state:v,view:v,move_count:ctx.move_count+step},{}).scene;
         const before=board(v);
-        const options=v.legalMoves.flatMap((m:any)=>{
+        const options=displayState(v,player,ctx).legalMoves.flatMap((m:any)=>{
           const p=before.pieces.find((p:any)=>p.aria_label==='Player '+(seat()+1)+': Point '+(m.from+1)&&p.move_targets?.includes('to_'+m.to));
           const t=before.targets?.find((t:any)=>t.id==='to_'+m.to);
           return p&&t?[{p,t,m,d:Math.hypot(at(p).x-at(t).x,at(p).y-at(t).y)}]:[];
@@ -94,7 +100,7 @@ function makeCase(slug:string,game:any,mode:string,level:number,setup=false,midg
         const {p,t,m}=options[0],action={action:'move',from:m.from,to:m.to};
         simulated=rules.applyMove(simulated.state,player,action,{...ctx,move_count:ctx.move_count+step});
         if(step===0&&simulated.turn[0]!==player)throw Error('Expected another legal move in the same turn');
-        const after=board(rules.viewFor(simulated.state,player,{...ctx,move_count:ctx.move_count+step+1}));
+        const after=board(wireState(simulated.state,player,{...ctx,move_count:ctx.move_count+step+1}));
         const die=before.pieces.find((p:any)=>p.id.startsWith('die_')&&
           after.pieces.some((next:any)=>next.id===p.id&&next.asset!==p.asset));
         if(!die)throw Error('No visible spent die for '+step);
@@ -103,7 +109,7 @@ function makeCase(slug:string,game:any,mode:string,level:number,setup=false,midg
       }
       expected=expectedMoves[0];
     }else if(bg){
-      const choices=state.legalMoves.flatMap((m:any)=>{
+      const choices=displayState(state,result.turn[0],ctx).legalMoves.flatMap((m:any)=>{
         const p=scene.pieces.find((p:any)=>p.aria_label==='Player '+(seat()+1)+': Point '+(m.from+1)&&p.move_targets?.includes('to_'+m.to));
         const t=scene.targets?.find((t:any)=>t.id==='to_'+m.to);
         return p&&t?[{p,t,m,d:Math.hypot(at(p).x-at(t).x,at(p).y-at(t).y)}]:[];

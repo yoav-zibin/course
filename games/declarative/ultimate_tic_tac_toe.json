@@ -159,23 +159,6 @@
           "minimum": 0,
           "maximum": 81
         },
-        "actions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "at": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 80
-              }
-            },
-            "required": [
-              "at"
-            ],
-            "additionalProperties": false
-          }
-        },
         "last_at": {
           "type": "integer",
           "minimum": 0,
@@ -189,8 +172,7 @@
         "to_move",
         "winner",
         "draw",
-        "moves",
-        "actions"
+        "moves"
       ],
       "additionalProperties": false
     },
@@ -439,252 +421,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "at": 0
-            },
-            {
-              "at": 1
-            },
-            {
-              "at": 2
-            },
-            {
-              "at": 3
-            },
-            {
-              "at": 4
-            },
-            {
-              "at": 5
-            },
-            {
-              "at": 6
-            },
-            {
-              "at": 7
-            },
-            {
-              "at": 8
-            },
-            {
-              "at": 9
-            },
-            {
-              "at": 10
-            },
-            {
-              "at": 11
-            },
-            {
-              "at": 12
-            },
-            {
-              "at": 13
-            },
-            {
-              "at": 14
-            },
-            {
-              "at": 15
-            },
-            {
-              "at": 16
-            },
-            {
-              "at": 17
-            },
-            {
-              "at": 18
-            },
-            {
-              "at": 19
-            },
-            {
-              "at": 20
-            },
-            {
-              "at": 21
-            },
-            {
-              "at": 22
-            },
-            {
-              "at": 23
-            },
-            {
-              "at": 24
-            },
-            {
-              "at": 25
-            },
-            {
-              "at": 26
-            },
-            {
-              "at": 27
-            },
-            {
-              "at": 28
-            },
-            {
-              "at": 29
-            },
-            {
-              "at": 30
-            },
-            {
-              "at": 31
-            },
-            {
-              "at": 32
-            },
-            {
-              "at": 33
-            },
-            {
-              "at": 34
-            },
-            {
-              "at": 35
-            },
-            {
-              "at": 36
-            },
-            {
-              "at": 37
-            },
-            {
-              "at": 38
-            },
-            {
-              "at": 39
-            },
-            {
-              "at": 40
-            },
-            {
-              "at": 41
-            },
-            {
-              "at": 42
-            },
-            {
-              "at": 43
-            },
-            {
-              "at": 44
-            },
-            {
-              "at": 45
-            },
-            {
-              "at": 46
-            },
-            {
-              "at": 47
-            },
-            {
-              "at": 48
-            },
-            {
-              "at": 49
-            },
-            {
-              "at": 50
-            },
-            {
-              "at": 51
-            },
-            {
-              "at": 52
-            },
-            {
-              "at": 53
-            },
-            {
-              "at": 54
-            },
-            {
-              "at": 55
-            },
-            {
-              "at": 56
-            },
-            {
-              "at": 57
-            },
-            {
-              "at": 58
-            },
-            {
-              "at": 59
-            },
-            {
-              "at": 60
-            },
-            {
-              "at": 61
-            },
-            {
-              "at": 62
-            },
-            {
-              "at": 63
-            },
-            {
-              "at": 64
-            },
-            {
-              "at": 65
-            },
-            {
-              "at": 66
-            },
-            {
-              "at": 67
-            },
-            {
-              "at": 68
-            },
-            {
-              "at": 69
-            },
-            {
-              "at": 70
-            },
-            {
-              "at": 71
-            },
-            {
-              "at": 72
-            },
-            {
-              "at": 73
-            },
-            {
-              "at": 74
-            },
-            {
-              "at": 75
-            },
-            {
-              "at": 76
-            },
-            {
-              "at": 77
-            },
-            {
-              "at": 78
-            },
-            {
-              "at": 79
-            },
-            {
-              "at": 80
-            }
-          ]
+          "moves": 0
         },
         "view_of_other": {
           "cells": [
@@ -785,8 +522,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "expected_state": {
           "cells": [
@@ -993,7 +729,6 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "actions": [],
           "last_at": 40
         },
         "expected_view_of_other": {
@@ -1096,32 +831,6 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "actions": [
-            {
-              "at": 36
-            },
-            {
-              "at": 37
-            },
-            {
-              "at": 38
-            },
-            {
-              "at": 39
-            },
-            {
-              "at": 41
-            },
-            {
-              "at": 42
-            },
-            {
-              "at": 43
-            },
-            {
-              "at": 44
-            }
-          ],
           "last_at": 40
         },
         "images": [
@@ -1373,8 +1082,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "view_of_other": {
           "cells": [
@@ -1475,252 +1183,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "at": 0
-            },
-            {
-              "at": 1
-            },
-            {
-              "at": 2
-            },
-            {
-              "at": 3
-            },
-            {
-              "at": 4
-            },
-            {
-              "at": 5
-            },
-            {
-              "at": 6
-            },
-            {
-              "at": 7
-            },
-            {
-              "at": 8
-            },
-            {
-              "at": 9
-            },
-            {
-              "at": 10
-            },
-            {
-              "at": 11
-            },
-            {
-              "at": 12
-            },
-            {
-              "at": 13
-            },
-            {
-              "at": 14
-            },
-            {
-              "at": 15
-            },
-            {
-              "at": 16
-            },
-            {
-              "at": 17
-            },
-            {
-              "at": 18
-            },
-            {
-              "at": 19
-            },
-            {
-              "at": 20
-            },
-            {
-              "at": 21
-            },
-            {
-              "at": 22
-            },
-            {
-              "at": 23
-            },
-            {
-              "at": 24
-            },
-            {
-              "at": 25
-            },
-            {
-              "at": 26
-            },
-            {
-              "at": 27
-            },
-            {
-              "at": 28
-            },
-            {
-              "at": 29
-            },
-            {
-              "at": 30
-            },
-            {
-              "at": 31
-            },
-            {
-              "at": 32
-            },
-            {
-              "at": 33
-            },
-            {
-              "at": 34
-            },
-            {
-              "at": 35
-            },
-            {
-              "at": 36
-            },
-            {
-              "at": 37
-            },
-            {
-              "at": 38
-            },
-            {
-              "at": 39
-            },
-            {
-              "at": 40
-            },
-            {
-              "at": 41
-            },
-            {
-              "at": 42
-            },
-            {
-              "at": 43
-            },
-            {
-              "at": 44
-            },
-            {
-              "at": 45
-            },
-            {
-              "at": 46
-            },
-            {
-              "at": 47
-            },
-            {
-              "at": 48
-            },
-            {
-              "at": 49
-            },
-            {
-              "at": 50
-            },
-            {
-              "at": 51
-            },
-            {
-              "at": 52
-            },
-            {
-              "at": 53
-            },
-            {
-              "at": 54
-            },
-            {
-              "at": 55
-            },
-            {
-              "at": 56
-            },
-            {
-              "at": 57
-            },
-            {
-              "at": 58
-            },
-            {
-              "at": 59
-            },
-            {
-              "at": 60
-            },
-            {
-              "at": 61
-            },
-            {
-              "at": 62
-            },
-            {
-              "at": 63
-            },
-            {
-              "at": 64
-            },
-            {
-              "at": 65
-            },
-            {
-              "at": 66
-            },
-            {
-              "at": 67
-            },
-            {
-              "at": 68
-            },
-            {
-              "at": 69
-            },
-            {
-              "at": 70
-            },
-            {
-              "at": 71
-            },
-            {
-              "at": 72
-            },
-            {
-              "at": 73
-            },
-            {
-              "at": 74
-            },
-            {
-              "at": 75
-            },
-            {
-              "at": 76
-            },
-            {
-              "at": 77
-            },
-            {
-              "at": 78
-            },
-            {
-              "at": 79
-            },
-            {
-              "at": 80
-            }
-          ]
+          "moves": 0
         },
         "expected_error": "InvalidMove",
         "turn": [
@@ -1929,8 +1392,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "expected_view_of_other": {
           "cells": [
@@ -2031,252 +1493,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "at": 0
-            },
-            {
-              "at": 1
-            },
-            {
-              "at": 2
-            },
-            {
-              "at": 3
-            },
-            {
-              "at": 4
-            },
-            {
-              "at": 5
-            },
-            {
-              "at": 6
-            },
-            {
-              "at": 7
-            },
-            {
-              "at": 8
-            },
-            {
-              "at": 9
-            },
-            {
-              "at": 10
-            },
-            {
-              "at": 11
-            },
-            {
-              "at": 12
-            },
-            {
-              "at": 13
-            },
-            {
-              "at": 14
-            },
-            {
-              "at": 15
-            },
-            {
-              "at": 16
-            },
-            {
-              "at": 17
-            },
-            {
-              "at": 18
-            },
-            {
-              "at": 19
-            },
-            {
-              "at": 20
-            },
-            {
-              "at": 21
-            },
-            {
-              "at": 22
-            },
-            {
-              "at": 23
-            },
-            {
-              "at": 24
-            },
-            {
-              "at": 25
-            },
-            {
-              "at": 26
-            },
-            {
-              "at": 27
-            },
-            {
-              "at": 28
-            },
-            {
-              "at": 29
-            },
-            {
-              "at": 30
-            },
-            {
-              "at": 31
-            },
-            {
-              "at": 32
-            },
-            {
-              "at": 33
-            },
-            {
-              "at": 34
-            },
-            {
-              "at": 35
-            },
-            {
-              "at": 36
-            },
-            {
-              "at": 37
-            },
-            {
-              "at": 38
-            },
-            {
-              "at": 39
-            },
-            {
-              "at": 40
-            },
-            {
-              "at": 41
-            },
-            {
-              "at": 42
-            },
-            {
-              "at": 43
-            },
-            {
-              "at": 44
-            },
-            {
-              "at": 45
-            },
-            {
-              "at": 46
-            },
-            {
-              "at": 47
-            },
-            {
-              "at": 48
-            },
-            {
-              "at": 49
-            },
-            {
-              "at": 50
-            },
-            {
-              "at": 51
-            },
-            {
-              "at": 52
-            },
-            {
-              "at": 53
-            },
-            {
-              "at": 54
-            },
-            {
-              "at": 55
-            },
-            {
-              "at": 56
-            },
-            {
-              "at": 57
-            },
-            {
-              "at": 58
-            },
-            {
-              "at": 59
-            },
-            {
-              "at": 60
-            },
-            {
-              "at": 61
-            },
-            {
-              "at": 62
-            },
-            {
-              "at": 63
-            },
-            {
-              "at": 64
-            },
-            {
-              "at": 65
-            },
-            {
-              "at": 66
-            },
-            {
-              "at": 67
-            },
-            {
-              "at": 68
-            },
-            {
-              "at": 69
-            },
-            {
-              "at": 70
-            },
-            {
-              "at": 71
-            },
-            {
-              "at": 72
-            },
-            {
-              "at": 73
-            },
-            {
-              "at": 74
-            },
-            {
-              "at": 75
-            },
-            {
-              "at": 76
-            },
-            {
-              "at": 77
-            },
-            {
-              "at": 78
-            },
-            {
-              "at": 79
-            },
-            {
-              "at": 80
-            }
-          ]
+          "moves": 0
         },
         "images": [
           {
@@ -2527,33 +1744,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": [
-            {
-              "at": 36
-            },
-            {
-              "at": 37
-            },
-            {
-              "at": 38
-            },
-            {
-              "at": 39
-            },
-            {
-              "at": 41
-            },
-            {
-              "at": 42
-            },
-            {
-              "at": 43
-            },
-            {
-              "at": 44
-            }
-          ]
+          "moves": 1
         },
         "view_of_other": {
           "cells": [
@@ -2654,8 +1845,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": []
+          "moves": 1
         },
         "expected_state": {
           "cells": [
@@ -2862,7 +2052,6 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "actions": [],
           "last_at": 36
         },
         "expected_view_of_other": {
@@ -2965,35 +2154,6 @@
           "winner": null,
           "draw": false,
           "moves": 2,
-          "actions": [
-            {
-              "at": 0
-            },
-            {
-              "at": 1
-            },
-            {
-              "at": 2
-            },
-            {
-              "at": 3
-            },
-            {
-              "at": 4
-            },
-            {
-              "at": 5
-            },
-            {
-              "at": 6
-            },
-            {
-              "at": 7
-            },
-            {
-              "at": 8
-            }
-          ],
           "last_at": 36
         },
         "images": [
@@ -3245,219 +2405,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 7,
-          "actions": [
-            {
-              "at": 9
-            },
-            {
-              "at": 10
-            },
-            {
-              "at": 11
-            },
-            {
-              "at": 12
-            },
-            {
-              "at": 13
-            },
-            {
-              "at": 14
-            },
-            {
-              "at": 15
-            },
-            {
-              "at": 16
-            },
-            {
-              "at": 17
-            },
-            {
-              "at": 18
-            },
-            {
-              "at": 19
-            },
-            {
-              "at": 20
-            },
-            {
-              "at": 21
-            },
-            {
-              "at": 22
-            },
-            {
-              "at": 23
-            },
-            {
-              "at": 24
-            },
-            {
-              "at": 25
-            },
-            {
-              "at": 26
-            },
-            {
-              "at": 27
-            },
-            {
-              "at": 28
-            },
-            {
-              "at": 29
-            },
-            {
-              "at": 30
-            },
-            {
-              "at": 31
-            },
-            {
-              "at": 32
-            },
-            {
-              "at": 33
-            },
-            {
-              "at": 34
-            },
-            {
-              "at": 35
-            },
-            {
-              "at": 36
-            },
-            {
-              "at": 37
-            },
-            {
-              "at": 38
-            },
-            {
-              "at": 39
-            },
-            {
-              "at": 41
-            },
-            {
-              "at": 42
-            },
-            {
-              "at": 43
-            },
-            {
-              "at": 44
-            },
-            {
-              "at": 45
-            },
-            {
-              "at": 46
-            },
-            {
-              "at": 47
-            },
-            {
-              "at": 48
-            },
-            {
-              "at": 49
-            },
-            {
-              "at": 50
-            },
-            {
-              "at": 51
-            },
-            {
-              "at": 52
-            },
-            {
-              "at": 53
-            },
-            {
-              "at": 54
-            },
-            {
-              "at": 55
-            },
-            {
-              "at": 56
-            },
-            {
-              "at": 57
-            },
-            {
-              "at": 58
-            },
-            {
-              "at": 59
-            },
-            {
-              "at": 60
-            },
-            {
-              "at": 61
-            },
-            {
-              "at": 62
-            },
-            {
-              "at": 63
-            },
-            {
-              "at": 64
-            },
-            {
-              "at": 65
-            },
-            {
-              "at": 66
-            },
-            {
-              "at": 67
-            },
-            {
-              "at": 68
-            },
-            {
-              "at": 69
-            },
-            {
-              "at": 70
-            },
-            {
-              "at": 71
-            },
-            {
-              "at": 72
-            },
-            {
-              "at": 73
-            },
-            {
-              "at": 74
-            },
-            {
-              "at": 75
-            },
-            {
-              "at": 76
-            },
-            {
-              "at": 77
-            },
-            {
-              "at": 78
-            },
-            {
-              "at": 79
-            }
-          ]
+          "moves": 7
         },
         "view_of_other": {
           "cells": [
@@ -3558,8 +2506,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 7,
-          "actions": []
+          "moves": 7
         },
         "expected_state": {
           "cells": [
@@ -3766,7 +2713,6 @@
           "winner": null,
           "draw": false,
           "moves": 8,
-          "actions": [],
           "last_at": 13
         },
         "expected_view_of_other": {
@@ -3869,32 +2815,6 @@
           "winner": null,
           "draw": false,
           "moves": 8,
-          "actions": [
-            {
-              "at": 36
-            },
-            {
-              "at": 37
-            },
-            {
-              "at": 38
-            },
-            {
-              "at": 39
-            },
-            {
-              "at": 41
-            },
-            {
-              "at": 42
-            },
-            {
-              "at": 43
-            },
-            {
-              "at": 44
-            }
-          ],
           "last_at": 13
         },
         "images": [
@@ -4146,24 +3066,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 4,
-          "actions": [
-            {
-              "at": 29
-            },
-            {
-              "at": 32
-            },
-            {
-              "at": 33
-            },
-            {
-              "at": 34
-            },
-            {
-              "at": 35
-            }
-          ]
+          "moves": 4
         },
         "view_of_other": {
           "cells": [
@@ -4264,8 +3167,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 4,
-          "actions": []
+          "moves": 4
         },
         "expected_state": {
           "cells": [
@@ -4472,7 +3374,6 @@
           "winner": null,
           "draw": false,
           "moves": 5,
-          "actions": [],
           "last_at": 29
         },
         "expected_view_of_other": {
@@ -4575,35 +3476,6 @@
           "winner": null,
           "draw": false,
           "moves": 5,
-          "actions": [
-            {
-              "at": 18
-            },
-            {
-              "at": 19
-            },
-            {
-              "at": 20
-            },
-            {
-              "at": 21
-            },
-            {
-              "at": 22
-            },
-            {
-              "at": 23
-            },
-            {
-              "at": 24
-            },
-            {
-              "at": 25
-            },
-            {
-              "at": 26
-            }
-          ],
           "last_at": 29
         },
         "images": [
@@ -4855,36 +3727,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 2,
-          "actions": [
-            {
-              "at": 0
-            },
-            {
-              "at": 1
-            },
-            {
-              "at": 2
-            },
-            {
-              "at": 3
-            },
-            {
-              "at": 4
-            },
-            {
-              "at": 5
-            },
-            {
-              "at": 6
-            },
-            {
-              "at": 7
-            },
-            {
-              "at": 8
-            }
-          ]
+          "moves": 2
         },
         "view_of_other": {
           "cells": [
@@ -4985,8 +3828,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 2,
-          "actions": []
+          "moves": 2
         },
         "expected_error": "InvalidMove",
         "turn": [
@@ -5195,36 +4037,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 2,
-          "actions": [
-            {
-              "at": 0
-            },
-            {
-              "at": 1
-            },
-            {
-              "at": 2
-            },
-            {
-              "at": 3
-            },
-            {
-              "at": 4
-            },
-            {
-              "at": 5
-            },
-            {
-              "at": 6
-            },
-            {
-              "at": 7
-            },
-            {
-              "at": 8
-            }
-          ]
+          "moves": 2
         },
         "expected_view_of_other": {
           "cells": [
@@ -5325,8 +4138,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 2,
-          "actions": []
+          "moves": 2
         },
         "images": [
           {
@@ -5577,24 +4389,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 16,
-          "actions": [
-            {
-              "at": 20
-            },
-            {
-              "at": 23
-            },
-            {
-              "at": 24
-            },
-            {
-              "at": 25
-            },
-            {
-              "at": 26
-            }
-          ]
+          "moves": 16
         },
         "view_of_other": {
           "cells": [
@@ -5695,8 +4490,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 16,
-          "actions": []
+          "moves": 16
         },
         "expected_state": {
           "cells": [
@@ -5904,7 +4698,6 @@
           "winner": 0,
           "draw": false,
           "moves": 17,
-          "actions": [],
           "last_at": 20
         },
         "expected_view_of_other": {
@@ -6007,7 +4800,6 @@
           "winner": 0,
           "draw": false,
           "moves": 17,
-          "actions": [],
           "last_at": 20
         },
         "images": [
@@ -6265,12 +5057,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 48,
-          "actions": [
-            {
-              "at": 72
-            }
-          ]
+          "moves": 48
         },
         "view_of_other": {
           "cells": [
@@ -6371,8 +5158,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 48,
-          "actions": []
+          "moves": 48
         },
         "expected_state": {
           "cells": [
@@ -6581,7 +5367,6 @@
           "winner": null,
           "draw": true,
           "moves": 49,
-          "actions": [],
           "last_at": 72
         },
         "expected_view_of_other": {
@@ -6684,7 +5469,6 @@
           "winner": null,
           "draw": true,
           "moves": 49,
-          "actions": [],
           "last_at": 72
         },
         "images": [
@@ -6939,24 +5723,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 17,
-          "actions": [
-            {
-              "at": 74
-            },
-            {
-              "at": 77
-            },
-            {
-              "at": 78
-            },
-            {
-              "at": 79
-            },
-            {
-              "at": 80
-            }
-          ]
+          "moves": 17
         },
         "view_of_other": {
           "cells": [
@@ -7057,8 +5824,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 17,
-          "actions": []
+          "moves": 17
         },
         "expected_state": {
           "cells": [
@@ -7264,7 +6030,6 @@
           "winner": 1,
           "draw": false,
           "moves": 18,
-          "actions": [],
           "last_at": 74
         },
         "expected_view_of_other": {
@@ -7367,7 +6132,6 @@
           "winner": 1,
           "draw": false,
           "moves": 18,
-          "actions": [],
           "last_at": 74
         },
         "images": [
@@ -7397,7 +6161,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Ultimate tic-tac-toe server code (v2 Game API).\n// Ultimate tic-tac-toe (Wikipedia, \"Ultimate tic-tac-toe\") is a\n// two-player game played on a 3x3 meta board whose nine squares\n// are themselves 3x3 tic-tac-toe boards — 81 cells in all. Fixed\n// variant used by this package (Wikipedia's standard rules):\n//   * Cells are numbered 0..80 in reading order: the index is\n//     board * 9 + cell, where both the board (its square on the\n//     meta board) and the cell (its square inside that board) are\n//     numbered in reading order:\n//       0 1 2\n//       3 4 5\n//       6 7 8\n//   * Seat 0 plays X and moves first, anywhere on the board.\n//     Seat 1 plays O.\n//   * The sending rule: the cell a player marks decides the board\n//     the next player must play in — marking cell c of any board\n//     sends the opponent to board c. If board c is already won or\n//     completely full, the opponent instead has a free choice of\n//     any open board.\n//   * Winning all three cells of a line inside a small board\n//     claims that board for the player; a claimed board is closed\n//     at once, even if it still has empty cells. A small board\n//     that fills with no line is drawn and counts for neither\n//     player; it is closed too. No move may be played in a closed\n//     board.\n//   * Winning three claimed boards in a line on the meta board\n//     wins the game at once. If every small board is closed and\n//     nobody has a meta line, the game is a draw (Wikipedia's\n//     rule: the game ends when there are no playable small boards\n//     remaining, and then it is a draw — no count tiebreak).\n//   * The game lasts at most 81 moves, so no extra move cap is\n//     needed.\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the human players; a\n//     drawn game splits the pot between the human players.\n// The opening position is fixed (empty board), so newMatch needs\n// no randomness and never calls ctx.random().\n\nconst EMPTY = 0;\nconst NCELLS = 81;\n// The 8 three-in-a-row lines of any 3x3 board, used both for the\n// small boards and for the meta board.\nconst LINES = [\n  [0, 1, 2], [3, 4, 5], [6, 7, 8],\n  [0, 3, 6], [1, 4, 7], [2, 5, 8],\n  [0, 4, 8], [2, 4, 6]\n];\n// Board results stored in state.boards: 0 open, seat + 1 when\n// claimed by that seat, 3 when full with no winner (drawn).\nconst DRAWN = 3;\n\nfunction markOfSeat(seat) { return seat + 1; }\n\n// The result of one small board, from its 9 cells: seat + 1 for\n// a win, DRAWN for a full board with no line, 0 while it is open.\nfunction smallResult(cells, board) {\n  const base = board * 9;\n  for (const line of LINES) {\n    const v = cells[base + line[0]];\n    if (v !== EMPTY && v === cells[base + line[1]] && v === cells[base + line[2]]) return v;\n  }\n  for (let c = 0; c < 9; c++) {\n    if (cells[base + c] === EMPTY) return 0;\n  }\n  return DRAWN;\n}\nfunction boardsFromCells(cells) {\n  const boards = [];\n  for (let b = 0; b < 9; b++) boards.push(smallResult(cells, b));\n  return boards;\n}\n// The seat that owns a meta line of claimed boards, or null.\nfunction metaWinner(boards) {\n  for (const line of LINES) {\n    const v = boards[line[0]];\n    if ((v === 1 || v === 2) && v === boards[line[1]] && v === boards[line[2]]) return v - 1;\n  }\n  return null;\n}\n// All legal moves (cell indices) for the player to move, in\n// ascending order. A live position always has at least one.\nfunction legalMoves(state) {\n  const out = [];\n  const boardsToTry = state.forced !== null ? [state.forced] : [0, 1, 2, 3, 4, 5, 6, 7, 8];\n  for (const b of boardsToTry) {\n    if (state.boards[b] !== 0) continue;\n    for (let c = 0; c < 9; c++) {\n      if (state.cells[b * 9 + c] === EMPTY) out.push(b * 9 + c);\n    }\n  }\n  return out;\n}\nfunction cloneState(state) {\n  return {\n    cells: state.cells.slice(),\n    boards: state.boards.slice(),\n    forced: state.forced,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the consequences: a claimed board, a meta win, the\n// all-boards-closed draw, and where the next player is sent.\nfunction applyUnchecked(state, seat, at) {\n  const next = cloneState(state);\n  next.cells[at] = markOfSeat(seat);\n  next.last_at = at;\n  next.moves += 1;\n  next.boards = boardsFromCells(next.cells);\n  const winner = metaWinner(next.boards);\n  if (winner !== null) {\n    next.winner = winner;\n    next.forced = null;\n    return next;\n  }\n  if (next.boards.every((b) => b !== 0)) {\n    next.draw = true;\n    next.forced = null;\n    return next;\n  }\n  const target = at % 9;\n  next.forced = next.boards[target] === 0 ? target : null;\n  next.to_move = 1 - seat;\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n// ---- Computer heuristic -------------------------------------\n// One-ply scoring of a legal move: winning the game dominates,\n// then claiming a board (the more meta potential the better),\n// blocking the opponent's line inside the board played in,\n// building two-in-a-row threats, and not handing the opponent a\n// gift: a destination board where they can claim a board (or the\n// game), or a free choice, is penalised. Ties are broken with\n// the seeded ctx.random, so the choice stays deterministic.\nfunction claimWeight(state, seat, b) {\n  let w = 0;\n  for (const line of LINES) {\n    if (!line.includes(b)) continue;\n    let mine = 0, opp = 0, drawn = 0;\n    for (const x of line) {\n      if (state.boards[x] === markOfSeat(seat)) mine++;\n      else if (state.boards[x] === markOfSeat(1 - seat)) opp++;\n      else if (state.boards[x] === DRAWN) drawn++;\n    }\n    if (opp === 0 && drawn === 0) w += mine === 1 ? 260 : 90;\n  }\n  return w;\n}\nfunction hasThreatIn(cells, board, seat) {\n  // True when `seat` has two marks and an empty third cell on\n  // some line of this small board; returns the empty cell or -1.\n  const base = board * 9;\n  const mark = markOfSeat(seat);\n  for (const line of LINES) {\n    let mine = 0, emptyCell = -1;\n    for (const c of line) {\n      if (cells[base + c] === mark) mine++;\n      else if (cells[base + c] === EMPTY) emptyCell = c;\n    }\n    if (mine === 2 && emptyCell >= 0) return emptyCell;\n  }\n  return -1;\n}\nfunction scoreMove(state, seat, at) {\n  const board = Math.floor(at / 9);\n  const cell = at % 9;\n  const opp = 1 - seat;\n  const next = applyUnchecked(state, seat, at);\n  if (next.winner === seat) return 100000;\n  let score = 0;\n  if (next.draw) score += 150;\n  if (next.boards[board] === markOfSeat(seat)) {\n    score += 1000 + claimWeight(state, seat, board);\n  }\n  // Blocking: the opponent threatened to complete a line in this\n  // board at exactly this cell.\n  if (hasThreatIn(state.cells, board, opp) === cell) score += 620;\n  // Building a threat of our own in this board.\n  if (hasThreatIn(next.cells, board, seat) >= 0 && next.boards[board] === 0) score += 130;\n  // Destination: where this move sends the opponent.\n  if (next.winner === null && !next.draw) {\n    if (next.forced === null) {\n      // The opponent gets a free choice: strong for them, unless\n      // the game is nearly over anyway.\n      score -= 240;\n    } else {\n      const dest = next.forced;\n      // Can the opponent claim the destination board at once?\n      const threatCell = hasThreatIn(next.cells, dest, opp);\n      if (threatCell >= 0) {\n        const reply = applyUnchecked(next, opp, dest * 9 + threatCell);\n        if (reply.winner === opp) score -= 60000;\n        else score -= 520;\n      }\n      // Sending the opponent to a board where they have few\n      // cells of their own is mildly good; the centre board of\n      // the destination is mildly bad to hand over cheaply.\n      if (dest === 4) score -= 15;\n    }\n  }\n  if (cell === 4) score += 35;\n  if (board === 4) score += 20;\n  if (cell === 0 || cell === 2 || cell === 6 || cell === 8) score += 8;\n  return score;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {\n      cells: new Array(NCELLS).fill(0),\n      boards: [0, 0, 0, 0, 0, 0, 0, 0, 0],\n      forced: null,\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 1 || keys[0] !== \"at\") {\n      throw new InvalidMove(\"send a move\");\n    }\n    if (typeof move.at !== \"number\" || !Number.isInteger(move.at) || move.at < 0 || move.at >= NCELLS) {\n      throw new InvalidMove(\"that cell is not on the board\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const board = Math.floor(move.at / 9);\n    if (state.boards[board] !== 0) {\n      throw new InvalidMove(\"that board is finished\");\n    }\n    if (state.forced !== null && board !== state.forced) {\n      throw new InvalidMove(\"you must play in the highlighted board\");\n    }\n    if (state.cells[move.at] !== EMPTY) {\n      throw new InvalidMove(\"that cell is taken\");\n    }\n    const next = applyUnchecked(state, seat, move.at);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state);\n    let bestScore = -Infinity;\n    const scored = [];\n    for (const at of legal) {\n      const s = scoreMove(state, seat, at);\n      scored.push({ at: at, score: s });\n      if (s > bestScore) bestScore = s;\n    }\n    const best = scored.filter(function (s) { return s.score === bestScore; });\n    return { at: best[Math.floor(ctx.random() * best.length)].at };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return { at: legal[Math.floor(ctx.random() * legal.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole position is public: every viewer, including a\n    // spectator, sees the same thing.\n    return {\n      cells: state.cells.slice(),\n      boards: state.boards.slice(),\n      forced: state.forced,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      ...(Number.isInteger(state.last_at) ? {last_at: state.last_at} : {})\n    };\n  }\n};\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.draw && seat === state.to_move;\n    return {...view, actions: active ? legalMoves(state).map(at => ({at})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Ultimate tic-tac-toe server code (v2 Game API).\n// Ultimate tic-tac-toe (Wikipedia, \"Ultimate tic-tac-toe\") is a\n// two-player game played on a 3x3 meta board whose nine squares\n// are themselves 3x3 tic-tac-toe boards — 81 cells in all. Fixed\n// variant used by this package (Wikipedia's standard rules):\n//   * Cells are numbered 0..80 in reading order: the index is\n//     board * 9 + cell, where both the board (its square on the\n//     meta board) and the cell (its square inside that board) are\n//     numbered in reading order:\n//       0 1 2\n//       3 4 5\n//       6 7 8\n//   * Seat 0 plays X and moves first, anywhere on the board.\n//     Seat 1 plays O.\n//   * The sending rule: the cell a player marks decides the board\n//     the next player must play in — marking cell c of any board\n//     sends the opponent to board c. If board c is already won or\n//     completely full, the opponent instead has a free choice of\n//     any open board.\n//   * Winning all three cells of a line inside a small board\n//     claims that board for the player; a claimed board is closed\n//     at once, even if it still has empty cells. A small board\n//     that fills with no line is drawn and counts for neither\n//     player; it is closed too. No move may be played in a closed\n//     board.\n//   * Winning three claimed boards in a line on the meta board\n//     wins the game at once. If every small board is closed and\n//     nobody has a meta line, the game is a draw (Wikipedia's\n//     rule: the game ends when there are no playable small boards\n//     remaining, and then it is a draw — no count tiebreak).\n//   * The game lasts at most 81 moves, so no extra move cap is\n//     needed.\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the human players; a\n//     drawn game splits the pot between the human players.\n// The opening position is fixed (empty board), so newMatch needs\n// no randomness and never calls ctx.random().\n\nconst EMPTY = 0;\nconst NCELLS = 81;\n// The 8 three-in-a-row lines of any 3x3 board, used both for the\n// small boards and for the meta board.\nconst LINES = [\n  [0, 1, 2], [3, 4, 5], [6, 7, 8],\n  [0, 3, 6], [1, 4, 7], [2, 5, 8],\n  [0, 4, 8], [2, 4, 6]\n];\n// Board results stored in state.boards: 0 open, seat + 1 when\n// claimed by that seat, 3 when full with no winner (drawn).\nconst DRAWN = 3;\n\nfunction markOfSeat(seat) { return seat + 1; }\n\n// The result of one small board, from its 9 cells: seat + 1 for\n// a win, DRAWN for a full board with no line, 0 while it is open.\nfunction smallResult(cells, board) {\n  const base = board * 9;\n  for (const line of LINES) {\n    const v = cells[base + line[0]];\n    if (v !== EMPTY && v === cells[base + line[1]] && v === cells[base + line[2]]) return v;\n  }\n  for (let c = 0; c < 9; c++) {\n    if (cells[base + c] === EMPTY) return 0;\n  }\n  return DRAWN;\n}\nfunction boardsFromCells(cells) {\n  const boards = [];\n  for (let b = 0; b < 9; b++) boards.push(smallResult(cells, b));\n  return boards;\n}\n// The seat that owns a meta line of claimed boards, or null.\nfunction metaWinner(boards) {\n  for (const line of LINES) {\n    const v = boards[line[0]];\n    if ((v === 1 || v === 2) && v === boards[line[1]] && v === boards[line[2]]) return v - 1;\n  }\n  return null;\n}\n// All legal moves (cell indices) for the player to move, in\n// ascending order. A live position always has at least one.\nfunction legalMoves(state) {\n  const out = [];\n  const boardsToTry = state.forced !== null ? [state.forced] : [0, 1, 2, 3, 4, 5, 6, 7, 8];\n  for (const b of boardsToTry) {\n    if (state.boards[b] !== 0) continue;\n    for (let c = 0; c < 9; c++) {\n      if (state.cells[b * 9 + c] === EMPTY) out.push(b * 9 + c);\n    }\n  }\n  return out;\n}\nfunction cloneState(state) {\n  return {\n    cells: state.cells.slice(),\n    boards: state.boards.slice(),\n    forced: state.forced,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the consequences: a claimed board, a meta win, the\n// all-boards-closed draw, and where the next player is sent.\nfunction applyUnchecked(state, seat, at) {\n  const next = cloneState(state);\n  next.cells[at] = markOfSeat(seat);\n  next.last_at = at;\n  next.moves += 1;\n  next.boards = boardsFromCells(next.cells);\n  const winner = metaWinner(next.boards);\n  if (winner !== null) {\n    next.winner = winner;\n    next.forced = null;\n    return next;\n  }\n  if (next.boards.every((b) => b !== 0)) {\n    next.draw = true;\n    next.forced = null;\n    return next;\n  }\n  const target = at % 9;\n  next.forced = next.boards[target] === 0 ? target : null;\n  next.to_move = 1 - seat;\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n// ---- Computer heuristic -------------------------------------\n// One-ply scoring of a legal move: winning the game dominates,\n// then claiming a board (the more meta potential the better),\n// blocking the opponent's line inside the board played in,\n// building two-in-a-row threats, and not handing the opponent a\n// gift: a destination board where they can claim a board (or the\n// game), or a free choice, is penalised. Ties are broken with\n// the seeded ctx.random, so the choice stays deterministic.\nfunction claimWeight(state, seat, b) {\n  let w = 0;\n  for (const line of LINES) {\n    if (!line.includes(b)) continue;\n    let mine = 0, opp = 0, drawn = 0;\n    for (const x of line) {\n      if (state.boards[x] === markOfSeat(seat)) mine++;\n      else if (state.boards[x] === markOfSeat(1 - seat)) opp++;\n      else if (state.boards[x] === DRAWN) drawn++;\n    }\n    if (opp === 0 && drawn === 0) w += mine === 1 ? 260 : 90;\n  }\n  return w;\n}\nfunction hasThreatIn(cells, board, seat) {\n  // True when `seat` has two marks and an empty third cell on\n  // some line of this small board; returns the empty cell or -1.\n  const base = board * 9;\n  const mark = markOfSeat(seat);\n  for (const line of LINES) {\n    let mine = 0, emptyCell = -1;\n    for (const c of line) {\n      if (cells[base + c] === mark) mine++;\n      else if (cells[base + c] === EMPTY) emptyCell = c;\n    }\n    if (mine === 2 && emptyCell >= 0) return emptyCell;\n  }\n  return -1;\n}\nfunction scoreMove(state, seat, at) {\n  const board = Math.floor(at / 9);\n  const cell = at % 9;\n  const opp = 1 - seat;\n  const next = applyUnchecked(state, seat, at);\n  if (next.winner === seat) return 100000;\n  let score = 0;\n  if (next.draw) score += 150;\n  if (next.boards[board] === markOfSeat(seat)) {\n    score += 1000 + claimWeight(state, seat, board);\n  }\n  // Blocking: the opponent threatened to complete a line in this\n  // board at exactly this cell.\n  if (hasThreatIn(state.cells, board, opp) === cell) score += 620;\n  // Building a threat of our own in this board.\n  if (hasThreatIn(next.cells, board, seat) >= 0 && next.boards[board] === 0) score += 130;\n  // Destination: where this move sends the opponent.\n  if (next.winner === null && !next.draw) {\n    if (next.forced === null) {\n      // The opponent gets a free choice: strong for them, unless\n      // the game is nearly over anyway.\n      score -= 240;\n    } else {\n      const dest = next.forced;\n      // Can the opponent claim the destination board at once?\n      const threatCell = hasThreatIn(next.cells, dest, opp);\n      if (threatCell >= 0) {\n        const reply = applyUnchecked(next, opp, dest * 9 + threatCell);\n        if (reply.winner === opp) score -= 60000;\n        else score -= 520;\n      }\n      // Sending the opponent to a board where they have few\n      // cells of their own is mildly good; the centre board of\n      // the destination is mildly bad to hand over cheaply.\n      if (dest === 4) score -= 15;\n    }\n  }\n  if (cell === 4) score += 35;\n  if (board === 4) score += 20;\n  if (cell === 0 || cell === 2 || cell === 6 || cell === 8) score += 8;\n  return score;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {\n      cells: new Array(NCELLS).fill(0),\n      boards: [0, 0, 0, 0, 0, 0, 0, 0, 0],\n      forced: null,\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 1 || keys[0] !== \"at\") {\n      throw new InvalidMove(\"send a move\");\n    }\n    if (typeof move.at !== \"number\" || !Number.isInteger(move.at) || move.at < 0 || move.at >= NCELLS) {\n      throw new InvalidMove(\"that cell is not on the board\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const board = Math.floor(move.at / 9);\n    if (state.boards[board] !== 0) {\n      throw new InvalidMove(\"that board is finished\");\n    }\n    if (state.forced !== null && board !== state.forced) {\n      throw new InvalidMove(\"you must play in the highlighted board\");\n    }\n    if (state.cells[move.at] !== EMPTY) {\n      throw new InvalidMove(\"that cell is taken\");\n    }\n    const next = applyUnchecked(state, seat, move.at);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state);\n    let bestScore = -Infinity;\n    const scored = [];\n    for (const at of legal) {\n      const s = scoreMove(state, seat, at);\n      scored.push({ at: at, score: s });\n      if (s > bestScore) bestScore = s;\n    }\n    const best = scored.filter(function (s) { return s.score === bestScore; });\n    return { at: best[Math.floor(ctx.random() * best.length)].at };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return { at: legal[Math.floor(ctx.random() * legal.length)] };\n  }};\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  \n  \n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -7538,7 +6302,7 @@
       "claimed_board": "Board {board} won by {mark}",
       "drawn_board": "Board {board} drawn"
     },
-    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_move\": \"send a move\", \"server_that_board_is_finished\": \"that board is finished\", \"server_that_cell_is_not_on_the_board\": \"that cell is not on the board\", \"server_that_cell_is_taken\": \"that cell is taken\", \"server_the_game_is_over\": \"the game is over\", \"server_you_must_play_in_the_highlighted_board\": \"you must play in the highlighted board\", \"title\": \"Ultimate tic-tac-toe\", \"marked_player\": \"{name} ({mark})\", \"marked_turn\": \"{name} to play\", \"board_history\": \"Move history\", \"forced_hint\": \"Tap a lit square in the outlined board.\", \"free_hint\": \"Tap a lit square in any open board.\", \"play_cell\": \"Play in board {board}, square {cell}\", \"claimed_board\": \"Board {board} won by {mark}\", \"drawn_board\": \"Board {board} drawn\"};\n\nconst MARKS = ['', 'X', 'O', '—'];\nconst COLORS = ['#f4f6fa', '#f9dc97', '#a9e4f3'];\nconst CELL = 50;\nconst STEP = 175;\nconst LINES = [\n  [0, 1, 2], [3, 4, 5], [6, 7, 8],\n  [0, 3, 6], [1, 4, 7], [2, 5, 8],\n  [0, 4, 8], [2, 4, 6]\n];\n\nfunction cellPosition(board, cell) {\n  return {\n    x: 47 + board % 3 * STEP + cell % 3 * CELL,\n    y: 114 + Math.floor(board / 3) * STEP + Math.floor(cell / 3) * CELL\n  };\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(turn) && turn === state.acting_for_player_index;\n    const moves = new Map((active ? view.actions || [] : []).map(move => [`to_${move.at}`, move]));\n    const makeMove = message.event?.type === 'tap' ? moves.get(message.event.id) : undefined;\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const scene = {labels: [], pieces: [], targets: []};\n    const label = (id, content, y, font_size, color = COLORS[0]) =>\n      scene.labels.push({id, text: content, x: 22, y, font_size, color});\n    const piece = (id, type, position, z, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, z, actions: [], ...extra});\n    const markedName = seat => {\n      const name = state.players?.[seat]?.name || MARKS[seat + 1];\n      const characters = Array.from(name);\n      const shortName = characters.length > 20 ? characters.slice(0, 19).join('') + '…' : name;\n      return text('marked_player', {name: shortName, mark: MARKS[seat + 1]});\n    };\n    if (state.status === 'over') {\n      label('status', Number.isInteger(view.winner)\n        ? text('board_wins', {name: markedName(view.winner)})\n        : text(view.draw ? 'board_draw' : 'board_finished'), 13, 30);\n    } else if (state.replay) {\n      label('status', text('board_history'), 13, 30);\n    } else if (Number.isInteger(turn)) {\n      label('status', text(active ? 'marked_turn' : 'board_wait', {name: markedName(turn)}),\n        13, 30, COLORS[turn + 1]);\n    }\n    if (active) {\n      label('hint', text(Number.isInteger(view.forced) ? 'forced_hint' : 'free_hint'), 51, 21);\n    }\n\n    const winningMark = Number.isInteger(view.winner) ? view.winner + 1 : 0;\n    const winningBoards = new Set(winningMark\n      ? LINES.filter(line => line.every(board => view.boards?.[board] === winningMark)).flat()\n      : []);\n    const latestBoard = Number.isInteger(view.last_at) ? Math.floor(view.last_at / 9) : -1;\n\n    for (let board = 0; board < 9; board++) {\n      const result = view.boards?.[board] || 0;\n      const center = cellPosition(board, 4);\n      if (winningBoards.has(board)) {\n        piece(`win_${board}`, 'win_frame', center, 0);\n      } else if (result && latestBoard === board) {\n        piece(`recent_board_${board}`, 'recent_board', center, 0);\n      } else if (state.status === 'ongoing' && !state.replay && view.forced === board) {\n        piece(`forced_${board}`, 'forced_board', center, 0);\n      }\n\n      const boardType = ['open_board', 'claimed_x', 'claimed_o', 'drawn_board'][result];\n      piece(`board_${board}`, boardType, center, 1, result ? {\n        text: MARKS[result],\n        aria_label: result === 3\n          ? text('drawn_board', {board: board + 1})\n          : text('claimed_board', {board: board + 1, mark: MARKS[result]})\n      } : {});\n      if (result) continue;\n\n      for (let cell = 0; cell < 9; cell++) {\n        const at = board * 9 + cell;\n        const position = cellPosition(board, cell);\n        const mark = view.cells?.[at] || 0;\n        const id = `to_${at}`;\n        const legal = moves.has(id);\n        piece(`cell_${at}`, legal ? 'legal_cell' : 'cell', position, 2);\n        if (at === view.last_at) piece(`recent_cell_${at}`, 'recent_cell', position, 3);\n        if (mark) {\n          piece(`mark_${at}`, mark === 1 ? 'mark_x' : 'mark_o', position, 4, {text: MARKS[mark]});\n        }\n        if (legal) {\n          scene.targets.push({\n            id, board: 'board', position, color: '#00000000',\n            hit_area: {x: -CELL / 2, y: -CELL / 2, width: CELL, height: CELL},\n            aria_label: text('play_cell', {board: board + 1, cell: cell + 1})\n          });\n        }\n      }\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_move\": \"send a move\", \"server_that_board_is_finished\": \"that board is finished\", \"server_that_cell_is_not_on_the_board\": \"that cell is not on the board\", \"server_that_cell_is_taken\": \"that cell is taken\", \"server_the_game_is_over\": \"the game is over\", \"server_you_must_play_in_the_highlighted_board\": \"you must play in the highlighted board\", \"title\": \"Ultimate tic-tac-toe\", \"marked_player\": \"{name} ({mark})\", \"marked_turn\": \"{name} to play\", \"board_history\": \"Move history\", \"forced_hint\": \"Tap a lit square in the outlined board.\", \"free_hint\": \"Tap a lit square in any open board.\", \"play_cell\": \"Play in board {board}, square {cell}\", \"claimed_board\": \"Board {board} won by {mark}\", \"drawn_board\": \"Board {board} drawn\"};\n\nconst MARKS = ['', 'X', 'O', '—'];\nconst COLORS = ['#f4f6fa', '#f9dc97', '#a9e4f3'];\nconst CELL = 50;\nconst STEP = 175;\nconst LINES = [\n  [0, 1, 2], [3, 4, 5], [6, 7, 8],\n  [0, 3, 6], [1, 4, 7], [2, 5, 8],\n  [0, 4, 8], [2, 4, 6]\n];\n\nfunction cellPosition(board, cell) {\n  return {\n    x: 47 + board % 3 * STEP + cell % 3 * CELL,\n    y: 114 + Math.floor(board / 3) * STEP + Math.floor(cell / 3) * CELL\n  };\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      Number.isInteger(turn) && turn === state.acting_for_player_index;\n    const moves = new Map((active ? view.actions || [] : []).map(move => [`to_${move.at}`, move]));\n    const makeMove = message.event?.type === 'tap' ? moves.get(message.event.id) : undefined;\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const scene = {labels: [], pieces: [], targets: []};\n    const label = (id, content, y, font_size, color = COLORS[0]) =>\n      scene.labels.push({id, text: content, x: 22, y, font_size, color});\n    const piece = (id, type, position, z, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, z, actions: [], ...extra});\n    const markedName = seat => {\n      const name = state.players?.[seat]?.name || MARKS[seat + 1];\n      const characters = Array.from(name);\n      const shortName = characters.length > 20 ? characters.slice(0, 19).join('') + '…' : name;\n      return text('marked_player', {name: shortName, mark: MARKS[seat + 1]});\n    };\n    if (state.status === 'over') {\n      label('status', Number.isInteger(view.winner)\n        ? text('board_wins', {name: markedName(view.winner)})\n        : text(view.draw ? 'board_draw' : 'board_finished'), 13, 30);\n    } else if (state.replay) {\n      label('status', text('board_history'), 13, 30);\n    } else if (Number.isInteger(turn)) {\n      label('status', text(active ? 'marked_turn' : 'board_wait', {name: markedName(turn)}),\n        13, 30, COLORS[turn + 1]);\n    }\n    if (active) {\n      label('hint', text(Number.isInteger(view.forced) ? 'forced_hint' : 'free_hint'), 51, 21);\n    }\n\n    const winningMark = Number.isInteger(view.winner) ? view.winner + 1 : 0;\n    const winningBoards = new Set(winningMark\n      ? LINES.filter(line => line.every(board => view.boards?.[board] === winningMark)).flat()\n      : []);\n    const latestBoard = Number.isInteger(view.last_at) ? Math.floor(view.last_at / 9) : -1;\n\n    for (let board = 0; board < 9; board++) {\n      const result = view.boards?.[board] || 0;\n      const center = cellPosition(board, 4);\n      if (winningBoards.has(board)) {\n        piece(`win_${board}`, 'win_frame', center, 0);\n      } else if (result && latestBoard === board) {\n        piece(`recent_board_${board}`, 'recent_board', center, 0);\n      } else if (state.status === 'ongoing' && !state.replay && view.forced === board) {\n        piece(`forced_${board}`, 'forced_board', center, 0);\n      }\n\n      const boardType = ['open_board', 'claimed_x', 'claimed_o', 'drawn_board'][result];\n      piece(`board_${board}`, boardType, center, 1, result ? {\n        text: MARKS[result],\n        aria_label: result === 3\n          ? text('drawn_board', {board: board + 1})\n          : text('claimed_board', {board: board + 1, mark: MARKS[result]})\n      } : {});\n      if (result) continue;\n\n      for (let cell = 0; cell < 9; cell++) {\n        const at = board * 9 + cell;\n        const position = cellPosition(board, cell);\n        const mark = view.cells?.[at] || 0;\n        const id = `to_${at}`;\n        const legal = moves.has(id);\n        piece(`cell_${at}`, legal ? 'legal_cell' : 'cell', position, 2);\n        if (at === view.last_at) piece(`recent_cell_${at}`, 'recent_cell', position, 3);\n        if (mark) {\n          piece(`mark_${at}`, mark === 1 ? 'mark_x' : 'mark_o', position, 4, {text: MARKS[mark]});\n        }\n        if (legal) {\n          scene.targets.push({\n            id, board: 'board', position, color: '#00000000',\n            hit_area: {x: -CELL / 2, y: -CELL / 2, width: CELL, height: CELL},\n            aria_label: text('play_cell', {board: board + 1, cell: cell + 1})\n          });\n        }\n      }\n    }\n    return {scene, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const EMPTY=0;const NCELLS=81;const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];const DRAWN=3;function markOfSeat(seat){return seat+1}function smallResult(cells,board){const base=board*9;for(const line of LINES){const v=cells[base+line[0]];if(v!==EMPTY&&v===cells[base+line[1]]&&v===cells[base+line[2]])return v}for(let c=0;c<9;c++){if(cells[base+c]===EMPTY)return 0}return DRAWN}function boardsFromCells(cells){const boards=[];for(let b=0;b<9;b++)boards.push(smallResult(cells,b));return boards}function metaWinner(boards){for(const line of LINES){const v=boards[line[0]];if((v===1||v===2)&&v===boards[line[1]]&&v===boards[line[2]])return v-1}return null}function legalMoves(state){const out=[];const boardsToTry=state.forced!==null?[state.forced]:[0,1,2,3,4,5,6,7,8];for(const b of boardsToTry){if(state.boards[b]!==0)continue;for(let c=0;c<9;c++){if(state.cells[b*9+c]===EMPTY)out.push(b*9+c)}}return out}function cloneState(state){return{cells:state.cells.slice(),boards:state.boards.slice(),forced:state.forced,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves}}function applyUnchecked(state,seat,at){const next=cloneState(state);next.cells[at]=markOfSeat(seat);next.last_at=at;next.moves+=1;next.boards=boardsFromCells(next.cells);const winner=metaWinner(next.boards);if(winner!==null){next.winner=winner;next.forced=null;return next}if(next.boards.every(b=>b!==0)){next.draw=true;next.forced=null;return next}const target=at%9;next.forced=next.boards[target]===0?target:null;next.to_move=1-seat;return next}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}function claimWeight(state,seat,b){let w=0;for(const line of LINES){if(!line.includes(b))continue;let mine=0,opp=0,drawn=0;for(const x of line){if(state.boards[x]===markOfSeat(seat))mine++;else if(state.boards[x]===markOfSeat(1-seat))opp++;else if(state.boards[x]===DRAWN)drawn++}if(opp===0&&drawn===0)w+=mine===1?260:90}return w}function hasThreatIn(cells,board,seat){const base=board*9;const mark=markOfSeat(seat);for(const line of LINES){let mine=0,emptyCell=-1;for(const c of line){if(cells[base+c]===mark)mine++;else if(cells[base+c]===EMPTY)emptyCell=c}if(mine===2&&emptyCell>=0)return emptyCell}return-1}function scoreMove(state,seat,at){const board=Math.floor(at/9);const cell=at%9;const opp=1-seat;const next=applyUnchecked(state,seat,at);if(next.winner===seat)return 1e5;let score=0;if(next.draw)score+=150;if(next.boards[board]===markOfSeat(seat)){score+=1e3+claimWeight(state,seat,board)}if(hasThreatIn(state.cells,board,opp)===cell)score+=620;if(hasThreatIn(next.cells,board,seat)>=0&&next.boards[board]===0)score+=130;if(next.winner===null&&!next.draw){if(next.forced===null){score-=240}else{const dest=next.forced;const threatCell=hasThreatIn(next.cells,dest,opp);if(threatCell>=0){const reply=applyUnchecked(next,opp,dest*9+threatCell);if(reply.winner===opp)score-=6e4;else score-=520}if(dest===4)score-=15}}if(cell===4)score+=35;if(board===4)score+=20;if(cell===0||cell===2||cell===6||cell===8)score+=8;return score}const game={viewFor(state,playerId,ctx){return{cells:state.cells.slice(),boards:state.boards.slice(),forced:state.forced,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves,...Number.isInteger(state.last_at)?{last_at:state.last_at}:{}}}};{const originalViewFor=game.viewFor;game.viewFor=(state,playerId,ctx)=>{const view=originalViewFor.call(game,state,playerId,ctx);const seat=ctx.players.findIndex(player=>player.id===playerId);const active=state.winner===null&&!state.draw&&seat===state.to_move;return{...view,actions:active?legalMoves(state).map(at=>({at})):[]}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 360,
       "turn_pause_ms": 0

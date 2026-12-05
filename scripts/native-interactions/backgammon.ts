@@ -1,3 +1,4 @@
+import {usesPublicRulesState} from '../../frontends/portal/src/core/public-game-state';
 /** Build an offline opening from the checked-in Backgammon rules and renderer. */
 import {createHash} from 'node:crypto';
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -24,7 +25,8 @@ const ctx={players:players.map(p=>({...p,display_name:p.name,picture_url:'',max_
   random:()=>rolls[roll++ % rolls.length], now:Date.parse(date), move_count:0};
 let current=rules.newMatch(ctx);
 const seat=()=>players.findIndex(p=>p.id===current.turn[0]);
-const view=()=>structuredClone(rules.viewFor(current.state,current.turn[0],ctx));
+const rawState=usesPublicRulesState(game);
+const view=()=>structuredClone(rawState?current.state:rules.viewFor(current.state,current.turn[0],ctx));
 const initialTurn=[seat()], initialState=view(), moves=[];
 let lastActor=seat();
 for(const move of [{action:'roll'},{action:'roll'}]){
@@ -34,7 +36,8 @@ for(const move of [{action:'roll'},{action:'roll'}]){
   moves.push({move_number:ctx.move_count,player_index:lastActor,new_state:view(),next_turn_player_indices:[seat()]});
 }
 const state=view();
-if(state.opening || !state.legalMoves.length)throw Error('Expected a resolved opening with a legal checker move');
+const displayed=rawState?ui.presentView(state,current.turn[0],ctx):state;
+if(displayed.opening || !displayed.legalMoves.length)throw Error('Expected a resolved opening with a legal checker move');
 const msg={type:'state_changed',state,view:state,status:'ongoing',move_count:ctx.move_count,last_move_player_index:lastActor,
   players,my_player_index:seat(),acting_for_player_index:seat(),turn_of_player_index:seat(),turn_of_player_indices:[seat()],
   locale:'en',direction:'ltr',strings:game.declarative_ui.strings||{}};
@@ -45,7 +48,7 @@ scene.pieces=scene.pieces?.filter(piece=>piece.id!=='help');
 const bounds=contentBounds(spec,scene,spec.boards.filter(presentation.visibleBoard));
 const at=(item:Piece|Target)=>{const {x,y}=position(spec,item);return {x,y};};
 // Use one die, and prefer a long cross-board drag with a visible checker at both ends.
-const choices=state.legalMoves.flatMap((move:{from:number;to:number;die:number})=>{
+const choices=displayed.legalMoves.flatMap((move:{from:number;to:number;die:number})=>{
   const label='Player '+(seat()+1)+': Point '+(move.from+1);
   const piece=scene.pieces?.find(piece=>piece.aria_label===label&&piece.move_targets?.includes('to_'+move.to));
   const target=scene.targets?.find(target=>target.id==='to_'+move.to);

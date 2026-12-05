@@ -7,7 +7,7 @@
   ],
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
   "rules": "Shax (also called jar) is a two-player strategy game from the Horn of Africa, played on the nine men's morris board: three concentric squares joined at the side midpoints — 24 points joined by 32 lines, with no diagonals and no centre point (rules: Wikipedia, 'Shax (board game)'). Points are numbered ring by ring from the outer square. Each player has 12 stones; seat 0 places first. Placing phase: the players alternate placing one stone on any empty point. Three of your stones in a row along a line are a 'jare'. During placing no stone is ever removed; it is only noted who formed the first jare. Opening: when all 24 stones are placed the board is full, so before anyone can slide, each player removes one opposing stone, from anywhere — stones in a jare are not protected, unlike in morris. The player who formed the first jare removes first, then the other player, then the first-jare player makes the first slide. If no jare was formed while placing, the second player (seat 1) removes first, then seat 0, then seat 1 slides first. Movement phase: slide one of your stones along a line to an adjacent empty point; there is no flying. If the slide forms a jare, you then remove any one opposing stone, and re-forming a jare that was broken counts again. Blocked player: if a player has no legal slide, that is not a loss — the opponent must instead make a freeing slide, a slide after which the blocked player has a legal slide, and a freeing slide never earns a removal, even if it forms a jare. If the opponent has no freeing slide at all, the game is a draw (a safety rule for a position the traditional sources do not cover). You win the moment a removal leaves your opponent with only two stones, since three are needed to form a jare. If 400 moves are played with no winner, the game is a draw (a safety cap so every match ends). Against the computer, the stones hunt in packs: complete and re-form jares, cut the stones that hold the opponent's jares together, block their rows before they close, squeeze their mobility, and never shuttle a stone straight back where it came from.",
   "ui_instructions": "The dotted gold seat places first. Tap a highlighted point to place a stone. After setup, tap a highlighted opposing stone for your opening removal. To slide, tap a highlighted stone and then an adjacent highlighted point. When the board asks you to open a slide, only moves that free your opponent are offered. The board shows the active player, phase, last action, and result.",
@@ -255,10 +255,10 @@
         "open_removals",
         "to_move",
         "freeing",
+        "last_slide",
         "winner",
         "draw",
-        "moves",
-        "options"
+        "moves"
       ],
       "additionalProperties": false,
       "properties": {
@@ -343,25 +343,17 @@
           "minimum": 0,
           "maximum": 400
         },
-        "options": {
+        "last_slide": {
           "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
           "items": {
-            "type": "object",
             "anyOf": [
               {
-                "required": [
-                  "to"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 23
-                  }
-                }
+                "type": "null"
               },
               {
+                "type": "object",
                 "required": [
                   "from",
                   "to"
@@ -379,23 +371,9 @@
                     "maximum": 23
                   }
                 }
-              },
-              {
-                "required": [
-                  "take"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "take": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 23
-                  }
-                }
               }
             ]
-          },
-          "maxItems": 160
+          }
         },
         "last_action": {
           "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -634,83 +612,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "to": 0
-            },
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -750,10 +658,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -846,10 +757,13 @@
           "open_removals": 0,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 1,
-          "options": [],
           "last_action": {
             "seat": 0,
             "to": 9
@@ -893,80 +807,13 @@
           "open_removals": 0,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 1,
-          "options": [
-            {
-              "to": 0
-            },
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ],
           "last_action": {
             "seat": 0,
             "to": 9
@@ -1105,10 +952,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -1148,83 +998,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "to": 0
-            },
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -1317,10 +1097,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "expected_view_of_other": {
           "board": [
@@ -1360,83 +1143,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "to": 0
-            },
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 0
         },
         "images": [
           {
@@ -1571,53 +1284,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 10,
-          "options": [
-            {
-              "to": 2
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 10
         },
         "view_of_other": {
           "board": [
@@ -1657,10 +1330,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 10,
-          "options": []
+          "moves": 10
         },
         "expected_state": {
           "board": [
@@ -1753,10 +1429,13 @@
           "open_removals": 0,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 11,
-          "options": [],
           "last_action": {
             "seat": 0,
             "to": 2
@@ -1800,50 +1479,13 @@
           "open_removals": 0,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 11,
-          "options": [
-            {
-              "to": 4
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 23
-            }
-          ],
           "last_action": {
             "seat": 0,
             "to": 2
@@ -1982,47 +1624,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 24,
-          "options": [
-            {
-              "take": 3
-            },
-            {
-              "take": 4
-            },
-            {
-              "take": 6
-            },
-            {
-              "take": 8
-            },
-            {
-              "take": 9
-            },
-            {
-              "take": 10
-            },
-            {
-              "take": 12
-            },
-            {
-              "take": 13
-            },
-            {
-              "take": 15
-            },
-            {
-              "take": 17
-            },
-            {
-              "take": 20
-            },
-            {
-              "take": 23
-            }
-          ]
+          "moves": 24
         },
         "view_of_other": {
           "board": [
@@ -2062,10 +1670,13 @@
           "open_removals": 0,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 24,
-          "options": []
+          "moves": 24
         },
         "expected_state": {
           "board": [
@@ -2158,10 +1769,13 @@
           "open_removals": 1,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 25,
-          "options": [],
           "last_action": {
             "seat": 0,
             "take": 9
@@ -2205,47 +1819,13 @@
           "open_removals": 1,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 25,
-          "options": [
-            {
-              "take": 0
-            },
-            {
-              "take": 1
-            },
-            {
-              "take": 2
-            },
-            {
-              "take": 5
-            },
-            {
-              "take": 7
-            },
-            {
-              "take": 11
-            },
-            {
-              "take": 14
-            },
-            {
-              "take": 16
-            },
-            {
-              "take": 18
-            },
-            {
-              "take": 19
-            },
-            {
-              "take": 21
-            },
-            {
-              "take": 22
-            }
-          ],
           "last_action": {
             "seat": 0,
             "take": 9
@@ -2385,51 +1965,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 40,
-          "options": [
-            {
-              "from": 0,
-              "to": 7
-            },
-            {
-              "from": 1,
-              "to": 2
-            },
-            {
-              "from": 1,
-              "to": 9
-            },
-            {
-              "from": 3,
-              "to": 2
-            },
-            {
-              "from": 3,
-              "to": 11
-            },
-            {
-              "from": 13,
-              "to": 5
-            },
-            {
-              "from": 13,
-              "to": 12
-            },
-            {
-              "from": 13,
-              "to": 14
-            },
-            {
-              "from": 13,
-              "to": 21
-            },
-            {
-              "from": 22,
-              "to": 21
-            }
-          ]
+          "moves": 40
         },
         "view_of_other": {
           "board": [
@@ -2469,10 +2011,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 40,
-          "options": []
+          "moves": 40
         },
         "expected_state": {
           "board": [
@@ -2569,23 +2114,16 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            {
+              "from": 3,
+              "to": 2
+            },
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 41,
-          "options": [
-            {
-              "take": 4
-            },
-            {
-              "take": 10
-            },
-            {
-              "take": 19
-            },
-            {
-              "take": 23
-            }
-          ],
           "last_action": {
             "seat": 0,
             "from": 3,
@@ -2630,10 +2168,16 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            {
+              "from": 3,
+              "to": 2
+            },
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 41,
-          "options": [],
           "last_action": {
             "seat": 0,
             "from": 3,
@@ -2774,27 +2318,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": true,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 120,
-          "options": [
-            {
-              "from": 17,
-              "to": 9
-            },
-            {
-              "from": 19,
-              "to": 11
-            },
-            {
-              "from": 21,
-              "to": 13
-            },
-            {
-              "from": 23,
-              "to": 15
-            }
-          ]
+          "moves": 120
         },
         "view_of_other": {
           "board": [
@@ -2834,10 +2364,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": true,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 120,
-          "options": []
+          "moves": 120
         },
         "expected_state": {
           "board": [
@@ -2934,10 +2467,16 @@
           "open_removals": 2,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            {
+              "from": 17,
+              "to": 9
+            },
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 121,
-          "options": [],
           "last_action": {
             "seat": 0,
             "from": 17,
@@ -2982,19 +2521,16 @@
           "open_removals": 2,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            {
+              "from": 17,
+              "to": 9
+            },
+            null
+          ],
           "winner": null,
           "draw": false,
           "moves": 121,
-          "options": [
-            {
-              "from": 16,
-              "to": 17
-            },
-            {
-              "from": 18,
-              "to": 17
-            }
-          ],
           "last_action": {
             "seat": 0,
             "from": 17,
@@ -3134,20 +2670,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 87,
-          "options": [
-            {
-              "take": 4
-            },
-            {
-              "take": 12
-            },
-            {
-              "take": 20
-            }
-          ]
+          "moves": 87
         },
         "view_of_other": {
           "board": [
@@ -3187,10 +2716,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 87,
-          "options": []
+          "moves": 87
         },
         "expected_state": {
           "board": [
@@ -3284,10 +2816,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": 0,
           "draw": false,
           "moves": 88,
-          "options": [],
           "last_action": {
             "seat": 0,
             "take": 12
@@ -3331,10 +2866,13 @@
           "open_removals": 2,
           "to_move": 0,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": 0,
           "draw": false,
           "moves": 88,
-          "options": [],
           "last_action": {
             "seat": 0,
             "take": 12
@@ -3480,39 +3018,13 @@
           "open_removals": 2,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 399,
-          "options": [
-            {
-              "from": 4,
-              "to": 3
-            },
-            {
-              "from": 4,
-              "to": 5
-            },
-            {
-              "from": 10,
-              "to": 9
-            },
-            {
-              "from": 10,
-              "to": 11
-            },
-            {
-              "from": 19,
-              "to": 11
-            },
-            {
-              "from": 19,
-              "to": 18
-            },
-            {
-              "from": 19,
-              "to": 20
-            }
-          ]
+          "moves": 399
         },
         "view_of_other": {
           "board": [
@@ -3552,10 +3064,13 @@
           "open_removals": 2,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            null
+          ],
           "winner": null,
           "draw": false,
-          "moves": 399,
-          "options": []
+          "moves": 399
         },
         "expected_state": {
           "board": [
@@ -3654,10 +3169,16 @@
           "open_removals": 2,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            {
+              "from": 19,
+              "to": 18
+            }
+          ],
           "winner": null,
           "draw": true,
           "moves": 400,
-          "options": [],
           "last_action": {
             "seat": 1,
             "from": 19,
@@ -3702,10 +3223,16 @@
           "open_removals": 2,
           "to_move": 1,
           "freeing": false,
+          "last_slide": [
+            null,
+            {
+              "from": 19,
+              "to": 18
+            }
+          ],
           "winner": null,
           "draw": true,
           "moves": 400,
-          "options": [],
           "last_action": {
             "seat": 1,
             "from": 19,
@@ -3736,7 +3263,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Shax server code (v2 Game API).\n// Shax (also jar, djelga, mororova), the Somali strategy game of the\n// Horn of Africa, 2 players (rules: Wikipedia \"Shax (board game)\",\n// BoardGameGeek \"Shax\", and R. Davies, \"An introduction to Shax: A\n// Somali Game\", Mogadishu 1988). Fixed variant used by this package:\n//   * Board: the nine men's morris board — three concentric squares\n//     joined at the side midpoints, NO diagonals — 24 points, 32\n//     lines (edges), 16 rows of three (\"jare\" lines). Points are\n//     numbered ring * 8 + pos, ring 0 = outer square, 1 = middle,\n//     2 = inner; pos 0 = top-left corner, 1 = top midpoint,\n//     2 = top-right corner, 3 = right midpoint, 4 = bottom-right\n//     corner, 5 = bottom midpoint, 6 = bottom-left corner,\n//     7 = left midpoint. Edges: the 8 sides of each square ring\n//     (24) plus the 4 radial spokes through the midpoints, 2 edges\n//     each (8). There is no centre point.\n//   * Each player has 12 stones. Seat 0 places first. Placing phase:\n//     players alternate placing one stone on any empty point. A row\n//     of three of your stones is a \"jare\". During placing, NO stone\n//     is ever removed; it is only noted who formed the FIRST jare.\n//   * Opening: when all 24 stones are placed the board is full, so\n//     before anyone can slide, EACH player removes one opposing\n//     stone, from anywhere — stones in a jare are NOT protected\n//     (unlike morris). The player who formed the first jare removes\n//     first, then the other player, then the first-jare player makes\n//     the first slide. If no jare was formed during placing, the\n//     second player (seat 1) removes first, then seat 0, then seat 1\n//     slides first. (Wikipedia conditions the removals on a jare\n//     having been formed, but with a full board and no removal no\n//     slide would ever be possible, so both removals always happen;\n//     this matches the traditional-game app's description: \"Each\n//     side removes one enemy pebble\".)\n//   * Movement phase: slide one of your stones along a line to an\n//     adjacent empty point (no \"flying\"). If the slide forms a jare,\n//     you then remove any one opposing stone (again, no protection,\n//     and re-forming a jare that was broken counts again).\n//   * Blocked player (Wikipedia): if at any time a player has no\n//     legal slide, that is NOT a loss. Their opponent must instead\n//     make a \"freeing\" slide: a slide after which the blocked player\n//     has a legal slide. A freeing slide never earns a removal, even\n//     if it forms a jare. If the opponent has no freeing slide at\n//     all, the game is a draw (documented safety rule for a position\n//     the sources do not cover).\n//   * Winning: you win the moment a removal leaves your opponent\n//     with only two stones (three are needed to form a jare).\n//   * Safety cap: if 400 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed (empty board), so newMatch needs no\n// randomness and never calls ctx.random().\n\nconst EMPTY = 0;\nconst STONE = [1, 2]; // board value per seat\nconst TOTAL_STONES = 12;\nconst MOVE_CAP = 400;\n\n// Adjacency: ring neighbours for every point, plus the two spoke\n// neighbours for the side midpoints (pos 1, 3, 5, 7).\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 24; p++) {\n    const ring = Math.floor(p / 8), pos = p % 8;\n    const list = [ring * 8 + ((pos + 1) % 8), ring * 8 + ((pos + 7) % 8)];\n    if (pos % 2 === 1) {\n      if (ring > 0) list.push((ring - 1) * 8 + pos);\n      if (ring < 2) list.push((ring + 1) * 8 + pos);\n    }\n    list.sort((a, b) => a - b);\n    adj.push(list);\n  }\n  return adj;\n})();\n// The 16 jare lines: four sides of each square ring, plus the four\n// spokes (outer, middle and inner midpoint of one side).\nconst MILLS = (() => {\n  const lines = [];\n  for (let ring = 0; ring < 3; ring++) {\n    const b = ring * 8;\n    lines.push([b, b + 1, b + 2], [b + 2, b + 3, b + 4],\n               [b + 4, b + 5, b + 6], [b + 6, b + 7, b]);\n  }\n  for (const pos of [1, 3, 5, 7]) lines.push([pos, 8 + pos, 16 + pos]);\n  return lines;\n})();\nconst MILLS_OF = (() => {\n  const out = [];\n  for (let p = 0; p < 24; p++) out.push([]);\n  MILLS.forEach((line, i) => { for (const p of line) out[p].push(i); });\n  return out;\n})();\n\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    phase: state.phase,\n    step: state.step,\n    placed: state.placed.slice(),\n    first_jare: state.first_jare,\n    lead: state.lead,\n    open_removals: state.open_removals,\n    to_move: state.to_move,\n    freeing: state.freeing,\n    last_slide: state.last_slide.map((s) => (s ? { from: s.from, to: s.to } : null)),\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction countStones(board, seat) {\n  let n = 0;\n  for (const v of board) if (v === STONE[seat]) n++;\n  return n;\n}\nfunction hasJare(board, seat) {\n  for (const line of MILLS) {\n    if (board[line[0]] === STONE[seat] && board[line[1]] === STONE[seat]\n      && board[line[2]] === STONE[seat]) return true;\n  }\n  return false;\n}\nfunction formsJareAt(board, seat, point) {\n  for (const i of MILLS_OF[point]) {\n    const line = MILLS[i];\n    if (board[line[0]] === STONE[seat] && board[line[1]] === STONE[seat]\n      && board[line[2]] === STONE[seat]) return true;\n  }\n  return false;\n}\n// Raw slides of a seat on a bare board (no freeing filter).\nfunction slidesOnBoard(board, seat) {\n  const moves = [];\n  for (let from = 0; from < 24; from++) {\n    if (board[from] !== STONE[seat]) continue;\n    for (const to of ADJ[from]) {\n      if (board[to] === EMPTY) moves.push({ from: from, to: to });\n    }\n  }\n  return moves;\n}\n// A freeing slide for the blocked opponent: after the slide, the\n// opponent has at least one legal slide.\nfunction isFreeingSlide(state, seat, move) {\n  const board = state.board.slice();\n  board[move.from] = EMPTY;\n  board[move.to] = STONE[seat];\n  return slidesOnBoard(board, 1 - seat).length > 0;\n}\n// All legal moves for the player to move in the state's current\n// step, in a fixed order (points ascending, then from, then to).\nfunction legalMoves(state) {\n  const seat = state.to_move;\n  const moves = [];\n  if (state.phase === \"place\") {\n    for (let p = 0; p < 24; p++) if (state.board[p] === EMPTY) moves.push({ to: p });\n    return moves;\n  }\n  if (state.step === \"take\") {\n    const enemy = STONE[1 - seat];\n    for (let p = 0; p < 24; p++) if (state.board[p] === enemy) moves.push({ take: p });\n    return moves;\n  }\n  const slides = slidesOnBoard(state.board, seat);\n  if (state.freeing) return slides.filter((mv) => isFreeingSlide(state, seat, mv));\n  return slides;\n}\n// The player to slide has no legal slide: the opponent must free\n// them, or the game is a draw if no freeing slide exists.\nfunction resolveStart(next) {\n  if (slidesOnBoard(next.board, next.to_move).length > 0) return;\n  const blocked = next.to_move;\n  const other = 1 - blocked;\n  const canFree = slidesOnBoard(next.board, other)\n    .some((mv) => isFreeingSlide(next, other, mv));\n  if (!canFree) {\n    next.draw = true;\n    next.phase = \"over\";\n    return;\n  }\n  next.freeing = true;\n  next.to_move = other;\n}\n// Apply a move (assumed legal) to a fresh copy of the state.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  next.last_action = {seat, ...move};\n  const isPlace = move.to !== undefined && move.from === undefined;\n  const isTake = move.take !== undefined;\n  if (isPlace) {\n    next.board[move.to] = STONE[seat];\n    next.placed[seat] += 1;\n    if (next.first_jare === null && hasJare(next.board, seat)) {\n      next.first_jare = seat;\n    }\n    if (next.placed[0] + next.placed[1] === 2 * TOTAL_STONES) {\n      next.phase = \"open\";\n      next.step = \"take\";\n      next.lead = next.first_jare !== null ? next.first_jare : 1;\n      next.to_move = next.lead;\n    } else {\n      next.to_move = 1 - seat;\n    }\n    return next;\n  }\n  if (isTake) {\n    next.board[move.take] = EMPTY;\n    if (next.phase === \"open\") {\n      next.open_removals += 1;\n      if (next.open_removals >= 2) {\n        next.phase = \"move\";\n        next.step = \"act\";\n        next.to_move = next.lead;\n        resolveStart(next);\n      } else {\n        next.to_move = 1 - seat;\n      }\n      return next;\n    }\n    // Movement-phase removal after a jare.\n    if (countStones(next.board, 1 - seat) <= 2) {\n      next.winner = seat;\n      next.phase = \"over\";\n      return next;\n    }\n    if (next.moves >= MOVE_CAP) {\n      next.draw = true;\n      next.phase = \"over\";\n      return next;\n    }\n    next.step = \"act\";\n    next.to_move = 1 - seat;\n    resolveStart(next);\n    return next;\n  }\n  // A slide.\n  next.board[move.from] = EMPTY;\n  next.board[move.to] = STONE[seat];\n  next.last_slide[seat] = { from: move.from, to: move.to };\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    next.phase = \"over\";\n    return next;\n  }\n  if (next.freeing) {\n    next.freeing = false;\n    next.to_move = 1 - seat; // the freed player, guaranteed a slide\n    return next;\n  }\n  if (formsJareAt(next.board, seat, move.to)) {\n    next.step = \"take\";\n    next.to_move = seat;\n    return next;\n  }\n  next.step = \"act\";\n  next.to_move = 1 - seat;\n  resolveStart(next);\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value <= 23;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < 24; i++) board.push(EMPTY);\n    const state = {\n      board: board,\n      phase: \"place\",\n      step: \"act\",\n      placed: [0, 0],\n      first_jare: null,\n      lead: null,\n      open_removals: 0,\n      to_move: 0,\n      freeing: false,\n      last_slide: [null, null],\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place, a slide or a removal\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isSlide = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    const isTake = keys.length === 1 && keys[0] === \"take\";\n    if (!isPlace && !isSlide && !isTake) {\n      throw new InvalidMove(\"send a place, a slide or a removal\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const takePending = state.step === \"take\";\n    if (isPlace) {\n      if (takePending) throw new InvalidMove(\"you must remove an opposing piece\");\n      if (state.phase !== \"place\") {\n        throw new InvalidMove(\"you cannot place a piece now\");\n      }\n      if (!isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n    } else if (isTake) {\n      if (!takePending) {\n        throw new InvalidMove(\"you cannot remove a piece now\");\n      }\n      if (!isPoint(move.take)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (state.board[move.take] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.take] === STONE[seat]) {\n        throw new InvalidMove(\"you cannot remove your own piece\");\n      }\n    } else {\n      // A slide.\n      if (takePending) throw new InvalidMove(\"you must remove an opposing piece\");\n      if (state.phase === \"place\") {\n        throw new InvalidMove(\"pieces cannot move until all are placed\");\n      }\n      if (!isPoint(move.from) || !isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (state.board[move.from] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.from] !== STONE[seat]) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n      if (!ADJ[move.from].includes(move.to)) {\n        throw new InvalidMove(\"those points are not joined by a line\");\n      }\n      if (state.freeing && !isFreeingSlide(state, seat, move)) {\n        throw new InvalidMove(\"you must open a point for your opponent\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state);\n    if (legal.length <= 1) return legal[0];\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const score = scoreMove(state, seat, move);\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and counts.\n    return {\n      board: state.board.slice(),\n      phase: state.phase,\n      step: state.step,\n      placed: state.placed.slice(),\n      first_jare: state.first_jare,\n      lead: state.lead,\n      open_removals: state.open_removals,\n      to_move: state.to_move,\n      freeing: state.freeing,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      ...(state.last_action ? {last_action: state.last_action} : {})\n    };\n  }\n};\n\n// How many of the seat's stones on this line, and is the line's\n// remaining point empty (a live two-in-a-row threat)?\nfunction lineInfo(board, seat, line) {\n  let mine = 0, enemy = 0, emptyAt = -1;\n  for (const p of line) {\n    if (board[p] === STONE[seat]) mine++;\n    else if (board[p] === EMPTY) emptyAt = p;\n    else enemy++;\n  }\n  return { mine: mine, enemy: enemy, emptyAt: emptyAt };\n}\nfunction scoreMove(state, seat, move) {\n  const enemy = 1 - seat;\n  if (move.take !== undefined) {\n    // Remove the most valuable opposing stone: one in a jare first,\n    // then one building toward a jare, then the most mobile one.\n    let score = move.take; // deterministic tiny tie-break\n    for (const i of MILLS_OF[move.take]) {\n      const info = lineInfo(state.board, enemy, MILLS[i]);\n      if (info.mine === 3) score += 1000;\n      else if (info.mine === 2 && info.emptyAt >= 0) score += 300;\n      else if (info.mine === 2) score += 40;\n    }\n    score += ADJ[move.take].filter((p) => state.board[p] === EMPTY).length * 6;\n    return score;\n  }\n  if (move.to !== undefined && move.from === undefined) {\n    // A placement: complete a jare, block an enemy jare, build.\n    let score = move.to;\n    for (const i of MILLS_OF[move.to]) {\n      const mine = lineInfo(state.board, seat, MILLS[i]);\n      if (mine.mine === 2 && mine.emptyAt === move.to) score += 1000;\n      const theirs = lineInfo(state.board, enemy, MILLS[i]);\n      if (theirs.mine === 2 && theirs.emptyAt === move.to) score += 700;\n      if (mine.mine === 1 && mine.enemy === 0) score += 90;\n    }\n    score += ADJ[move.to].length * 4;\n    return score;\n  }\n  // A slide: simulate, then judge the resulting position.\n  const board = state.board.slice();\n  board[move.from] = EMPTY;\n  board[move.to] = STONE[seat];\n  let score = move.to;\n  if (!state.freeing && formsJareAt(board, seat, move.to)) score += 1000;\n  for (const i of MILLS_OF[move.to]) {\n    const mine = lineInfo(board, seat, MILLS[i]);\n    if (mine.mine === 2 && mine.enemy === 0) score += 110;\n    const before = lineInfo(state.board, enemy, MILLS[i]);\n    if (before.mine === 2 && before.emptyAt === move.to) score += 600;\n  }\n  // Do not hand the opponent an immediate jare, and squeeze the\n  // opponent's mobility so positions keep making progress.\n  const enemySlides = slidesOnBoard(board, enemy);\n  for (const es of enemySlides) {\n    const b2 = board.slice();\n    b2[es.from] = EMPTY;\n    b2[es.to] = STONE[enemy];\n    if (formsJareAt(b2, enemy, es.to)) { score -= 350; break; }\n  }\n  score -= enemySlides.length * 2;\n  // Discourage shuttling straight back, and value mobility.\n  const last = state.last_slide[seat];\n  if (last && last.from === move.to && last.to === move.from) score -= 140;\n  score += slidesOnBoard(board, seat).length * 3;\n  return score;\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  const projection = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    const view = projection.call(this, state, id, ctx);\n    const seat = state.to_move;\n    const active = state.winner == null && !state.draw && state.phase !== \"over\" && id === ctx.players[seat]?.id;\n    return {...view, options: active ? legalMoves(state, seat) : []};\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Shax server code (v2 Game API).\n// Shax (also jar, djelga, mororova), the Somali strategy game of the\n// Horn of Africa, 2 players (rules: Wikipedia \"Shax (board game)\",\n// BoardGameGeek \"Shax\", and R. Davies, \"An introduction to Shax: A\n// Somali Game\", Mogadishu 1988). Fixed variant used by this package:\n//   * Board: the nine men's morris board — three concentric squares\n//     joined at the side midpoints, NO diagonals — 24 points, 32\n//     lines (edges), 16 rows of three (\"jare\" lines). Points are\n//     numbered ring * 8 + pos, ring 0 = outer square, 1 = middle,\n//     2 = inner; pos 0 = top-left corner, 1 = top midpoint,\n//     2 = top-right corner, 3 = right midpoint, 4 = bottom-right\n//     corner, 5 = bottom midpoint, 6 = bottom-left corner,\n//     7 = left midpoint. Edges: the 8 sides of each square ring\n//     (24) plus the 4 radial spokes through the midpoints, 2 edges\n//     each (8). There is no centre point.\n//   * Each player has 12 stones. Seat 0 places first. Placing phase:\n//     players alternate placing one stone on any empty point. A row\n//     of three of your stones is a \"jare\". During placing, NO stone\n//     is ever removed; it is only noted who formed the FIRST jare.\n//   * Opening: when all 24 stones are placed the board is full, so\n//     before anyone can slide, EACH player removes one opposing\n//     stone, from anywhere — stones in a jare are NOT protected\n//     (unlike morris). The player who formed the first jare removes\n//     first, then the other player, then the first-jare player makes\n//     the first slide. If no jare was formed during placing, the\n//     second player (seat 1) removes first, then seat 0, then seat 1\n//     slides first. (Wikipedia conditions the removals on a jare\n//     having been formed, but with a full board and no removal no\n//     slide would ever be possible, so both removals always happen;\n//     this matches the traditional-game app's description: \"Each\n//     side removes one enemy pebble\".)\n//   * Movement phase: slide one of your stones along a line to an\n//     adjacent empty point (no \"flying\"). If the slide forms a jare,\n//     you then remove any one opposing stone (again, no protection,\n//     and re-forming a jare that was broken counts again).\n//   * Blocked player (Wikipedia): if at any time a player has no\n//     legal slide, that is NOT a loss. Their opponent must instead\n//     make a \"freeing\" slide: a slide after which the blocked player\n//     has a legal slide. A freeing slide never earns a removal, even\n//     if it forms a jare. If the opponent has no freeing slide at\n//     all, the game is a draw (documented safety rule for a position\n//     the sources do not cover).\n//   * Winning: you win the moment a removal leaves your opponent\n//     with only two stones (three are needed to form a jare).\n//   * Safety cap: if 400 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed (empty board), so newMatch needs no\n// randomness and never calls ctx.random().\n\nconst EMPTY = 0;\nconst STONE = [1, 2]; // board value per seat\nconst TOTAL_STONES = 12;\nconst MOVE_CAP = 400;\n\n// Adjacency: ring neighbours for every point, plus the two spoke\n// neighbours for the side midpoints (pos 1, 3, 5, 7).\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 24; p++) {\n    const ring = Math.floor(p / 8), pos = p % 8;\n    const list = [ring * 8 + ((pos + 1) % 8), ring * 8 + ((pos + 7) % 8)];\n    if (pos % 2 === 1) {\n      if (ring > 0) list.push((ring - 1) * 8 + pos);\n      if (ring < 2) list.push((ring + 1) * 8 + pos);\n    }\n    list.sort((a, b) => a - b);\n    adj.push(list);\n  }\n  return adj;\n})();\n// The 16 jare lines: four sides of each square ring, plus the four\n// spokes (outer, middle and inner midpoint of one side).\nconst MILLS = (() => {\n  const lines = [];\n  for (let ring = 0; ring < 3; ring++) {\n    const b = ring * 8;\n    lines.push([b, b + 1, b + 2], [b + 2, b + 3, b + 4],\n               [b + 4, b + 5, b + 6], [b + 6, b + 7, b]);\n  }\n  for (const pos of [1, 3, 5, 7]) lines.push([pos, 8 + pos, 16 + pos]);\n  return lines;\n})();\nconst MILLS_OF = (() => {\n  const out = [];\n  for (let p = 0; p < 24; p++) out.push([]);\n  MILLS.forEach((line, i) => { for (const p of line) out[p].push(i); });\n  return out;\n})();\n\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    phase: state.phase,\n    step: state.step,\n    placed: state.placed.slice(),\n    first_jare: state.first_jare,\n    lead: state.lead,\n    open_removals: state.open_removals,\n    to_move: state.to_move,\n    freeing: state.freeing,\n    last_slide: state.last_slide.map((s) => (s ? { from: s.from, to: s.to } : null)),\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction countStones(board, seat) {\n  let n = 0;\n  for (const v of board) if (v === STONE[seat]) n++;\n  return n;\n}\nfunction hasJare(board, seat) {\n  for (const line of MILLS) {\n    if (board[line[0]] === STONE[seat] && board[line[1]] === STONE[seat]\n      && board[line[2]] === STONE[seat]) return true;\n  }\n  return false;\n}\nfunction formsJareAt(board, seat, point) {\n  for (const i of MILLS_OF[point]) {\n    const line = MILLS[i];\n    if (board[line[0]] === STONE[seat] && board[line[1]] === STONE[seat]\n      && board[line[2]] === STONE[seat]) return true;\n  }\n  return false;\n}\n// Raw slides of a seat on a bare board (no freeing filter).\nfunction slidesOnBoard(board, seat) {\n  const moves = [];\n  for (let from = 0; from < 24; from++) {\n    if (board[from] !== STONE[seat]) continue;\n    for (const to of ADJ[from]) {\n      if (board[to] === EMPTY) moves.push({ from: from, to: to });\n    }\n  }\n  return moves;\n}\n// A freeing slide for the blocked opponent: after the slide, the\n// opponent has at least one legal slide.\nfunction isFreeingSlide(state, seat, move) {\n  const board = state.board.slice();\n  board[move.from] = EMPTY;\n  board[move.to] = STONE[seat];\n  return slidesOnBoard(board, 1 - seat).length > 0;\n}\n// All legal moves for the player to move in the state's current\n// step, in a fixed order (points ascending, then from, then to).\nfunction legalMoves(state) {\n  const seat = state.to_move;\n  const moves = [];\n  if (state.phase === \"place\") {\n    for (let p = 0; p < 24; p++) if (state.board[p] === EMPTY) moves.push({ to: p });\n    return moves;\n  }\n  if (state.step === \"take\") {\n    const enemy = STONE[1 - seat];\n    for (let p = 0; p < 24; p++) if (state.board[p] === enemy) moves.push({ take: p });\n    return moves;\n  }\n  const slides = slidesOnBoard(state.board, seat);\n  if (state.freeing) return slides.filter((mv) => isFreeingSlide(state, seat, mv));\n  return slides;\n}\n// The player to slide has no legal slide: the opponent must free\n// them, or the game is a draw if no freeing slide exists.\nfunction resolveStart(next) {\n  if (slidesOnBoard(next.board, next.to_move).length > 0) return;\n  const blocked = next.to_move;\n  const other = 1 - blocked;\n  const canFree = slidesOnBoard(next.board, other)\n    .some((mv) => isFreeingSlide(next, other, mv));\n  if (!canFree) {\n    next.draw = true;\n    next.phase = \"over\";\n    return;\n  }\n  next.freeing = true;\n  next.to_move = other;\n}\n// Apply a move (assumed legal) to a fresh copy of the state.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  next.last_action = {seat, ...move};\n  const isPlace = move.to !== undefined && move.from === undefined;\n  const isTake = move.take !== undefined;\n  if (isPlace) {\n    next.board[move.to] = STONE[seat];\n    next.placed[seat] += 1;\n    if (next.first_jare === null && hasJare(next.board, seat)) {\n      next.first_jare = seat;\n    }\n    if (next.placed[0] + next.placed[1] === 2 * TOTAL_STONES) {\n      next.phase = \"open\";\n      next.step = \"take\";\n      next.lead = next.first_jare !== null ? next.first_jare : 1;\n      next.to_move = next.lead;\n    } else {\n      next.to_move = 1 - seat;\n    }\n    return next;\n  }\n  if (isTake) {\n    next.board[move.take] = EMPTY;\n    if (next.phase === \"open\") {\n      next.open_removals += 1;\n      if (next.open_removals >= 2) {\n        next.phase = \"move\";\n        next.step = \"act\";\n        next.to_move = next.lead;\n        resolveStart(next);\n      } else {\n        next.to_move = 1 - seat;\n      }\n      return next;\n    }\n    // Movement-phase removal after a jare.\n    if (countStones(next.board, 1 - seat) <= 2) {\n      next.winner = seat;\n      next.phase = \"over\";\n      return next;\n    }\n    if (next.moves >= MOVE_CAP) {\n      next.draw = true;\n      next.phase = \"over\";\n      return next;\n    }\n    next.step = \"act\";\n    next.to_move = 1 - seat;\n    resolveStart(next);\n    return next;\n  }\n  // A slide.\n  next.board[move.from] = EMPTY;\n  next.board[move.to] = STONE[seat];\n  next.last_slide[seat] = { from: move.from, to: move.to };\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    next.phase = \"over\";\n    return next;\n  }\n  if (next.freeing) {\n    next.freeing = false;\n    next.to_move = 1 - seat; // the freed player, guaranteed a slide\n    return next;\n  }\n  if (formsJareAt(next.board, seat, move.to)) {\n    next.step = \"take\";\n    next.to_move = seat;\n    return next;\n  }\n  next.step = \"act\";\n  next.to_move = 1 - seat;\n  resolveStart(next);\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value <= 23;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < 24; i++) board.push(EMPTY);\n    const state = {\n      board: board,\n      phase: \"place\",\n      step: \"act\",\n      placed: [0, 0],\n      first_jare: null,\n      lead: null,\n      open_removals: 0,\n      to_move: 0,\n      freeing: false,\n      last_slide: [null, null],\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place, a slide or a removal\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isSlide = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    const isTake = keys.length === 1 && keys[0] === \"take\";\n    if (!isPlace && !isSlide && !isTake) {\n      throw new InvalidMove(\"send a place, a slide or a removal\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    const takePending = state.step === \"take\";\n    if (isPlace) {\n      if (takePending) throw new InvalidMove(\"you must remove an opposing piece\");\n      if (state.phase !== \"place\") {\n        throw new InvalidMove(\"you cannot place a piece now\");\n      }\n      if (!isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n    } else if (isTake) {\n      if (!takePending) {\n        throw new InvalidMove(\"you cannot remove a piece now\");\n      }\n      if (!isPoint(move.take)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (state.board[move.take] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.take] === STONE[seat]) {\n        throw new InvalidMove(\"you cannot remove your own piece\");\n      }\n    } else {\n      // A slide.\n      if (takePending) throw new InvalidMove(\"you must remove an opposing piece\");\n      if (state.phase === \"place\") {\n        throw new InvalidMove(\"pieces cannot move until all are placed\");\n      }\n      if (!isPoint(move.from) || !isPoint(move.to)) {\n        throw new InvalidMove(\"that point is not on the board\");\n      }\n      if (state.board[move.from] === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (state.board[move.from] !== STONE[seat]) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (state.board[move.to] !== EMPTY) {\n        throw new InvalidMove(\"that point is not empty\");\n      }\n      if (!ADJ[move.from].includes(move.to)) {\n        throw new InvalidMove(\"those points are not joined by a line\");\n      }\n      if (state.freeing && !isFreeingSlide(state, seat, move)) {\n        throw new InvalidMove(\"you must open a point for your opponent\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state);\n    if (legal.length <= 1) return legal[0];\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const score = scoreMove(state, seat, move);\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  }};\n\n// How many of the seat's stones on this line, and is the line's\n// remaining point empty (a live two-in-a-row threat)?\nfunction lineInfo(board, seat, line) {\n  let mine = 0, enemy = 0, emptyAt = -1;\n  for (const p of line) {\n    if (board[p] === STONE[seat]) mine++;\n    else if (board[p] === EMPTY) emptyAt = p;\n    else enemy++;\n  }\n  return { mine: mine, enemy: enemy, emptyAt: emptyAt };\n}\nfunction scoreMove(state, seat, move) {\n  const enemy = 1 - seat;\n  if (move.take !== undefined) {\n    // Remove the most valuable opposing stone: one in a jare first,\n    // then one building toward a jare, then the most mobile one.\n    let score = move.take; // deterministic tiny tie-break\n    for (const i of MILLS_OF[move.take]) {\n      const info = lineInfo(state.board, enemy, MILLS[i]);\n      if (info.mine === 3) score += 1000;\n      else if (info.mine === 2 && info.emptyAt >= 0) score += 300;\n      else if (info.mine === 2) score += 40;\n    }\n    score += ADJ[move.take].filter((p) => state.board[p] === EMPTY).length * 6;\n    return score;\n  }\n  if (move.to !== undefined && move.from === undefined) {\n    // A placement: complete a jare, block an enemy jare, build.\n    let score = move.to;\n    for (const i of MILLS_OF[move.to]) {\n      const mine = lineInfo(state.board, seat, MILLS[i]);\n      if (mine.mine === 2 && mine.emptyAt === move.to) score += 1000;\n      const theirs = lineInfo(state.board, enemy, MILLS[i]);\n      if (theirs.mine === 2 && theirs.emptyAt === move.to) score += 700;\n      if (mine.mine === 1 && mine.enemy === 0) score += 90;\n    }\n    score += ADJ[move.to].length * 4;\n    return score;\n  }\n  // A slide: simulate, then judge the resulting position.\n  const board = state.board.slice();\n  board[move.from] = EMPTY;\n  board[move.to] = STONE[seat];\n  let score = move.to;\n  if (!state.freeing && formsJareAt(board, seat, move.to)) score += 1000;\n  for (const i of MILLS_OF[move.to]) {\n    const mine = lineInfo(board, seat, MILLS[i]);\n    if (mine.mine === 2 && mine.enemy === 0) score += 110;\n    const before = lineInfo(state.board, enemy, MILLS[i]);\n    if (before.mine === 2 && before.emptyAt === move.to) score += 600;\n  }\n  // Do not hand the opponent an immediate jare, and squeeze the\n  // opponent's mobility so positions keep making progress.\n  const enemySlides = slidesOnBoard(board, enemy);\n  for (const es of enemySlides) {\n    const b2 = board.slice();\n    b2[es.from] = EMPTY;\n    b2[es.to] = STONE[enemy];\n    if (formsJareAt(b2, enemy, es.to)) { score -= 350; break; }\n  }\n  score -= enemySlides.length * 2;\n  // Discourage shuttling straight back, and value mobility.\n  const last = state.last_slide[seat];\n  if (last && last.from === move.to && last.to === move.from) score -= 140;\n  score += slidesOnBoard(board, seat).length * 3;\n  return score;\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  \n  \n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "es": {
       "display_name": "Shax",
@@ -4488,7 +4015,7 @@
       "shax_second_opens": "No jare during setup · Second player opens",
       "shax_stone_on": "{name}’s stone at {to}"
     },
-    "ui_code": "const BOARD = {\"points\": [[0, 0], [3, 0], [6, 0], [6, 3], [6, 6], [3, 6], [0, 6], [0, 3], [1, 1], [3, 1], [5, 1], [5, 3], [5, 5], [3, 5], [1, 5], [1, 3], [2, 2], [3, 2], [4, 2], [4, 3], [4, 4], [3, 4], [2, 4], [2, 3]], \"links\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [1, 9], [3, 11], [5, 13], [7, 15], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15], [15, 8], [9, 17], [11, 19], [13, 21], [15, 23], [16, 17], [17, 18], [18, 19], [19, 20], [20, 21], [21, 22], [22, 23], [23, 16]], \"x\": 16, \"y\": 104, \"margin\": 36, \"unit\": 65};\nconst WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_label\": \"Board\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"draw\": \"The game is a draw.\", \"empty_point\": \"Empty point {point}\", \"enemy_stone\": \"Opposing stone on {point}\", \"first_jare\": \"First jare: {name}\", \"freeing_hint\": \"Your opponent has no move. Slide one of your stones to open a point for them.\", \"morris_clear\": \"Clear selection\", \"morris_free\": \"Make a move that frees your opponent\", \"morris_from\": \"Select the stone on {square}\", \"morris_move_prompt\": \"Choose a highlighted destination\", \"morris_place\": \"Place on {square}\", \"morris_reserve\": \"{name} · {n} in reserve\", \"morris_take\": \"Capture the stone on {square}\", \"morris_take_prompt\": \"Choose a highlighted opposing stone to capture\", \"morris_to\": \"Move to {square}\", \"move_to_point\": \"Move to {point}\", \"moves_count\": \"Move {count}\", \"no_jare\": \"No jare was formed while placing\", \"over\": \"The match is over.\", \"phase_moving\": \"Movement phase\", \"phase_opening\": \"Opening removals\", \"phase_placing\": \"Placing phase\", \"place_hint\": \"Choose an empty point for your stone.\", \"place_on_point\": \"Place a stone on {point}\", \"player_stones\": \"{name} · {count} stones\", \"remove_stone\": \"Remove the stone on {point}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"select_piece\": \"Select one of your stones.\", \"select_target\": \"Choose a highlighted point.\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_pieces_cannot_move_until_all_are_placed\": \"pieces cannot move until all are placed\", \"server_send_a_place_a_slide_or_a_removal\": \"send a place, a slide or a removal\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_you_cannot_place_a_piece_now\": \"you cannot place a piece now\", \"server_you_cannot_remove_a_piece_now\": \"you cannot remove a piece now\", \"server_you_cannot_remove_your_own_piece\": \"you cannot remove your own piece\", \"server_you_must_open_a_point_for_your_opponent\": \"you must open a point for your opponent\", \"server_you_must_remove_an_opposing_piece\": \"you must remove an opposing piece\", \"spectating\": \"You are spectating.\", \"stone_on_point\": \"Stone on {point}\", \"take_hint\": \"Choose an opposing stone to remove.\", \"title\": \"Shax\", \"to_place\": \"{name} still has {count} stones to place\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\", \"your_stone\": \"Your stone on {point}\", \"shax_turn\": \"{name} to play\", \"shax_freeing\": \"Open a slide for your opponent\", \"shax_jare_capture\": \"Jare · Remove one stone\", \"shax_select\": \"Choose a highlighted stone to slide.\", \"shax_two_left\": \"The other side has two stones left.\", \"shax_move_limit\": \"The 400-action limit was reached.\", \"shax_stalemate\": \"No slide can unblock the other side.\", \"shax_reserve\": \"{n} left to place\", \"shax_on_board\": \"{n} on the board\", \"shax_removed\": \"{name} removed the stone at {to}\", \"shax_slid\": \"{name} slid {from} → {to}\", \"shax_placed\": \"{name} placed at {to}\", \"shax_second_opens\": \"No jare during setup · Second player opens\", \"shax_stone_on\": \"{name}’s stone at {to}\"};\n\nfunction gameUIName(player, index) {\n  return Array.from(player?.name || String(index + 1)).slice(0, 12).join('');\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, word) => String(values[word]));\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, copy, x, y, font_size, color = '#f5ead3') =>\n      scene.labels.push({id, text: copy, x, y, font_size, color});\n    if (!view?.board) {\n      label('waiting', t('waiting_platform'), 18, 25, 23);\n      return {scene};\n    }\n\n    const over = state.status === 'over' || view.phase === 'over';\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.to_move;\n    const options = active ? view.options : [];\n    const slides = options.filter(move => move.from !== undefined);\n    const sources = new Set(slides.map(move => move.from));\n    const key = view.moves + ':' + view.to_move;\n    let origin = active && previous?.key === key && sources.has(previous.origin) ? previous.origin : null;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap?.startsWith('from_')) {\n      const point = Number(tap.slice(5));\n      if (sources.has(point)) origin = origin === point ? null : point;\n    }\n\n    const at = point => {\n      const [x, y] = BOARD.points[point];\n      return {x: BOARD.margin + x * BOARD.unit, y: BOARD.margin + y * BOARD.unit};\n    };\n    const coord = point => {\n      const [x, y] = BOARD.points[point];\n      return String.fromCharCode(65 + x) + (y + 1);\n    };\n    const names = [0, 1].map(seat => gameUIName(state.players[seat], seat));\n    const colors = ['#f3d498', '#a9e1d3'];\n    const piece = (id, type, point, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position: at(point), actions: [], ...extra});\n    const addTarget = (id, point, copy, color) => scene.targets.push({\n      id, board: 'board', position: at(point), aria_label: t(copy, {square: coord(point)}), color,\n      hit_area: {x: -32, y: -32, width: 64, height: 64}\n    });\n\n    const phase = view.phase === 'place' ? 'phase_placing' :\n      view.phase === 'open' ? 'phase_opening' : view.freeing ? 'shax_freeing' :\n      view.step === 'take' ? 'shax_jare_capture' : 'phase_moving';\n    const title = Number.isInteger(view.winner) ? t('board_wins', {name: names[view.winner]}) :\n      view.draw ? t('board_draw') : over ? t('over') :\n      state.replay ? t('replay', state.replay) : t('shax_turn', {name: names[view.to_move]});\n    const headingColor = over || state.replay ? '#f5ead3' : colors[view.to_move];\n    label('turn', title, 18, 12, 27, headingColor);\n    const prompt = view.phase === 'place' ? 'place_hint' :\n      view.step === 'take' ? 'take_hint' : origin === null ? 'shax_select' : 'select_target';\n    const result = view.winner !== null ? 'shax_two_left' :\n      view.draw ? view.moves >= 400 ? 'shax_move_limit' : 'shax_stalemate' : null;\n    const status = over ? result && t(result) : t(phase);\n    if (status) label('phase', status, 18, 47, 21);\n    if (active) label('action', t(prompt), 18, 77, 19);\n\n    const counts = [0, 0];\n    view.board.forEach(value => { if (value) counts[value - 1]++; });\n    names.forEach((name, seat) => {\n      const x = 18 + seat * 238;\n      label('seat_' + seat, (seat ? '×  ' : '●  ') + name, x, 569, 22, colors[seat]);\n      label('stones_' + seat, view.phase === 'place' ? t('shax_reserve', {n: 12 - view.placed[seat]}) :\n        t('shax_on_board', {n: counts[seat]}), x, 597, 19, colors[seat]);\n    });\n    const last = view.last_action;\n    if (last) {\n      const name = names[last.seat];\n      const feedback = last.take !== undefined ? t('shax_removed', {name, to: coord(last.take)}) :\n        last.from !== undefined ? t('shax_slid', {name, from: coord(last.from), to: coord(last.to)}) :\n        t('shax_placed', {name, to: coord(last.to)});\n      label('last', feedback, 18, 629, 19, '#dce9e5');\n    }\n    if (!over && (view.first_jare !== null || view.phase === 'open')) {\n      label('opening', view.first_jare === null ? t('shax_second_opens') :\n        t('first_jare', {name: names[view.first_jare]}), 18, 656, 18, '#f3d498');\n    }\n\n    BOARD.links.forEach(([from, to], i) => scene.paths.push({\n      id: 'line_' + i,\n      points: [from, to].map(point => {\n        const p = at(point);\n        return {x: p.x + BOARD.x, y: p.y + BOARD.y};\n      }), color: '#aa9980', width: 3\n    }));\n\n    for (const [point, value] of view.board.entries()) {\n      if (value) piece('stone_' + point, value === 1 ? 'first' : 'second', point, {\n        text: value === 1 ? '●' : '×',\n        aria_label: t('shax_stone_on', {name: names[value - 1], to: coord(point)})\n      });\n      else piece('mark_' + point, 'mark', point);\n      if (point === last?.to || point === last?.take) piece('last_' + point, 'last', point);\n      if (point === origin) piece('focus_' + point, 'selected', point);\n      if (sources.has(point)) addTarget('from_' + point, point, 'morris_from', '#81dcc7');\n    }\n    let move;\n    for (const option of options) {\n      let id;\n      if (option.take !== undefined) {\n        id = 'take_' + option.take;\n        addTarget(id, option.take, 'morris_take', '#f8a88d');\n      } else if (option.from === undefined) {\n        id = 'place_' + option.to;\n        addTarget(id, option.to, 'morris_place', '#f3d498');\n      } else if (option.from === origin) {\n        id = 'to_' + option.to;\n        addTarget(id, option.to, 'morris_to', '#f3d498');\n      }\n      if (id && tap === id) move = option;\n    }\n    return {scene, local_state: {key, origin: move ? null : origin}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const BOARD = {\"points\": [[0, 0], [3, 0], [6, 0], [6, 3], [6, 6], [3, 6], [0, 6], [0, 3], [1, 1], [3, 1], [5, 1], [5, 3], [5, 5], [3, 5], [1, 5], [1, 3], [2, 2], [3, 2], [4, 2], [4, 3], [4, 4], [3, 4], [2, 4], [2, 3]], \"links\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [1, 9], [3, 11], [5, 13], [7, 15], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15], [15, 8], [9, 17], [11, 19], [13, 21], [15, 23], [16, 17], [17, 18], [18, 19], [19, 20], [20, 21], [21, 22], [22, 23], [23, 16]], \"x\": 16, \"y\": 104, \"margin\": 36, \"unit\": 65};\nconst WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_label\": \"Board\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"draw\": \"The game is a draw.\", \"empty_point\": \"Empty point {point}\", \"enemy_stone\": \"Opposing stone on {point}\", \"first_jare\": \"First jare: {name}\", \"freeing_hint\": \"Your opponent has no move. Slide one of your stones to open a point for them.\", \"morris_clear\": \"Clear selection\", \"morris_free\": \"Make a move that frees your opponent\", \"morris_from\": \"Select the stone on {square}\", \"morris_move_prompt\": \"Choose a highlighted destination\", \"morris_place\": \"Place on {square}\", \"morris_reserve\": \"{name} · {n} in reserve\", \"morris_take\": \"Capture the stone on {square}\", \"morris_take_prompt\": \"Choose a highlighted opposing stone to capture\", \"morris_to\": \"Move to {square}\", \"move_to_point\": \"Move to {point}\", \"moves_count\": \"Move {count}\", \"no_jare\": \"No jare was formed while placing\", \"over\": \"The match is over.\", \"phase_moving\": \"Movement phase\", \"phase_opening\": \"Opening removals\", \"phase_placing\": \"Placing phase\", \"place_hint\": \"Choose an empty point for your stone.\", \"place_on_point\": \"Place a stone on {point}\", \"player_stones\": \"{name} · {count} stones\", \"remove_stone\": \"Remove the stone on {point}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"select_piece\": \"Select one of your stones.\", \"select_target\": \"Choose a highlighted point.\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_pieces_cannot_move_until_all_are_placed\": \"pieces cannot move until all are placed\", \"server_send_a_place_a_slide_or_a_removal\": \"send a place, a slide or a removal\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_you_cannot_place_a_piece_now\": \"you cannot place a piece now\", \"server_you_cannot_remove_a_piece_now\": \"you cannot remove a piece now\", \"server_you_cannot_remove_your_own_piece\": \"you cannot remove your own piece\", \"server_you_must_open_a_point_for_your_opponent\": \"you must open a point for your opponent\", \"server_you_must_remove_an_opposing_piece\": \"you must remove an opposing piece\", \"spectating\": \"You are spectating.\", \"stone_on_point\": \"Stone on {point}\", \"take_hint\": \"Choose an opposing stone to remove.\", \"title\": \"Shax\", \"to_place\": \"{name} still has {count} stones to place\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\", \"your_stone\": \"Your stone on {point}\", \"shax_turn\": \"{name} to play\", \"shax_freeing\": \"Open a slide for your opponent\", \"shax_jare_capture\": \"Jare · Remove one stone\", \"shax_select\": \"Choose a highlighted stone to slide.\", \"shax_two_left\": \"The other side has two stones left.\", \"shax_move_limit\": \"The 400-action limit was reached.\", \"shax_stalemate\": \"No slide can unblock the other side.\", \"shax_reserve\": \"{n} left to place\", \"shax_on_board\": \"{n} on the board\", \"shax_removed\": \"{name} removed the stone at {to}\", \"shax_slid\": \"{name} slid {from} → {to}\", \"shax_placed\": \"{name} placed at {to}\", \"shax_second_opens\": \"No jare during setup · Second player opens\", \"shax_stone_on\": \"{name}’s stone at {to}\"};\n\nfunction gameUIName(player, index) {\n  return Array.from(player?.name || String(index + 1)).slice(0, 12).join('');\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, word) => String(values[word]));\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, copy, x, y, font_size, color = '#f5ead3') =>\n      scene.labels.push({id, text: copy, x, y, font_size, color});\n    if (!view?.board) {\n      label('waiting', t('waiting_platform'), 18, 25, 23);\n      return {scene};\n    }\n\n    const over = state.status === 'over' || view.phase === 'over';\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.to_move;\n    const options = active ? view.options : [];\n    const slides = options.filter(move => move.from !== undefined);\n    const sources = new Set(slides.map(move => move.from));\n    const key = view.moves + ':' + view.to_move;\n    let origin = active && previous?.key === key && sources.has(previous.origin) ? previous.origin : null;\n    const tap = event?.type === 'tap' ? event.id : null;\n    if (tap?.startsWith('from_')) {\n      const point = Number(tap.slice(5));\n      if (sources.has(point)) origin = origin === point ? null : point;\n    }\n\n    const at = point => {\n      const [x, y] = BOARD.points[point];\n      return {x: BOARD.margin + x * BOARD.unit, y: BOARD.margin + y * BOARD.unit};\n    };\n    const coord = point => {\n      const [x, y] = BOARD.points[point];\n      return String.fromCharCode(65 + x) + (y + 1);\n    };\n    const names = [0, 1].map(seat => gameUIName(state.players[seat], seat));\n    const colors = ['#f3d498', '#a9e1d3'];\n    const piece = (id, type, point, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position: at(point), actions: [], ...extra});\n    const addTarget = (id, point, copy, color) => scene.targets.push({\n      id, board: 'board', position: at(point), aria_label: t(copy, {square: coord(point)}), color,\n      hit_area: {x: -32, y: -32, width: 64, height: 64}\n    });\n\n    const phase = view.phase === 'place' ? 'phase_placing' :\n      view.phase === 'open' ? 'phase_opening' : view.freeing ? 'shax_freeing' :\n      view.step === 'take' ? 'shax_jare_capture' : 'phase_moving';\n    const title = Number.isInteger(view.winner) ? t('board_wins', {name: names[view.winner]}) :\n      view.draw ? t('board_draw') : over ? t('over') :\n      state.replay ? t('replay', state.replay) : t('shax_turn', {name: names[view.to_move]});\n    const headingColor = over || state.replay ? '#f5ead3' : colors[view.to_move];\n    label('turn', title, 18, 12, 27, headingColor);\n    const prompt = view.phase === 'place' ? 'place_hint' :\n      view.step === 'take' ? 'take_hint' : origin === null ? 'shax_select' : 'select_target';\n    const result = view.winner !== null ? 'shax_two_left' :\n      view.draw ? view.moves >= 400 ? 'shax_move_limit' : 'shax_stalemate' : null;\n    const status = over ? result && t(result) : t(phase);\n    if (status) label('phase', status, 18, 47, 21);\n    if (active) label('action', t(prompt), 18, 77, 19);\n\n    const counts = [0, 0];\n    view.board.forEach(value => { if (value) counts[value - 1]++; });\n    names.forEach((name, seat) => {\n      const x = 18 + seat * 238;\n      label('seat_' + seat, (seat ? '×  ' : '●  ') + name, x, 569, 22, colors[seat]);\n      label('stones_' + seat, view.phase === 'place' ? t('shax_reserve', {n: 12 - view.placed[seat]}) :\n        t('shax_on_board', {n: counts[seat]}), x, 597, 19, colors[seat]);\n    });\n    const last = view.last_action;\n    if (last) {\n      const name = names[last.seat];\n      const feedback = last.take !== undefined ? t('shax_removed', {name, to: coord(last.take)}) :\n        last.from !== undefined ? t('shax_slid', {name, from: coord(last.from), to: coord(last.to)}) :\n        t('shax_placed', {name, to: coord(last.to)});\n      label('last', feedback, 18, 629, 19, '#dce9e5');\n    }\n    if (!over && (view.first_jare !== null || view.phase === 'open')) {\n      label('opening', view.first_jare === null ? t('shax_second_opens') :\n        t('first_jare', {name: names[view.first_jare]}), 18, 656, 18, '#f3d498');\n    }\n\n    BOARD.links.forEach(([from, to], i) => scene.paths.push({\n      id: 'line_' + i,\n      points: [from, to].map(point => {\n        const p = at(point);\n        return {x: p.x + BOARD.x, y: p.y + BOARD.y};\n      }), color: '#aa9980', width: 3\n    }));\n\n    for (const [point, value] of view.board.entries()) {\n      if (value) piece('stone_' + point, value === 1 ? 'first' : 'second', point, {\n        text: value === 1 ? '●' : '×',\n        aria_label: t('shax_stone_on', {name: names[value - 1], to: coord(point)})\n      });\n      else piece('mark_' + point, 'mark', point);\n      if (point === last?.to || point === last?.take) piece('last_' + point, 'last', point);\n      if (point === origin) piece('focus_' + point, 'selected', point);\n      if (sources.has(point)) addTarget('from_' + point, point, 'morris_from', '#81dcc7');\n    }\n    let move;\n    for (const option of options) {\n      let id;\n      if (option.take !== undefined) {\n        id = 'take_' + option.take;\n        addTarget(id, option.take, 'morris_take', '#f8a88d');\n      } else if (option.from === undefined) {\n        id = 'place_' + option.to;\n        addTarget(id, option.to, 'morris_place', '#f3d498');\n      } else if (option.from === origin) {\n        id = 'to_' + option.to;\n        addTarget(id, option.to, 'morris_to', '#f3d498');\n      }\n      if (id && tap === id) move = option;\n    }\n    return {scene, local_state: {key, origin: move ? null : origin}, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const EMPTY=0;const STONE=[1,2];const TOTAL_STONES=12;const MOVE_CAP=400;const ADJ=(()=>{const adj=[];for(let p=0;p<24;p++){const ring=Math.floor(p/8),pos=p%8;const list=[ring*8+(pos+1)%8,ring*8+(pos+7)%8];if(pos%2===1){if(ring>0)list.push((ring-1)*8+pos);if(ring<2)list.push((ring+1)*8+pos)}list.sort((a,b)=>a-b);adj.push(list)}return adj})();const MILLS=(()=>{const lines=[];for(let ring=0;ring<3;ring++){const b=ring*8;lines.push([b,b+1,b+2],[b+2,b+3,b+4],[b+4,b+5,b+6],[b+6,b+7,b])}for(const pos of[1,3,5,7])lines.push([pos,8+pos,16+pos]);return lines})();const MILLS_OF=(()=>{const out=[];for(let p=0;p<24;p++)out.push([]);MILLS.forEach((line,i)=>{for(const p of line)out[p].push(i)});return out})();function cloneState(state){return{board:state.board.slice(),phase:state.phase,step:state.step,placed:state.placed.slice(),first_jare:state.first_jare,lead:state.lead,open_removals:state.open_removals,to_move:state.to_move,freeing:state.freeing,last_slide:state.last_slide.map(s=>s?{from:s.from,to:s.to}:null),winner:state.winner,draw:state.draw,moves:state.moves}}function countStones(board,seat){let n=0;for(const v of board)if(v===STONE[seat])n++;return n}function hasJare(board,seat){for(const line of MILLS){if(board[line[0]]===STONE[seat]&&board[line[1]]===STONE[seat]&&board[line[2]]===STONE[seat])return true}return false}function formsJareAt(board,seat,point){for(const i of MILLS_OF[point]){const line=MILLS[i];if(board[line[0]]===STONE[seat]&&board[line[1]]===STONE[seat]&&board[line[2]]===STONE[seat])return true}return false}function slidesOnBoard(board,seat){const moves=[];for(let from=0;from<24;from++){if(board[from]!==STONE[seat])continue;for(const to of ADJ[from]){if(board[to]===EMPTY)moves.push({from,to})}}return moves}function isFreeingSlide(state,seat,move){const board=state.board.slice();board[move.from]=EMPTY;board[move.to]=STONE[seat];return slidesOnBoard(board,1-seat).length>0}function legalMoves(state){const seat=state.to_move;const moves=[];if(state.phase===\"place\"){for(let p=0;p<24;p++)if(state.board[p]===EMPTY)moves.push({to:p});return moves}if(state.step===\"take\"){const enemy=STONE[1-seat];for(let p=0;p<24;p++)if(state.board[p]===enemy)moves.push({take:p});return moves}const slides=slidesOnBoard(state.board,seat);if(state.freeing)return slides.filter(mv=>isFreeingSlide(state,seat,mv));return slides}function resolveStart(next){if(slidesOnBoard(next.board,next.to_move).length>0)return;const blocked=next.to_move;const other=1-blocked;const canFree=slidesOnBoard(next.board,other).some(mv=>isFreeingSlide(next,other,mv));if(!canFree){next.draw=true;next.phase=\"over\";return}next.freeing=true;next.to_move=other}function applyUnchecked(state,seat,move){const next=cloneState(state);next.moves+=1;next.last_action={seat,...move};const isPlace=move.to!==void 0&&move.from===void 0;const isTake=move.take!==void 0;if(isPlace){next.board[move.to]=STONE[seat];next.placed[seat]+=1;if(next.first_jare===null&&hasJare(next.board,seat)){next.first_jare=seat}if(next.placed[0]+next.placed[1]===2*TOTAL_STONES){next.phase=\"open\";next.step=\"take\";next.lead=next.first_jare!==null?next.first_jare:1;next.to_move=next.lead}else{next.to_move=1-seat}return next}if(isTake){next.board[move.take]=EMPTY;if(next.phase===\"open\"){next.open_removals+=1;if(next.open_removals>=2){next.phase=\"move\";next.step=\"act\";next.to_move=next.lead;resolveStart(next)}else{next.to_move=1-seat}return next}if(countStones(next.board,1-seat)<=2){next.winner=seat;next.phase=\"over\";return next}if(next.moves>=MOVE_CAP){next.draw=true;next.phase=\"over\";return next}next.step=\"act\";next.to_move=1-seat;resolveStart(next);return next}next.board[move.from]=EMPTY;next.board[move.to]=STONE[seat];next.last_slide[seat]={from:move.from,to:move.to};if(next.moves>=MOVE_CAP){next.draw=true;next.phase=\"over\";return next}if(next.freeing){next.freeing=false;next.to_move=1-seat;return next}if(formsJareAt(next.board,seat,move.to)){next.step=\"take\";next.to_move=seat;return next}next.step=\"act\";next.to_move=1-seat;resolveStart(next);return next}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}function isPoint(value){return typeof value===\"number\"&&Number.isInteger(value)&&value>=0&&value<=23}const game={viewFor(state,playerId,ctx){return{board:state.board.slice(),phase:state.phase,step:state.step,placed:state.placed.slice(),first_jare:state.first_jare,lead:state.lead,open_removals:state.open_removals,to_move:state.to_move,freeing:state.freeing,winner:state.winner,draw:state.draw,moves:state.moves,...state.last_action?{last_action:state.last_action}:{}}}};function lineInfo(board,seat,line){let mine=0,enemy=0,emptyAt=-1;for(const p of line){if(board[p]===STONE[seat])mine++;else if(board[p]===EMPTY)emptyAt=p;else enemy++}return{mine,enemy,emptyAt}}function scoreMove(state,seat,move){const enemy=1-seat;if(move.take!==void 0){let score2=move.take;for(const i of MILLS_OF[move.take]){const info=lineInfo(state.board,enemy,MILLS[i]);if(info.mine===3)score2+=1e3;else if(info.mine===2&&info.emptyAt>=0)score2+=300;else if(info.mine===2)score2+=40}score2+=ADJ[move.take].filter(p=>state.board[p]===EMPTY).length*6;return score2}if(move.to!==void 0&&move.from===void 0){let score2=move.to;for(const i of MILLS_OF[move.to]){const mine=lineInfo(state.board,seat,MILLS[i]);if(mine.mine===2&&mine.emptyAt===move.to)score2+=1e3;const theirs=lineInfo(state.board,enemy,MILLS[i]);if(theirs.mine===2&&theirs.emptyAt===move.to)score2+=700;if(mine.mine===1&&mine.enemy===0)score2+=90}score2+=ADJ[move.to].length*4;return score2}const board=state.board.slice();board[move.from]=EMPTY;board[move.to]=STONE[seat];let score=move.to;if(!state.freeing&&formsJareAt(board,seat,move.to))score+=1e3;for(const i of MILLS_OF[move.to]){const mine=lineInfo(board,seat,MILLS[i]);if(mine.mine===2&&mine.enemy===0)score+=110;const before=lineInfo(state.board,enemy,MILLS[i]);if(before.mine===2&&before.emptyAt===move.to)score+=600}const enemySlides=slidesOnBoard(board,enemy);for(const es of enemySlides){const b2=board.slice();b2[es.from]=EMPTY;b2[es.to]=STONE[enemy];if(formsJareAt(b2,enemy,es.to)){score-=350;break}}score-=enemySlides.length*2;const last=state.last_slide[seat];if(last&&last.from===move.to&&last.to===move.from)score-=140;score+=slidesOnBoard(board,seat).length*3;return score}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}{const projection=game.viewFor;game.viewFor=function(state,id,ctx){const view=projection.call(this,state,id,ctx);const seat=state.to_move;const active=state.winner==null&&!state.draw&&state.phase!==\"over\"&&id===ctx.players[seat]?.id;return{...view,options:active?legalMoves(state,seat):[]}}}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-shax"
 }

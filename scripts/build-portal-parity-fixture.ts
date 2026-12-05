@@ -1,3 +1,4 @@
+import {usesPublicRulesState} from '../frontends/portal/src/core/public-game-state';
 /** Generate legal, deterministic offline positions; UI drivers make the actual audit moves. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -54,7 +55,7 @@ for(const item of games){
     players:[{player_index:0,id:'local-player-0',kind:'human',user_id:'visitor',active:true,name:'Player 1'},{player_index:1,id:'local-player-1',kind:'computer',user_id:null,active:true,name:'Computer 2'}],
     status:'ongoing',state:null,logicState:null,turn_of_player_indices:[0],move_count:0,created_at:createdAt,localMode:'computer',practiceSeed:seed,moves:[],initialState:null,initialTurn:[0],awaitingHandoff:false,token_pot:0,bet_per_player:0};
   const result=invoke(game,'newMatch',[],match);match.logicState=result.state;match.turn_of_player_indices=result.turn.map((id:string)=>match.players.findIndex((p:any)=>p.id===id));
-  match.state=invoke(game,'viewFor',[match.logicState,'local-player-0'],match);match.initialState=clone(match.state);match.initialTurn=clone(match.turn_of_player_indices);
+  match.state=usesPublicRulesState(game)?clone(match.logicState):invoke(game,'viewFor',[match.logicState,'local-player-0'],match);match.initialState=clone(match.state);match.initialTurn=clone(match.turn_of_player_indices);
   accountData.local[match.id]=match;
 }
 const initialData=clone(accountData),saved:Record<string,string>={'buildplay.shared.v1.visitor':JSON.stringify(accountData)};

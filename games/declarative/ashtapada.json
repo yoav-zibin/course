@@ -86,20 +86,6 @@
         "expected_view_of_mover": {
           "die": 1,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -115,29 +101,13 @@
               -1
             ]
           ],
-          "plies_left": 299,
+          "plies": 1,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "expected_view_of_other": {
           "die": 1,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -153,11 +123,9 @@
               -1
             ]
           ],
-          "plies_left": 299,
+          "plies": 1,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "images": [
           {
@@ -209,20 +177,6 @@
         "view_of_mover": {
           "die": 1,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -238,29 +192,13 @@
               -1
             ]
           ],
-          "plies_left": 300,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "die": 1,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -276,11 +214,9 @@
               -1
             ]
           ],
-          "plies_left": 300,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -334,20 +270,6 @@
         "expected_view_of_mover": {
           "die": 1,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -363,29 +285,13 @@
               -1
             ]
           ],
-          "plies_left": 274,
+          "plies": 26,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "expected_view_of_other": {
           "die": 1,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -401,11 +307,9 @@
               -1
             ]
           ],
-          "plies_left": 274,
+          "plies": 26,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "images": [
           {
@@ -457,20 +361,6 @@
         "view_of_mover": {
           "die": 3,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -486,29 +376,13 @@
               -1
             ]
           ],
-          "plies_left": 275,
+          "plies": 25,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "die": 3,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            },
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -524,11 +398,9 @@
               -1
             ]
           ],
-          "plies_left": 275,
+          "plies": 25,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -584,7 +456,6 @@
         "expected_view_of_mover": {
           "die": 3,
           "draw": false,
-          "options": [],
           "over": true,
           "pieces": [
             [
@@ -600,16 +471,13 @@
               -1
             ]
           ],
-          "plies_left": 209,
+          "plies": 91,
           "seat": 1,
-          "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 0
+          "winner": 0
         },
         "expected_view_of_other": {
           "die": 3,
           "draw": false,
-          "options": [],
           "over": true,
           "pieces": [
             [
@@ -625,11 +493,9 @@
               -1
             ]
           ],
-          "plies_left": 209,
+          "plies": 91,
           "seat": 1,
-          "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 1
+          "winner": 0
         },
         "images": [
           {
@@ -681,11 +547,6 @@
         "view_of_mover": {
           "die": 3,
           "draw": false,
-          "options": [
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -701,20 +562,13 @@
               -1
             ]
           ],
-          "plies_left": 210,
+          "plies": 90,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "die": 3,
           "draw": false,
-          "options": [
-            {
-              "piece": 3
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -730,11 +584,9 @@
               -1
             ]
           ],
-          "plies_left": 210,
+          "plies": 90,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "expected_outcome": {
           "kind": "win",
@@ -796,7 +648,6 @@
         "expected_view_of_mover": {
           "die": 2,
           "draw": true,
-          "options": [],
           "over": true,
           "pieces": [
             [
@@ -812,16 +663,13 @@
               64
             ]
           ],
-          "plies_left": 0,
+          "plies": 300,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "expected_view_of_other": {
           "die": 2,
           "draw": true,
-          "options": [],
           "over": true,
           "pieces": [
             [
@@ -837,11 +685,9 @@
               64
             ]
           ],
-          "plies_left": 0,
+          "plies": 300,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "images": [
           {
@@ -893,17 +739,6 @@
         "view_of_mover": {
           "die": 2,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -919,26 +754,13 @@
               64
             ]
           ],
-          "plies_left": 1,
+          "plies": 299,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
           "die": 2,
           "draw": false,
-          "options": [
-            {
-              "piece": 0
-            },
-            {
-              "piece": 1
-            },
-            {
-              "piece": 2
-            }
-          ],
           "over": false,
           "pieces": [
             [
@@ -954,11 +776,9 @@
               64
             ]
           ],
-          "plies_left": 1,
+          "plies": 299,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "expected_outcome": {
           "kind": "draw"
@@ -1052,23 +872,6 @@
         "draw": {
           "type": "boolean"
         },
-        "options": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "pass": {
-                "type": "boolean"
-              },
-              "piece": {
-                "maximum": 3,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "type": "object"
-          },
-          "type": "array"
-        },
         "over": {
           "type": "boolean"
         },
@@ -1087,7 +890,7 @@
           "minItems": 2,
           "type": "array"
         },
-        "plies_left": {
+        "plies": {
           "maximum": 300,
           "minimum": 0,
           "type": "integer"
@@ -1105,34 +908,23 @@
             "null"
           ]
         },
-        "winner_name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "your_seat": {
-          "maximum": 9,
-          "minimum": -1,
-          "type": "integer"
+        "random_roll": {
+          "type": "boolean"
         }
       },
       "required": [
         "pieces",
         "seat",
         "die",
-        "your_seat",
         "winner",
-        "winner_name",
         "over",
         "draw",
-        "plies_left",
-        "options"
+        "plies"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst L = 64, K = 4, D = 4, BUDGET = 300;\nconst SAFE = [0, 14, 28, 42];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nfunction throwFor(pieces, seat, plies) {\n  return (hashStr(JSON.stringify([pieces, seat, plies])) % D) + 1;\n}\nfunction startOf(seat) { return seat * (L / 2); }\nfunction phys(seat, prog) { return (startOf(seat) + prog) % L; }\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const out = [];\n  const mine = state.pieces[state.seat];\n  for (let k = 0; k < K; k++) {\n    const p = mine[k];\n    if (p === L) continue;\n    const target = p === -1 ? state.die - 1 : p + state.die;\n    if (target <= L) out.push({ piece: k });\n  }\n  return out.length ? out : [{ pass: true }];\n}\nfunction applyPiece(state, k) {\n  const seat = state.seat;\n  const pieces = state.pieces.map((row) => row.slice());\n  const p = pieces[seat][k];\n  const target = p === -1 ? state.die - 1 : p + state.die;\n  pieces[seat][k] = target;\n  let captured = false;\n  if (target < L) {\n    const sq = phys(seat, target);\n    if (!SAFE.includes(sq)) {\n      const enemy = 1 - seat;\n      for (let j = 0; j < K; j++) {\n        if (pieces[enemy][j] >= 0 && pieces[enemy][j] < L && phys(enemy, pieces[enemy][j]) === sq) {\n          pieces[enemy][j] = -1;\n          captured = true;\n        }\n      }\n    }\n  }\n  return { pieces, captured };\n}\nfunction finishedCount(row) { return row.filter((p) => p === L).length; }\n\nconst game = {\n  newMatch(ctx) {\n    const pieces = [new Array(K).fill(-1), new Array(K).fill(-1)];\n    const state = { pieces, seat: 0, die: 1 + Math.floor(ctx.random() * D), random_roll: true, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const legacy = state.random_roll !== true;\n    const roll = (pieces, nextSeat, plies) => legacy ? throwFor(pieces, nextSeat, plies) : 1 + Math.floor(ctx.random() * D);\n    const variant = legacy ? {} : {random_roll: true};\n    const legal = legalMoves(state);\n    const plies = state.plies + 1;\n    if (move.pass) {\n      if (!legal.some((m) => m.pass)) throw new InvalidMove(\"that move is not allowed\");\n      const nextSeat = state.die === D ? seat : 1 - seat;\n      const next = { ...variant, pieces: state.pieces, seat: nextSeat, die: roll(state.pieces, nextSeat, plies), winner: null, over: false, draw: false, plies };\n      if (plies >= BUDGET) {\n        next.over = true;\n        const f = [finishedCount(state.pieces[0]), finishedCount(state.pieces[1])];\n        if (f[0] === f[1]) { next.draw = true; return { state: next, turn: null, payouts: settle(null, ctx) }; }\n        next.winner = f[0] > f[1] ? 0 : 1;\n        return { state: next, turn: null, payouts: settle(ctx.players[next.winner].id, ctx) };\n      }\n      return { state: next, turn: [ctx.players[nextSeat].id] };\n    }\n    const found = legal.find((m) => !m.pass && m.piece === move.piece);\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const r = applyPiece(state, found.piece);\n    const again = state.die === D || r.captured;\n    const nextSeat = again ? seat : 1 - seat;\n    const next = { ...variant, pieces: r.pieces, seat: nextSeat, die: 0, winner: null, over: false, draw: false, plies };\n    if (finishedCount(r.pieces[seat]) === K) {\n      next.over = true; next.winner = seat; next.die = state.die;\n      return { state: next, turn: null, payouts: settle(playerId, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.die = state.die;\n      const f = [finishedCount(r.pieces[0]), finishedCount(r.pieces[1])];\n      if (f[0] === f[1]) { next.draw = true; return { state: next, turn: null, payouts: settle(null, ctx) }; }\n      next.winner = f[0] > f[1] ? 0 : 1;\n      return { state: next, turn: null, payouts: settle(ctx.players[next.winner].id, ctx) };\n    }\n    next.die = roll(r.pieces, nextSeat, plies);\n    return { state: next, turn: [ctx.players[nextSeat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      if (m.pass) continue;\n      const r = applyPiece(state, m.piece);\n      const mine = r.pieces[state.seat];\n      let score = mine.reduce((a, p) => a + (p === L ? 100 : Math.max(p, 0)), 0);\n      if (r.captured) score += 60;\n      score += hashStr(JSON.stringify(r.pieces) + \"|\" + playerId) % 7;\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      pieces: state.pieces,\n      seat: state.seat,\n      die: state.die,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst L = 64, K = 4, D = 4, BUDGET = 300;\nconst SAFE = [0, 14, 28, 42];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nfunction throwFor(pieces, seat, plies) {\n  return (hashStr(JSON.stringify([pieces, seat, plies])) % D) + 1;\n}\nfunction startOf(seat) { return seat * (L / 2); }\nfunction phys(seat, prog) { return (startOf(seat) + prog) % L; }\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const out = [];\n  const mine = state.pieces[state.seat];\n  for (let k = 0; k < K; k++) {\n    const p = mine[k];\n    if (p === L) continue;\n    const target = p === -1 ? state.die - 1 : p + state.die;\n    if (target <= L) out.push({ piece: k });\n  }\n  return out.length ? out : [{ pass: true }];\n}\nfunction applyPiece(state, k) {\n  const seat = state.seat;\n  const pieces = state.pieces.map((row) => row.slice());\n  const p = pieces[seat][k];\n  const target = p === -1 ? state.die - 1 : p + state.die;\n  pieces[seat][k] = target;\n  let captured = false;\n  if (target < L) {\n    const sq = phys(seat, target);\n    if (!SAFE.includes(sq)) {\n      const enemy = 1 - seat;\n      for (let j = 0; j < K; j++) {\n        if (pieces[enemy][j] >= 0 && pieces[enemy][j] < L && phys(enemy, pieces[enemy][j]) === sq) {\n          pieces[enemy][j] = -1;\n          captured = true;\n        }\n      }\n    }\n  }\n  return { pieces, captured };\n}\nfunction finishedCount(row) { return row.filter((p) => p === L).length; }\n\nconst game = {\n  newMatch(ctx) {\n    const pieces = [new Array(K).fill(-1), new Array(K).fill(-1)];\n    const state = { pieces, seat: 0, die: 1 + Math.floor(ctx.random() * D), random_roll: true, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const legacy = state.random_roll !== true;\n    const roll = (pieces, nextSeat, plies) => legacy ? throwFor(pieces, nextSeat, plies) : 1 + Math.floor(ctx.random() * D);\n    const variant = legacy ? {} : {random_roll: true};\n    const legal = legalMoves(state);\n    const plies = state.plies + 1;\n    if (move.pass) {\n      if (!legal.some((m) => m.pass)) throw new InvalidMove(\"that move is not allowed\");\n      const nextSeat = state.die === D ? seat : 1 - seat;\n      const next = { ...variant, pieces: state.pieces, seat: nextSeat, die: roll(state.pieces, nextSeat, plies), winner: null, over: false, draw: false, plies };\n      if (plies >= BUDGET) {\n        next.over = true;\n        const f = [finishedCount(state.pieces[0]), finishedCount(state.pieces[1])];\n        if (f[0] === f[1]) { next.draw = true; return { state: next, turn: null, payouts: settle(null, ctx) }; }\n        next.winner = f[0] > f[1] ? 0 : 1;\n        return { state: next, turn: null, payouts: settle(ctx.players[next.winner].id, ctx) };\n      }\n      return { state: next, turn: [ctx.players[nextSeat].id] };\n    }\n    const found = legal.find((m) => !m.pass && m.piece === move.piece);\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const r = applyPiece(state, found.piece);\n    const again = state.die === D || r.captured;\n    const nextSeat = again ? seat : 1 - seat;\n    const next = { ...variant, pieces: r.pieces, seat: nextSeat, die: 0, winner: null, over: false, draw: false, plies };\n    if (finishedCount(r.pieces[seat]) === K) {\n      next.over = true; next.winner = seat; next.die = state.die;\n      return { state: next, turn: null, payouts: settle(playerId, ctx) };\n    }\n    if (plies >= BUDGET) {\n      next.over = true; next.die = state.die;\n      const f = [finishedCount(r.pieces[0]), finishedCount(r.pieces[1])];\n      if (f[0] === f[1]) { next.draw = true; return { state: next, turn: null, payouts: settle(null, ctx) }; }\n      next.winner = f[0] > f[1] ? 0 : 1;\n      return { state: next, turn: null, payouts: settle(ctx.players[next.winner].id, ctx) };\n    }\n    next.die = roll(r.pieces, nextSeat, plies);\n    return { state: next, turn: [ctx.players[nextSeat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      if (m.pass) continue;\n      const r = applyPiece(state, m.piece);\n      const mine = r.pieces[state.seat];\n      let score = mine.reduce((a, p) => a + (p === L ? 100 : Math.max(p, 0)), 0);\n      if (r.captured) score += 60;\n      score += hashStr(JSON.stringify(r.pieces) + \"|\" + playerId) % 7;\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  }};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "client_strings": {
@@ -1621,7 +1413,7 @@
       "title": "Ashtapada",
       "your_turn": "{name} · Your turn"
     },
-    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_wins\": \"{name} wins\", \"circuit_pass\": \"Pass\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Ashtapada\", \"seat_name\": \"Player {seat}\", \"your_turn\": \"{name} · Your turn\", \"their_turn\": \"{name} to move\", \"match_ended\": \"Match ended\", \"limit_reached\": \"300 throws reached\", \"in_hand\": \"In hand\", \"home_total\": \"Home · {count}/4\", \"choose_pawn\": \"Choose a highlighted pawn\", \"choose_destination\": \"Tap the marked destination\", \"no_move\": \"No legal move · Pass\", \"pass_again\": \"No move · Throw again\", \"throw_again\": \"Throw again\", \"last_pass\": \"{name} passed\", \"last_pass_again\": \"{name} gets another throw\", \"last_capture\": \"{name} captured {count} · Extra throw\", \"last_home\": \"{name} brought pawn {pawn} home\", \"last_bonus\": \"{name} moved pawn {pawn} · Extra throw\", \"last_advance\": \"{name} moved pawn {pawn}\", \"safe_legend\": \"◆ Safe from capture\", \"bring_home\": \"Bring pawn {pawn} home\", \"confirm_move\": \"Move pawn {pawn}\", \"choose_number\": \"Pawn {pawn}\", \"cancel_choice\": \"Cancel\"};\n\nconst LENGTH = 64;\nconst SIZE = 32;\nconst SAFE = [0, 14, 28, 42];\nconst COLORS = ['#ffcb82', '#8de2ca'];\nconst BOARD = 'background';\n\nfunction pawnId(seat, pawn) {\n  return 'pawn-' + seat + '-' + pawn;\n}\n\nfunction track(seat, progress) {\n  const index = (seat * 32 + progress) % LENGTH;\n  const offset = index % 16;\n  const [column, row] = [[offset, 0], [16, offset], [16 - offset, 16], [0, 16 - offset]][Math.floor(index / 16)];\n  return {x: 24 + SIZE * column, y: 126 + SIZE * row};\n}\n\nfunction rack(seat, pawn, home) {\n  return {x: 87 + 246 * seat + 46 * pawn, y: home ? 472 : 329};\n}\n\nfunction lastAction(state, view, previous, ply) {\n  const prior = state.presentation_history?.find(entry => entry.move_count === state.move_count - 1)?.view\n    ?? (previous?.ply === ply - 1 ? previous.snapshot : null);\n  if (!prior?.pieces) return previous?.ply === ply ? previous.last : null;\n  const seat = prior.seat;\n  const pawn = view.pieces[seat].findIndex((value, index) => value !== prior.pieces[seat][index]);\n  const captures = view.pieces[1 - seat].filter((value, index) => value === -1 && prior.pieces[1 - seat][index] >= 0).length;\n  return {seat, pawn, captures, die: prior.die, progress: view.pieces[seat][pawn] ?? null};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const rows = view.pieces || [[], []];\n    const remaining = view.plies_left ?? 300;\n    const count = 300 - remaining;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !view.over && !state.replay &&\n      turn === view.seat && turn === state.acting_for_player_index;\n    const options = active ? view.options || [] : [];\n    const legal = new Set(options.filter(move => Number.isInteger(move.piece)).map(move => move.piece));\n    const forcedPass = options.some(move => move.pass);\n    const event = active ? message.event : null;\n    const tap = event?.type === 'tap' ? event.id : null;\n    let selected = previous?.ply === count && previous.seat === turn && legal.has(previous.selected) ? previous.selected : null;\n    let makeMove;\n    if (forcedPass && tap === 'pass') makeMove = {pass: true};\n    for (const pawn of legal) {\n      const id = pawnId(turn, pawn);\n      if (tap === id || tap === 'choose-' + pawn) selected = selected === pawn ? null : pawn;\n      if ((selected === pawn && (tap === 'finish' || tap === 'destination-' + pawn)) ||\n          (event?.type === 'drop' && event.piece_id === id && event.target_id === 'destination-' + pawn)) {\n        makeMove = {piece: pawn};\n      }\n    }\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const name = seat => {\n      const value = state.players?.[seat]?.name;\n      const chars = Array.from(value || text('seat_name', {seat: seat + 1}));\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : chars.join('');\n    };\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#fff1dd') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position, attrs = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position, actions: [], ...attrs});\n    const control = (id, value) => scene.controls.push({id, kind: 'button', label: value});\n    const last = lastAction(state, {...view, pieces: rows}, previous, count);\n    const over = view.over || state.status === 'over';\n    const status = over ? view.draw ? text('board_draw') :\n      view.winner != null ? text('board_wins', {name: name(view.winner)}) : text('match_ended') :\n      turn != null ? text(active ? 'your_turn' : 'their_turn', {name: name(turn)}) : '';\n    const statusSeat = over ? view.winner : turn;\n    label('turn', status, 18, 4, 29, COLORS[statusSeat]);\n    const progress = pawn => rows[turn][pawn];\n    const destination = pawn => progress(pawn) + view.die;\n    const instruction = over ? (remaining === 0 ? text('limit_reached') : '') :\n      forcedPass ? text(view.die === 4 ? 'pass_again' : 'no_move') :\n      active ? text(selected == null ? 'choose_pawn' : 'choose_destination') : '';\n    if (instruction) label('instruction', instruction, 18, 44, 22);\n    if (!over && view.die > 0) {\n      piece('die', 'die', {x: 514, y: 42}, {die_value: view.die, animation: {kind: 'roll', key: 'throw-' + count}});\n    }\n\n    for (let tile = 0; tile < LENGTH; tile++) {\n      const start = tile === 0 || tile === 32;\n      const arrows = {8: '→', 24: '↓', 40: '←', 56: '↑'};\n      const safe = SAFE.includes(tile);\n      const type = start ? 'start_' + tile / 32 : safe ? 'safe' : tile % 2 ? 'track_a' : 'track_b';\n      piece('tile-' + tile, type, track(0, tile), {text: safe ? '◆' : start ? '↻' : arrows[tile] || ''});\n    }\n    for (const [seat, row] of rows.entries()) {\n      const x = 63 + seat * 246;\n      piece('tray-' + seat, statusSeat === seat ? 'tray_' + seat : 'tray', {x: x + 94, y: 386});\n      label('player-' + seat, name(seat), x, 221, 17, COLORS[seat]);\n      label('hand-' + seat, text('in_hand'), x, 278, 22);\n      label('home-' + seat, text('home_total', {count: row.filter(value => value === LENGTH).length}), x, 415, 22);\n    }\n\n    if (last) {\n      const {seat, pawn, captures, die, progress} = last;\n      const action = pawn < 0 ? (die === 4 ? 'last_pass_again' : 'last_pass') :\n        captures ? 'last_capture' : progress === LENGTH ? 'last_home' : die === 4 ? 'last_bonus' : 'last_advance';\n      if (action) label('feedback', text(action, {name: name(seat), count: captures, pawn: pawn + 1}), 18, 76, 20, COLORS[seat]);\n    }\n    label('safe-legend', text('safe_legend'), 48, 551, 21);\n\n    if (selected != null && destination(selected) < LENGTH) {\n      for (let step = progress(selected) + 1; step < destination(selected); step++) {\n        piece('step-' + step, 'trail', track(turn, step));\n      }\n    }\n    const stacks = {};\n    rows.forEach((row, seat) => row.forEach((progress, pawn) => {\n      if (progress < 0 || progress >= LENGTH) return;\n      const square = (seat * 32 + progress) % LENGTH;\n      (stacks[square] ||= []).push(pawnId(seat, pawn));\n    }));\n    rows.forEach((row, seat) => row.forEach((progress, pawn) => {\n      const id = pawnId(seat, pawn);\n      const onTrack = progress >= 0 && progress < LENGTH;\n      const square = (seat * 32 + progress) % LENGTH;\n      const position = onTrack ? track(seat, progress) : rack(seat, pawn, progress === LENGTH);\n      const pile = onTrack ? stacks[square] : [];\n      if (pile.length > 1) {\n        const index = pile.indexOf(id);\n        const angle = 2 * Math.PI * index / pile.length;\n        position.x += 6 * Math.cos(angle);\n        position.y += 6 * Math.sin(angle);\n      }\n      const playable = seat === turn && legal.has(pawn);\n      const isSelected = playable && selected === pawn;\n      const recent = last?.seat === seat && last.pawn === pawn;\n      const type = (playable ? 'legal_' : recent ? 'recent_' : 'pawn_') + seat;\n      piece(id, type, position, {\n        text: String(pawn + 1), selected: isSelected, z: isSelected ? 4 : playable ? 3 : 2,\n        actions: playable ? ['tap'] : [],\n        move_targets: isSelected ? ['destination-' + pawn] : [],\n        ...(recent ? {animation: {kind: 'pulse', key: 'moved-' + count}} : {}),\n      });\n    }));\n    if (forcedPass) {\n      control('pass', text(view.die === 4 ? 'throw_again' : 'circuit_pass'));\n    } else if (selected != null) {\n      const end = destination(selected);\n      scene.targets.push({\n        id: 'destination-' + selected, board: BOARD,\n        position: end === LENGTH ? rack(turn, selected, true) : track(turn, end),\n        label: text(end === LENGTH ? 'bring_home' : 'confirm_move', {pawn: selected + 1}),\n        color: COLORS[turn],\n      });\n      control('finish', text(end === LENGTH ? 'bring_home' : 'confirm_move', {pawn: selected + 1}));\n      control('choose-' + selected, text('cancel_choice'));\n    } else {\n      for (const pawn of legal) control('choose-' + pawn, text('choose_number', {pawn: pawn + 1}));\n    }\n\n    return {\n      scene,\n      local_state: {selected, seat: turn ?? null, ply: count, snapshot: {pieces: rows, seat: view.seat ?? 0, die: view.die ?? 0}, last},\n      ...(makeMove ? {make_move: makeMove} : {}),\n    };\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_wins\": \"{name} wins\", \"circuit_pass\": \"Pass\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Ashtapada\", \"seat_name\": \"Player {seat}\", \"your_turn\": \"{name} · Your turn\", \"their_turn\": \"{name} to move\", \"match_ended\": \"Match ended\", \"limit_reached\": \"300 throws reached\", \"in_hand\": \"In hand\", \"home_total\": \"Home · {count}/4\", \"choose_pawn\": \"Choose a highlighted pawn\", \"choose_destination\": \"Tap the marked destination\", \"no_move\": \"No legal move · Pass\", \"pass_again\": \"No move · Throw again\", \"throw_again\": \"Throw again\", \"last_pass\": \"{name} passed\", \"last_pass_again\": \"{name} gets another throw\", \"last_capture\": \"{name} captured {count} · Extra throw\", \"last_home\": \"{name} brought pawn {pawn} home\", \"last_bonus\": \"{name} moved pawn {pawn} · Extra throw\", \"last_advance\": \"{name} moved pawn {pawn}\", \"safe_legend\": \"◆ Safe from capture\", \"bring_home\": \"Bring pawn {pawn} home\", \"confirm_move\": \"Move pawn {pawn}\", \"choose_number\": \"Pawn {pawn}\", \"cancel_choice\": \"Cancel\"};\n\nconst LENGTH = 64;\nconst SIZE = 32;\nconst SAFE = [0, 14, 28, 42];\nconst COLORS = ['#ffcb82', '#8de2ca'];\nconst BOARD = 'background';\n\nfunction pawnId(seat, pawn) {\n  return 'pawn-' + seat + '-' + pawn;\n}\n\nfunction track(seat, progress) {\n  const index = (seat * 32 + progress) % LENGTH;\n  const offset = index % 16;\n  const [column, row] = [[offset, 0], [16, offset], [16 - offset, 16], [0, 16 - offset]][Math.floor(index / 16)];\n  return {x: 24 + SIZE * column, y: 126 + SIZE * row};\n}\n\nfunction rack(seat, pawn, home) {\n  return {x: 87 + 246 * seat + 46 * pawn, y: home ? 472 : 329};\n}\n\nfunction lastAction(state, view, previous, ply) {\n  const prior = state.presentation_history?.find(entry => entry.move_count === state.move_count - 1)?.view\n    ?? (previous?.ply === ply - 1 ? previous.snapshot : null);\n  if (!prior?.pieces) return previous?.ply === ply ? previous.last : null;\n  const seat = prior.seat;\n  const pawn = view.pieces[seat].findIndex((value, index) => value !== prior.pieces[seat][index]);\n  const captures = view.pieces[1 - seat].filter((value, index) => value === -1 && prior.pieces[1 - seat][index] >= 0).length;\n  return {seat, pawn, captures, die: prior.die, progress: view.pieces[seat][pawn] ?? null};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const rows = view.pieces || [[], []];\n    const remaining = view.plies_left ?? 300;\n    const count = 300 - remaining;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !view.over && !state.replay &&\n      turn === view.seat && turn === state.acting_for_player_index;\n    const options = active ? view.options || [] : [];\n    const legal = new Set(options.filter(move => Number.isInteger(move.piece)).map(move => move.piece));\n    const forcedPass = options.some(move => move.pass);\n    const event = active ? message.event : null;\n    const tap = event?.type === 'tap' ? event.id : null;\n    let selected = previous?.ply === count && previous.seat === turn && legal.has(previous.selected) ? previous.selected : null;\n    let makeMove;\n    if (forcedPass && tap === 'pass') makeMove = {pass: true};\n    for (const pawn of legal) {\n      const id = pawnId(turn, pawn);\n      if (tap === id || tap === 'choose-' + pawn) selected = selected === pawn ? null : pawn;\n      if ((selected === pawn && (tap === 'finish' || tap === 'destination-' + pawn)) ||\n          (event?.type === 'drop' && event.piece_id === id && event.target_id === 'destination-' + pawn)) {\n        makeMove = {piece: pawn};\n      }\n    }\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const name = seat => {\n      const value = state.players?.[seat]?.name;\n      const chars = Array.from(value || text('seat_name', {seat: seat + 1}));\n      return chars.length > 12 ? chars.slice(0, 11).join('') + '…' : chars.join('');\n    };\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#fff1dd') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, position, attrs = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position, actions: [], ...attrs});\n    const control = (id, value) => scene.controls.push({id, kind: 'button', label: value});\n    const last = lastAction(state, {...view, pieces: rows}, previous, count);\n    const over = view.over || state.status === 'over';\n    const status = over ? view.draw ? text('board_draw') :\n      view.winner != null ? text('board_wins', {name: name(view.winner)}) : text('match_ended') :\n      turn != null ? text(active ? 'your_turn' : 'their_turn', {name: name(turn)}) : '';\n    const statusSeat = over ? view.winner : turn;\n    label('turn', status, 18, 4, 29, COLORS[statusSeat]);\n    const progress = pawn => rows[turn][pawn];\n    const destination = pawn => progress(pawn) + view.die;\n    const instruction = over ? (remaining === 0 ? text('limit_reached') : '') :\n      forcedPass ? text(view.die === 4 ? 'pass_again' : 'no_move') :\n      active ? text(selected == null ? 'choose_pawn' : 'choose_destination') : '';\n    if (instruction) label('instruction', instruction, 18, 44, 22);\n    if (!over && view.die > 0) {\n      piece('die', 'die', {x: 514, y: 42}, {die_value: view.die, animation: {kind: 'roll', key: 'throw-' + count}});\n    }\n\n    for (let tile = 0; tile < LENGTH; tile++) {\n      const start = tile === 0 || tile === 32;\n      const arrows = {8: '→', 24: '↓', 40: '←', 56: '↑'};\n      const safe = SAFE.includes(tile);\n      const type = start ? 'start_' + tile / 32 : safe ? 'safe' : tile % 2 ? 'track_a' : 'track_b';\n      piece('tile-' + tile, type, track(0, tile), {text: safe ? '◆' : start ? '↻' : arrows[tile] || ''});\n    }\n    for (const [seat, row] of rows.entries()) {\n      const x = 63 + seat * 246;\n      piece('tray-' + seat, statusSeat === seat ? 'tray_' + seat : 'tray', {x: x + 94, y: 386});\n      label('player-' + seat, name(seat), x, 221, 17, COLORS[seat]);\n      label('hand-' + seat, text('in_hand'), x, 278, 22);\n      label('home-' + seat, text('home_total', {count: row.filter(value => value === LENGTH).length}), x, 415, 22);\n    }\n\n    if (last) {\n      const {seat, pawn, captures, die, progress} = last;\n      const action = pawn < 0 ? (die === 4 ? 'last_pass_again' : 'last_pass') :\n        captures ? 'last_capture' : progress === LENGTH ? 'last_home' : die === 4 ? 'last_bonus' : 'last_advance';\n      if (action) label('feedback', text(action, {name: name(seat), count: captures, pawn: pawn + 1}), 18, 76, 20, COLORS[seat]);\n    }\n    label('safe-legend', text('safe_legend'), 48, 551, 21);\n\n    if (selected != null && destination(selected) < LENGTH) {\n      for (let step = progress(selected) + 1; step < destination(selected); step++) {\n        piece('step-' + step, 'trail', track(turn, step));\n      }\n    }\n    const stacks = {};\n    rows.forEach((row, seat) => row.forEach((progress, pawn) => {\n      if (progress < 0 || progress >= LENGTH) return;\n      const square = (seat * 32 + progress) % LENGTH;\n      (stacks[square] ||= []).push(pawnId(seat, pawn));\n    }));\n    rows.forEach((row, seat) => row.forEach((progress, pawn) => {\n      const id = pawnId(seat, pawn);\n      const onTrack = progress >= 0 && progress < LENGTH;\n      const square = (seat * 32 + progress) % LENGTH;\n      const position = onTrack ? track(seat, progress) : rack(seat, pawn, progress === LENGTH);\n      const pile = onTrack ? stacks[square] : [];\n      if (pile.length > 1) {\n        const index = pile.indexOf(id);\n        const angle = 2 * Math.PI * index / pile.length;\n        position.x += 6 * Math.cos(angle);\n        position.y += 6 * Math.sin(angle);\n      }\n      const playable = seat === turn && legal.has(pawn);\n      const isSelected = playable && selected === pawn;\n      const recent = last?.seat === seat && last.pawn === pawn;\n      const type = (playable ? 'legal_' : recent ? 'recent_' : 'pawn_') + seat;\n      piece(id, type, position, {\n        text: String(pawn + 1), selected: isSelected, z: isSelected ? 4 : playable ? 3 : 2,\n        actions: playable ? ['tap'] : [],\n        move_targets: isSelected ? ['destination-' + pawn] : [],\n        ...(recent ? {animation: {kind: 'pulse', key: 'moved-' + count}} : {}),\n      });\n    }));\n    if (forcedPass) {\n      control('pass', text(view.die === 4 ? 'throw_again' : 'circuit_pass'));\n    } else if (selected != null) {\n      const end = destination(selected);\n      scene.targets.push({\n        id: 'destination-' + selected, board: BOARD,\n        position: end === LENGTH ? rack(turn, selected, true) : track(turn, end),\n        label: text(end === LENGTH ? 'bring_home' : 'confirm_move', {pawn: selected + 1}),\n        color: COLORS[turn],\n      });\n      control('finish', text(end === LENGTH ? 'bring_home' : 'confirm_move', {pawn: selected + 1}));\n      control('choose-' + selected, text('cancel_choice'));\n    } else {\n      for (const pawn of legal) control('choose-' + pawn, text('choose_number', {pawn: pawn + 1}));\n    }\n\n    return {\n      scene,\n      local_state: {selected, seat: turn ?? null, ply: count, snapshot: {pieces: rows, seat: view.seat ?? 0, die: view.die ?? 0}, last},\n      ...(makeMove ? {make_move: makeMove} : {}),\n    };\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const L=64,K=4,D=4,BUDGET=300;const SAFE=[0,14,28,42];function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=h*31+s.charCodeAt(i)>>>0}return h}function throwFor(pieces,seat,plies){return hashStr(JSON.stringify([pieces,seat,plies]))%D+1}function startOf(seat){return seat*(L/2)}function phys(seat,prog){return(startOf(seat)+prog)%L}function legalMoves(state){if(state.over)return[];const out=[];const mine=state.pieces[state.seat];for(let k=0;k<K;k++){const p=mine[k];if(p===L)continue;const target=p===-1?state.die-1:p+state.die;if(target<=L)out.push({piece:k})}return out.length?out:[{pass:true}]}function applyPiece(state,k){const seat=state.seat;const pieces=state.pieces.map(row=>row.slice());const p=pieces[seat][k];const target=p===-1?state.die-1:p+state.die;pieces[seat][k]=target;let captured=false;if(target<L){const sq=phys(seat,target);if(!SAFE.includes(sq)){const enemy=1-seat;for(let j=0;j<K;j++){if(pieces[enemy][j]>=0&&pieces[enemy][j]<L&&phys(enemy,pieces[enemy][j])===sq){pieces[enemy][j]=-1;captured=true}}}}return{pieces,captured}}function finishedCount(row){return row.filter(p=>p===L).length}const game={viewFor(state,playerId,ctx){const seat=ctx.players.findIndex(p=>p.id===playerId);return{pieces:state.pieces,seat:state.seat,die:state.die,your_seat:seat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,plies_left:BUDGET-state.plies,options:legalMoves(state)}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "height": 662,

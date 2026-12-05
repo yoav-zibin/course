@@ -134,8 +134,7 @@
         "to_move",
         "winner",
         "draw",
-        "moves",
-        "options"
+        "moves"
       ],
       "additionalProperties": false,
       "properties": {
@@ -179,29 +178,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 400
-        },
-        "options": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "from",
-              "to"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "from": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 156
-              },
-              "to": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 156
-              }
-            }
-          }
         },
         "last_move": {
           "type": "object",
@@ -625,97 +601,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "from": 6,
-              "to": 4
-            },
-            {
-              "from": 10,
-              "to": 12
-            },
-            {
-              "from": 10,
-              "to": 31
-            },
-            {
-              "from": 25,
-              "to": 23
-            },
-            {
-              "from": 25,
-              "to": 4
-            },
-            {
-              "from": 29,
-              "to": 31
-            },
-            {
-              "from": 29,
-              "to": 51
-            },
-            {
-              "from": 45,
-              "to": 43
-            },
-            {
-              "from": 45,
-              "to": 23
-            },
-            {
-              "from": 49,
-              "to": 51
-            },
-            {
-              "from": 49,
-              "to": 70
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 68,
-              "to": 70
-            },
-            {
-              "from": 68,
-              "to": 87
-            },
-            {
-              "from": 81,
-              "to": 62
-            },
-            {
-              "from": 85,
-              "to": 87
-            },
-            {
-              "from": 85,
-              "to": 102
-            },
-            {
-              "from": 100,
-              "to": 102
-            },
-            {
-              "from": 100,
-              "to": 115
-            },
-            {
-              "from": 113,
-              "to": 115
-            },
-            {
-              "from": 113,
-              "to": 126
-            }
-          ]
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -884,8 +770,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -1232,7 +1117,6 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "options": [],
           "last_move": {
             "from": 10,
             "to": 31,
@@ -1407,56 +1291,6 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "options": [
-            {
-              "from": 11,
-              "to": 9
-            },
-            {
-              "from": 11,
-              "to": 30
-            },
-            {
-              "from": 32,
-              "to": 30
-            },
-            {
-              "from": 32,
-              "to": 52
-            },
-            {
-              "from": 54,
-              "to": 52
-            },
-            {
-              "from": 54,
-              "to": 73
-            },
-            {
-              "from": 75,
-              "to": 73
-            },
-            {
-              "from": 75,
-              "to": 92
-            },
-            {
-              "from": 94,
-              "to": 92
-            },
-            {
-              "from": 94,
-              "to": 109
-            },
-            {
-              "from": 111,
-              "to": 109
-            },
-            {
-              "from": 111,
-              "to": 124
-            }
-          ],
           "last_move": {
             "from": 10,
             "to": 31,
@@ -1849,8 +1683,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -2019,97 +1852,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "from": 6,
-              "to": 4
-            },
-            {
-              "from": 10,
-              "to": 12
-            },
-            {
-              "from": 10,
-              "to": 31
-            },
-            {
-              "from": 25,
-              "to": 23
-            },
-            {
-              "from": 25,
-              "to": 4
-            },
-            {
-              "from": 29,
-              "to": 31
-            },
-            {
-              "from": 29,
-              "to": 51
-            },
-            {
-              "from": 45,
-              "to": 43
-            },
-            {
-              "from": 45,
-              "to": 23
-            },
-            {
-              "from": 49,
-              "to": 51
-            },
-            {
-              "from": 49,
-              "to": 70
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 68,
-              "to": 70
-            },
-            {
-              "from": 68,
-              "to": 87
-            },
-            {
-              "from": 81,
-              "to": 62
-            },
-            {
-              "from": 85,
-              "to": 87
-            },
-            {
-              "from": 85,
-              "to": 102
-            },
-            {
-              "from": 100,
-              "to": 102
-            },
-            {
-              "from": 100,
-              "to": 115
-            },
-            {
-              "from": 113,
-              "to": 115
-            },
-            {
-              "from": 113,
-              "to": 126
-            }
-          ]
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -2454,8 +2197,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "expected_view_of_other": {
           "board": [
@@ -2624,97 +2366,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "from": 6,
-              "to": 4
-            },
-            {
-              "from": 10,
-              "to": 12
-            },
-            {
-              "from": 10,
-              "to": 31
-            },
-            {
-              "from": 25,
-              "to": 23
-            },
-            {
-              "from": 25,
-              "to": 4
-            },
-            {
-              "from": 29,
-              "to": 31
-            },
-            {
-              "from": 29,
-              "to": 51
-            },
-            {
-              "from": 45,
-              "to": 43
-            },
-            {
-              "from": 45,
-              "to": 23
-            },
-            {
-              "from": 49,
-              "to": 51
-            },
-            {
-              "from": 49,
-              "to": 70
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 68,
-              "to": 70
-            },
-            {
-              "from": 68,
-              "to": 87
-            },
-            {
-              "from": 81,
-              "to": 62
-            },
-            {
-              "from": 85,
-              "to": 87
-            },
-            {
-              "from": 85,
-              "to": 102
-            },
-            {
-              "from": 100,
-              "to": 102
-            },
-            {
-              "from": 100,
-              "to": 115
-            },
-            {
-              "from": 113,
-              "to": 115
-            },
-            {
-              "from": 113,
-              "to": 126
-            }
-          ]
+          "moves": 0
         },
         "images": [
           {
@@ -3102,73 +2754,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 40,
-          "options": [
-            {
-              "from": 69,
-              "to": 71
-            },
-            {
-              "from": 69,
-              "to": 67
-            },
-            {
-              "from": 69,
-              "to": 88
-            },
-            {
-              "from": 69,
-              "to": 48
-            },
-            {
-              "from": 69,
-              "to": 50
-            },
-            {
-              "from": 69,
-              "to": 86
-            },
-            {
-              "from": 90,
-              "to": 92
-            },
-            {
-              "from": 90,
-              "to": 88
-            },
-            {
-              "from": 90,
-              "to": 107
-            },
-            {
-              "from": 90,
-              "to": 71
-            },
-            {
-              "from": 90,
-              "to": 73
-            },
-            {
-              "from": 105,
-              "to": 107
-            },
-            {
-              "from": 105,
-              "to": 103
-            },
-            {
-              "from": 105,
-              "to": 120
-            },
-            {
-              "from": 105,
-              "to": 88
-            },
-            {
-              "from": 105,
-              "to": 118
-            }
-          ]
+          "moves": 40
         },
         "view_of_other": {
           "board": [
@@ -3337,8 +2923,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 40,
-          "options": []
+          "moves": 40
         },
         "expected_state": {
           "board": [
@@ -3687,7 +3272,6 @@
           "winner": null,
           "draw": false,
           "moves": 41,
-          "options": [],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -3864,56 +3448,6 @@
           "winner": null,
           "draw": false,
           "moves": 41,
-          "options": [
-            {
-              "from": 45,
-              "to": 47
-            },
-            {
-              "from": 45,
-              "to": 43
-            },
-            {
-              "from": 45,
-              "to": 66
-            },
-            {
-              "from": 45,
-              "to": 23
-            },
-            {
-              "from": 45,
-              "to": 25
-            },
-            {
-              "from": 64,
-              "to": 66
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 83
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 81,
-              "to": 83
-            },
-            {
-              "from": 81,
-              "to": 98
-            },
-            {
-              "from": 81,
-              "to": 62
-            }
-          ],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -4308,73 +3842,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 44,
-          "options": [
-            {
-              "from": 69,
-              "to": 71
-            },
-            {
-              "from": 69,
-              "to": 67
-            },
-            {
-              "from": 69,
-              "to": 88
-            },
-            {
-              "from": 69,
-              "to": 48
-            },
-            {
-              "from": 69,
-              "to": 50
-            },
-            {
-              "from": 69,
-              "to": 86
-            },
-            {
-              "from": 90,
-              "to": 92
-            },
-            {
-              "from": 90,
-              "to": 88
-            },
-            {
-              "from": 90,
-              "to": 107
-            },
-            {
-              "from": 90,
-              "to": 71
-            },
-            {
-              "from": 90,
-              "to": 73
-            },
-            {
-              "from": 105,
-              "to": 107
-            },
-            {
-              "from": 105,
-              "to": 103
-            },
-            {
-              "from": 105,
-              "to": 120
-            },
-            {
-              "from": 105,
-              "to": 88
-            },
-            {
-              "from": 105,
-              "to": 118
-            }
-          ]
+          "moves": 44
         },
         "view_of_other": {
           "board": [
@@ -4543,8 +4011,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 44,
-          "options": []
+          "moves": 44
         },
         "expected_state": {
           "board": [
@@ -4893,7 +4360,6 @@
           "winner": null,
           "draw": false,
           "moves": 45,
-          "options": [],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -5070,56 +4536,6 @@
           "winner": null,
           "draw": false,
           "moves": 45,
-          "options": [
-            {
-              "from": 45,
-              "to": 47
-            },
-            {
-              "from": 45,
-              "to": 43
-            },
-            {
-              "from": 45,
-              "to": 66
-            },
-            {
-              "from": 45,
-              "to": 23
-            },
-            {
-              "from": 45,
-              "to": 25
-            },
-            {
-              "from": 64,
-              "to": 66
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 83
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 81,
-              "to": 83
-            },
-            {
-              "from": 81,
-              "to": 98
-            },
-            {
-              "from": 81,
-              "to": 62
-            }
-          ],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -5514,73 +4930,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 44,
-          "options": [
-            {
-              "from": 69,
-              "to": 71
-            },
-            {
-              "from": 69,
-              "to": 67
-            },
-            {
-              "from": 69,
-              "to": 88
-            },
-            {
-              "from": 69,
-              "to": 48
-            },
-            {
-              "from": 69,
-              "to": 50
-            },
-            {
-              "from": 69,
-              "to": 86
-            },
-            {
-              "from": 90,
-              "to": 92
-            },
-            {
-              "from": 90,
-              "to": 88
-            },
-            {
-              "from": 90,
-              "to": 107
-            },
-            {
-              "from": 90,
-              "to": 71
-            },
-            {
-              "from": 90,
-              "to": 73
-            },
-            {
-              "from": 105,
-              "to": 107
-            },
-            {
-              "from": 105,
-              "to": 103
-            },
-            {
-              "from": 105,
-              "to": 120
-            },
-            {
-              "from": 105,
-              "to": 88
-            },
-            {
-              "from": 105,
-              "to": 118
-            }
-          ]
+          "moves": 44
         },
         "view_of_other": {
           "board": [
@@ -5749,8 +5099,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 44,
-          "options": []
+          "moves": 44
         },
         "expected_state": {
           "board": [
@@ -6097,7 +5446,6 @@
           "winner": null,
           "draw": false,
           "moves": 45,
-          "options": [],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -6272,80 +5620,6 @@
           "winner": null,
           "draw": false,
           "moves": 45,
-          "options": [
-            {
-              "from": 45,
-              "to": 47
-            },
-            {
-              "from": 45,
-              "to": 43
-            },
-            {
-              "from": 45,
-              "to": 66
-            },
-            {
-              "from": 45,
-              "to": 23
-            },
-            {
-              "from": 45,
-              "to": 25
-            },
-            {
-              "from": 64,
-              "to": 66
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 83
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 81,
-              "to": 83
-            },
-            {
-              "from": 81,
-              "to": 98
-            },
-            {
-              "from": 81,
-              "to": 62
-            },
-            {
-              "from": 89,
-              "to": 91
-            },
-            {
-              "from": 89,
-              "to": 87
-            },
-            {
-              "from": 89,
-              "to": 106
-            },
-            {
-              "from": 89,
-              "to": 70
-            },
-            {
-              "from": 89,
-              "to": 72
-            },
-            {
-              "from": 89,
-              "to": 104
-            }
-          ],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -6738,37 +6012,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 52,
-          "options": [
-            {
-              "from": 147,
-              "to": 149
-            },
-            {
-              "from": 147,
-              "to": 145
-            },
-            {
-              "from": 147,
-              "to": 154
-            },
-            {
-              "from": 147,
-              "to": 138
-            },
-            {
-              "from": 147,
-              "to": 140
-            },
-            {
-              "from": 152,
-              "to": 154
-            },
-            {
-              "from": 152,
-              "to": 145
-            }
-          ]
+          "moves": 52
         },
         "view_of_other": {
           "board": [
@@ -6937,8 +6181,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 52,
-          "options": []
+          "moves": 52
         },
         "expected_state": {
           "board": [
@@ -7288,7 +6531,6 @@
           "winner": 0,
           "draw": false,
           "moves": 53,
-          "options": [],
           "last_move": {
             "from": 147,
             "to": 154,
@@ -7465,7 +6707,6 @@
           "winner": 0,
           "draw": false,
           "moves": 53,
-          "options": [],
           "last_move": {
             "from": 147,
             "to": 154,
@@ -7866,73 +7107,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 120,
-          "options": [
-            {
-              "from": 69,
-              "to": 71
-            },
-            {
-              "from": 69,
-              "to": 67
-            },
-            {
-              "from": 69,
-              "to": 88
-            },
-            {
-              "from": 69,
-              "to": 48
-            },
-            {
-              "from": 69,
-              "to": 50
-            },
-            {
-              "from": 69,
-              "to": 86
-            },
-            {
-              "from": 90,
-              "to": 92
-            },
-            {
-              "from": 90,
-              "to": 88
-            },
-            {
-              "from": 90,
-              "to": 107
-            },
-            {
-              "from": 90,
-              "to": 71
-            },
-            {
-              "from": 90,
-              "to": 73
-            },
-            {
-              "from": 105,
-              "to": 107
-            },
-            {
-              "from": 105,
-              "to": 103
-            },
-            {
-              "from": 105,
-              "to": 120
-            },
-            {
-              "from": 105,
-              "to": 88
-            },
-            {
-              "from": 105,
-              "to": 118
-            }
-          ]
+          "moves": 120
         },
         "view_of_other": {
           "board": [
@@ -8101,8 +7276,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 120,
-          "options": []
+          "moves": 120
         },
         "expected_state": {
           "board": [
@@ -8452,7 +7626,6 @@
           "winner": 1,
           "draw": false,
           "moves": 121,
-          "options": [],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -8629,7 +7802,6 @@
           "winner": 1,
           "draw": false,
           "moves": 121,
-          "options": [],
           "last_move": {
             "from": 69,
             "to": 88,
@@ -9030,65 +8202,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 130,
-          "options": [
-            {
-              "from": 64,
-              "to": 66
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 83
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 64,
-              "to": 45
-            },
-            {
-              "from": 70,
-              "to": 72
-            },
-            {
-              "from": 70,
-              "to": 68
-            },
-            {
-              "from": 70,
-              "to": 89
-            },
-            {
-              "from": 70,
-              "to": 49
-            },
-            {
-              "from": 70,
-              "to": 51
-            },
-            {
-              "from": 70,
-              "to": 87
-            },
-            {
-              "from": 81,
-              "to": 83
-            },
-            {
-              "from": 81,
-              "to": 98
-            },
-            {
-              "from": 81,
-              "to": 62
-            }
-          ]
+          "moves": 130
         },
         "view_of_other": {
           "board": [
@@ -9257,8 +8371,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 130,
-          "options": []
+          "moves": 130
         },
         "expected_state": {
           "board": [
@@ -9608,7 +8721,6 @@
           "winner": 1,
           "draw": false,
           "moves": 131,
-          "options": [],
           "last_move": {
             "from": 70,
             "to": 89,
@@ -9785,7 +8897,6 @@
           "winner": 1,
           "draw": false,
           "moves": 131,
-          "options": [],
           "last_move": {
             "from": 70,
             "to": 89,
@@ -10186,57 +9297,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 399,
-          "options": [
-            {
-              "from": 10,
-              "to": 12
-            },
-            {
-              "from": 10,
-              "to": 8
-            },
-            {
-              "from": 10,
-              "to": 31
-            },
-            {
-              "from": 10,
-              "to": 29
-            },
-            {
-              "from": 64,
-              "to": 66
-            },
-            {
-              "from": 64,
-              "to": 62
-            },
-            {
-              "from": 64,
-              "to": 83
-            },
-            {
-              "from": 64,
-              "to": 43
-            },
-            {
-              "from": 64,
-              "to": 45
-            },
-            {
-              "from": 81,
-              "to": 83
-            },
-            {
-              "from": 81,
-              "to": 98
-            },
-            {
-              "from": 81,
-              "to": 62
-            }
-          ]
+          "moves": 399
         },
         "view_of_other": {
           "board": [
@@ -10405,8 +9466,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 399,
-          "options": []
+          "moves": 399
         },
         "expected_state": {
           "board": [
@@ -10755,7 +9815,6 @@
           "winner": null,
           "draw": true,
           "moves": 400,
-          "options": [],
           "last_move": {
             "from": 10,
             "to": 31,
@@ -10930,7 +9989,6 @@
           "winner": null,
           "draw": true,
           "moves": 400,
-          "options": [],
           "last_move": {
             "from": 10,
             "to": 31,
@@ -10961,7 +10019,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Bizingo server code (v2 Game API).\n// Bizingo, the two-player strategy game created in the United States\n// in the 1850s (R. C. Bell, \"Bizingo\", The Boardgame Book, 1983;\n// summarised on Wikipedia, \"Bizingo\"). Two armies face each other on\n// a triangular board of triangular cells. This package implements\n// ONE fixed variant, described here and in the package rules:\n//\n//   * Board: an equilateral triangle of side 13 unit triangles with\n//     the three corners truncated by side-2 triangles: 157 cells.\n//     Cells are addressed in axial coordinates (i, j) with a point\n//     lattice P(a, b) = a*e1 + b*e2 (e1 = (1, 0), e2 = (1/2, √3/2)).\n//     An \"up\" cell (i, j) has vertices P(i, j), P(i+1, j), P(i, j+1)\n//     and exists for i, j ≥ 0, i + j ≤ 12; a \"down\" cell (i, j) has\n//     vertices P(i+1, j+1), P(i+1, j), P(i, j+1) and exists for\n//     i, j ≥ 0, i + j ≤ 11. The truncation removes the up cells\n//     (0,0) (1,0) (0,1) (11,0) (12,0) (11,1) (0,11) (0,12) (1,11)\n//     and the down cells (0,0) (11,0) (0,11). That leaves 82 up\n//     cells (\"dark\") and 75 down cells (\"light\") — Wikipedia's\n//     counts exactly. Cells are numbered by scanning j = 0..12,\n//     i = 0..(12−j), up cell before down cell at each (i, j).\n//   * Seat 0 is Light and plays only on the 75 down cells; seat 1\n//     is Dark and plays only on the 82 up cells. A piece NEVER\n//     changes colour of cell (Wikipedia). Each side has 18 pieces:\n//     16 soldiers and 2 captains. Light moves first.\n//   * Setup (asymmetric, per Wikipedia's row counts): Light stands\n//     at the (0,0) end of the base in three rows of constant i+j:\n//     front row i+j = 6 (7 pieces), then i+j = 5 (6), then i+j = 4\n//     (5); the rows behind (i+j ≤ 3) are empty. Dark stands at the\n//     opposite (13,0) end in four rows of constant i: front row\n//     i = 7 (6 pieces: (7,0)..(7,5)), then i = 8 (5), i = 9 (4),\n//     i = 10 (3); the two back rows i = 11 and i = 12 hold no up\n//     cells at all and are empty. Each side's captains are in its\n//     front row, one cell inward from the left and right ends:\n//     Light (1,5) and (5,1); Dark (7,1) and (7,4). (Wikipedia's\n//     prose fixes the row sizes, the captain positions and the\n//     empty back rows; the exact axial placement is this package's\n//     documented reconstruction, verified so that no piece starts\n//     surrounded — the most enemy neighbours any starting piece\n//     has is one.)\n//   * Movement: a piece moves to an empty ADJACENT cell of its own\n//     colour, where adjacent cells touch at a corner (Wikipedia:\n//     \"on an open board, six moves are possible\"). In (i, j) the\n//     six neighbours of a cell are (i±1, j), (i, j±1), (i+1, j−1),\n//     (i−1, j+1), restricted to cells that exist. Moves are\n//     {from, to} cell indices.\n//   * Capture (custodian by surrounding, checked after every move,\n//     only for enemy pieces beside the cell the mover landed on —\n//     a piece's surroundings can only change there): a piece is\n//     surrounded when every on-board cell that shares one of its\n//     three sides holds an enemy piece. A soldier so surrounded is\n//     captured. A captain so surrounded is captured only if at\n//     least one of the surrounding pieces is itself a captain.\n//     A piece on the board's edge has only two on-board side\n//     neighbours; it is captured when both hold enemy pieces AND\n//     at least one of them is a captain (Wikipedia). Several enemy\n//     pieces can be captured by one move. Captured pieces are\n//     removed at once.\n//   * Moving into danger: if a piece moves to a cell where it is\n//     itself surrounded (same tests), it is instantly captured —\n//     UNLESS its move itself captured an enemy piece (Wikipedia).\n//   * Winning: a player wins by reducing the opponent to two\n//     pieces (Wikipedia's objective). A player who starts a turn\n//     with no legal move also loses (a safety rule: with 18 pieces\n//     on 75/82 cells whose movement graphs are connected, this\n//     cannot actually occur — it is implemented defensively).\n//   * Safety cap: if 400 moves have been played with no winner,\n//     the game is a draw (documented addition so every match ends;\n//     real Bizingo has no cap, but uniform-random play on this\n//     board essentially never finishes, so the generators below\n//     play capture-first to keep matches decisive).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\n// ---- Board geometry (built once at load; the client rebuilds the\n// same tables from the same code to draw the board). ----\nconst REMOVED_UP = new Set([\"0,0\", \"1,0\", \"0,1\", \"11,0\", \"12,0\", \"11,1\", \"0,11\", \"0,12\", \"1,11\"]);\nconst REMOVED_DOWN = new Set([\"0,0\", \"11,0\", \"0,11\"]);\nconst CELLS = []; // {i, j, up} — up=true is a Dark (seat 1) cell\nfor (let j = 0; j <= 12; j++) {\n  for (let i = 0; i + j <= 12; i++) {\n    if (!REMOVED_UP.has(i + \",\" + j)) CELLS.push({ i: i, j: j, up: true });\n    if (i + j <= 11 && !REMOVED_DOWN.has(i + \",\" + j)) CELLS.push({ i: i, j: j, up: false });\n  }\n}\nconst NCELL = CELLS.length; // 157\nconst CELL_INDEX = new Map();\nCELLS.forEach(function (c, k) { CELL_INDEX.set(c.i + \",\" + c.j + \",\" + (c.up ? \"U\" : \"D\"), k); });\nfunction cellAt(i, j, up) {\n  const k = CELL_INDEX.get(i + \",\" + j + \",\" + (up ? \"U\" : \"D\"));\n  return k === undefined ? -1 : k;\n}\n// Movement neighbours: same colour, touching at a corner.\nconst MOVE_OFFS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];\nconst MOVE_NB = CELLS.map(function (c) {\n  const out = [];\n  for (const [di, dj] of MOVE_OFFS) {\n    const k = cellAt(c.i + di, c.j + dj, c.up);\n    if (k >= 0) out.push(k);\n  }\n  return out;\n});\n// Side neighbours: the cells across the three sides (opposite\n// colour) — these are the cells that can surround a piece here.\nconst EDGE_NB = CELLS.map(function (c) {\n  const cand = c.up\n    ? [[c.i, c.j], [c.i, c.j - 1], [c.i - 1, c.j]]\n    : [[c.i, c.j], [c.i, c.j + 1], [c.i + 1, c.j]];\n  const out = [];\n  for (const [a, b] of cand) {\n    const k = cellAt(a, b, !c.up);\n    if (k >= 0) out.push(k);\n  }\n  return out;\n});\n// Starting armies (cell indices), from the coordinate lists above.\nfunction cellsOf(list) { return list.map(function ([i, j, up]) { return cellAt(i, j, up); }); }\nconst LIGHT_START = cellsOf([[0, 6, 0], [1, 5, 0], [2, 4, 0], [3, 3, 0], [4, 2, 0], [5, 1, 0], [6, 0, 0],\n                             [0, 5, 0], [1, 4, 0], [2, 3, 0], [3, 2, 0], [4, 1, 0], [5, 0, 0],\n                             [0, 4, 0], [1, 3, 0], [2, 2, 0], [3, 1, 0], [4, 0, 0]]);\nconst LIGHT_CAPTAINS = new Set(cellsOf([[1, 5, 0], [5, 1, 0]]));\nconst DARK_START = cellsOf([[7, 0, 1], [7, 1, 1], [7, 2, 1], [7, 3, 1], [7, 4, 1], [7, 5, 1],\n                            [8, 0, 1], [8, 1, 1], [8, 2, 1], [8, 3, 1], [8, 4, 1],\n                            [9, 0, 1], [9, 1, 1], [9, 2, 1], [9, 3, 1],\n                            [10, 0, 1], [10, 1, 1], [10, 2, 1]]);\nconst DARK_CAPTAINS = new Set(cellsOf([[7, 1, 1], [7, 4, 1]]));\n\nconst EMPTY = 0;\nconst L_SOLDIER = 1, L_CAPTAIN = 2, D_SOLDIER = 3, D_CAPTAIN = 4; // seat 0 owns 1-2, seat 1 owns 3-4\nconst PIECES_PER_PLAYER = 18, MOVE_CAP = 400;\n// Scratch cache for randomMove's danger weights: dangerCache[n]\n// holds the weight computed for cell n by the randomMove call\n// whose stamp is dangerStamp; entries with an older stamp are\n// recomputed. Values are a pure function of the board being\n// evaluated, so the cache never changes any result.\nconst dangerCache = new Array(NCELL).fill(0);\nconst dangerCacheStamp = new Array(NCELL).fill(0);\nlet dangerStamp = 0;\n\nfunction seatOfValue(v) { return v === L_SOLDIER || v === L_CAPTAIN ? 0 : 1; }\nfunction isCaptainValue(v) { return v === L_CAPTAIN || v === D_CAPTAIN; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    captured: state.captured.slice(),\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// by from-cell, then by neighbour order. Each move is {from, to}.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  for (let from = 0; from < NCELL; from++) {\n    const v = state.board[from];\n    if (v === EMPTY || seatOfValue(v) !== seat) continue;\n    for (const to of MOVE_NB[from]) {\n      if (state.board[to] === EMPTY) moves.push({ from: from, to: to });\n    }\n  }\n  return moves;\n}\nfunction hasAnyMove(state, seat) {\n  for (let from = 0; from < NCELL; from++) {\n    const v = state.board[from];\n    if (v === EMPTY || seatOfValue(v) !== seat) continue;\n    for (const to of MOVE_NB[from]) {\n      if (state.board[to] === EMPTY) return true;\n    }\n  }\n  return false;\n}\n// Is the piece on `pos` surrounded by `bySeat` pieces? Every\n// on-board side neighbour must hold a bySeat piece; a victim with\n// three side neighbours is taken by any three enemies if it is a\n// soldier, but a captain — and any piece with only two side\n// neighbours (board edge) — also needs a captain among them.\nfunction isSurrounded(board, pos, bySeat) {\n  const ns = EDGE_NB[pos];\n  let captains = 0;\n  for (const n of ns) {\n    const v = board[n];\n    if (v === EMPTY || seatOfValue(v) !== bySeat) return false;\n    if (isCaptainValue(v)) captains++;\n  }\n  if (ns.length === 3 && !isCaptainValue(board[pos])) return true;\n  return captains >= 1;\n}\n// Apply a move (assumed legal) to a fresh copy of the state,\n// resolve captures and self-capture, then the game end: reduction\n// to two pieces, no legal move, and the move cap. Also reports\n// the value of what was captured (a soldier 1500, a captain 4500)\n// and of a self-captured piece, for the computer's evaluation.\nfunction applyDetailed(state, seat, move) {\n  const next = cloneState(state);\n  const piece = next.board[move.from];\n  next.board[move.from] = EMPTY;\n  next.board[move.to] = piece;\n  const opp = 1 - seat;\n  // Captures: enemy pieces beside the landing cell that are now\n  // surrounded. All victims are removed simultaneously.\n  let victims = [];\n  let capValue = 0;\n  for (const n of EDGE_NB[move.to]) {\n    const v = next.board[n];\n    if (v !== EMPTY && seatOfValue(v) === opp && isSurrounded(next.board, n, seat)) {\n      victims.push(n);\n      capValue += isCaptainValue(v) ? 4500 : 1500;\n    }\n  }\n  for (const n of victims) next.board[n] = EMPTY;\n  next.captured[seat] += victims.length;\n  // Self-capture: the moved piece is itself surrounded and its\n  // move captured nothing.\n  let selfValue = 0;\n  if (victims.length === 0 && isSurrounded(next.board, move.to, opp)) {\n    selfValue = isCaptainValue(piece) ? 4500 : 1500;\n    next.board[move.to] = EMPTY;\n    next.captured[opp] += 1;\n  }\n  next.last_move = {from: move.from, to: move.to, captured: selfValue > 0 ? [move.to] : victims};\n  next.moves += 1;\n  // Piece counts after the move, from one scan of the pre-move\n  // board adjusted by the captures (the moved piece itself stays\n  // on the board unless it was self-captured).\n  let count0 = 0, count1 = 0;\n  for (const v of state.board) {\n    if (v !== EMPTY) { if (seatOfValue(v) === 0) count0++; else count1++; }\n  }\n  const seatAfter = (seat === 0 ? count0 : count1) - (selfValue > 0 ? 1 : 0);\n  const oppAfter = (opp === 0 ? count0 : count1) - victims.length;\n  if (oppAfter <= 2) {\n    next.winner = seat;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  if (seatAfter <= 2) {\n    next.winner = opp;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  next.to_move = opp;\n  if (!hasAnyMove(next, opp)) {\n    next.winner = seat;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  return { next: next, capValue: capValue, selfValue: selfValue };\n}\nfunction applyUnchecked(state, seat, move) {\n  return applyDetailed(state, seat, move).next;\n}\n// Local capture detection on the CURRENT board, without applying\n// the move: the victims of a move are exactly the enemy pieces\n// beside the landing cell whose side neighbours — apart from the\n// landing cell itself, which the mover is about to occupy —\n// already hold the mover's pieces. (The departure cell becomes\n// empty, so a surround that runs through it does not count.) The\n// captain and edge conditions mirror isSurrounded. Returns the\n// victim cells and their total value (soldier 1500, captain\n// 4500). The harness agreement-tests this against applyDetailed\n// over thousands of positions.\nfunction moveCaptureInfo(board, seat, move) {\n  const opp = 1 - seat;\n  const piece = board[move.from];\n  const victims = [];\n  let value = 0;\n  for (const n of EDGE_NB[move.to]) {\n    const v = board[n];\n    if (v === EMPTY || seatOfValue(v) !== opp) continue;\n    let ok = true, captains = 0;\n    for (const m of EDGE_NB[n]) {\n      if (m === move.to) { if (isCaptainValue(piece)) captains++; continue; }\n      if (m === move.from) { ok = false; break; }\n      const w = board[m];\n      if (w === EMPTY || seatOfValue(w) !== seat) { ok = false; break; }\n      if (isCaptainValue(w)) captains++;\n    }\n    if (!ok) continue;\n    if (EDGE_NB[n].length === 3 && !isCaptainValue(v)) {\n      victims.push(n); value += isCaptainValue(v) ? 4500 : 1500;\n    } else if (captains >= 1) {\n      victims.push(n); value += isCaptainValue(v) ? 4500 : 1500;\n    }\n  }\n  return { victims: victims, value: value };\n}\n// The value of the moved piece if it would be self-captured by\n// this move (which requires that the move captures nothing): the\n// landing cell's side neighbours are all enemy cells in the\n// current board — none of them is the departure cell (opposite\n// colour) and none changes — with the usual captain conditions.\nfunction selfCaptureValue(board, seat, move) {\n  const opp = 1 - seat;\n  const piece = board[move.from];\n  const ns = EDGE_NB[move.to];\n  let captains = 0;\n  for (const m of ns) {\n    const w = board[m];\n    if (w === EMPTY || seatOfValue(w) !== opp) return 0;\n    if (isCaptainValue(w)) captains++;\n  }\n  if (ns.length === 3 && !isCaptainValue(piece)) return isCaptainValue(piece) ? 4500 : 1500;\n  return captains >= 1 ? (isCaptainValue(piece) ? 4500 : 1500) : 0;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isCell(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NCELL;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let k = 0; k < NCELL; k++) board.push(EMPTY);\n    for (const k of LIGHT_START) board[k] = LIGHT_CAPTAINS.has(k) ? L_CAPTAIN : L_SOLDIER;\n    for (const k of DARK_START) board[k] = DARK_CAPTAINS.has(k) ? D_CAPTAIN : D_SOLDIER;\n    const state = {\n      board: board,\n      captured: [0, 0],\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 2 || !keys.includes(\"from\") || !keys.includes(\"to\")) {\n      throw new InvalidMove(\"send a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (!isCell(move.from) || !isCell(move.to)) {\n      throw new InvalidMove(\"that cell is not on the board\");\n    }\n    if (state.board[move.from] === EMPTY) {\n      throw new InvalidMove(\"there is no piece on that cell\");\n    }\n    if (seatOfValue(state.board[move.from]) !== seat) {\n      throw new InvalidMove(\"that piece is not yours\");\n    }\n    if (state.board[move.to] !== EMPTY) {\n      throw new InvalidMove(\"that cell is not empty\");\n    }\n    if (!MOVE_NB[move.from].includes(move.to)) {\n      throw new InvalidMove(\"pieces move to a neighbouring cell\");\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const opp = 1 - seat;\n    const board = state.board;\n    // Computed once per call, not per candidate: the occupied\n    // cells, the piece counts, and an engagement distance for\n    // every cell of my colour — how many steps a piece there\n    // needs to stand beside an enemy piece — so the army keeps\n    // marching to contact instead of drifting apart into a\n    // standoff. Candidates are then scored LOCALLY (captures and\n    // self-capture are decidable from the landing cell's\n    // neighbourhood), with no board clones: important because\n    // this runs in QuickJS with a 100 ms call budget.\n    const occupied = [];\n    const counts = [0, 0];\n    for (let k = 0; k < NCELL; k++) {\n      const v = board[k];\n      if (v !== EMPTY) { occupied.push(k); counts[seatOfValue(v)]++; }\n    }\n    const dist = engagementDistances(board, seat);\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const piece = board[move.from];\n      const info = moveCaptureInfo(board, seat, move);\n      const selfVal = info.victims.length === 0 ? selfCaptureValue(board, seat, move) : 0;\n      const myAfter = counts[seat] - (selfVal > 0 ? 1 : 0);\n      const oppAfter = counts[opp] - info.victims.length;\n      let score;\n      if (oppAfter <= 2) score = 10000000;\n      else if (myAfter <= 2) score = -10000000;\n      else if (state.moves + 1 >= MOVE_CAP) score = (oppAfter - myAfter) * 3000;\n      else {\n        score = info.value - selfVal - (selfVal > 0 ? 400 : 0);\n        // Surround pressure on the position after the move,\n        // counted over the occupied cells (at most 36) with the\n        // move applied virtually: enemy pieces one step from a\n        // surround, created by me, against my pieces one step\n        // from a surround, held by the enemy. Captains count\n        // triple. (The rare immobilisation win is not scored;\n        // applyMove still enforces it.)\n        const victimSet = new Set(info.victims);\n        const val = function (x) {\n          return x === move.from || victimSet.has(x) ? EMPTY : (x === move.to ? piece : board[x]);\n        };\n        let myThreats = 0, myDanger = 0;\n        for (const k of occupied) {\n          if (k === move.from || victimSet.has(k)) continue;\n          const v = board[k];\n          if (seatOfValue(v) === opp) myThreats += dangerWeightVirtual(val, k, seat);\n          else myDanger += dangerWeightVirtual(val, k, opp);\n        }\n        if (selfVal === 0) myDanger += dangerWeightVirtual(val, move.to, opp);\n        score += myThreats * 300 - myDanger * 350;\n        // March to contact, and keep the material edge.\n        if (dist[move.from] >= 0 && dist[move.to] >= 0) {\n          score += (dist[move.from] - dist[move.to]) * 60;\n        }\n        score += (myAfter - oppAfter) * 100;\n        score += ((move.to * 37 + move.from * 11) % 13); // deterministic spread, no randomness\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const board = state.board;\n    // Purposeful random play, in tiers over the SAME legal move\n    // set: uniform-random Bizingo essentially never finishes a\n    // match (300/300 uniform walks ran to the move cap in\n    // simulation), and a capture-only bias was not enough under\n    // the portal's 50/50 walk protocol (median walk still the\n    // 400 cap) — the armies drifted into standoff formations\n    // where captures stayed rare. Random play therefore:\n    // captures when it can; otherwise takes a move that increases\n    // the net surround pressure — the computer's danger weight\n    // (an enemy one step from a surround: soldier 1, captain 3),\n    // summed over the only enemies whose danger the move can\n    // change, those beside the departure or landing cell — so it\n    // builds surrounds and never abandons one being built;\n    // otherwise marches toward contact or stays in contact (the\n    // computer's engagement distances); otherwise takes any safe\n    // move. Moves that would be self-captured are a last resort\n    // only. The choice inside a tier is uniform via ctx.random().\n    // The rules are unchanged; this only picks WHICH legal move\n    // the generator returns. Everything is decided locally from\n    // the landing cell's neighbourhood (plus one breadth-first\n    // distance pass on the no-pressure branch only), with no\n    // board clones, so this stays fast in QuickJS.\n    const opp = 1 - seat;\n    // The computer's danger weight of an enemy piece on the\n    // CURRENT board (0 when safe; a captain 3, a soldier 1 when\n    // one step from a surround), cached per call in a stamp-\n    // validated scratch array: many candidate moves watch the\n    // same few enemies.\n    dangerStamp++;\n    function dangerBefore(n) {\n      if (dangerCacheStamp[n] !== dangerStamp) {\n        dangerCacheStamp[n] = dangerStamp;\n        const ns = EDGE_NB[n];\n        let held = 0, empty = 0;\n        for (const m of ns) {\n          const w = board[m];\n          if (w !== EMPTY && seatOfValue(w) === seat) held++;\n          else if (w === EMPTY) empty++;\n        }\n        dangerCache[n] = empty === 1 && held === ns.length - 1 ? (isCaptainValue(board[n]) ? 3 : 1) : 0;\n      }\n      return dangerCache[n];\n    }\n    // First pass: captures only. When one exists the rest of\n    // the evaluation is skipped entirely.\n    let captures = null;\n    const rest = [];\n    for (const move of legal) {\n      if (moveCaptureInfo(board, seat, move).victims.length > 0) {\n        if (captures === null) captures = [];\n        captures.push(move);\n      } else rest.push(move);\n    }\n    if (captures !== null) {\n      return captures[Math.floor(ctx.random() * captures.length)];\n    }\n    let gain = null, neutral = null, safe = null;\n    for (const move of rest) {\n      if (selfCaptureValue(board, seat, move) > 0) continue; // last resort only\n      if (safe === null) safe = [];\n      safe.push(move);\n      // Net surround pressure this move creates, over the only\n      // enemies whose danger can change: those beside the\n      // departure or landing cell. Positive when the move leaves\n      // an enemy closer to a surround; negative when it abandons\n      // a surround that was being built. The \"after\" weight is\n      // the same computation with the move applied to the\n      // changed cells, inlined to avoid per-candidate closures.\n      const piece = board[move.from];\n      let delta = 0;\n      for (const n of EDGE_NB[move.to]) {\n        if (board[n] === EMPTY || seatOfValue(board[n]) !== opp) continue;\n        const ns = EDGE_NB[n];\n        let held = 0, empty = 0;\n        for (const m of ns) {\n          const w = m === move.from ? EMPTY : (m === move.to ? piece : board[m]);\n          if (w !== EMPTY && seatOfValue(w) === seat) held++;\n          else if (w === EMPTY) empty++;\n        }\n        const after = empty === 1 && held === ns.length - 1 ? (isCaptainValue(board[n]) ? 3 : 1) : 0;\n        delta += after - dangerBefore(n);\n      }\n      for (const n of EDGE_NB[move.from]) {\n        if (board[n] === EMPTY || seatOfValue(board[n]) !== opp) continue;\n        if (EDGE_NB[move.to].includes(n)) continue; // already counted above\n        const ns = EDGE_NB[n];\n        let held = 0, empty = 0;\n        for (const m of ns) {\n          const w = m === move.from ? EMPTY : board[m];\n          if (w !== EMPTY && seatOfValue(w) === seat) held++;\n          else if (w === EMPTY) empty++;\n        }\n        const after = empty === 1 && held === ns.length - 1 ? (isCaptainValue(board[n]) ? 3 : 1) : 0;\n        delta += after - dangerBefore(n);\n      }\n      if (delta > 0) { if (gain === null) gain = []; gain.push(move); }\n      else if (delta === 0) { if (neutral === null) neutral = []; neutral.push(move); }\n    }\n    if (gain === null && neutral !== null) {\n      // No capture and no pressure gain: split the pressure-\n      // neutral moves by engagement — those that land beside an\n      // enemy or step closer to one (the computer's engagement\n      // distances) outrank the rest. The distance pass runs only\n      // on this branch, which keeps quiet-position calls cheap.\n      const dist = engagementDistances(board, seat);\n      const engage = [];\n      for (const move of neutral) {\n        const dTo = dist[move.to], dFrom = dist[move.from];\n        if (dTo === 0 || (dTo >= 0 && dFrom > dTo)) engage.push(move);\n      }\n      if (engage.length > 0) return engage[Math.floor(ctx.random() * engage.length)];\n    }\n    const tier = gain || neutral || safe || legal;\n    return tier[Math.floor(ctx.random() * tier.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and counts.\n    return {\n      board: state.board.slice(),\n      captured: state.captured.slice(),\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      ...(state.last_move ? {last_move: state.last_move} : {})\n    };\n  }\n};\n\n// dangerWeight, reading the board through a value function so a\n// candidate move can be evaluated virtually without cloning the\n// board: how much the piece on `pos` is worth to its owner if it\n// is one enemy step away from being surrounded by `enemySeat` —\n// every on-board side neighbour but one already holds an enemy\n// piece and the last one is empty. 0 when safe; a captain\n// counts 3, a soldier 1.\nfunction dangerWeightVirtual(val, pos, enemySeat) {\n  const ns = EDGE_NB[pos];\n  let held = 0, empty = 0;\n  for (const n of ns) {\n    const w = val(n);\n    if (w !== EMPTY && seatOfValue(w) === enemySeat) held++;\n    else if (w === EMPTY) empty++;\n  }\n  if (empty === 1 && held === ns.length - 1) {\n    return isCaptainValue(val(pos)) ? 3 : 1;\n  }\n  return 0;\n}\n// For every cell of `seat`'s colour, the number of movement steps\n// from that cell to a cell standing beside an enemy piece (the\n// cells from which surrounds are built). Breadth-first over the\n// colour's own movement graph; used to keep the computer's army\n// marching toward the enemy instead of stalling at the cap.\nfunction engagementDistances(board, seat) {\n  const opp = 1 - seat;\n  const dist = new Array(NCELL).fill(-1);\n  const queue = [];\n  for (let k = 0; k < NCELL; k++) {\n    if (CELLS[k].up !== (seat === 1)) continue;\n    for (const n of EDGE_NB[k]) {\n      if (board[n] !== EMPTY && seatOfValue(board[n]) === opp) { dist[k] = 0; queue.push(k); break; }\n    }\n  }\n  for (let head = 0; head < queue.length; head++) {\n    const cur = queue[head];\n    for (const n of MOVE_NB[cur]) {\n      if (dist[n] === -1) { dist[n] = dist[cur] + 1; queue.push(n); }\n    }\n  }\n  return dist;\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  const original = game.viewFor;\n  game.viewFor = (state, id, ctx) => {\n    const seat = state.to_move;\n    const active = state.winner === null && !state.draw && ctx.players[seat]?.id === id;\n    return {...original(state, id, ctx), options: active ? legalMoves(state, seat) : []};\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Bizingo server code (v2 Game API).\n// Bizingo, the two-player strategy game created in the United States\n// in the 1850s (R. C. Bell, \"Bizingo\", The Boardgame Book, 1983;\n// summarised on Wikipedia, \"Bizingo\"). Two armies face each other on\n// a triangular board of triangular cells. This package implements\n// ONE fixed variant, described here and in the package rules:\n//\n//   * Board: an equilateral triangle of side 13 unit triangles with\n//     the three corners truncated by side-2 triangles: 157 cells.\n//     Cells are addressed in axial coordinates (i, j) with a point\n//     lattice P(a, b) = a*e1 + b*e2 (e1 = (1, 0), e2 = (1/2, √3/2)).\n//     An \"up\" cell (i, j) has vertices P(i, j), P(i+1, j), P(i, j+1)\n//     and exists for i, j ≥ 0, i + j ≤ 12; a \"down\" cell (i, j) has\n//     vertices P(i+1, j+1), P(i+1, j), P(i, j+1) and exists for\n//     i, j ≥ 0, i + j ≤ 11. The truncation removes the up cells\n//     (0,0) (1,0) (0,1) (11,0) (12,0) (11,1) (0,11) (0,12) (1,11)\n//     and the down cells (0,0) (11,0) (0,11). That leaves 82 up\n//     cells (\"dark\") and 75 down cells (\"light\") — Wikipedia's\n//     counts exactly. Cells are numbered by scanning j = 0..12,\n//     i = 0..(12−j), up cell before down cell at each (i, j).\n//   * Seat 0 is Light and plays only on the 75 down cells; seat 1\n//     is Dark and plays only on the 82 up cells. A piece NEVER\n//     changes colour of cell (Wikipedia). Each side has 18 pieces:\n//     16 soldiers and 2 captains. Light moves first.\n//   * Setup (asymmetric, per Wikipedia's row counts): Light stands\n//     at the (0,0) end of the base in three rows of constant i+j:\n//     front row i+j = 6 (7 pieces), then i+j = 5 (6), then i+j = 4\n//     (5); the rows behind (i+j ≤ 3) are empty. Dark stands at the\n//     opposite (13,0) end in four rows of constant i: front row\n//     i = 7 (6 pieces: (7,0)..(7,5)), then i = 8 (5), i = 9 (4),\n//     i = 10 (3); the two back rows i = 11 and i = 12 hold no up\n//     cells at all and are empty. Each side's captains are in its\n//     front row, one cell inward from the left and right ends:\n//     Light (1,5) and (5,1); Dark (7,1) and (7,4). (Wikipedia's\n//     prose fixes the row sizes, the captain positions and the\n//     empty back rows; the exact axial placement is this package's\n//     documented reconstruction, verified so that no piece starts\n//     surrounded — the most enemy neighbours any starting piece\n//     has is one.)\n//   * Movement: a piece moves to an empty ADJACENT cell of its own\n//     colour, where adjacent cells touch at a corner (Wikipedia:\n//     \"on an open board, six moves are possible\"). In (i, j) the\n//     six neighbours of a cell are (i±1, j), (i, j±1), (i+1, j−1),\n//     (i−1, j+1), restricted to cells that exist. Moves are\n//     {from, to} cell indices.\n//   * Capture (custodian by surrounding, checked after every move,\n//     only for enemy pieces beside the cell the mover landed on —\n//     a piece's surroundings can only change there): a piece is\n//     surrounded when every on-board cell that shares one of its\n//     three sides holds an enemy piece. A soldier so surrounded is\n//     captured. A captain so surrounded is captured only if at\n//     least one of the surrounding pieces is itself a captain.\n//     A piece on the board's edge has only two on-board side\n//     neighbours; it is captured when both hold enemy pieces AND\n//     at least one of them is a captain (Wikipedia). Several enemy\n//     pieces can be captured by one move. Captured pieces are\n//     removed at once.\n//   * Moving into danger: if a piece moves to a cell where it is\n//     itself surrounded (same tests), it is instantly captured —\n//     UNLESS its move itself captured an enemy piece (Wikipedia).\n//   * Winning: a player wins by reducing the opponent to two\n//     pieces (Wikipedia's objective). A player who starts a turn\n//     with no legal move also loses (a safety rule: with 18 pieces\n//     on 75/82 cells whose movement graphs are connected, this\n//     cannot actually occur — it is implemented defensively).\n//   * Safety cap: if 400 moves have been played with no winner,\n//     the game is a draw (documented addition so every match ends;\n//     real Bizingo has no cap, but uniform-random play on this\n//     board essentially never finishes, so the generators below\n//     play capture-first to keep matches decisive).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\n// ---- Board geometry (built once at load; the client rebuilds the\n// same tables from the same code to draw the board). ----\nconst REMOVED_UP = new Set([\"0,0\", \"1,0\", \"0,1\", \"11,0\", \"12,0\", \"11,1\", \"0,11\", \"0,12\", \"1,11\"]);\nconst REMOVED_DOWN = new Set([\"0,0\", \"11,0\", \"0,11\"]);\nconst CELLS = []; // {i, j, up} — up=true is a Dark (seat 1) cell\nfor (let j = 0; j <= 12; j++) {\n  for (let i = 0; i + j <= 12; i++) {\n    if (!REMOVED_UP.has(i + \",\" + j)) CELLS.push({ i: i, j: j, up: true });\n    if (i + j <= 11 && !REMOVED_DOWN.has(i + \",\" + j)) CELLS.push({ i: i, j: j, up: false });\n  }\n}\nconst NCELL = CELLS.length; // 157\nconst CELL_INDEX = new Map();\nCELLS.forEach(function (c, k) { CELL_INDEX.set(c.i + \",\" + c.j + \",\" + (c.up ? \"U\" : \"D\"), k); });\nfunction cellAt(i, j, up) {\n  const k = CELL_INDEX.get(i + \",\" + j + \",\" + (up ? \"U\" : \"D\"));\n  return k === undefined ? -1 : k;\n}\n// Movement neighbours: same colour, touching at a corner.\nconst MOVE_OFFS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];\nconst MOVE_NB = CELLS.map(function (c) {\n  const out = [];\n  for (const [di, dj] of MOVE_OFFS) {\n    const k = cellAt(c.i + di, c.j + dj, c.up);\n    if (k >= 0) out.push(k);\n  }\n  return out;\n});\n// Side neighbours: the cells across the three sides (opposite\n// colour) — these are the cells that can surround a piece here.\nconst EDGE_NB = CELLS.map(function (c) {\n  const cand = c.up\n    ? [[c.i, c.j], [c.i, c.j - 1], [c.i - 1, c.j]]\n    : [[c.i, c.j], [c.i, c.j + 1], [c.i + 1, c.j]];\n  const out = [];\n  for (const [a, b] of cand) {\n    const k = cellAt(a, b, !c.up);\n    if (k >= 0) out.push(k);\n  }\n  return out;\n});\n// Starting armies (cell indices), from the coordinate lists above.\nfunction cellsOf(list) { return list.map(function ([i, j, up]) { return cellAt(i, j, up); }); }\nconst LIGHT_START = cellsOf([[0, 6, 0], [1, 5, 0], [2, 4, 0], [3, 3, 0], [4, 2, 0], [5, 1, 0], [6, 0, 0],\n                             [0, 5, 0], [1, 4, 0], [2, 3, 0], [3, 2, 0], [4, 1, 0], [5, 0, 0],\n                             [0, 4, 0], [1, 3, 0], [2, 2, 0], [3, 1, 0], [4, 0, 0]]);\nconst LIGHT_CAPTAINS = new Set(cellsOf([[1, 5, 0], [5, 1, 0]]));\nconst DARK_START = cellsOf([[7, 0, 1], [7, 1, 1], [7, 2, 1], [7, 3, 1], [7, 4, 1], [7, 5, 1],\n                            [8, 0, 1], [8, 1, 1], [8, 2, 1], [8, 3, 1], [8, 4, 1],\n                            [9, 0, 1], [9, 1, 1], [9, 2, 1], [9, 3, 1],\n                            [10, 0, 1], [10, 1, 1], [10, 2, 1]]);\nconst DARK_CAPTAINS = new Set(cellsOf([[7, 1, 1], [7, 4, 1]]));\n\nconst EMPTY = 0;\nconst L_SOLDIER = 1, L_CAPTAIN = 2, D_SOLDIER = 3, D_CAPTAIN = 4; // seat 0 owns 1-2, seat 1 owns 3-4\nconst PIECES_PER_PLAYER = 18, MOVE_CAP = 400;\n// Scratch cache for randomMove's danger weights: dangerCache[n]\n// holds the weight computed for cell n by the randomMove call\n// whose stamp is dangerStamp; entries with an older stamp are\n// recomputed. Values are a pure function of the board being\n// evaluated, so the cache never changes any result.\nconst dangerCache = new Array(NCELL).fill(0);\nconst dangerCacheStamp = new Array(NCELL).fill(0);\nlet dangerStamp = 0;\n\nfunction seatOfValue(v) { return v === L_SOLDIER || v === L_CAPTAIN ? 0 : 1; }\nfunction isCaptainValue(v) { return v === L_CAPTAIN || v === D_CAPTAIN; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    captured: state.captured.slice(),\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// by from-cell, then by neighbour order. Each move is {from, to}.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  for (let from = 0; from < NCELL; from++) {\n    const v = state.board[from];\n    if (v === EMPTY || seatOfValue(v) !== seat) continue;\n    for (const to of MOVE_NB[from]) {\n      if (state.board[to] === EMPTY) moves.push({ from: from, to: to });\n    }\n  }\n  return moves;\n}\nfunction hasAnyMove(state, seat) {\n  for (let from = 0; from < NCELL; from++) {\n    const v = state.board[from];\n    if (v === EMPTY || seatOfValue(v) !== seat) continue;\n    for (const to of MOVE_NB[from]) {\n      if (state.board[to] === EMPTY) return true;\n    }\n  }\n  return false;\n}\n// Is the piece on `pos` surrounded by `bySeat` pieces? Every\n// on-board side neighbour must hold a bySeat piece; a victim with\n// three side neighbours is taken by any three enemies if it is a\n// soldier, but a captain — and any piece with only two side\n// neighbours (board edge) — also needs a captain among them.\nfunction isSurrounded(board, pos, bySeat) {\n  const ns = EDGE_NB[pos];\n  let captains = 0;\n  for (const n of ns) {\n    const v = board[n];\n    if (v === EMPTY || seatOfValue(v) !== bySeat) return false;\n    if (isCaptainValue(v)) captains++;\n  }\n  if (ns.length === 3 && !isCaptainValue(board[pos])) return true;\n  return captains >= 1;\n}\n// Apply a move (assumed legal) to a fresh copy of the state,\n// resolve captures and self-capture, then the game end: reduction\n// to two pieces, no legal move, and the move cap. Also reports\n// the value of what was captured (a soldier 1500, a captain 4500)\n// and of a self-captured piece, for the computer's evaluation.\nfunction applyDetailed(state, seat, move) {\n  const next = cloneState(state);\n  const piece = next.board[move.from];\n  next.board[move.from] = EMPTY;\n  next.board[move.to] = piece;\n  const opp = 1 - seat;\n  // Captures: enemy pieces beside the landing cell that are now\n  // surrounded. All victims are removed simultaneously.\n  let victims = [];\n  let capValue = 0;\n  for (const n of EDGE_NB[move.to]) {\n    const v = next.board[n];\n    if (v !== EMPTY && seatOfValue(v) === opp && isSurrounded(next.board, n, seat)) {\n      victims.push(n);\n      capValue += isCaptainValue(v) ? 4500 : 1500;\n    }\n  }\n  for (const n of victims) next.board[n] = EMPTY;\n  next.captured[seat] += victims.length;\n  // Self-capture: the moved piece is itself surrounded and its\n  // move captured nothing.\n  let selfValue = 0;\n  if (victims.length === 0 && isSurrounded(next.board, move.to, opp)) {\n    selfValue = isCaptainValue(piece) ? 4500 : 1500;\n    next.board[move.to] = EMPTY;\n    next.captured[opp] += 1;\n  }\n  next.last_move = {from: move.from, to: move.to, captured: selfValue > 0 ? [move.to] : victims};\n  next.moves += 1;\n  // Piece counts after the move, from one scan of the pre-move\n  // board adjusted by the captures (the moved piece itself stays\n  // on the board unless it was self-captured).\n  let count0 = 0, count1 = 0;\n  for (const v of state.board) {\n    if (v !== EMPTY) { if (seatOfValue(v) === 0) count0++; else count1++; }\n  }\n  const seatAfter = (seat === 0 ? count0 : count1) - (selfValue > 0 ? 1 : 0);\n  const oppAfter = (opp === 0 ? count0 : count1) - victims.length;\n  if (oppAfter <= 2) {\n    next.winner = seat;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  if (seatAfter <= 2) {\n    next.winner = opp;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  next.to_move = opp;\n  if (!hasAnyMove(next, opp)) {\n    next.winner = seat;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return { next: next, capValue: capValue, selfValue: selfValue };\n  }\n  return { next: next, capValue: capValue, selfValue: selfValue };\n}\nfunction applyUnchecked(state, seat, move) {\n  return applyDetailed(state, seat, move).next;\n}\n// Local capture detection on the CURRENT board, without applying\n// the move: the victims of a move are exactly the enemy pieces\n// beside the landing cell whose side neighbours — apart from the\n// landing cell itself, which the mover is about to occupy —\n// already hold the mover's pieces. (The departure cell becomes\n// empty, so a surround that runs through it does not count.) The\n// captain and edge conditions mirror isSurrounded. Returns the\n// victim cells and their total value (soldier 1500, captain\n// 4500). The harness agreement-tests this against applyDetailed\n// over thousands of positions.\nfunction moveCaptureInfo(board, seat, move) {\n  const opp = 1 - seat;\n  const piece = board[move.from];\n  const victims = [];\n  let value = 0;\n  for (const n of EDGE_NB[move.to]) {\n    const v = board[n];\n    if (v === EMPTY || seatOfValue(v) !== opp) continue;\n    let ok = true, captains = 0;\n    for (const m of EDGE_NB[n]) {\n      if (m === move.to) { if (isCaptainValue(piece)) captains++; continue; }\n      if (m === move.from) { ok = false; break; }\n      const w = board[m];\n      if (w === EMPTY || seatOfValue(w) !== seat) { ok = false; break; }\n      if (isCaptainValue(w)) captains++;\n    }\n    if (!ok) continue;\n    if (EDGE_NB[n].length === 3 && !isCaptainValue(v)) {\n      victims.push(n); value += isCaptainValue(v) ? 4500 : 1500;\n    } else if (captains >= 1) {\n      victims.push(n); value += isCaptainValue(v) ? 4500 : 1500;\n    }\n  }\n  return { victims: victims, value: value };\n}\n// The value of the moved piece if it would be self-captured by\n// this move (which requires that the move captures nothing): the\n// landing cell's side neighbours are all enemy cells in the\n// current board — none of them is the departure cell (opposite\n// colour) and none changes — with the usual captain conditions.\nfunction selfCaptureValue(board, seat, move) {\n  const opp = 1 - seat;\n  const piece = board[move.from];\n  const ns = EDGE_NB[move.to];\n  let captains = 0;\n  for (const m of ns) {\n    const w = board[m];\n    if (w === EMPTY || seatOfValue(w) !== opp) return 0;\n    if (isCaptainValue(w)) captains++;\n  }\n  if (ns.length === 3 && !isCaptainValue(piece)) return isCaptainValue(piece) ? 4500 : 1500;\n  return captains >= 1 ? (isCaptainValue(piece) ? 4500 : 1500) : 0;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isCell(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < NCELL;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let k = 0; k < NCELL; k++) board.push(EMPTY);\n    for (const k of LIGHT_START) board[k] = LIGHT_CAPTAINS.has(k) ? L_CAPTAIN : L_SOLDIER;\n    for (const k of DARK_START) board[k] = DARK_CAPTAINS.has(k) ? D_CAPTAIN : D_SOLDIER;\n    const state = {\n      board: board,\n      captured: [0, 0],\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move\");\n    }\n    const keys = Object.keys(move);\n    if (keys.length !== 2 || !keys.includes(\"from\") || !keys.includes(\"to\")) {\n      throw new InvalidMove(\"send a move\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (!isCell(move.from) || !isCell(move.to)) {\n      throw new InvalidMove(\"that cell is not on the board\");\n    }\n    if (state.board[move.from] === EMPTY) {\n      throw new InvalidMove(\"there is no piece on that cell\");\n    }\n    if (seatOfValue(state.board[move.from]) !== seat) {\n      throw new InvalidMove(\"that piece is not yours\");\n    }\n    if (state.board[move.to] !== EMPTY) {\n      throw new InvalidMove(\"that cell is not empty\");\n    }\n    if (!MOVE_NB[move.from].includes(move.to)) {\n      throw new InvalidMove(\"pieces move to a neighbouring cell\");\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const opp = 1 - seat;\n    const board = state.board;\n    // Computed once per call, not per candidate: the occupied\n    // cells, the piece counts, and an engagement distance for\n    // every cell of my colour — how many steps a piece there\n    // needs to stand beside an enemy piece — so the army keeps\n    // marching to contact instead of drifting apart into a\n    // standoff. Candidates are then scored LOCALLY (captures and\n    // self-capture are decidable from the landing cell's\n    // neighbourhood), with no board clones: important because\n    // this runs in QuickJS with a 100 ms call budget.\n    const occupied = [];\n    const counts = [0, 0];\n    for (let k = 0; k < NCELL; k++) {\n      const v = board[k];\n      if (v !== EMPTY) { occupied.push(k); counts[seatOfValue(v)]++; }\n    }\n    const dist = engagementDistances(board, seat);\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const piece = board[move.from];\n      const info = moveCaptureInfo(board, seat, move);\n      const selfVal = info.victims.length === 0 ? selfCaptureValue(board, seat, move) : 0;\n      const myAfter = counts[seat] - (selfVal > 0 ? 1 : 0);\n      const oppAfter = counts[opp] - info.victims.length;\n      let score;\n      if (oppAfter <= 2) score = 10000000;\n      else if (myAfter <= 2) score = -10000000;\n      else if (state.moves + 1 >= MOVE_CAP) score = (oppAfter - myAfter) * 3000;\n      else {\n        score = info.value - selfVal - (selfVal > 0 ? 400 : 0);\n        // Surround pressure on the position after the move,\n        // counted over the occupied cells (at most 36) with the\n        // move applied virtually: enemy pieces one step from a\n        // surround, created by me, against my pieces one step\n        // from a surround, held by the enemy. Captains count\n        // triple. (The rare immobilisation win is not scored;\n        // applyMove still enforces it.)\n        const victimSet = new Set(info.victims);\n        const val = function (x) {\n          return x === move.from || victimSet.has(x) ? EMPTY : (x === move.to ? piece : board[x]);\n        };\n        let myThreats = 0, myDanger = 0;\n        for (const k of occupied) {\n          if (k === move.from || victimSet.has(k)) continue;\n          const v = board[k];\n          if (seatOfValue(v) === opp) myThreats += dangerWeightVirtual(val, k, seat);\n          else myDanger += dangerWeightVirtual(val, k, opp);\n        }\n        if (selfVal === 0) myDanger += dangerWeightVirtual(val, move.to, opp);\n        score += myThreats * 300 - myDanger * 350;\n        // March to contact, and keep the material edge.\n        if (dist[move.from] >= 0 && dist[move.to] >= 0) {\n          score += (dist[move.from] - dist[move.to]) * 60;\n        }\n        score += (myAfter - oppAfter) * 100;\n        score += ((move.to * 37 + move.from * 11) % 13); // deterministic spread, no randomness\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const board = state.board;\n    // Purposeful random play, in tiers over the SAME legal move\n    // set: uniform-random Bizingo essentially never finishes a\n    // match (300/300 uniform walks ran to the move cap in\n    // simulation), and a capture-only bias was not enough under\n    // the portal's 50/50 walk protocol (median walk still the\n    // 400 cap) — the armies drifted into standoff formations\n    // where captures stayed rare. Random play therefore:\n    // captures when it can; otherwise takes a move that increases\n    // the net surround pressure — the computer's danger weight\n    // (an enemy one step from a surround: soldier 1, captain 3),\n    // summed over the only enemies whose danger the move can\n    // change, those beside the departure or landing cell — so it\n    // builds surrounds and never abandons one being built;\n    // otherwise marches toward contact or stays in contact (the\n    // computer's engagement distances); otherwise takes any safe\n    // move. Moves that would be self-captured are a last resort\n    // only. The choice inside a tier is uniform via ctx.random().\n    // The rules are unchanged; this only picks WHICH legal move\n    // the generator returns. Everything is decided locally from\n    // the landing cell's neighbourhood (plus one breadth-first\n    // distance pass on the no-pressure branch only), with no\n    // board clones, so this stays fast in QuickJS.\n    const opp = 1 - seat;\n    // The computer's danger weight of an enemy piece on the\n    // CURRENT board (0 when safe; a captain 3, a soldier 1 when\n    // one step from a surround), cached per call in a stamp-\n    // validated scratch array: many candidate moves watch the\n    // same few enemies.\n    dangerStamp++;\n    function dangerBefore(n) {\n      if (dangerCacheStamp[n] !== dangerStamp) {\n        dangerCacheStamp[n] = dangerStamp;\n        const ns = EDGE_NB[n];\n        let held = 0, empty = 0;\n        for (const m of ns) {\n          const w = board[m];\n          if (w !== EMPTY && seatOfValue(w) === seat) held++;\n          else if (w === EMPTY) empty++;\n        }\n        dangerCache[n] = empty === 1 && held === ns.length - 1 ? (isCaptainValue(board[n]) ? 3 : 1) : 0;\n      }\n      return dangerCache[n];\n    }\n    // First pass: captures only. When one exists the rest of\n    // the evaluation is skipped entirely.\n    let captures = null;\n    const rest = [];\n    for (const move of legal) {\n      if (moveCaptureInfo(board, seat, move).victims.length > 0) {\n        if (captures === null) captures = [];\n        captures.push(move);\n      } else rest.push(move);\n    }\n    if (captures !== null) {\n      return captures[Math.floor(ctx.random() * captures.length)];\n    }\n    let gain = null, neutral = null, safe = null;\n    for (const move of rest) {\n      if (selfCaptureValue(board, seat, move) > 0) continue; // last resort only\n      if (safe === null) safe = [];\n      safe.push(move);\n      // Net surround pressure this move creates, over the only\n      // enemies whose danger can change: those beside the\n      // departure or landing cell. Positive when the move leaves\n      // an enemy closer to a surround; negative when it abandons\n      // a surround that was being built. The \"after\" weight is\n      // the same computation with the move applied to the\n      // changed cells, inlined to avoid per-candidate closures.\n      const piece = board[move.from];\n      let delta = 0;\n      for (const n of EDGE_NB[move.to]) {\n        if (board[n] === EMPTY || seatOfValue(board[n]) !== opp) continue;\n        const ns = EDGE_NB[n];\n        let held = 0, empty = 0;\n        for (const m of ns) {\n          const w = m === move.from ? EMPTY : (m === move.to ? piece : board[m]);\n          if (w !== EMPTY && seatOfValue(w) === seat) held++;\n          else if (w === EMPTY) empty++;\n        }\n        const after = empty === 1 && held === ns.length - 1 ? (isCaptainValue(board[n]) ? 3 : 1) : 0;\n        delta += after - dangerBefore(n);\n      }\n      for (const n of EDGE_NB[move.from]) {\n        if (board[n] === EMPTY || seatOfValue(board[n]) !== opp) continue;\n        if (EDGE_NB[move.to].includes(n)) continue; // already counted above\n        const ns = EDGE_NB[n];\n        let held = 0, empty = 0;\n        for (const m of ns) {\n          const w = m === move.from ? EMPTY : board[m];\n          if (w !== EMPTY && seatOfValue(w) === seat) held++;\n          else if (w === EMPTY) empty++;\n        }\n        const after = empty === 1 && held === ns.length - 1 ? (isCaptainValue(board[n]) ? 3 : 1) : 0;\n        delta += after - dangerBefore(n);\n      }\n      if (delta > 0) { if (gain === null) gain = []; gain.push(move); }\n      else if (delta === 0) { if (neutral === null) neutral = []; neutral.push(move); }\n    }\n    if (gain === null && neutral !== null) {\n      // No capture and no pressure gain: split the pressure-\n      // neutral moves by engagement — those that land beside an\n      // enemy or step closer to one (the computer's engagement\n      // distances) outrank the rest. The distance pass runs only\n      // on this branch, which keeps quiet-position calls cheap.\n      const dist = engagementDistances(board, seat);\n      const engage = [];\n      for (const move of neutral) {\n        const dTo = dist[move.to], dFrom = dist[move.from];\n        if (dTo === 0 || (dTo >= 0 && dFrom > dTo)) engage.push(move);\n      }\n      if (engage.length > 0) return engage[Math.floor(ctx.random() * engage.length)];\n    }\n    const tier = gain || neutral || safe || legal;\n    return tier[Math.floor(ctx.random() * tier.length)];\n  }};\n\n// dangerWeight, reading the board through a value function so a\n// candidate move can be evaluated virtually without cloning the\n// board: how much the piece on `pos` is worth to its owner if it\n// is one enemy step away from being surrounded by `enemySeat` —\n// every on-board side neighbour but one already holds an enemy\n// piece and the last one is empty. 0 when safe; a captain\n// counts 3, a soldier 1.\nfunction dangerWeightVirtual(val, pos, enemySeat) {\n  const ns = EDGE_NB[pos];\n  let held = 0, empty = 0;\n  for (const n of ns) {\n    const w = val(n);\n    if (w !== EMPTY && seatOfValue(w) === enemySeat) held++;\n    else if (w === EMPTY) empty++;\n  }\n  if (empty === 1 && held === ns.length - 1) {\n    return isCaptainValue(val(pos)) ? 3 : 1;\n  }\n  return 0;\n}\n// For every cell of `seat`'s colour, the number of movement steps\n// from that cell to a cell standing beside an enemy piece (the\n// cells from which surrounds are built). Breadth-first over the\n// colour's own movement graph; used to keep the computer's army\n// marching toward the enemy instead of stalling at the cap.\nfunction engagementDistances(board, seat) {\n  const opp = 1 - seat;\n  const dist = new Array(NCELL).fill(-1);\n  const queue = [];\n  for (let k = 0; k < NCELL; k++) {\n    if (CELLS[k].up !== (seat === 1)) continue;\n    for (const n of EDGE_NB[k]) {\n      if (board[n] !== EMPTY && seatOfValue(board[n]) === opp) { dist[k] = 0; queue.push(k); break; }\n    }\n  }\n  for (let head = 0; head < queue.length; head++) {\n    const cur = queue[head];\n    for (const n of MOVE_NB[cur]) {\n      if (dist[n] === -1) { dist[n] = dist[cur] + 1; queue.push(n); }\n    }\n  }\n  return dist;\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  \n  \n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "es": {
       "display_name": "Bizingo",
@@ -11473,7 +10531,7 @@
       "pieces_captured": "Captured pieces: {count}",
       "piece_lost": "The moved piece was surrounded."
     },
-    "ui_code": "const CELLS = [{\"x\":42.0,\"y\":375.855,\"up\":false},{\"x\":63.0,\"y\":387.979,\"up\":true},{\"x\":84.0,\"y\":375.855,\"up\":false},{\"x\":105.0,\"y\":387.979,\"up\":true},{\"x\":126.0,\"y\":375.855,\"up\":false},{\"x\":147.0,\"y\":387.979,\"up\":true},{\"x\":168.0,\"y\":375.855,\"up\":false},{\"x\":189.0,\"y\":387.979,\"up\":true},{\"x\":210.0,\"y\":375.855,\"up\":false},{\"x\":231.0,\"y\":387.979,\"up\":true},{\"x\":252.0,\"y\":375.855,\"up\":false},{\"x\":273.0,\"y\":387.979,\"up\":true},{\"x\":294.0,\"y\":375.855,\"up\":false},{\"x\":315.0,\"y\":387.979,\"up\":true},{\"x\":336.0,\"y\":375.855,\"up\":false},{\"x\":357.0,\"y\":387.979,\"up\":true},{\"x\":378.0,\"y\":375.855,\"up\":false},{\"x\":399.0,\"y\":387.979,\"up\":true},{\"x\":420.0,\"y\":375.855,\"up\":false},{\"x\":21.0,\"y\":339.482,\"up\":false},{\"x\":42.0,\"y\":351.606,\"up\":true},{\"x\":63.0,\"y\":339.482,\"up\":false},{\"x\":84.0,\"y\":351.606,\"up\":true},{\"x\":105.0,\"y\":339.482,\"up\":false},{\"x\":126.0,\"y\":351.606,\"up\":true},{\"x\":147.0,\"y\":339.482,\"up\":false},{\"x\":168.0,\"y\":351.606,\"up\":true},{\"x\":189.0,\"y\":339.482,\"up\":false},{\"x\":210.0,\"y\":351.606,\"up\":true},{\"x\":231.0,\"y\":339.482,\"up\":false},{\"x\":252.0,\"y\":351.606,\"up\":true},{\"x\":273.0,\"y\":339.482,\"up\":false},{\"x\":294.0,\"y\":351.606,\"up\":true},{\"x\":315.0,\"y\":339.482,\"up\":false},{\"x\":336.0,\"y\":351.606,\"up\":true},{\"x\":357.0,\"y\":339.482,\"up\":false},{\"x\":378.0,\"y\":351.606,\"up\":true},{\"x\":399.0,\"y\":339.482,\"up\":false},{\"x\":420.0,\"y\":351.606,\"up\":true},{\"x\":441.0,\"y\":339.482,\"up\":false},{\"x\":21.0,\"y\":315.233,\"up\":true},{\"x\":42.0,\"y\":303.109,\"up\":false},{\"x\":63.0,\"y\":315.233,\"up\":true},{\"x\":84.0,\"y\":303.109,\"up\":false},{\"x\":105.0,\"y\":315.233,\"up\":true},{\"x\":126.0,\"y\":303.109,\"up\":false},{\"x\":147.0,\"y\":315.233,\"up\":true},{\"x\":168.0,\"y\":303.109,\"up\":false},{\"x\":189.0,\"y\":315.233,\"up\":true},{\"x\":210.0,\"y\":303.109,\"up\":false},{\"x\":231.0,\"y\":315.233,\"up\":true},{\"x\":252.0,\"y\":303.109,\"up\":false},{\"x\":273.0,\"y\":315.233,\"up\":true},{\"x\":294.0,\"y\":303.109,\"up\":false},{\"x\":315.0,\"y\":315.233,\"up\":true},{\"x\":336.0,\"y\":303.109,\"up\":false},{\"x\":357.0,\"y\":315.233,\"up\":true},{\"x\":378.0,\"y\":303.109,\"up\":false},{\"x\":399.0,\"y\":315.233,\"up\":true},{\"x\":420.0,\"y\":303.109,\"up\":false},{\"x\":441.0,\"y\":315.233,\"up\":true},{\"x\":42.0,\"y\":278.86,\"up\":true},{\"x\":63.0,\"y\":266.736,\"up\":false},{\"x\":84.0,\"y\":278.86,\"up\":true},{\"x\":105.0,\"y\":266.736,\"up\":false},{\"x\":126.0,\"y\":278.86,\"up\":true},{\"x\":147.0,\"y\":266.736,\"up\":false},{\"x\":168.0,\"y\":278.86,\"up\":true},{\"x\":189.0,\"y\":266.736,\"up\":false},{\"x\":210.0,\"y\":278.86,\"up\":true},{\"x\":231.0,\"y\":266.736,\"up\":false},{\"x\":252.0,\"y\":278.86,\"up\":true},{\"x\":273.0,\"y\":266.736,\"up\":false},{\"x\":294.0,\"y\":278.86,\"up\":true},{\"x\":315.0,\"y\":266.736,\"up\":false},{\"x\":336.0,\"y\":278.86,\"up\":true},{\"x\":357.0,\"y\":266.736,\"up\":false},{\"x\":378.0,\"y\":278.86,\"up\":true},{\"x\":399.0,\"y\":266.736,\"up\":false},{\"x\":420.0,\"y\":278.86,\"up\":true},{\"x\":63.0,\"y\":242.487,\"up\":true},{\"x\":84.0,\"y\":230.363,\"up\":false},{\"x\":105.0,\"y\":242.487,\"up\":true},{\"x\":126.0,\"y\":230.363,\"up\":false},{\"x\":147.0,\"y\":242.487,\"up\":true},{\"x\":168.0,\"y\":230.363,\"up\":false},{\"x\":189.0,\"y\":242.487,\"up\":true},{\"x\":210.0,\"y\":230.363,\"up\":false},{\"x\":231.0,\"y\":242.487,\"up\":true},{\"x\":252.0,\"y\":230.363,\"up\":false},{\"x\":273.0,\"y\":242.487,\"up\":true},{\"x\":294.0,\"y\":230.363,\"up\":false},{\"x\":315.0,\"y\":242.487,\"up\":true},{\"x\":336.0,\"y\":230.363,\"up\":false},{\"x\":357.0,\"y\":242.487,\"up\":true},{\"x\":378.0,\"y\":230.363,\"up\":false},{\"x\":399.0,\"y\":242.487,\"up\":true},{\"x\":84.0,\"y\":206.114,\"up\":true},{\"x\":105.0,\"y\":193.99,\"up\":false},{\"x\":126.0,\"y\":206.114,\"up\":true},{\"x\":147.0,\"y\":193.99,\"up\":false},{\"x\":168.0,\"y\":206.114,\"up\":true},{\"x\":189.0,\"y\":193.99,\"up\":false},{\"x\":210.0,\"y\":206.114,\"up\":true},{\"x\":231.0,\"y\":193.99,\"up\":false},{\"x\":252.0,\"y\":206.114,\"up\":true},{\"x\":273.0,\"y\":193.99,\"up\":false},{\"x\":294.0,\"y\":206.114,\"up\":true},{\"x\":315.0,\"y\":193.99,\"up\":false},{\"x\":336.0,\"y\":206.114,\"up\":true},{\"x\":357.0,\"y\":193.99,\"up\":false},{\"x\":378.0,\"y\":206.114,\"up\":true},{\"x\":105.0,\"y\":169.741,\"up\":true},{\"x\":126.0,\"y\":157.617,\"up\":false},{\"x\":147.0,\"y\":169.741,\"up\":true},{\"x\":168.0,\"y\":157.617,\"up\":false},{\"x\":189.0,\"y\":169.741,\"up\":true},{\"x\":210.0,\"y\":157.617,\"up\":false},{\"x\":231.0,\"y\":169.741,\"up\":true},{\"x\":252.0,\"y\":157.617,\"up\":false},{\"x\":273.0,\"y\":169.741,\"up\":true},{\"x\":294.0,\"y\":157.617,\"up\":false},{\"x\":315.0,\"y\":169.741,\"up\":true},{\"x\":336.0,\"y\":157.617,\"up\":false},{\"x\":357.0,\"y\":169.741,\"up\":true},{\"x\":126.0,\"y\":133.368,\"up\":true},{\"x\":147.0,\"y\":121.244,\"up\":false},{\"x\":168.0,\"y\":133.368,\"up\":true},{\"x\":189.0,\"y\":121.244,\"up\":false},{\"x\":210.0,\"y\":133.368,\"up\":true},{\"x\":231.0,\"y\":121.244,\"up\":false},{\"x\":252.0,\"y\":133.368,\"up\":true},{\"x\":273.0,\"y\":121.244,\"up\":false},{\"x\":294.0,\"y\":133.368,\"up\":true},{\"x\":315.0,\"y\":121.244,\"up\":false},{\"x\":336.0,\"y\":133.368,\"up\":true},{\"x\":147.0,\"y\":96.995,\"up\":true},{\"x\":168.0,\"y\":84.87,\"up\":false},{\"x\":189.0,\"y\":96.995,\"up\":true},{\"x\":210.0,\"y\":84.87,\"up\":false},{\"x\":231.0,\"y\":96.995,\"up\":true},{\"x\":252.0,\"y\":84.87,\"up\":false},{\"x\":273.0,\"y\":96.995,\"up\":true},{\"x\":294.0,\"y\":84.87,\"up\":false},{\"x\":315.0,\"y\":96.995,\"up\":true},{\"x\":168.0,\"y\":60.622,\"up\":true},{\"x\":189.0,\"y\":48.497,\"up\":false},{\"x\":210.0,\"y\":60.622,\"up\":true},{\"x\":231.0,\"y\":48.497,\"up\":false},{\"x\":252.0,\"y\":60.622,\"up\":true},{\"x\":273.0,\"y\":48.497,\"up\":false},{\"x\":294.0,\"y\":60.622,\"up\":true},{\"x\":189.0,\"y\":24.249,\"up\":true},{\"x\":210.0,\"y\":12.124,\"up\":false},{\"x\":231.0,\"y\":24.249,\"up\":true},{\"x\":252.0,\"y\":12.124,\"up\":false},{\"x\":273.0,\"y\":24.249,\"up\":true}];\nconst WORDS = {\"board_label\": \"Board\", \"captures\": \"Captured by Light: {light} · by Dark: {dark}\", \"dark_captain_on_cell\": \"Dark captain on cell {cell}\", \"dark_on_cell\": \"Dark piece on cell {cell}\", \"dark_player\": \"{name} · Dark\", \"draw\": \"The game is a draw.\", \"empty_cell\": \"Empty cell {cell}\", \"light_captain_on_cell\": \"Light captain on cell {cell}\", \"light_on_cell\": \"Light piece on cell {cell}\", \"light_player\": \"{name} · Light\", \"move_to_cell\": \"Move to cell {cell}\", \"moves_count\": \"Move {count}\", \"over\": \"The match is over.\", \"replay\": \"Viewing move {index} of {total} · read only\", \"select_piece\": \"Select an outlined piece.\", \"select_target\": \"Choose a highlighted triangle.\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_pieces_move_to_a_neighbouring_cell\": \"pieces move to a neighbouring cell\", \"server_send_a_move\": \"send a move\", \"server_that_cell_is_not_empty\": \"that cell is not empty\", \"server_that_cell_is_not_on_the_board\": \"that cell is not on the board\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_cell\": \"there is no piece on that cell\", \"spectating\": \"You are spectating.\", \"title\": \"Bizingo\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"last_move\": \"Move {count} · {from} → {to}\", \"pieces_captured\": \"Captured pieces: {count}\", \"piece_lost\": \"The moved piece was surrounded.\"};\n\nconst BOARD = 'board_0';\nconst TURN_COLORS = ['#ffe4a3', '#bbdceb'];\nconst SIDE_NAMES = ['light_player', 'dark_player'];\nconst unit = 42;\nconst altitude = unit * Math.sqrt(3) / 2;\nconst top = 94;\nconst left = 16;\nconst cellNumber = point => point + 1;\nconst pieceId = point => 'piece_' + point;\nconst targetId = point => 'to_' + point;\n\nfunction corners(up) {\n  const sign = up ? 1 : -1;\n  return [\n    {x: 0, y: -sign * altitude * 2 / 3},\n    {x: unit / 2, y: sign * altitude / 3},\n    {x: -unit / 2, y: sign * altitude / 3},\n  ];\n}\n\nfunction onBoard(point) {\n  const {x, y} = CELLS[point];\n  return {board: BOARD, position: {x, y}};\n}\n\nfunction outline(id, point, color, width, scale) {\n  const {x, y, up} = CELLS[point];\n  const points = corners(up).map(offset => ({\n    x: left + x + offset.x * scale, y: top + y + offset.y * scale,\n  }));\n  return {id, color, width, points: [...points, points[0]]};\n}\n\nfunction pointFrom(id, prefix) {\n  return id?.startsWith(prefix) ? Number(id.slice(prefix.length)) : -1;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const players = state.players || [];\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      seat != null && state.turn_of_player_indices?.includes(seat);\n    const words = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const player = index => text(SIDE_NAMES[index], {name: players[index]?.name || (index + 1)});\n    const moves = active ? view.options || [] : [];\n    const targetsBySource = new Map();\n    for (const {from, to} of moves) {\n      if (!targetsBySource.has(from)) targetsBySource.set(from, []);\n      targetsBySource.get(from).push(to);\n    }\n\n    let selected = previous?.count === state.move_count && targetsBySource.has(previous?.selected)\n      ? previous.selected : null;\n    let move;\n    const event = active ? message.event : null;\n    if (event?.type === 'tap') {\n      const source = pointFrom(event.id, 'piece_');\n      const target = pointFrom(event.id, 'to_');\n      if (targetsBySource.has(source)) selected = selected === source ? null : source;\n      else if (targetsBySource.get(selected)?.includes(target)) {\n        move = {from: selected, to: target};\n      }\n    } else if (event?.type === 'drop') {\n      const from = pointFrom(event.piece_id, 'piece_');\n      const to = pointFrom(event.target_id, 'to_');\n      if (targetsBySource.get(from)?.includes(to)) move = {from, to};\n    }\n    if (move) selected = null;\n\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, y, size, color = '#f4f8fa') => {\n      scene.labels.push({id, text: value, x: left, y, font_size: size, color});\n    };\n    if (state.replay) {\n      label('turn', text('replay', {index: state.replay.index ?? state.move_count, total: state.replay.total ?? state.move_count}), 8, 22);\n    } else if (state.status === 'over') {\n      label('turn', view.draw ? text('board_draw') : view.winner != null\n        ? text('board_wins', {name: player(view.winner)}) : text('board_finished'), 8, 24);\n    } else if (turn != null) {\n      label('turn', text(active ? 'your_move' : 'board_wait', {name: player(turn)}), 8, 24, TURN_COLORS[turn]);\n    } else {\n      label('turn', text('waiting_platform'), 8, 22);\n    }\n    if (view.board) {\n      label('captures', text('captures', {light: view.captured[0], dark: view.captured[1]}), 39, 21);\n      if (active) label('hint', text(selected == null ? 'select_piece' : 'select_target'), 65, 20);\n    }\n\n    for (const to of targetsBySource.get(selected) || []) {\n      scene.targets.push({\n        id: targetId(to), ...onBoard(to),\n        aria_label: text('move_to_cell', {cell: cellNumber(to)}),\n        color: '#167543',\n        hit_shape: {kind: 'polygon', points: corners(CELLS[to].up)},\n      });\n    }\n\n    const last = view.last_move;\n    if (last) {\n      scene.paths.push(outline('last_from', last.from, '#16475c', 3, .88));\n      scene.paths.push(outline('last_to', last.to, '#16475c', 4, .88));\n      for (const captured of last.captured) {\n        scene.paths.push(outline('lost_' + captured, captured, '#8e2621', 4, .88));\n      }\n      label('last_move', text('last_move', {\n        from: cellNumber(last.from), to: cellNumber(last.to), count: view.moves,\n      }), 503, 20);\n      if (last.captured.length) {\n        label('capture', text(last.captured.includes(last.to) ? 'piece_lost' : 'pieces_captured', {\n          count: last.captured.length,\n        }), 529, 20, '#ffd8ae');\n      }\n    }\n\n    for (const [point, value] of (view.board || []).entries()) {\n      if (!value) continue;\n      const light = value <= 2;\n      const captain = value % 2 === 0;\n      const destinations = targetsBySource.get(point);\n      if (destinations) {\n        scene.paths.push(outline('ready_' + point, point, '#12654d', point === selected ? 5 : 3, .88));\n      }\n      scene.pieces.push({\n        id: pieceId(point), type: light ? 'light_man' : 'dark_man', ...onBoard(point),\n        text: captain ? '★' : '',\n        aria_label: text(light ? (captain ? 'light_captain_on_cell' : 'light_on_cell')\n          : (captain ? 'dark_captain_on_cell' : 'dark_on_cell'), {cell: cellNumber(point)}),\n        actions: destinations ? (point === selected ? ['tap', 'move'] : ['tap']) : [],\n        ...(point === selected ? {move_targets: destinations.map(targetId)} : {}),\n        selected: point === selected,\n      });\n    }\n    return {scene, local_state: {count: state.move_count, selected}, ...(move ? {make_move: move} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    return last && !last.captured.includes(last.to)\n      ? [{piece_id: pieceId(last.to), path: [onBoard(last.from), onBoard(last.to)]}]\n      : [];\n  },\n};\n",
+    "ui_code": "const CELLS = [{\"x\":42.0,\"y\":375.855,\"up\":false},{\"x\":63.0,\"y\":387.979,\"up\":true},{\"x\":84.0,\"y\":375.855,\"up\":false},{\"x\":105.0,\"y\":387.979,\"up\":true},{\"x\":126.0,\"y\":375.855,\"up\":false},{\"x\":147.0,\"y\":387.979,\"up\":true},{\"x\":168.0,\"y\":375.855,\"up\":false},{\"x\":189.0,\"y\":387.979,\"up\":true},{\"x\":210.0,\"y\":375.855,\"up\":false},{\"x\":231.0,\"y\":387.979,\"up\":true},{\"x\":252.0,\"y\":375.855,\"up\":false},{\"x\":273.0,\"y\":387.979,\"up\":true},{\"x\":294.0,\"y\":375.855,\"up\":false},{\"x\":315.0,\"y\":387.979,\"up\":true},{\"x\":336.0,\"y\":375.855,\"up\":false},{\"x\":357.0,\"y\":387.979,\"up\":true},{\"x\":378.0,\"y\":375.855,\"up\":false},{\"x\":399.0,\"y\":387.979,\"up\":true},{\"x\":420.0,\"y\":375.855,\"up\":false},{\"x\":21.0,\"y\":339.482,\"up\":false},{\"x\":42.0,\"y\":351.606,\"up\":true},{\"x\":63.0,\"y\":339.482,\"up\":false},{\"x\":84.0,\"y\":351.606,\"up\":true},{\"x\":105.0,\"y\":339.482,\"up\":false},{\"x\":126.0,\"y\":351.606,\"up\":true},{\"x\":147.0,\"y\":339.482,\"up\":false},{\"x\":168.0,\"y\":351.606,\"up\":true},{\"x\":189.0,\"y\":339.482,\"up\":false},{\"x\":210.0,\"y\":351.606,\"up\":true},{\"x\":231.0,\"y\":339.482,\"up\":false},{\"x\":252.0,\"y\":351.606,\"up\":true},{\"x\":273.0,\"y\":339.482,\"up\":false},{\"x\":294.0,\"y\":351.606,\"up\":true},{\"x\":315.0,\"y\":339.482,\"up\":false},{\"x\":336.0,\"y\":351.606,\"up\":true},{\"x\":357.0,\"y\":339.482,\"up\":false},{\"x\":378.0,\"y\":351.606,\"up\":true},{\"x\":399.0,\"y\":339.482,\"up\":false},{\"x\":420.0,\"y\":351.606,\"up\":true},{\"x\":441.0,\"y\":339.482,\"up\":false},{\"x\":21.0,\"y\":315.233,\"up\":true},{\"x\":42.0,\"y\":303.109,\"up\":false},{\"x\":63.0,\"y\":315.233,\"up\":true},{\"x\":84.0,\"y\":303.109,\"up\":false},{\"x\":105.0,\"y\":315.233,\"up\":true},{\"x\":126.0,\"y\":303.109,\"up\":false},{\"x\":147.0,\"y\":315.233,\"up\":true},{\"x\":168.0,\"y\":303.109,\"up\":false},{\"x\":189.0,\"y\":315.233,\"up\":true},{\"x\":210.0,\"y\":303.109,\"up\":false},{\"x\":231.0,\"y\":315.233,\"up\":true},{\"x\":252.0,\"y\":303.109,\"up\":false},{\"x\":273.0,\"y\":315.233,\"up\":true},{\"x\":294.0,\"y\":303.109,\"up\":false},{\"x\":315.0,\"y\":315.233,\"up\":true},{\"x\":336.0,\"y\":303.109,\"up\":false},{\"x\":357.0,\"y\":315.233,\"up\":true},{\"x\":378.0,\"y\":303.109,\"up\":false},{\"x\":399.0,\"y\":315.233,\"up\":true},{\"x\":420.0,\"y\":303.109,\"up\":false},{\"x\":441.0,\"y\":315.233,\"up\":true},{\"x\":42.0,\"y\":278.86,\"up\":true},{\"x\":63.0,\"y\":266.736,\"up\":false},{\"x\":84.0,\"y\":278.86,\"up\":true},{\"x\":105.0,\"y\":266.736,\"up\":false},{\"x\":126.0,\"y\":278.86,\"up\":true},{\"x\":147.0,\"y\":266.736,\"up\":false},{\"x\":168.0,\"y\":278.86,\"up\":true},{\"x\":189.0,\"y\":266.736,\"up\":false},{\"x\":210.0,\"y\":278.86,\"up\":true},{\"x\":231.0,\"y\":266.736,\"up\":false},{\"x\":252.0,\"y\":278.86,\"up\":true},{\"x\":273.0,\"y\":266.736,\"up\":false},{\"x\":294.0,\"y\":278.86,\"up\":true},{\"x\":315.0,\"y\":266.736,\"up\":false},{\"x\":336.0,\"y\":278.86,\"up\":true},{\"x\":357.0,\"y\":266.736,\"up\":false},{\"x\":378.0,\"y\":278.86,\"up\":true},{\"x\":399.0,\"y\":266.736,\"up\":false},{\"x\":420.0,\"y\":278.86,\"up\":true},{\"x\":63.0,\"y\":242.487,\"up\":true},{\"x\":84.0,\"y\":230.363,\"up\":false},{\"x\":105.0,\"y\":242.487,\"up\":true},{\"x\":126.0,\"y\":230.363,\"up\":false},{\"x\":147.0,\"y\":242.487,\"up\":true},{\"x\":168.0,\"y\":230.363,\"up\":false},{\"x\":189.0,\"y\":242.487,\"up\":true},{\"x\":210.0,\"y\":230.363,\"up\":false},{\"x\":231.0,\"y\":242.487,\"up\":true},{\"x\":252.0,\"y\":230.363,\"up\":false},{\"x\":273.0,\"y\":242.487,\"up\":true},{\"x\":294.0,\"y\":230.363,\"up\":false},{\"x\":315.0,\"y\":242.487,\"up\":true},{\"x\":336.0,\"y\":230.363,\"up\":false},{\"x\":357.0,\"y\":242.487,\"up\":true},{\"x\":378.0,\"y\":230.363,\"up\":false},{\"x\":399.0,\"y\":242.487,\"up\":true},{\"x\":84.0,\"y\":206.114,\"up\":true},{\"x\":105.0,\"y\":193.99,\"up\":false},{\"x\":126.0,\"y\":206.114,\"up\":true},{\"x\":147.0,\"y\":193.99,\"up\":false},{\"x\":168.0,\"y\":206.114,\"up\":true},{\"x\":189.0,\"y\":193.99,\"up\":false},{\"x\":210.0,\"y\":206.114,\"up\":true},{\"x\":231.0,\"y\":193.99,\"up\":false},{\"x\":252.0,\"y\":206.114,\"up\":true},{\"x\":273.0,\"y\":193.99,\"up\":false},{\"x\":294.0,\"y\":206.114,\"up\":true},{\"x\":315.0,\"y\":193.99,\"up\":false},{\"x\":336.0,\"y\":206.114,\"up\":true},{\"x\":357.0,\"y\":193.99,\"up\":false},{\"x\":378.0,\"y\":206.114,\"up\":true},{\"x\":105.0,\"y\":169.741,\"up\":true},{\"x\":126.0,\"y\":157.617,\"up\":false},{\"x\":147.0,\"y\":169.741,\"up\":true},{\"x\":168.0,\"y\":157.617,\"up\":false},{\"x\":189.0,\"y\":169.741,\"up\":true},{\"x\":210.0,\"y\":157.617,\"up\":false},{\"x\":231.0,\"y\":169.741,\"up\":true},{\"x\":252.0,\"y\":157.617,\"up\":false},{\"x\":273.0,\"y\":169.741,\"up\":true},{\"x\":294.0,\"y\":157.617,\"up\":false},{\"x\":315.0,\"y\":169.741,\"up\":true},{\"x\":336.0,\"y\":157.617,\"up\":false},{\"x\":357.0,\"y\":169.741,\"up\":true},{\"x\":126.0,\"y\":133.368,\"up\":true},{\"x\":147.0,\"y\":121.244,\"up\":false},{\"x\":168.0,\"y\":133.368,\"up\":true},{\"x\":189.0,\"y\":121.244,\"up\":false},{\"x\":210.0,\"y\":133.368,\"up\":true},{\"x\":231.0,\"y\":121.244,\"up\":false},{\"x\":252.0,\"y\":133.368,\"up\":true},{\"x\":273.0,\"y\":121.244,\"up\":false},{\"x\":294.0,\"y\":133.368,\"up\":true},{\"x\":315.0,\"y\":121.244,\"up\":false},{\"x\":336.0,\"y\":133.368,\"up\":true},{\"x\":147.0,\"y\":96.995,\"up\":true},{\"x\":168.0,\"y\":84.87,\"up\":false},{\"x\":189.0,\"y\":96.995,\"up\":true},{\"x\":210.0,\"y\":84.87,\"up\":false},{\"x\":231.0,\"y\":96.995,\"up\":true},{\"x\":252.0,\"y\":84.87,\"up\":false},{\"x\":273.0,\"y\":96.995,\"up\":true},{\"x\":294.0,\"y\":84.87,\"up\":false},{\"x\":315.0,\"y\":96.995,\"up\":true},{\"x\":168.0,\"y\":60.622,\"up\":true},{\"x\":189.0,\"y\":48.497,\"up\":false},{\"x\":210.0,\"y\":60.622,\"up\":true},{\"x\":231.0,\"y\":48.497,\"up\":false},{\"x\":252.0,\"y\":60.622,\"up\":true},{\"x\":273.0,\"y\":48.497,\"up\":false},{\"x\":294.0,\"y\":60.622,\"up\":true},{\"x\":189.0,\"y\":24.249,\"up\":true},{\"x\":210.0,\"y\":12.124,\"up\":false},{\"x\":231.0,\"y\":24.249,\"up\":true},{\"x\":252.0,\"y\":12.124,\"up\":false},{\"x\":273.0,\"y\":24.249,\"up\":true}];\nconst WORDS = {\"board_label\": \"Board\", \"captures\": \"Captured by Light: {light} · by Dark: {dark}\", \"dark_captain_on_cell\": \"Dark captain on cell {cell}\", \"dark_on_cell\": \"Dark piece on cell {cell}\", \"dark_player\": \"{name} · Dark\", \"draw\": \"The game is a draw.\", \"empty_cell\": \"Empty cell {cell}\", \"light_captain_on_cell\": \"Light captain on cell {cell}\", \"light_on_cell\": \"Light piece on cell {cell}\", \"light_player\": \"{name} · Light\", \"move_to_cell\": \"Move to cell {cell}\", \"moves_count\": \"Move {count}\", \"over\": \"The match is over.\", \"replay\": \"Viewing move {index} of {total} · read only\", \"select_piece\": \"Select an outlined piece.\", \"select_target\": \"Choose a highlighted triangle.\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_pieces_move_to_a_neighbouring_cell\": \"pieces move to a neighbouring cell\", \"server_send_a_move\": \"send a move\", \"server_that_cell_is_not_empty\": \"that cell is not empty\", \"server_that_cell_is_not_on_the_board\": \"that cell is not on the board\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_the_game_is_over\": \"the game is over\", \"server_there_is_no_piece_on_that_cell\": \"there is no piece on that cell\", \"spectating\": \"You are spectating.\", \"title\": \"Bizingo\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"last_move\": \"Move {count} · {from} → {to}\", \"pieces_captured\": \"Captured pieces: {count}\", \"piece_lost\": \"The moved piece was surrounded.\"};\n\nconst BOARD = 'board_0';\nconst TURN_COLORS = ['#ffe4a3', '#bbdceb'];\nconst SIDE_NAMES = ['light_player', 'dark_player'];\nconst unit = 42;\nconst altitude = unit * Math.sqrt(3) / 2;\nconst top = 94;\nconst left = 16;\nconst cellNumber = point => point + 1;\nconst pieceId = point => 'piece_' + point;\nconst targetId = point => 'to_' + point;\n\nfunction corners(up) {\n  const sign = up ? 1 : -1;\n  return [\n    {x: 0, y: -sign * altitude * 2 / 3},\n    {x: unit / 2, y: sign * altitude / 3},\n    {x: -unit / 2, y: sign * altitude / 3},\n  ];\n}\n\nfunction onBoard(point) {\n  const {x, y} = CELLS[point];\n  return {board: BOARD, position: {x, y}};\n}\n\nfunction outline(id, point, color, width, scale) {\n  const {x, y, up} = CELLS[point];\n  const points = corners(up).map(offset => ({\n    x: left + x + offset.x * scale, y: top + y + offset.y * scale,\n  }));\n  return {id, color, width, points: [...points, points[0]]};\n}\n\nfunction pointFrom(id, prefix) {\n  return id?.startsWith(prefix) ? Number(id.slice(prefix.length)) : -1;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const players = state.players || [];\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay &&\n      seat != null && state.turn_of_player_indices?.includes(seat);\n    const words = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const player = index => text(SIDE_NAMES[index], {name: players[index]?.name || (index + 1)});\n    const moves = active ? view.options || [] : [];\n    const targetsBySource = new Map();\n    for (const {from, to} of moves) {\n      if (!targetsBySource.has(from)) targetsBySource.set(from, []);\n      targetsBySource.get(from).push(to);\n    }\n\n    let selected = previous?.count === state.move_count && targetsBySource.has(previous?.selected)\n      ? previous.selected : null;\n    let move;\n    const event = active ? message.event : null;\n    if (event?.type === 'tap') {\n      const source = pointFrom(event.id, 'piece_');\n      const target = pointFrom(event.id, 'to_');\n      if (targetsBySource.has(source)) selected = selected === source ? null : source;\n      else if (targetsBySource.get(selected)?.includes(target)) {\n        move = {from: selected, to: target};\n      }\n    } else if (event?.type === 'drop') {\n      const from = pointFrom(event.piece_id, 'piece_');\n      const to = pointFrom(event.target_id, 'to_');\n      if (targetsBySource.get(from)?.includes(to)) move = {from, to};\n    }\n    if (move) selected = null;\n\n    const scene = {pieces: [], targets: [], labels: [], paths: []};\n    const label = (id, value, y, size, color = '#f4f8fa') => {\n      scene.labels.push({id, text: value, x: left, y, font_size: size, color});\n    };\n    if (state.replay) {\n      label('turn', text('replay', {index: state.replay.index ?? state.move_count, total: state.replay.total ?? state.move_count}), 8, 22);\n    } else if (state.status === 'over') {\n      label('turn', view.draw ? text('board_draw') : view.winner != null\n        ? text('board_wins', {name: player(view.winner)}) : text('board_finished'), 8, 24);\n    } else if (turn != null) {\n      label('turn', text(active ? 'your_move' : 'board_wait', {name: player(turn)}), 8, 24, TURN_COLORS[turn]);\n    } else {\n      label('turn', text('waiting_platform'), 8, 22);\n    }\n    if (view.board) {\n      label('captures', text('captures', {light: view.captured[0], dark: view.captured[1]}), 39, 21);\n      if (active) label('hint', text(selected == null ? 'select_piece' : 'select_target'), 65, 20);\n    }\n\n    for (const to of targetsBySource.get(selected) || []) {\n      scene.targets.push({\n        id: targetId(to), ...onBoard(to),\n        aria_label: text('move_to_cell', {cell: cellNumber(to)}),\n        color: '#167543',\n        hit_shape: {kind: 'polygon', points: corners(CELLS[to].up)},\n      });\n    }\n\n    const last = view.last_move;\n    if (last) {\n      scene.paths.push(outline('last_from', last.from, '#16475c', 3, .88));\n      scene.paths.push(outline('last_to', last.to, '#16475c', 4, .88));\n      for (const captured of last.captured) {\n        scene.paths.push(outline('lost_' + captured, captured, '#8e2621', 4, .88));\n      }\n      label('last_move', text('last_move', {\n        from: cellNumber(last.from), to: cellNumber(last.to), count: view.moves,\n      }), 503, 20);\n      if (last.captured.length) {\n        label('capture', text(last.captured.includes(last.to) ? 'piece_lost' : 'pieces_captured', {\n          count: last.captured.length,\n        }), 529, 20, '#ffd8ae');\n      }\n    }\n\n    for (const [point, value] of (view.board || []).entries()) {\n      if (!value) continue;\n      const light = value <= 2;\n      const captain = value % 2 === 0;\n      const destinations = targetsBySource.get(point);\n      if (destinations) {\n        scene.paths.push(outline('ready_' + point, point, '#12654d', point === selected ? 5 : 3, .88));\n      }\n      scene.pieces.push({\n        id: pieceId(point), type: light ? 'light_man' : 'dark_man', ...onBoard(point),\n        text: captain ? '★' : '',\n        aria_label: text(light ? (captain ? 'light_captain_on_cell' : 'light_on_cell')\n          : (captain ? 'dark_captain_on_cell' : 'dark_on_cell'), {cell: cellNumber(point)}),\n        actions: destinations ? (point === selected ? ['tap', 'move'] : ['tap']) : [],\n        ...(point === selected ? {move_targets: destinations.map(targetId)} : {}),\n        selected: point === selected,\n      });\n    }\n    return {scene, local_state: {count: state.move_count, selected}, ...(move ? {make_move: move} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    return last && !last.captured.includes(last.to)\n      ? [{piece_id: pieceId(last.to), path: [onBoard(last.from), onBoard(last.to)]}]\n      : [];\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const REMOVED_UP=new Set([\"0,0\",\"1,0\",\"0,1\",\"11,0\",\"12,0\",\"11,1\",\"0,11\",\"0,12\",\"1,11\"]);const REMOVED_DOWN=new Set([\"0,0\",\"11,0\",\"0,11\"]);const CELLS=[];for(let j=0;j<=12;j++){for(let i=0;i+j<=12;i++){if(!REMOVED_UP.has(i+\",\"+j))CELLS.push({i,j,up:true});if(i+j<=11&&!REMOVED_DOWN.has(i+\",\"+j))CELLS.push({i,j,up:false})}}const NCELL=CELLS.length;const CELL_INDEX=new Map;CELLS.forEach(function(c,k){CELL_INDEX.set(c.i+\",\"+c.j+\",\"+(c.up?\"U\":\"D\"),k)});function cellAt(i,j,up){const k=CELL_INDEX.get(i+\",\"+j+\",\"+(up?\"U\":\"D\"));return k===void 0?-1:k}const MOVE_OFFS=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];const MOVE_NB=CELLS.map(function(c){const out=[];for(const[di,dj]of MOVE_OFFS){const k=cellAt(c.i+di,c.j+dj,c.up);if(k>=0)out.push(k)}return out});const EDGE_NB=CELLS.map(function(c){const cand=c.up?[[c.i,c.j],[c.i,c.j-1],[c.i-1,c.j]]:[[c.i,c.j],[c.i,c.j+1],[c.i+1,c.j]];const out=[];for(const[a,b]of cand){const k=cellAt(a,b,!c.up);if(k>=0)out.push(k)}return out});function cellsOf(list){return list.map(function([i,j,up]){return cellAt(i,j,up)})}const LIGHT_START=cellsOf([[0,6,0],[1,5,0],[2,4,0],[3,3,0],[4,2,0],[5,1,0],[6,0,0],[0,5,0],[1,4,0],[2,3,0],[3,2,0],[4,1,0],[5,0,0],[0,4,0],[1,3,0],[2,2,0],[3,1,0],[4,0,0]]);const LIGHT_CAPTAINS=new Set(cellsOf([[1,5,0],[5,1,0]]));const DARK_START=cellsOf([[7,0,1],[7,1,1],[7,2,1],[7,3,1],[7,4,1],[7,5,1],[8,0,1],[8,1,1],[8,2,1],[8,3,1],[8,4,1],[9,0,1],[9,1,1],[9,2,1],[9,3,1],[10,0,1],[10,1,1],[10,2,1]]);const DARK_CAPTAINS=new Set(cellsOf([[7,1,1],[7,4,1]]));const EMPTY=0;const L_SOLDIER=1,L_CAPTAIN=2,D_SOLDIER=3,D_CAPTAIN=4;const PIECES_PER_PLAYER=18,MOVE_CAP=400;const dangerCache=new Array(NCELL).fill(0);const dangerCacheStamp=new Array(NCELL).fill(0);let dangerStamp=0;function seatOfValue(v){return v===L_SOLDIER||v===L_CAPTAIN?0:1}function isCaptainValue(v){return v===L_CAPTAIN||v===D_CAPTAIN}function cloneState(state){return{board:state.board.slice(),captured:state.captured.slice(),to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves}}function legalMoves(state,seat){const moves=[];for(let from=0;from<NCELL;from++){const v=state.board[from];if(v===EMPTY||seatOfValue(v)!==seat)continue;for(const to of MOVE_NB[from]){if(state.board[to]===EMPTY)moves.push({from,to})}}return moves}function hasAnyMove(state,seat){for(let from=0;from<NCELL;from++){const v=state.board[from];if(v===EMPTY||seatOfValue(v)!==seat)continue;for(const to of MOVE_NB[from]){if(state.board[to]===EMPTY)return true}}return false}function isSurrounded(board,pos,bySeat){const ns=EDGE_NB[pos];let captains=0;for(const n of ns){const v=board[n];if(v===EMPTY||seatOfValue(v)!==bySeat)return false;if(isCaptainValue(v))captains++}if(ns.length===3&&!isCaptainValue(board[pos]))return true;return captains>=1}function applyDetailed(state,seat,move){const next=cloneState(state);const piece=next.board[move.from];next.board[move.from]=EMPTY;next.board[move.to]=piece;const opp=1-seat;let victims=[];let capValue=0;for(const n of EDGE_NB[move.to]){const v=next.board[n];if(v!==EMPTY&&seatOfValue(v)===opp&&isSurrounded(next.board,n,seat)){victims.push(n);capValue+=isCaptainValue(v)?4500:1500}}for(const n of victims)next.board[n]=EMPTY;next.captured[seat]+=victims.length;let selfValue=0;if(victims.length===0&&isSurrounded(next.board,move.to,opp)){selfValue=isCaptainValue(piece)?4500:1500;next.board[move.to]=EMPTY;next.captured[opp]+=1}next.last_move={from:move.from,to:move.to,captured:selfValue>0?[move.to]:victims};next.moves+=1;let count0=0,count1=0;for(const v of state.board){if(v!==EMPTY){if(seatOfValue(v)===0)count0++;else count1++}}const seatAfter=(seat===0?count0:count1)-(selfValue>0?1:0);const oppAfter=(opp===0?count0:count1)-victims.length;if(oppAfter<=2){next.winner=seat;return{next,capValue,selfValue}}if(seatAfter<=2){next.winner=opp;return{next,capValue,selfValue}}next.to_move=opp;if(!hasAnyMove(next,opp)){next.winner=seat;return{next,capValue,selfValue}}if(next.moves>=MOVE_CAP){next.draw=true;return{next,capValue,selfValue}}return{next,capValue,selfValue}}function applyUnchecked(state,seat,move){return applyDetailed(state,seat,move).next}function moveCaptureInfo(board,seat,move){const opp=1-seat;const piece=board[move.from];const victims=[];let value=0;for(const n of EDGE_NB[move.to]){const v=board[n];if(v===EMPTY||seatOfValue(v)!==opp)continue;let ok=true,captains=0;for(const m of EDGE_NB[n]){if(m===move.to){if(isCaptainValue(piece))captains++;continue}if(m===move.from){ok=false;break}const w=board[m];if(w===EMPTY||seatOfValue(w)!==seat){ok=false;break}if(isCaptainValue(w))captains++}if(!ok)continue;if(EDGE_NB[n].length===3&&!isCaptainValue(v)){victims.push(n);value+=isCaptainValue(v)?4500:1500}else if(captains>=1){victims.push(n);value+=isCaptainValue(v)?4500:1500}}return{victims,value}}function selfCaptureValue(board,seat,move){const opp=1-seat;const piece=board[move.from];const ns=EDGE_NB[move.to];let captains=0;for(const m of ns){const w=board[m];if(w===EMPTY||seatOfValue(w)!==opp)return 0;if(isCaptainValue(w))captains++}if(ns.length===3&&!isCaptainValue(piece))return isCaptainValue(piece)?4500:1500;return captains>=1?isCaptainValue(piece)?4500:1500:0}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}function isCell(value){return typeof value===\"number\"&&Number.isInteger(value)&&value>=0&&value<NCELL}const game={viewFor(state,playerId,ctx){return{board:state.board.slice(),captured:state.captured.slice(),to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves,...state.last_move?{last_move:state.last_move}:{}}}};function dangerWeightVirtual(val,pos,enemySeat){const ns=EDGE_NB[pos];let held=0,empty=0;for(const n of ns){const w=val(n);if(w!==EMPTY&&seatOfValue(w)===enemySeat)held++;else if(w===EMPTY)empty++}if(empty===1&&held===ns.length-1){return isCaptainValue(val(pos))?3:1}return 0}function engagementDistances(board,seat){const opp=1-seat;const dist=new Array(NCELL).fill(-1);const queue=[];for(let k=0;k<NCELL;k++){if(CELLS[k].up!==(seat===1))continue;for(const n of EDGE_NB[k]){if(board[n]!==EMPTY&&seatOfValue(board[n])===opp){dist[k]=0;queue.push(k);break}}}for(let head=0;head<queue.length;head++){const cur=queue[head];for(const n of MOVE_NB[cur]){if(dist[n]===-1){dist[n]=dist[cur]+1;queue.push(n)}}}return dist}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}{const original=game.viewFor;game.viewFor=(state,id,ctx)=>{const seat=state.to_move;const active=state.winner===null&&!state.draw&&ctx.players[seat]?.id===id;return{...original(state,id,ctx),options:active?legalMoves(state,seat):[]}}}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0

@@ -31,7 +31,9 @@ const ctx = {players:[0,1].map(i=>({id:'local-player-'+i,kind:'human',active:tru
   random:()=>0.5,now:Date.parse('2026-01-01T00:00:00.000Z')};
 let current = rules.newMatch(ctx);
 const copy = value=>JSON.parse(JSON.stringify(value));
-const view = ()=>copy(rules.viewFor(current.state,current.turn[0],ctx));
+const identityView = "\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n";
+const publicState = game.all_state_public === true && game.server_code.endsWith(identityView);
+const view = ()=>copy(publicState?current.state:rules.viewFor(current.state,current.turn[0],ctx));
 const initialState = view(), moves=[];
 for(const column of [0,6,3,4,0,6]){
   const actor = ctx.players.findIndex(p=>p.id===current.turn?.[0]);

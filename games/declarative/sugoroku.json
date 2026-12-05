@@ -143,33 +143,6 @@
           "dice": [
             4
           ],
-          "legal": [
-            {
-              "die": 4,
-              "from": 0,
-              "to": 4
-            },
-            {
-              "die": 4,
-              "from": 6,
-              "to": 10
-            },
-            {
-              "die": 4,
-              "from": 11,
-              "to": 15
-            },
-            {
-              "die": 4,
-              "from": 16,
-              "to": 20
-            },
-            {
-              "die": 4,
-              "from": 18,
-              "to": 22
-            }
-          ],
           "over": false,
           "round": 0,
           "seat": 0,
@@ -216,7 +189,6 @@
           "dice": [
             4
           ],
-          "legal": [],
           "over": false,
           "round": 0,
           "seat": 0,
@@ -331,43 +303,6 @@
             4,
             6
           ],
-          "legal": [
-            {
-              "die": 4,
-              "from": 0,
-              "to": 4
-            },
-            {
-              "die": 4,
-              "from": 11,
-              "to": 15
-            },
-            {
-              "die": 4,
-              "from": 16,
-              "to": 20
-            },
-            {
-              "die": 4,
-              "from": 18,
-              "to": 22
-            },
-            {
-              "die": 6,
-              "from": 0,
-              "to": 6
-            },
-            {
-              "die": 6,
-              "from": 11,
-              "to": 17
-            },
-            {
-              "die": 6,
-              "from": 16,
-              "to": 22
-            }
-          ],
           "over": false,
           "round": 0,
           "seat": 0,
@@ -408,7 +343,6 @@
             4,
             6
           ],
-          "legal": [],
           "over": false,
           "round": 0,
           "seat": 0,
@@ -523,28 +457,6 @@
           "dice": [
             5
           ],
-          "legal": [
-            {
-              "die": 5,
-              "from": 7,
-              "to": 2
-            },
-            {
-              "die": 5,
-              "from": 12,
-              "to": 7
-            },
-            {
-              "die": 5,
-              "from": 18,
-              "to": 13
-            },
-            {
-              "die": 5,
-              "from": 19,
-              "to": 14
-            }
-          ],
           "over": false,
           "round": 39,
           "seat": 1,
@@ -591,7 +503,6 @@
           "dice": [
             5
           ],
-          "legal": [],
           "over": false,
           "round": 39,
           "seat": 1,
@@ -706,23 +617,6 @@
             5,
             5
           ],
-          "legal": [
-            {
-              "die": 5,
-              "from": 12,
-              "to": 7
-            },
-            {
-              "die": 5,
-              "from": 18,
-              "to": 13
-            },
-            {
-              "die": 5,
-              "from": 19,
-              "to": 14
-            }
-          ],
           "over": false,
           "round": 39,
           "seat": 1,
@@ -763,7 +657,6 @@
             5,
             5
           ],
-          "legal": [],
           "over": false,
           "round": 39,
           "seat": 1,
@@ -887,7 +780,6 @@
           "dice": [
             6
           ],
-          "legal": [],
           "over": true,
           "round": 77,
           "seat": 1,
@@ -936,7 +828,6 @@
           "dice": [
             6
           ],
-          "legal": [],
           "over": true,
           "round": 77,
           "seat": 1,
@@ -1053,18 +944,6 @@
             2,
             6
           ],
-          "legal": [
-            {
-              "die": 2,
-              "from": 6,
-              "to": 4
-            },
-            {
-              "from": 6,
-              "to": 0,
-              "die": 6
-            }
-          ],
           "over": false,
           "round": 77,
           "seat": 1,
@@ -1105,7 +984,6 @@
             2,
             6
           ],
-          "legal": [],
           "over": false,
           "round": 77,
           "seat": 1,
@@ -1307,36 +1185,6 @@
           "maxItems": 2,
           "type": "array"
         },
-        "legal": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "die": {
-                "maximum": 6,
-                "minimum": 1,
-                "type": "integer"
-              },
-              "from": {
-                "maximum": 23,
-                "minimum": -1,
-                "type": "integer"
-              },
-              "to": {
-                "maximum": 23,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "from",
-              "to",
-              "die"
-            ],
-            "type": "object"
-          },
-          "maxItems": 30,
-          "type": "array"
-        },
         "over": {
           "type": "boolean"
         },
@@ -1425,13 +1273,12 @@
         "dice",
         "round",
         "winners",
-        "over",
-        "legal"
+        "over"
       ],
       "type": "object"
     }
   },
-  "server_code": "function steps(s,dice){\n  const i=s.seat, sign=i===0?1:-1, start=i===0?-1:24;\n  const moves=[];\n  for(const die of new Set(dice)){\n    for(let from=-1;from<24;from++){\n      if(s.bar[i]?from!==-1:from<0||s.board[from]*sign<=0)continue;\n      const to=(from<0?start:from)+die*sign;\n      if(to>=0&&to<24&&s.board[to]*sign>=-1)moves.push({from,to,die});\n    }\n  }\n  return moves;\n}\nfunction after(s,m){\n  const board=[...s.board],bar=[...s.bar],sign=s.seat===0?1:-1;\n  if(m.from<0)bar[s.seat]--;\n  else board[m.from]-=sign;\n  if(board[m.to]===-sign){board[m.to]=0;bar[1-s.seat]++;}\n  board[m.to]+=sign;\n  const dice=[...s.dice];dice.splice(dice.indexOf(m.die),1);\n  return {...s,board,bar,dice};\n}\nfunction legal(s){\n  const options=steps(s,s.dice);\n  if(s.dice.length<2)return options;\n  const both=options.filter(m=>{const n=after(s,m);return steps(n,n.dice).length>0;});\n  const high=Math.max(0,...options.map(m=>m.die));\n  const required=both.length?both:options.filter(m=>m.die===high);\n  // Reaching the goal immediately ends the turn, even with a die left.\n  return options.filter(m=>required.includes(m)||won(after(s,m)));\n}\nfunction won(s){\n  const sign=s.seat===0?1:-1, own=s.seat===0?s.board.slice(18):s.board.slice(0,6);\n  if(own.reduce((n,c)=>n+Math.max(0,c*sign),0)===15)return true;\n  return s.bar[1-s.seat]>0&&s.board.some((_,index)=>index<=18&&\n    s.board.slice(index,index+6).every(c=>c*sign>=2));\n}\nfunction roll(s, ctx) {\n  s.dice = Array.from({length: 2}, () => 1 + Math.floor(ctx.random() * 6));\n}\nfunction finish(state,ctx){\n  state.over=true;\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const board=Array(24).fill(0);\n    for(const [i,count] of [[0,2],[11,5],[16,3],[18,5]]){board[i]=count;board[23-i]=-count;}\n    const state={board,bar:[0,0],seat:0,dice:[],round:0,winners:[],over:false};\n    roll(state,ctx);\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n    if(!m||s.over||ctx.players[s.seat].id!==id)fail();\n    const options=legal(s);\n    let state={...s};\n    if(m.pass===true&&Object.keys(m).length===1&&!options.length){\n      state.dice=[];\n      state.last={seat:s.seat,pass:true};\n    }else{\n      if(Object.keys(m).length!==3||!options.some(move=>move.from===m.from&&move.to===m.to&&move.die===m.die))fail();\n      state=after(s,m);\n      const {from,to,die}=m;\n      const hit=s.board[to]===(s.seat===0?-1:1);\n      state.last={seat:s.seat,from,to,die,hit};\n      if(won(state)){state.winners=[s.seat];return finish(state,ctx);}\n    }\n    if(!state.dice.length){\n      if(state.round===199)return finish(state,ctx);\n      state.round++;\n      state.seat=1-s.seat;\n      roll(state,ctx);\n    }\n    return {state,turn:[ctx.players[state.seat].id]};\n  },\n  viewFor(s,id,ctx){\n    const visible=s;\n    return {...visible,legal:!s.over&&ctx.players[s.seat].id===id?legal(s):[]};\n  },\n  computerMove(s){\n    const options=legal(s);\n    const sign=s.seat===0?1:-1;\n    const score=m=>Number(won(after(s,m)))*1000+m.die+\n      (s.board[m.to]===-sign?9:s.board[m.to]===sign?4:0)+\n      (m.from<0?15:0)+(s.board[m.from]===sign?3:0);\n    return options.sort((a,b)=>score(b)-score(a))[0]??{pass:true};\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s);\n    return options[Math.floor(ctx.random()*options.length)]??{pass:true};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "function steps(s,dice){\n  const i=s.seat, sign=i===0?1:-1, start=i===0?-1:24;\n  const moves=[];\n  for(const die of new Set(dice)){\n    for(let from=-1;from<24;from++){\n      if(s.bar[i]?from!==-1:from<0||s.board[from]*sign<=0)continue;\n      const to=(from<0?start:from)+die*sign;\n      if(to>=0&&to<24&&s.board[to]*sign>=-1)moves.push({from,to,die});\n    }\n  }\n  return moves;\n}\nfunction after(s,m){\n  const board=[...s.board],bar=[...s.bar],sign=s.seat===0?1:-1;\n  if(m.from<0)bar[s.seat]--;\n  else board[m.from]-=sign;\n  if(board[m.to]===-sign){board[m.to]=0;bar[1-s.seat]++;}\n  board[m.to]+=sign;\n  const dice=[...s.dice];dice.splice(dice.indexOf(m.die),1);\n  return {...s,board,bar,dice};\n}\nfunction legal(s){\n  const options=steps(s,s.dice);\n  if(s.dice.length<2)return options;\n  const both=options.filter(m=>{const n=after(s,m);return steps(n,n.dice).length>0;});\n  const high=Math.max(0,...options.map(m=>m.die));\n  const required=both.length?both:options.filter(m=>m.die===high);\n  // Reaching the goal immediately ends the turn, even with a die left.\n  return options.filter(m=>required.includes(m)||won(after(s,m)));\n}\nfunction won(s){\n  const sign=s.seat===0?1:-1, own=s.seat===0?s.board.slice(18):s.board.slice(0,6);\n  if(own.reduce((n,c)=>n+Math.max(0,c*sign),0)===15)return true;\n  return s.bar[1-s.seat]>0&&s.board.some((_,index)=>index<=18&&\n    s.board.slice(index,index+6).every(c=>c*sign>=2));\n}\nfunction roll(s, ctx) {\n  s.dice = Array.from({length: 2}, () => 1 + Math.floor(ctx.random() * 6));\n}\nfunction finish(state,ctx){\n  state.over=true;\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const board=Array(24).fill(0);\n    for(const [i,count] of [[0,2],[11,5],[16,3],[18,5]]){board[i]=count;board[23-i]=-count;}\n    const state={board,bar:[0,0],seat:0,dice:[],round:0,winners:[],over:false};\n    roll(state,ctx);\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n    if(!m||s.over||ctx.players[s.seat].id!==id)fail();\n    const options=legal(s);\n    let state={...s};\n    if(m.pass===true&&Object.keys(m).length===1&&!options.length){\n      state.dice=[];\n      state.last={seat:s.seat,pass:true};\n    }else{\n      if(Object.keys(m).length!==3||!options.some(move=>move.from===m.from&&move.to===m.to&&move.die===m.die))fail();\n      state=after(s,m);\n      const {from,to,die}=m;\n      const hit=s.board[to]===(s.seat===0?-1:1);\n      state.last={seat:s.seat,from,to,die,hit};\n      if(won(state)){state.winners=[s.seat];return finish(state,ctx);}\n    }\n    if(!state.dice.length){\n      if(state.round===199)return finish(state,ctx);\n      state.round++;\n      state.seat=1-s.seat;\n      roll(state,ctx);\n    }\n    return {state,turn:[ctx.players[state.seat].id]};\n  },\n  computerMove(s){\n    const options=legal(s);\n    const sign=s.seat===0?1:-1;\n    const score=m=>Number(won(after(s,m)))*1000+m.die+\n      (s.board[m.to]===-sign?9:s.board[m.to]===sign?4:0)+\n      (m.from<0?15:0)+(s.board[m.from]===sign?3:0);\n    return options.sort((a,b)=>score(b)-score(a))[0]??{pass:true};\n  },\n  randomMove(s,id,ctx){\n    const options=legal(s);\n    return options[Math.floor(ctx.random()*options.length)]??{pass:true};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "Sugoroku",
@@ -1779,7 +1626,7 @@
       "match_ended": "Match ended",
       "timed_out": "Time expired"
     },
-    "ui_code": "const SEAT_COLORS = ['#ffe0a3', '#a4e6d9'];\nconst ORIGIN = '#f6d084';\nconst DESTINATION = '#c6f7b5';\nconst INK = '#fff4df';\nconst MUTED = '#ddcbbb';\n\nfunction pointAt(point) {\n  const row = Math.floor(point / 6);\n  const column = point % 6;\n  return {x: 50 + 68 * (row % 2 ? 5 - column : column), y: 201 + 72 * row};\n}\n\nfunction barAt(seat) {\n  return {x: 110 + 220 * seat, y: 143};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => state.strings[key].replace(/\\{(\\w+)\\}/g,\n      (_, name) => String(values[name]));\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const names = [0, 1].map(seat => {\n      const chars = Array.from(state.players[seat]?.name || String(seat + 1));\n      return chars.length > 15 ? chars.slice(0, 14).join('') + '…' : chars.join('');\n    });\n    const done = view.over || state.status === 'over';\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const legal = active ? view.legal : [];\n    const origins = new Set(legal.map(move => move.from));\n    const key = state.move_count + ':' + view.seat;\n    let selected = previous?.key === key && origins.has(previous.origin) ? previous.origin : null;\n    if (event?.type === 'tap' && event.id.startsWith('from_')) {\n      const origin = Number(event.id.slice(5));\n      if (origins.has(origin)) selected = selected === origin ? null : origin;\n    }\n\n    function label(id, text, x, y, size, color = INK, maxWidth = 440 - x - 14) {\n      const units = Array.from(text).reduce((width, char) =>\n        width + (/\\p{Script=Han}/u.test(char) ? 1 : 0.61), 0);\n      scene.labels.push({id, text, x, y, font_size: Math.min(size, maxWidth / (units || 1)), color});\n    }\n\n    function piece(id, type, position, extra = {}) {\n      scene.pieces.push({id, type, board: 'frame', position, actions: [], ...extra});\n    }\n\n    function box(id, position, width, height, color, thickness) {\n      const left = position.x - width / 2;\n      const top = position.y - height / 2;\n      scene.paths.push({id, color, width: thickness, points: [\n        {x: left, y: top}, {x: left + width, y: top},\n        {x: left + width, y: top + height}, {x: left, y: top + height}, {x: left, y: top},\n      ]});\n    }\n\n    function target(id, position, aria_label, color, width = 64, height = 68) {\n      scene.targets.push({id, board: 'frame', position, aria_label, color,\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    }\n\n    const status = done && !view.over ? t(state.end_reason === 'timed_out' ? 'timed_out' : 'match_ended')\n      : done ? view.winners.length === 1 ? t('wins', {name: names[view.winners[0]]})\n      : t('draw') : t('turn_of', {name: names[view.seat]});\n    label('status', status, 16, 11, 27, done ? ORIGIN : SEAT_COLORS[view.seat]);\n    const home = [view.board.slice(18), view.board.slice(0, 6)].map((points, seat) =>\n      points.reduce((sum, count) => sum + Math.max(0, seat ? -count : count), 0));\n    const prompt = done ? view.winners.length === 0 ? (view.over ? t('turn_limit') : '')\n      : view.over ? t(home[view.winners[0]] === 15 ? 'home_win' : 'block_win') : ''\n      : !active ? '' : !legal.length ? t('no_moves')\n      : selected !== null ? t('choose_destination') : view.bar[view.seat] ? t('choose_bar') : t('choose_checker');\n    if (prompt) label('prompt', prompt, 16, 47, 21, MUTED);\n\n    for (const seat of [0, 1]) {\n      const x = 16 + 220 * seat;\n      const color = SEAT_COLORS[seat];\n      label('name_' + seat, names[seat], x, 87, 22, color, 188);\n      label('home_' + seat, t('home_count', {range: seat ? '1–6' : '19–24', count: home[seat]}),\n        x, 112, 17, color, 188);\n      const position = barAt(seat);\n      piece('bar_' + seat, 'bar', position);\n      label('bar_count_' + seat, t('bar_count', {count: view.bar[seat]}), x + 12, 134, 18, color, 168);\n    }\n\n    const destinations = new Map(legal.filter(move => move.from === selected)\n      .map(move => [move.to, move]));\n    for (let point = 0; point < 24; point++) {\n      const position = pointAt(point);\n      const type = point < 6 ? 'home_1' : point >= 18 ? 'home_0' : point % 2 ? 'felt_light' : 'felt_dark';\n      piece('point_' + point, type, position);\n      label('point_number_' + point, String(point + 1), position.x - 26, position.y - 29, 17);\n      const count = view.board[point];\n      if (count) piece('checker_' + point, count > 0 ? 'checker_0' : 'checker_1',\n        {x: position.x + 5, y: position.y + 10}, {text: String(Math.abs(count))});\n      if (view.last?.to === point && selected !== point) {\n        box('last_to', position, 60, 64, '#a7c8fc', 2);\n      }\n      const destination = destinations.get(point);\n      if (destination) {\n        label('use_die_' + point, '+' + destination.die, position.x + 1, position.y - 29, 16, DESTINATION);\n        box('destination_' + point, position, 60, 64, DESTINATION, 3);\n        const from = selected === -1 ? t('bar_word') : selected + 1;\n        target('to_' + point, position, t('move_label', {from, to: point + 1, die: destination.die}), DESTINATION);\n      } else if (origins.has(point)) {\n        box('origin_' + point, position, 60, 64, ORIGIN, selected === point ? 5 : 2.5);\n        target('from_' + point, position, t('select_point', {point: point + 1}), ORIGIN);\n      }\n    }\n    if (origins.has(-1)) {\n      const position = barAt(view.seat);\n      box('origin_bar', position, 186, 34, ORIGIN, selected === -1 ? 5 : 2.5);\n      target('from_-1', position, t('choose_bar'), ORIGIN, 192, 45);\n    }\n\n    if (!done) {\n      label('dice', t('dice_left'), 16, 458, 19, MUTED, 254);\n      view.dice.forEach((die, i) =>\n        piece('die_' + i, 'die', {x: 336 + 53 * i, y: 471}, {die_value: die}));\n    }\n    if (view.last) {\n      const last = view.last;\n      const name = names[last.seat];\n      const from = last.from === -1 ? t('bar_word') : last.from + 1;\n      const text = last.pass ? t('last_pass', {name}) : t(last.hit ? 'last_hit' : 'last_step',\n        {name, from, to: last.to + 1, die: last.die});\n      label('last_action', text, 16, 510, 21, '#c4d9fe');\n    }\n    if (active && !legal.length) scene.controls.push({id: 'pass', kind: 'button', label: t('pass')});\n    let move;\n    if (event?.type === 'tap') {\n      if (active && !legal.length && event.id === 'pass') move = {pass: true};\n      if (event.id.startsWith('to_')) move = destinations.get(Number(event.id.slice(3)));\n    }\n    return {scene, local_state: {key, origin: selected}, ...(move ? {make_move: move} : {})};\n  },\n\n  getLastMoveAnimations() {\n    return [];\n  },\n};\n",
+    "ui_code": "const SEAT_COLORS = ['#ffe0a3', '#a4e6d9'];\nconst ORIGIN = '#f6d084';\nconst DESTINATION = '#c6f7b5';\nconst INK = '#fff4df';\nconst MUTED = '#ddcbbb';\n\nfunction pointAt(point) {\n  const row = Math.floor(point / 6);\n  const column = point % 6;\n  return {x: 50 + 68 * (row % 2 ? 5 - column : column), y: 201 + 72 * row};\n}\n\nfunction barAt(seat) {\n  return {x: 110 + 220 * seat, y: 143};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) => state.strings[key].replace(/\\{(\\w+)\\}/g,\n      (_, name) => String(values[name]));\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const names = [0, 1].map(seat => {\n      const chars = Array.from(state.players[seat]?.name || String(seat + 1));\n      return chars.length > 15 ? chars.slice(0, 14).join('') + '…' : chars.join('');\n    });\n    const done = view.over || state.status === 'over';\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const legal = active ? view.legal : [];\n    const origins = new Set(legal.map(move => move.from));\n    const key = state.move_count + ':' + view.seat;\n    let selected = previous?.key === key && origins.has(previous.origin) ? previous.origin : null;\n    if (event?.type === 'tap' && event.id.startsWith('from_')) {\n      const origin = Number(event.id.slice(5));\n      if (origins.has(origin)) selected = selected === origin ? null : origin;\n    }\n\n    function label(id, text, x, y, size, color = INK, maxWidth = 440 - x - 14) {\n      const units = Array.from(text).reduce((width, char) =>\n        width + (/\\p{Script=Han}/u.test(char) ? 1 : 0.61), 0);\n      scene.labels.push({id, text, x, y, font_size: Math.min(size, maxWidth / (units || 1)), color});\n    }\n\n    function piece(id, type, position, extra = {}) {\n      scene.pieces.push({id, type, board: 'frame', position, actions: [], ...extra});\n    }\n\n    function box(id, position, width, height, color, thickness) {\n      const left = position.x - width / 2;\n      const top = position.y - height / 2;\n      scene.paths.push({id, color, width: thickness, points: [\n        {x: left, y: top}, {x: left + width, y: top},\n        {x: left + width, y: top + height}, {x: left, y: top + height}, {x: left, y: top},\n      ]});\n    }\n\n    function target(id, position, aria_label, color, width = 64, height = 68) {\n      scene.targets.push({id, board: 'frame', position, aria_label, color,\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n    }\n\n    const status = done && !view.over ? t(state.end_reason === 'timed_out' ? 'timed_out' : 'match_ended')\n      : done ? view.winners.length === 1 ? t('wins', {name: names[view.winners[0]]})\n      : t('draw') : t('turn_of', {name: names[view.seat]});\n    label('status', status, 16, 11, 27, done ? ORIGIN : SEAT_COLORS[view.seat]);\n    const home = [view.board.slice(18), view.board.slice(0, 6)].map((points, seat) =>\n      points.reduce((sum, count) => sum + Math.max(0, seat ? -count : count), 0));\n    const prompt = done ? view.winners.length === 0 ? (view.over ? t('turn_limit') : '')\n      : view.over ? t(home[view.winners[0]] === 15 ? 'home_win' : 'block_win') : ''\n      : !active ? '' : !legal.length ? t('no_moves')\n      : selected !== null ? t('choose_destination') : view.bar[view.seat] ? t('choose_bar') : t('choose_checker');\n    if (prompt) label('prompt', prompt, 16, 47, 21, MUTED);\n\n    for (const seat of [0, 1]) {\n      const x = 16 + 220 * seat;\n      const color = SEAT_COLORS[seat];\n      label('name_' + seat, names[seat], x, 87, 22, color, 188);\n      label('home_' + seat, t('home_count', {range: seat ? '1–6' : '19–24', count: home[seat]}),\n        x, 112, 17, color, 188);\n      const position = barAt(seat);\n      piece('bar_' + seat, 'bar', position);\n      label('bar_count_' + seat, t('bar_count', {count: view.bar[seat]}), x + 12, 134, 18, color, 168);\n    }\n\n    const destinations = new Map(legal.filter(move => move.from === selected)\n      .map(move => [move.to, move]));\n    for (let point = 0; point < 24; point++) {\n      const position = pointAt(point);\n      const type = point < 6 ? 'home_1' : point >= 18 ? 'home_0' : point % 2 ? 'felt_light' : 'felt_dark';\n      piece('point_' + point, type, position);\n      label('point_number_' + point, String(point + 1), position.x - 26, position.y - 29, 17);\n      const count = view.board[point];\n      if (count) piece('checker_' + point, count > 0 ? 'checker_0' : 'checker_1',\n        {x: position.x + 5, y: position.y + 10}, {text: String(Math.abs(count))});\n      if (view.last?.to === point && selected !== point) {\n        box('last_to', position, 60, 64, '#a7c8fc', 2);\n      }\n      const destination = destinations.get(point);\n      if (destination) {\n        label('use_die_' + point, '+' + destination.die, position.x + 1, position.y - 29, 16, DESTINATION);\n        box('destination_' + point, position, 60, 64, DESTINATION, 3);\n        const from = selected === -1 ? t('bar_word') : selected + 1;\n        target('to_' + point, position, t('move_label', {from, to: point + 1, die: destination.die}), DESTINATION);\n      } else if (origins.has(point)) {\n        box('origin_' + point, position, 60, 64, ORIGIN, selected === point ? 5 : 2.5);\n        target('from_' + point, position, t('select_point', {point: point + 1}), ORIGIN);\n      }\n    }\n    if (origins.has(-1)) {\n      const position = barAt(view.seat);\n      box('origin_bar', position, 186, 34, ORIGIN, selected === -1 ? 5 : 2.5);\n      target('from_-1', position, t('choose_bar'), ORIGIN, 192, 45);\n    }\n\n    if (!done) {\n      label('dice', t('dice_left'), 16, 458, 19, MUTED, 254);\n      view.dice.forEach((die, i) =>\n        piece('die_' + i, 'die', {x: 336 + 53 * i, y: 471}, {die_value: die}));\n    }\n    if (view.last) {\n      const last = view.last;\n      const name = names[last.seat];\n      const from = last.from === -1 ? t('bar_word') : last.from + 1;\n      const text = last.pass ? t('last_pass', {name}) : t(last.hit ? 'last_hit' : 'last_step',\n        {name, from, to: last.to + 1, die: last.die});\n      label('last_action', text, 16, 510, 21, '#c4d9fe');\n    }\n    if (active && !legal.length) scene.controls.push({id: 'pass', kind: 'button', label: t('pass')});\n    let move;\n    if (event?.type === 'tap') {\n      if (active && !legal.length && event.id === 'pass') move = {pass: true};\n      if (event.id.startsWith('to_')) move = destinations.get(Number(event.id.slice(3)));\n    }\n    return {scene, local_state: {key, origin: selected}, ...(move ? {make_move: move} : {})};\n  },\n\n  getLastMoveAnimations() {\n    return [];\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}function steps(s,dice){const i=s.seat,sign=i===0?1:-1,start=i===0?-1:24;const moves=[];for(const die of new Set(dice)){for(let from=-1;from<24;from++){if(s.bar[i]?from!==-1:from<0||s.board[from]*sign<=0)continue;const to=(from<0?start:from)+die*sign;if(to>=0&&to<24&&s.board[to]*sign>=-1)moves.push({from,to,die})}}return moves}function after(s,m){const board=[...s.board],bar=[...s.bar],sign=s.seat===0?1:-1;if(m.from<0)bar[s.seat]--;else board[m.from]-=sign;if(board[m.to]===-sign){board[m.to]=0;bar[1-s.seat]++}board[m.to]+=sign;const dice=[...s.dice];dice.splice(dice.indexOf(m.die),1);return{...s,board,bar,dice}}function legal(s){const options=steps(s,s.dice);if(s.dice.length<2)return options;const both=options.filter(m=>{const n=after(s,m);return steps(n,n.dice).length>0});const high=Math.max(0,...options.map(m=>m.die));const required=both.length?both:options.filter(m=>m.die===high);return options.filter(m=>required.includes(m)||won(after(s,m)))}function won(s){const sign=s.seat===0?1:-1,own=s.seat===0?s.board.slice(18):s.board.slice(0,6);if(own.reduce((n,c)=>n+Math.max(0,c*sign),0)===15)return true;return s.bar[1-s.seat]>0&&s.board.some((_,index)=>index<=18&&s.board.slice(index,index+6).every(c=>c*sign>=2))}function roll(s,ctx){s.dice=Array.from({length:2},()=>1+Math.floor(ctx.random()*6))}function finish(state,ctx){state.over=true;const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));const paid=winners.length?winners:humans;return{state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))}}const game={viewFor(s,id,ctx){const visible=s;return{...visible,legal:!s.over&&ctx.players[s.seat].id===id?legal(s):[]}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(state.winners)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "width": 440,

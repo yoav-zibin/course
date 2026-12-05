@@ -14,7 +14,8 @@ The UI distinguishes a durable local save waiting for sync from a cloud save.
 - `newMatch`, `applyMove`, `computerMove` and `viewFor` use the deterministic
   prelude shared with `game_logic.py`, including seeded randomness and frozen time.
 - Rules run in the existing isolated executor with no account password or network
-  access. The trusted renderer receives only the appropriate `viewFor` output.
+  access. Public versions pass rules state directly to the renderer. Hidden-information
+  versions call `viewFor` for the current viewer.
 - Persist the full rules state, seed, seat identities, pinned game version,
   initial position and move history before accepting another local turn.
 - Computer matches have exactly one human seat plus computers. Pass-and-play has

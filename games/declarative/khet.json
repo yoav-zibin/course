@@ -144,8 +144,7 @@
         "winner",
         "draw",
         "moves",
-        "last",
-        "options"
+        "last"
       ],
       "additionalProperties": false,
       "properties": {
@@ -227,52 +226,6 @@
               "minimum": 0,
               "maximum": 15
             }
-          }
-        },
-        "options": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "anyOf": [
-              {
-                "required": [
-                  "from",
-                  "to"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "from": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 79
-                  },
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 79
-                  }
-                }
-              },
-              {
-                "required": [
-                  "rotate",
-                  "dir"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "rotate": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 79
-                  },
-                  "dir": {
-                    "type": "integer",
-                    "minimum": -1,
-                    "maximum": 1
-                  }
-                }
-              }
-            ]
           }
         }
       }
@@ -693,333 +646,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "options": [
-            {
-              "from": 23,
-              "to": 13
-            },
-            {
-              "from": 23,
-              "to": 14
-            },
-            {
-              "from": 23,
-              "to": 22
-            },
-            {
-              "from": 23,
-              "to": 24
-            },
-            {
-              "from": 23,
-              "to": 33
-            },
-            {
-              "from": 32,
-              "to": 21
-            },
-            {
-              "from": 32,
-              "to": 22
-            },
-            {
-              "from": 32,
-              "to": 31
-            },
-            {
-              "from": 32,
-              "to": 33
-            },
-            {
-              "from": 32,
-              "to": 41
-            },
-            {
-              "from": 32,
-              "to": 43
-            },
-            {
-              "from": 39,
-              "to": 28
-            },
-            {
-              "from": 39,
-              "to": 29
-            },
-            {
-              "from": 39,
-              "to": 38
-            },
-            {
-              "from": 39,
-              "to": 48
-            },
-            {
-              "from": 42,
-              "to": 31
-            },
-            {
-              "from": 42,
-              "to": 33
-            },
-            {
-              "from": 42,
-              "to": 41
-            },
-            {
-              "from": 42,
-              "to": 43
-            },
-            {
-              "from": 42,
-              "to": 51
-            },
-            {
-              "from": 42,
-              "to": 52
-            },
-            {
-              "from": 42,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 33
-            },
-            {
-              "from": 44,
-              "to": 43
-            },
-            {
-              "from": 44,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 54
-            },
-            {
-              "from": 44,
-              "to": 55
-            },
-            {
-              "from": 45,
-              "to": 36
-            },
-            {
-              "from": 45,
-              "to": 46
-            },
-            {
-              "from": 45,
-              "to": 54
-            },
-            {
-              "from": 45,
-              "to": 55
-            },
-            {
-              "from": 45,
-              "to": 56
-            },
-            {
-              "from": 49,
-              "to": 38
-            },
-            {
-              "from": 49,
-              "to": 48
-            },
-            {
-              "from": 49,
-              "to": 58
-            },
-            {
-              "from": 49,
-              "to": 59
-            },
-            {
-              "from": 67,
-              "to": 57
-            },
-            {
-              "from": 67,
-              "to": 58
-            },
-            {
-              "from": 67,
-              "to": 66
-            },
-            {
-              "from": 67,
-              "to": 68
-            },
-            {
-              "from": 67,
-              "to": 76
-            },
-            {
-              "from": 67,
-              "to": 77
-            },
-            {
-              "from": 72,
-              "to": 61
-            },
-            {
-              "from": 72,
-              "to": 62
-            },
-            {
-              "from": 72,
-              "to": 63
-            },
-            {
-              "from": 72,
-              "to": 71
-            },
-            {
-              "from": 73,
-              "to": 62
-            },
-            {
-              "from": 73,
-              "to": 63
-            },
-            {
-              "from": 73,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 75,
-              "to": 64
-            },
-            {
-              "from": 75,
-              "to": 65
-            },
-            {
-              "from": 75,
-              "to": 66
-            },
-            {
-              "from": 75,
-              "to": 76
-            },
-            {
-              "rotate": 23,
-              "dir": 1
-            },
-            {
-              "rotate": 23,
-              "dir": -1
-            },
-            {
-              "rotate": 32,
-              "dir": 1
-            },
-            {
-              "rotate": 32,
-              "dir": -1
-            },
-            {
-              "rotate": 39,
-              "dir": 1
-            },
-            {
-              "rotate": 39,
-              "dir": -1
-            },
-            {
-              "rotate": 42,
-              "dir": 1
-            },
-            {
-              "rotate": 42,
-              "dir": -1
-            },
-            {
-              "rotate": 44,
-              "dir": 1
-            },
-            {
-              "rotate": 44,
-              "dir": -1
-            },
-            {
-              "rotate": 45,
-              "dir": 1
-            },
-            {
-              "rotate": 45,
-              "dir": -1
-            },
-            {
-              "rotate": 49,
-              "dir": 1
-            },
-            {
-              "rotate": 49,
-              "dir": -1
-            },
-            {
-              "rotate": 67,
-              "dir": 1
-            },
-            {
-              "rotate": 67,
-              "dir": -1
-            },
-            {
-              "rotate": 72,
-              "dir": 1
-            },
-            {
-              "rotate": 72,
-              "dir": -1
-            },
-            {
-              "rotate": 73,
-              "dir": 1
-            },
-            {
-              "rotate": 73,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 75,
-              "dir": 1
-            },
-            {
-              "rotate": 75,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -1190,8 +817,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -1572,8 +1198,7 @@
             ],
             "hit": -1,
             "destroyed": 0
-          },
-          "options": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -1762,329 +1387,7 @@
             ],
             "hit": -1,
             "destroyed": 0
-          },
-          "options": [
-            {
-              "from": 4,
-              "to": 3
-            },
-            {
-              "from": 4,
-              "to": 13
-            },
-            {
-              "from": 4,
-              "to": 14
-            },
-            {
-              "from": 4,
-              "to": 15
-            },
-            {
-              "from": 5,
-              "to": 14
-            },
-            {
-              "from": 5,
-              "to": 15
-            },
-            {
-              "from": 5,
-              "to": 16
-            },
-            {
-              "from": 6,
-              "to": 15
-            },
-            {
-              "from": 6,
-              "to": 16
-            },
-            {
-              "from": 6,
-              "to": 17
-            },
-            {
-              "from": 7,
-              "to": 8
-            },
-            {
-              "from": 7,
-              "to": 16
-            },
-            {
-              "from": 7,
-              "to": 17
-            },
-            {
-              "from": 7,
-              "to": 18
-            },
-            {
-              "from": 12,
-              "to": 2
-            },
-            {
-              "from": 12,
-              "to": 3
-            },
-            {
-              "from": 12,
-              "to": 11
-            },
-            {
-              "from": 12,
-              "to": 13
-            },
-            {
-              "from": 12,
-              "to": 21
-            },
-            {
-              "from": 12,
-              "to": 22
-            },
-            {
-              "from": 30,
-              "to": 20
-            },
-            {
-              "from": 30,
-              "to": 21
-            },
-            {
-              "from": 30,
-              "to": 31
-            },
-            {
-              "from": 30,
-              "to": 41
-            },
-            {
-              "from": 34,
-              "to": 23
-            },
-            {
-              "from": 34,
-              "to": 24
-            },
-            {
-              "from": 34,
-              "to": 25
-            },
-            {
-              "from": 34,
-              "to": 33
-            },
-            {
-              "from": 34,
-              "to": 43
-            },
-            {
-              "from": 35,
-              "to": 24
-            },
-            {
-              "from": 35,
-              "to": 25
-            },
-            {
-              "from": 35,
-              "to": 26
-            },
-            {
-              "from": 35,
-              "to": 36
-            },
-            {
-              "from": 35,
-              "to": 46
-            },
-            {
-              "from": 37,
-              "to": 26
-            },
-            {
-              "from": 37,
-              "to": 27
-            },
-            {
-              "from": 37,
-              "to": 28
-            },
-            {
-              "from": 37,
-              "to": 36
-            },
-            {
-              "from": 37,
-              "to": 38
-            },
-            {
-              "from": 37,
-              "to": 46
-            },
-            {
-              "from": 37,
-              "to": 48
-            },
-            {
-              "from": 40,
-              "to": 31
-            },
-            {
-              "from": 40,
-              "to": 41
-            },
-            {
-              "from": 40,
-              "to": 50
-            },
-            {
-              "from": 40,
-              "to": 51
-            },
-            {
-              "from": 47,
-              "to": 36
-            },
-            {
-              "from": 47,
-              "to": 38
-            },
-            {
-              "from": 47,
-              "to": 46
-            },
-            {
-              "from": 47,
-              "to": 48
-            },
-            {
-              "from": 47,
-              "to": 58
-            },
-            {
-              "from": 56,
-              "to": 46
-            },
-            {
-              "from": 56,
-              "to": 55
-            },
-            {
-              "from": 56,
-              "to": 65
-            },
-            {
-              "from": 56,
-              "to": 66
-            },
-            {
-              "from": 56,
-              "to": 67
-            },
-            {
-              "rotate": 0,
-              "dir": -1
-            },
-            {
-              "rotate": 4,
-              "dir": 1
-            },
-            {
-              "rotate": 4,
-              "dir": -1
-            },
-            {
-              "rotate": 5,
-              "dir": 1
-            },
-            {
-              "rotate": 5,
-              "dir": -1
-            },
-            {
-              "rotate": 6,
-              "dir": 1
-            },
-            {
-              "rotate": 6,
-              "dir": -1
-            },
-            {
-              "rotate": 7,
-              "dir": 1
-            },
-            {
-              "rotate": 7,
-              "dir": -1
-            },
-            {
-              "rotate": 12,
-              "dir": 1
-            },
-            {
-              "rotate": 12,
-              "dir": -1
-            },
-            {
-              "rotate": 30,
-              "dir": 1
-            },
-            {
-              "rotate": 30,
-              "dir": -1
-            },
-            {
-              "rotate": 34,
-              "dir": 1
-            },
-            {
-              "rotate": 34,
-              "dir": -1
-            },
-            {
-              "rotate": 35,
-              "dir": 1
-            },
-            {
-              "rotate": 35,
-              "dir": -1
-            },
-            {
-              "rotate": 37,
-              "dir": 1
-            },
-            {
-              "rotate": 37,
-              "dir": -1
-            },
-            {
-              "rotate": 40,
-              "dir": 1
-            },
-            {
-              "rotate": 40,
-              "dir": -1
-            },
-            {
-              "rotate": 47,
-              "dir": 1
-            },
-            {
-              "rotate": 47,
-              "dir": -1
-            },
-            {
-              "rotate": 56,
-              "dir": 1
-            },
-            {
-              "rotate": 56,
-              "dir": -1
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -2476,333 +1779,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "options": [
-            {
-              "from": 23,
-              "to": 13
-            },
-            {
-              "from": 23,
-              "to": 14
-            },
-            {
-              "from": 23,
-              "to": 22
-            },
-            {
-              "from": 23,
-              "to": 24
-            },
-            {
-              "from": 23,
-              "to": 33
-            },
-            {
-              "from": 32,
-              "to": 21
-            },
-            {
-              "from": 32,
-              "to": 22
-            },
-            {
-              "from": 32,
-              "to": 31
-            },
-            {
-              "from": 32,
-              "to": 33
-            },
-            {
-              "from": 32,
-              "to": 41
-            },
-            {
-              "from": 32,
-              "to": 43
-            },
-            {
-              "from": 39,
-              "to": 28
-            },
-            {
-              "from": 39,
-              "to": 29
-            },
-            {
-              "from": 39,
-              "to": 38
-            },
-            {
-              "from": 39,
-              "to": 48
-            },
-            {
-              "from": 42,
-              "to": 31
-            },
-            {
-              "from": 42,
-              "to": 33
-            },
-            {
-              "from": 42,
-              "to": 41
-            },
-            {
-              "from": 42,
-              "to": 43
-            },
-            {
-              "from": 42,
-              "to": 51
-            },
-            {
-              "from": 42,
-              "to": 52
-            },
-            {
-              "from": 42,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 33
-            },
-            {
-              "from": 44,
-              "to": 43
-            },
-            {
-              "from": 44,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 54
-            },
-            {
-              "from": 44,
-              "to": 55
-            },
-            {
-              "from": 45,
-              "to": 36
-            },
-            {
-              "from": 45,
-              "to": 46
-            },
-            {
-              "from": 45,
-              "to": 54
-            },
-            {
-              "from": 45,
-              "to": 55
-            },
-            {
-              "from": 45,
-              "to": 56
-            },
-            {
-              "from": 49,
-              "to": 38
-            },
-            {
-              "from": 49,
-              "to": 48
-            },
-            {
-              "from": 49,
-              "to": 58
-            },
-            {
-              "from": 49,
-              "to": 59
-            },
-            {
-              "from": 67,
-              "to": 57
-            },
-            {
-              "from": 67,
-              "to": 58
-            },
-            {
-              "from": 67,
-              "to": 66
-            },
-            {
-              "from": 67,
-              "to": 68
-            },
-            {
-              "from": 67,
-              "to": 76
-            },
-            {
-              "from": 67,
-              "to": 77
-            },
-            {
-              "from": 72,
-              "to": 61
-            },
-            {
-              "from": 72,
-              "to": 62
-            },
-            {
-              "from": 72,
-              "to": 63
-            },
-            {
-              "from": 72,
-              "to": 71
-            },
-            {
-              "from": 73,
-              "to": 62
-            },
-            {
-              "from": 73,
-              "to": 63
-            },
-            {
-              "from": 73,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 75,
-              "to": 64
-            },
-            {
-              "from": 75,
-              "to": 65
-            },
-            {
-              "from": 75,
-              "to": 66
-            },
-            {
-              "from": 75,
-              "to": 76
-            },
-            {
-              "rotate": 23,
-              "dir": 1
-            },
-            {
-              "rotate": 23,
-              "dir": -1
-            },
-            {
-              "rotate": 32,
-              "dir": 1
-            },
-            {
-              "rotate": 32,
-              "dir": -1
-            },
-            {
-              "rotate": 39,
-              "dir": 1
-            },
-            {
-              "rotate": 39,
-              "dir": -1
-            },
-            {
-              "rotate": 42,
-              "dir": 1
-            },
-            {
-              "rotate": 42,
-              "dir": -1
-            },
-            {
-              "rotate": 44,
-              "dir": 1
-            },
-            {
-              "rotate": 44,
-              "dir": -1
-            },
-            {
-              "rotate": 45,
-              "dir": 1
-            },
-            {
-              "rotate": 45,
-              "dir": -1
-            },
-            {
-              "rotate": 49,
-              "dir": 1
-            },
-            {
-              "rotate": 49,
-              "dir": -1
-            },
-            {
-              "rotate": 67,
-              "dir": 1
-            },
-            {
-              "rotate": 67,
-              "dir": -1
-            },
-            {
-              "rotate": 72,
-              "dir": 1
-            },
-            {
-              "rotate": 72,
-              "dir": -1
-            },
-            {
-              "rotate": 73,
-              "dir": 1
-            },
-            {
-              "rotate": 73,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 75,
-              "dir": 1
-            },
-            {
-              "rotate": 75,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -2973,8 +1950,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -3323,333 +2299,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "options": [
-            {
-              "from": 23,
-              "to": 13
-            },
-            {
-              "from": 23,
-              "to": 14
-            },
-            {
-              "from": 23,
-              "to": 22
-            },
-            {
-              "from": 23,
-              "to": 24
-            },
-            {
-              "from": 23,
-              "to": 33
-            },
-            {
-              "from": 32,
-              "to": 21
-            },
-            {
-              "from": 32,
-              "to": 22
-            },
-            {
-              "from": 32,
-              "to": 31
-            },
-            {
-              "from": 32,
-              "to": 33
-            },
-            {
-              "from": 32,
-              "to": 41
-            },
-            {
-              "from": 32,
-              "to": 43
-            },
-            {
-              "from": 39,
-              "to": 28
-            },
-            {
-              "from": 39,
-              "to": 29
-            },
-            {
-              "from": 39,
-              "to": 38
-            },
-            {
-              "from": 39,
-              "to": 48
-            },
-            {
-              "from": 42,
-              "to": 31
-            },
-            {
-              "from": 42,
-              "to": 33
-            },
-            {
-              "from": 42,
-              "to": 41
-            },
-            {
-              "from": 42,
-              "to": 43
-            },
-            {
-              "from": 42,
-              "to": 51
-            },
-            {
-              "from": 42,
-              "to": 52
-            },
-            {
-              "from": 42,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 33
-            },
-            {
-              "from": 44,
-              "to": 43
-            },
-            {
-              "from": 44,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 54
-            },
-            {
-              "from": 44,
-              "to": 55
-            },
-            {
-              "from": 45,
-              "to": 36
-            },
-            {
-              "from": 45,
-              "to": 46
-            },
-            {
-              "from": 45,
-              "to": 54
-            },
-            {
-              "from": 45,
-              "to": 55
-            },
-            {
-              "from": 45,
-              "to": 56
-            },
-            {
-              "from": 49,
-              "to": 38
-            },
-            {
-              "from": 49,
-              "to": 48
-            },
-            {
-              "from": 49,
-              "to": 58
-            },
-            {
-              "from": 49,
-              "to": 59
-            },
-            {
-              "from": 67,
-              "to": 57
-            },
-            {
-              "from": 67,
-              "to": 58
-            },
-            {
-              "from": 67,
-              "to": 66
-            },
-            {
-              "from": 67,
-              "to": 68
-            },
-            {
-              "from": 67,
-              "to": 76
-            },
-            {
-              "from": 67,
-              "to": 77
-            },
-            {
-              "from": 72,
-              "to": 61
-            },
-            {
-              "from": 72,
-              "to": 62
-            },
-            {
-              "from": 72,
-              "to": 63
-            },
-            {
-              "from": 72,
-              "to": 71
-            },
-            {
-              "from": 73,
-              "to": 62
-            },
-            {
-              "from": 73,
-              "to": 63
-            },
-            {
-              "from": 73,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 75,
-              "to": 64
-            },
-            {
-              "from": 75,
-              "to": 65
-            },
-            {
-              "from": 75,
-              "to": 66
-            },
-            {
-              "from": 75,
-              "to": 76
-            },
-            {
-              "rotate": 23,
-              "dir": 1
-            },
-            {
-              "rotate": 23,
-              "dir": -1
-            },
-            {
-              "rotate": 32,
-              "dir": 1
-            },
-            {
-              "rotate": 32,
-              "dir": -1
-            },
-            {
-              "rotate": 39,
-              "dir": 1
-            },
-            {
-              "rotate": 39,
-              "dir": -1
-            },
-            {
-              "rotate": 42,
-              "dir": 1
-            },
-            {
-              "rotate": 42,
-              "dir": -1
-            },
-            {
-              "rotate": 44,
-              "dir": 1
-            },
-            {
-              "rotate": 44,
-              "dir": -1
-            },
-            {
-              "rotate": 45,
-              "dir": 1
-            },
-            {
-              "rotate": 45,
-              "dir": -1
-            },
-            {
-              "rotate": 49,
-              "dir": 1
-            },
-            {
-              "rotate": 49,
-              "dir": -1
-            },
-            {
-              "rotate": 67,
-              "dir": 1
-            },
-            {
-              "rotate": 67,
-              "dir": -1
-            },
-            {
-              "rotate": 72,
-              "dir": 1
-            },
-            {
-              "rotate": 72,
-              "dir": -1
-            },
-            {
-              "rotate": 73,
-              "dir": 1
-            },
-            {
-              "rotate": 73,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 75,
-              "dir": 1
-            },
-            {
-              "rotate": 75,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "expected_view_of_other": {
           "board": [
@@ -3820,8 +2470,7 @@
           "winner": null,
           "draw": false,
           "moves": 0,
-          "last": null,
-          "options": []
+          "last": null
         },
         "images": [
           {
@@ -4213,101 +2862,7 @@
           "winner": null,
           "draw": false,
           "moves": 24,
-          "last": null,
-          "options": [
-            {
-              "from": 44,
-              "to": 33
-            },
-            {
-              "from": 44,
-              "to": 34
-            },
-            {
-              "from": 44,
-              "to": 35
-            },
-            {
-              "from": 44,
-              "to": 43
-            },
-            {
-              "from": 44,
-              "to": 45
-            },
-            {
-              "from": 44,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 54
-            },
-            {
-              "from": 44,
-              "to": 55
-            },
-            {
-              "from": 73,
-              "to": 62
-            },
-            {
-              "from": 73,
-              "to": 63
-            },
-            {
-              "from": 73,
-              "to": 64
-            },
-            {
-              "from": 73,
-              "to": 72
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 74,
-              "to": 75
-            },
-            {
-              "rotate": 44,
-              "dir": 1
-            },
-            {
-              "rotate": 44,
-              "dir": -1
-            },
-            {
-              "rotate": 73,
-              "dir": 1
-            },
-            {
-              "rotate": 73,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -4478,8 +3033,7 @@
           "winner": null,
           "draw": false,
           "moves": 24,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -4852,8 +3406,7 @@
             ],
             "hit": -1,
             "destroyed": 0
-          },
-          "options": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -5038,77 +3591,7 @@
             ],
             "hit": -1,
             "destroyed": 0
-          },
-          "options": [
-            {
-              "from": 5,
-              "to": 4
-            },
-            {
-              "from": 5,
-              "to": 6
-            },
-            {
-              "from": 5,
-              "to": 14
-            },
-            {
-              "from": 5,
-              "to": 15
-            },
-            {
-              "from": 5,
-              "to": 16
-            },
-            {
-              "from": 44,
-              "to": 33
-            },
-            {
-              "from": 44,
-              "to": 34
-            },
-            {
-              "from": 44,
-              "to": 35
-            },
-            {
-              "from": 44,
-              "to": 43
-            },
-            {
-              "from": 44,
-              "to": 53
-            },
-            {
-              "from": 44,
-              "to": 54
-            },
-            {
-              "from": 44,
-              "to": 55
-            },
-            {
-              "rotate": 0,
-              "dir": -1
-            },
-            {
-              "rotate": 5,
-              "dir": 1
-            },
-            {
-              "rotate": 5,
-              "dir": -1
-            },
-            {
-              "rotate": 44,
-              "dir": 1
-            },
-            {
-              "rotate": 44,
-              "dir": -1
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -5500,97 +3983,7 @@
           "winner": null,
           "draw": false,
           "moves": 31,
-          "last": null,
-          "options": [
-            {
-              "from": 59,
-              "to": 48
-            },
-            {
-              "from": 59,
-              "to": 49
-            },
-            {
-              "from": 59,
-              "to": 58
-            },
-            {
-              "from": 59,
-              "to": 68
-            },
-            {
-              "from": 59,
-              "to": 69
-            },
-            {
-              "from": 72,
-              "to": 61
-            },
-            {
-              "from": 72,
-              "to": 62
-            },
-            {
-              "from": 72,
-              "to": 63
-            },
-            {
-              "from": 72,
-              "to": 71
-            },
-            {
-              "from": 72,
-              "to": 73
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 74,
-              "to": 73
-            },
-            {
-              "from": 74,
-              "to": 75
-            },
-            {
-              "rotate": 59,
-              "dir": 1
-            },
-            {
-              "rotate": 59,
-              "dir": -1
-            },
-            {
-              "rotate": 72,
-              "dir": 1
-            },
-            {
-              "rotate": 72,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -5761,8 +4154,7 @@
           "winner": null,
           "draw": false,
           "moves": 31,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -6133,8 +4525,7 @@
             ],
             "hit": 55,
             "destroyed": 11
-          },
-          "options": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -6318,61 +4709,7 @@
             ],
             "hit": 55,
             "destroyed": 11
-          },
-          "options": [
-            {
-              "from": 5,
-              "to": 4
-            },
-            {
-              "from": 5,
-              "to": 14
-            },
-            {
-              "from": 5,
-              "to": 15
-            },
-            {
-              "from": 5,
-              "to": 16
-            },
-            {
-              "from": 6,
-              "to": 7
-            },
-            {
-              "from": 6,
-              "to": 15
-            },
-            {
-              "from": 6,
-              "to": 16
-            },
-            {
-              "from": 6,
-              "to": 17
-            },
-            {
-              "rotate": 0,
-              "dir": -1
-            },
-            {
-              "rotate": 5,
-              "dir": 1
-            },
-            {
-              "rotate": 5,
-              "dir": -1
-            },
-            {
-              "rotate": 6,
-              "dir": 1
-            },
-            {
-              "rotate": 6,
-              "dir": -1
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -6764,73 +5101,7 @@
           "winner": null,
           "draw": false,
           "moves": 18,
-          "last": null,
-          "options": [
-            {
-              "from": 67,
-              "to": 56
-            },
-            {
-              "from": 67,
-              "to": 57
-            },
-            {
-              "from": 67,
-              "to": 58
-            },
-            {
-              "from": 67,
-              "to": 66
-            },
-            {
-              "from": 67,
-              "to": 68
-            },
-            {
-              "from": 67,
-              "to": 77
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 74,
-              "to": 73
-            },
-            {
-              "from": 74,
-              "to": 75
-            },
-            {
-              "rotate": 67,
-              "dir": 1
-            },
-            {
-              "rotate": 67,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": 1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -7001,8 +5272,7 @@
           "winner": null,
           "draw": false,
           "moves": 18,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -7367,8 +5637,7 @@
             ],
             "hit": 76,
             "destroyed": 0
-          },
-          "options": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -7549,97 +5818,7 @@
             ],
             "hit": 76,
             "destroyed": 0
-          },
-          "options": [
-            {
-              "from": 5,
-              "to": 4
-            },
-            {
-              "from": 5,
-              "to": 6
-            },
-            {
-              "from": 5,
-              "to": 14
-            },
-            {
-              "from": 5,
-              "to": 15
-            },
-            {
-              "from": 5,
-              "to": 16
-            },
-            {
-              "from": 30,
-              "to": 20
-            },
-            {
-              "from": 30,
-              "to": 21
-            },
-            {
-              "from": 30,
-              "to": 31
-            },
-            {
-              "from": 30,
-              "to": 40
-            },
-            {
-              "from": 30,
-              "to": 41
-            },
-            {
-              "from": 76,
-              "to": 65
-            },
-            {
-              "from": 76,
-              "to": 66
-            },
-            {
-              "from": 76,
-              "to": 67
-            },
-            {
-              "from": 76,
-              "to": 75
-            },
-            {
-              "from": 76,
-              "to": 77
-            },
-            {
-              "rotate": 0,
-              "dir": -1
-            },
-            {
-              "rotate": 5,
-              "dir": 1
-            },
-            {
-              "rotate": 5,
-              "dir": -1
-            },
-            {
-              "rotate": 30,
-              "dir": 1
-            },
-            {
-              "rotate": 30,
-              "dir": -1
-            },
-            {
-              "rotate": 76,
-              "dir": 1
-            },
-            {
-              "rotate": 76,
-              "dir": -1
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -8031,69 +6210,7 @@
           "winner": null,
           "draw": false,
           "moves": 9,
-          "last": null,
-          "options": [
-            {
-              "from": 31,
-              "to": 21
-            },
-            {
-              "from": 31,
-              "to": 22
-            },
-            {
-              "from": 31,
-              "to": 32
-            },
-            {
-              "from": 31,
-              "to": 41
-            },
-            {
-              "from": 31,
-              "to": 42
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 74,
-              "to": 73
-            },
-            {
-              "from": 74,
-              "to": 75
-            },
-            {
-              "rotate": 31,
-              "dir": 1
-            },
-            {
-              "rotate": 31,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -8264,8 +6381,7 @@
           "winner": null,
           "draw": false,
           "moves": 9,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -8614,69 +6730,7 @@
           "winner": null,
           "draw": false,
           "moves": 9,
-          "last": null,
-          "options": [
-            {
-              "from": 31,
-              "to": 21
-            },
-            {
-              "from": 31,
-              "to": 22
-            },
-            {
-              "from": 31,
-              "to": 32
-            },
-            {
-              "from": 31,
-              "to": 41
-            },
-            {
-              "from": 31,
-              "to": 42
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 74,
-              "to": 73
-            },
-            {
-              "from": 74,
-              "to": 75
-            },
-            {
-              "rotate": 31,
-              "dir": 1
-            },
-            {
-              "rotate": 31,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "expected_view_of_other": {
           "board": [
@@ -8847,8 +6901,7 @@
           "winner": null,
           "draw": false,
           "moves": 9,
-          "last": null,
-          "options": []
+          "last": null
         },
         "images": [
           {
@@ -9240,81 +7293,7 @@
           "winner": null,
           "draw": false,
           "moves": 57,
-          "last": null,
-          "options": [
-            {
-              "from": 63,
-              "to": 52
-            },
-            {
-              "from": 63,
-              "to": 53
-            },
-            {
-              "from": 63,
-              "to": 54
-            },
-            {
-              "from": 63,
-              "to": 62
-            },
-            {
-              "from": 63,
-              "to": 73
-            },
-            {
-              "from": 63,
-              "to": 74
-            },
-            {
-              "from": 64,
-              "to": 53
-            },
-            {
-              "from": 64,
-              "to": 54
-            },
-            {
-              "from": 64,
-              "to": 55
-            },
-            {
-              "from": 64,
-              "to": 65
-            },
-            {
-              "from": 64,
-              "to": 73
-            },
-            {
-              "from": 64,
-              "to": 74
-            },
-            {
-              "from": 64,
-              "to": 75
-            },
-            {
-              "rotate": 63,
-              "dir": 1
-            },
-            {
-              "rotate": 63,
-              "dir": -1
-            },
-            {
-              "rotate": 64,
-              "dir": 1
-            },
-            {
-              "rotate": 64,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": 1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -9485,8 +7464,7 @@
           "winner": null,
           "draw": false,
           "moves": 57,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -9860,8 +7838,7 @@
             ],
             "hit": 72,
             "destroyed": 14
-          },
-          "options": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -10046,8 +8023,7 @@
             ],
             "hit": 72,
             "destroyed": 14
-          },
-          "options": []
+          }
         },
         "images": [
           {
@@ -10445,121 +8421,7 @@
           "winner": null,
           "draw": false,
           "moves": 63,
-          "last": null,
-          "options": [
-            {
-              "from": 4,
-              "to": 3
-            },
-            {
-              "from": 4,
-              "to": 5
-            },
-            {
-              "from": 4,
-              "to": 13
-            },
-            {
-              "from": 4,
-              "to": 14
-            },
-            {
-              "from": 4,
-              "to": 15
-            },
-            {
-              "from": 36,
-              "to": 25
-            },
-            {
-              "from": 36,
-              "to": 26
-            },
-            {
-              "from": 36,
-              "to": 27
-            },
-            {
-              "from": 36,
-              "to": 35
-            },
-            {
-              "from": 36,
-              "to": 37
-            },
-            {
-              "from": 36,
-              "to": 45
-            },
-            {
-              "from": 36,
-              "to": 46
-            },
-            {
-              "from": 36,
-              "to": 47
-            },
-            {
-              "from": 55,
-              "to": 44
-            },
-            {
-              "from": 55,
-              "to": 45
-            },
-            {
-              "from": 55,
-              "to": 46
-            },
-            {
-              "from": 55,
-              "to": 54
-            },
-            {
-              "from": 55,
-              "to": 56
-            },
-            {
-              "from": 55,
-              "to": 64
-            },
-            {
-              "from": 55,
-              "to": 65
-            },
-            {
-              "from": 55,
-              "to": 66
-            },
-            {
-              "rotate": 0,
-              "dir": 1
-            },
-            {
-              "rotate": 4,
-              "dir": 1
-            },
-            {
-              "rotate": 4,
-              "dir": -1
-            },
-            {
-              "rotate": 36,
-              "dir": 1
-            },
-            {
-              "rotate": 36,
-              "dir": -1
-            },
-            {
-              "rotate": 55,
-              "dir": 1
-            },
-            {
-              "rotate": 55,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -10730,8 +8592,7 @@
           "winner": null,
           "draw": false,
           "moves": 63,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -11099,8 +8960,7 @@
             ],
             "hit": 4,
             "destroyed": 14
-          },
-          "options": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -11282,8 +9142,7 @@
             ],
             "hit": 4,
             "destroyed": 14
-          },
-          "options": []
+          }
         },
         "images": [
           {
@@ -11681,69 +9540,7 @@
           "winner": null,
           "draw": false,
           "moves": 399,
-          "last": null,
-          "options": [
-            {
-              "from": 72,
-              "to": 61
-            },
-            {
-              "from": 72,
-              "to": 62
-            },
-            {
-              "from": 72,
-              "to": 63
-            },
-            {
-              "from": 72,
-              "to": 71
-            },
-            {
-              "from": 72,
-              "to": 73
-            },
-            {
-              "from": 74,
-              "to": 63
-            },
-            {
-              "from": 74,
-              "to": 64
-            },
-            {
-              "from": 74,
-              "to": 65
-            },
-            {
-              "from": 74,
-              "to": 73
-            },
-            {
-              "from": 74,
-              "to": 75
-            },
-            {
-              "rotate": 72,
-              "dir": 1
-            },
-            {
-              "rotate": 72,
-              "dir": -1
-            },
-            {
-              "rotate": 74,
-              "dir": 1
-            },
-            {
-              "rotate": 74,
-              "dir": -1
-            },
-            {
-              "rotate": 79,
-              "dir": -1
-            }
-          ]
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -11914,8 +9711,7 @@
           "winner": null,
           "draw": false,
           "moves": 399,
-          "last": null,
-          "options": []
+          "last": null
         },
         "expected_state": {
           "board": [
@@ -12290,8 +10086,7 @@
             ],
             "hit": -1,
             "destroyed": 0
-          },
-          "options": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -12476,8 +10271,7 @@
             ],
             "hit": -1,
             "destroyed": 0
-          },
-          "options": []
+          }
         },
         "images": [
           {
@@ -12503,7 +10297,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Khet server code (v2 Game API).\n// Khet 2.0 (Innovention Toys), the laser chess game formerly known\n// as Deflexion — rules as summarised on Wikipedia, \"Khet (game)\",\n// cross-checked against the official Khet 2.0 rulebook and two\n// independent open-source engines (rel1c/khet and teejaydub/khet,\n// whose Classic setups agree square for square).\n// Fixed variant used by this package:\n//   * 10x8 board. Squares are numbered row-major from Red's home\n//     rank: square = row * 10 + col, row 0 is rank 8 (Red's side),\n//     row 7 is rank 1 (Silver's side), col 0 is file A, col 9 is\n//     file J. Directions: 0 = north (toward rank 8), 1 = east,\n//     2 = south, 3 = west; a piece's `rot` is the direction it\n//     faces, in the same numbering.\n//   * Seat 0 is Silver and moves first; seat 1 is Red. Each side\n//     has 13 pieces: 1 Pharaoh, 1 Sphinx, 2 Scarabs, 2 Anubis and\n//     7 Pyramids, in the standard Classic opening setup. (Khet 2.0\n//     replaced the four Obelisks of Khet 1.0 with two Anubis per\n//     side; the brief's \"4 Anubis\" is wrong — it is 2.)\n//   * The Sphinxes sit in their corners (Silver J1 = square 79,\n//     Red A8 = square 0). A Sphinx can never change squares and can\n//     never be destroyed; it may only rotate between the two\n//     directions that fire onto the board (Silver: north or west;\n//     Red: south or east).\n//   * Marked squares: the A file and squares I1/I8 are marked for\n//     Red (only Red pieces may stand there); the J file and squares\n//     B1/B8 are marked for Silver. No piece may move onto a square\n//     marked for its opponent — including the piece a Scarab swaps\n//     with, which may not be left on a square marked against it.\n//   * A turn is one of: step one of your pieces one square in any\n//     of the 8 directions to an empty square; swap one of your\n//     Scarabs with an adjacent Pyramid or Anubis of either colour\n//     (neither piece rotates); or rotate one of your pieces a\n//     quarter turn in place. After the move, your Sphinx fires.\n//   * Laser: the beam travels in straight lines and turns 90\n//     degrees on mirrors. A Pyramid has one mirrored face: a beam\n//     striking that face reflects, a beam striking any other side\n//     destroys the Pyramid. A Scarab is mirrored on both faces and\n//     always reflects. An Anubis hit on the front absorbs the beam\n//     and survives; hit on a side or the back it is destroyed. A\n//     Pharaoh hit from any side is destroyed and its owner loses\n//     at once — even if the beam was their own. A Sphinx is\n//     unaffected by laser fire. Any other piece the beam stops on\n//     is removed, whoever fired it and whoever owns it.\n//   * If 400 moves are played with no Pharaoh destroyed, the game\n//     is a draw (safety cap so every match ends; the printed\n//     threefold-repetition claim is not implemented).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\nconst EMPTY = 0;\nconst PYRAMID = 1, SCARAB = 2, ANUBIS = 3, PHARAOH = 4, SPHINX = 5;\nconst MOVE_CAP = 400;\n// Piece codes on the board: type + 10 for Red (seat 1) pieces,\n// plain type for Silver (seat 0) pieces.\nfunction ownerOf(p) { return p >= 11 ? 1 : 0; }\nfunction typeOf(p) { return p % 10; }\nfunction codeOf(seat, type) { return seat === 1 ? type + 10 : type; }\n\nconst DX = [0, 1, 0, -1];\nconst DY = [-1, 0, 1, 0];\n// Squares only Red may occupy / only Silver may occupy.\nconst RED_ONLY = new Array(80).fill(false);\nconst SILVER_ONLY = new Array(80).fill(false);\nfor (let y = 0; y < 8; y++) { RED_ONLY[y * 10] = true; SILVER_ONLY[y * 10 + 9] = true; }\nRED_ONLY[8] = true; RED_ONLY[78] = true;       // I8, I1\nSILVER_ONLY[1] = true; SILVER_ONLY[71] = true; // B8, B1\nfunction forbiddenFor(seat, sq) {\n  return seat === 0 ? RED_ONLY[sq] : SILVER_ONLY[sq];\n}\n\n// The Classic opening setup: [square, type, rot] per seat.\n// Decoded from the Khet 2.0 rulebook's Classic diagram via the\n// algebraic layout in rel1c/khet (data/classic.ini) and verified\n// against the 180-degree rotational symmetry of the position and\n// the independent Khet 1.0 Classic in teejaydub/khet.\nconst SETUP = [\n  // Silver (seat 0)\n  [79, SPHINX, 0], [73, ANUBIS, 0], [74, PHARAOH, 0], [75, ANUBIS, 0],\n  [72, PYRAMID, 3], [67, PYRAMID, 0], [23, PYRAMID, 3], [42, PYRAMID, 3],\n  [32, PYRAMID, 2], [44, SCARAB, 3], [45, SCARAB, 2], [49, PYRAMID, 2],\n  [39, PYRAMID, 3],\n  // Red (seat 1)\n  [0, SPHINX, 2], [4, ANUBIS, 2], [5, PHARAOH, 2], [6, ANUBIS, 2],\n  [7, PYRAMID, 1], [12, PYRAMID, 2], [56, PYRAMID, 1], [30, PYRAMID, 0],\n  [40, PYRAMID, 1], [34, SCARAB, 0], [35, SCARAB, 1], [47, PYRAMID, 0],\n  [37, PYRAMID, 1],\n];\nconst SPHINX_SQ = [79, 0];\n// The two directions each Sphinx may point (onto the board).\nconst SPHINX_DIRS = [[0, 3], [2, 1]];\n\n// Mirror geometry. A mirror plane is either \"\\\" (north-west to\n// south-east diagonal) or \"/\" (north-east to south-west). Reflecting\n// a travel direction: \"\\\" swaps N<->W and E<->S (dir ^ 3); \"/\"\n// swaps N<->E and S<->W (dir ^ 1).\n//   * Pyramid facing r: its mirrored face points to the corner one\n//     step clockwise from r (N->NE, E->SE, S->SW, W->NW). The plane\n//     is \"\\\" for even r, \"/\" for odd r, and a beam reflects exactly\n//     when it arrives at the mirrored face: ((dir - r) mod 4) >= 2.\n//   * Scarab facing r: the double mirror lies on the \"/\" plane for\n//     even r and the \"\\\" plane for odd r, and always reflects.\nfunction reflectDir(dir, plane) { return plane === 0 ? dir ^ 3 : dir ^ 1; }\nfunction pyramidPlane(rot) { return rot % 2 === 0 ? 0 : 1; }   // 0 = \"\\\", 1 = \"/\"\nfunction scarabPlane(rot) { return rot % 2 === 1 ? 0 : 1; }\nfunction pyramidReflects(rot, dir) {\n  return ((dir - rot) % 4 + 4) % 4 >= 2;\n}\n\n// Trace the laser fired by `seat`'s Sphinx over the given board.\n// Returns { path, hit, destroyed }: path lists every square the\n// beam enters, starting with the Sphinx's own square; hit is the\n// square where the beam stopped on a piece (-1 if it left the\n// board or looped forever); destroyed is the piece code removed\n// (0 when nothing was destroyed).\nfunction traceLaser(board, rot, seat) {\n  const start = SPHINX_SQ[seat];\n  let dir = rot[start];\n  let x = start % 10, y = Math.floor(start / 10);\n  const path = [start];\n  const visited = new Uint8Array(80 * 4);\n  let hit = -1, destroyed = 0;\n  for (let step = 0; step < 400; step++) {\n    const nx = x + DX[dir], ny = y + DY[dir];\n    if (nx < 0 || nx > 9 || ny < 0 || ny > 7) { hit = -1; break; }\n    x = nx; y = ny;\n    const sq = y * 10 + x;\n    path.push(sq);\n    const p = board[sq];\n    if (p === EMPTY) continue;\n    if (visited[sq * 4 + dir]) { hit = sq; destroyed = 0; break; }\n    visited[sq * 4 + dir] = 1;\n    const type = typeOf(p);\n    if (type === SPHINX) { hit = sq; destroyed = 0; break; }\n    if (type === SCARAB) { dir = reflectDir(dir, scarabPlane(rot[sq])); continue; }\n    if (type === PYRAMID) {\n      if (pyramidReflects(rot[sq], dir)) { dir = reflectDir(dir, pyramidPlane(rot[sq])); continue; }\n      hit = sq; destroyed = p; break;\n    }\n    if (type === ANUBIS) {\n      if (dir === (rot[sq] + 2) % 4) { hit = sq; destroyed = 0; break; }\n      hit = sq; destroyed = p; break;\n    }\n    // Pharaoh: destroyed from any side.\n    hit = sq; destroyed = p; break;\n  }\n  return { path: path, hit: hit, destroyed: destroyed };\n}\n\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    rot: state.rot.slice(),\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves,\n    last: state.last ? {\n      shooter: state.last.shooter, path: state.last.path.slice(),\n      hit: state.last.hit, destroyed: state.last.destroyed,\n    } : null,\n  };\n}\nfunction isSquare(v) {\n  return typeof v === \"number\" && Number.isInteger(v) && v >= 0 && v <= 79;\n}\nfunction adjacent(a, b) {\n  const dx = Math.abs((a % 10) - (b % 10)), dy = Math.abs(Math.floor(a / 10) - Math.floor(b / 10));\n  return Math.max(dx, dy) === 1;\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// steps and swaps by (from, to), then rotations by (square, dir).\nfunction legalMoves(state, seat) {\n  const moves = [];\n  for (let from = 0; from < 80; from++) {\n    const p = state.board[from];\n    if (p === EMPTY || ownerOf(p) !== seat) continue;\n    const type = typeOf(p);\n    if (type === SPHINX) continue;\n    const fx = from % 10, fy = Math.floor(from / 10);\n    for (let ddy = -1; ddy <= 1; ddy++) {\n      for (let ddx = -1; ddx <= 1; ddx++) {\n        if (ddx === 0 && ddy === 0) continue;\n        const tx = fx + ddx, ty = fy + ddy;\n        if (tx < 0 || tx > 9 || ty < 0 || ty > 7) continue;\n        const to = ty * 10 + tx;\n        if (forbiddenFor(seat, to)) continue;\n        const q = state.board[to];\n        if (q === EMPTY) { moves.push({ from: from, to: to }); continue; }\n        if (type === SCARAB && (typeOf(q) === PYRAMID || typeOf(q) === ANUBIS)\n            && !forbiddenFor(ownerOf(q), from)) {\n          moves.push({ from: from, to: to });\n        }\n      }\n    }\n  }\n  for (let sq = 0; sq < 80; sq++) {\n    const p = state.board[sq];\n    if (p === EMPTY || ownerOf(p) !== seat) continue;\n    for (const dir of [1, -1]) {\n      const nr = (state.rot[sq] + dir + 4) % 4;\n      if (typeOf(p) === SPHINX && !SPHINX_DIRS[seat].includes(nr)) continue;\n      moves.push({ rotate: sq, dir: dir });\n    }\n  }\n  return moves;\n}\n// Apply a move (assumed legal) to a fresh copy of the state, fire\n// the mover's laser, and resolve destruction and the game end.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  if (move.rotate !== undefined) {\n    next.rot[move.rotate] = (next.rot[move.rotate] + move.dir + 4) % 4;\n  } else {\n    const p = next.board[move.from];\n    const q = next.board[move.to];\n    next.board[move.to] = p;\n    next.board[move.from] = q;\n    // Rotations travel with the pieces (a step leaves a stale value\n    // on the vacated square, which is empty and never read).\n    const r = next.rot[move.from];\n    next.rot[move.from] = next.rot[move.to];\n    next.rot[move.to] = r;\n  }\n  const shot = traceLaser(next.board, next.rot, seat);\n  if (shot.destroyed !== EMPTY) {\n    next.board[shot.hit] = EMPTY;\n    if (typeOf(shot.destroyed) === PHARAOH) {\n      next.winner = 1 - ownerOf(shot.destroyed);\n    }\n  }\n  next.last = { shooter: seat, path: shot.path, hit: shot.hit, destroyed: shot.destroyed };\n  next.moves += 1;\n  if (next.winner === null && next.moves >= MOVE_CAP) next.draw = true;\n  if (next.winner === null && !next.draw) next.to_move = 1 - seat;\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = new Array(80).fill(EMPTY);\n    const rot = new Array(80).fill(0);\n    SETUP.forEach(function (entry, i) {\n      const seat = i < 13 ? 0 : 1;\n      board[entry[0]] = codeOf(seat, entry[1]);\n      rot[entry[0]] = entry[2];\n    });\n    const state = {\n      board: board, rot: rot, to_move: 0, winner: null,\n      draw: false, moves: 0, last: null,\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move or a rotation\");\n    }\n    const keys = Object.keys(move);\n    const isStep = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    const isRotate = keys.length === 2 && keys.includes(\"rotate\") && keys.includes(\"dir\");\n    if (!isStep && !isRotate) {\n      throw new InvalidMove(\"send a move or a rotation\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isRotate) {\n      if (!isSquare(move.rotate)) {\n        throw new InvalidMove(\"that square is not on the board\");\n      }\n      if (move.dir !== 1 && move.dir !== -1) {\n        throw new InvalidMove(\"rotations are a quarter turn\");\n      }\n      const rp = state.board[move.rotate];\n      if (rp === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that square\");\n      }\n      if (ownerOf(rp) !== seat) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (typeOf(rp) === SPHINX) {\n        const nr = (state.rot[move.rotate] + move.dir + 4) % 4;\n        if (!SPHINX_DIRS[seat].includes(nr)) {\n          throw new InvalidMove(\"the sphinx cannot point off the board\");\n        }\n      }\n    } else {\n      if (!isSquare(move.from) || !isSquare(move.to)) {\n        throw new InvalidMove(\"that square is not on the board\");\n      }\n      const p = state.board[move.from];\n      if (p === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (ownerOf(p) !== seat) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (typeOf(p) === SPHINX) {\n        throw new InvalidMove(\"the sphinx cannot move\");\n      }\n      if (!adjacent(move.from, move.to)) {\n        throw new InvalidMove(\"pieces move one square at a time\");\n      }\n      if (forbiddenFor(seat, move.to)) {\n        throw new InvalidMove(seat === 0\n          ? \"silver pieces cannot enter red squares\"\n          : \"red pieces cannot enter silver squares\");\n      }\n      const q = state.board[move.to];\n      if (q !== EMPTY) {\n        if (typeOf(p) !== SCARAB || (typeOf(q) !== PYRAMID && typeOf(q) !== ANUBIS)) {\n          if (typeOf(p) === SCARAB) {\n            throw new InvalidMove(\"a scarab can only swap with a pyramid or anubis\");\n          }\n          throw new InvalidMove(\"that square is not empty\");\n        }\n        if (forbiddenFor(ownerOf(q), move.from)) {\n          throw new InvalidMove(\"the swapped piece cannot land on a marked square\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const foe = 1 - seat;\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score = 0;\n      if (next.winner === seat) score = 1000000;\n      else if (next.winner === foe) score = -1000000;\n      else {\n        const killed = next.last.destroyed;\n        if (killed !== EMPTY) {\n          const value = typeOf(killed) === ANUBIS ? 60 : 45;\n          score += ownerOf(killed) === foe ? value * 10 : -value * 10;\n        }\n        // If the foe's laser, fired from the position as it now\n        // stands, would destroy our Pharaoh, the foe wins next turn\n        // with any harmless move: heavily penalise allowing it.\n        const reply = traceLaser(next.board, next.rot, foe);\n        if (reply.destroyed !== EMPTY && typeOf(reply.destroyed) === PHARAOH\n            && ownerOf(reply.destroyed) === seat) {\n          score -= 500000;\n        } else if (reply.destroyed !== EMPTY && ownerOf(reply.destroyed) === seat) {\n          score -= 200;\n        }\n        // Threat: if our own laser, fired again from the position\n        // as it now stands, would destroy the foe's Pharaoh, the\n        // foe must spend their move disturbing the path.\n        const own = traceLaser(next.board, next.rot, seat);\n        if (own.destroyed !== EMPTY && typeOf(own.destroyed) === PHARAOH\n            && ownerOf(own.destroyed) === foe) {\n          score += 3000;\n        } else if (own.destroyed !== EMPTY && typeOf(own.destroyed) === PHARAOH) {\n          score -= 3000;\n        } else if (own.destroyed !== EMPTY && ownerOf(own.destroyed) === foe) {\n          score += 120;\n        } else if (own.destroyed !== EMPTY && ownerOf(own.destroyed) === seat) {\n          score -= 100;\n        }\n        // Gentle pressure: keep pieces, edge toward the foe Pharaoh.\n        let foePharaoh = -1;\n        for (let sq = 0; sq < 80; sq++) {\n          if (next.board[sq] === codeOf(foe, PHARAOH)) foePharaoh = sq;\n        }\n        const movedSq = move.rotate !== undefined ? move.rotate : move.to;\n        if (foePharaoh >= 0) {\n          const dist = Math.abs((movedSq % 10) - (foePharaoh % 10))\n            + Math.abs(Math.floor(movedSq / 10) - Math.floor(foePharaoh / 10));\n          score += (14 - dist) * 2;\n          // Slow advance pressure: the whole army edges toward the\n          // foe Pharaoh, and pieces across the midline count double,\n          // so computer games resolve instead of shuffling to the cap.\n          let total = 0;\n          for (let sq = 0; sq < 80; sq++) {\n            const p = next.board[sq];\n            if (p === EMPTY || ownerOf(p) !== seat || typeOf(p) === SPHINX) continue;\n            total += Math.abs((sq % 10) - (foePharaoh % 10))\n              + Math.abs(Math.floor(sq / 10) - Math.floor(foePharaoh / 10));\n            const onFoeHalf = seat === 0 ? sq < 40 : sq >= 40;\n            if (onFoeHalf) score += 4;\n          }\n          score -= total * 0.35;\n        }\n        if (move.rotate !== undefined) score += 1;\n      }\n      // Deterministic jitter so equal lines are not always identical.\n      score += ((move.from !== undefined ? move.from * 7 + move.to : move.rotate * 13 + move.dir) % 5) * 0.01;\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    // Play-first flavour: half the time prefer a move whose laser\n    // destroys an enemy piece, so random walks stay brisk.\n    if (ctx.random() < 0.5) {\n      const kills = [];\n      for (const move of legal) {\n        const next = applyUnchecked(state, seat, move);\n        if (next.last.destroyed !== EMPTY && ownerOf(next.last.destroyed) !== seat\n            && typeOf(next.last.destroyed) !== PHARAOH) kills.push(move);\n        if (next.winner === seat) return move;\n      }\n      if (kills.length) return kills[Math.floor(ctx.random() * kills.length)];\n    }\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and the last shot.\n    return cloneState(state);\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  const original = game.viewFor;\n  game.viewFor = (state, id, ctx) => {\n    const seat = state.to_move;\n    const active = state.winner === null && !state.draw && ctx.players[seat]?.id === id;\n    return {...original(state, id, ctx), options: active ? legalMoves(state, seat) : []};\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Khet server code (v2 Game API).\n// Khet 2.0 (Innovention Toys), the laser chess game formerly known\n// as Deflexion — rules as summarised on Wikipedia, \"Khet (game)\",\n// cross-checked against the official Khet 2.0 rulebook and two\n// independent open-source engines (rel1c/khet and teejaydub/khet,\n// whose Classic setups agree square for square).\n// Fixed variant used by this package:\n//   * 10x8 board. Squares are numbered row-major from Red's home\n//     rank: square = row * 10 + col, row 0 is rank 8 (Red's side),\n//     row 7 is rank 1 (Silver's side), col 0 is file A, col 9 is\n//     file J. Directions: 0 = north (toward rank 8), 1 = east,\n//     2 = south, 3 = west; a piece's `rot` is the direction it\n//     faces, in the same numbering.\n//   * Seat 0 is Silver and moves first; seat 1 is Red. Each side\n//     has 13 pieces: 1 Pharaoh, 1 Sphinx, 2 Scarabs, 2 Anubis and\n//     7 Pyramids, in the standard Classic opening setup. (Khet 2.0\n//     replaced the four Obelisks of Khet 1.0 with two Anubis per\n//     side; the brief's \"4 Anubis\" is wrong — it is 2.)\n//   * The Sphinxes sit in their corners (Silver J1 = square 79,\n//     Red A8 = square 0). A Sphinx can never change squares and can\n//     never be destroyed; it may only rotate between the two\n//     directions that fire onto the board (Silver: north or west;\n//     Red: south or east).\n//   * Marked squares: the A file and squares I1/I8 are marked for\n//     Red (only Red pieces may stand there); the J file and squares\n//     B1/B8 are marked for Silver. No piece may move onto a square\n//     marked for its opponent — including the piece a Scarab swaps\n//     with, which may not be left on a square marked against it.\n//   * A turn is one of: step one of your pieces one square in any\n//     of the 8 directions to an empty square; swap one of your\n//     Scarabs with an adjacent Pyramid or Anubis of either colour\n//     (neither piece rotates); or rotate one of your pieces a\n//     quarter turn in place. After the move, your Sphinx fires.\n//   * Laser: the beam travels in straight lines and turns 90\n//     degrees on mirrors. A Pyramid has one mirrored face: a beam\n//     striking that face reflects, a beam striking any other side\n//     destroys the Pyramid. A Scarab is mirrored on both faces and\n//     always reflects. An Anubis hit on the front absorbs the beam\n//     and survives; hit on a side or the back it is destroyed. A\n//     Pharaoh hit from any side is destroyed and its owner loses\n//     at once — even if the beam was their own. A Sphinx is\n//     unaffected by laser fire. Any other piece the beam stops on\n//     is removed, whoever fired it and whoever owns it.\n//   * If 400 moves are played with no Pharaoh destroyed, the game\n//     is a draw (safety cap so every match ends; the printed\n//     threefold-repetition claim is not implemented).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\nconst EMPTY = 0;\nconst PYRAMID = 1, SCARAB = 2, ANUBIS = 3, PHARAOH = 4, SPHINX = 5;\nconst MOVE_CAP = 400;\n// Piece codes on the board: type + 10 for Red (seat 1) pieces,\n// plain type for Silver (seat 0) pieces.\nfunction ownerOf(p) { return p >= 11 ? 1 : 0; }\nfunction typeOf(p) { return p % 10; }\nfunction codeOf(seat, type) { return seat === 1 ? type + 10 : type; }\n\nconst DX = [0, 1, 0, -1];\nconst DY = [-1, 0, 1, 0];\n// Squares only Red may occupy / only Silver may occupy.\nconst RED_ONLY = new Array(80).fill(false);\nconst SILVER_ONLY = new Array(80).fill(false);\nfor (let y = 0; y < 8; y++) { RED_ONLY[y * 10] = true; SILVER_ONLY[y * 10 + 9] = true; }\nRED_ONLY[8] = true; RED_ONLY[78] = true;       // I8, I1\nSILVER_ONLY[1] = true; SILVER_ONLY[71] = true; // B8, B1\nfunction forbiddenFor(seat, sq) {\n  return seat === 0 ? RED_ONLY[sq] : SILVER_ONLY[sq];\n}\n\n// The Classic opening setup: [square, type, rot] per seat.\n// Decoded from the Khet 2.0 rulebook's Classic diagram via the\n// algebraic layout in rel1c/khet (data/classic.ini) and verified\n// against the 180-degree rotational symmetry of the position and\n// the independent Khet 1.0 Classic in teejaydub/khet.\nconst SETUP = [\n  // Silver (seat 0)\n  [79, SPHINX, 0], [73, ANUBIS, 0], [74, PHARAOH, 0], [75, ANUBIS, 0],\n  [72, PYRAMID, 3], [67, PYRAMID, 0], [23, PYRAMID, 3], [42, PYRAMID, 3],\n  [32, PYRAMID, 2], [44, SCARAB, 3], [45, SCARAB, 2], [49, PYRAMID, 2],\n  [39, PYRAMID, 3],\n  // Red (seat 1)\n  [0, SPHINX, 2], [4, ANUBIS, 2], [5, PHARAOH, 2], [6, ANUBIS, 2],\n  [7, PYRAMID, 1], [12, PYRAMID, 2], [56, PYRAMID, 1], [30, PYRAMID, 0],\n  [40, PYRAMID, 1], [34, SCARAB, 0], [35, SCARAB, 1], [47, PYRAMID, 0],\n  [37, PYRAMID, 1],\n];\nconst SPHINX_SQ = [79, 0];\n// The two directions each Sphinx may point (onto the board).\nconst SPHINX_DIRS = [[0, 3], [2, 1]];\n\n// Mirror geometry. A mirror plane is either \"\\\" (north-west to\n// south-east diagonal) or \"/\" (north-east to south-west). Reflecting\n// a travel direction: \"\\\" swaps N<->W and E<->S (dir ^ 3); \"/\"\n// swaps N<->E and S<->W (dir ^ 1).\n//   * Pyramid facing r: its mirrored face points to the corner one\n//     step clockwise from r (N->NE, E->SE, S->SW, W->NW). The plane\n//     is \"\\\" for even r, \"/\" for odd r, and a beam reflects exactly\n//     when it arrives at the mirrored face: ((dir - r) mod 4) >= 2.\n//   * Scarab facing r: the double mirror lies on the \"/\" plane for\n//     even r and the \"\\\" plane for odd r, and always reflects.\nfunction reflectDir(dir, plane) { return plane === 0 ? dir ^ 3 : dir ^ 1; }\nfunction pyramidPlane(rot) { return rot % 2 === 0 ? 0 : 1; }   // 0 = \"\\\", 1 = \"/\"\nfunction scarabPlane(rot) { return rot % 2 === 1 ? 0 : 1; }\nfunction pyramidReflects(rot, dir) {\n  return ((dir - rot) % 4 + 4) % 4 >= 2;\n}\n\n// Trace the laser fired by `seat`'s Sphinx over the given board.\n// Returns { path, hit, destroyed }: path lists every square the\n// beam enters, starting with the Sphinx's own square; hit is the\n// square where the beam stopped on a piece (-1 if it left the\n// board or looped forever); destroyed is the piece code removed\n// (0 when nothing was destroyed).\nfunction traceLaser(board, rot, seat) {\n  const start = SPHINX_SQ[seat];\n  let dir = rot[start];\n  let x = start % 10, y = Math.floor(start / 10);\n  const path = [start];\n  const visited = new Uint8Array(80 * 4);\n  let hit = -1, destroyed = 0;\n  for (let step = 0; step < 400; step++) {\n    const nx = x + DX[dir], ny = y + DY[dir];\n    if (nx < 0 || nx > 9 || ny < 0 || ny > 7) { hit = -1; break; }\n    x = nx; y = ny;\n    const sq = y * 10 + x;\n    path.push(sq);\n    const p = board[sq];\n    if (p === EMPTY) continue;\n    if (visited[sq * 4 + dir]) { hit = sq; destroyed = 0; break; }\n    visited[sq * 4 + dir] = 1;\n    const type = typeOf(p);\n    if (type === SPHINX) { hit = sq; destroyed = 0; break; }\n    if (type === SCARAB) { dir = reflectDir(dir, scarabPlane(rot[sq])); continue; }\n    if (type === PYRAMID) {\n      if (pyramidReflects(rot[sq], dir)) { dir = reflectDir(dir, pyramidPlane(rot[sq])); continue; }\n      hit = sq; destroyed = p; break;\n    }\n    if (type === ANUBIS) {\n      if (dir === (rot[sq] + 2) % 4) { hit = sq; destroyed = 0; break; }\n      hit = sq; destroyed = p; break;\n    }\n    // Pharaoh: destroyed from any side.\n    hit = sq; destroyed = p; break;\n  }\n  return { path: path, hit: hit, destroyed: destroyed };\n}\n\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    rot: state.rot.slice(),\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves,\n    last: state.last ? {\n      shooter: state.last.shooter, path: state.last.path.slice(),\n      hit: state.last.hit, destroyed: state.last.destroyed,\n    } : null,\n  };\n}\nfunction isSquare(v) {\n  return typeof v === \"number\" && Number.isInteger(v) && v >= 0 && v <= 79;\n}\nfunction adjacent(a, b) {\n  const dx = Math.abs((a % 10) - (b % 10)), dy = Math.abs(Math.floor(a / 10) - Math.floor(b / 10));\n  return Math.max(dx, dy) === 1;\n}\n// All legal moves for a seat on a live state, in a fixed order:\n// steps and swaps by (from, to), then rotations by (square, dir).\nfunction legalMoves(state, seat) {\n  const moves = [];\n  for (let from = 0; from < 80; from++) {\n    const p = state.board[from];\n    if (p === EMPTY || ownerOf(p) !== seat) continue;\n    const type = typeOf(p);\n    if (type === SPHINX) continue;\n    const fx = from % 10, fy = Math.floor(from / 10);\n    for (let ddy = -1; ddy <= 1; ddy++) {\n      for (let ddx = -1; ddx <= 1; ddx++) {\n        if (ddx === 0 && ddy === 0) continue;\n        const tx = fx + ddx, ty = fy + ddy;\n        if (tx < 0 || tx > 9 || ty < 0 || ty > 7) continue;\n        const to = ty * 10 + tx;\n        if (forbiddenFor(seat, to)) continue;\n        const q = state.board[to];\n        if (q === EMPTY) { moves.push({ from: from, to: to }); continue; }\n        if (type === SCARAB && (typeOf(q) === PYRAMID || typeOf(q) === ANUBIS)\n            && !forbiddenFor(ownerOf(q), from)) {\n          moves.push({ from: from, to: to });\n        }\n      }\n    }\n  }\n  for (let sq = 0; sq < 80; sq++) {\n    const p = state.board[sq];\n    if (p === EMPTY || ownerOf(p) !== seat) continue;\n    for (const dir of [1, -1]) {\n      const nr = (state.rot[sq] + dir + 4) % 4;\n      if (typeOf(p) === SPHINX && !SPHINX_DIRS[seat].includes(nr)) continue;\n      moves.push({ rotate: sq, dir: dir });\n    }\n  }\n  return moves;\n}\n// Apply a move (assumed legal) to a fresh copy of the state, fire\n// the mover's laser, and resolve destruction and the game end.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  if (move.rotate !== undefined) {\n    next.rot[move.rotate] = (next.rot[move.rotate] + move.dir + 4) % 4;\n  } else {\n    const p = next.board[move.from];\n    const q = next.board[move.to];\n    next.board[move.to] = p;\n    next.board[move.from] = q;\n    // Rotations travel with the pieces (a step leaves a stale value\n    // on the vacated square, which is empty and never read).\n    const r = next.rot[move.from];\n    next.rot[move.from] = next.rot[move.to];\n    next.rot[move.to] = r;\n  }\n  const shot = traceLaser(next.board, next.rot, seat);\n  if (shot.destroyed !== EMPTY) {\n    next.board[shot.hit] = EMPTY;\n    if (typeOf(shot.destroyed) === PHARAOH) {\n      next.winner = 1 - ownerOf(shot.destroyed);\n    }\n  }\n  next.last = { shooter: seat, path: shot.path, hit: shot.hit, destroyed: shot.destroyed };\n  next.moves += 1;\n  if (next.winner === null && next.moves >= MOVE_CAP) next.draw = true;\n  if (next.winner === null && !next.draw) next.to_move = 1 - seat;\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = new Array(80).fill(EMPTY);\n    const rot = new Array(80).fill(0);\n    SETUP.forEach(function (entry, i) {\n      const seat = i < 13 ? 0 : 1;\n      board[entry[0]] = codeOf(seat, entry[1]);\n      rot[entry[0]] = entry[2];\n    });\n    const state = {\n      board: board, rot: rot, to_move: 0, winner: null,\n      draw: false, moves: 0, last: null,\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move or a rotation\");\n    }\n    const keys = Object.keys(move);\n    const isStep = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    const isRotate = keys.length === 2 && keys.includes(\"rotate\") && keys.includes(\"dir\");\n    if (!isStep && !isRotate) {\n      throw new InvalidMove(\"send a move or a rotation\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isRotate) {\n      if (!isSquare(move.rotate)) {\n        throw new InvalidMove(\"that square is not on the board\");\n      }\n      if (move.dir !== 1 && move.dir !== -1) {\n        throw new InvalidMove(\"rotations are a quarter turn\");\n      }\n      const rp = state.board[move.rotate];\n      if (rp === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that square\");\n      }\n      if (ownerOf(rp) !== seat) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (typeOf(rp) === SPHINX) {\n        const nr = (state.rot[move.rotate] + move.dir + 4) % 4;\n        if (!SPHINX_DIRS[seat].includes(nr)) {\n          throw new InvalidMove(\"the sphinx cannot point off the board\");\n        }\n      }\n    } else {\n      if (!isSquare(move.from) || !isSquare(move.to)) {\n        throw new InvalidMove(\"that square is not on the board\");\n      }\n      const p = state.board[move.from];\n      if (p === EMPTY) {\n        throw new InvalidMove(\"there is no piece on that point\");\n      }\n      if (ownerOf(p) !== seat) {\n        throw new InvalidMove(\"that piece is not yours\");\n      }\n      if (typeOf(p) === SPHINX) {\n        throw new InvalidMove(\"the sphinx cannot move\");\n      }\n      if (!adjacent(move.from, move.to)) {\n        throw new InvalidMove(\"pieces move one square at a time\");\n      }\n      if (forbiddenFor(seat, move.to)) {\n        throw new InvalidMove(seat === 0\n          ? \"silver pieces cannot enter red squares\"\n          : \"red pieces cannot enter silver squares\");\n      }\n      const q = state.board[move.to];\n      if (q !== EMPTY) {\n        if (typeOf(p) !== SCARAB || (typeOf(q) !== PYRAMID && typeOf(q) !== ANUBIS)) {\n          if (typeOf(p) === SCARAB) {\n            throw new InvalidMove(\"a scarab can only swap with a pyramid or anubis\");\n          }\n          throw new InvalidMove(\"that square is not empty\");\n        }\n        if (forbiddenFor(ownerOf(q), move.from)) {\n          throw new InvalidMove(\"the swapped piece cannot land on a marked square\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const foe = 1 - seat;\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score = 0;\n      if (next.winner === seat) score = 1000000;\n      else if (next.winner === foe) score = -1000000;\n      else {\n        const killed = next.last.destroyed;\n        if (killed !== EMPTY) {\n          const value = typeOf(killed) === ANUBIS ? 60 : 45;\n          score += ownerOf(killed) === foe ? value * 10 : -value * 10;\n        }\n        // If the foe's laser, fired from the position as it now\n        // stands, would destroy our Pharaoh, the foe wins next turn\n        // with any harmless move: heavily penalise allowing it.\n        const reply = traceLaser(next.board, next.rot, foe);\n        if (reply.destroyed !== EMPTY && typeOf(reply.destroyed) === PHARAOH\n            && ownerOf(reply.destroyed) === seat) {\n          score -= 500000;\n        } else if (reply.destroyed !== EMPTY && ownerOf(reply.destroyed) === seat) {\n          score -= 200;\n        }\n        // Threat: if our own laser, fired again from the position\n        // as it now stands, would destroy the foe's Pharaoh, the\n        // foe must spend their move disturbing the path.\n        const own = traceLaser(next.board, next.rot, seat);\n        if (own.destroyed !== EMPTY && typeOf(own.destroyed) === PHARAOH\n            && ownerOf(own.destroyed) === foe) {\n          score += 3000;\n        } else if (own.destroyed !== EMPTY && typeOf(own.destroyed) === PHARAOH) {\n          score -= 3000;\n        } else if (own.destroyed !== EMPTY && ownerOf(own.destroyed) === foe) {\n          score += 120;\n        } else if (own.destroyed !== EMPTY && ownerOf(own.destroyed) === seat) {\n          score -= 100;\n        }\n        // Gentle pressure: keep pieces, edge toward the foe Pharaoh.\n        let foePharaoh = -1;\n        for (let sq = 0; sq < 80; sq++) {\n          if (next.board[sq] === codeOf(foe, PHARAOH)) foePharaoh = sq;\n        }\n        const movedSq = move.rotate !== undefined ? move.rotate : move.to;\n        if (foePharaoh >= 0) {\n          const dist = Math.abs((movedSq % 10) - (foePharaoh % 10))\n            + Math.abs(Math.floor(movedSq / 10) - Math.floor(foePharaoh / 10));\n          score += (14 - dist) * 2;\n          // Slow advance pressure: the whole army edges toward the\n          // foe Pharaoh, and pieces across the midline count double,\n          // so computer games resolve instead of shuffling to the cap.\n          let total = 0;\n          for (let sq = 0; sq < 80; sq++) {\n            const p = next.board[sq];\n            if (p === EMPTY || ownerOf(p) !== seat || typeOf(p) === SPHINX) continue;\n            total += Math.abs((sq % 10) - (foePharaoh % 10))\n              + Math.abs(Math.floor(sq / 10) - Math.floor(foePharaoh / 10));\n            const onFoeHalf = seat === 0 ? sq < 40 : sq >= 40;\n            if (onFoeHalf) score += 4;\n          }\n          score -= total * 0.35;\n        }\n        if (move.rotate !== undefined) score += 1;\n      }\n      // Deterministic jitter so equal lines are not always identical.\n      score += ((move.from !== undefined ? move.from * 7 + move.to : move.rotate * 13 + move.dir) % 5) * 0.01;\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    // Play-first flavour: half the time prefer a move whose laser\n    // destroys an enemy piece, so random walks stay brisk.\n    if (ctx.random() < 0.5) {\n      const kills = [];\n      for (const move of legal) {\n        const next = applyUnchecked(state, seat, move);\n        if (next.last.destroyed !== EMPTY && ownerOf(next.last.destroyed) !== seat\n            && typeOf(next.last.destroyed) !== PHARAOH) kills.push(move);\n        if (next.winner === seat) return move;\n      }\n      if (kills.length) return kills[Math.floor(ctx.random() * kills.length)];\n    }\n    return legal[Math.floor(ctx.random() * legal.length)];\n  }};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  \n  \n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "es": {
       "display_name": "Khet",
@@ -13192,7 +10986,7 @@
       "replay_read_only": "Match replay",
       "select_piece": "Select an outlined piece."
     },
-    "ui_code": "const WORDS = {\"color_red\": \"Red\", \"color_silver\": \"Silver\", \"facing_east\": \"facing east\", \"facing_north\": \"facing north\", \"facing_south\": \"facing south\", \"facing_west\": \"facing west\", \"last_shot_hit\": \"The laser stopped on {point}.\", \"last_shot_missed\": \"The laser left the board.\", \"move_to_point\": \"Move to {point}\", \"piece_anubis\": \"Anubis\", \"piece_on\": \"{color} {piece} on {point}, {facing}\", \"piece_pharaoh\": \"Pharaoh\", \"piece_pyramid\": \"Pyramid\", \"piece_scarab\": \"Scarab\", \"piece_sphinx\": \"Sphinx\", \"red_player\": \"{name} · Red\", \"rotate_left\": \"Rotate left\", \"rotate_right\": \"Rotate right\", \"server_a_scarab_can_only_swap_with_a_pyramid_or_anubis\": \"a scarab can only swap with a pyramid or anubis\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_pieces_move_one_square_at_a_time\": \"pieces move one square at a time\", \"server_red_pieces_cannot_enter_silver_squares\": \"red pieces cannot enter silver squares\", \"server_rotations_are_a_quarter_turn\": \"rotations are a quarter turn\", \"server_send_a_move_or_a_rotation\": \"send a move or a rotation\", \"server_silver_pieces_cannot_enter_red_squares\": \"silver pieces cannot enter red squares\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_square_is_not_empty\": \"that square is not empty\", \"server_that_square_is_not_on_the_board\": \"that square is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_the_sphinx_cannot_move\": \"the sphinx cannot move\", \"server_the_sphinx_cannot_point_off_the_board\": \"the sphinx cannot point off the board\", \"server_the_swapped_piece_cannot_land_on_a_marked_square\": \"the swapped piece cannot land on a marked square\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_there_is_no_piece_on_that_square\": \"there is no piece on that square\", \"silver_player\": \"{name} · Silver\", \"spectating\": \"You are spectating.\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"board_wins\": \"{name} wins\", \"board_finished\": \"Game over\", \"chess_reset\": \"Clear selection\", \"turn_color\": \"{name} to move\", \"selected_actions\": \"{piece} {point} · Choose a square or rotate\", \"selected_rotate\": \"{piece} {point} · Rotate in place\", \"swap_target\": \"Swap with the piece on {point}\", \"shot_number\": \"Turn {count} · {color} laser\", \"shot_destroyed\": \"{color} {piece} removed on {point}\", \"laser_automatic\": \"Your laser fires automatically after your turn.\", \"move_cap_draw\": \"Draw after 400 turns\", \"replay_read_only\": \"Match replay\", \"select_piece\": \"Select an outlined piece.\"};\n\nconst BOARD = 'board_0';\nconst CELL = 54;\nconst LEFT = 24;\nconst TOP = 86;\nconst KINDS = ['', 'pyramid', 'scarab', 'anubis', 'pharaoh', 'sphinx'];\nconst COLORS = ['silver', 'red'];\nconst DIRECTIONS = ['north', 'east', 'south', 'west'];\nconst position = point => ({x: (point % 10 + .5) * CELL, y: (Math.floor(point / 10) + .5) * CELL});\nconst square = point => String.fromCharCode(65 + point % 10) + (8 - Math.floor(point / 10));\nconst pieceId = point => 'khet_piece_' + point;\nconst targetId = point => 'khet_target_' + point;\nconst rotationId = dir => dir < 0 ? 'rotate_left' : 'rotate_right';\nconst pieceColor = code => COLORS[+(code >= 10)];\nconst pointFrom = (id, prefix) => {\n  const match = new RegExp('^' + prefix + '_(\\\\d+)$').exec(id || '');\n  return match ? Number(match[1]) : null;\n};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && seat != null && turn === seat;\n    const moves = active ? view.options || [] : [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const colorName = index => text('color_' + COLORS[index]);\n    const player = index => {\n      const name = state.players?.find(row => row.player_index === index)?.name || state.players?.[index]?.name;\n      return name ? text(COLORS[index] + '_player', {name}) : colorName(index);\n    };\n    const describe = point => {\n      const code = board[point];\n      return text('piece_on', {color: text('color_' + pieceColor(code)), piece: text('piece_' + KINDS[code % 10]),\n        point: square(point), facing: text('facing_' + DIRECTIONS[view.rot[point]])});\n    };\n\n    const bySource = new Map();\n    for (const move of moves) {\n      const point = move.from ?? move.rotate;\n      if (!bySource.has(point)) bySource.set(point, []);\n      bySource.get(point).push(move);\n    }\n    let selected = previous?.ply === view.moves && previous?.seat === seat && bySource.has(previous?.selected)\n      ? previous.selected : null;\n    const event = active ? message.event : null;\n    let makeMove;\n    if (event?.type === 'drop') {\n      const from = pointFrom(event.piece_id || event.id, 'khet_piece');\n      const to = pointFrom(event.target_id, 'khet_target');\n      makeMove = bySource.get(from)?.find(move => move.to === to);\n    } else if (event?.type === 'tap') {\n      const from = pointFrom(event.id, 'khet_piece');\n      const to = pointFrom(event.id, 'khet_target');\n      if (bySource.has(from)) selected = selected === from ? null : from;\n      else if (event.id === 'clear_selection') selected = null;\n      else if (selected !== null) {\n        makeMove = bySource.get(selected).find(move =>\n          move.to !== undefined ? move.to === to : rotationId(move.dir) === event.id);\n      }\n    }\n    if (makeMove) selected = null;\n    const choices = bySource.get(selected) || [];\n    const highlighted = new Set(choices.map(move => move.to).filter(Number.isInteger));\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, y, size, color = '#ffeccd', x = LEFT) =>\n      scene.labels.push({id, text: value, x, y, font_size: Math.min(size, 875 / Math.max(1, Array.from(value).length)), color});\n    const decoration = (id, type, point, options = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position: position(point), actions: [], ...options});\n\n    const won = view.winner === 0 || view.winner === 1;\n    const finished = state.status === 'over' || view.draw || won;\n    if (won) label('status', text('board_wins', {name: player(view.winner)}), 11, 29);\n    else if (view.draw) label('status', text('move_cap_draw'), 11, 29);\n    else if (finished) label('status', text('board_finished'), 11, 29);\n    else if (turn === 0 || turn === 1) label('status', text('turn_color', {name: player(turn)}), 11, 29);\n    else label('status', text('waiting_platform'), 11, 29);\n\n    if (state.replay) label('prompt', text('replay_read_only'), 51, 21);\n    else if (active && selected === null) label('prompt', text('select_piece'), 51, 21);\n    else if (selected !== null) {\n      const args = {piece: text('piece_' + KINDS[board[selected] % 10]), point: square(selected)};\n      label('prompt', text(highlighted.size ? 'selected_actions' : 'selected_rotate', args), 51, 21, '#ffd589');\n    } else if (!finished && state.status === 'ongoing') {\n      label('prompt', text(state.my_player_index == null ? 'spectating' : 'waiting_for', {names: player(turn ?? 0)}), 51, 21);\n    }\n\n    for (let i = 0; i < 10; i++) label('file_' + i, String.fromCharCode(65 + i), 522, 16,\n      '#f6ddb2', LEFT + (i + .5) * CELL - 5);\n    for (let i = 0; i < 8; i++) label('rank_' + i, String(8 - i), TOP + (i + .5) * CELL - 9, 16, '#f6ddb2', 7);\n\n    for (let point = 0; point < 80; point++) {\n      if (bySource.has(point)) decoration('ready_' + point, point === selected ? 'selected_tile' : 'source_tile', point);\n      const code = board[point];\n      if (highlighted.has(point)) {\n        scene.targets.push({id: targetId(point), board: BOARD, position: position(point),\n          color: '#00000000', hit_area: {x: 0, y: 0, width: CELL - 2, height: CELL - 2},\n          aria_label: text(code ? 'swap_target' : 'move_to_point', {point: square(point)})});\n        decoration('destination_' + point, code ? 'swap_tile' : 'move_dot', point);\n      }\n      if (!code) continue;\n      const type = KINDS[code % 10];\n      scene.pieces.push({id: pieceId(point), type: 'carved', asset: pieceColor(code) + '_' + type,\n        board: BOARD, position: position(point), rotation: type === 'pharaoh' ? 0 : view.rot[point] * 90,\n        z: 10, aria_label: describe(point), actions: bySource.has(point) ? ['tap'] : [],\n        selected: point === selected,\n        move_targets: point === selected ? [...highlighted].map(targetId) : []});\n    }\n\n    const shot = view.last;\n    if (shot) {\n      const points = shot.path.map(point => {\n        const pos = position(point);\n        return {x: LEFT + pos.x, y: TOP + pos.y};\n      });\n      if (points.length > 1) scene.paths.push(\n        {id: 'beam_glow', points, color: '#b63729', width: 10},\n        {id: 'beam_core', points, color: '#fff6b8', width: 4},\n      );\n      if (shot.hit >= 0) decoration('last_hit', shot.destroyed ? 'destroyed_tile' : 'blocked_tile', shot.hit, {z: 20});\n      const point = shot.hit >= 0 ? square(shot.hit) : '';\n      label('shot', text('shot_number', {count: view.moves, color: colorName(shot.shooter)}), 548, 17, '#f6ddb2');\n      if (shot.destroyed) {\n        label('detail', text('shot_destroyed', {point, color: text('color_' + pieceColor(shot.destroyed)),\n          piece: text('piece_' + KINDS[shot.destroyed % 10])}), 569, 21);\n      } else {\n        label('detail', text(shot.hit >= 0 ? 'last_shot_hit' : 'last_shot_missed', {point}), 569, 21);\n      }\n    } else label('detail', text('laser_automatic'), 551, 21);\n\n    for (const move of choices) {\n      if (move.rotate === undefined) continue;\n      const id = rotationId(move.dir);\n      scene.controls.push({id, label: text(id), kind: 'button'});\n    }\n    if (selected !== null) scene.controls.push({id: 'clear_selection', label: text('chess_reset'), kind: 'button'});\n    return {scene, local_state: {selected, ply: view.moves, seat}, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n};\n",
+    "ui_code": "const WORDS = {\"color_red\": \"Red\", \"color_silver\": \"Silver\", \"facing_east\": \"facing east\", \"facing_north\": \"facing north\", \"facing_south\": \"facing south\", \"facing_west\": \"facing west\", \"last_shot_hit\": \"The laser stopped on {point}.\", \"last_shot_missed\": \"The laser left the board.\", \"move_to_point\": \"Move to {point}\", \"piece_anubis\": \"Anubis\", \"piece_on\": \"{color} {piece} on {point}, {facing}\", \"piece_pharaoh\": \"Pharaoh\", \"piece_pyramid\": \"Pyramid\", \"piece_scarab\": \"Scarab\", \"piece_sphinx\": \"Sphinx\", \"red_player\": \"{name} · Red\", \"rotate_left\": \"Rotate left\", \"rotate_right\": \"Rotate right\", \"server_a_scarab_can_only_swap_with_a_pyramid_or_anubis\": \"a scarab can only swap with a pyramid or anubis\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_pieces_move_one_square_at_a_time\": \"pieces move one square at a time\", \"server_red_pieces_cannot_enter_silver_squares\": \"red pieces cannot enter silver squares\", \"server_rotations_are_a_quarter_turn\": \"rotations are a quarter turn\", \"server_send_a_move_or_a_rotation\": \"send a move or a rotation\", \"server_silver_pieces_cannot_enter_red_squares\": \"silver pieces cannot enter red squares\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_square_is_not_empty\": \"that square is not empty\", \"server_that_square_is_not_on_the_board\": \"that square is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_the_sphinx_cannot_move\": \"the sphinx cannot move\", \"server_the_sphinx_cannot_point_off_the_board\": \"the sphinx cannot point off the board\", \"server_the_swapped_piece_cannot_land_on_a_marked_square\": \"the swapped piece cannot land on a marked square\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_there_is_no_piece_on_that_square\": \"there is no piece on that square\", \"silver_player\": \"{name} · Silver\", \"spectating\": \"You are spectating.\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"board_wins\": \"{name} wins\", \"board_finished\": \"Game over\", \"chess_reset\": \"Clear selection\", \"turn_color\": \"{name} to move\", \"selected_actions\": \"{piece} {point} · Choose a square or rotate\", \"selected_rotate\": \"{piece} {point} · Rotate in place\", \"swap_target\": \"Swap with the piece on {point}\", \"shot_number\": \"Turn {count} · {color} laser\", \"shot_destroyed\": \"{color} {piece} removed on {point}\", \"laser_automatic\": \"Your laser fires automatically after your turn.\", \"move_cap_draw\": \"Draw after 400 turns\", \"replay_read_only\": \"Match replay\", \"select_piece\": \"Select an outlined piece.\"};\n\nconst BOARD = 'board_0';\nconst CELL = 54;\nconst LEFT = 24;\nconst TOP = 86;\nconst KINDS = ['', 'pyramid', 'scarab', 'anubis', 'pharaoh', 'sphinx'];\nconst COLORS = ['silver', 'red'];\nconst DIRECTIONS = ['north', 'east', 'south', 'west'];\nconst position = point => ({x: (point % 10 + .5) * CELL, y: (Math.floor(point / 10) + .5) * CELL});\nconst square = point => String.fromCharCode(65 + point % 10) + (8 - Math.floor(point / 10));\nconst pieceId = point => 'khet_piece_' + point;\nconst targetId = point => 'khet_target_' + point;\nconst rotationId = dir => dir < 0 ? 'rotate_left' : 'rotate_right';\nconst pieceColor = code => COLORS[+(code >= 10)];\nconst pointFrom = (id, prefix) => {\n  const match = new RegExp('^' + prefix + '_(\\\\d+)$').exec(id || '');\n  return match ? Number(match[1]) : null;\n};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const board = view.board || [];\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && seat != null && turn === seat;\n    const moves = active ? view.options || [] : [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const colorName = index => text('color_' + COLORS[index]);\n    const player = index => {\n      const name = state.players?.find(row => row.player_index === index)?.name || state.players?.[index]?.name;\n      return name ? text(COLORS[index] + '_player', {name}) : colorName(index);\n    };\n    const describe = point => {\n      const code = board[point];\n      return text('piece_on', {color: text('color_' + pieceColor(code)), piece: text('piece_' + KINDS[code % 10]),\n        point: square(point), facing: text('facing_' + DIRECTIONS[view.rot[point]])});\n    };\n\n    const bySource = new Map();\n    for (const move of moves) {\n      const point = move.from ?? move.rotate;\n      if (!bySource.has(point)) bySource.set(point, []);\n      bySource.get(point).push(move);\n    }\n    let selected = previous?.ply === view.moves && previous?.seat === seat && bySource.has(previous?.selected)\n      ? previous.selected : null;\n    const event = active ? message.event : null;\n    let makeMove;\n    if (event?.type === 'drop') {\n      const from = pointFrom(event.piece_id || event.id, 'khet_piece');\n      const to = pointFrom(event.target_id, 'khet_target');\n      makeMove = bySource.get(from)?.find(move => move.to === to);\n    } else if (event?.type === 'tap') {\n      const from = pointFrom(event.id, 'khet_piece');\n      const to = pointFrom(event.id, 'khet_target');\n      if (bySource.has(from)) selected = selected === from ? null : from;\n      else if (event.id === 'clear_selection') selected = null;\n      else if (selected !== null) {\n        makeMove = bySource.get(selected).find(move =>\n          move.to !== undefined ? move.to === to : rotationId(move.dir) === event.id);\n      }\n    }\n    if (makeMove) selected = null;\n    const choices = bySource.get(selected) || [];\n    const highlighted = new Set(choices.map(move => move.to).filter(Number.isInteger));\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, y, size, color = '#ffeccd', x = LEFT) =>\n      scene.labels.push({id, text: value, x, y, font_size: Math.min(size, 875 / Math.max(1, Array.from(value).length)), color});\n    const decoration = (id, type, point, options = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position: position(point), actions: [], ...options});\n\n    const won = view.winner === 0 || view.winner === 1;\n    const finished = state.status === 'over' || view.draw || won;\n    if (won) label('status', text('board_wins', {name: player(view.winner)}), 11, 29);\n    else if (view.draw) label('status', text('move_cap_draw'), 11, 29);\n    else if (finished) label('status', text('board_finished'), 11, 29);\n    else if (turn === 0 || turn === 1) label('status', text('turn_color', {name: player(turn)}), 11, 29);\n    else label('status', text('waiting_platform'), 11, 29);\n\n    if (state.replay) label('prompt', text('replay_read_only'), 51, 21);\n    else if (active && selected === null) label('prompt', text('select_piece'), 51, 21);\n    else if (selected !== null) {\n      const args = {piece: text('piece_' + KINDS[board[selected] % 10]), point: square(selected)};\n      label('prompt', text(highlighted.size ? 'selected_actions' : 'selected_rotate', args), 51, 21, '#ffd589');\n    } else if (!finished && state.status === 'ongoing') {\n      label('prompt', text(state.my_player_index == null ? 'spectating' : 'waiting_for', {names: player(turn ?? 0)}), 51, 21);\n    }\n\n    for (let i = 0; i < 10; i++) label('file_' + i, String.fromCharCode(65 + i), 522, 16,\n      '#f6ddb2', LEFT + (i + .5) * CELL - 5);\n    for (let i = 0; i < 8; i++) label('rank_' + i, String(8 - i), TOP + (i + .5) * CELL - 9, 16, '#f6ddb2', 7);\n\n    for (let point = 0; point < 80; point++) {\n      if (bySource.has(point)) decoration('ready_' + point, point === selected ? 'selected_tile' : 'source_tile', point);\n      const code = board[point];\n      if (highlighted.has(point)) {\n        scene.targets.push({id: targetId(point), board: BOARD, position: position(point),\n          color: '#00000000', hit_area: {x: 0, y: 0, width: CELL - 2, height: CELL - 2},\n          aria_label: text(code ? 'swap_target' : 'move_to_point', {point: square(point)})});\n        decoration('destination_' + point, code ? 'swap_tile' : 'move_dot', point);\n      }\n      if (!code) continue;\n      const type = KINDS[code % 10];\n      scene.pieces.push({id: pieceId(point), type: 'carved', asset: pieceColor(code) + '_' + type,\n        board: BOARD, position: position(point), rotation: type === 'pharaoh' ? 0 : view.rot[point] * 90,\n        z: 10, aria_label: describe(point), actions: bySource.has(point) ? ['tap'] : [],\n        selected: point === selected,\n        move_targets: point === selected ? [...highlighted].map(targetId) : []});\n    }\n\n    const shot = view.last;\n    if (shot) {\n      const points = shot.path.map(point => {\n        const pos = position(point);\n        return {x: LEFT + pos.x, y: TOP + pos.y};\n      });\n      if (points.length > 1) scene.paths.push(\n        {id: 'beam_glow', points, color: '#b63729', width: 10},\n        {id: 'beam_core', points, color: '#fff6b8', width: 4},\n      );\n      if (shot.hit >= 0) decoration('last_hit', shot.destroyed ? 'destroyed_tile' : 'blocked_tile', shot.hit, {z: 20});\n      const point = shot.hit >= 0 ? square(shot.hit) : '';\n      label('shot', text('shot_number', {count: view.moves, color: colorName(shot.shooter)}), 548, 17, '#f6ddb2');\n      if (shot.destroyed) {\n        label('detail', text('shot_destroyed', {point, color: text('color_' + pieceColor(shot.destroyed)),\n          piece: text('piece_' + KINDS[shot.destroyed % 10])}), 569, 21);\n      } else {\n        label('detail', text(shot.hit >= 0 ? 'last_shot_hit' : 'last_shot_missed', {point}), 569, 21);\n      }\n    } else label('detail', text('laser_automatic'), 551, 21);\n\n    for (const move of choices) {\n      if (move.rotate === undefined) continue;\n      const id = rotationId(move.dir);\n      scene.controls.push({id, label: text(id), kind: 'button'});\n    }\n    if (selected !== null) scene.controls.push({id: 'clear_selection', label: text('chess_reset'), kind: 'button'});\n    return {scene, local_state: {selected, ply: view.moves, seat}, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const EMPTY=0;const PYRAMID=1,SCARAB=2,ANUBIS=3,PHARAOH=4,SPHINX=5;const MOVE_CAP=400;function ownerOf(p){return p>=11?1:0}function typeOf(p){return p%10}function codeOf(seat,type){return seat===1?type+10:type}const DX=[0,1,0,-1];const DY=[-1,0,1,0];const RED_ONLY=new Array(80).fill(false);const SILVER_ONLY=new Array(80).fill(false);for(let y=0;y<8;y++){RED_ONLY[y*10]=true;SILVER_ONLY[y*10+9]=true}RED_ONLY[8]=true;RED_ONLY[78]=true;SILVER_ONLY[1]=true;SILVER_ONLY[71]=true;function forbiddenFor(seat,sq){return seat===0?RED_ONLY[sq]:SILVER_ONLY[sq]}const SETUP=[[79,SPHINX,0],[73,ANUBIS,0],[74,PHARAOH,0],[75,ANUBIS,0],[72,PYRAMID,3],[67,PYRAMID,0],[23,PYRAMID,3],[42,PYRAMID,3],[32,PYRAMID,2],[44,SCARAB,3],[45,SCARAB,2],[49,PYRAMID,2],[39,PYRAMID,3],[0,SPHINX,2],[4,ANUBIS,2],[5,PHARAOH,2],[6,ANUBIS,2],[7,PYRAMID,1],[12,PYRAMID,2],[56,PYRAMID,1],[30,PYRAMID,0],[40,PYRAMID,1],[34,SCARAB,0],[35,SCARAB,1],[47,PYRAMID,0],[37,PYRAMID,1]];const SPHINX_SQ=[79,0];const SPHINX_DIRS=[[0,3],[2,1]];function reflectDir(dir,plane){return plane===0?dir^3:dir^1}function pyramidPlane(rot){return rot%2===0?0:1}function scarabPlane(rot){return rot%2===1?0:1}function pyramidReflects(rot,dir){return((dir-rot)%4+4)%4>=2}function traceLaser(board,rot,seat){const start=SPHINX_SQ[seat];let dir=rot[start];let x=start%10,y=Math.floor(start/10);const path=[start];const visited=new Uint8Array(80*4);let hit=-1,destroyed=0;for(let step=0;step<400;step++){const nx=x+DX[dir],ny=y+DY[dir];if(nx<0||nx>9||ny<0||ny>7){hit=-1;break}x=nx;y=ny;const sq=y*10+x;path.push(sq);const p=board[sq];if(p===EMPTY)continue;if(visited[sq*4+dir]){hit=sq;destroyed=0;break}visited[sq*4+dir]=1;const type=typeOf(p);if(type===SPHINX){hit=sq;destroyed=0;break}if(type===SCARAB){dir=reflectDir(dir,scarabPlane(rot[sq]));continue}if(type===PYRAMID){if(pyramidReflects(rot[sq],dir)){dir=reflectDir(dir,pyramidPlane(rot[sq]));continue}hit=sq;destroyed=p;break}if(type===ANUBIS){if(dir===(rot[sq]+2)%4){hit=sq;destroyed=0;break}hit=sq;destroyed=p;break}hit=sq;destroyed=p;break}return{path,hit,destroyed}}function cloneState(state){return{board:state.board.slice(),rot:state.rot.slice(),to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves,last:state.last?{shooter:state.last.shooter,path:state.last.path.slice(),hit:state.last.hit,destroyed:state.last.destroyed}:null}}function isSquare(v){return typeof v===\"number\"&&Number.isInteger(v)&&v>=0&&v<=79}function adjacent(a,b){const dx=Math.abs(a%10-b%10),dy=Math.abs(Math.floor(a/10)-Math.floor(b/10));return Math.max(dx,dy)===1}function legalMoves(state,seat){const moves=[];for(let from=0;from<80;from++){const p=state.board[from];if(p===EMPTY||ownerOf(p)!==seat)continue;const type=typeOf(p);if(type===SPHINX)continue;const fx=from%10,fy=Math.floor(from/10);for(let ddy=-1;ddy<=1;ddy++){for(let ddx=-1;ddx<=1;ddx++){if(ddx===0&&ddy===0)continue;const tx=fx+ddx,ty=fy+ddy;if(tx<0||tx>9||ty<0||ty>7)continue;const to=ty*10+tx;if(forbiddenFor(seat,to))continue;const q=state.board[to];if(q===EMPTY){moves.push({from,to});continue}if(type===SCARAB&&(typeOf(q)===PYRAMID||typeOf(q)===ANUBIS)&&!forbiddenFor(ownerOf(q),from)){moves.push({from,to})}}}}for(let sq=0;sq<80;sq++){const p=state.board[sq];if(p===EMPTY||ownerOf(p)!==seat)continue;for(const dir of[1,-1]){const nr=(state.rot[sq]+dir+4)%4;if(typeOf(p)===SPHINX&&!SPHINX_DIRS[seat].includes(nr))continue;moves.push({rotate:sq,dir})}}return moves}function applyUnchecked(state,seat,move){const next=cloneState(state);if(move.rotate!==void 0){next.rot[move.rotate]=(next.rot[move.rotate]+move.dir+4)%4}else{const p=next.board[move.from];const q=next.board[move.to];next.board[move.to]=p;next.board[move.from]=q;const r=next.rot[move.from];next.rot[move.from]=next.rot[move.to];next.rot[move.to]=r}const shot=traceLaser(next.board,next.rot,seat);if(shot.destroyed!==EMPTY){next.board[shot.hit]=EMPTY;if(typeOf(shot.destroyed)===PHARAOH){next.winner=1-ownerOf(shot.destroyed)}}next.last={shooter:seat,path:shot.path,hit:shot.hit,destroyed:shot.destroyed};next.moves+=1;if(next.winner===null&&next.moves>=MOVE_CAP)next.draw=true;if(next.winner===null&&!next.draw)next.to_move=1-seat;return next}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}const game={viewFor(state,playerId,ctx){return cloneState(state)}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}{const original=game.viewFor;game.viewFor=(state,id,ctx)=>{const seat=state.to_move;const active=state.winner===null&&!state.draw&&ctx.players[seat]?.id===id;return{...original(state,id,ctx),options:active?legalMoves(state,seat):[]}}}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0

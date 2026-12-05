@@ -23,7 +23,7 @@
   ],
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "server_code": "// Chess — server-side (v2) conversion of the client-only game. Same\n// rules as the original client (full legal move generation: castling\n// through check, en passant, promotion, checkmate/stalemate, the\n// 50-move rule, insufficient material, threefold repetition), but the\n// engine runs on a flat 64-cell integer board (white pieces positive:\n// P=1 N=2 B=3 R=4 Q=5 K=6; black negative) — string boards were too\n// slow under the platform's per-move test budget. Seat 0 is White.\n// The view renames the side to move to \"toMove\" (a view may not\n// carry a non-list \"turn\").\nconst VAL = [0, 100, 320, 330, 500, 900, 0];\nconst KNIGHT_OFFS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];\nconst KING_OFFS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];\nconst DIAG_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];\nconst ORTHO_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];\nconst PROMOS = [5, 4, 3, 2];\n\nfunction initBoard() {\n  const bd = new Array(64).fill(0);\n  const back = [4, 2, 3, 5, 6, 3, 2, 4];\n  for (let c = 0; c < 8; c++) {\n    bd[c] = -back[c];\n    bd[8 + c] = -1;\n    bd[48 + c] = 1;\n    bd[56 + c] = back[c];\n  }\n  return bd;\n}\nfunction posKey(bd, turn, cast, ep) {\n  // Repetition compares available moves: a nominal EP square only matters\n  // when this side has a legal capture there (including king safety).\n  ep = legalEp(bd, turn, cast, ep);\n  // Two FNV-style hashes of the position, as a short map key: the\n  // full string key made the state (and every call carrying it) grow\n  // too fast over long games. A 64-bit combined hash makes an\n  // accidental repetition collision negligible.\n  let h1 = 2166136261, h2 = 4242424242;\n  for (let i = 0; i < 64; i++) {\n    const v = bd[i] + 6;\n    h1 = Math.imul(h1 ^ v, 16777619);\n    h2 = Math.imul(h2 ^ (v * 31 + i), 2654435761);\n  }\n  let flags =\n    (turn === \"w\" ? 1 : 2) +\n    (cast.K ? 4 : 0) +\n    (cast.Q ? 8 : 0) +\n    (cast.k ? 16 : 0) +\n    (cast.q ? 32 : 0) +\n    (ep === null ? 0 : (ep + 1) * 64);\n  h1 = Math.imul(h1 ^ flags, 16777619);\n  h2 = Math.imul(h2 ^ flags, 2654435761);\n  return (h1 >>> 0) + \".\" + (h2 >>> 0);\n}\nfunction initialState() {\n  const bd = initBoard();\n  const cast = { K: true, Q: true, k: true, q: true };\n  return {\n    bd,\n    turn: \"w\",\n    castling: cast,\n    ep: null,\n    half: 0,\n    full: 1,\n    winner: null,\n    reason: null,\n    history: [],\n    rep: { [posKey(bd, \"w\", cast, null)]: 1 },\n    lastMove: null,\n  };\n}\nfunction findKing(bd, white) {\n  const t = white ? 6 : -6;\n  for (let i = 0; i < 64; i++) if (bd[i] === t) return i;\n  return -1;\n}\nfunction attacked(bd, sq, byWhite) {\n  const r = sq >> 3, c = sq & 7;\n  // Pawns: a white pawn attacks from one row below the target.\n  const pr = byWhite ? r + 1 : r - 1;\n  if (pr >= 0 && pr < 8) {\n    for (const dc of [-1, 1]) {\n      const cc = c + dc;\n      if (cc >= 0 && cc < 8 && bd[pr * 8 + cc] === (byWhite ? 1 : -1)) return true;\n    }\n  }\n  const knight = byWhite ? 2 : -2;\n  for (const [dr, dc] of KNIGHT_OFFS) {\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && bd[rr * 8 + cc] === knight) return true;\n  }\n  const king = byWhite ? 6 : -6;\n  for (const [dr, dc] of KING_OFFS) {\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && bd[rr * 8 + cc] === king) return true;\n  }\n  const bishop = byWhite ? 3 : -3, rook = byWhite ? 4 : -4, queen = byWhite ? 5 : -5;\n  for (const [dr, dc] of DIAG_DIRS) {\n    let rr = r + dr, cc = c + dc;\n    while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {\n      const p = bd[rr * 8 + cc];\n      if (p) {\n        if (p === bishop || p === queen) return true;\n        break;\n      }\n      rr += dr; cc += dc;\n    }\n  }\n  for (const [dr, dc] of ORTHO_DIRS) {\n    let rr = r + dr, cc = c + dc;\n    while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {\n      const p = bd[rr * 8 + cc];\n      if (p) {\n        if (p === rook || p === queen) return true;\n        break;\n      }\n      rr += dr; cc += dc;\n    }\n  }\n  return false;\n}\nfunction inCheck(bd, white) {\n  const k = findKing(bd, white);\n  return k >= 0 && attacked(bd, k, !white);\n}\n// Moves carry row/col fields: {fr, fc, tr, tc, promo?, enPassant?, castle?}.\nfunction pseudo(bd, r, c, cast, ep) {\n  const p = bd[r * 8 + c];\n  if (!p) return [];\n  const white = p > 0, ty = Math.abs(p);\n  const M = [];\n  const add = (tr, tc, o) => {\n    if (tr >= 0 && tr < 8 && tc >= 0 && tc < 8) {\n      const m = { fr: r, fc: c, tr, tc };\n      if (o) for (const k in o) m[k] = o[k];\n      M.push(m);\n    }\n  };\n  if (ty === 1) {\n    const d = white ? -1 : 1, start = white ? 6 : 1, last = white ? 0 : 7;\n    if (!bd[(r + d) * 8 + c]) {\n      if (r + d === last) {\n        for (const pr of PROMOS) add(r + d, c, { promo: pr });\n      } else {\n        add(r + d, c);\n        if (r === start && !bd[(r + 2 * d) * 8 + c]) add(r + 2 * d, c, { double: true });\n      }\n    }\n    for (const dc of [-1, 1]) {\n      const tr = r + d, tc = c + dc;\n      if (tr < 0 || tr > 7 || tc < 0 || tc > 7) continue;\n      const t = bd[tr * 8 + tc];\n      if (t && (t > 0) !== white) {\n        if (tr === last) {\n          for (const pr of PROMOS) add(tr, tc, { promo: pr });\n        } else add(tr, tc);\n      }\n      if (ep !== null && ep === tr * 8 + tc) add(tr, tc, { enPassant: true });\n    }\n  } else if (ty === 2 || ty === 6) {\n    const off = ty === 2 ? KNIGHT_OFFS : KING_OFFS;\n    for (const [dr, dc] of off) {\n      const tr = r + dr, tc = c + dc;\n      if (tr < 0 || tr > 7 || tc < 0 || tc > 7) continue;\n      const t = bd[tr * 8 + tc];\n      if (!t || (t > 0) !== white) add(tr, tc);\n    }\n    if (ty === 6) {\n      if (white && r === 7 && c === 4) {\n        if (cast.K && !bd[61] && !bd[62] && bd[63] === 4 && !attacked(bd, 60, false) && !attacked(bd, 61, false) && !attacked(bd, 62, false)) add(7, 6, { castle: \"K\" });\n        if (cast.Q && !bd[59] && !bd[58] && !bd[57] && bd[56] === 4 && !attacked(bd, 60, false) && !attacked(bd, 59, false) && !attacked(bd, 58, false)) add(7, 2, { castle: \"Q\" });\n      }\n      if (!white && r === 0 && c === 4) {\n        if (cast.k && !bd[5] && !bd[6] && bd[7] === -4 && !attacked(bd, 4, true) && !attacked(bd, 5, true) && !attacked(bd, 6, true)) add(0, 6, { castle: \"K\" });\n        if (cast.q && !bd[3] && !bd[2] && !bd[1] && bd[0] === -4 && !attacked(bd, 4, true) && !attacked(bd, 3, true) && !attacked(bd, 2, true)) add(0, 2, { castle: \"Q\" });\n      }\n    }\n  } else {\n    const dirs = ty === 3 ? DIAG_DIRS : ty === 4 ? ORTHO_DIRS : KING_OFFS;\n    for (const [dr, dc] of dirs) {\n      let tr = r + dr, tc = c + dc;\n      while (tr >= 0 && tr < 8 && tc >= 0 && tc < 8) {\n        const t = bd[tr * 8 + tc];\n        if (!t) add(tr, tc);\n        else {\n          if ((t > 0) !== white) add(tr, tc);\n          break;\n        }\n        tr += dr; tc += dc;\n      }\n    }\n  }\n  return M;\n}\nfunction applyOnBoard(bd, m) {\n  const nb = bd.slice();\n  const from = m.fr * 8 + m.fc, to = m.tr * 8 + m.tc;\n  const p = nb[from];\n  nb[from] = 0;\n  if (m.enPassant) nb[m.fr * 8 + m.tc] = 0;\n  nb[to] = m.promo ? (p > 0 ? m.promo : -m.promo) : p;\n  if (m.castle) {\n    if (m.tr === 7) {\n      if (m.tc === 6) { nb[61] = nb[63]; nb[63] = 0; }\n      else { nb[59] = nb[56]; nb[56] = 0; }\n    } else {\n      if (m.tc === 6) { nb[5] = nb[7]; nb[7] = 0; }\n      else { nb[3] = nb[0]; nb[0] = 0; }\n    }\n  }\n  return nb;\n}\nfunction legalAt(state, r, c) {\n  const bd = state.bd;\n  const p = bd[r * 8 + c];\n  if (!p) return [];\n  const white = p > 0;\n  const isKing = Math.abs(p) === 6;\n  const kingSq = isKing ? -1 : findKing(bd, white);\n  const nb = bd.slice();\n  const out = [];\n  for (const m of pseudo(bd, r, c, state.castling, state.ep)) {\n    // Apply on the scratch board, test, restore — no closure per move.\n    const from = m.fr * 8 + m.fc, to = m.tr * 8 + m.tc;\n    const captured = nb[to];\n    const epSq = m.enPassant ? m.fr * 8 + m.tc : -1;\n    const epVal = epSq >= 0 ? nb[epSq] : 0;\n    let rookFrom = -1, rookTo = -1, rookVal = 0;\n    nb[from] = 0;\n    if (epSq >= 0) nb[epSq] = 0;\n    nb[to] = m.promo ? (white ? m.promo : -m.promo) : p;\n    if (m.castle) {\n      if (m.tr === 7) {\n        rookFrom = m.tc === 6 ? 63 : 56;\n        rookTo = m.tc === 6 ? 61 : 59;\n      } else {\n        rookFrom = m.tc === 6 ? 7 : 0;\n        rookTo = m.tc === 6 ? 5 : 3;\n      }\n      rookVal = nb[rookFrom];\n      nb[rookTo] = rookVal;\n      nb[rookFrom] = 0;\n    }\n    const ksq = isKing ? to : kingSq;\n    if (!attacked(nb, ksq, !white)) out.push(m);\n    nb[from] = p;\n    nb[to] = captured;\n    if (epSq >= 0) nb[epSq] = epVal;\n    if (rookFrom >= 0) {\n      nb[rookFrom] = rookVal;\n      nb[rookTo] = 0;\n    }\n  }\n  return out;\n}\nfunction allLegal(state, color) {\n  const white = color === \"w\";\n  const out = [];\n  for (let i = 0; i < 64; i++) {\n    const p = state.bd[i];\n    if (p && (p > 0) === white) {\n      for (const m of legalAt(state, i >> 3, i & 7)) out.push(m);\n    }\n  }\n  return out;\n}\nfunction legalEp(bd, turn, castling, ep) {\n  if (ep === null) return null;\n  const white = turn === \"w\", r = (ep >> 3) + (white ? 1 : -1), c = ep & 7;\n  if (r < 0 || r > 7 || bd[ep] || bd[r * 8 + c] !== (white ? -1 : 1)) return null;\n  for (const dc of [-1, 1]) {\n    const fc = c + dc;\n    if (fc < 0 || fc > 7 || bd[r * 8 + fc] !== (white ? 1 : -1)) continue;\n    if (legalAt({ bd, castling, ep }, r, fc).some((m) => m.enPassant)) return ep;\n  }\n  return null;\n}\nfunction anyLegal(state, color) {\n  const white = color === \"w\";\n  for (let i = 0; i < 64; i++) {\n    const p = state.bd[i];\n    if (p && (p > 0) === white && legalAt(state, i >> 3, i & 7).length > 0) return true;\n  }\n  return false;\n}\nfunction sqName(r, c) {\n  return \"abcdefgh\"[c] + (8 - r);\n}\nconst TYPE_LETTER = [\"\", \"P\", \"N\", \"B\", \"R\", \"Q\", \"K\"];\nfunction toSAN(state, move, checks, mate) {\n  if (move.castle) return (move.castle === \"K\" ? \"O-O\" : \"O-O-O\") + (mate ? \"#\" : checks ? \"+\" : \"\");\n  const bd = state.bd, p = bd[move.fr * 8 + move.fc];\n  const ty = Math.abs(p);\n  const dest = sqName(move.tr, move.tc);\n  const isCap = !!bd[move.tr * 8 + move.tc] || move.enPassant;\n  let s = \"\";\n  if (ty === 1) {\n    if (isCap) s += \"abcdefgh\"[move.fc] + \"x\";\n    s += dest;\n    if (move.promo) s += \"=\" + TYPE_LETTER[move.promo];\n  } else {\n    s += ty === 2 ? \"N\" : TYPE_LETTER[ty];\n    const others = [];\n    for (let i = 0; i < 64; i++) {\n      const r = i >> 3, c = i & 7;\n      if ((r === move.fr && c === move.fc) || bd[i] !== p) continue;\n      const ms = pseudo(bd, r, c, state.castling, state.ep);\n      if (ms.some((m) => m.tr === move.tr && m.tc === move.tc)) others.push([r, c]);\n    }\n    if (others.length) {\n      const sameFile = others.some(([r, c]) => c === move.fc);\n      const sameRank = others.some(([r, c]) => r === move.fr);\n      if (!sameFile) s += \"abcdefgh\"[move.fc];\n      else if (!sameRank) s += 8 - move.fr;\n      else s += sqName(move.fr, move.fc);\n    }\n    if (isCap) s += \"x\";\n    s += dest;\n  }\n  if (mate) s += \"#\";\n  else if (checks) s += \"+\";\n  return s;\n}\nfunction insufficient(bd) {\n  const minors = [];\n  for (let i = 0; i < 64; i++) {\n    const p = bd[i];\n    if (!p) continue;\n    const ty = Math.abs(p);\n    if (ty === 6) continue;\n    if (ty === 1 || ty === 4 || ty === 5) return false;\n    minors.push({ t: ty, col: ((i >> 3) + (i & 7)) % 2 });\n  }\n  if (minors.length <= 1) return true;\n  // Promotions can leave more than two bishops. Any number of bishops\n  // confined to one square colour still cannot produce checkmate.\n  if (minors.every((p) => p.t === 3 && p.col === minors[0].col)) return true;\n  return false;\n}\n// Resignation can only award a win to a side able to mate by some legal\n// continuation. This is side-specific; the resigning side may own a rook.\nfunction canMate(bd, white) {\n  const bishops = [], other = [];\n  let knights = 0;\n  for (let i = 0; i < 64; i++) {\n    const p = bd[i], t = Math.abs(p), square = ((i >> 3) + (i & 7)) % 2;\n    if (!p || t === 6) continue;\n    if ((p > 0) !== white) { other.push({ t, square }); continue; }\n    if (t === 1 || t === 4 || t === 5) return true;\n    if (t === 2) knights++;\n    else if (t === 3) bishops.push(square);\n  }\n  if (knights) {\n    if (knights > 1 || bishops.length) return true;\n    return other.some((p) => p.t !== 5);\n  }\n  if (!bishops.length) return false;\n  if (bishops.some((square) => square !== bishops[0])) return true;\n  return other.some((p) => p.t !== 3 || p.square !== bishops[0]);\n}\nfunction doMove(state, move) {\n  const bd = state.bd, p = bd[move.fr * 8 + move.fc];\n  const white = p > 0, col = white ? \"w\" : \"b\";\n  const isCap = !!bd[move.tr * 8 + move.tc] || move.enPassant;\n  const isPawn = Math.abs(p) === 1;\n  const nb = applyOnBoard(bd, move);\n  const cast = Object.assign({}, state.castling);\n  if (p === 6) { cast.K = false; cast.Q = false; }\n  if (p === -6) { cast.k = false; cast.q = false; }\n  if (move.fr === 7 && move.fc === 0) cast.Q = false;\n  if (move.fr === 7 && move.fc === 7) cast.K = false;\n  if (move.fr === 0 && move.fc === 0) cast.q = false;\n  if (move.fr === 0 && move.fc === 7) cast.k = false;\n  if (move.tr === 7 && move.tc === 0) cast.Q = false;\n  if (move.tr === 7 && move.tc === 7) cast.K = false;\n  if (move.tr === 0 && move.tc === 0) cast.q = false;\n  if (move.tr === 0 && move.tc === 7) cast.k = false;\n  let ep = null;\n  if (isPawn && Math.abs(move.tr - move.fr) === 2) ep = ((move.fr + move.tr) / 2) * 8 + move.fc;\n  const half = isPawn || isCap ? 0 : state.half + 1;\n  const full = state.full + (white ? 0 : 1);\n  const next = white ? \"b\" : \"w\";\n  const chk = inCheck(nb, !white);\n  const oppStuck = !anyLegal({ bd: nb, castling: cast, ep }, next);\n  let winner = null, reason = null, isMate = false;\n  if (chk && oppStuck) { winner = white ? 0 : 1; reason = \"Checkmate\"; isMate = true; }\n  else if (!chk && oppStuck) { winner = -1; reason = \"Stalemate\"; }\n  else if (half >= 100) { winner = -1; reason = \"50-move rule\"; }\n  else if (insufficient(nb)) { winner = -1; reason = \"Insufficient material\"; }\n  else if (state.history.length + 1 >= 240) { winner = -1; reason = \"Move limit\"; }\n  const key = posKey(nb, next, cast, ep);\n  const rep = Object.assign({}, state.rep);\n  rep[key] = (rep[key] || 0) + 1;\n  if (winner === null && rep[key] >= 3) { winner = -1; reason = \"Threefold repetition\"; }\n  const san = toSAN(state, move, chk, isMate);\n  return {\n    bd: nb,\n    turn: next,\n    castling: cast,\n    ep,\n    half,\n    full,\n    winner,\n    reason,\n    history: state.history.concat([san]),\n    rep,\n    lastMove: { fr: move.fr, fc: move.fc, tr: move.tr, tc: move.tc },\n  };\n}\nfunction payoutsFor(ctx, winnerSeat) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  const out = {};\n  for (const h of humans) out[h.id] = 0;\n  if (!humans.length || ctx.pot <= 0) return out;\n  const winner = winnerSeat >= 0 ? ctx.players[winnerSeat] : null;\n  if (winner && winner.kind === \"human\") {\n    out[winner.id] = ctx.pot;\n    return out;\n  }\n  const share = Math.floor(ctx.pot / humans.length);\n  let rem = ctx.pot - share * humans.length;\n  for (const h of humans) {\n    out[h.id] = share + (rem > 0 ? 1 : 0);\n    if (rem > 0) rem--;\n  }\n  return out;\n}\nconst PROMO_LETTER = { Q: 5, R: 4, B: 3, N: 2 };\nfunction cleanMove(m) {\n  const out = { fr: m.fr, fc: m.fc, tr: m.tr, tc: m.tc };\n  if (m.promo) out.promo = TYPE_LETTER[m.promo];\n  return out;\n}\n\nconst game = {\n  newMatch(ctx) {\n    return { state: initialState(), turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.winner !== null) throw new InvalidMove(\"game over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat < 0) throw new InvalidMove(\"unknown player\");\n    const color = seat === 0 ? \"w\" : \"b\";\n    if (state.turn !== color) throw new InvalidMove(\"not your turn\");\n    if (move && move.resign) {\n      const winner = canMate(state.bd, color !== \"w\") ? 1 - seat : -1;\n      const s = Object.assign({}, state, { winner, reason: winner < 0 ? \"Resignation — no possible mate\" : \"Resignation\" });\n      return { state: s, turn: null, payouts: payoutsFor(ctx, winner) };\n    }\n    const wantPromo =\n      move && move.promo ? PROMO_LETTER[move.promo] || null : null;\n    const coordsOk =\n      move &&\n      Number.isInteger(move.fr) && Number.isInteger(move.fc) &&\n      move.fr >= 0 && move.fr < 8 && move.fc >= 0 && move.fc < 8;\n    // The piece on the from-square must be the mover's own — without\n    // this check a player could move the opponent's pieces.\n    const fromPiece = coordsOk ? state.bd[move.fr * 8 + move.fc] : 0;\n    if (!fromPiece || (fromPiece > 0) !== (color === \"w\"))\n      throw new InvalidMove(\"not your piece\");\n    const candidates = legalAt(state, move.fr, move.fc);\n    const match = candidates.find(\n      (m) => m.tr === move.tr && m.tc === move.tc && (m.promo || null) === wantPromo\n    );\n    if (!match) throw new InvalidMove(\"illegal move\");\n    const next = doMove(state, match);\n    if (next.winner !== null) {\n      return { state: next, turn: null, payouts: payoutsFor(ctx, next.winner) };\n    }\n    return { state: next, turn: [ctx.players[next.turn === \"w\" ? 0 : 1].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    // Greedy one-ply taste, scored in a single pass (the converted\n    // 3 Minute Chess does the same): captures, promotions, castling\n    // and central landings, with a seeded jitter. Testing every\n    // candidate for check on a cloned board made each call several\n    // times slower, which the random-walk budget cannot afford.\n    const moves = allLegal(state, state.turn);\n    if (!moves.length) return { resign: true };\n    let best = moves[0], bestS = -Infinity;\n    for (const m of moves) {\n      let s = 0;\n      const target = state.bd[m.tr * 8 + m.tc];\n      if (target) s += VAL[Math.abs(target)];\n      if (m.enPassant) s += 100;\n      if (m.promo) s += VAL[m.promo] - 100;\n      if (m.castle) s += 60;\n      const piece = Math.abs(state.bd[m.fr * 8 + m.fc]);\n      if (m.tc >= 2 && m.tc <= 5 && m.tr >= 2 && m.tr <= 5) {\n        if (piece === 1) s += 4;\n        if (piece === 2 || piece === 3) s += 6;\n      }\n      s += ctx.random() * 40;\n      if (s > bestS) {\n        bestS = s;\n        best = m;\n      }\n    }\n    return cleanMove(best);\n  },\n\n  randomMove(state, playerId, ctx) {\n    // A random movable piece (in random order) and one of its legal\n    // moves — generating every legal move here made walks crawl.\n    const squares = [];\n    for (let i = 0; i < 64; i++) {\n      const p = state.bd[i];\n      if (p && (p > 0) === (state.turn === \"w\")) squares.push(i);\n    }\n    for (let i = squares.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [squares[i], squares[j]] = [squares[j], squares[i]];\n    }\n    for (const sq of squares) {\n      const moves = legalAt(state, sq >> 3, sq & 7);\n      if (moves.length)\n        return cleanMove(moves[Math.floor(ctx.random() * moves.length)]);\n    }\n    return { resign: true };\n  },\n\n  viewFor(state, playerId, ctx) {\n    return {\n      bd: state.bd,\n      toMove: state.turn,\n      castling: state.castling,\n      ep: state.ep,\n      half: state.half,\n      full: state.full,\n      winner: state.winner,\n      reason: state.reason,\n      history: state.history,\n      lastMove: state.lastMove,\n    };\n  },\n};\n\n;(() => {\n  const original = game.viewFor;\n  game.viewFor = function(state, playerId, ctx) {\n    const view = original.call(this,state,playerId,ctx);\n    const seat = playerId == null ? -1 : ctx.players.findIndex(p => p.id === playerId);\n    view.legalMoves = seat >= 0 && state.winner === null ? allLegal(state,state.turn).map(cleanMove) : [];\n    return view;\n  };\n})();\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "// Chess — server-side (v2) conversion of the client-only game. Same\n// rules as the original client (full legal move generation: castling\n// through check, en passant, promotion, checkmate/stalemate, the\n// 50-move rule, insufficient material, threefold repetition), but the\n// engine runs on a flat 64-cell integer board (white pieces positive:\n// P=1 N=2 B=3 R=4 Q=5 K=6; black negative) — string boards were too\n// slow under the platform's per-move test budget. Seat 0 is White.\n// The view renames the side to move to \"toMove\" (a view may not\n// carry a non-list \"turn\").\nconst VAL = [0, 100, 320, 330, 500, 900, 0];\nconst KNIGHT_OFFS = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];\nconst KING_OFFS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];\nconst DIAG_DIRS = [[-1,-1],[-1,1],[1,-1],[1,1]];\nconst ORTHO_DIRS = [[-1,0],[1,0],[0,-1],[0,1]];\nconst PROMOS = [5, 4, 3, 2];\n\nfunction initBoard() {\n  const bd = new Array(64).fill(0);\n  const back = [4, 2, 3, 5, 6, 3, 2, 4];\n  for (let c = 0; c < 8; c++) {\n    bd[c] = -back[c];\n    bd[8 + c] = -1;\n    bd[48 + c] = 1;\n    bd[56 + c] = back[c];\n  }\n  return bd;\n}\nfunction posKey(bd, turn, cast, ep) {\n  // Repetition compares available moves: a nominal EP square only matters\n  // when this side has a legal capture there (including king safety).\n  ep = legalEp(bd, turn, cast, ep);\n  // Two FNV-style hashes of the position, as a short map key: the\n  // full string key made the state (and every call carrying it) grow\n  // too fast over long games. A 64-bit combined hash makes an\n  // accidental repetition collision negligible.\n  let h1 = 2166136261, h2 = 4242424242;\n  for (let i = 0; i < 64; i++) {\n    const v = bd[i] + 6;\n    h1 = Math.imul(h1 ^ v, 16777619);\n    h2 = Math.imul(h2 ^ (v * 31 + i), 2654435761);\n  }\n  let flags =\n    (turn === \"w\" ? 1 : 2) +\n    (cast.K ? 4 : 0) +\n    (cast.Q ? 8 : 0) +\n    (cast.k ? 16 : 0) +\n    (cast.q ? 32 : 0) +\n    (ep === null ? 0 : (ep + 1) * 64);\n  h1 = Math.imul(h1 ^ flags, 16777619);\n  h2 = Math.imul(h2 ^ flags, 2654435761);\n  return (h1 >>> 0) + \".\" + (h2 >>> 0);\n}\nfunction initialState() {\n  const bd = initBoard();\n  const cast = { K: true, Q: true, k: true, q: true };\n  return {\n    bd,\n    turn: \"w\",\n    castling: cast,\n    ep: null,\n    half: 0,\n    full: 1,\n    winner: null,\n    reason: null,\n    history: [],\n    rep: { [posKey(bd, \"w\", cast, null)]: 1 },\n    lastMove: null,\n  };\n}\nfunction findKing(bd, white) {\n  const t = white ? 6 : -6;\n  for (let i = 0; i < 64; i++) if (bd[i] === t) return i;\n  return -1;\n}\nfunction attacked(bd, sq, byWhite) {\n  const r = sq >> 3, c = sq & 7;\n  // Pawns: a white pawn attacks from one row below the target.\n  const pr = byWhite ? r + 1 : r - 1;\n  if (pr >= 0 && pr < 8) {\n    for (const dc of [-1, 1]) {\n      const cc = c + dc;\n      if (cc >= 0 && cc < 8 && bd[pr * 8 + cc] === (byWhite ? 1 : -1)) return true;\n    }\n  }\n  const knight = byWhite ? 2 : -2;\n  for (const [dr, dc] of KNIGHT_OFFS) {\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && bd[rr * 8 + cc] === knight) return true;\n  }\n  const king = byWhite ? 6 : -6;\n  for (const [dr, dc] of KING_OFFS) {\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && bd[rr * 8 + cc] === king) return true;\n  }\n  const bishop = byWhite ? 3 : -3, rook = byWhite ? 4 : -4, queen = byWhite ? 5 : -5;\n  for (const [dr, dc] of DIAG_DIRS) {\n    let rr = r + dr, cc = c + dc;\n    while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {\n      const p = bd[rr * 8 + cc];\n      if (p) {\n        if (p === bishop || p === queen) return true;\n        break;\n      }\n      rr += dr; cc += dc;\n    }\n  }\n  for (const [dr, dc] of ORTHO_DIRS) {\n    let rr = r + dr, cc = c + dc;\n    while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) {\n      const p = bd[rr * 8 + cc];\n      if (p) {\n        if (p === rook || p === queen) return true;\n        break;\n      }\n      rr += dr; cc += dc;\n    }\n  }\n  return false;\n}\nfunction inCheck(bd, white) {\n  const k = findKing(bd, white);\n  return k >= 0 && attacked(bd, k, !white);\n}\n// Moves carry row/col fields: {fr, fc, tr, tc, promo?, enPassant?, castle?}.\nfunction pseudo(bd, r, c, cast, ep) {\n  const p = bd[r * 8 + c];\n  if (!p) return [];\n  const white = p > 0, ty = Math.abs(p);\n  const M = [];\n  const add = (tr, tc, o) => {\n    if (tr >= 0 && tr < 8 && tc >= 0 && tc < 8) {\n      const m = { fr: r, fc: c, tr, tc };\n      if (o) for (const k in o) m[k] = o[k];\n      M.push(m);\n    }\n  };\n  if (ty === 1) {\n    const d = white ? -1 : 1, start = white ? 6 : 1, last = white ? 0 : 7;\n    if (!bd[(r + d) * 8 + c]) {\n      if (r + d === last) {\n        for (const pr of PROMOS) add(r + d, c, { promo: pr });\n      } else {\n        add(r + d, c);\n        if (r === start && !bd[(r + 2 * d) * 8 + c]) add(r + 2 * d, c, { double: true });\n      }\n    }\n    for (const dc of [-1, 1]) {\n      const tr = r + d, tc = c + dc;\n      if (tr < 0 || tr > 7 || tc < 0 || tc > 7) continue;\n      const t = bd[tr * 8 + tc];\n      if (t && (t > 0) !== white) {\n        if (tr === last) {\n          for (const pr of PROMOS) add(tr, tc, { promo: pr });\n        } else add(tr, tc);\n      }\n      if (ep !== null && ep === tr * 8 + tc) add(tr, tc, { enPassant: true });\n    }\n  } else if (ty === 2 || ty === 6) {\n    const off = ty === 2 ? KNIGHT_OFFS : KING_OFFS;\n    for (const [dr, dc] of off) {\n      const tr = r + dr, tc = c + dc;\n      if (tr < 0 || tr > 7 || tc < 0 || tc > 7) continue;\n      const t = bd[tr * 8 + tc];\n      if (!t || (t > 0) !== white) add(tr, tc);\n    }\n    if (ty === 6) {\n      if (white && r === 7 && c === 4) {\n        if (cast.K && !bd[61] && !bd[62] && bd[63] === 4 && !attacked(bd, 60, false) && !attacked(bd, 61, false) && !attacked(bd, 62, false)) add(7, 6, { castle: \"K\" });\n        if (cast.Q && !bd[59] && !bd[58] && !bd[57] && bd[56] === 4 && !attacked(bd, 60, false) && !attacked(bd, 59, false) && !attacked(bd, 58, false)) add(7, 2, { castle: \"Q\" });\n      }\n      if (!white && r === 0 && c === 4) {\n        if (cast.k && !bd[5] && !bd[6] && bd[7] === -4 && !attacked(bd, 4, true) && !attacked(bd, 5, true) && !attacked(bd, 6, true)) add(0, 6, { castle: \"K\" });\n        if (cast.q && !bd[3] && !bd[2] && !bd[1] && bd[0] === -4 && !attacked(bd, 4, true) && !attacked(bd, 3, true) && !attacked(bd, 2, true)) add(0, 2, { castle: \"Q\" });\n      }\n    }\n  } else {\n    const dirs = ty === 3 ? DIAG_DIRS : ty === 4 ? ORTHO_DIRS : KING_OFFS;\n    for (const [dr, dc] of dirs) {\n      let tr = r + dr, tc = c + dc;\n      while (tr >= 0 && tr < 8 && tc >= 0 && tc < 8) {\n        const t = bd[tr * 8 + tc];\n        if (!t) add(tr, tc);\n        else {\n          if ((t > 0) !== white) add(tr, tc);\n          break;\n        }\n        tr += dr; tc += dc;\n      }\n    }\n  }\n  return M;\n}\nfunction applyOnBoard(bd, m) {\n  const nb = bd.slice();\n  const from = m.fr * 8 + m.fc, to = m.tr * 8 + m.tc;\n  const p = nb[from];\n  nb[from] = 0;\n  if (m.enPassant) nb[m.fr * 8 + m.tc] = 0;\n  nb[to] = m.promo ? (p > 0 ? m.promo : -m.promo) : p;\n  if (m.castle) {\n    if (m.tr === 7) {\n      if (m.tc === 6) { nb[61] = nb[63]; nb[63] = 0; }\n      else { nb[59] = nb[56]; nb[56] = 0; }\n    } else {\n      if (m.tc === 6) { nb[5] = nb[7]; nb[7] = 0; }\n      else { nb[3] = nb[0]; nb[0] = 0; }\n    }\n  }\n  return nb;\n}\nfunction legalAt(state, r, c) {\n  const bd = state.bd;\n  const p = bd[r * 8 + c];\n  if (!p) return [];\n  const white = p > 0;\n  const isKing = Math.abs(p) === 6;\n  const kingSq = isKing ? -1 : findKing(bd, white);\n  const nb = bd.slice();\n  const out = [];\n  for (const m of pseudo(bd, r, c, state.castling, state.ep)) {\n    // Apply on the scratch board, test, restore — no closure per move.\n    const from = m.fr * 8 + m.fc, to = m.tr * 8 + m.tc;\n    const captured = nb[to];\n    const epSq = m.enPassant ? m.fr * 8 + m.tc : -1;\n    const epVal = epSq >= 0 ? nb[epSq] : 0;\n    let rookFrom = -1, rookTo = -1, rookVal = 0;\n    nb[from] = 0;\n    if (epSq >= 0) nb[epSq] = 0;\n    nb[to] = m.promo ? (white ? m.promo : -m.promo) : p;\n    if (m.castle) {\n      if (m.tr === 7) {\n        rookFrom = m.tc === 6 ? 63 : 56;\n        rookTo = m.tc === 6 ? 61 : 59;\n      } else {\n        rookFrom = m.tc === 6 ? 7 : 0;\n        rookTo = m.tc === 6 ? 5 : 3;\n      }\n      rookVal = nb[rookFrom];\n      nb[rookTo] = rookVal;\n      nb[rookFrom] = 0;\n    }\n    const ksq = isKing ? to : kingSq;\n    if (!attacked(nb, ksq, !white)) out.push(m);\n    nb[from] = p;\n    nb[to] = captured;\n    if (epSq >= 0) nb[epSq] = epVal;\n    if (rookFrom >= 0) {\n      nb[rookFrom] = rookVal;\n      nb[rookTo] = 0;\n    }\n  }\n  return out;\n}\nfunction allLegal(state, color) {\n  const white = color === \"w\";\n  const out = [];\n  for (let i = 0; i < 64; i++) {\n    const p = state.bd[i];\n    if (p && (p > 0) === white) {\n      for (const m of legalAt(state, i >> 3, i & 7)) out.push(m);\n    }\n  }\n  return out;\n}\nfunction legalEp(bd, turn, castling, ep) {\n  if (ep === null) return null;\n  const white = turn === \"w\", r = (ep >> 3) + (white ? 1 : -1), c = ep & 7;\n  if (r < 0 || r > 7 || bd[ep] || bd[r * 8 + c] !== (white ? -1 : 1)) return null;\n  for (const dc of [-1, 1]) {\n    const fc = c + dc;\n    if (fc < 0 || fc > 7 || bd[r * 8 + fc] !== (white ? 1 : -1)) continue;\n    if (legalAt({ bd, castling, ep }, r, fc).some((m) => m.enPassant)) return ep;\n  }\n  return null;\n}\nfunction anyLegal(state, color) {\n  const white = color === \"w\";\n  for (let i = 0; i < 64; i++) {\n    const p = state.bd[i];\n    if (p && (p > 0) === white && legalAt(state, i >> 3, i & 7).length > 0) return true;\n  }\n  return false;\n}\nfunction sqName(r, c) {\n  return \"abcdefgh\"[c] + (8 - r);\n}\nconst TYPE_LETTER = [\"\", \"P\", \"N\", \"B\", \"R\", \"Q\", \"K\"];\nfunction toSAN(state, move, checks, mate) {\n  if (move.castle) return (move.castle === \"K\" ? \"O-O\" : \"O-O-O\") + (mate ? \"#\" : checks ? \"+\" : \"\");\n  const bd = state.bd, p = bd[move.fr * 8 + move.fc];\n  const ty = Math.abs(p);\n  const dest = sqName(move.tr, move.tc);\n  const isCap = !!bd[move.tr * 8 + move.tc] || move.enPassant;\n  let s = \"\";\n  if (ty === 1) {\n    if (isCap) s += \"abcdefgh\"[move.fc] + \"x\";\n    s += dest;\n    if (move.promo) s += \"=\" + TYPE_LETTER[move.promo];\n  } else {\n    s += ty === 2 ? \"N\" : TYPE_LETTER[ty];\n    const others = [];\n    for (let i = 0; i < 64; i++) {\n      const r = i >> 3, c = i & 7;\n      if ((r === move.fr && c === move.fc) || bd[i] !== p) continue;\n      const ms = pseudo(bd, r, c, state.castling, state.ep);\n      if (ms.some((m) => m.tr === move.tr && m.tc === move.tc)) others.push([r, c]);\n    }\n    if (others.length) {\n      const sameFile = others.some(([r, c]) => c === move.fc);\n      const sameRank = others.some(([r, c]) => r === move.fr);\n      if (!sameFile) s += \"abcdefgh\"[move.fc];\n      else if (!sameRank) s += 8 - move.fr;\n      else s += sqName(move.fr, move.fc);\n    }\n    if (isCap) s += \"x\";\n    s += dest;\n  }\n  if (mate) s += \"#\";\n  else if (checks) s += \"+\";\n  return s;\n}\nfunction insufficient(bd) {\n  const minors = [];\n  for (let i = 0; i < 64; i++) {\n    const p = bd[i];\n    if (!p) continue;\n    const ty = Math.abs(p);\n    if (ty === 6) continue;\n    if (ty === 1 || ty === 4 || ty === 5) return false;\n    minors.push({ t: ty, col: ((i >> 3) + (i & 7)) % 2 });\n  }\n  if (minors.length <= 1) return true;\n  // Promotions can leave more than two bishops. Any number of bishops\n  // confined to one square colour still cannot produce checkmate.\n  if (minors.every((p) => p.t === 3 && p.col === minors[0].col)) return true;\n  return false;\n}\n// Resignation can only award a win to a side able to mate by some legal\n// continuation. This is side-specific; the resigning side may own a rook.\nfunction canMate(bd, white) {\n  const bishops = [], other = [];\n  let knights = 0;\n  for (let i = 0; i < 64; i++) {\n    const p = bd[i], t = Math.abs(p), square = ((i >> 3) + (i & 7)) % 2;\n    if (!p || t === 6) continue;\n    if ((p > 0) !== white) { other.push({ t, square }); continue; }\n    if (t === 1 || t === 4 || t === 5) return true;\n    if (t === 2) knights++;\n    else if (t === 3) bishops.push(square);\n  }\n  if (knights) {\n    if (knights > 1 || bishops.length) return true;\n    return other.some((p) => p.t !== 5);\n  }\n  if (!bishops.length) return false;\n  if (bishops.some((square) => square !== bishops[0])) return true;\n  return other.some((p) => p.t !== 3 || p.square !== bishops[0]);\n}\nfunction doMove(state, move) {\n  const bd = state.bd, p = bd[move.fr * 8 + move.fc];\n  const white = p > 0, col = white ? \"w\" : \"b\";\n  const isCap = !!bd[move.tr * 8 + move.tc] || move.enPassant;\n  const isPawn = Math.abs(p) === 1;\n  const nb = applyOnBoard(bd, move);\n  const cast = Object.assign({}, state.castling);\n  if (p === 6) { cast.K = false; cast.Q = false; }\n  if (p === -6) { cast.k = false; cast.q = false; }\n  if (move.fr === 7 && move.fc === 0) cast.Q = false;\n  if (move.fr === 7 && move.fc === 7) cast.K = false;\n  if (move.fr === 0 && move.fc === 0) cast.q = false;\n  if (move.fr === 0 && move.fc === 7) cast.k = false;\n  if (move.tr === 7 && move.tc === 0) cast.Q = false;\n  if (move.tr === 7 && move.tc === 7) cast.K = false;\n  if (move.tr === 0 && move.tc === 0) cast.q = false;\n  if (move.tr === 0 && move.tc === 7) cast.k = false;\n  let ep = null;\n  if (isPawn && Math.abs(move.tr - move.fr) === 2) ep = ((move.fr + move.tr) / 2) * 8 + move.fc;\n  const half = isPawn || isCap ? 0 : state.half + 1;\n  const full = state.full + (white ? 0 : 1);\n  const next = white ? \"b\" : \"w\";\n  const chk = inCheck(nb, !white);\n  const oppStuck = !anyLegal({ bd: nb, castling: cast, ep }, next);\n  let winner = null, reason = null, isMate = false;\n  if (chk && oppStuck) { winner = white ? 0 : 1; reason = \"Checkmate\"; isMate = true; }\n  else if (!chk && oppStuck) { winner = -1; reason = \"Stalemate\"; }\n  else if (half >= 100) { winner = -1; reason = \"50-move rule\"; }\n  else if (insufficient(nb)) { winner = -1; reason = \"Insufficient material\"; }\n  else if (state.history.length + 1 >= 240) { winner = -1; reason = \"Move limit\"; }\n  const key = posKey(nb, next, cast, ep);\n  const rep = Object.assign({}, state.rep);\n  rep[key] = (rep[key] || 0) + 1;\n  if (winner === null && rep[key] >= 3) { winner = -1; reason = \"Threefold repetition\"; }\n  const san = toSAN(state, move, chk, isMate);\n  return {\n    bd: nb,\n    turn: next,\n    castling: cast,\n    ep,\n    half,\n    full,\n    winner,\n    reason,\n    history: state.history.concat([san]),\n    rep,\n    lastMove: { fr: move.fr, fc: move.fc, tr: move.tr, tc: move.tc },\n  };\n}\nfunction payoutsFor(ctx, winnerSeat) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\");\n  const out = {};\n  for (const h of humans) out[h.id] = 0;\n  if (!humans.length || ctx.pot <= 0) return out;\n  const winner = winnerSeat >= 0 ? ctx.players[winnerSeat] : null;\n  if (winner && winner.kind === \"human\") {\n    out[winner.id] = ctx.pot;\n    return out;\n  }\n  const share = Math.floor(ctx.pot / humans.length);\n  let rem = ctx.pot - share * humans.length;\n  for (const h of humans) {\n    out[h.id] = share + (rem > 0 ? 1 : 0);\n    if (rem > 0) rem--;\n  }\n  return out;\n}\nconst PROMO_LETTER = { Q: 5, R: 4, B: 3, N: 2 };\nfunction cleanMove(m) {\n  const out = { fr: m.fr, fc: m.fc, tr: m.tr, tc: m.tc };\n  if (m.promo) out.promo = TYPE_LETTER[m.promo];\n  return out;\n}\n\nconst game = {\n  newMatch(ctx) {\n    return { state: initialState(), turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.winner !== null) throw new InvalidMove(\"game over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat < 0) throw new InvalidMove(\"unknown player\");\n    const color = seat === 0 ? \"w\" : \"b\";\n    if (state.turn !== color) throw new InvalidMove(\"not your turn\");\n    if (move && move.resign) {\n      const winner = canMate(state.bd, color !== \"w\") ? 1 - seat : -1;\n      const s = Object.assign({}, state, { winner, reason: winner < 0 ? \"Resignation — no possible mate\" : \"Resignation\" });\n      return { state: s, turn: null, payouts: payoutsFor(ctx, winner) };\n    }\n    const wantPromo =\n      move && move.promo ? PROMO_LETTER[move.promo] || null : null;\n    const coordsOk =\n      move &&\n      Number.isInteger(move.fr) && Number.isInteger(move.fc) &&\n      move.fr >= 0 && move.fr < 8 && move.fc >= 0 && move.fc < 8;\n    // The piece on the from-square must be the mover's own — without\n    // this check a player could move the opponent's pieces.\n    const fromPiece = coordsOk ? state.bd[move.fr * 8 + move.fc] : 0;\n    if (!fromPiece || (fromPiece > 0) !== (color === \"w\"))\n      throw new InvalidMove(\"not your piece\");\n    const candidates = legalAt(state, move.fr, move.fc);\n    const match = candidates.find(\n      (m) => m.tr === move.tr && m.tc === move.tc && (m.promo || null) === wantPromo\n    );\n    if (!match) throw new InvalidMove(\"illegal move\");\n    const next = doMove(state, match);\n    if (next.winner !== null) {\n      return { state: next, turn: null, payouts: payoutsFor(ctx, next.winner) };\n    }\n    return { state: next, turn: [ctx.players[next.turn === \"w\" ? 0 : 1].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    // Greedy one-ply taste, scored in a single pass (the converted\n    // 3 Minute Chess does the same): captures, promotions, castling\n    // and central landings, with a seeded jitter. Testing every\n    // candidate for check on a cloned board made each call several\n    // times slower, which the random-walk budget cannot afford.\n    const moves = allLegal(state, state.turn);\n    if (!moves.length) return { resign: true };\n    let best = moves[0], bestS = -Infinity;\n    for (const m of moves) {\n      let s = 0;\n      const target = state.bd[m.tr * 8 + m.tc];\n      if (target) s += VAL[Math.abs(target)];\n      if (m.enPassant) s += 100;\n      if (m.promo) s += VAL[m.promo] - 100;\n      if (m.castle) s += 60;\n      const piece = Math.abs(state.bd[m.fr * 8 + m.fc]);\n      if (m.tc >= 2 && m.tc <= 5 && m.tr >= 2 && m.tr <= 5) {\n        if (piece === 1) s += 4;\n        if (piece === 2 || piece === 3) s += 6;\n      }\n      s += ctx.random() * 40;\n      if (s > bestS) {\n        bestS = s;\n        best = m;\n      }\n    }\n    return cleanMove(best);\n  },\n\n  randomMove(state, playerId, ctx) {\n    // A random movable piece (in random order) and one of its legal\n    // moves — generating every legal move here made walks crawl.\n    const squares = [];\n    for (let i = 0; i < 64; i++) {\n      const p = state.bd[i];\n      if (p && (p > 0) === (state.turn === \"w\")) squares.push(i);\n    }\n    for (let i = squares.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [squares[i], squares[j]] = [squares[j], squares[i]];\n    }\n    for (const sq of squares) {\n      const moves = legalAt(state, sq >> 3, sq & 7);\n      if (moves.length)\n        return cleanMove(moves[Math.floor(ctx.random() * moves.length)]);\n    }\n    return { resign: true };\n  }};\n\n;(() => {\n  \n  \n})();\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "rules": "Move by standard chess rules. Checkmate wins; stalemate, threefold repetition, the 50-move rule, and insufficient material draw.",
   "ui_instructions": "Select a highlighted piece, then its legal destination. Choose a promotion when offered; the server validates every move.",
   "tutorial": {
@@ -269,6 +269,7 @@
       "type": "object",
       "required": [
         "bd",
+        "turn",
         "castling",
         "ep",
         "half",
@@ -276,8 +277,8 @@
         "winner",
         "reason",
         "history",
-        "lastMove",
-        "toMove"
+        "rep",
+        "lastMove"
       ],
       "properties": {
         "bd": {
@@ -289,6 +290,12 @@
             "minimum": -6,
             "maximum": 6
           }
+        },
+        "turn": {
+          "enum": [
+            "w",
+            "b"
+          ]
         },
         "castling": {
           "type": "object",
@@ -363,6 +370,16 @@
             "maxLength": 32
           }
         },
+        "rep": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]{1,10}\\.[0-9]{1,10}$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
         "lastMove": {
           "oneOf": [
             {
@@ -401,56 +418,6 @@
               "additionalProperties": false
             }
           ]
-        },
-        "toMove": {
-          "enum": [
-            "w",
-            "b"
-          ]
-        },
-        "legalMoves": {
-          "type": "array",
-          "maxItems": 256,
-          "items": {
-            "type": "object",
-            "required": [
-              "fr",
-              "fc",
-              "tr",
-              "tc"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "fr": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 7
-              },
-              "fc": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 7
-              },
-              "tr": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 7
-              },
-              "tc": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 7
-              },
-              "promo": {
-                "enum": [
-                  "Q",
-                  "R",
-                  "B",
-                  "N"
-                ]
-              }
-            }
-          }
         }
       },
       "additionalProperties": false
@@ -635,7 +602,7 @@
             2,
             4
           ],
-          "toMove": "w",
+          "turn": "w",
           "castling": {
             "K": true,
             "Q": true,
@@ -648,129 +615,10 @@
           "winner": null,
           "reason": null,
           "history": [],
-          "lastMove": null,
-          "legalMoves": [
-            {
-              "fr": 6,
-              "fc": 0,
-              "tr": 5,
-              "tc": 0
-            },
-            {
-              "fr": 6,
-              "fc": 0,
-              "tr": 4,
-              "tc": 0
-            },
-            {
-              "fr": 6,
-              "fc": 1,
-              "tr": 5,
-              "tc": 1
-            },
-            {
-              "fr": 6,
-              "fc": 1,
-              "tr": 4,
-              "tc": 1
-            },
-            {
-              "fr": 6,
-              "fc": 2,
-              "tr": 5,
-              "tc": 2
-            },
-            {
-              "fr": 6,
-              "fc": 2,
-              "tr": 4,
-              "tc": 2
-            },
-            {
-              "fr": 6,
-              "fc": 3,
-              "tr": 5,
-              "tc": 3
-            },
-            {
-              "fr": 6,
-              "fc": 3,
-              "tr": 4,
-              "tc": 3
-            },
-            {
-              "fr": 6,
-              "fc": 4,
-              "tr": 5,
-              "tc": 4
-            },
-            {
-              "fr": 6,
-              "fc": 4,
-              "tr": 4,
-              "tc": 4
-            },
-            {
-              "fr": 6,
-              "fc": 5,
-              "tr": 5,
-              "tc": 5
-            },
-            {
-              "fr": 6,
-              "fc": 5,
-              "tr": 4,
-              "tc": 5
-            },
-            {
-              "fr": 6,
-              "fc": 6,
-              "tr": 5,
-              "tc": 6
-            },
-            {
-              "fr": 6,
-              "fc": 6,
-              "tr": 4,
-              "tc": 6
-            },
-            {
-              "fr": 6,
-              "fc": 7,
-              "tr": 5,
-              "tc": 7
-            },
-            {
-              "fr": 6,
-              "fc": 7,
-              "tr": 4,
-              "tc": 7
-            },
-            {
-              "fr": 7,
-              "fc": 1,
-              "tr": 5,
-              "tc": 0
-            },
-            {
-              "fr": 7,
-              "fc": 1,
-              "tr": 5,
-              "tc": 2
-            },
-            {
-              "fr": 7,
-              "fc": 6,
-              "tr": 5,
-              "tc": 5
-            },
-            {
-              "fr": 7,
-              "fc": 6,
-              "tr": 5,
-              "tc": 7
-            }
-          ]
+          "rep": {
+            "811001474.1834348009": 1
+          },
+          "lastMove": null
         },
         "view_of_other": {
           "bd": [
@@ -839,7 +687,7 @@
             2,
             4
           ],
-          "toMove": "w",
+          "turn": "w",
           "castling": {
             "K": true,
             "Q": true,
@@ -852,8 +700,10 @@
           "winner": null,
           "reason": null,
           "history": [],
-          "lastMove": null,
-          "legalMoves": []
+          "rep": {
+            "811001474.1834348009": 1
+          },
+          "lastMove": null
         },
         "player_id": "u1",
         "other_player_id": null,
@@ -1026,7 +876,7 @@
             2,
             4
           ],
-          "toMove": "b",
+          "turn": "b",
           "castling": {
             "K": true,
             "Q": true,
@@ -1041,134 +891,16 @@
           "history": [
             "f3"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1
+          },
           "lastMove": {
             "fr": 6,
             "fc": 5,
             "tr": 5,
             "tc": 5
-          },
-          "legalMoves": [
-            {
-              "fr": 0,
-              "fc": 1,
-              "tr": 2,
-              "tc": 0
-            },
-            {
-              "fr": 0,
-              "fc": 1,
-              "tr": 2,
-              "tc": 2
-            },
-            {
-              "fr": 0,
-              "fc": 6,
-              "tr": 2,
-              "tc": 5
-            },
-            {
-              "fr": 0,
-              "fc": 6,
-              "tr": 2,
-              "tc": 7
-            },
-            {
-              "fr": 1,
-              "fc": 0,
-              "tr": 2,
-              "tc": 0
-            },
-            {
-              "fr": 1,
-              "fc": 0,
-              "tr": 3,
-              "tc": 0
-            },
-            {
-              "fr": 1,
-              "fc": 1,
-              "tr": 2,
-              "tc": 1
-            },
-            {
-              "fr": 1,
-              "fc": 1,
-              "tr": 3,
-              "tc": 1
-            },
-            {
-              "fr": 1,
-              "fc": 2,
-              "tr": 2,
-              "tc": 2
-            },
-            {
-              "fr": 1,
-              "fc": 2,
-              "tr": 3,
-              "tc": 2
-            },
-            {
-              "fr": 1,
-              "fc": 3,
-              "tr": 2,
-              "tc": 3
-            },
-            {
-              "fr": 1,
-              "fc": 3,
-              "tr": 3,
-              "tc": 3
-            },
-            {
-              "fr": 1,
-              "fc": 4,
-              "tr": 2,
-              "tc": 4
-            },
-            {
-              "fr": 1,
-              "fc": 4,
-              "tr": 3,
-              "tc": 4
-            },
-            {
-              "fr": 1,
-              "fc": 5,
-              "tr": 2,
-              "tc": 5
-            },
-            {
-              "fr": 1,
-              "fc": 5,
-              "tr": 3,
-              "tc": 5
-            },
-            {
-              "fr": 1,
-              "fc": 6,
-              "tr": 2,
-              "tc": 6
-            },
-            {
-              "fr": 1,
-              "fc": 6,
-              "tr": 3,
-              "tc": 6
-            },
-            {
-              "fr": 1,
-              "fc": 7,
-              "tr": 2,
-              "tc": 7
-            },
-            {
-              "fr": 1,
-              "fc": 7,
-              "tr": 3,
-              "tc": 7
-            }
-          ]
+          }
         },
         "expected_view_of_other": {
           "bd": [
@@ -1237,7 +969,7 @@
             2,
             4
           ],
-          "toMove": "b",
+          "turn": "b",
           "castling": {
             "K": true,
             "Q": true,
@@ -1252,13 +984,16 @@
           "history": [
             "f3"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1
+          },
           "lastMove": {
             "fr": 6,
             "fc": 5,
             "tr": 5,
             "tc": 5
-          },
-          "legalMoves": []
+          }
         },
         "images": [
           {
@@ -1466,7 +1201,7 @@
             2,
             4
           ],
-          "toMove": "b",
+          "turn": "b",
           "castling": {
             "K": true,
             "Q": true,
@@ -1481,134 +1216,16 @@
           "history": [
             "f3"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1
+          },
           "lastMove": {
             "fr": 6,
             "fc": 5,
             "tr": 5,
             "tc": 5
-          },
-          "legalMoves": [
-            {
-              "fr": 0,
-              "fc": 1,
-              "tr": 2,
-              "tc": 0
-            },
-            {
-              "fr": 0,
-              "fc": 1,
-              "tr": 2,
-              "tc": 2
-            },
-            {
-              "fr": 0,
-              "fc": 6,
-              "tr": 2,
-              "tc": 5
-            },
-            {
-              "fr": 0,
-              "fc": 6,
-              "tr": 2,
-              "tc": 7
-            },
-            {
-              "fr": 1,
-              "fc": 0,
-              "tr": 2,
-              "tc": 0
-            },
-            {
-              "fr": 1,
-              "fc": 0,
-              "tr": 3,
-              "tc": 0
-            },
-            {
-              "fr": 1,
-              "fc": 1,
-              "tr": 2,
-              "tc": 1
-            },
-            {
-              "fr": 1,
-              "fc": 1,
-              "tr": 3,
-              "tc": 1
-            },
-            {
-              "fr": 1,
-              "fc": 2,
-              "tr": 2,
-              "tc": 2
-            },
-            {
-              "fr": 1,
-              "fc": 2,
-              "tr": 3,
-              "tc": 2
-            },
-            {
-              "fr": 1,
-              "fc": 3,
-              "tr": 2,
-              "tc": 3
-            },
-            {
-              "fr": 1,
-              "fc": 3,
-              "tr": 3,
-              "tc": 3
-            },
-            {
-              "fr": 1,
-              "fc": 4,
-              "tr": 2,
-              "tc": 4
-            },
-            {
-              "fr": 1,
-              "fc": 4,
-              "tr": 3,
-              "tc": 4
-            },
-            {
-              "fr": 1,
-              "fc": 5,
-              "tr": 2,
-              "tc": 5
-            },
-            {
-              "fr": 1,
-              "fc": 5,
-              "tr": 3,
-              "tc": 5
-            },
-            {
-              "fr": 1,
-              "fc": 6,
-              "tr": 2,
-              "tc": 6
-            },
-            {
-              "fr": 1,
-              "fc": 6,
-              "tr": 3,
-              "tc": 6
-            },
-            {
-              "fr": 1,
-              "fc": 7,
-              "tr": 2,
-              "tc": 7
-            },
-            {
-              "fr": 1,
-              "fc": 7,
-              "tr": 3,
-              "tc": 7
-            }
-          ]
+          }
         },
         "view_of_other": {
           "bd": [
@@ -1677,7 +1294,7 @@
             2,
             4
           ],
-          "toMove": "b",
+          "turn": "b",
           "castling": {
             "K": true,
             "Q": true,
@@ -1692,13 +1309,16 @@
           "history": [
             "f3"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1
+          },
           "lastMove": {
             "fr": 6,
             "fc": 5,
             "tr": 5,
             "tc": 5
-          },
-          "legalMoves": []
+          }
         },
         "player_id": "u2",
         "other_player_id": null,
@@ -1873,7 +1493,7 @@
             2,
             4
           ],
-          "toMove": "w",
+          "turn": "w",
           "castling": {
             "K": true,
             "Q": true,
@@ -1889,128 +1509,17 @@
             "f3",
             "g6"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1,
+            "2364049042.3492633321": 1
+          },
           "lastMove": {
             "fr": 1,
             "fc": 6,
             "tr": 2,
             "tc": 6
-          },
-          "legalMoves": [
-            {
-              "fr": 5,
-              "fc": 5,
-              "tr": 4,
-              "tc": 5
-            },
-            {
-              "fr": 6,
-              "fc": 0,
-              "tr": 5,
-              "tc": 0
-            },
-            {
-              "fr": 6,
-              "fc": 0,
-              "tr": 4,
-              "tc": 0
-            },
-            {
-              "fr": 6,
-              "fc": 1,
-              "tr": 5,
-              "tc": 1
-            },
-            {
-              "fr": 6,
-              "fc": 1,
-              "tr": 4,
-              "tc": 1
-            },
-            {
-              "fr": 6,
-              "fc": 2,
-              "tr": 5,
-              "tc": 2
-            },
-            {
-              "fr": 6,
-              "fc": 2,
-              "tr": 4,
-              "tc": 2
-            },
-            {
-              "fr": 6,
-              "fc": 3,
-              "tr": 5,
-              "tc": 3
-            },
-            {
-              "fr": 6,
-              "fc": 3,
-              "tr": 4,
-              "tc": 3
-            },
-            {
-              "fr": 6,
-              "fc": 4,
-              "tr": 5,
-              "tc": 4
-            },
-            {
-              "fr": 6,
-              "fc": 4,
-              "tr": 4,
-              "tc": 4
-            },
-            {
-              "fr": 6,
-              "fc": 6,
-              "tr": 5,
-              "tc": 6
-            },
-            {
-              "fr": 6,
-              "fc": 6,
-              "tr": 4,
-              "tc": 6
-            },
-            {
-              "fr": 6,
-              "fc": 7,
-              "tr": 5,
-              "tc": 7
-            },
-            {
-              "fr": 6,
-              "fc": 7,
-              "tr": 4,
-              "tc": 7
-            },
-            {
-              "fr": 7,
-              "fc": 1,
-              "tr": 5,
-              "tc": 0
-            },
-            {
-              "fr": 7,
-              "fc": 1,
-              "tr": 5,
-              "tc": 2
-            },
-            {
-              "fr": 7,
-              "fc": 4,
-              "tr": 6,
-              "tc": 5
-            },
-            {
-              "fr": 7,
-              "fc": 6,
-              "tr": 5,
-              "tc": 7
-            }
-          ]
+          }
         },
         "expected_view_of_other": {
           "bd": [
@@ -2079,7 +1588,7 @@
             2,
             4
           ],
-          "toMove": "w",
+          "turn": "w",
           "castling": {
             "K": true,
             "Q": true,
@@ -2095,13 +1604,17 @@
             "f3",
             "g6"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1,
+            "2364049042.3492633321": 1
+          },
           "lastMove": {
             "fr": 1,
             "fc": 6,
             "tr": 2,
             "tc": 6
-          },
-          "legalMoves": []
+          }
         },
         "images": [
           {
@@ -2461,7 +1974,7 @@
             0,
             0
           ],
-          "toMove": "b",
+          "turn": "b",
           "castling": {
             "K": false,
             "Q": false,
@@ -2552,32 +2065,92 @@
             "Kf7",
             "Qe8+"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1,
+            "2364049042.3492633321": 1,
+            "1850906987.226647994": 1,
+            "3846614278.2196696697": 1,
+            "2332200075.2991342286": 1,
+            "2932077370.2475445885": 1,
+            "2364570623.3547365954": 1,
+            "1607715974.2435341877": 1,
+            "3630837889.222250512": 1,
+            "3408075257.4025419334": 1,
+            "550122320.268514453": 1,
+            "134891870.2417394101": 1,
+            "3041752553.3889211728": 1,
+            "3176214288.3540154915": 1,
+            "4046352544.3190709553": 1,
+            "3410784893.489579070": 1,
+            "108801586.1144107331": 1,
+            "3813432450.2590243133": 1,
+            "2760964117.773655296": 1,
+            "1632889248.1593187555": 1,
+            "2158342337.1758291568": 1,
+            "2597871084.2036704119": 1,
+            "3657018451.653151842": 1,
+            "148673594.1910500657": 1,
+            "2310499654.1271125511": 1,
+            "2875114934.3022977457": 1,
+            "195013171.1468856738": 1,
+            "2669728781.3643405054": 1,
+            "317010820.1862432993": 1,
+            "312873973.1527555090": 1,
+            "2952030531.516548262": 1,
+            "1992479302.68281477": 1,
+            "4135044982.670190999": 1,
+            "2674093523.1876632324": 1,
+            "649407397.400069084": 1,
+            "710904626.1050646497": 1,
+            "151820983.2050024594": 1,
+            "2111922558.2433496813": 1,
+            "1865181531.2695322334": 1,
+            "2227698453.2363218530": 1,
+            "464958220.3476440369": 1,
+            "2380289858.2009511533": 1,
+            "2888401699.593902806": 1,
+            "4163567430.1567094141": 1,
+            "779327795.3964026926": 1,
+            "470333219.589349020": 1,
+            "4136600249.3054733096": 1,
+            "62022432.3334009403": 1,
+            "2751636756.1466975833": 1,
+            "3159194165.3760458106": 1,
+            "1058834015.2245164938": 1,
+            "729398910.1381669833": 1,
+            "293347340.1026696465": 1,
+            "894139017.459530674": 1,
+            "3716523314.2801340883": 1,
+            "381107247.2719420624": 1,
+            "3060709741.4049796200": 1,
+            "1405143892.3632019307": 1,
+            "502210137.1644075356": 1,
+            "688234854.2351597681": 1,
+            "3735347361.2340031152": 1,
+            "2596387067.1178516148": 1,
+            "1395946846.894272711": 1,
+            "3245012520.2577458295": 1,
+            "4222850657.1567459428": 1,
+            "101750146.3653091465": 1,
+            "2044250015.1733047610": 1,
+            "3031219508.1912269343": 1,
+            "2752796857.4149544192": 1,
+            "3210158132.903737191": 1,
+            "2992292884.282112961": 1,
+            "1021584573.83869830": 1,
+            "118694952.4182577357": 1,
+            "2190068977.512449162": 1,
+            "2633475014.2678455363": 1,
+            "4248696083.2455192976": 1,
+            "4226322682.4129674667": 1
+          },
           "lastMove": {
             "fr": 4,
             "fc": 0,
             "tr": 0,
             "tc": 4
-          },
-          "legalMoves": [
-            {
-              "fr": 1,
-              "fc": 5,
-              "tr": 0,
-              "tc": 4
-            },
-            {
-              "fr": 1,
-              "fc": 5,
-              "tr": 1,
-              "tc": 6
-            },
-            {
-              "fr": 1,
-              "fc": 5,
-              "tr": 2,
-              "tc": 5
-            }
-          ]
+          }
         },
         "view_of_other": {
           "bd": [
@@ -2646,7 +2219,7 @@
             0,
             0
           ],
-          "toMove": "b",
+          "turn": "b",
           "castling": {
             "K": false,
             "Q": false,
@@ -2737,13 +2310,92 @@
             "Kf7",
             "Qe8+"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1,
+            "2364049042.3492633321": 1,
+            "1850906987.226647994": 1,
+            "3846614278.2196696697": 1,
+            "2332200075.2991342286": 1,
+            "2932077370.2475445885": 1,
+            "2364570623.3547365954": 1,
+            "1607715974.2435341877": 1,
+            "3630837889.222250512": 1,
+            "3408075257.4025419334": 1,
+            "550122320.268514453": 1,
+            "134891870.2417394101": 1,
+            "3041752553.3889211728": 1,
+            "3176214288.3540154915": 1,
+            "4046352544.3190709553": 1,
+            "3410784893.489579070": 1,
+            "108801586.1144107331": 1,
+            "3813432450.2590243133": 1,
+            "2760964117.773655296": 1,
+            "1632889248.1593187555": 1,
+            "2158342337.1758291568": 1,
+            "2597871084.2036704119": 1,
+            "3657018451.653151842": 1,
+            "148673594.1910500657": 1,
+            "2310499654.1271125511": 1,
+            "2875114934.3022977457": 1,
+            "195013171.1468856738": 1,
+            "2669728781.3643405054": 1,
+            "317010820.1862432993": 1,
+            "312873973.1527555090": 1,
+            "2952030531.516548262": 1,
+            "1992479302.68281477": 1,
+            "4135044982.670190999": 1,
+            "2674093523.1876632324": 1,
+            "649407397.400069084": 1,
+            "710904626.1050646497": 1,
+            "151820983.2050024594": 1,
+            "2111922558.2433496813": 1,
+            "1865181531.2695322334": 1,
+            "2227698453.2363218530": 1,
+            "464958220.3476440369": 1,
+            "2380289858.2009511533": 1,
+            "2888401699.593902806": 1,
+            "4163567430.1567094141": 1,
+            "779327795.3964026926": 1,
+            "470333219.589349020": 1,
+            "4136600249.3054733096": 1,
+            "62022432.3334009403": 1,
+            "2751636756.1466975833": 1,
+            "3159194165.3760458106": 1,
+            "1058834015.2245164938": 1,
+            "729398910.1381669833": 1,
+            "293347340.1026696465": 1,
+            "894139017.459530674": 1,
+            "3716523314.2801340883": 1,
+            "381107247.2719420624": 1,
+            "3060709741.4049796200": 1,
+            "1405143892.3632019307": 1,
+            "502210137.1644075356": 1,
+            "688234854.2351597681": 1,
+            "3735347361.2340031152": 1,
+            "2596387067.1178516148": 1,
+            "1395946846.894272711": 1,
+            "3245012520.2577458295": 1,
+            "4222850657.1567459428": 1,
+            "101750146.3653091465": 1,
+            "2044250015.1733047610": 1,
+            "3031219508.1912269343": 1,
+            "2752796857.4149544192": 1,
+            "3210158132.903737191": 1,
+            "2992292884.282112961": 1,
+            "1021584573.83869830": 1,
+            "118694952.4182577357": 1,
+            "2190068977.512449162": 1,
+            "2633475014.2678455363": 1,
+            "4248696083.2455192976": 1,
+            "4226322682.4129674667": 1
+          },
           "lastMove": {
             "fr": 4,
             "fc": 0,
             "tr": 0,
             "tc": 4
-          },
-          "legalMoves": []
+          }
         },
         "player_id": "u2",
         "other_player_id": null,
@@ -3068,7 +2720,7 @@
             0,
             0
           ],
-          "toMove": "w",
+          "turn": "w",
           "castling": {
             "K": false,
             "Q": false,
@@ -3160,13 +2812,93 @@
             "Qe8+",
             "Kxe8"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1,
+            "2364049042.3492633321": 1,
+            "1850906987.226647994": 1,
+            "3846614278.2196696697": 1,
+            "2332200075.2991342286": 1,
+            "2932077370.2475445885": 1,
+            "2364570623.3547365954": 1,
+            "1607715974.2435341877": 1,
+            "3630837889.222250512": 1,
+            "3408075257.4025419334": 1,
+            "550122320.268514453": 1,
+            "134891870.2417394101": 1,
+            "3041752553.3889211728": 1,
+            "3176214288.3540154915": 1,
+            "4046352544.3190709553": 1,
+            "3410784893.489579070": 1,
+            "108801586.1144107331": 1,
+            "3813432450.2590243133": 1,
+            "2760964117.773655296": 1,
+            "1632889248.1593187555": 1,
+            "2158342337.1758291568": 1,
+            "2597871084.2036704119": 1,
+            "3657018451.653151842": 1,
+            "148673594.1910500657": 1,
+            "2310499654.1271125511": 1,
+            "2875114934.3022977457": 1,
+            "195013171.1468856738": 1,
+            "2669728781.3643405054": 1,
+            "317010820.1862432993": 1,
+            "312873973.1527555090": 1,
+            "2952030531.516548262": 1,
+            "1992479302.68281477": 1,
+            "4135044982.670190999": 1,
+            "2674093523.1876632324": 1,
+            "649407397.400069084": 1,
+            "710904626.1050646497": 1,
+            "151820983.2050024594": 1,
+            "2111922558.2433496813": 1,
+            "1865181531.2695322334": 1,
+            "2227698453.2363218530": 1,
+            "464958220.3476440369": 1,
+            "2380289858.2009511533": 1,
+            "2888401699.593902806": 1,
+            "4163567430.1567094141": 1,
+            "779327795.3964026926": 1,
+            "470333219.589349020": 1,
+            "4136600249.3054733096": 1,
+            "62022432.3334009403": 1,
+            "2751636756.1466975833": 1,
+            "3159194165.3760458106": 1,
+            "1058834015.2245164938": 1,
+            "729398910.1381669833": 1,
+            "293347340.1026696465": 1,
+            "894139017.459530674": 1,
+            "3716523314.2801340883": 1,
+            "381107247.2719420624": 1,
+            "3060709741.4049796200": 1,
+            "1405143892.3632019307": 1,
+            "502210137.1644075356": 1,
+            "688234854.2351597681": 1,
+            "3735347361.2340031152": 1,
+            "2596387067.1178516148": 1,
+            "1395946846.894272711": 1,
+            "3245012520.2577458295": 1,
+            "4222850657.1567459428": 1,
+            "101750146.3653091465": 1,
+            "2044250015.1733047610": 1,
+            "3031219508.1912269343": 1,
+            "2752796857.4149544192": 1,
+            "3210158132.903737191": 1,
+            "2992292884.282112961": 1,
+            "1021584573.83869830": 1,
+            "118694952.4182577357": 1,
+            "2190068977.512449162": 1,
+            "2633475014.2678455363": 1,
+            "4248696083.2455192976": 1,
+            "4226322682.4129674667": 1,
+            "1030113072.1913604543": 1
+          },
           "lastMove": {
             "fr": 1,
             "fc": 5,
             "tr": 0,
             "tc": 4
-          },
-          "legalMoves": []
+          }
         },
         "expected_view_of_other": {
           "bd": [
@@ -3235,7 +2967,7 @@
             0,
             0
           ],
-          "toMove": "w",
+          "turn": "w",
           "castling": {
             "K": false,
             "Q": false,
@@ -3327,13 +3059,93 @@
             "Qe8+",
             "Kxe8"
           ],
+          "rep": {
+            "811001474.1834348009": 1,
+            "2697430043.4170113274": 1,
+            "2364049042.3492633321": 1,
+            "1850906987.226647994": 1,
+            "3846614278.2196696697": 1,
+            "2332200075.2991342286": 1,
+            "2932077370.2475445885": 1,
+            "2364570623.3547365954": 1,
+            "1607715974.2435341877": 1,
+            "3630837889.222250512": 1,
+            "3408075257.4025419334": 1,
+            "550122320.268514453": 1,
+            "134891870.2417394101": 1,
+            "3041752553.3889211728": 1,
+            "3176214288.3540154915": 1,
+            "4046352544.3190709553": 1,
+            "3410784893.489579070": 1,
+            "108801586.1144107331": 1,
+            "3813432450.2590243133": 1,
+            "2760964117.773655296": 1,
+            "1632889248.1593187555": 1,
+            "2158342337.1758291568": 1,
+            "2597871084.2036704119": 1,
+            "3657018451.653151842": 1,
+            "148673594.1910500657": 1,
+            "2310499654.1271125511": 1,
+            "2875114934.3022977457": 1,
+            "195013171.1468856738": 1,
+            "2669728781.3643405054": 1,
+            "317010820.1862432993": 1,
+            "312873973.1527555090": 1,
+            "2952030531.516548262": 1,
+            "1992479302.68281477": 1,
+            "4135044982.670190999": 1,
+            "2674093523.1876632324": 1,
+            "649407397.400069084": 1,
+            "710904626.1050646497": 1,
+            "151820983.2050024594": 1,
+            "2111922558.2433496813": 1,
+            "1865181531.2695322334": 1,
+            "2227698453.2363218530": 1,
+            "464958220.3476440369": 1,
+            "2380289858.2009511533": 1,
+            "2888401699.593902806": 1,
+            "4163567430.1567094141": 1,
+            "779327795.3964026926": 1,
+            "470333219.589349020": 1,
+            "4136600249.3054733096": 1,
+            "62022432.3334009403": 1,
+            "2751636756.1466975833": 1,
+            "3159194165.3760458106": 1,
+            "1058834015.2245164938": 1,
+            "729398910.1381669833": 1,
+            "293347340.1026696465": 1,
+            "894139017.459530674": 1,
+            "3716523314.2801340883": 1,
+            "381107247.2719420624": 1,
+            "3060709741.4049796200": 1,
+            "1405143892.3632019307": 1,
+            "502210137.1644075356": 1,
+            "688234854.2351597681": 1,
+            "3735347361.2340031152": 1,
+            "2596387067.1178516148": 1,
+            "1395946846.894272711": 1,
+            "3245012520.2577458295": 1,
+            "4222850657.1567459428": 1,
+            "101750146.3653091465": 1,
+            "2044250015.1733047610": 1,
+            "3031219508.1912269343": 1,
+            "2752796857.4149544192": 1,
+            "3210158132.903737191": 1,
+            "2992292884.282112961": 1,
+            "1021584573.83869830": 1,
+            "118694952.4182577357": 1,
+            "2190068977.512449162": 1,
+            "2633475014.2678455363": 1,
+            "4248696083.2455192976": 1,
+            "4226322682.4129674667": 1,
+            "1030113072.1913604543": 1
+          },
           "lastMove": {
             "fr": 1,
             "fc": 5,
             "tr": 0,
             "tc": 4
-          },
-          "legalMoves": []
+          }
         },
         "images": [
           {
@@ -4236,6 +4048,6 @@
         "uri": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMgMiA1OCA1OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4Ij48ZyBmaWxsPSIjMTgyMzM3IiBzdHJva2U9IiM3ODhiYTgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTI5IDRoNnY3aDh2NWgtOHY4YzgtOCAxOS00IDE3IDUtMSA2LTcgMTEtOCAxNGw1IDVIMTVsNS01Yy0xLTMtNy04LTgtMTQtMi05IDktMTMgMTctNXYtOGgtOHYtNWg4WiIvPjxyZWN0IHg9IjEyIiB5PSI0NiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEzIiByeD0iNCIvPjwvZz48L3N2Zz4="
       }
     },
-    "ui_code": "const KIND=\"chess\";\nconst SOURCE_STRINGS={\"title\":\"Chess (Declarative)\"};\nconst SOURCE_KEYS={\"Declarative\":\"text_0\",\"Player {n}\":\"text_1\",\"Your turn · {name}\":\"text_2\",\"{name} to play\":\"text_3\",\"Game over\":\"text_4\",\"Winner: {name}\":\"text_5\",\"Your fleet\":\"text_6\",\"Target waters\":\"text_7\",\"Place fleet and start battle\":\"text_8\",\"Places a valid fleet with clear water between ships.\":\"text_9\",\"Continue the capture with the highlighted checker.\":\"text_10\",\"A capture is required.\":\"text_11\",\"Move diagonally; kings move either direction.\":\"text_12\",\"queen\":\"text_13\",\"rook\":\"text_14\",\"bishop\":\"text_15\",\"knight\":\"text_16\",\"Promote at {square} to {piece}\":\"text_17\",\"Eliminate this army\":\"text_18\",\"Pass (no legal move)\":\"text_19\",\"Resign\":\"text_20\",\"Move pawn\":\"text_21\",\"Place wall\":\"text_22\",\"Walls remaining · {counts}\":\"text_23\",\"Top card {card} · suit {suit} · {n} cards to draw\":\"text_24\",\"Play {card} as {suit}\":\"text_25\",\"Play {card}\":\"text_26\",\"Draw a card ({n} left)\":\"text_27\",\"Ask {name} for {rank}\":\"text_28\",\"Draw cards\":\"text_29\",\"Pass\":\"text_30\",\"{name} · books {ranks}\":\"text_31\",\"Collect trick\":\"text_32\",\"Your character: {name}\":\"text_33\",\"Your character is private\":\"text_34\",\"Ask: {question}\":\"text_35\",\"Yes\":\"text_36\",\"No\":\"text_37\",\"{name}: guessed {character} · {result}\":\"text_38\",\"correct\":\"text_39\",\"incorrect\":\"text_40\",\"Are they wearing glasses?\":\"text_41\",\"Are they wearing a hat?\":\"text_42\",\"Do they have facial hair?\":\"text_43\",\"Are their ears showing?\":\"text_44\",\"Do they have blonde hair?\":\"text_45\",\"Do they have brown hair?\":\"text_46\",\"Do they have black hair?\":\"text_47\",\"Do they have red hair?\":\"text_48\",\"Do they have gray hair?\":\"text_49\",\"Do they have long hair?\":\"text_50\",\"Do they have short hair?\":\"text_51\",\"Do they have blue eyes?\":\"text_52\",\"Do they have brown eyes?\":\"text_53\",\"Do they have green eyes?\":\"text_54\",\"Select piece at row {r}, column {c}\":\"text_55\",\"Move to row {r}, column {c}\":\"text_56\",\"{ship} ({length})\":\"text_57\",\"Carrier\":\"text_58\",\"Battleship\":\"text_59\",\"Cruiser\":\"text_60\",\"Submarine\":\"text_61\",\"Destroyer\":\"text_62\",\"Horizontal\":\"text_63\",\"Vertical\":\"text_64\",\"Undo last ship\":\"text_65\",\"Random fleet\":\"text_66\",\"Ships placed: {placed} of 5\":\"text_67\",\"Choose a ship and direction, then tap a highlighted square to place it. Ships cannot touch.\":\"text_68\",\"Place {ship} at row {row}, column {column}\":\"text_69\"};\n// Shared presentation for HTML games converted to the portable declarative UI.\n// Rules and private information remain in each game's existing server module.\nconst gameUI = {\n  reduce(message, localState) {\n    const m = message.type === 'ui_event' ? message.state_changed : message;\n    const s = m.view || m.state || {};\n    const active = m.status === 'ongoing' && !m.replay &&\n      m.acting_for_player_index !== null && m.acting_for_player_index !== undefined;\n    const legal = active;\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const offers = [];\n    const presentationState = {};\n    let selectedMode = 'pawn';\n    let selectedFrom = null;\n    const text = (source, values = {}) => String(m.strings?.[SOURCE_KEYS[source]] ?? source).replace(/\\{(\\w+)\\}/g, (match, key) => values[key] == null ? match : String(values[key]));\n    const playerNames = (m.players || []).map((p, i) => p.name || text('Player {n}', {n:i + 1}));\n    const mySeat = Number.isInteger(m.my_player_index) ? m.my_player_index : 0;\n    const title = m.strings?.title || SOURCE_STRINGS.title || KIND;\n    const setupSeat = s.phase === 'SETUP' && Array.isArray(s.boards)\n      ? s.boards.findIndex(board => !board.ready) : -1;\n    const turnSeat = setupSeat >= 0 ? setupSeat : Number.isInteger(s.turnIdx) ? s.turnIdx :\n      Number.isInteger(s.current) ? s.current : Number.isInteger(s.toMove) ? s.toMove : null;\n    scene.labels.push({id: 'title', text: title, x: 22, y: 16, font_size: 26});\n    if (turnSeat !== null) {\n      scene.labels.push({id: 'status', text: active ? text('Your turn · {name}', {name:playerNames[turnSeat] || text('Player {n}', {n:turnSeat + 1})}) :\n        (m.status === 'over' ? text('Game over') : text('{name} to play', {name:playerNames[turnSeat] || text('Player {n}', {n:turnSeat + 1})})),\n        x: 22, y: 52, font_size: 17});\n    }\n    if (m.status === 'over' && Number.isInteger(s.winner)) {\n      scene.labels.push({id: 'winner', text: text('Winner: {name}', {name:playerNames[s.winner] || text('Player {n}', {n:s.winner + 1})}),\n        x: 22, y: 78, font_size: 16});\n    }\n    const intent = (move, label, surface, position, presentation, aria_label) => {\n      if (!active) return null;\n      const id = `intent_${offers.length}`;\n      offers.push(move);\n      if (presentation === 'piece' || presentation?.startsWith('person_')) {\n        scene.pieces.push({id, type: presentation === 'piece' ? 'card' : presentation, board: surface, position, text: label,\n          actions: ['tap'], ...(aria_label ? {aria_label} : {})});\n      } else if (presentation === 'target') {\n        const destination = move.to || (Number.isInteger(move.tr) ? {r:move.tr,c:move.tc} : null);\n        scene.targets.push({id, board: surface, position, label: label || '•', ...(destination ? {aria_label:text('Move to row {r}, column {c}', {r:destination.r+1,c:destination.c+1})} : {})});\n      } else {\n        scene.controls.push({id, kind: 'button', label});\n      }\n      return id;\n    };\n    const staticPiece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push(Object.assign({id, type, board, position, actions: []}, extra));\n    const label = (id, text, x, y, size = 14) =>\n      scene.labels.push({id, text: String(text), x, y, font_size: size});\n    const cardText = card => String(card || '').replace(/S$/, '♠').replace(/H$/, '♥')\n      .replace(/D$/, '♦').replace(/C$/, '♣');\n    const cardPos = index => ({x: 34 + (index % 8) * 66, y: 120 + Math.floor(index / 8) * 92});\n    const eventId = message.type === 'ui_event' && message.event?.type === 'tap' ? String(message.event.id || '') : '';\n    const intentMatch = /^intent_(\\d+)$/.exec(eventId);\n    const battleshipFleet = [\n      {key:'carrier',name:'Carrier',size:5}, {key:'battleship',name:'Battleship',size:4},\n      {key:'cruiser',name:'Cruiser',size:3}, {key:'submarine',name:'Submarine',size:3},\n      {key:'destroyer',name:'Destroyer',size:2}\n    ];\n    const fleetSetup = KIND === 'battleship' && s.phase === 'SETUP';\n    const retainedFleet = fleetSetup && localState?.move_count === m.move_count &&\n      localState?.viewer === mySeat && localState?.phase === 'SETUP' && Array.isArray(localState.fleetDraft)\n      ? localState.fleetDraft : [];\n    let fleetDraft = [];\n    for (const placement of retainedFleet) {\n      const ship = battleshipFleet.find(item => item.key === placement?.key);\n      if (!ship || fleetDraft.some(item => item.key === ship.key) ||\n          !Array.isArray(placement.cells) || placement.cells.length !== ship.size ||\n          !placement.cells.every(cell => Array.isArray(cell) && cell.length === 2 &&\n            Number.isInteger(cell[0]) && Number.isInteger(cell[1]) &&\n            cell[0] >= 0 && cell[0] < 10 && cell[1] >= 0 && cell[1] < 10)) continue;\n      fleetDraft.push({key:ship.key,cells:placement.cells.map(cell => [cell[0],cell[1]])});\n    }\n    let placedFleetKeys = new Set(fleetDraft.map(placement => placement.key));\n    let availableFleet = battleshipFleet.filter(ship => !placedFleetKeys.has(ship.key));\n    let selectedShip = availableFleet.some(ship => ship.key === localState?.selectedShip)\n      ? localState.selectedShip : availableFleet[0]?.key || null;\n    let fleetOrientation = localState?.move_count === m.move_count && localState?.viewer === mySeat &&\n      localState?.phase === 'SETUP' && localState?.orientation === 'vertical' ? 'vertical' : 'horizontal';\n    let placementMove = null;\n    const setupTap = message.type === 'ui_event' && active && fleetSetup && message.event?.type === 'tap';\n    if (setupTap) {\n      const selected = /^fleet_ship_(carrier|battleship|cruiser|submarine|destroyer)$/.exec(eventId);\n      if (selected && availableFleet.some(ship => ship.key === selected[1])) selectedShip = selected[1];\n      if (eventId === 'fleet_direction_horizontal') fleetOrientation = 'horizontal';\n      if (eventId === 'fleet_direction_vertical') fleetOrientation = 'vertical';\n      if (eventId === 'fleet_undo' && fleetDraft.length) {\n        const removed = fleetDraft.pop();\n        selectedShip = removed.key;\n      }\n      const cellTarget = /^fleet_place_(\\d+)_(\\d+)$/.exec(eventId);\n      const ship = battleshipFleet.find(item => item.key === selectedShip);\n      if (cellTarget && ship && !placedFleetKeys.has(ship.key)) {\n        const row = Number(cellTarget[1]), column = Number(cellTarget[2]);\n        const cells = Array.from({length:ship.size}, (_,index) => fleetOrientation === 'horizontal'\n          ? [column + index,row] : [column,row + index]);\n        const occupied = new Set(fleetDraft.flatMap(item => item.cells.map(cell => `${cell[0]},${cell[1]}`)));\n        const fits = cells.every(([x,y]) => x >= 0 && x < 10 && y >= 0 && y < 10 && !occupied.has(`${x},${y}`) &&\n          !Array.from({length:3}, (_,dy) => dy - 1).some(dy =>\n            Array.from({length:3}, (_,dx) => dx - 1).some(dx => occupied.has(`${x+dx},${y+dy}`))));\n        if (fits) {\n          fleetDraft.push({key:ship.key,cells});\n          const nextShip = battleshipFleet.find(item => !fleetDraft.some(placement => placement.key === item.key));\n          selectedShip = nextShip?.key || null;\n          if (fleetDraft.length === battleshipFleet.length) {\n            placementMove = {type:'place',ships:battleshipFleet.map(item => ({\n              name:item.name,cells:fleetDraft.find(placement => placement.key === item.key).cells\n            }))};\n          }\n        }\n      }\n      placedFleetKeys = new Set(fleetDraft.map(placement => placement.key));\n      availableFleet = battleshipFleet.filter(item => !placedFleetKeys.has(item.key));\n      if (!availableFleet.some(item => item.key === selectedShip)) selectedShip = availableFleet[0]?.key || null;\n    }\n    const selectFrom = (moves, from, position) => {\n      const origins = new Map(moves.map(move => {const cell=from(move);return [`${cell.r}_${cell.c}`,cell];}));\n      const requested = /^select_(\\d+_\\d+)$/.exec(eventId)?.[1];\n      const retained = localState?.move_count === m.move_count && localState?.viewer === mySeat ? localState.selectedFrom : null;\n      selectedFrom = origins.has(requested) ? requested : origins.has(retained) ? retained : null;\n      for (const [key, cell] of origins) scene.targets.push({id:`select_${key}`,board:'main',position:position(cell),label:key===selectedFrom?'◉':'◇',aria_label:text('Select piece at row {r}, column {c}', {r:cell.r+1,c:cell.c+1})});\n      return moves.filter(move => {const cell=from(move);return `${cell.r}_${cell.c}`===selectedFrom;});\n    };\n\n    if (KIND === 'battleship') {\n      const left = {x: 20, y: 120}, right = {x: 435, y: 120};\n      scene.labels.push({id: 'own-title', text: text('Your fleet'), x: left.x, y: 84, font_size: 18});\n      scene.labels.push({id: 'target-title', text: text('Target waters'), x: right.x, y: 84, font_size: 18});\n      const me = mySeat, opponent = 1 - me;\n      const ownShips = (s.boards && s.boards[me] && s.boards[me].ships) || [];\n      const ownCells = new Set();\n      for (const ship of ownShips) for (const c of ship.cells || []) ownCells.add(`${c[0]},${c[1]}`);\n      for (const ship of fleetDraft) for (const c of ship.cells) ownCells.add(`${c[0]},${c[1]}`);\n      const revealedShips = (s.boards && s.boards[opponent] && s.boards[opponent].ships) || [];\n      const revealedCells = new Set();\n      for (const ship of revealedShips) for (const c of ship.cells || []) revealedCells.add(`${c[0]},${c[1]}`);\n      for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {\n        const pos = {cell: String(r * 10 + c)};\n        const ownAttack = s.attacks && s.attacks[me] ? s.attacks[me][r][c] : 0;\n        const enemyAttack = s.attacks && s.attacks[opponent] ? s.attacks[opponent][r][c] : 0;\n        const ownMark = ownAttack === 2 ? '✹' : ownAttack === 1 ? '·' : ownCells.has(`${c},${r}`) ? '■' : '';\n        const ownType = ownAttack === 2 ? 'mark_hit' : ownAttack === 1 ? 'mark_miss' :\n          ownCells.has(`${c},${r}`) ? 'mark_ship' : 'mark_water';\n        staticPiece(`own_${r}_${c}`, ownType, 'own', pos, {text: ownMark});\n        const revealedShip = revealedCells.has(`${c},${r}`);\n        const targetMark = enemyAttack === 2 ? '✹' : enemyAttack === 1 ? '·' : revealedShip ? '■' : '';\n        if (active && s.phase === 'BATTLE' && enemyAttack === 0) {\n          intent({type: 'fire', x: c, y: r}, '•', 'target', pos, 'target');\n        } else {\n          const targetType = revealedShip ? 'mark_revealed_ship' :\n            enemyAttack === 2 ? 'mark_hit' : enemyAttack === 1 ? 'mark_miss' : 'mark_water';\n          staticPiece(`target_${r}_${c}`, targetType,\n            'target', pos, {text: targetMark});\n        }\n      }\n      if (active && fleetSetup) {\n        for (const ship of availableFleet) {\n          const selectedMark = ship.key === selectedShip ? '▶ ' : '';\n          scene.controls.push({id:`fleet_ship_${ship.key}`,kind:'button',\n            label:selectedMark + text('{ship} ({length})',{ship:text(ship.name),length:ship.size})});\n        }\n        scene.controls.push({id:'fleet_direction_horizontal',kind:'button',\n          label:(fleetOrientation === 'horizontal' ? '✓ ' : '') + text('Horizontal')});\n        scene.controls.push({id:'fleet_direction_vertical',kind:'button',\n          label:(fleetOrientation === 'vertical' ? '✓ ' : '') + text('Vertical')});\n        if (fleetDraft.length) scene.controls.push({id:'fleet_undo',kind:'button',label:text('Undo last ship')});\n        const ship = battleshipFleet.find(item => item.key === selectedShip);\n        if (ship) {\n          for (let row = 0; row < 10; row++) for (let column = 0; column < 10; column++) {\n            const cells = Array.from({length:ship.size}, (_,index) => fleetOrientation === 'horizontal'\n              ? [column + index,row] : [column,row + index]);\n            const occupied = new Set(fleetDraft.flatMap(item => item.cells.map(cell => `${cell[0]},${cell[1]}`)));\n            const fits = cells.every(([x,y]) => x >= 0 && x < 10 && y >= 0 && y < 10 && !occupied.has(`${x},${y}`) &&\n              !Array.from({length:3}, (_,dy) => dy - 1).some(dy =>\n                Array.from({length:3}, (_,dx) => dx - 1).some(dx => occupied.has(`${x+dx},${y+dy}`))));\n            if (!fits) continue;\n            const preview = cells.map(([x,y]) => ({position:{cell:String(y * 10 + x)},color:'#a9b5c4aa'}));\n            scene.targets.push({id:`fleet_place_${row}_${column}`,board:'own',position:{cell:String(row * 10 + column)},\n              label:'•',aria_label:text('Place {ship} at row {row}, column {column}',\n                {ship:text(ship.name),row:row+1,column:column+1}),preview});\n          }\n        }\n        label('setup-progress', text('Ships placed: {placed} of 5',{placed:fleetDraft.length}), 22, 534, 15);\n        label('setup-help', text('Choose a ship and direction, then tap a highlighted square to place it. Ships cannot touch.'), 22, 558, 14);\n        intent({type:'auto_place'}, text('Random fleet'), null, null, 'control');\n      }\n    } else if (KIND === 'checkers') {\n      const board = s.board || [];\n      const moves = legal ? (s.moves || []) : [];\n      const snapshot = board.map(row => row.map(piece => piece ? `${piece.c}:${piece.k ? 1 : 0}` : null));\n      const previousBoard = localState && localState.checkers_board;\n      const previousIds = localState && localState.checkers_ids;\n      let pieceIds = {};\n      if (Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) &&\n          JSON.stringify(previousBoard) === JSON.stringify(snapshot)) {\n        pieceIds = Object.assign({}, previousIds);\n      } else {\n        const last = s.lastMove;\n        const from = last && last.from, to = last && last.to;\n        const inBounds = p => p && Number.isInteger(p.r) && Number.isInteger(p.c) &&\n          p.r >= 0 && p.r < 8 && p.c >= 0 && p.c < 8;\n        const fromKey = inBounds(from) ? `${from.r},${from.c}` : '';\n        const toKey = inBounds(to) ? `${to.r},${to.c}` : '';\n        const adjacentState = Number.isInteger(localState?.move_count) &&\n          Number.isInteger(m.move_count) && localState.move_count + 1 === m.move_count;\n        const canCarry = Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) &&\n          adjacentState && inBounds(from) && inBounds(to) && previousBoard[from.r]?.[from.c] != null &&\n          snapshot[from.r]?.[from.c] === null && snapshot[to.r]?.[to.c] != null && previousIds[fromKey];\n        if (canCarry) {\n          pieceIds = Object.assign({}, previousIds);\n          const movedId = pieceIds[fromKey];\n          delete pieceIds[fromKey];\n          delete pieceIds[toKey];\n          pieceIds[toKey] = movedId;\n        }\n        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {\n          const key = `${r},${c}`;\n          if (snapshot[r]?.[c] == null) delete pieceIds[key];\n          else if (!pieceIds[key]) pieceIds[key] = key.replace(',', '_');\n        }\n      }\n      presentationState.checkers_board = snapshot;\n      presentationState.checkers_ids = pieceIds;\n      board.forEach((row, r) => row.forEach((piece, c) => {\n        if (!piece) return;\n        const owner = piece.c === 0 ? 'p0' : 'p1';\n        staticPiece(`checker_${pieceIds[`${r},${c}`]}`, piece.k ? 'king_' + owner : owner, 'main',\n          {cell: String(r * 8 + c)}, {text: piece.k ? '♛' : ''});\n      }));\n      selectFrom(moves,move=>move.from,cell=>({cell:String(cell.r*8+cell.c)})).forEach(move => intent({from: move.from, to: move.to}, move.cap ? '×' : '•', 'main',\n        {cell: String(move.to.r * 8 + move.to.c)}, 'target'));\n      label('chain', s.chain ? text('Continue the capture with the highlighted checker.') :\n        (moves.some(mv => mv.cap) ? text('A capture is required.') : text('Move diagonally; kings move either direction.')), 22, 670);\n    } else if (KIND === 'chess' || KIND === 'four_player_chess') {\n      const size = KIND === 'chess' ? 8 : 14;\n      const boardId = 'main';\n      const board = KIND === 'chess' ? (s.bd || []) : s.board || {};\n      const symbols = {wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};\n      const fourSymbols = {K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};\n      if (KIND === 'chess') {\n        const pieceNames = {1:'P', 2:'N', 3:'B', 4:'R', 5:'Q', 6:'K'};\n        const snapshot = board.map(piece => Number(piece) || 0);\n        const previousBoard = localState && localState.chess_board;\n        const previousIds = localState && localState.chess_ids;\n        let pieceIds = {};\n        if (Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) &&\n            JSON.stringify(previousBoard) === JSON.stringify(snapshot)) {\n          pieceIds = Object.assign({}, previousIds);\n        } else {\n          const last = s.lastMove;\n          const inBounds = value => Number.isInteger(value) && value >= 0 && value < 8;\n          const valid = last && inBounds(last.fr) && inBounds(last.fc) && inBounds(last.tr) && inBounds(last.tc);\n          const fromIndex = valid ? last.fr * 8 + last.fc : -1;\n          const toIndex = valid ? last.tr * 8 + last.tc : -1;\n          const oldPiece = valid && Array.isArray(previousBoard) ? previousBoard[fromIndex] : 0;\n          const newPiece = valid ? snapshot[toIndex] : 0;\n          const adjacentState = Number.isInteger(localState?.move_count) &&\n            Number.isInteger(m.move_count) && localState.move_count + 1 === m.move_count;\n          const canCarry = adjacentState && valid && Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) && oldPiece &&\n            snapshot[fromIndex] === 0 && newPiece && Math.sign(oldPiece) === Math.sign(newPiece) &&\n            previousIds[String(fromIndex)];\n          if (canCarry) {\n            pieceIds = Object.assign({}, previousIds);\n            const movedId = pieceIds[String(fromIndex)];\n            delete pieceIds[String(fromIndex)];\n            delete pieceIds[String(toIndex)];\n            pieceIds[String(toIndex)] = movedId;\n            if (Math.abs(oldPiece) === 6 && Math.abs(last.fc - last.tc) === 2) {\n              const rookFrom = last.fr * 8 + (last.tc > last.fc ? 7 : 0);\n              const rookTo = last.fr * 8 + (last.tc > last.fc ? 5 : 3);\n              if (previousBoard[rookFrom] === Math.sign(oldPiece) * 4 && snapshot[rookFrom] === 0 &&\n                  snapshot[rookTo] === Math.sign(oldPiece) * 4 && pieceIds[String(rookFrom)]) {\n                pieceIds[String(rookTo)] = pieceIds[String(rookFrom)];\n                delete pieceIds[String(rookFrom)];\n              }\n            }\n          }\n          for (let index = 0; index < 64; index++) {\n            if (!snapshot[index]) delete pieceIds[String(index)];\n            else if (!pieceIds[String(index)]) pieceIds[String(index)] = String(index);\n          }\n        }\n        presentationState.chess_board = snapshot;\n        presentationState.chess_ids = pieceIds;\n        board.forEach((piece, index) => {\n          if (!piece) return;\n          const r = Math.floor(index / 8), c = index % 8;\n          const name = pieceNames[Math.abs(piece)] || 'P';\n          const code = `${piece > 0 ? 'w' : 'b'}${name}`;\n          staticPiece(`chess_${pieceIds[String(index)]}`, piece > 0 ? 'white_piece' : 'black_piece', boardId,\n            {cell: String(index)}, {text: symbols[code] || name});\n        });\n      } else {\n        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {\n          if (KIND === 'four_player_chess' && !((r >= 3 && r <= 10) || (c >= 3 && c <= 10))) continue;\n          const pos = KIND === 'chess' ? {cell: String(r * size + c)} : {x: 21 + c * 42, y: 21 + r * 42};\n          const squareType = (r + c) % 2 ? 'square_dark' : 'square_light';\n          if (KIND === 'four_player_chess') staticPiece(`square_${r}_${c}`, squareType, boardId, pos);\n        }\n        for (const [square, piece] of Object.entries(board)) {\n          const [r, c] = square.split(',').map(Number);\n          if (!Number.isInteger(r) || !Number.isInteger(c)) continue;\n          const type = Number(piece.o) || 0;\n          staticPiece(`piece_${r}_${c}`, `seat_${type}`, boardId, {x: 21 + c * 42, y: 21 + r * 42},\n            {text: fourSymbols[piece.t] || piece.t});\n        }\n      }\n      const legalMoves = legal ? (s.legalMoves || []) : [];\n      const selectedMoves = selectFrom(legalMoves,move=>({r:move.fr,c:move.fc}),cell=>KIND==='chess'?{cell:String(cell.r*size+cell.c)}:{x:21+cell.c*42,y:21+cell.r*42});\n      for (const mv of selectedMoves) {\n        const move = KIND === 'chess'\n          ? {fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc, ...(mv.promo ? {promo: mv.promo} : {})}\n          : {kind: 'move', fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc};\n        const position = KIND === 'chess' ? {cell: String(mv.tr * size + mv.tc)} :\n          {x: 21 + mv.tc * 42, y: 21 + mv.tr * 42};\n        if (KIND === 'chess' && mv.promo) {\n          const files = 'abcdefgh';\n          const promotionNames = {Q: text('queen'), R: text('rook'), B: text('bishop'), N: text('knight')};\n          intent(move, text('Promote at {square} to {piece}', {square:files[mv.tc]+(size-mv.tr),piece:promotionNames[mv.promo]||mv.promo}),\n            null, null, 'control');\n        } else intent(move, '•', boardId, position, 'target');\n      }\n      if (KIND === 'four_player_chess' && active && !(s.legalMoves || []).length && s.winnerTeam === null) {\n        intent({kind: s.inCheck ? 'elim' : 'pass'}, s.inCheck ? text('Eliminate this army') : text('Pass (no legal move)'),\n          null, null, 'control');\n      }\n      if (KIND === 'chess' && s.winner === null && active) {\n        intent({resign: true}, text('Resign'), null, null, 'control');\n      }\n    } else if (KIND === 'quoridor') {\n      const cells = [];\n      for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {\n        const x = 44 + c * 54, y = 112 + r * 54;\n        cells.push({r, c, x, y});\n        staticPiece(`square_${r}_${c}`, 'square', 'main', {x, y}, {text: ''});\n      }\n      (s.walls || []).forEach((w, i) => {\n        if (w.o === 'H') scene.paths.push({id: `wall_${i}`, points: [\n          {x: 44 + w.c * 54, y: 112 + (w.r + 0.5) * 54},\n          {x: 44 + (w.c + 2) * 54, y: 112 + (w.r + 0.5) * 54}], color: '#fbbf24', width: 10});\n        else scene.paths.push({id: `wall_${i}`, points: [\n          {x: 44 + (w.c + 0.5) * 54, y: 112 + w.r * 54},\n          {x: 44 + (w.c + 0.5) * 54, y: 112 + (w.r + 2) * 54}], color: '#fbbf24', width: 10});\n      });\n      for (let seat = 0; seat < (s.pawns || []).length; seat++) {\n        const p = s.pawns[seat];\n        staticPiece(`pawn_${seat}`, seat === 0 ? 'p0' : 'p1', 'main',\n          {x: 44 + p.c * 54, y: 112 + p.r * 54}, {text: seat === 0 ? '1' : '2'});\n      }\n      const mode = eventId === 'mode_wall' ? 'wall' : eventId === 'mode_pawn' ? 'pawn' :\n        localState && localState.move_count === m.move_count && localState.mode === 'wall' ? 'wall' : 'pawn';\n      selectedMode = mode;\n      if (active) {\n        scene.controls.push({id: 'mode_pawn', kind: 'button', label: (mode === 'pawn' ? '✓ ' : '') + text('Move pawn')});\n        scene.controls.push({id: 'mode_wall', kind: 'button', label: (mode === 'wall' ? '✓ ' : '') + text('Place wall')});\n        if (mode === 'pawn') (s.legalMoves || []).forEach(([r, c]) =>\n          intent({type: 'pawn', r, c}, '•', 'main', {x: 44 + c * 54, y: 112 + r * 54}, 'target'));\n        else (s.legalWalls || []).forEach(w => intent({type: 'wall', r: w.r, c: w.c, o: w.o},\n          w.o === 'H' ? '—' : '│', 'main', w.o === 'H'\n            ? {x: 44 + (w.c + 1) * 54, y: 112 + (w.r + 0.5) * 54}\n            : {x: 44 + (w.c + 0.5) * 54, y: 112 + (w.r + 1) * 54}, 'target'));\n      }\n      label('walls-left', text('Walls remaining · {counts}', {counts:s.wallsLeft ? s.wallsLeft.join(' / ') : ''}), 22, 614);\n      if (message.type === 'ui_event' && active && (eventId === 'mode_pawn' || eventId === 'mode_wall')) {\n        selectedMode = eventId === 'mode_wall' ? 'wall' : 'pawn';\n        return {scene, local_state: {mode:selectedMode,move_count:m.move_count,\n          intent_ids:offers.map((move,i)=>({id:`intent_${i}`,move}))}};\n      }\n    } else if (KIND === 'crazy_eights') {\n      staticPiece('stock_pile','stock','table',{x:565,y:57},{count:s.deckCount||0});\n      label('table', text('Top card {card} · suit {suit} · {n} cards to draw', {card:cardText(cardFromNumber(s.top)),suit:SUITS[s.suit]||'',n:s.deckCount||0}), 22, 94, 16);\n      const hand = Array.isArray(s.hand) ? s.hand : [];\n      const playable = new Set(s.playable || []);\n      hand.forEach((card, i) => {\n        const r = card % 13 + 1, labelText = cardText(cardFromNumber(card));\n        if (playable.has(card)) {\n          if (r === 8) {\n            staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: labelText});\n            for (let chosenSuit = 0; chosenSuit < 4; chosenSuit++)\n              intent({card, chosenSuit}, text('Play {card} as {suit}', {card:labelText,suit:SUITS[chosenSuit]}), null, null, 'control');\n          } else intent({card}, text('Play {card}', {card:labelText}), 'table', cardPos(i), 'piece');\n        } else staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: labelText});\n      });\n      if (active) intent('draw', text('Draw a card ({n} left)', {n:s.deckCount||0}), null, null, 'control');\n    } else if (KIND === 'go_fish') {\n      staticPiece('stock_pile','stock','table',{x:565,y:57},{count:s.deckCount||0});\n      const hand = Array.isArray(s.hand) ? s.hand : [];\n      hand.forEach((card, i) => staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: cardText(card)}));\n      const rankSet = [...new Set(hand.map(card => String(card).replace(/[♠♥♦♣]$/, '')))].sort((a, b) => RANKS.indexOf(a) - RANKS.indexOf(b));\n      for (let seat = 0; seat < playerNames.length; seat++) if (active && seat !== mySeat) {\n        for (const rank of rankSet) intent({target: seat, rank}, text('Ask {name} for {rank}', {name:playerNames[seat],rank}), null, null, 'control');\n      }\n      if (active && hand.length === 0) {\n        if (s.deckCount > 0) intent({draw: true}, text('Draw cards'), null, null, 'control');\n        else intent({pass: true}, text('Pass'), null, null, 'control');\n      }\n      (s.books || []).forEach((books, seat) => label(`books_${seat}`, text('{name} · books {ranks}', {name:playerNames[seat]||text('Player {n}', {n:seat+1}),ranks:(books||[]).join(', ')||'—'}),\n        24, 460 + seat * 25, 14));\n    } else if (KIND === 'hearts' || KIND === 'spades') {\n      const isHearts = KIND === 'hearts';\n      const hand = Array.isArray(s.hand) ? s.hand : [];\n      const current = isHearts ? s.cur : s.current;\n      const trick = s.trick || [];\n      const legalCards = isHearts ? new Set(s.legal || []) :\n        (s.pendingWin !== null && s.pendingWin !== undefined ? new Set() : new Set(hand));\n      hand.forEach((card, i) => {\n        const moves = legalCards.has(card) ? [{card}] : [];\n        if (moves.length) intent(moves[0], cardText(card), 'table', cardPos(i), 'piece');\n        else staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: cardText(card)});\n      });\n      trick.forEach((play, i) => staticPiece(`trick_${i}`, 'played', 'table',\n        {x: 300 + (play.player ?? play.seat) * 72, y: 400}, {text: cardText(play.card)}));\n      if (KIND === 'spades' && s.pendingWin !== null && s.pendingWin !== undefined && active)\n        intent({collect: true}, text('Collect trick'), null, null, 'control');\n      const scores = isHearts ? s.taken : s.tricksWon;\n      if (Array.isArray(scores)) scores.forEach((score, seat) =>\n        label(`score_${seat}`, `${playerNames[seat] || text('Player {n}', {n:seat + 1})} · ${score}`, 22 + seat * 170, 92, 14));\n    } else if (KIND === 'guess_who') {\n      const names = CHARACTER_NAMES;\n      const secret = Number.isInteger(s.mySecret) ? text('Your character: {name}', {name:names[s.mySecret]}) : text('Your character is private');\n      label('your-secret', secret, 22, 88, 18);\n      for (let i = 0; i < names.length; i++) {\n        const description = names[i]+': '+QUESTIONS.map((question,q)=>text(question)+' '+text(SOURCE_CHARACTER_ANSWERS[i][q]?'Yes':'No')).join('; ');\n        if (active) intent({kind:'guess',idx:i}, names[i], 'main', {cell:String(i)}, `person_${i}`, description);\n        else staticPiece(`person_${i}`, `person_${i}`, 'main', {cell:String(i)}, {text:names[i],aria_label:description});\n      }\n      const asked = new Set((s.hist || []).filter(item => item.by === mySeat && Number.isInteger(item.q)).map(item => item.q));\n      if (active) QUESTIONS.forEach((question, q) => {\n        if (!asked.has(q)) intent({kind: 'ask', q}, text('Ask: {question}', {question:text(question)}), null, null, 'control');\n      });\n      (s.hist || []).slice(-8).forEach((item, i) => {\n        const who = playerNames[item.by] || text('Player {n}', {n:item.by + 1});\n        const historyText = Number.isInteger(item.q) ? `${who}: ${text(QUESTIONS[item.q])} · ${item.ans ? text('Yes') : text('No')}` :\n          text('{name}: guessed {character} · {result}', {name:who,character:names[item.guess]||'—',result:item.correct?text('correct'):text('incorrect')});\n        label(`history_${i}`, historyText, 22, 520 + i * 18, 13);\n      });\n    }\n\n    const emitted = intentMatch && legal ? offers[Number(intentMatch[1])] : undefined;\n    const nextLocal = Object.assign({intent_ids:offers.map((move,i)=>({id:`intent_${i}`,move})),selectedFrom,move_count:m.move_count,viewer:mySeat},presentationState);\n    if (KIND === 'battleship' && fleetSetup) Object.assign(nextLocal,{\n      phase:'SETUP',fleetDraft,selectedShip,orientation:fleetOrientation\n    });\n    if (message.type === 'ui_event' && active && placementMove)\n      return {scene,local_state:nextLocal,make_move:placementMove};\n    if (message.type === 'ui_event' && active && emitted !== undefined) {\n      if (KIND === 'quoridor') Object.assign(nextLocal,{mode:selectedMode,move_count:m.move_count});\n      return {scene, local_state: nextLocal, make_move: emitted};\n    }\n    if (KIND === 'quoridor') Object.assign(nextLocal,{mode:selectedMode,move_count:m.move_count});\n    return {scene, local_state: nextLocal};\n  }\n};\n\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];\nfunction cardFromNumber(value) {\n  const suit = Math.floor(Number(value) / 13), rank = Number(value) % 13 + 1;\n  return `${RANKS[(rank + 12) % 13]}${SUITS[suit] || ''}`;\n}\nconst QUESTIONS = ['Are they wearing glasses?', 'Are they wearing a hat?', 'Do they have facial hair?',\n  'Are their ears showing?', 'Do they have blonde hair?', 'Do they have brown hair?',\n  'Do they have black hair?', 'Do they have red hair?', 'Do they have gray hair?',\n  'Do they have long hair?', 'Do they have short hair?', 'Do they have blue eyes?',\n  'Do they have brown eyes?', 'Do they have green eyes?'];\nconst CHARACTER_NAMES = ['Ava', 'Ben', 'Cleo', 'Dan', 'Eli', 'Fay', 'Gus', 'Hana', 'Ivan', 'Jade', 'Kai', 'Lena',\n  'Max', 'Nora', 'Omar', 'Pia', 'Quinn', 'Rosa', 'Sam', 'Tara', 'Umar', 'Vera', 'Will', 'Yuki'];\n\n(function installChessPresentation() {\n  const reduce = gameUI.reduce;\n  const destinationId = move => 'chess-drop-' + (move.tr * 8 + move.tc);\n  gameUI.reduce = function (message, localState) {\n    const state = message.type === 'ui_event' ? message.state_changed : message;\n    const view = state.view || state.state;\n    const active = state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null;\n    const legal = active ? view?.legalMoves || [] : [];\n    const event = message.type === 'ui_event' ? message.event : null;\n    let frame = reduce(message, localState);\n    let promotion = active && localState && localState.move_count === state.move_count &&\n      localState.viewer === frame.local_state.viewer ? localState.chessPromotion : null;\n    if (event?.type === 'drop') {\n      const source = frame.scene.pieces.find(piece => piece.id === event.piece_id);\n      const moves = legal.filter(move => source?.position.cell === String(move.fr * 8 + move.fc) &&\n        destinationId(move) === event.target_id);\n      if (moves.length && moves[0].promo) {\n        const {fr, fc} = moves[0];\n        frame = reduce({...message,event:{type:'tap',id:`select_${fr}_${fc}`}},localState);\n        promotion = event.target_id;\n      } else if (moves.length === 1) {\n        const {fr, fc, tr, tc} = moves[0];\n        frame.make_move = {fr,fc,tr,tc};\n        promotion = null;\n      }\n    }\n    const offers = new Map(frame.local_state.intent_ids.map(intent => [intent.id,intent.move]));\n    if (frame.make_move?.resign || (frame.make_move?.promo && destinationId(frame.make_move) !== promotion))\n      delete frame.make_move;\n    frame.scene.controls = frame.scene.controls.filter(control => {\n      const move = offers.get(control.id);\n      return move?.promo && destinationId(move) === promotion;\n    });\n    frame.local_state.chessPromotion = promotion ?? null;\n    const destinations = new Map();\n    const text = (source, values) => String(state.strings?.[SOURCE_KEYS[source]] ?? source)\n      .replace(/\\{(\\w+)\\}/g, (_,key) => String(values[key]));\n    for (const piece of frame.scene.pieces) {\n      if (piece.type !== 'white_piece' && piece.type !== 'black_piece') continue;\n      const value = view?.bd?.[Number(piece.position.cell)];\n      if (!value) continue;\n      piece.asset = (value > 0 ? 'white_' : 'black_') + Math.abs(value);\n      piece.aria_label = piece.text;\n      delete piece.text;\n      const moves = legal.filter(move => piece.position.cell === String(move.fr * 8 + move.fc));\n      if (!moves.length) continue;\n      piece.aria_label = text('Select piece at row {r}, column {c}', {r:moves[0].fr+1,c:moves[0].fc+1});\n      piece.actions = ['move'];\n      piece.move_targets = [...new Set(moves.map(destinationId))];\n      for (const move of moves) destinations.set(destinationId(move), {\n        id:destinationId(move),board:'main',position:{cell:String(move.tr * 8 + move.tc)},\n        label:'•',aria_label:text('Move to row {r}, column {c}',{r:move.tr+1,c:move.tc+1}),\n      });\n    }\n    frame.scene.targets = [...destinations.values()];\n    return frame;\n  };\n  gameUI.getLastMoveAnimations = function (view, scene) {\n    const move = view?.lastMove;\n    if (!move) return [];\n    const {fr, fc, tr, tc} = move;\n    const paths = [];\n    function add(fromRow, fromColumn, toRow, toColumn) {\n      const destination = String(toRow * 8 + toColumn);\n      const piece = scene.pieces.find(item => item.board === 'main' && item.position.cell === destination &&\n        (item.type === 'white_piece' || item.type === 'black_piece'));\n      if (!piece) return;\n      paths.push({piece_id:piece.id, duration_ms:260, path:[\n        {board:'main', position:{cell:String(fromRow * 8 + fromColumn)}},\n        {board:'main', position:{cell:destination}},\n      ]});\n    }\n    add(fr, fc, tr, tc);\n    if (fr === tr && Math.abs(tc - fc) === 2 && Math.abs(view.bd[tr * 8 + tc]) === 6)\n      add(tr, tc > fc ? 7 : 0, tr, tc > fc ? 5 : 3);\n    return paths;\n  };\n})();\n"
+    "ui_code": "const KIND=\"chess\";\nconst SOURCE_STRINGS={\"title\":\"Chess (Declarative)\"};\nconst SOURCE_KEYS={\"Declarative\":\"text_0\",\"Player {n}\":\"text_1\",\"Your turn · {name}\":\"text_2\",\"{name} to play\":\"text_3\",\"Game over\":\"text_4\",\"Winner: {name}\":\"text_5\",\"Your fleet\":\"text_6\",\"Target waters\":\"text_7\",\"Place fleet and start battle\":\"text_8\",\"Places a valid fleet with clear water between ships.\":\"text_9\",\"Continue the capture with the highlighted checker.\":\"text_10\",\"A capture is required.\":\"text_11\",\"Move diagonally; kings move either direction.\":\"text_12\",\"queen\":\"text_13\",\"rook\":\"text_14\",\"bishop\":\"text_15\",\"knight\":\"text_16\",\"Promote at {square} to {piece}\":\"text_17\",\"Eliminate this army\":\"text_18\",\"Pass (no legal move)\":\"text_19\",\"Resign\":\"text_20\",\"Move pawn\":\"text_21\",\"Place wall\":\"text_22\",\"Walls remaining · {counts}\":\"text_23\",\"Top card {card} · suit {suit} · {n} cards to draw\":\"text_24\",\"Play {card} as {suit}\":\"text_25\",\"Play {card}\":\"text_26\",\"Draw a card ({n} left)\":\"text_27\",\"Ask {name} for {rank}\":\"text_28\",\"Draw cards\":\"text_29\",\"Pass\":\"text_30\",\"{name} · books {ranks}\":\"text_31\",\"Collect trick\":\"text_32\",\"Your character: {name}\":\"text_33\",\"Your character is private\":\"text_34\",\"Ask: {question}\":\"text_35\",\"Yes\":\"text_36\",\"No\":\"text_37\",\"{name}: guessed {character} · {result}\":\"text_38\",\"correct\":\"text_39\",\"incorrect\":\"text_40\",\"Are they wearing glasses?\":\"text_41\",\"Are they wearing a hat?\":\"text_42\",\"Do they have facial hair?\":\"text_43\",\"Are their ears showing?\":\"text_44\",\"Do they have blonde hair?\":\"text_45\",\"Do they have brown hair?\":\"text_46\",\"Do they have black hair?\":\"text_47\",\"Do they have red hair?\":\"text_48\",\"Do they have gray hair?\":\"text_49\",\"Do they have long hair?\":\"text_50\",\"Do they have short hair?\":\"text_51\",\"Do they have blue eyes?\":\"text_52\",\"Do they have brown eyes?\":\"text_53\",\"Do they have green eyes?\":\"text_54\",\"Select piece at row {r}, column {c}\":\"text_55\",\"Move to row {r}, column {c}\":\"text_56\",\"{ship} ({length})\":\"text_57\",\"Carrier\":\"text_58\",\"Battleship\":\"text_59\",\"Cruiser\":\"text_60\",\"Submarine\":\"text_61\",\"Destroyer\":\"text_62\",\"Horizontal\":\"text_63\",\"Vertical\":\"text_64\",\"Undo last ship\":\"text_65\",\"Random fleet\":\"text_66\",\"Ships placed: {placed} of 5\":\"text_67\",\"Choose a ship and direction, then tap a highlighted square to place it. Ships cannot touch.\":\"text_68\",\"Place {ship} at row {row}, column {column}\":\"text_69\"};\n// Shared presentation for HTML games converted to the portable declarative UI.\n// Rules and private information remain in each game's existing server module.\nconst gameUI = {\n  reduce(message, localState) {\n    const m = message.type === 'ui_event' ? message.state_changed : message;\n    const s = m.view || m.state || {};\n    const active = m.status === 'ongoing' && !m.replay &&\n      m.acting_for_player_index !== null && m.acting_for_player_index !== undefined;\n    const legal = active;\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const offers = [];\n    const presentationState = {};\n    let selectedMode = 'pawn';\n    let selectedFrom = null;\n    const text = (source, values = {}) => String(m.strings?.[SOURCE_KEYS[source]] ?? source).replace(/\\{(\\w+)\\}/g, (match, key) => values[key] == null ? match : String(values[key]));\n    const playerNames = (m.players || []).map((p, i) => p.name || text('Player {n}', {n:i + 1}));\n    const mySeat = Number.isInteger(m.my_player_index) ? m.my_player_index : 0;\n    const title = m.strings?.title || SOURCE_STRINGS.title || KIND;\n    const setupSeat = s.phase === 'SETUP' && Array.isArray(s.boards)\n      ? s.boards.findIndex(board => !board.ready) : -1;\n    const turnSeat = setupSeat >= 0 ? setupSeat : Number.isInteger(s.turnIdx) ? s.turnIdx :\n      Number.isInteger(s.current) ? s.current : Number.isInteger(s.toMove) ? s.toMove : null;\n    scene.labels.push({id: 'title', text: title, x: 22, y: 16, font_size: 26});\n    if (turnSeat !== null) {\n      scene.labels.push({id: 'status', text: active ? text('Your turn · {name}', {name:playerNames[turnSeat] || text('Player {n}', {n:turnSeat + 1})}) :\n        (m.status === 'over' ? text('Game over') : text('{name} to play', {name:playerNames[turnSeat] || text('Player {n}', {n:turnSeat + 1})})),\n        x: 22, y: 52, font_size: 17});\n    }\n    if (m.status === 'over' && Number.isInteger(s.winner)) {\n      scene.labels.push({id: 'winner', text: text('Winner: {name}', {name:playerNames[s.winner] || text('Player {n}', {n:s.winner + 1})}),\n        x: 22, y: 78, font_size: 16});\n    }\n    const intent = (move, label, surface, position, presentation, aria_label) => {\n      if (!active) return null;\n      const id = `intent_${offers.length}`;\n      offers.push(move);\n      if (presentation === 'piece' || presentation?.startsWith('person_')) {\n        scene.pieces.push({id, type: presentation === 'piece' ? 'card' : presentation, board: surface, position, text: label,\n          actions: ['tap'], ...(aria_label ? {aria_label} : {})});\n      } else if (presentation === 'target') {\n        const destination = move.to || (Number.isInteger(move.tr) ? {r:move.tr,c:move.tc} : null);\n        scene.targets.push({id, board: surface, position, label: label || '•', ...(destination ? {aria_label:text('Move to row {r}, column {c}', {r:destination.r+1,c:destination.c+1})} : {})});\n      } else {\n        scene.controls.push({id, kind: 'button', label});\n      }\n      return id;\n    };\n    const staticPiece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push(Object.assign({id, type, board, position, actions: []}, extra));\n    const label = (id, text, x, y, size = 14) =>\n      scene.labels.push({id, text: String(text), x, y, font_size: size});\n    const cardText = card => String(card || '').replace(/S$/, '♠').replace(/H$/, '♥')\n      .replace(/D$/, '♦').replace(/C$/, '♣');\n    const cardPos = index => ({x: 34 + (index % 8) * 66, y: 120 + Math.floor(index / 8) * 92});\n    const eventId = message.type === 'ui_event' && message.event?.type === 'tap' ? String(message.event.id || '') : '';\n    const intentMatch = /^intent_(\\d+)$/.exec(eventId);\n    const battleshipFleet = [\n      {key:'carrier',name:'Carrier',size:5}, {key:'battleship',name:'Battleship',size:4},\n      {key:'cruiser',name:'Cruiser',size:3}, {key:'submarine',name:'Submarine',size:3},\n      {key:'destroyer',name:'Destroyer',size:2}\n    ];\n    const fleetSetup = KIND === 'battleship' && s.phase === 'SETUP';\n    const retainedFleet = fleetSetup && localState?.move_count === m.move_count &&\n      localState?.viewer === mySeat && localState?.phase === 'SETUP' && Array.isArray(localState.fleetDraft)\n      ? localState.fleetDraft : [];\n    let fleetDraft = [];\n    for (const placement of retainedFleet) {\n      const ship = battleshipFleet.find(item => item.key === placement?.key);\n      if (!ship || fleetDraft.some(item => item.key === ship.key) ||\n          !Array.isArray(placement.cells) || placement.cells.length !== ship.size ||\n          !placement.cells.every(cell => Array.isArray(cell) && cell.length === 2 &&\n            Number.isInteger(cell[0]) && Number.isInteger(cell[1]) &&\n            cell[0] >= 0 && cell[0] < 10 && cell[1] >= 0 && cell[1] < 10)) continue;\n      fleetDraft.push({key:ship.key,cells:placement.cells.map(cell => [cell[0],cell[1]])});\n    }\n    let placedFleetKeys = new Set(fleetDraft.map(placement => placement.key));\n    let availableFleet = battleshipFleet.filter(ship => !placedFleetKeys.has(ship.key));\n    let selectedShip = availableFleet.some(ship => ship.key === localState?.selectedShip)\n      ? localState.selectedShip : availableFleet[0]?.key || null;\n    let fleetOrientation = localState?.move_count === m.move_count && localState?.viewer === mySeat &&\n      localState?.phase === 'SETUP' && localState?.orientation === 'vertical' ? 'vertical' : 'horizontal';\n    let placementMove = null;\n    const setupTap = message.type === 'ui_event' && active && fleetSetup && message.event?.type === 'tap';\n    if (setupTap) {\n      const selected = /^fleet_ship_(carrier|battleship|cruiser|submarine|destroyer)$/.exec(eventId);\n      if (selected && availableFleet.some(ship => ship.key === selected[1])) selectedShip = selected[1];\n      if (eventId === 'fleet_direction_horizontal') fleetOrientation = 'horizontal';\n      if (eventId === 'fleet_direction_vertical') fleetOrientation = 'vertical';\n      if (eventId === 'fleet_undo' && fleetDraft.length) {\n        const removed = fleetDraft.pop();\n        selectedShip = removed.key;\n      }\n      const cellTarget = /^fleet_place_(\\d+)_(\\d+)$/.exec(eventId);\n      const ship = battleshipFleet.find(item => item.key === selectedShip);\n      if (cellTarget && ship && !placedFleetKeys.has(ship.key)) {\n        const row = Number(cellTarget[1]), column = Number(cellTarget[2]);\n        const cells = Array.from({length:ship.size}, (_,index) => fleetOrientation === 'horizontal'\n          ? [column + index,row] : [column,row + index]);\n        const occupied = new Set(fleetDraft.flatMap(item => item.cells.map(cell => `${cell[0]},${cell[1]}`)));\n        const fits = cells.every(([x,y]) => x >= 0 && x < 10 && y >= 0 && y < 10 && !occupied.has(`${x},${y}`) &&\n          !Array.from({length:3}, (_,dy) => dy - 1).some(dy =>\n            Array.from({length:3}, (_,dx) => dx - 1).some(dx => occupied.has(`${x+dx},${y+dy}`))));\n        if (fits) {\n          fleetDraft.push({key:ship.key,cells});\n          const nextShip = battleshipFleet.find(item => !fleetDraft.some(placement => placement.key === item.key));\n          selectedShip = nextShip?.key || null;\n          if (fleetDraft.length === battleshipFleet.length) {\n            placementMove = {type:'place',ships:battleshipFleet.map(item => ({\n              name:item.name,cells:fleetDraft.find(placement => placement.key === item.key).cells\n            }))};\n          }\n        }\n      }\n      placedFleetKeys = new Set(fleetDraft.map(placement => placement.key));\n      availableFleet = battleshipFleet.filter(item => !placedFleetKeys.has(item.key));\n      if (!availableFleet.some(item => item.key === selectedShip)) selectedShip = availableFleet[0]?.key || null;\n    }\n    const selectFrom = (moves, from, position) => {\n      const origins = new Map(moves.map(move => {const cell=from(move);return [`${cell.r}_${cell.c}`,cell];}));\n      const requested = /^select_(\\d+_\\d+)$/.exec(eventId)?.[1];\n      const retained = localState?.move_count === m.move_count && localState?.viewer === mySeat ? localState.selectedFrom : null;\n      selectedFrom = origins.has(requested) ? requested : origins.has(retained) ? retained : null;\n      for (const [key, cell] of origins) scene.targets.push({id:`select_${key}`,board:'main',position:position(cell),label:key===selectedFrom?'◉':'◇',aria_label:text('Select piece at row {r}, column {c}', {r:cell.r+1,c:cell.c+1})});\n      return moves.filter(move => {const cell=from(move);return `${cell.r}_${cell.c}`===selectedFrom;});\n    };\n\n    if (KIND === 'battleship') {\n      const left = {x: 20, y: 120}, right = {x: 435, y: 120};\n      scene.labels.push({id: 'own-title', text: text('Your fleet'), x: left.x, y: 84, font_size: 18});\n      scene.labels.push({id: 'target-title', text: text('Target waters'), x: right.x, y: 84, font_size: 18});\n      const me = mySeat, opponent = 1 - me;\n      const ownShips = (s.boards && s.boards[me] && s.boards[me].ships) || [];\n      const ownCells = new Set();\n      for (const ship of ownShips) for (const c of ship.cells || []) ownCells.add(`${c[0]},${c[1]}`);\n      for (const ship of fleetDraft) for (const c of ship.cells) ownCells.add(`${c[0]},${c[1]}`);\n      const revealedShips = (s.boards && s.boards[opponent] && s.boards[opponent].ships) || [];\n      const revealedCells = new Set();\n      for (const ship of revealedShips) for (const c of ship.cells || []) revealedCells.add(`${c[0]},${c[1]}`);\n      for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {\n        const pos = {cell: String(r * 10 + c)};\n        const ownAttack = s.attacks && s.attacks[me] ? s.attacks[me][r][c] : 0;\n        const enemyAttack = s.attacks && s.attacks[opponent] ? s.attacks[opponent][r][c] : 0;\n        const ownMark = ownAttack === 2 ? '✹' : ownAttack === 1 ? '·' : ownCells.has(`${c},${r}`) ? '■' : '';\n        const ownType = ownAttack === 2 ? 'mark_hit' : ownAttack === 1 ? 'mark_miss' :\n          ownCells.has(`${c},${r}`) ? 'mark_ship' : 'mark_water';\n        staticPiece(`own_${r}_${c}`, ownType, 'own', pos, {text: ownMark});\n        const revealedShip = revealedCells.has(`${c},${r}`);\n        const targetMark = enemyAttack === 2 ? '✹' : enemyAttack === 1 ? '·' : revealedShip ? '■' : '';\n        if (active && s.phase === 'BATTLE' && enemyAttack === 0) {\n          intent({type: 'fire', x: c, y: r}, '•', 'target', pos, 'target');\n        } else {\n          const targetType = revealedShip ? 'mark_revealed_ship' :\n            enemyAttack === 2 ? 'mark_hit' : enemyAttack === 1 ? 'mark_miss' : 'mark_water';\n          staticPiece(`target_${r}_${c}`, targetType,\n            'target', pos, {text: targetMark});\n        }\n      }\n      if (active && fleetSetup) {\n        for (const ship of availableFleet) {\n          const selectedMark = ship.key === selectedShip ? '▶ ' : '';\n          scene.controls.push({id:`fleet_ship_${ship.key}`,kind:'button',\n            label:selectedMark + text('{ship} ({length})',{ship:text(ship.name),length:ship.size})});\n        }\n        scene.controls.push({id:'fleet_direction_horizontal',kind:'button',\n          label:(fleetOrientation === 'horizontal' ? '✓ ' : '') + text('Horizontal')});\n        scene.controls.push({id:'fleet_direction_vertical',kind:'button',\n          label:(fleetOrientation === 'vertical' ? '✓ ' : '') + text('Vertical')});\n        if (fleetDraft.length) scene.controls.push({id:'fleet_undo',kind:'button',label:text('Undo last ship')});\n        const ship = battleshipFleet.find(item => item.key === selectedShip);\n        if (ship) {\n          for (let row = 0; row < 10; row++) for (let column = 0; column < 10; column++) {\n            const cells = Array.from({length:ship.size}, (_,index) => fleetOrientation === 'horizontal'\n              ? [column + index,row] : [column,row + index]);\n            const occupied = new Set(fleetDraft.flatMap(item => item.cells.map(cell => `${cell[0]},${cell[1]}`)));\n            const fits = cells.every(([x,y]) => x >= 0 && x < 10 && y >= 0 && y < 10 && !occupied.has(`${x},${y}`) &&\n              !Array.from({length:3}, (_,dy) => dy - 1).some(dy =>\n                Array.from({length:3}, (_,dx) => dx - 1).some(dx => occupied.has(`${x+dx},${y+dy}`))));\n            if (!fits) continue;\n            const preview = cells.map(([x,y]) => ({position:{cell:String(y * 10 + x)},color:'#a9b5c4aa'}));\n            scene.targets.push({id:`fleet_place_${row}_${column}`,board:'own',position:{cell:String(row * 10 + column)},\n              label:'•',aria_label:text('Place {ship} at row {row}, column {column}',\n                {ship:text(ship.name),row:row+1,column:column+1}),preview});\n          }\n        }\n        label('setup-progress', text('Ships placed: {placed} of 5',{placed:fleetDraft.length}), 22, 534, 15);\n        label('setup-help', text('Choose a ship and direction, then tap a highlighted square to place it. Ships cannot touch.'), 22, 558, 14);\n        intent({type:'auto_place'}, text('Random fleet'), null, null, 'control');\n      }\n    } else if (KIND === 'checkers') {\n      const board = s.board || [];\n      const moves = legal ? (s.moves || []) : [];\n      const snapshot = board.map(row => row.map(piece => piece ? `${piece.c}:${piece.k ? 1 : 0}` : null));\n      const previousBoard = localState && localState.checkers_board;\n      const previousIds = localState && localState.checkers_ids;\n      let pieceIds = {};\n      if (Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) &&\n          JSON.stringify(previousBoard) === JSON.stringify(snapshot)) {\n        pieceIds = Object.assign({}, previousIds);\n      } else {\n        const last = s.lastMove;\n        const from = last && last.from, to = last && last.to;\n        const inBounds = p => p && Number.isInteger(p.r) && Number.isInteger(p.c) &&\n          p.r >= 0 && p.r < 8 && p.c >= 0 && p.c < 8;\n        const fromKey = inBounds(from) ? `${from.r},${from.c}` : '';\n        const toKey = inBounds(to) ? `${to.r},${to.c}` : '';\n        const adjacentState = Number.isInteger(localState?.move_count) &&\n          Number.isInteger(m.move_count) && localState.move_count + 1 === m.move_count;\n        const canCarry = Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) &&\n          adjacentState && inBounds(from) && inBounds(to) && previousBoard[from.r]?.[from.c] != null &&\n          snapshot[from.r]?.[from.c] === null && snapshot[to.r]?.[to.c] != null && previousIds[fromKey];\n        if (canCarry) {\n          pieceIds = Object.assign({}, previousIds);\n          const movedId = pieceIds[fromKey];\n          delete pieceIds[fromKey];\n          delete pieceIds[toKey];\n          pieceIds[toKey] = movedId;\n        }\n        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {\n          const key = `${r},${c}`;\n          if (snapshot[r]?.[c] == null) delete pieceIds[key];\n          else if (!pieceIds[key]) pieceIds[key] = key.replace(',', '_');\n        }\n      }\n      presentationState.checkers_board = snapshot;\n      presentationState.checkers_ids = pieceIds;\n      board.forEach((row, r) => row.forEach((piece, c) => {\n        if (!piece) return;\n        const owner = piece.c === 0 ? 'p0' : 'p1';\n        staticPiece(`checker_${pieceIds[`${r},${c}`]}`, piece.k ? 'king_' + owner : owner, 'main',\n          {cell: String(r * 8 + c)}, {text: piece.k ? '♛' : ''});\n      }));\n      selectFrom(moves,move=>move.from,cell=>({cell:String(cell.r*8+cell.c)})).forEach(move => intent({from: move.from, to: move.to}, move.cap ? '×' : '•', 'main',\n        {cell: String(move.to.r * 8 + move.to.c)}, 'target'));\n      label('chain', s.chain ? text('Continue the capture with the highlighted checker.') :\n        (moves.some(mv => mv.cap) ? text('A capture is required.') : text('Move diagonally; kings move either direction.')), 22, 670);\n    } else if (KIND === 'chess' || KIND === 'four_player_chess') {\n      const size = KIND === 'chess' ? 8 : 14;\n      const boardId = 'main';\n      const board = KIND === 'chess' ? (s.bd || []) : s.board || {};\n      const symbols = {wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};\n      const fourSymbols = {K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙'};\n      if (KIND === 'chess') {\n        const pieceNames = {1:'P', 2:'N', 3:'B', 4:'R', 5:'Q', 6:'K'};\n        const snapshot = board.map(piece => Number(piece) || 0);\n        const previousBoard = localState && localState.chess_board;\n        const previousIds = localState && localState.chess_ids;\n        let pieceIds = {};\n        if (Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) &&\n            JSON.stringify(previousBoard) === JSON.stringify(snapshot)) {\n          pieceIds = Object.assign({}, previousIds);\n        } else {\n          const last = s.lastMove;\n          const inBounds = value => Number.isInteger(value) && value >= 0 && value < 8;\n          const valid = last && inBounds(last.fr) && inBounds(last.fc) && inBounds(last.tr) && inBounds(last.tc);\n          const fromIndex = valid ? last.fr * 8 + last.fc : -1;\n          const toIndex = valid ? last.tr * 8 + last.tc : -1;\n          const oldPiece = valid && Array.isArray(previousBoard) ? previousBoard[fromIndex] : 0;\n          const newPiece = valid ? snapshot[toIndex] : 0;\n          const adjacentState = Number.isInteger(localState?.move_count) &&\n            Number.isInteger(m.move_count) && localState.move_count + 1 === m.move_count;\n          const canCarry = adjacentState && valid && Array.isArray(previousBoard) && previousIds && typeof previousIds === 'object' && !Array.isArray(previousIds) && oldPiece &&\n            snapshot[fromIndex] === 0 && newPiece && Math.sign(oldPiece) === Math.sign(newPiece) &&\n            previousIds[String(fromIndex)];\n          if (canCarry) {\n            pieceIds = Object.assign({}, previousIds);\n            const movedId = pieceIds[String(fromIndex)];\n            delete pieceIds[String(fromIndex)];\n            delete pieceIds[String(toIndex)];\n            pieceIds[String(toIndex)] = movedId;\n            if (Math.abs(oldPiece) === 6 && Math.abs(last.fc - last.tc) === 2) {\n              const rookFrom = last.fr * 8 + (last.tc > last.fc ? 7 : 0);\n              const rookTo = last.fr * 8 + (last.tc > last.fc ? 5 : 3);\n              if (previousBoard[rookFrom] === Math.sign(oldPiece) * 4 && snapshot[rookFrom] === 0 &&\n                  snapshot[rookTo] === Math.sign(oldPiece) * 4 && pieceIds[String(rookFrom)]) {\n                pieceIds[String(rookTo)] = pieceIds[String(rookFrom)];\n                delete pieceIds[String(rookFrom)];\n              }\n            }\n          }\n          for (let index = 0; index < 64; index++) {\n            if (!snapshot[index]) delete pieceIds[String(index)];\n            else if (!pieceIds[String(index)]) pieceIds[String(index)] = String(index);\n          }\n        }\n        presentationState.chess_board = snapshot;\n        presentationState.chess_ids = pieceIds;\n        board.forEach((piece, index) => {\n          if (!piece) return;\n          const r = Math.floor(index / 8), c = index % 8;\n          const name = pieceNames[Math.abs(piece)] || 'P';\n          const code = `${piece > 0 ? 'w' : 'b'}${name}`;\n          staticPiece(`chess_${pieceIds[String(index)]}`, piece > 0 ? 'white_piece' : 'black_piece', boardId,\n            {cell: String(index)}, {text: symbols[code] || name});\n        });\n      } else {\n        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {\n          if (KIND === 'four_player_chess' && !((r >= 3 && r <= 10) || (c >= 3 && c <= 10))) continue;\n          const pos = KIND === 'chess' ? {cell: String(r * size + c)} : {x: 21 + c * 42, y: 21 + r * 42};\n          const squareType = (r + c) % 2 ? 'square_dark' : 'square_light';\n          if (KIND === 'four_player_chess') staticPiece(`square_${r}_${c}`, squareType, boardId, pos);\n        }\n        for (const [square, piece] of Object.entries(board)) {\n          const [r, c] = square.split(',').map(Number);\n          if (!Number.isInteger(r) || !Number.isInteger(c)) continue;\n          const type = Number(piece.o) || 0;\n          staticPiece(`piece_${r}_${c}`, `seat_${type}`, boardId, {x: 21 + c * 42, y: 21 + r * 42},\n            {text: fourSymbols[piece.t] || piece.t});\n        }\n      }\n      const legalMoves = legal ? (s.legalMoves || []) : [];\n      const selectedMoves = selectFrom(legalMoves,move=>({r:move.fr,c:move.fc}),cell=>KIND==='chess'?{cell:String(cell.r*size+cell.c)}:{x:21+cell.c*42,y:21+cell.r*42});\n      for (const mv of selectedMoves) {\n        const move = KIND === 'chess'\n          ? {fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc, ...(mv.promo ? {promo: mv.promo} : {})}\n          : {kind: 'move', fr: mv.fr, fc: mv.fc, tr: mv.tr, tc: mv.tc};\n        const position = KIND === 'chess' ? {cell: String(mv.tr * size + mv.tc)} :\n          {x: 21 + mv.tc * 42, y: 21 + mv.tr * 42};\n        if (KIND === 'chess' && mv.promo) {\n          const files = 'abcdefgh';\n          const promotionNames = {Q: text('queen'), R: text('rook'), B: text('bishop'), N: text('knight')};\n          intent(move, text('Promote at {square} to {piece}', {square:files[mv.tc]+(size-mv.tr),piece:promotionNames[mv.promo]||mv.promo}),\n            null, null, 'control');\n        } else intent(move, '•', boardId, position, 'target');\n      }\n      if (KIND === 'four_player_chess' && active && !(s.legalMoves || []).length && s.winnerTeam === null) {\n        intent({kind: s.inCheck ? 'elim' : 'pass'}, s.inCheck ? text('Eliminate this army') : text('Pass (no legal move)'),\n          null, null, 'control');\n      }\n      if (KIND === 'chess' && s.winner === null && active) {\n        intent({resign: true}, text('Resign'), null, null, 'control');\n      }\n    } else if (KIND === 'quoridor') {\n      const cells = [];\n      for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {\n        const x = 44 + c * 54, y = 112 + r * 54;\n        cells.push({r, c, x, y});\n        staticPiece(`square_${r}_${c}`, 'square', 'main', {x, y}, {text: ''});\n      }\n      (s.walls || []).forEach((w, i) => {\n        if (w.o === 'H') scene.paths.push({id: `wall_${i}`, points: [\n          {x: 44 + w.c * 54, y: 112 + (w.r + 0.5) * 54},\n          {x: 44 + (w.c + 2) * 54, y: 112 + (w.r + 0.5) * 54}], color: '#fbbf24', width: 10});\n        else scene.paths.push({id: `wall_${i}`, points: [\n          {x: 44 + (w.c + 0.5) * 54, y: 112 + w.r * 54},\n          {x: 44 + (w.c + 0.5) * 54, y: 112 + (w.r + 2) * 54}], color: '#fbbf24', width: 10});\n      });\n      for (let seat = 0; seat < (s.pawns || []).length; seat++) {\n        const p = s.pawns[seat];\n        staticPiece(`pawn_${seat}`, seat === 0 ? 'p0' : 'p1', 'main',\n          {x: 44 + p.c * 54, y: 112 + p.r * 54}, {text: seat === 0 ? '1' : '2'});\n      }\n      const mode = eventId === 'mode_wall' ? 'wall' : eventId === 'mode_pawn' ? 'pawn' :\n        localState && localState.move_count === m.move_count && localState.mode === 'wall' ? 'wall' : 'pawn';\n      selectedMode = mode;\n      if (active) {\n        scene.controls.push({id: 'mode_pawn', kind: 'button', label: (mode === 'pawn' ? '✓ ' : '') + text('Move pawn')});\n        scene.controls.push({id: 'mode_wall', kind: 'button', label: (mode === 'wall' ? '✓ ' : '') + text('Place wall')});\n        if (mode === 'pawn') (s.legalMoves || []).forEach(([r, c]) =>\n          intent({type: 'pawn', r, c}, '•', 'main', {x: 44 + c * 54, y: 112 + r * 54}, 'target'));\n        else (s.legalWalls || []).forEach(w => intent({type: 'wall', r: w.r, c: w.c, o: w.o},\n          w.o === 'H' ? '—' : '│', 'main', w.o === 'H'\n            ? {x: 44 + (w.c + 1) * 54, y: 112 + (w.r + 0.5) * 54}\n            : {x: 44 + (w.c + 0.5) * 54, y: 112 + (w.r + 1) * 54}, 'target'));\n      }\n      label('walls-left', text('Walls remaining · {counts}', {counts:s.wallsLeft ? s.wallsLeft.join(' / ') : ''}), 22, 614);\n      if (message.type === 'ui_event' && active && (eventId === 'mode_pawn' || eventId === 'mode_wall')) {\n        selectedMode = eventId === 'mode_wall' ? 'wall' : 'pawn';\n        return {scene, local_state: {mode:selectedMode,move_count:m.move_count,\n          intent_ids:offers.map((move,i)=>({id:`intent_${i}`,move}))}};\n      }\n    } else if (KIND === 'crazy_eights') {\n      staticPiece('stock_pile','stock','table',{x:565,y:57},{count:s.deckCount||0});\n      label('table', text('Top card {card} · suit {suit} · {n} cards to draw', {card:cardText(cardFromNumber(s.top)),suit:SUITS[s.suit]||'',n:s.deckCount||0}), 22, 94, 16);\n      const hand = Array.isArray(s.hand) ? s.hand : [];\n      const playable = new Set(s.playable || []);\n      hand.forEach((card, i) => {\n        const r = card % 13 + 1, labelText = cardText(cardFromNumber(card));\n        if (playable.has(card)) {\n          if (r === 8) {\n            staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: labelText});\n            for (let chosenSuit = 0; chosenSuit < 4; chosenSuit++)\n              intent({card, chosenSuit}, text('Play {card} as {suit}', {card:labelText,suit:SUITS[chosenSuit]}), null, null, 'control');\n          } else intent({card}, text('Play {card}', {card:labelText}), 'table', cardPos(i), 'piece');\n        } else staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: labelText});\n      });\n      if (active) intent('draw', text('Draw a card ({n} left)', {n:s.deckCount||0}), null, null, 'control');\n    } else if (KIND === 'go_fish') {\n      staticPiece('stock_pile','stock','table',{x:565,y:57},{count:s.deckCount||0});\n      const hand = Array.isArray(s.hand) ? s.hand : [];\n      hand.forEach((card, i) => staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: cardText(card)}));\n      const rankSet = [...new Set(hand.map(card => String(card).replace(/[♠♥♦♣]$/, '')))].sort((a, b) => RANKS.indexOf(a) - RANKS.indexOf(b));\n      for (let seat = 0; seat < playerNames.length; seat++) if (active && seat !== mySeat) {\n        for (const rank of rankSet) intent({target: seat, rank}, text('Ask {name} for {rank}', {name:playerNames[seat],rank}), null, null, 'control');\n      }\n      if (active && hand.length === 0) {\n        if (s.deckCount > 0) intent({draw: true}, text('Draw cards'), null, null, 'control');\n        else intent({pass: true}, text('Pass'), null, null, 'control');\n      }\n      (s.books || []).forEach((books, seat) => label(`books_${seat}`, text('{name} · books {ranks}', {name:playerNames[seat]||text('Player {n}', {n:seat+1}),ranks:(books||[]).join(', ')||'—'}),\n        24, 460 + seat * 25, 14));\n    } else if (KIND === 'hearts' || KIND === 'spades') {\n      const isHearts = KIND === 'hearts';\n      const hand = Array.isArray(s.hand) ? s.hand : [];\n      const current = isHearts ? s.cur : s.current;\n      const trick = s.trick || [];\n      const legalCards = isHearts ? new Set(s.legal || []) :\n        (s.pendingWin !== null && s.pendingWin !== undefined ? new Set() : new Set(hand));\n      hand.forEach((card, i) => {\n        const moves = legalCards.has(card) ? [{card}] : [];\n        if (moves.length) intent(moves[0], cardText(card), 'table', cardPos(i), 'piece');\n        else staticPiece(`hand_${i}`, 'card', 'table', cardPos(i), {text: cardText(card)});\n      });\n      trick.forEach((play, i) => staticPiece(`trick_${i}`, 'played', 'table',\n        {x: 300 + (play.player ?? play.seat) * 72, y: 400}, {text: cardText(play.card)}));\n      if (KIND === 'spades' && s.pendingWin !== null && s.pendingWin !== undefined && active)\n        intent({collect: true}, text('Collect trick'), null, null, 'control');\n      const scores = isHearts ? s.taken : s.tricksWon;\n      if (Array.isArray(scores)) scores.forEach((score, seat) =>\n        label(`score_${seat}`, `${playerNames[seat] || text('Player {n}', {n:seat + 1})} · ${score}`, 22 + seat * 170, 92, 14));\n    } else if (KIND === 'guess_who') {\n      const names = CHARACTER_NAMES;\n      const secret = Number.isInteger(s.mySecret) ? text('Your character: {name}', {name:names[s.mySecret]}) : text('Your character is private');\n      label('your-secret', secret, 22, 88, 18);\n      for (let i = 0; i < names.length; i++) {\n        const description = names[i]+': '+QUESTIONS.map((question,q)=>text(question)+' '+text(SOURCE_CHARACTER_ANSWERS[i][q]?'Yes':'No')).join('; ');\n        if (active) intent({kind:'guess',idx:i}, names[i], 'main', {cell:String(i)}, `person_${i}`, description);\n        else staticPiece(`person_${i}`, `person_${i}`, 'main', {cell:String(i)}, {text:names[i],aria_label:description});\n      }\n      const asked = new Set((s.hist || []).filter(item => item.by === mySeat && Number.isInteger(item.q)).map(item => item.q));\n      if (active) QUESTIONS.forEach((question, q) => {\n        if (!asked.has(q)) intent({kind: 'ask', q}, text('Ask: {question}', {question:text(question)}), null, null, 'control');\n      });\n      (s.hist || []).slice(-8).forEach((item, i) => {\n        const who = playerNames[item.by] || text('Player {n}', {n:item.by + 1});\n        const historyText = Number.isInteger(item.q) ? `${who}: ${text(QUESTIONS[item.q])} · ${item.ans ? text('Yes') : text('No')}` :\n          text('{name}: guessed {character} · {result}', {name:who,character:names[item.guess]||'—',result:item.correct?text('correct'):text('incorrect')});\n        label(`history_${i}`, historyText, 22, 520 + i * 18, 13);\n      });\n    }\n\n    const emitted = intentMatch && legal ? offers[Number(intentMatch[1])] : undefined;\n    const nextLocal = Object.assign({intent_ids:offers.map((move,i)=>({id:`intent_${i}`,move})),selectedFrom,move_count:m.move_count,viewer:mySeat},presentationState);\n    if (KIND === 'battleship' && fleetSetup) Object.assign(nextLocal,{\n      phase:'SETUP',fleetDraft,selectedShip,orientation:fleetOrientation\n    });\n    if (message.type === 'ui_event' && active && placementMove)\n      return {scene,local_state:nextLocal,make_move:placementMove};\n    if (message.type === 'ui_event' && active && emitted !== undefined) {\n      if (KIND === 'quoridor') Object.assign(nextLocal,{mode:selectedMode,move_count:m.move_count});\n      return {scene, local_state: nextLocal, make_move: emitted};\n    }\n    if (KIND === 'quoridor') Object.assign(nextLocal,{mode:selectedMode,move_count:m.move_count});\n    return {scene, local_state: nextLocal};\n  }\n};\n\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];\nfunction cardFromNumber(value) {\n  const suit = Math.floor(Number(value) / 13), rank = Number(value) % 13 + 1;\n  return `${RANKS[(rank + 12) % 13]}${SUITS[suit] || ''}`;\n}\nconst QUESTIONS = ['Are they wearing glasses?', 'Are they wearing a hat?', 'Do they have facial hair?',\n  'Are their ears showing?', 'Do they have blonde hair?', 'Do they have brown hair?',\n  'Do they have black hair?', 'Do they have red hair?', 'Do they have gray hair?',\n  'Do they have long hair?', 'Do they have short hair?', 'Do they have blue eyes?',\n  'Do they have brown eyes?', 'Do they have green eyes?'];\nconst CHARACTER_NAMES = ['Ava', 'Ben', 'Cleo', 'Dan', 'Eli', 'Fay', 'Gus', 'Hana', 'Ivan', 'Jade', 'Kai', 'Lena',\n  'Max', 'Nora', 'Omar', 'Pia', 'Quinn', 'Rosa', 'Sam', 'Tara', 'Umar', 'Vera', 'Will', 'Yuki'];\n\n(function installChessPresentation() {\n  const reduce = gameUI.reduce;\n  const destinationId = move => 'chess-drop-' + (move.tr * 8 + move.tc);\n  gameUI.reduce = function (message, localState) {\n    const state = message.type === 'ui_event' ? message.state_changed : message;\n    const view = state.view || state.state;\n    const active = state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null;\n    const legal = active ? view?.legalMoves || [] : [];\n    const event = message.type === 'ui_event' ? message.event : null;\n    let frame = reduce(message, localState);\n    let promotion = active && localState && localState.move_count === state.move_count &&\n      localState.viewer === frame.local_state.viewer ? localState.chessPromotion : null;\n    if (event?.type === 'drop') {\n      const source = frame.scene.pieces.find(piece => piece.id === event.piece_id);\n      const moves = legal.filter(move => source?.position.cell === String(move.fr * 8 + move.fc) &&\n        destinationId(move) === event.target_id);\n      if (moves.length && moves[0].promo) {\n        const {fr, fc} = moves[0];\n        frame = reduce({...message,event:{type:'tap',id:`select_${fr}_${fc}`}},localState);\n        promotion = event.target_id;\n      } else if (moves.length === 1) {\n        const {fr, fc, tr, tc} = moves[0];\n        frame.make_move = {fr,fc,tr,tc};\n        promotion = null;\n      }\n    }\n    const offers = new Map(frame.local_state.intent_ids.map(intent => [intent.id,intent.move]));\n    if (frame.make_move?.resign || (frame.make_move?.promo && destinationId(frame.make_move) !== promotion))\n      delete frame.make_move;\n    frame.scene.controls = frame.scene.controls.filter(control => {\n      const move = offers.get(control.id);\n      return move?.promo && destinationId(move) === promotion;\n    });\n    frame.local_state.chessPromotion = promotion ?? null;\n    const destinations = new Map();\n    const text = (source, values) => String(state.strings?.[SOURCE_KEYS[source]] ?? source)\n      .replace(/\\{(\\w+)\\}/g, (_,key) => String(values[key]));\n    for (const piece of frame.scene.pieces) {\n      if (piece.type !== 'white_piece' && piece.type !== 'black_piece') continue;\n      const value = view?.bd?.[Number(piece.position.cell)];\n      if (!value) continue;\n      piece.asset = (value > 0 ? 'white_' : 'black_') + Math.abs(value);\n      piece.aria_label = piece.text;\n      delete piece.text;\n      const moves = legal.filter(move => piece.position.cell === String(move.fr * 8 + move.fc));\n      if (!moves.length) continue;\n      piece.aria_label = text('Select piece at row {r}, column {c}', {r:moves[0].fr+1,c:moves[0].fc+1});\n      piece.actions = ['move'];\n      piece.move_targets = [...new Set(moves.map(destinationId))];\n      for (const move of moves) destinations.set(destinationId(move), {\n        id:destinationId(move),board:'main',position:{cell:String(move.tr * 8 + move.tc)},\n        label:'•',aria_label:text('Move to row {r}, column {c}',{r:move.tr+1,c:move.tc+1}),\n      });\n    }\n    frame.scene.targets = [...destinations.values()];\n    return frame;\n  };\n  gameUI.getLastMoveAnimations = function (view, scene) {\n    const move = view?.lastMove;\n    if (!move) return [];\n    const {fr, fc, tr, tc} = move;\n    const paths = [];\n    function add(fromRow, fromColumn, toRow, toColumn) {\n      const destination = String(toRow * 8 + toColumn);\n      const piece = scene.pieces.find(item => item.board === 'main' && item.position.cell === destination &&\n        (item.type === 'white_piece' || item.type === 'black_piece'));\n      if (!piece) return;\n      paths.push({piece_id:piece.id, duration_ms:260, path:[\n        {board:'main', position:{cell:String(fromRow * 8 + fromColumn)}},\n        {board:'main', position:{cell:destination}},\n      ]});\n    }\n    add(fr, fc, tr, tc);\n    if (fr === tr && Math.abs(tc - fc) === 2 && Math.abs(view.bd[tr * 8 + tc]) === 6)\n      add(tr, tc > fc ? 7 : 0, tr, tc > fc ? 5 : 3);\n    return paths;\n  };\n})();\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const VAL=[0,100,320,330,500,900,0];const KNIGHT_OFFS=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];const KING_OFFS=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];const DIAG_DIRS=[[-1,-1],[-1,1],[1,-1],[1,1]];const ORTHO_DIRS=[[-1,0],[1,0],[0,-1],[0,1]];const PROMOS=[5,4,3,2];function initBoard(){const bd=new Array(64).fill(0);const back=[4,2,3,5,6,3,2,4];for(let c=0;c<8;c++){bd[c]=-back[c];bd[8+c]=-1;bd[48+c]=1;bd[56+c]=back[c]}return bd}function posKey(bd,turn,cast,ep){ep=legalEp(bd,turn,cast,ep);let h1=2166136261,h2=4242424242;for(let i=0;i<64;i++){const v=bd[i]+6;h1=Math.imul(h1^v,16777619);h2=Math.imul(h2^v*31+i,2654435761)}let flags=(turn===\"w\"?1:2)+(cast.K?4:0)+(cast.Q?8:0)+(cast.k?16:0)+(cast.q?32:0)+(ep===null?0:(ep+1)*64);h1=Math.imul(h1^flags,16777619);h2=Math.imul(h2^flags,2654435761);return(h1>>>0)+\".\"+(h2>>>0)}function initialState(){const bd=initBoard();const cast={K:true,Q:true,k:true,q:true};return{bd,turn:\"w\",castling:cast,ep:null,half:0,full:1,winner:null,reason:null,history:[],rep:{[posKey(bd,\"w\",cast,null)]:1},lastMove:null}}function findKing(bd,white){const t=white?6:-6;for(let i=0;i<64;i++)if(bd[i]===t)return i;return-1}function attacked(bd,sq,byWhite){const r=sq>>3,c=sq&7;const pr=byWhite?r+1:r-1;if(pr>=0&&pr<8){for(const dc of[-1,1]){const cc=c+dc;if(cc>=0&&cc<8&&bd[pr*8+cc]===(byWhite?1:-1))return true}}const knight=byWhite?2:-2;for(const[dr,dc]of KNIGHT_OFFS){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&bd[rr*8+cc]===knight)return true}const king=byWhite?6:-6;for(const[dr,dc]of KING_OFFS){const rr=r+dr,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&bd[rr*8+cc]===king)return true}const bishop=byWhite?3:-3,rook=byWhite?4:-4,queen=byWhite?5:-5;for(const[dr,dc]of DIAG_DIRS){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const p=bd[rr*8+cc];if(p){if(p===bishop||p===queen)return true;break}rr+=dr;cc+=dc}}for(const[dr,dc]of ORTHO_DIRS){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const p=bd[rr*8+cc];if(p){if(p===rook||p===queen)return true;break}rr+=dr;cc+=dc}}return false}function inCheck(bd,white){const k=findKing(bd,white);return k>=0&&attacked(bd,k,!white)}function pseudo(bd,r,c,cast,ep){const p=bd[r*8+c];if(!p)return[];const white=p>0,ty=Math.abs(p);const M=[];const add=(tr,tc,o)=>{if(tr>=0&&tr<8&&tc>=0&&tc<8){const m={fr:r,fc:c,tr,tc};if(o)for(const k in o)m[k]=o[k];M.push(m)}};if(ty===1){const d=white?-1:1,start=white?6:1,last=white?0:7;if(!bd[(r+d)*8+c]){if(r+d===last){for(const pr of PROMOS)add(r+d,c,{promo:pr})}else{add(r+d,c);if(r===start&&!bd[(r+2*d)*8+c])add(r+2*d,c,{double:true})}}for(const dc of[-1,1]){const tr=r+d,tc=c+dc;if(tr<0||tr>7||tc<0||tc>7)continue;const t=bd[tr*8+tc];if(t&&t>0!==white){if(tr===last){for(const pr of PROMOS)add(tr,tc,{promo:pr})}else add(tr,tc)}if(ep!==null&&ep===tr*8+tc)add(tr,tc,{enPassant:true})}}else if(ty===2||ty===6){const off=ty===2?KNIGHT_OFFS:KING_OFFS;for(const[dr,dc]of off){const tr=r+dr,tc=c+dc;if(tr<0||tr>7||tc<0||tc>7)continue;const t=bd[tr*8+tc];if(!t||t>0!==white)add(tr,tc)}if(ty===6){if(white&&r===7&&c===4){if(cast.K&&!bd[61]&&!bd[62]&&bd[63]===4&&!attacked(bd,60,false)&&!attacked(bd,61,false)&&!attacked(bd,62,false))add(7,6,{castle:\"K\"});if(cast.Q&&!bd[59]&&!bd[58]&&!bd[57]&&bd[56]===4&&!attacked(bd,60,false)&&!attacked(bd,59,false)&&!attacked(bd,58,false))add(7,2,{castle:\"Q\"})}if(!white&&r===0&&c===4){if(cast.k&&!bd[5]&&!bd[6]&&bd[7]===-4&&!attacked(bd,4,true)&&!attacked(bd,5,true)&&!attacked(bd,6,true))add(0,6,{castle:\"K\"});if(cast.q&&!bd[3]&&!bd[2]&&!bd[1]&&bd[0]===-4&&!attacked(bd,4,true)&&!attacked(bd,3,true)&&!attacked(bd,2,true))add(0,2,{castle:\"Q\"})}}}else{const dirs=ty===3?DIAG_DIRS:ty===4?ORTHO_DIRS:KING_OFFS;for(const[dr,dc]of dirs){let tr=r+dr,tc=c+dc;while(tr>=0&&tr<8&&tc>=0&&tc<8){const t=bd[tr*8+tc];if(!t)add(tr,tc);else{if(t>0!==white)add(tr,tc);break}tr+=dr;tc+=dc}}}return M}function applyOnBoard(bd,m){const nb=bd.slice();const from=m.fr*8+m.fc,to=m.tr*8+m.tc;const p=nb[from];nb[from]=0;if(m.enPassant)nb[m.fr*8+m.tc]=0;nb[to]=m.promo?p>0?m.promo:-m.promo:p;if(m.castle){if(m.tr===7){if(m.tc===6){nb[61]=nb[63];nb[63]=0}else{nb[59]=nb[56];nb[56]=0}}else{if(m.tc===6){nb[5]=nb[7];nb[7]=0}else{nb[3]=nb[0];nb[0]=0}}}return nb}function legalAt(state,r,c){const bd=state.bd;const p=bd[r*8+c];if(!p)return[];const white=p>0;const isKing=Math.abs(p)===6;const kingSq=isKing?-1:findKing(bd,white);const nb=bd.slice();const out=[];for(const m of pseudo(bd,r,c,state.castling,state.ep)){const from=m.fr*8+m.fc,to=m.tr*8+m.tc;const captured=nb[to];const epSq=m.enPassant?m.fr*8+m.tc:-1;const epVal=epSq>=0?nb[epSq]:0;let rookFrom=-1,rookTo=-1,rookVal=0;nb[from]=0;if(epSq>=0)nb[epSq]=0;nb[to]=m.promo?white?m.promo:-m.promo:p;if(m.castle){if(m.tr===7){rookFrom=m.tc===6?63:56;rookTo=m.tc===6?61:59}else{rookFrom=m.tc===6?7:0;rookTo=m.tc===6?5:3}rookVal=nb[rookFrom];nb[rookTo]=rookVal;nb[rookFrom]=0}const ksq=isKing?to:kingSq;if(!attacked(nb,ksq,!white))out.push(m);nb[from]=p;nb[to]=captured;if(epSq>=0)nb[epSq]=epVal;if(rookFrom>=0){nb[rookFrom]=rookVal;nb[rookTo]=0}}return out}function allLegal(state,color){const white=color===\"w\";const out=[];for(let i=0;i<64;i++){const p=state.bd[i];if(p&&p>0===white){for(const m of legalAt(state,i>>3,i&7))out.push(m)}}return out}function legalEp(bd,turn,castling,ep){if(ep===null)return null;const white=turn===\"w\",r=(ep>>3)+(white?1:-1),c=ep&7;if(r<0||r>7||bd[ep]||bd[r*8+c]!==(white?-1:1))return null;for(const dc of[-1,1]){const fc=c+dc;if(fc<0||fc>7||bd[r*8+fc]!==(white?1:-1))continue;if(legalAt({bd,castling,ep},r,fc).some(m=>m.enPassant))return ep}return null}function anyLegal(state,color){const white=color===\"w\";for(let i=0;i<64;i++){const p=state.bd[i];if(p&&p>0===white&&legalAt(state,i>>3,i&7).length>0)return true}return false}function sqName(r,c){return\"abcdefgh\"[c]+(8-r)}const TYPE_LETTER=[\"\",\"P\",\"N\",\"B\",\"R\",\"Q\",\"K\"];function toSAN(state,move,checks,mate){if(move.castle)return(move.castle===\"K\"?\"O-O\":\"O-O-O\")+(mate?\"#\":checks?\"+\":\"\");const bd=state.bd,p=bd[move.fr*8+move.fc];const ty=Math.abs(p);const dest=sqName(move.tr,move.tc);const isCap=!!bd[move.tr*8+move.tc]||move.enPassant;let s=\"\";if(ty===1){if(isCap)s+=\"abcdefgh\"[move.fc]+\"x\";s+=dest;if(move.promo)s+=\"=\"+TYPE_LETTER[move.promo]}else{s+=ty===2?\"N\":TYPE_LETTER[ty];const others=[];for(let i=0;i<64;i++){const r=i>>3,c=i&7;if(r===move.fr&&c===move.fc||bd[i]!==p)continue;const ms=pseudo(bd,r,c,state.castling,state.ep);if(ms.some(m=>m.tr===move.tr&&m.tc===move.tc))others.push([r,c])}if(others.length){const sameFile=others.some(([r,c])=>c===move.fc);const sameRank=others.some(([r,c])=>r===move.fr);if(!sameFile)s+=\"abcdefgh\"[move.fc];else if(!sameRank)s+=8-move.fr;else s+=sqName(move.fr,move.fc)}if(isCap)s+=\"x\";s+=dest}if(mate)s+=\"#\";else if(checks)s+=\"+\";return s}function insufficient(bd){const minors=[];for(let i=0;i<64;i++){const p=bd[i];if(!p)continue;const ty=Math.abs(p);if(ty===6)continue;if(ty===1||ty===4||ty===5)return false;minors.push({t:ty,col:((i>>3)+(i&7))%2})}if(minors.length<=1)return true;if(minors.every(p=>p.t===3&&p.col===minors[0].col))return true;return false}function canMate(bd,white){const bishops=[],other=[];let knights=0;for(let i=0;i<64;i++){const p=bd[i],t=Math.abs(p),square=((i>>3)+(i&7))%2;if(!p||t===6)continue;if(p>0!==white){other.push({t,square});continue}if(t===1||t===4||t===5)return true;if(t===2)knights++;else if(t===3)bishops.push(square)}if(knights){if(knights>1||bishops.length)return true;return other.some(p=>p.t!==5)}if(!bishops.length)return false;if(bishops.some(square=>square!==bishops[0]))return true;return other.some(p=>p.t!==3||p.square!==bishops[0])}function doMove(state,move){const bd=state.bd,p=bd[move.fr*8+move.fc];const white=p>0,col=white?\"w\":\"b\";const isCap=!!bd[move.tr*8+move.tc]||move.enPassant;const isPawn=Math.abs(p)===1;const nb=applyOnBoard(bd,move);const cast=Object.assign({},state.castling);if(p===6){cast.K=false;cast.Q=false}if(p===-6){cast.k=false;cast.q=false}if(move.fr===7&&move.fc===0)cast.Q=false;if(move.fr===7&&move.fc===7)cast.K=false;if(move.fr===0&&move.fc===0)cast.q=false;if(move.fr===0&&move.fc===7)cast.k=false;if(move.tr===7&&move.tc===0)cast.Q=false;if(move.tr===7&&move.tc===7)cast.K=false;if(move.tr===0&&move.tc===0)cast.q=false;if(move.tr===0&&move.tc===7)cast.k=false;let ep=null;if(isPawn&&Math.abs(move.tr-move.fr)===2)ep=(move.fr+move.tr)/2*8+move.fc;const half=isPawn||isCap?0:state.half+1;const full=state.full+(white?0:1);const next=white?\"b\":\"w\";const chk=inCheck(nb,!white);const oppStuck=!anyLegal({bd:nb,castling:cast,ep},next);let winner=null,reason=null,isMate=false;if(chk&&oppStuck){winner=white?0:1;reason=\"Checkmate\";isMate=true}else if(!chk&&oppStuck){winner=-1;reason=\"Stalemate\"}else if(half>=100){winner=-1;reason=\"50-move rule\"}else if(insufficient(nb)){winner=-1;reason=\"Insufficient material\"}else if(state.history.length+1>=240){winner=-1;reason=\"Move limit\"}const key=posKey(nb,next,cast,ep);const rep=Object.assign({},state.rep);rep[key]=(rep[key]||0)+1;if(winner===null&&rep[key]>=3){winner=-1;reason=\"Threefold repetition\"}const san=toSAN(state,move,chk,isMate);return{bd:nb,turn:next,castling:cast,ep,half,full,winner,reason,history:state.history.concat([san]),rep,lastMove:{fr:move.fr,fc:move.fc,tr:move.tr,tc:move.tc}}}function payoutsFor(ctx,winnerSeat){const humans=ctx.players.filter(p=>p.kind===\"human\");const out={};for(const h of humans)out[h.id]=0;if(!humans.length||ctx.pot<=0)return out;const winner=winnerSeat>=0?ctx.players[winnerSeat]:null;if(winner&&winner.kind===\"human\"){out[winner.id]=ctx.pot;return out}const share=Math.floor(ctx.pot/humans.length);let rem=ctx.pot-share*humans.length;for(const h of humans){out[h.id]=share+(rem>0?1:0);if(rem>0)rem--}return out}const PROMO_LETTER={Q:5,R:4,B:3,N:2};function cleanMove(m){const out={fr:m.fr,fc:m.fc,tr:m.tr,tc:m.tc};if(m.promo)out.promo=TYPE_LETTER[m.promo];return out}const game={viewFor(state,playerId,ctx){return{bd:state.bd,toMove:state.turn,castling:state.castling,ep:state.ep,half:state.half,full:state.full,winner:state.winner,reason:state.reason,history:state.history,lastMove:state.lastMove}}};;(()=>{const original=game.viewFor;game.viewFor=function(state,playerId,ctx){const view=original.call(this,state,playerId,ctx);const seat=playerId==null?-1:ctx.players.findIndex(p=>p.id===playerId);view.legalMoves=seat>=0&&state.winner===null?allLegal(state,state.turn).map(cleanMove):[];return view}})();{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   }
 }

@@ -44,6 +44,16 @@ optional join/leave handlers. It validates moves, produces state, filters each
 viewer's information, decides whose turn it is, and settles the game. Its
 schemas, tests and deterministic execution requirements still apply.
 
+For public-state games, follow the [shared state contract](server-side-game-api.md#public-rules-state-and-private-projections).
+The reducer receives the full rules state in `view` and `state`. Derive legal
+highlights and orientation using `my_player_index` and the roster inside
+`gameUI.reduce`. Apply the same presentation to nested `ui_event.state_changed`
+and use each historical frame’s own move count for replay data.
+
+After regenerating a reviewed public package whose generator still uses a
+server projection, run `node tools/migrate_public_views.mjs <package.json>`.
+Check player and spectator scenes before submitting the new package.
+
 Return an [outcome](server-side-game-api.md#match-outcomes) from the rules
 when a move ends a match. Portal uses it to display the result beside the board
 and in the match list, including in offline play and when the pot is empty.

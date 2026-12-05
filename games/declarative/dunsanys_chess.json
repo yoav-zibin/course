@@ -212,11 +212,15 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [],
+          "ep": -1,
+          "history": [
+            "-4,-2,-3,-5,-6,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1/1/12/-1"
+          ],
+          "over": false,
+          "quiet": 0,
+          "rights": 12,
           "seat": 1,
           "winners": [],
-          "ep": -1,
           "last": {
             "from": 32,
             "to": 24,
@@ -290,107 +294,15 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [
-            {
-              "from": 1,
-              "promote": 0,
-              "to": 16
-            },
-            {
-              "from": 1,
-              "promote": 0,
-              "to": 18
-            },
-            {
-              "from": 6,
-              "promote": 0,
-              "to": 21
-            },
-            {
-              "from": 6,
-              "promote": 0,
-              "to": 23
-            },
-            {
-              "from": 8,
-              "promote": 0,
-              "to": 16
-            },
-            {
-              "from": 9,
-              "promote": 0,
-              "to": 17
-            },
-            {
-              "from": 9,
-              "promote": 0,
-              "to": 25
-            },
-            {
-              "from": 10,
-              "promote": 0,
-              "to": 18
-            },
-            {
-              "from": 10,
-              "promote": 0,
-              "to": 26
-            },
-            {
-              "from": 11,
-              "promote": 0,
-              "to": 19
-            },
-            {
-              "from": 11,
-              "promote": 0,
-              "to": 27
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 20
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 28
-            },
-            {
-              "from": 13,
-              "promote": 0,
-              "to": 21
-            },
-            {
-              "from": 13,
-              "promote": 0,
-              "to": 29
-            },
-            {
-              "from": 14,
-              "promote": 0,
-              "to": 22
-            },
-            {
-              "from": 14,
-              "promote": 0,
-              "to": 30
-            },
-            {
-              "from": 15,
-              "promote": 0,
-              "to": 23
-            },
-            {
-              "from": 15,
-              "promote": 0,
-              "to": 31
-            }
+          "ep": -1,
+          "history": [
+            "-4,-2,-3,-5,-6,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1/1/12/-1"
           ],
+          "over": false,
+          "quiet": 0,
+          "rights": 12,
           "seat": 1,
           "winners": [],
-          "ep": -1,
           "last": {
             "from": 32,
             "to": 24,
@@ -568,52 +480,15 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [
-            {
-              "from": 32,
-              "promote": 0,
-              "to": 24
-            },
-            {
-              "from": 33,
-              "promote": 0,
-              "to": 25
-            },
-            {
-              "from": 34,
-              "promote": 0,
-              "to": 26
-            },
-            {
-              "from": 35,
-              "promote": 0,
-              "to": 27
-            },
-            {
-              "from": 36,
-              "promote": 0,
-              "to": 28
-            },
-            {
-              "from": 37,
-              "promote": 0,
-              "to": 29
-            },
-            {
-              "from": 38,
-              "promote": 0,
-              "to": 30
-            },
-            {
-              "from": 39,
-              "promote": 0,
-              "to": 31
-            }
+          "ep": -1,
+          "history": [
+            "-4,-2,-3,-5,-6,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1/0/12/-1"
           ],
+          "over": false,
+          "quiet": 0,
+          "rights": 12,
           "seat": 0,
-          "winners": [],
-          "ep": -1
+          "winners": []
         },
         "view_of_other": {
           "board": [
@@ -682,11 +557,15 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [],
+          "ep": -1,
+          "history": [
+            "-4,-2,-3,-5,-6,-3,-2,-4,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1/0/12/-1"
+          ],
+          "over": false,
+          "quiet": 0,
+          "rights": 12,
           "seat": 0,
-          "winners": [],
-          "ep": -1
+          "winners": []
         }
       },
       {
@@ -867,11 +746,16 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [],
+          "ep": -1,
+          "history": [
+            "0,-5,0,0,-6,-3,-2,-4,-1,-3,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1/1/8/-1",
+            "-5,0,0,0,-6,-3,-2,-4,-1,-3,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1/0/8/-1"
+          ],
+          "over": false,
+          "quiet": 1,
+          "rights": 8,
           "seat": 0,
           "winners": [],
-          "ep": -1,
           "last": {
             "from": 1,
             "to": 0,
@@ -945,77 +829,16 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [
-            {
-              "from": 26,
-              "promote": 0,
-              "to": 18
-            },
-            {
-              "from": 27,
-              "promote": 0,
-              "to": 19
-            },
-            {
-              "from": 28,
-              "promote": 0,
-              "to": 20
-            },
-            {
-              "from": 29,
-              "promote": 0,
-              "to": 21
-            },
-            {
-              "from": 30,
-              "promote": 0,
-              "to": 22
-            },
-            {
-              "from": 31,
-              "promote": 0,
-              "to": 23
-            },
-            {
-              "from": 57,
-              "promote": 0,
-              "to": 49
-            },
-            {
-              "from": 58,
-              "promote": 0,
-              "to": 50
-            },
-            {
-              "from": 59,
-              "promote": 0,
-              "to": 51
-            },
-            {
-              "from": 60,
-              "promote": 0,
-              "to": 52
-            },
-            {
-              "from": 61,
-              "promote": 0,
-              "to": 53
-            },
-            {
-              "from": 62,
-              "promote": 0,
-              "to": 54
-            },
-            {
-              "from": 63,
-              "promote": 0,
-              "to": 55
-            }
+          "ep": -1,
+          "history": [
+            "0,-5,0,0,-6,-3,-2,-4,-1,-3,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1/1/8/-1",
+            "-5,0,0,0,-6,-3,-2,-4,-1,-3,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1/0/8/-1"
           ],
+          "over": false,
+          "quiet": 1,
+          "rights": 8,
           "seat": 0,
           "winners": [],
-          "ep": -1,
           "last": {
             "from": 1,
             "to": 0,
@@ -1193,92 +1016,15 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [
-            {
-              "from": 1,
-              "promote": 0,
-              "to": 0
-            },
-            {
-              "from": 1,
-              "promote": 0,
-              "to": 2
-            },
-            {
-              "from": 1,
-              "promote": 0,
-              "to": 3
-            },
-            {
-              "from": 4,
-              "promote": 0,
-              "to": 3
-            },
-            {
-              "from": 6,
-              "promote": 0,
-              "to": 21
-            },
-            {
-              "from": 6,
-              "promote": 0,
-              "to": 23
-            },
-            {
-              "from": 9,
-              "promote": 0,
-              "to": 0
-            },
-            {
-              "from": 9,
-              "promote": 0,
-              "to": 2
-            },
-            {
-              "from": 9,
-              "promote": 0,
-              "to": 18
-            },
-            {
-              "from": 9,
-              "promote": 0,
-              "to": 27
-            },
-            {
-              "from": 10,
-              "promote": 0,
-              "to": 18
-            },
-            {
-              "from": 11,
-              "promote": 0,
-              "to": 19
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 20
-            },
-            {
-              "from": 13,
-              "promote": 0,
-              "to": 21
-            },
-            {
-              "from": 14,
-              "promote": 0,
-              "to": 22
-            },
-            {
-              "from": 15,
-              "promote": 0,
-              "to": 23
-            }
+          "ep": -1,
+          "history": [
+            "0,-5,0,0,-6,-3,-2,-4,-1,-3,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1/1/8/-1"
           ],
+          "over": false,
+          "quiet": 0,
+          "rights": 8,
           "seat": 1,
-          "winners": [],
-          "ep": -1
+          "winners": []
         },
         "view_of_other": {
           "board": [
@@ -1347,11 +1093,15 @@
             1,
             1
           ],
-          "check": false,
-          "legal": [],
+          "ep": -1,
+          "history": [
+            "0,-5,0,0,-6,-3,-2,-4,-1,-3,-1,-1,-1,-1,-1,-1,-1,0,0,0,0,0,0,0,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1/1/8/-1"
+          ],
+          "over": false,
+          "quiet": 0,
+          "rights": 8,
           "seat": 1,
-          "winners": [],
-          "ep": -1
+          "winners": []
         }
       },
       {
@@ -1543,13 +1293,19 @@
             0,
             0
           ],
-          "check": true,
-          "legal": [],
+          "ep": -1,
+          "history": [
+            "0,-6,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/1/0/-1",
+            "-6,0,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/0/0/-1",
+            "-6,0,0,5,0,0,0,0,-1,0,0,0,0,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/1/0/-1"
+          ],
+          "over": true,
+          "quiet": 2,
+          "rights": 0,
           "seat": 1,
           "winners": [
             0
           ],
-          "ep": -1,
           "last": {
             "from": 12,
             "to": 3,
@@ -1624,13 +1380,19 @@
             0,
             0
           ],
-          "check": true,
-          "legal": [],
+          "ep": -1,
+          "history": [
+            "0,-6,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/1/0/-1",
+            "-6,0,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/0/0/-1",
+            "-6,0,0,5,0,0,0,0,-1,0,0,0,0,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/1/0/-1"
+          ],
+          "over": true,
+          "quiet": 2,
+          "rights": 0,
           "seat": 1,
           "winners": [
             0
           ],
-          "ep": -1,
           "last": {
             "from": 12,
             "to": 3,
@@ -1810,122 +1572,16 @@
             0,
             0
           ],
-          "check": false,
-          "legal": [
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 3
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 4
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 5
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 8
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 9
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 10
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 11
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 13
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 14
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 15
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 19
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 20
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 21
-            },
-            {
-              "from": 12,
-              "promote": 0,
-              "to": 26
-            },
-            {
-              "from": 18,
-              "promote": 0,
-              "to": 10
-            },
-            {
-              "from": 28,
-              "promote": 0,
-              "to": 20
-            },
-            {
-              "from": 29,
-              "promote": 0,
-              "to": 21
-            },
-            {
-              "from": 30,
-              "promote": 0,
-              "to": 22
-            },
-            {
-              "from": 31,
-              "promote": 0,
-              "to": 23
-            },
-            {
-              "from": 33,
-              "promote": 0,
-              "to": 25
-            },
-            {
-              "from": 34,
-              "promote": 0,
-              "to": 26
-            },
-            {
-              "from": 35,
-              "promote": 0,
-              "to": 27
-            }
+          "ep": -1,
+          "history": [
+            "0,-6,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/1/0/-1",
+            "-6,0,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/0/0/-1"
           ],
+          "over": false,
+          "quiet": 1,
+          "rights": 0,
           "seat": 0,
-          "winners": [],
-          "ep": -1
+          "winners": []
         },
         "view_of_other": {
           "board": [
@@ -1994,11 +1650,16 @@
             0,
             0
           ],
-          "check": false,
-          "legal": [],
+          "ep": -1,
+          "history": [
+            "0,-6,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/1/0/-1",
+            "-6,0,0,0,0,0,0,0,-1,0,0,0,5,0,0,0,-1,0,1,0,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0/0/0/-1"
+          ],
+          "over": false,
+          "quiet": 1,
+          "rights": 0,
           "seat": 0,
-          "winners": [],
-          "ep": -1
+          "winners": []
         }
       }
     ],
@@ -2139,38 +1800,31 @@
           "maxItems": 64,
           "type": "array"
         },
-        "check": {
+        "ep": {
+          "maximum": 63,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "history": {
+          "items": {
+            "maxLength": 260,
+            "type": "string"
+          },
+          "maxItems": 101,
+          "type": "array"
+        },
+        "over": {
           "type": "boolean"
         },
-        "legal": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "from": {
-                "maximum": 63,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "promote": {
-                "maximum": 8,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "to": {
-                "maximum": 63,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "from",
-              "to",
-              "promote"
-            ],
-            "type": "object"
-          },
-          "maxItems": 240,
-          "type": "array"
+        "quiet": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rights": {
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer"
         },
         "seat": {
           "maximum": 5,
@@ -2219,24 +1873,22 @@
             "quiet",
             "limit"
           ]
-        },
-        "ep": {
-          "maximum": 63,
-          "minimum": -1,
-          "type": "integer"
         }
       },
       "required": [
         "board",
         "seat",
         "winners",
-        "check",
-        "legal"
+        "quiet",
+        "history",
+        "over",
+        "rights",
+        "ep"
       ],
       "type": "object"
     }
   },
-  "server_code": "const maharajah=\"dunsany\"===\"maharajah\";\nconst N=8,H=8;\nconst home=[4,2,3,5,6,3,2,4];\nconst white=maharajah?[...Array(31).fill(0),9]:Array(32).fill(1);\nconst kingFile=home.indexOf(6);\nconst castleDist=2;\nconst side=p=>p>0?0:1;\nfunction attacks(board,from,to){\n  const p=board[from], kind=Math.abs(p);\n  const dx=to%N-from%N,dy=Math.floor(to/N)-Math.floor(from/N);\n  const x=Math.abs(dx),y=Math.abs(dy);\n  if(!x&&!y)return false;\n  if(kind===1)return x===1&&dy===(p>0?-1:1);\n  if(kind===2)return x*y===2;\n  if(kind===9&&x*y===2)return true;\n  if(kind===6)return x<=1&&y<=1;\n  if((kind===3||kind===8)&&x!==y||(kind===4||kind===7)&&x&&y||(kind===5||kind===9)&&x&&y&&x!==y)return false;\n  const step=Math.sign(dx)+N*Math.sign(dy);\n  for(let i=from+step;i!==to;i+=step)if(board[i])return false;\n  return true;\n}\nfunction checked(board,seat){\n  const king=board.indexOf(seat===0?(maharajah?9:6):-6);\n  if(king<0)return false;\n  return board.some((p,i)=>p&&side(p)!==seat&&attacks(board,i,king));\n}\nfunction changed(board,move,ep){\n  const next=[...board],p=next[move.from];\n  next[move.to]=move.promote?Math.sign(p)*move.promote:p;\n  next[move.from]=0;\n  if(Math.abs(p)===1&&move.to===ep&&!board[move.to])next[move.to+Math.sign(p)*N]=0;\n  if(Math.abs(p)===6&&Math.abs(move.to-move.from)===castleDist){\n    const direction=Math.sign(move.to-move.from);\n    const rook=Math.floor(move.from/N)*N+(direction>0?N-1:0);\n    next[move.to-direction]=next[rook];\n    next[rook]=0;\n  }\n  return next;\n}\nfunction legal(board,seat,rights,ep){\n  const moves=[],direction=seat===0?-N:N;\n  for(let from=0;from<N*H;from++){\n    const p=board[from];\n    if(!p||side(p)!==seat)continue;\n    for(let to=0;to<N*H;to++){\n      const dest=board[to];\n      if(dest&&(side(dest)===seat||[6,9].includes(Math.abs(dest))))continue;\n      const pawn=Math.abs(p)===1, file=from%N, row=Math.floor(from/N);\n      let ok=pawn&&!dest&&to!==ep?to===from+direction||\n        seat===1&&row===1&&to===from+2*direction&&!board[from+direction]:attacks(board,from,to);\n      if(!ok&&Math.abs(p)===6&&row===(seat===0?H-1:0)&&file===kingFile&&\n        Math.abs(to-from)===castleDist&&!dest){\n        const dx=Math.sign(to-from),rookFile=dx>0?N-1:0,rook=row*N+rookFile;\n        const flag=1<<(seat*2+Number(dx>0));\n        ok=Boolean(rights&flag)&&board[rook]===Math.sign(p)*4&&!checked(board,seat);\n        for(let i=from+dx;ok&&i!==rook;i+=dx){\n          if(board[i])ok=false;\n          if(Math.abs(i-from)<castleDist){\n            const step=[...board];step[from]=0;step[i]=p;\n            if(checked(step,seat))ok=false;\n          }\n        }\n      }\n      if(!ok)continue;\n      const promotions=!maharajah&&pawn&&Math.floor(to/N)===(seat===0?0:H-1)?[5,4,3,2]:[0];\n      for(const promote of promotions){\n        const move={from,to,promote};\n        if(!checked(changed(board,move,ep),seat))moves.push(move);\n      }\n    }\n  }\n  return moves;\n}\nfunction finish(state,ctx){\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const state={board:[...home.map(p=>-p),...Array(N).fill(-1),...Array(16).fill(0),...white],\n      seat:0,rights:12,ep:-1,quiet:0,history:[],winners:[],over:false};\n    state.history.push([state.board.join(\",\"),0,12,-1].join(\"/\"));\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==3||s.over||ctx.players[s.seat].id!==id||\n      !legal(s.board,s.seat,s.rights,s.ep).some(move=>move.from===m.from&&move.to===m.to&&move.promote===m.promote))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const board=changed(s.board,m,s.ep),seat=1-s.seat,piece=Math.abs(s.board[m.from]);\n    let rights=s.rights;\n    if(piece===6)rights&=~(3<<(s.seat*2));\n    for(const [i,square] of [(H-1)*N,H*N-1,0,N-1].entries()){\n      if(m.from===square||m.to===square)rights&=~(1<<i);\n    }\n    const ep=piece===1&&Math.abs(m.from-m.to)===2*N?(m.from+m.to)/2:-1;\n    const quiet=s.board[m.to]||Math.abs(s.board[m.from])===1?0:s.quiet+1;\n    const replies=legal(board,seat,rights,ep);\n    // An en passant target changes the position only when it gives a legal capture.\n    const repetitionEp=ep>=0&&replies.some(move=>move.to===ep&&Math.abs(board[move.from])===1)?ep:-1;\n    const position=[board.join(\",\"),seat,rights,repetitionEp].join(\"/\");\n    const history=[...(quiet?s.history:[]),position];\n    const last={from:m.from,to:m.to,capture:Boolean(s.board[m.to])||(piece===1&&m.to===s.ep)};\n    const state={board,seat,rights,ep,quiet,history,winners:[],over:false,last};\n    if(!board.some(p=>p>0)){\n      state.result=\"elimination\";\n      state.winners=[1];\n    }else if(!replies.length){\n      state.result=checked(board,seat)?\"mate\":\"stalemate\";\n      if(state.result===\"mate\")state.winners=[s.seat];\n    }else if(history.filter(key=>key===position).length>=3){\n      state.result=\"repetition\";\n    }else if(quiet>=100){\n      state.result=\"quiet\";\n    }else if(ctx.move_count>=159){\n      state.result=\"limit\";\n    }\n    state.over=Boolean(state.result);\n    return state.over?finish(state,ctx):{state,turn:[ctx.players[seat].id]};\n  },\n  viewFor(s,id,ctx){\n    return {board:s.board,seat:s.seat,winners:s.winners,check:checked(s.board,1),ep:s.ep,\n      ...(s.last?{last:s.last}:{}),...(s.result?{result:s.result}:{}),\n      legal:!s.over&&ctx.players[s.seat].id===id?legal(s.board,s.seat,s.rights,s.ep):[]};\n  },\n  computerMove(s){\n    const values=[0,10,31,33,50,90,1000,83,68,1000];\n    const points=m=>{\n      const next=changed(s.board,m,s.ep);\n      return values[Math.abs(s.board[m.to])]+values[m.promote]-\n        (next.some((piece,index)=>piece&&side(piece)!==s.seat&&attacks(next,index,m.to))?values[Math.abs(next[m.to])]:0)+\n        Number(checked(next,1-s.seat))*2;\n    };\n    return legal(s.board,s.seat,s.rights,s.ep).map(m=>[m,points(m)]).sort((a,b)=>b[1]-a[1])[0]?.[0]??null;\n  },\n  randomMove(s,id,ctx){\n    const moves=legal(s.board,s.seat,s.rights,s.ep);\n    return moves[Math.floor(ctx.random()*moves.length)]??null;\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const maharajah=\"dunsany\"===\"maharajah\";\nconst N=8,H=8;\nconst home=[4,2,3,5,6,3,2,4];\nconst white=maharajah?[...Array(31).fill(0),9]:Array(32).fill(1);\nconst kingFile=home.indexOf(6);\nconst castleDist=2;\nconst side=p=>p>0?0:1;\nfunction attacks(board,from,to){\n  const p=board[from], kind=Math.abs(p);\n  const dx=to%N-from%N,dy=Math.floor(to/N)-Math.floor(from/N);\n  const x=Math.abs(dx),y=Math.abs(dy);\n  if(!x&&!y)return false;\n  if(kind===1)return x===1&&dy===(p>0?-1:1);\n  if(kind===2)return x*y===2;\n  if(kind===9&&x*y===2)return true;\n  if(kind===6)return x<=1&&y<=1;\n  if((kind===3||kind===8)&&x!==y||(kind===4||kind===7)&&x&&y||(kind===5||kind===9)&&x&&y&&x!==y)return false;\n  const step=Math.sign(dx)+N*Math.sign(dy);\n  for(let i=from+step;i!==to;i+=step)if(board[i])return false;\n  return true;\n}\nfunction checked(board,seat){\n  const king=board.indexOf(seat===0?(maharajah?9:6):-6);\n  if(king<0)return false;\n  return board.some((p,i)=>p&&side(p)!==seat&&attacks(board,i,king));\n}\nfunction changed(board,move,ep){\n  const next=[...board],p=next[move.from];\n  next[move.to]=move.promote?Math.sign(p)*move.promote:p;\n  next[move.from]=0;\n  if(Math.abs(p)===1&&move.to===ep&&!board[move.to])next[move.to+Math.sign(p)*N]=0;\n  if(Math.abs(p)===6&&Math.abs(move.to-move.from)===castleDist){\n    const direction=Math.sign(move.to-move.from);\n    const rook=Math.floor(move.from/N)*N+(direction>0?N-1:0);\n    next[move.to-direction]=next[rook];\n    next[rook]=0;\n  }\n  return next;\n}\nfunction legal(board,seat,rights,ep){\n  const moves=[],direction=seat===0?-N:N;\n  for(let from=0;from<N*H;from++){\n    const p=board[from];\n    if(!p||side(p)!==seat)continue;\n    for(let to=0;to<N*H;to++){\n      const dest=board[to];\n      if(dest&&(side(dest)===seat||[6,9].includes(Math.abs(dest))))continue;\n      const pawn=Math.abs(p)===1, file=from%N, row=Math.floor(from/N);\n      let ok=pawn&&!dest&&to!==ep?to===from+direction||\n        seat===1&&row===1&&to===from+2*direction&&!board[from+direction]:attacks(board,from,to);\n      if(!ok&&Math.abs(p)===6&&row===(seat===0?H-1:0)&&file===kingFile&&\n        Math.abs(to-from)===castleDist&&!dest){\n        const dx=Math.sign(to-from),rookFile=dx>0?N-1:0,rook=row*N+rookFile;\n        const flag=1<<(seat*2+Number(dx>0));\n        ok=Boolean(rights&flag)&&board[rook]===Math.sign(p)*4&&!checked(board,seat);\n        for(let i=from+dx;ok&&i!==rook;i+=dx){\n          if(board[i])ok=false;\n          if(Math.abs(i-from)<castleDist){\n            const step=[...board];step[from]=0;step[i]=p;\n            if(checked(step,seat))ok=false;\n          }\n        }\n      }\n      if(!ok)continue;\n      const promotions=!maharajah&&pawn&&Math.floor(to/N)===(seat===0?0:H-1)?[5,4,3,2]:[0];\n      for(const promote of promotions){\n        const move={from,to,promote};\n        if(!checked(changed(board,move,ep),seat))moves.push(move);\n      }\n    }\n  }\n  return moves;\n}\nfunction finish(state,ctx){\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));\n  const paid=winners.length?winners:humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n    Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n  newMatch(ctx){\n    const state={board:[...home.map(p=>-p),...Array(N).fill(-1),...Array(16).fill(0),...white],\n      seat:0,rights:12,ep:-1,quiet:0,history:[],winners:[],over:false};\n    state.history.push([state.board.join(\",\"),0,12,-1].join(\"/\"));\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||Object.keys(m).length!==3||s.over||ctx.players[s.seat].id!==id||\n      !legal(s.board,s.seat,s.rights,s.ep).some(move=>move.from===m.from&&move.to===m.to&&move.promote===m.promote))\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const board=changed(s.board,m,s.ep),seat=1-s.seat,piece=Math.abs(s.board[m.from]);\n    let rights=s.rights;\n    if(piece===6)rights&=~(3<<(s.seat*2));\n    for(const [i,square] of [(H-1)*N,H*N-1,0,N-1].entries()){\n      if(m.from===square||m.to===square)rights&=~(1<<i);\n    }\n    const ep=piece===1&&Math.abs(m.from-m.to)===2*N?(m.from+m.to)/2:-1;\n    const quiet=s.board[m.to]||Math.abs(s.board[m.from])===1?0:s.quiet+1;\n    const replies=legal(board,seat,rights,ep);\n    // An en passant target changes the position only when it gives a legal capture.\n    const repetitionEp=ep>=0&&replies.some(move=>move.to===ep&&Math.abs(board[move.from])===1)?ep:-1;\n    const position=[board.join(\",\"),seat,rights,repetitionEp].join(\"/\");\n    const history=[...(quiet?s.history:[]),position];\n    const last={from:m.from,to:m.to,capture:Boolean(s.board[m.to])||(piece===1&&m.to===s.ep)};\n    const state={board,seat,rights,ep,quiet,history,winners:[],over:false,last};\n    if(!board.some(p=>p>0)){\n      state.result=\"elimination\";\n      state.winners=[1];\n    }else if(!replies.length){\n      state.result=checked(board,seat)?\"mate\":\"stalemate\";\n      if(state.result===\"mate\")state.winners=[s.seat];\n    }else if(history.filter(key=>key===position).length>=3){\n      state.result=\"repetition\";\n    }else if(quiet>=100){\n      state.result=\"quiet\";\n    }else if(ctx.move_count>=159){\n      state.result=\"limit\";\n    }\n    state.over=Boolean(state.result);\n    return state.over?finish(state,ctx):{state,turn:[ctx.players[seat].id]};\n  },\n  computerMove(s){\n    const values=[0,10,31,33,50,90,1000,83,68,1000];\n    const points=m=>{\n      const next=changed(s.board,m,s.ep);\n      return values[Math.abs(s.board[m.to])]+values[m.promote]-\n        (next.some((piece,index)=>piece&&side(piece)!==s.seat&&attacks(next,index,m.to))?values[Math.abs(next[m.to])]:0)+\n        Number(checked(next,1-s.seat))*2;\n    };\n    return legal(s.board,s.seat,s.rights,s.ep).map(m=>[m,points(m)]).sort((a,b)=>b[1]-a[1])[0]?.[0]??null;\n  },\n  randomMove(s,id,ctx){\n    const moves=legal(s.board,s.seat,s.rights,s.ep);\n    return moves[Math.floor(ctx.random()*moves.length)]??null;\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "assets": {
       "black_1": {
@@ -2424,7 +2076,7 @@
       "promotion_3": "Bishop",
       "promotion_2": "Knight"
     },
-    "ui_code": "const WORDS = {\"board_finished\": \"Game over\", \"chess_destination\": \"Move to {square}\", \"chess_origin\": \"Select piece on {square}\", \"chess_reset\": \"Clear selection\", \"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Dunsany's chess\", \"white_turn\": \"White to move\", \"black_turn\": \"Black to move\", \"black_check\": \"Black to move · Check\", \"choose_piece\": \"Select a piece with a green dot.\", \"choose_destination\": \"Select a highlighted destination.\", \"choose_promotion\": \"Choose a piece to promote to.\", \"white_wins\": \"White wins\", \"black_wins\": \"Black wins\", \"result_mate\": \"White wins by checkmate\", \"result_elimination\": \"Black captured every white piece\", \"result_stalemate\": \"Draw by stalemate\", \"result_repetition\": \"Draw by threefold repetition\", \"result_quiet\": \"Draw by the 50-move rule\", \"result_limit\": \"Draw after 160 turns\", \"capture_on\": \"Capture on {square}\", \"last_move\": \"Last move: {from} → {to}\", \"last_capture\": \"Last capture: {from} → {to}\", \"promotion_5\": \"Queen\", \"promotion_4\": \"Rook\", \"promotion_3\": \"Bishop\", \"promotion_2\": \"Knight\"};\nconst BOARD = 'board_0';\nconst UNIT = 69;\nconst TOP = 84;\nconst position = square => ({\n  x: (square % 8 + 0.5) * UNIT,\n  y: (Math.floor(square / 8) + 0.5) * UNIT\n});\nconst coordinate = square => String.fromCharCode(97 + square % 8) + (8 - Math.floor(square / 8));\nconst pieceId = square => 'piece_' + square;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const actor = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const active = state.status === 'ongoing' && !state.replay && actor === turn;\n    const moves = active ? (view.legal || []) : [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => (strings[key] || key)\n      .replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const sources = new Set(moves.map(move => move.from));\n    const local = {count: state.move_count, actor, from: null, to: null};\n    if (previous && previous.count === local.count && previous.actor === actor && sources.has(previous.from)) {\n      local.from = previous.from;\n      local.to = previous.to;\n    }\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const squareTap = /^(from|to)_(\\d+)$/.exec(event);\n    const promotion = /^promote_(\\d+)$/.exec(event);\n    let makeMove;\n    if (event === 'reset') {\n      local.from = local.to = null;\n    } else if (squareTap) {\n      const square = Number(squareTap[2]);\n      if (squareTap[1] === 'from' && sources.has(square)) {\n        local.from = square === local.from ? null : square;\n        local.to = null;\n      } else if (squareTap[1] === 'to' && local.to === null) {\n        const choices = moves.filter(move => move.from === local.from && move.to === square);\n        if (choices.length === 1) makeMove = choices[0];\n        if (choices.length > 1) local.to = square;\n      }\n    } else if (promotion && local.to !== null) {\n      makeMove = moves.find(move => move.from === local.from && move.to === local.to &&\n        move.promote === Number(promotion[1]));\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f9f3e8') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, square, extra = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position: position(square), actions: [], ...extra});\n    const button = (id, name) => scene.controls.push({id, label: name, kind: 'button'});\n    const board = view.board || [];\n    const destinations = new Set(moves.filter(move => move.from === local.from).map(move => move.to));\n    const finished = state.status === 'over' || Boolean(view.result);\n    const turnLabel = turn === 0 ? 'white_turn' : 'black_turn';\n    if (finished) {\n      const finishedLabel = view.result ? 'result_' + view.result :\n        view.winners?.length === 1 ? (view.winners[0] === 0 ? 'white_wins' : 'black_wins') : 'board_finished';\n      label('status', text(finishedLabel), 25, 10, 27);\n    } else if (turn === 0 || turn === 1) {\n      label('status', text(view.check ? 'black_check' : turnLabel), 25, 10, 29);\n    }\n    if (active) {\n      const prompt = local.to !== null ? 'choose_promotion' :\n        local.from !== null ? 'choose_destination' : 'choose_piece';\n      label('instruction', text(prompt), 25, 48, 23, '#f2ce76');\n    }\n\n    for (let i = 0; i < 8; i++) {\n      label('file_' + i, String.fromCharCode(97 + i), 25 + position(i).x - 5, 639, 18);\n      label('rank_' + i, String(8 - i), 7, TOP + position(i * 8).y - 10, 18);\n    }\n    for (const [square, value] of board.entries()) {\n      const source = sources.has(square) && local.to === null;\n      const destination = destinations.has(square) && local.to === null;\n      const selected = square === local.from || square === local.to;\n      const previousSquare = square === view.last?.from || square === view.last?.to;\n      if (value === -6 && view.check) piece('checked_king', 'check_square', square);\n      else if (selected) piece('selected_' + square, 'selected', square);\n      else if (destination && value) piece('capture_' + square, 'capture_square', square);\n      else if (previousSquare) piece('last_' + square, 'last_square', square);\n      if (value) {\n        piece(pieceId(square), 'chess_piece', square,\n          {asset: (value > 0 ? 'white_' : 'black_') + Math.abs(value)});\n      }\n      if (destination && !value) piece('hint_' + square, 'hint', square);\n      if (source && !selected) {\n        const {x, y} = position(square);\n        scene.pieces.push({id: 'source_edge_' + square, type: 'source_edge', board: BOARD, actions: [],\n          position: {x: x + 23, y: y + 23}});\n        scene.pieces.push({id: 'source_' + square, type: 'source_dot', board: BOARD, actions: [],\n          position: {x: x + 23, y: y + 23}});\n      }\n      if (destination || source) {\n        const capture = value || (view.ep === square && Math.abs(board[local.from]) === 1);\n        const key = destination ? (capture ? 'capture_on' : 'chess_destination') : 'chess_origin';\n        scene.targets.push({id: (destination ? 'to_' : 'from_') + square, board: BOARD,\n          position: position(square), hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1},\n          color: '#00000000', aria_label: text(key, {square: coordinate(square)})});\n      }\n    }\n    if (view.last) {\n      label('last_move', text(view.last.capture ? 'last_capture' : 'last_move', {\n        from: coordinate(view.last.from), to: coordinate(view.last.to)\n      }), 25, 662, 22);\n    }\n    if (local.to !== null) {\n      for (const move of moves.filter(move => move.from === local.from && move.to === local.to)) {\n        button('promote_' + move.promote, text('promotion_' + move.promote));\n      }\n    }\n    if (local.from !== null) button('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    if (!view.last) return [];\n    const {from, to} = view.last;\n    const path = (start, end) => ({\n      piece_id: pieceId(end),\n      path: [start, end].map(square => ({board: BOARD, position: position(square)}))\n    });\n    if (view.board[to] === -6 && Math.abs(to - from) === 2) {\n      const direction = Math.sign(to - from);\n      return [path(from, to), path(direction > 0 ? 7 : 0, to - direction)];\n    }\n    return [path(from, to)];\n  }\n};\n",
+    "ui_code": "const WORDS = {\"board_finished\": \"Game over\", \"chess_destination\": \"Move to {square}\", \"chess_origin\": \"Select piece on {square}\", \"chess_reset\": \"Clear selection\", \"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Dunsany's chess\", \"white_turn\": \"White to move\", \"black_turn\": \"Black to move\", \"black_check\": \"Black to move · Check\", \"choose_piece\": \"Select a piece with a green dot.\", \"choose_destination\": \"Select a highlighted destination.\", \"choose_promotion\": \"Choose a piece to promote to.\", \"white_wins\": \"White wins\", \"black_wins\": \"Black wins\", \"result_mate\": \"White wins by checkmate\", \"result_elimination\": \"Black captured every white piece\", \"result_stalemate\": \"Draw by stalemate\", \"result_repetition\": \"Draw by threefold repetition\", \"result_quiet\": \"Draw by the 50-move rule\", \"result_limit\": \"Draw after 160 turns\", \"capture_on\": \"Capture on {square}\", \"last_move\": \"Last move: {from} → {to}\", \"last_capture\": \"Last capture: {from} → {to}\", \"promotion_5\": \"Queen\", \"promotion_4\": \"Rook\", \"promotion_3\": \"Bishop\", \"promotion_2\": \"Knight\"};\nconst BOARD = 'board_0';\nconst UNIT = 69;\nconst TOP = 84;\nconst position = square => ({\n  x: (square % 8 + 0.5) * UNIT,\n  y: (Math.floor(square / 8) + 0.5) * UNIT\n});\nconst coordinate = square => String.fromCharCode(97 + square % 8) + (8 - Math.floor(square / 8));\nconst pieceId = square => 'piece_' + square;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const actor = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const active = state.status === 'ongoing' && !state.replay && actor === turn;\n    const moves = active ? (view.legal || []) : [];\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => (strings[key] || key)\n      .replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const sources = new Set(moves.map(move => move.from));\n    const local = {count: state.move_count, actor, from: null, to: null};\n    if (previous && previous.count === local.count && previous.actor === actor && sources.has(previous.from)) {\n      local.from = previous.from;\n      local.to = previous.to;\n    }\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const squareTap = /^(from|to)_(\\d+)$/.exec(event);\n    const promotion = /^promote_(\\d+)$/.exec(event);\n    let makeMove;\n    if (event === 'reset') {\n      local.from = local.to = null;\n    } else if (squareTap) {\n      const square = Number(squareTap[2]);\n      if (squareTap[1] === 'from' && sources.has(square)) {\n        local.from = square === local.from ? null : square;\n        local.to = null;\n      } else if (squareTap[1] === 'to' && local.to === null) {\n        const choices = moves.filter(move => move.from === local.from && move.to === square);\n        if (choices.length === 1) makeMove = choices[0];\n        if (choices.length > 1) local.to = square;\n      }\n    } else if (promotion && local.to !== null) {\n      makeMove = moves.find(move => move.from === local.from && move.to === local.to &&\n        move.promote === Number(promotion[1]));\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f9f3e8') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, square, extra = {}) =>\n      scene.pieces.push({id, type, board: BOARD, position: position(square), actions: [], ...extra});\n    const button = (id, name) => scene.controls.push({id, label: name, kind: 'button'});\n    const board = view.board || [];\n    const destinations = new Set(moves.filter(move => move.from === local.from).map(move => move.to));\n    const finished = state.status === 'over' || Boolean(view.result);\n    const turnLabel = turn === 0 ? 'white_turn' : 'black_turn';\n    if (finished) {\n      const finishedLabel = view.result ? 'result_' + view.result :\n        view.winners?.length === 1 ? (view.winners[0] === 0 ? 'white_wins' : 'black_wins') : 'board_finished';\n      label('status', text(finishedLabel), 25, 10, 27);\n    } else if (turn === 0 || turn === 1) {\n      label('status', text(view.check ? 'black_check' : turnLabel), 25, 10, 29);\n    }\n    if (active) {\n      const prompt = local.to !== null ? 'choose_promotion' :\n        local.from !== null ? 'choose_destination' : 'choose_piece';\n      label('instruction', text(prompt), 25, 48, 23, '#f2ce76');\n    }\n\n    for (let i = 0; i < 8; i++) {\n      label('file_' + i, String.fromCharCode(97 + i), 25 + position(i).x - 5, 639, 18);\n      label('rank_' + i, String(8 - i), 7, TOP + position(i * 8).y - 10, 18);\n    }\n    for (const [square, value] of board.entries()) {\n      const source = sources.has(square) && local.to === null;\n      const destination = destinations.has(square) && local.to === null;\n      const selected = square === local.from || square === local.to;\n      const previousSquare = square === view.last?.from || square === view.last?.to;\n      if (value === -6 && view.check) piece('checked_king', 'check_square', square);\n      else if (selected) piece('selected_' + square, 'selected', square);\n      else if (destination && value) piece('capture_' + square, 'capture_square', square);\n      else if (previousSquare) piece('last_' + square, 'last_square', square);\n      if (value) {\n        piece(pieceId(square), 'chess_piece', square,\n          {asset: (value > 0 ? 'white_' : 'black_') + Math.abs(value)});\n      }\n      if (destination && !value) piece('hint_' + square, 'hint', square);\n      if (source && !selected) {\n        const {x, y} = position(square);\n        scene.pieces.push({id: 'source_edge_' + square, type: 'source_edge', board: BOARD, actions: [],\n          position: {x: x + 23, y: y + 23}});\n        scene.pieces.push({id: 'source_' + square, type: 'source_dot', board: BOARD, actions: [],\n          position: {x: x + 23, y: y + 23}});\n      }\n      if (destination || source) {\n        const capture = value || (view.ep === square && Math.abs(board[local.from]) === 1);\n        const key = destination ? (capture ? 'capture_on' : 'chess_destination') : 'chess_origin';\n        scene.targets.push({id: (destination ? 'to_' : 'from_') + square, board: BOARD,\n          position: position(square), hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1},\n          color: '#00000000', aria_label: text(key, {square: coordinate(square)})});\n      }\n    }\n    if (view.last) {\n      label('last_move', text(view.last.capture ? 'last_capture' : 'last_move', {\n        from: coordinate(view.last.from), to: coordinate(view.last.to)\n      }), 25, 662, 22);\n    }\n    if (local.to !== null) {\n      for (const move of moves.filter(move => move.from === local.from && move.to === local.to)) {\n        button('promote_' + move.promote, text('promotion_' + move.promote));\n      }\n    }\n    if (local.from !== null) button('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    if (!view.last) return [];\n    const {from, to} = view.last;\n    const path = (start, end) => ({\n      piece_id: pieceId(end),\n      path: [start, end].map(square => ({board: BOARD, position: position(square)}))\n    });\n    if (view.board[to] === -6 && Math.abs(to - from) === 2) {\n      const direction = Math.sign(to - from);\n      return [path(from, to), path(direction > 0 ? 7 : 0, to - direction)];\n    }\n    return [path(from, to)];\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const maharajah=false;const N=8,H=8;const home=[4,2,3,5,6,3,2,4];const white=maharajah?[...Array(31).fill(0),9]:Array(32).fill(1);const kingFile=home.indexOf(6);const castleDist=2;const side=p=>p>0?0:1;function attacks(board,from,to){const p=board[from],kind=Math.abs(p);const dx=to%N-from%N,dy=Math.floor(to/N)-Math.floor(from/N);const x=Math.abs(dx),y=Math.abs(dy);if(!x&&!y)return false;if(kind===1)return x===1&&dy===(p>0?-1:1);if(kind===2)return x*y===2;if(kind===9&&x*y===2)return true;if(kind===6)return x<=1&&y<=1;if((kind===3||kind===8)&&x!==y||(kind===4||kind===7)&&x&&y||(kind===5||kind===9)&&x&&y&&x!==y)return false;const step=Math.sign(dx)+N*Math.sign(dy);for(let i=from+step;i!==to;i+=step)if(board[i])return false;return true}function checked(board,seat){const king=board.indexOf(seat===0?maharajah?9:6:-6);if(king<0)return false;return board.some((p,i)=>p&&side(p)!==seat&&attacks(board,i,king))}function changed(board,move,ep){const next=[...board],p=next[move.from];next[move.to]=move.promote?Math.sign(p)*move.promote:p;next[move.from]=0;if(Math.abs(p)===1&&move.to===ep&&!board[move.to])next[move.to+Math.sign(p)*N]=0;if(Math.abs(p)===6&&Math.abs(move.to-move.from)===castleDist){const direction=Math.sign(move.to-move.from);const rook=Math.floor(move.from/N)*N+(direction>0?N-1:0);next[move.to-direction]=next[rook];next[rook]=0}return next}function legal(board,seat,rights,ep){const moves=[],direction=seat===0?-N:N;for(let from=0;from<N*H;from++){const p=board[from];if(!p||side(p)!==seat)continue;for(let to=0;to<N*H;to++){const dest=board[to];if(dest&&(side(dest)===seat||[6,9].includes(Math.abs(dest))))continue;const pawn=Math.abs(p)===1,file=from%N,row=Math.floor(from/N);let ok=pawn&&!dest&&to!==ep?to===from+direction||seat===1&&row===1&&to===from+2*direction&&!board[from+direction]:attacks(board,from,to);if(!ok&&Math.abs(p)===6&&row===(seat===0?H-1:0)&&file===kingFile&&Math.abs(to-from)===castleDist&&!dest){const dx=Math.sign(to-from),rookFile=dx>0?N-1:0,rook=row*N+rookFile;const flag=1<<seat*2+Number(dx>0);ok=Boolean(rights&flag)&&board[rook]===Math.sign(p)*4&&!checked(board,seat);for(let i=from+dx;ok&&i!==rook;i+=dx){if(board[i])ok=false;if(Math.abs(i-from)<castleDist){const step=[...board];step[from]=0;step[i]=p;if(checked(step,seat))ok=false}}}if(!ok)continue;const promotions=!maharajah&&pawn&&Math.floor(to/N)===(seat===0?0:H-1)?[5,4,3,2]:[0];for(const promote of promotions){const move={from,to,promote};if(!checked(changed(board,move,ep),seat))moves.push(move)}}}return moves}function finish(state,ctx){const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);const winners=humans.filter(p=>state.winners.includes(ctx.players.indexOf(p)));const paid=winners.length?winners:humans;return{state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))}}const game={viewFor(s,id,ctx){return{board:s.board,seat:s.seat,winners:s.winners,check:checked(s.board,1),ep:s.ep,...s.last?{last:s.last}:{},...s.result?{result:s.result}:{},legal:!s.over&&ctx.players[s.seat].id===id?legal(s.board,s.seat,s.rights,s.ep):[]}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(state.winners)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "camera_controls": true,

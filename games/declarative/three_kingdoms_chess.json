@@ -24,7 +24,7 @@
     "text": "Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.",
     "html": "<meta name='viewport' content='width=device-width,initial-scale=1'><p>Choose an army seal, then a legal target. Follow the branching river, keep your general safe, and claim the forces of a fallen kingdom.</p>"
   },
-  "server_code": "\"use strict\";\nconst SIZE=135,FILES=9,ROWS=5,HALF=45;\nconst TYPES=\"KAEHRCP\";\nconst SIDE_ORDER=[0,1,2];\nconst home=n=>Math.floor(n/HALF);\nconst row=n=>Math.floor(n%HALF/FILES);\nconst col=n=>n%FILES;\nconst cell=(h,r,c)=>r>=0&&r<ROWS&&c>=0&&c<FILES ? h*HALF+r*FILES+c : -1;\nconst owner=piece=>+piece[0];\nconst kind=piece=>piece[1];\nconst origin=piece=>+piece[2];\nconst value={K:0,A:2,E:2,H:4,R:9,C:5,P:2};\nconst palace=n=>n>=0&&row(n)<=2&&col(n)>=3&&col(n)<=5;\nconst side=(n,d)=>cell(home(n),row(n),col(n)+d);\n\nfunction cross(n) {\n  const h=home(n),c=col(n);\n  if(c<4) return [cell((h+2)%3,4,8-c)];\n  if(c>4) return [cell((h+1)%3,4,8-c)];\n  return [cell((h+2)%3,4,4),cell((h+1)%3,4,4)];\n}\nfunction file(n,d) {\n  if(row(n)===4&&d===1) return cross(n);\n  const to=cell(home(n),row(n)+d,col(n));\n  return to>=0 ? [to] : [];\n}\nfunction along(n,step) {\n  const path=[];\n  for(let next=step(n);next>=0;next=step(next)) path.push(next);\n  return path;\n}\nfunction lines(n) {\n  const h=home(n),c=col(n);\n  const approach=along(n,next=>cell(h,row(next)+1,c));\n  const exits=cross(cell(h,4,c));\n  return [\n    along(n,next=>side(next,-1)),along(n,next=>side(next,1)),\n    along(n,next=>cell(h,row(next)-1,c)),\n    ...exits.map(exit=>[...approach,exit,...along(exit,next=>cell(home(exit),row(next)-1,col(next)))]),\n  ];\n}\nfunction horses(n) {\n  const paths=[];\n  for(const dr of [-1,1]) {\n    for(const dc of [-1,1]) {\n      // A long file leg reverses local axes after a crossing.\n      for(const leg of file(n,dr)) {\n        const across=home(leg)!==home(n);\n        for(const bend of file(leg,across ? -dr : dr)) {\n          const turned=home(bend)!==home(n);\n          const to=side(bend,turned ? -dc : dc);\n          if(to>=0) paths.push([leg,to]);\n        }\n      }\n      const leg=side(n,dc);\n      if(leg<0) continue;\n      const bend=side(leg,dc);\n      if(bend>=0) for(const to of file(bend,dr)) paths.push([leg,to]);\n    }\n  }\n  return paths;\n}\nconst LINES=Array.from({length:SIZE},(_,i)=>lines(i));\nconst HORSES=Array.from({length:SIZE},(_,i)=>horses(i));\n\nfunction opening() {\n  const board=Array(SIZE).fill(\"\");\n  for(const seat of SIDE_ORDER) {\n    const back=\"RHEAKAEHR\";\n    for(let c=0;c<9;c++) board[cell(seat,0,c)]=seat+back[c]+seat;\n    for(const c of [1,7]) board[cell(seat,2,c)]=seat+\"C\"+seat;\n    for(const c of [0,2,4,6,8]) board[cell(seat,3,c)]=seat+\"P\"+seat;\n  }\n  return {board,seat:0,alive:[true,true,true],pending:null,last:null,ending:null,history:[],quiet:0};\n}\nfunction general(board,seat) {\n  return board.indexOf(seat+\"K\"+seat);\n}\nfunction walk(board,from,emit) {\n  const piece=board[from],seat=owner(piece),type=kind(piece),base=origin(piece);\n  const h=home(from),r=row(from),c=col(from);\n  const target=n=>n>=0&&(!board[n]||owner(board[n])!==seat)&&emit(n);\n  if(type===\"R\"||type===\"C\"||type===\"K\") {\n    for(let i=0;i<LINES[from].length;i++) {\n      const line=LINES[from][i];\n      if(type===\"K\"&&i<2) continue;\n      let screen=false;\n      for(const to of line) {\n        if(type===\"K\") {\n          if(!board[to]) continue;\n          if(kind(board[to])===\"K\"&&target(to)) return true;\n          break;\n        }\n        if(type===\"R\") {\n          if(target(to)) return true;\n          if(board[to]) break;\n        } else if(!screen) {\n          if(board[to]) screen=true;\n          else if(emit(to)) return true;\n        } else if(board[to]) {\n          if(target(to)) return true;\n          break;\n        }\n      }\n    }\n    if(type!==\"K\") return false;\n    return [[1,0],[-1,0],[0,1],[0,-1]].some(([dr,dc])=>{\n      const to=cell(h,r+dr,c+dc);\n      return palace(to)&&target(to);\n    });\n  }\n  if(type===\"H\") return HORSES[from].some(([leg,to])=>!board[leg]&&target(to));\n  if(type===\"P\") {\n    if(file(from,h===base ? 1 : -1).some(target)) return true;\n    return h!==base&&[side(from,-1),side(from,1)].some(target);\n  }\n  for(const dr of [-1,1]) for(const dc of [-1,1]) {\n    if(type===\"E\"&&h===base) {\n      const mid=cell(h,r+dr,c+dc);\n      if(mid>=0&&!board[mid]&&target(cell(h,r+2*dr,c+2*dc))) return true;\n    }\n    if(type===\"A\"&&h===base) {\n      const to=cell(h,r+dr,c+dc);\n      if(palace(to)&&target(to)) return true;\n    }\n  }\n  return false;\n}\nfunction reverseSteps() {\n  const reverse=Array.from({length:SIZE},()=>[]);\n  function register(from,to,type,block=-1,base=-1) {\n    if(to>=0) reverse[to].push([from,type,block,base]);\n  }\n  for(let from=0;from<SIZE;from++) {\n    const h=home(from),r=row(from),c=col(from);\n    for(const [leg,to] of HORSES[from]) register(from,to,\"H\",leg);\n    for(const dr of [-1,1]) for(const dc of [-1,1]) {\n      const to=cell(h,r+dr,c+dc);\n      if(palace(to)) register(from,to,\"A\",-1,h);\n      register(from,cell(h,r+2*dr,c+2*dc),\"E\",to,h);\n    }\n    for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {\n      const to=cell(h,r+dr,c+dc);\n      if(palace(to)) register(from,to,\"K\");\n    }\n    for(const to of file(from,1)) register(from,to,\"P\",-1,h);\n    for(const to of [...file(from,-1),side(from,-1),side(from,1)]) {\n      if(to>=0) for(const base of SIDE_ORDER) {\n        if(base!==h) register(from,to,\"P\",-1,base);\n      }\n    }\n  }\n  return reverse;\n}\nconst REVERSE_STEPS=reverseSteps();\n\n// Trace back from the target instead of generating every opponent piece's moves.\n// All rank and file rays are reversible, including each central river branch.\nfunction attackSources(board,n,seat,first=false) {\n  const attackers=[];\n  if(n<0) return attackers;\n  const allowFlying=kind(board[n])===\"K\";\n  for(let i=0;i<LINES[n].length;i++) {\n    let seen=false;\n    for(const from of LINES[n][i]) {\n      const piece=board[from];\n      if(!piece) continue;\n      if(owner(piece)!==seat&&(seen ? kind(piece)===\"C\" :\n        kind(piece)===\"R\" || (allowFlying&&i>=2&&kind(piece)===\"K\"))) {\n        if(first) return [from];\n        attackers.push(from);\n      }\n      if(seen) break;\n      seen=true;\n    }\n  }\n  for(const [from,type,block,base] of REVERSE_STEPS[n]) {\n    const piece=board[from];\n    if(piece&&kind(piece)===type&&owner(piece)!==seat&&\n      (block<0||!board[block])&&(base<0||origin(piece)===base)) {\n      if(first) return [from];\n      attackers.push(from);\n    }\n  }\n  // Claim precedence is defined in ascending board order.\n  return attackers.length>1 ? [...new Set(attackers)].sort((a,b)=>a-b) : attackers;\n}\nfunction safeMove(board,from,to,seat,king) {\n  const piece=board[from],captured=board[to];\n  board[from]=\"\";\n  board[to]=piece;\n  const safe=!attackSources(board,kind(piece)===\"K\" ? to : king,seat,true).length;\n  board[from]=piece;\n  board[to]=captured;\n  return safe;\n}\nfunction movesFor(prior,seat,first=false) {\n  const board=prior.slice(),king=general(board,seat),valid=[];\n  if(king<0) return valid;\n  for(let from=0;from<SIZE;from++) {\n    const piece=board[from];\n    if(!piece||owner(piece)!==seat) continue;\n    const seen=new Set();\n    if(walk(board,from,to=>{\n      if(seen.has(to)||kind(board[to])===\"K\") return false;\n      seen.add(to);\n      const legal=safeMove(board,from,to,seat,king);\n      if(legal) valid.push({from,to,kind:\"move\"});\n      return first&&legal;\n    })) break;\n  }\n  return valid;\n}\nfunction validMove(state,move) {\n  const {from,to,kind:type}=move;\n  if(state.ending||!Number.isInteger(from)||from<0||from>=SIZE||\n    !Number.isInteger(to)||to<0||to>=SIZE||Object.keys(move).length!==3) return false;\n  const {board,seat,pending}=state;\n  if(pending) return type===\"claim\"&&pending.king===to&&pending.froms.includes(from);\n  return type===\"move\"&&board[from]&&owner(board[from])===seat&&kind(board[to])!==\"K\"&&\n    walk(board,from,destination=>destination===to)&&safeMove(board.slice(),from,to,seat,general(board,seat));\n}\nconst nextSeat=(seat,alive)=>[1,2,3].map(offset=>(seat+offset)%3).find(i=>alive[i]);\nfunction choices(state) {\n  if(state.ending) return [];\n  if(!state.pending) return movesFor(state.board,state.seat);\n  const {froms,king}=state.pending;\n  return froms.map(from=>({from,to:king,kind:\"claim\"}));\n}\nfunction queue(state,previous) {\n  if(movesFor(state.board,state.seat,true).length) return state;\n  const defeated=state.seat,king=general(state.board,defeated);\n  const attacks=attackSources(state.board,king,defeated);\n  const attackingPrevious=attacks.filter(from=>owner(state.board[from])===previous);\n  const froms=attacks.length ? (attackingPrevious.length ? attackingPrevious :\n    attacks.filter(from=>owner(state.board[from])===owner(state.board[attacks[0]]))) : [king];\n  const claimant=attacks.length ? owner(state.board[froms[0]]) :\n    state.alive[previous]&&previous!==defeated ? previous : nextSeat(defeated,state.alive);\n  return {...state,seat:claimant,pending:{defeated,king,froms,reason:attacks.length ? \"mate\" : \"stalemate\"}};\n}\nfunction claim(state,move) {\n  const claimant=state.seat;\n  const {defeated,king,reason}=state.pending;\n  const board=state.board.slice(),alive=state.alive.slice();\n  const piece=board[move.from],victim=board[king];\n  board[move.from]=\"\";\n  board[king]=move.from===king ? \"\" : piece;\n  let count=0;\n  for(let n=0;n<SIZE;n++) {\n    if(board[n]&&owner(board[n])===defeated) {\n      board[n]=claimant+board[n].slice(1);\n      count++;\n    }\n  }\n  alive[defeated]=false;\n  const last={...move,piece,victim,defeated,count,claimant};\n  const next={...state,board,alive,last,pending:null,quiet:0,history:[]};\n  if(alive.filter(Boolean).length===1) return {...next,ending:{reason,winner:claimant}};\n  return queue({...next,seat:nextSeat(defeated,alive)},claimant);\n}\nfunction positionKey(state) {\n  return state.seat+state.board.map(piece=>piece ? String.fromCharCode(256+owner(piece)*21+origin(piece)*7+TYPES.indexOf(kind(piece))) : \"-\").join(\"\");\n}\nconst soldierProgress=move=>home(move.from)!==home(move.to)||row(move.from)!==row(move.to);\nfunction advance(state,move) {\n  if(move.kind===\"claim\") return claim(state,move);\n  const board=state.board.slice(),seat=state.seat;\n  const piece=board[move.from],victim=board[move.to];\n  board[move.from]=\"\";\n  board[move.to]=piece;\n  const reset=Boolean(victim)||kind(piece)===\"P\"&&soldierProgress(move);\n  const next=queue({...state,board,seat:nextSeat(seat,state.alive),\n    quiet:reset ? 0 : state.quiet+1, history:reset ? [] : [...state.history,positionKey(state)],\n    last:{...move,piece,victim,defeated:null,count:0,claimant:null}},seat);\n  if(!next.pending) {\n    const key=positionKey(next);\n    if(next.quiet>=100 || next.history.filter(old=>old===key).length>=2) {\n      return {...next,ending:{reason:\"draw\",winner:null}};\n    }\n  }\n  return next;\n}\nfunction outcome(state,ctx) {\n  if(!state.ending) return {state,turn:[ctx.players[state.seat].id]};\n  const winner=state.ending.winner===null ? null : ctx.players[state.ending.winner].id;\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const recipients=humans.some(p=>p.id===winner) ? [winner] : humans.map(p=>p.id);\n  const payouts=Object.fromEntries(humans.map(p=>[p.id,0]));\n  recipients.forEach((id,i)=>{payouts[id]=Math.floor(ctx.pot/recipients.length)+Number(i<ctx.pot%recipients.length);});\n  return {state,turn:null,payouts,outcome:winner===null ? {kind:\"draw\"} : {kind:\"win\",winner_ids:[winner]}};\n}\nconst game={\n  newMatch(ctx) {\n    if(ctx.players.length!==3) throw new InvalidMove(\"Three Kingdoms Chess needs three players.\");\n    return outcome(opening(),ctx);\n  },\n  applyMove(state,id,move,ctx) {\n    const legal=ctx.players[state.seat].id===id&&move&&validMove(state,move);\n    if(!legal) throw new InvalidMove(\"Choose a legal move.\");\n    return outcome(advance(state,move),ctx);\n  },\n  viewFor(state,id,ctx) {\n    const {board,seat,alive,pending,last,ending}=state;\n    return {board,seat,alive,pending,last,ending,\n      check:SIDE_ORDER.map(k=>alive[k]&&attackSources(board,general(board,k),k,true).length>0),\n      legal:ctx.players[seat].id===id ? choices(state) : []};\n  },\n  randomMove(state,id,ctx) {\n    const legal=choices(state);\n    // Keep every legal move reachable while speeding up exploratory matches\n    // when either kingdom can exchange material or advance a soldier.\n    const tactical=legal.filter(move=>state.board[move.to]||kind(state.board[move.from])===\"P\"&&soldierProgress(move));\n    const pool=tactical.length&&ctx.random()<0.45 ? tactical : legal;\n    return pool[Math.floor(ctx.random()*pool.length)]||null;\n  },\n  computerMove(state,id,ctx) {\n    const legal=choices(state);\n    const board=state.board.slice(),seat=state.seat;\n    let best=null,top=-Infinity;\n    for(const move of legal) {\n      if(move.kind===\"claim\") return move;\n      const piece=board[move.from],target=board[move.to];\n      const before=home(move.from)===origin(piece),after=home(move.to)===origin(piece);\n      board[move.from]=\"\";\n      board[move.to]=piece;\n      const danger=attackSources(board,move.to,seat,true).length>0;\n      const pressure=SIDE_ORDER.some(side=>side!==seat&&state.alive[side]&&\n        walk(board,move.to,to=>to===general(board,side)));\n      board[move.from]=piece;\n      board[move.to]=target;\n      const score=(value[kind(target)]||0)*8-(danger ? value[kind(piece)]*4 : 0)+\n        (kind(piece)===\"P\"&&!after&&before ? 4 : 0)+(pressure ? 4 : 0)+\n        Math.min(row(move.to),4)*.3+ctx.random()*3;\n      if(score>top) {best=move;top=score;}\n    }\n    return best;\n  },\n};\r\n\r\n\r\n\r\n\r\n\r\n",
+  "server_code": "\"use strict\";\nconst SIZE=135,FILES=9,ROWS=5,HALF=45;\nconst TYPES=\"KAEHRCP\";\nconst SIDE_ORDER=[0,1,2];\nconst home=n=>Math.floor(n/HALF);\nconst row=n=>Math.floor(n%HALF/FILES);\nconst col=n=>n%FILES;\nconst cell=(h,r,c)=>r>=0&&r<ROWS&&c>=0&&c<FILES ? h*HALF+r*FILES+c : -1;\nconst owner=piece=>+piece[0];\nconst kind=piece=>piece[1];\nconst origin=piece=>+piece[2];\nconst value={K:0,A:2,E:2,H:4,R:9,C:5,P:2};\nconst palace=n=>n>=0&&row(n)<=2&&col(n)>=3&&col(n)<=5;\nconst side=(n,d)=>cell(home(n),row(n),col(n)+d);\n\nfunction cross(n) {\n  const h=home(n),c=col(n);\n  if(c<4) return [cell((h+2)%3,4,8-c)];\n  if(c>4) return [cell((h+1)%3,4,8-c)];\n  return [cell((h+2)%3,4,4),cell((h+1)%3,4,4)];\n}\nfunction file(n,d) {\n  if(row(n)===4&&d===1) return cross(n);\n  const to=cell(home(n),row(n)+d,col(n));\n  return to>=0 ? [to] : [];\n}\nfunction along(n,step) {\n  const path=[];\n  for(let next=step(n);next>=0;next=step(next)) path.push(next);\n  return path;\n}\nfunction lines(n) {\n  const h=home(n),c=col(n);\n  const approach=along(n,next=>cell(h,row(next)+1,c));\n  const exits=cross(cell(h,4,c));\n  return [\n    along(n,next=>side(next,-1)),along(n,next=>side(next,1)),\n    along(n,next=>cell(h,row(next)-1,c)),\n    ...exits.map(exit=>[...approach,exit,...along(exit,next=>cell(home(exit),row(next)-1,col(next)))]),\n  ];\n}\nfunction horses(n) {\n  const paths=[];\n  for(const dr of [-1,1]) {\n    for(const dc of [-1,1]) {\n      // A long file leg reverses local axes after a crossing.\n      for(const leg of file(n,dr)) {\n        const across=home(leg)!==home(n);\n        for(const bend of file(leg,across ? -dr : dr)) {\n          const turned=home(bend)!==home(n);\n          const to=side(bend,turned ? -dc : dc);\n          if(to>=0) paths.push([leg,to]);\n        }\n      }\n      const leg=side(n,dc);\n      if(leg<0) continue;\n      const bend=side(leg,dc);\n      if(bend>=0) for(const to of file(bend,dr)) paths.push([leg,to]);\n    }\n  }\n  return paths;\n}\nconst LINES=Array.from({length:SIZE},(_,i)=>lines(i));\nconst HORSES=Array.from({length:SIZE},(_,i)=>horses(i));\n\nfunction opening() {\n  const board=Array(SIZE).fill(\"\");\n  for(const seat of SIDE_ORDER) {\n    const back=\"RHEAKAEHR\";\n    for(let c=0;c<9;c++) board[cell(seat,0,c)]=seat+back[c]+seat;\n    for(const c of [1,7]) board[cell(seat,2,c)]=seat+\"C\"+seat;\n    for(const c of [0,2,4,6,8]) board[cell(seat,3,c)]=seat+\"P\"+seat;\n  }\n  return {board,seat:0,alive:[true,true,true],pending:null,last:null,ending:null,history:[],quiet:0};\n}\nfunction general(board,seat) {\n  return board.indexOf(seat+\"K\"+seat);\n}\nfunction walk(board,from,emit) {\n  const piece=board[from],seat=owner(piece),type=kind(piece),base=origin(piece);\n  const h=home(from),r=row(from),c=col(from);\n  const target=n=>n>=0&&(!board[n]||owner(board[n])!==seat)&&emit(n);\n  if(type===\"R\"||type===\"C\"||type===\"K\") {\n    for(let i=0;i<LINES[from].length;i++) {\n      const line=LINES[from][i];\n      if(type===\"K\"&&i<2) continue;\n      let screen=false;\n      for(const to of line) {\n        if(type===\"K\") {\n          if(!board[to]) continue;\n          if(kind(board[to])===\"K\"&&target(to)) return true;\n          break;\n        }\n        if(type===\"R\") {\n          if(target(to)) return true;\n          if(board[to]) break;\n        } else if(!screen) {\n          if(board[to]) screen=true;\n          else if(emit(to)) return true;\n        } else if(board[to]) {\n          if(target(to)) return true;\n          break;\n        }\n      }\n    }\n    if(type!==\"K\") return false;\n    return [[1,0],[-1,0],[0,1],[0,-1]].some(([dr,dc])=>{\n      const to=cell(h,r+dr,c+dc);\n      return palace(to)&&target(to);\n    });\n  }\n  if(type===\"H\") return HORSES[from].some(([leg,to])=>!board[leg]&&target(to));\n  if(type===\"P\") {\n    if(file(from,h===base ? 1 : -1).some(target)) return true;\n    return h!==base&&[side(from,-1),side(from,1)].some(target);\n  }\n  for(const dr of [-1,1]) for(const dc of [-1,1]) {\n    if(type===\"E\"&&h===base) {\n      const mid=cell(h,r+dr,c+dc);\n      if(mid>=0&&!board[mid]&&target(cell(h,r+2*dr,c+2*dc))) return true;\n    }\n    if(type===\"A\"&&h===base) {\n      const to=cell(h,r+dr,c+dc);\n      if(palace(to)&&target(to)) return true;\n    }\n  }\n  return false;\n}\nfunction reverseSteps() {\n  const reverse=Array.from({length:SIZE},()=>[]);\n  function register(from,to,type,block=-1,base=-1) {\n    if(to>=0) reverse[to].push([from,type,block,base]);\n  }\n  for(let from=0;from<SIZE;from++) {\n    const h=home(from),r=row(from),c=col(from);\n    for(const [leg,to] of HORSES[from]) register(from,to,\"H\",leg);\n    for(const dr of [-1,1]) for(const dc of [-1,1]) {\n      const to=cell(h,r+dr,c+dc);\n      if(palace(to)) register(from,to,\"A\",-1,h);\n      register(from,cell(h,r+2*dr,c+2*dc),\"E\",to,h);\n    }\n    for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {\n      const to=cell(h,r+dr,c+dc);\n      if(palace(to)) register(from,to,\"K\");\n    }\n    for(const to of file(from,1)) register(from,to,\"P\",-1,h);\n    for(const to of [...file(from,-1),side(from,-1),side(from,1)]) {\n      if(to>=0) for(const base of SIDE_ORDER) {\n        if(base!==h) register(from,to,\"P\",-1,base);\n      }\n    }\n  }\n  return reverse;\n}\nconst REVERSE_STEPS=reverseSteps();\n\n// Trace back from the target instead of generating every opponent piece's moves.\n// All rank and file rays are reversible, including each central river branch.\nfunction attackSources(board,n,seat,first=false) {\n  const attackers=[];\n  if(n<0) return attackers;\n  const allowFlying=kind(board[n])===\"K\";\n  for(let i=0;i<LINES[n].length;i++) {\n    let seen=false;\n    for(const from of LINES[n][i]) {\n      const piece=board[from];\n      if(!piece) continue;\n      if(owner(piece)!==seat&&(seen ? kind(piece)===\"C\" :\n        kind(piece)===\"R\" || (allowFlying&&i>=2&&kind(piece)===\"K\"))) {\n        if(first) return [from];\n        attackers.push(from);\n      }\n      if(seen) break;\n      seen=true;\n    }\n  }\n  for(const [from,type,block,base] of REVERSE_STEPS[n]) {\n    const piece=board[from];\n    if(piece&&kind(piece)===type&&owner(piece)!==seat&&\n      (block<0||!board[block])&&(base<0||origin(piece)===base)) {\n      if(first) return [from];\n      attackers.push(from);\n    }\n  }\n  // Claim precedence is defined in ascending board order.\n  return attackers.length>1 ? [...new Set(attackers)].sort((a,b)=>a-b) : attackers;\n}\nfunction safeMove(board,from,to,seat,king) {\n  const piece=board[from],captured=board[to];\n  board[from]=\"\";\n  board[to]=piece;\n  const safe=!attackSources(board,kind(piece)===\"K\" ? to : king,seat,true).length;\n  board[from]=piece;\n  board[to]=captured;\n  return safe;\n}\nfunction movesFor(prior,seat,first=false) {\n  const board=prior.slice(),king=general(board,seat),valid=[];\n  if(king<0) return valid;\n  for(let from=0;from<SIZE;from++) {\n    const piece=board[from];\n    if(!piece||owner(piece)!==seat) continue;\n    const seen=new Set();\n    if(walk(board,from,to=>{\n      if(seen.has(to)||kind(board[to])===\"K\") return false;\n      seen.add(to);\n      const legal=safeMove(board,from,to,seat,king);\n      if(legal) valid.push({from,to,kind:\"move\"});\n      return first&&legal;\n    })) break;\n  }\n  return valid;\n}\nfunction validMove(state,move) {\n  const {from,to,kind:type}=move;\n  if(state.ending||!Number.isInteger(from)||from<0||from>=SIZE||\n    !Number.isInteger(to)||to<0||to>=SIZE||Object.keys(move).length!==3) return false;\n  const {board,seat,pending}=state;\n  if(pending) return type===\"claim\"&&pending.king===to&&pending.froms.includes(from);\n  return type===\"move\"&&board[from]&&owner(board[from])===seat&&kind(board[to])!==\"K\"&&\n    walk(board,from,destination=>destination===to)&&safeMove(board.slice(),from,to,seat,general(board,seat));\n}\nconst nextSeat=(seat,alive)=>[1,2,3].map(offset=>(seat+offset)%3).find(i=>alive[i]);\nfunction choices(state) {\n  if(state.ending) return [];\n  if(!state.pending) return movesFor(state.board,state.seat);\n  const {froms,king}=state.pending;\n  return froms.map(from=>({from,to:king,kind:\"claim\"}));\n}\nfunction queue(state,previous) {\n  if(movesFor(state.board,state.seat,true).length) return state;\n  const defeated=state.seat,king=general(state.board,defeated);\n  const attacks=attackSources(state.board,king,defeated);\n  const attackingPrevious=attacks.filter(from=>owner(state.board[from])===previous);\n  const froms=attacks.length ? (attackingPrevious.length ? attackingPrevious :\n    attacks.filter(from=>owner(state.board[from])===owner(state.board[attacks[0]]))) : [king];\n  const claimant=attacks.length ? owner(state.board[froms[0]]) :\n    state.alive[previous]&&previous!==defeated ? previous : nextSeat(defeated,state.alive);\n  return {...state,seat:claimant,pending:{defeated,king,froms,reason:attacks.length ? \"mate\" : \"stalemate\"}};\n}\nfunction claim(state,move) {\n  const claimant=state.seat;\n  const {defeated,king,reason}=state.pending;\n  const board=state.board.slice(),alive=state.alive.slice();\n  const piece=board[move.from],victim=board[king];\n  board[move.from]=\"\";\n  board[king]=move.from===king ? \"\" : piece;\n  let count=0;\n  for(let n=0;n<SIZE;n++) {\n    if(board[n]&&owner(board[n])===defeated) {\n      board[n]=claimant+board[n].slice(1);\n      count++;\n    }\n  }\n  alive[defeated]=false;\n  const last={...move,piece,victim,defeated,count,claimant};\n  const next={...state,board,alive,last,pending:null,quiet:0,history:[]};\n  if(alive.filter(Boolean).length===1) return {...next,ending:{reason,winner:claimant}};\n  return queue({...next,seat:nextSeat(defeated,alive)},claimant);\n}\nfunction positionKey(state) {\n  return state.seat+state.board.map(piece=>piece ? String.fromCharCode(256+owner(piece)*21+origin(piece)*7+TYPES.indexOf(kind(piece))) : \"-\").join(\"\");\n}\nconst soldierProgress=move=>home(move.from)!==home(move.to)||row(move.from)!==row(move.to);\nfunction advance(state,move) {\n  if(move.kind===\"claim\") return claim(state,move);\n  const board=state.board.slice(),seat=state.seat;\n  const piece=board[move.from],victim=board[move.to];\n  board[move.from]=\"\";\n  board[move.to]=piece;\n  const reset=Boolean(victim)||kind(piece)===\"P\"&&soldierProgress(move);\n  const next=queue({...state,board,seat:nextSeat(seat,state.alive),\n    quiet:reset ? 0 : state.quiet+1, history:reset ? [] : [...state.history,positionKey(state)],\n    last:{...move,piece,victim,defeated:null,count:0,claimant:null}},seat);\n  if(!next.pending) {\n    const key=positionKey(next);\n    if(next.quiet>=100 || next.history.filter(old=>old===key).length>=2) {\n      return {...next,ending:{reason:\"draw\",winner:null}};\n    }\n  }\n  return next;\n}\nfunction outcome(state,ctx) {\n  if(!state.ending) return {state,turn:[ctx.players[state.seat].id]};\n  const winner=state.ending.winner===null ? null : ctx.players[state.ending.winner].id;\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const recipients=humans.some(p=>p.id===winner) ? [winner] : humans.map(p=>p.id);\n  const payouts=Object.fromEntries(humans.map(p=>[p.id,0]));\n  recipients.forEach((id,i)=>{payouts[id]=Math.floor(ctx.pot/recipients.length)+Number(i<ctx.pot%recipients.length);});\n  return {state,turn:null,payouts,outcome:winner===null ? {kind:\"draw\"} : {kind:\"win\",winner_ids:[winner]}};\n}\nconst game={\n  newMatch(ctx) {\n    if(ctx.players.length!==3) throw new InvalidMove(\"Three Kingdoms Chess needs three players.\");\n    return outcome(opening(),ctx);\n  },\n  applyMove(state,id,move,ctx) {\n    const legal=ctx.players[state.seat].id===id&&move&&validMove(state,move);\n    if(!legal) throw new InvalidMove(\"Choose a legal move.\");\n    return outcome(advance(state,move),ctx);\n  },\n  randomMove(state,id,ctx) {\n    const legal=choices(state);\n    // Keep every legal move reachable while speeding up exploratory matches\n    // when either kingdom can exchange material or advance a soldier.\n    const tactical=legal.filter(move=>state.board[move.to]||kind(state.board[move.from])===\"P\"&&soldierProgress(move));\n    const pool=tactical.length&&ctx.random()<0.45 ? tactical : legal;\n    return pool[Math.floor(ctx.random()*pool.length)]||null;\n  },\n  computerMove(state,id,ctx) {\n    const legal=choices(state);\n    const board=state.board.slice(),seat=state.seat;\n    let best=null,top=-Infinity;\n    for(const move of legal) {\n      if(move.kind===\"claim\") return move;\n      const piece=board[move.from],target=board[move.to];\n      const before=home(move.from)===origin(piece),after=home(move.to)===origin(piece);\n      board[move.from]=\"\";\n      board[move.to]=piece;\n      const danger=attackSources(board,move.to,seat,true).length>0;\n      const pressure=SIDE_ORDER.some(side=>side!==seat&&state.alive[side]&&\n        walk(board,move.to,to=>to===general(board,side)));\n      board[move.from]=piece;\n      board[move.to]=target;\n      const score=(value[kind(target)]||0)*8-(danger ? value[kind(piece)]*4 : 0)+\n        (kind(piece)===\"P\"&&!after&&before ? 4 : 0)+(pressure ? 4 : 0)+\n        Math.min(row(move.to),4)*.3+ctx.random()*3;\n      if(score>top) {best=move;top=score;}\n    }\n    return best;\n  },\n};\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -291,7 +291,7 @@
         "height": 60
       }
     },
-    "ui_code": "const WORDS={\"A\":\"Advisor\",\"C\":\"Cannon\",\"E\":\"Elephant\",\"H\":\"Horse\",\"K\":\"General\",\"P\":\"Soldier\",\"R\":\"Chariot\",\"a_hint\":\"One diagonal step inside the palace\",\"appropriated\":\"{side} claimed {n} seals from {defeated}\",\"c_hint\":\"Jumps exactly one seal to capture\",\"capture_at\":\"Capture on {square}\",\"check\":\"{side} is in check\",\"choose\":\"Tap a marked piece\",\"choose_square\":\"Tap a dot to move or a ring to capture\",\"claim\":\"{side} may claim {defeated}\",\"claim_action\":\"Claim {defeated}\",\"claim_source\":\"Choose the seal that will claim {defeated}\",\"clear\":\"Clear selection\",\"close\":\"Close guide\",\"draw\":\"Draw\",\"e_hint\":\"Two diagonally on its own shore\",\"finish\":\"{side} wins\",\"guide\":\"Piece guide\",\"h_hint\":\"One straight leg, then diagonally out\",\"k_hint\":\"One step straight inside the palace\",\"last\":\"Last move  {from} → {to}\",\"move_at\":\"Move to {square}\",\"p_hint\":\"Forward; sideways after crossing\",\"piece_at\":\"{piece} of {side}, {square}\",\"r_hint\":\"Slides along clear ranks and files\",\"server_legal_move\":\"Choose a legal move.\",\"server_three_players\":\"Three Kingdoms Chess needs three players.\",\"shu\":\"Shu\",\"title\":\"Three Kingdoms Chess\",\"turn\":\"{side} to move\",\"wei\":\"Wei\",\"wu\":\"Wu\",\"ended\":\"Match ended\",\"captured\":\"{side} took {piece} on {square}\"};\nconst POINTS=[{\"x\":180,\"y\":583},{\"x\":220,\"y\":583},{\"x\":260,\"y\":583},{\"x\":300,\"y\":583},{\"x\":340,\"y\":583},{\"x\":380,\"y\":583},{\"x\":420,\"y\":583},{\"x\":460,\"y\":583},{\"x\":500,\"y\":583},{\"x\":192,\"y\":549},{\"x\":229,\"y\":549},{\"x\":266,\"y\":549},{\"x\":303,\"y\":549},{\"x\":340,\"y\":549},{\"x\":377,\"y\":549},{\"x\":414,\"y\":549},{\"x\":451,\"y\":549},{\"x\":488,\"y\":549},{\"x\":204,\"y\":515},{\"x\":238,\"y\":515},{\"x\":272,\"y\":515},{\"x\":306,\"y\":515},{\"x\":340,\"y\":515},{\"x\":374,\"y\":515},{\"x\":408,\"y\":515},{\"x\":442,\"y\":515},{\"x\":476,\"y\":515},{\"x\":216,\"y\":481},{\"x\":247,\"y\":481},{\"x\":278,\"y\":481},{\"x\":309,\"y\":481},{\"x\":340,\"y\":481},{\"x\":371,\"y\":481},{\"x\":402,\"y\":481},{\"x\":433,\"y\":481},{\"x\":464,\"y\":481},{\"x\":228,\"y\":447},{\"x\":256,\"y\":447},{\"x\":284,\"y\":447},{\"x\":312,\"y\":447},{\"x\":340,\"y\":447},{\"x\":368,\"y\":447},{\"x\":396,\"y\":447},{\"x\":424,\"y\":447},{\"x\":452,\"y\":447},{\"x\":615.72,\"y\":382.56},{\"x\":595.72,\"y\":347.92},{\"x\":575.72,\"y\":313.28},{\"x\":555.72,\"y\":278.64},{\"x\":535.72,\"y\":244},{\"x\":515.72,\"y\":209.36},{\"x\":495.72,\"y\":174.72},{\"x\":475.72,\"y\":140.08},{\"x\":455.72,\"y\":105.44},{\"x\":580.28,\"y\":389.17},{\"x\":561.78,\"y\":357.13},{\"x\":543.28,\"y\":325.09},{\"x\":524.78,\"y\":293.04},{\"x\":506.28,\"y\":261},{\"x\":487.78,\"y\":228.96},{\"x\":469.28,\"y\":196.91},{\"x\":450.78,\"y\":164.87},{\"x\":432.28,\"y\":132.83},{\"x\":544.83,\"y\":395.78},{\"x\":527.83,\"y\":366.33},{\"x\":510.83,\"y\":336.89},{\"x\":493.83,\"y\":307.44},{\"x\":476.83,\"y\":278},{\"x\":459.83,\"y\":248.56},{\"x\":442.83,\"y\":219.11},{\"x\":425.83,\"y\":189.67},{\"x\":408.83,\"y\":160.22},{\"x\":509.39,\"y\":402.39},{\"x\":493.89,\"y\":375.54},{\"x\":478.39,\"y\":348.69},{\"x\":462.89,\"y\":321.85},{\"x\":447.39,\"y\":295},{\"x\":431.89,\"y\":268.15},{\"x\":416.39,\"y\":241.31},{\"x\":400.89,\"y\":214.46},{\"x\":385.39,\"y\":187.61},{\"x\":473.94,\"y\":408.99},{\"x\":459.94,\"y\":384.75},{\"x\":445.94,\"y\":360.5},{\"x\":431.94,\"y\":336.25},{\"x\":417.94,\"y\":312},{\"x\":403.94,\"y\":287.75},{\"x\":389.94,\"y\":263.5},{\"x\":375.94,\"y\":239.25},{\"x\":361.94,\"y\":215.01},{\"x\":224.28,\"y\":105.44},{\"x\":204.28,\"y\":140.08},{\"x\":184.28,\"y\":174.72},{\"x\":164.28,\"y\":209.36},{\"x\":144.28,\"y\":244},{\"x\":124.28,\"y\":278.64},{\"x\":104.28,\"y\":313.28},{\"x\":84.28,\"y\":347.92},{\"x\":64.28,\"y\":382.56},{\"x\":247.72,\"y\":132.83},{\"x\":229.22,\"y\":164.87},{\"x\":210.72,\"y\":196.91},{\"x\":192.22,\"y\":228.96},{\"x\":173.72,\"y\":261},{\"x\":155.22,\"y\":293.04},{\"x\":136.72,\"y\":325.09},{\"x\":118.22,\"y\":357.13},{\"x\":99.72,\"y\":389.17},{\"x\":271.17,\"y\":160.22},{\"x\":254.17,\"y\":189.67},{\"x\":237.17,\"y\":219.11},{\"x\":220.17,\"y\":248.56},{\"x\":203.17,\"y\":278},{\"x\":186.17,\"y\":307.44},{\"x\":169.17,\"y\":336.89},{\"x\":152.17,\"y\":366.33},{\"x\":135.17,\"y\":395.78},{\"x\":294.61,\"y\":187.61},{\"x\":279.11,\"y\":214.46},{\"x\":263.61,\"y\":241.31},{\"x\":248.11,\"y\":268.15},{\"x\":232.61,\"y\":295},{\"x\":217.11,\"y\":321.85},{\"x\":201.61,\"y\":348.69},{\"x\":186.11,\"y\":375.54},{\"x\":170.61,\"y\":402.39},{\"x\":318.06,\"y\":215.01},{\"x\":304.06,\"y\":239.25},{\"x\":290.06,\"y\":263.5},{\"x\":276.06,\"y\":287.75},{\"x\":262.06,\"y\":312},{\"x\":248.06,\"y\":336.25},{\"x\":234.06,\"y\":360.5},{\"x\":220.06,\"y\":384.75},{\"x\":206.06,\"y\":408.99}];\nconst HIT={kind:\"polygon\",points:[\n  {x:0,y:-13},{x:9,y:-9},{x:13,y:0},{x:9,y:9},\n  {x:0,y:13},{x:-9,y:9},{x:-13,y:0},{x:-9,y:-9},\n]};\nconst gameUI={\n reduce(message,prior){\n  const env=message.state_changed||message,view=env.view||{};\n  const active=env.status===\"ongoing\"&&!env.replay&&Number.isInteger(env.acting_for_player_index);\n  const legal=active ? view.legal||[] : [];\n  const options=new Set(legal.map(move=>move.from));\n  const strings={...WORDS,...env.strings};\n  const t=(key,values={})=>(strings[key]||key).replace(/\\{(\\w+)\\}/g,(token,name)=>values[name]??token);\n  const name=seat=>Number.isInteger(seat) ? t([\"shu\",\"wei\",\"wu\"][seat]) : \"\";\n  const notation=n=>name(Math.floor(n/45))+\" \"+\"abcdefghi\"[n%9]+(Math.floor(n%45/9)+1);\n  const stamp=env.move_count??0,board=view.board||[];\n  let from=prior?.stamp===stamp&&options.has(prior.from) ? prior.from : -1;\n  let inspected=prior?.stamp===stamp ? prior.inspected : -1;\n  const canGuide=env.status===\"ongoing\"&&!view.ending;\n  let guide=canGuide&&Boolean(prior?.guide),make_move;\n  const id=message.event?.type===\"tap\" ? String(message.event.id) : \"\";\n  if(id===\"guide\"&&canGuide) guide=!guide;\n  if(id===\"clear\") {from=-1;inspected=-1;}\n  const tap=/^cell-(\\d+)$/.exec(id);\n  if(tap&&!guide) {\n    const n=Number(tap[1]);\n    const claim=legal.find(move=>move.kind===\"claim\"&&move.from===n);\n    if(claim) make_move=claim;\n    else {\n      make_move=legal.find(move=>move.from===from&&move.to===n);\n      if(!make_move&&options.has(n)) {\n        from=from===n ? -1 : n;\n        inspected=-1;\n      } else if(!make_move&&from<0) {\n        inspected=board[n] ? n : -1;\n      }\n    }\n  }\n  if(id===\"claim\"&&legal.length===1&&view.pending) make_move=legal[0];\n  const targets=new Map(legal.filter(move=>move.kind===\"move\"&&move.from===from).map(move=>[move.to,move]));\n  const scene={pieces:[],labels:[],targets:[],controls:[],paths:[]};\n  const piece=(id,type,pos,z,extra={})=>scene.pieces.push({id,type,board:\"map\",position:pos,z,actions:[],...extra});\n  const label=(id,text,x,y,font_size,color=\"#f3e0bd\")=>scene.labels.push({id,text,x,y,font_size,color});\n  const button=(id,label)=>scene.controls.push({id,label,kind:\"button\"});\n  const current=view.ending ? view.ending.winner : view.seat;\n  const status=view.ending ? current===null ? \"draw\" : \"finish\" :\n    env.status===\"over\" ? \"ended\" :\n    view.pending ? \"claim\" : view.check?.[view.seat] ? \"check\" : \"turn\";\n  const colors=[\"#f2bc9d\",\"#b9deef\",\"#b9e2c5\"];\n  const seatedStatus=[\"finish\",\"claim\",\"check\",\"turn\"].includes(status);\n  if(!seatedStatus||name(current)) {\n    label(\"status\",t(status,{side:name(current),defeated:name(view.pending?.defeated)}),\n      35,20,35,seatedStatus ? colors[current] : undefined);\n  }\n  const last=view.last;\n  if(last) {\n    for(const n of new Set([last.from,last.to])) piece(\"last-\"+n,\"last\",POINTS[n],0);\n    if(last.from!==last.to) scene.paths.push({id:\"last-path\",points:[POINTS[last.from],POINTS[last.to]],color:\"#dcaa76\",width:2.3});\n  }\n  for(let n=0;n<board.length;n++){\n    const code=board[n],xy=POINTS[n],pickable=options.has(n),landing=targets.has(n);\n    if(n===from) piece(\"picked\",\"pick\",xy,1);\n    else if(code&&code[1]===\"K\"&&view.check?.[Number(code[0])]) piece(\"check-\"+n,\"check\",xy,1);\n    if(code) piece(\"seal-\"+n,n%45>=36 ? \"bankSeal\" : \"seal\",xy,2,{asset:code.slice(0,2),\n      aria_label:t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n    if(pickable&&n!==from) piece(\"pip-\"+n,\"pip\",{x:xy.x+8,y:xy.y+6},3);\n    if(landing) piece(\"target-\"+n,code?\"capture\":\"land\",xy,4);\n    if(code||landing) scene.targets.push({id:\"cell-\"+n,board:\"map\",position:xy,color:\"#00000000\",\n      hit_shape:HIT,aria_label:landing?t(code?\"capture_at\":\"move_at\",{square:notation(n)}) :\n      t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n  }\n  const inspectedPiece=board[inspected];\n  if(active&&view.pending&&legal.length>1) {\n    label(\"instruction\",t(\"claim_source\",{defeated:name(view.pending.defeated)}),35,62,24);\n  } else if(from>=0) {\n    label(\"instruction\",t(\"choose_square\"),35,62,21);\n  } else if(inspectedPiece) {\n    label(\"instruction\",t(inspectedPiece[1].toLowerCase()+\"_hint\"),35,62,24);\n  } else if(legal.length&&!view.pending) {\n    label(\"instruction\",t(\"choose\"),35,62,26);\n  }\n  if(last?.kind===\"claim\"&&last.count>0) {\n    label(\"foot\",t(\"appropriated\",{side:name(last.claimant),\n      defeated:name(last.defeated),n:last.count}),35,609,24);\n  } else if(last?.victim) {\n    label(\"foot\",t(\"captured\",{side:name(Number(last.piece[0])),\n      piece:t(last.victim[1]),square:notation(last.to)}),35,609,24);\n  } else if(last) {\n    label(\"foot\",t(\"last\",{from:notation(last.from),to:notation(last.to)}),35,609,24);\n  }\n\n\n  if(!guide&&view.pending&&legal.length===1) button(\"claim\",t(\"claim_action\",{defeated:name(view.pending.defeated)}));\n  if(guide) {\n    scene.pieces=[{id:\"guide-panel\",type:\"panel\",position:{x:340,y:345},board:\"map\",z:0,actions:[]}];\n    scene.labels=scene.labels.filter(item=>item.id===\"status\");\n    scene.targets=[];\n    scene.paths=[];\n    \"KAEHRCP\".split(\"\").forEach((key,i)=>{\n      const pos={x:100,y:163+i*59};\n      piece(\"guide-\"+key,\"seal\",pos,1,{asset:\"0\"+key});\n      label(\"guide-name-\"+key,t(key),129,pos.y-22,22);\n      label(\"guide-hint-\"+key,t(key.toLowerCase()+\"_hint\"),129,pos.y+4,17,\"#c4e0d7\");\n    });\n  }\n  if(canGuide) {\n    piece(\"guide\",\"map_key\",{x:624,y:43},8,{text:guide?\"×\":\"?\",aria_label:t(guide?\"close\":\"guide\"),actions:[\"tap\"]});\n    if(!guide&&(from>=0||inspected>=0)) piece(\"clear\",\"map_key\",{x:555,y:43},8,\n      {text:\"×\",aria_label:t(\"clear\"),actions:[\"tap\"]});\n  }\n  return {scene,local_state:{stamp,from:make_move?-1:from,inspected,guide},...(make_move?{make_move}:{})};\n },\n};\n"
+    "ui_code": "const WORDS={\"A\":\"Advisor\",\"C\":\"Cannon\",\"E\":\"Elephant\",\"H\":\"Horse\",\"K\":\"General\",\"P\":\"Soldier\",\"R\":\"Chariot\",\"a_hint\":\"One diagonal step inside the palace\",\"appropriated\":\"{side} claimed {n} seals from {defeated}\",\"c_hint\":\"Jumps exactly one seal to capture\",\"capture_at\":\"Capture on {square}\",\"check\":\"{side} is in check\",\"choose\":\"Tap a marked piece\",\"choose_square\":\"Tap a dot to move or a ring to capture\",\"claim\":\"{side} may claim {defeated}\",\"claim_action\":\"Claim {defeated}\",\"claim_source\":\"Choose the seal that will claim {defeated}\",\"clear\":\"Clear selection\",\"close\":\"Close guide\",\"draw\":\"Draw\",\"e_hint\":\"Two diagonally on its own shore\",\"finish\":\"{side} wins\",\"guide\":\"Piece guide\",\"h_hint\":\"One straight leg, then diagonally out\",\"k_hint\":\"One step straight inside the palace\",\"last\":\"Last move  {from} → {to}\",\"move_at\":\"Move to {square}\",\"p_hint\":\"Forward; sideways after crossing\",\"piece_at\":\"{piece} of {side}, {square}\",\"r_hint\":\"Slides along clear ranks and files\",\"server_legal_move\":\"Choose a legal move.\",\"server_three_players\":\"Three Kingdoms Chess needs three players.\",\"shu\":\"Shu\",\"title\":\"Three Kingdoms Chess\",\"turn\":\"{side} to move\",\"wei\":\"Wei\",\"wu\":\"Wu\",\"ended\":\"Match ended\",\"captured\":\"{side} took {piece} on {square}\"};\nconst POINTS=[{\"x\":180,\"y\":583},{\"x\":220,\"y\":583},{\"x\":260,\"y\":583},{\"x\":300,\"y\":583},{\"x\":340,\"y\":583},{\"x\":380,\"y\":583},{\"x\":420,\"y\":583},{\"x\":460,\"y\":583},{\"x\":500,\"y\":583},{\"x\":192,\"y\":549},{\"x\":229,\"y\":549},{\"x\":266,\"y\":549},{\"x\":303,\"y\":549},{\"x\":340,\"y\":549},{\"x\":377,\"y\":549},{\"x\":414,\"y\":549},{\"x\":451,\"y\":549},{\"x\":488,\"y\":549},{\"x\":204,\"y\":515},{\"x\":238,\"y\":515},{\"x\":272,\"y\":515},{\"x\":306,\"y\":515},{\"x\":340,\"y\":515},{\"x\":374,\"y\":515},{\"x\":408,\"y\":515},{\"x\":442,\"y\":515},{\"x\":476,\"y\":515},{\"x\":216,\"y\":481},{\"x\":247,\"y\":481},{\"x\":278,\"y\":481},{\"x\":309,\"y\":481},{\"x\":340,\"y\":481},{\"x\":371,\"y\":481},{\"x\":402,\"y\":481},{\"x\":433,\"y\":481},{\"x\":464,\"y\":481},{\"x\":228,\"y\":447},{\"x\":256,\"y\":447},{\"x\":284,\"y\":447},{\"x\":312,\"y\":447},{\"x\":340,\"y\":447},{\"x\":368,\"y\":447},{\"x\":396,\"y\":447},{\"x\":424,\"y\":447},{\"x\":452,\"y\":447},{\"x\":615.72,\"y\":382.56},{\"x\":595.72,\"y\":347.92},{\"x\":575.72,\"y\":313.28},{\"x\":555.72,\"y\":278.64},{\"x\":535.72,\"y\":244},{\"x\":515.72,\"y\":209.36},{\"x\":495.72,\"y\":174.72},{\"x\":475.72,\"y\":140.08},{\"x\":455.72,\"y\":105.44},{\"x\":580.28,\"y\":389.17},{\"x\":561.78,\"y\":357.13},{\"x\":543.28,\"y\":325.09},{\"x\":524.78,\"y\":293.04},{\"x\":506.28,\"y\":261},{\"x\":487.78,\"y\":228.96},{\"x\":469.28,\"y\":196.91},{\"x\":450.78,\"y\":164.87},{\"x\":432.28,\"y\":132.83},{\"x\":544.83,\"y\":395.78},{\"x\":527.83,\"y\":366.33},{\"x\":510.83,\"y\":336.89},{\"x\":493.83,\"y\":307.44},{\"x\":476.83,\"y\":278},{\"x\":459.83,\"y\":248.56},{\"x\":442.83,\"y\":219.11},{\"x\":425.83,\"y\":189.67},{\"x\":408.83,\"y\":160.22},{\"x\":509.39,\"y\":402.39},{\"x\":493.89,\"y\":375.54},{\"x\":478.39,\"y\":348.69},{\"x\":462.89,\"y\":321.85},{\"x\":447.39,\"y\":295},{\"x\":431.89,\"y\":268.15},{\"x\":416.39,\"y\":241.31},{\"x\":400.89,\"y\":214.46},{\"x\":385.39,\"y\":187.61},{\"x\":473.94,\"y\":408.99},{\"x\":459.94,\"y\":384.75},{\"x\":445.94,\"y\":360.5},{\"x\":431.94,\"y\":336.25},{\"x\":417.94,\"y\":312},{\"x\":403.94,\"y\":287.75},{\"x\":389.94,\"y\":263.5},{\"x\":375.94,\"y\":239.25},{\"x\":361.94,\"y\":215.01},{\"x\":224.28,\"y\":105.44},{\"x\":204.28,\"y\":140.08},{\"x\":184.28,\"y\":174.72},{\"x\":164.28,\"y\":209.36},{\"x\":144.28,\"y\":244},{\"x\":124.28,\"y\":278.64},{\"x\":104.28,\"y\":313.28},{\"x\":84.28,\"y\":347.92},{\"x\":64.28,\"y\":382.56},{\"x\":247.72,\"y\":132.83},{\"x\":229.22,\"y\":164.87},{\"x\":210.72,\"y\":196.91},{\"x\":192.22,\"y\":228.96},{\"x\":173.72,\"y\":261},{\"x\":155.22,\"y\":293.04},{\"x\":136.72,\"y\":325.09},{\"x\":118.22,\"y\":357.13},{\"x\":99.72,\"y\":389.17},{\"x\":271.17,\"y\":160.22},{\"x\":254.17,\"y\":189.67},{\"x\":237.17,\"y\":219.11},{\"x\":220.17,\"y\":248.56},{\"x\":203.17,\"y\":278},{\"x\":186.17,\"y\":307.44},{\"x\":169.17,\"y\":336.89},{\"x\":152.17,\"y\":366.33},{\"x\":135.17,\"y\":395.78},{\"x\":294.61,\"y\":187.61},{\"x\":279.11,\"y\":214.46},{\"x\":263.61,\"y\":241.31},{\"x\":248.11,\"y\":268.15},{\"x\":232.61,\"y\":295},{\"x\":217.11,\"y\":321.85},{\"x\":201.61,\"y\":348.69},{\"x\":186.11,\"y\":375.54},{\"x\":170.61,\"y\":402.39},{\"x\":318.06,\"y\":215.01},{\"x\":304.06,\"y\":239.25},{\"x\":290.06,\"y\":263.5},{\"x\":276.06,\"y\":287.75},{\"x\":262.06,\"y\":312},{\"x\":248.06,\"y\":336.25},{\"x\":234.06,\"y\":360.5},{\"x\":220.06,\"y\":384.75},{\"x\":206.06,\"y\":408.99}];\nconst HIT={kind:\"polygon\",points:[\n  {x:0,y:-13},{x:9,y:-9},{x:13,y:0},{x:9,y:9},\n  {x:0,y:13},{x:-9,y:9},{x:-13,y:0},{x:-9,y:-9},\n]};\nconst gameUI={\n reduce(message,prior){\n  const env=message.state_changed||message,view=env.view||{};\n  const active=env.status===\"ongoing\"&&!env.replay&&Number.isInteger(env.acting_for_player_index);\n  const legal=active ? view.legal||[] : [];\n  const options=new Set(legal.map(move=>move.from));\n  const strings={...WORDS,...env.strings};\n  const t=(key,values={})=>(strings[key]||key).replace(/\\{(\\w+)\\}/g,(token,name)=>values[name]??token);\n  const name=seat=>Number.isInteger(seat) ? t([\"shu\",\"wei\",\"wu\"][seat]) : \"\";\n  const notation=n=>name(Math.floor(n/45))+\" \"+\"abcdefghi\"[n%9]+(Math.floor(n%45/9)+1);\n  const stamp=env.move_count??0,board=view.board||[];\n  let from=prior?.stamp===stamp&&options.has(prior.from) ? prior.from : -1;\n  let inspected=prior?.stamp===stamp ? prior.inspected : -1;\n  const canGuide=env.status===\"ongoing\"&&!view.ending;\n  let guide=canGuide&&Boolean(prior?.guide),make_move;\n  const id=message.event?.type===\"tap\" ? String(message.event.id) : \"\";\n  if(id===\"guide\"&&canGuide) guide=!guide;\n  if(id===\"clear\") {from=-1;inspected=-1;}\n  const tap=/^cell-(\\d+)$/.exec(id);\n  if(tap&&!guide) {\n    const n=Number(tap[1]);\n    const claim=legal.find(move=>move.kind===\"claim\"&&move.from===n);\n    if(claim) make_move=claim;\n    else {\n      make_move=legal.find(move=>move.from===from&&move.to===n);\n      if(!make_move&&options.has(n)) {\n        from=from===n ? -1 : n;\n        inspected=-1;\n      } else if(!make_move&&from<0) {\n        inspected=board[n] ? n : -1;\n      }\n    }\n  }\n  if(id===\"claim\"&&legal.length===1&&view.pending) make_move=legal[0];\n  const targets=new Map(legal.filter(move=>move.kind===\"move\"&&move.from===from).map(move=>[move.to,move]));\n  const scene={pieces:[],labels:[],targets:[],controls:[],paths:[]};\n  const piece=(id,type,pos,z,extra={})=>scene.pieces.push({id,type,board:\"map\",position:pos,z,actions:[],...extra});\n  const label=(id,text,x,y,font_size,color=\"#f3e0bd\")=>scene.labels.push({id,text,x,y,font_size,color});\n  const button=(id,label)=>scene.controls.push({id,label,kind:\"button\"});\n  const current=view.ending ? view.ending.winner : view.seat;\n  const status=view.ending ? current===null ? \"draw\" : \"finish\" :\n    env.status===\"over\" ? \"ended\" :\n    view.pending ? \"claim\" : view.check?.[view.seat] ? \"check\" : \"turn\";\n  const colors=[\"#f2bc9d\",\"#b9deef\",\"#b9e2c5\"];\n  const seatedStatus=[\"finish\",\"claim\",\"check\",\"turn\"].includes(status);\n  if(!seatedStatus||name(current)) {\n    label(\"status\",t(status,{side:name(current),defeated:name(view.pending?.defeated)}),\n      35,20,35,seatedStatus ? colors[current] : undefined);\n  }\n  const last=view.last;\n  if(last) {\n    for(const n of new Set([last.from,last.to])) piece(\"last-\"+n,\"last\",POINTS[n],0);\n    if(last.from!==last.to) scene.paths.push({id:\"last-path\",points:[POINTS[last.from],POINTS[last.to]],color:\"#dcaa76\",width:2.3});\n  }\n  for(let n=0;n<board.length;n++){\n    const code=board[n],xy=POINTS[n],pickable=options.has(n),landing=targets.has(n);\n    if(n===from) piece(\"picked\",\"pick\",xy,1);\n    else if(code&&code[1]===\"K\"&&view.check?.[Number(code[0])]) piece(\"check-\"+n,\"check\",xy,1);\n    if(code) piece(\"seal-\"+n,n%45>=36 ? \"bankSeal\" : \"seal\",xy,2,{asset:code.slice(0,2),\n      aria_label:t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n    if(pickable&&n!==from) piece(\"pip-\"+n,\"pip\",{x:xy.x+8,y:xy.y+6},3);\n    if(landing) piece(\"target-\"+n,code?\"capture\":\"land\",xy,4);\n    if(code||landing) scene.targets.push({id:\"cell-\"+n,board:\"map\",position:xy,color:\"#00000000\",\n      hit_shape:HIT,aria_label:landing?t(code?\"capture_at\":\"move_at\",{square:notation(n)}) :\n      t(\"piece_at\",{piece:t(code[1]),side:name(Number(code[0])),square:notation(n)})});\n  }\n  const inspectedPiece=board[inspected];\n  if(active&&view.pending&&legal.length>1) {\n    label(\"instruction\",t(\"claim_source\",{defeated:name(view.pending.defeated)}),35,62,24);\n  } else if(from>=0) {\n    label(\"instruction\",t(\"choose_square\"),35,62,21);\n  } else if(inspectedPiece) {\n    label(\"instruction\",t(inspectedPiece[1].toLowerCase()+\"_hint\"),35,62,24);\n  } else if(legal.length&&!view.pending) {\n    label(\"instruction\",t(\"choose\"),35,62,26);\n  }\n  if(last?.kind===\"claim\"&&last.count>0) {\n    label(\"foot\",t(\"appropriated\",{side:name(last.claimant),\n      defeated:name(last.defeated),n:last.count}),35,609,24);\n  } else if(last?.victim) {\n    label(\"foot\",t(\"captured\",{side:name(Number(last.piece[0])),\n      piece:t(last.victim[1]),square:notation(last.to)}),35,609,24);\n  } else if(last) {\n    label(\"foot\",t(\"last\",{from:notation(last.from),to:notation(last.to)}),35,609,24);\n  }\n\n\n  if(!guide&&view.pending&&legal.length===1) button(\"claim\",t(\"claim_action\",{defeated:name(view.pending.defeated)}));\n  if(guide) {\n    scene.pieces=[{id:\"guide-panel\",type:\"panel\",position:{x:340,y:345},board:\"map\",z:0,actions:[]}];\n    scene.labels=scene.labels.filter(item=>item.id===\"status\");\n    scene.targets=[];\n    scene.paths=[];\n    \"KAEHRCP\".split(\"\").forEach((key,i)=>{\n      const pos={x:100,y:163+i*59};\n      piece(\"guide-\"+key,\"seal\",pos,1,{asset:\"0\"+key});\n      label(\"guide-name-\"+key,t(key),129,pos.y-22,22);\n      label(\"guide-hint-\"+key,t(key.toLowerCase()+\"_hint\"),129,pos.y+4,17,\"#c4e0d7\");\n    });\n  }\n  if(canGuide) {\n    piece(\"guide\",\"map_key\",{x:624,y:43},8,{text:guide?\"×\":\"?\",aria_label:t(guide?\"close\":\"guide\"),actions:[\"tap\"]});\n    if(!guide&&(from>=0||inspected>=0)) piece(\"clear\",\"map_key\",{x:555,y:43},8,\n      {text:\"×\",aria_label:t(\"clear\"),actions:[\"tap\"]});\n  }\n  return {scene,local_state:{stamp,from:make_move?-1:from,inspected,guide},...(make_move?{make_move}:{})};\n },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const SIZE=135,FILES=9,ROWS=5,HALF=45;const TYPES=\"KAEHRCP\";const SIDE_ORDER=[0,1,2];const home=n=>Math.floor(n/HALF);const row=n=>Math.floor(n%HALF/FILES);const col=n=>n%FILES;const cell=(h,r,c)=>r>=0&&r<ROWS&&c>=0&&c<FILES?h*HALF+r*FILES+c:-1;const owner=piece=>+piece[0];const kind=piece=>piece[1];const origin=piece=>+piece[2];const value={K:0,A:2,E:2,H:4,R:9,C:5,P:2};const palace=n=>n>=0&&row(n)<=2&&col(n)>=3&&col(n)<=5;const side=(n,d)=>cell(home(n),row(n),col(n)+d);function cross(n){const h=home(n),c=col(n);if(c<4)return[cell((h+2)%3,4,8-c)];if(c>4)return[cell((h+1)%3,4,8-c)];return[cell((h+2)%3,4,4),cell((h+1)%3,4,4)]}function file(n,d){if(row(n)===4&&d===1)return cross(n);const to=cell(home(n),row(n)+d,col(n));return to>=0?[to]:[]}function along(n,step){const path=[];for(let next=step(n);next>=0;next=step(next))path.push(next);return path}function lines(n){const h=home(n),c=col(n);const approach=along(n,next=>cell(h,row(next)+1,c));const exits=cross(cell(h,4,c));return[along(n,next=>side(next,-1)),along(n,next=>side(next,1)),along(n,next=>cell(h,row(next)-1,c)),...exits.map(exit=>[...approach,exit,...along(exit,next=>cell(home(exit),row(next)-1,col(next)))])]}function horses(n){const paths=[];for(const dr of[-1,1]){for(const dc of[-1,1]){for(const leg2 of file(n,dr)){const across=home(leg2)!==home(n);for(const bend2 of file(leg2,across?-dr:dr)){const turned=home(bend2)!==home(n);const to=side(bend2,turned?-dc:dc);if(to>=0)paths.push([leg2,to])}}const leg=side(n,dc);if(leg<0)continue;const bend=side(leg,dc);if(bend>=0)for(const to of file(bend,dr))paths.push([leg,to])}}return paths}const LINES=Array.from({length:SIZE},(_,i)=>lines(i));const HORSES=Array.from({length:SIZE},(_,i)=>horses(i));function opening(){const board=Array(SIZE).fill(\"\");for(const seat of SIDE_ORDER){const back=\"RHEAKAEHR\";for(let c=0;c<9;c++)board[cell(seat,0,c)]=seat+back[c]+seat;for(const c of[1,7])board[cell(seat,2,c)]=seat+\"C\"+seat;for(const c of[0,2,4,6,8])board[cell(seat,3,c)]=seat+\"P\"+seat}return{board,seat:0,alive:[true,true,true],pending:null,last:null,ending:null,history:[],quiet:0}}function general(board,seat){return board.indexOf(seat+\"K\"+seat)}function walk(board,from,emit){const piece=board[from],seat=owner(piece),type=kind(piece),base=origin(piece);const h=home(from),r=row(from),c=col(from);const target=n=>n>=0&&(!board[n]||owner(board[n])!==seat)&&emit(n);if(type===\"R\"||type===\"C\"||type===\"K\"){for(let i=0;i<LINES[from].length;i++){const line=LINES[from][i];if(type===\"K\"&&i<2)continue;let screen=false;for(const to of line){if(type===\"K\"){if(!board[to])continue;if(kind(board[to])===\"K\"&&target(to))return true;break}if(type===\"R\"){if(target(to))return true;if(board[to])break}else if(!screen){if(board[to])screen=true;else if(emit(to))return true}else if(board[to]){if(target(to))return true;break}}}if(type!==\"K\")return false;return[[1,0],[-1,0],[0,1],[0,-1]].some(([dr,dc])=>{const to=cell(h,r+dr,c+dc);return palace(to)&&target(to)})}if(type===\"H\")return HORSES[from].some(([leg,to])=>!board[leg]&&target(to));if(type===\"P\"){if(file(from,h===base?1:-1).some(target))return true;return h!==base&&[side(from,-1),side(from,1)].some(target)}for(const dr of[-1,1])for(const dc of[-1,1]){if(type===\"E\"&&h===base){const mid=cell(h,r+dr,c+dc);if(mid>=0&&!board[mid]&&target(cell(h,r+2*dr,c+2*dc)))return true}if(type===\"A\"&&h===base){const to=cell(h,r+dr,c+dc);if(palace(to)&&target(to))return true}}return false}function reverseSteps(){const reverse=Array.from({length:SIZE},()=>[]);function register(from,to,type,block=-1,base=-1){if(to>=0)reverse[to].push([from,type,block,base])}for(let from=0;from<SIZE;from++){const h=home(from),r=row(from),c=col(from);for(const[leg,to]of HORSES[from])register(from,to,\"H\",leg);for(const dr of[-1,1])for(const dc of[-1,1]){const to=cell(h,r+dr,c+dc);if(palace(to))register(from,to,\"A\",-1,h);register(from,cell(h,r+2*dr,c+2*dc),\"E\",to,h)}for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){const to=cell(h,r+dr,c+dc);if(palace(to))register(from,to,\"K\")}for(const to of file(from,1))register(from,to,\"P\",-1,h);for(const to of[...file(from,-1),side(from,-1),side(from,1)]){if(to>=0)for(const base of SIDE_ORDER){if(base!==h)register(from,to,\"P\",-1,base)}}}return reverse}const REVERSE_STEPS=reverseSteps();function attackSources(board,n,seat,first=false){const attackers=[];if(n<0)return attackers;const allowFlying=kind(board[n])===\"K\";for(let i=0;i<LINES[n].length;i++){let seen=false;for(const from of LINES[n][i]){const piece=board[from];if(!piece)continue;if(owner(piece)!==seat&&(seen?kind(piece)===\"C\":kind(piece)===\"R\"||allowFlying&&i>=2&&kind(piece)===\"K\")){if(first)return[from];attackers.push(from)}if(seen)break;seen=true}}for(const[from,type,block,base]of REVERSE_STEPS[n]){const piece=board[from];if(piece&&kind(piece)===type&&owner(piece)!==seat&&(block<0||!board[block])&&(base<0||origin(piece)===base)){if(first)return[from];attackers.push(from)}}return attackers.length>1?[...new Set(attackers)].sort((a,b)=>a-b):attackers}function safeMove(board,from,to,seat,king){const piece=board[from],captured=board[to];board[from]=\"\";board[to]=piece;const safe=!attackSources(board,kind(piece)===\"K\"?to:king,seat,true).length;board[from]=piece;board[to]=captured;return safe}function movesFor(prior,seat,first=false){const board=prior.slice(),king=general(board,seat),valid=[];if(king<0)return valid;for(let from=0;from<SIZE;from++){const piece=board[from];if(!piece||owner(piece)!==seat)continue;const seen=new Set;if(walk(board,from,to=>{if(seen.has(to)||kind(board[to])===\"K\")return false;seen.add(to);const legal=safeMove(board,from,to,seat,king);if(legal)valid.push({from,to,kind:\"move\"});return first&&legal}))break}return valid}function validMove(state,move){const{from,to,kind:type}=move;if(state.ending||!Number.isInteger(from)||from<0||from>=SIZE||!Number.isInteger(to)||to<0||to>=SIZE||Object.keys(move).length!==3)return false;const{board,seat,pending}=state;if(pending)return type===\"claim\"&&pending.king===to&&pending.froms.includes(from);return type===\"move\"&&board[from]&&owner(board[from])===seat&&kind(board[to])!==\"K\"&&walk(board,from,destination=>destination===to)&&safeMove(board.slice(),from,to,seat,general(board,seat))}const nextSeat=(seat,alive)=>[1,2,3].map(offset=>(seat+offset)%3).find(i=>alive[i]);function choices(state){if(state.ending)return[];if(!state.pending)return movesFor(state.board,state.seat);const{froms,king}=state.pending;return froms.map(from=>({from,to:king,kind:\"claim\"}))}function queue(state,previous){if(movesFor(state.board,state.seat,true).length)return state;const defeated=state.seat,king=general(state.board,defeated);const attacks=attackSources(state.board,king,defeated);const attackingPrevious=attacks.filter(from=>owner(state.board[from])===previous);const froms=attacks.length?attackingPrevious.length?attackingPrevious:attacks.filter(from=>owner(state.board[from])===owner(state.board[attacks[0]])):[king];const claimant=attacks.length?owner(state.board[froms[0]]):state.alive[previous]&&previous!==defeated?previous:nextSeat(defeated,state.alive);return{...state,seat:claimant,pending:{defeated,king,froms,reason:attacks.length?\"mate\":\"stalemate\"}}}function claim(state,move){const claimant=state.seat;const{defeated,king,reason}=state.pending;const board=state.board.slice(),alive=state.alive.slice();const piece=board[move.from],victim=board[king];board[move.from]=\"\";board[king]=move.from===king?\"\":piece;let count=0;for(let n=0;n<SIZE;n++){if(board[n]&&owner(board[n])===defeated){board[n]=claimant+board[n].slice(1);count++}}alive[defeated]=false;const last={...move,piece,victim,defeated,count,claimant};const next={...state,board,alive,last,pending:null,quiet:0,history:[]};if(alive.filter(Boolean).length===1)return{...next,ending:{reason,winner:claimant}};return queue({...next,seat:nextSeat(defeated,alive)},claimant)}function positionKey(state){return state.seat+state.board.map(piece=>piece?String.fromCharCode(256+owner(piece)*21+origin(piece)*7+TYPES.indexOf(kind(piece))):\"-\").join(\"\")}const soldierProgress=move=>home(move.from)!==home(move.to)||row(move.from)!==row(move.to);function advance(state,move){if(move.kind===\"claim\")return claim(state,move);const board=state.board.slice(),seat=state.seat;const piece=board[move.from],victim=board[move.to];board[move.from]=\"\";board[move.to]=piece;const reset=Boolean(victim)||kind(piece)===\"P\"&&soldierProgress(move);const next=queue({...state,board,seat:nextSeat(seat,state.alive),quiet:reset?0:state.quiet+1,history:reset?[]:[...state.history,positionKey(state)],last:{...move,piece,victim,defeated:null,count:0,claimant:null}},seat);if(!next.pending){const key=positionKey(next);if(next.quiet>=100||next.history.filter(old=>old===key).length>=2){return{...next,ending:{reason:\"draw\",winner:null}}}}return next}function outcome(state,ctx){if(!state.ending)return{state,turn:[ctx.players[state.seat].id]};const winner=state.ending.winner===null?null:ctx.players[state.ending.winner].id;const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);const recipients=humans.some(p=>p.id===winner)?[winner]:humans.map(p=>p.id);const payouts=Object.fromEntries(humans.map(p=>[p.id,0]));recipients.forEach((id,i)=>{payouts[id]=Math.floor(ctx.pot/recipients.length)+Number(i<ctx.pot%recipients.length)});return{state,turn:null,payouts,outcome:winner===null?{kind:\"draw\"}:{kind:\"win\",winner_ids:[winner]}}}const game={viewFor(state,id,ctx){const{board,seat,alive,pending,last,ending}=state;return{board,seat,alive,pending,last,ending,check:SIDE_ORDER.map(k=>alive[k]&&attackSources(board,general(board,k),k,true).length>0),legal:ctx.players[seat].id===id?choices(state):[]}}};return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "images": [
     {
@@ -704,45 +704,20 @@
             }
           ]
         },
-        "check": {
-          "type": "array",
-          "items": {
-            "type": "boolean"
-          },
-          "minItems": 3,
-          "maxItems": 3
+        "quiet": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
         },
-        "legal": {
+        "history": {
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "from": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 134
-              },
-              "to": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 134
-              },
-              "kind": {
-                "enum": [
-                  "move",
-                  "claim"
-                ]
-              }
-            },
-            "required": [
-              "from",
-              "to",
-              "kind"
-            ],
-            "additionalProperties": false
+            "type": "string",
+            "minLength": 136,
+            "maxLength": 136
           },
           "minItems": 0,
-          "maxItems": 900
+          "maxItems": 100
         }
       },
       "required": [
@@ -752,8 +727,8 @@
         "pending",
         "last",
         "ending",
-        "check",
-        "legal"
+        "quiet",
+        "history"
       ],
       "additionalProperties": false
     },
@@ -1283,233 +1258,8 @@
           "pending": null,
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": [
-            {
-              "from": 0,
-              "to": 9,
-              "kind": "move"
-            },
-            {
-              "from": 0,
-              "to": 18,
-              "kind": "move"
-            },
-            {
-              "from": 1,
-              "to": 18,
-              "kind": "move"
-            },
-            {
-              "from": 1,
-              "to": 20,
-              "kind": "move"
-            },
-            {
-              "from": 2,
-              "to": 18,
-              "kind": "move"
-            },
-            {
-              "from": 2,
-              "to": 22,
-              "kind": "move"
-            },
-            {
-              "from": 3,
-              "to": 13,
-              "kind": "move"
-            },
-            {
-              "from": 4,
-              "to": 13,
-              "kind": "move"
-            },
-            {
-              "from": 5,
-              "to": 13,
-              "kind": "move"
-            },
-            {
-              "from": 6,
-              "to": 22,
-              "kind": "move"
-            },
-            {
-              "from": 6,
-              "to": 26,
-              "kind": "move"
-            },
-            {
-              "from": 7,
-              "to": 24,
-              "kind": "move"
-            },
-            {
-              "from": 7,
-              "to": 26,
-              "kind": "move"
-            },
-            {
-              "from": 8,
-              "to": 17,
-              "kind": "move"
-            },
-            {
-              "from": 8,
-              "to": 26,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 18,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 20,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 21,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 22,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 23,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 24,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 10,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 28,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 37,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 133,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 124,
-              "kind": "move"
-            },
-            {
-              "from": 19,
-              "to": 97,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 24,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 23,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 22,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 21,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 20,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 26,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 16,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 34,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 43,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 82,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 73,
-              "kind": "move"
-            },
-            {
-              "from": 25,
-              "to": 46,
-              "kind": "move"
-            },
-            {
-              "from": 27,
-              "to": 36,
-              "kind": "move"
-            },
-            {
-              "from": 29,
-              "to": 38,
-              "kind": "move"
-            },
-            {
-              "from": 31,
-              "to": 40,
-              "kind": "move"
-            },
-            {
-              "from": 33,
-              "to": 42,
-              "kind": "move"
-            },
-            {
-              "from": 35,
-              "to": 44,
-              "kind": "move"
-            }
-          ]
+          "quiet": 0,
+          "history": []
         },
         "view_of_other": {
           "board": [
@@ -1658,12 +1408,8 @@
           "pending": null,
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_mover": {
           "board": [
@@ -1821,12 +1567,8 @@
             "claimant": null
           },
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_other": {
           "board": [
@@ -1984,233 +1726,8 @@
             "claimant": null
           },
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": [
-            {
-              "from": 45,
-              "to": 54,
-              "kind": "move"
-            },
-            {
-              "from": 45,
-              "to": 63,
-              "kind": "move"
-            },
-            {
-              "from": 46,
-              "to": 63,
-              "kind": "move"
-            },
-            {
-              "from": 46,
-              "to": 65,
-              "kind": "move"
-            },
-            {
-              "from": 47,
-              "to": 63,
-              "kind": "move"
-            },
-            {
-              "from": 47,
-              "to": 67,
-              "kind": "move"
-            },
-            {
-              "from": 48,
-              "to": 58,
-              "kind": "move"
-            },
-            {
-              "from": 49,
-              "to": 58,
-              "kind": "move"
-            },
-            {
-              "from": 50,
-              "to": 58,
-              "kind": "move"
-            },
-            {
-              "from": 51,
-              "to": 67,
-              "kind": "move"
-            },
-            {
-              "from": 51,
-              "to": 71,
-              "kind": "move"
-            },
-            {
-              "from": 52,
-              "to": 69,
-              "kind": "move"
-            },
-            {
-              "from": 52,
-              "to": 71,
-              "kind": "move"
-            },
-            {
-              "from": 53,
-              "to": 62,
-              "kind": "move"
-            },
-            {
-              "from": 53,
-              "to": 71,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 63,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 65,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 66,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 67,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 68,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 69,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 55,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 73,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 82,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 43,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 34,
-              "kind": "move"
-            },
-            {
-              "from": 64,
-              "to": 7,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 69,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 68,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 67,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 66,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 65,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 71,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 61,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 79,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 88,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 127,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 118,
-              "kind": "move"
-            },
-            {
-              "from": 70,
-              "to": 91,
-              "kind": "move"
-            },
-            {
-              "from": 72,
-              "to": 81,
-              "kind": "move"
-            },
-            {
-              "from": 74,
-              "to": 83,
-              "kind": "move"
-            },
-            {
-              "from": 76,
-              "to": 85,
-              "kind": "move"
-            },
-            {
-              "from": 78,
-              "to": 87,
-              "kind": "move"
-            },
-            {
-              "from": 80,
-              "to": 89,
-              "kind": "move"
-            }
-          ]
+          "quiet": 0,
+          "history": []
         },
         "images": [
           {
@@ -2729,108 +2246,8 @@
           "pending": null,
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": [
-            {
-              "from": 3,
-              "to": 12,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 39,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 38,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 37,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 36,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 41,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 42,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 43,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 44,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 31,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 22,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 13,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 4,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 130,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 121,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 112,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 103,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 94,
-              "kind": "move"
-            },
-            {
-              "from": 40,
-              "to": 85,
-              "kind": "move"
-            }
-          ]
+          "quiet": 0,
+          "history": []
         },
         "view_of_other": {
           "board": [
@@ -2979,12 +2396,8 @@
           "pending": null,
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_mover": {
           "board": [
@@ -3142,12 +2555,8 @@
             "claimant": null
           },
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_other": {
           "board": [
@@ -3305,18 +2714,8 @@
             "claimant": null
           },
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": [
-            {
-              "from": 48,
-              "to": 57,
-              "kind": "move"
-            }
-          ]
+          "quiet": 0,
+          "history": []
         },
         "images": [
           {
@@ -3849,18 +3248,8 @@
           },
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            true,
-            false
-          ],
-          "legal": [
-            {
-              "from": 58,
-              "to": 49,
-              "kind": "claim"
-            }
-          ]
+          "quiet": 0,
+          "history": []
         },
         "view_of_other": {
           "board": [
@@ -4016,12 +3405,8 @@
           },
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            true,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_mover": {
           "board": [
@@ -4179,12 +3564,8 @@
             "claimant": 0
           },
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_other": {
           "board": [
@@ -4342,18 +3723,8 @@
             "claimant": 0
           },
           "ending": null,
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": [
-            {
-              "from": 93,
-              "to": 102,
-              "kind": "move"
-            }
-          ]
+          "quiet": 0,
+          "history": []
         },
         "images": [
           {
@@ -4887,18 +4258,8 @@
           },
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            true,
-            false
-          ],
-          "legal": [
-            {
-              "from": 58,
-              "to": 49,
-              "kind": "claim"
-            }
-          ]
+          "quiet": 0,
+          "history": []
         },
         "view_of_other": {
           "board": [
@@ -5054,12 +4415,8 @@
           },
           "last": null,
           "ending": null,
-          "check": [
-            false,
-            true,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_mover": {
           "board": [
@@ -5220,12 +4577,8 @@
             "reason": "mate",
             "winner": 0
           },
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_view_of_other": {
           "board": [
@@ -5386,12 +4739,8 @@
             "reason": "mate",
             "winner": 0
           },
-          "check": [
-            false,
-            false,
-            false
-          ],
-          "legal": []
+          "quiet": 0,
+          "history": []
         },
         "expected_outcome": {
           "kind": "win",

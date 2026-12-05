@@ -1,0 +1,56 @@
+name: Public game view migration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'games/public-view-migration.json'
+      - 'audit/public-views.py'
+      - 'tools/migrate_public_views.mjs'
+      - '.github/workflows/public-game-views.yml'
+
+permissions:
+  contents: read
+concurrency:
+  group: public-game-views
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    defaults:
+      run:
+        working-directory: game_platform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game_platform
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: game_platform/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: game_platform/package-lock.json
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - name: Verify identity and rendering for checked-in packages
+        run: PYTHONPATH=.. python audit/public-views.py fixtures --shards 12 --shard ${{ matrix.shard }}
+      - name: Generate traces through the candidate presentation for published games
+        if: ${{ !cancelled() }}
+        run: PYTHONPATH=.. python audit/public-views.py live --shards 12 --shard ${{ matrix.shard }} --output "$RUNNER_TEMP/public-view-traces"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: public-view-traces-${{ matrix.shard }}
+          path: ${{ runner.temp }}/public-view-traces
+          retention-days: 14

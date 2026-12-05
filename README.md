@@ -1098,7 +1098,7 @@ joining or leaving, the match ending), and again if a move the game sent was rej
 
 | Field | Meaning |
 |-------|---------|
-| `state` | The viewer's filtered `viewFor` output (`null` for multiplayer spectators). A private single-player snapshot also contains full rules state, returned only to its owner for offline play |
+| `state` | Shared rules state for public versions or the viewer's filtered `viewFor` output for hidden-information games. A private single-player snapshot also contains full rules state, returned only to its owner for offline play |
 | `view` | The same view as `state`, carried under its own name: a client renders this and keeps no state of its own |
 | `players` | Every seat, in order. Multiplayer seats are human accounts. Private computer matches have one human owner and computer seats; pass-and-play seats are controlled by their single owner. Departed multiplayer seats keep their index and become inactive |
 | `turn_of_player_indices` | The seats that may move next; `null` once the match is over |
@@ -1151,7 +1151,7 @@ and token payouts).
   computer practice and server-side validation walks.
 - **Randomness comes from `ctx.random`.** The server seeds it per call, so every
   call is reproducible and a match replays exactly.
-- **The state is private.** Only `viewFor` views ever leave the server, so hidden
+- **Hidden state stays on the server.** Only filtered `viewFor` views leave the server for those games, so hidden
   information (like poker hands) stays hidden.
 - **Handle seat changes.** Games that allow leaving or joining mid-match implement
   `playerLeft` / `playerJoined`; a player who leaves keeps their seat index and

@@ -11,7 +11,7 @@
     1
   ],
   "alternative_names": [],
-  "server_code": "const game={\nnewMatch(ctx){return{state:{phase:\"setup\",pegs:null,disks:0,moves:0},turn:[ctx.players[0].id]};},\n_mk(n){const a=[];for(let i=n;i>=1;i--)a.push(i);return[a,[],[]];},\n_solved(s){return s.phase===\"play\"&&s.pegs&&s.pegs[2].length===s.disks;},\n_legal(pegs){const m=[];for(let f=0;f<3;f++)for(let t=0;t<3;t++){if(f===t||!pegs[f].length)continue;const d=pegs[f][pegs[f].length-1];const td=pegs[t][pegs[t].length-1];if(td===undefined||td>d)m.push({from:f,to:t});}return m;},\n_payouts(ctx){const p={};const hs=ctx.players.filter(x=>x.kind===\"human\"&&x.active!==false);if(!hs.length)return p;let rem=ctx.pot;for(let i=0;i<hs.length;i++){p[hs[i].id]=(i===hs.length-1)?rem:0;}return p;},\napplyMove(state,playerId,move,ctx){\nif(!move||typeof move!==\"object\")throw new InvalidMove(\"Illegal move\");\nif(move.setup!==undefined){\nconst n=move.setup;if(n!==3&&n!==4&&n!==5)throw new InvalidMove(\"Illegal move\");\nconst ns={phase:\"play\",pegs:this._mk(n),disks:n,moves:0};return{state:ns,turn:[playerId]};}\nif(move.from!==undefined||move.to!==undefined){\nif(state.phase!==\"play\"||!state.pegs)throw new InvalidMove(\"Illegal move\");\nif(this._solved(state))throw new InvalidMove(\"Illegal move\");\nconst f=move.from,t=move.to;\nif(!Number.isInteger(f)||!Number.isInteger(t)||f<0||f>2||t<0||t>2||f===t)throw new InvalidMove(\"Illegal move\");\nconst pegs=state.pegs.map(p=>p.slice());\nif(!pegs[f].length)throw new InvalidMove(\"Illegal move\");\nconst d=pegs[f][pegs[f].length-1];const td=pegs[t][pegs[t].length-1];\nif(td!==undefined&&td<d)throw new InvalidMove(\"Illegal move\");\npegs[f].pop();pegs[t].push(d);\nconst ns={phase:\"play\",pegs:pegs,disks:state.disks,moves:state.moves+1};\nif(ns.pegs[2].length===ns.disks)return{state:ns,turn:null,payouts:this._payouts(ctx)};\nreturn{state:ns,turn:[playerId]};}\nthrow new InvalidMove(\"Illegal move\");},\ncomputerMove(state,playerId,ctx){return this.randomMove(state,playerId,ctx);},\nrandomMove(state,playerId,ctx){\nif(state.phase!==\"play\"||!state.pegs)return{setup:3+Math.floor(ctx.random()*3)};\nconst m=this._legal(state.pegs);if(!m.length)throw new InvalidMove(\"Illegal move\");\nreturn m[Math.floor(ctx.random()*m.length)];},\nviewFor(state,playerId,ctx){\nif(state.phase!==\"play\"||!state.pegs)return{phase:\"setup\",pegs:null,disks:0,moves:0,solved:false};\nreturn{phase:\"play\",pegs:state.pegs.map(p=>p.slice()),disks:state.disks,moves:state.moves,solved:this._solved(state),min:(1<<state.disks)-1};}\n};\n{\n  const original = game.applyMove;\n  game.applyMove = function (state, id, move, ctx) {\n    if (ctx.players[0].id !== id || game._solved(state)) throw new InvalidMove(\"Illegal move\");\n    const result = original.call(this, state, id, move, ctx);\n    if (result.turn === null) result.outcome = {kind: \"win\", winner_ids: [id]};\n    return result;\n  };\n  function shortestMove(state) {\n    if (state.phase === \"setup\") return {setup: 3};\n    const hash = pegs => pegs.map(peg => peg.join(\",\")).join(\"|\");\n    const visited = new Set([hash(state.pegs)]);\n    const queue = [{pegs: state.pegs, first: null}];\n    for (let i = 0; i < queue.length; i++) {\n      const {pegs, first} = queue[i];\n      if (pegs[2].length === state.disks) return first;\n      for (const move of game._legal(pegs)) {\n        const next = pegs.map(peg => peg.slice());\n        next[move.to].push(next[move.from].pop());\n        const key = hash(next);\n        if (visited.has(key)) continue;\n        visited.add(key);\n        queue.push({pegs: next, first: first ?? move});\n      }\n    }\n    throw new InvalidMove(\"Illegal move\");\n  }\n  const random = game.randomMove;\n  game.computerMove = shortestMove;\n  game.randomMove = function (state, id, ctx) {\n    return ctx.random() < 0.15 ? random.call(this, state, id, ctx) : shortestMove(state);\n  };\n}\n",
+  "server_code": "const game={\nnewMatch(ctx){return{state:{phase:\"setup\",pegs:null,disks:0,moves:0},turn:[ctx.players[0].id]};},\n_mk(n){const a=[];for(let i=n;i>=1;i--)a.push(i);return[a,[],[]];},\n_solved(s){return s.phase===\"play\"&&s.pegs&&s.pegs[2].length===s.disks;},\n_legal(pegs){const m=[];for(let f=0;f<3;f++)for(let t=0;t<3;t++){if(f===t||!pegs[f].length)continue;const d=pegs[f][pegs[f].length-1];const td=pegs[t][pegs[t].length-1];if(td===undefined||td>d)m.push({from:f,to:t});}return m;},\n_payouts(ctx){const p={};const hs=ctx.players.filter(x=>x.kind===\"human\"&&x.active!==false);if(!hs.length)return p;let rem=ctx.pot;for(let i=0;i<hs.length;i++){p[hs[i].id]=(i===hs.length-1)?rem:0;}return p;},\napplyMove(state,playerId,move,ctx){\nif(!move||typeof move!==\"object\")throw new InvalidMove(\"Illegal move\");\nif(move.setup!==undefined){\nconst n=move.setup;if(n!==3&&n!==4&&n!==5)throw new InvalidMove(\"Illegal move\");\nconst ns={phase:\"play\",pegs:this._mk(n),disks:n,moves:0};return{state:ns,turn:[playerId]};}\nif(move.from!==undefined||move.to!==undefined){\nif(state.phase!==\"play\"||!state.pegs)throw new InvalidMove(\"Illegal move\");\nif(this._solved(state))throw new InvalidMove(\"Illegal move\");\nconst f=move.from,t=move.to;\nif(!Number.isInteger(f)||!Number.isInteger(t)||f<0||f>2||t<0||t>2||f===t)throw new InvalidMove(\"Illegal move\");\nconst pegs=state.pegs.map(p=>p.slice());\nif(!pegs[f].length)throw new InvalidMove(\"Illegal move\");\nconst d=pegs[f][pegs[f].length-1];const td=pegs[t][pegs[t].length-1];\nif(td!==undefined&&td<d)throw new InvalidMove(\"Illegal move\");\npegs[f].pop();pegs[t].push(d);\nconst ns={phase:\"play\",pegs:pegs,disks:state.disks,moves:state.moves+1};\nif(ns.pegs[2].length===ns.disks)return{state:ns,turn:null,payouts:this._payouts(ctx)};\nreturn{state:ns,turn:[playerId]};}\nthrow new InvalidMove(\"Illegal move\");},\ncomputerMove(state,playerId,ctx){return this.randomMove(state,playerId,ctx);},\nrandomMove(state,playerId,ctx){\nif(state.phase!==\"play\"||!state.pegs)return{setup:3+Math.floor(ctx.random()*3)};\nconst m=this._legal(state.pegs);if(!m.length)throw new InvalidMove(\"Illegal move\");\nreturn m[Math.floor(ctx.random()*m.length)];}};\n{\n  const original = game.applyMove;\n  game.applyMove = function (state, id, move, ctx) {\n    if (ctx.players[0].id !== id || game._solved(state)) throw new InvalidMove(\"Illegal move\");\n    const result = original.call(this, state, id, move, ctx);\n    if (result.turn === null) result.outcome = {kind: \"win\", winner_ids: [id]};\n    return result;\n  };\n  function shortestMove(state) {\n    if (state.phase === \"setup\") return {setup: 3};\n    const hash = pegs => pegs.map(peg => peg.join(\",\")).join(\"|\");\n    const visited = new Set([hash(state.pegs)]);\n    const queue = [{pegs: state.pegs, first: null}];\n    for (let i = 0; i < queue.length; i++) {\n      const {pegs, first} = queue[i];\n      if (pegs[2].length === state.disks) return first;\n      for (const move of game._legal(pegs)) {\n        const next = pegs.map(peg => peg.slice());\n        next[move.to].push(next[move.from].pop());\n        const key = hash(next);\n        if (visited.has(key)) continue;\n        visited.add(key);\n        queue.push({pegs: next, first: first ?? move});\n      }\n    }\n    throw new InvalidMove(\"Illegal move\");\n  }\n  const random = game.randomMove;\n  game.computerMove = shortestMove;\n  game.randomMove = function (state, id, ctx) {\n    return ctx.random() < 0.15 ? random.call(this, state, id, ctx) : shortestMove(state);\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -133,7 +133,7 @@
       "hanoi_watching": "Watching the puzzle",
       "hanoi_reset_note": "The stack and move count will reset."
     },
-    "ui_code": "const WORDS = {\"title\": \"Tower of Hanoi\", \"hanoi_solved\": \"Puzzle solved\", \"hanoi_choose\": \"Choose the number of disks\", \"hanoi_start\": \"Choose a highlighted peg\", \"hanoi_where\": \"Disk {disk} selected. Choose a lit peg.\", \"hanoi_goal\": \"Goal\", \"hanoi_peg\": \"Peg {n}\", \"hanoi_moves\": \"{used} moves · minimum {min}\", \"hanoi_disks\": \"{n} disks\", \"hanoi_to\": \"Move to peg {n}\", \"hanoi_from\": \"Select disk on peg {n}\", \"hanoi_clear\": \"Clear selection\", \"hanoi_restart\": \"Restart\", \"hanoi_confirm\": \"Confirm restart\", \"hanoi_cancel\": \"Cancel restart\", \"server_illegal_move\": \"Illegal move\", \"hanoi_turn\": \"Your turn\", \"hanoi_objective\": \"Move the stack to the right peg.\", \"hanoi_optimal\": \"Solved in the fewest moves!\", \"hanoi_complete\": \"All disks reached the goal.\", \"hanoi_ended\": \"Puzzle ended\", \"hanoi_replay\": \"Replay\", \"hanoi_watching\": \"Watching the puzzle\", \"hanoi_reset_note\": \"The stack and move count will reset.\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const setup = view.phase === 'setup';\n    const active = state.status === 'ongoing' && !view.solved && !state.replay &&\n      state.my_player_index === 0 && state.acting_for_player_index === 0;\n    const scene = {labels: [], controls: [], targets: [], pieces: []};\n    const pegs = view.pegs ?? [[], [], []];\n    const x = peg => 84 + peg * 156;\n    const top = peg => pegs[peg][pegs[peg].length - 1];\n    const legal = (from, to) => from !== to && top(from) !== undefined &&\n      (top(to) === undefined || top(from) < top(to));\n    const canPick = peg => pegs.some((_, to) => legal(peg, to));\n    const sameTurn = active && !setup && previous?.moveCount === state.move_count;\n    let from = sameTurn ? previous.from : null;\n    let restart = sameTurn && previous.restart === true;\n    let move;\n\n    if (active && event?.type === 'tap') {\n      const id = event.id;\n      if (setup) {\n        const choice = /^setup_([3-5])$/.exec(id);\n        if (choice) move = {setup: Number(choice[1])};\n      } else if (restart) {\n        if (id === 'cancel_restart') restart = false;\n        if (id === 'restart') move = {setup: view.disks};\n      } else if (id === 'confirm_restart') {\n        from = null;\n        restart = true;\n      } else if (from === null) {\n        const origin = /^from_0_([0-2])$/.exec(id);\n        if (origin && canPick(Number(origin[1]))) from = Number(origin[1]);\n      } else {\n        if (id === 'clear') from = null;\n        const destination = /^to_0_([0-2])$/.exec(id);\n        if (destination && from !== null && legal(from, Number(destination[1]))) {\n          move = {from, to: Number(destination[1])};\n        }\n      }\n    }\n\n    const label = (id, text, left, y, font_size, color = '#fff0d9') =>\n      scene.labels.push({id, text, x: left, y, font_size, color});\n    const headline = view.solved ? 'hanoi_solved' : state.status === 'over' ? 'hanoi_ended' :\n      state.replay ? 'hanoi_replay' : !active ? 'hanoi_watching' :\n      setup ? 'hanoi_choose' : restart ? 'hanoi_confirm' : 'hanoi_turn';\n    const prompt = view.solved ? (view.moves === view.min ? 'hanoi_optimal' : 'hanoi_complete') :\n      !active || setup ? 'hanoi_objective' : restart ? 'hanoi_reset_note' :\n      from === null ? 'hanoi_start' : 'hanoi_where';\n    label('status', t(headline), 20, 14, 26);\n    label('prompt', t(prompt, {disk: from === null ? '' : top(from)}), 20, 49, 21, '#b5e0d4');\n\n    const piece = (id, type, peg, y, text, selected = false) => {\n      scene.pieces.push({id, type, board: 'main', position: {x: x(peg), y}, text, selected, actions: []});\n    };\n    const target = (id, peg, aria, color) =>\n      scene.targets.push({\n        id, board: 'main', position: {x: x(peg), y: 172}, aria_label: aria, color,\n        hit_area: {x: -73, y: -82, width: 146, height: 164},\n      });\n    for (let peg = 0; peg < 3; peg++) {\n      const goal = peg === 2;\n      piece('pole_' + peg, 'pole', peg, 168);\n      piece('base_' + peg, goal ? 'base_goal' : 'base', peg, 245);\n      pegs[peg].forEach((disk, level) =>\n        piece('disk_' + disk, 'disk_' + disk, peg, 228 - level * 29, String(disk),\n          from === peg && disk === top(peg)));\n      label('name_' + peg, t(goal ? 'hanoi_goal' : 'hanoi_peg', {n: peg + 1}),\n        x(peg) - 52, 260, 19, goal ? '#ffda87' : '#fff0d9');\n      if (!active || setup || restart) continue;\n      if (from === null && canPick(peg)) {\n        target('from_0_' + peg, peg, t('hanoi_from', {n: peg + 1}), '#72adc00e');\n      } else if (peg === from) {\n        target('clear', peg, t('hanoi_clear'), '#f8d68b16');\n      } else if (from !== null && legal(from, peg)) {\n        target('to_0_' + peg, peg, t('hanoi_to', {n: peg + 1}), '#b8ef5b30');\n      }\n    }\n    if (!setup) {\n      label('moves', t('hanoi_moves', {used: view.moves, min: view.min}), 20, 304, 21);\n    }\n    const control = (id, key, args) => scene.controls.push({id, kind: 'button', label: t(key, args)});\n    if (active && setup) {\n      for (let count = 3; count <= 5; count++) control('setup_' + count, 'hanoi_disks', {n: count});\n    } else if (active && restart) {\n      control('cancel_restart', 'hanoi_cancel');\n      control('restart', 'hanoi_confirm');\n    } else if (active) {\n      control('confirm_restart', 'hanoi_restart');\n    }\n    return {scene, local_state: {moveCount: state.move_count, from, restart},\n      ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const WORDS = {\"title\": \"Tower of Hanoi\", \"hanoi_solved\": \"Puzzle solved\", \"hanoi_choose\": \"Choose the number of disks\", \"hanoi_start\": \"Choose a highlighted peg\", \"hanoi_where\": \"Disk {disk} selected. Choose a lit peg.\", \"hanoi_goal\": \"Goal\", \"hanoi_peg\": \"Peg {n}\", \"hanoi_moves\": \"{used} moves · minimum {min}\", \"hanoi_disks\": \"{n} disks\", \"hanoi_to\": \"Move to peg {n}\", \"hanoi_from\": \"Select disk on peg {n}\", \"hanoi_clear\": \"Clear selection\", \"hanoi_restart\": \"Restart\", \"hanoi_confirm\": \"Confirm restart\", \"hanoi_cancel\": \"Cancel restart\", \"server_illegal_move\": \"Illegal move\", \"hanoi_turn\": \"Your turn\", \"hanoi_objective\": \"Move the stack to the right peg.\", \"hanoi_optimal\": \"Solved in the fewest moves!\", \"hanoi_complete\": \"All disks reached the goal.\", \"hanoi_ended\": \"Puzzle ended\", \"hanoi_replay\": \"Replay\", \"hanoi_watching\": \"Watching the puzzle\", \"hanoi_reset_note\": \"The stack and move count will reset.\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const setup = view.phase === 'setup';\n    const active = state.status === 'ongoing' && !view.solved && !state.replay &&\n      state.my_player_index === 0 && state.acting_for_player_index === 0;\n    const scene = {labels: [], controls: [], targets: [], pieces: []};\n    const pegs = view.pegs ?? [[], [], []];\n    const x = peg => 84 + peg * 156;\n    const top = peg => pegs[peg][pegs[peg].length - 1];\n    const legal = (from, to) => from !== to && top(from) !== undefined &&\n      (top(to) === undefined || top(from) < top(to));\n    const canPick = peg => pegs.some((_, to) => legal(peg, to));\n    const sameTurn = active && !setup && previous?.moveCount === state.move_count;\n    let from = sameTurn ? previous.from : null;\n    let restart = sameTurn && previous.restart === true;\n    let move;\n\n    if (active && event?.type === 'tap') {\n      const id = event.id;\n      if (setup) {\n        const choice = /^setup_([3-5])$/.exec(id);\n        if (choice) move = {setup: Number(choice[1])};\n      } else if (restart) {\n        if (id === 'cancel_restart') restart = false;\n        if (id === 'restart') move = {setup: view.disks};\n      } else if (id === 'confirm_restart') {\n        from = null;\n        restart = true;\n      } else if (from === null) {\n        const origin = /^from_0_([0-2])$/.exec(id);\n        if (origin && canPick(Number(origin[1]))) from = Number(origin[1]);\n      } else {\n        if (id === 'clear') from = null;\n        const destination = /^to_0_([0-2])$/.exec(id);\n        if (destination && from !== null && legal(from, Number(destination[1]))) {\n          move = {from, to: Number(destination[1])};\n        }\n      }\n    }\n\n    const label = (id, text, left, y, font_size, color = '#fff0d9') =>\n      scene.labels.push({id, text, x: left, y, font_size, color});\n    const headline = view.solved ? 'hanoi_solved' : state.status === 'over' ? 'hanoi_ended' :\n      state.replay ? 'hanoi_replay' : !active ? 'hanoi_watching' :\n      setup ? 'hanoi_choose' : restart ? 'hanoi_confirm' : 'hanoi_turn';\n    const prompt = view.solved ? (view.moves === view.min ? 'hanoi_optimal' : 'hanoi_complete') :\n      !active || setup ? 'hanoi_objective' : restart ? 'hanoi_reset_note' :\n      from === null ? 'hanoi_start' : 'hanoi_where';\n    label('status', t(headline), 20, 14, 26);\n    label('prompt', t(prompt, {disk: from === null ? '' : top(from)}), 20, 49, 21, '#b5e0d4');\n\n    const piece = (id, type, peg, y, text, selected = false) => {\n      scene.pieces.push({id, type, board: 'main', position: {x: x(peg), y}, text, selected, actions: []});\n    };\n    const target = (id, peg, aria, color) =>\n      scene.targets.push({\n        id, board: 'main', position: {x: x(peg), y: 172}, aria_label: aria, color,\n        hit_area: {x: -73, y: -82, width: 146, height: 164},\n      });\n    for (let peg = 0; peg < 3; peg++) {\n      const goal = peg === 2;\n      piece('pole_' + peg, 'pole', peg, 168);\n      piece('base_' + peg, goal ? 'base_goal' : 'base', peg, 245);\n      pegs[peg].forEach((disk, level) =>\n        piece('disk_' + disk, 'disk_' + disk, peg, 228 - level * 29, String(disk),\n          from === peg && disk === top(peg)));\n      label('name_' + peg, t(goal ? 'hanoi_goal' : 'hanoi_peg', {n: peg + 1}),\n        x(peg) - 52, 260, 19, goal ? '#ffda87' : '#fff0d9');\n      if (!active || setup || restart) continue;\n      if (from === null && canPick(peg)) {\n        target('from_0_' + peg, peg, t('hanoi_from', {n: peg + 1}), '#72adc00e');\n      } else if (peg === from) {\n        target('clear', peg, t('hanoi_clear'), '#f8d68b16');\n      } else if (from !== null && legal(from, peg)) {\n        target('to_0_' + peg, peg, t('hanoi_to', {n: peg + 1}), '#b8ef5b30');\n      }\n    }\n    if (!setup) {\n      label('moves', t('hanoi_moves', {used: view.moves, min: view.min}), 20, 304, 21);\n    }\n    const control = (id, key, args) => scene.controls.push({id, kind: 'button', label: t(key, args)});\n    if (active && setup) {\n      for (let count = 3; count <= 5; count++) control('setup_' + count, 'hanoi_disks', {n: count});\n    } else if (active && restart) {\n      control('cancel_restart', 'hanoi_cancel');\n      control('restart', 'hanoi_confirm');\n    } else if (active) {\n      control('confirm_restart', 'hanoi_restart');\n    }\n    return {scene, local_state: {moveCount: state.move_count, from, restart},\n      ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const game={_mk(n){const a=[];for(let i=n;i>=1;i--)a.push(i);return[a,[],[]]},_solved(s){return s.phase===\"play\"&&s.pegs&&s.pegs[2].length===s.disks},_legal(pegs){const m=[];for(let f=0;f<3;f++)for(let t=0;t<3;t++){if(f===t||!pegs[f].length)continue;const d=pegs[f][pegs[f].length-1];const td=pegs[t][pegs[t].length-1];if(td===void 0||td>d)m.push({from:f,to:t})}return m},_payouts(ctx){const p={};const hs=ctx.players.filter(x=>x.kind===\"human\"&&x.active!==false);if(!hs.length)return p;let rem=ctx.pot;for(let i=0;i<hs.length;i++){p[hs[i].id]=i===hs.length-1?rem:0}return p},viewFor(state,playerId,ctx){if(state.phase!==\"play\"||!state.pegs)return{phase:\"setup\",pegs:null,disks:0,moves:0,solved:false};return{phase:\"play\",pegs:state.pegs.map(p=>p.slice()),disks:state.disks,moves:state.moves,solved:this._solved(state),min:(1<<state.disks)-1}}};{let shortestMove2=function(state){if(state.phase===\"setup\")return{setup:3};const hash=pegs=>pegs.map(peg=>peg.join(\",\")).join(\"|\");const visited=new Set([hash(state.pegs)]);const queue=[{pegs:state.pegs,first:null}];for(let i=0;i<queue.length;i++){const{pegs,first}=queue[i];if(pegs[2].length===state.disks)return first;for(const move of game._legal(pegs)){const next=pegs.map(peg=>peg.slice());next[move.to].push(next[move.from].pop());const key=hash(next);if(visited.has(key))continue;visited.add(key);queue.push({pegs:next,first:first??move})}}throw new InvalidMove(\"Illegal move\")};var shortestMove=shortestMove2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 250,
       "turn_pause_ms": 0
@@ -253,22 +253,13 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 1000000
-        },
-        "solved": {
-          "type": "boolean"
-        },
-        "min": {
-          "type": "integer",
-          "minimum": 7,
-          "maximum": 31
         }
       },
       "required": [
         "phase",
         "pegs",
         "disks",
-        "moves",
-        "solved"
+        "moves"
       ],
       "additionalProperties": false
     },
@@ -362,15 +353,13 @@
           "phase": "setup",
           "pegs": null,
           "disks": 0,
-          "moves": 0,
-          "solved": false
+          "moves": 0
         },
         "view_of_other": {
           "phase": "setup",
           "pegs": null,
           "disks": 0,
-          "moves": 0,
-          "solved": false
+          "moves": 0
         },
         "expected_view_of_mover": {
           "phase": "play",
@@ -384,9 +373,7 @@
             []
           ],
           "disks": 3,
-          "moves": 0,
-          "solved": false,
-          "min": 7
+          "moves": 0
         },
         "expected_view_of_other": {
           "phase": "play",
@@ -400,9 +387,7 @@
             []
           ],
           "disks": 3,
-          "moves": 0,
-          "solved": false,
-          "min": 7
+          "moves": 0
         },
         "images": [
           {
@@ -495,9 +480,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 1,
-          "solved": false,
-          "min": 7
+          "moves": 1
         },
         "view_of_other": {
           "phase": "play",
@@ -512,9 +495,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 1,
-          "solved": false,
-          "min": 7
+          "moves": 1
         },
         "expected_view_of_mover": {
           "phase": "play",
@@ -530,9 +511,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 2,
-          "solved": false,
-          "min": 7
+          "moves": 2
         },
         "expected_view_of_other": {
           "phase": "play",
@@ -548,9 +527,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 2,
-          "solved": false,
-          "min": 7
+          "moves": 2
         },
         "images": [
           {
@@ -639,9 +616,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 6,
-          "solved": false,
-          "min": 7
+          "moves": 6
         },
         "view_of_other": {
           "phase": "play",
@@ -656,9 +631,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 6,
-          "solved": false,
-          "min": 7
+          "moves": 6
         },
         "expected_view_of_mover": {
           "phase": "play",
@@ -672,9 +645,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 7,
-          "solved": true,
-          "min": 7
+          "moves": 7
         },
         "expected_view_of_other": {
           "phase": "play",
@@ -688,9 +659,7 @@
             ]
           ],
           "disks": 3,
-          "moves": 7,
-          "solved": true,
-          "min": 7
+          "moves": 7
         },
         "images": [
           {

@@ -13,7 +13,7 @@
     3,
     4
   ],
-  "server_code": "function shuffled(items, ctx) {\n  const result = items.slice();\n  for (let i = result.length - 1; i > 0; i--) {\n    const j = Math.floor(ctx.random() * (i + 1));\n    [result[i], result[j]] = [result[j], result[i]];\n  }\n  return result;\n}\n\nfunction randomOption(options, ctx) {\n  return options[Math.floor(ctx.random() * options.length)];\n}\n\nfunction bestScore(scores) {\n  const high = Math.max(...scores);\n  return scores.filter(score => score === high).length === 1 ? scores.indexOf(high) : -1;\n}\n\nfunction result(state, ctx) {\n  if (state.winner === null) return {state, turn: [ctx.players[state.turn].id]};\n  const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n  const winner = ctx.players[state.winner];\n  const recipients = winner && humans.includes(winner) ? [winner] : humans;\n  const payouts = {};\n  if (ctx.pot && recipients.length) {\n    const share = Math.floor(ctx.pot / recipients.length);\n    const remainder = ctx.pot % recipients.length;\n    recipients.forEach((player, index) => {\n      payouts[player.id] = share + (index < remainder ? 1 : 0);\n    });\n  }\n  return {\n    state, turn: null, payouts,\n    outcome: winner ? {kind: 'win', winner_ids: [winner.id]} : {kind: 'draw'},\n  };\n}\n\nfunction canAct(state, id, ctx) {\n  return state.winner === null && ctx.players[state.turn].id === id;\n}\n\nconst quarter = [[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0]];\nfunction rotatePoint(point, times) {\n  let [x, y] = point;\n  for (let i = 0; i < times; i++) [x, y] = [14 - y, x];\n  return [x, y];\n}\nconst track = [0, 1, 2, 3].flatMap(side => quarter.map(point => rotatePoint(point, side)));\nconst safe = new Set([0, 8, 13, 21, 26, 34, 39, 47]);\nconst finish = 56;\nfunction trackIndex(side, step) {\n  return (side * 13 + step) % 52;\n}\n\nfunction roll(ctx) {\n  return 1 + Math.floor(ctx.random() * 6);\n}\n\nfunction destination(step, die) {\n  return step === -1 ? 0 : step + die;\n}\n\nfunction legal(state) {\n  const pawns = state.pawns[state.turn];\n  const moves = [];\n  for (let pawn = 0; pawn < pawns.length; pawn++) {\n    const step = pawns[pawn];\n    const end = destination(step, state.die);\n    if ((step === -1 && state.die !== 6) || end > finish) continue;\n    const isSafe = end <= 50 && safe.has(trackIndex(state.sides[state.turn], end));\n    if (isSafe || end === finish || !pawns.includes(end)) moves.push({pawn});\n  }\n  return moves.length ? moves : [{pawn: -1}];\n}\n\nfunction captured(state, end) {\n  if (end > 50) return null;\n  const cell = trackIndex(state.sides[state.turn], end);\n  if (safe.has(cell)) return null;\n  for (let seat = 0; seat < state.pawns.length; seat++) {\n    if (seat === state.turn) continue;\n    const pawn = state.pawns[seat].findIndex(step =>\n      step >= 0 && step <= 50 && trackIndex(state.sides[seat], step) === cell);\n    if (pawn >= 0) return {seat, pawn};\n  }\n  return null;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const count = ctx.players.length;\n    const sides = count === 2 ? [0, 2] : Array.from({length: count}, (_, index) => index);\n    // Numeric-seed matches reuse the opening seed for the first accepted move.\n    // Use a different draw so the following die does not copy the opening die.\n    ctx.random();\n    return result({sides, pawns: sides.map(() => [-1, -1, -1, -1]), turn: 0,\n      die: roll(ctx), last: null, winner: null}, ctx);\n  },\n  applyMove(state, id, move, ctx) {\n    if (!canAct(state, id, ctx) || !legal(state).some(option => option.pawn === move.pawn)) {\n      throw new InvalidMove('Illegal move');\n    }\n    const pawns = state.pawns.map(row => row.slice());\n    const seat = state.turn;\n    const last = {seat, die: state.die, pawn: move.pawn, from: -1, to: -1, capture: null};\n    if (move.pawn >= 0) {\n      last.from = pawns[seat][move.pawn];\n      last.to = destination(last.from, state.die);\n      last.capture = captured(state, last.to);\n      if (last.capture) pawns[last.capture.seat][last.capture.pawn] = -1;\n      pawns[seat][move.pawn] = last.to;\n    }\n    if (pawns[seat].every(step => step === finish)) {\n      return result({...state, pawns, last, winner: seat}, ctx);\n    }\n    const turn = state.die === 6 ? seat : (seat + 1) % pawns.length;\n    return result({...state, pawns, last, turn, die: roll(ctx)}, ctx);\n  },\n  viewFor(state, id, ctx) {\n    return {...state, legal: canAct(state, id, ctx) ? legal(state) : []};\n  },\n  randomMove(state, id, ctx) {\n    return randomOption(legal(state), ctx);\n  },\n  computerMove(state) {\n    const pawns = state.pawns[state.turn];\n    function priority({pawn}) {\n      if (pawn < 0) return 0;\n      const start = pawns[pawn];\n      const end = destination(start, state.die);\n      if (end === finish) return 110;\n      if (captured(state, end)) return 105;\n      if (start === -1) return 72;\n      return end;\n    }\n    return legal(state).sort((first, second) => priority(second) - priority(first))[0];\n  },\n};\n",
+  "server_code": "function shuffled(items, ctx) {\n  const result = items.slice();\n  for (let i = result.length - 1; i > 0; i--) {\n    const j = Math.floor(ctx.random() * (i + 1));\n    [result[i], result[j]] = [result[j], result[i]];\n  }\n  return result;\n}\n\nfunction randomOption(options, ctx) {\n  return options[Math.floor(ctx.random() * options.length)];\n}\n\nfunction bestScore(scores) {\n  const high = Math.max(...scores);\n  return scores.filter(score => score === high).length === 1 ? scores.indexOf(high) : -1;\n}\n\nfunction result(state, ctx) {\n  if (state.winner === null) return {state, turn: [ctx.players[state.turn].id]};\n  const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n  const winner = ctx.players[state.winner];\n  const recipients = winner && humans.includes(winner) ? [winner] : humans;\n  const payouts = {};\n  if (ctx.pot && recipients.length) {\n    const share = Math.floor(ctx.pot / recipients.length);\n    const remainder = ctx.pot % recipients.length;\n    recipients.forEach((player, index) => {\n      payouts[player.id] = share + (index < remainder ? 1 : 0);\n    });\n  }\n  return {\n    state, turn: null, payouts,\n    outcome: winner ? {kind: 'win', winner_ids: [winner.id]} : {kind: 'draw'},\n  };\n}\n\nfunction canAct(state, id, ctx) {\n  return state.winner === null && ctx.players[state.turn].id === id;\n}\n\nconst quarter = [[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0]];\nfunction rotatePoint(point, times) {\n  let [x, y] = point;\n  for (let i = 0; i < times; i++) [x, y] = [14 - y, x];\n  return [x, y];\n}\nconst track = [0, 1, 2, 3].flatMap(side => quarter.map(point => rotatePoint(point, side)));\nconst safe = new Set([0, 8, 13, 21, 26, 34, 39, 47]);\nconst finish = 56;\nfunction trackIndex(side, step) {\n  return (side * 13 + step) % 52;\n}\n\nfunction roll(ctx) {\n  return 1 + Math.floor(ctx.random() * 6);\n}\n\nfunction destination(step, die) {\n  return step === -1 ? 0 : step + die;\n}\n\nfunction legal(state) {\n  const pawns = state.pawns[state.turn];\n  const moves = [];\n  for (let pawn = 0; pawn < pawns.length; pawn++) {\n    const step = pawns[pawn];\n    const end = destination(step, state.die);\n    if ((step === -1 && state.die !== 6) || end > finish) continue;\n    const isSafe = end <= 50 && safe.has(trackIndex(state.sides[state.turn], end));\n    if (isSafe || end === finish || !pawns.includes(end)) moves.push({pawn});\n  }\n  return moves.length ? moves : [{pawn: -1}];\n}\n\nfunction captured(state, end) {\n  if (end > 50) return null;\n  const cell = trackIndex(state.sides[state.turn], end);\n  if (safe.has(cell)) return null;\n  for (let seat = 0; seat < state.pawns.length; seat++) {\n    if (seat === state.turn) continue;\n    const pawn = state.pawns[seat].findIndex(step =>\n      step >= 0 && step <= 50 && trackIndex(state.sides[seat], step) === cell);\n    if (pawn >= 0) return {seat, pawn};\n  }\n  return null;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const count = ctx.players.length;\n    const sides = count === 2 ? [0, 2] : Array.from({length: count}, (_, index) => index);\n    // Numeric-seed matches reuse the opening seed for the first accepted move.\n    // Use a different draw so the following die does not copy the opening die.\n    ctx.random();\n    return result({sides, pawns: sides.map(() => [-1, -1, -1, -1]), turn: 0,\n      die: roll(ctx), last: null, winner: null}, ctx);\n  },\n  applyMove(state, id, move, ctx) {\n    if (!canAct(state, id, ctx) || !legal(state).some(option => option.pawn === move.pawn)) {\n      throw new InvalidMove('Illegal move');\n    }\n    const pawns = state.pawns.map(row => row.slice());\n    const seat = state.turn;\n    const last = {seat, die: state.die, pawn: move.pawn, from: -1, to: -1, capture: null};\n    if (move.pawn >= 0) {\n      last.from = pawns[seat][move.pawn];\n      last.to = destination(last.from, state.die);\n      last.capture = captured(state, last.to);\n      if (last.capture) pawns[last.capture.seat][last.capture.pawn] = -1;\n      pawns[seat][move.pawn] = last.to;\n    }\n    if (pawns[seat].every(step => step === finish)) {\n      return result({...state, pawns, last, winner: seat}, ctx);\n    }\n    const turn = state.die === 6 ? seat : (seat + 1) % pawns.length;\n    return result({...state, pawns, last, turn, die: roll(ctx)}, ctx);\n  },\n  randomMove(state, id, ctx) {\n    return randomOption(legal(state), ctx);\n  },\n  computerMove(state) {\n    const pawns = state.pawns[state.turn];\n    function priority({pawn}) {\n      if (pawn < 0) return 0;\n      const start = pawns[pawn];\n      const end = destination(start, state.die);\n      if (end === finish) return 110;\n      if (captured(state, end)) return 105;\n      if (start === -1) return 72;\n      return end;\n    }\n    return legal(state).sort((first, second) => priority(second) - priority(first))[0];\n  },\n};\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -124,7 +124,7 @@
       "last_move": "P{n} moved pawn {pawn}.",
       "match_ended": "Match ended"
     },
-    "ui_code": "const SOURCE_STRINGS = {\"turn\": \"Player {n}’s turn\", \"win\": \"Player {n} wins\", \"draw\": \"Draw\", \"server_invalid\": \"Illegal move\", \"pawn\": \"Player {seat}, pawn {n}\", \"move_pawn\": \"Move pawn {n}\", \"rolled\": \"Die: {n}\", \"pass\": \"Pass\", \"home\": \"P{n} home: {count}/4\", \"enter_pawn\": \"Enter pawn {n}\", \"finish_pawn\": \"Bring pawn {n} home\", \"auto_roll\": \"The die rolls automatically.\", \"choose_pawn\": \"Choose a highlighted pawn.\", \"need_six\": \"A six is needed to enter. Pass.\", \"no_move\": \"No pawn can move. Pass.\", \"waiting\": \"Waiting for a move.\", \"history\": \"Match history\", \"win_reason\": \"All four pawns are home.\", \"last_roll\": \"Previous roll: {n}\", \"last_pass\": \"Player {n} passed.\", \"last_capture\": \"P{n} captured P{other}’s pawn {captured}.\", \"last_home\": \"P{n} brought pawn {pawn} home.\", \"last_entry\": \"P{n} entered pawn {pawn}.\", \"last_move\": \"P{n} moved pawn {pawn}.\", \"match_ended\": \"Match ended\"};\nconst foreground = '#202739';\nconst muted = '#555e77';\n\nfunction translate(message) {\n  const strings = {...SOURCE_STRINGS, ...message.strings};\n  return (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name]));\n}\n\nfunction messageState(message) {\n  return message.type === 'ui_event' ? message.state_changed : message;\n}\n\nfunction canInteract(message) {\n  return message.status === 'ongoing' && !message.replay && Number.isInteger(message.acting_for_player_index);\n}\n\nfunction text(id, value, x, y, fontSize = 20, color = foreground) {\n  return {id, text: String(value), x, y, font_size: fontSize, color};\n}\n\nfunction button(id, label) {\n  return {id, kind: 'button', label};\n}\n\nfunction piece(id, type, board, x, y, content, extra = {}) {\n  return {id, type, board, position: {x, y}, text: String(content), ...extra};\n}\n\nfunction status(state, t) {\n  if (state.winner === null) return t('turn', {n: state.turn + 1});\n  return state.winner === -1 ? t('draw') : t('win', {n: state.winner + 1});\n}\n\nfunction tapped(message) {\n  return message.type === 'ui_event' && message.event.type === 'tap' ? message.event.id : null;\n}\n\nconst quarter = [[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0]];\nfunction rotatePoint(point, times) {\n  let [x, y] = point;\n  for (let i = 0; i < times; i++) [x, y] = [14 - y, x];\n  return [x, y];\n}\nconst track = [0, 1, 2, 3].flatMap(side => quarter.map(point => rotatePoint(point, side)));\nconst safe = new Set([0, 8, 13, 21, 26, 34, 39, 47]);\nconst finish = 56;\nfunction trackIndex(side, step) {\n  return (side * 13 + step) % 52;\n}\n\nfunction pawnCell(side, step, index) {\n  if (step < 0) return rotatePoint([1.7 + 2.45 * (index % 2), 1.7 + 2.45 * Math.floor(index / 2)], side);\n  if (step > 50) return rotatePoint([step - 50, 7], side);\n  return track[trackIndex(side, step)];\n}\n\nfunction pawnId(seat, pawn) {\n  return 'pawn_' + seat + '_' + pawn;\n}\n\nfunction boardPoint(side, step, pawn) {\n  const [x, y] = pawnCell(side, step, pawn);\n  return {x: 15 + 30 * x, y: 15 + 30 * y};\n}\n\nfunction pawnPositions(sides, rows) {\n  const groups = new Map();\n  rows.forEach((pawns, seat) => pawns.forEach((step, pawn) => {\n    const center = boardPoint(sides[seat], step, pawn);\n    const key = center.x + ',' + center.y;\n    if (!groups.has(key)) groups.set(key, {center, pawns: []});\n    groups.get(key).pawns.push({seat, pawn});\n  }));\n  return [...groups.values()].flatMap(({center, pawns}) => {\n    const columns = Math.ceil(Math.sqrt(pawns.length));\n    const rows = Math.ceil(pawns.length / columns);\n    const spacing = Math.min(13, 27 / columns);\n    return pawns.map(({seat, pawn}, index) => {\n      const row = Math.floor(index / columns);\n      const rowLength = Math.min(columns, pawns.length - row * columns);\n      return {seat, pawn, x: center.x + (index % columns - (rowLength - 1) / 2) * spacing,\n        y: center.y + (row - (rows - 1) / 2) * spacing,\n        scale: pawns.length === 1 ? 1 : (spacing - 1) / 23};\n    });\n  });\n}\n\nfunction lastAction(last, t) {\n  const details = {n: last.seat + 1, pawn: last.pawn + 1};\n  if (last.pawn < 0) return t('last_pass', details);\n  if (last.capture) return t('last_capture', {...details, other: last.capture.seat + 1, captured: last.capture.pawn + 1});\n  if (last.to === finish) return t('last_home', details);\n  return t(last.from < 0 ? 'last_entry' : 'last_move', details);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const frame = messageState(message);\n    const state = frame.view || frame.state;\n    const t = translate(frame);\n    const moves = canInteract(frame) ? state.legal : [];\n    const activePawns = new Set(moves.map(move => move.pawn));\n    const finished = state.winner !== null || frame.status === 'over';\n    const last = state.last;\n    const moveKey = frame.move_count || 0;\n    const pieces = finished ? [] : [piece('die', 'die', 'status', 24, 24, '', {\n      die_value: state.die, aria_label: t('rolled', {n: state.die}), actions: [],\n      animation: {kind: 'roll', key: 'roll-' + moveKey},\n    })];\n    const shownSeat = finished ? state.winner : state.turn;\n    if (Number.isInteger(shownSeat) && shownSeat >= 0) {\n      pieces.push(piece('turn_seat', 'pawn' + state.sides[shownSeat], 'status', finished ? 40 : 62, 24, shownSeat + 1,\n        {actions: [], scale: 1.2}));\n    }\n    for (const {seat, pawn, x, y, scale} of pawnPositions(state.sides, state.pawns)) {\n      const playable = seat === state.turn && activePawns.has(pawn);\n      const recent = last && last.seat === seat && last.pawn === pawn;\n      pieces.push(piece(pawnId(seat, pawn), 'pawn' + state.sides[seat], 'main', x, y, pawn + 1, {\n        scale, actions: playable ? ['tap'] : [], z: playable ? 2 : recent ? 1 : 0,\n        aria_label: t('pawn', {seat: seat + 1, n: pawn + 1}),\n        ...(recent ? {animation: {kind: 'pulse', key: 'pawn-' + moveKey}} : {}),\n      }));\n    }\n    const controls = moves.map(({pawn}) => {\n      const step = state.pawns[state.turn][pawn];\n      const key = pawn < 0 ? 'pass' : step < 0 ? 'enter_pawn' :\n        step + state.die === finish ? 'finish_pawn' : 'move_pawn';\n      return button('move_' + pawn, t(key, {n: pawn + 1}));\n    });\n    const hint = finished ? (state.winner !== null && state.winner >= 0 ? 'win_reason' : null) :\n      frame.replay ? 'history' : moves.length === 0 ? 'waiting' :\n      activePawns.has(-1) ? (state.pawns[state.turn].every(step => step < 0) ? 'need_six' : 'no_move') : 'choose_pawn';\n    const title = finished && state.winner === null ? t('match_ended') : status(state, t);\n    const labels = [text('turn', title, 106, 12, 24)];\n    if (hint) labels.push(text('hint', t(hint), 106, 43, 17, muted));\n    if (last) {\n      labels.push(text('last_roll', t('last_roll', {n: last.die}), 19, 71, 16, muted));\n      labels.push(text('last_action', lastAction(last, t), 19, 91, 17));\n    } else {\n      labels.push(text('auto_roll', t('auto_roll'), 19, 81, 17, muted));\n    }\n    state.pawns.forEach((pawns, seat) => {\n      const x = 15 + (seat % 2) * 223;\n      const y = 13 + 26 * Math.floor(seat / 2);\n      pieces.push(piece('seat_' + seat, 'pawn' + state.sides[seat], 'scores', x, y, seat + 1,\n        {actions: [], scale: 0.86}));\n      labels.push(text('home_' + seat, t('home', {n: seat + 1, count: pawns.filter(step => step === finish).length}),\n        15 + x + 15, 577 + y - 10, 17));\n    });\n    const output = {scene: {pieces, controls, labels}, local_state: {}};\n    const id = tapped(message);\n    const selected = moves.find(({pawn}) => id === 'move_' + pawn || (pawn >= 0 && id === pawnId(state.turn, pawn)));\n    if (selected) output.make_move = selected;\n    return output;\n  },\n\n  getLastMoveAnimations(view, scene) {\n    const last = view.last;\n    if (!last || last.pawn < 0) return [];\n    const side = view.sides[last.seat];\n    const previous = view.pawns.map(row => row.slice());\n    previous[last.seat][last.pawn] = last.from;\n    if (last.capture) {\n      const {seat, pawn} = last.capture;\n      previous[seat][pawn] = (trackIndex(side, last.to) + 52 - view.sides[seat] * 13) % 52;\n    }\n    const positions = pawnPositions(view.sides, previous);\n    const animation = (seat, pawn, stops, duration_ms) => {\n      const piece_id = pawnId(seat, pawn);\n      const {x, y} = positions.find(entry => entry.seat === seat && entry.pawn === pawn);\n      const end = scene.pieces.find(entry => entry.id === piece_id).position;\n      return {piece_id, duration_ms, z: 3,\n        path: [{x, y}, ...stops, end].map(position => ({board: 'main', position}))};\n    };\n    const stops = [];\n    if (last.from >= 0) {\n      for (let step = last.from + 1; step < last.to; step++) stops.push(boardPoint(side, step, last.pawn));\n    }\n    const animations = [animation(last.seat, last.pawn, stops, 150 + 65 * (stops.length + 1))];\n    if (last.capture) animations.push(animation(last.capture.seat, last.capture.pawn, [], 230));\n    return animations;\n  },\n};\n"
+    "ui_code": "const SOURCE_STRINGS = {\"turn\": \"Player {n}’s turn\", \"win\": \"Player {n} wins\", \"draw\": \"Draw\", \"server_invalid\": \"Illegal move\", \"pawn\": \"Player {seat}, pawn {n}\", \"move_pawn\": \"Move pawn {n}\", \"rolled\": \"Die: {n}\", \"pass\": \"Pass\", \"home\": \"P{n} home: {count}/4\", \"enter_pawn\": \"Enter pawn {n}\", \"finish_pawn\": \"Bring pawn {n} home\", \"auto_roll\": \"The die rolls automatically.\", \"choose_pawn\": \"Choose a highlighted pawn.\", \"need_six\": \"A six is needed to enter. Pass.\", \"no_move\": \"No pawn can move. Pass.\", \"waiting\": \"Waiting for a move.\", \"history\": \"Match history\", \"win_reason\": \"All four pawns are home.\", \"last_roll\": \"Previous roll: {n}\", \"last_pass\": \"Player {n} passed.\", \"last_capture\": \"P{n} captured P{other}’s pawn {captured}.\", \"last_home\": \"P{n} brought pawn {pawn} home.\", \"last_entry\": \"P{n} entered pawn {pawn}.\", \"last_move\": \"P{n} moved pawn {pawn}.\", \"match_ended\": \"Match ended\"};\nconst foreground = '#202739';\nconst muted = '#555e77';\n\nfunction translate(message) {\n  const strings = {...SOURCE_STRINGS, ...message.strings};\n  return (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name]));\n}\n\nfunction messageState(message) {\n  return message.type === 'ui_event' ? message.state_changed : message;\n}\n\nfunction canInteract(message) {\n  return message.status === 'ongoing' && !message.replay && Number.isInteger(message.acting_for_player_index);\n}\n\nfunction text(id, value, x, y, fontSize = 20, color = foreground) {\n  return {id, text: String(value), x, y, font_size: fontSize, color};\n}\n\nfunction button(id, label) {\n  return {id, kind: 'button', label};\n}\n\nfunction piece(id, type, board, x, y, content, extra = {}) {\n  return {id, type, board, position: {x, y}, text: String(content), ...extra};\n}\n\nfunction status(state, t) {\n  if (state.winner === null) return t('turn', {n: state.turn + 1});\n  return state.winner === -1 ? t('draw') : t('win', {n: state.winner + 1});\n}\n\nfunction tapped(message) {\n  return message.type === 'ui_event' && message.event.type === 'tap' ? message.event.id : null;\n}\n\nconst quarter = [[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0]];\nfunction rotatePoint(point, times) {\n  let [x, y] = point;\n  for (let i = 0; i < times; i++) [x, y] = [14 - y, x];\n  return [x, y];\n}\nconst track = [0, 1, 2, 3].flatMap(side => quarter.map(point => rotatePoint(point, side)));\nconst safe = new Set([0, 8, 13, 21, 26, 34, 39, 47]);\nconst finish = 56;\nfunction trackIndex(side, step) {\n  return (side * 13 + step) % 52;\n}\n\nfunction pawnCell(side, step, index) {\n  if (step < 0) return rotatePoint([1.7 + 2.45 * (index % 2), 1.7 + 2.45 * Math.floor(index / 2)], side);\n  if (step > 50) return rotatePoint([step - 50, 7], side);\n  return track[trackIndex(side, step)];\n}\n\nfunction pawnId(seat, pawn) {\n  return 'pawn_' + seat + '_' + pawn;\n}\n\nfunction boardPoint(side, step, pawn) {\n  const [x, y] = pawnCell(side, step, pawn);\n  return {x: 15 + 30 * x, y: 15 + 30 * y};\n}\n\nfunction pawnPositions(sides, rows) {\n  const groups = new Map();\n  rows.forEach((pawns, seat) => pawns.forEach((step, pawn) => {\n    const center = boardPoint(sides[seat], step, pawn);\n    const key = center.x + ',' + center.y;\n    if (!groups.has(key)) groups.set(key, {center, pawns: []});\n    groups.get(key).pawns.push({seat, pawn});\n  }));\n  return [...groups.values()].flatMap(({center, pawns}) => {\n    const columns = Math.ceil(Math.sqrt(pawns.length));\n    const rows = Math.ceil(pawns.length / columns);\n    const spacing = Math.min(13, 27 / columns);\n    return pawns.map(({seat, pawn}, index) => {\n      const row = Math.floor(index / columns);\n      const rowLength = Math.min(columns, pawns.length - row * columns);\n      return {seat, pawn, x: center.x + (index % columns - (rowLength - 1) / 2) * spacing,\n        y: center.y + (row - (rows - 1) / 2) * spacing,\n        scale: pawns.length === 1 ? 1 : (spacing - 1) / 23};\n    });\n  });\n}\n\nfunction lastAction(last, t) {\n  const details = {n: last.seat + 1, pawn: last.pawn + 1};\n  if (last.pawn < 0) return t('last_pass', details);\n  if (last.capture) return t('last_capture', {...details, other: last.capture.seat + 1, captured: last.capture.pawn + 1});\n  if (last.to === finish) return t('last_home', details);\n  return t(last.from < 0 ? 'last_entry' : 'last_move', details);\n}\n\nconst gameUI = {\n  reduce(message) {\n    const frame = messageState(message);\n    const state = frame.view || frame.state;\n    const t = translate(frame);\n    const moves = canInteract(frame) ? state.legal : [];\n    const activePawns = new Set(moves.map(move => move.pawn));\n    const finished = state.winner !== null || frame.status === 'over';\n    const last = state.last;\n    const moveKey = frame.move_count || 0;\n    const pieces = finished ? [] : [piece('die', 'die', 'status', 24, 24, '', {\n      die_value: state.die, aria_label: t('rolled', {n: state.die}), actions: [],\n      animation: {kind: 'roll', key: 'roll-' + moveKey},\n    })];\n    const shownSeat = finished ? state.winner : state.turn;\n    if (Number.isInteger(shownSeat) && shownSeat >= 0) {\n      pieces.push(piece('turn_seat', 'pawn' + state.sides[shownSeat], 'status', finished ? 40 : 62, 24, shownSeat + 1,\n        {actions: [], scale: 1.2}));\n    }\n    for (const {seat, pawn, x, y, scale} of pawnPositions(state.sides, state.pawns)) {\n      const playable = seat === state.turn && activePawns.has(pawn);\n      const recent = last && last.seat === seat && last.pawn === pawn;\n      pieces.push(piece(pawnId(seat, pawn), 'pawn' + state.sides[seat], 'main', x, y, pawn + 1, {\n        scale, actions: playable ? ['tap'] : [], z: playable ? 2 : recent ? 1 : 0,\n        aria_label: t('pawn', {seat: seat + 1, n: pawn + 1}),\n        ...(recent ? {animation: {kind: 'pulse', key: 'pawn-' + moveKey}} : {}),\n      }));\n    }\n    const controls = moves.map(({pawn}) => {\n      const step = state.pawns[state.turn][pawn];\n      const key = pawn < 0 ? 'pass' : step < 0 ? 'enter_pawn' :\n        step + state.die === finish ? 'finish_pawn' : 'move_pawn';\n      return button('move_' + pawn, t(key, {n: pawn + 1}));\n    });\n    const hint = finished ? (state.winner !== null && state.winner >= 0 ? 'win_reason' : null) :\n      frame.replay ? 'history' : moves.length === 0 ? 'waiting' :\n      activePawns.has(-1) ? (state.pawns[state.turn].every(step => step < 0) ? 'need_six' : 'no_move') : 'choose_pawn';\n    const title = finished && state.winner === null ? t('match_ended') : status(state, t);\n    const labels = [text('turn', title, 106, 12, 24)];\n    if (hint) labels.push(text('hint', t(hint), 106, 43, 17, muted));\n    if (last) {\n      labels.push(text('last_roll', t('last_roll', {n: last.die}), 19, 71, 16, muted));\n      labels.push(text('last_action', lastAction(last, t), 19, 91, 17));\n    } else {\n      labels.push(text('auto_roll', t('auto_roll'), 19, 81, 17, muted));\n    }\n    state.pawns.forEach((pawns, seat) => {\n      const x = 15 + (seat % 2) * 223;\n      const y = 13 + 26 * Math.floor(seat / 2);\n      pieces.push(piece('seat_' + seat, 'pawn' + state.sides[seat], 'scores', x, y, seat + 1,\n        {actions: [], scale: 0.86}));\n      labels.push(text('home_' + seat, t('home', {n: seat + 1, count: pawns.filter(step => step === finish).length}),\n        15 + x + 15, 577 + y - 10, 17));\n    });\n    const output = {scene: {pieces, controls, labels}, local_state: {}};\n    const id = tapped(message);\n    const selected = moves.find(({pawn}) => id === 'move_' + pawn || (pawn >= 0 && id === pawnId(state.turn, pawn)));\n    if (selected) output.make_move = selected;\n    return output;\n  },\n\n  getLastMoveAnimations(view, scene) {\n    const last = view.last;\n    if (!last || last.pawn < 0) return [];\n    const side = view.sides[last.seat];\n    const previous = view.pawns.map(row => row.slice());\n    previous[last.seat][last.pawn] = last.from;\n    if (last.capture) {\n      const {seat, pawn} = last.capture;\n      previous[seat][pawn] = (trackIndex(side, last.to) + 52 - view.sides[seat] * 13) % 52;\n    }\n    const positions = pawnPositions(view.sides, previous);\n    const animation = (seat, pawn, stops, duration_ms) => {\n      const piece_id = pawnId(seat, pawn);\n      const {x, y} = positions.find(entry => entry.seat === seat && entry.pawn === pawn);\n      const end = scene.pieces.find(entry => entry.id === piece_id).position;\n      return {piece_id, duration_ms, z: 3,\n        path: [{x, y}, ...stops, end].map(position => ({board: 'main', position}))};\n    };\n    const stops = [];\n    if (last.from >= 0) {\n      for (let step = last.from + 1; step < last.to; step++) stops.push(boardPoint(side, step, last.pawn));\n    }\n    const animations = [animation(last.seat, last.pawn, stops, 150 + 65 * (stops.length + 1))];\n    if (last.capture) animations.push(animation(last.capture.seat, last.capture.pawn, [], 230));\n    return animations;\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}function shuffled(items,ctx){const result2=items.slice();for(let i=result2.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[result2[i],result2[j]]=[result2[j],result2[i]]}return result2}function randomOption(options,ctx){return options[Math.floor(ctx.random()*options.length)]}function bestScore(scores){const high=Math.max(...scores);return scores.filter(score=>score===high).length===1?scores.indexOf(high):-1}function result(state,ctx){if(state.winner===null)return{state,turn:[ctx.players[state.turn].id]};const humans=ctx.players.filter(player=>player.kind===\"human\"&&player.active!==false);const winner=ctx.players[state.winner];const recipients=winner&&humans.includes(winner)?[winner]:humans;const payouts={};if(ctx.pot&&recipients.length){const share=Math.floor(ctx.pot/recipients.length);const remainder=ctx.pot%recipients.length;recipients.forEach((player,index)=>{payouts[player.id]=share+(index<remainder?1:0)})}return{state,turn:null,payouts,outcome:winner?{kind:\"win\",winner_ids:[winner.id]}:{kind:\"draw\"}}}function canAct(state,id,ctx){return state.winner===null&&ctx.players[state.turn].id===id}const quarter=[[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0]];function rotatePoint(point,times){let[x,y]=point;for(let i=0;i<times;i++)[x,y]=[14-y,x];return[x,y]}const track=[0,1,2,3].flatMap(side=>quarter.map(point=>rotatePoint(point,side)));const safe=new Set([0,8,13,21,26,34,39,47]);const finish=56;function trackIndex(side,step){return(side*13+step)%52}function roll(ctx){return 1+Math.floor(ctx.random()*6)}function destination(step,die){return step===-1?0:step+die}function legal(state){const pawns=state.pawns[state.turn];const moves=[];for(let pawn=0;pawn<pawns.length;pawn++){const step=pawns[pawn];const end=destination(step,state.die);if(step===-1&&state.die!==6||end>finish)continue;const isSafe=end<=50&&safe.has(trackIndex(state.sides[state.turn],end));if(isSafe||end===finish||!pawns.includes(end))moves.push({pawn})}return moves.length?moves:[{pawn:-1}]}function captured(state,end){if(end>50)return null;const cell=trackIndex(state.sides[state.turn],end);if(safe.has(cell))return null;for(let seat=0;seat<state.pawns.length;seat++){if(seat===state.turn)continue;const pawn=state.pawns[seat].findIndex(step=>step>=0&&step<=50&&trackIndex(state.sides[seat],step)===cell);if(pawn>=0)return{seat,pawn}}return null}const game={viewFor(state,id,ctx){return{...state,legal:canAct(state,id,ctx)?legal(state):[]}}};return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "rules": "Get all four pawns home first. A six brings a pawn out or advances one already on the board, and grants another throw. The die is rolled at the start of each turn. Landing on an opponent on an unmarked track square sends their pawn back to the yard. Starred and starting squares are safe and can be shared. Pawns cannot share other squares. Reach home by exact count, and pass if you have no move.",
   "ui_instructions": "Tap a movable pawn or its numbered button. Use Pass when no pawn can move.",
@@ -423,25 +423,6 @@
               "type": "null"
             }
           ]
-        },
-        "legal": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "pawn": {
-                "type": "integer",
-                "minimum": -1,
-                "maximum": 3
-              }
-            },
-            "required": [
-              "pawn"
-            ],
-            "additionalProperties": false
-          },
-          "minItems": 0,
-          "maxItems": 4
         }
       },
       "required": [
@@ -450,8 +431,7 @@
         "sides",
         "pawns",
         "die",
-        "last",
-        "legal"
+        "last"
       ],
       "additionalProperties": false
     },
@@ -568,21 +548,7 @@
           "turn": 0,
           "die": 6,
           "last": null,
-          "winner": null,
-          "legal": [
-            {
-              "pawn": 0
-            },
-            {
-              "pawn": 1
-            },
-            {
-              "pawn": 2
-            },
-            {
-              "pawn": 3
-            }
-          ]
+          "winner": null
         },
         "view_of_other": {
           "sides": [
@@ -606,8 +572,7 @@
           "turn": 0,
           "die": 6,
           "last": null,
-          "winner": null,
-          "legal": []
+          "winner": null
         },
         "expected_view_of_mover": {
           "sides": [
@@ -638,12 +603,7 @@
             "to": 0,
             "capture": null
           },
-          "winner": null,
-          "legal": [
-            {
-              "pawn": 0
-            }
-          ]
+          "winner": null
         },
         "expected_view_of_other": {
           "sides": [
@@ -674,8 +634,7 @@
             "to": 0,
             "capture": null
           },
-          "winner": null,
-          "legal": []
+          "winner": null
         },
         "images": [
           {
@@ -822,15 +781,7 @@
             "to": 6,
             "capture": null
           },
-          "winner": null,
-          "legal": [
-            {
-              "pawn": 2
-            },
-            {
-              "pawn": 3
-            }
-          ]
+          "winner": null
         },
         "view_of_other": {
           "sides": [
@@ -861,8 +812,7 @@
             "to": 6,
             "capture": null
           },
-          "winner": null,
-          "legal": []
+          "winner": null
         },
         "expected_view_of_mover": {
           "sides": [
@@ -893,8 +843,7 @@
             "to": 24,
             "capture": null
           },
-          "winner": null,
-          "legal": []
+          "winner": null
         },
         "expected_view_of_other": {
           "sides": [
@@ -925,8 +874,7 @@
             "to": 24,
             "capture": null
           },
-          "winner": null,
-          "legal": []
+          "winner": null
         },
         "images": [
           {
@@ -1071,12 +1019,7 @@
             "to": -1,
             "capture": null
           },
-          "winner": null,
-          "legal": [
-            {
-              "pawn": 3
-            }
-          ]
+          "winner": null
         },
         "view_of_other": {
           "sides": [
@@ -1107,8 +1050,7 @@
             "to": -1,
             "capture": null
           },
-          "winner": null,
-          "legal": []
+          "winner": null
         },
         "expected_view_of_mover": {
           "sides": [
@@ -1139,8 +1081,7 @@
             "to": 56,
             "capture": null
           },
-          "winner": 0,
-          "legal": []
+          "winner": 0
         },
         "expected_view_of_other": {
           "sides": [
@@ -1171,8 +1112,7 @@
             "to": 56,
             "capture": null
           },
-          "winner": 0,
-          "legal": []
+          "winner": 0
         },
         "images": [
           {

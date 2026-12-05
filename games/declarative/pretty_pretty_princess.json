@@ -90,10 +90,7 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "board": [
-            1,
-            0
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -113,24 +110,13 @@
               0
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 399,
+          "plies": 1,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "last_result": null
+          "winner": null
         },
         "expected_view_of_other": {
-          "board": [
-            1,
-            0
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -150,18 +136,10 @@
               0
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 399,
+          "plies": 1,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "last_result": null
+          "winner": null
         },
         "images": [
           {
@@ -215,10 +193,7 @@
           "winner": null
         },
         "view_of_mover": {
-          "board": [
-            0,
-            0
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -238,24 +213,13 @@
               0
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 400,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "last_result": null
+          "winner": null
         },
         "view_of_other": {
-          "board": [
-            0,
-            0
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -275,18 +239,10 @@
               0
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 400,
+          "plies": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "last_result": null
+          "winner": null
         }
       },
       {
@@ -342,10 +298,7 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "board": [
-            2,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -365,24 +318,13 @@
               1
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 396,
+          "plies": 4,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "last_result": null
+          "winner": null
         },
         "expected_view_of_other": {
-          "board": [
-            2,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -402,18 +344,10 @@
               1
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 396,
+          "plies": 4,
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "last_result": null
+          "winner": null
         },
         "images": [
           {
@@ -467,10 +401,7 @@
           "winner": null
         },
         "view_of_mover": {
-          "board": [
-            2,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -490,24 +421,13 @@
               1
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 397,
+          "plies": 3,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "last_result": null
+          "winner": null
         },
         "view_of_other": {
-          "board": [
-            2,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -527,18 +447,10 @@
               1
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 397,
+          "plies": 3,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "last_result": null
+          "winner": null
         }
       },
       {
@@ -596,10 +508,7 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "board": [
-            6,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -619,20 +528,13 @@
               0
             ]
           ],
-          "options": [],
           "over": true,
-          "plies_left": 395,
+          "plies": 5,
           "seat": 1,
-          "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 0,
-          "last_result": null
+          "winner": 0
         },
         "expected_view_of_other": {
-          "board": [
-            6,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -652,14 +554,10 @@
               0
             ]
           ],
-          "options": [],
           "over": true,
-          "plies_left": 395,
+          "plies": 5,
           "seat": 1,
-          "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 1,
-          "last_result": null
+          "winner": 0
         },
         "images": [
           {
@@ -713,10 +611,7 @@
           "winner": null
         },
         "view_of_mover": {
-          "board": [
-            5,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -736,24 +631,13 @@
               0
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 396,
+          "plies": 4,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "last_result": null
+          "winner": null
         },
         "view_of_other": {
-          "board": [
-            5,
-            3
-          ],
+          "budget": 400,
           "draw": false,
           "kits": [
             [
@@ -773,18 +657,10 @@
               0
             ]
           ],
-          "options": [
-            {
-              "go": true
-            }
-          ],
           "over": false,
-          "plies_left": 396,
+          "plies": 4,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "last_result": null
+          "winner": null
         },
         "expected_outcome": {
           "kind": "win",
@@ -886,15 +762,8 @@
     "view_schema": {
       "additionalProperties": false,
       "properties": {
-        "board": {
-          "items": {
-            "maximum": 6,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 4,
-          "minItems": 2,
-          "type": "array"
+        "budget": {
+          "type": "integer"
         },
         "draw": {
           "type": "boolean"
@@ -914,26 +783,10 @@
           "minItems": 2,
           "type": "array"
         },
-        "options": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "go": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "go"
-            ],
-            "type": "object"
-          },
-          "maxItems": 1,
-          "type": "array"
-        },
         "over": {
           "type": "boolean"
         },
-        "plies_left": {
+        "plies": {
           "maximum": 400,
           "minimum": 0,
           "type": "integer"
@@ -951,62 +804,40 @@
             "null"
           ]
         },
-        "winner_name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "your_seat": {
-          "maximum": 3,
-          "minimum": -1,
-          "type": "integer"
-        },
         "last_result": {
-          "oneOf": [
-            {
-              "type": "null"
+          "type": "object",
+          "required": [
+            "seat",
+            "value"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
             },
-            {
-              "type": "object",
-              "required": [
-                "seat",
-                "value"
-              ],
-              "properties": {
-                "seat": {
-                  "type": "integer",
-                  "minimum": 0,
-                  "maximum": 3
-                },
-                "value": {
-                  "type": "integer",
-                  "minimum": -99,
-                  "maximum": 7
-                }
-              },
-              "additionalProperties": false
+            "value": {
+              "type": "integer",
+              "minimum": -99,
+              "maximum": 7
             }
-          ]
+          },
+          "additionalProperties": false
         }
       },
       "required": [
-        "board",
         "kits",
         "seat",
-        "your_seat",
         "winner",
-        "winner_name",
         "over",
         "draw",
-        "plies_left",
-        "options",
-        "last_result"
+        "plies",
+        "budget"
       ],
       "type": "object"
     }
   },
-  "server_code": "\nconst BUDGET = 400;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spinNow(ctx) { return Math.floor(ctx.random() * MOD); }\nconst MOD = 8;\n\nconst CAPS = [1, 2, 1, 1, 1, 1];\nfunction boardOf(kit) { return kit.slice(0, 5).reduce((a, b) => a + b, 0); }\nfunction isComplete(kit) {\n  return kit[0] === 1 && kit[1] === 2 && kit[2] === 1 && kit[3] === 1 && kit[4] === 1 && kit[5] === 0;\n}\nfunction takeTurn(st, state, seat, ctx) {\n  const kit = st.kits[seat];\n  const outcome = spinNow(ctx);\n  st.last_result = {seat, value: outcome};\n  if (outcome <= 4) { if (kit[outcome] < CAPS[outcome]) kit[outcome] += 1; }\n  else if (outcome === 5) kit[5] = 1;\n  else if (outcome === 6) { if (kit[5] === 1) kit[5] = 0; }\n  else {\n    for (let i = 0; i < 5; i++) {\n      if (kit[i] < CAPS[i]) { kit[i] += 1; break; }\n    }\n  }\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { kits: ctx.players.map(() => [0, 0, 0, 0, 0, 0]), seat: 0, winner: null, over: false, draw: false, plies: 0, budget: BUDGET }, turn: [ctx.players[0].id] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.kits.map(boardOf), kits: state.kits, seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      last_result: state.last_result ?? null, plies_left: state.budget - state.plies, options: legalMoves(state)\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.go === move.go)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    takeTurn(st, state, seat, ctx);\n    st.seat = (seat + 1) % ctx.players.length;\n    if (isComplete(st.kits[seat])) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= st.budget) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return { go: true }; },\n  randomMove(state, playerId, ctx) { return { go: true }; }\n};\nfunction legalMoves(state) { return state.over ? [] : [{ go: true }]; }\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst BUDGET = 400;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spinNow(ctx) { return Math.floor(ctx.random() * MOD); }\nconst MOD = 8;\n\nconst CAPS = [1, 2, 1, 1, 1, 1];\nfunction boardOf(kit) { return kit.slice(0, 5).reduce((a, b) => a + b, 0); }\nfunction isComplete(kit) {\n  return kit[0] === 1 && kit[1] === 2 && kit[2] === 1 && kit[3] === 1 && kit[4] === 1 && kit[5] === 0;\n}\nfunction takeTurn(st, state, seat, ctx) {\n  const kit = st.kits[seat];\n  const outcome = spinNow(ctx);\n  st.last_result = {seat, value: outcome};\n  if (outcome <= 4) { if (kit[outcome] < CAPS[outcome]) kit[outcome] += 1; }\n  else if (outcome === 5) kit[5] = 1;\n  else if (outcome === 6) { if (kit[5] === 1) kit[5] = 0; }\n  else {\n    for (let i = 0; i < 5; i++) {\n      if (kit[i] < CAPS[i]) { kit[i] += 1; break; }\n    }\n  }\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { kits: ctx.players.map(() => [0, 0, 0, 0, 0, 0]), seat: 0, winner: null, over: false, draw: false, plies: 0, budget: BUDGET }, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => m.go === move.go)) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    st.plies = state.plies + 1;\n    takeTurn(st, state, seat, ctx);\n    st.seat = (seat + 1) % ctx.players.length;\n    if (isComplete(st.kits[seat])) {\n      st.winner = seat;\n      st.over = true;\n      return { state: st, turn: null, payouts: settle(ctx.players[seat].id, ctx) };\n    }\n    if (st.plies >= st.budget) {\n      st.over = true;\n      st.draw = true;\n      return { state: st, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return { go: true }; },\n  randomMove(state, playerId, ctx) { return { go: true }; }\n};\nfunction legalMoves(state) { return state.over ? [] : [{ go: true }]; }\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "الأميرة الجميلة",
@@ -1326,7 +1157,7 @@
       "princess_return": "Black ring return",
       "princess_sparkle": "Sparkle · next missing piece"
     },
-    "ui_code": "const WORDS = {\"title\": \"Pretty Pretty Princess\", \"wins\": \"{name} wins!\", \"go_word\": \"Spin\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collection_last\": \"Last spin · {name}\", \"collection_part_0\": \"Ring\", \"collection_part_1\": \"Earrings\", \"collection_part_2\": \"Necklace\", \"collection_part_3\": \"Bracelet\", \"collection_part_4\": \"Crown\", \"collection_part_5\": \"Black ring\", \"princess_turn\": \"{name}’s turn\", \"princess_ended\": \"Match ended\", \"princess_goal\": \"Collect all 6 pieces to win\", \"princess_penalty\": \"The black ring blocks a win\", \"princess_earring\": \"Earring\", \"princess_return\": \"Black ring return\", \"princess_sparkle\": \"Sparkle · next missing piece\"};\n\nconst CAPS = [1, 2, 1, 1, 1];\nconst SPIN_FACES = [\n  'collection_part_0', 'princess_earring', 'collection_part_2', 'collection_part_3',\n  'collection_part_4', 'collection_part_5', 'princess_return', 'princess_sparkle',\n];\n\nfunction shortName(name, limit) {\n  const chars = Array.from(name);\n  return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : name;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const names = state.players.map(player => shortName(player.name, 13));\n    const ongoing = state.status === 'ongoing' && !view.over;\n    const canSpin = ongoing && !state.replay && state.acting_for_player_index === view.seat &&\n      view.options.some(option => option.go === true);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff6fa') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, actions: []});\n\n    let status = t('princess_turn', {name: names[view.seat]});\n    if (view.winner != null) status = t('wins', {name: names[view.winner]});\n    else if (view.draw) status = t('draw');\n    else if (!ongoing) status = t('princess_ended');\n    label('status', status, 16, 12, 25, '#ffe0a6');\n\n    if (view.last_result) {\n      const {seat, value} = view.last_result;\n      label('last', t('collection_last', {name: names[seat]}), 16, 46, 17, '#e0cbec');\n      label('result', t(SPIN_FACES[value]), 16, 69, 22);\n    } else {\n      label('goal', t('princess_goal'), 16, 47, 19);\n      label('penalty', t('princess_penalty'), 16, 73, 17, '#e0cbec');\n    }\n\n    view.kits.forEach((kit, seat) => {\n      const top = 105 + seat * 78;\n      const highlighted = seat === (ongoing ? view.seat : view.winner);\n      piece('card_' + seat, highlighted ? 'active_card' : 'card', 192, top + 36);\n      label('name_' + seat, shortName(names[seat], kit[5] ? 10 : 13), 22, top + 5, 17);\n      label('total_' + seat, view.board[seat] + ' / 6', 311, top + 5, 19, '#ffe0a6');\n      if (kit[5]) label('blocked_' + seat, t('collection_part_5'), 194, top + 7, 15, '#ffc0cb');\n      CAPS.forEach((cap, part) => {\n        const quantity = kit[part];\n        const x = 23 + 69 * part;\n        const name = t('collection_part_' + part);\n        const count = quantity + '/' + cap;\n        const type = quantity === cap ? 'filled' : quantity ? 'partial' : 'blank';\n        label('part_name_' + seat + '_' + part, name, x, top + 27, 13);\n        piece('part_' + seat + '_' + part, type, x + 15, top + 56, count, name + ' ' + count);\n      });\n    });\n\n    if (canSpin) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(canSpin && event?.type === 'tap' && event.id === 'go'\n      ? {make_move: {go: true}} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Pretty Pretty Princess\", \"wins\": \"{name} wins!\", \"go_word\": \"Spin\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"collection_last\": \"Last spin · {name}\", \"collection_part_0\": \"Ring\", \"collection_part_1\": \"Earrings\", \"collection_part_2\": \"Necklace\", \"collection_part_3\": \"Bracelet\", \"collection_part_4\": \"Crown\", \"collection_part_5\": \"Black ring\", \"princess_turn\": \"{name}’s turn\", \"princess_ended\": \"Match ended\", \"princess_goal\": \"Collect all 6 pieces to win\", \"princess_penalty\": \"The black ring blocks a win\", \"princess_earring\": \"Earring\", \"princess_return\": \"Black ring return\", \"princess_sparkle\": \"Sparkle · next missing piece\"};\n\nconst CAPS = [1, 2, 1, 1, 1];\nconst SPIN_FACES = [\n  'collection_part_0', 'princess_earring', 'collection_part_2', 'collection_part_3',\n  'collection_part_4', 'collection_part_5', 'princess_return', 'princess_sparkle',\n];\n\nfunction shortName(name, limit) {\n  const chars = Array.from(name);\n  return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : name;\n}\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const names = state.players.map(player => shortName(player.name, 13));\n    const ongoing = state.status === 'ongoing' && !view.over;\n    const canSpin = ongoing && !state.replay && state.acting_for_player_index === view.seat &&\n      view.options.some(option => option.go === true);\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff6fa') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, text, aria_label, actions: []});\n\n    let status = t('princess_turn', {name: names[view.seat]});\n    if (view.winner != null) status = t('wins', {name: names[view.winner]});\n    else if (view.draw) status = t('draw');\n    else if (!ongoing) status = t('princess_ended');\n    label('status', status, 16, 12, 25, '#ffe0a6');\n\n    if (view.last_result) {\n      const {seat, value} = view.last_result;\n      label('last', t('collection_last', {name: names[seat]}), 16, 46, 17, '#e0cbec');\n      label('result', t(SPIN_FACES[value]), 16, 69, 22);\n    } else {\n      label('goal', t('princess_goal'), 16, 47, 19);\n      label('penalty', t('princess_penalty'), 16, 73, 17, '#e0cbec');\n    }\n\n    view.kits.forEach((kit, seat) => {\n      const top = 105 + seat * 78;\n      const highlighted = seat === (ongoing ? view.seat : view.winner);\n      piece('card_' + seat, highlighted ? 'active_card' : 'card', 192, top + 36);\n      label('name_' + seat, shortName(names[seat], kit[5] ? 10 : 13), 22, top + 5, 17);\n      label('total_' + seat, view.board[seat] + ' / 6', 311, top + 5, 19, '#ffe0a6');\n      if (kit[5]) label('blocked_' + seat, t('collection_part_5'), 194, top + 7, 15, '#ffc0cb');\n      CAPS.forEach((cap, part) => {\n        const quantity = kit[part];\n        const x = 23 + 69 * part;\n        const name = t('collection_part_' + part);\n        const count = quantity + '/' + cap;\n        const type = quantity === cap ? 'filled' : quantity ? 'partial' : 'blank';\n        label('part_name_' + seat + '_' + part, name, x, top + 27, 13);\n        piece('part_' + seat + '_' + part, type, x + 15, top + 56, count, name + ' ' + count);\n      });\n    });\n\n    if (canSpin) scene.controls.push({id: 'go', kind: 'button', label: t('go_word')});\n    return {scene, ...(canSpin && event?.type === 'tap' && event.id === 'go'\n      ? {make_move: {go: true}} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const BUDGET=400;function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function spinNow(ctx){return Math.floor(ctx.random()*MOD)}const MOD=8;const CAPS=[1,2,1,1,1,1];function boardOf(kit){return kit.slice(0,5).reduce((a,b)=>a+b,0)}function isComplete(kit){return kit[0]===1&&kit[1]===2&&kit[2]===1&&kit[3]===1&&kit[4]===1&&kit[5]===0}function takeTurn(st,state,seat,ctx){const kit=st.kits[seat];const outcome=spinNow(ctx);st.last_result={seat,value:outcome};if(outcome<=4){if(kit[outcome]<CAPS[outcome])kit[outcome]+=1}else if(outcome===5)kit[5]=1;else if(outcome===6){if(kit[5]===1)kit[5]=0}else{for(let i=0;i<5;i++){if(kit[i]<CAPS[i]){kit[i]+=1;break}}}}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);return{board:state.kits.map(boardOf),kits:state.kits,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,last_result:state.last_result??null,plies_left:state.budget-state.plies,options:legalMoves(state)}}};function legalMoves(state){return state.over?[]:[{go:true}]}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-pretty_pretty_princess"
 }

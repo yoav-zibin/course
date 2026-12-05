@@ -9,7 +9,7 @@
   ],
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
   "rules": "In this short BuildPlay variant, 2 to 4 players use the same rules. Each starts on property 1 with 20 cash. Roll one die and move forward around the 12 properties. Landing on or passing property 1 after a lap adds 2 cash. You can buy an unowned property if you can afford its price, or skip it. When you land on a rival's property, pay its rent up to the cash you have. After eight turns per player, the highest total of cash plus property purchase prices wins. Players tied for the highest total share the win.",
   "ui_instructions": "Roll when your turn appears. If you land on a property you can buy, choose Buy or Skip. Each tile shows its price and rent, its owner's seat tag if sold, and the pawns currently there. Match the seat tags and pawn numbers to the wealth table. The latest roll and payment appear above the tiles. The final table shows cash, property value, and total wealth.",
@@ -104,52 +104,20 @@
           "u1"
         ],
         "expected_view_of_mover": {
-          "n": 2,
-          "cur": 0,
-          "over": false,
-          "winners": [],
-          "scores": [
+          "cash": [
             20,
             20
           ],
-          "status": null,
+          "cur": 0,
+          "die": 2,
           "last": {
             "seat": 0,
             "die": 2,
             "space": 2,
             "bonus": 0
           },
-          "panels": [],
-          "legal": [
-            {
-              "move": {
-                "buy": 1
-              },
-              "k": "purchase",
-              "p": {
-                "space": 3,
-                "price": 4
-              }
-            },
-            {
-              "move": {
-                "skip": 1
-              },
-              "k": "skip_property"
-            }
-          ],
-          "cash": [
-            20,
-            20
-          ],
-          "values": [
-            0,
-            0
-          ],
-          "positions": [
-            2,
-            0
-          ],
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -164,68 +132,32 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "buy",
+          "pos": [
+            2,
+            0
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            0,
+            0
           ],
-          "buying": true,
-          "round": 1,
-          "turnLimit": 8
+          "winners": []
         },
         "expected_view_of_other": {
-          "n": 2,
-          "cur": 0,
-          "over": false,
-          "winners": [],
-          "scores": [
+          "cash": [
             20,
             20
           ],
-          "status": null,
+          "cur": 0,
+          "die": 2,
           "last": {
             "seat": 0,
             "die": 2,
             "space": 2,
             "bonus": 0
           },
-          "panels": [],
-          "legal": [],
-          "cash": [
-            20,
-            20
-          ],
-          "values": [
-            0,
-            0
-          ],
-          "positions": [
-            2,
-            0
-          ],
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -240,37 +172,16 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "buy",
+          "pos": [
+            2,
+            0
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            0,
+            0
           ],
-          "buying": true,
-          "round": 1,
-          "turnLimit": 8
+          "winners": []
         },
         "images": [
           {
@@ -333,37 +244,15 @@
           "winners": []
         },
         "view_of_mover": {
-          "n": 2,
-          "cur": 0,
-          "over": false,
-          "winners": [],
-          "scores": [
-            20,
-            20
-          ],
-          "status": null,
-          "last": null,
-          "panels": [],
-          "legal": [
-            {
-              "move": {
-                "roll": 1
-              },
-              "k": "roll"
-            }
-          ],
           "cash": [
             20,
             20
           ],
-          "values": [
-            0,
-            0
-          ],
-          "positions": [
-            0,
-            0
-          ],
+          "cur": 0,
+          "die": 0,
+          "last": null,
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -378,63 +267,27 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "roll",
+          "pos": [
+            0,
+            0
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            0,
+            0
           ],
-          "buying": false,
-          "round": 1,
-          "turnLimit": 8
+          "winners": []
         },
         "view_of_other": {
-          "n": 2,
-          "cur": 0,
-          "over": false,
-          "winners": [],
-          "scores": [
-            20,
-            20
-          ],
-          "status": null,
-          "last": null,
-          "panels": [],
-          "legal": [],
           "cash": [
             20,
             20
           ],
-          "values": [
-            0,
-            0
-          ],
-          "positions": [
-            0,
-            0
-          ],
+          "cur": 0,
+          "die": 0,
+          "last": null,
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -449,37 +302,16 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "roll",
+          "pos": [
+            0,
+            0
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            0,
+            0
           ],
-          "buying": false,
-          "round": 1,
-          "turnLimit": 8
+          "winners": []
         }
       },
       {
@@ -549,52 +381,20 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            21
+          "cash": [
+            12,
+            15
           ],
-          "status": null,
+          "cur": 1,
+          "die": 4,
           "last": {
             "seat": 1,
             "die": 4,
             "space": 0,
             "bonus": 2
           },
-          "panels": [],
-          "legal": [
-            {
-              "move": {
-                "buy": 1
-              },
-              "k": "purchase",
-              "p": {
-                "space": 1,
-                "price": 3
-              }
-            },
-            {
-              "move": {
-                "skip": 1
-              },
-              "k": "skip_property"
-            }
-          ],
-          "cash": [
-            12,
-            15
-          ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            0
-          ],
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -609,68 +409,32 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "buy",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            0
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": true,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         },
         "expected_view_of_other": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            21
+          "cash": [
+            12,
+            15
           ],
-          "status": null,
+          "cur": 1,
+          "die": 4,
           "last": {
             "seat": 1,
             "die": 4,
             "space": 0,
             "bonus": 2
           },
-          "panels": [],
-          "legal": [],
-          "cash": [
-            12,
-            15
-          ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            0
-          ],
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -685,37 +449,16 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "buy",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            0
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": true,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         },
         "images": [
           {
@@ -781,40 +524,18 @@
           "winners": []
         },
         "view_of_mover": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            19
-          ],
-          "status": null,
-          "last": {
-            "die": 6,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [
-            {
-              "move": {
-                "roll": 1
-              },
-              "k": "roll"
-            }
-          ],
           "cash": [
             12,
             13
           ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            8
-          ],
+          "cur": 1,
+          "die": 6,
+          "last": {
+            "die": 6,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -829,66 +550,30 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "roll",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            8
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": false,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         },
         "view_of_other": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            19
-          ],
-          "status": null,
-          "last": {
-            "die": 6,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [],
           "cash": [
             12,
             13
           ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            8
-          ],
+          "cur": 1,
+          "die": 6,
+          "last": {
+            "die": 6,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -903,37 +588,16 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "roll",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            8
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": false,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         }
       },
       {
@@ -1013,37 +677,20 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "n": 2,
+          "cash": [
+            17,
+            3
+          ],
           "cur": null,
-          "over": true,
-          "winners": [
-            0
-          ],
-          "scores": [
-            28,
-            22
-          ],
-          "status": null,
+          "die": 5,
           "last": {
             "seat": 1,
             "die": 5,
             "space": 3,
             "bonus": 2
           },
-          "panels": [],
-          "legal": [],
-          "cash": [
-            17,
-            3
-          ],
-          "values": [
-            11,
-            19
-          ],
-          "positions": [
-            1,
-            3
-          ],
+          "n": 2,
+          "over": true,
           "owner": [
             -1,
             -1,
@@ -1058,70 +705,34 @@
             1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "roll",
+          "pos": [
+            1,
+            3
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            8,
+            8
           ],
-          "buying": false,
-          "round": 8,
-          "turnLimit": 8
+          "winners": [
+            0
+          ]
         },
         "expected_view_of_other": {
-          "n": 2,
+          "cash": [
+            17,
+            3
+          ],
           "cur": null,
-          "over": true,
-          "winners": [
-            0
-          ],
-          "scores": [
-            28,
-            22
-          ],
-          "status": null,
+          "die": 5,
           "last": {
             "seat": 1,
             "die": 5,
             "space": 3,
             "bonus": 2
           },
-          "panels": [],
-          "legal": [],
-          "cash": [
-            17,
-            3
-          ],
-          "values": [
-            11,
-            19
-          ],
-          "positions": [
-            1,
-            3
-          ],
+          "n": 2,
+          "over": true,
           "owner": [
             -1,
             -1,
@@ -1136,37 +747,18 @@
             1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "roll",
+          "pos": [
+            1,
+            3
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            8,
+            8
           ],
-          "buying": false,
-          "round": 8,
-          "turnLimit": 8
+          "winners": [
+            0
+          ]
         },
         "images": [
           {
@@ -1232,40 +824,18 @@
           "winners": []
         },
         "view_of_mover": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            28,
-            20
-          ],
-          "status": null,
-          "last": {
-            "die": 5,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [
-            {
-              "move": {
-                "roll": 1
-              },
-              "k": "roll"
-            }
-          ],
           "cash": [
             17,
             1
           ],
-          "values": [
-            11,
-            19
-          ],
-          "positions": [
-            1,
-            10
-          ],
+          "cur": 1,
+          "die": 5,
+          "last": {
+            "die": 5,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -1280,66 +850,30 @@
             1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "roll",
+          "pos": [
+            1,
+            10
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            8,
+            7
           ],
-          "buying": false,
-          "round": 8,
-          "turnLimit": 8
+          "winners": []
         },
         "view_of_other": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            28,
-            20
-          ],
-          "status": null,
-          "last": {
-            "die": 5,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [],
           "cash": [
             17,
             1
           ],
-          "values": [
-            11,
-            19
-          ],
-          "positions": [
-            1,
-            10
-          ],
+          "cur": 1,
+          "die": 5,
+          "last": {
+            "die": 5,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -1354,37 +888,16 @@
             1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
-            5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+          "phase": "roll",
+          "pos": [
+            1,
+            10
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
-            4,
-            4,
-            4
+          "turns": [
+            8,
+            7
           ],
-          "buying": false,
-          "round": 8,
-          "turnLimit": 8
+          "winners": []
         }
       },
       {
@@ -1453,40 +966,18 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            19
-          ],
-          "status": null,
-          "last": {
-            "die": 6,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [
-            {
-              "move": {
-                "roll": 1
-              },
-              "k": "roll"
-            }
-          ],
           "cash": [
             12,
             13
           ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            8
-          ],
+          "cur": 1,
+          "die": 6,
+          "last": {
+            "die": 6,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -1501,66 +992,30 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "roll",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            8
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": false,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         },
         "expected_view_of_other": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            19
-          ],
-          "status": null,
-          "last": {
-            "die": 6,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [],
           "cash": [
             12,
             13
           ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            8
-          ],
+          "cur": 1,
+          "die": 6,
+          "last": {
+            "die": 6,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -1575,37 +1030,16 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "roll",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            8
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": false,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         },
         "images": [
           {
@@ -1674,40 +1108,18 @@
           "u2"
         ],
         "view_of_mover": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            19
-          ],
-          "status": null,
-          "last": {
-            "die": 6,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [
-            {
-              "move": {
-                "roll": 1
-              },
-              "k": "roll"
-            }
-          ],
           "cash": [
             12,
             13
           ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            8
-          ],
+          "cur": 1,
+          "die": 6,
+          "last": {
+            "die": 6,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -1722,66 +1134,30 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "roll",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            8
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": false,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         },
         "view_of_other": {
-          "n": 2,
-          "cur": 1,
-          "over": false,
-          "winners": [],
-          "scores": [
-            23,
-            19
-          ],
-          "status": null,
-          "last": {
-            "die": 6,
-            "seat": 0
-          },
-          "panels": [],
-          "legal": [],
           "cash": [
             12,
             13
           ],
-          "values": [
-            11,
-            6
-          ],
-          "positions": [
-            5,
-            8
-          ],
+          "cur": 1,
+          "die": 6,
+          "last": {
+            "die": 6,
+            "seat": 0
+          },
+          "n": 2,
+          "over": false,
           "owner": [
             -1,
             -1,
@@ -1796,37 +1172,16 @@
             -1,
             -1
           ],
-          "prices": [
-            3,
-            4,
-            4,
+          "phase": "roll",
+          "pos": [
             5,
-            5,
-            6,
-            6,
-            7,
-            7,
-            8,
-            8,
-            9
+            8
           ],
-          "rents": [
-            1,
-            1,
-            1,
-            2,
-            2,
-            2,
-            3,
-            3,
-            3,
+          "turns": [
             4,
-            4,
-            4
+            3
           ],
-          "buying": false,
-          "round": 4,
-          "turnLimit": 8
+          "winners": []
         }
       }
     ],
@@ -1872,107 +1227,31 @@
             "null"
           ]
         },
-        "legal": {
-          "items": {
-            "required": [
-              "move"
-            ],
-            "type": "object"
-          },
-          "type": "array"
-        },
         "n": {
+          "maximum": 10,
+          "minimum": 1,
           "type": "integer"
         },
         "over": {
           "type": "boolean"
-        },
-        "panels": {
-          "items": {
-            "required": [
-              "id",
-              "kind",
-              "items"
-            ],
-            "type": "object"
-          },
-          "type": "array"
         },
         "winners": {
           "items": {
             "type": "integer"
           },
           "type": "array"
-        },
-        "cash": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "values": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "positions": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "owner": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "prices": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "rents": {
-          "type": "array",
-          "items": {
-            "type": "integer"
-          }
-        },
-        "round": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "turnLimit": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "buying": {
-          "type": "boolean"
         }
       },
       "required": [
         "n",
         "cur",
         "over",
-        "winners",
-        "panels",
-        "legal",
-        "cash",
-        "values",
-        "positions",
-        "owner",
-        "prices",
-        "rents",
-        "round",
-        "turnLimit",
-        "buying"
+        "winners"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\n// ---- BuildPlay shared kit (prepended to every kit-based game's server code) ----\n// A game supplies a spec; defineGame(spec) builds the platform's global `game` object.\n//   spec.setup({n, R})            -> initial state object (plain JSON)\n//   spec.legal(S, seat)           -> [{move, k?, p?, t?, at?:[panelId, index]}]  (never empty while the seat is to move)\n//   spec.apply(S, seat, move, R)  -> mutates S: sets S.cur (next seat or null) and optionally S.over / S.winners / S.last\n//   spec.panels(S, viewerSeat)    -> [{id, kind, title?, cols?, items:[{t?, k?, p?, c?, h?}]}]  (viewer-specific: hide secrets here)\n//   spec.winners(S)               -> [seats]   (optional; defaults to S.winners)\n//   spec.status(S)                -> {k, p}    (optional)\n//   spec.ai(S, seat, legal, R)    -> index into legal (optional; default random)\nconst MSG_OVER = \"the game is over\";\nconst MSG_TURN = \"it is not your turn\";\nconst MSG_MOVE = \"that move is not allowed\";\nfunction illegal(message) { throw new InvalidMove(message); }\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction range(n) { const out = []; for (let i = 0; i < n; i++) out.push(i); return out; }\nfunction pick(list, R) { return list[Math.floor(R() * list.length)]; }\nfunction shuffle(list, R) {\n  const a = list.slice();\n  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }\n  return a;\n}\nfunction sum(list) { let s = 0; for (const x of list) s += x; return s; }\nfunction roll(R, sides) { return 1 + Math.floor(R() * (sides || 6)); }\nfunction maxSeats(scores) {\n  const best = Math.max.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction minSeats(scores) {\n  const best = Math.min.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction deck52(R) {\n  const cards = [];\n  for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) cards.push({ r, s });\n  return shuffle(cards, R);\n}\nconst SUITS = [\"♠\", \"♥\", \"♦\", \"♣\"];\nconst RANKS = [\"\", \"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\"];\nfunction cardText(c) { return RANKS[c.r] + SUITS[c.s]; }\nfunction cardColor(c) { return c.s === 1 || c.s === 2 ? 1 : 0; }\n\n// The pot goes to the human winner(s), split evenly (remainder to the earliest seat). If only\n// computers won, it is split among all the humans so a human playing only computers is repaid.\nfunction endPayouts(winners, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\" && p.active !== false);\n  const winning = humans.filter((p) => winners.indexOf(ctx.players.indexOf(p)) >= 0);\n  const takers = winning.length > 0 ? winning : humans;\n  const payouts = {};\n  for (const h of humans) payouts[h.id] = 0;\n  if (takers.length === 0) return payouts;\n  const share = Math.floor(ctx.pot / takers.length);\n  let rest = ctx.pot - share * takers.length;\n  for (const t of takers) { payouts[t.id] = share + (rest > 0 ? 1 : 0); if (rest > 0) rest--; }\n  return payouts;\n}\n\nfunction defineGame(spec) {\n  function finish(S, ctx) {\n    S.over = true;\n    S.cur = null;\n    S.winners = spec.winners ? spec.winners(S) : (S.winners || []);\n    const outcome = S.winners.length === 1\n      ? {kind: \"win\", winner_ids: S.winners.map(i => ctx.players[i].id)} : {kind: \"draw\"};\n    return { state: S, turn: null, payouts: endPayouts(S.winners, ctx), outcome };\n  }\n  function settle(S, ctx) {\n    if (S.over || S.cur === null) return finish(S, ctx);\n    let tries = 0;\n    while (spec.legal(S, S.cur).length === 0) {\n      if (++tries > S.n) return finish(S, ctx);\n      if (spec.stuck) spec.stuck(S, S.cur); else S.cur = (S.cur + 1) % S.n;\n      if (S.over || S.cur === null) return finish(S, ctx);\n    }\n    return { state: S, turn: [ctx.players[S.cur].id] };\n  }\n  const game = {\n    newMatch(ctx) {\n      const R = () => ctx.random();\n      const S = spec.setup({ n: ctx.players.length, R });\n      S.n = ctx.players.length;\n      if (S.cur === undefined) S.cur = 0;\n      S.over = false;\n      S.winners = [];\n      if (S.last === undefined) S.last = null;\n      const r = settle(S, ctx);\n      return { state: r.state, turn: r.turn };\n    },\n    applyMove(state, playerId, move, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      if (state.over) illegal(MSG_OVER);\n      if (seat < 0 || seat !== state.cur) illegal(MSG_TURN);\n      const canonical = value => JSON.stringify(value, (key, item) => {\n        if (item === null || typeof item !== \"object\" || Array.isArray(item)) return item;\n        return Object.fromEntries(Object.keys(item).sort().map(name => [name, item[name]]));\n      });\n      const key = canonical(move);\n      const found = spec.legal(state, seat).find(entry => canonical(entry.move) === key);\n      if (!found) illegal(MSG_MOVE);\n      const S = clone(state);\n      spec.apply(S, seat, found.move, () => ctx.random());\n      return settle(S, ctx);\n    },\n    viewFor(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const me = playerId === null || seat < 0 ? null : seat;\n      const mine = !state.over && me !== null && me === state.cur;\n      return {\n        n: state.n,\n        cur: state.cur,\n        over: state.over,\n        winners: state.winners,\n        scores: spec.scores ? spec.scores(state) : null,\n        status: spec.status && !state.over ? spec.status(state) : null,\n        last: state.last === undefined ? null : state.last,\n        panels: spec.panels(state, me),\n        legal: mine ? spec.legal(state, me).map((l) => {\n          const o = { move: l.move };\n          if (l.k) o.k = l.k;\n          if (l.p) o.p = l.p;\n          if (l.t !== undefined) o.t = l.t;\n          if (l.at) o.at = l.at;\n          return o;\n        }) : [],\n      };\n    },\n    computerMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const legal = spec.legal(state, seat);\n      const R = () => ctx.random();\n      if (spec.ai) { const i = spec.ai(state, seat, legal, R); if (i >= 0 && i < legal.length) return legal[i].move; }\n      return pick(legal, R).move;\n    },\n    randomMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      return pick(spec.legal(state, seat), () => ctx.random()).move;\n    },\n  };\n  return game;\n}\n// ---- end of kit ----\n\nconst prices = [3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9];\nconst rents = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4];\nconst turnLimit = 8;\n\nfunction propertyValues(S) {\n  const values = range(S.n).map(() => 0);\n  S.owner.forEach((seat, space) => {\n    if (seat >= 0) values[seat] += prices[space];\n  });\n  return values;\n}\n\nfunction endPropertyTurn(S, seat) {\n  S.turns[seat]++;\n  S.phase = \"roll\";\n  if (S.turns.every(turns => turns >= turnLimit)) {\n    S.over = true;\n    S.winners = maxSeats(propertyValues(S).map((value, player) => value + S.cash[player]));\n  } else {\n    S.cur = (seat + 1) % S.n;\n  }\n}\n\nconst game = defineGame({\n  setup({ n }) {\n    return {\n      pos: range(n).map(() => 0), cash: range(n).map(() => 20),\n      owner: prices.map(() => -1), turns: range(n).map(() => 0),\n      phase: \"roll\", die: 0, cur: 0,\n    };\n  },\n  legal(S, seat) {\n    if (S.phase === \"roll\") return [{ move: { roll: 1 }, k: \"roll\" }];\n    const space = S.pos[seat];\n    return [\n      { move: { buy: 1 }, k: \"purchase\", p: { space: space + 1, price: prices[space] } },\n      { move: { skip: 1 }, k: \"skip_property\" },\n    ];\n  },\n  apply(S, seat, move, R) {\n    if (move.roll) {\n      S.die = roll(R, 6);\n      const steps = S.pos[seat] + S.die;\n      const space = steps % prices.length;\n      const bonus = steps >= prices.length ? 2 : 0;\n      S.cash[seat] += bonus;\n      S.pos[seat] = space;\n      S.last = { seat, die: S.die, space, bonus };\n      const owner = S.owner[space];\n      if (owner === -1 && S.cash[seat] >= prices[space]) {\n        S.phase = \"buy\";\n        return;\n      }\n      if (owner >= 0 && owner !== seat) {\n        const paid = Math.min(S.cash[seat], rents[space]);\n        S.cash[seat] -= paid;\n        S.cash[owner] += paid;\n        S.last.rentPaid = paid;\n      }\n    } else {\n      const space = S.pos[seat];\n      if (move.buy) {\n        S.cash[seat] -= prices[space];\n        S.owner[space] = seat;\n      }\n      S.last = { ...S.last, space, bought: Boolean(move.buy) };\n    }\n    endPropertyTurn(S, seat);\n  },\n  ai(S, seat) {\n    return S.phase === \"buy\" && S.cash[seat] - prices[S.pos[seat]] < 4 ? 1 : 0;\n  },\n  panels() { return []; },\n});\n\nconst basePropertyView = game.viewFor;\ngame.viewFor = function (S, playerId, ctx) {\n  const view = basePropertyView(S, playerId, ctx);\n  const values = propertyValues(S);\n  return {\n    ...view,\n    scores: values.map((value, seat) => value + S.cash[seat]),\n    cash: S.cash,\n    values,\n    positions: S.pos,\n    owner: S.owner,\n    prices,\n    rents,\n    buying: S.phase === \"buy\",\n    round: Math.min(turnLimit, 1 + Math.min(...S.turns)),\n    turnLimit,\n  };\n};\n",
+  "server_code": "\"use strict\";\n// ---- BuildPlay shared kit (prepended to every kit-based game's server code) ----\n// A game supplies a spec; defineGame(spec) builds the platform's global `game` object.\n//   spec.setup({n, R})            -> initial state object (plain JSON)\n//   spec.legal(S, seat)           -> [{move, k?, p?, t?, at?:[panelId, index]}]  (never empty while the seat is to move)\n//   spec.apply(S, seat, move, R)  -> mutates S: sets S.cur (next seat or null) and optionally S.over / S.winners / S.last\n//   spec.panels(S, viewerSeat)    -> [{id, kind, title?, cols?, items:[{t?, k?, p?, c?, h?}]}]  (viewer-specific: hide secrets here)\n//   spec.winners(S)               -> [seats]   (optional; defaults to S.winners)\n//   spec.status(S)                -> {k, p}    (optional)\n//   spec.ai(S, seat, legal, R)    -> index into legal (optional; default random)\nconst MSG_OVER = \"the game is over\";\nconst MSG_TURN = \"it is not your turn\";\nconst MSG_MOVE = \"that move is not allowed\";\nfunction illegal(message) { throw new InvalidMove(message); }\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction range(n) { const out = []; for (let i = 0; i < n; i++) out.push(i); return out; }\nfunction pick(list, R) { return list[Math.floor(R() * list.length)]; }\nfunction shuffle(list, R) {\n  const a = list.slice();\n  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }\n  return a;\n}\nfunction sum(list) { let s = 0; for (const x of list) s += x; return s; }\nfunction roll(R, sides) { return 1 + Math.floor(R() * (sides || 6)); }\nfunction maxSeats(scores) {\n  const best = Math.max.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction minSeats(scores) {\n  const best = Math.min.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction deck52(R) {\n  const cards = [];\n  for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) cards.push({ r, s });\n  return shuffle(cards, R);\n}\nconst SUITS = [\"♠\", \"♥\", \"♦\", \"♣\"];\nconst RANKS = [\"\", \"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\"];\nfunction cardText(c) { return RANKS[c.r] + SUITS[c.s]; }\nfunction cardColor(c) { return c.s === 1 || c.s === 2 ? 1 : 0; }\n\n// The pot goes to the human winner(s), split evenly (remainder to the earliest seat). If only\n// computers won, it is split among all the humans so a human playing only computers is repaid.\nfunction endPayouts(winners, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\" && p.active !== false);\n  const winning = humans.filter((p) => winners.indexOf(ctx.players.indexOf(p)) >= 0);\n  const takers = winning.length > 0 ? winning : humans;\n  const payouts = {};\n  for (const h of humans) payouts[h.id] = 0;\n  if (takers.length === 0) return payouts;\n  const share = Math.floor(ctx.pot / takers.length);\n  let rest = ctx.pot - share * takers.length;\n  for (const t of takers) { payouts[t.id] = share + (rest > 0 ? 1 : 0); if (rest > 0) rest--; }\n  return payouts;\n}\n\nfunction defineGame(spec) {\n  function finish(S, ctx) {\n    S.over = true;\n    S.cur = null;\n    S.winners = spec.winners ? spec.winners(S) : (S.winners || []);\n    const outcome = S.winners.length === 1\n      ? {kind: \"win\", winner_ids: S.winners.map(i => ctx.players[i].id)} : {kind: \"draw\"};\n    return { state: S, turn: null, payouts: endPayouts(S.winners, ctx), outcome };\n  }\n  function settle(S, ctx) {\n    if (S.over || S.cur === null) return finish(S, ctx);\n    let tries = 0;\n    while (spec.legal(S, S.cur).length === 0) {\n      if (++tries > S.n) return finish(S, ctx);\n      if (spec.stuck) spec.stuck(S, S.cur); else S.cur = (S.cur + 1) % S.n;\n      if (S.over || S.cur === null) return finish(S, ctx);\n    }\n    return { state: S, turn: [ctx.players[S.cur].id] };\n  }\n  const game = {\n    newMatch(ctx) {\n      const R = () => ctx.random();\n      const S = spec.setup({ n: ctx.players.length, R });\n      S.n = ctx.players.length;\n      if (S.cur === undefined) S.cur = 0;\n      S.over = false;\n      S.winners = [];\n      if (S.last === undefined) S.last = null;\n      const r = settle(S, ctx);\n      return { state: r.state, turn: r.turn };\n    },\n    applyMove(state, playerId, move, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      if (state.over) illegal(MSG_OVER);\n      if (seat < 0 || seat !== state.cur) illegal(MSG_TURN);\n      const canonical = value => JSON.stringify(value, (key, item) => {\n        if (item === null || typeof item !== \"object\" || Array.isArray(item)) return item;\n        return Object.fromEntries(Object.keys(item).sort().map(name => [name, item[name]]));\n      });\n      const key = canonical(move);\n      const found = spec.legal(state, seat).find(entry => canonical(entry.move) === key);\n      if (!found) illegal(MSG_MOVE);\n      const S = clone(state);\n      spec.apply(S, seat, found.move, () => ctx.random());\n      return settle(S, ctx);\n    },\n    computerMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const legal = spec.legal(state, seat);\n      const R = () => ctx.random();\n      if (spec.ai) { const i = spec.ai(state, seat, legal, R); if (i >= 0 && i < legal.length) return legal[i].move; }\n      return pick(legal, R).move;\n    },\n    randomMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      return pick(spec.legal(state, seat), () => ctx.random()).move;\n    },\n  };\n  return game;\n}\n// ---- end of kit ----\n\nconst prices = [3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9];\nconst rents = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4];\nconst turnLimit = 8;\n\nfunction propertyValues(S) {\n  const values = range(S.n).map(() => 0);\n  S.owner.forEach((seat, space) => {\n    if (seat >= 0) values[seat] += prices[space];\n  });\n  return values;\n}\n\nfunction endPropertyTurn(S, seat) {\n  S.turns[seat]++;\n  S.phase = \"roll\";\n  if (S.turns.every(turns => turns >= turnLimit)) {\n    S.over = true;\n    S.winners = maxSeats(propertyValues(S).map((value, player) => value + S.cash[player]));\n  } else {\n    S.cur = (seat + 1) % S.n;\n  }\n}\n\nconst game = defineGame({\n  setup({ n }) {\n    return {\n      pos: range(n).map(() => 0), cash: range(n).map(() => 20),\n      owner: prices.map(() => -1), turns: range(n).map(() => 0),\n      phase: \"roll\", die: 0, cur: 0,\n    };\n  },\n  legal(S, seat) {\n    if (S.phase === \"roll\") return [{ move: { roll: 1 }, k: \"roll\" }];\n    const space = S.pos[seat];\n    return [\n      { move: { buy: 1 }, k: \"purchase\", p: { space: space + 1, price: prices[space] } },\n      { move: { skip: 1 }, k: \"skip_property\" },\n    ];\n  },\n  apply(S, seat, move, R) {\n    if (move.roll) {\n      S.die = roll(R, 6);\n      const steps = S.pos[seat] + S.die;\n      const space = steps % prices.length;\n      const bonus = steps >= prices.length ? 2 : 0;\n      S.cash[seat] += bonus;\n      S.pos[seat] = space;\n      S.last = { seat, die: S.die, space, bonus };\n      const owner = S.owner[space];\n      if (owner === -1 && S.cash[seat] >= prices[space]) {\n        S.phase = \"buy\";\n        return;\n      }\n      if (owner >= 0 && owner !== seat) {\n        const paid = Math.min(S.cash[seat], rents[space]);\n        S.cash[seat] -= paid;\n        S.cash[owner] += paid;\n        S.last.rentPaid = paid;\n      }\n    } else {\n      const space = S.pos[seat];\n      if (move.buy) {\n        S.cash[seat] -= prices[space];\n        S.owner[space] = seat;\n      }\n      S.last = { ...S.last, space, bought: Boolean(move.buy) };\n    }\n    endPropertyTurn(S, seat);\n  },\n  ai(S, seat) {\n    return S.phase === \"buy\" && S.cash[seat] - prices[S.pos[seat]] < 4 ? 1 : 0;\n  },\n  panels() { return []; },\n});\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -2096,7 +1375,7 @@
       "holdings": "Property",
       "net_worth": "Total"
     },
-    "ui_code": "const seatColors = ['#f6cc7d', '#9be6cf', '#b8ceff', '#f4b7de'];\nconst pale = '#e1eee7';\nconst gold = '#f6cc7d';\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const t = (key, values = {}) => (state.strings?.[key] ?? key)\n      .replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg]));\n    const label = (id, text, x, y, size = 17, color = pale) =>\n      scene.labels.push({id, text, x, y, font_size: size, color});\n    const fit = (id, text, x, y, width, size = 17, color = pale) => {\n      const characters = Array.from(text);\n      const units = characters.reduce((sum, char) => sum + (/[^\\u0000-\\u024f]/u.test(char) ? 0.95 : 0.64), 0);\n      label(id, text, x, y, Math.min(size, width / Math.max(1, units)), color);\n    };\n    const piece = (id, type, x, y, ariaLabel) => scene.pieces.push({\n      id, type, board: 'table', position: {x, y}, actions: [],\n      ...(ariaLabel ? {aria_label: ariaLabel} : {}),\n    });\n    if (!view?.positions) return {scene};\n    const seatTag = seat => t('seat_tag', {seat: seat + 1});\n    const name = seat => {\n      const player = state.players.find(player => player.player_index === seat);\n      const characters = Array.from(player?.name || seatTag(seat));\n      return characters.length > 18 ? characters.slice(0, 17).join('') + '…' : characters.join('');\n    };\n    const finished = view.over || state.status === 'over';\n    const active = !finished && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.cur && state.turn_of_player_indices?.includes(view.cur);\n    const winner = view.winners.length === 1 ? view.winners[0] : null;\n    let headline;\n    if (finished) {\n      headline = winner !== null ? t('over_wins', {name: name(winner)}) :\n        view.winners.length > 1 ? t('shared_win') : t('over_none');\n    } else {\n      const who = view.cur === state.my_player_index ? t('turn_you') : name(view.cur);\n      headline = t(view.buying ? 'phase_buy' : 'phase_roll', {name: who});\n    }\n    fit('headline', headline, 16, 13, 385, 24, gold);\n    const round = t('round', {round: view.round, total: view.turnLimit});\n    fit('round', state.replay ? t('replay', state.replay) : round, 16, 47, 385);\n    if (view.last) {\n      const last = view.last;\n      const space = last.space ?? view.positions[last.seat];\n      const numbers = {seat: seatTag(last.seat), die: last.die, space: space + 1};\n      fit('landing', t('rolled_to', numbers), 16, 77, 385, 18);\n      let detail = '';\n      if (last.bought === true) detail = t('bought', {price: view.prices[space]});\n      else if (last.bought === false) detail = t('skipped');\n      else if (last.rentPaid !== undefined) {\n        detail = t('rent_paid', {paid: last.rentPaid, rent: view.rents[space], owner: seatTag(view.owner[space])});\n      } else if (view.buying) detail = t('offer', {price: view.prices[space]});\n      else if (view.owner[space] === last.seat) detail = t('own_property');\n      else if (view.owner[space] < 0) detail = t('unaffordable', {price: view.prices[space]});\n      const bonus = last.bonus ? t('start_bonus', {bonus: last.bonus}) : '';\n      fit('transaction', [detail, bonus].filter(Boolean).join(' · '), 16, 102, 385, 16, pale);\n    } else {\n      fit('opening', t('opening'), 16, 79, 385, 18);\n    }\n\n    fit('legend', t('board_legend'), 16, 133, 385, 16);\n    view.prices.forEach((price, space) => {\n      const x = 16 + 98 * (space % 4);\n      const y = 157 + 72 * Math.floor(space / 4);\n      const owner = view.owner[space];\n      const occupants = view.positions.flatMap((position, seat) => position === space ? [seat] : []);\n      const marked = view.last && space === (view.last.space ?? view.positions[view.last.seat]);\n      const title = space === 0 ? t('start_space') : String(space + 1);\n      const ownerName = owner < 0 ? t('unowned') : seatTag(owner);\n      const aria = t('property_details', {\n        space: title, price, rent: view.rents[space], owner: ownerName,\n      }) + (occupants.length ? ' · ' + t('occupants', {seats: occupants.map(seatTag).join(', ')}) : '');\n      if (marked) piece('landing_frame', 'frame', x + 46, y + 33);\n      piece('space_' + space, owner < 0 ? 'tile' : 'owned_' + owner, x + 46, y + 33, aria);\n      fit('space_name_' + space, title, x + 7, y + 4, 76, 16, '#172923');\n      label('price_rent_' + space, price + ' / ' + view.rents[space], x + 7, y + 24, 15, '#172923');\n      if (owner >= 0) fit('owner_' + space, seatTag(owner), x + 56, y + 24, 30, 14, '#172923');\n      occupants.forEach((seat, index) => {\n        const chipX = x + 15 + index * 20;\n        piece('pawn_' + seat, 'pawn_' + seat, chipX, y + 54, name(seat));\n        label('pawn_label_' + seat, String(seat + 1), chipX - 3.5, y + 46, 12, '#152621');\n      });\n    });\n\n    fit('score_heading', t(finished && view.over ? 'final_scores' : 'wealth'), 16, 378, 385, 19, gold);\n    const columns = [['cash', 223, 54], ['holdings', 279, 61], ['net_worth', 343, 62]];\n    columns.forEach(([key, x, width]) => fit('column_' + key, t(key), x, 405, width, 15));\n    view.cash.forEach((cash, seat) => {\n      const y = 429 + 25 * seat;\n      const playerName = seat === state.my_player_index ? t('player_you', {name: name(seat)}) : name(seat);\n      const leading = view.over && view.winners.includes(seat);\n      const marker = leading ? '★ ' : !finished && view.cur === seat ? '▶ ' : '';\n      fit('seat_' + seat, marker + seatTag(seat) + '  ' + playerName, 16, y, 199, 18, seatColors[seat]);\n      label('cash_' + seat, String(cash), 224, y, 17);\n      label('value_' + seat, String(view.values[seat]), 280, y, 17);\n      label('total_' + seat, String(view.scores[seat]), 344, y, 18, leading ? gold : pale);\n    });\n\n    let move;\n    if (active) {\n      for (const choice of view.legal) {\n        const id = Object.keys(choice.move)[0];\n        scene.controls.push({id, label: t(choice.k, choice.p), kind: 'button'});\n        if (event?.type === 'tap' && event.id === id) move = choice.move;\n      }\n    }\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const seatColors = ['#f6cc7d', '#9be6cf', '#b8ceff', '#f4b7de'];\nconst pale = '#e1eee7';\nconst gold = '#f6cc7d';\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const t = (key, values = {}) => (state.strings?.[key] ?? key)\n      .replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg]));\n    const label = (id, text, x, y, size = 17, color = pale) =>\n      scene.labels.push({id, text, x, y, font_size: size, color});\n    const fit = (id, text, x, y, width, size = 17, color = pale) => {\n      const characters = Array.from(text);\n      const units = characters.reduce((sum, char) => sum + (/[^\\u0000-\\u024f]/u.test(char) ? 0.95 : 0.64), 0);\n      label(id, text, x, y, Math.min(size, width / Math.max(1, units)), color);\n    };\n    const piece = (id, type, x, y, ariaLabel) => scene.pieces.push({\n      id, type, board: 'table', position: {x, y}, actions: [],\n      ...(ariaLabel ? {aria_label: ariaLabel} : {}),\n    });\n    if (!view?.positions) return {scene};\n    const seatTag = seat => t('seat_tag', {seat: seat + 1});\n    const name = seat => {\n      const player = state.players.find(player => player.player_index === seat);\n      const characters = Array.from(player?.name || seatTag(seat));\n      return characters.length > 18 ? characters.slice(0, 17).join('') + '…' : characters.join('');\n    };\n    const finished = view.over || state.status === 'over';\n    const active = !finished && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.cur && state.turn_of_player_indices?.includes(view.cur);\n    const winner = view.winners.length === 1 ? view.winners[0] : null;\n    let headline;\n    if (finished) {\n      headline = winner !== null ? t('over_wins', {name: name(winner)}) :\n        view.winners.length > 1 ? t('shared_win') : t('over_none');\n    } else {\n      const who = view.cur === state.my_player_index ? t('turn_you') : name(view.cur);\n      headline = t(view.buying ? 'phase_buy' : 'phase_roll', {name: who});\n    }\n    fit('headline', headline, 16, 13, 385, 24, gold);\n    const round = t('round', {round: view.round, total: view.turnLimit});\n    fit('round', state.replay ? t('replay', state.replay) : round, 16, 47, 385);\n    if (view.last) {\n      const last = view.last;\n      const space = last.space ?? view.positions[last.seat];\n      const numbers = {seat: seatTag(last.seat), die: last.die, space: space + 1};\n      fit('landing', t('rolled_to', numbers), 16, 77, 385, 18);\n      let detail = '';\n      if (last.bought === true) detail = t('bought', {price: view.prices[space]});\n      else if (last.bought === false) detail = t('skipped');\n      else if (last.rentPaid !== undefined) {\n        detail = t('rent_paid', {paid: last.rentPaid, rent: view.rents[space], owner: seatTag(view.owner[space])});\n      } else if (view.buying) detail = t('offer', {price: view.prices[space]});\n      else if (view.owner[space] === last.seat) detail = t('own_property');\n      else if (view.owner[space] < 0) detail = t('unaffordable', {price: view.prices[space]});\n      const bonus = last.bonus ? t('start_bonus', {bonus: last.bonus}) : '';\n      fit('transaction', [detail, bonus].filter(Boolean).join(' · '), 16, 102, 385, 16, pale);\n    } else {\n      fit('opening', t('opening'), 16, 79, 385, 18);\n    }\n\n    fit('legend', t('board_legend'), 16, 133, 385, 16);\n    view.prices.forEach((price, space) => {\n      const x = 16 + 98 * (space % 4);\n      const y = 157 + 72 * Math.floor(space / 4);\n      const owner = view.owner[space];\n      const occupants = view.positions.flatMap((position, seat) => position === space ? [seat] : []);\n      const marked = view.last && space === (view.last.space ?? view.positions[view.last.seat]);\n      const title = space === 0 ? t('start_space') : String(space + 1);\n      const ownerName = owner < 0 ? t('unowned') : seatTag(owner);\n      const aria = t('property_details', {\n        space: title, price, rent: view.rents[space], owner: ownerName,\n      }) + (occupants.length ? ' · ' + t('occupants', {seats: occupants.map(seatTag).join(', ')}) : '');\n      if (marked) piece('landing_frame', 'frame', x + 46, y + 33);\n      piece('space_' + space, owner < 0 ? 'tile' : 'owned_' + owner, x + 46, y + 33, aria);\n      fit('space_name_' + space, title, x + 7, y + 4, 76, 16, '#172923');\n      label('price_rent_' + space, price + ' / ' + view.rents[space], x + 7, y + 24, 15, '#172923');\n      if (owner >= 0) fit('owner_' + space, seatTag(owner), x + 56, y + 24, 30, 14, '#172923');\n      occupants.forEach((seat, index) => {\n        const chipX = x + 15 + index * 20;\n        piece('pawn_' + seat, 'pawn_' + seat, chipX, y + 54, name(seat));\n        label('pawn_label_' + seat, String(seat + 1), chipX - 3.5, y + 46, 12, '#152621');\n      });\n    });\n\n    fit('score_heading', t(finished && view.over ? 'final_scores' : 'wealth'), 16, 378, 385, 19, gold);\n    const columns = [['cash', 223, 54], ['holdings', 279, 61], ['net_worth', 343, 62]];\n    columns.forEach(([key, x, width]) => fit('column_' + key, t(key), x, 405, width, 15));\n    view.cash.forEach((cash, seat) => {\n      const y = 429 + 25 * seat;\n      const playerName = seat === state.my_player_index ? t('player_you', {name: name(seat)}) : name(seat);\n      const leading = view.over && view.winners.includes(seat);\n      const marker = leading ? '★ ' : !finished && view.cur === seat ? '▶ ' : '';\n      fit('seat_' + seat, marker + seatTag(seat) + '  ' + playerName, 16, y, 199, 18, seatColors[seat]);\n      label('cash_' + seat, String(cash), 224, y, 17);\n      label('value_' + seat, String(view.values[seat]), 280, y, 17);\n      label('total_' + seat, String(view.scores[seat]), 344, y, 18, leading ? gold : pale);\n    });\n\n    let move;\n    if (active) {\n      for (const choice of view.legal) {\n        const id = Object.keys(choice.move)[0];\n        scene.controls.push({id, label: t(choice.k, choice.p), kind: 'button'});\n        if (event?.type === 'tap' && event.id === id) move = choice.move;\n      }\n    }\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const MSG_OVER=\"the game is over\";const MSG_TURN=\"it is not your turn\";const MSG_MOVE=\"that move is not allowed\";function illegal(message){throw new InvalidMove(message)}function clone(x){return JSON.parse(JSON.stringify(x))}function range(n){const out=[];for(let i=0;i<n;i++)out.push(i);return out}function pick(list,R){return list[Math.floor(R()*list.length)]}function shuffle(list,R){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}function sum(list){let s=0;for(const x of list)s+=x;return s}function roll(R,sides){return 1+Math.floor(R()*(sides||6))}function maxSeats(scores){const best=Math.max.apply(null,scores);const out=[];scores.forEach((s,i)=>{if(s===best)out.push(i)});return out}function minSeats(scores){const best=Math.min.apply(null,scores);const out=[];scores.forEach((s,i)=>{if(s===best)out.push(i)});return out}function deck52(R){const cards=[];for(let s=0;s<4;s++)for(let r=1;r<=13;r++)cards.push({r,s});return shuffle(cards,R)}const SUITS=[\"\\u2660\",\"\\u2665\",\"\\u2666\",\"\\u2663\"];const RANKS=[\"\",\"A\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"J\",\"Q\",\"K\"];function cardText(c){return RANKS[c.r]+SUITS[c.s]}function cardColor(c){return c.s===1||c.s===2?1:0}function endPayouts(winners,ctx){const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);const winning=humans.filter(p=>winners.indexOf(ctx.players.indexOf(p))>=0);const takers=winning.length>0?winning:humans;const payouts={};for(const h of humans)payouts[h.id]=0;if(takers.length===0)return payouts;const share=Math.floor(ctx.pot/takers.length);let rest=ctx.pot-share*takers.length;for(const t of takers){payouts[t.id]=share+(rest>0?1:0);if(rest>0)rest--}return payouts}function defineGame(spec){function finish(S,ctx){S.over=true;S.cur=null;S.winners=spec.winners?spec.winners(S):S.winners||[];const outcome=S.winners.length===1?{kind:\"win\",winner_ids:S.winners.map(i=>ctx.players[i].id)}:{kind:\"draw\"};return{state:S,turn:null,payouts:endPayouts(S.winners,ctx),outcome}}function settle(S,ctx){if(S.over||S.cur===null)return finish(S,ctx);let tries=0;while(spec.legal(S,S.cur).length===0){if(++tries>S.n)return finish(S,ctx);if(spec.stuck)spec.stuck(S,S.cur);else S.cur=(S.cur+1)%S.n;if(S.over||S.cur===null)return finish(S,ctx)}return{state:S,turn:[ctx.players[S.cur].id]}}const game2={viewFor(state,playerId,ctx){const seat=ctx.players.findIndex(p=>p.id===playerId);const me=playerId===null||seat<0?null:seat;const mine=!state.over&&me!==null&&me===state.cur;return{n:state.n,cur:state.cur,over:state.over,winners:state.winners,scores:spec.scores?spec.scores(state):null,status:spec.status&&!state.over?spec.status(state):null,last:state.last===void 0?null:state.last,panels:spec.panels(state,me),legal:mine?spec.legal(state,me).map(l=>{const o={move:l.move};if(l.k)o.k=l.k;if(l.p)o.p=l.p;if(l.t!==void 0)o.t=l.t;if(l.at)o.at=l.at;return o}):[]}}};return game2}const prices=[3,4,4,5,5,6,6,7,7,8,8,9];const rents=[1,1,1,2,2,2,3,3,3,4,4,4];const turnLimit=8;function propertyValues(S){const values=range(S.n).map(()=>0);S.owner.forEach((seat,space)=>{if(seat>=0)values[seat]+=prices[space]});return values}function endPropertyTurn(S,seat){S.turns[seat]++;S.phase=\"roll\";if(S.turns.every(turns=>turns>=turnLimit)){S.over=true;S.winners=maxSeats(propertyValues(S).map((value,player)=>value+S.cash[player]))}else{S.cur=(seat+1)%S.n}}const game=defineGame({setup({n}){return{pos:range(n).map(()=>0),cash:range(n).map(()=>20),owner:prices.map(()=>-1),turns:range(n).map(()=>0),phase:\"roll\",die:0,cur:0}},legal(S,seat){if(S.phase===\"roll\")return[{move:{roll:1},k:\"roll\"}];const space=S.pos[seat];return[{move:{buy:1},k:\"purchase\",p:{space:space+1,price:prices[space]}},{move:{skip:1},k:\"skip_property\"}]},apply(S,seat,move,R){if(move.roll){S.die=roll(R,6);const steps=S.pos[seat]+S.die;const space=steps%prices.length;const bonus=steps>=prices.length?2:0;S.cash[seat]+=bonus;S.pos[seat]=space;S.last={seat,die:S.die,space,bonus};const owner=S.owner[space];if(owner===-1&&S.cash[seat]>=prices[space]){S.phase=\"buy\";return}if(owner>=0&&owner!==seat){const paid=Math.min(S.cash[seat],rents[space]);S.cash[seat]-=paid;S.cash[owner]+=paid;S.last.rentPaid=paid}}else{const space=S.pos[seat];if(move.buy){S.cash[seat]-=prices[space];S.owner[space]=seat}S.last={...S.last,space,bought:Boolean(move.buy)}}endPropertyTurn(S,seat)},ai(S,seat){return S.phase===\"buy\"&&S.cash[seat]-prices[S.pos[seat]]<4?1:0},panels(){return[]}});const basePropertyView=game.viewFor;game.viewFor=function(S,playerId,ctx){const view=basePropertyView(S,playerId,ctx);const values=propertyValues(S);return{...view,scores:values.map((value,seat)=>value+S.cash[seat]),cash:S.cash,values,positions:S.pos,owner:S.owner,prices,rents,buying:S.phase===\"buy\",round:Math.min(turnLimit,1+Math.min(...S.turns)),turnLimit}};return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "translations": {
     "ar": {

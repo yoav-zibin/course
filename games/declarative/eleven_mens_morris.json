@@ -7,7 +7,7 @@
   ],
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
   "rules": "Eleven Men's Morris is a two-player strategy game played on the twelve men's morris board (rules as summarised on Wikipedia, 'Nine men's morris': the same board is used for eleven men's morris, with eleven men per player). The board has 24 points in three concentric squares. Consecutive points of a square are joined by lines, the middle point of each side is joined to the middle points of the other squares (four spokes), and each corner is joined diagonally to the corner of the next square in (four diagonals) — 40 lines in all. Three men of one colour on one line form a mill; there are 20 mill lines, including the four diagonals. Seat 0 plays White and moves first; each player has 11 men. Placing: the players take turns placing one man on an empty point until all 22 men are placed; a player who has already placed all of their men slides one instead, so the two phases can overlap. Movement: slide one of your men along a line to an adjacent empty point. There is no flying — a player reduced to three men still slides only to adjacent points. Whenever you form a mill, you immediately remove one of your opponent's men, as a separate move by you; a man that is part of a mill cannot be removed unless every one of your opponent's men is part of a mill. You win by reducing your opponent to two men on the board (once they have no men left to place) or by leaving them with no legal move on their turn. If 400 moves are played with no winner, the game is a draw (a safety cap so every match ends). Against the computer, the computer forms mills, removes men that hold up your threats, blocks your pairs before they become mills and keeps its own men mobile.",
   "ui_instructions": "White starts. Tap a marked empty point to place a piece. When your reserve is empty, select a highlighted piece, then tap a marked adjacent point to slide. If you form a mill, tap a marked opposing piece to capture it. Rings mark the last action. The board shows each player's reserve and piece count.",
@@ -158,8 +158,7 @@
         "to_move",
         "winner",
         "draw",
-        "moves",
-        "options"
+        "moves"
       ],
       "additionalProperties": false,
       "properties": {
@@ -206,60 +205,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 400
-        },
-        "options": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "anyOf": [
-              {
-                "required": [
-                  "to"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 23
-                  }
-                }
-              },
-              {
-                "required": [
-                  "from",
-                  "to"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "from": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 23
-                  },
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 23
-                  }
-                }
-              },
-              {
-                "required": [
-                  "take"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "take": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 23
-                  }
-                }
-              }
-            ]
-          },
-          "maxItems": 160
         },
         "last_move": {
           "type": "object",
@@ -467,81 +412,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "to": 0
-            },
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -578,8 +449,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -660,7 +530,6 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "options": [],
           "last_move": {
             "to": 0
           }
@@ -701,77 +570,6 @@
           "winner": null,
           "draw": false,
           "moves": 1,
-          "options": [
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ],
           "last_move": {
             "to": 0
           }
@@ -897,8 +695,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -935,81 +732,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "to": 0
-            },
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -1090,8 +813,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": []
+          "moves": 0
         },
         "expected_view_of_other": {
           "board": [
@@ -1128,81 +850,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "options": [
-            {
-              "to": 0
-            },
-            {
-              "to": 1
-            },
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 20
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 0
         },
         "images": [
           {
@@ -1325,69 +973,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 4,
-          "options": [
-            {
-              "to": 2
-            },
-            {
-              "to": 3
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ]
+          "moves": 4
         },
         "view_of_other": {
           "board": [
@@ -1424,8 +1010,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 4,
-          "options": []
+          "moves": 4
         },
         "expected_state": {
           "board": [
@@ -1506,14 +1091,6 @@
           "winner": null,
           "draw": false,
           "moves": 5,
-          "options": [
-            {
-              "take": 4
-            },
-            {
-              "take": 20
-            }
-          ],
           "last_move": {
             "to": 2
           }
@@ -1554,7 +1131,6 @@
           "winner": null,
           "draw": false,
           "moves": 5,
-          "options": [],
           "last_move": {
             "to": 2
           }
@@ -1680,15 +1256,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 5,
-          "options": [
-            {
-              "take": 4
-            },
-            {
-              "take": 20
-            }
-          ]
+          "moves": 5
         },
         "view_of_other": {
           "board": [
@@ -1725,8 +1293,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 5,
-          "options": []
+          "moves": 5
         },
         "expected_state": {
           "board": [
@@ -1807,7 +1374,6 @@
           "winner": null,
           "draw": false,
           "moves": 6,
-          "options": [],
           "last_move": {
             "take": 4
           }
@@ -1848,68 +1414,6 @@
           "winner": null,
           "draw": false,
           "moves": 6,
-          "options": [
-            {
-              "to": 3
-            },
-            {
-              "to": 4
-            },
-            {
-              "to": 5
-            },
-            {
-              "to": 6
-            },
-            {
-              "to": 7
-            },
-            {
-              "to": 8
-            },
-            {
-              "to": 9
-            },
-            {
-              "to": 10
-            },
-            {
-              "to": 11
-            },
-            {
-              "to": 12
-            },
-            {
-              "to": 13
-            },
-            {
-              "to": 14
-            },
-            {
-              "to": 15
-            },
-            {
-              "to": 16
-            },
-            {
-              "to": 17
-            },
-            {
-              "to": 18
-            },
-            {
-              "to": 19
-            },
-            {
-              "to": 21
-            },
-            {
-              "to": 22
-            },
-            {
-              "to": 23
-            }
-          ],
           "last_move": {
             "take": 4
           }
@@ -2036,57 +1540,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 60,
-          "options": [
-            {
-              "from": 0,
-              "to": 1
-            },
-            {
-              "from": 0,
-              "to": 7
-            },
-            {
-              "from": 0,
-              "to": 8
-            },
-            {
-              "from": 9,
-              "to": 1
-            },
-            {
-              "from": 9,
-              "to": 8
-            },
-            {
-              "from": 9,
-              "to": 10
-            },
-            {
-              "from": 9,
-              "to": 17
-            },
-            {
-              "from": 16,
-              "to": 8
-            },
-            {
-              "from": 16,
-              "to": 17
-            },
-            {
-              "from": 16,
-              "to": 23
-            },
-            {
-              "from": 20,
-              "to": 19
-            },
-            {
-              "from": 20,
-              "to": 21
-            }
-          ]
+          "moves": 60
         },
         "view_of_other": {
           "board": [
@@ -2123,8 +1577,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 60,
-          "options": []
+          "moves": 60
         },
         "expected_state": {
           "board": [
@@ -2206,17 +1659,6 @@
           "winner": null,
           "draw": false,
           "moves": 61,
-          "options": [
-            {
-              "take": 4
-            },
-            {
-              "take": 12
-            },
-            {
-              "take": 22
-            }
-          ],
           "last_move": {
             "from": 9,
             "to": 8
@@ -2258,7 +1700,6 @@
           "winner": null,
           "draw": false,
           "moves": 61,
-          "options": [],
           "last_move": {
             "from": 9,
             "to": 8
@@ -2385,12 +1826,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 70,
-          "options": [
-            {
-              "take": 12
-            }
-          ]
+          "moves": 70
         },
         "view_of_other": {
           "board": [
@@ -2427,8 +1863,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 70,
-          "options": []
+          "moves": 70
         },
         "expected_state": {
           "board": [
@@ -2509,12 +1944,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 70,
-          "options": [
-            {
-              "take": 12
-            }
-          ]
+          "moves": 70
         },
         "expected_view_of_other": {
           "board": [
@@ -2551,8 +1981,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 70,
-          "options": []
+          "moves": 70
         },
         "images": [
           {
@@ -2675,18 +2104,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 80,
-          "options": [
-            {
-              "take": 4
-            },
-            {
-              "take": 12
-            },
-            {
-              "take": 19
-            }
-          ]
+          "moves": 80
         },
         "view_of_other": {
           "board": [
@@ -2723,8 +2141,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 80,
-          "options": []
+          "moves": 80
         },
         "expected_state": {
           "board": [
@@ -2806,7 +2223,6 @@
           "winner": 0,
           "draw": false,
           "moves": 81,
-          "options": [],
           "last_move": {
             "take": 12
           }
@@ -2847,7 +2263,6 @@
           "winner": 0,
           "draw": false,
           "moves": 81,
-          "options": [],
           "last_move": {
             "take": 12
           }
@@ -2980,69 +2395,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 90,
-          "options": [
-            {
-              "from": 1,
-              "to": 9
-            },
-            {
-              "from": 3,
-              "to": 4
-            },
-            {
-              "from": 3,
-              "to": 11
-            },
-            {
-              "from": 7,
-              "to": 6
-            },
-            {
-              "from": 7,
-              "to": 15
-            },
-            {
-              "from": 8,
-              "to": 9
-            },
-            {
-              "from": 8,
-              "to": 15
-            },
-            {
-              "from": 10,
-              "to": 9
-            },
-            {
-              "from": 10,
-              "to": 11
-            },
-            {
-              "from": 10,
-              "to": 18
-            },
-            {
-              "from": 17,
-              "to": 9
-            },
-            {
-              "from": 17,
-              "to": 18
-            },
-            {
-              "from": 22,
-              "to": 14
-            },
-            {
-              "from": 22,
-              "to": 21
-            },
-            {
-              "from": 22,
-              "to": 23
-            }
-          ]
+          "moves": 90
         },
         "view_of_other": {
           "board": [
@@ -3079,8 +2432,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 90,
-          "options": []
+          "moves": 90
         },
         "expected_state": {
           "board": [
@@ -3161,7 +2513,6 @@
           "winner": 0,
           "draw": false,
           "moves": 91,
-          "options": [],
           "last_move": {
             "from": 22,
             "to": 23
@@ -3203,7 +2554,6 @@
           "winner": 0,
           "draw": false,
           "moves": 91,
-          "options": [],
           "last_move": {
             "from": 22,
             "to": 23
@@ -3337,37 +2687,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 399,
-          "options": [
-            {
-              "from": 0,
-              "to": 1
-            },
-            {
-              "from": 0,
-              "to": 7
-            },
-            {
-              "from": 0,
-              "to": 8
-            },
-            {
-              "from": 9,
-              "to": 1
-            },
-            {
-              "from": 9,
-              "to": 8
-            },
-            {
-              "from": 9,
-              "to": 10
-            },
-            {
-              "from": 9,
-              "to": 17
-            }
-          ]
+          "moves": 399
         },
         "view_of_other": {
           "board": [
@@ -3404,8 +2724,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 399,
-          "options": []
+          "moves": 399
         },
         "expected_state": {
           "board": [
@@ -3489,7 +2808,6 @@
           "winner": null,
           "draw": true,
           "moves": 400,
-          "options": [],
           "last_move": {
             "from": 9,
             "to": 1
@@ -3531,7 +2849,6 @@
           "winner": null,
           "draw": true,
           "moves": 400,
-          "options": [],
           "last_move": {
             "from": 9,
             "to": 1
@@ -3561,7 +2878,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Eleven Men's Morris server code (v2 Game API).\n// Eleven men's morris is the eleven-piece game on the twelve men's\n// morris board (rules as summarised on Wikipedia, \"Nine men's\n// morris\", variants section: \"This board is also used for eleven\n// men's morris\"; GamesCrafters, UC Berkeley: \"Eleven Men's Morris:\n// This game is the same as twelve men's morris except each player\n// only has eleven men\"). Fixed variant used by this package:\n//   * 2 players, seat 0 (White) moves first. Each player has 11 men.\n//   * Board: 24 points in three concentric squares. Points are\n//     numbered ring * 8 + k: ring 0 is the outer square, ring 1 the\n//     middle square, ring 2 the inner square; k runs clockwise from\n//     the top-left corner (0 = top-left corner, 1 = top side middle,\n//     2 = top-right corner, 3 = right side middle, 4 = bottom-right\n//     corner, 5 = bottom side middle, 6 = bottom-left corner,\n//     7 = left side middle).\n//   * Lines: consecutive points of a ring are joined; the middle\n//     point of each side (odd k) is joined to the middle points of\n//     the other rings (the four spokes); and — the addition that\n//     distinguishes this board from nine men's morris — each corner\n//     (even k) is joined diagonally to the corner of the next square\n//     in. 40 lines in all.\n//   * Mills: three men of one colour on one line — the 12 square\n//     sides, the 4 spokes and the 4 diagonals, 20 mill lines. (Some\n//     twelve men's morris descriptions say diagonal rows are not\n//     mills; this package follows the GamesCrafters/Morabaraba\n//     reading, also stated in the task brief, that they are.)\n//   * Placing: players alternate placing one man on an empty point\n//     until both have placed all 11. A player whose men are all\n//     placed slides instead; the phases are per player.\n//   * Moving: slide one man along a line to an adjacent empty point.\n//     There is NO flying: a player reduced to three men still slides\n//     only to adjacent points (the brief's distinguishing rule;\n//     classic Morabaraba tournament rules likewise have no flying).\n//   * Forming a mill entitles the mover to remove one opponent man,\n//     as a separate move by the same player straight away (so a turn\n//     names exactly one player). A man that is part of a mill cannot\n//     be removed unless every opponent man is part of a mill.\n//   * A player wins by reducing the opponent to two men on the board\n//     (once the opponent has no men left to place) or by leaving the\n//     opponent with no legal move on their turn.\n//   * Safety cap: if 400 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is an empty board, so newMatch needs no\n// randomness and never calls ctx.random().\n\nconst EMPTY = 0;\nconst MEN_PER_PLAYER = 11, MOVE_CAP = 400;\nconst PIECE = [1, 2]; // board value of each seat's men\n\n// Adjacency: ring neighbours, spokes for odd k, diagonals for even k.\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 24; p++) {\n    const ring = Math.floor(p / 8), k = p % 8;\n    const list = [ring * 8 + ((k + 1) % 8), ring * 8 + ((k + 7) % 8)];\n    for (const r2 of [ring - 1, ring + 1]) {\n      if (r2 >= 0 && r2 <= 2) list.push(r2 * 8 + k);\n    }\n    list.sort((a, b) => a - b);\n    adj.push(list);\n  }\n  return adj;\n})();\n// Mill lines: the 12 square sides plus, for every k, the radial\n// line [k, 8 + k, 16 + k] (spokes for odd k, diagonals for even k).\nconst MILLS = (() => {\n  const lines = [];\n  for (let r = 0; r < 3; r++) {\n    for (const k of [0, 2, 4, 6]) {\n      lines.push([r * 8 + k, r * 8 + ((k + 1) % 8), r * 8 + ((k + 2) % 8)]);\n    }\n  }\n  for (let k = 0; k < 8; k++) lines.push([k, 8 + k, 16 + k]);\n  return lines;\n})();\n\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    hand: state.hand.slice(),\n    capture: state.capture,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction countPieces(state, seat) {\n  let n = 0;\n  for (const v of state.board) if (v === PIECE[seat]) n++;\n  return n;\n}\nfunction formsMillAt(state, point) {\n  const piece = state.board[point];\n  if (piece === EMPTY) return false;\n  for (const line of MILLS) {\n    if (line[0] !== point && line[1] !== point && line[2] !== point) continue;\n    if (state.board[line[0]] === piece && state.board[line[1]] === piece && state.board[line[2]] === piece) return true;\n  }\n  return false;\n}\nfunction inMill(state, point) { return formsMillAt(state, point); }\n// Opponent men the seat to capture may remove: men not in a mill,\n// or all men when every one of them is in a mill.\nfunction removablePieces(state, seat) {\n  const opp = 1 - seat;\n  const all = [];\n  for (let p = 0; p < 24; p++) if (state.board[p] === PIECE[opp]) all.push(p);\n  const free = all.filter((p) => !inMill(state, p));\n  return free.length > 0 ? free : all;\n}\n// All legal moves for a seat on a live state, in a fixed order.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (state.capture && seat === state.to_move) {\n    for (const p of removablePieces(state, seat)) moves.push({ take: p });\n    return moves;\n  }\n  if (state.hand[seat] > 0) {\n    for (let p = 0; p < 24; p++) {\n      if (state.board[p] === EMPTY) moves.push({ to: p });\n    }\n    return moves;\n  }\n  for (let from = 0; from < 24; from++) {\n    if (state.board[from] !== PIECE[seat]) continue;\n    for (const to of ADJ[from]) {\n      if (state.board[to] === EMPTY) moves.push({ from: from, to: to });\n    }\n  }\n  return moves;\n}\n// Pass the turn to the other seat and resolve the game end:\n// reduction (only a removal can reduce a player), a blocked\n// player, the move cap.\nfunction passTurn(next, moverSeat, wasRemoval) {\n  const opp = 1 - moverSeat;\n  next.to_move = opp;\n  if (wasRemoval && next.hand[opp] === 0 && countPieces(next, opp) <= 2) {\n    next.winner = moverSeat;\n    return next;\n  }\n  if (legalMoves(next, opp).length === 0) {\n    next.winner = moverSeat;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\n// Apply a move (assumed legal) to a fresh copy of the state.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  next.last_move = { ...move };\n  if (move.take !== undefined) {\n    next.board[move.take] = EMPTY;\n    next.capture = false;\n    return passTurn(next, seat, true);\n  }\n  let dest;\n  if (move.from === undefined) {\n    next.board[move.to] = PIECE[seat];\n    next.hand[seat] -= 1;\n    dest = move.to;\n  } else {\n    next.board[move.from] = EMPTY;\n    next.board[move.to] = PIECE[seat];\n    dest = move.to;\n  }\n  if (next.moves < MOVE_CAP && formsMillAt(next, dest) && removablePieces(next, seat).length > 0) {\n    next.capture = true;\n    next.to_move = seat;\n    return next;\n  }\n  return passTurn(next, seat, false);\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value <= 23;\n}\n// Count \"open twos\" for a seat: mill lines holding exactly two of\n// the seat's men and one empty point — threats to form a mill.\nfunction openTwos(state, seat) {\n  let n = 0;\n  for (const line of MILLS) {\n    let mine = 0, empty = 0;\n    for (const p of line) {\n      if (state.board[p] === PIECE[seat]) mine++;\n      else if (state.board[p] === EMPTY) empty++;\n    }\n    if (mine === 2 && empty === 1) n++;\n  }\n  return n;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < 24; i++) board.push(EMPTY);\n    const state = {\n      board: board,\n      hand: [MEN_PER_PLAYER, MEN_PER_PLAYER],\n      capture: false,\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place a move or a removal\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isSlide = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    const isTake = keys.length === 1 && keys[0] === \"take\";\n    if (!isPlace && !isSlide && !isTake) {\n      throw new InvalidMove(\"send a place a move or a removal\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isTake && !isPoint(move.take)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if ((isPlace || isSlide) && !isPoint(move.to)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if (isSlide && !isPoint(move.from)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if (isTake) {\n      if (!state.capture) {\n        throw new InvalidMove(\"no removal is waiting\");\n      }\n      if (state.board[move.take] !== PIECE[1 - seat]) {\n        throw new InvalidMove(\"you can only remove an opponent man\");\n      }\n      if (!removablePieces(state, seat).includes(move.take)) {\n        throw new InvalidMove(\"that man is part of a mill\");\n      }\n    } else {\n      if (state.capture) {\n        throw new InvalidMove(\"you must first remove an opponent man\");\n      }\n      if (isPlace) {\n        if (state.hand[seat] <= 0) {\n          throw new InvalidMove(\"you have no men left to place\");\n        }\n        if (state.board[move.to] !== EMPTY) {\n          throw new InvalidMove(\"that point is not empty\");\n        }\n      } else {\n        if (state.hand[seat] > 0) {\n          throw new InvalidMove(\"you still have men to place\");\n        }\n        if (state.board[move.from] === EMPTY) {\n          throw new InvalidMove(\"there is no piece on that point\");\n        }\n        if (state.board[move.from] !== PIECE[seat]) {\n          throw new InvalidMove(\"that piece is not yours\");\n        }\n        if (state.board[move.to] !== EMPTY) {\n          throw new InvalidMove(\"that point is not empty\");\n        }\n        if (!ADJ[move.from].includes(move.to)) {\n          throw new InvalidMove(\"those points are not joined by a line\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const opp = 1 - seat;\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (next.winner === seat) score = 100000 + (MOVE_CAP - next.moves);\n      else if (next.winner === opp) score = -100000;\n      else if (next.draw) score = -500;\n      else {\n        score = 0;\n        // Being owed a removal (a mill was just formed) is worth a\n        // captured man plus the value of the best victim.\n        if (next.capture && next.to_move === seat) score += 1000;\n        // When removing, prefer a man that holds up an enemy\n        // threat; removals also shrink the enemy.\n        if (move.take !== undefined) {\n          if (openTwos(state, opp) > openTwos(next, opp)) score += 300;\n          score += 40;\n        }\n        // Threats made and threats blocked.\n        score += openTwos(next, seat) * 90;\n        score -= openTwos(next, opp) * 160;\n        // Material and mobility.\n        score += (countPieces(next, seat) - countPieces(next, opp)) * 60;\n        if (next.hand[opp] === 0 && next.hand[seat] === 0) {\n          score += legalMoves(next, seat).length * 2;\n          score -= legalMoves(next, opp).length * 2;\n        }\n        // A small jitter from ctx breaks deterministic cycles.\n        score += ctx.random() * 6;\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and counts.\n    return {\n      board: state.board.slice(),\n      hand: state.hand.slice(),\n      capture: state.capture,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves,\n      ...(state.last_move ? { last_move: state.last_move } : {})\n    };\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  const projection = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    const view = projection.call(this, state, id, ctx);\n    const seat = state.to_move;\n    const active = state.winner == null && !state.draw && state.phase !== \"over\" && id === ctx.players[seat]?.id;\n    return {...view, options: active ? legalMoves(state, seat) : []};\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Eleven Men's Morris server code (v2 Game API).\n// Eleven men's morris is the eleven-piece game on the twelve men's\n// morris board (rules as summarised on Wikipedia, \"Nine men's\n// morris\", variants section: \"This board is also used for eleven\n// men's morris\"; GamesCrafters, UC Berkeley: \"Eleven Men's Morris:\n// This game is the same as twelve men's morris except each player\n// only has eleven men\"). Fixed variant used by this package:\n//   * 2 players, seat 0 (White) moves first. Each player has 11 men.\n//   * Board: 24 points in three concentric squares. Points are\n//     numbered ring * 8 + k: ring 0 is the outer square, ring 1 the\n//     middle square, ring 2 the inner square; k runs clockwise from\n//     the top-left corner (0 = top-left corner, 1 = top side middle,\n//     2 = top-right corner, 3 = right side middle, 4 = bottom-right\n//     corner, 5 = bottom side middle, 6 = bottom-left corner,\n//     7 = left side middle).\n//   * Lines: consecutive points of a ring are joined; the middle\n//     point of each side (odd k) is joined to the middle points of\n//     the other rings (the four spokes); and — the addition that\n//     distinguishes this board from nine men's morris — each corner\n//     (even k) is joined diagonally to the corner of the next square\n//     in. 40 lines in all.\n//   * Mills: three men of one colour on one line — the 12 square\n//     sides, the 4 spokes and the 4 diagonals, 20 mill lines. (Some\n//     twelve men's morris descriptions say diagonal rows are not\n//     mills; this package follows the GamesCrafters/Morabaraba\n//     reading, also stated in the task brief, that they are.)\n//   * Placing: players alternate placing one man on an empty point\n//     until both have placed all 11. A player whose men are all\n//     placed slides instead; the phases are per player.\n//   * Moving: slide one man along a line to an adjacent empty point.\n//     There is NO flying: a player reduced to three men still slides\n//     only to adjacent points (the brief's distinguishing rule;\n//     classic Morabaraba tournament rules likewise have no flying).\n//   * Forming a mill entitles the mover to remove one opponent man,\n//     as a separate move by the same player straight away (so a turn\n//     names exactly one player). A man that is part of a mill cannot\n//     be removed unless every opponent man is part of a mill.\n//   * A player wins by reducing the opponent to two men on the board\n//     (once the opponent has no men left to place) or by leaving the\n//     opponent with no legal move on their turn.\n//   * Safety cap: if 400 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is an empty board, so newMatch needs no\n// randomness and never calls ctx.random().\n\nconst EMPTY = 0;\nconst MEN_PER_PLAYER = 11, MOVE_CAP = 400;\nconst PIECE = [1, 2]; // board value of each seat's men\n\n// Adjacency: ring neighbours, spokes for odd k, diagonals for even k.\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 24; p++) {\n    const ring = Math.floor(p / 8), k = p % 8;\n    const list = [ring * 8 + ((k + 1) % 8), ring * 8 + ((k + 7) % 8)];\n    for (const r2 of [ring - 1, ring + 1]) {\n      if (r2 >= 0 && r2 <= 2) list.push(r2 * 8 + k);\n    }\n    list.sort((a, b) => a - b);\n    adj.push(list);\n  }\n  return adj;\n})();\n// Mill lines: the 12 square sides plus, for every k, the radial\n// line [k, 8 + k, 16 + k] (spokes for odd k, diagonals for even k).\nconst MILLS = (() => {\n  const lines = [];\n  for (let r = 0; r < 3; r++) {\n    for (const k of [0, 2, 4, 6]) {\n      lines.push([r * 8 + k, r * 8 + ((k + 1) % 8), r * 8 + ((k + 2) % 8)]);\n    }\n  }\n  for (let k = 0; k < 8; k++) lines.push([k, 8 + k, 16 + k]);\n  return lines;\n})();\n\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    hand: state.hand.slice(),\n    capture: state.capture,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction countPieces(state, seat) {\n  let n = 0;\n  for (const v of state.board) if (v === PIECE[seat]) n++;\n  return n;\n}\nfunction formsMillAt(state, point) {\n  const piece = state.board[point];\n  if (piece === EMPTY) return false;\n  for (const line of MILLS) {\n    if (line[0] !== point && line[1] !== point && line[2] !== point) continue;\n    if (state.board[line[0]] === piece && state.board[line[1]] === piece && state.board[line[2]] === piece) return true;\n  }\n  return false;\n}\nfunction inMill(state, point) { return formsMillAt(state, point); }\n// Opponent men the seat to capture may remove: men not in a mill,\n// or all men when every one of them is in a mill.\nfunction removablePieces(state, seat) {\n  const opp = 1 - seat;\n  const all = [];\n  for (let p = 0; p < 24; p++) if (state.board[p] === PIECE[opp]) all.push(p);\n  const free = all.filter((p) => !inMill(state, p));\n  return free.length > 0 ? free : all;\n}\n// All legal moves for a seat on a live state, in a fixed order.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (state.capture && seat === state.to_move) {\n    for (const p of removablePieces(state, seat)) moves.push({ take: p });\n    return moves;\n  }\n  if (state.hand[seat] > 0) {\n    for (let p = 0; p < 24; p++) {\n      if (state.board[p] === EMPTY) moves.push({ to: p });\n    }\n    return moves;\n  }\n  for (let from = 0; from < 24; from++) {\n    if (state.board[from] !== PIECE[seat]) continue;\n    for (const to of ADJ[from]) {\n      if (state.board[to] === EMPTY) moves.push({ from: from, to: to });\n    }\n  }\n  return moves;\n}\n// Pass the turn to the other seat and resolve the game end:\n// reduction (only a removal can reduce a player), a blocked\n// player, the move cap.\nfunction passTurn(next, moverSeat, wasRemoval) {\n  const opp = 1 - moverSeat;\n  next.to_move = opp;\n  if (wasRemoval && next.hand[opp] === 0 && countPieces(next, opp) <= 2) {\n    next.winner = moverSeat;\n    return next;\n  }\n  if (legalMoves(next, opp).length === 0) {\n    next.winner = moverSeat;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\n// Apply a move (assumed legal) to a fresh copy of the state.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  next.last_move = { ...move };\n  if (move.take !== undefined) {\n    next.board[move.take] = EMPTY;\n    next.capture = false;\n    return passTurn(next, seat, true);\n  }\n  let dest;\n  if (move.from === undefined) {\n    next.board[move.to] = PIECE[seat];\n    next.hand[seat] -= 1;\n    dest = move.to;\n  } else {\n    next.board[move.from] = EMPTY;\n    next.board[move.to] = PIECE[seat];\n    dest = move.to;\n  }\n  if (next.moves < MOVE_CAP && formsMillAt(next, dest) && removablePieces(next, seat).length > 0) {\n    next.capture = true;\n    next.to_move = seat;\n    return next;\n  }\n  return passTurn(next, seat, false);\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value <= 23;\n}\n// Count \"open twos\" for a seat: mill lines holding exactly two of\n// the seat's men and one empty point — threats to form a mill.\nfunction openTwos(state, seat) {\n  let n = 0;\n  for (const line of MILLS) {\n    let mine = 0, empty = 0;\n    for (const p of line) {\n      if (state.board[p] === PIECE[seat]) mine++;\n      else if (state.board[p] === EMPTY) empty++;\n    }\n    if (mine === 2 && empty === 1) n++;\n  }\n  return n;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < 24; i++) board.push(EMPTY);\n    const state = {\n      board: board,\n      hand: [MEN_PER_PLAYER, MEN_PER_PLAYER],\n      capture: false,\n      to_move: 0,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a place a move or a removal\");\n    }\n    const keys = Object.keys(move);\n    const isPlace = keys.length === 1 && keys[0] === \"to\";\n    const isSlide = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    const isTake = keys.length === 1 && keys[0] === \"take\";\n    if (!isPlace && !isSlide && !isTake) {\n      throw new InvalidMove(\"send a place a move or a removal\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isTake && !isPoint(move.take)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if ((isPlace || isSlide) && !isPoint(move.to)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if (isSlide && !isPoint(move.from)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if (isTake) {\n      if (!state.capture) {\n        throw new InvalidMove(\"no removal is waiting\");\n      }\n      if (state.board[move.take] !== PIECE[1 - seat]) {\n        throw new InvalidMove(\"you can only remove an opponent man\");\n      }\n      if (!removablePieces(state, seat).includes(move.take)) {\n        throw new InvalidMove(\"that man is part of a mill\");\n      }\n    } else {\n      if (state.capture) {\n        throw new InvalidMove(\"you must first remove an opponent man\");\n      }\n      if (isPlace) {\n        if (state.hand[seat] <= 0) {\n          throw new InvalidMove(\"you have no men left to place\");\n        }\n        if (state.board[move.to] !== EMPTY) {\n          throw new InvalidMove(\"that point is not empty\");\n        }\n      } else {\n        if (state.hand[seat] > 0) {\n          throw new InvalidMove(\"you still have men to place\");\n        }\n        if (state.board[move.from] === EMPTY) {\n          throw new InvalidMove(\"there is no piece on that point\");\n        }\n        if (state.board[move.from] !== PIECE[seat]) {\n          throw new InvalidMove(\"that piece is not yours\");\n        }\n        if (state.board[move.to] !== EMPTY) {\n          throw new InvalidMove(\"that point is not empty\");\n        }\n        if (!ADJ[move.from].includes(move.to)) {\n          throw new InvalidMove(\"those points are not joined by a line\");\n        }\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    const opp = 1 - seat;\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (next.winner === seat) score = 100000 + (MOVE_CAP - next.moves);\n      else if (next.winner === opp) score = -100000;\n      else if (next.draw) score = -500;\n      else {\n        score = 0;\n        // Being owed a removal (a mill was just formed) is worth a\n        // captured man plus the value of the best victim.\n        if (next.capture && next.to_move === seat) score += 1000;\n        // When removing, prefer a man that holds up an enemy\n        // threat; removals also shrink the enemy.\n        if (move.take !== undefined) {\n          if (openTwos(state, opp) > openTwos(next, opp)) score += 300;\n          score += 40;\n        }\n        // Threats made and threats blocked.\n        score += openTwos(next, seat) * 90;\n        score -= openTwos(next, opp) * 160;\n        // Material and mobility.\n        score += (countPieces(next, seat) - countPieces(next, opp)) * 60;\n        if (next.hand[opp] === 0 && next.hand[seat] === 0) {\n          score += legalMoves(next, seat).length * 2;\n          score -= legalMoves(next, opp).length * 2;\n        }\n        // A small jitter from ctx breaks deterministic cycles.\n        score += ctx.random() * 6;\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  }};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\n{\n  \n  \n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "es": {
       "display_name": "Morris de once hombres",
@@ -4310,7 +3627,7 @@
       "morris_placed": "Placed at {point}",
       "morris_slid": "Slid from {from} to {to}"
     },
-    "ui_code": "const BOARD = {\"points\": [[0, 0], [3, 0], [6, 0], [6, 3], [6, 6], [3, 6], [0, 6], [0, 3], [1, 1], [3, 1], [5, 1], [5, 3], [5, 5], [3, 5], [1, 5], [1, 3], [2, 2], [3, 2], [4, 2], [4, 3], [4, 4], [3, 4], [2, 4], [2, 3]], \"links\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 8], [1, 9], [2, 10], [3, 11], [4, 12], [5, 13], [6, 14], [7, 15], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15], [15, 8], [8, 16], [9, 17], [10, 18], [11, 19], [12, 20], [13, 21], [14, 22], [15, 23], [16, 17], [17, 18], [18, 19], [19, 20], [20, 21], [21, 22], [22, 23], [23, 16]], \"mills\": [[0, 1, 2], [2, 3, 4], [4, 5, 6], [6, 7, 0], [8, 9, 10], [10, 11, 12], [12, 13, 14], [14, 15, 8], [16, 17, 18], [18, 19, 20], [20, 21, 22], [22, 23, 16], [0, 8, 16], [1, 9, 17], [2, 10, 18], [3, 11, 19], [4, 12, 20], [5, 13, 21], [6, 14, 22], [7, 15, 23]], \"x\": 0, \"y\": 145, \"margin\": 38, \"unit\": 78};\nconst WORDS = {\"title\": \"Eleven Men's Morris\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Board\", \"white_player\": \"{name} · White\", \"black_player\": \"{name} · Black\", \"men_to_place\": \"Men to place — White {white} · Black {black}\", \"men_on_board\": \"Men on board — White {white} · Black {black}\", \"phase_placing\": \"Placing phase\", \"phase_moving\": \"Movement phase\", \"removal_due\": \"A mill was formed: a man must be removed\", \"moves_count\": \"Move {count}\", \"place_hint\": \"Choose an empty point for your man.\", \"select_piece\": \"Select one of your men.\", \"select_target\": \"Choose a highlighted point.\", \"capture_hint\": \"You formed a mill! Remove one of your opponent's men.\", \"empty_point\": \"Empty point {point}\", \"white_on_point\": \"White man on {point}\", \"black_on_point\": \"Black man on {point}\", \"place_on_point\": \"Place a man on {point}\", \"move_to_point\": \"Move to {point}\", \"remove_on_point\": \"Remove the man on {point}\", \"server_send_a_place_a_move_or_a_removal\": \"send a place a move or a removal\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_you_still_have_men_to_place\": \"you still have men to place\", \"server_you_have_no_men_left_to_place\": \"you have no men left to place\", \"server_you_must_first_remove_an_opponent_man\": \"you must first remove an opponent man\", \"server_no_removal_is_waiting\": \"no removal is waiting\", \"server_you_can_only_remove_an_opponent_man\": \"you can only remove an opponent man\", \"server_that_man_is_part_of_a_mill\": \"that man is part of a mill\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"morris_from\": \"Select the stone on {square}\", \"morris_to\": \"Move to {square}\", \"morris_place\": \"Place on {square}\", \"morris_take\": \"Capture the stone on {square}\", \"morris_take_prompt\": \"Choose a highlighted opposing stone to capture\", \"morris_move_prompt\": \"Choose a highlighted destination\", \"morris_clear\": \"Clear selection\", \"morris_reserve\": \"{name} · {n} in reserve\", \"morris_free\": \"Make a move that frees your opponent\", \"morris_turn\": \"Turn · {name}\", \"morris_counts\": \"{reserve} to place · {board} on board\", \"morris_capture_phase\": \"Mill formed · capture pending\", \"morris_capture_now\": \"Mill! Capture a marked piece\", \"morris_place_now\": \"Place on a marked point\", \"morris_slide_now\": \"Select a highlighted piece\", \"morris_reduced\": \"Opponent down to two pieces\", \"morris_blocked\": \"Opponent has no legal move\", \"morris_limit\": \"400-move limit reached\", \"morris_removed\": \"Captured at {point}\", \"morris_placed\": \"Placed at {point}\", \"morris_slid\": \"Slid from {from} to {to}\"};\n\nfunction at(point) {\n  const [x, y] = BOARD.points[point];\n  return {x: BOARD.margin + x * BOARD.unit, y: BOARD.margin + y * BOARD.unit};\n}\n\nfunction square(point) {\n  const [x, y] = BOARD.points[point];\n  return String.fromCharCode(65 + x) + (7 - y);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    if (!view) return {scene: {pieces: [], labels: []}};\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const over = state.status === 'over' || view.winner !== null || view.draw;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.to_move;\n    const options = active ? view.options : [];\n    const sources = new Set(options.filter(move => move.from !== undefined).map(move => move.from));\n    const key = (state.move_count ?? view.moves) + ':' + view.to_move;\n    let origin = previous?.key === key && sources.has(previous.origin) ? previous.origin : null;\n    const tap = event?.type === 'tap' ? event.id : null;\n    const sourceMatch = tap && /^from_0_(\\d+)$/.exec(tap);\n    if (sourceMatch && sources.has(Number(sourceMatch[1]))) {\n      const point = Number(sourceMatch[1]);\n      origin = origin === point ? null : point;\n    }\n    if (tap === 'release') origin = null;\n\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const label = (id, text, x, y, font_size, color = '#f7f4e9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, board, position, aria_label) =>\n      scene.pieces.push({id, type, board, position, actions: [], ...(aria_label ? {aria_label} : {})});\n    const addTarget = (id, point, prompt, asset) =>\n      scene.targets.push({id, board: 'board', position: at(point), asset,\n        aria_label: t(prompt, {square: square(point)}),\n        hit_area: {x: -37, y: -37, width: 74, height: 74}});\n    const path = (id, points, color, width) => scene.paths.push({id, points: points.map(point => {\n      const {x, y} = at(point);\n      return {x: BOARD.x + x, y: BOARD.y + y};\n    }), color, width});\n    const name = seat => {\n      const chars = Array.from(state.players[seat]?.name ?? '');\n      return chars.length > 15 ? chars.slice(0, 14).join('') + '…' : chars.join('');\n    };\n    const onBoard = [0, 0];\n    view.board.forEach(value => { if (value) onBoard[value - 1]++; });\n    const turn = view.to_move;\n    const phase = view.capture ? 'morris_capture_phase' : view.hand[turn] ? 'phase_placing' : 'phase_moving';\n    let status = state.status === 'waiting_for_players' ? t('waiting_platform') : t('morris_turn', {name: name(turn)});\n    let detail = t(phase);\n    if (active) {\n      detail = t(view.capture ? 'morris_capture_now' : view.hand[turn] ? 'morris_place_now' :\n        origin === null ? 'morris_slide_now' : 'morris_move_prompt');\n    }\n    if (state.replay && !over) {\n      status = t('replay', {index: state.replay.index, total: state.replay.total});\n    }\n    if (over) {\n      status = view.draw ? t('board_draw') : view.winner === null ? t('board_finished') :\n        t('board_wins', {name: name(view.winner)});\n      const loser = 1 - view.winner;\n      detail = view.draw ? t('morris_limit') : view.winner === null ? '' :\n        t(view.hand[loser] === 0 && onBoard[loser] <= 2 ? 'morris_reduced' : 'morris_blocked');\n    }\n    label('status', status, 16, 11, 29);\n    label('detail', detail, 16, 48, 24, '#ecdebd');\n\n    for (let seat = 0; seat < 2; seat++) {\n      const x = 16 + seat * 270;\n      piece('seat_' + seat, seat ? 'swatch_black' : 'swatch_white', 'frame', {x: x + 13, y: 94});\n      label('seat_name_' + seat, name(seat), x + 35, 82, 22,\n        !over && seat === turn ? '#ffdb83' : '#f7f4e9');\n      label('seat_count_' + seat, t('morris_counts', {reserve: view.hand[seat], board: onBoard[seat]}),\n        x, 114, 21, '#d4e2d9');\n    }\n\n    BOARD.links.forEach((points, i) => path('line_' + i, points, '#9bb4a2', 4));\n    const last = view.last_move;\n    if (view.capture && last?.to !== undefined) {\n      BOARD.mills.forEach((line, i) => {\n        if (line.includes(last.to) && line.every(point => view.board[point] === turn + 1)) {\n          path('mill_' + i, line, '#ffdb83', 10);\n        }\n      });\n    }\n\n    view.board.forEach((value, point) => {\n      if (!value) piece('mark_' + point, 'mark', 'board', at(point));\n      if (value) piece('man_' + point, value === 1 ? 'first' : 'second', 'board', at(point),\n        t(value === 1 ? 'white_on_point' : 'black_on_point', {point: square(point)}));\n      if (point === last?.to || point === last?.from || point === last?.take) {\n        piece('last_' + point, last.take === point ? 'removed' : 'recent', 'board', at(point));\n      }\n      if (point === origin) piece('focus_' + point, 'selected', 'board', at(point));\n      if (sources.has(point)) addTarget('from_0_' + point, point, 'morris_from', 'movable');\n    });\n\n    let action;\n    for (const move of options) {\n      let id;\n      if (move.take !== undefined) {\n        id = 'take_' + move.take;\n        addTarget(id, move.take, 'morris_take', 'capture');\n      } else if (move.from === undefined) {\n        id = 'place_' + move.to;\n        addTarget(id, move.to, 'morris_place', 'destination');\n      } else if (move.from === origin) {\n        id = 'to_0_' + move.to;\n        addTarget(id, move.to, 'morris_to', 'destination');\n      }\n      if (id && tap === id) action = move;\n    }\n    if (origin !== null) scene.controls.push({id: 'release', kind: 'button', label: t('morris_clear')});\n    if (last) {\n      const recent = last.take !== undefined ? t('morris_removed', {point: square(last.take)}) :\n        last.from === undefined ? t('morris_placed', {point: square(last.to)}) :\n          t('morris_slid', {from: square(last.from), to: square(last.to)});\n      label('recent', recent, 16, 704, 22, '#d4e2d9');\n    }\n    return {scene, local_state: {key, origin: action ? null : origin}, ...(action ? {make_move: action} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const move = view?.last_move;\n    if (move?.from === undefined) return [];\n    return [{piece_id: 'man_' + move.to, duration_ms: 320,\n      path: [move.from, move.to].map(point => ({board: 'board', position: at(point)}))}];\n  },\n};\n",
+    "ui_code": "const BOARD = {\"points\": [[0, 0], [3, 0], [6, 0], [6, 3], [6, 6], [3, 6], [0, 6], [0, 3], [1, 1], [3, 1], [5, 1], [5, 3], [5, 5], [3, 5], [1, 5], [1, 3], [2, 2], [3, 2], [4, 2], [4, 3], [4, 4], [3, 4], [2, 4], [2, 3]], \"links\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 0], [0, 8], [1, 9], [2, 10], [3, 11], [4, 12], [5, 13], [6, 14], [7, 15], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14], [14, 15], [15, 8], [8, 16], [9, 17], [10, 18], [11, 19], [12, 20], [13, 21], [14, 22], [15, 23], [16, 17], [17, 18], [18, 19], [19, 20], [20, 21], [21, 22], [22, 23], [23, 16]], \"mills\": [[0, 1, 2], [2, 3, 4], [4, 5, 6], [6, 7, 0], [8, 9, 10], [10, 11, 12], [12, 13, 14], [14, 15, 8], [16, 17, 18], [18, 19, 20], [20, 21, 22], [22, 23, 16], [0, 8, 16], [1, 9, 17], [2, 10, 18], [3, 11, 19], [4, 12, 20], [5, 13, 21], [6, 14, 22], [7, 15, 23]], \"x\": 0, \"y\": 145, \"margin\": 38, \"unit\": 78};\nconst WORDS = {\"title\": \"Eleven Men's Morris\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"wins\": \"{name} wins!\", \"draw\": \"The game is a draw.\", \"over\": \"The match is over.\", \"spectating\": \"You are spectating.\", \"board_label\": \"Board\", \"white_player\": \"{name} · White\", \"black_player\": \"{name} · Black\", \"men_to_place\": \"Men to place — White {white} · Black {black}\", \"men_on_board\": \"Men on board — White {white} · Black {black}\", \"phase_placing\": \"Placing phase\", \"phase_moving\": \"Movement phase\", \"removal_due\": \"A mill was formed: a man must be removed\", \"moves_count\": \"Move {count}\", \"place_hint\": \"Choose an empty point for your man.\", \"select_piece\": \"Select one of your men.\", \"select_target\": \"Choose a highlighted point.\", \"capture_hint\": \"You formed a mill! Remove one of your opponent's men.\", \"empty_point\": \"Empty point {point}\", \"white_on_point\": \"White man on {point}\", \"black_on_point\": \"Black man on {point}\", \"place_on_point\": \"Place a man on {point}\", \"move_to_point\": \"Move to {point}\", \"remove_on_point\": \"Remove the man on {point}\", \"server_send_a_place_a_move_or_a_removal\": \"send a place a move or a removal\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"server_you_still_have_men_to_place\": \"you still have men to place\", \"server_you_have_no_men_left_to_place\": \"you have no men left to place\", \"server_you_must_first_remove_an_opponent_man\": \"you must first remove an opponent man\", \"server_no_removal_is_waiting\": \"no removal is waiting\", \"server_you_can_only_remove_an_opponent_man\": \"you can only remove an opponent man\", \"server_that_man_is_part_of_a_mill\": \"that man is part of a mill\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"morris_from\": \"Select the stone on {square}\", \"morris_to\": \"Move to {square}\", \"morris_place\": \"Place on {square}\", \"morris_take\": \"Capture the stone on {square}\", \"morris_take_prompt\": \"Choose a highlighted opposing stone to capture\", \"morris_move_prompt\": \"Choose a highlighted destination\", \"morris_clear\": \"Clear selection\", \"morris_reserve\": \"{name} · {n} in reserve\", \"morris_free\": \"Make a move that frees your opponent\", \"morris_turn\": \"Turn · {name}\", \"morris_counts\": \"{reserve} to place · {board} on board\", \"morris_capture_phase\": \"Mill formed · capture pending\", \"morris_capture_now\": \"Mill! Capture a marked piece\", \"morris_place_now\": \"Place on a marked point\", \"morris_slide_now\": \"Select a highlighted piece\", \"morris_reduced\": \"Opponent down to two pieces\", \"morris_blocked\": \"Opponent has no legal move\", \"morris_limit\": \"400-move limit reached\", \"morris_removed\": \"Captured at {point}\", \"morris_placed\": \"Placed at {point}\", \"morris_slid\": \"Slid from {from} to {to}\"};\n\nfunction at(point) {\n  const [x, y] = BOARD.points[point];\n  return {x: BOARD.margin + x * BOARD.unit, y: BOARD.margin + y * BOARD.unit};\n}\n\nfunction square(point) {\n  const [x, y] = BOARD.points[point];\n  return String.fromCharCode(65 + x) + (7 - y);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    if (!view) return {scene: {pieces: [], labels: []}};\n    const words = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(args[arg] ?? ''));\n    const over = state.status === 'over' || view.winner !== null || view.draw;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.to_move;\n    const options = active ? view.options : [];\n    const sources = new Set(options.filter(move => move.from !== undefined).map(move => move.from));\n    const key = (state.move_count ?? view.moves) + ':' + view.to_move;\n    let origin = previous?.key === key && sources.has(previous.origin) ? previous.origin : null;\n    const tap = event?.type === 'tap' ? event.id : null;\n    const sourceMatch = tap && /^from_0_(\\d+)$/.exec(tap);\n    if (sourceMatch && sources.has(Number(sourceMatch[1]))) {\n      const point = Number(sourceMatch[1]);\n      origin = origin === point ? null : point;\n    }\n    if (tap === 'release') origin = null;\n\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const label = (id, text, x, y, font_size, color = '#f7f4e9') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, board, position, aria_label) =>\n      scene.pieces.push({id, type, board, position, actions: [], ...(aria_label ? {aria_label} : {})});\n    const addTarget = (id, point, prompt, asset) =>\n      scene.targets.push({id, board: 'board', position: at(point), asset,\n        aria_label: t(prompt, {square: square(point)}),\n        hit_area: {x: -37, y: -37, width: 74, height: 74}});\n    const path = (id, points, color, width) => scene.paths.push({id, points: points.map(point => {\n      const {x, y} = at(point);\n      return {x: BOARD.x + x, y: BOARD.y + y};\n    }), color, width});\n    const name = seat => {\n      const chars = Array.from(state.players[seat]?.name ?? '');\n      return chars.length > 15 ? chars.slice(0, 14).join('') + '…' : chars.join('');\n    };\n    const onBoard = [0, 0];\n    view.board.forEach(value => { if (value) onBoard[value - 1]++; });\n    const turn = view.to_move;\n    const phase = view.capture ? 'morris_capture_phase' : view.hand[turn] ? 'phase_placing' : 'phase_moving';\n    let status = state.status === 'waiting_for_players' ? t('waiting_platform') : t('morris_turn', {name: name(turn)});\n    let detail = t(phase);\n    if (active) {\n      detail = t(view.capture ? 'morris_capture_now' : view.hand[turn] ? 'morris_place_now' :\n        origin === null ? 'morris_slide_now' : 'morris_move_prompt');\n    }\n    if (state.replay && !over) {\n      status = t('replay', {index: state.replay.index, total: state.replay.total});\n    }\n    if (over) {\n      status = view.draw ? t('board_draw') : view.winner === null ? t('board_finished') :\n        t('board_wins', {name: name(view.winner)});\n      const loser = 1 - view.winner;\n      detail = view.draw ? t('morris_limit') : view.winner === null ? '' :\n        t(view.hand[loser] === 0 && onBoard[loser] <= 2 ? 'morris_reduced' : 'morris_blocked');\n    }\n    label('status', status, 16, 11, 29);\n    label('detail', detail, 16, 48, 24, '#ecdebd');\n\n    for (let seat = 0; seat < 2; seat++) {\n      const x = 16 + seat * 270;\n      piece('seat_' + seat, seat ? 'swatch_black' : 'swatch_white', 'frame', {x: x + 13, y: 94});\n      label('seat_name_' + seat, name(seat), x + 35, 82, 22,\n        !over && seat === turn ? '#ffdb83' : '#f7f4e9');\n      label('seat_count_' + seat, t('morris_counts', {reserve: view.hand[seat], board: onBoard[seat]}),\n        x, 114, 21, '#d4e2d9');\n    }\n\n    BOARD.links.forEach((points, i) => path('line_' + i, points, '#9bb4a2', 4));\n    const last = view.last_move;\n    if (view.capture && last?.to !== undefined) {\n      BOARD.mills.forEach((line, i) => {\n        if (line.includes(last.to) && line.every(point => view.board[point] === turn + 1)) {\n          path('mill_' + i, line, '#ffdb83', 10);\n        }\n      });\n    }\n\n    view.board.forEach((value, point) => {\n      if (!value) piece('mark_' + point, 'mark', 'board', at(point));\n      if (value) piece('man_' + point, value === 1 ? 'first' : 'second', 'board', at(point),\n        t(value === 1 ? 'white_on_point' : 'black_on_point', {point: square(point)}));\n      if (point === last?.to || point === last?.from || point === last?.take) {\n        piece('last_' + point, last.take === point ? 'removed' : 'recent', 'board', at(point));\n      }\n      if (point === origin) piece('focus_' + point, 'selected', 'board', at(point));\n      if (sources.has(point)) addTarget('from_0_' + point, point, 'morris_from', 'movable');\n    });\n\n    let action;\n    for (const move of options) {\n      let id;\n      if (move.take !== undefined) {\n        id = 'take_' + move.take;\n        addTarget(id, move.take, 'morris_take', 'capture');\n      } else if (move.from === undefined) {\n        id = 'place_' + move.to;\n        addTarget(id, move.to, 'morris_place', 'destination');\n      } else if (move.from === origin) {\n        id = 'to_0_' + move.to;\n        addTarget(id, move.to, 'morris_to', 'destination');\n      }\n      if (id && tap === id) action = move;\n    }\n    if (origin !== null) scene.controls.push({id: 'release', kind: 'button', label: t('morris_clear')});\n    if (last) {\n      const recent = last.take !== undefined ? t('morris_removed', {point: square(last.take)}) :\n        last.from === undefined ? t('morris_placed', {point: square(last.to)}) :\n          t('morris_slid', {from: square(last.from), to: square(last.to)});\n      label('recent', recent, 16, 704, 22, '#d4e2d9');\n    }\n    return {scene, local_state: {key, origin: action ? null : origin}, ...(action ? {make_move: action} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const move = view?.last_move;\n    if (move?.from === undefined) return [];\n    return [{piece_id: 'man_' + move.to, duration_ms: 320,\n      path: [move.from, move.to].map(point => ({board: 'board', position: at(point)}))}];\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const EMPTY=0;const MEN_PER_PLAYER=11,MOVE_CAP=400;const PIECE=[1,2];const ADJ=(()=>{const adj=[];for(let p=0;p<24;p++){const ring=Math.floor(p/8),k=p%8;const list=[ring*8+(k+1)%8,ring*8+(k+7)%8];for(const r2 of[ring-1,ring+1]){if(r2>=0&&r2<=2)list.push(r2*8+k)}list.sort((a,b)=>a-b);adj.push(list)}return adj})();const MILLS=(()=>{const lines=[];for(let r=0;r<3;r++){for(const k of[0,2,4,6]){lines.push([r*8+k,r*8+(k+1)%8,r*8+(k+2)%8])}}for(let k=0;k<8;k++)lines.push([k,8+k,16+k]);return lines})();function cloneState(state){return{board:state.board.slice(),hand:state.hand.slice(),capture:state.capture,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves}}function countPieces(state,seat){let n=0;for(const v of state.board)if(v===PIECE[seat])n++;return n}function formsMillAt(state,point){const piece=state.board[point];if(piece===EMPTY)return false;for(const line of MILLS){if(line[0]!==point&&line[1]!==point&&line[2]!==point)continue;if(state.board[line[0]]===piece&&state.board[line[1]]===piece&&state.board[line[2]]===piece)return true}return false}function inMill(state,point){return formsMillAt(state,point)}function removablePieces(state,seat){const opp=1-seat;const all=[];for(let p=0;p<24;p++)if(state.board[p]===PIECE[opp])all.push(p);const free=all.filter(p=>!inMill(state,p));return free.length>0?free:all}function legalMoves(state,seat){const moves=[];if(state.capture&&seat===state.to_move){for(const p of removablePieces(state,seat))moves.push({take:p});return moves}if(state.hand[seat]>0){for(let p=0;p<24;p++){if(state.board[p]===EMPTY)moves.push({to:p})}return moves}for(let from=0;from<24;from++){if(state.board[from]!==PIECE[seat])continue;for(const to of ADJ[from]){if(state.board[to]===EMPTY)moves.push({from,to})}}return moves}function passTurn(next,moverSeat,wasRemoval){const opp=1-moverSeat;next.to_move=opp;if(wasRemoval&&next.hand[opp]===0&&countPieces(next,opp)<=2){next.winner=moverSeat;return next}if(legalMoves(next,opp).length===0){next.winner=moverSeat;return next}if(next.moves>=MOVE_CAP){next.draw=true;return next}return next}function applyUnchecked(state,seat,move){const next=cloneState(state);next.moves+=1;next.last_move={...move};if(move.take!==void 0){next.board[move.take]=EMPTY;next.capture=false;return passTurn(next,seat,true)}let dest;if(move.from===void 0){next.board[move.to]=PIECE[seat];next.hand[seat]-=1;dest=move.to}else{next.board[move.from]=EMPTY;next.board[move.to]=PIECE[seat];dest=move.to}if(next.moves<MOVE_CAP&&formsMillAt(next,dest)&&removablePieces(next,seat).length>0){next.capture=true;next.to_move=seat;return next}return passTurn(next,seat,false)}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}function isPoint(value){return typeof value===\"number\"&&Number.isInteger(value)&&value>=0&&value<=23}function openTwos(state,seat){let n=0;for(const line of MILLS){let mine=0,empty=0;for(const p of line){if(state.board[p]===PIECE[seat])mine++;else if(state.board[p]===EMPTY)empty++}if(mine===2&&empty===1)n++}return n}const game={viewFor(state,playerId,ctx){return{board:state.board.slice(),hand:state.hand.slice(),capture:state.capture,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves,...state.last_move?{last_move:state.last_move}:{}}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}{const projection=game.viewFor;game.viewFor=function(state,id,ctx){const view=projection.call(this,state,id,ctx);const seat=state.to_move;const active=state.winner==null&&!state.draw&&state.phase!==\"over\"&&id===ctx.players[seat]?.id;return{...view,options:active?legalMoves(state,seat):[]}}}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "assets": {
       "destination": {
         "media_type": "image/svg+xml",

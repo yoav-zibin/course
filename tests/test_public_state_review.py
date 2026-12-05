@@ -8,12 +8,13 @@ import pytest
 from game_platform.tools import publish_public_state_flags as publisher
 from game_platform.agent_import import GameImport
 from game_platform.game_logic import GameLogic
+from game_platform.public_game_state import uses_public_rules_state
 
 ROOT = Path(__file__).resolve().parents[1]
 HIDDEN_FIXTURES = {"battleship", "catan", "crazy_eights", "go_fish", "quartets", "guess_who",
                    "hearts", "memory", "spades", "thirty_one", "pedro",
-                   "big_two", "last_floe", "court_piece",
-                   "blokus", "dos", "catch_the_ten", "mille_bornes",
+                   "big_two", "court_piece",
+                   "dos", "catch_the_ten", "mille_bornes",
                    "sergeant_major", "mau_mau", "conquian", "snap", "slapjack",
                    "whist", "scopa", "cartographers",
                    "lanterntrails", "crownfields", "walledmeadows", "codenames", "love_letter",
@@ -26,7 +27,7 @@ HIDDEN_FIXTURES.update({
     "auction_whist", "bid_euchre", "bourre", "oh_hell", "pinochle", "rams",
     "mariage", "one_thousand_one", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine",
     "brandeln", "forty_five", "rook", "swedish_whist",
-    "maharajah_and_the_sepoys", "seirawan_chess",
+
     "carrot_dash",
     "cuarenta", "escoba",
     "basra", "tablanet",
@@ -40,7 +41,7 @@ HIDDEN_FIXTURES.update({
     "old_maid_blind_draw", "war_flip_duel",
     "coloretto", "for_sale", "high_society", "medici", "modern_art_open_auction", "no_thanks",
     "black_box", "enchanted_forest", "ghost", "kims_game",
-    "careers", "clue_jr", "mall_madness", "mystery_date",
+    "clue_jr", "mall_madness", "mystery_date",
     "diamant", "set_game", "six_card_golf_duel",
     "comet", "keltis", "pit", "qin",
     "acquire", "biblios", "modern_art_painting_auction", "ra",
@@ -55,14 +56,14 @@ HIDDEN_FIXTURES.update({
     "balloon_cup", "dead_mans_draw", "hanamikoji", "sea_salt_and_paper",
     "pai_gow", "tapp_tarock",
     "blackjack_table", "brazilian_truco",
-    "rithmomachy",
+
     "laser_reflection", "orapa_mine",
     "cinch", "lost_cities", "lost_cities_single_round",
     "casino", "go_stop", "koi_koi",
     "baker_street", "cluedo", "fury_of_dracula", "micromacro", "mystery_of_the_abbey",
     "heroquest", "laurel_chariots", "niagara", "smugglers_tide",
     "buraco", "indian_rummy", "tong_its",
-    "age_of_steam", "brass_lancashire", "frontier_rails", "pandemic_legacy",
+    "brass_lancashire", "frontier_rails", "pandemic_legacy",
     "princes_of_florence", "through_the_ages",
     "back_to_the_future_back_in_time", "burgle_bros", "commands_and_colors_ancients", "domaine",
     "fresco", "lewis_and_clark", "wallenstein",
@@ -71,51 +72,51 @@ HIDDEN_FIXTURES.update({
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard",
     "cheat_bs", "cheat_duel", "monopoly_deal", "sleeping_queens", "unstable_unicorns",
-    "anagrams", "categories_two_player", "geography",
+    "anagrams",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
-    "dala", "eleven_mens_morris", "lasker_morris", "shax",
-    "1000_blank_white_cards", "1989_dawn_of_freedom", "a_house_divided", "agram",
-    "aluette", "anti_monopoly", "asara", "auf_achse", "bagels", "barbut",
-    "barrel_of_monkeys", "bashni", "battle_cry", "battle_dice", "bau_cua",
+
+    "1000_blank_white_cards", "agram",
+    "aluette", "bagels", "barbut",
+    "bau_cua",
     "bavarian_tarock", "beetle", "bester_bube", "bete", "black_maria",
-    "black_orchestra", "blitzkrieg", "blue_moon_city", "boston",
-    "bottom_of_the_9th", "brisca", "brusquembille", "buckaroo",
+    "boston",
+    "brisca", "brusquembille", "buckaroo",
     "bulls_and_cows_duel", "bulls_and_cows_letters", "calabresella", "chicago",
-    "chicken_cha_cha_cha", "cho_han", "choboichi", "chuck_a_luck", "circular_chess",
-    "coinche", "conflict_of_heroes", "cosmic_wimpout",
-    "couch_of_power", "crocodile_dentist", "crown_and_anchor", "cucumber", "dameo",
-    "dark_souls_the_board_game", "demon_dice", "dialect", "diceland",
-    "dinosaur_island", "doom_the_board_game", "doppelkopf", "dordle", "dragon_dice",
-    "dream_home", "dreidel", "dreierles", "dreiertarock", "embassy_chess",
-    "fall_of_magic", "falling_sky", "fiasco",
-    "fire_in_the_lake", "fireball_island", "firefly_the_game", "five_hundred",
-    "for_the_queen", "friedrich", "funfzehnern", "gator_golf",
+    "cho_han", "chuck_a_luck",
+    "coinche", "cosmic_wimpout",
+    "crocodile_dentist", "crown_and_anchor", "cucumber",
+    "dialect",
+    "doppelkopf", "dordle",
+    "dreidel", "dreierles", "dreiertarock",
+
+    "five_hundred",
+    "for_the_queen", "funfzehnern",
     "general_knowledge_trivia", "geography_trivia", "german_whist",
-    "gift_trap", "glen_more", "grand_bulls_and_cows", "halma", "hazard",
-    "here_comes_an_old_soldier_from_botany_bay", "here_i_stand", "heroscape",
-    "hexagonal_chess", "history_trivia", "how_to_host_a_murder", "hunt_the_thimble",
-    "i_packed_my_bag", "imhotep", "incan_gold", "jass", "jenga", "jotto",
-    "jungle_speed", "karnoffel", "keno", "kerplunk", "kingsburg", "kitsune_bakuchi",
-    "klaberjass", "knockout_whist", "knuffeln", "kriegspiel", "libertalia",
-    "loaded_questions", "loopin_louie", "macao", "manhattan",
-    "marbles", "mastermind_duel", "masterpiece", "mensch_argere_dich_nicht",
+    "gift_trap", "grand_bulls_and_cows", "hazard",
+    "here_comes_an_old_soldier_from_botany_bay",
+    "history_trivia", "how_to_host_a_murder", "hunt_the_thimble",
+    "i_packed_my_bag", "incan_gold", "jass", "jenga", "jotto",
+    "jungle_speed", "karnoffel", "keno", "kerplunk", "kitsune_bakuchi",
+    "klaberjass", "knockout_whist", "knuffeln", "kriegspiel",
+    "loaded_questions", "macao",
+    "mastermind_duel", "masterpiece",
     "mexico", "microscope", "mini_bulls_and_cows", "mini_mastermind",
-    "movie_trivia", "omega_chess", "once_upon_a_time",
-    "pass_the_parcel", "pass_the_pigs", "perfection", "pick_up_sticks",
-    "pin_the_tail_on_the_donkey", "pirates_cove", "poker_dice", "polignac",
+    "movie_trivia", "once_upon_a_time",
+    "pass_the_parcel", "pass_the_pigs", "perfection",
+    "pin_the_tail_on_the_donkey", "poker_dice", "polignac",
     "pop_up_pirate", "preference", "psychiatrist", "quadrille",
-    "quartermaster_general", "ramsch", "relative_insanity", "reversis",
-    "ristikontra", "russian_railroads", "san_marco", "schafkopf", "science_trivia",
-    "scissors", "scruples", "sedma", "seven_wonders_cities", "shogun", "sic_bo", "soccer_city",
-    "space_alert", "squeak_piggy_squeak", "sueca",
-    "super_mastermind", "take_it_easy", "tarneeb",
-    "the_extraordinary_adventures_of_baron_munchausen", "the_farmer_in_the_dell",
-    "the_magic_labyrinth", "the_quiet_year",
-    "three_check_chess", "tikal", "torres", "ultimate_mastermind", "utter_nonsense",
-    "vinci", "vint", "washingtons_war", "waterloo", "white_elephant_gift_exchange",
+    "ramsch", "relative_insanity", "reversis",
+    "ristikontra", "san_marco", "schafkopf", "science_trivia",
+    "scissors", "scruples", "sedma", "seven_wonders_cities", "sic_bo",
+    "squeak_piggy_squeak", "sueca",
+    "super_mastermind", "tarneeb",
+    "the_extraordinary_adventures_of_baron_munchausen",
+    "the_magic_labyrinth",
+    "ultimate_mastermind", "utter_nonsense",
+    "vint", "white_elephant_gift_exchange",
     "wink_murder", "word_chain", "wordle", "would_you_rather",
-    "xcom_the_board_game", "zwikken",
+    "zwikken",
     # The market reserve and tile racks carry private state.
     "junction_words", "spectrum_ladder",
     # Original mobile replacements serve a player-specific view.
@@ -124,6 +125,7 @@ HIDDEN_FIXTURES.update({
     "lantern_labyrinth", "relay_nine", "signal_lexicon", "straight_face_studio",
     "thread_and_tale", "trouble_ledger",
     # These games expose a player's hand or reserve only in that player's view.
+    "trivial_pursuit",
     "auction_bridge", "bauernskat", "cego", "clabber", "dominion_cornucopia",
     "ganjifa", "madiao", "minchiate", "tarokk", "tien_gow",
 })
@@ -137,6 +139,15 @@ def test_every_declarative_fixture_explicitly_classifies_its_gameplay_state():
     assert HIDDEN_FIXTURES <= packages.keys()
     for kind, package in packages.items():
         assert package["all_state_public"] is (kind not in HIDDEN_FIXTURES), kind
+        assert uses_public_rules_state(package["all_state_public"], package["server_code"]) is (kind not in HIDDEN_FIXTURES), kind
+        if package["all_state_public"]:
+            contract = package["unit_tests"]
+            assert contract["view_schema"] == contract["state_schema"], kind
+            for case in contract["cases"]:
+                assert case["view_of_mover"] == case["view_of_other"] == case["state"], (kind, case["name"])
+                if "expected_state" in case:
+                    assert case["expected_view_of_mover"] == case["expected_view_of_other"] == case["expected_state"], (kind, case["name"])
+
     bundled = json.loads((ROOT / "frontends/portal/src/core/bundled-tictactoe.json").read_text())
     native = json.loads((ROOT / "tests/fixtures/declarative/connect4-native-package.json").read_text())
     assert bundled["all_state_public"] is True
@@ -154,7 +165,7 @@ def test_public_hex_games_expose_the_complete_rules_state_to_every_viewer(kind):
         state, ctx = case["state"], case["ctx"]
         for viewer in [None, *[player["id"] for player in ctx["players"]]]:
             view = logic.call("viewFor", state, viewer, ctx=ctx, seed=case["ctx"]["seed"])
-            assert {key: view[key] for key in state} == state, (kind, case["name"], viewer)
+            assert view == state, (kind, case["name"], viewer)
 
 
 def row_and_current(public=True):

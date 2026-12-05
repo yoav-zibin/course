@@ -140,8 +140,7 @@
         "captured",
         "winner",
         "over",
-        "to_move",
-        "actions"
+        "to_move"
       ],
       "additionalProperties": false,
       "properties": {
@@ -185,23 +184,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 1
-        },
-        "actions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "pit"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "pit": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 11
-              }
-            }
-          }
         },
         "last_move": {
           "type": "object",
@@ -342,27 +324,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 1
-            },
-            {
-              "pit": 2
-            },
-            {
-              "pit": 3
-            },
-            {
-              "pit": 4
-            },
-            {
-              "pit": 5
-            }
-          ]
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -389,8 +351,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -461,8 +422,7 @@
             "captured": 2,
             "opposite": 9,
             "relay_stopped": false
-          },
-          "actions": []
+          }
         },
         "expected_view_of_other": {
           "pits": [
@@ -496,21 +456,7 @@
             "captured": 2,
             "opposite": 9,
             "relay_stopped": false
-          },
-          "actions": [
-            {
-              "pit": 6
-            },
-            {
-              "pit": 7
-            },
-            {
-              "pit": 10
-            },
-            {
-              "pit": 11
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -613,15 +559,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 2
-            }
-          ]
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -648,8 +586,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -720,8 +657,7 @@
             "captured": 0,
             "opposite": null,
             "relay_stopped": false
-          },
-          "actions": []
+          }
         },
         "expected_view_of_other": {
           "pits": [
@@ -755,18 +691,7 @@
             "captured": 0,
             "opposite": null,
             "relay_stopped": false
-          },
-          "actions": [
-            {
-              "pit": 7
-            },
-            {
-              "pit": 8
-            },
-            {
-              "pit": 9
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -869,15 +794,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 5
-            }
-          ]
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -904,8 +821,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -976,8 +892,7 @@
             "captured": 3,
             "opposite": 10,
             "relay_stopped": false
-          },
-          "actions": []
+          }
         },
         "expected_view_of_other": {
           "pits": [
@@ -1011,15 +926,7 @@
             "captured": 3,
             "opposite": 10,
             "relay_stopped": false
-          },
-          "actions": [
-            {
-              "pit": 7
-            },
-            {
-              "pit": 11
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -1122,12 +1029,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 5
-            }
-          ]
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -1154,8 +1056,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -1227,8 +1128,7 @@
             "captured": 0,
             "opposite": null,
             "relay_stopped": false
-          },
-          "actions": []
+          }
         },
         "expected_view_of_other": {
           "pits": [
@@ -1262,8 +1162,7 @@
             "captured": 0,
             "opposite": null,
             "relay_stopped": false
-          },
-          "actions": []
+          }
         },
         "images": [
           {
@@ -1372,12 +1271,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 5
-            }
-          ]
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -1404,8 +1298,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -1478,8 +1371,7 @@
             "captured": 0,
             "opposite": null,
             "relay_stopped": false
-          },
-          "actions": []
+          }
         },
         "expected_view_of_other": {
           "pits": [
@@ -1513,8 +1405,7 @@
             "captured": 0,
             "opposite": null,
             "relay_stopped": false
-          },
-          "actions": []
+          }
         },
         "images": [
           {
@@ -1620,24 +1511,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 1
-            },
-            {
-              "pit": 2
-            },
-            {
-              "pit": 3
-            },
-            {
-              "pit": 4
-            }
-          ]
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -1664,8 +1538,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -1726,24 +1599,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 1
-            },
-            {
-              "pit": 2
-            },
-            {
-              "pit": 3
-            },
-            {
-              "pit": 4
-            }
-          ]
+          "to_move": 0
         },
         "expected_view_of_other": {
           "pits": [
@@ -1770,8 +1626,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "images": [
           {
@@ -1874,24 +1729,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 1
-            },
-            {
-              "pit": 2
-            },
-            {
-              "pit": 3
-            },
-            {
-              "pit": 4
-            }
-          ]
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -1918,8 +1756,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -1980,24 +1817,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 1
-            },
-            {
-              "pit": 2
-            },
-            {
-              "pit": 3
-            },
-            {
-              "pit": 4
-            }
-          ]
+          "to_move": 0
         },
         "expected_view_of_other": {
           "pits": [
@@ -2024,8 +1844,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "images": [
           {
@@ -2128,8 +1947,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "view_of_other": {
           "pits": [
@@ -2156,27 +1974,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 1
-            },
-            {
-              "pit": 2
-            },
-            {
-              "pit": 3
-            },
-            {
-              "pit": 4
-            },
-            {
-              "pit": 5
-            }
-          ]
+          "to_move": 0
         },
         "expected_state": {
           "pits": [
@@ -2237,8 +2035,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": []
+          "to_move": 0
         },
         "expected_view_of_other": {
           "pits": [
@@ -2265,27 +2062,7 @@
           ],
           "winner": null,
           "over": false,
-          "to_move": 0,
-          "actions": [
-            {
-              "pit": 0
-            },
-            {
-              "pit": 1
-            },
-            {
-              "pit": 2
-            },
-            {
-              "pit": 3
-            },
-            {
-              "pit": 4
-            },
-            {
-              "pit": 5
-            }
-          ]
+          "to_move": 0
         },
         "images": [
           {
@@ -2308,7 +2085,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Endodoi server code (v2 Game API).\n// Endodoi (also En Dodoi) after the Wikipedia article \"Endodoi\": a\n// two-player mancala played by the Maasai of Kenya and Tanzania.\n//   * Board: two rows of holes; the number per row varies in tradition\n//     (6, 8, 10 and 12 are documented; 12 is common). This package fixes\n//     a documented compact setup: two rows of 6 holes, 4 seeds in every\n//     hole, 48 seeds in total. There are no stores: captured seeds are\n//     taken off the board and counted for the capturer.\n//   * On a turn, a player scoops all the seeds from one of their own\n//     holes and relay-sows them counterclockwise (here: forward around\n//     the 12-hole ring), one seed per following hole, into BOTH rows.\n//   * Relay (multilap): if the last seed lands in a hole that already\n//     holds seeds, the player scoops that hole up and keeps sowing from\n//     there, inside the same move.\n//   * If the last seed lands in an empty hole on the player's own side,\n//     the player captures that seed together with every seed in the\n//     hole directly opposite, off the board; the turn then ends.\n//   * If the last seed lands in an empty hole on the opponent's side,\n//     the seed stays there and the turn simply ends. There is no extra\n//     turn in Endodoi.\n//   * The game ends when a player has no seeds left in their holes\n//     (cannot move): the opponent captures all the seeds still on the\n//     board. The player who captured the most seeds wins; 24-24 is a\n//     draw.\n// Fixed variant (documented everywhere in this package): ONE game on a\n// 2x6 board with 4 seeds per hole, alternating turns, seat 0 first.\n// Wikipedia leaves the board size and the seed count open (3-6 per\n// hole), so one concrete setup had to be fixed; 2x6 with 4 seeds is\n// the setup listed for En Dodoi in the traditional-mancala listings\n// Wikipedia's article family draws on. A portal match settles by pot:\n// the winner, if human, takes the pot; if the winner is a computer,\n// the only human gets the pot back; a draw splits the pot.\n//\n// Board layout (ring order): seat 0 holes 0..5, then seat 1 holes\n// 0..5, as a flat ring of 12 slots (ring 0..5 = seat 0, ring 6..11 =\n// seat 1). The rows run in opposite directions, so pit r faces\n// pit RING_SIZE - 1 - r in the other row.\n// A move is {\"pit\": 0..11}: the absolute hole index, 0..5 for seat\n// 0's holes and 6..11 for seat 1's holes. The opening position is\n// fixed (4 seeds per hole), so newMatch never calls ctx.random().\n\nconst PITS_PER_SIDE = 6;\nconst SEEDS_PER_PIT = 4;\nconst RING_SIZE = 12;\nconst TOTAL_SEEDS = 2 * PITS_PER_SIDE * SEEDS_PER_PIT;\n\nfunction ringOfPit(seat, pit) {\n  return seat === 0 ? pit : 6 + pit;\n}\nfunction isOwnRing(ring, seat) {\n  return seat === 0 ? ring < 6 : ring >= 6;\n}\nfunction toRing(pits) {\n  const ring = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[0][i]);\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[1][i]);\n  return ring;\n}\nfunction fromRing(ring) {\n  return [ring.slice(0, 6), ring.slice(6, 12)];\n}\nfunction copyState(state) {\n  return {\n    pits: [state.pits[0].slice(), state.pits[1].slice()],\n    captured: [state.captured[0], state.captured[1]],\n    winner: state.winner,\n    over: state.over,\n    to_move: state.to_move,\n  };\n}\nfunction totalSeeds(state) {\n  let n = state.captured[0] + state.captured[1];\n  for (let s = 0; s < 2; s++) for (let i = 0; i < PITS_PER_SIDE; i++) n += state.pits[s][i];\n  return n;\n}\n// The holes a seat may legally sow from, as absolute pit indices.\nfunction legalPits(state, seat) {\n  const out = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) {\n    if (state.pits[seat][i] > 0) out.push(seat === 0 ? i : 6 + i);\n  }\n  return out;\n}\n// Resolve one sowing (including relay laps) on a copy of the state.\n// Also returns the final pit and whether the relay safeguard fired.\n// The caller owns the end-of-game check and the turn that follows.\n// Relay cycles: in rare positions the relay sowing is provably\n// infinite — the same ring, with the last seed on the same hole,\n// recurs, and the deterministic sowing would repeat forever. When\n// that exact position recurs, the pile is instead sown out plainly\n// (one seed per following hole, no further relay and no capture) and\n// the move ends; every seed is conserved. A generous drop budget is\n// kept as a backstop and finishes the same plain way.\nfunction resolveSow(state, seat, absPit) {\n  const next = copyState(state);\n  const ring = toRing(next.pits);\n  let pos = ringOfPit(seat, absPit < 6 ? absPit : absPit - 6);\n  let carry = ring[pos];\n  ring[pos] = 0;\n  let captured = 0;\n  let opposite = null;\n  let relayStopped = false;\n  let drops = 0;\n  const seen = new Set();\n  while (carry > 0) {\n    pos = (pos + 1) % RING_SIZE;\n    ring[pos] += 1;\n    carry -= 1;\n    drops += 1;\n    if (carry > 0) continue;\n    // A sowing lap has ended at pos.\n    if (ring[pos] === 1) {\n      // The hole was empty before this seed landed.\n      if (isOwnRing(pos, seat)) {\n        const opp = RING_SIZE - 1 - pos;\n        captured = ring[opp] + 1;\n        if (ring[opp] > 0) opposite = opp;\n        ring[opp] = 0;\n        ring[pos] = 0;\n        next.captured[seat] += captured;\n      }\n      // An empty hole on the opponent's side: the seed stays.\n    } else {\n      // Landed in an occupied hole: scoop it up and keep sowing,\n      // unless this exact relay position already occurred in this\n      // move (a proven infinite cycle) or the budget is exhausted.\n      const sig = ring.join(\",\") + \"@\" + pos;\n      if (seen.has(sig) || drops > 100000) {\n        relayStopped = true;\n        carry = ring[pos];\n        ring[pos] = 0;\n        while (carry > 0) {\n          pos = (pos + 1) % RING_SIZE;\n          ring[pos] += 1;\n          carry -= 1;\n        }\n      } else {\n        seen.add(sig);\n        carry = ring[pos];\n        ring[pos] = 0;\n        continue;\n      }\n    }\n    break;\n  }\n  next.pits = fromRing(ring);\n  return { state: next, captured, landing: pos, opposite, relayStopped };\n}\n// End-of-game check. When a side is empty, the other player captures\n// every seed still on the board and the game ends. Returns true when\n// the game ended.\nfunction endCheck(next) {\n  const empty0 = next.pits[0].every(function (c) { return c === 0; });\n  const empty1 = next.pits[1].every(function (c) { return c === 0; });\n  if (!empty0 && !empty1) return false;\n  if (!empty0 || !empty1) {\n    // The player whose side still holds seeds captures what is left;\n    // those seeds sit on their own side.\n    const taker = empty0 ? 1 : 0;\n    let rem = 0;\n    for (let i = 0; i < PITS_PER_SIDE; i++) { rem += next.pits[taker][i]; next.pits[taker][i] = 0; }\n    next.captured[taker] += rem;\n  }\n  next.over = true;\n  next.winner = next.captured[0] > next.captured[1] ? 0\n    : next.captured[1] > next.captured[0] ? 1 : -1;\n  return true;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.winner === -1) {\n    const share = Math.floor(ctx.pot / humans.length);\n    const payouts = {};\n    humans.forEach(function (p, i) {\n      payouts[p.id] = share + (i === 0 ? ctx.pot - share * humans.length : 0);\n    });\n    return payouts;\n  }\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pits = [];\n    for (let s = 0; s < 2; s++) {\n      const row = [];\n      for (let i = 0; i < PITS_PER_SIDE; i++) row.push(SEEDS_PER_PIT);\n      pits.push(row);\n    }\n    const state = {\n      pits: pits,\n      captured: [0, 0],\n      winner: null,\n      over: false,\n      to_move: 0,\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    if (state.over) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (Object.keys(move).length !== 1 || !Number.isInteger(move.pit) || move.pit < 0 || move.pit > 11) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    const owner = move.pit < 6 ? 0 : 1;\n    if (owner !== seat) {\n      throw new InvalidMove(\"that pit is not yours\");\n    }\n    const pitIndex = move.pit < 6 ? move.pit : move.pit - 6;\n    if (state.pits[seat][pitIndex] === 0) {\n      throw new InvalidMove(\"that pit is empty\");\n    }\n    const resolved = resolveSow(state, seat, move.pit);\n    const next = resolved.state;\n    next.last_move = {\n      from: move.pit, to: resolved.landing, captured: resolved.captured,\n      opposite: resolved.opposite, relay_stopped: resolved.relayStopped,\n    };\n    if (endCheck(next)) {\n      next.to_move = seat;\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    next.to_move = 1 - seat;\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    let best = options[0];\n    let bestScore = -1;\n    for (const pit of options) {\n      const resolved = resolveSow(state, seat, pit);\n      // Capturing is the whole game; then prefer keeping seeds in play\n      // on the computer's own side and starving the opponent's side.\n      let score = resolved.captured * 100;\n      score += resolved.state.pits[seat].reduce(function (a, b) { return a + b; }, 0) / 100;\n      score -= resolved.state.pits[1 - seat].reduce(function (a, b) { return a + b; }, 0) / 1000;\n      if (score > bestScore) { bestScore = score; best = pit; }\n    }\n    return { pit: best };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    return { pit: options[Math.floor(ctx.random() * options.length)] };\n  },\n\n  viewFor(state, playerId, ctx) {\n    // Endodoi has no hidden information: every viewer sees the board.\n    return {\n      pits: [state.pits[0].slice(), state.pits[1].slice()],\n      captured: [state.captured[0], state.captured[1]],\n      winner: state.winner,\n      over: state.over,\n      to_move: state.to_move,\n      ...(state.last_move ? {last_move: state.last_move} : {}),\n    };\n  },\n};\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.over && seat === state.to_move;\n    return {...view, actions: active ? legalPits(state, seat).map(pit => ({pit})) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Endodoi server code (v2 Game API).\n// Endodoi (also En Dodoi) after the Wikipedia article \"Endodoi\": a\n// two-player mancala played by the Maasai of Kenya and Tanzania.\n//   * Board: two rows of holes; the number per row varies in tradition\n//     (6, 8, 10 and 12 are documented; 12 is common). This package fixes\n//     a documented compact setup: two rows of 6 holes, 4 seeds in every\n//     hole, 48 seeds in total. There are no stores: captured seeds are\n//     taken off the board and counted for the capturer.\n//   * On a turn, a player scoops all the seeds from one of their own\n//     holes and relay-sows them counterclockwise (here: forward around\n//     the 12-hole ring), one seed per following hole, into BOTH rows.\n//   * Relay (multilap): if the last seed lands in a hole that already\n//     holds seeds, the player scoops that hole up and keeps sowing from\n//     there, inside the same move.\n//   * If the last seed lands in an empty hole on the player's own side,\n//     the player captures that seed together with every seed in the\n//     hole directly opposite, off the board; the turn then ends.\n//   * If the last seed lands in an empty hole on the opponent's side,\n//     the seed stays there and the turn simply ends. There is no extra\n//     turn in Endodoi.\n//   * The game ends when a player has no seeds left in their holes\n//     (cannot move): the opponent captures all the seeds still on the\n//     board. The player who captured the most seeds wins; 24-24 is a\n//     draw.\n// Fixed variant (documented everywhere in this package): ONE game on a\n// 2x6 board with 4 seeds per hole, alternating turns, seat 0 first.\n// Wikipedia leaves the board size and the seed count open (3-6 per\n// hole), so one concrete setup had to be fixed; 2x6 with 4 seeds is\n// the setup listed for En Dodoi in the traditional-mancala listings\n// Wikipedia's article family draws on. A portal match settles by pot:\n// the winner, if human, takes the pot; if the winner is a computer,\n// the only human gets the pot back; a draw splits the pot.\n//\n// Board layout (ring order): seat 0 holes 0..5, then seat 1 holes\n// 0..5, as a flat ring of 12 slots (ring 0..5 = seat 0, ring 6..11 =\n// seat 1). The rows run in opposite directions, so pit r faces\n// pit RING_SIZE - 1 - r in the other row.\n// A move is {\"pit\": 0..11}: the absolute hole index, 0..5 for seat\n// 0's holes and 6..11 for seat 1's holes. The opening position is\n// fixed (4 seeds per hole), so newMatch never calls ctx.random().\n\nconst PITS_PER_SIDE = 6;\nconst SEEDS_PER_PIT = 4;\nconst RING_SIZE = 12;\nconst TOTAL_SEEDS = 2 * PITS_PER_SIDE * SEEDS_PER_PIT;\n\nfunction ringOfPit(seat, pit) {\n  return seat === 0 ? pit : 6 + pit;\n}\nfunction isOwnRing(ring, seat) {\n  return seat === 0 ? ring < 6 : ring >= 6;\n}\nfunction toRing(pits) {\n  const ring = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[0][i]);\n  for (let i = 0; i < PITS_PER_SIDE; i++) ring.push(pits[1][i]);\n  return ring;\n}\nfunction fromRing(ring) {\n  return [ring.slice(0, 6), ring.slice(6, 12)];\n}\nfunction copyState(state) {\n  return {\n    pits: [state.pits[0].slice(), state.pits[1].slice()],\n    captured: [state.captured[0], state.captured[1]],\n    winner: state.winner,\n    over: state.over,\n    to_move: state.to_move,\n  };\n}\nfunction totalSeeds(state) {\n  let n = state.captured[0] + state.captured[1];\n  for (let s = 0; s < 2; s++) for (let i = 0; i < PITS_PER_SIDE; i++) n += state.pits[s][i];\n  return n;\n}\n// The holes a seat may legally sow from, as absolute pit indices.\nfunction legalPits(state, seat) {\n  const out = [];\n  for (let i = 0; i < PITS_PER_SIDE; i++) {\n    if (state.pits[seat][i] > 0) out.push(seat === 0 ? i : 6 + i);\n  }\n  return out;\n}\n// Resolve one sowing (including relay laps) on a copy of the state.\n// Also returns the final pit and whether the relay safeguard fired.\n// The caller owns the end-of-game check and the turn that follows.\n// Relay cycles: in rare positions the relay sowing is provably\n// infinite — the same ring, with the last seed on the same hole,\n// recurs, and the deterministic sowing would repeat forever. When\n// that exact position recurs, the pile is instead sown out plainly\n// (one seed per following hole, no further relay and no capture) and\n// the move ends; every seed is conserved. A generous drop budget is\n// kept as a backstop and finishes the same plain way.\nfunction resolveSow(state, seat, absPit) {\n  const next = copyState(state);\n  const ring = toRing(next.pits);\n  let pos = ringOfPit(seat, absPit < 6 ? absPit : absPit - 6);\n  let carry = ring[pos];\n  ring[pos] = 0;\n  let captured = 0;\n  let opposite = null;\n  let relayStopped = false;\n  let drops = 0;\n  const seen = new Set();\n  while (carry > 0) {\n    pos = (pos + 1) % RING_SIZE;\n    ring[pos] += 1;\n    carry -= 1;\n    drops += 1;\n    if (carry > 0) continue;\n    // A sowing lap has ended at pos.\n    if (ring[pos] === 1) {\n      // The hole was empty before this seed landed.\n      if (isOwnRing(pos, seat)) {\n        const opp = RING_SIZE - 1 - pos;\n        captured = ring[opp] + 1;\n        if (ring[opp] > 0) opposite = opp;\n        ring[opp] = 0;\n        ring[pos] = 0;\n        next.captured[seat] += captured;\n      }\n      // An empty hole on the opponent's side: the seed stays.\n    } else {\n      // Landed in an occupied hole: scoop it up and keep sowing,\n      // unless this exact relay position already occurred in this\n      // move (a proven infinite cycle) or the budget is exhausted.\n      const sig = ring.join(\",\") + \"@\" + pos;\n      if (seen.has(sig) || drops > 100000) {\n        relayStopped = true;\n        carry = ring[pos];\n        ring[pos] = 0;\n        while (carry > 0) {\n          pos = (pos + 1) % RING_SIZE;\n          ring[pos] += 1;\n          carry -= 1;\n        }\n      } else {\n        seen.add(sig);\n        carry = ring[pos];\n        ring[pos] = 0;\n        continue;\n      }\n    }\n    break;\n  }\n  next.pits = fromRing(ring);\n  return { state: next, captured, landing: pos, opposite, relayStopped };\n}\n// End-of-game check. When a side is empty, the other player captures\n// every seed still on the board and the game ends. Returns true when\n// the game ended.\nfunction endCheck(next) {\n  const empty0 = next.pits[0].every(function (c) { return c === 0; });\n  const empty1 = next.pits[1].every(function (c) { return c === 0; });\n  if (!empty0 && !empty1) return false;\n  if (!empty0 || !empty1) {\n    // The player whose side still holds seeds captures what is left;\n    // those seeds sit on their own side.\n    const taker = empty0 ? 1 : 0;\n    let rem = 0;\n    for (let i = 0; i < PITS_PER_SIDE; i++) { rem += next.pits[taker][i]; next.pits[taker][i] = 0; }\n    next.captured[taker] += rem;\n  }\n  next.over = true;\n  next.winner = next.captured[0] > next.captured[1] ? 0\n    : next.captured[1] > next.captured[0] ? 1 : -1;\n  return true;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.winner === -1) {\n    const share = Math.floor(ctx.pot / humans.length);\n    const payouts = {};\n    humans.forEach(function (p, i) {\n      payouts[p.id] = share + (i === 0 ? ctx.pot - share * humans.length : 0);\n    });\n    return payouts;\n  }\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  const payouts = {};\n  payouts[humans[0].id] = ctx.pot;\n  return payouts;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const pits = [];\n    for (let s = 0; s < 2; s++) {\n      const row = [];\n      for (let i = 0; i < PITS_PER_SIDE; i++) row.push(SEEDS_PER_PIT);\n      pits.push(row);\n    }\n    const state = {\n      pits: pits,\n      captured: [0, 0],\n      winner: null,\n      over: false,\n      to_move: 0,\n    };\n    return { state: state, turn: [ctx.players[0].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    if (state.over) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (Object.keys(move).length !== 1 || !Number.isInteger(move.pit) || move.pit < 0 || move.pit > 11) {\n      throw new InvalidMove(\"send a pit from 0 to 11\");\n    }\n    const owner = move.pit < 6 ? 0 : 1;\n    if (owner !== seat) {\n      throw new InvalidMove(\"that pit is not yours\");\n    }\n    const pitIndex = move.pit < 6 ? move.pit : move.pit - 6;\n    if (state.pits[seat][pitIndex] === 0) {\n      throw new InvalidMove(\"that pit is empty\");\n    }\n    const resolved = resolveSow(state, seat, move.pit);\n    const next = resolved.state;\n    next.last_move = {\n      from: move.pit, to: resolved.landing, captured: resolved.captured,\n      opposite: resolved.opposite, relay_stopped: resolved.relayStopped,\n    };\n    if (endCheck(next)) {\n      next.to_move = seat;\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    next.to_move = 1 - seat;\n    return { state: next, turn: [ctx.players[1 - seat].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    let best = options[0];\n    let bestScore = -1;\n    for (const pit of options) {\n      const resolved = resolveSow(state, seat, pit);\n      // Capturing is the whole game; then prefer keeping seeds in play\n      // on the computer's own side and starving the opponent's side.\n      let score = resolved.captured * 100;\n      score += resolved.state.pits[seat].reduce(function (a, b) { return a + b; }, 0) / 100;\n      score -= resolved.state.pits[1 - seat].reduce(function (a, b) { return a + b; }, 0) / 1000;\n      if (score > bestScore) { bestScore = score; best = pit; }\n    }\n    return { pit: best };\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const options = legalPits(state, seat);\n    return { pit: options[Math.floor(ctx.random() * options.length)] };\n  }};\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  \n  \n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -2428,7 +2205,7 @@
       "pit_relay_stopped": "Repeated relay stopped",
       "pit_final": "An empty row ended the game"
     },
-    "ui_code": "const BOARD = {\"columns\": 6, \"rowsPerSeat\": 1, \"unit\": 72, \"width\": 474, \"height\": 347};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_pit_from_0_to_11\": \"send a pit from 0 to 11\", \"server_that_pit_is_empty\": \"that pit is empty\", \"server_that_pit_is_not_yours\": \"that pit is not yours\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Endodoi\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"pit_player\": \"Player {n}\", \"pit_score\": \"{name} · {count} seeds scored\", \"pit_sow\": \"Sow pit {n} with {count} seeds\", \"pit_turn\": \"{name} to move\", \"pit_choose\": \"Tap a gold-rimmed pit to sow\", \"pit_read\": \"{name}, pit {n}, {count} seeds\", \"pit_captured\": \"Captured seeds: {count}\", \"pit_no_capture\": \"No seeds captured\", \"pit_final_score\": \"{name} · {count} total\", \"pit_last\": \"Blue: start · White: finish · Pink: capture\", \"pit_relay_stopped\": \"Repeated relay stopped\", \"pit_final\": \"An empty row ended the game\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {columns, unit, width} = BOARD;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over' || view.over;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      Number.isInteger(turn) && state.acting_for_player_index === turn;\n    const legal = new Map(active ? (view.actions || []).map(move => [move.pit, move]) : []);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const playerName = seat => state.players?.[seat]?.name || text('pit_player', {n: seat + 1});\n    const shortName = seat => {\n      const characters = Array.from(playerName(seat));\n      return characters.length > 13 ? characters.slice(0, 12).join('') + '…' : characters.join('');\n    };\n    const scene = {labels: [], pieces: [], targets: [], paths: []};\n    const label = (id, content, x, y, font_size, color = '#fff0cf') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, actions: [], ...extra});\n\n    const last = view.last_move;\n    if (over) {\n      const winner = view.winner;\n      const status = winner === 0 || winner === 1\n        ? text('board_wins', {name: shortName(winner)})\n        : text(winner === -1 ? 'board_draw' : 'board_finished');\n      label('status', status, 20, 9, 31);\n      if (view.over && last) label('result', text('pit_final'), 20, 49, 22);\n    } else if (Number.isInteger(turn)) {\n      label('status', text('pit_turn', {name: shortName(turn)}), 20, 9, 31, '#ffdb8c');\n      if (active) label('hint', text('pit_choose'), 20, 49, 22);\n    }\n\n    const captured = view.captured || [0, 0];\n    const left = (width - (columns - 1) * unit) / 2;\n    for (const seat of [1, 0]) {\n      const upper = seat === 1;\n      const rowY = upper ? 130 : 222;\n      const scoreY = upper ? 80 : 262;\n      const rowColor = upper ? '#f0bda0' : '#b8e5d3';\n      label(`score_${seat}`, text(over ? 'pit_final_score' : 'pit_score', {\n        name: shortName(seat), count: captured[seat]\n      }), 20, scoreY, 21, rowColor);\n\n      const direction = upper ? -1 : 1;\n      const x = width - 38;\n      const y = scoreY + 12;\n      scene.paths.push({id: `direction_${seat}`, color: rowColor, width: 3, points: [\n        {x: x - 13 * direction, y}, {x: x + 13 * direction, y},\n        {x: x + 5 * direction, y: y - 7}, {x: x + 13 * direction, y},\n        {x: x + 5 * direction, y: y + 7}\n      ]});\n\n      for (const [col, count] of (view.pits?.[seat] || []).entries()) {\n        const pit = seat * columns + col;\n        const visualCol = upper ? columns - 1 - col : col;\n        const position = {x: left + visualCol * unit, y: rowY};\n        const available = legal.has(pit);\n        const description = text('pit_read', {name: playerName(seat), n: visualCol + 1, count});\n        piece(`rim_${pit}`, available ? 'available' : `rim_${seat}`, position);\n        piece(`pit_${pit}`, count ? 'pit' : 'empty', position, {text: String(count), aria_label: description});\n        const markerY = rowY + (upper ? 28 : -28);\n        if (last?.from === pit) piece('last_from', 'start', {x: position.x - 9, y: markerY});\n        if (last?.to === pit) piece('last_to', 'landing', {x: position.x + 9, y: markerY});\n        if (last?.opposite === pit) piece('last_opposite', 'capture', {x: position.x, y: markerY});\n        if (available) {\n          scene.targets.push({id: `sow_${pit}`, board: 'board', position,\n            hit_area: {x: -(unit - 2) / 2, y: -34, width: unit - 2, height: 68},\n            color: '#00000000', aria_label: text('pit_sow', {n: visualCol + 1, count})});\n        }\n      }\n    }\n    if (last) {\n      label('last_move', text('pit_last'), 20, 292, 20);\n      const feedback = last.relay_stopped ? 'pit_relay_stopped' : last.captured ? 'pit_captured' : 'pit_no_capture';\n      label('feedback', text(feedback, {count: last.captured}), 20, 318, 20);\n    }\n\n    const event = active && message.event?.type === 'tap' && /^sow_(\\d+)$/.exec(message.event.id);\n    const move = event ? legal.get(Number(event[1])) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const BOARD = {\"columns\": 6, \"rowsPerSeat\": 1, \"unit\": 72, \"width\": 474, \"height\": 347};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_pit_from_0_to_11\": \"send a pit from 0 to 11\", \"server_that_pit_is_empty\": \"that pit is empty\", \"server_that_pit_is_not_yours\": \"that pit is not yours\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Endodoi\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"pit_player\": \"Player {n}\", \"pit_score\": \"{name} · {count} seeds scored\", \"pit_sow\": \"Sow pit {n} with {count} seeds\", \"pit_turn\": \"{name} to move\", \"pit_choose\": \"Tap a gold-rimmed pit to sow\", \"pit_read\": \"{name}, pit {n}, {count} seeds\", \"pit_captured\": \"Captured seeds: {count}\", \"pit_no_capture\": \"No seeds captured\", \"pit_final_score\": \"{name} · {count} total\", \"pit_last\": \"Blue: start · White: finish · Pink: capture\", \"pit_relay_stopped\": \"Repeated relay stopped\", \"pit_final\": \"An empty row ended the game\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {columns, unit, width} = BOARD;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over' || view.over;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      Number.isInteger(turn) && state.acting_for_player_index === turn;\n    const legal = new Map(active ? (view.actions || []).map(move => [move.pit, move]) : []);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const playerName = seat => state.players?.[seat]?.name || text('pit_player', {n: seat + 1});\n    const shortName = seat => {\n      const characters = Array.from(playerName(seat));\n      return characters.length > 13 ? characters.slice(0, 12).join('') + '…' : characters.join('');\n    };\n    const scene = {labels: [], pieces: [], targets: [], paths: []};\n    const label = (id, content, x, y, font_size, color = '#fff0cf') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const piece = (id, type, position, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board', position, actions: [], ...extra});\n\n    const last = view.last_move;\n    if (over) {\n      const winner = view.winner;\n      const status = winner === 0 || winner === 1\n        ? text('board_wins', {name: shortName(winner)})\n        : text(winner === -1 ? 'board_draw' : 'board_finished');\n      label('status', status, 20, 9, 31);\n      if (view.over && last) label('result', text('pit_final'), 20, 49, 22);\n    } else if (Number.isInteger(turn)) {\n      label('status', text('pit_turn', {name: shortName(turn)}), 20, 9, 31, '#ffdb8c');\n      if (active) label('hint', text('pit_choose'), 20, 49, 22);\n    }\n\n    const captured = view.captured || [0, 0];\n    const left = (width - (columns - 1) * unit) / 2;\n    for (const seat of [1, 0]) {\n      const upper = seat === 1;\n      const rowY = upper ? 130 : 222;\n      const scoreY = upper ? 80 : 262;\n      const rowColor = upper ? '#f0bda0' : '#b8e5d3';\n      label(`score_${seat}`, text(over ? 'pit_final_score' : 'pit_score', {\n        name: shortName(seat), count: captured[seat]\n      }), 20, scoreY, 21, rowColor);\n\n      const direction = upper ? -1 : 1;\n      const x = width - 38;\n      const y = scoreY + 12;\n      scene.paths.push({id: `direction_${seat}`, color: rowColor, width: 3, points: [\n        {x: x - 13 * direction, y}, {x: x + 13 * direction, y},\n        {x: x + 5 * direction, y: y - 7}, {x: x + 13 * direction, y},\n        {x: x + 5 * direction, y: y + 7}\n      ]});\n\n      for (const [col, count] of (view.pits?.[seat] || []).entries()) {\n        const pit = seat * columns + col;\n        const visualCol = upper ? columns - 1 - col : col;\n        const position = {x: left + visualCol * unit, y: rowY};\n        const available = legal.has(pit);\n        const description = text('pit_read', {name: playerName(seat), n: visualCol + 1, count});\n        piece(`rim_${pit}`, available ? 'available' : `rim_${seat}`, position);\n        piece(`pit_${pit}`, count ? 'pit' : 'empty', position, {text: String(count), aria_label: description});\n        const markerY = rowY + (upper ? 28 : -28);\n        if (last?.from === pit) piece('last_from', 'start', {x: position.x - 9, y: markerY});\n        if (last?.to === pit) piece('last_to', 'landing', {x: position.x + 9, y: markerY});\n        if (last?.opposite === pit) piece('last_opposite', 'capture', {x: position.x, y: markerY});\n        if (available) {\n          scene.targets.push({id: `sow_${pit}`, board: 'board', position,\n            hit_area: {x: -(unit - 2) / 2, y: -34, width: unit - 2, height: 68},\n            color: '#00000000', aria_label: text('pit_sow', {n: visualCol + 1, count})});\n        }\n      }\n    }\n    if (last) {\n      label('last_move', text('pit_last'), 20, 292, 20);\n      const feedback = last.relay_stopped ? 'pit_relay_stopped' : last.captured ? 'pit_captured' : 'pit_no_capture';\n      label('feedback', text(feedback, {count: last.captured}), 20, 318, 20);\n    }\n\n    const event = active && message.event?.type === 'tap' && /^sow_(\\d+)$/.exec(message.event.id);\n    const move = event ? legal.get(Number(event[1])) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const PITS_PER_SIDE=6;const SEEDS_PER_PIT=4;const RING_SIZE=12;const TOTAL_SEEDS=2*PITS_PER_SIDE*SEEDS_PER_PIT;function ringOfPit(seat,pit){return seat===0?pit:6+pit}function isOwnRing(ring,seat){return seat===0?ring<6:ring>=6}function toRing(pits){const ring=[];for(let i=0;i<PITS_PER_SIDE;i++)ring.push(pits[0][i]);for(let i=0;i<PITS_PER_SIDE;i++)ring.push(pits[1][i]);return ring}function fromRing(ring){return[ring.slice(0,6),ring.slice(6,12)]}function copyState(state){return{pits:[state.pits[0].slice(),state.pits[1].slice()],captured:[state.captured[0],state.captured[1]],winner:state.winner,over:state.over,to_move:state.to_move}}function totalSeeds(state){let n=state.captured[0]+state.captured[1];for(let s=0;s<2;s++)for(let i=0;i<PITS_PER_SIDE;i++)n+=state.pits[s][i];return n}function legalPits(state,seat){const out=[];for(let i=0;i<PITS_PER_SIDE;i++){if(state.pits[seat][i]>0)out.push(seat===0?i:6+i)}return out}function resolveSow(state,seat,absPit){const next=copyState(state);const ring=toRing(next.pits);let pos=ringOfPit(seat,absPit<6?absPit:absPit-6);let carry=ring[pos];ring[pos]=0;let captured=0;let opposite=null;let relayStopped=false;let drops=0;const seen=new Set;while(carry>0){pos=(pos+1)%RING_SIZE;ring[pos]+=1;carry-=1;drops+=1;if(carry>0)continue;if(ring[pos]===1){if(isOwnRing(pos,seat)){const opp=RING_SIZE-1-pos;captured=ring[opp]+1;if(ring[opp]>0)opposite=opp;ring[opp]=0;ring[pos]=0;next.captured[seat]+=captured}}else{const sig=ring.join(\",\")+\"@\"+pos;if(seen.has(sig)||drops>1e5){relayStopped=true;carry=ring[pos];ring[pos]=0;while(carry>0){pos=(pos+1)%RING_SIZE;ring[pos]+=1;carry-=1}}else{seen.add(sig);carry=ring[pos];ring[pos]=0;continue}}break}next.pits=fromRing(ring);return{state:next,captured,landing:pos,opposite,relayStopped}}function endCheck(next){const empty0=next.pits[0].every(function(c){return c===0});const empty1=next.pits[1].every(function(c){return c===0});if(!empty0&&!empty1)return false;if(!empty0||!empty1){const taker=empty0?1:0;let rem=0;for(let i=0;i<PITS_PER_SIDE;i++){rem+=next.pits[taker][i];next.pits[taker][i]=0}next.captured[taker]+=rem}next.over=true;next.winner=next.captured[0]>next.captured[1]?0:next.captured[1]>next.captured[0]?1:-1;return true}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.winner===-1){const share=Math.floor(ctx.pot/humans.length);const payouts2={};humans.forEach(function(p,i){payouts2[p.id]=share+(i===0?ctx.pot-share*humans.length:0)});return payouts2}const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts2={};payouts2[winnerPlayer.id]=ctx.pot;return payouts2}const payouts={};payouts[humans[0].id]=ctx.pot;return payouts}const game={viewFor(state,playerId,ctx){return{pits:[state.pits[0].slice(),state.pits[1].slice()],captured:[state.captured[0],state.captured[1]],winner:state.winner,over:state.over,to_move:state.to_move,...state.last_move?{last_move:state.last_move}:{}}}};{const originalViewFor=game.viewFor;game.viewFor=(state,playerId,ctx)=>{const view=originalViewFor.call(game,state,playerId,ctx);const seat=ctx.players.findIndex(player=>player.id===playerId);const active=state.winner===null&&!state.over&&seat===state.to_move;return{...view,actions:active?legalPits(state,seat).map(pit=>({pit})):[]}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 220,
       "turn_pause_ms": 0

@@ -103,8 +103,7 @@
         "to_move",
         "winner",
         "draw",
-        "moves",
-        "actions"
+        "moves"
       ],
       "additionalProperties": false,
       "properties": {
@@ -146,47 +145,6 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 300
-        },
-        "actions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "anyOf": [
-              {
-                "required": [
-                  "from",
-                  "to"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "from": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 30
-                  },
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 30
-                  }
-                }
-              },
-              {
-                "required": [
-                  "stop"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "stop": {
-                    "type": "boolean",
-                    "enum": [
-                      true
-                    ]
-                  }
-                }
-              }
-            ]
-          }
         }
       }
     },
@@ -341,33 +299,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "from": 10,
-              "to": 15
-            },
-            {
-              "from": 10,
-              "to": 16
-            },
-            {
-              "from": 11,
-              "to": 16
-            },
-            {
-              "from": 13,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 19
-            }
-          ]
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -408,8 +340,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -494,8 +425,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": []
+          "moves": 1
         },
         "expected_view_of_other": {
           "board": [
@@ -536,25 +466,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 1,
-          "actions": [
-            {
-              "from": 12,
-              "to": 11
-            },
-            {
-              "from": 12,
-              "to": 17
-            },
-            {
-              "from": 12,
-              "to": 18
-            },
-            {
-              "from": 12,
-              "to": 20
-            }
-          ]
+          "moves": 1
         },
         "images": [
           {
@@ -686,8 +598,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "view_of_other": {
           "board": [
@@ -728,33 +639,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "from": 10,
-              "to": 15
-            },
-            {
-              "from": 10,
-              "to": 16
-            },
-            {
-              "from": 11,
-              "to": 16
-            },
-            {
-              "from": 13,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 19
-            }
-          ]
+          "moves": 0
         },
         "expected_state": {
           "board": [
@@ -843,8 +728,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": []
+          "moves": 0
         },
         "expected_view_of_other": {
           "board": [
@@ -885,33 +769,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 0,
-          "actions": [
-            {
-              "from": 10,
-              "to": 15
-            },
-            {
-              "from": 10,
-              "to": 16
-            },
-            {
-              "from": 11,
-              "to": 16
-            },
-            {
-              "from": 13,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 19
-            }
-          ]
+          "moves": 0
         },
         "images": [
           {
@@ -1043,29 +901,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 26,
-          "actions": [
-            {
-              "from": 12,
-              "to": 11
-            },
-            {
-              "from": 12,
-              "to": 14
-            },
-            {
-              "from": 12,
-              "to": 16
-            },
-            {
-              "from": 12,
-              "to": 17
-            },
-            {
-              "from": 12,
-              "to": 18
-            }
-          ]
+          "moves": 26
         },
         "view_of_other": {
           "board": [
@@ -1106,8 +942,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 26,
-          "actions": []
+          "moves": 26
         },
         "expected_state": {
           "board": [
@@ -1192,8 +1027,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 27,
-          "actions": []
+          "moves": 27
         },
         "expected_view_of_other": {
           "board": [
@@ -1234,65 +1068,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 27,
-          "actions": [
-            {
-              "from": 5,
-              "to": 10
-            },
-            {
-              "from": 6,
-              "to": 10
-            },
-            {
-              "from": 6,
-              "to": 11
-            },
-            {
-              "from": 6,
-              "to": 12
-            },
-            {
-              "from": 7,
-              "to": 12
-            },
-            {
-              "from": 8,
-              "to": 12
-            },
-            {
-              "from": 8,
-              "to": 13
-            },
-            {
-              "from": 15,
-              "to": 10
-            },
-            {
-              "from": 15,
-              "to": 16
-            },
-            {
-              "from": 20,
-              "to": 16
-            },
-            {
-              "from": 20,
-              "to": 21
-            },
-            {
-              "from": 24,
-              "to": 18
-            },
-            {
-              "from": 24,
-              "to": 19
-            },
-            {
-              "from": 24,
-              "to": 23
-            }
-          ]
+          "moves": 27
         },
         "images": [
           {
@@ -1424,25 +1200,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 30,
-          "actions": [
-            {
-              "from": 12,
-              "to": 14
-            },
-            {
-              "from": 12,
-              "to": 16
-            },
-            {
-              "from": 12,
-              "to": 17
-            },
-            {
-              "from": 12,
-              "to": 18
-            }
-          ]
+          "moves": 30
         },
         "view_of_other": {
           "board": [
@@ -1483,8 +1241,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 30,
-          "actions": []
+          "moves": 30
         },
         "expected_state": {
           "board": [
@@ -1569,16 +1326,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": [
-            {
-              "from": 14,
-              "to": 24
-            },
-            {
-              "stop": true
-            }
-          ]
+          "moves": 31
         },
         "expected_view_of_other": {
           "board": [
@@ -1619,8 +1367,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": []
+          "moves": 31
         },
         "images": [
           {
@@ -1751,16 +1498,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": [
-            {
-              "from": 14,
-              "to": 24
-            },
-            {
-              "stop": true
-            }
-          ]
+          "moves": 31
         },
         "view_of_other": {
           "board": [
@@ -1801,8 +1539,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": []
+          "moves": 31
         },
         "expected_state": {
           "board": [
@@ -1887,8 +1624,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 32,
-          "actions": []
+          "moves": 32
         },
         "expected_view_of_other": {
           "board": [
@@ -1929,49 +1665,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 32,
-          "actions": [
-            {
-              "from": 6,
-              "to": 12
-            },
-            {
-              "from": 7,
-              "to": 12
-            },
-            {
-              "from": 8,
-              "to": 12
-            },
-            {
-              "from": 8,
-              "to": 13
-            },
-            {
-              "from": 10,
-              "to": 15
-            },
-            {
-              "from": 10,
-              "to": 16
-            },
-            {
-              "from": 11,
-              "to": 12
-            },
-            {
-              "from": 11,
-              "to": 16
-            },
-            {
-              "from": 19,
-              "to": 18
-            },
-            {
-              "from": 19,
-              "to": 24
-            }
-          ]
+          "moves": 32
         },
         "images": [
           {
@@ -2103,16 +1797,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": [
-            {
-              "from": 14,
-              "to": 24
-            },
-            {
-              "stop": true
-            }
-          ]
+          "moves": 31
         },
         "view_of_other": {
           "board": [
@@ -2153,8 +1838,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": []
+          "moves": 31
         },
         "expected_state": {
           "board": [
@@ -2243,16 +1927,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": [
-            {
-              "from": 14,
-              "to": 24
-            },
-            {
-              "stop": true
-            }
-          ]
+          "moves": 31
         },
         "expected_view_of_other": {
           "board": [
@@ -2293,8 +1968,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 31,
-          "actions": []
+          "moves": 31
         },
         "images": [
           {
@@ -2426,29 +2100,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 55,
-          "actions": [
-            {
-              "from": 12,
-              "to": 11
-            },
-            {
-              "from": 12,
-              "to": 14
-            },
-            {
-              "from": 12,
-              "to": 16
-            },
-            {
-              "from": 12,
-              "to": 17
-            },
-            {
-              "from": 12,
-              "to": 18
-            }
-          ]
+          "moves": 55
         },
         "view_of_other": {
           "board": [
@@ -2489,8 +2141,7 @@
           "to_move": 1,
           "winner": null,
           "draw": false,
-          "moves": 55,
-          "actions": []
+          "moves": 55
         },
         "expected_state": {
           "board": [
@@ -2576,8 +2227,7 @@
           "to_move": 1,
           "winner": 1,
           "draw": false,
-          "moves": 56,
-          "actions": []
+          "moves": 56
         },
         "expected_view_of_other": {
           "board": [
@@ -2618,8 +2268,7 @@
           "to_move": 1,
           "winner": 1,
           "draw": false,
-          "moves": 56,
-          "actions": []
+          "moves": 56
         },
         "images": [
           {
@@ -2757,101 +2406,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 84,
-          "actions": [
-            {
-              "from": 4,
-              "to": 9
-            },
-            {
-              "from": 5,
-              "to": 10
-            },
-            {
-              "from": 6,
-              "to": 10
-            },
-            {
-              "from": 6,
-              "to": 11
-            },
-            {
-              "from": 6,
-              "to": 12
-            },
-            {
-              "from": 7,
-              "to": 12
-            },
-            {
-              "from": 8,
-              "to": 9
-            },
-            {
-              "from": 8,
-              "to": 12
-            },
-            {
-              "from": 8,
-              "to": 13
-            },
-            {
-              "from": 8,
-              "to": 14
-            },
-            {
-              "from": 20,
-              "to": 15
-            },
-            {
-              "from": 20,
-              "to": 16
-            },
-            {
-              "from": 20,
-              "to": 21
-            },
-            {
-              "from": 22,
-              "to": 16
-            },
-            {
-              "from": 22,
-              "to": 17
-            },
-            {
-              "from": 22,
-              "to": 18
-            },
-            {
-              "from": 22,
-              "to": 21
-            },
-            {
-              "from": 22,
-              "to": 23
-            },
-            {
-              "from": 22,
-              "to": 27
-            },
-            {
-              "from": 26,
-              "to": 27
-            },
-            {
-              "from": 26,
-              "to": 29
-            },
-            {
-              "from": 30,
-              "to": 27
-            },
-            {
-              "from": 30,
-              "to": 29
-            }
-          ]
+          "moves": 84
         },
         "view_of_other": {
           "board": [
@@ -2892,8 +2447,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 84,
-          "actions": []
+          "moves": 84
         },
         "expected_state": {
           "board": [
@@ -2977,8 +2531,7 @@
           "to_move": 1,
           "winner": 0,
           "draw": false,
-          "moves": 85,
-          "actions": []
+          "moves": 85
         },
         "expected_view_of_other": {
           "board": [
@@ -3019,8 +2572,7 @@
           "to_move": 1,
           "winner": 0,
           "draw": false,
-          "moves": 85,
-          "actions": []
+          "moves": 85
         },
         "images": [
           {
@@ -3158,53 +2710,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 299,
-          "actions": [
-            {
-              "from": 6,
-              "to": 12
-            },
-            {
-              "from": 7,
-              "to": 12
-            },
-            {
-              "from": 8,
-              "to": 12
-            },
-            {
-              "from": 10,
-              "to": 15
-            },
-            {
-              "from": 10,
-              "to": 16
-            },
-            {
-              "from": 11,
-              "to": 12
-            },
-            {
-              "from": 11,
-              "to": 16
-            },
-            {
-              "from": 13,
-              "to": 12
-            },
-            {
-              "from": 13,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 18
-            },
-            {
-              "from": 14,
-              "to": 19
-            }
-          ]
+          "moves": 299
         },
         "view_of_other": {
           "board": [
@@ -3245,8 +2751,7 @@
           "to_move": 0,
           "winner": null,
           "draw": false,
-          "moves": 299,
-          "actions": []
+          "moves": 299
         },
         "expected_state": {
           "board": [
@@ -3333,8 +2838,7 @@
           "to_move": 1,
           "winner": null,
           "draw": true,
-          "moves": 300,
-          "actions": []
+          "moves": 300
         },
         "expected_view_of_other": {
           "board": [
@@ -3375,8 +2879,7 @@
           "to_move": 1,
           "winner": null,
           "draw": true,
-          "moves": 300,
-          "actions": []
+          "moves": 300
         },
         "images": [
           {
@@ -3402,7 +2905,7 @@
       }
     ]
   },
-  "server_code": "\"use strict\";\n\n// Adugo server code (v2 Game API).\n// Adugo (\"Jogo da Onca\", the Jaguar Game), the Bororo hunt game of\n// Brazil: one jaguar against fourteen dogs on an expanded alquerque\n// board (Wikipedia, \"Adugo\"; GamesCrafters, UC Berkeley). Fixed\n// variant used by this package:\n//   * The board has 31 points: a 5x5 alquerque lattice (points\n//     0..24, row-major, point = row * 5 + col) plus a triangular\n//     extension of 6 points on the south side: points 25, 26, 27 on\n//     the middle row of the triangle (below square points 21, 22, 23)\n//     and points 28, 29, 30 on its base (below 20, 22, 24).\n//   * Lines: every point is joined to its horizontal and vertical\n//     neighbours; a square point whose row + col is even is also\n//     joined to its four diagonal neighbours (the standard alquerque\n//     pattern, exactly the lines drawn on the traditional board).\n//     The triangle adds: the apex point 22 joins 25, 26 and 27 (its\n//     two slant sides and the median); 25-26-27 are joined in a row;\n//     25 joins 28 and 27 joins 30 (the lower slants); 26 joins 29\n//     (the median); the base 28-29-30 is joined in a row.\n//   * Seat 0 plays the 14 dogs and moves first in this package;\n//     seat 1 plays the jaguar. (Wikipedia's text has the jaguar\n//     move first; the dogs-first order is the variant fixed here.)\n//   * Setup: the jaguar starts on the centre point 12; the dogs\n//     occupy the half of the lattice opposite the triangle: every\n//     point of rows 0 and 1, plus points 10, 11, 13 and 14 of the\n//     middle row — 14 dogs.\n//   * Dogs step along a line to an adjacent empty point, in any\n//     direction; they never jump and never capture.\n//   * The jaguar steps the same way, or captures by the short leap:\n//     it jumps over an adjacent dog along a line to the empty point\n//     immediately beyond it, removing the dog. Capturing is NOT\n//     obligatory. After a capture the jaguar may continue with\n//     another capture in the same turn, and so on (enchained jumps,\n//     direction may change after each jump); it may stop after any\n//     capture by sending {stop: true}. It may not step and then jump\n//     in the same turn: a quiet step ends the turn, and during a\n//     chain only captures (or stopping) are allowed.\n//   * The jaguar wins the moment it has captured 5 dogs (the count\n//     given by Wikipedia's rules summary; some modern versions play\n//     to 6 — this package plays to 5). The dogs win when the jaguar,\n//     at the start of its turn, has no legal move — no step and no\n//     leap for the jaguar. If the dog player ever has no legal move,\n//     the game is a draw.\n//   * Safety cap: if 300 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\nconst EMPTY = 0, JAGUAR = 1, DOG = 2;\nconst DOG_SEAT = 0, JAGUAR_SEAT = 1;\nconst TOTAL_DOGS = 14, CAPTURES_TO_WIN = 5, MOVE_CAP = 300;\nconst POINTS = 31;\n\n// Coordinates: square points use (col, row) = (p % 5, p / 5); the\n// triangle points sit below the square: (1,5), (2,5), (3,5) on its\n// middle row and (0,6), (2,6), (4,6) on its base.\nconst COORDS = (() => {\n  const coords = [];\n  for (let p = 0; p < 25; p++) coords.push([p % 5, Math.floor(p / 5)]);\n  coords.push([1, 5], [2, 5], [3, 5], [0, 6], [2, 6], [4, 6]);\n  return coords;\n})();\n// Adjacency: orthogonal neighbours everywhere on the square;\n// diagonal neighbours only from square points with even row + col;\n// plus the ten triangle lines listed in the header.\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 31; p++) adj.push([]);\n  function link(a, b) { adj[a].push(b); adj[b].push(a); }\n  for (let p = 0; p < 25; p++) {\n    const r = Math.floor(p / 5), c = p % 5;\n    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    if ((r + c) % 2 === 0) dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n    for (const [dr, dc] of dirs) {\n      const nr = r + dr, nc = c + dc;\n      if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5 && nr * 5 + nc > p) link(p, nr * 5 + nc);\n    }\n  }\n  for (const [a, b] of [[22, 25], [22, 26], [22, 27], [25, 26], [26, 27],\n                        [25, 28], [27, 30], [26, 29], [28, 29], [29, 30]]) link(a, b);\n  for (const list of adj) list.sort((a, b) => a - b);\n  return adj;\n})();\n// Jumps: JUMPS[from] = [{ over, to }] for each straight two-step\n// line: the point beyond an adjacent point, in the same direction,\n// where both steps follow drawn lines.\nconst JUMPS = (() => {\n  const byCoord = new Map();\n  COORDS.forEach(function (xy, p) { byCoord.set(xy[0] + \",\" + xy[1], p); });\n  const jumps = [];\n  for (let p = 0; p < POINTS; p++) {\n    const list = [];\n    for (const over of ADJ[p]) {\n      const dx = COORDS[over][0] - COORDS[p][0];\n      const dy = COORDS[over][1] - COORDS[p][1];\n      const to = byCoord.get((COORDS[over][0] + dx) + \",\" + (COORDS[over][1] + dy));\n      if (to !== undefined && ADJ[over].includes(to)) list.push({ over: over, to: to });\n    }\n    list.sort((a, b) => a.to - b.to);\n    jumps.push(list);\n  }\n  return jumps;\n})();\n\nfunction pieceOfSeat(seat) { return seat === DOG_SEAT ? DOG : JAGUAR; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    captured: state.captured,\n    chain: state.chain,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction jaguarPoint(board) {\n  for (let p = 0; p < POINTS; p++) if (board[p] === JAGUAR) return p;\n  return -1;\n}\nfunction jaguarCaptures(state, from) {\n  const out = [];\n  for (const j of JUMPS[from]) {\n    if (state.board[j.over] === DOG && state.board[j.to] === EMPTY) out.push(j);\n  }\n  return out;\n}\n// All legal moves for a seat on a live state, in a fixed order.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (state.winner !== null || state.draw) return moves;\n  if (seat === DOG_SEAT) {\n    for (let from = 0; from < POINTS; from++) {\n      if (state.board[from] !== DOG) continue;\n      for (const to of ADJ[from]) {\n        if (state.board[to] === EMPTY) moves.push({ from: from, to: to });\n      }\n    }\n    return moves;\n  }\n  const j = jaguarPoint(state.board);\n  if (state.chain) {\n    for (const cap of jaguarCaptures(state, j)) moves.push({ from: j, to: cap.to });\n    moves.push({ stop: true });\n    return moves;\n  }\n  const dests = [];\n  for (const to of ADJ[j]) {\n    if (state.board[to] === EMPTY) dests.push(to);\n  }\n  for (const cap of jaguarCaptures(state, j)) dests.push(cap.to);\n  dests.sort((a, b) => a - b);\n  for (const to of dests) moves.push({ from: j, to: to });\n  return moves;\n}\nfunction jaguarMobility(state) {\n  return legalMoves(state, JAGUAR_SEAT).length;\n}\nfunction jaguarCaptureCount(state) {\n  if (state.chain) return jaguarCaptures(state, jaguarPoint(state.board)).length;\n  return jaguarCaptures(state, jaguarPoint(state.board)).length;\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end: five captures, a blocked side, the cap.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  if (move.stop === true) {\n    next.chain = false;\n    next.to_move = DOG_SEAT;\n    if (legalMoves(next, DOG_SEAT).length === 0) next.draw = true;\n    else if (next.moves >= MOVE_CAP) next.draw = true;\n    return next;\n  }\n  const wasJump = seat === JAGUAR_SEAT\n    ? JUMPS[move.from].find(function (j) { return j.to === move.to; })\n    : undefined;\n  next.board[move.from] = EMPTY;\n  next.board[move.to] = pieceOfSeat(seat);\n  if (wasJump) {\n    next.board[wasJump.over] = EMPTY;\n    next.captured += 1;\n    if (next.captured >= CAPTURES_TO_WIN) {\n      next.winner = JAGUAR_SEAT;\n      next.chain = false;\n      return next;\n    }\n    if (next.moves >= MOVE_CAP) {\n      next.chain = false;\n      next.draw = true;\n      return next;\n    }\n    if (jaguarCaptures(next, move.to).length > 0) {\n      next.chain = true;\n      next.to_move = JAGUAR_SEAT;\n      return next;\n    }\n  }\n  next.chain = false;\n  next.to_move = 1 - seat;\n  if (legalMoves(next, next.to_move).length === 0) {\n    if (next.to_move === JAGUAR_SEAT) next.winner = DOG_SEAT;\n    else next.draw = true;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < POINTS;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < POINTS; i++) board.push(EMPTY);\n    for (let p = 0; p <= 9; p++) board[p] = DOG;\n    board[10] = DOG; board[11] = DOG; board[13] = DOG; board[14] = DOG;\n    board[12] = JAGUAR;\n    const state = {\n      board: board,\n      captured: 0,\n      chain: false,\n      to_move: DOG_SEAT,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[DOG_SEAT].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move or a stop\");\n    }\n    const keys = Object.keys(move);\n    const isStop = keys.length === 1 && keys[0] === \"stop\" && move.stop === true;\n    const isPieceMove = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    if (!isStop && !isPieceMove) {\n      throw new InvalidMove(\"send a move or a stop\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isStop) {\n      if (seat !== JAGUAR_SEAT) {\n        throw new InvalidMove(\"dogs cannot stop a capture chain\");\n      }\n      if (!state.chain) {\n        throw new InvalidMove(\"there is no capture chain to stop\");\n      }\n      const nextStop = applyUnchecked(state, seat, move);\n      if (nextStop.winner !== null || nextStop.draw) {\n        return { state: nextStop, turn: null, payouts: settle(nextStop, ctx) };\n      }\n      return { state: nextStop, turn: [ctx.players[nextStop.to_move].id] };\n    }\n    if (!isPoint(move.from) || !isPoint(move.to)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if (state.board[move.from] === EMPTY) {\n      throw new InvalidMove(\"there is no piece on that point\");\n    }\n    if (state.board[move.from] !== pieceOfSeat(seat)) {\n      throw new InvalidMove(\"that piece is not yours\");\n    }\n    if (state.board[move.to] !== EMPTY) {\n      throw new InvalidMove(\"that point is not empty\");\n    }\n    if (ADJ[move.from].includes(move.to)) {\n      if (state.chain) {\n        throw new InvalidMove(\"the jaguar must capture again or stop\");\n      }\n    } else {\n      const jump = JUMPS[move.from].find(function (j) { return j.to === move.to; });\n      if (!jump) {\n        throw new InvalidMove(\"those points are not joined by a line\");\n      }\n      if (seat === DOG_SEAT) {\n        throw new InvalidMove(\"dogs cannot jump\");\n      }\n      if (state.board[jump.over] !== DOG) {\n        throw new InvalidMove(\"the jaguar can only jump over a dog\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    if (seat === JAGUAR_SEAT) {\n      // Hunt: take captures and long chains first; otherwise keep\n      // mobility and roaming room high, press toward the nearest\n      // dog, and end next to dogs the pack cannot protect.\n      let bestMove = legal[0];\n      let bestScore = -Infinity;\n      for (const move of legal) {\n        if (move.stop === true) continue;\n        const next = applyUnchecked(state, seat, move);\n        let score;\n        if (next.winner === JAGUAR_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          const isCapture = next.captured > state.captured;\n          score = (isCapture ? 5000 : 0)\n            + (next.chain ? 400 : 0)\n            + jaguarMobility(next) * 4\n            + jaguarArea(next) * 3\n            - nearestDogDistance(next) * 6\n            + jaguarCaptureCount(next) * (next.chain ? 25 : 150)\n            - surroundingDogs(next) * 30;\n        }\n        if (score > bestScore) { bestScore = score; bestMove = move; }\n      }\n      return bestMove;\n    }\n    // Dogs: above all leave the jaguar no capture (chainRisk\n    // looks two jumps deep), shrink its mobility and roaming\n    // area, crowd onto the points around it and keep the pack\n    // converging on it; trapping it wins outright.\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (next.winner === DOG_SEAT) score = 100000;\n      else if (next.draw) score = -1000;\n      else {\n        score = -chainRisk(next) * 2500\n          - jaguarMobility(next) * 40\n          - jaguarArea(next) * 25\n          + adjacentToJaguar(next, move.to) * 15\n          + surroundingDogs(next) * 60\n          - dogDistanceSum(next) * 3;\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n\n  viewFor(state, playerId, ctx) {\n    // The whole board is public: every viewer, including a\n    // spectator, sees the same position and counts.\n    return {\n      board: state.board.slice(),\n      captured: state.captured,\n      chain: state.chain,\n      to_move: state.to_move,\n      winner: state.winner,\n      draw: state.draw,\n      moves: state.moves\n    };\n  }\n};\n\n// Graph distance (along board lines, ignoring pieces) from the\n// jaguar to the nearest dog — a pressure measure for the jaguar\n// heuristic.\nfunction nearestDogDistance(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 8;\n  const dist = new Array(POINTS).fill(-1);\n  dist[start] = 0;\n  const queue = [start];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (state.board[cur] === DOG && dist[cur] > 0) return dist[cur];\n    for (const nb of ADJ[cur]) {\n      if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n    }\n  }\n  return 8;\n}\nfunction adjacentToJaguar(state, point) {\n  const j = jaguarPoint(state.board);\n  return j >= 0 && ADJ[point].includes(j) ? 1 : 0;\n}\n// How many dogs the jaguar could take in one turn from this\n// position along its best capture chain, looking at most two\n// jumps deep — the pack's practical measure of capture danger.\nfunction chainRisk(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 0;\n  let best = 0;\n  for (const j of JUMPS[start]) {\n    if (state.board[j.over] !== DOG || state.board[j.to] !== EMPTY) continue;\n    let total = 1;\n    const board = state.board.slice();\n    board[start] = EMPTY; board[j.over] = EMPTY; board[j.to] = JAGUAR;\n    for (const k of JUMPS[j.to]) {\n      if (board[k.over] === DOG && board[k.to] === EMPTY) { total = 2; break; }\n    }\n    if (total > best) best = total;\n  }\n  return best;\n}\n// The jaguar's roaming area: points it can reach by walking\n// through empty points (dogs are walls). Cornering the jaguar\n// means shrinking this area toward zero.\nfunction jaguarArea(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 0;\n  const seen = new Array(POINTS).fill(false);\n  seen[start] = true;\n  const queue = [start];\n  let n = 0;\n  while (queue.length) {\n    const cur = queue.shift();\n    n++;\n    for (const nb of ADJ[cur]) {\n      if (!seen[nb] && state.board[nb] !== DOG) { seen[nb] = true; queue.push(nb); }\n    }\n  }\n  return n;\n}\n// How many dogs sit on points adjacent to the jaguar — the pack's\n// progress toward surrounding it.\nfunction surroundingDogs(state) {\n  const j = jaguarPoint(state.board);\n  if (j < 0) return 0;\n  let n = 0;\n  for (const nb of ADJ[j]) if (state.board[nb] === DOG) n++;\n  return n;\n}\n// Sum of graph distances from every dog to the jaguar — the pack's\n// convergence pressure (lower is tighter).\nfunction dogDistanceSum(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 0;\n  const dist = new Array(POINTS).fill(-1);\n  dist[start] = 0;\n  const queue = [start];\n  let sum = 0;\n  while (queue.length) {\n    const cur = queue.shift();\n    if (state.board[cur] === DOG) sum += dist[cur];\n    for (const nb of ADJ[cur]) {\n      if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n    }\n  }\n  return sum;\n}\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  const originalViewFor = game.viewFor;\n  game.viewFor = (state, playerId, ctx) => {\n    const view = originalViewFor.call(game, state, playerId, ctx);\n    const seat = ctx.players.findIndex(player => player.id === playerId);\n    const active = state.winner === null && !state.draw && seat === state.to_move;\n    return {...view, actions: active ? legalMoves(state, seat) : []};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Adugo server code (v2 Game API).\n// Adugo (\"Jogo da Onca\", the Jaguar Game), the Bororo hunt game of\n// Brazil: one jaguar against fourteen dogs on an expanded alquerque\n// board (Wikipedia, \"Adugo\"; GamesCrafters, UC Berkeley). Fixed\n// variant used by this package:\n//   * The board has 31 points: a 5x5 alquerque lattice (points\n//     0..24, row-major, point = row * 5 + col) plus a triangular\n//     extension of 6 points on the south side: points 25, 26, 27 on\n//     the middle row of the triangle (below square points 21, 22, 23)\n//     and points 28, 29, 30 on its base (below 20, 22, 24).\n//   * Lines: every point is joined to its horizontal and vertical\n//     neighbours; a square point whose row + col is even is also\n//     joined to its four diagonal neighbours (the standard alquerque\n//     pattern, exactly the lines drawn on the traditional board).\n//     The triangle adds: the apex point 22 joins 25, 26 and 27 (its\n//     two slant sides and the median); 25-26-27 are joined in a row;\n//     25 joins 28 and 27 joins 30 (the lower slants); 26 joins 29\n//     (the median); the base 28-29-30 is joined in a row.\n//   * Seat 0 plays the 14 dogs and moves first in this package;\n//     seat 1 plays the jaguar. (Wikipedia's text has the jaguar\n//     move first; the dogs-first order is the variant fixed here.)\n//   * Setup: the jaguar starts on the centre point 12; the dogs\n//     occupy the half of the lattice opposite the triangle: every\n//     point of rows 0 and 1, plus points 10, 11, 13 and 14 of the\n//     middle row — 14 dogs.\n//   * Dogs step along a line to an adjacent empty point, in any\n//     direction; they never jump and never capture.\n//   * The jaguar steps the same way, or captures by the short leap:\n//     it jumps over an adjacent dog along a line to the empty point\n//     immediately beyond it, removing the dog. Capturing is NOT\n//     obligatory. After a capture the jaguar may continue with\n//     another capture in the same turn, and so on (enchained jumps,\n//     direction may change after each jump); it may stop after any\n//     capture by sending {stop: true}. It may not step and then jump\n//     in the same turn: a quiet step ends the turn, and during a\n//     chain only captures (or stopping) are allowed.\n//   * The jaguar wins the moment it has captured 5 dogs (the count\n//     given by Wikipedia's rules summary; some modern versions play\n//     to 6 — this package plays to 5). The dogs win when the jaguar,\n//     at the start of its turn, has no legal move — no step and no\n//     leap for the jaguar. If the dog player ever has no legal move,\n//     the game is a draw.\n//   * Safety cap: if 300 moves have been played with no winner, the\n//     game is a draw (documented addition so every match ends).\n//   * Settling: this game itself stakes no tokens; if there is a\n//     pot, the winner, if human, takes it; if the winner is a\n//     computer, the pot is split between the humans; a drawn game\n//     splits the pot between the humans.\n// The opening position is fixed, so newMatch needs no randomness\n// and never calls ctx.random().\n\nconst EMPTY = 0, JAGUAR = 1, DOG = 2;\nconst DOG_SEAT = 0, JAGUAR_SEAT = 1;\nconst TOTAL_DOGS = 14, CAPTURES_TO_WIN = 5, MOVE_CAP = 300;\nconst POINTS = 31;\n\n// Coordinates: square points use (col, row) = (p % 5, p / 5); the\n// triangle points sit below the square: (1,5), (2,5), (3,5) on its\n// middle row and (0,6), (2,6), (4,6) on its base.\nconst COORDS = (() => {\n  const coords = [];\n  for (let p = 0; p < 25; p++) coords.push([p % 5, Math.floor(p / 5)]);\n  coords.push([1, 5], [2, 5], [3, 5], [0, 6], [2, 6], [4, 6]);\n  return coords;\n})();\n// Adjacency: orthogonal neighbours everywhere on the square;\n// diagonal neighbours only from square points with even row + col;\n// plus the ten triangle lines listed in the header.\nconst ADJ = (() => {\n  const adj = [];\n  for (let p = 0; p < 31; p++) adj.push([]);\n  function link(a, b) { adj[a].push(b); adj[b].push(a); }\n  for (let p = 0; p < 25; p++) {\n    const r = Math.floor(p / 5), c = p % 5;\n    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];\n    if ((r + c) % 2 === 0) dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n    for (const [dr, dc] of dirs) {\n      const nr = r + dr, nc = c + dc;\n      if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5 && nr * 5 + nc > p) link(p, nr * 5 + nc);\n    }\n  }\n  for (const [a, b] of [[22, 25], [22, 26], [22, 27], [25, 26], [26, 27],\n                        [25, 28], [27, 30], [26, 29], [28, 29], [29, 30]]) link(a, b);\n  for (const list of adj) list.sort((a, b) => a - b);\n  return adj;\n})();\n// Jumps: JUMPS[from] = [{ over, to }] for each straight two-step\n// line: the point beyond an adjacent point, in the same direction,\n// where both steps follow drawn lines.\nconst JUMPS = (() => {\n  const byCoord = new Map();\n  COORDS.forEach(function (xy, p) { byCoord.set(xy[0] + \",\" + xy[1], p); });\n  const jumps = [];\n  for (let p = 0; p < POINTS; p++) {\n    const list = [];\n    for (const over of ADJ[p]) {\n      const dx = COORDS[over][0] - COORDS[p][0];\n      const dy = COORDS[over][1] - COORDS[p][1];\n      const to = byCoord.get((COORDS[over][0] + dx) + \",\" + (COORDS[over][1] + dy));\n      if (to !== undefined && ADJ[over].includes(to)) list.push({ over: over, to: to });\n    }\n    list.sort((a, b) => a.to - b.to);\n    jumps.push(list);\n  }\n  return jumps;\n})();\n\nfunction pieceOfSeat(seat) { return seat === DOG_SEAT ? DOG : JAGUAR; }\nfunction cloneState(state) {\n  return {\n    board: state.board.slice(),\n    captured: state.captured,\n    chain: state.chain,\n    to_move: state.to_move,\n    winner: state.winner,\n    draw: state.draw,\n    moves: state.moves\n  };\n}\nfunction jaguarPoint(board) {\n  for (let p = 0; p < POINTS; p++) if (board[p] === JAGUAR) return p;\n  return -1;\n}\nfunction jaguarCaptures(state, from) {\n  const out = [];\n  for (const j of JUMPS[from]) {\n    if (state.board[j.over] === DOG && state.board[j.to] === EMPTY) out.push(j);\n  }\n  return out;\n}\n// All legal moves for a seat on a live state, in a fixed order.\nfunction legalMoves(state, seat) {\n  const moves = [];\n  if (state.winner !== null || state.draw) return moves;\n  if (seat === DOG_SEAT) {\n    for (let from = 0; from < POINTS; from++) {\n      if (state.board[from] !== DOG) continue;\n      for (const to of ADJ[from]) {\n        if (state.board[to] === EMPTY) moves.push({ from: from, to: to });\n      }\n    }\n    return moves;\n  }\n  const j = jaguarPoint(state.board);\n  if (state.chain) {\n    for (const cap of jaguarCaptures(state, j)) moves.push({ from: j, to: cap.to });\n    moves.push({ stop: true });\n    return moves;\n  }\n  const dests = [];\n  for (const to of ADJ[j]) {\n    if (state.board[to] === EMPTY) dests.push(to);\n  }\n  for (const cap of jaguarCaptures(state, j)) dests.push(cap.to);\n  dests.sort((a, b) => a - b);\n  for (const to of dests) moves.push({ from: j, to: to });\n  return moves;\n}\nfunction jaguarMobility(state) {\n  return legalMoves(state, JAGUAR_SEAT).length;\n}\nfunction jaguarCaptureCount(state) {\n  if (state.chain) return jaguarCaptures(state, jaguarPoint(state.board)).length;\n  return jaguarCaptures(state, jaguarPoint(state.board)).length;\n}\n// Apply a move (assumed legal) to a fresh copy of the state and\n// resolve the game end: five captures, a blocked side, the cap.\nfunction applyUnchecked(state, seat, move) {\n  const next = cloneState(state);\n  next.moves += 1;\n  if (move.stop === true) {\n    next.chain = false;\n    next.to_move = DOG_SEAT;\n    if (legalMoves(next, DOG_SEAT).length === 0) next.draw = true;\n    else if (next.moves >= MOVE_CAP) next.draw = true;\n    return next;\n  }\n  const wasJump = seat === JAGUAR_SEAT\n    ? JUMPS[move.from].find(function (j) { return j.to === move.to; })\n    : undefined;\n  next.board[move.from] = EMPTY;\n  next.board[move.to] = pieceOfSeat(seat);\n  if (wasJump) {\n    next.board[wasJump.over] = EMPTY;\n    next.captured += 1;\n    if (next.captured >= CAPTURES_TO_WIN) {\n      next.winner = JAGUAR_SEAT;\n      next.chain = false;\n      return next;\n    }\n    if (next.moves >= MOVE_CAP) {\n      next.chain = false;\n      next.draw = true;\n      return next;\n    }\n    if (jaguarCaptures(next, move.to).length > 0) {\n      next.chain = true;\n      next.to_move = JAGUAR_SEAT;\n      return next;\n    }\n  }\n  next.chain = false;\n  next.to_move = 1 - seat;\n  if (legalMoves(next, next.to_move).length === 0) {\n    if (next.to_move === JAGUAR_SEAT) next.winner = DOG_SEAT;\n    else next.draw = true;\n    return next;\n  }\n  if (next.moves >= MOVE_CAP) {\n    next.draw = true;\n    return next;\n  }\n  return next;\n}\nfunction splitPot(pot, humans) {\n  const share = Math.floor(pot / humans.length);\n  const payouts = {};\n  humans.forEach(function (p, i) {\n    payouts[p.id] = share + (i === 0 ? pot - share * humans.length : 0);\n  });\n  return payouts;\n}\nfunction settle(state, ctx) {\n  if (ctx.pot === 0) return {};\n  const humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  if (state.draw || state.winner === null) return splitPot(ctx.pot, humans);\n  const winnerPlayer = ctx.players[state.winner];\n  if (winnerPlayer && winnerPlayer.kind === \"human\") {\n    const payouts = {};\n    payouts[winnerPlayer.id] = ctx.pot;\n    return payouts;\n  }\n  return splitPot(ctx.pot, humans);\n}\nfunction isPoint(value) {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value < POINTS;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const board = [];\n    for (let i = 0; i < POINTS; i++) board.push(EMPTY);\n    for (let p = 0; p <= 9; p++) board[p] = DOG;\n    board[10] = DOG; board[11] = DOG; board[13] = DOG; board[14] = DOG;\n    board[12] = JAGUAR;\n    const state = {\n      board: board,\n      captured: 0,\n      chain: false,\n      to_move: DOG_SEAT,\n      winner: null,\n      draw: false,\n      moves: 0\n    };\n    return { state: state, turn: [ctx.players[DOG_SEAT].id] };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) {\n      throw new InvalidMove(\"send a move or a stop\");\n    }\n    const keys = Object.keys(move);\n    const isStop = keys.length === 1 && keys[0] === \"stop\" && move.stop === true;\n    const isPieceMove = keys.length === 2 && keys.includes(\"from\") && keys.includes(\"to\");\n    if (!isStop && !isPieceMove) {\n      throw new InvalidMove(\"send a move or a stop\");\n    }\n    if (state.winner !== null || state.draw) {\n      throw new InvalidMove(\"the game is over\");\n    }\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat < 0 || seat !== state.to_move) {\n      throw new InvalidMove(\"it is not your turn\");\n    }\n    if (isStop) {\n      if (seat !== JAGUAR_SEAT) {\n        throw new InvalidMove(\"dogs cannot stop a capture chain\");\n      }\n      if (!state.chain) {\n        throw new InvalidMove(\"there is no capture chain to stop\");\n      }\n      const nextStop = applyUnchecked(state, seat, move);\n      if (nextStop.winner !== null || nextStop.draw) {\n        return { state: nextStop, turn: null, payouts: settle(nextStop, ctx) };\n      }\n      return { state: nextStop, turn: [ctx.players[nextStop.to_move].id] };\n    }\n    if (!isPoint(move.from) || !isPoint(move.to)) {\n      throw new InvalidMove(\"that point is not on the board\");\n    }\n    if (state.board[move.from] === EMPTY) {\n      throw new InvalidMove(\"there is no piece on that point\");\n    }\n    if (state.board[move.from] !== pieceOfSeat(seat)) {\n      throw new InvalidMove(\"that piece is not yours\");\n    }\n    if (state.board[move.to] !== EMPTY) {\n      throw new InvalidMove(\"that point is not empty\");\n    }\n    if (ADJ[move.from].includes(move.to)) {\n      if (state.chain) {\n        throw new InvalidMove(\"the jaguar must capture again or stop\");\n      }\n    } else {\n      const jump = JUMPS[move.from].find(function (j) { return j.to === move.to; });\n      if (!jump) {\n        throw new InvalidMove(\"those points are not joined by a line\");\n      }\n      if (seat === DOG_SEAT) {\n        throw new InvalidMove(\"dogs cannot jump\");\n      }\n      if (state.board[jump.over] !== DOG) {\n        throw new InvalidMove(\"the jaguar can only jump over a dog\");\n      }\n    }\n    const next = applyUnchecked(state, seat, move);\n    if (next.winner !== null || next.draw) {\n      return { state: next, turn: null, payouts: settle(next, ctx) };\n    }\n    return { state: next, turn: [ctx.players[next.to_move].id] };\n  },\n\n  computerMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    if (seat === JAGUAR_SEAT) {\n      // Hunt: take captures and long chains first; otherwise keep\n      // mobility and roaming room high, press toward the nearest\n      // dog, and end next to dogs the pack cannot protect.\n      let bestMove = legal[0];\n      let bestScore = -Infinity;\n      for (const move of legal) {\n        if (move.stop === true) continue;\n        const next = applyUnchecked(state, seat, move);\n        let score;\n        if (next.winner === JAGUAR_SEAT) score = 100000;\n        else if (next.draw) score = -1000;\n        else {\n          const isCapture = next.captured > state.captured;\n          score = (isCapture ? 5000 : 0)\n            + (next.chain ? 400 : 0)\n            + jaguarMobility(next) * 4\n            + jaguarArea(next) * 3\n            - nearestDogDistance(next) * 6\n            + jaguarCaptureCount(next) * (next.chain ? 25 : 150)\n            - surroundingDogs(next) * 30;\n        }\n        if (score > bestScore) { bestScore = score; bestMove = move; }\n      }\n      return bestMove;\n    }\n    // Dogs: above all leave the jaguar no capture (chainRisk\n    // looks two jumps deep), shrink its mobility and roaming\n    // area, crowd onto the points around it and keep the pack\n    // converging on it; trapping it wins outright.\n    let bestMove = legal[0];\n    let bestScore = -Infinity;\n    for (const move of legal) {\n      const next = applyUnchecked(state, seat, move);\n      let score;\n      if (next.winner === DOG_SEAT) score = 100000;\n      else if (next.draw) score = -1000;\n      else {\n        score = -chainRisk(next) * 2500\n          - jaguarMobility(next) * 40\n          - jaguarArea(next) * 25\n          + adjacentToJaguar(next, move.to) * 15\n          + surroundingDogs(next) * 60\n          - dogDistanceSum(next) * 3;\n      }\n      if (score > bestScore) { bestScore = score; bestMove = move; }\n    }\n    return bestMove;\n  },\n\n  randomMove(state, playerId, ctx) {\n    const seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    const legal = legalMoves(state, seat);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  }};\n\n// Graph distance (along board lines, ignoring pieces) from the\n// jaguar to the nearest dog — a pressure measure for the jaguar\n// heuristic.\nfunction nearestDogDistance(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 8;\n  const dist = new Array(POINTS).fill(-1);\n  dist[start] = 0;\n  const queue = [start];\n  while (queue.length) {\n    const cur = queue.shift();\n    if (state.board[cur] === DOG && dist[cur] > 0) return dist[cur];\n    for (const nb of ADJ[cur]) {\n      if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n    }\n  }\n  return 8;\n}\nfunction adjacentToJaguar(state, point) {\n  const j = jaguarPoint(state.board);\n  return j >= 0 && ADJ[point].includes(j) ? 1 : 0;\n}\n// How many dogs the jaguar could take in one turn from this\n// position along its best capture chain, looking at most two\n// jumps deep — the pack's practical measure of capture danger.\nfunction chainRisk(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 0;\n  let best = 0;\n  for (const j of JUMPS[start]) {\n    if (state.board[j.over] !== DOG || state.board[j.to] !== EMPTY) continue;\n    let total = 1;\n    const board = state.board.slice();\n    board[start] = EMPTY; board[j.over] = EMPTY; board[j.to] = JAGUAR;\n    for (const k of JUMPS[j.to]) {\n      if (board[k.over] === DOG && board[k.to] === EMPTY) { total = 2; break; }\n    }\n    if (total > best) best = total;\n  }\n  return best;\n}\n// The jaguar's roaming area: points it can reach by walking\n// through empty points (dogs are walls). Cornering the jaguar\n// means shrinking this area toward zero.\nfunction jaguarArea(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 0;\n  const seen = new Array(POINTS).fill(false);\n  seen[start] = true;\n  const queue = [start];\n  let n = 0;\n  while (queue.length) {\n    const cur = queue.shift();\n    n++;\n    for (const nb of ADJ[cur]) {\n      if (!seen[nb] && state.board[nb] !== DOG) { seen[nb] = true; queue.push(nb); }\n    }\n  }\n  return n;\n}\n// How many dogs sit on points adjacent to the jaguar — the pack's\n// progress toward surrounding it.\nfunction surroundingDogs(state) {\n  const j = jaguarPoint(state.board);\n  if (j < 0) return 0;\n  let n = 0;\n  for (const nb of ADJ[j]) if (state.board[nb] === DOG) n++;\n  return n;\n}\n// Sum of graph distances from every dog to the jaguar — the pack's\n// convergence pressure (lower is tighter).\nfunction dogDistanceSum(state) {\n  const start = jaguarPoint(state.board);\n  if (start < 0) return 0;\n  const dist = new Array(POINTS).fill(-1);\n  dist[start] = 0;\n  const queue = [start];\n  let sum = 0;\n  while (queue.length) {\n    const cur = queue.shift();\n    if (state.board[cur] === DOG) sum += dist[cur];\n    for (const nb of ADJ[cur]) {\n      if (dist[nb] < 0) { dist[nb] = dist[cur] + 1; queue.push(nb); }\n    }\n  }\n  return sum;\n}\n\n// Include the rules engine's legal actions for the player whose turn it is.\n{\n  \n  \n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -3542,7 +3045,7 @@
       "piece_dog": "Dog at point {n}",
       "piece_jaguar": "Jaguar at point {n}"
     },
-    "ui_code": "const POINTS = [{\"x\": 40, \"y\": 90}, {\"x\": 120, \"y\": 90}, {\"x\": 200, \"y\": 90}, {\"x\": 280, \"y\": 90}, {\"x\": 360, \"y\": 90}, {\"x\": 40, \"y\": 162}, {\"x\": 120, \"y\": 162}, {\"x\": 200, \"y\": 162}, {\"x\": 280, \"y\": 162}, {\"x\": 360, \"y\": 162}, {\"x\": 40, \"y\": 234}, {\"x\": 120, \"y\": 234}, {\"x\": 200, \"y\": 234}, {\"x\": 280, \"y\": 234}, {\"x\": 360, \"y\": 234}, {\"x\": 40, \"y\": 306}, {\"x\": 120, \"y\": 306}, {\"x\": 200, \"y\": 306}, {\"x\": 280, \"y\": 306}, {\"x\": 360, \"y\": 306}, {\"x\": 40, \"y\": 378}, {\"x\": 120, \"y\": 378}, {\"x\": 200, \"y\": 378}, {\"x\": 280, \"y\": 378}, {\"x\": 360, \"y\": 378}, {\"x\": 120, \"y\": 450}, {\"x\": 200, \"y\": 450}, {\"x\": 280, \"y\": 450}, {\"x\": 40, \"y\": 522}, {\"x\": 200, \"y\": 522}, {\"x\": 360, \"y\": 522}];\nconst EDGES = [[0, 5], [0, 1], [0, 6], [1, 6], [1, 2], [2, 7], [2, 3], [2, 6], [2, 8], [3, 8], [3, 4], [4, 9], [4, 8], [5, 10], [5, 6], [6, 11], [6, 7], [6, 10], [6, 12], [7, 12], [7, 8], [8, 13], [8, 9], [8, 12], [8, 14], [9, 14], [10, 15], [10, 11], [10, 16], [11, 16], [11, 12], [12, 17], [12, 13], [12, 16], [12, 18], [13, 18], [13, 14], [14, 19], [14, 18], [15, 20], [15, 16], [16, 21], [16, 17], [16, 20], [16, 22], [17, 22], [17, 18], [18, 23], [18, 19], [18, 22], [18, 24], [19, 24], [20, 21], [21, 22], [22, 23], [23, 24], [22, 25], [22, 26], [22, 27], [25, 26], [25, 28], [26, 27], [26, 29], [27, 30], [28, 29], [29, 30]];\nconst WORDS = {\"dogs_captured\": \"Dogs captured: {count} of 5\", \"server_dogs_cannot_jump\": \"dogs cannot jump\", \"server_dogs_cannot_stop_a_capture_chain\": \"dogs cannot stop a capture chain\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_move_or_a_stop\": \"send a move or a stop\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_the_jaguar_can_only_jump_over_a_dog\": \"the jaguar can only jump over a dog\", \"server_the_jaguar_must_capture_again_or_stop\": \"the jaguar must capture again or stop\", \"server_there_is_no_capture_chain_to_stop\": \"there is no capture chain to stop\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"your_dogs\": \"Your turn · Dogs\", \"your_jaguar\": \"Your turn · Jaguar\", \"turn_dogs\": \"Dogs’ turn\", \"turn_jaguar\": \"Jaguar’s turn\", \"waiting\": \"Waiting to start\", \"you_dogs\": \"You play the dogs.\", \"you_jaguar\": \"You play the jaguar.\", \"choose_dog\": \"Tap a highlighted dog.\", \"choose_jaguar\": \"Tap the jaguar.\", \"choose_move\": \"Tap a highlighted point.\", \"choose_capture\": \"Choose a point. × marks a jump.\", \"choose_chain\": \"Jump again (×) or end the turn.\", \"stop_button\": \"End turn\", \"last_dog\": \"A dog moved.\", \"last_jaguar\": \"The jaguar moved.\", \"last_capture\": \"The jaguar captured a dog.\", \"last_stop\": \"The jaguar ended its turn.\", \"dogs_win\": \"Dogs win\", \"jaguar_win\": \"Jaguar wins\", \"win_blocked\": \"The jaguar is trapped.\", \"win_captures\": \"Five dogs were captured.\", \"draw_limit\": \"The 300-move limit was reached.\", \"draw_dogs\": \"The dogs have no legal move.\", \"replay\": \"Replay\", \"target_move\": \"Move to point {n}\", \"target_capture\": \"Jump to point {n} and capture\", \"target_dog\": \"Select dog at point {n}\", \"target_jaguar\": \"Select jaguar at point {n}\", \"target_cancel\": \"Deselect piece at point {n}\", \"piece_dog\": \"Dog at point {n}\", \"piece_jaguar\": \"Jaguar at point {n}\"};\n\nfunction lastAction(before, after) {\n  if (!before?.board || before.board.length !== after.board.length) return null;\n  const to = after.board.findIndex((piece, point) => piece && !before.board[point]);\n  if (to < 0) return before.chain && !after.chain && before.moves + 1 === after.moves\n    ? {key: 'last_stop'} : null;\n  const jaguar = after.board[to] === 1;\n  const from = before.board.findIndex((piece, point) => piece === after.board[to] && !after.board[point]);\n  const over = jaguar ? before.board.findIndex((piece, point) => piece === 2 && !after.board[point]) : -1;\n  const key = over >= 0 ? 'last_capture' : jaguar ? 'last_jaguar' : 'last_dog';\n  return {key, from, to, over};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || [];\n    const count = state.move_count ?? view.moves ?? 0;\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.to_move;\n    const active = state.status === 'ongoing' && !state.replay && (turn === 0 || turn === 1) && seat === turn;\n    const moves = active ? view.actions || [] : [];\n    const sources = new Set(moves.filter(move => move.from !== undefined).map(move => move.from));\n    const canStop = moves.some(move => move.stop);\n    const sameBoard = previous?.count === count && previous.view?.board?.length === board.length &&\n      view.chain === previous.view.chain && board.every((piece, point) => piece === previous.view.board[point]);\n    const earlier = state.presentation_history?.find(item => item.move_count === count - 1)?.view ??\n      (previous?.count === count - 1 ? previous.view : null);\n    const last = earlier && board.length ? lastAction(earlier, view) : sameBoard ? previous.last : null;\n    let source = sameBoard && previous.seat === seat && sources.has(previous.source) ? previous.source : null;\n    if (canStop) source = sources.values().next().value ?? null;\n\n    let makeMove;\n    if (active && message.event?.type === 'tap') {\n      const id = message.event.id;\n      const target = /^(source|to)_(\\d+)$/.exec(id);\n      if (id === 'stop' && canStop) {\n        makeMove = moves.find(move => move.stop);\n      } else if (target) {\n        const point = Number(target[2]);\n        if (target[1] === 'source' && !canStop && sources.has(point)) {\n          source = point === source ? null : point;\n        } else if (target[1] === 'to' && source !== null) {\n          makeMove = moves.find(move => move.from === source && move.to === point);\n        }\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: [], controls: []};\n    const label = (id, key, y, font_size, color, values) =>\n      scene.labels.push({id, text: text(key, values), x: 16, y, font_size, color});\n    const piece = (id, type, point, options = {}) => scene.pieces.push({\n      id, type, board: 'board', position: POINTS[point], actions: [], ...options\n    });\n    const addTarget = (point, prefix, key) => scene.targets.push({\n      id: `${prefix}_${point}`, board: 'board', position: POINTS[point], color: '#00000000',\n      hit_area: {x: -38, y: -34, width: 76, height: 68},\n      aria_label: text(key, {n: point + 1})\n    });\n    const destinations = new Map(moves.filter(move => source !== null && move.from === source).map(move => [\n      move.to, turn === 1 && !EDGES.some(([a, b]) =>\n        (a === source && b === move.to) || (b === source && a === move.to))\n    ]));\n    const over = state.status === 'over';\n    const status = over\n      ? view.draw ? 'board_draw' : view.winner === 1 ? 'jaguar_win' : view.winner === 0 ? 'dogs_win' : 'board_finished'\n      : turn === 1 ? (active ? 'your_jaguar' : 'turn_jaguar')\n      : turn === 0 ? (active ? 'your_dogs' : 'turn_dogs') : 'waiting';\n    label('status', status, 11, 27, '#fff4dc');\n    let hint;\n    if (over) {\n      if (view.draw) hint = view.moves >= 300 ? 'draw_limit' : 'draw_dogs';\n      else if (view.winner === 1) hint = 'win_captures';\n      else if (view.winner === 0) hint = 'win_blocked';\n    } else if (state.replay) {\n      hint = 'replay';\n    } else if (active) {\n      hint = canStop ? 'choose_chain' : source === null ? (turn === 1 ? 'choose_jaguar' : 'choose_dog')\n        : Array.from(destinations.values()).includes(true) ? 'choose_capture' : 'choose_move';\n    } else if (state.my_player_index === 0 || state.my_player_index === 1) {\n      hint = state.my_player_index === 1 ? 'you_jaguar' : 'you_dogs';\n    }\n    if (hint) label('hint', hint, 45, 19, '#f1dfc8');\n    label('captured', 'dogs_captured', 565, 20, '#ffdc9e', {count: view.captured ?? 0});\n    if (last) label('last_action', last.key, 589, 18, '#e2d4c5');\n\n    for (const [a, b] of EDGES) {\n      scene.paths.push({id: `edge_${a}_${b}`, points: [POINTS[a], POINTS[b]], color: '#9c8a73', width: 2.5});\n    }\n    POINTS.forEach((_, point) => {\n      const value = board[point];\n      const capture = destinations.get(point);\n      if (point === last?.from || point === last?.to || point === last?.over) {\n        piece(`last_${point}`, 'last_point', point);\n      }\n      if (sources.has(point)) {\n        piece(`halo_${point}`, point === source ? 'selected' : 'selectable', point);\n      }\n      if (value === 1 || value === 2) {\n        piece(`point_${point}`, value === 1 ? 'jaguar' : 'dog', point, {\n          text: value === 1 ? '◆' : '●',\n          aria_label: text(value === 1 ? 'piece_jaguar' : 'piece_dog', {n: point + 1})\n        });\n      } else if (destinations.has(point)) {\n        piece(`point_${point}`, capture ? 'capture' : 'destination', point, capture ? {text: '×'} : {});\n      } else {\n        piece(`point_${point}`, 'socket', point);\n      }\n      if (destinations.has(point)) addTarget(point, 'to', capture ? 'target_capture' : 'target_move');\n      if (sources.has(point) && !canStop) {\n        const key = point === source ? 'target_cancel' : turn === 1 ? 'target_jaguar' : 'target_dog';\n        addTarget(point, 'source', key);\n      }\n    });\n    if (canStop) scene.controls.push({id: 'stop', kind: 'button', label: text('stop_button')});\n    return {scene, local_state: {count, seat, view: {board, chain: view.chain, moves: view.moves}, source, last},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n"
+    "ui_code": "const POINTS = [{\"x\": 40, \"y\": 90}, {\"x\": 120, \"y\": 90}, {\"x\": 200, \"y\": 90}, {\"x\": 280, \"y\": 90}, {\"x\": 360, \"y\": 90}, {\"x\": 40, \"y\": 162}, {\"x\": 120, \"y\": 162}, {\"x\": 200, \"y\": 162}, {\"x\": 280, \"y\": 162}, {\"x\": 360, \"y\": 162}, {\"x\": 40, \"y\": 234}, {\"x\": 120, \"y\": 234}, {\"x\": 200, \"y\": 234}, {\"x\": 280, \"y\": 234}, {\"x\": 360, \"y\": 234}, {\"x\": 40, \"y\": 306}, {\"x\": 120, \"y\": 306}, {\"x\": 200, \"y\": 306}, {\"x\": 280, \"y\": 306}, {\"x\": 360, \"y\": 306}, {\"x\": 40, \"y\": 378}, {\"x\": 120, \"y\": 378}, {\"x\": 200, \"y\": 378}, {\"x\": 280, \"y\": 378}, {\"x\": 360, \"y\": 378}, {\"x\": 120, \"y\": 450}, {\"x\": 200, \"y\": 450}, {\"x\": 280, \"y\": 450}, {\"x\": 40, \"y\": 522}, {\"x\": 200, \"y\": 522}, {\"x\": 360, \"y\": 522}];\nconst EDGES = [[0, 5], [0, 1], [0, 6], [1, 6], [1, 2], [2, 7], [2, 3], [2, 6], [2, 8], [3, 8], [3, 4], [4, 9], [4, 8], [5, 10], [5, 6], [6, 11], [6, 7], [6, 10], [6, 12], [7, 12], [7, 8], [8, 13], [8, 9], [8, 12], [8, 14], [9, 14], [10, 15], [10, 11], [10, 16], [11, 16], [11, 12], [12, 17], [12, 13], [12, 16], [12, 18], [13, 18], [13, 14], [14, 19], [14, 18], [15, 20], [15, 16], [16, 21], [16, 17], [16, 20], [16, 22], [17, 22], [17, 18], [18, 23], [18, 19], [18, 22], [18, 24], [19, 24], [20, 21], [21, 22], [22, 23], [23, 24], [22, 25], [22, 26], [22, 27], [25, 26], [25, 28], [26, 27], [26, 29], [27, 30], [28, 29], [29, 30]];\nconst WORDS = {\"dogs_captured\": \"Dogs captured: {count} of 5\", \"server_dogs_cannot_jump\": \"dogs cannot jump\", \"server_dogs_cannot_stop_a_capture_chain\": \"dogs cannot stop a capture chain\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_move_or_a_stop\": \"send a move or a stop\", \"server_that_piece_is_not_yours\": \"that piece is not yours\", \"server_that_point_is_not_empty\": \"that point is not empty\", \"server_that_point_is_not_on_the_board\": \"that point is not on the board\", \"server_the_game_is_over\": \"the game is over\", \"server_the_jaguar_can_only_jump_over_a_dog\": \"the jaguar can only jump over a dog\", \"server_the_jaguar_must_capture_again_or_stop\": \"the jaguar must capture again or stop\", \"server_there_is_no_capture_chain_to_stop\": \"there is no capture chain to stop\", \"server_there_is_no_piece_on_that_point\": \"there is no piece on that point\", \"server_those_points_are_not_joined_by_a_line\": \"those points are not joined by a line\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"your_dogs\": \"Your turn · Dogs\", \"your_jaguar\": \"Your turn · Jaguar\", \"turn_dogs\": \"Dogs’ turn\", \"turn_jaguar\": \"Jaguar’s turn\", \"waiting\": \"Waiting to start\", \"you_dogs\": \"You play the dogs.\", \"you_jaguar\": \"You play the jaguar.\", \"choose_dog\": \"Tap a highlighted dog.\", \"choose_jaguar\": \"Tap the jaguar.\", \"choose_move\": \"Tap a highlighted point.\", \"choose_capture\": \"Choose a point. × marks a jump.\", \"choose_chain\": \"Jump again (×) or end the turn.\", \"stop_button\": \"End turn\", \"last_dog\": \"A dog moved.\", \"last_jaguar\": \"The jaguar moved.\", \"last_capture\": \"The jaguar captured a dog.\", \"last_stop\": \"The jaguar ended its turn.\", \"dogs_win\": \"Dogs win\", \"jaguar_win\": \"Jaguar wins\", \"win_blocked\": \"The jaguar is trapped.\", \"win_captures\": \"Five dogs were captured.\", \"draw_limit\": \"The 300-move limit was reached.\", \"draw_dogs\": \"The dogs have no legal move.\", \"replay\": \"Replay\", \"target_move\": \"Move to point {n}\", \"target_capture\": \"Jump to point {n} and capture\", \"target_dog\": \"Select dog at point {n}\", \"target_jaguar\": \"Select jaguar at point {n}\", \"target_cancel\": \"Deselect piece at point {n}\", \"piece_dog\": \"Dog at point {n}\", \"piece_jaguar\": \"Jaguar at point {n}\"};\n\nfunction lastAction(before, after) {\n  if (!before?.board || before.board.length !== after.board.length) return null;\n  const to = after.board.findIndex((piece, point) => piece && !before.board[point]);\n  if (to < 0) return before.chain && !after.chain && before.moves + 1 === after.moves\n    ? {key: 'last_stop'} : null;\n  const jaguar = after.board[to] === 1;\n  const from = before.board.findIndex((piece, point) => piece === after.board[to] && !after.board[point]);\n  const over = jaguar ? before.board.findIndex((piece, point) => piece === 2 && !after.board[point]) : -1;\n  const key = over >= 0 ? 'last_capture' : jaguar ? 'last_jaguar' : 'last_dog';\n  return {key, from, to, over};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || [];\n    const count = state.move_count ?? view.moves ?? 0;\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0] ?? view.to_move;\n    const active = state.status === 'ongoing' && !state.replay && (turn === 0 || turn === 1) && seat === turn;\n    const moves = active ? view.actions || [] : [];\n    const sources = new Set(moves.filter(move => move.from !== undefined).map(move => move.from));\n    const canStop = moves.some(move => move.stop);\n    const sameBoard = previous?.count === count && previous.view?.board?.length === board.length &&\n      view.chain === previous.view.chain && board.every((piece, point) => piece === previous.view.board[point]);\n    const earlier = state.presentation_history?.find(item => item.move_count === count - 1)?.view ??\n      (previous?.count === count - 1 ? previous.view : null);\n    const last = earlier && board.length ? lastAction(earlier, view) : sameBoard ? previous.last : null;\n    let source = sameBoard && previous.seat === seat && sources.has(previous.source) ? previous.source : null;\n    if (canStop) source = sources.values().next().value ?? null;\n\n    let makeMove;\n    if (active && message.event?.type === 'tap') {\n      const id = message.event.id;\n      const target = /^(source|to)_(\\d+)$/.exec(id);\n      if (id === 'stop' && canStop) {\n        makeMove = moves.find(move => move.stop);\n      } else if (target) {\n        const point = Number(target[2]);\n        if (target[1] === 'source' && !canStop && sources.has(point)) {\n          source = point === source ? null : point;\n        } else if (target[1] === 'to' && source !== null) {\n          makeMove = moves.find(move => move.from === source && move.to === point);\n        }\n      }\n    }\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const scene = {labels: [], paths: [], pieces: [], targets: [], controls: []};\n    const label = (id, key, y, font_size, color, values) =>\n      scene.labels.push({id, text: text(key, values), x: 16, y, font_size, color});\n    const piece = (id, type, point, options = {}) => scene.pieces.push({\n      id, type, board: 'board', position: POINTS[point], actions: [], ...options\n    });\n    const addTarget = (point, prefix, key) => scene.targets.push({\n      id: `${prefix}_${point}`, board: 'board', position: POINTS[point], color: '#00000000',\n      hit_area: {x: -38, y: -34, width: 76, height: 68},\n      aria_label: text(key, {n: point + 1})\n    });\n    const destinations = new Map(moves.filter(move => source !== null && move.from === source).map(move => [\n      move.to, turn === 1 && !EDGES.some(([a, b]) =>\n        (a === source && b === move.to) || (b === source && a === move.to))\n    ]));\n    const over = state.status === 'over';\n    const status = over\n      ? view.draw ? 'board_draw' : view.winner === 1 ? 'jaguar_win' : view.winner === 0 ? 'dogs_win' : 'board_finished'\n      : turn === 1 ? (active ? 'your_jaguar' : 'turn_jaguar')\n      : turn === 0 ? (active ? 'your_dogs' : 'turn_dogs') : 'waiting';\n    label('status', status, 11, 27, '#fff4dc');\n    let hint;\n    if (over) {\n      if (view.draw) hint = view.moves >= 300 ? 'draw_limit' : 'draw_dogs';\n      else if (view.winner === 1) hint = 'win_captures';\n      else if (view.winner === 0) hint = 'win_blocked';\n    } else if (state.replay) {\n      hint = 'replay';\n    } else if (active) {\n      hint = canStop ? 'choose_chain' : source === null ? (turn === 1 ? 'choose_jaguar' : 'choose_dog')\n        : Array.from(destinations.values()).includes(true) ? 'choose_capture' : 'choose_move';\n    } else if (state.my_player_index === 0 || state.my_player_index === 1) {\n      hint = state.my_player_index === 1 ? 'you_jaguar' : 'you_dogs';\n    }\n    if (hint) label('hint', hint, 45, 19, '#f1dfc8');\n    label('captured', 'dogs_captured', 565, 20, '#ffdc9e', {count: view.captured ?? 0});\n    if (last) label('last_action', last.key, 589, 18, '#e2d4c5');\n\n    for (const [a, b] of EDGES) {\n      scene.paths.push({id: `edge_${a}_${b}`, points: [POINTS[a], POINTS[b]], color: '#9c8a73', width: 2.5});\n    }\n    POINTS.forEach((_, point) => {\n      const value = board[point];\n      const capture = destinations.get(point);\n      if (point === last?.from || point === last?.to || point === last?.over) {\n        piece(`last_${point}`, 'last_point', point);\n      }\n      if (sources.has(point)) {\n        piece(`halo_${point}`, point === source ? 'selected' : 'selectable', point);\n      }\n      if (value === 1 || value === 2) {\n        piece(`point_${point}`, value === 1 ? 'jaguar' : 'dog', point, {\n          text: value === 1 ? '◆' : '●',\n          aria_label: text(value === 1 ? 'piece_jaguar' : 'piece_dog', {n: point + 1})\n        });\n      } else if (destinations.has(point)) {\n        piece(`point_${point}`, capture ? 'capture' : 'destination', point, capture ? {text: '×'} : {});\n      } else {\n        piece(`point_${point}`, 'socket', point);\n      }\n      if (destinations.has(point)) addTarget(point, 'to', capture ? 'target_capture' : 'target_move');\n      if (sources.has(point) && !canStop) {\n        const key = point === source ? 'target_cancel' : turn === 1 ? 'target_jaguar' : 'target_dog';\n        addTarget(point, 'source', key);\n      }\n    });\n    if (canStop) scene.controls.push({id: 'stop', kind: 'button', label: text('stop_button')});\n    return {scene, local_state: {count, seat, view: {board, chain: view.chain, moves: view.moves}, source, last},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const EMPTY=0,JAGUAR=1,DOG=2;const DOG_SEAT=0,JAGUAR_SEAT=1;const TOTAL_DOGS=14,CAPTURES_TO_WIN=5,MOVE_CAP=300;const POINTS=31;const COORDS=(()=>{const coords=[];for(let p=0;p<25;p++)coords.push([p%5,Math.floor(p/5)]);coords.push([1,5],[2,5],[3,5],[0,6],[2,6],[4,6]);return coords})();const ADJ=(()=>{const adj=[];for(let p=0;p<31;p++)adj.push([]);function link(a,b){adj[a].push(b);adj[b].push(a)}for(let p=0;p<25;p++){const r=Math.floor(p/5),c=p%5;const dirs=[[-1,0],[1,0],[0,-1],[0,1]];if((r+c)%2===0)dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);for(const[dr,dc]of dirs){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<5&&nc>=0&&nc<5&&nr*5+nc>p)link(p,nr*5+nc)}}for(const[a,b]of[[22,25],[22,26],[22,27],[25,26],[26,27],[25,28],[27,30],[26,29],[28,29],[29,30]])link(a,b);for(const list of adj)list.sort((a,b)=>a-b);return adj})();const JUMPS=(()=>{const byCoord=new Map;COORDS.forEach(function(xy,p){byCoord.set(xy[0]+\",\"+xy[1],p)});const jumps=[];for(let p=0;p<POINTS;p++){const list=[];for(const over of ADJ[p]){const dx=COORDS[over][0]-COORDS[p][0];const dy=COORDS[over][1]-COORDS[p][1];const to=byCoord.get(COORDS[over][0]+dx+\",\"+(COORDS[over][1]+dy));if(to!==void 0&&ADJ[over].includes(to))list.push({over,to})}list.sort((a,b)=>a.to-b.to);jumps.push(list)}return jumps})();function pieceOfSeat(seat){return seat===DOG_SEAT?DOG:JAGUAR}function cloneState(state){return{board:state.board.slice(),captured:state.captured,chain:state.chain,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves}}function jaguarPoint(board){for(let p=0;p<POINTS;p++)if(board[p]===JAGUAR)return p;return-1}function jaguarCaptures(state,from){const out=[];for(const j of JUMPS[from]){if(state.board[j.over]===DOG&&state.board[j.to]===EMPTY)out.push(j)}return out}function legalMoves(state,seat){const moves=[];if(state.winner!==null||state.draw)return moves;if(seat===DOG_SEAT){for(let from=0;from<POINTS;from++){if(state.board[from]!==DOG)continue;for(const to of ADJ[from]){if(state.board[to]===EMPTY)moves.push({from,to})}}return moves}const j=jaguarPoint(state.board);if(state.chain){for(const cap of jaguarCaptures(state,j))moves.push({from:j,to:cap.to});moves.push({stop:true});return moves}const dests=[];for(const to of ADJ[j]){if(state.board[to]===EMPTY)dests.push(to)}for(const cap of jaguarCaptures(state,j))dests.push(cap.to);dests.sort((a,b)=>a-b);for(const to of dests)moves.push({from:j,to});return moves}function jaguarMobility(state){return legalMoves(state,JAGUAR_SEAT).length}function jaguarCaptureCount(state){if(state.chain)return jaguarCaptures(state,jaguarPoint(state.board)).length;return jaguarCaptures(state,jaguarPoint(state.board)).length}function applyUnchecked(state,seat,move){const next=cloneState(state);next.moves+=1;if(move.stop===true){next.chain=false;next.to_move=DOG_SEAT;if(legalMoves(next,DOG_SEAT).length===0)next.draw=true;else if(next.moves>=MOVE_CAP)next.draw=true;return next}const wasJump=seat===JAGUAR_SEAT?JUMPS[move.from].find(function(j){return j.to===move.to}):void 0;next.board[move.from]=EMPTY;next.board[move.to]=pieceOfSeat(seat);if(wasJump){next.board[wasJump.over]=EMPTY;next.captured+=1;if(next.captured>=CAPTURES_TO_WIN){next.winner=JAGUAR_SEAT;next.chain=false;return next}if(next.moves>=MOVE_CAP){next.chain=false;next.draw=true;return next}if(jaguarCaptures(next,move.to).length>0){next.chain=true;next.to_move=JAGUAR_SEAT;return next}}next.chain=false;next.to_move=1-seat;if(legalMoves(next,next.to_move).length===0){if(next.to_move===JAGUAR_SEAT)next.winner=DOG_SEAT;else next.draw=true;return next}if(next.moves>=MOVE_CAP){next.draw=true;return next}return next}function splitPot(pot,humans){const share=Math.floor(pot/humans.length);const payouts={};humans.forEach(function(p,i){payouts[p.id]=share+(i===0?pot-share*humans.length:0)});return payouts}function settle(state,ctx){if(ctx.pot===0)return{};const humans=ctx.players.filter(function(p){return p.kind===\"human\"});if(humans.length===0)return{};if(state.draw||state.winner===null)return splitPot(ctx.pot,humans);const winnerPlayer=ctx.players[state.winner];if(winnerPlayer&&winnerPlayer.kind===\"human\"){const payouts={};payouts[winnerPlayer.id]=ctx.pot;return payouts}return splitPot(ctx.pot,humans)}function isPoint(value){return typeof value===\"number\"&&Number.isInteger(value)&&value>=0&&value<POINTS}const game={viewFor(state,playerId,ctx){return{board:state.board.slice(),captured:state.captured,chain:state.chain,to_move:state.to_move,winner:state.winner,draw:state.draw,moves:state.moves}}};function nearestDogDistance(state){const start=jaguarPoint(state.board);if(start<0)return 8;const dist=new Array(POINTS).fill(-1);dist[start]=0;const queue=[start];while(queue.length){const cur=queue.shift();if(state.board[cur]===DOG&&dist[cur]>0)return dist[cur];for(const nb of ADJ[cur]){if(dist[nb]<0){dist[nb]=dist[cur]+1;queue.push(nb)}}}return 8}function adjacentToJaguar(state,point){const j=jaguarPoint(state.board);return j>=0&&ADJ[point].includes(j)?1:0}function chainRisk(state){const start=jaguarPoint(state.board);if(start<0)return 0;let best=0;for(const j of JUMPS[start]){if(state.board[j.over]!==DOG||state.board[j.to]!==EMPTY)continue;let total=1;const board=state.board.slice();board[start]=EMPTY;board[j.over]=EMPTY;board[j.to]=JAGUAR;for(const k of JUMPS[j.to]){if(board[k.over]===DOG&&board[k.to]===EMPTY){total=2;break}}if(total>best)best=total}return best}function jaguarArea(state){const start=jaguarPoint(state.board);if(start<0)return 0;const seen=new Array(POINTS).fill(false);seen[start]=true;const queue=[start];let n=0;while(queue.length){const cur=queue.shift();n++;for(const nb of ADJ[cur]){if(!seen[nb]&&state.board[nb]!==DOG){seen[nb]=true;queue.push(nb)}}}return n}function surroundingDogs(state){const j=jaguarPoint(state.board);if(j<0)return 0;let n=0;for(const nb of ADJ[j])if(state.board[nb]===DOG)n++;return n}function dogDistanceSum(state){const start=jaguarPoint(state.board);if(start<0)return 0;const dist=new Array(POINTS).fill(-1);dist[start]=0;const queue=[start];let sum=0;while(queue.length){const cur=queue.shift();if(state.board[cur]===DOG)sum+=dist[cur];for(const nb of ADJ[cur]){if(dist[nb]<0){dist[nb]=dist[cur]+1;queue.push(nb)}}}return sum}{const originalViewFor=game.viewFor;game.viewFor=(state,playerId,ctx)=>{const view=originalViewFor.call(game,state,playerId,ctx);const seat=ctx.players.findIndex(player=>player.id===playerId);const active=state.winner===null&&!state.draw&&seat===state.to_move;return{...view,actions:active?legalMoves(state,seat):[]}}}{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "translations": {
     "es": {

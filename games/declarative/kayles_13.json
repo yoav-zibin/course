@@ -60,7 +60,6 @@
           "bob"
         ],
         "expected_view_of_mover": {
-          "actions": [],
           "aux": [],
           "board": [
             0,
@@ -89,123 +88,6 @@
           "winner": null
         },
         "expected_view_of_other": {
-          "actions": [
-            {
-              "a": -1,
-              "b": 1,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 1,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 2,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 2,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 3,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 3,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 4,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 4,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 5,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 5,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 6,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 6,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 7,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 7,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 8,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 8,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 9,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 9,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 10,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 10,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 11,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 11,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 12,
-              "c": 1
-            }
-          ],
           "aux": [],
           "board": [
             0,
@@ -289,133 +171,6 @@
           "winner": null
         },
         "view_of_mover": {
-          "actions": [
-            {
-              "a": -1,
-              "b": 0,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 0,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 1,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 1,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 2,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 2,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 3,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 3,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 4,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 4,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 5,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 5,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 6,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 6,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 7,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 7,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 8,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 8,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 9,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 9,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 10,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 10,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 11,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 11,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 12,
-              "c": 1
-            }
-          ],
           "aux": [],
           "board": [
             1,
@@ -444,7 +199,6 @@
           "winner": null
         },
         "view_of_other": {
-          "actions": [],
           "aux": [],
           "board": [
             1,
@@ -528,7 +282,6 @@
           "bob"
         ],
         "expected_view_of_mover": {
-          "actions": [],
           "aux": [],
           "board": [
             0,
@@ -557,13 +310,6 @@
           "winner": null
         },
         "expected_view_of_other": {
-          "actions": [
-            {
-              "a": -1,
-              "b": 1,
-              "c": 1
-            }
-          ],
           "aux": [],
           "board": [
             0,
@@ -647,23 +393,6 @@
           "winner": null
         },
         "view_of_mover": {
-          "actions": [
-            {
-              "a": -1,
-              "b": 0,
-              "c": 1
-            },
-            {
-              "a": -1,
-              "b": 0,
-              "c": 2
-            },
-            {
-              "a": -1,
-              "b": 1,
-              "c": 1
-            }
-          ],
           "aux": [],
           "board": [
             1,
@@ -692,7 +421,6 @@
           "winner": null
         },
         "view_of_other": {
-          "actions": [],
           "aux": [],
           "board": [
             1,
@@ -775,7 +503,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "actions": [],
           "aux": [],
           "board": [
             0,
@@ -804,7 +531,6 @@
           "winner": 0
         },
         "expected_view_of_other": {
-          "actions": [],
           "aux": [],
           "board": [
             0,
@@ -888,13 +614,6 @@
           "winner": null
         },
         "view_of_mover": {
-          "actions": [
-            {
-              "a": -1,
-              "b": 0,
-              "c": 1
-            }
-          ],
           "aux": [],
           "board": [
             1,
@@ -923,7 +642,6 @@
           "winner": null
         },
         "view_of_other": {
-          "actions": [],
           "aux": [],
           "board": [
             1,
@@ -1066,36 +784,6 @@
     "view_schema": {
       "additionalProperties": false,
       "properties": {
-        "actions": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "a": {
-                "maximum": 500,
-                "minimum": -3,
-                "type": "integer"
-              },
-              "b": {
-                "maximum": 500,
-                "minimum": -1,
-                "type": "integer"
-              },
-              "c": {
-                "maximum": 500,
-                "minimum": -1,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "a",
-              "b",
-              "c"
-            ],
-            "type": "object"
-          },
-          "maxItems": 5000,
-          "type": "array"
-        },
         "aux": {
           "items": {
             "maximum": 200,
@@ -1167,8 +855,7 @@
         "ply",
         "winner",
         "draw",
-        "history",
-        "actions"
+        "history"
       ],
       "type": "object"
     }
@@ -1590,7 +1277,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "alternative_names": [],
-  "server_code": "const CFG={\"type\":\"kayles\",\"width\":13,\"initial\":{\"board\":[1,1,1,1,1,1,1,1,1,1,1,1,1],\"turn\":0,\"reserve\":[0,0],\"phase\":0,\"aux\":[],\"ply\":0,\"winner\":null,\"draw\":false,\"history\":[]},\"edges\":[],\"height\":1};\n\"use strict\";\n// CFG is a per-game immutable rule specification, supplied by build.py.\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction act(a,b,c) { return {a:a,b:b,c:c||0}; }\nfunction neighbors(i) { return CFG.edges.filter(e=>e[0]===i||e[1]===i).map(e=>e[0]===i?e[1]:e[0]); }\nfunction count(s,p) { return s.board.filter(v=>v===p+1).length; }\nfunction linesWin(b,p,lines) { return lines.some(l=>l.every(i=>b[i]===p+1)); }\nfunction key(s) { return JSON.stringify([s.board,s.turn,s.reserve,s.aux,s.phase]); }\nfunction payout(s,ctx) {\n  const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false);\n  if(!ctx.pot||!humans.length)return {};\n  const win=s.winner===null?null:ctx.players[s.winner];\n  if(win&&win.kind==='human'&&win.active!==false)return {[win.id]:ctx.pot};\n  const base=Math.floor(ctx.pot/humans.length),rem=ctx.pot%humans.length;\n  return Object.fromEntries(humans.map((p,i)=>[p.id,base+(i<rem?1:0)]));\n}\nfunction allowed(s,p) {\n  const b=s.board,out=[],n=b.length,w=CFG.width;\n  const add=(a,z,c)=>out.push(act(a,z,c));\n  switch(CFG.type) {\n  case 'kayles':\n    for(let i=0;i<n;i++)if(b[i]){add(-1,i,1);if(i+1<n&&b[i+1])add(-1,i,2);}break;\n  case 'col':case 'snort':\n    for(let i=0;i<n;i++)if(!b[i]&&!neighbors(i).some(j=>b[j]===(CFG.type==='col'?p+1:2-p)))add(-1,i);break;\n  case 'domino':\n    for(let i=0;i<n;i++)if(!b[i])for(const d of CFG.partisan?(p===0?[w]:[1]):[1,w]) {\n      const j=i+d;if(j<n&&!b[j]&&(d!==1||Math.floor(i/w)===Math.floor(j/w)))add(i,j);\n    }break;\n  case 'sim':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'pawn': {\n    const cap=[],step=[];for(let i=0;i<n;i++)if(b[i]===p+1){const r=Math.floor(i/w),c=i%w,rr=r+(p===0?-1:1);if(rr<0||rr>=3)continue;\n      if(!b[rr*w+c])step.push(act(i,rr*w+c));for(const dc of [-1,1])if(c+dc>=0&&c+dc<w&&b[rr*w+c+dc]===2-p)cap.push(act(i,rr*w+c+dc));\n    }return CFG.mandatory&&cap.length?cap:cap.concat(step);\n  }\n  case 'line':\n    for(let i=0;i<n;i++)if(!b[i]&&(!CFG.gravity||i<16||b[i-16]))add(-1,i);break;\n  case 'connect6':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'ultimate': {\n    for(let i=0;i<n;i++){const g=Math.floor(i/9);if(!b[i]&&s.aux[g]===0&&(s.phase<0||s.phase===g))add(-1,i);}break;\n  }\n  case 'align': {\n    if(s.reserve[p]){for(let i=0;i<n;i++)if(!b[i]&&!(CFG.centerDelay&&i===CFG.center&&s.ply<2))add(-1,i);}\n    else if(s.reserve[1-p]===0)for(let i=0;i<n;i++)if(b[i]===p+1){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(CFG.jump)for(const t of CFG.triples||[])if((t[0]===i||t[2]===i)&&b[t[1]]&& !b[t[0]===i?t[2]:t[0]])add(i,t[0]===i?t[2]:t[0]);\n      if(CFG.free)for(let j=0;j<n;j++)if(!b[j])add(i,j);\n    }break;\n  }\n  case 'pong':for(let i=0;i<n;i++)if(b[i]===p+1)for(const j of neighbors(i))if(!b[j])add(i,j);break;\n  case 'toads':for(let i=0;i<n;i++)if(b[i]===p+1){const d=p===0?1:-1;if(b[i+d]===0)add(i,i+d);if(b[i+d]===2-p&&b[i+2*d]===0)add(i,i+2*d);}break;\n  case 'hacken':for(let i=0;i<n;i++)if(b[i]&&(CFG.colors[i]===0||CFG.colors[i]===p+1))add(-1,i);break;\n  case 'custodian':\n    for(let i=0;i<n;i++)if(b[i]===p+1)for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){\n      let r=Math.floor(i/w)+dr,c=i%w+dc;while(r>=0&&r<CFG.height&&c>=0&&c<w&&!b[r*w+c]){add(i,r*w+c);r+=dr;c+=dc;}\n    }break;\n  case 'gonnect':for(let i=0;i<n;i++)if(!b[i]&&goBoard(s,p,i)!==null)add(-1,i);break;\n  case 'hunt': {\n    const pred=p===CFG.predator;\n    if(!pred&&s.reserve[p]){for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;}\n    for(let i=0;i<n;i++)if(pred?b[i]===p+1:(b[i]>0&&b[i]!==CFG.predator+1)){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(pred)for(const t of CFG.triples)if(t[0]===i||t[2]===i){const z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]>0&&b[t[1]]!==p+1)add(i,z,t[1]+1);}\n    }break;\n  }\n  case 'felli':for(let i=0;i<n;i++)if(b[i]===p+1){for(const j of neighbors(i))if(!b[j])add(i,j);for(const t of CFG.triples)if(t[0]===i||t[2]===i){let z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]===2-p)add(i,z,t[1]+1);}}break;\n  case 'morris': {\n    if(s.phase===1){const targets=[];for(let i=0;i<n;i++)if(b[i]===2-p&&!CFG.lines.some(l=>l.includes(i)&&l.every(j=>b[j]===2-p)))targets.push(i);\n      for(let i=0;i<n;i++)if(b[i]===2-p&&(!targets.length||targets.includes(i)))add(-2,i);break;}\n    if(s.reserve[p])for(let i=0;i<n;i++)if(!b[i])add(-1,i);\n    if(CFG.mixing||!s.reserve[0]&&!s.reserve[1])for(let i=0;i<n;i++)if(b[i]===p+1){\n      const dest=CFG.flying&&count(s,p)===3?b.map((_,j)=>j):neighbors(i);for(const j of dest)if(!b[j])add(i,j);\n    }break;\n  }\n  case 'bridgit':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'kamisado': {\n    for(let i=0;i<n;i++)if(b[i]&&Math.floor((b[i]-1)/8)===p&&(s.phase===-1||(b[i]-1)%8===s.phase)){\n      for(const dc of [-1,0,1]){let r=Math.floor(i/8)+(p===0?-1:1),c=i%8+dc;while(r>=0&&r<8&&c>=0&&c<8&&!b[r*8+c]){add(i,r*8+c);r+=p===0?-1:1;c+=dc;}}\n    }if(!out.length)add(-3,-1);break;\n  }\n  case 'dakon':for(let i=p===0?0:8;i<(p===0?7:15);i++)if(b[i])add(-1,i);break;\n  case 'gobblet': {\n    const tops=Array.from({length:16},(_,i)=>top(s,i));const threat=new Set();\n    for(const l of CFG.lines)if(l.filter(i=>tops[i]&&owner(tops[i])===1-p).length===3)for(const i of l)if(tops[i]&&owner(tops[i])===1-p)threat.add(i);\n    for(let stack=0;stack<3;stack++){const size=s.reserve[p*3+stack];if(size)for(let j=0;j<16;j++)if(!tops[j]||(size>pieceSize(tops[j])&&threat.has(j)))add(-1-stack,j,size);}\n    for(let i=0;i<16;i++)if(tops[i]&&owner(tops[i])===p)for(let j=0;j<16;j++)if(i!==j&&(!tops[j]||pieceSize(tops[i])>pieceSize(tops[j])))add(i,j,tops[i]);\n    break;\n  }\n  }\n  return out;\n}\nfunction top(s,i){for(let z=3;z>=0;z--)if(s.board[i*4+z])return s.board[i*4+z];return 0;}\nfunction owner(v){return Math.floor((v-1)/4);}\nfunction pieceSize(v){return (v-1)%4+1;}\nfunction goGroup(b,i){const color=b[i],set=new Set([i]),q=[i];let liberty=false;while(q.length)for(const j of neighbors(q.pop())){if(!b[j])liberty=true;else if(b[j]===color&&!set.has(j)){set.add(j);q.push(j);}}return {cells:[...set],liberty};}\nfunction goBoard(s,p,i){const b=s.board.slice();b[i]=p+1;for(const j of neighbors(i))if(b[j]===2-p){const g=goGroup(b,j);if(!g.liberty)for(const k of g.cells)b[k]=0;}if(!goGroup(b,i).liberty)return null;if(s.aux.length&&JSON.stringify(b)===JSON.stringify(s.aux))return null;return b;}\nfunction connected(b,p,edges,starts,ends){const seen=new Set(starts.filter(i=>b[i]===p+1)),q=[...seen],goal=new Set(ends);while(q.length){const i=q.pop();if(goal.has(i))return true;for(const e of edges){const j=e[0]===i?e[1]:e[1]===i?e[0]:-1;if(j>=0&&b[j]===p+1&&!seen.has(j)){seen.add(j);q.push(j);}}}return false;}\nfunction step(s,p,m){\n  const b=s.board,other=1-p;let next=other;\n  switch(CFG.type){\n  case 'kayles':for(let i=0;i<m.c;i++)b[m.b+i]=0;break;\n  case 'col':case 'snort':b[m.b]=p+1;break;\n  case 'domino':b[m.a]=b[m.b]=p+1;break;\n  case 'sim':b[m.b]=p+1;for(const l of CFG.lines)if(l.every(i=>b[i]===p+1))s.winner=other;break;\n  case 'pawn':b[m.a]=0;b[m.b]=p+1;if(!CFG.mandatory&&Math.floor(m.b/CFG.width)===(p===0?0:2))s.winner=p;break;\n  case 'line':b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;else if(b.every(Boolean))s.draw=true;break;\n  case 'connect6':b[m.b]=p+1;if(CFG.lines.some(l=>l.every(i=>b[i]===p+1)))s.winner=p;if(!s.ply||s.phase===1){s.phase=2;next=other;}else{s.phase=1;next=p;}if(b.every(Boolean)&&s.winner===null)s.draw=true;break;\n  case 'ultimate':{\n    b[m.b]=p+1;const g=Math.floor(m.b/9),local=b.slice(g*9,g*9+9);if(linesWin(local,p,CFG.lines))s.aux[g]=p+1;else if(local.every(Boolean))s.aux[g]=3;\n    if(linesWin(s.aux,p,CFG.lines))s.winner=p;else if(s.aux.every(Boolean))s.draw=true;const dest=m.b%9;s.phase=s.aux[dest]? -1:dest;break;\n  }\n  case 'align':if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;break;\n  case 'pong':case 'toads':b[m.a]=0;b[m.b]=p+1;break;\n  case 'hacken':{\n    b[m.b]=0;const seen=new Set(CFG.ground),q=[...seen];while(q.length){const v=q.pop();CFG.graph.forEach((e,i)=>{if(b[i]&&(e[0]===v||e[1]===v)){const j=e[0]===v?e[1]:e[0];if(!seen.has(j)){seen.add(j);q.push(j);}}});}CFG.graph.forEach((e,i)=>{if(!seen.has(e[0])||!seen.has(e[1]))b[i]=0;});break;\n  }\n  case 'custodian':{\n    b[m.a]=0;b[m.b]=p+1;const w=CFG.width,h=CFG.height;\n    for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){let r=Math.floor(m.b/w)+dr,c=m.b%w+dc,chain=[];while(r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===other+1){chain.push(r*w+c);r+=dr;c+=dc;}if(chain.length&&r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===p+1)for(const i of chain)b[i]=0;}\n    if(CFG.corners)for(const i of [0,w-1,w*(h-1),w*h-1])if(b[i]===other+1&&neighbors(i).every(j=>b[j]===p+1))b[i]=0;\n    if(count(s,other)<=CFG.remaining)s.winner=p;break;\n  }\n  case 'gonnect':s.aux=b.slice();s.board=goBoard(s,p,m.b);{const a=s.board,w=CFG.width;const lr=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i*w),Array.from({length:w},(_,i)=>i*w+w-1));const tb=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i),Array.from({length:w},(_,i)=>w*(w-1)+i));if(lr||tb)s.winner=p;}break;\n  case 'hunt':{\n    if(m.a<0){s.reserve[p]--;b[m.b]=p+1;}else{if(p!==CFG.predator&&b[m.a]>2)b[m.a]--;else b[m.a]=0;b[m.b]=p+1;}\n    if(m.c){const i=m.c-1;if(b[i]>2)b[i]--;else b[i]=0;s.aux[0]++;}if(s.aux[0]>=CFG.target)s.winner=CFG.predator;\n    break;\n  }\n  case 'felli':b[m.a]=0;b[m.b]=p+1;if(m.c)b[m.c-1]=0;if(!count(s,other))s.winner=p;break;\n  case 'morris':{\n    if(s.phase===1){b[m.b]=0;s.phase=0;if(!s.reserve[other]&&count(s,other)<3)s.winner=p;break;}\n    if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;\n    if(CFG.lines.some(l=>l.includes(m.b)&&l.every(i=>b[i]===p+1))&&count(s,other)>0){s.phase=1;next=p;}break;\n  }\n  case 'bridgit':{\n    b[m.b]=p+1;const graph=CFG.bridges[p],seen=new Set(CFG.starts[p]),q=[...seen];while(q.length){const x=q.pop();if(CFG.ends[p].includes(x)){s.winner=p;break;}for(let i=0;i<graph.length;i++)if(b[i]===p+1){const e=graph[i],z=e[0]===x?e[1]:e[1]===x?e[0]:-1;if(z>=0&&!seen.has(z)){seen.add(z);q.push(z);}}}break;\n  }\n  case 'kamisado':if(m.a===-3){const i=b.findIndex(v=>v&&Math.floor((v-1)/8)===p&&(v-1)%8===s.phase);s.phase=CFG.colors[i];s.aux[0]++;if(s.aux[0]>=2)s.winner=p;}else{b[m.b]=b[m.a];b[m.a]=0;s.phase=CFG.colors[m.b];s.aux[0]=0;if(Math.floor(m.b/8)===(p===0?0:7))s.winner=p;}break;\n  case 'dakon':{\n    let i=m.b,seeds=b[i];b[i]=0;const store=p===0?7:15,skip=p===0?15:7;let done=false;\n    while(!done){while(seeds){i=(i+1)%16;if(i===skip)continue;b[i]++;seeds--;}\n      if(i===store){next=p;done=true;}else if(b[i]>1){seeds=b[i];b[i]=0;}else{const own=p===0?i<7:i>7&&i<15;if(own&&b[14-i]){b[store]+=b[14-i]+1;b[i]=b[14-i]=0;}done=true;}}\n    if(!b.slice(0,7).some(Boolean)||!b.slice(8,15).some(Boolean)){b[7]+=b.slice(0,7).reduce((a,z)=>a+z,0);b[15]+=b.slice(8,15).reduce((a,z)=>a+z,0);for(let z=0;z<16;z++)if(z!==7&&z!==15)b[z]=0;s.winner=b[7]===b[15]?null:b[7]>b[15]?0:1;s.draw=b[7]===b[15];}break;\n  }\n  case 'gobblet':{\n    let piece;if(m.a<0){let slot=p*3+(-m.a-1);piece=p*4+s.reserve[slot];s.reserve[slot]--;}else{piece=top(s,m.a);b[m.a*4+pieceSize(piece)-1]=0;}\n    b[m.b*4+pieceSize(piece)-1]=piece;\n    const tops=Array.from({length:16},(_,i)=>{const v=top(s,i);return v?owner(v)+1:0;});\n    if(linesWin(tops,other,CFG.lines))s.winner=other;else if(linesWin(tops,p,CFG.lines))s.winner=p;break;\n  }\n  }\n  s.turn=next;s.ply++;\n  if(s.winner===null&&!s.draw){\n    if(CFG.type==='hunt'&&!allowed(s,CFG.predator).length)s.winner=1-CFG.predator;\n    else if(CFG.type!=='hunt'&&CFG.type!=='kamisado'&&!allowed(s,next).length)s.winner=p;\n  }\n  if(CFG.repetition&&s.winner===null&&!s.draw){const k=key(s);s.history.push(k);if(s.history.filter(v=>v===k).length>=3)s.draw=true;}\n  return s;\n}\nconst game={\n  newMatch(ctx){const s=clone(CFG.initial);return {state:s,turn:[ctx.players[s.turn].id]};},\n  applyMove(state,id,move,ctx){\n    if(state.winner!==null||state.draw)throw new InvalidMove('The game is over');\n    if(!ctx.players[state.turn]||ctx.players[state.turn].id!==id)throw new InvalidMove('It is not your turn');\n    if(!move||typeof move!=='object'||Array.isArray(move)||Object.keys(move).length!==3||!Number.isInteger(move.a)||!Number.isInteger(move.b)||!Number.isInteger(move.c))throw new InvalidMove('Choose a legal move');\n    const legal=allowed(state,state.turn).some(m=>m.a===move.a&&m.b===move.b&&m.c===move.c);if(!legal)throw new InvalidMove('Choose a legal move');\n    const s=step(clone(state),state.turn,move),over=s.winner!==null||s.draw;\n    return {state:s,turn:over?null:[ctx.players[s.turn].id],...(over?{payouts:payout(s,ctx)}:{})};\n  },\n  viewFor(state,id,ctx){const p=ctx.players.findIndex(x=>x.id===id),over=state.winner!==null||state.draw;return {...clone(state),actions:!over&&p===state.turn?allowed(state,p):[]};},\n  randomMove(state,id,ctx){const a=allowed(state,state.turn);return a[Math.floor(ctx.random()*a.length)];},\n  computerMove(state,id,ctx){const a=allowed(state,state.turn),p=state.turn;if(a.length<200)for(const m of a){const s=step(clone(state),p,m);if(s.winner===p)return m;}return a[Math.floor(ctx.random()*a.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const CFG={\"type\":\"kayles\",\"width\":13,\"initial\":{\"board\":[1,1,1,1,1,1,1,1,1,1,1,1,1],\"turn\":0,\"reserve\":[0,0],\"phase\":0,\"aux\":[],\"ply\":0,\"winner\":null,\"draw\":false,\"history\":[]},\"edges\":[],\"height\":1};\n\"use strict\";\n// CFG is a per-game immutable rule specification, supplied by build.py.\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction act(a,b,c) { return {a:a,b:b,c:c||0}; }\nfunction neighbors(i) { return CFG.edges.filter(e=>e[0]===i||e[1]===i).map(e=>e[0]===i?e[1]:e[0]); }\nfunction count(s,p) { return s.board.filter(v=>v===p+1).length; }\nfunction linesWin(b,p,lines) { return lines.some(l=>l.every(i=>b[i]===p+1)); }\nfunction key(s) { return JSON.stringify([s.board,s.turn,s.reserve,s.aux,s.phase]); }\nfunction payout(s,ctx) {\n  const humans=ctx.players.filter(p=>p.kind==='human'&&p.active!==false);\n  if(!ctx.pot||!humans.length)return {};\n  const win=s.winner===null?null:ctx.players[s.winner];\n  if(win&&win.kind==='human'&&win.active!==false)return {[win.id]:ctx.pot};\n  const base=Math.floor(ctx.pot/humans.length),rem=ctx.pot%humans.length;\n  return Object.fromEntries(humans.map((p,i)=>[p.id,base+(i<rem?1:0)]));\n}\nfunction allowed(s,p) {\n  const b=s.board,out=[],n=b.length,w=CFG.width;\n  const add=(a,z,c)=>out.push(act(a,z,c));\n  switch(CFG.type) {\n  case 'kayles':\n    for(let i=0;i<n;i++)if(b[i]){add(-1,i,1);if(i+1<n&&b[i+1])add(-1,i,2);}break;\n  case 'col':case 'snort':\n    for(let i=0;i<n;i++)if(!b[i]&&!neighbors(i).some(j=>b[j]===(CFG.type==='col'?p+1:2-p)))add(-1,i);break;\n  case 'domino':\n    for(let i=0;i<n;i++)if(!b[i])for(const d of CFG.partisan?(p===0?[w]:[1]):[1,w]) {\n      const j=i+d;if(j<n&&!b[j]&&(d!==1||Math.floor(i/w)===Math.floor(j/w)))add(i,j);\n    }break;\n  case 'sim':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'pawn': {\n    const cap=[],step=[];for(let i=0;i<n;i++)if(b[i]===p+1){const r=Math.floor(i/w),c=i%w,rr=r+(p===0?-1:1);if(rr<0||rr>=3)continue;\n      if(!b[rr*w+c])step.push(act(i,rr*w+c));for(const dc of [-1,1])if(c+dc>=0&&c+dc<w&&b[rr*w+c+dc]===2-p)cap.push(act(i,rr*w+c+dc));\n    }return CFG.mandatory&&cap.length?cap:cap.concat(step);\n  }\n  case 'line':\n    for(let i=0;i<n;i++)if(!b[i]&&(!CFG.gravity||i<16||b[i-16]))add(-1,i);break;\n  case 'connect6':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'ultimate': {\n    for(let i=0;i<n;i++){const g=Math.floor(i/9);if(!b[i]&&s.aux[g]===0&&(s.phase<0||s.phase===g))add(-1,i);}break;\n  }\n  case 'align': {\n    if(s.reserve[p]){for(let i=0;i<n;i++)if(!b[i]&&!(CFG.centerDelay&&i===CFG.center&&s.ply<2))add(-1,i);}\n    else if(s.reserve[1-p]===0)for(let i=0;i<n;i++)if(b[i]===p+1){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(CFG.jump)for(const t of CFG.triples||[])if((t[0]===i||t[2]===i)&&b[t[1]]&& !b[t[0]===i?t[2]:t[0]])add(i,t[0]===i?t[2]:t[0]);\n      if(CFG.free)for(let j=0;j<n;j++)if(!b[j])add(i,j);\n    }break;\n  }\n  case 'pong':for(let i=0;i<n;i++)if(b[i]===p+1)for(const j of neighbors(i))if(!b[j])add(i,j);break;\n  case 'toads':for(let i=0;i<n;i++)if(b[i]===p+1){const d=p===0?1:-1;if(b[i+d]===0)add(i,i+d);if(b[i+d]===2-p&&b[i+2*d]===0)add(i,i+2*d);}break;\n  case 'hacken':for(let i=0;i<n;i++)if(b[i]&&(CFG.colors[i]===0||CFG.colors[i]===p+1))add(-1,i);break;\n  case 'custodian':\n    for(let i=0;i<n;i++)if(b[i]===p+1)for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){\n      let r=Math.floor(i/w)+dr,c=i%w+dc;while(r>=0&&r<CFG.height&&c>=0&&c<w&&!b[r*w+c]){add(i,r*w+c);r+=dr;c+=dc;}\n    }break;\n  case 'gonnect':for(let i=0;i<n;i++)if(!b[i]&&goBoard(s,p,i)!==null)add(-1,i);break;\n  case 'hunt': {\n    const pred=p===CFG.predator;\n    if(!pred&&s.reserve[p]){for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;}\n    for(let i=0;i<n;i++)if(pred?b[i]===p+1:(b[i]>0&&b[i]!==CFG.predator+1)){\n      for(const j of neighbors(i))if(!b[j])add(i,j);\n      if(pred)for(const t of CFG.triples)if(t[0]===i||t[2]===i){const z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]>0&&b[t[1]]!==p+1)add(i,z,t[1]+1);}\n    }break;\n  }\n  case 'felli':for(let i=0;i<n;i++)if(b[i]===p+1){for(const j of neighbors(i))if(!b[j])add(i,j);for(const t of CFG.triples)if(t[0]===i||t[2]===i){let z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]===2-p)add(i,z,t[1]+1);}}break;\n  case 'morris': {\n    if(s.phase===1){const targets=[];for(let i=0;i<n;i++)if(b[i]===2-p&&!CFG.lines.some(l=>l.includes(i)&&l.every(j=>b[j]===2-p)))targets.push(i);\n      for(let i=0;i<n;i++)if(b[i]===2-p&&(!targets.length||targets.includes(i)))add(-2,i);break;}\n    if(s.reserve[p])for(let i=0;i<n;i++)if(!b[i])add(-1,i);\n    if(CFG.mixing||!s.reserve[0]&&!s.reserve[1])for(let i=0;i<n;i++)if(b[i]===p+1){\n      const dest=CFG.flying&&count(s,p)===3?b.map((_,j)=>j):neighbors(i);for(const j of dest)if(!b[j])add(i,j);\n    }break;\n  }\n  case 'bridgit':for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;\n  case 'kamisado': {\n    for(let i=0;i<n;i++)if(b[i]&&Math.floor((b[i]-1)/8)===p&&(s.phase===-1||(b[i]-1)%8===s.phase)){\n      for(const dc of [-1,0,1]){let r=Math.floor(i/8)+(p===0?-1:1),c=i%8+dc;while(r>=0&&r<8&&c>=0&&c<8&&!b[r*8+c]){add(i,r*8+c);r+=p===0?-1:1;c+=dc;}}\n    }if(!out.length)add(-3,-1);break;\n  }\n  case 'dakon':for(let i=p===0?0:8;i<(p===0?7:15);i++)if(b[i])add(-1,i);break;\n  case 'gobblet': {\n    const tops=Array.from({length:16},(_,i)=>top(s,i));const threat=new Set();\n    for(const l of CFG.lines)if(l.filter(i=>tops[i]&&owner(tops[i])===1-p).length===3)for(const i of l)if(tops[i]&&owner(tops[i])===1-p)threat.add(i);\n    for(let stack=0;stack<3;stack++){const size=s.reserve[p*3+stack];if(size)for(let j=0;j<16;j++)if(!tops[j]||(size>pieceSize(tops[j])&&threat.has(j)))add(-1-stack,j,size);}\n    for(let i=0;i<16;i++)if(tops[i]&&owner(tops[i])===p)for(let j=0;j<16;j++)if(i!==j&&(!tops[j]||pieceSize(tops[i])>pieceSize(tops[j])))add(i,j,tops[i]);\n    break;\n  }\n  }\n  return out;\n}\nfunction top(s,i){for(let z=3;z>=0;z--)if(s.board[i*4+z])return s.board[i*4+z];return 0;}\nfunction owner(v){return Math.floor((v-1)/4);}\nfunction pieceSize(v){return (v-1)%4+1;}\nfunction goGroup(b,i){const color=b[i],set=new Set([i]),q=[i];let liberty=false;while(q.length)for(const j of neighbors(q.pop())){if(!b[j])liberty=true;else if(b[j]===color&&!set.has(j)){set.add(j);q.push(j);}}return {cells:[...set],liberty};}\nfunction goBoard(s,p,i){const b=s.board.slice();b[i]=p+1;for(const j of neighbors(i))if(b[j]===2-p){const g=goGroup(b,j);if(!g.liberty)for(const k of g.cells)b[k]=0;}if(!goGroup(b,i).liberty)return null;if(s.aux.length&&JSON.stringify(b)===JSON.stringify(s.aux))return null;return b;}\nfunction connected(b,p,edges,starts,ends){const seen=new Set(starts.filter(i=>b[i]===p+1)),q=[...seen],goal=new Set(ends);while(q.length){const i=q.pop();if(goal.has(i))return true;for(const e of edges){const j=e[0]===i?e[1]:e[1]===i?e[0]:-1;if(j>=0&&b[j]===p+1&&!seen.has(j)){seen.add(j);q.push(j);}}}return false;}\nfunction step(s,p,m){\n  const b=s.board,other=1-p;let next=other;\n  switch(CFG.type){\n  case 'kayles':for(let i=0;i<m.c;i++)b[m.b+i]=0;break;\n  case 'col':case 'snort':b[m.b]=p+1;break;\n  case 'domino':b[m.a]=b[m.b]=p+1;break;\n  case 'sim':b[m.b]=p+1;for(const l of CFG.lines)if(l.every(i=>b[i]===p+1))s.winner=other;break;\n  case 'pawn':b[m.a]=0;b[m.b]=p+1;if(!CFG.mandatory&&Math.floor(m.b/CFG.width)===(p===0?0:2))s.winner=p;break;\n  case 'line':b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;else if(b.every(Boolean))s.draw=true;break;\n  case 'connect6':b[m.b]=p+1;if(CFG.lines.some(l=>l.every(i=>b[i]===p+1)))s.winner=p;if(!s.ply||s.phase===1){s.phase=2;next=other;}else{s.phase=1;next=p;}if(b.every(Boolean)&&s.winner===null)s.draw=true;break;\n  case 'ultimate':{\n    b[m.b]=p+1;const g=Math.floor(m.b/9),local=b.slice(g*9,g*9+9);if(linesWin(local,p,CFG.lines))s.aux[g]=p+1;else if(local.every(Boolean))s.aux[g]=3;\n    if(linesWin(s.aux,p,CFG.lines))s.winner=p;else if(s.aux.every(Boolean))s.draw=true;const dest=m.b%9;s.phase=s.aux[dest]? -1:dest;break;\n  }\n  case 'align':if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;break;\n  case 'pong':case 'toads':b[m.a]=0;b[m.b]=p+1;break;\n  case 'hacken':{\n    b[m.b]=0;const seen=new Set(CFG.ground),q=[...seen];while(q.length){const v=q.pop();CFG.graph.forEach((e,i)=>{if(b[i]&&(e[0]===v||e[1]===v)){const j=e[0]===v?e[1]:e[0];if(!seen.has(j)){seen.add(j);q.push(j);}}});}CFG.graph.forEach((e,i)=>{if(!seen.has(e[0])||!seen.has(e[1]))b[i]=0;});break;\n  }\n  case 'custodian':{\n    b[m.a]=0;b[m.b]=p+1;const w=CFG.width,h=CFG.height;\n    for(const [dr,dc]of [[1,0],[-1,0],[0,1],[0,-1]]){let r=Math.floor(m.b/w)+dr,c=m.b%w+dc,chain=[];while(r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===other+1){chain.push(r*w+c);r+=dr;c+=dc;}if(chain.length&&r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===p+1)for(const i of chain)b[i]=0;}\n    if(CFG.corners)for(const i of [0,w-1,w*(h-1),w*h-1])if(b[i]===other+1&&neighbors(i).every(j=>b[j]===p+1))b[i]=0;\n    if(count(s,other)<=CFG.remaining)s.winner=p;break;\n  }\n  case 'gonnect':s.aux=b.slice();s.board=goBoard(s,p,m.b);{const a=s.board,w=CFG.width;const lr=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i*w),Array.from({length:w},(_,i)=>i*w+w-1));const tb=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i),Array.from({length:w},(_,i)=>w*(w-1)+i));if(lr||tb)s.winner=p;}break;\n  case 'hunt':{\n    if(m.a<0){s.reserve[p]--;b[m.b]=p+1;}else{if(p!==CFG.predator&&b[m.a]>2)b[m.a]--;else b[m.a]=0;b[m.b]=p+1;}\n    if(m.c){const i=m.c-1;if(b[i]>2)b[i]--;else b[i]=0;s.aux[0]++;}if(s.aux[0]>=CFG.target)s.winner=CFG.predator;\n    break;\n  }\n  case 'felli':b[m.a]=0;b[m.b]=p+1;if(m.c)b[m.c-1]=0;if(!count(s,other))s.winner=p;break;\n  case 'morris':{\n    if(s.phase===1){b[m.b]=0;s.phase=0;if(!s.reserve[other]&&count(s,other)<3)s.winner=p;break;}\n    if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;\n    if(CFG.lines.some(l=>l.includes(m.b)&&l.every(i=>b[i]===p+1))&&count(s,other)>0){s.phase=1;next=p;}break;\n  }\n  case 'bridgit':{\n    b[m.b]=p+1;const graph=CFG.bridges[p],seen=new Set(CFG.starts[p]),q=[...seen];while(q.length){const x=q.pop();if(CFG.ends[p].includes(x)){s.winner=p;break;}for(let i=0;i<graph.length;i++)if(b[i]===p+1){const e=graph[i],z=e[0]===x?e[1]:e[1]===x?e[0]:-1;if(z>=0&&!seen.has(z)){seen.add(z);q.push(z);}}}break;\n  }\n  case 'kamisado':if(m.a===-3){const i=b.findIndex(v=>v&&Math.floor((v-1)/8)===p&&(v-1)%8===s.phase);s.phase=CFG.colors[i];s.aux[0]++;if(s.aux[0]>=2)s.winner=p;}else{b[m.b]=b[m.a];b[m.a]=0;s.phase=CFG.colors[m.b];s.aux[0]=0;if(Math.floor(m.b/8)===(p===0?0:7))s.winner=p;}break;\n  case 'dakon':{\n    let i=m.b,seeds=b[i];b[i]=0;const store=p===0?7:15,skip=p===0?15:7;let done=false;\n    while(!done){while(seeds){i=(i+1)%16;if(i===skip)continue;b[i]++;seeds--;}\n      if(i===store){next=p;done=true;}else if(b[i]>1){seeds=b[i];b[i]=0;}else{const own=p===0?i<7:i>7&&i<15;if(own&&b[14-i]){b[store]+=b[14-i]+1;b[i]=b[14-i]=0;}done=true;}}\n    if(!b.slice(0,7).some(Boolean)||!b.slice(8,15).some(Boolean)){b[7]+=b.slice(0,7).reduce((a,z)=>a+z,0);b[15]+=b.slice(8,15).reduce((a,z)=>a+z,0);for(let z=0;z<16;z++)if(z!==7&&z!==15)b[z]=0;s.winner=b[7]===b[15]?null:b[7]>b[15]?0:1;s.draw=b[7]===b[15];}break;\n  }\n  case 'gobblet':{\n    let piece;if(m.a<0){let slot=p*3+(-m.a-1);piece=p*4+s.reserve[slot];s.reserve[slot]--;}else{piece=top(s,m.a);b[m.a*4+pieceSize(piece)-1]=0;}\n    b[m.b*4+pieceSize(piece)-1]=piece;\n    const tops=Array.from({length:16},(_,i)=>{const v=top(s,i);return v?owner(v)+1:0;});\n    if(linesWin(tops,other,CFG.lines))s.winner=other;else if(linesWin(tops,p,CFG.lines))s.winner=p;break;\n  }\n  }\n  s.turn=next;s.ply++;\n  if(s.winner===null&&!s.draw){\n    if(CFG.type==='hunt'&&!allowed(s,CFG.predator).length)s.winner=1-CFG.predator;\n    else if(CFG.type!=='hunt'&&CFG.type!=='kamisado'&&!allowed(s,next).length)s.winner=p;\n  }\n  if(CFG.repetition&&s.winner===null&&!s.draw){const k=key(s);s.history.push(k);if(s.history.filter(v=>v===k).length>=3)s.draw=true;}\n  return s;\n}\nconst game={\n  newMatch(ctx){const s=clone(CFG.initial);return {state:s,turn:[ctx.players[s.turn].id]};},\n  applyMove(state,id,move,ctx){\n    if(state.winner!==null||state.draw)throw new InvalidMove('The game is over');\n    if(!ctx.players[state.turn]||ctx.players[state.turn].id!==id)throw new InvalidMove('It is not your turn');\n    if(!move||typeof move!=='object'||Array.isArray(move)||Object.keys(move).length!==3||!Number.isInteger(move.a)||!Number.isInteger(move.b)||!Number.isInteger(move.c))throw new InvalidMove('Choose a legal move');\n    const legal=allowed(state,state.turn).some(m=>m.a===move.a&&m.b===move.b&&m.c===move.c);if(!legal)throw new InvalidMove('Choose a legal move');\n    const s=step(clone(state),state.turn,move),over=s.winner!==null||s.draw;\n    return {state:s,turn:over?null:[ctx.players[s.turn].id],...(over?{payouts:payout(s,ctx)}:{})};\n  },\n  randomMove(state,id,ctx){const a=allowed(state,state.turn);return a[Math.floor(ctx.random()*a.length)];},\n  computerMove(state,id,ctx){const a=allowed(state,state.turn),p=state.turn;if(a.length<200)for(const m of a){const s=step(clone(state),p,m);if(s.winner===p)return m;}return a[Math.floor(ctx.random()*a.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -1709,7 +1396,7 @@
       "removed_one": "Last removal: pin {to}",
       "removed_pair": "Last removal: pins {from} + {to}"
     },
-    "ui_code": "const WORDS = {\"yourturn\": \"Your move, {name}.\", \"waiting\": \"Waiting for {name}.\", \"winner\": \"{name} wins.\", \"draw\": \"Draw.\", \"moves\": \"Moves: {count}\", \"help\": \"How to play\", \"red\": \"Red: player 1\", \"blue\": \"Blue: player 2\", \"hint\": \"Select a numbered pin. Then choose to remove it alone or with a highlighted neighbor. Empty spots stay in place. The last removal wins.\", \"place\": \"Place at {to}\", \"move\": \"{from} → {to}\", \"remove\": \"Remove {to}\", \"pass\": \"Pass\", \"cell\": \"Position {n}: {value}\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"server_legal\": \"Choose a legal move\", \"one_pin\": \"Remove pin {to}\", \"two_pins\": \"Remove pins {from} + {to}\", \"pin_hint\": \"Remove one pin or a neighboring pair. Empty gaps never close.\", \"cover\": \"Cover {from} + {to}\", \"color_edge\": \"Color edge {to}\", \"cut_edge\": \"Cut edge {to}\", \"sow\": \"Sow pit {to}\", \"gobble\": \"Stack {stack}: size {size} → {to}\", \"title\": \"Kayles (13 pins)\", \"subtitle\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"rules\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"line_remove_one\": \"Remove one pin\", \"line_remove_pair\": \"Remove this pin and the next\", \"select_pin\": \"Select a numbered pin.\", \"choose_removal\": \"Choose which pins to remove.\", \"turn_named\": \"{name} to move\", \"board_waiting\": \"Waiting for play to start\", \"removed_one\": \"Last removal: pin {to}\", \"removed_pair\": \"Last removal: pins {from} + {to}\"};\n\n// The lane folds at 7–8 so each pin stays large enough to tap on a phone.\nfunction pinPosition(pin) {\n  return pin < 7 ? {x: 41 + 61 * pin, y: 101} : {x: 407 - 61 * (pin - 7), y: 169};\n}\n\nfunction includesPin(move, pin) {\n  return move.b === pin || (move.c === 2 && move.b + 1 === pin);\n}\n\nfunction lastRemoved(state, previous) {\n  const count = state.move_count ?? state.view.ply;\n  if (count === 0) return [];\n  const before = state.presentation_history?.find(item => item.move_count === count - 1)?.view?.board;\n  const beforeBoard = before ?? (previous?.count === count - 1 ? previous.board : null);\n  if (!beforeBoard) return previous?.count === count ? previous.removed : [];\n  return state.view.board.flatMap((standing, pin) => !standing && beforeBoard[pin] ? [pin] : []);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const {view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 16).join(''));\n    const count = state.move_count ?? view.ply;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const legal = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null\n      ? view.actions : [];\n    const acting = legal.length > 0;\n    const canSelect = pin => legal.some(move => move.b === pin);\n    let pin = acting && previous?.count === count && previous.turn === turn && canSelect(previous.pin)\n      ? previous.pin : null;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const choicesFor = selected => selected == null ? [] : legal.filter(move => includesPin(move, selected));\n    const moveId = move => 'remove_' + move.b + '_' + move.c;\n    const move = choicesFor(pin).find(choice => moveId(choice) === tap);\n    if (move) pin = null;\n    if (/^pin_\\d+$/.test(tap)) {\n      const tapped = Number(tap.slice(4));\n      if (canSelect(tapped)) pin = tapped === pin ? null : tapped;\n    }\n\n    const removed = lastRemoved(state, previous);\n    const scene = {pieces: [], targets: [], labels: [], controls: [], paths: []};\n    const label = (id, text, y, font_size, color) =>\n      scene.labels.push({id, text, x: 14, y, font_size, color});\n    const status = view.winner != null ? t('board_wins', {name: names[view.winner]})\n      : over ? t(view.draw ? 'board_draw' : 'board_finished')\n      : turn != null ? t(acting ? 'yourturn' : 'turn_named', {name: names[turn]})\n      : t('board_waiting');\n    label('status', status, 12, 22, '#fff3d7');\n    if (acting) {\n      label('instruction', t(pin == null ? 'select_pin' : 'choose_removal'), 44, 19, '#bbded2');\n    }\n    if (removed.length) {\n      const one = removed.length === 1;\n      label('last', t(one ? 'removed_one' : 'removed_pair', {\n        from: removed[0] + 1, to: removed[removed.length - 1] + 1\n      }), 208, 19, '#bbded2');\n    }\n\n    // Draw links only along the actual lane, including the fold.\n    const choices = choicesFor(pin);\n    for (let at = 0; at < view.board.length - 1; at++) {\n      const start = pinPosition(at);\n      const end = pinPosition(at + 1);\n      const highlighted = pin != null && (pin === at || pin === at + 1) &&\n        choices.some(choice => choice.c === 2 && choice.b === at);\n      scene.paths.push({id: 'link_' + at, points: [start, end],\n        color: highlighted ? '#ffd47e' : '#5c8d83', width: highlighted ? 7 : 3});\n    }\n    view.board.forEach((standing, at) => {\n      const position = pinPosition(at);\n      const neighbor = choices.some(choice => choice.c === 2 && includesPin(choice, at));\n      const type = standing ? at === pin ? 'selected' : neighbor ? 'neighbor' : acting ? 'ready' : 'pin'\n        : removed.includes(at) ? 'removed' : 'slot';\n      scene.pieces.push({id: (standing ? 'peg_' : 'slot_') + at, type, board: 'play', position,\n        text: String(at + 1), actions: []});\n      if (canSelect(at)) {\n        scene.targets.push({id: 'pin_' + at, board: 'play', position,\n          aria_label: t('board_select', {n: at + 1}), color: '#00000000',\n          hit_area: {x: 0, y: 0, width: 60, height: 60}});\n      }\n    });\n    for (const choice of choices) {\n      scene.controls.push({id: moveId(choice), kind: 'button',\n        label: t(choice.c === 1 ? 'one_pin' : 'two_pins',\n          {from: choice.b + 1, to: choice.b + choice.c})});\n    }\n    return {scene, local_state: {count, turn, pin, board: view.board, removed}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"yourturn\": \"Your move, {name}.\", \"waiting\": \"Waiting for {name}.\", \"winner\": \"{name} wins.\", \"draw\": \"Draw.\", \"moves\": \"Moves: {count}\", \"help\": \"How to play\", \"red\": \"Red: player 1\", \"blue\": \"Blue: player 2\", \"hint\": \"Select a numbered pin. Then choose to remove it alone or with a highlighted neighbor. Empty spots stay in place. The last removal wins.\", \"place\": \"Place at {to}\", \"move\": \"{from} → {to}\", \"remove\": \"Remove {to}\", \"pass\": \"Pass\", \"cell\": \"Position {n}: {value}\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"server_legal\": \"Choose a legal move\", \"one_pin\": \"Remove pin {to}\", \"two_pins\": \"Remove pins {from} + {to}\", \"pin_hint\": \"Remove one pin or a neighboring pair. Empty gaps never close.\", \"cover\": \"Cover {from} + {to}\", \"color_edge\": \"Color edge {to}\", \"cut_edge\": \"Cut edge {to}\", \"sow\": \"Sow pit {to}\", \"gobble\": \"Stack {stack}: size {size} → {to}\", \"title\": \"Kayles (13 pins)\", \"subtitle\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"rules\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"line_remove_one\": \"Remove one pin\", \"line_remove_pair\": \"Remove this pin and the next\", \"select_pin\": \"Select a numbered pin.\", \"choose_removal\": \"Choose which pins to remove.\", \"turn_named\": \"{name} to move\", \"board_waiting\": \"Waiting for play to start\", \"removed_one\": \"Last removal: pin {to}\", \"removed_pair\": \"Last removal: pins {from} + {to}\"};\n\n// The lane folds at 7–8 so each pin stays large enough to tap on a phone.\nfunction pinPosition(pin) {\n  return pin < 7 ? {x: 41 + 61 * pin, y: 101} : {x: 407 - 61 * (pin - 7), y: 169};\n}\n\nfunction includesPin(move, pin) {\n  return move.b === pin || (move.c === 2 && move.b + 1 === pin);\n}\n\nfunction lastRemoved(state, previous) {\n  const count = state.move_count ?? state.view.ply;\n  if (count === 0) return [];\n  const before = state.presentation_history?.find(item => item.move_count === count - 1)?.view?.board;\n  const beforeBoard = before ?? (previous?.count === count - 1 ? previous.board : null);\n  if (!beforeBoard) return previous?.count === count ? previous.removed : [];\n  return state.view.board.flatMap((standing, pin) => !standing && beforeBoard[pin] ? [pin] : []);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const {view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 16).join(''));\n    const count = state.move_count ?? view.ply;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const legal = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null\n      ? view.actions : [];\n    const acting = legal.length > 0;\n    const canSelect = pin => legal.some(move => move.b === pin);\n    let pin = acting && previous?.count === count && previous.turn === turn && canSelect(previous.pin)\n      ? previous.pin : null;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const choicesFor = selected => selected == null ? [] : legal.filter(move => includesPin(move, selected));\n    const moveId = move => 'remove_' + move.b + '_' + move.c;\n    const move = choicesFor(pin).find(choice => moveId(choice) === tap);\n    if (move) pin = null;\n    if (/^pin_\\d+$/.test(tap)) {\n      const tapped = Number(tap.slice(4));\n      if (canSelect(tapped)) pin = tapped === pin ? null : tapped;\n    }\n\n    const removed = lastRemoved(state, previous);\n    const scene = {pieces: [], targets: [], labels: [], controls: [], paths: []};\n    const label = (id, text, y, font_size, color) =>\n      scene.labels.push({id, text, x: 14, y, font_size, color});\n    const status = view.winner != null ? t('board_wins', {name: names[view.winner]})\n      : over ? t(view.draw ? 'board_draw' : 'board_finished')\n      : turn != null ? t(acting ? 'yourturn' : 'turn_named', {name: names[turn]})\n      : t('board_waiting');\n    label('status', status, 12, 22, '#fff3d7');\n    if (acting) {\n      label('instruction', t(pin == null ? 'select_pin' : 'choose_removal'), 44, 19, '#bbded2');\n    }\n    if (removed.length) {\n      const one = removed.length === 1;\n      label('last', t(one ? 'removed_one' : 'removed_pair', {\n        from: removed[0] + 1, to: removed[removed.length - 1] + 1\n      }), 208, 19, '#bbded2');\n    }\n\n    // Draw links only along the actual lane, including the fold.\n    const choices = choicesFor(pin);\n    for (let at = 0; at < view.board.length - 1; at++) {\n      const start = pinPosition(at);\n      const end = pinPosition(at + 1);\n      const highlighted = pin != null && (pin === at || pin === at + 1) &&\n        choices.some(choice => choice.c === 2 && choice.b === at);\n      scene.paths.push({id: 'link_' + at, points: [start, end],\n        color: highlighted ? '#ffd47e' : '#5c8d83', width: highlighted ? 7 : 3});\n    }\n    view.board.forEach((standing, at) => {\n      const position = pinPosition(at);\n      const neighbor = choices.some(choice => choice.c === 2 && includesPin(choice, at));\n      const type = standing ? at === pin ? 'selected' : neighbor ? 'neighbor' : acting ? 'ready' : 'pin'\n        : removed.includes(at) ? 'removed' : 'slot';\n      scene.pieces.push({id: (standing ? 'peg_' : 'slot_') + at, type, board: 'play', position,\n        text: String(at + 1), actions: []});\n      if (canSelect(at)) {\n        scene.targets.push({id: 'pin_' + at, board: 'play', position,\n          aria_label: t('board_select', {n: at + 1}), color: '#00000000',\n          hit_area: {x: 0, y: 0, width: 60, height: 60}});\n      }\n    });\n    for (const choice of choices) {\n      scene.controls.push({id: moveId(choice), kind: 'button',\n        label: t(choice.c === 1 ? 'one_pin' : 'two_pins',\n          {from: choice.b + 1, to: choice.b + choice.c})});\n    }\n    return {scene, local_state: {count, turn, pin, board: view.board, removed}, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const CFG={\"type\":\"kayles\",\"width\":13,\"initial\":{\"board\":[1,1,1,1,1,1,1,1,1,1,1,1,1],\"turn\":0,\"reserve\":[0,0],\"phase\":0,\"aux\":[],\"ply\":0,\"winner\":null,\"draw\":false,\"history\":[]},\"edges\":[],\"height\":1};\"use strict\";function clone(x){return JSON.parse(JSON.stringify(x))}function act(a,b,c){return{a,b,c:c||0}}function neighbors(i){return CFG.edges.filter(e=>e[0]===i||e[1]===i).map(e=>e[0]===i?e[1]:e[0])}function count(s,p){return s.board.filter(v=>v===p+1).length}function linesWin(b,p,lines){return lines.some(l=>l.every(i=>b[i]===p+1))}function key(s){return JSON.stringify([s.board,s.turn,s.reserve,s.aux,s.phase])}function payout(s,ctx){const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);if(!ctx.pot||!humans.length)return{};const win=s.winner===null?null:ctx.players[s.winner];if(win&&win.kind===\"human\"&&win.active!==false)return{[win.id]:ctx.pot};const base=Math.floor(ctx.pot/humans.length),rem=ctx.pot%humans.length;return Object.fromEntries(humans.map((p,i)=>[p.id,base+(i<rem?1:0)]))}function allowed(s,p){const b=s.board,out=[],n=b.length,w=CFG.width;const add=(a,z,c)=>out.push(act(a,z,c));switch(CFG.type){case\"kayles\":for(let i=0;i<n;i++)if(b[i]){add(-1,i,1);if(i+1<n&&b[i+1])add(-1,i,2)}break;case\"col\":case\"snort\":for(let i=0;i<n;i++)if(!b[i]&&!neighbors(i).some(j=>b[j]===(CFG.type===\"col\"?p+1:2-p)))add(-1,i);break;case\"domino\":for(let i=0;i<n;i++)if(!b[i])for(const d of CFG.partisan?p===0?[w]:[1]:[1,w]){const j=i+d;if(j<n&&!b[j]&&(d!==1||Math.floor(i/w)===Math.floor(j/w)))add(i,j)}break;case\"sim\":for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;case\"pawn\":{const cap=[],step2=[];for(let i=0;i<n;i++)if(b[i]===p+1){const r=Math.floor(i/w),c=i%w,rr=r+(p===0?-1:1);if(rr<0||rr>=3)continue;if(!b[rr*w+c])step2.push(act(i,rr*w+c));for(const dc of[-1,1])if(c+dc>=0&&c+dc<w&&b[rr*w+c+dc]===2-p)cap.push(act(i,rr*w+c+dc))}return CFG.mandatory&&cap.length?cap:cap.concat(step2)}case\"line\":for(let i=0;i<n;i++)if(!b[i]&&(!CFG.gravity||i<16||b[i-16]))add(-1,i);break;case\"connect6\":for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;case\"ultimate\":{for(let i=0;i<n;i++){const g=Math.floor(i/9);if(!b[i]&&s.aux[g]===0&&(s.phase<0||s.phase===g))add(-1,i)}break}case\"align\":{if(s.reserve[p]){for(let i=0;i<n;i++)if(!b[i]&&!(CFG.centerDelay&&i===CFG.center&&s.ply<2))add(-1,i)}else if(s.reserve[1-p]===0){for(let i=0;i<n;i++)if(b[i]===p+1){for(const j of neighbors(i))if(!b[j])add(i,j);if(CFG.jump){for(const t of CFG.triples||[])if((t[0]===i||t[2]===i)&&b[t[1]]&&!b[t[0]===i?t[2]:t[0]])add(i,t[0]===i?t[2]:t[0])}if(CFG.free){for(let j=0;j<n;j++)if(!b[j])add(i,j)}}}break}case\"pong\":for(let i=0;i<n;i++)if(b[i]===p+1){for(const j of neighbors(i))if(!b[j])add(i,j)}break;case\"toads\":for(let i=0;i<n;i++)if(b[i]===p+1){const d=p===0?1:-1;if(b[i+d]===0)add(i,i+d);if(b[i+d]===2-p&&b[i+2*d]===0)add(i,i+2*d)}break;case\"hacken\":for(let i=0;i<n;i++)if(b[i]&&(CFG.colors[i]===0||CFG.colors[i]===p+1))add(-1,i);break;case\"custodian\":for(let i=0;i<n;i++)if(b[i]===p+1)for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){let r=Math.floor(i/w)+dr,c=i%w+dc;while(r>=0&&r<CFG.height&&c>=0&&c<w&&!b[r*w+c]){add(i,r*w+c);r+=dr;c+=dc}}break;case\"gonnect\":for(let i=0;i<n;i++)if(!b[i]&&goBoard(s,p,i)!==null)add(-1,i);break;case\"hunt\":{const pred=p===CFG.predator;if(!pred&&s.reserve[p]){for(let i=0;i<n;i++)if(!b[i])add(-1,i);break}for(let i=0;i<n;i++)if(pred?b[i]===p+1:b[i]>0&&b[i]!==CFG.predator+1){for(const j of neighbors(i))if(!b[j])add(i,j);if(pred){for(const t of CFG.triples)if(t[0]===i||t[2]===i){const z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]>0&&b[t[1]]!==p+1)add(i,z,t[1]+1)}}}break}case\"felli\":for(let i=0;i<n;i++)if(b[i]===p+1){for(const j of neighbors(i))if(!b[j])add(i,j);for(const t of CFG.triples)if(t[0]===i||t[2]===i){let z=t[0]===i?t[2]:t[0];if(!b[z]&&b[t[1]]===2-p)add(i,z,t[1]+1)}}break;case\"morris\":{if(s.phase===1){const targets=[];for(let i=0;i<n;i++)if(b[i]===2-p&&!CFG.lines.some(l=>l.includes(i)&&l.every(j=>b[j]===2-p)))targets.push(i);for(let i=0;i<n;i++)if(b[i]===2-p&&(!targets.length||targets.includes(i)))add(-2,i);break}if(s.reserve[p]){for(let i=0;i<n;i++)if(!b[i])add(-1,i)}if(CFG.mixing||!s.reserve[0]&&!s.reserve[1]){for(let i=0;i<n;i++)if(b[i]===p+1){const dest=CFG.flying&&count(s,p)===3?b.map((_,j)=>j):neighbors(i);for(const j of dest)if(!b[j])add(i,j)}}break}case\"bridgit\":for(let i=0;i<n;i++)if(!b[i])add(-1,i);break;case\"kamisado\":{for(let i=0;i<n;i++)if(b[i]&&Math.floor((b[i]-1)/8)===p&&(s.phase===-1||(b[i]-1)%8===s.phase)){for(const dc of[-1,0,1]){let r=Math.floor(i/8)+(p===0?-1:1),c=i%8+dc;while(r>=0&&r<8&&c>=0&&c<8&&!b[r*8+c]){add(i,r*8+c);r+=p===0?-1:1;c+=dc}}}if(!out.length)add(-3,-1);break}case\"dakon\":for(let i=p===0?0:8;i<(p===0?7:15);i++)if(b[i])add(-1,i);break;case\"gobblet\":{const tops=Array.from({length:16},(_,i)=>top(s,i));const threat=new Set;for(const l of CFG.lines)if(l.filter(i=>tops[i]&&owner(tops[i])===1-p).length===3){for(const i of l)if(tops[i]&&owner(tops[i])===1-p)threat.add(i)}for(let stack=0;stack<3;stack++){const size=s.reserve[p*3+stack];if(size){for(let j=0;j<16;j++)if(!tops[j]||size>pieceSize(tops[j])&&threat.has(j))add(-1-stack,j,size)}}for(let i=0;i<16;i++)if(tops[i]&&owner(tops[i])===p){for(let j=0;j<16;j++)if(i!==j&&(!tops[j]||pieceSize(tops[i])>pieceSize(tops[j])))add(i,j,tops[i])}break}}return out}function top(s,i){for(let z=3;z>=0;z--)if(s.board[i*4+z])return s.board[i*4+z];return 0}function owner(v){return Math.floor((v-1)/4)}function pieceSize(v){return(v-1)%4+1}function goGroup(b,i){const color=b[i],set=new Set([i]),q=[i];let liberty=false;while(q.length)for(const j of neighbors(q.pop())){if(!b[j])liberty=true;else if(b[j]===color&&!set.has(j)){set.add(j);q.push(j)}}return{cells:[...set],liberty}}function goBoard(s,p,i){const b=s.board.slice();b[i]=p+1;for(const j of neighbors(i))if(b[j]===2-p){const g=goGroup(b,j);if(!g.liberty)for(const k of g.cells)b[k]=0}if(!goGroup(b,i).liberty)return null;if(s.aux.length&&JSON.stringify(b)===JSON.stringify(s.aux))return null;return b}function connected(b,p,edges,starts,ends){const seen=new Set(starts.filter(i=>b[i]===p+1)),q=[...seen],goal=new Set(ends);while(q.length){const i=q.pop();if(goal.has(i))return true;for(const e of edges){const j=e[0]===i?e[1]:e[1]===i?e[0]:-1;if(j>=0&&b[j]===p+1&&!seen.has(j)){seen.add(j);q.push(j)}}}return false}function step(s,p,m){const b=s.board,other=1-p;let next=other;switch(CFG.type){case\"kayles\":for(let i=0;i<m.c;i++)b[m.b+i]=0;break;case\"col\":case\"snort\":b[m.b]=p+1;break;case\"domino\":b[m.a]=b[m.b]=p+1;break;case\"sim\":b[m.b]=p+1;for(const l of CFG.lines)if(l.every(i=>b[i]===p+1))s.winner=other;break;case\"pawn\":b[m.a]=0;b[m.b]=p+1;if(!CFG.mandatory&&Math.floor(m.b/CFG.width)===(p===0?0:2))s.winner=p;break;case\"line\":b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;else if(b.every(Boolean))s.draw=true;break;case\"connect6\":b[m.b]=p+1;if(CFG.lines.some(l=>l.every(i=>b[i]===p+1)))s.winner=p;if(!s.ply||s.phase===1){s.phase=2;next=other}else{s.phase=1;next=p}if(b.every(Boolean)&&s.winner===null)s.draw=true;break;case\"ultimate\":{b[m.b]=p+1;const g=Math.floor(m.b/9),local=b.slice(g*9,g*9+9);if(linesWin(local,p,CFG.lines))s.aux[g]=p+1;else if(local.every(Boolean))s.aux[g]=3;if(linesWin(s.aux,p,CFG.lines))s.winner=p;else if(s.aux.every(Boolean))s.draw=true;const dest=m.b%9;s.phase=s.aux[dest]?-1:dest;break}case\"align\":if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;if(linesWin(b,p,CFG.lines))s.winner=p;break;case\"pong\":case\"toads\":b[m.a]=0;b[m.b]=p+1;break;case\"hacken\":{b[m.b]=0;const seen=new Set(CFG.ground),q=[...seen];while(q.length){const v=q.pop();CFG.graph.forEach((e,i)=>{if(b[i]&&(e[0]===v||e[1]===v)){const j=e[0]===v?e[1]:e[0];if(!seen.has(j)){seen.add(j);q.push(j)}}})}CFG.graph.forEach((e,i)=>{if(!seen.has(e[0])||!seen.has(e[1]))b[i]=0});break}case\"custodian\":{b[m.a]=0;b[m.b]=p+1;const w=CFG.width,h=CFG.height;for(const[dr,dc]of[[1,0],[-1,0],[0,1],[0,-1]]){let r=Math.floor(m.b/w)+dr,c=m.b%w+dc,chain=[];while(r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===other+1){chain.push(r*w+c);r+=dr;c+=dc}if(chain.length&&r>=0&&r<h&&c>=0&&c<w&&b[r*w+c]===p+1)for(const i of chain)b[i]=0}if(CFG.corners){for(const i of[0,w-1,w*(h-1),w*h-1])if(b[i]===other+1&&neighbors(i).every(j=>b[j]===p+1))b[i]=0}if(count(s,other)<=CFG.remaining)s.winner=p;break}case\"gonnect\":s.aux=b.slice();s.board=goBoard(s,p,m.b);{const a=s.board,w=CFG.width;const lr=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i*w),Array.from({length:w},(_,i)=>i*w+w-1));const tb=connected(a,p,CFG.edges,Array.from({length:w},(_,i)=>i),Array.from({length:w},(_,i)=>w*(w-1)+i));if(lr||tb)s.winner=p}break;case\"hunt\":{if(m.a<0){s.reserve[p]--;b[m.b]=p+1}else{if(p!==CFG.predator&&b[m.a]>2)b[m.a]--;else b[m.a]=0;b[m.b]=p+1}if(m.c){const i=m.c-1;if(b[i]>2)b[i]--;else b[i]=0;s.aux[0]++}if(s.aux[0]>=CFG.target)s.winner=CFG.predator;break}case\"felli\":b[m.a]=0;b[m.b]=p+1;if(m.c)b[m.c-1]=0;if(!count(s,other))s.winner=p;break;case\"morris\":{if(s.phase===1){b[m.b]=0;s.phase=0;if(!s.reserve[other]&&count(s,other)<3)s.winner=p;break}if(m.a<0)s.reserve[p]--;else b[m.a]=0;b[m.b]=p+1;if(CFG.lines.some(l=>l.includes(m.b)&&l.every(i=>b[i]===p+1))&&count(s,other)>0){s.phase=1;next=p}break}case\"bridgit\":{b[m.b]=p+1;const graph=CFG.bridges[p],seen=new Set(CFG.starts[p]),q=[...seen];while(q.length){const x=q.pop();if(CFG.ends[p].includes(x)){s.winner=p;break}for(let i=0;i<graph.length;i++)if(b[i]===p+1){const e=graph[i],z=e[0]===x?e[1]:e[1]===x?e[0]:-1;if(z>=0&&!seen.has(z)){seen.add(z);q.push(z)}}}break}case\"kamisado\":if(m.a===-3){const i=b.findIndex(v=>v&&Math.floor((v-1)/8)===p&&(v-1)%8===s.phase);s.phase=CFG.colors[i];s.aux[0]++;if(s.aux[0]>=2)s.winner=p}else{b[m.b]=b[m.a];b[m.a]=0;s.phase=CFG.colors[m.b];s.aux[0]=0;if(Math.floor(m.b/8)===(p===0?0:7))s.winner=p}break;case\"dakon\":{let i=m.b,seeds=b[i];b[i]=0;const store=p===0?7:15,skip=p===0?15:7;let done=false;while(!done){while(seeds){i=(i+1)%16;if(i===skip)continue;b[i]++;seeds--}if(i===store){next=p;done=true}else if(b[i]>1){seeds=b[i];b[i]=0}else{const own=p===0?i<7:i>7&&i<15;if(own&&b[14-i]){b[store]+=b[14-i]+1;b[i]=b[14-i]=0}done=true}}if(!b.slice(0,7).some(Boolean)||!b.slice(8,15).some(Boolean)){b[7]+=b.slice(0,7).reduce((a,z)=>a+z,0);b[15]+=b.slice(8,15).reduce((a,z)=>a+z,0);for(let z=0;z<16;z++)if(z!==7&&z!==15)b[z]=0;s.winner=b[7]===b[15]?null:b[7]>b[15]?0:1;s.draw=b[7]===b[15]}break}case\"gobblet\":{let piece;if(m.a<0){let slot=p*3+(-m.a-1);piece=p*4+s.reserve[slot];s.reserve[slot]--}else{piece=top(s,m.a);b[m.a*4+pieceSize(piece)-1]=0}b[m.b*4+pieceSize(piece)-1]=piece;const tops=Array.from({length:16},(_,i)=>{const v=top(s,i);return v?owner(v)+1:0});if(linesWin(tops,other,CFG.lines))s.winner=other;else if(linesWin(tops,p,CFG.lines))s.winner=p;break}}s.turn=next;s.ply++;if(s.winner===null&&!s.draw){if(CFG.type===\"hunt\"&&!allowed(s,CFG.predator).length)s.winner=1-CFG.predator;else if(CFG.type!==\"hunt\"&&CFG.type!==\"kamisado\"&&!allowed(s,next).length)s.winner=p}if(CFG.repetition&&s.winner===null&&!s.draw){const k=key(s);s.history.push(k);if(s.history.filter(v=>v===k).length>=3)s.draw=true}return s}const game={viewFor(state,id,ctx){const p=ctx.players.findIndex(x=>x.id===id),over=state.winner!==null||state.draw;return{...clone(state),actions:!over&&p===state.turn?allowed(state,p):[]}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-kayles_13"
 }

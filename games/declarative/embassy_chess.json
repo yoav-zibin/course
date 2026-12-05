@@ -7,7 +7,7 @@
   ],
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
   "rules": "Canonical Embassy chess, Kevin Hill (2005), for two players on ten files a–j and eight ranks. Seat 0 is White and moves first; then alternate. White back rank a1–j1 is rook, knight, bishop, queen, king, marshal, cardinal, bishop, knight, rook (RNBQKMCBNR), with ten pawns on rank 2. Black uses the identical file order on rank 8 and pawns on rank 7. The near right corner is light.\n\nThe king moves one square in any direction. The queen slides along ranks, files or diagonals; a rook along ranks/files; a bishop along diagonals. A knight jumps two squares along one axis and one along the other. A slider cannot jump over pieces. You cannot land on a friendly piece. Landing on an enemy piece captures it, except that kings are never captured. A king may not be left attacked; attacks by pinned pieces still restrict the king.\n\nThe marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.\n\nA pawn moves one empty square forward, toward the opposing back rank. From its starting rank it may instead move two if both squares are empty. It captures one square diagonally forward, never straight ahead or backward. Immediately after an opposing pawn advances two squares, an adjacent pawn on the same rank may capture it en passant by moving diagonally to the passed square and removing the bypassed pawn. This right expires after one reply and is illegal if it exposes your king.\n\nThe king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.\n\nCheckmate wins; stalemate or a dead position draws. You may claim a draw at three identical positions or after 50 moves by each side without pawn moves or captures, including by announcing a qualifying legal move. Five identical positions or 75 such moves draw automatically; checkmate takes priority. Identical positions require the same side, pieces, castling rights and legal en passant. A draw offer accompanies a move; the opponent may accept or play on. You may resign.\n\nThe digital game is untimed; physical touch-move, scoresheet and tournament sanctions are not used. A resignation draws instead of losing if the opponent cannot possibly mate by any legal continuation. An agreed draw requires both players to have made a move. Dead position means that no legal continuation can lead to mate, not merely that mate cannot be forced; two knights against a king are not automatically dead.",
   "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
@@ -89,387 +89,43 @@
         "expected_view_of_mover": {
           "active": 1,
           "board": "RNBQKMCBNRPPPP_PPPPP______________P_________________________pppppppppprnbqkmcbnr",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": 24,
           "halfmove": 0,
+          "history": "RNBQKMCBNRPPPPPPPPPP________________________________________pppppppppprnbqkmcbnr|0|1111|-1;RNBQKMCBNRPPPP_PPPPP______________P_________________________pppppppppprnbqkmcbnr|1|1111|-1",
           "last": [
             14,
             34
           ],
-          "moves": [
-            {
-              "from": 60,
-              "offer": false,
-              "promote": "",
-              "to": 40
-            },
-            {
-              "from": 60,
-              "offer": false,
-              "promote": "",
-              "to": 50
-            },
-            {
-              "from": 61,
-              "offer": false,
-              "promote": "",
-              "to": 41
-            },
-            {
-              "from": 61,
-              "offer": false,
-              "promote": "",
-              "to": 51
-            },
-            {
-              "from": 62,
-              "offer": false,
-              "promote": "",
-              "to": 42
-            },
-            {
-              "from": 62,
-              "offer": false,
-              "promote": "",
-              "to": 52
-            },
-            {
-              "from": 63,
-              "offer": false,
-              "promote": "",
-              "to": 43
-            },
-            {
-              "from": 63,
-              "offer": false,
-              "promote": "",
-              "to": 53
-            },
-            {
-              "from": 64,
-              "offer": false,
-              "promote": "",
-              "to": 44
-            },
-            {
-              "from": 64,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            },
-            {
-              "from": 65,
-              "offer": false,
-              "promote": "",
-              "to": 45
-            },
-            {
-              "from": 65,
-              "offer": false,
-              "promote": "",
-              "to": 55
-            },
-            {
-              "from": 66,
-              "offer": false,
-              "promote": "",
-              "to": 46
-            },
-            {
-              "from": 66,
-              "offer": false,
-              "promote": "",
-              "to": 56
-            },
-            {
-              "from": 67,
-              "offer": false,
-              "promote": "",
-              "to": 47
-            },
-            {
-              "from": 67,
-              "offer": false,
-              "promote": "",
-              "to": 57
-            },
-            {
-              "from": 68,
-              "offer": false,
-              "promote": "",
-              "to": 48
-            },
-            {
-              "from": 68,
-              "offer": false,
-              "promote": "",
-              "to": 58
-            },
-            {
-              "from": 69,
-              "offer": false,
-              "promote": "",
-              "to": 49
-            },
-            {
-              "from": 69,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            },
-            {
-              "from": 71,
-              "offer": false,
-              "promote": "",
-              "to": 50
-            },
-            {
-              "from": 71,
-              "offer": false,
-              "promote": "",
-              "to": 52
-            },
-            {
-              "from": 75,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            },
-            {
-              "from": 75,
-              "offer": false,
-              "promote": "",
-              "to": 56
-            },
-            {
-              "from": 76,
-              "offer": false,
-              "promote": "",
-              "to": 55
-            },
-            {
-              "from": 76,
-              "offer": false,
-              "promote": "",
-              "to": 57
-            },
-            {
-              "from": 78,
-              "offer": false,
-              "promote": "",
-              "to": 57
-            },
-            {
-              "from": 78,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            }
-          ],
           "offer": -1,
           "ply": 1,
-          "recommend": {
-            "from": 64,
-            "offer": false,
-            "promote": "",
-            "to": 44
-          },
           "result": "",
+          "rights": [
+            true,
+            true,
+            true,
+            true
+          ],
           "winner": -1
         },
         "expected_view_of_other": {
           "active": 1,
           "board": "RNBQKMCBNRPPPP_PPPPP______________P_________________________pppppppppprnbqkmcbnr",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": 24,
           "halfmove": 0,
+          "history": "RNBQKMCBNRPPPPPPPPPP________________________________________pppppppppprnbqkmcbnr|0|1111|-1;RNBQKMCBNRPPPP_PPPPP______________P_________________________pppppppppprnbqkmcbnr|1|1111|-1",
           "last": [
             14,
             34
           ],
-          "moves": [
-            {
-              "from": 60,
-              "offer": false,
-              "promote": "",
-              "to": 40
-            },
-            {
-              "from": 60,
-              "offer": false,
-              "promote": "",
-              "to": 50
-            },
-            {
-              "from": 61,
-              "offer": false,
-              "promote": "",
-              "to": 41
-            },
-            {
-              "from": 61,
-              "offer": false,
-              "promote": "",
-              "to": 51
-            },
-            {
-              "from": 62,
-              "offer": false,
-              "promote": "",
-              "to": 42
-            },
-            {
-              "from": 62,
-              "offer": false,
-              "promote": "",
-              "to": 52
-            },
-            {
-              "from": 63,
-              "offer": false,
-              "promote": "",
-              "to": 43
-            },
-            {
-              "from": 63,
-              "offer": false,
-              "promote": "",
-              "to": 53
-            },
-            {
-              "from": 64,
-              "offer": false,
-              "promote": "",
-              "to": 44
-            },
-            {
-              "from": 64,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            },
-            {
-              "from": 65,
-              "offer": false,
-              "promote": "",
-              "to": 45
-            },
-            {
-              "from": 65,
-              "offer": false,
-              "promote": "",
-              "to": 55
-            },
-            {
-              "from": 66,
-              "offer": false,
-              "promote": "",
-              "to": 46
-            },
-            {
-              "from": 66,
-              "offer": false,
-              "promote": "",
-              "to": 56
-            },
-            {
-              "from": 67,
-              "offer": false,
-              "promote": "",
-              "to": 47
-            },
-            {
-              "from": 67,
-              "offer": false,
-              "promote": "",
-              "to": 57
-            },
-            {
-              "from": 68,
-              "offer": false,
-              "promote": "",
-              "to": 48
-            },
-            {
-              "from": 68,
-              "offer": false,
-              "promote": "",
-              "to": 58
-            },
-            {
-              "from": 69,
-              "offer": false,
-              "promote": "",
-              "to": 49
-            },
-            {
-              "from": 69,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            },
-            {
-              "from": 71,
-              "offer": false,
-              "promote": "",
-              "to": 50
-            },
-            {
-              "from": 71,
-              "offer": false,
-              "promote": "",
-              "to": 52
-            },
-            {
-              "from": 75,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            },
-            {
-              "from": 75,
-              "offer": false,
-              "promote": "",
-              "to": 56
-            },
-            {
-              "from": 76,
-              "offer": false,
-              "promote": "",
-              "to": 55
-            },
-            {
-              "from": 76,
-              "offer": false,
-              "promote": "",
-              "to": 57
-            },
-            {
-              "from": 78,
-              "offer": false,
-              "promote": "",
-              "to": 57
-            },
-            {
-              "from": 78,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            }
-          ],
           "offer": -1,
           "ply": 1,
-          "recommend": {
-            "from": 64,
-            "offer": false,
-            "promote": "",
-            "to": 44
-          },
           "result": "",
+          "rights": [
+            true,
+            true,
+            true,
+            true
+          ],
           "winner": -1
         },
         "images": [
@@ -524,387 +180,43 @@
         "view_of_mover": {
           "active": 0,
           "board": "RNBQKMCBNRPPPPPPPPPP________________________________________pppppppppprnbqkmcbnr",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "RNBQKMCBNRPPPPPPPPPP________________________________________pppppppppprnbqkmcbnr|0|1111|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 1,
-              "offer": false,
-              "promote": "",
-              "to": 20
-            },
-            {
-              "from": 1,
-              "offer": false,
-              "promote": "",
-              "to": 22
-            },
-            {
-              "from": 5,
-              "offer": false,
-              "promote": "",
-              "to": 24
-            },
-            {
-              "from": 5,
-              "offer": false,
-              "promote": "",
-              "to": 26
-            },
-            {
-              "from": 6,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 6,
-              "offer": false,
-              "promote": "",
-              "to": 27
-            },
-            {
-              "from": 8,
-              "offer": false,
-              "promote": "",
-              "to": 27
-            },
-            {
-              "from": 8,
-              "offer": false,
-              "promote": "",
-              "to": 29
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 20
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 30
-            },
-            {
-              "from": 11,
-              "offer": false,
-              "promote": "",
-              "to": 21
-            },
-            {
-              "from": 11,
-              "offer": false,
-              "promote": "",
-              "to": 31
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 22
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 32
-            },
-            {
-              "from": 13,
-              "offer": false,
-              "promote": "",
-              "to": 23
-            },
-            {
-              "from": 13,
-              "offer": false,
-              "promote": "",
-              "to": 33
-            },
-            {
-              "from": 14,
-              "offer": false,
-              "promote": "",
-              "to": 24
-            },
-            {
-              "from": 14,
-              "offer": false,
-              "promote": "",
-              "to": 34
-            },
-            {
-              "from": 15,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 15,
-              "offer": false,
-              "promote": "",
-              "to": 35
-            },
-            {
-              "from": 16,
-              "offer": false,
-              "promote": "",
-              "to": 26
-            },
-            {
-              "from": 16,
-              "offer": false,
-              "promote": "",
-              "to": 36
-            },
-            {
-              "from": 17,
-              "offer": false,
-              "promote": "",
-              "to": 27
-            },
-            {
-              "from": 17,
-              "offer": false,
-              "promote": "",
-              "to": 37
-            },
-            {
-              "from": 18,
-              "offer": false,
-              "promote": "",
-              "to": 28
-            },
-            {
-              "from": 18,
-              "offer": false,
-              "promote": "",
-              "to": 38
-            },
-            {
-              "from": 19,
-              "offer": false,
-              "promote": "",
-              "to": 29
-            },
-            {
-              "from": 19,
-              "offer": false,
-              "promote": "",
-              "to": 39
-            }
-          ],
           "offer": -1,
           "ply": 0,
-          "recommend": {
-            "from": 14,
-            "offer": false,
-            "promote": "",
-            "to": 34
-          },
           "result": "",
+          "rights": [
+            true,
+            true,
+            true,
+            true
+          ],
           "winner": -1
         },
         "view_of_other": {
           "active": 0,
           "board": "RNBQKMCBNRPPPPPPPPPP________________________________________pppppppppprnbqkmcbnr",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "RNBQKMCBNRPPPPPPPPPP________________________________________pppppppppprnbqkmcbnr|0|1111|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 1,
-              "offer": false,
-              "promote": "",
-              "to": 20
-            },
-            {
-              "from": 1,
-              "offer": false,
-              "promote": "",
-              "to": 22
-            },
-            {
-              "from": 5,
-              "offer": false,
-              "promote": "",
-              "to": 24
-            },
-            {
-              "from": 5,
-              "offer": false,
-              "promote": "",
-              "to": 26
-            },
-            {
-              "from": 6,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 6,
-              "offer": false,
-              "promote": "",
-              "to": 27
-            },
-            {
-              "from": 8,
-              "offer": false,
-              "promote": "",
-              "to": 27
-            },
-            {
-              "from": 8,
-              "offer": false,
-              "promote": "",
-              "to": 29
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 20
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 30
-            },
-            {
-              "from": 11,
-              "offer": false,
-              "promote": "",
-              "to": 21
-            },
-            {
-              "from": 11,
-              "offer": false,
-              "promote": "",
-              "to": 31
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 22
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 32
-            },
-            {
-              "from": 13,
-              "offer": false,
-              "promote": "",
-              "to": 23
-            },
-            {
-              "from": 13,
-              "offer": false,
-              "promote": "",
-              "to": 33
-            },
-            {
-              "from": 14,
-              "offer": false,
-              "promote": "",
-              "to": 24
-            },
-            {
-              "from": 14,
-              "offer": false,
-              "promote": "",
-              "to": 34
-            },
-            {
-              "from": 15,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 15,
-              "offer": false,
-              "promote": "",
-              "to": 35
-            },
-            {
-              "from": 16,
-              "offer": false,
-              "promote": "",
-              "to": 26
-            },
-            {
-              "from": 16,
-              "offer": false,
-              "promote": "",
-              "to": 36
-            },
-            {
-              "from": 17,
-              "offer": false,
-              "promote": "",
-              "to": 27
-            },
-            {
-              "from": 17,
-              "offer": false,
-              "promote": "",
-              "to": 37
-            },
-            {
-              "from": 18,
-              "offer": false,
-              "promote": "",
-              "to": 28
-            },
-            {
-              "from": 18,
-              "offer": false,
-              "promote": "",
-              "to": 38
-            },
-            {
-              "from": 19,
-              "offer": false,
-              "promote": "",
-              "to": 29
-            },
-            {
-              "from": 19,
-              "offer": false,
-              "promote": "",
-              "to": 39
-            }
-          ],
           "offer": -1,
           "ply": 0,
-          "recommend": {
-            "from": 14,
-            "offer": false,
-            "promote": "",
-            "to": 34
-          },
           "result": "",
+          "rights": [
+            true,
+            true,
+            true,
+            true
+          ],
           "winner": -1
         }
       },
@@ -958,111 +270,43 @@
         "expected_view_of_mover": {
           "active": 1,
           "board": "______RK__________________________________________________________________k_____",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 5,
+          "history": "____K____R________________________________________________________________k_____|0|0100|-1;______RK__________________________________________________________________k_____|1|0000|-1",
           "last": [
             4,
             7
           ],
-          "moves": [
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 63
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 64
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 65
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 73
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 75
-            }
-          ],
           "offer": -1,
           "ply": 7,
-          "recommend": {
-            "from": 74,
-            "offer": false,
-            "promote": "",
-            "to": 64
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_view_of_other": {
           "active": 1,
           "board": "______RK__________________________________________________________________k_____",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 5,
+          "history": "____K____R________________________________________________________________k_____|0|0100|-1;______RK__________________________________________________________________k_____|1|0000|-1",
           "last": [
             4,
             7
           ],
-          "moves": [
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 63
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 64
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 65
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 73
-            },
-            {
-              "from": 74,
-              "offer": false,
-              "promote": "",
-              "to": 75
-            }
-          ],
           "offer": -1,
           "ply": 7,
-          "recommend": {
-            "from": 74,
-            "offer": false,
-            "promote": "",
-            "to": 64
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "images": [
@@ -1117,255 +361,43 @@
         "view_of_mover": {
           "active": 0,
           "board": "____K____R________________________________________________________________k_____",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 4,
+          "history": "____K____R________________________________________________________________k_____|0|0100|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 3
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 5
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 7
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 13
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 15
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 5
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 6
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 7
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 8
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 19
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 29
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 39
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 49
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 69
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 79
-            }
-          ],
           "offer": -1,
           "ply": 6,
-          "recommend": {
-            "from": 4,
-            "offer": false,
-            "promote": "",
-            "to": 7
-          },
           "result": "",
+          "rights": [
+            false,
+            true,
+            false,
+            false
+          ],
           "winner": -1
         },
         "view_of_other": {
           "active": 0,
           "board": "____K____R________________________________________________________________k_____",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 4,
+          "history": "____K____R________________________________________________________________k_____|0|0100|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 3
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 5
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 7
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 13
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 4,
-              "offer": false,
-              "promote": "",
-              "to": 15
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 5
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 6
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 7
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 8
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 19
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 29
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 39
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 49
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 69
-            },
-            {
-              "from": 9,
-              "offer": false,
-              "promote": "",
-              "to": 79
-            }
-          ],
           "offer": -1,
           "ply": 6,
-          "recommend": {
-            "from": 4,
-            "offer": false,
-            "promote": "",
-            "to": 7
-          },
           "result": "",
+          "rights": [
+            false,
+            true,
+            false,
+            false
+          ],
           "winner": -1
         }
       },
@@ -1419,87 +451,43 @@
         "expected_view_of_mover": {
           "active": 1,
           "board": "K____________________________________________________P_________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "K__________________________________________pP__________________________________k|0|0000|53;K____________________________________________________P_________________________k|1|0000|-1",
           "last": [
             44,
             53
           ],
-          "moves": [
-            {
-              "from": 79,
-              "offer": false,
-              "promote": "",
-              "to": 68
-            },
-            {
-              "from": 79,
-              "offer": false,
-              "promote": "",
-              "to": 69
-            },
-            {
-              "from": 79,
-              "offer": false,
-              "promote": "",
-              "to": 78
-            }
-          ],
           "offer": -1,
           "ply": 19,
-          "recommend": {
-            "from": 79,
-            "offer": false,
-            "promote": "",
-            "to": 68
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_view_of_other": {
           "active": 1,
           "board": "K____________________________________________________P_________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "K__________________________________________pP__________________________________k|0|0000|53;K____________________________________________________P_________________________k|1|0000|-1",
           "last": [
             44,
             53
           ],
-          "moves": [
-            {
-              "from": 79,
-              "offer": false,
-              "promote": "",
-              "to": 68
-            },
-            {
-              "from": 79,
-              "offer": false,
-              "promote": "",
-              "to": 69
-            },
-            {
-              "from": 79,
-              "offer": false,
-              "promote": "",
-              "to": 78
-            }
-          ],
           "offer": -1,
           "ply": 19,
-          "recommend": {
-            "from": 79,
-            "offer": false,
-            "promote": "",
-            "to": 68
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "images": [
@@ -1554,111 +542,43 @@
         "view_of_mover": {
           "active": 0,
           "board": "K__________________________________________pP__________________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": 53,
           "halfmove": 0,
+          "history": "K__________________________________________pP__________________________________k|0|0000|53",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 1
-            },
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 10
-            },
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 11
-            },
-            {
-              "from": 44,
-              "offer": false,
-              "promote": "",
-              "to": 53
-            },
-            {
-              "from": 44,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            }
-          ],
           "offer": -1,
           "ply": 18,
-          "recommend": {
-            "from": 44,
-            "offer": false,
-            "promote": "",
-            "to": 53
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "view_of_other": {
           "active": 0,
           "board": "K__________________________________________pP__________________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": 53,
           "halfmove": 0,
+          "history": "K__________________________________________pP__________________________________k|0|0000|53",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 1
-            },
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 10
-            },
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 11
-            },
-            {
-              "from": 44,
-              "offer": false,
-              "promote": "",
-              "to": 53
-            },
-            {
-              "from": 44,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            }
-          ],
           "offer": -1,
           "ply": 18,
-          "recommend": {
-            "from": 44,
-            "offer": false,
-            "promote": "",
-            "to": 53
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         }
       },
@@ -1714,39 +634,43 @@
         "expected_view_of_mover": {
           "active": 1,
           "board": "_________________________________________________________K__________Q__________k",
-          "check": true,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 12,
+          "history": "_________________________________________________________KQ____________________k|0|0000|-1;_________________________________________________________K__________Q__________k|1|0000|-1",
           "last": [
             58,
             68
           ],
-          "moves": [],
           "offer": -1,
           "ply": 43,
-          "recommend": null,
           "result": "checkmate",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": 0
         },
         "expected_view_of_other": {
           "active": 1,
           "board": "_________________________________________________________K__________Q__________k",
-          "check": true,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 12,
+          "history": "_________________________________________________________KQ____________________k|0|0000|-1;_________________________________________________________K__________Q__________k|1|0000|-1",
           "last": [
             58,
             68
           ],
-          "moves": [],
           "offer": -1,
           "ply": 43,
-          "recommend": null,
           "result": "checkmate",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": 0
         },
         "images": [
@@ -1801,327 +725,43 @@
         "view_of_mover": {
           "active": 0,
           "board": "_________________________________________________________KQ____________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 11,
+          "history": "_________________________________________________________KQ____________________k|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 46
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 47
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 48
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 56
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 66
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 67
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 3
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 8
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 28
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 36
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 38
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 47
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 48
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 49
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 67
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 68
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 69
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 76
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 78
-            }
-          ],
           "offer": -1,
           "ply": 42,
-          "recommend": {
-            "from": 58,
-            "offer": false,
-            "promote": "",
-            "to": 68
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "view_of_other": {
           "active": 0,
           "board": "_________________________________________________________KQ____________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 11,
+          "history": "_________________________________________________________KQ____________________k|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 46
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 47
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 48
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 56
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 66
-            },
-            {
-              "from": 57,
-              "offer": false,
-              "promote": "",
-              "to": 67
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 3
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 8
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 28
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 36
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 38
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 47
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 48
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 49
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 59
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 67
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 68
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 69
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 76
-            },
-            {
-              "from": 58,
-              "offer": false,
-              "promote": "",
-              "to": 78
-            }
-          ],
           "offer": -1,
           "ply": 42,
-          "recommend": {
-            "from": 58,
-            "offer": false,
-            "promote": "",
-            "to": 68
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_outcome": {
@@ -2183,39 +823,43 @@
         "expected_view_of_mover": {
           "active": 0,
           "board": "K_________R____________________________________________________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 100,
+          "history": "K_________R____________________________________________________________________k|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [],
           "offer": -1,
           "ply": 140,
-          "recommend": null,
           "result": "fifty",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_view_of_other": {
           "active": 0,
           "board": "K_________R____________________________________________________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 100,
+          "history": "K_________R____________________________________________________________________k|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [],
           "offer": -1,
           "ply": 140,
-          "recommend": null,
           "result": "fifty",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "images": [
@@ -2267,249 +911,43 @@
         "view_of_mover": {
           "active": 0,
           "board": "K_________R____________________________________________________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": true,
           "ep": -1,
           "halfmove": 100,
+          "history": "K_________R____________________________________________________________________k|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 1
-            },
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 11
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 11
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 12
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 13
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 15
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 16
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 17
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 19
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 20
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 30
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 40
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 50
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 60
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 70
-            }
-          ],
           "offer": -1,
           "ply": 140,
-          "recommend": {
-            "type": "claim"
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "view_of_other": {
           "active": 0,
           "board": "K_________R____________________________________________________________________k",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": true,
           "ep": -1,
           "halfmove": 100,
+          "history": "K_________R____________________________________________________________________k|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 1
-            },
-            {
-              "from": 0,
-              "offer": false,
-              "promote": "",
-              "to": 11
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 11
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 12
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 13
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 15
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 16
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 17
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 19
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 20
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 30
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 40
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 50
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 60
-            },
-            {
-              "from": 10,
-              "offer": false,
-              "promote": "",
-              "to": 70
-            }
-          ],
           "offer": -1,
           "ply": 140,
-          "recommend": {
-            "type": "claim"
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_outcome": {
@@ -2568,39 +1006,43 @@
         "expected_view_of_mover": {
           "active": 1,
           "board": "_______B_____________________KP_P_P_P_P_p_p_p_p_pk___________________________b__",
-          "check": true,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "_______B____________________PKP_P_P_P___p_p_p_p_pk___________________________b__|0|0000|-1;_______B_____________________KP_P_P_P_P_p_p_p_p_pk___________________________b__|1|0000|-1",
           "last": [
             28,
             38
           ],
-          "moves": [],
           "offer": -1,
           "ply": 41,
-          "recommend": null,
           "result": "dead",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_view_of_other": {
           "active": 1,
           "board": "_______B_____________________KP_P_P_P_P_p_p_p_p_pk___________________________b__",
-          "check": true,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "_______B____________________PKP_P_P_P___p_p_p_p_pk___________________________b__|0|0000|-1;_______B_____________________KP_P_P_P_P_p_p_p_p_pk___________________________b__|1|0000|-1",
           "last": [
             28,
             38
           ],
-          "moves": [],
           "offer": -1,
           "ply": 41,
-          "recommend": null,
           "result": "dead",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "images": [
@@ -2655,123 +1097,43 @@
         "view_of_mover": {
           "active": 0,
           "board": "_______B____________________PKP_P_P_P___p_p_p_p_pk___________________________b__",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "_______B____________________PKP_P_P_P___p_p_p_p_pk___________________________b__|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 7,
-              "offer": false,
-              "promote": "",
-              "to": 16
-            },
-            {
-              "from": 7,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 7,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 28,
-              "offer": false,
-              "promote": "",
-              "to": 38
-            },
-            {
-              "from": 29,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 29,
-              "offer": false,
-              "promote": "",
-              "to": 19
-            }
-          ],
           "offer": -1,
           "ply": 40,
-          "recommend": {
-            "from": 7,
-            "offer": false,
-            "promote": "",
-            "to": 16
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "view_of_other": {
           "active": 0,
           "board": "_______B____________________PKP_P_P_P___p_p_p_p_pk___________________________b__",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 0,
+          "history": "_______B____________________PKP_P_P_P___p_p_p_p_pk___________________________b__|0|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 7,
-              "offer": false,
-              "promote": "",
-              "to": 16
-            },
-            {
-              "from": 7,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 7,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 28,
-              "offer": false,
-              "promote": "",
-              "to": 38
-            },
-            {
-              "from": 29,
-              "offer": false,
-              "promote": "",
-              "to": 18
-            },
-            {
-              "from": 29,
-              "offer": false,
-              "promote": "",
-              "to": 19
-            }
-          ],
           "offer": -1,
           "ply": 40,
-          "recommend": {
-            "from": 7,
-            "offer": false,
-            "promote": "",
-            "to": 16
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_outcome": {
@@ -2830,39 +1192,43 @@
         "expected_view_of_mover": {
           "active": 0,
           "board": "K_________B_k________n__________________________________________________________",
-          "check": true,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 6,
+          "history": "K_________B_k____________________n______________________________________________|1|0000|-1;K_________B_k________n__________________________________________________________|0|0000|-1",
           "last": [
             33,
             21
           ],
-          "moves": [],
           "offer": -1,
           "ply": 56,
-          "recommend": null,
           "result": "dead",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_view_of_other": {
           "active": 0,
           "board": "K_________B_k________n__________________________________________________________",
-          "check": true,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 6,
+          "history": "K_________B_k____________________n______________________________________________|1|0000|-1;K_________B_k________n__________________________________________________________|0|0000|-1",
           "last": [
             33,
             21
           ],
-          "moves": [],
           "offer": -1,
           "ply": 56,
-          "recommend": null,
           "result": "dead",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "images": [
@@ -2917,195 +1283,43 @@
         "view_of_mover": {
           "active": 1,
           "board": "K_________B_k____________________n______________________________________________",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 5,
+          "history": "K_________B_k____________________n______________________________________________|1|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 2
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 3
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 13
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 22
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 23
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 21
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 41
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 45
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 52
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            }
-          ],
           "offer": -1,
           "ply": 55,
-          "recommend": {
-            "from": 33,
-            "offer": false,
-            "promote": "",
-            "to": 45
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "view_of_other": {
           "active": 1,
           "board": "K_________B_k____________________n______________________________________________",
-          "check": false,
-          "claim_moves": [],
-          "claim_now": false,
           "ep": -1,
           "halfmove": 5,
+          "history": "K_________B_k____________________n______________________________________________|1|0000|-1",
           "last": [
             -1,
             -1
           ],
-          "moves": [
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 2
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 3
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 13
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 22
-            },
-            {
-              "from": 12,
-              "offer": false,
-              "promote": "",
-              "to": 23
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 14
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 21
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 25
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 41
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 45
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 52
-            },
-            {
-              "from": 33,
-              "offer": false,
-              "promote": "",
-              "to": 54
-            }
-          ],
           "offer": -1,
           "ply": 55,
-          "recommend": {
-            "from": 33,
-            "offer": false,
-            "promote": "",
-            "to": 45
-          },
           "result": "",
+          "rights": [
+            false,
+            false,
+            false,
+            false
+          ],
           "winner": -1
         },
         "expected_outcome": {
@@ -3317,21 +1531,6 @@
           "pattern": "^[PNBRQKMCpnbrqkmc_]{80}$",
           "type": "string"
         },
-        "check": {
-          "type": "boolean"
-        },
-        "claim_moves": {
-          "items": {
-            "maximum": 1999,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 2000,
-          "type": "array"
-        },
-        "claim_now": {
-          "type": "boolean"
-        },
         "ep": {
           "maximum": 79,
           "minimum": -1,
@@ -3342,6 +1541,12 @@
           "minimum": 0,
           "type": "integer"
         },
+        "history": {
+          "maxLength": 14000,
+          "minLength": 90,
+          "pattern": "^[PNBRQKMCpnbrqkmc_]{80}\\|[01]\\|[01]{4}\\|(?:-1|[0-7]?[0-9])(?:;[PNBRQKMCpnbrqkmc_]{80}\\|[01]\\|[01]{4}\\|(?:-1|[0-7]?[0-9])){0,150}$",
+          "type": "string"
+        },
         "last": {
           "items": {
             "maximum": 79,
@@ -3350,46 +1555,6 @@
           },
           "maxItems": 2,
           "minItems": 2,
-          "type": "array"
-        },
-        "moves": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "from": {
-                "maximum": 79,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "offer": {
-                "type": "boolean"
-              },
-              "promote": {
-                "enum": [
-                  "",
-                  "B",
-                  "C",
-                  "M",
-                  "N",
-                  "Q",
-                  "R"
-                ]
-              },
-              "to": {
-                "maximum": 79,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "from",
-              "to",
-              "promote",
-              "offer"
-            ],
-            "type": "object"
-          },
-          "maxItems": 2000,
           "type": "array"
         },
         "offer": {
@@ -3402,105 +1567,6 @@
         "ply": {
           "minimum": 0,
           "type": "integer"
-        },
-        "recommend": {
-          "anyOf": [
-            {
-              "oneOf": [
-                {
-                  "additionalProperties": false,
-                  "properties": {
-                    "from": {
-                      "maximum": 79,
-                      "minimum": 0,
-                      "type": "integer"
-                    },
-                    "offer": {
-                      "type": "boolean"
-                    },
-                    "promote": {
-                      "enum": [
-                        "",
-                        "B",
-                        "C",
-                        "M",
-                        "N",
-                        "Q",
-                        "R"
-                      ]
-                    },
-                    "to": {
-                      "maximum": 79,
-                      "minimum": 0,
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "from",
-                    "to",
-                    "promote",
-                    "offer"
-                  ],
-                  "type": "object"
-                },
-                {
-                  "additionalProperties": false,
-                  "properties": {
-                    "type": {
-                      "enum": [
-                        "claim",
-                        "resign",
-                        "accept"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "type"
-                  ],
-                  "type": "object"
-                },
-                {
-                  "additionalProperties": false,
-                  "properties": {
-                    "from": {
-                      "maximum": 79,
-                      "minimum": 0,
-                      "type": "integer"
-                    },
-                    "promote": {
-                      "enum": [
-                        "",
-                        "B",
-                        "C",
-                        "M",
-                        "N",
-                        "Q",
-                        "R"
-                      ]
-                    },
-                    "to": {
-                      "maximum": 79,
-                      "minimum": 0,
-                      "type": "integer"
-                    },
-                    "type": {
-                      "const": "claim"
-                    }
-                  },
-                  "required": [
-                    "type",
-                    "from",
-                    "to",
-                    "promote"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "type": "null"
-            }
-          ]
         },
         "result": {
           "enum": [
@@ -3515,6 +1581,14 @@
             "agreement",
             "resign"
           ]
+        },
+        "rights": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
         },
         "winner": {
           "enum": [
@@ -3534,16 +1608,13 @@
         "result",
         "winner",
         "last",
-        "check",
-        "moves",
-        "claim_now",
-        "claim_moves",
-        "recommend"
+        "rights",
+        "history"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\n// Original Embassy chess engine. Coordinates a1=0; j8=79.\nconst KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];\nconst OR=[[1,0],[-1,0],[0,1],[0,-1]], DI=[[1,1],[-1,1],[1,-1],[-1,-1]], ALL=OR.concat(DI);\nconst VAL={P:100,N:310,B:340,R:520,M:900,C:820,Q:1000,K:0};\nconst memo=new Map(),analysisMemo=new Map();\nfunction side(p){return p?(p===p.toUpperCase()?0:1):-1;}\nfunction xy(x,y){return x>=0&&x<10&&y>=0&&y<8?y*10+x:-1;}\nfunction attacked(b,z,by){\n const x=z%10,y=(z/10)|0,pawn=by?'p':'P';\n for(const dx of [-1,1]){const a=xy(x+dx,y+(by?1:-1));if(a>=0&&b[a]===pawn)return true;}\n for(const d of KN){const a=xy(x+d[0],y+d[1]);if(a>=0&&side(b[a])===by&&'NMC'.includes(b[a].toUpperCase()))return true;}\n for(const d of ALL){let step=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++step,y+d[1]*step)){\n  if(!b[a])continue;if(side(b[a])===by){const p=b[a].toUpperCase();if(step===1&&p==='K')return true;if(d[0]===0||d[1]===0){if('RMQ'.includes(p))return true;}else if('BCQ'.includes(p))return true;}break;\n }}return false;\n}\nfunction check(b,s){const k=b.indexOf(s?'k':'K');return k<0||attacked(b,k,1-s);}\nfunction shifted(s,m){\n const b=s.board.slice(),p=b[m.from],me=side(p),r=s.rights.slice(),old=b[m.to];let cap=!!old;\n if(p.toUpperCase()==='P'&&m.to===s.ep&&!old&&m.from%10!==m.to%10){b[m.to+(me?10:-10)]='';cap=true;}\n b[m.to]=m.promote?(me?m.promote.toLowerCase():m.promote):p;b[m.from]='';\n if(p.toUpperCase()==='K'){\n  r[me*2]=r[me*2+1]=false;\n  if(Math.abs(m.to-m.from)===3){const home=me?70:0,rf=m.to>m.from?home+9:home,rt=m.to>m.from?m.to-1:m.to+1;b[rt]=b[rf];b[rf]='';}\n }\n for(let n=0;n<4;n++){const a=[0,9,70,79][n];if(m.from===a||m.to===a)r[n]=false;}\n return {board:b,active:1-me,rights:r,ep:p.toUpperCase()==='P'&&Math.abs(m.to-m.from)===20?(m.to+m.from)/2:-1,halfmove:p.toUpperCase()==='P'||cap?0:s.halfmove+1};\n}\nfunction rawKey(s){return s.board.join(',')+'|'+s.active+'|'+s.rights.map(x=>x?'1':'0').join('')+'|'+s.ep;}\nfunction positionKey(s){\n let ep=-1;\n if(s.ep>=0){const me=s.active,y=((s.ep/10)|0)+(me?1:-1),x=s.ep%10;for(const dx of [-1,1]){const f=xy(x+dx,y);if(f>=0&&s.board[f]===(me?'p':'P')){const t=shifted(s,{from:f,to:s.ep,promote:'',offer:false});if(!check(t.board,me))ep=s.ep;}}}\n return s.board.map(p=>p||'_').join('')+'|'+s.active+'|'+s.rights.map(x=>x?'1':'0').join('')+'|'+ep;\n}\nfunction legal(s){\n if(s.result)return [];const key=rawKey(s);if(memo.has(key))return memo.get(key);\n const b=s.board,me=s.active,out=[];\n function add(f,t){if(t<0||side(b[t])===me||b[t].toUpperCase()==='K')return;const promotions=b[f].toUpperCase()==='P'&&((t/10|0)===(me?0:7))?['B','C','M','N','Q','R']:[''];for(const p of promotions){const m={from:f,to:t,promote:p,offer:false};if(!check(shifted(s,m).board,me))out.push(m);}}\n for(let f=0;f<80;f++){\n  if(side(b[f])!==me)continue;const p=b[f].toUpperCase(),x=f%10,y=f/10|0;\n  if(p==='P'){\n   const dy=me?-1:1,a=xy(x,y+dy);if(a>=0&&!b[a]){add(f,a);const two=xy(x,y+dy*2);if(y===(me?6:1)&&two>=0&&!b[two])add(f,two);}\n   for(const dx of [-1,1]){const t=xy(x+dx,y+dy);if(t>=0&&(side(b[t])===1-me||t===s.ep))add(f,t);}\n  }\n  if('NMC'.includes(p))for(const d of KN)add(f,xy(x+d[0],y+d[1]));\n  const dirs=p==='K'||p==='Q'?ALL:p==='R'||p==='M'?OR:p==='B'||p==='C'?DI:[];\n  for(const d of dirs){let n=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++n,y+d[1]*n)){if(side(b[a])===me)break;add(f,a);if(b[a]||p==='K')break;}}\n  if(p==='K'&&f===(me?74:4)&&!check(b,me))for(let wing=0;wing<2;wing++){\n   const home=me?70:0,rook=home+(wing?9:0),step=wing?1:-1,t=f+step*3;\n   if(!s.rights[me*2+wing]||b[rook]!== (me?'r':'R'))continue;\n   let ok=true;for(let a=f+step;a!==rook;a+=step)if(b[a])ok=false;\n   for(let n=1;n<=3;n++){const bb=b.slice();bb[f]='';bb[f+step*n]=me?'k':'K';if(attacked(bb,f+step*n,1-me))ok=false;}\n   if(ok)add(f,t);\n  }\n }\n out.sort((a,b)=>a.from-b.from||a.to-b.to||(a.promote<b.promote?-1:a.promote>b.promote?1:0));\n if(memo.size>=96)memo.delete(memo.keys().next().value);memo.set(key,out);return out;\n}\nfunction dead(s,budget={n:128}){\n const rest=s.board.map((p,i)=>({p:p.toUpperCase(),s:side(p),i})).filter(x=>x.p&&x.p!=='K');\n if(!rest.length)return true;\n if(rest.length===1&&'BN'.includes(rest[0].p))return true;\n if(rest.every(x=>x.p==='B')&&rest.every(x=>((x.i%10+(x.i/10|0))&1)===((rest[0].i%10+(rest[0].i/10|0))&1)))return true;\n // Sound permanent-barrier certificate, including colour-bound bishops.\n const pawns=rest.filter(x=>x.p==='P');\n if(pawns.length&&!check(s.board,0)&&!check(s.board,1)&&s.ep<0){\n  const reach=[new Set(),new Set()],pieces=[];\n  for(const q of pawns){const y=q.i/10|0,x=q.i%10,dy=q.s?-1:1,a=xy(x,y+dy);if(a>=0&&!s.board[a])return false;for(const dx of [-1,1]){const a=xy(x+dx,y+dy);if(a>=0&&side(s.board[a])===1-q.s)return false;}}\n  for(let me=0;me<2;me++){\n   const start=s.board.indexOf(me?'k':'K'),seen=reach[me],queue=[start];seen.add(start);\n   for(let h=0;h<queue.length;h++)for(const d of ALL){const a=xy(queue[h]%10+d[0],(queue[h]/10|0)+d[1]);if(a<0||seen.has(a)||pawns.some(q=>q.i===a&&q.s===me))continue;let danger=pawns.some(q=>q.s!==me&&Math.abs(q.i%10-a%10)===1&&(a/10|0)-(q.i/10|0)===(q.s?-1:1));if(danger)continue;if(pawns.some(q=>q.i===a))return false;seen.add(a);queue.push(a);}\n  }\n  for(const q of rest.filter(x=>x.p!=='P')){\n   const seen=new Set([q.i]),queue=[q.i],attacks=new Set();\n   const dirs=q.p==='Q'?ALL:'RM'.includes(q.p)?OR:'BC'.includes(q.p)?DI:[];\n   for(let h=0;h<queue.length;h++){\n    const z=queue[h],x=z%10,y=z/10|0,targets=[];\n    if('NMC'.includes(q.p))for(const d of KN){const a=xy(x+d[0],y+d[1]);if(a>=0)targets.push(a);}\n    for(const d of dirs){let n=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++n,y+d[1]*n)){targets.push(a);if(pawns.some(p=>p.i===a))break;}}\n    for(const a of targets){attacks.add(a);const pawn=pawns.find(p=>p.i===a);if(pawn){if(pawn.s!==q.s)return false;continue;}if(!seen.has(a)){seen.add(a);queue.push(a);}}\n   }\n   pieces.push({s:q.s,seen,attacks});\n  }\n  // A future enemy piece on a pawn's capture square would unlock the wall.\n  for(const q of pawns)for(const dx of [-1,1]){const a=xy(q.i%10+dx,(q.i/10|0)+(q.s?-1:1));if(a>=0&&pieces.some(p=>p.s!==q.s&&p.seen.has(a)))return false;}\n  // Static pawn attacks cannot newly check a legally moving king. Kings\n  // cannot legally give check to one another. Remaining attacks are an\n  // over-approximation ignoring every movable blocker, hence sound.\n  if(pieces.every(p=>![...reach[1-p.s]].some(a=>p.attacks.has(a))))return true;\n }\n // A compulsory capture tree terminating only in dead positions is also\n // dead now. Every edge removes material; unknown/large trees remain live.\n if(--budget.n>0){const ms=legal(s);if(!ms.length)return !check(s.board,s.active);if((check(s.board,s.active)||ms.every(m=>!!s.board[m.to]||(s.board[m.from].toUpperCase()==='P'&&m.to===s.ep)))&&ms.every(m=>dead(shifted(s,m),budget)))return true;}\n return false;\n}\nfunction canMate(s,who){\n const mine=s.board.map((p,i)=>({p:p.toUpperCase(),i})).filter(x=>side(s.board[x.i])===who&&x.p!=='K');\n if(!mine.length)return false;\n if(mine.some(x=>'PQRMC'.includes(x.p)))return true;\n const other=s.board.filter(p=>side(p)===1-who&&p.toUpperCase()!=='K');\n if(mine.length===1){if(mine[0].p==='N')return other.length>0;if(mine[0].p==='B')return other.some(p=>p.toUpperCase()!=='B')||s.board.some((p,i)=>side(p)===1-who&&p.toUpperCase()==='B'&&((i%10+(i/10|0))&1)!==((mine[0].i%10+(mine[0].i/10|0))&1));}\n return true;\n}\nfunction endPayout(s,ctx){const h=ctx.players.filter(p=>p.kind==='human'&&p.active!==false);if(!h.length||!ctx.pot)return {};const out={};const winner=s.winner>=0?ctx.players[s.winner]:null;h.forEach((p,i)=>out[p.id]=winner&&winner.kind==='human'&&winner.active!==false?(winner.id===p.id?ctx.pot:0):Math.floor(ctx.pot/h.length)+(i<ctx.pot%h.length?1:0));return out;}\nfunction result(s,ctx){return {state:s,turn:s.result?null:[ctx.players[s.active].id],...(s.result?{payouts:endPayout(s,ctx)}:{})};}\nfunction claimInfo(s,ms){\n if(s.result)return {now:false,moves:[]};const counts={};for(const k of s.history)counts[k]=(counts[k]||0)+1;const count=k=>counts[k]||0;\n const now=s.halfmove>=100||count(positionKey(s))>=3,which=[];if(now)return {now,moves:[]};\n if(s.halfmove>=99||Object.keys(counts).some(k=>counts[k]>=2))for(let n=0;n<ms.length;n++){const t=shifted(s,ms[n]);if(t.halfmove>=100||count(positionKey(t))>=2)which.push(n);}\n return {now,moves:which};\n}\nfunction choose(s,ctx,randomized){\n const analysisKey=rawKey(s)+'|'+s.halfmove+'|'+s.offer+'|'+s.ply+'|'+s.history.join(';');let cached=analysisMemo.get(analysisKey);if(cached)return cached[randomized&&ctx.random?Math.floor(ctx.random()*cached.length):0];const ms=legal(s),ci=claimInfo(s,ms);if(ci.now)return {type:'claim'};if(ci.moves.length){const m=ms[ci.moves[0]];return {type:'claim',from:m.from,to:m.to,promote:m.promote};}\n if(s.offer===1-s.active&&s.ply>=2)return {type:'accept'};\n const me=s.active,opp=1-me,counts={};for(const k of s.history)counts[k]=(counts[k]||0)+1;let best=-Infinity,options=[];\n for(let i=0;i<ms.length;i++){\n  const m=ms[i],p=s.board[m.from].toUpperCase(),t=shifted(s,m),victim=s.board[m.to],capture=victim?VAL[victim.toUpperCase()]:p==='P'&&m.to===s.ep?100:0;\n  let score=capture*12+(m.promote?VAL[m.promote]-100:0)*10;\n  const unsafe=attacked(t.board,m.to,opp),defended=attacked(t.board,m.to,me);\n  if(unsafe&&p!=='K')score-=VAL[m.promote||p]*(defended?7:11);\n  if(check(t.board,opp))score+=legal(t).length?40:1000000;\n  if(p==='P')score+=20+(me?m.from-m.to:m.to-m.from)*2;\n  if('NMCB'.includes(p)&&((m.from/10|0)===(me?7:0)))score+=45;\n  score+=12-Math.abs(m.to%10-4.5)*2-Math.abs((m.to/10|0)-3.5);\n  if(p==='K'&&Math.abs(m.to-m.from)===3)score+=60;\n  const pk=positionKey(t);score-=(counts[pk]||0)*60;\n  if(score>best){best=score;options=[i];}else if(score===best)options.push(i);\n }\n cached=options.map(n=>ms[n]);if(analysisMemo.size>=32)analysisMemo.delete(analysisMemo.keys().next().value);analysisMemo.set(analysisKey,cached);return cached[randomized&&ctx.random?Math.floor(ctx.random()*cached.length):0];\n}\nconst core={\n newMatch(ctx){const board=Array(80).fill(''),row='RNBQKMCBNR';for(let x=0;x<10;x++){board[x]=row[x];board[10+x]='P';board[60+x]='p';board[70+x]=row[x].toLowerCase();}const s={board,active:0,rights:[true,true,true,true],ep:-1,halfmove:0,ply:0,history:[],offer:-1,result:'',winner:-1,last:[-1,-1]};s.history=[positionKey(s)];return result(s,ctx);},\n applyMove(state,id,m,ctx){\n  if(state.result)throw new InvalidMove('The game is over.');\n  if(ctx.players.findIndex(p=>p.id===id)!==state.active)throw new InvalidMove('Wait for your turn.');\n  if(!m||typeof m!=='object'||Array.isArray(m))throw new InvalidMove('Choose a legal move.');\n  const s=JSON.parse(JSON.stringify(state)),keys=Object.keys(m),ms=legal(s);\n  if(m.type){\n   if(!['claim','resign','accept'].includes(m.type)||keys.some(k=>!['type','from','to','promote'].includes(k)))throw new InvalidMove('Choose a legal move.');\n   if(m.type==='accept'){if(keys.length!==1||s.offer!==1-s.active||s.ply<2)throw new InvalidMove('No draw offer is available.');s.result='agreement';}\n   if(m.type==='resign'){if(keys.length!==1)throw new InvalidMove('Choose a legal move.');s.winner=canMate(s,1-s.active)?1-s.active:-1;s.result=s.winner>=0?'resign':'dead';}\n   if(m.type==='claim'){\n    const ci=claimInfo(s,ms);let t=s;\n    if(keys.length>1){const idx=ms.findIndex(x=>x.from===m.from&&x.to===m.to&&x.promote===m.promote);if(idx<0||keys.length!==4)throw new InvalidMove('This draw claim is not valid.');t=shifted(s,ms[idx]);if(t.halfmove<100&&s.history.filter(k=>k===positionKey(t)).length<2)throw new InvalidMove('This draw claim is not valid.');}\n    else if(!ci.now)throw new InvalidMove('This draw claim is not valid.');\n    s.result=t.halfmove>=100?'fifty':'threefold';\n   }return result(s,ctx);\n  }\n  if(keys.length!==4||keys.some(k=>!['from','to','promote','offer'].includes(k))||typeof m.offer!=='boolean'||!Number.isInteger(m.from)||!Number.isInteger(m.to)||typeof m.promote!=='string')throw new InvalidMove('Choose a legal move.');\n  const chosen=ms.find(x=>x.from===m.from&&x.to===m.to&&x.promote===m.promote);if(!chosen)throw new InvalidMove('Choose a legal move.');\n  const t=Object.assign(s,shifted(s,chosen));t.ply++;t.last=[m.from,m.to];t.offer=m.offer?1-t.active:-1;t.history=state.history.slice(-150);t.history.push(positionKey(t));\n  const next=legal(t);\n  if(!next.length){t.result=check(t.board,t.active)?'checkmate':'stalemate';t.winner=t.result==='checkmate'?1-t.active:-1;}\n  else if(dead(t))t.result='dead';\n  else if(t.history.filter(k=>k===positionKey(t)).length>=5)t.result='fivefold';\n  else if(t.halfmove>=150)t.result='seventyfive';\n  return result(t,ctx);\n },\n viewFor(s,id,ctx){const ms=legal(s),ci=claimInfo(s,ms);return {board:s.board.slice(),active:s.active,ep:s.ep,halfmove:s.halfmove,ply:s.ply,offer:s.offer,result:s.result,winner:s.winner,last:s.last.slice(),check:check(s.board,s.active),moves:ms.map(x=>({...x})),claim_now:ci.now,claim_moves:ci.moves,recommend:s.result?null:choose(s,ctx,false)};},\n computerMove(s,id,ctx){return choose(s,ctx,false);},\n randomMove(s,id,ctx){return choose(s,ctx,true);}\n};\n\n// Compact semantic board encoding keeps strict per-call validation inexpensive.\n// Eighty squares a1..j8; underscore is empty. Rules above use working arrays.\nfunction unpack(s){return {...s,board:typeof s.board==='string'?s.board.split('').map(p=>p==='_'?'':p):s.board.slice(),history:typeof s.history==='string'?s.history.split(';'):s.history};}\nfunction packed(s){return {...s,board:s.board.map(p=>p||'_').join(''),...('history' in s?{history:s.history.join(';')}:{})};}\nfunction packedResult(r){return {...r,state:packed(r.state)};}\nconst game={\n newMatch(ctx){return packedResult(core.newMatch(ctx));},\n applyMove(s,id,m,ctx){return packedResult(core.applyMove(unpack(s),id,m,ctx));},\n viewFor(s,id,ctx){return packed(core.viewFor(unpack(s),id,ctx));},\n computerMove(s,id,ctx){return core.computerMove(unpack(s),id,ctx);},\n randomMove(s,id,ctx){return core.randomMove(unpack(s),id,ctx);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n// Original Embassy chess engine. Coordinates a1=0; j8=79.\nconst KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];\nconst OR=[[1,0],[-1,0],[0,1],[0,-1]], DI=[[1,1],[-1,1],[1,-1],[-1,-1]], ALL=OR.concat(DI);\nconst VAL={P:100,N:310,B:340,R:520,M:900,C:820,Q:1000,K:0};\nconst memo=new Map(),analysisMemo=new Map();\nfunction side(p){return p?(p===p.toUpperCase()?0:1):-1;}\nfunction xy(x,y){return x>=0&&x<10&&y>=0&&y<8?y*10+x:-1;}\nfunction attacked(b,z,by){\n const x=z%10,y=(z/10)|0,pawn=by?'p':'P';\n for(const dx of [-1,1]){const a=xy(x+dx,y+(by?1:-1));if(a>=0&&b[a]===pawn)return true;}\n for(const d of KN){const a=xy(x+d[0],y+d[1]);if(a>=0&&side(b[a])===by&&'NMC'.includes(b[a].toUpperCase()))return true;}\n for(const d of ALL){let step=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++step,y+d[1]*step)){\n  if(!b[a])continue;if(side(b[a])===by){const p=b[a].toUpperCase();if(step===1&&p==='K')return true;if(d[0]===0||d[1]===0){if('RMQ'.includes(p))return true;}else if('BCQ'.includes(p))return true;}break;\n }}return false;\n}\nfunction check(b,s){const k=b.indexOf(s?'k':'K');return k<0||attacked(b,k,1-s);}\nfunction shifted(s,m){\n const b=s.board.slice(),p=b[m.from],me=side(p),r=s.rights.slice(),old=b[m.to];let cap=!!old;\n if(p.toUpperCase()==='P'&&m.to===s.ep&&!old&&m.from%10!==m.to%10){b[m.to+(me?10:-10)]='';cap=true;}\n b[m.to]=m.promote?(me?m.promote.toLowerCase():m.promote):p;b[m.from]='';\n if(p.toUpperCase()==='K'){\n  r[me*2]=r[me*2+1]=false;\n  if(Math.abs(m.to-m.from)===3){const home=me?70:0,rf=m.to>m.from?home+9:home,rt=m.to>m.from?m.to-1:m.to+1;b[rt]=b[rf];b[rf]='';}\n }\n for(let n=0;n<4;n++){const a=[0,9,70,79][n];if(m.from===a||m.to===a)r[n]=false;}\n return {board:b,active:1-me,rights:r,ep:p.toUpperCase()==='P'&&Math.abs(m.to-m.from)===20?(m.to+m.from)/2:-1,halfmove:p.toUpperCase()==='P'||cap?0:s.halfmove+1};\n}\nfunction rawKey(s){return s.board.join(',')+'|'+s.active+'|'+s.rights.map(x=>x?'1':'0').join('')+'|'+s.ep;}\nfunction positionKey(s){\n let ep=-1;\n if(s.ep>=0){const me=s.active,y=((s.ep/10)|0)+(me?1:-1),x=s.ep%10;for(const dx of [-1,1]){const f=xy(x+dx,y);if(f>=0&&s.board[f]===(me?'p':'P')){const t=shifted(s,{from:f,to:s.ep,promote:'',offer:false});if(!check(t.board,me))ep=s.ep;}}}\n return s.board.map(p=>p||'_').join('')+'|'+s.active+'|'+s.rights.map(x=>x?'1':'0').join('')+'|'+ep;\n}\nfunction legal(s){\n if(s.result)return [];const key=rawKey(s);if(memo.has(key))return memo.get(key);\n const b=s.board,me=s.active,out=[];\n function add(f,t){if(t<0||side(b[t])===me||b[t].toUpperCase()==='K')return;const promotions=b[f].toUpperCase()==='P'&&((t/10|0)===(me?0:7))?['B','C','M','N','Q','R']:[''];for(const p of promotions){const m={from:f,to:t,promote:p,offer:false};if(!check(shifted(s,m).board,me))out.push(m);}}\n for(let f=0;f<80;f++){\n  if(side(b[f])!==me)continue;const p=b[f].toUpperCase(),x=f%10,y=f/10|0;\n  if(p==='P'){\n   const dy=me?-1:1,a=xy(x,y+dy);if(a>=0&&!b[a]){add(f,a);const two=xy(x,y+dy*2);if(y===(me?6:1)&&two>=0&&!b[two])add(f,two);}\n   for(const dx of [-1,1]){const t=xy(x+dx,y+dy);if(t>=0&&(side(b[t])===1-me||t===s.ep))add(f,t);}\n  }\n  if('NMC'.includes(p))for(const d of KN)add(f,xy(x+d[0],y+d[1]));\n  const dirs=p==='K'||p==='Q'?ALL:p==='R'||p==='M'?OR:p==='B'||p==='C'?DI:[];\n  for(const d of dirs){let n=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++n,y+d[1]*n)){if(side(b[a])===me)break;add(f,a);if(b[a]||p==='K')break;}}\n  if(p==='K'&&f===(me?74:4)&&!check(b,me))for(let wing=0;wing<2;wing++){\n   const home=me?70:0,rook=home+(wing?9:0),step=wing?1:-1,t=f+step*3;\n   if(!s.rights[me*2+wing]||b[rook]!== (me?'r':'R'))continue;\n   let ok=true;for(let a=f+step;a!==rook;a+=step)if(b[a])ok=false;\n   for(let n=1;n<=3;n++){const bb=b.slice();bb[f]='';bb[f+step*n]=me?'k':'K';if(attacked(bb,f+step*n,1-me))ok=false;}\n   if(ok)add(f,t);\n  }\n }\n out.sort((a,b)=>a.from-b.from||a.to-b.to||(a.promote<b.promote?-1:a.promote>b.promote?1:0));\n if(memo.size>=96)memo.delete(memo.keys().next().value);memo.set(key,out);return out;\n}\nfunction dead(s,budget={n:128}){\n const rest=s.board.map((p,i)=>({p:p.toUpperCase(),s:side(p),i})).filter(x=>x.p&&x.p!=='K');\n if(!rest.length)return true;\n if(rest.length===1&&'BN'.includes(rest[0].p))return true;\n if(rest.every(x=>x.p==='B')&&rest.every(x=>((x.i%10+(x.i/10|0))&1)===((rest[0].i%10+(rest[0].i/10|0))&1)))return true;\n // Sound permanent-barrier certificate, including colour-bound bishops.\n const pawns=rest.filter(x=>x.p==='P');\n if(pawns.length&&!check(s.board,0)&&!check(s.board,1)&&s.ep<0){\n  const reach=[new Set(),new Set()],pieces=[];\n  for(const q of pawns){const y=q.i/10|0,x=q.i%10,dy=q.s?-1:1,a=xy(x,y+dy);if(a>=0&&!s.board[a])return false;for(const dx of [-1,1]){const a=xy(x+dx,y+dy);if(a>=0&&side(s.board[a])===1-q.s)return false;}}\n  for(let me=0;me<2;me++){\n   const start=s.board.indexOf(me?'k':'K'),seen=reach[me],queue=[start];seen.add(start);\n   for(let h=0;h<queue.length;h++)for(const d of ALL){const a=xy(queue[h]%10+d[0],(queue[h]/10|0)+d[1]);if(a<0||seen.has(a)||pawns.some(q=>q.i===a&&q.s===me))continue;let danger=pawns.some(q=>q.s!==me&&Math.abs(q.i%10-a%10)===1&&(a/10|0)-(q.i/10|0)===(q.s?-1:1));if(danger)continue;if(pawns.some(q=>q.i===a))return false;seen.add(a);queue.push(a);}\n  }\n  for(const q of rest.filter(x=>x.p!=='P')){\n   const seen=new Set([q.i]),queue=[q.i],attacks=new Set();\n   const dirs=q.p==='Q'?ALL:'RM'.includes(q.p)?OR:'BC'.includes(q.p)?DI:[];\n   for(let h=0;h<queue.length;h++){\n    const z=queue[h],x=z%10,y=z/10|0,targets=[];\n    if('NMC'.includes(q.p))for(const d of KN){const a=xy(x+d[0],y+d[1]);if(a>=0)targets.push(a);}\n    for(const d of dirs){let n=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++n,y+d[1]*n)){targets.push(a);if(pawns.some(p=>p.i===a))break;}}\n    for(const a of targets){attacks.add(a);const pawn=pawns.find(p=>p.i===a);if(pawn){if(pawn.s!==q.s)return false;continue;}if(!seen.has(a)){seen.add(a);queue.push(a);}}\n   }\n   pieces.push({s:q.s,seen,attacks});\n  }\n  // A future enemy piece on a pawn's capture square would unlock the wall.\n  for(const q of pawns)for(const dx of [-1,1]){const a=xy(q.i%10+dx,(q.i/10|0)+(q.s?-1:1));if(a>=0&&pieces.some(p=>p.s!==q.s&&p.seen.has(a)))return false;}\n  // Static pawn attacks cannot newly check a legally moving king. Kings\n  // cannot legally give check to one another. Remaining attacks are an\n  // over-approximation ignoring every movable blocker, hence sound.\n  if(pieces.every(p=>![...reach[1-p.s]].some(a=>p.attacks.has(a))))return true;\n }\n // A compulsory capture tree terminating only in dead positions is also\n // dead now. Every edge removes material; unknown/large trees remain live.\n if(--budget.n>0){const ms=legal(s);if(!ms.length)return !check(s.board,s.active);if((check(s.board,s.active)||ms.every(m=>!!s.board[m.to]||(s.board[m.from].toUpperCase()==='P'&&m.to===s.ep)))&&ms.every(m=>dead(shifted(s,m),budget)))return true;}\n return false;\n}\nfunction canMate(s,who){\n const mine=s.board.map((p,i)=>({p:p.toUpperCase(),i})).filter(x=>side(s.board[x.i])===who&&x.p!=='K');\n if(!mine.length)return false;\n if(mine.some(x=>'PQRMC'.includes(x.p)))return true;\n const other=s.board.filter(p=>side(p)===1-who&&p.toUpperCase()!=='K');\n if(mine.length===1){if(mine[0].p==='N')return other.length>0;if(mine[0].p==='B')return other.some(p=>p.toUpperCase()!=='B')||s.board.some((p,i)=>side(p)===1-who&&p.toUpperCase()==='B'&&((i%10+(i/10|0))&1)!==((mine[0].i%10+(mine[0].i/10|0))&1));}\n return true;\n}\nfunction endPayout(s,ctx){const h=ctx.players.filter(p=>p.kind==='human'&&p.active!==false);if(!h.length||!ctx.pot)return {};const out={};const winner=s.winner>=0?ctx.players[s.winner]:null;h.forEach((p,i)=>out[p.id]=winner&&winner.kind==='human'&&winner.active!==false?(winner.id===p.id?ctx.pot:0):Math.floor(ctx.pot/h.length)+(i<ctx.pot%h.length?1:0));return out;}\nfunction result(s,ctx){return {state:s,turn:s.result?null:[ctx.players[s.active].id],...(s.result?{payouts:endPayout(s,ctx)}:{})};}\nfunction claimInfo(s,ms){\n if(s.result)return {now:false,moves:[]};const counts={};for(const k of s.history)counts[k]=(counts[k]||0)+1;const count=k=>counts[k]||0;\n const now=s.halfmove>=100||count(positionKey(s))>=3,which=[];if(now)return {now,moves:[]};\n if(s.halfmove>=99||Object.keys(counts).some(k=>counts[k]>=2))for(let n=0;n<ms.length;n++){const t=shifted(s,ms[n]);if(t.halfmove>=100||count(positionKey(t))>=2)which.push(n);}\n return {now,moves:which};\n}\nfunction choose(s,ctx,randomized){\n const analysisKey=rawKey(s)+'|'+s.halfmove+'|'+s.offer+'|'+s.ply+'|'+s.history.join(';');let cached=analysisMemo.get(analysisKey);if(cached)return cached[randomized&&ctx.random?Math.floor(ctx.random()*cached.length):0];const ms=legal(s),ci=claimInfo(s,ms);if(ci.now)return {type:'claim'};if(ci.moves.length){const m=ms[ci.moves[0]];return {type:'claim',from:m.from,to:m.to,promote:m.promote};}\n if(s.offer===1-s.active&&s.ply>=2)return {type:'accept'};\n const me=s.active,opp=1-me,counts={};for(const k of s.history)counts[k]=(counts[k]||0)+1;let best=-Infinity,options=[];\n for(let i=0;i<ms.length;i++){\n  const m=ms[i],p=s.board[m.from].toUpperCase(),t=shifted(s,m),victim=s.board[m.to],capture=victim?VAL[victim.toUpperCase()]:p==='P'&&m.to===s.ep?100:0;\n  let score=capture*12+(m.promote?VAL[m.promote]-100:0)*10;\n  const unsafe=attacked(t.board,m.to,opp),defended=attacked(t.board,m.to,me);\n  if(unsafe&&p!=='K')score-=VAL[m.promote||p]*(defended?7:11);\n  if(check(t.board,opp))score+=legal(t).length?40:1000000;\n  if(p==='P')score+=20+(me?m.from-m.to:m.to-m.from)*2;\n  if('NMCB'.includes(p)&&((m.from/10|0)===(me?7:0)))score+=45;\n  score+=12-Math.abs(m.to%10-4.5)*2-Math.abs((m.to/10|0)-3.5);\n  if(p==='K'&&Math.abs(m.to-m.from)===3)score+=60;\n  const pk=positionKey(t);score-=(counts[pk]||0)*60;\n  if(score>best){best=score;options=[i];}else if(score===best)options.push(i);\n }\n cached=options.map(n=>ms[n]);if(analysisMemo.size>=32)analysisMemo.delete(analysisMemo.keys().next().value);analysisMemo.set(analysisKey,cached);return cached[randomized&&ctx.random?Math.floor(ctx.random()*cached.length):0];\n}\nconst core={\n newMatch(ctx){const board=Array(80).fill(''),row='RNBQKMCBNR';for(let x=0;x<10;x++){board[x]=row[x];board[10+x]='P';board[60+x]='p';board[70+x]=row[x].toLowerCase();}const s={board,active:0,rights:[true,true,true,true],ep:-1,halfmove:0,ply:0,history:[],offer:-1,result:'',winner:-1,last:[-1,-1]};s.history=[positionKey(s)];return result(s,ctx);},\n applyMove(state,id,m,ctx){\n  if(state.result)throw new InvalidMove('The game is over.');\n  if(ctx.players.findIndex(p=>p.id===id)!==state.active)throw new InvalidMove('Wait for your turn.');\n  if(!m||typeof m!=='object'||Array.isArray(m))throw new InvalidMove('Choose a legal move.');\n  const s=JSON.parse(JSON.stringify(state)),keys=Object.keys(m),ms=legal(s);\n  if(m.type){\n   if(!['claim','resign','accept'].includes(m.type)||keys.some(k=>!['type','from','to','promote'].includes(k)))throw new InvalidMove('Choose a legal move.');\n   if(m.type==='accept'){if(keys.length!==1||s.offer!==1-s.active||s.ply<2)throw new InvalidMove('No draw offer is available.');s.result='agreement';}\n   if(m.type==='resign'){if(keys.length!==1)throw new InvalidMove('Choose a legal move.');s.winner=canMate(s,1-s.active)?1-s.active:-1;s.result=s.winner>=0?'resign':'dead';}\n   if(m.type==='claim'){\n    const ci=claimInfo(s,ms);let t=s;\n    if(keys.length>1){const idx=ms.findIndex(x=>x.from===m.from&&x.to===m.to&&x.promote===m.promote);if(idx<0||keys.length!==4)throw new InvalidMove('This draw claim is not valid.');t=shifted(s,ms[idx]);if(t.halfmove<100&&s.history.filter(k=>k===positionKey(t)).length<2)throw new InvalidMove('This draw claim is not valid.');}\n    else if(!ci.now)throw new InvalidMove('This draw claim is not valid.');\n    s.result=t.halfmove>=100?'fifty':'threefold';\n   }return result(s,ctx);\n  }\n  if(keys.length!==4||keys.some(k=>!['from','to','promote','offer'].includes(k))||typeof m.offer!=='boolean'||!Number.isInteger(m.from)||!Number.isInteger(m.to)||typeof m.promote!=='string')throw new InvalidMove('Choose a legal move.');\n  const chosen=ms.find(x=>x.from===m.from&&x.to===m.to&&x.promote===m.promote);if(!chosen)throw new InvalidMove('Choose a legal move.');\n  const t=Object.assign(s,shifted(s,chosen));t.ply++;t.last=[m.from,m.to];t.offer=m.offer?1-t.active:-1;t.history=state.history.slice(-150);t.history.push(positionKey(t));\n  const next=legal(t);\n  if(!next.length){t.result=check(t.board,t.active)?'checkmate':'stalemate';t.winner=t.result==='checkmate'?1-t.active:-1;}\n  else if(dead(t))t.result='dead';\n  else if(t.history.filter(k=>k===positionKey(t)).length>=5)t.result='fivefold';\n  else if(t.halfmove>=150)t.result='seventyfive';\n  return result(t,ctx);\n },\n computerMove(s,id,ctx){return choose(s,ctx,false);},\n randomMove(s,id,ctx){return choose(s,ctx,true);}\n};\n\n// Compact semantic board encoding keeps strict per-call validation inexpensive.\n// Eighty squares a1..j8; underscore is empty. Rules above use working arrays.\nfunction unpack(s){return {...s,board:typeof s.board==='string'?s.board.split('').map(p=>p==='_'?'':p):s.board.slice(),history:typeof s.history==='string'?s.history.split(';'):s.history};}\nfunction packed(s){return {...s,board:s.board.map(p=>p||'_').join(''),...('history' in s?{history:s.history.join(';')}:{})};}\nfunction packedResult(r){return {...r,state:packed(r.state)};}\nconst game={\n newMatch(ctx){return packedResult(core.newMatch(ctx));},\n applyMove(s,id,m,ctx){return packedResult(core.applyMove(unpack(s),id,m,ctx));},\n computerMove(s,id,ctx){return core.computerMove(unpack(s),id,ctx);},\n randomMove(s,id,ctx){return core.randomMove(unpack(s),id,ctx);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -3773,7 +1844,7 @@
       "embassy_cancel_offer": "Cancel pending draw offer",
       "embassy_keep_playing": "Keep playing"
     },
-    "ui_code": "const WORDS = {\"accept\": \"Accept draw\", \"agreement\": \"Agreement\", \"all_moves\": \"All legal moves\", \"bishop\": \"Bishop\", \"black\": \"Black\", \"board_hint\": \"Ten files · eight ranks · board scrolls on small screens\", \"cardinal\": \"Cardinal\", \"castle_rules\": \"The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.\", \"castle_title\": \"Castling and promotion\", \"check_status\": \"Check · {name}, {side} to move\", \"checkmate\": \"Checkmate\", \"choose_hint\": \"Each move button completes a legal move.\", \"claim\": \"Claim a draw\", \"claim_after\": \"Claim after {from} → {to}\", \"compound_rules\": \"The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.\", \"controls_rules\": \"The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.\", \"controls_title\": \"Using the board\", \"dead\": \"Dead position\", \"draw_result\": \"Draw · {reason}\", \"draw_rules\": \"Checkmate wins; stalemate or a dead position draws. You may claim a draw at three identical positions or after 50 moves by each side without pawn moves or captures, including by announcing a qualifying legal move. Five identical positions or 75 such moves draw automatically; checkmate takes priority. Identical positions require the same side, pieces, castling rights and legal en passant. A draw offer accompanies a move; the opponent may accept or play on. You may resign.\", \"draw_title\": \"Draws and the end of the game\", \"empty\": \"Empty\", \"eyebrow\": \"Two crowns · ten files\", \"fifty\": \"Fifty-move claim\", \"filter_label\": \"Filter legal moves\", \"finished\": \"Match complete\", \"fivefold\": \"Fivefold repetition\", \"king\": \"King\", \"knight\": \"Knight\", \"marshal\": \"Marshal\", \"move_count\": \"Move {n} · quiet half-moves {half}\", \"move_label\": \"{piece} {from} → {to}\", \"move_status\": \"{name} · {side} to move\", \"offer_draw\": \"Offer a draw with this move\", \"pawn\": \"Pawn\", \"piece_filter\": \"{piece} · {square}\", \"pieces_title\": \"The two compound pieces\", \"promote_move\": \"{piece} {from} → {to} · {promotion}\", \"queen\": \"Queen\", \"read_only\": \"Read only · waiting for the active player.\", \"recommended\": \"Suggested by the game engine\", \"replay\": \"Replay {index}/{total} · read only\", \"resign\": \"Resign\", \"resigned\": \"Resignation\", \"rook\": \"Rook\", \"server_claim\": \"This draw claim is not valid.\", \"server_move\": \"Choose a legal move.\", \"server_offer\": \"No draw offer is available.\", \"server_over\": \"The game is over.\", \"server_wait\": \"Wait for your turn.\", \"seventyfive\": \"Seventy-five moves\", \"square_label\": \"{square}: {piece}\", \"stalemate\": \"Stalemate\", \"threefold\": \"Threefold repetition\", \"title\": \"Embassy chess\", \"waiting_platform\": \"Waiting for the platform…\", \"white\": \"White\", \"winner\": \"{name} wins · {reason}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"chess_resign_confirm\": \"Confirm resignation\", \"embassy_turn\": \"{side} to move\", \"embassy_turn_check\": \"{side} to move · Check\", \"embassy_select\": \"Select a marked piece\", \"embassy_destination\": \"Select a marked square\", \"embassy_promotion\": \"Choose a promotion piece\", \"embassy_last\": \"Last move · {move}\", \"embassy_marshal\": \"M · Marshal moves as rook or knight\", \"embassy_cardinal\": \"C · Cardinal moves as bishop or knight\", \"embassy_piece\": \"{side} {piece} on {square}\", \"embassy_choose_piece\": \"Select {piece}\", \"embassy_capture\": \"Capture on {square}\", \"embassy_castle\": \"Castle {castle} to {square}\", \"embassy_claim_promotion\": \"Claim after {from} → {to} ({piece})\", \"embassy_cancel_offer\": \"Cancel pending draw offer\", \"embassy_keep_playing\": \"Keep playing\"};\n\nconst BOARD = 'board_0';\nconst UNIT = 55;\nconst LEFT = 25;\nconst TOP = 81;\nconst FILES = 'abcdefghij';\nconst STANDARD = '.PNBRQK';\nconst NAMES = {P: 'pawn', N: 'knight', B: 'bishop', R: 'rook', Q: 'queen',\n  K: 'king', M: 'marshal', C: 'cardinal'};\n\nconst position = square => ({\n  x: (square % 10 + .5) * UNIT,\n  y: (7.5 - Math.floor(square / 10)) * UNIT,\n});\nconst coordinate = square => FILES[square % 10] + (Math.floor(square / 10) + 1);\nconst pieceId = square => 'man_0_' + square;\nconst castle = move => move.to > move.from ? '0-0' : '0-0-0';\nconst rookSquares = (from, to) => to > from ? [from + 5, to - 1] : [from - 4, to + 1];\n\nfunction outline(id, square, color, width, inset) {\n  const pos = position(square);\n  const x = LEFT + pos.x, y = TOP + pos.y, r = UNIT / 2 - inset;\n  return {id, color, width, points: [\n    {x: x - r, y: y - r}, {x: x + r, y: y - r},\n    {x: x + r, y: y + r}, {x: x - r, y: y + r},\n    {x: x - r, y: y - r},\n  ]};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || '';\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && turn != null && seat === turn;\n    const words = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const side = index => text(index === 0 ? 'white' : 'black');\n    const pieceName = token => text(NAMES[token.toUpperCase()]);\n    const isCastle = move => board[move.from]?.toUpperCase() === 'K' && Math.abs(move.to - move.from) === 3;\n    const isCapture = move => board[move.to] !== '_' ||\n      (board[move.from]?.toUpperCase() === 'P' && move.to === view.ep && move.from % 10 !== move.to % 10);\n    const sources = new Map();\n    for (const move of active ? view.moves : []) {\n      if (!sources.has(move.from)) sources.set(move.from, []);\n      sources.get(move.from).push(move);\n    }\n\n    const sameTurn = active && previous?.count === state.move_count && previous?.seat === seat;\n    let selected = sameTurn && sources.has(previous.selected) ? previous.selected : null;\n    let destination = selected != null ? previous.destination : null;\n    let offer = sameTurn && previous.offer === true;\n    let resign = sameTurn && previous.resign === true;\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const squareEvent = /^(from|to)_0_(\\d+)$/.exec(event);\n    const choicesAt = square => sources.get(selected)?.filter(move => move.to === square) || [];\n    if (event === 'reset') {\n      selected = null;\n      destination = null;\n    } else if (squareEvent && destination == null) {\n      const square = Number(squareEvent[2]);\n      if (squareEvent[1] === 'from' && sources.has(square)) {\n        selected = selected === square ? null : square;\n      } else if (squareEvent[1] === 'to') {\n        const choices = choicesAt(square);\n        if (choices.length === 1) makeMove = choices[0];\n        else if (choices.length) destination = square;\n      }\n    } else if (/^choose_\\d+$/.test(event) && destination != null) {\n      makeMove = choicesAt(destination)[Number(event.slice(7))];\n    } else if (event === 'offer_draw' && view.ply > 0) {\n      offer = !offer;\n    } else if (event === 'confirm_resign') {\n      resign = !resign;\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7f2e7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const last = view.last;\n    const [from, to] = last || [-1, -1];\n    const lastCastle = from >= 0 && board[to]?.toUpperCase() === 'K' && Math.abs(to - from) === 3;\n\n    if (view.result || state.status === 'over') {\n      label('status', view.winner >= 0 ? text('board_wins', {name: side(view.winner)}) :\n        text(view.result ? 'board_draw' : 'board_finished'), LEFT, 8, 31);\n      if (view.result) label('guide', text(view.result === 'resign' ? 'resigned' : view.result), LEFT, 47, 23, '#ffdf9a');\n    } else if (view.active != null) {\n      label('status', text(view.check ? 'embassy_turn_check' : 'embassy_turn', {side: side(view.active)}), LEFT, 8, 31);\n      if (active) {\n        const guide = destination != null ? 'embassy_promotion' : selected == null ? 'embassy_select' : 'embassy_destination';\n        label('guide', text(guide), LEFT, 47, 23, '#ffdf9a');\n      }\n    }\n\n    for (let i = 0; i < 10; i++) {\n      label('file_' + i, FILES[i], LEFT + (i + .5) * UNIT - 5, TOP + 8 * UNIT + 2, 19);\n    }\n    for (let i = 0; i < 8; i++) {\n      label('rank_' + i, String(8 - i), 6, TOP + (i + .5) * UNIT - 10, 18);\n    }\n    if (from >= 0) {\n      const squares = lastCastle ? [from, to, ...rookSquares(from, to)] : [from, to];\n      for (const square of squares) scene.paths.push(outline('last_' + square, square, '#ffd770', 3, 3));\n      const move = lastCastle ? castle({from, to}) : coordinate(from) + ' → ' + coordinate(to);\n      label('last', text('embassy_last', {move}), LEFT, 550, 22);\n    }\n    label('marshal', text('embassy_marshal'), LEFT, 580, 21);\n    label('cardinal', text('embassy_cardinal'), LEFT, 604, 21);\n    if (view.check && (!view.result || view.result === 'checkmate')) {\n      const king = board.indexOf(view.active === 0 ? 'K' : 'k');\n      if (king >= 0) scene.paths.push(outline('check', king, '#ff7769', 5, 6));\n    }\n\n    const targets = new Map((sources.get(selected) || []).map(move => [move.to, move]));\n    for (const [square, value] of Array.from(board).entries()) {\n      const pos = position(square);\n      const move = destination == null ? targets.get(square) : undefined;\n      const source = destination == null && sources.has(square);\n      let pieceLabel;\n      if (value !== '_') {\n        const token = value.toUpperCase();\n        const white = value === token;\n        const color = white ? 'white' : 'black';\n        const standard = STANDARD.indexOf(token);\n        pieceLabel = text('embassy_piece', {side: side(white ? 0 : 1), piece: pieceName(token), square: coordinate(square)});\n        scene.pieces.push({id: pieceId(square), board: BOARD, position: pos,\n          actions: [], aria_label: pieceLabel, type: standard > 0 ? 'chess_piece' : color + '_fairy',\n          ...(standard > 0 ? {asset: color + '_' + standard} : {text: token})});\n      }\n      if (square === selected || square === destination) {\n        scene.paths.push(outline('selection_' + square, square, '#fff2a4', 5, 7));\n      } else if (move && (isCapture(move) || isCastle(move))) {\n        scene.paths.push(outline('target_' + square, square, '#92f8dd', 5, 7));\n      } else if (move) {\n        scene.pieces.push({id: 'hint_' + square, type: 'hint', board: BOARD, position: pos, actions: []});\n      } else if (source) {\n        scene.pieces.push({id: 'available_' + square, type: 'available', board: BOARD,\n          position: {x: pos.x + 19, y: pos.y + 19}, z: 1, actions: []});\n      }\n      if (!move && !source) continue;\n      const targetLabel = move ? isCastle(move) ? 'embassy_castle' : isCapture(move)\n        ? 'embassy_capture' : 'chess_destination' : 'embassy_choose_piece';\n      scene.targets.push({\n        id: (move ? 'to' : 'from') + '_0_' + square, board: BOARD, position: pos,\n        hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1}, color: '#00000000',\n        aria_label: text(targetLabel, {square: coordinate(square), castle: move ? castle(move) : '', piece: pieceLabel}),\n      });\n    }\n    if (destination != null) {\n      choicesAt(destination).forEach((move, i) =>\n        control('choose_' + i, text('chess_promote', {piece: pieceName(move.promote)})));\n    }\n    if (selected != null) control('reset', text('chess_reset'));\n    if (active) {\n      const actions = [];\n      if (view.claim_now) actions.push([text('claim'), {type: 'claim'}]);\n      for (const index of view.claim_moves) {\n        const {from, to, promote} = view.moves[index];\n        const args = {from: coordinate(from), to: coordinate(to)};\n        const description = promote ? text('embassy_claim_promotion', {...args, piece: pieceName(promote)}) :\n          text('claim_after', args);\n        actions.push([description, {type: 'claim', from, to, promote}]);\n      }\n      if (view.offer === 1 - seat && view.ply >= 2) actions.push([text('accept'), {type: 'accept'}]);\n      if (view.ply > 0) control('offer_draw', text(offer ? 'embassy_cancel_offer' : 'offer_draw'));\n      control('confirm_resign', text(resign ? 'embassy_keep_playing' : 'resign'));\n      if (resign) actions.push([text('chess_resign_confirm'), {type: 'resign'}]);\n      actions.forEach(([description, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, description);\n        if (event === id) makeMove = move;\n      });\n    }\n    if (makeMove) {\n      if (offer && !makeMove.type) makeMove = {...makeMove, offer: true};\n      selected = null;\n      destination = null;\n      offer = false;\n      resign = false;\n    }\n    return {scene, local_state: {count: state.move_count, seat, selected, destination, offer, resign},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const [from, to] = view.last || [-1, -1];\n    if (from < 0) return [];\n    const moves = [[from, to]];\n    if (view.board[to]?.toUpperCase() === 'K' && Math.abs(to - from) === 3) moves.push(rookSquares(from, to));\n    return moves.map(([start, end]) => ({\n      piece_id: pieceId(end),\n      path: [start, end].map(square => ({board: BOARD, position: position(square)})),\n    }));\n  },\n};\n",
+    "ui_code": "const WORDS = {\"accept\": \"Accept draw\", \"agreement\": \"Agreement\", \"all_moves\": \"All legal moves\", \"bishop\": \"Bishop\", \"black\": \"Black\", \"board_hint\": \"Ten files · eight ranks · board scrolls on small screens\", \"cardinal\": \"Cardinal\", \"castle_rules\": \"The king castles exactly three squares: e1–b1 with a1–c1, or e1–h1 with j1–g1; Black uses rank 8. King and rook must never have moved. All between-squares must be empty, and the king may not start, cross or finish in check. A pawn reaching the last rank must promote to queen, rook, bishop, knight, marshal or cardinal, even if none was captured.\", \"castle_title\": \"Castling and promotion\", \"check_status\": \"Check · {name}, {side} to move\", \"checkmate\": \"Checkmate\", \"choose_hint\": \"Each move button completes a legal move.\", \"claim\": \"Claim a draw\", \"claim_after\": \"Claim after {from} → {to}\", \"compound_rules\": \"The marshal moves as a rook or knight. The cardinal moves as a bishop or knight. Knight jumps pass over pieces; sliding moves stop at the first piece. Other pieces move as in chess. White moves first. A move must keep your king safe.\", \"controls_rules\": \"The gold button is a server suggestion. Every move remains available in the list; filter by piece if needed. Promotions are separate complete move choices. Tick the box to attach a draw offer. Black sees the board from its own side. Spectators and replays cannot move.\", \"controls_title\": \"Using the board\", \"dead\": \"Dead position\", \"draw_result\": \"Draw · {reason}\", \"draw_rules\": \"Checkmate wins; stalemate or a dead position draws. You may claim a draw at three identical positions or after 50 moves by each side without pawn moves or captures, including by announcing a qualifying legal move. Five identical positions or 75 such moves draw automatically; checkmate takes priority. Identical positions require the same side, pieces, castling rights and legal en passant. A draw offer accompanies a move; the opponent may accept or play on. You may resign.\", \"draw_title\": \"Draws and the end of the game\", \"empty\": \"Empty\", \"eyebrow\": \"Two crowns · ten files\", \"fifty\": \"Fifty-move claim\", \"filter_label\": \"Filter legal moves\", \"finished\": \"Match complete\", \"fivefold\": \"Fivefold repetition\", \"king\": \"King\", \"knight\": \"Knight\", \"marshal\": \"Marshal\", \"move_count\": \"Move {n} · quiet half-moves {half}\", \"move_label\": \"{piece} {from} → {to}\", \"move_status\": \"{name} · {side} to move\", \"offer_draw\": \"Offer a draw with this move\", \"pawn\": \"Pawn\", \"piece_filter\": \"{piece} · {square}\", \"pieces_title\": \"The two compound pieces\", \"promote_move\": \"{piece} {from} → {to} · {promotion}\", \"queen\": \"Queen\", \"read_only\": \"Read only · waiting for the active player.\", \"recommended\": \"Suggested by the game engine\", \"replay\": \"Replay {index}/{total} · read only\", \"resign\": \"Resign\", \"resigned\": \"Resignation\", \"rook\": \"Rook\", \"server_claim\": \"This draw claim is not valid.\", \"server_move\": \"Choose a legal move.\", \"server_offer\": \"No draw offer is available.\", \"server_over\": \"The game is over.\", \"server_wait\": \"Wait for your turn.\", \"seventyfive\": \"Seventy-five moves\", \"square_label\": \"{square}: {piece}\", \"stalemate\": \"Stalemate\", \"threefold\": \"Threefold repetition\", \"title\": \"Embassy chess\", \"waiting_platform\": \"Waiting for the platform…\", \"white\": \"White\", \"winner\": \"{name} wins · {reason}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\", \"chess_resign_confirm\": \"Confirm resignation\", \"embassy_turn\": \"{side} to move\", \"embassy_turn_check\": \"{side} to move · Check\", \"embassy_select\": \"Select a marked piece\", \"embassy_destination\": \"Select a marked square\", \"embassy_promotion\": \"Choose a promotion piece\", \"embassy_last\": \"Last move · {move}\", \"embassy_marshal\": \"M · Marshal moves as rook or knight\", \"embassy_cardinal\": \"C · Cardinal moves as bishop or knight\", \"embassy_piece\": \"{side} {piece} on {square}\", \"embassy_choose_piece\": \"Select {piece}\", \"embassy_capture\": \"Capture on {square}\", \"embassy_castle\": \"Castle {castle} to {square}\", \"embassy_claim_promotion\": \"Claim after {from} → {to} ({piece})\", \"embassy_cancel_offer\": \"Cancel pending draw offer\", \"embassy_keep_playing\": \"Keep playing\"};\n\nconst BOARD = 'board_0';\nconst UNIT = 55;\nconst LEFT = 25;\nconst TOP = 81;\nconst FILES = 'abcdefghij';\nconst STANDARD = '.PNBRQK';\nconst NAMES = {P: 'pawn', N: 'knight', B: 'bishop', R: 'rook', Q: 'queen',\n  K: 'king', M: 'marshal', C: 'cardinal'};\n\nconst position = square => ({\n  x: (square % 10 + .5) * UNIT,\n  y: (7.5 - Math.floor(square / 10)) * UNIT,\n});\nconst coordinate = square => FILES[square % 10] + (Math.floor(square / 10) + 1);\nconst pieceId = square => 'man_0_' + square;\nconst castle = move => move.to > move.from ? '0-0' : '0-0-0';\nconst rookSquares = (from, to) => to > from ? [from + 5, to - 1] : [from - 4, to + 1];\n\nfunction outline(id, square, color, width, inset) {\n  const pos = position(square);\n  const x = LEFT + pos.x, y = TOP + pos.y, r = UNIT / 2 - inset;\n  return {id, color, width, points: [\n    {x: x - r, y: y - r}, {x: x + r, y: y - r},\n    {x: x + r, y: y + r}, {x: x - r, y: y + r},\n    {x: x - r, y: y - r},\n  ]};\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || {};\n    const board = view.board || '';\n    const turn = state.turn_of_player_indices?.[0];\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && turn != null && seat === turn;\n    const words = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const side = index => text(index === 0 ? 'white' : 'black');\n    const pieceName = token => text(NAMES[token.toUpperCase()]);\n    const isCastle = move => board[move.from]?.toUpperCase() === 'K' && Math.abs(move.to - move.from) === 3;\n    const isCapture = move => board[move.to] !== '_' ||\n      (board[move.from]?.toUpperCase() === 'P' && move.to === view.ep && move.from % 10 !== move.to % 10);\n    const sources = new Map();\n    for (const move of active ? view.moves : []) {\n      if (!sources.has(move.from)) sources.set(move.from, []);\n      sources.get(move.from).push(move);\n    }\n\n    const sameTurn = active && previous?.count === state.move_count && previous?.seat === seat;\n    let selected = sameTurn && sources.has(previous.selected) ? previous.selected : null;\n    let destination = selected != null ? previous.destination : null;\n    let offer = sameTurn && previous.offer === true;\n    let resign = sameTurn && previous.resign === true;\n    let makeMove;\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const squareEvent = /^(from|to)_0_(\\d+)$/.exec(event);\n    const choicesAt = square => sources.get(selected)?.filter(move => move.to === square) || [];\n    if (event === 'reset') {\n      selected = null;\n      destination = null;\n    } else if (squareEvent && destination == null) {\n      const square = Number(squareEvent[2]);\n      if (squareEvent[1] === 'from' && sources.has(square)) {\n        selected = selected === square ? null : square;\n      } else if (squareEvent[1] === 'to') {\n        const choices = choicesAt(square);\n        if (choices.length === 1) makeMove = choices[0];\n        else if (choices.length) destination = square;\n      }\n    } else if (/^choose_\\d+$/.test(event) && destination != null) {\n      makeMove = choicesAt(destination)[Number(event.slice(7))];\n    } else if (event === 'offer_draw' && view.ply > 0) {\n      offer = !offer;\n    } else if (event === 'confirm_resign') {\n      resign = !resign;\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#f7f2e7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const last = view.last;\n    const [from, to] = last || [-1, -1];\n    const lastCastle = from >= 0 && board[to]?.toUpperCase() === 'K' && Math.abs(to - from) === 3;\n\n    if (view.result || state.status === 'over') {\n      label('status', view.winner >= 0 ? text('board_wins', {name: side(view.winner)}) :\n        text(view.result ? 'board_draw' : 'board_finished'), LEFT, 8, 31);\n      if (view.result) label('guide', text(view.result === 'resign' ? 'resigned' : view.result), LEFT, 47, 23, '#ffdf9a');\n    } else if (view.active != null) {\n      label('status', text(view.check ? 'embassy_turn_check' : 'embassy_turn', {side: side(view.active)}), LEFT, 8, 31);\n      if (active) {\n        const guide = destination != null ? 'embassy_promotion' : selected == null ? 'embassy_select' : 'embassy_destination';\n        label('guide', text(guide), LEFT, 47, 23, '#ffdf9a');\n      }\n    }\n\n    for (let i = 0; i < 10; i++) {\n      label('file_' + i, FILES[i], LEFT + (i + .5) * UNIT - 5, TOP + 8 * UNIT + 2, 19);\n    }\n    for (let i = 0; i < 8; i++) {\n      label('rank_' + i, String(8 - i), 6, TOP + (i + .5) * UNIT - 10, 18);\n    }\n    if (from >= 0) {\n      const squares = lastCastle ? [from, to, ...rookSquares(from, to)] : [from, to];\n      for (const square of squares) scene.paths.push(outline('last_' + square, square, '#ffd770', 3, 3));\n      const move = lastCastle ? castle({from, to}) : coordinate(from) + ' → ' + coordinate(to);\n      label('last', text('embassy_last', {move}), LEFT, 550, 22);\n    }\n    label('marshal', text('embassy_marshal'), LEFT, 580, 21);\n    label('cardinal', text('embassy_cardinal'), LEFT, 604, 21);\n    if (view.check && (!view.result || view.result === 'checkmate')) {\n      const king = board.indexOf(view.active === 0 ? 'K' : 'k');\n      if (king >= 0) scene.paths.push(outline('check', king, '#ff7769', 5, 6));\n    }\n\n    const targets = new Map((sources.get(selected) || []).map(move => [move.to, move]));\n    for (const [square, value] of Array.from(board).entries()) {\n      const pos = position(square);\n      const move = destination == null ? targets.get(square) : undefined;\n      const source = destination == null && sources.has(square);\n      let pieceLabel;\n      if (value !== '_') {\n        const token = value.toUpperCase();\n        const white = value === token;\n        const color = white ? 'white' : 'black';\n        const standard = STANDARD.indexOf(token);\n        pieceLabel = text('embassy_piece', {side: side(white ? 0 : 1), piece: pieceName(token), square: coordinate(square)});\n        scene.pieces.push({id: pieceId(square), board: BOARD, position: pos,\n          actions: [], aria_label: pieceLabel, type: standard > 0 ? 'chess_piece' : color + '_fairy',\n          ...(standard > 0 ? {asset: color + '_' + standard} : {text: token})});\n      }\n      if (square === selected || square === destination) {\n        scene.paths.push(outline('selection_' + square, square, '#fff2a4', 5, 7));\n      } else if (move && (isCapture(move) || isCastle(move))) {\n        scene.paths.push(outline('target_' + square, square, '#92f8dd', 5, 7));\n      } else if (move) {\n        scene.pieces.push({id: 'hint_' + square, type: 'hint', board: BOARD, position: pos, actions: []});\n      } else if (source) {\n        scene.pieces.push({id: 'available_' + square, type: 'available', board: BOARD,\n          position: {x: pos.x + 19, y: pos.y + 19}, z: 1, actions: []});\n      }\n      if (!move && !source) continue;\n      const targetLabel = move ? isCastle(move) ? 'embassy_castle' : isCapture(move)\n        ? 'embassy_capture' : 'chess_destination' : 'embassy_choose_piece';\n      scene.targets.push({\n        id: (move ? 'to' : 'from') + '_0_' + square, board: BOARD, position: pos,\n        hit_area: {x: 0, y: 0, width: UNIT - 1, height: UNIT - 1}, color: '#00000000',\n        aria_label: text(targetLabel, {square: coordinate(square), castle: move ? castle(move) : '', piece: pieceLabel}),\n      });\n    }\n    if (destination != null) {\n      choicesAt(destination).forEach((move, i) =>\n        control('choose_' + i, text('chess_promote', {piece: pieceName(move.promote)})));\n    }\n    if (selected != null) control('reset', text('chess_reset'));\n    if (active) {\n      const actions = [];\n      if (view.claim_now) actions.push([text('claim'), {type: 'claim'}]);\n      for (const index of view.claim_moves) {\n        const {from, to, promote} = view.moves[index];\n        const args = {from: coordinate(from), to: coordinate(to)};\n        const description = promote ? text('embassy_claim_promotion', {...args, piece: pieceName(promote)}) :\n          text('claim_after', args);\n        actions.push([description, {type: 'claim', from, to, promote}]);\n      }\n      if (view.offer === 1 - seat && view.ply >= 2) actions.push([text('accept'), {type: 'accept'}]);\n      if (view.ply > 0) control('offer_draw', text(offer ? 'embassy_cancel_offer' : 'offer_draw'));\n      control('confirm_resign', text(resign ? 'embassy_keep_playing' : 'resign'));\n      if (resign) actions.push([text('chess_resign_confirm'), {type: 'resign'}]);\n      actions.forEach(([description, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, description);\n        if (event === id) makeMove = move;\n      });\n    }\n    if (makeMove) {\n      if (offer && !makeMove.type) makeMove = {...makeMove, offer: true};\n      selected = null;\n      destination = null;\n      offer = false;\n      resign = false;\n    }\n    return {scene, local_state: {count: state.move_count, seat, selected, destination, offer, resign},\n      ...(makeMove ? {make_move: makeMove} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const [from, to] = view.last || [-1, -1];\n    if (from < 0) return [];\n    const moves = [[from, to]];\n    if (view.board[to]?.toUpperCase() === 'K' && Math.abs(to - from) === 3) moves.push(rookSquares(from, to));\n    return moves.map(([start, end]) => ({\n      piece_id: pieceId(end),\n      path: [start, end].map(square => ({board: BOARD, position: position(square)})),\n    }));\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const KN=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]];const OR=[[1,0],[-1,0],[0,1],[0,-1]],DI=[[1,1],[-1,1],[1,-1],[-1,-1]],ALL=OR.concat(DI);const VAL={P:100,N:310,B:340,R:520,M:900,C:820,Q:1e3,K:0};const memo=new Map,analysisMemo=new Map;function side(p){return p?p===p.toUpperCase()?0:1:-1}function xy(x,y){return x>=0&&x<10&&y>=0&&y<8?y*10+x:-1}function attacked(b,z,by){const x=z%10,y=z/10|0,pawn=by?\"p\":\"P\";for(const dx of[-1,1]){const a=xy(x+dx,y+(by?1:-1));if(a>=0&&b[a]===pawn)return true}for(const d of KN){const a=xy(x+d[0],y+d[1]);if(a>=0&&side(b[a])===by&&\"NMC\".includes(b[a].toUpperCase()))return true}for(const d of ALL){let step=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++step,y+d[1]*step)){if(!b[a])continue;if(side(b[a])===by){const p=b[a].toUpperCase();if(step===1&&p===\"K\")return true;if(d[0]===0||d[1]===0){if(\"RMQ\".includes(p))return true}else if(\"BCQ\".includes(p))return true}break}}return false}function check(b,s){const k=b.indexOf(s?\"k\":\"K\");return k<0||attacked(b,k,1-s)}function shifted(s,m){const b=s.board.slice(),p=b[m.from],me=side(p),r=s.rights.slice(),old=b[m.to];let cap=!!old;if(p.toUpperCase()===\"P\"&&m.to===s.ep&&!old&&m.from%10!==m.to%10){b[m.to+(me?10:-10)]=\"\";cap=true}b[m.to]=m.promote?me?m.promote.toLowerCase():m.promote:p;b[m.from]=\"\";if(p.toUpperCase()===\"K\"){r[me*2]=r[me*2+1]=false;if(Math.abs(m.to-m.from)===3){const home=me?70:0,rf=m.to>m.from?home+9:home,rt=m.to>m.from?m.to-1:m.to+1;b[rt]=b[rf];b[rf]=\"\"}}for(let n=0;n<4;n++){const a=[0,9,70,79][n];if(m.from===a||m.to===a)r[n]=false}return{board:b,active:1-me,rights:r,ep:p.toUpperCase()===\"P\"&&Math.abs(m.to-m.from)===20?(m.to+m.from)/2:-1,halfmove:p.toUpperCase()===\"P\"||cap?0:s.halfmove+1}}function rawKey(s){return s.board.join(\",\")+\"|\"+s.active+\"|\"+s.rights.map(x=>x?\"1\":\"0\").join(\"\")+\"|\"+s.ep}function positionKey(s){let ep=-1;if(s.ep>=0){const me=s.active,y=(s.ep/10|0)+(me?1:-1),x=s.ep%10;for(const dx of[-1,1]){const f=xy(x+dx,y);if(f>=0&&s.board[f]===(me?\"p\":\"P\")){const t=shifted(s,{from:f,to:s.ep,promote:\"\",offer:false});if(!check(t.board,me))ep=s.ep}}}return s.board.map(p=>p||\"_\").join(\"\")+\"|\"+s.active+\"|\"+s.rights.map(x=>x?\"1\":\"0\").join(\"\")+\"|\"+ep}function legal(s){if(s.result)return[];const key=rawKey(s);if(memo.has(key))return memo.get(key);const b=s.board,me=s.active,out=[];function add(f,t){if(t<0||side(b[t])===me||b[t].toUpperCase()===\"K\")return;const promotions=b[f].toUpperCase()===\"P\"&&(t/10|0)===(me?0:7)?[\"B\",\"C\",\"M\",\"N\",\"Q\",\"R\"]:[\"\"];for(const p of promotions){const m={from:f,to:t,promote:p,offer:false};if(!check(shifted(s,m).board,me))out.push(m)}}for(let f=0;f<80;f++){if(side(b[f])!==me)continue;const p=b[f].toUpperCase(),x=f%10,y=f/10|0;if(p===\"P\"){const dy=me?-1:1,a=xy(x,y+dy);if(a>=0&&!b[a]){add(f,a);const two=xy(x,y+dy*2);if(y===(me?6:1)&&two>=0&&!b[two])add(f,two)}for(const dx of[-1,1]){const t=xy(x+dx,y+dy);if(t>=0&&(side(b[t])===1-me||t===s.ep))add(f,t)}}if(\"NMC\".includes(p))for(const d of KN)add(f,xy(x+d[0],y+d[1]));const dirs=p===\"K\"||p===\"Q\"?ALL:p===\"R\"||p===\"M\"?OR:p===\"B\"||p===\"C\"?DI:[];for(const d of dirs){let n=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++n,y+d[1]*n)){if(side(b[a])===me)break;add(f,a);if(b[a]||p===\"K\")break}}if(p===\"K\"&&f===(me?74:4)&&!check(b,me))for(let wing=0;wing<2;wing++){const home=me?70:0,rook=home+(wing?9:0),step=wing?1:-1,t=f+step*3;if(!s.rights[me*2+wing]||b[rook]!==(me?\"r\":\"R\"))continue;let ok=true;for(let a=f+step;a!==rook;a+=step)if(b[a])ok=false;for(let n=1;n<=3;n++){const bb=b.slice();bb[f]=\"\";bb[f+step*n]=me?\"k\":\"K\";if(attacked(bb,f+step*n,1-me))ok=false}if(ok)add(f,t)}}out.sort((a,b2)=>a.from-b2.from||a.to-b2.to||(a.promote<b2.promote?-1:a.promote>b2.promote?1:0));if(memo.size>=96)memo.delete(memo.keys().next().value);memo.set(key,out);return out}function dead(s,budget={n:128}){const rest=s.board.map((p,i)=>({p:p.toUpperCase(),s:side(p),i})).filter(x=>x.p&&x.p!==\"K\");if(!rest.length)return true;if(rest.length===1&&\"BN\".includes(rest[0].p))return true;if(rest.every(x=>x.p===\"B\")&&rest.every(x=>(x.i%10+(x.i/10|0)&1)===(rest[0].i%10+(rest[0].i/10|0)&1)))return true;const pawns=rest.filter(x=>x.p===\"P\");if(pawns.length&&!check(s.board,0)&&!check(s.board,1)&&s.ep<0){const reach=[new Set,new Set],pieces=[];for(const q of pawns){const y=q.i/10|0,x=q.i%10,dy=q.s?-1:1,a=xy(x,y+dy);if(a>=0&&!s.board[a])return false;for(const dx of[-1,1]){const a2=xy(x+dx,y+dy);if(a2>=0&&side(s.board[a2])===1-q.s)return false}}for(let me=0;me<2;me++){const start=s.board.indexOf(me?\"k\":\"K\"),seen=reach[me],queue=[start];seen.add(start);for(let h=0;h<queue.length;h++)for(const d of ALL){const a=xy(queue[h]%10+d[0],(queue[h]/10|0)+d[1]);if(a<0||seen.has(a)||pawns.some(q=>q.i===a&&q.s===me))continue;let danger=pawns.some(q=>q.s!==me&&Math.abs(q.i%10-a%10)===1&&(a/10|0)-(q.i/10|0)===(q.s?-1:1));if(danger)continue;if(pawns.some(q=>q.i===a))return false;seen.add(a);queue.push(a)}}for(const q of rest.filter(x=>x.p!==\"P\")){const seen=new Set([q.i]),queue=[q.i],attacks=new Set;const dirs=q.p===\"Q\"?ALL:\"RM\".includes(q.p)?OR:\"BC\".includes(q.p)?DI:[];for(let h=0;h<queue.length;h++){const z=queue[h],x=z%10,y=z/10|0,targets=[];if(\"NMC\".includes(q.p))for(const d of KN){const a=xy(x+d[0],y+d[1]);if(a>=0)targets.push(a)}for(const d of dirs){let n=1;for(let a=xy(x+d[0],y+d[1]);a>=0;a=xy(x+d[0]*++n,y+d[1]*n)){targets.push(a);if(pawns.some(p=>p.i===a))break}}for(const a of targets){attacks.add(a);const pawn=pawns.find(p=>p.i===a);if(pawn){if(pawn.s!==q.s)return false;continue}if(!seen.has(a)){seen.add(a);queue.push(a)}}}pieces.push({s:q.s,seen,attacks})}for(const q of pawns)for(const dx of[-1,1]){const a=xy(q.i%10+dx,(q.i/10|0)+(q.s?-1:1));if(a>=0&&pieces.some(p=>p.s!==q.s&&p.seen.has(a)))return false}if(pieces.every(p=>![...reach[1-p.s]].some(a=>p.attacks.has(a))))return true}if(--budget.n>0){const ms=legal(s);if(!ms.length)return!check(s.board,s.active);if((check(s.board,s.active)||ms.every(m=>!!s.board[m.to]||s.board[m.from].toUpperCase()===\"P\"&&m.to===s.ep))&&ms.every(m=>dead(shifted(s,m),budget)))return true}return false}function canMate(s,who){const mine=s.board.map((p,i)=>({p:p.toUpperCase(),i})).filter(x=>side(s.board[x.i])===who&&x.p!==\"K\");if(!mine.length)return false;if(mine.some(x=>\"PQRMC\".includes(x.p)))return true;const other=s.board.filter(p=>side(p)===1-who&&p.toUpperCase()!==\"K\");if(mine.length===1){if(mine[0].p===\"N\")return other.length>0;if(mine[0].p===\"B\")return other.some(p=>p.toUpperCase()!==\"B\")||s.board.some((p,i)=>side(p)===1-who&&p.toUpperCase()===\"B\"&&(i%10+(i/10|0)&1)!==(mine[0].i%10+(mine[0].i/10|0)&1))}return true}function endPayout(s,ctx){const h=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);if(!h.length||!ctx.pot)return{};const out={};const winner=s.winner>=0?ctx.players[s.winner]:null;h.forEach((p,i)=>out[p.id]=winner&&winner.kind===\"human\"&&winner.active!==false?winner.id===p.id?ctx.pot:0:Math.floor(ctx.pot/h.length)+(i<ctx.pot%h.length?1:0));return out}function result(s,ctx){return{state:s,turn:s.result?null:[ctx.players[s.active].id],...s.result?{payouts:endPayout(s,ctx)}:{}}}function claimInfo(s,ms){if(s.result)return{now:false,moves:[]};const counts={};for(const k of s.history)counts[k]=(counts[k]||0)+1;const count=k=>counts[k]||0;const now=s.halfmove>=100||count(positionKey(s))>=3,which=[];if(now)return{now,moves:[]};if(s.halfmove>=99||Object.keys(counts).some(k=>counts[k]>=2))for(let n=0;n<ms.length;n++){const t=shifted(s,ms[n]);if(t.halfmove>=100||count(positionKey(t))>=2)which.push(n)}return{now,moves:which}}function choose(s,ctx,randomized){const analysisKey=rawKey(s)+\"|\"+s.halfmove+\"|\"+s.offer+\"|\"+s.ply+\"|\"+s.history.join(\";\");let cached=analysisMemo.get(analysisKey);if(cached)return cached[randomized&&ctx.random?Math.floor(ctx.random()*cached.length):0];const ms=legal(s),ci=claimInfo(s,ms);if(ci.now)return{type:\"claim\"};if(ci.moves.length){const m=ms[ci.moves[0]];return{type:\"claim\",from:m.from,to:m.to,promote:m.promote}}if(s.offer===1-s.active&&s.ply>=2)return{type:\"accept\"};const me=s.active,opp=1-me,counts={};for(const k of s.history)counts[k]=(counts[k]||0)+1;let best=-Infinity,options=[];for(let i=0;i<ms.length;i++){const m=ms[i],p=s.board[m.from].toUpperCase(),t=shifted(s,m),victim=s.board[m.to],capture=victim?VAL[victim.toUpperCase()]:p===\"P\"&&m.to===s.ep?100:0;let score=capture*12+(m.promote?VAL[m.promote]-100:0)*10;const unsafe=attacked(t.board,m.to,opp),defended=attacked(t.board,m.to,me);if(unsafe&&p!==\"K\")score-=VAL[m.promote||p]*(defended?7:11);if(check(t.board,opp))score+=legal(t).length?40:1e6;if(p===\"P\")score+=20+(me?m.from-m.to:m.to-m.from)*2;if(\"NMCB\".includes(p)&&(m.from/10|0)===(me?7:0))score+=45;score+=12-Math.abs(m.to%10-4.5)*2-Math.abs((m.to/10|0)-3.5);if(p===\"K\"&&Math.abs(m.to-m.from)===3)score+=60;const pk=positionKey(t);score-=(counts[pk]||0)*60;if(score>best){best=score;options=[i]}else if(score===best)options.push(i)}cached=options.map(n=>ms[n]);if(analysisMemo.size>=32)analysisMemo.delete(analysisMemo.keys().next().value);analysisMemo.set(analysisKey,cached);return cached[randomized&&ctx.random?Math.floor(ctx.random()*cached.length):0]}const core={viewFor(s,id,ctx){const ms=legal(s),ci=claimInfo(s,ms);return{board:s.board.slice(),active:s.active,ep:s.ep,halfmove:s.halfmove,ply:s.ply,offer:s.offer,result:s.result,winner:s.winner,last:s.last.slice(),check:check(s.board,s.active),moves:ms.map(x=>({...x})),claim_now:ci.now,claim_moves:ci.moves,recommend:s.result?null:choose(s,ctx,false)}}};function unpack(s){return{...s,board:typeof s.board===\"string\"?s.board.split(\"\").map(p=>p===\"_\"?\"\":p):s.board.slice(),history:typeof s.history===\"string\"?s.history.split(\";\"):s.history}}function packed(s){return{...s,board:s.board.map(p=>p||\"_\").join(\"\"),...\"history\"in s?{history:s.history.join(\";\")}:{}}}function packedResult(r){return{...r,state:packed(r.state)}}const game={viewFor(s,id,ctx){return packed(core.viewFor(unpack(s),id,ctx))}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0

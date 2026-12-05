@@ -253,130 +253,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 199,
+          "plies": 1,
           "pocketed": [
             0,
             0
@@ -389,17 +267,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 76,
             "end": 49,
@@ -493,130 +360,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 199,
+          "plies": 1,
           "pocketed": [
             0,
             0
@@ -629,17 +374,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 76,
             "end": 49,
@@ -859,130 +593,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 0,
-              "power": 1
-            },
-            {
-              "dir": 0,
-              "power": 2
-            },
-            {
-              "dir": 0,
-              "power": 3
-            },
-            {
-              "dir": 0,
-              "power": 4
-            },
-            {
-              "dir": 0,
-              "power": 5
-            },
-            {
-              "dir": 0,
-              "power": 6
-            },
-            {
-              "dir": 1,
-              "power": 1
-            },
-            {
-              "dir": 1,
-              "power": 2
-            },
-            {
-              "dir": 1,
-              "power": 3
-            },
-            {
-              "dir": 1,
-              "power": 4
-            },
-            {
-              "dir": 1,
-              "power": 5
-            },
-            {
-              "dir": 1,
-              "power": 6
-            },
-            {
-              "dir": 2,
-              "power": 1
-            },
-            {
-              "dir": 2,
-              "power": 2
-            },
-            {
-              "dir": 2,
-              "power": 3
-            },
-            {
-              "dir": 2,
-              "power": 4
-            },
-            {
-              "dir": 2,
-              "power": 5
-            },
-            {
-              "dir": 2,
-              "power": 6
-            },
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 200,
+          "plies": 0,
           "pocketed": [
             0,
             0
@@ -994,18 +606,7 @@
             0
           ],
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -1092,130 +693,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 0,
-              "power": 1
-            },
-            {
-              "dir": 0,
-              "power": 2
-            },
-            {
-              "dir": 0,
-              "power": 3
-            },
-            {
-              "dir": 0,
-              "power": 4
-            },
-            {
-              "dir": 0,
-              "power": 5
-            },
-            {
-              "dir": 0,
-              "power": 6
-            },
-            {
-              "dir": 1,
-              "power": 1
-            },
-            {
-              "dir": 1,
-              "power": 2
-            },
-            {
-              "dir": 1,
-              "power": 3
-            },
-            {
-              "dir": 1,
-              "power": 4
-            },
-            {
-              "dir": 1,
-              "power": 5
-            },
-            {
-              "dir": 1,
-              "power": 6
-            },
-            {
-              "dir": 2,
-              "power": 1
-            },
-            {
-              "dir": 2,
-              "power": 2
-            },
-            {
-              "dir": 2,
-              "power": 3
-            },
-            {
-              "dir": 2,
-              "power": 4
-            },
-            {
-              "dir": 2,
-              "power": 5
-            },
-            {
-              "dir": 2,
-              "power": 6
-            },
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 200,
+          "plies": 0,
           "pocketed": [
             0,
             0
@@ -1227,18 +706,7 @@
             0
           ],
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "winner": null
         }
       },
       {
@@ -1459,130 +927,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 191,
+          "plies": 9,
           "pocketed": [
             0,
             1
@@ -1595,16 +941,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            1,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 4,
             "end": 2,
@@ -1698,130 +1034,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 191,
+          "plies": 9,
           "pocketed": [
             0,
             1
@@ -1834,16 +1048,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            1,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 4,
             "end": 2,
@@ -2063,130 +1267,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 192,
+          "plies": 8,
           "pocketed": [
             0,
             0
@@ -2198,16 +1280,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -2294,130 +1367,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 192,
+          "plies": 8,
           "pocketed": [
             0,
             0
@@ -2429,16 +1380,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "winner": null
         }
       },
       {
@@ -2659,130 +1601,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 187,
+          "plies": 13,
           "pocketed": [
             0,
             0
@@ -2795,17 +1615,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 4,
             "end": 1,
@@ -2899,130 +1708,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 187,
+          "plies": 13,
           "pocketed": [
             0,
             0
@@ -3035,17 +1722,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 4,
             "end": 1,
@@ -3265,130 +1941,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 188,
+          "plies": 12,
           "pocketed": [
             0,
             0
@@ -3400,17 +1954,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -3497,130 +2041,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 188,
+          "plies": 12,
           "pocketed": [
             0,
             0
@@ -3632,17 +2054,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ]
+          "winner": null
         }
       },
       {
@@ -3863,130 +2275,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 186,
+          "plies": 14,
           "pocketed": [
             0,
             1
@@ -3999,17 +2289,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 4,
             "end": 7,
@@ -4103,130 +2382,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 186,
+          "plies": 14,
           "pocketed": [
             0,
             1
@@ -4239,17 +2396,6 @@
           ],
           "seat": 1,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7
-          ],
           "last_shot": {
             "from": 4,
             "end": 7,
@@ -4469,130 +2615,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 187,
+          "plies": 13,
           "pocketed": [
             0,
             0
@@ -4604,17 +2628,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -4701,130 +2715,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 187,
+          "plies": 13,
           "pocketed": [
             0,
             0
@@ -4836,17 +2728,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
+          "winner": null
         }
       },
       {
@@ -5069,9 +2951,8 @@
             0
           ],
           "draw": false,
-          "options": [],
           "over": true,
-          "plies_left": 139,
+          "plies": 61,
           "pocketed": [
             9,
             7
@@ -5084,9 +2965,6 @@
           ],
           "seat": 0,
           "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 1,
-          "launch_columns": [],
           "last_shot": {
             "from": 4,
             "end": 7,
@@ -5180,9 +3058,8 @@
             0
           ],
           "draw": false,
-          "options": [],
           "over": true,
-          "plies_left": 139,
+          "plies": 61,
           "pocketed": [
             9,
             7
@@ -5195,9 +3072,6 @@
           ],
           "seat": 0,
           "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 0,
-          "launch_columns": [],
           "last_shot": {
             "from": 4,
             "end": 7,
@@ -5417,130 +3291,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 140,
+          "plies": 60,
           "pocketed": [
             8,
             7
@@ -5552,17 +3304,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
+          "winner": null
         },
         "view_of_other": {
           "board": [
@@ -5649,130 +3391,8 @@
             0
           ],
           "draw": false,
-          "options": [
-            {
-              "dir": 3,
-              "power": 1
-            },
-            {
-              "dir": 3,
-              "power": 2
-            },
-            {
-              "dir": 3,
-              "power": 3
-            },
-            {
-              "dir": 3,
-              "power": 4
-            },
-            {
-              "dir": 3,
-              "power": 5
-            },
-            {
-              "dir": 3,
-              "power": 6
-            },
-            {
-              "dir": 4,
-              "power": 1
-            },
-            {
-              "dir": 4,
-              "power": 2
-            },
-            {
-              "dir": 4,
-              "power": 3
-            },
-            {
-              "dir": 4,
-              "power": 4
-            },
-            {
-              "dir": 4,
-              "power": 5
-            },
-            {
-              "dir": 4,
-              "power": 6
-            },
-            {
-              "dir": 5,
-              "power": 1
-            },
-            {
-              "dir": 5,
-              "power": 2
-            },
-            {
-              "dir": 5,
-              "power": 3
-            },
-            {
-              "dir": 5,
-              "power": 4
-            },
-            {
-              "dir": 5,
-              "power": 5
-            },
-            {
-              "dir": 5,
-              "power": 6
-            },
-            {
-              "dir": 6,
-              "power": 1
-            },
-            {
-              "dir": 6,
-              "power": 2
-            },
-            {
-              "dir": 6,
-              "power": 3
-            },
-            {
-              "dir": 6,
-              "power": 4
-            },
-            {
-              "dir": 6,
-              "power": 5
-            },
-            {
-              "dir": 6,
-              "power": 6
-            },
-            {
-              "dir": 7,
-              "power": 1
-            },
-            {
-              "dir": 7,
-              "power": 2
-            },
-            {
-              "dir": 7,
-              "power": 3
-            },
-            {
-              "dir": 7,
-              "power": 4
-            },
-            {
-              "dir": 7,
-              "power": 5
-            },
-            {
-              "dir": 7,
-              "power": 6
-            }
-          ],
           "over": false,
-          "plies_left": 140,
+          "plies": 60,
           "pocketed": [
             8,
             7
@@ -5784,17 +3404,7 @@
             0
           ],
           "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
-          "launch_columns": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
+          "winner": null
         },
         "expected_outcome": {
           "kind": "win",
@@ -5983,30 +3593,10 @@
         "draw": {
           "type": "boolean"
         },
-        "options": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "dir": {
-                "maximum": 7,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "power": {
-                "maximum": 6,
-                "minimum": 1,
-                "type": "integer"
-              }
-            },
-            "type": "object"
-          },
-          "maxItems": 30,
-          "type": "array"
-        },
         "over": {
           "type": "boolean"
         },
-        "plies_left": {
+        "plies": {
           "maximum": 200,
           "minimum": 0,
           "type": "integer"
@@ -6054,17 +3644,6 @@
             "null"
           ]
         },
-        "winner_name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "your_seat": {
-          "maximum": 1,
-          "minimum": -1,
-          "type": "integer"
-        },
         "last_shot": {
           "type": "object",
           "additionalProperties": false,
@@ -6104,16 +3683,6 @@
             "pocketed",
             "queen_returned"
           ]
-        },
-        "launch_columns": {
-          "type": "array",
-          "items": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 7
-          },
-          "uniqueItems": true,
-          "maxItems": 7
         }
       },
       "required": [
@@ -6122,20 +3691,16 @@
         "queen_state",
         "queen_by",
         "seat",
-        "your_seat",
         "winner",
-        "winner_name",
         "over",
         "draw",
         "scores",
-        "plies_left",
-        "options",
-        "launch_columns"
+        "plies"
       ],
       "type": "object"
     }
   },
-  "server_code": "\nconst BUDGET = 200;\nconst POCKETS = new Set([0, 8, 72, 80]);\nconst HOME_ROWS = [8, 0];\nconst LAUNCH_COLUMNS = [1, 2, 3, 4, 5, 6, 7];\nconst DIRS8 = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\nconst CENTER = 40;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction simulate(board, seat, col, d, power) {\n  const b = board.slice();\n  const pocketed = [];\n  const dr = DIRS8[d][0], dc = DIRS8[d][1];\n  let r = HOME_ROWS[seat], c = col;\n  let impact = null;\n  let pushed = false;\n  let steps = 0;\n  while (steps < power) {\n    const nr = r + dr, nc = c + dc;\n    if (nr < 0 || nr >= 9 || nc < 0 || nc >= 9) break;\n    const ncell = nr * 9 + nc;\n    if (POCKETS.has(ncell)) break;\n    if (b[ncell] !== 0) {\n      impact = ncell;\n      const chain = [];\n      let cr = nr, cc = nc;\n      while (cr >= 0 && cr < 9 && cc >= 0 && cc < 9 && b[cr * 9 + cc] !== 0) {\n        chain.push(cr * 9 + cc);\n        cr += dr;\n        cc += dc;\n      }\n      if (cr >= 0 && cr < 9 && cc >= 0 && cc < 9) {\n        const far = cr * 9 + cc;\n        pushed = true;\n        if (POCKETS.has(far)) {\n          pocketed.push(b[chain[chain.length - 1]]);\n          b[chain[chain.length - 1]] = 0;\n        } else {\n          for (let i = chain.length - 1; i >= 0; i--) {\n            const cell = chain[i];\n            b[cell + dr * 9 + dc] = b[cell];\n            b[cell] = 0;\n          }\n        }\n      }\n      break;\n    }\n    r = nr;\n    c = nc;\n    steps += 1;\n  }\n  return {board: b, pocketed, end: impact ?? r * 9 + c, pushed};\n}\nfunction placeQueen(st) {\n  const order = [CENTER];\n  for (const r of [3, 4, 5]) for (const c of [3, 4, 5]) if (r * 9 + c !== CENTER) order.push(r * 9 + c);\n  for (let i = 0; i < 81; i++) if (!POCKETS.has(i)) order.push(i);\n  for (const cell of order) {\n    if (st.board[cell] === 0) {\n      st.board[cell] = 3;\n      return;\n    }\n  }\n}\nfunction finalScores(st) {\n  return [\n    st.pocketed[0] + (st.queen_state === 2 && st.queen_by === 0 ? 3 : 0),\n    st.pocketed[1] + (st.queen_state === 2 && st.queen_by === 1 ? 3 : 0)\n  ];\n}\nfunction launchColumns(state) {\n  return state.over ? [] : LAUNCH_COLUMNS.filter(col => state.board[HOME_ROWS[state.seat] * 9 + col] === 0);\n}\nfunction directions(seat) {\n  return seat === 0 ? [0, 1, 2, 3, 4] : [3, 4, 5, 6, 7];\n}\nfunction shotOptions(state, columns) {\n  if (columns.length === 0) return [];\n  return directions(state.seat).flatMap(dir =>\n    [1, 2, 3, 4, 5, 6].map(power => ({dir, power})));\n}\nconst game = {\n  newMatch(ctx) {\n    const b = Array(81).fill(0);\n    const inner = [[3, 3], [3, 4], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [4, 3]];\n    inner.forEach(([r, c], i) => { b[r * 9 + c] = i % 2 === 0 ? 1 : 2; });\n    b[CENTER] = 3;\n    const ring = [[2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 6], [4, 6], [5, 6],\n                  [6, 6], [6, 5], [6, 4], [6, 3], [6, 2], [5, 2], [4, 2], [3, 2]];\n    const ringVals = [1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0];\n    ring.forEach(([r, c], i) => { b[r * 9 + c] = ringVals[i]; });\n    return {\n      state: { board: b, pocketed: [0, 0], queen_state: 0, queen_by: -1, seat: 0, winner: null, over: false, draw: false, scores: [0, 0], plies: 0 },\n      turn: [ctx.players[0].id]\n    };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    const columns = launchColumns(state);\n    return {\n      board: state.board,\n      pocketed: state.pocketed,\n      queen_state: state.queen_state,\n      queen_by: state.queen_by,\n      seat: state.seat,\n      your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      scores: state.scores,\n      plies_left: BUDGET - state.plies,\n      launch_columns: columns,\n      options: shotOptions(state, columns),\n      ...(state.last_shot ? {last_shot: state.last_shot} : {})\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const columns = launchColumns(state);\n    const passing = columns.length === 0 && move.pass === true;\n    const col = move.col === undefined ? 4 : move.col;\n    if (!passing && (!columns.includes(col) || !directions(seat).includes(move.dir) ||\n        !Number.isInteger(move.power) || move.power < 1 || move.power > 6)) {\n      throw new InvalidMove(\"that move is not allowed\");\n    }\n    const st = JSON.parse(JSON.stringify(state));\n    const own = seat + 1;\n    st.plies = state.plies + 1;\n    const shot = passing ? {board: st.board, pocketed: [], pushed: false, end: null} :\n      simulate(st.board, seat, col, move.dir, move.power);\n    const {pocketed} = shot;\n    st.board = shot.board;\n    st.last_shot = {\n      from: passing ? null : HOME_ROWS[seat] * 9 + col,\n      end: shot.end, pushed: shot.pushed, pocketed: pocketed[0] ?? 0, queen_returned: false\n    };\n    const pocketedOwn = pocketed.filter((p) => p === own).length;\n    const queenPocketed = pocketed.includes(3);\n    for (const p of pocketed) if (p === 1 || p === 2) st.pocketed[p - 1] += 1;\n    if (st.queen_state === 1 && st.queen_by === seat) {\n      if (pocketedOwn > 0) st.queen_state = 2;\n      else {\n        placeQueen(st);\n        st.last_shot.queen_returned = true;\n        st.queen_state = 0;\n        st.queen_by = -1;\n      }\n    }\n    if (queenPocketed) {\n      const ownOnBoard = st.board.filter((v) => v === own).length;\n      if (ownOnBoard === 0) {\n        placeQueen(st);\n        st.last_shot.queen_returned = true;\n        st.queen_state = 0;\n        st.queen_by = -1;\n      } else {\n        st.queen_state = 1;\n        st.queen_by = seat;\n      }\n    }\n    const shootAgain = pocketedOwn > 0 || queenPocketed;\n    st.seat = shootAgain ? seat : 1 - seat;\n    const whites = st.board.filter((v) => v === 1).length;\n    const blacks = st.board.filter((v) => v === 2).length;\n    if (whites === 0 || blacks === 0 || st.plies >= BUDGET) {\n      st.scores = finalScores(st);\n      st.over = true;\n      if (st.scores[0] === st.scores[1]) {\n        st.draw = true;\n        return { state: st, turn: null, payouts: settle(null, ctx) };\n      }\n      st.winner = st.scores[0] > st.scores[1] ? 0 : 1;\n      return { state: st, turn: null, payouts: settle(ctx.players[st.winner].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const columns = launchColumns(state);\n    if (columns.length === 0) return {pass: true};\n    const seat = state.seat;\n    const own = seat + 1;\n    const pushes = [];\n    for (const col of columns) {\n      for (const dir of directions(seat)) {\n        const shot = simulate(state.board, seat, col, dir, 6);\n        const move = {col, dir, power: 6};\n        if (shot.pocketed.includes(own) || shot.pocketed.includes(3)) return move;\n        if (shot.pushed && shot.pocketed.length === 0) pushes.push(move);\n      }\n    }\n    if (pushes.length > 0) return pushes[Math.floor(ctx.random() * pushes.length)];\n    return game.randomMove(state, playerId, ctx);\n  },\n  randomMove(state, playerId, ctx) {\n    const columns = launchColumns(state);\n    if (columns.length === 0) return {pass: true};\n    const options = shotOptions(state, columns);\n    const col = columns[Math.floor(ctx.random() * columns.length)];\n    return {col, ...options[Math.floor(ctx.random() * options.length)]};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst BUDGET = 200;\nconst POCKETS = new Set([0, 8, 72, 80]);\nconst HOME_ROWS = [8, 0];\nconst LAUNCH_COLUMNS = [1, 2, 3, 4, 5, 6, 7];\nconst DIRS8 = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\nconst CENTER = 40;\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction simulate(board, seat, col, d, power) {\n  const b = board.slice();\n  const pocketed = [];\n  const dr = DIRS8[d][0], dc = DIRS8[d][1];\n  let r = HOME_ROWS[seat], c = col;\n  let impact = null;\n  let pushed = false;\n  let steps = 0;\n  while (steps < power) {\n    const nr = r + dr, nc = c + dc;\n    if (nr < 0 || nr >= 9 || nc < 0 || nc >= 9) break;\n    const ncell = nr * 9 + nc;\n    if (POCKETS.has(ncell)) break;\n    if (b[ncell] !== 0) {\n      impact = ncell;\n      const chain = [];\n      let cr = nr, cc = nc;\n      while (cr >= 0 && cr < 9 && cc >= 0 && cc < 9 && b[cr * 9 + cc] !== 0) {\n        chain.push(cr * 9 + cc);\n        cr += dr;\n        cc += dc;\n      }\n      if (cr >= 0 && cr < 9 && cc >= 0 && cc < 9) {\n        const far = cr * 9 + cc;\n        pushed = true;\n        if (POCKETS.has(far)) {\n          pocketed.push(b[chain[chain.length - 1]]);\n          b[chain[chain.length - 1]] = 0;\n        } else {\n          for (let i = chain.length - 1; i >= 0; i--) {\n            const cell = chain[i];\n            b[cell + dr * 9 + dc] = b[cell];\n            b[cell] = 0;\n          }\n        }\n      }\n      break;\n    }\n    r = nr;\n    c = nc;\n    steps += 1;\n  }\n  return {board: b, pocketed, end: impact ?? r * 9 + c, pushed};\n}\nfunction placeQueen(st) {\n  const order = [CENTER];\n  for (const r of [3, 4, 5]) for (const c of [3, 4, 5]) if (r * 9 + c !== CENTER) order.push(r * 9 + c);\n  for (let i = 0; i < 81; i++) if (!POCKETS.has(i)) order.push(i);\n  for (const cell of order) {\n    if (st.board[cell] === 0) {\n      st.board[cell] = 3;\n      return;\n    }\n  }\n}\nfunction finalScores(st) {\n  return [\n    st.pocketed[0] + (st.queen_state === 2 && st.queen_by === 0 ? 3 : 0),\n    st.pocketed[1] + (st.queen_state === 2 && st.queen_by === 1 ? 3 : 0)\n  ];\n}\nfunction launchColumns(state) {\n  return state.over ? [] : LAUNCH_COLUMNS.filter(col => state.board[HOME_ROWS[state.seat] * 9 + col] === 0);\n}\nfunction directions(seat) {\n  return seat === 0 ? [0, 1, 2, 3, 4] : [3, 4, 5, 6, 7];\n}\nfunction shotOptions(state, columns) {\n  if (columns.length === 0) return [];\n  return directions(state.seat).flatMap(dir =>\n    [1, 2, 3, 4, 5, 6].map(power => ({dir, power})));\n}\nconst game = {\n  newMatch(ctx) {\n    const b = Array(81).fill(0);\n    const inner = [[3, 3], [3, 4], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [4, 3]];\n    inner.forEach(([r, c], i) => { b[r * 9 + c] = i % 2 === 0 ? 1 : 2; });\n    b[CENTER] = 3;\n    const ring = [[2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 6], [4, 6], [5, 6],\n                  [6, 6], [6, 5], [6, 4], [6, 3], [6, 2], [5, 2], [4, 2], [3, 2]];\n    const ringVals = [1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0];\n    ring.forEach(([r, c], i) => { b[r * 9 + c] = ringVals[i]; });\n    return {\n      state: { board: b, pocketed: [0, 0], queen_state: 0, queen_by: -1, seat: 0, winner: null, over: false, draw: false, scores: [0, 0], plies: 0 },\n      turn: [ctx.players[0].id]\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    const columns = launchColumns(state);\n    const passing = columns.length === 0 && move.pass === true;\n    const col = move.col === undefined ? 4 : move.col;\n    if (!passing && (!columns.includes(col) || !directions(seat).includes(move.dir) ||\n        !Number.isInteger(move.power) || move.power < 1 || move.power > 6)) {\n      throw new InvalidMove(\"that move is not allowed\");\n    }\n    const st = JSON.parse(JSON.stringify(state));\n    const own = seat + 1;\n    st.plies = state.plies + 1;\n    const shot = passing ? {board: st.board, pocketed: [], pushed: false, end: null} :\n      simulate(st.board, seat, col, move.dir, move.power);\n    const {pocketed} = shot;\n    st.board = shot.board;\n    st.last_shot = {\n      from: passing ? null : HOME_ROWS[seat] * 9 + col,\n      end: shot.end, pushed: shot.pushed, pocketed: pocketed[0] ?? 0, queen_returned: false\n    };\n    const pocketedOwn = pocketed.filter((p) => p === own).length;\n    const queenPocketed = pocketed.includes(3);\n    for (const p of pocketed) if (p === 1 || p === 2) st.pocketed[p - 1] += 1;\n    if (st.queen_state === 1 && st.queen_by === seat) {\n      if (pocketedOwn > 0) st.queen_state = 2;\n      else {\n        placeQueen(st);\n        st.last_shot.queen_returned = true;\n        st.queen_state = 0;\n        st.queen_by = -1;\n      }\n    }\n    if (queenPocketed) {\n      const ownOnBoard = st.board.filter((v) => v === own).length;\n      if (ownOnBoard === 0) {\n        placeQueen(st);\n        st.last_shot.queen_returned = true;\n        st.queen_state = 0;\n        st.queen_by = -1;\n      } else {\n        st.queen_state = 1;\n        st.queen_by = seat;\n      }\n    }\n    const shootAgain = pocketedOwn > 0 || queenPocketed;\n    st.seat = shootAgain ? seat : 1 - seat;\n    const whites = st.board.filter((v) => v === 1).length;\n    const blacks = st.board.filter((v) => v === 2).length;\n    if (whites === 0 || blacks === 0 || st.plies >= BUDGET) {\n      st.scores = finalScores(st);\n      st.over = true;\n      if (st.scores[0] === st.scores[1]) {\n        st.draw = true;\n        return { state: st, turn: null, payouts: settle(null, ctx) };\n      }\n      st.winner = st.scores[0] > st.scores[1] ? 0 : 1;\n      return { state: st, turn: null, payouts: settle(ctx.players[st.winner].id, ctx) };\n    }\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const columns = launchColumns(state);\n    if (columns.length === 0) return {pass: true};\n    const seat = state.seat;\n    const own = seat + 1;\n    const pushes = [];\n    for (const col of columns) {\n      for (const dir of directions(seat)) {\n        const shot = simulate(state.board, seat, col, dir, 6);\n        const move = {col, dir, power: 6};\n        if (shot.pocketed.includes(own) || shot.pocketed.includes(3)) return move;\n        if (shot.pushed && shot.pocketed.length === 0) pushes.push(move);\n      }\n    }\n    if (pushes.length > 0) return pushes[Math.floor(ctx.random() * pushes.length)];\n    return game.randomMove(state, playerId, ctx);\n  },\n  randomMove(state, playerId, ctx) {\n    const columns = launchColumns(state);\n    if (columns.length === 0) return {pass: true};\n    const options = shotOptions(state, columns);\n    const col = columns[Math.floor(ctx.random() * columns.length)];\n    return {col, ...options[Math.floor(ctx.random() * options.length)]};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "كاروم",
@@ -6601,7 +4166,7 @@
       "queen_returned": "Queen returned to the board",
       "match_ended": "Match ended"
     },
-    "ui_code": "const WORDS = {\"title\": \"Carrom\", \"shot_label\": \"{arrow} ×{power}\", \"draw\": \"It's a draw.\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"aim_prompt\": \"Place the striker or choose an arrow\", \"power_prompt\": \"Choose a strength to shoot\", \"clear_aim\": \"Change aim\", \"queen_pending\": \"{name} must cover the queen\", \"queen_covered\": \"{name} covered the queen · +3\", \"turn_name\": \"{name} to shoot\", \"light_count\": \"○ {name} · {count}\", \"dark_count\": \"● {name} · {count}\", \"light\": \"Light coin\", \"dark\": \"Dark coin\", \"queen\": \"Queen\", \"striker\": \"Striker\", \"launch_at\": \"Place striker in column {column}\", \"shots_left\": \"{count} shots left\", \"final_score\": \"Final score\", \"blocked\": \"Baseline full · pass\", \"pass\": \"Pass\", \"passed\": \"Last turn passed\", \"pushed\": \"Last shot pushed coins\", \"no_push\": \"Last shot moved no coins\", \"light_potted\": \"Light coin pocketed\", \"dark_potted\": \"Dark coin pocketed\", \"queen_potted\": \"Queen pocketed\", \"queen_returned\": \"Queen returned to the board\", \"match_ended\": \"Match ended\"};\n\nconst DIRECTIONS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\nconst ARROWS = ['↖', '↑', '↗', '←', '→', '↙', '↓', '↘'];\nconst POCKETS = [0, 8, 72, 80];\nconst CELL = 53;\nconst LEFT = 24;\nconst TOP = 91;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {\n      board = [], seat = 0, options = [], launch_columns: columns = [],\n      pocketed = [], scores = [], last_shot: shot,\n    } = view;\n    const player = state.acting_for_player_index;\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(player);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const kept = active && previous?.count === state.move_count && previous?.player === player;\n    const local = {\n      count: state.move_count, player,\n      col: kept && columns.includes(previous.col) ? previous.col : columns.includes(4) ? 4 : columns[0],\n      direction: kept ? previous.direction : null,\n    };\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const launch = /^launch_([1-7])$/.exec(event);\n    const aim = /^aim_([0-7])$/.exec(event);\n    const fire = /^power_([1-6])$/.exec(event);\n    if (launch && columns.includes(Number(launch[1]))) {\n      local.col = Number(launch[1]);\n      local.direction = null;\n    } else if (aim && options.some(option => option.dir === Number(aim[1]))) {\n      local.direction = Number(aim[1]);\n    } else if (event === 'clear_aim') {\n      local.direction = null;\n    }\n    const selected = fire && options.find(option => option.dir === local.direction && option.power === Number(fire[1]));\n    const move = selected && local.col !== undefined ? {col: local.col, ...selected} :\n      event === 'pass' && columns.length === 0 ? {pass: true} : null;\n\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const position = (row, col) => ({x: (col + 0.5) * CELL, y: (row + 0.5) * CELL});\n    const square = index => position(Math.floor(index / 9), index % 9);\n    const absolute = ({x, y}) => ({x: x + LEFT, y: y + TOP});\n    const label = (id, value, x, y, font_size, color = '#f8ead7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, pos, extra = {}) =>\n      scene.pieces.push({id, type, position: pos, board: 'table', actions: [], ...extra});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const path = (id, color, width, points) =>\n      scene.paths.push({id, color, width, points: points.map(absolute)});\n    const nameOf = index => {\n      const name = state.players?.[index]?.name;\n      if (!name) return '';\n      const chars = Array.from(name);\n      return chars.length <= 16 ? name : chars.slice(0, 15).join('') + '…';\n    };\n    const colorOf = index => index === 0 ? '#ffe4a5' : '#b8eee5';\n\n    const turn = nameOf(seat);\n    const winner = nameOf(view.winner);\n    const status = view.over ? winner ? text('wins', {name: winner}) : text('draw') :\n      over ? text('match_ended') : turn ? text('turn_name', {name: turn}) : text('title');\n    const prompt = view.over ? text('final_score') : over ? '' : active ?\n      text(columns.length === 0 ? 'blocked' : local.direction === null ? 'aim_prompt' : 'power_prompt') :\n      text('shots_left', {count: view.plies_left ?? 200});\n    label('status', status, LEFT, 12, 29, over ? '#f8ead7' : colorOf(seat));\n    if (prompt) label('prompt', prompt, LEFT, 50, 22);\n\n    for (let line = 1; line < 9; line++) {\n      const edge = line * CELL;\n      path('row_' + line, '#c6a577', 1, [{x: 0, y: edge}, {x: 477, y: edge}]);\n      path('column_' + line, '#c6a577', 1, [{x: edge, y: 0}, {x: edge, y: 477}]);\n    }\n    piece('ring', 'ring', position(4, 4));\n    for (const index of POCKETS) piece('pocket_' + index, 'pocket', square(index));\n    const row = seat === 0 ? 8 : 0;\n    for (const edge of [0, 8]) {\n      path('baseline_' + edge, edge === row && !over ? '#126d6b' : '#977957',\n        edge === row && !over ? 5 : 3, [position(edge, 1), position(edge, 7)]);\n    }\n    if (shot && shot.from !== null && shot.from !== shot.end) {\n      path('last_shot', '#8a4a33', 4, [square(shot.from), square(shot.end)]);\n      piece('impact', 'impact', square(shot.end));\n    }\n    for (const [index, value] of board.entries()) {\n      if (value) piece('coin_' + index, ['', 'ivory', 'ebony', 'queen'][value],\n        square(index), {text: ['', '○', '●', '◆'][value], aria_label: text(['', 'light', 'dark', 'queen'][value])});\n    }\n    if (!over && local.col !== undefined) {\n      const start = position(row, local.col);\n      piece('striker', 'striker', start, {text: '✦', aria_label: text('striker')});\n      if (active) {\n        for (const col of columns) {\n          if (col === local.col) continue;\n          scene.targets.push({id: 'launch_' + col, board: 'table', position: position(row, col),\n            color: '#126d6b', hit_area: {x: -26, y: -26, width: 52, height: 52},\n            aria_label: text('launch_at', {column: col + 1})});\n        }\n      }\n    }\n    if (active && local.direction !== null) {\n      const [dr, dc] = DIRECTIONS[local.direction];\n      const start = position(row, local.col);\n      const points = [start];\n      for (let power = 1; power <= 6; power++) {\n        const r = row + dr * power, c = local.col + dc * power;\n        if (r < 0 || r >= 9 || c < 0 || c >= 9 || POCKETS.includes(r * 9 + c)) break;\n        const point = position(r, c);\n        points.push(point);\n        piece('range_' + power, 'range', point, {text: String(power)});\n        if (board[r * 9 + c]) break;\n      }\n      if (points.length > 1) path('aim', '#126d6b', 5, points);\n      for (const option of options.filter(option => option.dir === local.direction)) {\n        control('power_' + option.power, text('shot_label', {arrow: ARROWS[option.dir], power: option.power}));\n      }\n      control('clear_aim', text('clear_aim'));\n    } else if (active && columns.length === 0) {\n      control('pass', text('pass'));\n    } else if (active) {\n      for (const dir of new Set(options.map(option => option.dir))) control('aim_' + dir, ARROWS[dir]);\n    }\n\n    (state.players || []).forEach((_, index) => {\n      const count = (view.over ? scores[index] : pocketed[index]) ?? 0;\n      const args = {name: nameOf(index), count};\n      label('score_' + index, text(index === 0 ? 'light_count' : 'dark_count', args), LEFT,\n        582 + index * 30, 24, colorOf(index));\n    });\n    if (shot) {\n      const result = shot.from === null ? 'passed' : shot.pocketed ?\n        ['no_push', 'light_potted', 'dark_potted', 'queen_potted'][shot.pocketed] :\n        shot.pushed ? 'pushed' : 'no_push';\n      label('last_result', text(result), LEFT, 646, 22);\n    }\n    if (shot?.queen_returned || (!over && view.queen_state === 1) || view.queen_state === 2) {\n      const queenStatus = shot?.queen_returned ? 'queen_returned' :\n        view.queen_state === 1 ? 'queen_pending' : 'queen_covered';\n      label('queen_status', text(queenStatus, {name: nameOf(view.queen_by)}), LEFT, 675, 22);\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Carrom\", \"shot_label\": \"{arrow} ×{power}\", \"draw\": \"It's a draw.\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"aim_prompt\": \"Place the striker or choose an arrow\", \"power_prompt\": \"Choose a strength to shoot\", \"clear_aim\": \"Change aim\", \"queen_pending\": \"{name} must cover the queen\", \"queen_covered\": \"{name} covered the queen · +3\", \"turn_name\": \"{name} to shoot\", \"light_count\": \"○ {name} · {count}\", \"dark_count\": \"● {name} · {count}\", \"light\": \"Light coin\", \"dark\": \"Dark coin\", \"queen\": \"Queen\", \"striker\": \"Striker\", \"launch_at\": \"Place striker in column {column}\", \"shots_left\": \"{count} shots left\", \"final_score\": \"Final score\", \"blocked\": \"Baseline full · pass\", \"pass\": \"Pass\", \"passed\": \"Last turn passed\", \"pushed\": \"Last shot pushed coins\", \"no_push\": \"Last shot moved no coins\", \"light_potted\": \"Light coin pocketed\", \"dark_potted\": \"Dark coin pocketed\", \"queen_potted\": \"Queen pocketed\", \"queen_returned\": \"Queen returned to the board\", \"match_ended\": \"Match ended\"};\n\nconst DIRECTIONS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\nconst ARROWS = ['↖', '↑', '↗', '←', '→', '↙', '↓', '↘'];\nconst POCKETS = [0, 8, 72, 80];\nconst CELL = 53;\nconst LEFT = 24;\nconst TOP = 91;\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {\n      board = [], seat = 0, options = [], launch_columns: columns = [],\n      pocketed = [], scores = [], last_shot: shot,\n    } = view;\n    const player = state.acting_for_player_index;\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(player);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const kept = active && previous?.count === state.move_count && previous?.player === player;\n    const local = {\n      count: state.move_count, player,\n      col: kept && columns.includes(previous.col) ? previous.col : columns.includes(4) ? 4 : columns[0],\n      direction: kept ? previous.direction : null,\n    };\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const launch = /^launch_([1-7])$/.exec(event);\n    const aim = /^aim_([0-7])$/.exec(event);\n    const fire = /^power_([1-6])$/.exec(event);\n    if (launch && columns.includes(Number(launch[1]))) {\n      local.col = Number(launch[1]);\n      local.direction = null;\n    } else if (aim && options.some(option => option.dir === Number(aim[1]))) {\n      local.direction = Number(aim[1]);\n    } else if (event === 'clear_aim') {\n      local.direction = null;\n    }\n    const selected = fire && options.find(option => option.dir === local.direction && option.power === Number(fire[1]));\n    const move = selected && local.col !== undefined ? {col: local.col, ...selected} :\n      event === 'pass' && columns.length === 0 ? {pass: true} : null;\n\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const position = (row, col) => ({x: (col + 0.5) * CELL, y: (row + 0.5) * CELL});\n    const square = index => position(Math.floor(index / 9), index % 9);\n    const absolute = ({x, y}) => ({x: x + LEFT, y: y + TOP});\n    const label = (id, value, x, y, font_size, color = '#f8ead7') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, pos, extra = {}) =>\n      scene.pieces.push({id, type, position: pos, board: 'table', actions: [], ...extra});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const path = (id, color, width, points) =>\n      scene.paths.push({id, color, width, points: points.map(absolute)});\n    const nameOf = index => {\n      const name = state.players?.[index]?.name;\n      if (!name) return '';\n      const chars = Array.from(name);\n      return chars.length <= 16 ? name : chars.slice(0, 15).join('') + '…';\n    };\n    const colorOf = index => index === 0 ? '#ffe4a5' : '#b8eee5';\n\n    const turn = nameOf(seat);\n    const winner = nameOf(view.winner);\n    const status = view.over ? winner ? text('wins', {name: winner}) : text('draw') :\n      over ? text('match_ended') : turn ? text('turn_name', {name: turn}) : text('title');\n    const prompt = view.over ? text('final_score') : over ? '' : active ?\n      text(columns.length === 0 ? 'blocked' : local.direction === null ? 'aim_prompt' : 'power_prompt') :\n      text('shots_left', {count: view.plies_left ?? 200});\n    label('status', status, LEFT, 12, 29, over ? '#f8ead7' : colorOf(seat));\n    if (prompt) label('prompt', prompt, LEFT, 50, 22);\n\n    for (let line = 1; line < 9; line++) {\n      const edge = line * CELL;\n      path('row_' + line, '#c6a577', 1, [{x: 0, y: edge}, {x: 477, y: edge}]);\n      path('column_' + line, '#c6a577', 1, [{x: edge, y: 0}, {x: edge, y: 477}]);\n    }\n    piece('ring', 'ring', position(4, 4));\n    for (const index of POCKETS) piece('pocket_' + index, 'pocket', square(index));\n    const row = seat === 0 ? 8 : 0;\n    for (const edge of [0, 8]) {\n      path('baseline_' + edge, edge === row && !over ? '#126d6b' : '#977957',\n        edge === row && !over ? 5 : 3, [position(edge, 1), position(edge, 7)]);\n    }\n    if (shot && shot.from !== null && shot.from !== shot.end) {\n      path('last_shot', '#8a4a33', 4, [square(shot.from), square(shot.end)]);\n      piece('impact', 'impact', square(shot.end));\n    }\n    for (const [index, value] of board.entries()) {\n      if (value) piece('coin_' + index, ['', 'ivory', 'ebony', 'queen'][value],\n        square(index), {text: ['', '○', '●', '◆'][value], aria_label: text(['', 'light', 'dark', 'queen'][value])});\n    }\n    if (!over && local.col !== undefined) {\n      const start = position(row, local.col);\n      piece('striker', 'striker', start, {text: '✦', aria_label: text('striker')});\n      if (active) {\n        for (const col of columns) {\n          if (col === local.col) continue;\n          scene.targets.push({id: 'launch_' + col, board: 'table', position: position(row, col),\n            color: '#126d6b', hit_area: {x: -26, y: -26, width: 52, height: 52},\n            aria_label: text('launch_at', {column: col + 1})});\n        }\n      }\n    }\n    if (active && local.direction !== null) {\n      const [dr, dc] = DIRECTIONS[local.direction];\n      const start = position(row, local.col);\n      const points = [start];\n      for (let power = 1; power <= 6; power++) {\n        const r = row + dr * power, c = local.col + dc * power;\n        if (r < 0 || r >= 9 || c < 0 || c >= 9 || POCKETS.includes(r * 9 + c)) break;\n        const point = position(r, c);\n        points.push(point);\n        piece('range_' + power, 'range', point, {text: String(power)});\n        if (board[r * 9 + c]) break;\n      }\n      if (points.length > 1) path('aim', '#126d6b', 5, points);\n      for (const option of options.filter(option => option.dir === local.direction)) {\n        control('power_' + option.power, text('shot_label', {arrow: ARROWS[option.dir], power: option.power}));\n      }\n      control('clear_aim', text('clear_aim'));\n    } else if (active && columns.length === 0) {\n      control('pass', text('pass'));\n    } else if (active) {\n      for (const dir of new Set(options.map(option => option.dir))) control('aim_' + dir, ARROWS[dir]);\n    }\n\n    (state.players || []).forEach((_, index) => {\n      const count = (view.over ? scores[index] : pocketed[index]) ?? 0;\n      const args = {name: nameOf(index), count};\n      label('score_' + index, text(index === 0 ? 'light_count' : 'dark_count', args), LEFT,\n        582 + index * 30, 24, colorOf(index));\n    });\n    if (shot) {\n      const result = shot.from === null ? 'passed' : shot.pocketed ?\n        ['no_push', 'light_potted', 'dark_potted', 'queen_potted'][shot.pocketed] :\n        shot.pushed ? 'pushed' : 'no_push';\n      label('last_result', text(result), LEFT, 646, 22);\n    }\n    if (shot?.queen_returned || (!over && view.queen_state === 1) || view.queen_state === 2) {\n      const queenStatus = shot?.queen_returned ? 'queen_returned' :\n        view.queen_state === 1 ? 'queen_pending' : 'queen_covered';\n      label('queen_status', text(queenStatus, {name: nameOf(view.queen_by)}), LEFT, 675, 22);\n    }\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  }\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const BUDGET=200;const POCKETS=new Set([0,8,72,80]);const HOME_ROWS=[8,0];const LAUNCH_COLUMNS=[1,2,3,4,5,6,7];const DIRS8=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];const CENTER=40;function activeHumans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winnerId,ctx){const hs=activeHumans(ctx);const pot=ctx.pot;const out={};if(hs.length===0)return out;if(winnerId&&hs.some(p=>p.id===winnerId)){for(const p of hs)out[p.id]=p.id===winnerId?pot:0;return out}const base=Math.floor(pot/hs.length);let rem=pot-base*hs.length;for(const p of hs){out[p.id]=base+(rem>0?1:0);if(rem>0)rem--}return out}function simulate(board,seat,col,d,power){const b=board.slice();const pocketed=[];const dr=DIRS8[d][0],dc=DIRS8[d][1];let r=HOME_ROWS[seat],c=col;let impact=null;let pushed=false;let steps=0;while(steps<power){const nr=r+dr,nc=c+dc;if(nr<0||nr>=9||nc<0||nc>=9)break;const ncell=nr*9+nc;if(POCKETS.has(ncell))break;if(b[ncell]!==0){impact=ncell;const chain=[];let cr=nr,cc=nc;while(cr>=0&&cr<9&&cc>=0&&cc<9&&b[cr*9+cc]!==0){chain.push(cr*9+cc);cr+=dr;cc+=dc}if(cr>=0&&cr<9&&cc>=0&&cc<9){const far=cr*9+cc;pushed=true;if(POCKETS.has(far)){pocketed.push(b[chain[chain.length-1]]);b[chain[chain.length-1]]=0}else{for(let i=chain.length-1;i>=0;i--){const cell=chain[i];b[cell+dr*9+dc]=b[cell];b[cell]=0}}}break}r=nr;c=nc;steps+=1}return{board:b,pocketed,end:impact??r*9+c,pushed}}function placeQueen(st){const order=[CENTER];for(const r of[3,4,5])for(const c of[3,4,5])if(r*9+c!==CENTER)order.push(r*9+c);for(let i=0;i<81;i++)if(!POCKETS.has(i))order.push(i);for(const cell of order){if(st.board[cell]===0){st.board[cell]=3;return}}}function finalScores(st){return[st.pocketed[0]+(st.queen_state===2&&st.queen_by===0?3:0),st.pocketed[1]+(st.queen_state===2&&st.queen_by===1?3:0)]}function launchColumns(state){return state.over?[]:LAUNCH_COLUMNS.filter(col=>state.board[HOME_ROWS[state.seat]*9+col]===0)}function directions(seat){return seat===0?[0,1,2,3,4]:[3,4,5,6,7]}function shotOptions(state,columns){if(columns.length===0)return[];return directions(state.seat).flatMap(dir=>[1,2,3,4,5,6].map(power=>({dir,power})))}const game={viewFor(state,playerId,ctx){const yourSeat=ctx.players.findIndex(p=>p.id===playerId);const columns=launchColumns(state);return{board:state.board,pocketed:state.pocketed,queen_state:state.queen_state,queen_by:state.queen_by,seat:state.seat,your_seat:yourSeat,winner:state.winner,winner_name:state.winner===null?null:ctx.players[state.winner].display_name,over:state.over,draw:state.draw,scores:state.scores,plies_left:BUDGET-state.plies,launch_columns:columns,options:shotOptions(state,columns),...state.last_shot?{last_shot:state.last_shot}:{}}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-carrom"
 }

@@ -73,14 +73,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "options": [
-            "COLD",
-            "CARD",
-            "CORE",
-            "CORK",
-            "WORD",
-            "LORD"
-          ],
           "seat": 1,
           "turns": 1,
           "winners": [],
@@ -88,14 +80,6 @@
           "previous_word": "COLD"
         },
         "expected_view_of_other": {
-          "options": [
-            "COLD",
-            "CARD",
-            "CORE",
-            "CORK",
-            "WORD",
-            "LORD"
-          ],
           "seat": 1,
           "turns": 1,
           "winners": [],
@@ -134,20 +118,12 @@
           "word": "COLD"
         },
         "view_of_mover": {
-          "options": [
-            "CORD",
-            "BOLD"
-          ],
           "seat": 0,
           "turns": 0,
           "winners": [],
           "word": "COLD"
         },
         "view_of_other": {
-          "options": [
-            "CORD",
-            "BOLD"
-          ],
           "seat": 0,
           "turns": 0,
           "winners": [],
@@ -188,14 +164,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "options": [
-            "CARD",
-            "WARM",
-            "WARE",
-            "WORD",
-            "LARD",
-            "HARD"
-          ],
           "seat": 1,
           "turns": 3,
           "winners": [],
@@ -203,14 +171,6 @@
           "previous_word": "CARD"
         },
         "expected_view_of_other": {
-          "options": [
-            "CARD",
-            "WARM",
-            "WARE",
-            "WORD",
-            "LARD",
-            "HARD"
-          ],
           "seat": 1,
           "turns": 3,
           "winners": [],
@@ -249,26 +209,12 @@
           "word": "CARD"
         },
         "view_of_mover": {
-          "options": [
-            "CORD",
-            "WARD",
-            "CARE",
-            "LARD",
-            "HARD"
-          ],
           "seat": 0,
           "turns": 2,
           "winners": [],
           "word": "CARD"
         },
         "view_of_other": {
-          "options": [
-            "CORD",
-            "WARD",
-            "CARE",
-            "LARD",
-            "HARD"
-          ],
           "seat": 0,
           "turns": 2,
           "winners": [],
@@ -312,7 +258,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "options": [],
           "seat": 0,
           "turns": 4,
           "winners": [
@@ -322,7 +267,6 @@
           "previous_word": "WARD"
         },
         "expected_view_of_other": {
-          "options": [],
           "seat": 0,
           "turns": 4,
           "winners": [
@@ -363,28 +307,12 @@
           "word": "WARD"
         },
         "view_of_mover": {
-          "options": [
-            "CARD",
-            "WARM",
-            "WARE",
-            "WORD",
-            "LARD",
-            "HARD"
-          ],
           "seat": 1,
           "turns": 3,
           "winners": [],
           "word": "WARD"
         },
         "view_of_other": {
-          "options": [
-            "CARD",
-            "WARM",
-            "WARE",
-            "WORD",
-            "LARD",
-            "HARD"
-          ],
           "seat": 1,
           "turns": 3,
           "winners": [],
@@ -453,14 +381,6 @@
     "view_schema": {
       "additionalProperties": false,
       "properties": {
-        "options": {
-          "items": {
-            "pattern": "^[A-Z]{4}$",
-            "type": "string"
-          },
-          "maxItems": 40,
-          "type": "array"
-        },
         "seat": {
           "maximum": 5,
           "minimum": 0,
@@ -493,13 +413,12 @@
         "word",
         "seat",
         "turns",
-        "winners",
-        "options"
+        "winners"
       ],
       "type": "object"
     }
   },
-  "server_code": "const words = [\n  'COLD', 'CORD', 'CARD', 'WARD', 'WARM', 'BOLD', 'BALD', 'BALL', 'WALL',\n  'WALK', 'TALK', 'TALL', 'TAIL', 'MAIL', 'MALE', 'MAKE', 'WAKE', 'WARE',\n  'CARE', 'CORE', 'CORK', 'WORK', 'WORM', 'WORD', 'LORD', 'LARD', 'HARD', 'HARM',\n];\nconst target = 'WARM';\nconst moveLimit = 36;\n\nconst differByOneLetter = (a, b) => [...a].filter((letter, index) => letter !== b[index]).length === 1;\nconst neighbors = new Map(words.map(word => [word, words.filter(other => differByOneLetter(word, other))]));\n\n// A word that looks more like WARM can still lead away from it in this word list.\nconst stepsToTarget = new Map([[target, 0]]);\nconst queue = [target];\nfor (const word of queue) {\n  for (const next of neighbors.get(word)) {\n    if (stepsToTarget.has(next)) continue;\n    stepsToTarget.set(next, stepsToTarget.get(word) + 1);\n    queue.push(next);\n  }\n}\n\nconst isOver = state => state.winners.length > 0 || state.turns >= moveLimit;\nconst game = {\n  newMatch(ctx) {\n    return {state: {word: 'COLD', seat: 0, turns: 0, winners: []}, turn: [ctx.players[0].id]};\n  },\n  applyMove(s, id, move, ctx) {\n    if (!move || Object.keys(move).length !== 1 || isOver(s) ||\n        ctx.players[s.seat].id !== id || !neighbors.get(s.word)?.includes(move.word)) {\n      throw new InvalidMove('Choose a legal move on your turn.');\n    }\n    const won = move.word === target;\n    const seat = (s.seat + 1) % ctx.players.length;\n    const state = {\n      word: move.word,\n      previous_word: s.word,\n      seat,\n      turns: s.turns + 1,\n      winners: won ? [s.seat] : [],\n    };\n    if (!isOver(state)) return {state, turn: [ctx.players[seat].id]};\n\n    const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n    const winner = won ? humans.find(player => player.id === id) : null;\n    const paid = winner ? [winner] : humans;\n    const payouts = Object.fromEntries(paid.map((player, index) => [\n      player.id, Math.floor(ctx.pot / paid.length) + (index < ctx.pot % paid.length ? 1 : 0),\n    ]));\n    const outcome = won ? {kind: 'win', winner_ids: [id]} : {kind: 'draw'};\n    return {state, turn: null, payouts, outcome};\n  },\n  viewFor(state) {\n    return {...state, options: isOver(state) ? [] : neighbors.get(state.word)};\n  },\n  computerMove(state, id, ctx) {\n    // Give every seat its first turn before a computer can end the race.\n    const choices = neighbors.get(state.word);\n    const eligible = ctx.move_count < ctx.players.length\n      ? choices.filter(word => word !== target)\n      : choices;\n    const ranked = [...(eligible.length ? eligible : choices)];\n    const remaining = word => stepsToTarget.get(word) ?? Infinity;\n    ranked.sort((a, b) => remaining(a) - remaining(b));\n    return {word: ranked[0]};\n  },\n  randomMove(state, id, ctx) {\n    const choices = neighbors.get(state.word);\n    return {word: choices[Math.floor(ctx.random() * choices.length)]};\n  },\n};\n",
+  "server_code": "const words = [\n  'COLD', 'CORD', 'CARD', 'WARD', 'WARM', 'BOLD', 'BALD', 'BALL', 'WALL',\n  'WALK', 'TALK', 'TALL', 'TAIL', 'MAIL', 'MALE', 'MAKE', 'WAKE', 'WARE',\n  'CARE', 'CORE', 'CORK', 'WORK', 'WORM', 'WORD', 'LORD', 'LARD', 'HARD', 'HARM',\n];\nconst target = 'WARM';\nconst moveLimit = 36;\n\nconst differByOneLetter = (a, b) => [...a].filter((letter, index) => letter !== b[index]).length === 1;\nconst neighbors = new Map(words.map(word => [word, words.filter(other => differByOneLetter(word, other))]));\n\n// A word that looks more like WARM can still lead away from it in this word list.\nconst stepsToTarget = new Map([[target, 0]]);\nconst queue = [target];\nfor (const word of queue) {\n  for (const next of neighbors.get(word)) {\n    if (stepsToTarget.has(next)) continue;\n    stepsToTarget.set(next, stepsToTarget.get(word) + 1);\n    queue.push(next);\n  }\n}\n\nconst isOver = state => state.winners.length > 0 || state.turns >= moveLimit;\nconst game = {\n  newMatch(ctx) {\n    return {state: {word: 'COLD', seat: 0, turns: 0, winners: []}, turn: [ctx.players[0].id]};\n  },\n  applyMove(s, id, move, ctx) {\n    if (!move || Object.keys(move).length !== 1 || isOver(s) ||\n        ctx.players[s.seat].id !== id || !neighbors.get(s.word)?.includes(move.word)) {\n      throw new InvalidMove('Choose a legal move on your turn.');\n    }\n    const won = move.word === target;\n    const seat = (s.seat + 1) % ctx.players.length;\n    const state = {\n      word: move.word,\n      previous_word: s.word,\n      seat,\n      turns: s.turns + 1,\n      winners: won ? [s.seat] : [],\n    };\n    if (!isOver(state)) return {state, turn: [ctx.players[seat].id]};\n\n    const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n    const winner = won ? humans.find(player => player.id === id) : null;\n    const paid = winner ? [winner] : humans;\n    const payouts = Object.fromEntries(paid.map((player, index) => [\n      player.id, Math.floor(ctx.pot / paid.length) + (index < ctx.pot % paid.length ? 1 : 0),\n    ]));\n    const outcome = won ? {kind: 'win', winner_ids: [id]} : {kind: 'draw'};\n    return {state, turn: null, payouts, outcome};\n  },\n  computerMove(state, id, ctx) {\n    // Give every seat its first turn before a computer can end the race.\n    const choices = neighbors.get(state.word);\n    const eligible = ctx.move_count < ctx.players.length\n      ? choices.filter(word => word !== target)\n      : choices;\n    const ranked = [...(eligible.length ? eligible : choices)];\n    const remaining = word => stepsToTarget.get(word) ?? Infinity;\n    ranked.sort((a, b) => remaining(a) - remaining(b));\n    return {word: ranked[0]};\n  },\n  randomMove(state, id, ctx) {\n    const choices = neighbors.get(state.word);\n    return {word: choices[Math.floor(ctx.random() * choices.length)]};\n  },\n};\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "Word Ladder",
@@ -756,7 +675,7 @@
       "ladder_replay": "Reviewing the ladder",
       "ladder_start": "Waiting to start"
     },
-    "ui_code": "const WORDS = {\"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"ladder_draw\": \"Draw after 36 moves\", \"ladder_finished\": \"Match ended\", \"ladder_pick\": \"Pick a one-letter change.\", \"ladder_previous\": \"Previous word · {word}\", \"ladder_remaining\": \"Moves left · {count}\", \"ladder_replay\": \"Reviewing the ladder\", \"ladder_start\": \"Waiting to start\", \"ladder_start_word\": \"Start word · {word}\", \"ladder_turn\": \"Your move, {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"tie\": \"Draw\", \"title\": \"Word Ladder\", \"winner\": \"Winner: {name}\", \"word_goal\": \"Reach {word}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const {view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const playerName = seat => Array.from(state.players[seat]?.name || '').slice(0, 16).join('');\n    const winner = view.winners[0];\n    const draw = winner == null && view.turns >= 36;\n    const over = winner != null || draw || state.status === 'over';\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, value, y, font_size, color) =>\n      scene.labels.push({id, text: value, x: 20, y, font_size, color});\n\n    label('goal', text('word_goal', {word: 'WARM'}), 13, 24, '#ffe2a5');\n    if (winner != null) {\n      label('status', text('board_wins', {name: playerName(winner)}), 45, 20, '#a6efd6');\n    } else if (draw) {\n      label('status', text('ladder_draw'), 45, 20, '#ffe2a5');\n    } else if (over || state.replay || state.status !== 'ongoing') {\n      const key = over ? 'ladder_finished' : state.replay ? 'ladder_replay' : 'ladder_start';\n      label('status', text(key), 45, 20, '#f3f5f1');\n    } else {\n      const key = active ? 'ladder_turn' : 'board_wait';\n      label('status', text(key, {name: playerName(view.seat)}), 45, 20, '#a6efd6');\n    }\n\n    for (const [index, letter] of Array.from(view.word).entries()) {\n      const changed = Boolean(view.previous_word && view.previous_word[index] !== letter);\n      scene.pieces.push({\n        id: 'letter_' + index,\n        type: changed ? 'changed_letter' : 'letter',\n        board: 'main',\n        position: {x: 78 + 68 * index, y: 116},\n        text: letter,\n        actions: [],\n        ...(changed ? {animation: {kind: 'pulse', key: 'letter-' + view.turns}} : {}),\n      });\n    }\n\n    const previous = view.previous_word ?? view.word;\n    const detail = view.previous_word ? 'ladder_previous' : 'ladder_start_word';\n    label('previous', text(detail, {word: previous}), 157, 18, '#e1eae6');\n    label('count', text('ladder_remaining', {count: Math.max(0, 36 - view.turns)}), 184, 18, '#d2e6df');\n\n    if (active) {\n      label('hint', text('ladder_pick'), 213, 18, '#ffe2a5');\n      scene.controls = view.options.map(word => ({id: 'play_' + word, kind: 'button', label: word}));\n    }\n    const control = event?.type === 'tap' && scene.controls.find(item => item.id === event.id);\n    return control ? {scene, make_move: {word: control.label}} : {scene};\n  },\n};\n",
+    "ui_code": "const WORDS = {\"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"ladder_draw\": \"Draw after 36 moves\", \"ladder_finished\": \"Match ended\", \"ladder_pick\": \"Pick a one-letter change.\", \"ladder_previous\": \"Previous word · {word}\", \"ladder_remaining\": \"Moves left · {count}\", \"ladder_replay\": \"Reviewing the ladder\", \"ladder_start\": \"Waiting to start\", \"ladder_start_word\": \"Start word · {word}\", \"ladder_turn\": \"Your move, {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"tie\": \"Draw\", \"title\": \"Word Ladder\", \"winner\": \"Winner: {name}\", \"word_goal\": \"Reach {word}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const {view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const playerName = seat => Array.from(state.players[seat]?.name || '').slice(0, 16).join('');\n    const winner = view.winners[0];\n    const draw = winner == null && view.turns >= 36;\n    const over = winner != null || draw || state.status === 'over';\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, value, y, font_size, color) =>\n      scene.labels.push({id, text: value, x: 20, y, font_size, color});\n\n    label('goal', text('word_goal', {word: 'WARM'}), 13, 24, '#ffe2a5');\n    if (winner != null) {\n      label('status', text('board_wins', {name: playerName(winner)}), 45, 20, '#a6efd6');\n    } else if (draw) {\n      label('status', text('ladder_draw'), 45, 20, '#ffe2a5');\n    } else if (over || state.replay || state.status !== 'ongoing') {\n      const key = over ? 'ladder_finished' : state.replay ? 'ladder_replay' : 'ladder_start';\n      label('status', text(key), 45, 20, '#f3f5f1');\n    } else {\n      const key = active ? 'ladder_turn' : 'board_wait';\n      label('status', text(key, {name: playerName(view.seat)}), 45, 20, '#a6efd6');\n    }\n\n    for (const [index, letter] of Array.from(view.word).entries()) {\n      const changed = Boolean(view.previous_word && view.previous_word[index] !== letter);\n      scene.pieces.push({\n        id: 'letter_' + index,\n        type: changed ? 'changed_letter' : 'letter',\n        board: 'main',\n        position: {x: 78 + 68 * index, y: 116},\n        text: letter,\n        actions: [],\n        ...(changed ? {animation: {kind: 'pulse', key: 'letter-' + view.turns}} : {}),\n      });\n    }\n\n    const previous = view.previous_word ?? view.word;\n    const detail = view.previous_word ? 'ladder_previous' : 'ladder_start_word';\n    label('previous', text(detail, {word: previous}), 157, 18, '#e1eae6');\n    label('count', text('ladder_remaining', {count: Math.max(0, 36 - view.turns)}), 184, 18, '#d2e6df');\n\n    if (active) {\n      label('hint', text('ladder_pick'), 213, 18, '#ffe2a5');\n      scene.controls = view.options.map(word => ({id: 'play_' + word, kind: 'button', label: word}));\n    }\n    const control = event?.type === 'tap' && scene.controls.find(item => item.id === event.id);\n    return control ? {scene, make_move: {word: control.label}} : {scene};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const words=[\"COLD\",\"CORD\",\"CARD\",\"WARD\",\"WARM\",\"BOLD\",\"BALD\",\"BALL\",\"WALL\",\"WALK\",\"TALK\",\"TALL\",\"TAIL\",\"MAIL\",\"MALE\",\"MAKE\",\"WAKE\",\"WARE\",\"CARE\",\"CORE\",\"CORK\",\"WORK\",\"WORM\",\"WORD\",\"LORD\",\"LARD\",\"HARD\",\"HARM\"];const target=\"WARM\";const moveLimit=36;const differByOneLetter=(a,b)=>[...a].filter((letter,index)=>letter!==b[index]).length===1;const neighbors=new Map(words.map(word=>[word,words.filter(other=>differByOneLetter(word,other))]));const stepsToTarget=new Map([[target,0]]);const queue=[target];for(const word of queue){for(const next of neighbors.get(word)){if(stepsToTarget.has(next))continue;stepsToTarget.set(next,stepsToTarget.get(word)+1);queue.push(next)}}const isOver=state=>state.winners.length>0||state.turns>=moveLimit;const game={viewFor(state){return{...state,options:isOver(state)?[]:neighbors.get(state.word)}}};return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "scene_transitions": true
     }

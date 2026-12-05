@@ -144,10 +144,12 @@
           "u1"
         ],
         "expected_view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": false,
           "off": [
@@ -158,14 +160,9 @@
             null,
             null
           ],
-          "options": [
-            {
-              "roll": true
-            }
-          ],
           "over": false,
           "phase": "opening",
-          "plies_left": 240,
+          "plies": 0,
           "pos": [
             [
               0,
@@ -226,15 +223,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "expected_view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": false,
           "off": [
@@ -245,14 +242,9 @@
             null,
             null
           ],
-          "options": [
-            {
-              "roll": true
-            }
-          ],
           "over": false,
           "phase": "opening",
-          "plies_left": 240,
+          "plies": 0,
           "pos": [
             [
               0,
@@ -313,9 +305,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "images": [
           {
@@ -425,10 +415,12 @@
           "winner": null
         },
         "view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": false,
           "off": [
@@ -439,14 +431,9 @@
             null,
             null
           ],
-          "options": [
-            {
-              "prepare": true
-            }
-          ],
           "over": false,
           "phase": "ready",
-          "plies_left": 240,
+          "plies": 0,
           "pos": [
             [
               0,
@@ -507,15 +494,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": false,
           "off": [
@@ -526,14 +513,9 @@
             null,
             null
           ],
-          "options": [
-            {
-              "prepare": true
-            }
-          ],
           "over": false,
           "phase": "ready",
-          "plies_left": 240,
+          "plies": 0,
           "pos": [
             [
               0,
@@ -594,9 +576,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -717,10 +697,12 @@
           "u1"
         ],
         "expected_view_of_mover": {
+          "armed": true,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1
           ],
@@ -733,21 +715,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": -2,
-              "to": 0
-            },
-            {
-              "die": 1,
-              "from": 2,
-              "to": 3
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 219,
+          "plies": 21,
           "pos": [
             [
               0,
@@ -809,8 +779,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last_move": {
             "die": 2,
             "from": 0,
@@ -820,10 +788,12 @@
           }
         },
         "expected_view_of_other": {
+          "armed": true,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1
           ],
@@ -836,21 +806,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": -2,
-              "to": 0
-            },
-            {
-              "die": 1,
-              "from": 2,
-              "to": 3
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 219,
+          "plies": 21,
           "pos": [
             [
               0,
@@ -912,8 +870,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last_move": {
             "die": 2,
             "from": 0,
@@ -1035,10 +991,12 @@
           "winner": null
         },
         "view_of_mover": {
+          "armed": true,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1,
             2
@@ -1052,31 +1010,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": -2,
-              "to": 0
-            },
-            {
-              "die": 2,
-              "from": -2,
-              "to": 1
-            },
-            {
-              "die": 1,
-              "from": 0,
-              "to": 1
-            },
-            {
-              "die": 2,
-              "from": 0,
-              "to": 2
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               1,
@@ -1137,15 +1073,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
+          "armed": true,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1,
             2
@@ -1159,31 +1095,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": -2,
-              "to": 0
-            },
-            {
-              "die": 2,
-              "from": -2,
-              "to": 1
-            },
-            {
-              "die": 1,
-              "from": 0,
-              "to": 1
-            },
-            {
-              "die": 2,
-              "from": 0,
-              "to": 2
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               1,
@@ -1244,9 +1158,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -1367,10 +1279,12 @@
           "u1"
         ],
         "expected_view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             1
           ],
+          "chain": 0,
           "dice": [
             5
           ],
@@ -1383,21 +1297,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 5,
-              "from": 7,
-              "to": 12
-            },
-            {
-              "die": 5,
-              "from": 10,
-              "to": 15
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 219,
+          "plies": 21,
           "pos": [
             [
               0,
@@ -1459,8 +1361,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last_move": {
             "die": 2,
             "from": 5,
@@ -1470,10 +1370,12 @@
           }
         },
         "expected_view_of_other": {
+          "armed": false,
           "bar": [
             0,
             1
           ],
+          "chain": 0,
           "dice": [
             5
           ],
@@ -1486,21 +1388,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 5,
-              "from": 7,
-              "to": 12
-            },
-            {
-              "die": 5,
-              "from": 10,
-              "to": 15
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 219,
+          "plies": 21,
           "pos": [
             [
               0,
@@ -1562,8 +1452,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last_move": {
             "die": 2,
             "from": 5,
@@ -1685,10 +1573,12 @@
           "winner": null
         },
         "view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             2,
             5
@@ -1702,31 +1592,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 2,
-              "from": 5,
-              "to": 7
-            },
-            {
-              "die": 5,
-              "from": 5,
-              "to": 10
-            },
-            {
-              "die": 2,
-              "from": 10,
-              "to": 12
-            },
-            {
-              "die": 5,
-              "from": 10,
-              "to": 15
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               0,
@@ -1787,15 +1655,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             2,
             5
@@ -1809,31 +1677,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 2,
-              "from": 5,
-              "to": 7
-            },
-            {
-              "die": 5,
-              "from": 5,
-              "to": 10
-            },
-            {
-              "die": 2,
-              "from": 10,
-              "to": 12
-            },
-            {
-              "die": 5,
-              "from": 10,
-              "to": 15
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               0,
@@ -1894,9 +1740,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -2017,10 +1861,12 @@
           "u1"
         ],
         "expected_view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1
           ],
@@ -2033,21 +1879,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": 21,
-              "to": 22
-            },
-            {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 179,
+          "plies": 61,
           "pos": [
             [
               0,
@@ -2109,8 +1943,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last_move": {
             "die": 3,
             "from": 21,
@@ -2120,10 +1952,12 @@
           }
         },
         "expected_view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1
           ],
@@ -2136,21 +1970,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": 21,
-              "to": 22
-            },
-            {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 179,
+          "plies": 61,
           "pos": [
             [
               0,
@@ -2212,8 +2034,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last_move": {
             "die": 3,
             "from": 21,
@@ -2335,10 +2155,12 @@
           "winner": null
         },
         "view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             3,
             1
@@ -2352,26 +2174,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 3,
-              "from": 21,
-              "to": 24
-            },
-            {
-              "die": 1,
-              "from": 21,
-              "to": 22
-            },
-            {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 180,
+          "plies": 60,
           "pos": [
             [
               0,
@@ -2432,15 +2237,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             3,
             1
@@ -2454,26 +2259,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 3,
-              "from": 21,
-              "to": 24
-            },
-            {
-              "die": 1,
-              "from": 21,
-              "to": 22
-            },
-            {
-              "die": 1,
-              "from": 23,
-              "to": 24
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 180,
+          "plies": 60,
           "pos": [
             [
               0,
@@ -2534,9 +2322,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -2653,10 +2439,12 @@
           "u1"
         ],
         "expected_view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 2,
           "dice": [
             4,
             4,
@@ -2672,21 +2460,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 4,
-              "from": -2,
-              "to": 3
-            },
-            {
-              "die": 4,
-              "from": 0,
-              "to": 4
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               1,
@@ -2747,15 +2523,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "expected_view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 2,
           "dice": [
             4,
             4,
@@ -2771,21 +2547,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 4,
-              "from": -2,
-              "to": 3
-            },
-            {
-              "die": 4,
-              "from": 0,
-              "to": 4
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               1,
@@ -2846,9 +2610,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "images": [
           {
@@ -2958,10 +2720,12 @@
           "winner": null
         },
         "view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 1,
           "dice": [],
           "draw": false,
           "off": [
@@ -2972,29 +2736,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "bonus": 1
-            },
-            {
-              "bonus": 2
-            },
-            {
-              "bonus": 3
-            },
-            {
-              "bonus": 4
-            },
-            {
-              "bonus": 5
-            },
-            {
-              "bonus": 6
-            }
-          ],
           "over": false,
           "phase": "bonus",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               1,
@@ -3055,15 +2799,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 1,
           "dice": [],
           "draw": false,
           "off": [
@@ -3074,29 +2818,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "bonus": 1
-            },
-            {
-              "bonus": 2
-            },
-            {
-              "bonus": 3
-            },
-            {
-              "bonus": 4
-            },
-            {
-              "bonus": 5
-            },
-            {
-              "bonus": 6
-            }
-          ],
           "over": false,
           "phase": "bonus",
-          "plies_left": 220,
+          "plies": 20,
           "pos": [
             [
               1,
@@ -3157,9 +2881,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         }
       },
       {
@@ -3280,10 +3002,12 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": false,
           "off": [
@@ -3294,10 +3018,9 @@
             6,
             1
           ],
-          "options": [],
           "over": true,
           "phase": "over",
-          "plies_left": 151,
+          "plies": 89,
           "pos": [
             [
               0,
@@ -3359,8 +3082,6 @@
           "score": 6,
           "seat": 0,
           "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 0,
           "last_move": {
             "die": 4,
             "from": 23,
@@ -3370,10 +3091,12 @@
           }
         },
         "expected_view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": false,
           "off": [
@@ -3384,10 +3107,9 @@
             6,
             1
           ],
-          "options": [],
           "over": true,
           "phase": "over",
-          "plies_left": 151,
+          "plies": 89,
           "pos": [
             [
               0,
@@ -3449,8 +3171,6 @@
           "score": 6,
           "seat": 0,
           "winner": 0,
-          "winner_name": "Alice",
-          "your_seat": 1,
           "last_move": {
             "die": 4,
             "from": 23,
@@ -3571,10 +3291,12 @@
           "winner": null
         },
         "view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             4
           ],
@@ -3587,16 +3309,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 4,
-              "from": 23,
-              "to": 24
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 152,
+          "plies": 88,
           "pos": [
             [
               0,
@@ -3657,15 +3372,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             4
           ],
@@ -3678,16 +3393,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 4,
-              "from": 23,
-              "to": 24
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 152,
+          "plies": 88,
           "pos": [
             [
               0,
@@ -3748,9 +3456,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "expected_outcome": {
           "kind": "win",
@@ -3877,10 +3583,12 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": true,
           "off": [
@@ -3891,10 +3599,9 @@
             6,
             1
           ],
-          "options": [],
           "over": true,
           "phase": "over",
-          "plies_left": 0,
+          "plies": 240,
           "pos": [
             [
               14,
@@ -3956,8 +3663,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 0,
           "last_move": {
             "die": 1,
             "from": 0,
@@ -3967,10 +3672,12 @@
           }
         },
         "expected_view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [],
           "draw": true,
           "off": [
@@ -3981,10 +3688,9 @@
             6,
             1
           ],
-          "options": [],
           "over": true,
           "phase": "over",
-          "plies_left": 0,
+          "plies": 240,
           "pos": [
             [
               14,
@@ -4046,8 +3752,6 @@
           "score": 0,
           "seat": 0,
           "winner": null,
-          "winner_name": null,
-          "your_seat": 1,
           "last_move": {
             "die": 1,
             "from": 0,
@@ -4168,10 +3872,12 @@
           "winner": null
         },
         "view_of_mover": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1
           ],
@@ -4184,16 +3890,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": 0,
-              "to": 1
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 1,
+          "plies": 239,
           "pos": [
             [
               15,
@@ -4254,15 +3953,15 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "winner": null
         },
         "view_of_other": {
+          "armed": false,
           "bar": [
             0,
             0
           ],
+          "chain": 0,
           "dice": [
             1
           ],
@@ -4275,16 +3974,9 @@
             6,
             1
           ],
-          "options": [
-            {
-              "die": 1,
-              "from": 0,
-              "to": 1
-            }
-          ],
           "over": false,
           "phase": "play",
-          "plies_left": 1,
+          "plies": 239,
           "pos": [
             [
               15,
@@ -4345,9 +4037,7 @@
           ],
           "score": 0,
           "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "winner": null
         },
         "expected_outcome": {
           "kind": "draw"
@@ -4596,6 +4286,9 @@
     "view_schema": {
       "additionalProperties": false,
       "properties": {
+        "armed": {
+          "type": "boolean"
+        },
         "bar": {
           "items": {
             "maximum": 15,
@@ -4605,6 +4298,11 @@
           "maxItems": 2,
           "minItems": 2,
           "type": "array"
+        },
+        "chain": {
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
         },
         "dice": {
           "items": {
@@ -4645,67 +4343,6 @@
           "minItems": 2,
           "type": "array"
         },
-        "options": {
-          "items": {
-            "additionalProperties": false,
-            "anyOf": [
-              {
-                "maxProperties": 3,
-                "required": [
-                  "from",
-                  "to",
-                  "die"
-                ]
-              },
-              {
-                "maxProperties": 1,
-                "minProperties": 1,
-                "propertyNames": {
-                  "enum": [
-                    "prepare",
-                    "roll",
-                    "pass",
-                    "bonus"
-                  ]
-                }
-              }
-            ],
-            "properties": {
-              "bonus": {
-                "maximum": 6,
-                "minimum": 1,
-                "type": "integer"
-              },
-              "die": {
-                "maximum": 6,
-                "minimum": 1,
-                "type": "integer"
-              },
-              "from": {
-                "maximum": 23,
-                "minimum": -2,
-                "type": "integer"
-              },
-              "pass": {
-                "const": true
-              },
-              "prepare": {
-                "const": true
-              },
-              "roll": {
-                "const": true
-              },
-              "to": {
-                "maximum": 24,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "type": "object"
-          },
-          "maxItems": 180,
-          "type": "array"
-        },
         "over": {
           "type": "boolean"
         },
@@ -4719,7 +4356,7 @@
             "over"
           ]
         },
-        "plies_left": {
+        "plies": {
           "maximum": 240,
           "minimum": 0,
           "type": "integer"
@@ -4771,17 +4408,6 @@
             }
           ]
         },
-        "winner_name": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "your_seat": {
-          "maximum": 1,
-          "minimum": -1,
-          "type": "integer"
-        },
         "last_move": {
           "type": "object",
           "additionalProperties": false,
@@ -4827,21 +4453,20 @@
         "off",
         "seat",
         "dice",
+        "chain",
+        "armed",
         "phase",
         "opening",
         "winner",
         "over",
         "draw",
-        "score",
-        "your_seat",
-        "winner_name",
-        "plies_left",
-        "options"
+        "plies",
+        "score"
       ],
       "type": "object"
     }
   },
-  "server_code": "'use strict';\nconst P=24,BUDGET=240;\nfunction humans(ctx){return ctx.players.filter(p=>p.kind==='human'&&p.active!==false)}\nfunction settle(winner,ctx){const hs=humans(ctx),out={};if(!ctx.pot)return out;const win=ctx.players[winner];if(win&&hs.some(p=>p.id===win.id)){for(const p of hs)out[p.id]=p.id===win.id?ctx.pot:0;return out}const q=Math.floor(ctx.pot/hs.length);hs.forEach((p,i)=>out[p.id]=q+(i<ctx.pot-q*hs.length?1:0));return out}\nfunction home(s){return !s.reserve[s.seat]&&!s.bar[s.seat]&&s.pos[s.seat].slice(0,18).every(n=>!n)}\nfunction steps(s){const out=[],seat=s.seat,enemy=s.pos[1-seat],ds=[...new Set(s.dice)];const enter=from=>{for(const die of ds)if(enemy[24-die]<2)out.push({from,to:die-1,die})};if(s.bar[seat]){enter(-1);return out}if(s.reserve[seat])enter(-2);const h=home(s),far=s.pos[seat].findIndex(n=>n>0);for(let from=0;from<24;from++){if(!s.pos[seat][from])continue;for(const die of ds){const to=from+die;if(to<24){if(enemy[23-to]<2)out.push({from,to,die})}else if(h&&(to===24||(to>24&&from===far)))out.push({from,to:24,die})}}return out}\nfunction step(s,m){const n={...s,pos:s.pos.map(r=>r.slice()),bar:s.bar.slice(),reserve:s.reserve.slice(),off:s.off.slice(),dice:s.dice.slice()};if(m.from===-2)n.reserve[s.seat]--;else if(m.from===-1)n.bar[s.seat]--;else n.pos[s.seat][m.from]--;if(m.to===24)n.off[s.seat]++;else{const e=1-s.seat,j=23-m.to;if(n.pos[e][j]===1){n.pos[e][j]=0;n.bar[e]++}n.pos[s.seat][m.to]++}n.dice.splice(n.dice.indexOf(m.die),1);return n}\nfunction checkerMove(s, move) {\n  return {\n    seat: s.seat,\n    from: move.from,\n    to: move.to,\n    die: move.die,\n    hit: move.to < P && s.pos[1 - s.seat][P - 1 - move.to] === 1,\n  };\n}\nfunction optimalSteps(s){const initial=steps(s);if(s.dice.length<=1||!initial.length)return initial;const memo=new Map();function count(n){if(!n.dice.length||n.off[n.seat]===15)return 0;const k=JSON.stringify([n.pos,n.bar,n.reserve,n.off,n.dice]);if(memo.has(k))return memo.get(k);let best=0;for(const m of steps(n)){best=Math.max(best,1+count(step(n,m)));if(best===n.dice.length)break}memo.set(k,best);return best}const scored=initial.map(m=>({m,count:1+count(step(s,m))})),best=Math.max(...scored.map(x=>x.count));let out=scored.filter(x=>x.count===best).map(x=>x.m);if(best===1){const high=Math.max(...out.map(m=>m.die));out=out.filter(m=>m.die===high)}return out}\nfunction legal(s){if(s.over)return [];if(s.phase==='ready')return [{prepare:true}];if(s.phase==='opening'||s.phase==='roll')return [{roll:true}];if(s.phase==='bonus')return [1,2,3,4,5,6].map(bonus=>({bonus}));const ms=optimalSteps(s);return ms.length?ms:[{pass:true}]}\nfunction finish(s,ctx,winner){const n={...s,over:true,phase:'over',winner,draw:winner===null,dice:[],armed:false,chain:0,score:winner===null?0:15-s.off[1-winner]};return {state:n,turn:null,payouts:settle(winner,ctx)}}\nfunction switchTurn(s){return {...s,seat:1-s.seat,phase:'roll',dice:[],chain:0,armed:false}}\nfunction roll(s,ctx){const a=1+Math.floor(ctx.random()*6),b=1+Math.floor(ctx.random()*6);return {...s,dice:a===b?[a,a,a,a]:[a,b],armed:a+b===3&&a!==b,chain:0,phase:'play'}}\nfunction completeDice(s,ctx){if(s.chain===2)return roll({...s,chain:0,armed:false},ctx);if(s.armed)return {...s,phase:'bonus',dice:[],chain:1,armed:false};return roll(switchTurn(s),ctx)}\nfunction result(s,ctx){return {state:s,turn:[ctx.players[s.seat].id]}}\nconst game={\n newMatch(ctx){const s={pos:[Array(24).fill(0),Array(24).fill(0)],reserve:[15,15],bar:[0,0],off:[0,0],seat:0,dice:[],chain:0,armed:false,phase:'ready',opening:[null,null],winner:null,over:false,draw:false,plies:0,score:0};return result(s,ctx)},\n applyMove(s,id,m,ctx){if(s.over)throw new InvalidMove('the game is over');if(ctx.players[s.seat]?.id!==id)throw new InvalidMove('it is not your turn');if(!m||typeof m!=='object'||Array.isArray(m))throw new InvalidMove('that move is not allowed');const keys=Object.keys(m).sort().join(',');const found=legal(s).find(x=>Object.keys(x).sort().join(',')===keys&&Object.keys(x).every(k=>x[k]===m[k]));if(!found)throw new InvalidMove('that move is not allowed');if(m.prepare)return result({...s,phase:'opening'},ctx);if(m.roll){const die=()=>1+Math.floor(ctx.random()*6);if(s.phase==='opening'){const opening=s.opening.slice();opening[s.seat]=die();if(s.seat===0)return result({...s,opening,seat:1},ctx);if(opening[0]===opening[1])return result({...s,opening:[null,null],seat:0},ctx);return result({...s,opening,seat:opening[0]>opening[1]?0:1,phase:'roll'},ctx)}const a=die(),b=die();return result({...s,dice:a===b?[a,a,a,a]:[a,b],armed:a+b===3&&a!==b,chain:0,phase:'play'},ctx)}if(m.bonus)return result({...s,dice:Array(4).fill(m.bonus),phase:'play',chain:2},ctx);if(m.pass){const next={...s,plies:s.plies+1};return next.plies>=BUDGET?finish(next,ctx,null):result(roll(switchTurn(next),ctx),ctx)}let n={...step(s,m),plies:s.plies+1,last_move:checkerMove(s,m)};if(n.off[s.seat]===15)return finish(n,ctx,s.seat);if(n.plies>=BUDGET)return finish(n,ctx,null);if(!n.dice.length)n=completeDice(n,ctx);else if(!steps(n).length)n=roll(switchTurn(n),ctx);return result(n,ctx)},\n computerMove(s,id,ctx){const ms=legal(s);if(ms[0]?.bonus){let best=ms[0],score=-1;for(const m of ms){const v=optimalSteps({...s,phase:'play',dice:Array(4).fill(m.bonus)}).length?m.bonus:0;if(v>score){best=m;score=v}}return best}let best=ms[0],score=-Infinity;for(const m of ms){let v=0;if(m.from!==undefined){const n=step(s,m);v=(n.off[s.seat]-s.off[s.seat])*10000+(n.bar[1-s.seat]-s.bar[1-s.seat])*100+m.die+(n.pos[s.seat][m.to]===2?6:0)+(m.from===-2?2:0)}if(v>score){score=v;best=m}}return best},\n randomMove(s,id,ctx){const ms=legal(s);return ms[Math.floor(ctx.random()*ms.length)]},\n viewFor(s,id,ctx){return {pos:s.pos,reserve:s.reserve,bar:s.bar,off:s.off,dice:s.dice,seat:s.seat,your_seat:ctx.players.findIndex(p=>p.id===id),winner:s.winner,winner_name:s.winner===null?null:ctx.players[s.winner].display_name,over:s.over,draw:s.draw,plies_left:BUDGET-s.plies,options:legal(s),phase:s.phase,opening:s.opening,score:s.score,...(s.last_move?{last_move:s.last_move}:{})}}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "'use strict';\nconst P=24,BUDGET=240;\nfunction humans(ctx){return ctx.players.filter(p=>p.kind==='human'&&p.active!==false)}\nfunction settle(winner,ctx){const hs=humans(ctx),out={};if(!ctx.pot)return out;const win=ctx.players[winner];if(win&&hs.some(p=>p.id===win.id)){for(const p of hs)out[p.id]=p.id===win.id?ctx.pot:0;return out}const q=Math.floor(ctx.pot/hs.length);hs.forEach((p,i)=>out[p.id]=q+(i<ctx.pot-q*hs.length?1:0));return out}\nfunction home(s){return !s.reserve[s.seat]&&!s.bar[s.seat]&&s.pos[s.seat].slice(0,18).every(n=>!n)}\nfunction steps(s){const out=[],seat=s.seat,enemy=s.pos[1-seat],ds=[...new Set(s.dice)];const enter=from=>{for(const die of ds)if(enemy[24-die]<2)out.push({from,to:die-1,die})};if(s.bar[seat]){enter(-1);return out}if(s.reserve[seat])enter(-2);const h=home(s),far=s.pos[seat].findIndex(n=>n>0);for(let from=0;from<24;from++){if(!s.pos[seat][from])continue;for(const die of ds){const to=from+die;if(to<24){if(enemy[23-to]<2)out.push({from,to,die})}else if(h&&(to===24||(to>24&&from===far)))out.push({from,to:24,die})}}return out}\nfunction step(s,m){const n={...s,pos:s.pos.map(r=>r.slice()),bar:s.bar.slice(),reserve:s.reserve.slice(),off:s.off.slice(),dice:s.dice.slice()};if(m.from===-2)n.reserve[s.seat]--;else if(m.from===-1)n.bar[s.seat]--;else n.pos[s.seat][m.from]--;if(m.to===24)n.off[s.seat]++;else{const e=1-s.seat,j=23-m.to;if(n.pos[e][j]===1){n.pos[e][j]=0;n.bar[e]++}n.pos[s.seat][m.to]++}n.dice.splice(n.dice.indexOf(m.die),1);return n}\nfunction checkerMove(s, move) {\n  return {\n    seat: s.seat,\n    from: move.from,\n    to: move.to,\n    die: move.die,\n    hit: move.to < P && s.pos[1 - s.seat][P - 1 - move.to] === 1,\n  };\n}\nfunction optimalSteps(s){const initial=steps(s);if(s.dice.length<=1||!initial.length)return initial;const memo=new Map();function count(n){if(!n.dice.length||n.off[n.seat]===15)return 0;const k=JSON.stringify([n.pos,n.bar,n.reserve,n.off,n.dice]);if(memo.has(k))return memo.get(k);let best=0;for(const m of steps(n)){best=Math.max(best,1+count(step(n,m)));if(best===n.dice.length)break}memo.set(k,best);return best}const scored=initial.map(m=>({m,count:1+count(step(s,m))})),best=Math.max(...scored.map(x=>x.count));let out=scored.filter(x=>x.count===best).map(x=>x.m);if(best===1){const high=Math.max(...out.map(m=>m.die));out=out.filter(m=>m.die===high)}return out}\nfunction legal(s){if(s.over)return [];if(s.phase==='ready')return [{prepare:true}];if(s.phase==='opening'||s.phase==='roll')return [{roll:true}];if(s.phase==='bonus')return [1,2,3,4,5,6].map(bonus=>({bonus}));const ms=optimalSteps(s);return ms.length?ms:[{pass:true}]}\nfunction finish(s,ctx,winner){const n={...s,over:true,phase:'over',winner,draw:winner===null,dice:[],armed:false,chain:0,score:winner===null?0:15-s.off[1-winner]};return {state:n,turn:null,payouts:settle(winner,ctx)}}\nfunction switchTurn(s){return {...s,seat:1-s.seat,phase:'roll',dice:[],chain:0,armed:false}}\nfunction roll(s,ctx){const a=1+Math.floor(ctx.random()*6),b=1+Math.floor(ctx.random()*6);return {...s,dice:a===b?[a,a,a,a]:[a,b],armed:a+b===3&&a!==b,chain:0,phase:'play'}}\nfunction completeDice(s,ctx){if(s.chain===2)return roll({...s,chain:0,armed:false},ctx);if(s.armed)return {...s,phase:'bonus',dice:[],chain:1,armed:false};return roll(switchTurn(s),ctx)}\nfunction result(s,ctx){return {state:s,turn:[ctx.players[s.seat].id]}}\nconst game={\n newMatch(ctx){const s={pos:[Array(24).fill(0),Array(24).fill(0)],reserve:[15,15],bar:[0,0],off:[0,0],seat:0,dice:[],chain:0,armed:false,phase:'ready',opening:[null,null],winner:null,over:false,draw:false,plies:0,score:0};return result(s,ctx)},\n applyMove(s,id,m,ctx){if(s.over)throw new InvalidMove('the game is over');if(ctx.players[s.seat]?.id!==id)throw new InvalidMove('it is not your turn');if(!m||typeof m!=='object'||Array.isArray(m))throw new InvalidMove('that move is not allowed');const keys=Object.keys(m).sort().join(',');const found=legal(s).find(x=>Object.keys(x).sort().join(',')===keys&&Object.keys(x).every(k=>x[k]===m[k]));if(!found)throw new InvalidMove('that move is not allowed');if(m.prepare)return result({...s,phase:'opening'},ctx);if(m.roll){const die=()=>1+Math.floor(ctx.random()*6);if(s.phase==='opening'){const opening=s.opening.slice();opening[s.seat]=die();if(s.seat===0)return result({...s,opening,seat:1},ctx);if(opening[0]===opening[1])return result({...s,opening:[null,null],seat:0},ctx);return result({...s,opening,seat:opening[0]>opening[1]?0:1,phase:'roll'},ctx)}const a=die(),b=die();return result({...s,dice:a===b?[a,a,a,a]:[a,b],armed:a+b===3&&a!==b,chain:0,phase:'play'},ctx)}if(m.bonus)return result({...s,dice:Array(4).fill(m.bonus),phase:'play',chain:2},ctx);if(m.pass){const next={...s,plies:s.plies+1};return next.plies>=BUDGET?finish(next,ctx,null):result(roll(switchTurn(next),ctx),ctx)}let n={...step(s,m),plies:s.plies+1,last_move:checkerMove(s,m)};if(n.off[s.seat]===15)return finish(n,ctx,s.seat);if(n.plies>=BUDGET)return finish(n,ctx,null);if(!n.dice.length)n=completeDice(n,ctx);else if(!steps(n).length)n=roll(switchTurn(n),ctx);return result(n,ctx)},\n computerMove(s,id,ctx){const ms=legal(s);if(ms[0]?.bonus){let best=ms[0],score=-1;for(const m of ms){const v=optimalSteps({...s,phase:'play',dice:Array(4).fill(m.bonus)}).length?m.bonus:0;if(v>score){best=m;score=v}}return best}let best=ms[0],score=-Infinity;for(const m of ms){let v=0;if(m.from!==undefined){const n=step(s,m);v=(n.off[s.seat]-s.off[s.seat])*10000+(n.bar[1-s.seat]-s.bar[1-s.seat])*100+m.die+(n.pos[s.seat][m.to]===2?6:0)+(m.from===-2?2:0)}if(v>score){score=v;best=m}}return best},\n randomMove(s,id,ctx){const ms=legal(s);return ms[Math.floor(ctx.random()*ms.length)]}};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "أيسي-ديوسي",
@@ -5334,7 +4959,7 @@
       "last_hit": "{name}: {from} → {to} [{die}], hit",
       "choose_die": "Choose which die to use."
     },
-    "ui_code": "const WORDS = {\"title\": \"Acey-Deucey\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins! Score: {score}.\", \"draw\": \"It's a draw: the 240-step limit was reached.\", \"pass_word\": \"Pass\", \"dice_part\": \"Dice remaining: {dice}\", \"info_line\": \"{name}: reserve {reserve}, bar {bar}, borne off {off}\", \"bonus_label\": \"Choose {n} × 4\", \"move_label\": \"{from} → {to} [{die}]\", \"bar_word\": \"bar\", \"reserve_word\": \"reserve\", \"off_word\": \"off\", \"prepare\": \"Prepare the board\", \"roll\": \"Roll dice\", \"ready_hint\": \"Prepare the board, then each player rolls for first turn.\", \"opening_hint\": \"Opening contest: {name} rolls one die. Ties are rerolled.\", \"roll_hint\": \"Roll two dice to begin this turn.\", \"bonus_hint\": \"Both 1 and 2 were used. Choose a double; use all four to roll again.\", \"play_hint\": \"Use as many dice as possible. Enter hit checkers first; reserve entry is optional.\", \"over_hint\": \"First to bear off all fifteen wins. No cube, gammons or backgammons.\", \"opening_result\": \"Opening dice: {a} / {b}\", \"unset\": \"—\", \"point_label\": \"Point {point}: {name0} {count0}; {name1} {count1}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"waiting_platform\": \"Waiting for the platform…\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"turn_label\": \"{name} to play\", \"start_prompt\": \"Set up, then roll for first turn.\", \"one_die\": \"Roll one die\", \"two_dice\": \"Roll both dice to start.\", \"choose_prompt\": \"1–2 played. Choose a double.\", \"blocked_prompt\": \"No legal move. Pass the turn.\", \"bar_prompt\": \"Bring a checker back from the bar.\", \"source_prompt\": \"Select a highlighted checker or tray.\", \"destination_prompt\": \"Choose a highlighted destination.\", \"source_label\": \"Select {point}\", \"last_step\": \"{name}: {from} → {to} [{die}]\", \"last_hit\": \"{name}: {from} → {to} [{die}], hit\", \"choose_die\": \"Choose which die to use.\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const active = state.status === 'ongoing' && state.acting_for_player_index === view.seat && !state.replay;\n    const options = active ? view.options : [];\n    const origins = new Set(options.filter(move => move.from !== undefined).map(move => move.from));\n    const key = state.move_count ?? view.plies_left;\n    let selected = previous?.key === key && origins.has(previous.origin) ? previous.origin : null;\n    if (event?.type === 'tap' && event.id.startsWith('race_from_')) {\n      const origin = Number(event.id.slice('race_from_'.length));\n      if (origins.has(origin)) selected = origin === selected ? null : origin;\n    }\n\n    const selectedMoves = options.filter(move => move.from !== undefined && move.from === selected);\n    const sameDestination = (move) => selectedMoves.some(other => other.to === move.to && other.die !== move.die);\n    const needsDieChoice = selectedMoves.length > 0 && selectedMoves.every(sameDestination);\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const colors = ['#ffe1ab', '#91d7ce'];\n    const names = [0, 1].map(seat => Array.from(state.players[seat]?.name || String(seat + 1)).slice(0, 15).join(''));\n    const label = (id, text, x, y, font_size = 15, color = '#fff5de') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, text, style = {}) =>\n      scene.pieces.push({id, type, board: 'table', position, text, actions: [], ...style});\n    const target = (id, position, aria_label, color, height = 54) =>\n      scene.targets.push({id, board: 'table', position, aria_label, color,\n        hit_area: {x: -15, y: -height / 2, width: 30, height}});\n    const control = (id, label, move) => {\n      scene.controls.push({id, kind: 'button', label});\n      moves.set(id, move);\n    };\n    const pointNumber = (seat, point) => (seat === 0 ? point + 1 : 24 - point);\n    const spot = (seat, point) => {\n      const y = seat === 0 ? 101 : 342;\n      if (point === -2) return {x: 239, y};\n      if (point === -1) return {x: 294, y};\n      if (point === 24) return {x: 349, y};\n      const p = pointNumber(seat, point);\n      return {x: 22 + 30.9 * (p <= 12 ? p - 1 : 24 - p), y: p <= 12 ? 180 : 255};\n    };\n    const spotName = (seat, point) => point === -2 ? t('reserve_word') :\n      point === -1 ? t('bar_word') : point === 24 ? t('off_word') : String(pointNumber(seat, point));\n    const mark = (id, pos, color, offset) => scene.paths.push({\n      id, color, width: 4, points: [{x: pos.x - 10, y: pos.y + offset}, {x: pos.x + 10, y: pos.y + offset}],\n    });\n\n    const turnName = names[view.seat];\n    const status = view.over ? view.draw ? t('draw') : t('wins', {name: names[view.winner], score: view.score}) :\n      t('turn_label', {name: turnName});\n    label('status', status, 13, 9, view.draw ? 15 : 21, view.over ? '#fff5de' : colors[view.seat]);\n    let hint;\n    if (state.replay) hint = t('replay', {index: state.replay.index, total: state.replay.total});\n    else if (!view.over) {\n      if (view.phase === 'ready') hint = t('start_prompt');\n      else if (view.phase === 'opening') hint = t('one_die');\n      else if (view.phase === 'roll') hint = t('two_dice');\n      else if (view.phase === 'bonus') hint = t('choose_prompt');\n      else if (view.options.some(move => move.pass)) hint = t('blocked_prompt');\n      else if (view.bar[view.seat] && selected === null) hint = t('bar_prompt');\n      else if (needsDieChoice) hint = t('choose_die');\n      else hint = selected === null ? t('source_prompt') : t('destination_prompt');\n    }\n    if (hint) label('prompt', hint, 13, 39, 16);\n\n    for (const seat of [0, 1]) {\n      const y = spot(seat, -2).y;\n      piece('seat_' + seat, 'checker_' + seat, {x: 26, y});\n      label('seat_name_' + seat, names[seat], 48, y - 11, 17, colors[seat]);\n      label('direction_' + seat, seat === 0 ? '1 → 24' : '24 → 1', 48, y + 10, 13, colors[seat]);\n      for (const [point, name, counts] of [[-2, 'reserve', view.reserve], [-1, 'bar', view.bar], [24, 'off', view.off]]) {\n        const position = spot(seat, point);\n        piece(name + '_' + seat, 'well', position, String(counts[seat]));\n        label(name + '_label_' + seat, t(name + '_word'), position.x - 22, y - 35, 12);\n      }\n    }\n    for (let point = 0; point < 24; point++) {\n      const pos = spot(0, point);\n      piece('point_' + point, point % 2 ? 'felt_light' : 'felt_dark', pos);\n      label('point_no_' + point, String(point + 1), pos.x - (point >= 9 ? 8 : 4), pos.y + (point < 12 ? -48 : 29), 14);\n      const first = view.pos[0][point], second = view.pos[1][23 - point];\n      const seat = first ? 0 : 1;\n      const count = first || second;\n      if (count) piece('checker_' + seat + '_' + point, 'checker_' + seat, pos, count > 1 ? String(count) : undefined, {\n        aria_label: t('point_label', {point: point + 1, name0: names[0], count0: first, name1: names[1], count1: second}),\n      });\n    }\n    view.dice.forEach((value, i) =>\n      piece('die_' + i, 'die', {x: 127 + 43 * i, y: 392}, undefined, {die_value: value}));\n    if (view.opening.some(value => value !== null) && ['opening', 'roll'].includes(view.phase)) {\n      label('opening', t('opening_result', {a: view.opening[0] ?? '—', b: view.opening[1] ?? '—'}), 13, 382, 16);\n    }\n    if (view.last_move) {\n      const {seat, from, to, die} = view.last_move;\n      const pos = spot(seat, to);\n      const text = t(view.last_move.hit ? 'last_hit' : 'last_step', {\n        name: names[seat], from: spotName(seat, from), to: spotName(seat, to), die,\n      });\n      mark('last_source', spot(seat, from), colors[seat], -20);\n      mark('last_destination', pos, colors[seat], -20);\n      label('last_move', text, 13, 424, 15, colors[seat]);\n    }\n\n    const destinations = new Set(selectedMoves.map(move => move.to));\n    for (const from of origins) {\n      if (!destinations.has(from)) target('race_from_' + from, spot(view.seat, from),\n        t('source_label', {point: spotName(view.seat, from)}), '#f1c783', from < 0 ? 34 : 54);\n    }\n    if (selected !== null) mark('selected', spot(view.seat, selected), '#ffffff', 20);\n    for (const move of selectedMoves) {\n      const id = 'race_to_' + move.to + '_' + move.die;\n      const description = t('move_label', {\n        from: spotName(view.seat, move.from), to: spotName(view.seat, move.to), die: move.die,\n      });\n      if (sameDestination(move)) control(id, description, move);\n      else {\n        target(id, spot(view.seat, move.to), description, '#7ee6bf', move.to === 24 ? 34 : 54);\n        moves.set(id, move);\n      }\n    }\n    for (const move of options) {\n      if (move.prepare) control('prepare', t('prepare'), move);\n      else if (move.roll) control('roll', t(view.phase === 'opening' ? 'one_die' : 'roll'), move);\n      else if (move.pass) control('pass', t('pass_word'), move);\n      else if (move.bonus) control('bonus_' + move.bonus, t('bonus_label', {n: move.bonus}), move);\n    }\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : undefined;\n    return {scene, local_state: {key, origin: move ? null : selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const WORDS = {\"title\": \"Acey-Deucey\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins! Score: {score}.\", \"draw\": \"It's a draw: the 240-step limit was reached.\", \"pass_word\": \"Pass\", \"dice_part\": \"Dice remaining: {dice}\", \"info_line\": \"{name}: reserve {reserve}, bar {bar}, borne off {off}\", \"bonus_label\": \"Choose {n} × 4\", \"move_label\": \"{from} → {to} [{die}]\", \"bar_word\": \"bar\", \"reserve_word\": \"reserve\", \"off_word\": \"off\", \"prepare\": \"Prepare the board\", \"roll\": \"Roll dice\", \"ready_hint\": \"Prepare the board, then each player rolls for first turn.\", \"opening_hint\": \"Opening contest: {name} rolls one die. Ties are rerolled.\", \"roll_hint\": \"Roll two dice to begin this turn.\", \"bonus_hint\": \"Both 1 and 2 were used. Choose a double; use all four to roll again.\", \"play_hint\": \"Use as many dice as possible. Enter hit checkers first; reserve entry is optional.\", \"over_hint\": \"First to bear off all fifteen wins. No cube, gammons or backgammons.\", \"opening_result\": \"Opening dice: {a} / {b}\", \"unset\": \"—\", \"point_label\": \"Point {point}: {name0} {count0}; {name1} {count1}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"waiting_platform\": \"Waiting for the platform…\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"turn_label\": \"{name} to play\", \"start_prompt\": \"Set up, then roll for first turn.\", \"one_die\": \"Roll one die\", \"two_dice\": \"Roll both dice to start.\", \"choose_prompt\": \"1–2 played. Choose a double.\", \"blocked_prompt\": \"No legal move. Pass the turn.\", \"bar_prompt\": \"Bring a checker back from the bar.\", \"source_prompt\": \"Select a highlighted checker or tray.\", \"destination_prompt\": \"Choose a highlighted destination.\", \"source_label\": \"Select {point}\", \"last_step\": \"{name}: {from} → {to} [{die}]\", \"last_hit\": \"{name}: {from} → {to} [{die}], hit\", \"choose_die\": \"Choose which die to use.\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const active = state.status === 'ongoing' && state.acting_for_player_index === view.seat && !state.replay;\n    const options = active ? view.options : [];\n    const origins = new Set(options.filter(move => move.from !== undefined).map(move => move.from));\n    const key = state.move_count ?? view.plies_left;\n    let selected = previous?.key === key && origins.has(previous.origin) ? previous.origin : null;\n    if (event?.type === 'tap' && event.id.startsWith('race_from_')) {\n      const origin = Number(event.id.slice('race_from_'.length));\n      if (origins.has(origin)) selected = origin === selected ? null : origin;\n    }\n\n    const selectedMoves = options.filter(move => move.from !== undefined && move.from === selected);\n    const sameDestination = (move) => selectedMoves.some(other => other.to === move.to && other.die !== move.die);\n    const needsDieChoice = selectedMoves.length > 0 && selectedMoves.every(sameDestination);\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const colors = ['#ffe1ab', '#91d7ce'];\n    const names = [0, 1].map(seat => Array.from(state.players[seat]?.name || String(seat + 1)).slice(0, 15).join(''));\n    const label = (id, text, x, y, font_size = 15, color = '#fff5de') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, text, style = {}) =>\n      scene.pieces.push({id, type, board: 'table', position, text, actions: [], ...style});\n    const target = (id, position, aria_label, color, height = 54) =>\n      scene.targets.push({id, board: 'table', position, aria_label, color,\n        hit_area: {x: -15, y: -height / 2, width: 30, height}});\n    const control = (id, label, move) => {\n      scene.controls.push({id, kind: 'button', label});\n      moves.set(id, move);\n    };\n    const pointNumber = (seat, point) => (seat === 0 ? point + 1 : 24 - point);\n    const spot = (seat, point) => {\n      const y = seat === 0 ? 101 : 342;\n      if (point === -2) return {x: 239, y};\n      if (point === -1) return {x: 294, y};\n      if (point === 24) return {x: 349, y};\n      const p = pointNumber(seat, point);\n      return {x: 22 + 30.9 * (p <= 12 ? p - 1 : 24 - p), y: p <= 12 ? 180 : 255};\n    };\n    const spotName = (seat, point) => point === -2 ? t('reserve_word') :\n      point === -1 ? t('bar_word') : point === 24 ? t('off_word') : String(pointNumber(seat, point));\n    const mark = (id, pos, color, offset) => scene.paths.push({\n      id, color, width: 4, points: [{x: pos.x - 10, y: pos.y + offset}, {x: pos.x + 10, y: pos.y + offset}],\n    });\n\n    const turnName = names[view.seat];\n    const status = view.over ? view.draw ? t('draw') : t('wins', {name: names[view.winner], score: view.score}) :\n      t('turn_label', {name: turnName});\n    label('status', status, 13, 9, view.draw ? 15 : 21, view.over ? '#fff5de' : colors[view.seat]);\n    let hint;\n    if (state.replay) hint = t('replay', {index: state.replay.index, total: state.replay.total});\n    else if (!view.over) {\n      if (view.phase === 'ready') hint = t('start_prompt');\n      else if (view.phase === 'opening') hint = t('one_die');\n      else if (view.phase === 'roll') hint = t('two_dice');\n      else if (view.phase === 'bonus') hint = t('choose_prompt');\n      else if (view.options.some(move => move.pass)) hint = t('blocked_prompt');\n      else if (view.bar[view.seat] && selected === null) hint = t('bar_prompt');\n      else if (needsDieChoice) hint = t('choose_die');\n      else hint = selected === null ? t('source_prompt') : t('destination_prompt');\n    }\n    if (hint) label('prompt', hint, 13, 39, 16);\n\n    for (const seat of [0, 1]) {\n      const y = spot(seat, -2).y;\n      piece('seat_' + seat, 'checker_' + seat, {x: 26, y});\n      label('seat_name_' + seat, names[seat], 48, y - 11, 17, colors[seat]);\n      label('direction_' + seat, seat === 0 ? '1 → 24' : '24 → 1', 48, y + 10, 13, colors[seat]);\n      for (const [point, name, counts] of [[-2, 'reserve', view.reserve], [-1, 'bar', view.bar], [24, 'off', view.off]]) {\n        const position = spot(seat, point);\n        piece(name + '_' + seat, 'well', position, String(counts[seat]));\n        label(name + '_label_' + seat, t(name + '_word'), position.x - 22, y - 35, 12);\n      }\n    }\n    for (let point = 0; point < 24; point++) {\n      const pos = spot(0, point);\n      piece('point_' + point, point % 2 ? 'felt_light' : 'felt_dark', pos);\n      label('point_no_' + point, String(point + 1), pos.x - (point >= 9 ? 8 : 4), pos.y + (point < 12 ? -48 : 29), 14);\n      const first = view.pos[0][point], second = view.pos[1][23 - point];\n      const seat = first ? 0 : 1;\n      const count = first || second;\n      if (count) piece('checker_' + seat + '_' + point, 'checker_' + seat, pos, count > 1 ? String(count) : undefined, {\n        aria_label: t('point_label', {point: point + 1, name0: names[0], count0: first, name1: names[1], count1: second}),\n      });\n    }\n    view.dice.forEach((value, i) =>\n      piece('die_' + i, 'die', {x: 127 + 43 * i, y: 392}, undefined, {die_value: value}));\n    if (view.opening.some(value => value !== null) && ['opening', 'roll'].includes(view.phase)) {\n      label('opening', t('opening_result', {a: view.opening[0] ?? '—', b: view.opening[1] ?? '—'}), 13, 382, 16);\n    }\n    if (view.last_move) {\n      const {seat, from, to, die} = view.last_move;\n      const pos = spot(seat, to);\n      const text = t(view.last_move.hit ? 'last_hit' : 'last_step', {\n        name: names[seat], from: spotName(seat, from), to: spotName(seat, to), die,\n      });\n      mark('last_source', spot(seat, from), colors[seat], -20);\n      mark('last_destination', pos, colors[seat], -20);\n      label('last_move', text, 13, 424, 15, colors[seat]);\n    }\n\n    const destinations = new Set(selectedMoves.map(move => move.to));\n    for (const from of origins) {\n      if (!destinations.has(from)) target('race_from_' + from, spot(view.seat, from),\n        t('source_label', {point: spotName(view.seat, from)}), '#f1c783', from < 0 ? 34 : 54);\n    }\n    if (selected !== null) mark('selected', spot(view.seat, selected), '#ffffff', 20);\n    for (const move of selectedMoves) {\n      const id = 'race_to_' + move.to + '_' + move.die;\n      const description = t('move_label', {\n        from: spotName(view.seat, move.from), to: spotName(view.seat, move.to), die: move.die,\n      });\n      if (sameDestination(move)) control(id, description, move);\n      else {\n        target(id, spot(view.seat, move.to), description, '#7ee6bf', move.to === 24 ? 34 : 54);\n        moves.set(id, move);\n      }\n    }\n    for (const move of options) {\n      if (move.prepare) control('prepare', t('prepare'), move);\n      else if (move.roll) control('roll', t(view.phase === 'opening' ? 'one_die' : 'roll'), move);\n      else if (move.pass) control('pass', t('pass_word'), move);\n      else if (move.bonus) control('bonus_' + move.bonus, t('bonus_label', {n: move.bonus}), move);\n    }\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : undefined;\n    return {scene, local_state: {key, origin: move ? null : selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}\"use strict\";const P=24,BUDGET=240;function humans(ctx){return ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false)}function settle(winner,ctx){const hs=humans(ctx),out={};if(!ctx.pot)return out;const win=ctx.players[winner];if(win&&hs.some(p=>p.id===win.id)){for(const p of hs)out[p.id]=p.id===win.id?ctx.pot:0;return out}const q=Math.floor(ctx.pot/hs.length);hs.forEach((p,i)=>out[p.id]=q+(i<ctx.pot-q*hs.length?1:0));return out}function home(s){return!s.reserve[s.seat]&&!s.bar[s.seat]&&s.pos[s.seat].slice(0,18).every(n=>!n)}function steps(s){const out=[],seat=s.seat,enemy=s.pos[1-seat],ds=[...new Set(s.dice)];const enter=from=>{for(const die of ds)if(enemy[24-die]<2)out.push({from,to:die-1,die})};if(s.bar[seat]){enter(-1);return out}if(s.reserve[seat])enter(-2);const h=home(s),far=s.pos[seat].findIndex(n=>n>0);for(let from=0;from<24;from++){if(!s.pos[seat][from])continue;for(const die of ds){const to=from+die;if(to<24){if(enemy[23-to]<2)out.push({from,to,die})}else if(h&&(to===24||to>24&&from===far))out.push({from,to:24,die})}}return out}function step(s,m){const n={...s,pos:s.pos.map(r=>r.slice()),bar:s.bar.slice(),reserve:s.reserve.slice(),off:s.off.slice(),dice:s.dice.slice()};if(m.from===-2)n.reserve[s.seat]--;else if(m.from===-1)n.bar[s.seat]--;else n.pos[s.seat][m.from]--;if(m.to===24)n.off[s.seat]++;else{const e=1-s.seat,j=23-m.to;if(n.pos[e][j]===1){n.pos[e][j]=0;n.bar[e]++}n.pos[s.seat][m.to]++}n.dice.splice(n.dice.indexOf(m.die),1);return n}function checkerMove(s,move){return{seat:s.seat,from:move.from,to:move.to,die:move.die,hit:move.to<P&&s.pos[1-s.seat][P-1-move.to]===1}}function optimalSteps(s){const initial=steps(s);if(s.dice.length<=1||!initial.length)return initial;const memo=new Map;function count(n){if(!n.dice.length||n.off[n.seat]===15)return 0;const k=JSON.stringify([n.pos,n.bar,n.reserve,n.off,n.dice]);if(memo.has(k))return memo.get(k);let best2=0;for(const m of steps(n)){best2=Math.max(best2,1+count(step(n,m)));if(best2===n.dice.length)break}memo.set(k,best2);return best2}const scored=initial.map(m=>({m,count:1+count(step(s,m))})),best=Math.max(...scored.map(x=>x.count));let out=scored.filter(x=>x.count===best).map(x=>x.m);if(best===1){const high=Math.max(...out.map(m=>m.die));out=out.filter(m=>m.die===high)}return out}function legal(s){if(s.over)return[];if(s.phase===\"ready\")return[{prepare:true}];if(s.phase===\"opening\"||s.phase===\"roll\")return[{roll:true}];if(s.phase===\"bonus\")return[1,2,3,4,5,6].map(bonus=>({bonus}));const ms=optimalSteps(s);return ms.length?ms:[{pass:true}]}function finish(s,ctx,winner){const n={...s,over:true,phase:\"over\",winner,draw:winner===null,dice:[],armed:false,chain:0,score:winner===null?0:15-s.off[1-winner]};return{state:n,turn:null,payouts:settle(winner,ctx)}}function switchTurn(s){return{...s,seat:1-s.seat,phase:\"roll\",dice:[],chain:0,armed:false}}function roll(s,ctx){const a=1+Math.floor(ctx.random()*6),b=1+Math.floor(ctx.random()*6);return{...s,dice:a===b?[a,a,a,a]:[a,b],armed:a+b===3&&a!==b,chain:0,phase:\"play\"}}function completeDice(s,ctx){if(s.chain===2)return roll({...s,chain:0,armed:false},ctx);if(s.armed)return{...s,phase:\"bonus\",dice:[],chain:1,armed:false};return roll(switchTurn(s),ctx)}function result(s,ctx){return{state:s,turn:[ctx.players[s.seat].id]}}const game={viewFor(s,id,ctx){return{pos:s.pos,reserve:s.reserve,bar:s.bar,off:s.off,dice:s.dice,seat:s.seat,your_seat:ctx.players.findIndex(p=>p.id===id),winner:s.winner,winner_name:s.winner===null?null:ctx.players[s.winner].display_name,over:s.over,draw:s.draw,plies_left:BUDGET-s.plies,options:legal(s),phase:s.phase,opening:s.opening,score:s.score,...s.last_move?{last_move:s.last_move}:{}}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const single=winner=>winner==null||winner===-1||winner===\"draw\"?{kind:\"draw\"}:win([winner]);return single(state.winner)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "motion": {
       "move_ms": 200,
       "turn_pause_ms": 0

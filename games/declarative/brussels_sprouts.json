@@ -89,7 +89,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "choices": [],
           "next": 10,
           "regions": [
             [
@@ -115,60 +114,6 @@
           "winners": []
         },
         "expected_view_of_other": {
-          "choices": [
-            {
-              "a": 8,
-              "b": 4
-            },
-            {
-              "a": 8,
-              "b": 5
-            },
-            {
-              "a": 8,
-              "b": 6
-            },
-            {
-              "a": 8,
-              "b": 7
-            },
-            {
-              "a": 4,
-              "b": 5
-            },
-            {
-              "a": 4,
-              "b": 6
-            },
-            {
-              "a": 4,
-              "b": 7
-            },
-            {
-              "a": 5,
-              "b": 6
-            },
-            {
-              "a": 5,
-              "b": 7
-            },
-            {
-              "a": 6,
-              "b": 7
-            },
-            {
-              "a": 2,
-              "b": 3
-            },
-            {
-              "a": 2,
-              "b": 9
-            },
-            {
-              "a": 3,
-              "b": 9
-            }
-          ],
           "next": 10,
           "regions": [
             [
@@ -241,120 +186,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "choices": [
-            {
-              "a": 0,
-              "b": 1
-            },
-            {
-              "a": 0,
-              "b": 2
-            },
-            {
-              "a": 0,
-              "b": 3
-            },
-            {
-              "a": 0,
-              "b": 4
-            },
-            {
-              "a": 0,
-              "b": 5
-            },
-            {
-              "a": 0,
-              "b": 6
-            },
-            {
-              "a": 0,
-              "b": 7
-            },
-            {
-              "a": 1,
-              "b": 2
-            },
-            {
-              "a": 1,
-              "b": 3
-            },
-            {
-              "a": 1,
-              "b": 4
-            },
-            {
-              "a": 1,
-              "b": 5
-            },
-            {
-              "a": 1,
-              "b": 6
-            },
-            {
-              "a": 1,
-              "b": 7
-            },
-            {
-              "a": 2,
-              "b": 3
-            },
-            {
-              "a": 2,
-              "b": 4
-            },
-            {
-              "a": 2,
-              "b": 5
-            },
-            {
-              "a": 2,
-              "b": 6
-            },
-            {
-              "a": 2,
-              "b": 7
-            },
-            {
-              "a": 3,
-              "b": 4
-            },
-            {
-              "a": 3,
-              "b": 5
-            },
-            {
-              "a": 3,
-              "b": 6
-            },
-            {
-              "a": 3,
-              "b": 7
-            },
-            {
-              "a": 4,
-              "b": 5
-            },
-            {
-              "a": 4,
-              "b": 6
-            },
-            {
-              "a": 4,
-              "b": 7
-            },
-            {
-              "a": 5,
-              "b": 6
-            },
-            {
-              "a": 5,
-              "b": 7
-            },
-            {
-              "a": 6,
-              "b": 7
-            }
-          ],
           "next": 8,
           "regions": [
             [
@@ -376,7 +207,6 @@
           "winners": []
         },
         "view_of_other": {
-          "choices": [],
           "next": 8,
           "regions": [
             [
@@ -462,7 +292,6 @@
           "u2"
         ],
         "expected_view_of_mover": {
-          "choices": [],
           "next": 18,
           "regions": [
             [
@@ -498,32 +327,6 @@
           "winners": []
         },
         "expected_view_of_other": {
-          "choices": [
-            {
-              "a": 6,
-              "b": 7
-            },
-            {
-              "a": 6,
-              "b": 11
-            },
-            {
-              "a": 6,
-              "b": 15
-            },
-            {
-              "a": 7,
-              "b": 11
-            },
-            {
-              "a": 7,
-              "b": 15
-            },
-            {
-              "a": 11,
-              "b": 15
-            }
-          ],
           "next": 18,
           "regions": [
             [
@@ -616,36 +419,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "choices": [
-            {
-              "a": 9,
-              "b": 13
-            },
-            {
-              "a": 6,
-              "b": 7
-            },
-            {
-              "a": 6,
-              "b": 11
-            },
-            {
-              "a": 6,
-              "b": 15
-            },
-            {
-              "a": 7,
-              "b": 11
-            },
-            {
-              "a": 7,
-              "b": 15
-            },
-            {
-              "a": 11,
-              "b": 15
-            }
-          ],
           "next": 16,
           "regions": [
             [
@@ -677,7 +450,6 @@
           "winners": []
         },
         "view_of_other": {
-          "choices": [],
           "next": 16,
           "regions": [
             [
@@ -788,7 +560,6 @@
         },
         "expected_turn": null,
         "expected_view_of_mover": {
-          "choices": [],
           "next": 24,
           "regions": [
             [
@@ -838,7 +609,6 @@
           ]
         },
         "expected_view_of_other": {
-          "choices": [],
           "next": 24,
           "regions": [
             [
@@ -957,12 +727,6 @@
           "winners": []
         },
         "view_of_mover": {
-          "choices": [
-            {
-              "a": 19,
-              "b": 21
-            }
-          ],
           "next": 22,
           "regions": [
             [
@@ -1006,7 +770,6 @@
           "winners": []
         },
         "view_of_other": {
-          "choices": [],
           "next": 22,
           "regions": [
             [
@@ -1128,30 +891,6 @@
     "view_schema": {
       "additionalProperties": false,
       "properties": {
-        "choices": {
-          "items": {
-            "additionalProperties": false,
-            "properties": {
-              "a": {
-                "maximum": 31,
-                "minimum": 0,
-                "type": "integer"
-              },
-              "b": {
-                "maximum": 31,
-                "minimum": 0,
-                "type": "integer"
-              }
-            },
-            "required": [
-              "a",
-              "b"
-            ],
-            "type": "object"
-          },
-          "maxItems": 28,
-          "type": "array"
-        },
         "next": {
           "maximum": 32,
           "minimum": 8,
@@ -1193,13 +932,12 @@
         "seat",
         "regions",
         "next",
-        "winners",
-        "choices"
+        "winners"
       ],
       "type": "object"
     }
   },
-  "server_code": "// Each region has one or more boundary cycles of unused arm identifiers.\nfunction choices(s){\n  const result=[];\n  for(const region of s.regions){\n    const arms=region.flat();\n    for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++)\n      result.push({a:arms[i],b:arms[j]});\n  }\n  return result;\n}\nfunction rotate(boundary,arm){\n  const i=boundary.indexOf(arm);\n  return [...boundary.slice(i+1),...boundary.slice(0,i)];\n}\nconst game={\n  newMatch(ctx){\n    const state={regions:[[[0,1,2,3],[4,5,6,7]]],seat:0,next:8,winners:[]};\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const index=m&&s.regions.findIndex(region=>region.flat().includes(m.a)&&region.flat().includes(m.b));\n    if(!m||Object.keys(m).length!==2||s.winners.length||id!==ctx.players[s.seat].id||index<0||m.a===m.b)\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const region=s.regions[index],a=region.findIndex(c=>c.includes(m.a)),b=region.findIndex(c=>c.includes(m.b));\n    const regions=s.regions.filter((_,i)=>i!==index);\n    if(a===b){\n      const cycle=rotate(region[a],m.a), split=cycle.indexOf(m.b);\n      const left=[cycle.slice(0,split).concat(s.next)],right=[cycle.slice(split+1).concat(s.next+1)];\n      for(const [i,c] of region.entries())if(i!==a)left.push(c);\n      regions.push(left,right);\n    }else{\n      regions.push([...region.filter((_,i)=>i!==a&&i!==b),\n        [...rotate(region[a],m.a),s.next,...rotate(region[b],m.b),s.next+1]]);\n    }\n    const state={regions,next:s.next+2,seat:1-s.seat,winners:[]};\n    if(choices(state).length)return {state,turn:[ctx.players[state.seat].id]};\n    state.winners=[s.seat];\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const winner=ctx.players[s.seat];\n    const paid=humans.includes(winner)?[winner]:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n      Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n  },\n  viewFor(s,id,ctx){\n    return {...s,choices:id===ctx.players[s.seat].id&&!s.winners.length?choices(s):[]};\n  },\n  computerMove(s){return choices(s)[0];},\n  randomMove(s,id,ctx){const options=choices(s);return options[Math.floor(ctx.random()*options.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "// Each region has one or more boundary cycles of unused arm identifiers.\nfunction choices(s){\n  const result=[];\n  for(const region of s.regions){\n    const arms=region.flat();\n    for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++)\n      result.push({a:arms[i],b:arms[j]});\n  }\n  return result;\n}\nfunction rotate(boundary,arm){\n  const i=boundary.indexOf(arm);\n  return [...boundary.slice(i+1),...boundary.slice(0,i)];\n}\nconst game={\n  newMatch(ctx){\n    const state={regions:[[[0,1,2,3],[4,5,6,7]]],seat:0,next:8,winners:[]};\n    return {state,turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    const index=m&&s.regions.findIndex(region=>region.flat().includes(m.a)&&region.flat().includes(m.b));\n    if(!m||Object.keys(m).length!==2||s.winners.length||id!==ctx.players[s.seat].id||index<0||m.a===m.b)\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const region=s.regions[index],a=region.findIndex(c=>c.includes(m.a)),b=region.findIndex(c=>c.includes(m.b));\n    const regions=s.regions.filter((_,i)=>i!==index);\n    if(a===b){\n      const cycle=rotate(region[a],m.a), split=cycle.indexOf(m.b);\n      const left=[cycle.slice(0,split).concat(s.next)],right=[cycle.slice(split+1).concat(s.next+1)];\n      for(const [i,c] of region.entries())if(i!==a)left.push(c);\n      regions.push(left,right);\n    }else{\n      regions.push([...region.filter((_,i)=>i!==a&&i!==b),\n        [...rotate(region[a],m.a),s.next,...rotate(region[b],m.b),s.next+1]]);\n    }\n    const state={regions,next:s.next+2,seat:1-s.seat,winners:[]};\n    if(choices(state).length)return {state,turn:[ctx.players[state.seat].id]};\n    state.winners=[s.seat];\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const winner=ctx.players[s.seat];\n    const paid=humans.includes(winner)?[winner]:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,\n      Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n  },\n  computerMove(s){return choices(s)[0];},\n  randomMove(s,id,ctx){const options=choices(s);return options[Math.floor(ctx.random()*options.length)];}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "translations": {
     "ar": {
       "display_name": "Brussels Sprouts",
@@ -1455,7 +1193,7 @@
       "new_arm": "New arm {n}",
       "cancel_arm": "Arm {n}, clear selection"
     },
-    "ui_code": "const WORDS = {\"arm\": \"Arm {n}\", \"board_draw\": \"Draw\", \"region\": \"Region {n}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Brussels Sprouts\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"choose_arm\": \"Choose a free arm.\", \"choose_partner\": \"Tap a lit arm. Tap yours to clear.\", \"waiting\": \"Waiting for the next connection.\", \"no_pairs\": \"No pairs remain.\", \"match_finished\": \"Match finished\", \"history\": \"Viewing move history\", \"new_arms\": \"Move {n} · + marks new arms\", \"new_arm\": \"New arm {n}\", \"cancel_arm\": \"Arm {n}, clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const {view} = state;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, params = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => params[name] ?? '');\n    const playerName = seat => Array.from(state.players[seat]?.name || '').slice(0, 16).join('');\n    const winner = view.winners[0];\n    const over = state.status === 'over' || winner != null;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const choices = active ? view.choices : [];\n    const origins = new Set(choices.flatMap(({a, b}) => [a, b]));\n    const key = state.move_count + ':' + view.seat;\n    let selected = key === previous?.key && origins.has(previous.selected) ? previous.selected : null;\n    const tap = message.event?.type === 'tap' && /^arm_(\\d+)$/.exec(message.event.id);\n    const arm = tap ? Number(tap[1]) : null;\n    let move;\n    if (origins.has(arm)) {\n      if (selected === null) {\n        selected = arm;\n      } else if (selected === arm) {\n        selected = null;\n      } else {\n        move = choices.find(({a, b}) => (a === selected && b === arm) || (b === selected && a === arm));\n        if (move) selected = null;\n      }\n    }\n\n    const partners = new Set(choices.filter(({a, b}) => a === selected || b === selected)\n      .map(({a, b}) => a === selected ? b : a));\n    const scene = {labels: [], pieces: [], paths: []};\n    const label = (id, text, x, y, font_size, color) => scene.labels.push({id, text, x, y, font_size, color});\n    const status = winner != null ? t('winners', {names: playerName(winner)}) :\n      over ? t('match_finished') : t('turn', {name: playerName(view.seat)});\n    label('status', status, 14, 12, 25, '#fbf4df');\n    const hint = winner != null ? t('no_pairs') :\n      over ? '' : state.replay ? t('history') :\n      active ? t(selected === null ? 'choose_arm' : 'choose_partner') : t('waiting');\n    if (hint) label('hint', hint, 14, 44, 18, '#d4e8d9');\n    const moved = view.next > 8;\n    if (moved) label('move', t('new_arms', {n: (view.next - 8) / 2}), 14, 71, 16, '#ffdf97');\n\n    let top = 103;\n    for (let index = 0; index < view.regions.length; index += 2) {\n      let rowHeight = 0;\n      for (const [column, region] of view.regions.slice(index, index + 2).entries()) {\n        const number = index + column + 1;\n        const left = 14 + column * 198;\n        const lines = region.reduce((sum, cycle) => sum + Math.ceil(cycle.length / 4), 0);\n        const height = 34 + 46 * lines;\n        const hasSelection = region.some(cycle => cycle.includes(selected));\n        const corners = [[left, top], [left + 190, top], [left + 190, top + height],\n          [left, top + height], [left, top]];\n        scene.paths.push({id: 'outline_' + number, points: corners.map(([x, y]) => ({x, y})),\n          color: hasSelection ? '#93e2be' : '#567566', width: hasSelection ? 2.5 : 1.5});\n        label('region_' + number, t('region', {n: number}), left + 9, top + 6, 17, '#d4e8d9');\n        let row = 0;\n        for (const cycle of region) {\n          for (const [i, id] of cycle.entries()) {\n            const isNew = moved && id >= view.next - 2;\n            const isSelected = id === selected;\n            const canTap = selected === null ? origins.has(id) : isSelected || partners.has(id);\n            const type = isSelected ? 'selected' : canTap ? 'available' : 'inactive';\n            scene.pieces.push({\n              id: 'arm_' + id, board: 'main', type,\n              position: {x: left + 26 + 46 * (i % 4), y: top + 53 + 46 * (row + Math.floor(i / 4))},\n              text: (isNew ? '+' : '') + (id + 1), selected: isSelected,\n              aria_label: t(isSelected ? 'cancel_arm' : isNew ? 'new_arm' : 'arm', {n: id + 1}),\n              actions: canTap ? ['tap'] : [],\n            });\n          }\n          row += Math.ceil(cycle.length / 4);\n        }\n        rowHeight = Math.max(rowHeight, height);\n      }\n      top += rowHeight + 8;\n    }\n    return {scene, local_state: {key, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const WORDS = {\"arm\": \"Arm {n}\", \"board_draw\": \"Draw\", \"region\": \"Region {n}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Brussels Sprouts\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"choose_arm\": \"Choose a free arm.\", \"choose_partner\": \"Tap a lit arm. Tap yours to clear.\", \"waiting\": \"Waiting for the next connection.\", \"no_pairs\": \"No pairs remain.\", \"match_finished\": \"Match finished\", \"history\": \"Viewing move history\", \"new_arms\": \"Move {n} · + marks new arms\", \"new_arm\": \"New arm {n}\", \"cancel_arm\": \"Arm {n}, clear selection\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const {view} = state;\n    const words = {...WORDS, ...state.strings};\n    const t = (key, params = {}) => words[key].replace(/\\{(\\w+)\\}/g, (_, name) => params[name] ?? '');\n    const playerName = seat => Array.from(state.players[seat]?.name || '').slice(0, 16).join('');\n    const winner = view.winners[0];\n    const over = state.status === 'over' || winner != null;\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const choices = active ? view.choices : [];\n    const origins = new Set(choices.flatMap(({a, b}) => [a, b]));\n    const key = state.move_count + ':' + view.seat;\n    let selected = key === previous?.key && origins.has(previous.selected) ? previous.selected : null;\n    const tap = message.event?.type === 'tap' && /^arm_(\\d+)$/.exec(message.event.id);\n    const arm = tap ? Number(tap[1]) : null;\n    let move;\n    if (origins.has(arm)) {\n      if (selected === null) {\n        selected = arm;\n      } else if (selected === arm) {\n        selected = null;\n      } else {\n        move = choices.find(({a, b}) => (a === selected && b === arm) || (b === selected && a === arm));\n        if (move) selected = null;\n      }\n    }\n\n    const partners = new Set(choices.filter(({a, b}) => a === selected || b === selected)\n      .map(({a, b}) => a === selected ? b : a));\n    const scene = {labels: [], pieces: [], paths: []};\n    const label = (id, text, x, y, font_size, color) => scene.labels.push({id, text, x, y, font_size, color});\n    const status = winner != null ? t('winners', {names: playerName(winner)}) :\n      over ? t('match_finished') : t('turn', {name: playerName(view.seat)});\n    label('status', status, 14, 12, 25, '#fbf4df');\n    const hint = winner != null ? t('no_pairs') :\n      over ? '' : state.replay ? t('history') :\n      active ? t(selected === null ? 'choose_arm' : 'choose_partner') : t('waiting');\n    if (hint) label('hint', hint, 14, 44, 18, '#d4e8d9');\n    const moved = view.next > 8;\n    if (moved) label('move', t('new_arms', {n: (view.next - 8) / 2}), 14, 71, 16, '#ffdf97');\n\n    let top = 103;\n    for (let index = 0; index < view.regions.length; index += 2) {\n      let rowHeight = 0;\n      for (const [column, region] of view.regions.slice(index, index + 2).entries()) {\n        const number = index + column + 1;\n        const left = 14 + column * 198;\n        const lines = region.reduce((sum, cycle) => sum + Math.ceil(cycle.length / 4), 0);\n        const height = 34 + 46 * lines;\n        const hasSelection = region.some(cycle => cycle.includes(selected));\n        const corners = [[left, top], [left + 190, top], [left + 190, top + height],\n          [left, top + height], [left, top]];\n        scene.paths.push({id: 'outline_' + number, points: corners.map(([x, y]) => ({x, y})),\n          color: hasSelection ? '#93e2be' : '#567566', width: hasSelection ? 2.5 : 1.5});\n        label('region_' + number, t('region', {n: number}), left + 9, top + 6, 17, '#d4e8d9');\n        let row = 0;\n        for (const cycle of region) {\n          for (const [i, id] of cycle.entries()) {\n            const isNew = moved && id >= view.next - 2;\n            const isSelected = id === selected;\n            const canTap = selected === null ? origins.has(id) : isSelected || partners.has(id);\n            const type = isSelected ? 'selected' : canTap ? 'available' : 'inactive';\n            scene.pieces.push({\n              id: 'arm_' + id, board: 'main', type,\n              position: {x: left + 26 + 46 * (i % 4), y: top + 53 + 46 * (row + Math.floor(i / 4))},\n              text: (isNew ? '+' : '') + (id + 1), selected: isSelected,\n              aria_label: t(isSelected ? 'cancel_arm' : isNew ? 'new_arm' : 'arm', {n: id + 1}),\n              actions: canTap ? ['tap'] : [],\n            });\n          }\n          row += Math.ceil(cycle.length / 4);\n        }\n        rowHeight = Math.max(rowHeight, height);\n      }\n      top += rowHeight + 8;\n    }\n    return {scene, local_state: {key, selected}, ...(move ? {make_move: move} : {})};\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}function choices(s){const result=[];for(const region of s.regions){const arms=region.flat();for(let i=0;i<arms.length;i++)for(let j=i+1;j<arms.length;j++)result.push({a:arms[i],b:arms[j]})}return result}function rotate(boundary,arm){const i=boundary.indexOf(arm);return[...boundary.slice(i+1),...boundary.slice(0,i)]}const game={viewFor(s,id,ctx){return{...s,choices:id===ctx.players[s.seat].id&&!s.winners.length?choices(s):[]}}};{let matchOutcomeFromRules2=function(state,ctx){const roster=ctx.players;const win=winners=>{const ids=winners.map(winner=>{const player=Number.isInteger(winner)?roster[winner]:roster.find(p=>p.id===winner);if(!player)throw new Error(\"Match winner must be a roster player\");return player.id});return ids.length?{kind:\"win\",winner_ids:ids}:{kind:\"draw\"}};const tied=winners=>winners.length===1?win(winners):{kind:\"draw\"};return tied(state.winners)};var matchOutcomeFromRules=matchOutcomeFromRules2}return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n",
     "version": 1,
     "viewport": {
       "width": 416,

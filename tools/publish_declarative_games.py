@@ -23,6 +23,7 @@ from pathlib import Path
 from game_platform.agent_import import GameImport
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_contract import ContractLogic
+from game_platform.public_game_state import uses_public_rules_state
 from game_platform.game_traces import RESOLUTIONS, canonical_json, step4_required_pairs
 from game_platform.tools.declarative_demo import DEMO_KINDS
 
@@ -30,9 +31,10 @@ PACKAGES = Path(__file__).resolve().parents[1] / "games" / "declarative"
 CATALOG_ADDITIONS = ("ludo", "junction_words", "spectrum_ladder")
 
 
-def ui_message(logic, result, ctx, seat, seed, strings=None):
+def ui_message(logic, result, ctx, seat, seed, strings=None, *, public_rules_state=False):
     player_id = ctx["players"][seat]["id"]
-    view = logic.call("viewFor", result["state"], player_id, ctx=ctx, seed=seed)
+    state = result["state"]
+    view = state if public_rules_state else logic.call("viewFor", state, player_id, ctx=ctx, seed=seed)
     return {
         "type": "state_changed", "state": view, "view": view,
         "status": "over" if result["turn"] is None else "ongoing",
@@ -1074,6 +1076,7 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_even
     ui = DeclarativeLogic(body.declarative_ui)
     result = logic.call("newMatch", ctx=ctx, seed=seed)
     states, moves, observations = [result["state"]], [], []
+    public_rules_state = uses_public_rules_state(body.all_state_public, body.server_code)
     local = [None] * count
     for index in range(1000):
         if result["turn"] is None:
@@ -1081,7 +1084,8 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_even
                     "states": states, "moves": moves}, observations
         ctx["move_count"] = index
         seat = next(i for i, p in enumerate(players) if p["id"] == result["turn"][0])
-        message = ui_message(logic, result, ctx, seat, seed + index, body.declarative_ui["strings"])
+        message = ui_message(logic, result, ctx, seat, seed + index, body.declarative_ui["strings"],
+                             public_rules_state=public_rules_state)
         frame = ui.reduce(message, local[seat])
         move = logic.call("computerMove", result["state"], players[seat]["id"], ctx=ctx, seed=seed + index)
         emitted = find_event(ui, message, frame, move)

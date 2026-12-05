@@ -1,3 +1,4 @@
+import {usesPublicRulesState} from './public-game-state';
 import {matchPlayerLabel} from './player-label';
 import {AccountScopeChangedError,visibleErrorMessage} from './account-scope';
 import {deviceTurn} from './device-turns';
@@ -26,6 +27,7 @@ import { isOnline, watchConnectivity } from '../platform/connectivity';
 import { configureI18n, setLocale, getLocale, getDirection, gameTexts, localizeGame, subscribeI18n, t, copyText } from '../platform/i18n';
 import bundledV1 from './bundled-tictactoe.json';
 import bundledUpdate from './bundled-tictactoe-outcome.json';
+import bundledPublic from './bundled-tictactoe-public.json';
 import { browserLogin } from '../platform/browser-login';
 import { rememberUrlAttribution, newAccountAttribution, forgetMatchAttribution, purgePersonalAttribution,type MatchAttribution } from './attribution';
 import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCategory, Match, LocalMatch, ListKind, PortalState, PracticeOptions, InAppNotification } from './types';
@@ -60,8 +62,9 @@ function cachedCarousels(responses: AccountData['responses'], signedIn: boolean)
   };
 }
 const localHumanSeat = (match: Match) => match.players.find(player => player.kind === 'human' && player.active !== false)?.player_index ?? 0;
-const bundled = { ...bundledV1, version: bundledUpdate.version, server_code: bundledV1.server_code + bundledUpdate.server_code_suffix };
-const bundledPackages = [bundledV1, bundled];
+const bundledV2 = { ...bundledV1, version: bundledUpdate.version, server_code: bundledV1.server_code + bundledUpdate.server_code_suffix };
+const bundled = { ...bundledV1, ...bundledPublic, game_schemas: {...bundledV1.game_schemas, view: bundledV1.game_schemas.state} };
+const bundledPackages = [bundledV1, bundledV2, bundled];
 const bundledPackage = (id: string, version: number) => bundledPackages.find(game => game.id === id && game.version === version);
 const LOCAL_COMPUTER_MOVE_LIMIT = 200;
 type LocalTurnFeedback =
@@ -1459,7 +1462,8 @@ export class PortalStore {
     match.logicState = result.state; match.turn_of_player_indices = result.turn === null ? null : result.turn.map((id: string) => ids.indexOf(id)); match.status = result.turn === null ? 'over' : 'ongoing'; match.end_reason = result.turn === null ? 'finished' : null;
     if (record) { match.move_count++; match.last_move_player_index = actor; }
     const seat = match.localMode === 'pass' ? match.turn_of_player_indices?.find(i => match.players[i].kind === 'human') ?? localHumanSeat(match) : localHumanSeat(match);
-    match.state = await this.callGame(game, 'viewFor', [match.logicState, ids[seat]], match);
+    match.state = usesPublicRulesState(game) ? match.logicState :
+      await this.callGame(game, 'viewFor', [match.logicState, ids[seat]], match);
     if (record) match.moves = [...(match.moves || []), { move_number: match.move_count, player_index: actor, new_state: match.state, next_turn_player_indices: match.turn_of_player_indices }];
   }
   private async practiceComputers(game: Game, match: LocalMatch) {

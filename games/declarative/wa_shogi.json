@@ -19,7 +19,7 @@
     "text": "Move an animal or drop a captured piece from your reserve. Promote in the far camp and checkmate the Crane King.",
     "html": "<meta name='viewport' content='width=device-width,initial-scale=1'><p>Move an animal or drop a captured piece from your reserve. Promote in the far camp and checkmate the Crane King.</p>"
   },
-  "server_code": "const PIECES = [null,{\"key\":\"crane\",\"name\":\"Crane King\",\"seal\":\"鶴\",\"rays\":[1,1,1,1,1],\"leaps\":[]},{\"key\":\"sparrow\",\"name\":\"Sparrow Pawn\",\"seal\":\"雀\",\"rays\":[1,0,0,0,0],\"promoted\":{\"name\":\"Golden Bird\",\"seal\":\"金\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"oxcart\",\"name\":\"Oxcart\",\"seal\":\"車\",\"rays\":[10,0,0,0,0],\"promoted\":{\"name\":\"Plodding Ox\",\"seal\":\"牛\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"dog\",\"name\":\"Blind Dog\",\"seal\":\"犬\",\"rays\":[0,1,1,0,1],\"promoted\":{\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"crow\",\"name\":\"Strutting Crow\",\"seal\":\"烏\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"goose\",\"name\":\"Flying Goose\",\"seal\":\"雁\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"wolf\",\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"promoted\":{\"name\":\"Bear’s Eyes\",\"seal\":\"熊\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"stag\",\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"promoted\":{\"name\":\"Roaming Boar\",\"seal\":\"猪\",\"rays\":[1,1,1,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"cock\",\"name\":\"Flying Cock\",\"seal\":\"鶏\",\"rays\":[0,1,1,0,0],\"promoted\":{\"name\":\"Raiding Falcon\",\"seal\":\"延\",\"rays\":[10,1,1,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"owl\",\"name\":\"Swooping Owl\",\"seal\":\"鴟\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"monkey\",\"name\":\"Climbing Monkey\",\"seal\":\"猿\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"horse\",\"name\":\"Liberated Horse\",\"seal\":\"馬\",\"rays\":[10,0,0,0,2],\"promoted\":{\"name\":\"Heavenly Horse\",\"seal\":\"天\",\"rays\":[0,0,0,0,0],\"leaps\":[[-2,-1],[-2,1],[2,-1],[2,1]]},\"leaps\":[]},{\"key\":\"falcon\",\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"promoted\":{\"name\":\"Tenacious Falcon\",\"seal\":\"執\",\"rays\":[10,10,1,10,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"swallow\",\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"promoted\":{\"name\":\"Gliding Swallow\",\"seal\":\"燕\",\"rays\":[10,0,10,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"eagle\",\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},{\"key\":\"fox\",\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"promoted\":null,\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},{\"key\":\"rabbit\",\"name\":\"Running Rabbit\",\"seal\":\"兎\",\"rays\":[10,1,0,1,1],\"promoted\":{\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},\"leaps\":[]}];\n\"use strict\";\n\nconst SIZE = 11;\nconst CELLS = SIZE * SIZE;\nconst FORMS = PIECES.length - 1;\nconst KING = 1, PAWN = 2, OXCART = 3;\nconst DIRECTIONS = [[-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1]];\nconst RAY_GROUP = [0, 1, 2, 3, 4, 3, 2, 1];\nconst sign = seat => seat === 0 ? 1 : -1;\nconst baseOf = value => (Math.abs(value) - 1) % FORMS + 1;\nconst modelOf = value => Math.abs(value) > FORMS ? PIECES[baseOf(value)].promoted : PIECES[baseOf(value)];\nconst rowOf = at => Math.floor(at / SIZE);\nconst fileOf = at => at % SIZE;\nconst valid = at => Number.isInteger(at) && at >= 0 && at < CELLS;\nconst zone = (at, seat) => seat === 0 ? rowOf(at) <= 2 : rowOf(at) >= 8;\nconst lastRank = (at, seat) => rowOf(at) === (seat === 0 ? 0 : 10);\nconst cannotLive = (type, at, seat) => (type === PAWN || type === OXCART) && lastRank(at, seat);\nconst inside = (row, file) => row >= 0 && row < SIZE && file >= 0 && file < SIZE;\n\nconst LINES = Array.from({ length: CELLS }, (_, at) => DIRECTIONS.map(([dr, dc]) => {\n  const cells = [];\n  for (let row = rowOf(at) + dr, file = fileOf(at) + dc; inside(row, file); row += dr, file += dc) {\n    cells.push(row * SIZE + file);\n  }\n  return cells;\n}));\nconst LEAPS = Array.from({ length: CELLS }, (_, cell) =>\n  [-2, 2].flatMap(dr => [-2, -1, 0, 1, 2].map(dc => ({ dr, dc, row: rowOf(cell) + dr, file: fileOf(cell) + dc }))\n    .filter(({ row, file }) => inside(row, file))\n    .map(({ dr, dc, row, file }) => ({ source: row * SIZE + file, dr: -dr, dc: -dc }))));\n\nfunction makeBoard() {\n  const board = Array(CELLS).fill(0);\n  const line = [3, 4, 5, 6, 7, KING, 8, 9, 10, 11, 12];\n  for (const [file, type] of line.entries()) board[110 + file] = type;\n  board[100] = 13; board[104] = 14; board[108] = 15;\n  for (let file = 0; file < SIZE; file++) board[88 + file] = PAWN;\n  board[91] = 16; board[95] = 17;\n  board[80] = PAWN; board[84] = PAWN;\n  for (let at = 77; at < CELLS; at++) board[CELLS - 1 - at] = -board[at];\n  return board;\n}\n\nfunction threatened(board, target, attacker) {\n  const positive = sign(attacker);\n  for (const [direction, line] of LINES[target].entries()) {\n    for (let i = 0; i < line.length; i++) {\n      const value = board[line[i]];\n      if (!value) continue;\n      const ray = RAY_GROUP[(direction + (attacker === 0 ? 4 : 0)) % 8];\n      if (value * positive > 0 && modelOf(value).rays[ray] > i) return true;\n      break;\n    }\n  }\n  for (const { source, dr, dc } of LEAPS[target]) {\n    const value = board[source];\n    if (value * positive > 0 && modelOf(value).leaps.some(([r, c]) => r === dr * positive && c === dc * positive)) return true;\n  }\n  return false;\n}\n\nfunction boardTargets(board, from, value) {\n  const model = modelOf(value);\n  const seat = value > 0 ? 0 : 1;\n  const targets = [];\n  for (let direction = 0; direction < DIRECTIONS.length; direction++) {\n    const limit = model.rays[RAY_GROUP[(direction + seat * 4) % 8]];\n    const line = LINES[from][direction];\n    for (let i = 0; i < limit && i < line.length; i++) {\n      const to = line[i], other = board[to];\n      if (other * value <= 0 && Math.abs(other) !== KING) targets.push(to);\n      if (other) break;\n    }\n  }\n  for (const [dr, dc] of model.leaps) {\n    const row = rowOf(from) + dr * sign(seat), file = fileOf(from) + dc * sign(seat);\n    if (!inside(row, file)) continue;\n    const to = row * SIZE + file;\n    if (board[to] * value <= 0 && Math.abs(board[to]) !== KING) targets.push(to);\n  }\n  return targets;\n}\n\nfunction* legalBoardMoves(board, kings, seat, restrictFrom = null) {\n  for (let from = restrictFrom ?? 0; from < (restrictFrom === null ? CELLS : restrictFrom + 1); from++) {\n    const value = board[from];\n    if (value * sign(seat) <= 0) continue;\n    for (const to of boardTargets(board, from, value)) {\n      const taken = board[to];\n      board[from] = 0; board[to] = value;\n      const ownKing = Math.abs(value) === KING ? to : kings[seat];\n      const safe = !threatened(board, ownKing, 1 - seat);\n      board[from] = value; board[to] = taken;\n      if (!safe) continue;\n      const type = Math.abs(value);\n      const promote = type <= FORMS && PIECES[type].promoted && (zone(from, seat) || zone(to, seat));\n      if (!promote || !cannotLive(type, to, seat)) yield { from, to, promote: false };\n      if (promote) yield { from, to, promote: true };\n    }\n  }\n}\n\nfunction dropLegal(board, kings, seat, type, to, ownPawnFiles) {\n  if (board[to] || cannotLive(type, to, seat) || (type === PAWN && ownPawnFiles.has(fileOf(to)))) return false;\n  board[to] = sign(seat) * type;\n  const safe = !threatened(board, kings[seat], 1 - seat);\n  const checksDirectly = type === PAWN && to - sign(seat) * SIZE === kings[1 - seat];\n  // An adjacent straight pawn check cannot be interposed by a drop.\n  const pawnMate = safe && checksDirectly && legalBoardMoves(board, kings, 1 - seat).next().done;\n  board[to] = 0;\n  return safe && !pawnMate;\n}\n\nfunction* legalDrops(state, board, typeFilter = null) {\n  const seat = state.seat, hand = state.hands[seat];\n  const pawnFiles = new Set();\n  if (hand[PAWN]) for (let to = 0; to < CELLS; to++) {\n    if (board[to] === PAWN * sign(seat)) pawnFiles.add(fileOf(to));\n  }\n  for (let type = typeFilter ?? 2; type < (typeFilter === null ? FORMS + 1 : typeFilter + 1); type++) {\n    if (!hand[type]) continue;\n    for (let to = 0; to < CELLS; to++) {\n      if (dropLegal(board, state.kings, seat, type, to, pawnFiles)) yield { drop: type, to };\n    }\n  }\n}\n\nfunction* eachMove(state) {\n  const board = state.board.slice();\n  yield* legalBoardMoves(board, state.kings, state.seat);\n  yield* legalDrops(state, board);\n}\n\nfunction keyFor(board, hands, seat) {\n  let first = 2166136261, second = 0x9e3779b9;\n  const add = number => {\n    first = Math.imul(first ^ number, 16777619);\n    second = Math.imul(second ^ (number * 91 + first), 2654435761);\n  };\n  for (const value of board) add(value + 36);\n  for (const hand of hands) for (const value of hand) add(value);\n  add(seat);\n  return (first >>> 0) + \".\" + (second >>> 0);\n}\n\nfunction start() {\n  const board = makeBoard();\n  const hands = [Array(FORMS + 1).fill(0), Array(FORMS + 1).fill(0)];\n  return {\n    board, hands, kings: [115, 5], seat: 0, winner: null, reason: null,\n    ply: 0, checks: \"\", repetitions: { [keyFor(board, hands, 0)]: [0] }, last: null,\n  };\n}\n\nfunction movedMatch(state, last) {\n  const seat = state.seat, board = state.board.slice(), hands = state.hands.map(hand => hand.slice());\n  const kings = state.kings.slice();\n  if (last.drop !== undefined) {\n    board[last.to] = sign(seat) * last.drop;\n    hands[seat][last.drop]--;\n  } else {\n    const value = board[last.from], taken = board[last.to];\n    if (taken) hands[seat][baseOf(taken)]++;\n    board[last.from] = 0;\n    board[last.to] = last.promote ? value + sign(seat) * FORMS : value;\n    if (Math.abs(value) === KING) kings[seat] = last.to;\n  }\n  const next = 1 - seat;\n  const check = threatened(board, kings[next], seat);\n  const checks = state.checks + (seat === 0 ? check ? \"A\" : \"a\" : check ? \"B\" : \"b\");\n  const ply = state.ply + 1;\n  const key = keyFor(board, hands, next);\n  const occurs = [...(state.repetitions[key] || []), ply];\n  const repetitions = { ...state.repetitions, [key]: occurs };\n  const result = { ...state, board, hands, kings, ply, checks, repetitions, seat: next, last };\n  if (eachMove(result).next().done) {\n    result.winner = seat;\n    result.reason = check ? \"Checkmate\" : \"No legal move\";\n  } else if (zone(kings[0], 0) && zone(kings[1], 1) && !check && !threatened(board, kings[seat], next)) {\n    result.winner = -1;\n    result.reason = \"Impasse\";\n  } else if (occurs.length === 4) {\n    const segment = checks.slice(occurs[0]);\n    const blackChecks = segment.includes(\"A\") && !segment.includes(\"a\");\n    const whiteChecks = segment.includes(\"B\") && !segment.includes(\"b\");\n    result.winner = blackChecks === whiteChecks ? -1 : blackChecks ? 1 : 0;\n    result.reason = result.winner === -1 ? \"Fourfold repetition\" : \"Perpetual check\";\n  }\n  return result;\n}\n\nfunction sameMove(a, b) {\n  return Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(key => a[key] === b[key]);\n}\n\nfunction scoreResult(state, ctx) {\n  if (state.winner === null) return { state, turn: [ctx.players[state.seat].id] };\n  const humans = ctx.players.map((player, seat) => ({ ...player, seat })).filter(player => player.kind === \"human\" && player.active !== false);\n  const winningHuman = humans.find(player => player.seat === state.winner);\n  const payout = {};\n  humans.forEach(({ id }, i) => {\n    payout[id] = winningHuman ? id === winningHuman.id ? ctx.pot : 0\n      : Math.floor(ctx.pot / humans.length) + Number(i < ctx.pot % humans.length);\n  });\n  const outcome = state.winner === -1 ? { kind: \"draw\" } : { kind: \"win\", winner_ids: [ctx.players[state.winner].id] };\n  return { state, turn: null, payouts: payout, outcome };\n}\n\nconst VALUE = [0, 800, 12, 37, 20, 19, 19, 21, 21, 20, 20, 19, 41, 45, 44, 63, 50, 53];\nfunction bot(state, ctx) {\n  const seat = state.seat, start = state.board;\n  const enemy = state.kings[1 - seat];\n  const distance = to => Math.max(Math.abs(rowOf(to) - rowOf(enemy)), Math.abs(fileOf(to) - fileOf(enemy)));\n  const candidates = [];\n  for (const move of eachMove(state)) {\n    const capture = start[move.to];\n    const own = move.drop ? move.drop * sign(seat) : start[move.from];\n    const rankGain = move.drop ? (seat === 0 ? 10 - rowOf(move.to) : rowOf(move.to)) / 2\n      : sign(seat) * (rowOf(move.from) - rowOf(move.to));\n    const dropPressure = move.drop ? (5 - distance(move.to)) * 3 - 5 : 0;\n    const pressure = 13 - distance(move.to) * 1.6;\n    const exposedKing = Math.abs(own) === KING && !zone(move.to, seat) && distance(move.to) < 4 ? -14 : 0;\n    const score = (capture ? VALUE[baseOf(capture)] * 2 + (Math.abs(capture) > FORMS ? 24 : 0) : 0)\n      + (move.promote ? 22 : 0) + rankGain * 5 + pressure + dropPressure + exposedKing + ctx.random() * 12;\n    if (candidates.length < 14 || candidates[13].score < score) {\n      candidates.push({ move, score, own });\n      candidates.sort((a, b) => b.score - a.score);\n      if (candidates.length > 14) candidates.pop();\n    }\n  }\n  let best = null, max = -Infinity;\n  for (const { move, score, own } of candidates) {\n    const scratch = start.slice();\n    if (move.from !== undefined) scratch[move.from] = 0;\n    scratch[move.to] = move.promote ? own + sign(seat) * FORMS : own;\n    let total = score;\n    if (threatened(scratch, enemy, seat)) total += 25;\n    if (threatened(scratch, move.to, 1 - seat)) total -= VALUE[baseOf(own)] * 1.15;\n    if (total > max) { best = move; max = total; }\n  }\n  return best;\n}\n\nconst game = {\n  newMatch(ctx) {\n    return scoreResult(start(), ctx);\n  },\n  applyMove(state, playerId, input, ctx) {\n    if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n    if (ctx.players[state.seat].id !== playerId) throw new InvalidMove(\"it is not your turn\");\n    if (!input || typeof input !== \"object\" || Array.isArray(input) || !valid(input.to)) {\n      throw new InvalidMove(\"that move is not allowed\");\n    }\n    const board = state.board.slice();\n    const isDrop = input.drop !== undefined;\n    const sourceOk = isDrop ? Number.isInteger(input.drop) && input.drop >= 2 && input.drop <= FORMS : valid(input.from);\n    if (!sourceOk) throw new InvalidMove(\"that move is not allowed\");\n    const candidates = isDrop ? legalDrops(state, board, input.drop) : legalBoardMoves(board, state.kings, state.seat, input.from);\n    for (const move of candidates) {\n      if (sameMove(move, input)) return scoreResult(movedMatch(state, move), ctx);\n    }\n    throw new InvalidMove(\"that move is not allowed\");\n  },\n  viewFor(state, playerId, ctx) {\n    const active = state.winner === null && ctx.players[state.seat].id === playerId;\n    return {\n      board: state.board, hands: state.hands, kings: state.kings, toMove: state.seat, winner: state.winner, reason: state.reason,\n      check: state.winner === null && threatened(state.board, state.kings[state.seat], 1 - state.seat),\n      last: state.last, ply: state.ply, moves: active ? [...eachMove(state)] : [],\n    };\n  },\n  computerMove(state, playerId, ctx) {\n    return state.winner === null ? bot(state, ctx) : null;\n  },\n  randomMove(state, playerId, ctx) {\n    if (state.winner !== null) return null;\n    const moves = [...eachMove(state)];\n    return moves[Math.floor(ctx.random() * moves.length)] ?? null;\n  },\n};\n",
+  "server_code": "const PIECES = [null,{\"key\":\"crane\",\"name\":\"Crane King\",\"seal\":\"鶴\",\"rays\":[1,1,1,1,1],\"leaps\":[]},{\"key\":\"sparrow\",\"name\":\"Sparrow Pawn\",\"seal\":\"雀\",\"rays\":[1,0,0,0,0],\"promoted\":{\"name\":\"Golden Bird\",\"seal\":\"金\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"oxcart\",\"name\":\"Oxcart\",\"seal\":\"車\",\"rays\":[10,0,0,0,0],\"promoted\":{\"name\":\"Plodding Ox\",\"seal\":\"牛\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"dog\",\"name\":\"Blind Dog\",\"seal\":\"犬\",\"rays\":[0,1,1,0,1],\"promoted\":{\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"crow\",\"name\":\"Strutting Crow\",\"seal\":\"烏\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"goose\",\"name\":\"Flying Goose\",\"seal\":\"雁\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"wolf\",\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"promoted\":{\"name\":\"Bear’s Eyes\",\"seal\":\"熊\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"stag\",\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"promoted\":{\"name\":\"Roaming Boar\",\"seal\":\"猪\",\"rays\":[1,1,1,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"cock\",\"name\":\"Flying Cock\",\"seal\":\"鶏\",\"rays\":[0,1,1,0,0],\"promoted\":{\"name\":\"Raiding Falcon\",\"seal\":\"延\",\"rays\":[10,1,1,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"owl\",\"name\":\"Swooping Owl\",\"seal\":\"鴟\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"monkey\",\"name\":\"Climbing Monkey\",\"seal\":\"猿\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"horse\",\"name\":\"Liberated Horse\",\"seal\":\"馬\",\"rays\":[10,0,0,0,2],\"promoted\":{\"name\":\"Heavenly Horse\",\"seal\":\"天\",\"rays\":[0,0,0,0,0],\"leaps\":[[-2,-1],[-2,1],[2,-1],[2,1]]},\"leaps\":[]},{\"key\":\"falcon\",\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"promoted\":{\"name\":\"Tenacious Falcon\",\"seal\":\"執\",\"rays\":[10,10,1,10,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"swallow\",\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"promoted\":{\"name\":\"Gliding Swallow\",\"seal\":\"燕\",\"rays\":[10,0,10,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"eagle\",\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},{\"key\":\"fox\",\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"promoted\":null,\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},{\"key\":\"rabbit\",\"name\":\"Running Rabbit\",\"seal\":\"兎\",\"rays\":[10,1,0,1,1],\"promoted\":{\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},\"leaps\":[]}];\n\"use strict\";\n\nconst SIZE = 11;\nconst CELLS = SIZE * SIZE;\nconst FORMS = PIECES.length - 1;\nconst KING = 1, PAWN = 2, OXCART = 3;\nconst DIRECTIONS = [[-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1]];\nconst RAY_GROUP = [0, 1, 2, 3, 4, 3, 2, 1];\nconst sign = seat => seat === 0 ? 1 : -1;\nconst baseOf = value => (Math.abs(value) - 1) % FORMS + 1;\nconst modelOf = value => Math.abs(value) > FORMS ? PIECES[baseOf(value)].promoted : PIECES[baseOf(value)];\nconst rowOf = at => Math.floor(at / SIZE);\nconst fileOf = at => at % SIZE;\nconst valid = at => Number.isInteger(at) && at >= 0 && at < CELLS;\nconst zone = (at, seat) => seat === 0 ? rowOf(at) <= 2 : rowOf(at) >= 8;\nconst lastRank = (at, seat) => rowOf(at) === (seat === 0 ? 0 : 10);\nconst cannotLive = (type, at, seat) => (type === PAWN || type === OXCART) && lastRank(at, seat);\nconst inside = (row, file) => row >= 0 && row < SIZE && file >= 0 && file < SIZE;\n\nconst LINES = Array.from({ length: CELLS }, (_, at) => DIRECTIONS.map(([dr, dc]) => {\n  const cells = [];\n  for (let row = rowOf(at) + dr, file = fileOf(at) + dc; inside(row, file); row += dr, file += dc) {\n    cells.push(row * SIZE + file);\n  }\n  return cells;\n}));\nconst LEAPS = Array.from({ length: CELLS }, (_, cell) =>\n  [-2, 2].flatMap(dr => [-2, -1, 0, 1, 2].map(dc => ({ dr, dc, row: rowOf(cell) + dr, file: fileOf(cell) + dc }))\n    .filter(({ row, file }) => inside(row, file))\n    .map(({ dr, dc, row, file }) => ({ source: row * SIZE + file, dr: -dr, dc: -dc }))));\n\nfunction makeBoard() {\n  const board = Array(CELLS).fill(0);\n  const line = [3, 4, 5, 6, 7, KING, 8, 9, 10, 11, 12];\n  for (const [file, type] of line.entries()) board[110 + file] = type;\n  board[100] = 13; board[104] = 14; board[108] = 15;\n  for (let file = 0; file < SIZE; file++) board[88 + file] = PAWN;\n  board[91] = 16; board[95] = 17;\n  board[80] = PAWN; board[84] = PAWN;\n  for (let at = 77; at < CELLS; at++) board[CELLS - 1 - at] = -board[at];\n  return board;\n}\n\nfunction threatened(board, target, attacker) {\n  const positive = sign(attacker);\n  for (const [direction, line] of LINES[target].entries()) {\n    for (let i = 0; i < line.length; i++) {\n      const value = board[line[i]];\n      if (!value) continue;\n      const ray = RAY_GROUP[(direction + (attacker === 0 ? 4 : 0)) % 8];\n      if (value * positive > 0 && modelOf(value).rays[ray] > i) return true;\n      break;\n    }\n  }\n  for (const { source, dr, dc } of LEAPS[target]) {\n    const value = board[source];\n    if (value * positive > 0 && modelOf(value).leaps.some(([r, c]) => r === dr * positive && c === dc * positive)) return true;\n  }\n  return false;\n}\n\nfunction boardTargets(board, from, value) {\n  const model = modelOf(value);\n  const seat = value > 0 ? 0 : 1;\n  const targets = [];\n  for (let direction = 0; direction < DIRECTIONS.length; direction++) {\n    const limit = model.rays[RAY_GROUP[(direction + seat * 4) % 8]];\n    const line = LINES[from][direction];\n    for (let i = 0; i < limit && i < line.length; i++) {\n      const to = line[i], other = board[to];\n      if (other * value <= 0 && Math.abs(other) !== KING) targets.push(to);\n      if (other) break;\n    }\n  }\n  for (const [dr, dc] of model.leaps) {\n    const row = rowOf(from) + dr * sign(seat), file = fileOf(from) + dc * sign(seat);\n    if (!inside(row, file)) continue;\n    const to = row * SIZE + file;\n    if (board[to] * value <= 0 && Math.abs(board[to]) !== KING) targets.push(to);\n  }\n  return targets;\n}\n\nfunction* legalBoardMoves(board, kings, seat, restrictFrom = null) {\n  for (let from = restrictFrom ?? 0; from < (restrictFrom === null ? CELLS : restrictFrom + 1); from++) {\n    const value = board[from];\n    if (value * sign(seat) <= 0) continue;\n    for (const to of boardTargets(board, from, value)) {\n      const taken = board[to];\n      board[from] = 0; board[to] = value;\n      const ownKing = Math.abs(value) === KING ? to : kings[seat];\n      const safe = !threatened(board, ownKing, 1 - seat);\n      board[from] = value; board[to] = taken;\n      if (!safe) continue;\n      const type = Math.abs(value);\n      const promote = type <= FORMS && PIECES[type].promoted && (zone(from, seat) || zone(to, seat));\n      if (!promote || !cannotLive(type, to, seat)) yield { from, to, promote: false };\n      if (promote) yield { from, to, promote: true };\n    }\n  }\n}\n\nfunction dropLegal(board, kings, seat, type, to, ownPawnFiles) {\n  if (board[to] || cannotLive(type, to, seat) || (type === PAWN && ownPawnFiles.has(fileOf(to)))) return false;\n  board[to] = sign(seat) * type;\n  const safe = !threatened(board, kings[seat], 1 - seat);\n  const checksDirectly = type === PAWN && to - sign(seat) * SIZE === kings[1 - seat];\n  // An adjacent straight pawn check cannot be interposed by a drop.\n  const pawnMate = safe && checksDirectly && legalBoardMoves(board, kings, 1 - seat).next().done;\n  board[to] = 0;\n  return safe && !pawnMate;\n}\n\nfunction* legalDrops(state, board, typeFilter = null) {\n  const seat = state.seat, hand = state.hands[seat];\n  const pawnFiles = new Set();\n  if (hand[PAWN]) for (let to = 0; to < CELLS; to++) {\n    if (board[to] === PAWN * sign(seat)) pawnFiles.add(fileOf(to));\n  }\n  for (let type = typeFilter ?? 2; type < (typeFilter === null ? FORMS + 1 : typeFilter + 1); type++) {\n    if (!hand[type]) continue;\n    for (let to = 0; to < CELLS; to++) {\n      if (dropLegal(board, state.kings, seat, type, to, pawnFiles)) yield { drop: type, to };\n    }\n  }\n}\n\nfunction* eachMove(state) {\n  const board = state.board.slice();\n  yield* legalBoardMoves(board, state.kings, state.seat);\n  yield* legalDrops(state, board);\n}\n\nfunction keyFor(board, hands, seat) {\n  let first = 2166136261, second = 0x9e3779b9;\n  const add = number => {\n    first = Math.imul(first ^ number, 16777619);\n    second = Math.imul(second ^ (number * 91 + first), 2654435761);\n  };\n  for (const value of board) add(value + 36);\n  for (const hand of hands) for (const value of hand) add(value);\n  add(seat);\n  return (first >>> 0) + \".\" + (second >>> 0);\n}\n\nfunction start() {\n  const board = makeBoard();\n  const hands = [Array(FORMS + 1).fill(0), Array(FORMS + 1).fill(0)];\n  return {\n    board, hands, kings: [115, 5], seat: 0, winner: null, reason: null,\n    ply: 0, checks: \"\", repetitions: { [keyFor(board, hands, 0)]: [0] }, last: null,\n  };\n}\n\nfunction movedMatch(state, last) {\n  const seat = state.seat, board = state.board.slice(), hands = state.hands.map(hand => hand.slice());\n  const kings = state.kings.slice();\n  if (last.drop !== undefined) {\n    board[last.to] = sign(seat) * last.drop;\n    hands[seat][last.drop]--;\n  } else {\n    const value = board[last.from], taken = board[last.to];\n    if (taken) hands[seat][baseOf(taken)]++;\n    board[last.from] = 0;\n    board[last.to] = last.promote ? value + sign(seat) * FORMS : value;\n    if (Math.abs(value) === KING) kings[seat] = last.to;\n  }\n  const next = 1 - seat;\n  const check = threatened(board, kings[next], seat);\n  const checks = state.checks + (seat === 0 ? check ? \"A\" : \"a\" : check ? \"B\" : \"b\");\n  const ply = state.ply + 1;\n  const key = keyFor(board, hands, next);\n  const occurs = [...(state.repetitions[key] || []), ply];\n  const repetitions = { ...state.repetitions, [key]: occurs };\n  const result = { ...state, board, hands, kings, ply, checks, repetitions, seat: next, last };\n  if (eachMove(result).next().done) {\n    result.winner = seat;\n    result.reason = check ? \"Checkmate\" : \"No legal move\";\n  } else if (zone(kings[0], 0) && zone(kings[1], 1) && !check && !threatened(board, kings[seat], next)) {\n    result.winner = -1;\n    result.reason = \"Impasse\";\n  } else if (occurs.length === 4) {\n    const segment = checks.slice(occurs[0]);\n    const blackChecks = segment.includes(\"A\") && !segment.includes(\"a\");\n    const whiteChecks = segment.includes(\"B\") && !segment.includes(\"b\");\n    result.winner = blackChecks === whiteChecks ? -1 : blackChecks ? 1 : 0;\n    result.reason = result.winner === -1 ? \"Fourfold repetition\" : \"Perpetual check\";\n  }\n  return result;\n}\n\nfunction sameMove(a, b) {\n  return Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(key => a[key] === b[key]);\n}\n\nfunction scoreResult(state, ctx) {\n  if (state.winner === null) return { state, turn: [ctx.players[state.seat].id] };\n  const humans = ctx.players.map((player, seat) => ({ ...player, seat })).filter(player => player.kind === \"human\" && player.active !== false);\n  const winningHuman = humans.find(player => player.seat === state.winner);\n  const payout = {};\n  humans.forEach(({ id }, i) => {\n    payout[id] = winningHuman ? id === winningHuman.id ? ctx.pot : 0\n      : Math.floor(ctx.pot / humans.length) + Number(i < ctx.pot % humans.length);\n  });\n  const outcome = state.winner === -1 ? { kind: \"draw\" } : { kind: \"win\", winner_ids: [ctx.players[state.winner].id] };\n  return { state, turn: null, payouts: payout, outcome };\n}\n\nconst VALUE = [0, 800, 12, 37, 20, 19, 19, 21, 21, 20, 20, 19, 41, 45, 44, 63, 50, 53];\nfunction bot(state, ctx) {\n  const seat = state.seat, start = state.board;\n  const enemy = state.kings[1 - seat];\n  const distance = to => Math.max(Math.abs(rowOf(to) - rowOf(enemy)), Math.abs(fileOf(to) - fileOf(enemy)));\n  const candidates = [];\n  for (const move of eachMove(state)) {\n    const capture = start[move.to];\n    const own = move.drop ? move.drop * sign(seat) : start[move.from];\n    const rankGain = move.drop ? (seat === 0 ? 10 - rowOf(move.to) : rowOf(move.to)) / 2\n      : sign(seat) * (rowOf(move.from) - rowOf(move.to));\n    const dropPressure = move.drop ? (5 - distance(move.to)) * 3 - 5 : 0;\n    const pressure = 13 - distance(move.to) * 1.6;\n    const exposedKing = Math.abs(own) === KING && !zone(move.to, seat) && distance(move.to) < 4 ? -14 : 0;\n    const score = (capture ? VALUE[baseOf(capture)] * 2 + (Math.abs(capture) > FORMS ? 24 : 0) : 0)\n      + (move.promote ? 22 : 0) + rankGain * 5 + pressure + dropPressure + exposedKing + ctx.random() * 12;\n    if (candidates.length < 14 || candidates[13].score < score) {\n      candidates.push({ move, score, own });\n      candidates.sort((a, b) => b.score - a.score);\n      if (candidates.length > 14) candidates.pop();\n    }\n  }\n  let best = null, max = -Infinity;\n  for (const { move, score, own } of candidates) {\n    const scratch = start.slice();\n    if (move.from !== undefined) scratch[move.from] = 0;\n    scratch[move.to] = move.promote ? own + sign(seat) * FORMS : own;\n    let total = score;\n    if (threatened(scratch, enemy, seat)) total += 25;\n    if (threatened(scratch, move.to, 1 - seat)) total -= VALUE[baseOf(own)] * 1.15;\n    if (total > max) { best = move; max = total; }\n  }\n  return best;\n}\n\nconst game = {\n  newMatch(ctx) {\n    return scoreResult(start(), ctx);\n  },\n  applyMove(state, playerId, input, ctx) {\n    if (state.winner !== null) throw new InvalidMove(\"the game is over\");\n    if (ctx.players[state.seat].id !== playerId) throw new InvalidMove(\"it is not your turn\");\n    if (!input || typeof input !== \"object\" || Array.isArray(input) || !valid(input.to)) {\n      throw new InvalidMove(\"that move is not allowed\");\n    }\n    const board = state.board.slice();\n    const isDrop = input.drop !== undefined;\n    const sourceOk = isDrop ? Number.isInteger(input.drop) && input.drop >= 2 && input.drop <= FORMS : valid(input.from);\n    if (!sourceOk) throw new InvalidMove(\"that move is not allowed\");\n    const candidates = isDrop ? legalDrops(state, board, input.drop) : legalBoardMoves(board, state.kings, state.seat, input.from);\n    for (const move of candidates) {\n      if (sameMove(move, input)) return scoreResult(movedMatch(state, move), ctx);\n    }\n    throw new InvalidMove(\"that move is not allowed\");\n  },\n  computerMove(state, playerId, ctx) {\n    return state.winner === null ? bot(state, ctx) : null;\n  },\n  randomMove(state, playerId, ctx) {\n    if (state.winner !== null) return null;\n    const moves = [...eachMove(state)];\n    return moves[Math.floor(ctx.random() * moves.length)] ?? null;\n  },\n};\n\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
@@ -581,7 +581,7 @@
         "height": 56
       }
     },
-    "ui_code": "const PIECES = [null,{\"key\":\"crane\",\"name\":\"Crane King\",\"seal\":\"鶴\",\"rays\":[1,1,1,1,1],\"leaps\":[]},{\"key\":\"sparrow\",\"name\":\"Sparrow Pawn\",\"seal\":\"雀\",\"rays\":[1,0,0,0,0],\"promoted\":{\"name\":\"Golden Bird\",\"seal\":\"金\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"oxcart\",\"name\":\"Oxcart\",\"seal\":\"車\",\"rays\":[10,0,0,0,0],\"promoted\":{\"name\":\"Plodding Ox\",\"seal\":\"牛\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"dog\",\"name\":\"Blind Dog\",\"seal\":\"犬\",\"rays\":[0,1,1,0,1],\"promoted\":{\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"crow\",\"name\":\"Strutting Crow\",\"seal\":\"烏\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"goose\",\"name\":\"Flying Goose\",\"seal\":\"雁\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"wolf\",\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"promoted\":{\"name\":\"Bear’s Eyes\",\"seal\":\"熊\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"stag\",\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"promoted\":{\"name\":\"Roaming Boar\",\"seal\":\"猪\",\"rays\":[1,1,1,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"cock\",\"name\":\"Flying Cock\",\"seal\":\"鶏\",\"rays\":[0,1,1,0,0],\"promoted\":{\"name\":\"Raiding Falcon\",\"seal\":\"延\",\"rays\":[10,1,1,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"owl\",\"name\":\"Swooping Owl\",\"seal\":\"鴟\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"monkey\",\"name\":\"Climbing Monkey\",\"seal\":\"猿\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"horse\",\"name\":\"Liberated Horse\",\"seal\":\"馬\",\"rays\":[10,0,0,0,2],\"promoted\":{\"name\":\"Heavenly Horse\",\"seal\":\"天\",\"rays\":[0,0,0,0,0],\"leaps\":[[-2,-1],[-2,1],[2,-1],[2,1]]},\"leaps\":[]},{\"key\":\"falcon\",\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"promoted\":{\"name\":\"Tenacious Falcon\",\"seal\":\"執\",\"rays\":[10,10,1,10,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"swallow\",\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"promoted\":{\"name\":\"Gliding Swallow\",\"seal\":\"燕\",\"rays\":[10,0,10,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"eagle\",\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},{\"key\":\"fox\",\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"promoted\":null,\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},{\"key\":\"rabbit\",\"name\":\"Running Rabbit\",\"seal\":\"兎\",\"rays\":[10,1,0,1,1],\"promoted\":{\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},\"leaps\":[]}];\nconst WORDS = {\"black\":\"Black\",\"board_piece\":\"{side} {piece} at {square}\",\"capture_at\":\"Capture at {square}\",\"check\":\"{side} is in check\",\"choose_promotion\":\"Promote to {piece}?\",\"choose_square\":\"{piece} · choose a marked square\",\"clear\":\"Clear selection\",\"draw\":\"Draw\",\"hint\":\"Choose a marked piece to move or drop.\",\"keep\":\"Keep original form\",\"move_at\":\"Move to {square}\",\"next\":\"{side} to move\",\"opponent_empty\":\"Opponent’s reserve is empty\",\"piece_1\":\"Crane King\",\"piece_10\":\"Swooping Owl\",\"piece_10_promoted\":\"Cloud Eagle\",\"piece_11\":\"Climbing Monkey\",\"piece_11_promoted\":\"Violent Stag\",\"piece_12\":\"Liberated Horse\",\"piece_12_promoted\":\"Heavenly Horse\",\"piece_13\":\"Flying Falcon\",\"piece_13_promoted\":\"Tenacious Falcon\",\"piece_14\":\"Swallow’s Wings\",\"piece_14_promoted\":\"Gliding Swallow\",\"piece_15\":\"Cloud Eagle\",\"piece_16\":\"Treacherous Fox\",\"piece_17\":\"Running Rabbit\",\"piece_17_promoted\":\"Treacherous Fox\",\"piece_2\":\"Sparrow Pawn\",\"piece_2_promoted\":\"Golden Bird\",\"piece_3\":\"Oxcart\",\"piece_3_promoted\":\"Plodding Ox\",\"piece_4\":\"Blind Dog\",\"piece_4_promoted\":\"Violent Wolf\",\"piece_5\":\"Strutting Crow\",\"piece_5_promoted\":\"Flying Falcon\",\"piece_6\":\"Flying Goose\",\"piece_6_promoted\":\"Swallow’s Wings\",\"piece_7\":\"Violent Wolf\",\"piece_7_promoted\":\"Bear’s Eyes\",\"piece_8\":\"Violent Stag\",\"piece_8_promoted\":\"Roaming Boar\",\"piece_9\":\"Flying Cock\",\"piece_9_promoted\":\"Raiding Falcon\",\"promote\":\"Promote\",\"replay\":\"Match replay\",\"reserve_empty\":\"Your reserve is empty\",\"select_piece\":\"Select {side} {piece} at {square}\",\"server_checkmate\":\"Checkmate\",\"server_fourfold_repetition\":\"Fourfold repetition\",\"server_impasse\":\"Impasse\",\"server_it_is_not_your_turn\":\"it is not your turn\",\"server_no_legal_move\":\"No legal move\",\"server_perpetual_check\":\"Perpetual check\",\"server_that_move_is_not_allowed\":\"that move is not allowed\",\"server_the_game_is_over\":\"the game is over\",\"their_reserve\":\"Opponent’s reserve: {n} × {piece}\",\"white\":\"White\",\"wins\":\"{side} wins\",\"your_reserve\":\"Your reserve: {n} × {piece}\",\"your_turn\":\"Your turn · {side}\",\"choose_drop\":\"{piece} · choose a drop square\",\"wait\":\"Waiting for the next move\",\"ended\":\"Match ended\",\"last_move\":\"Last move · {squares}\",\"last_drop\":\"Last drop · {piece} · {square}\",\"reserve_label\":\"{side} reserve\"};\nconst UNIT = 54, EDGE = 594, TOP = 166, LEFT = 33, SIZE = 11, CELLS = 121, FORMS = PIECES.length - 1;\nconst LETTERS = \"abcdefghijk\";\nconst RESULTS = {\n  \"Checkmate\": \"server_checkmate\", \"No legal move\": \"server_no_legal_move\", \"Impasse\": \"server_impasse\",\n  \"Fourfold repetition\": \"server_fourfold_repetition\", \"Perpetual check\": \"server_perpetual_check\",\n};\nconst nameFor = piece => \"piece_\" + ((Math.abs(piece) - 1) % FORMS + 1) + (Math.abs(piece) > FORMS ? \"_promoted\" : \"\");\nconst coordinate = at => (SIZE - at % SIZE) + LETTERS[Math.floor(at / SIZE)];\n\nconst gameUI = {\n  reduce(message, local) {\n    const m = message.state_changed || message;\n    const view = m.view || {};\n    const words = { ...WORDS, ...m.strings };\n    const t = (key, values = {}) => words[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const me = m.my_player_index ?? m.acting_for_player_index ?? 0;\n    const active = m.status === \"ongoing\" && view.winner === null && !m.replay && m.acting_for_player_index === view.toMove;\n    const side = seat => t(seat === 0 ? \"black\" : \"white\");\n    const tiles = view.board || [];\n    const options = new Map();\n    for (const move of active ? view.moves || [] : []) {\n      const key = move.drop === undefined ? \"piece-\" + move.from : \"reserve-\" + move.drop;\n      if (!options.has(key)) options.set(key, []);\n      options.get(key).push(move);\n    }\n    const sameTurn = active && local?.ply === view.ply && local?.seat === m.acting_for_player_index;\n    let selected = sameTurn && options.has(local.selected) ? local.selected : null;\n    let promotion = selected && sameTurn ? local.promotion : null;\n    let makeMove;\n    const choose = to => {\n      const available = options.get(selected)?.filter(move => move.to === to) || [];\n      if (available.length === 1) makeMove = available[0];\n      if (available.length > 1) promotion = to;\n    };\n    const event = active ? message.event : null;\n    if (event?.type === \"tap\") {\n      const dest = /^to-(\\d+)$/.exec(event.id);\n      if (event.id === \"clear\") { selected = null; promotion = null; }\n      else if (promotion !== null && (event.id === \"promote\" || event.id === \"keep\")) {\n        makeMove = options.get(selected)?.find(move => move.to === promotion && move.promote === (event.id === \"promote\"));\n      } else if (promotion === null && options.has(event.id)) {\n        selected = selected === event.id ? null : event.id;\n      } else if (promotion === null && dest) choose(Number(dest[1]));\n    } else if (event?.type === \"drop\" && selected === (event.piece_id ?? event.id) && promotion === null) {\n      const dest = /^to-(\\d+)$/.exec(event.target_id);\n      if (dest) choose(Number(dest[1]));\n    }\n    if (makeMove) { selected = null; promotion = null; }\n\n    const scene = { pieces: [], labels: [], paths: [], targets: [], controls: [] };\n    const label = (id, text, x, y, nominal, color = \"#f4e8c9\") => {\n      const units = Array.from(text).reduce((total, character) => total + (/\\p{Mark}/u.test(character) ? 0 : /[\\u2e80-\\uffef]/u.test(character) ? 1 : 0.68), 0);\n      scene.labels.push({ id, text, x, y, font_size: Math.min(nominal, (646 - x) / Math.max(1, units)), color });\n    };\n    const divider = (id, y, color, width) =>\n      scene.paths.push({ id, color, width, points: [{ x: LEFT, y }, { x: LEFT + EDGE, y }] });\n    const piece = (id, type, board, position, z, detail = {}) =>\n      scene.pieces.push({ id, type, board, position, z, actions: [], ...detail });\n    const ended = m.status === \"over\" || Number.isInteger(view.winner);\n    const status = ended\n      ? view.winner === -1 ? t(\"draw\")\n        : Number.isInteger(view.winner) ? t(\"wins\", { side: side(view.winner) }) : t(\"ended\")\n      : active ? t(\"your_turn\", { side: side(view.toMove) }) : t(\"next\", { side: side(view.toMove) });\n    label(\"status\", status, LEFT, 5, 38);\n    const dropping = selected?.startsWith(\"reserve-\");\n    const selectedValue = !selected ? 0 : dropping ? Number(selected.slice(8)) : tiles[Number(selected.slice(6))];\n    const detail = ended ? (RESULTS[view.reason] ? t(RESULTS[view.reason]) : \"\")\n      : m.replay ? t(\"replay\")\n      : promotion !== null ? t(\"choose_promotion\", { piece: t(nameFor(Math.abs(selectedValue) + FORMS)) })\n      : selected ? t(dropping ? \"choose_drop\" : \"choose_square\", { piece: t(nameFor(selectedValue)) })\n      : view.check ? t(\"check\", { side: side(view.toMove) })\n      : active ? t(\"hint\") : t(\"wait\");\n    if (detail) label(\"instruction\", detail, LEFT, 48, 28, view.check ? \"#ffd0b4\" : \"#f2e3b6\");\n    const last = view.last;\n    if (last) {\n      const text = last.from === undefined\n        ? t(\"last_drop\", { piece: t(nameFor(last.drop)), square: coordinate(last.to) })\n        : t(\"last_move\", { squares: coordinate(last.from) + \" → \" + coordinate(last.to) + (last.promote ? \" +\" : \"\") });\n      label(\"last_move\", text, LEFT, 81, 25, \"#e0e7c4\");\n    }\n    divider(\"rule-top\", 111, \"#597a67\", 1.4);\n    divider(\"far-zone\", TOP + 3 * UNIT, \"#8d5730\", 3);\n    divider(\"near-zone\", TOP + 8 * UNIT, \"#8d5730\", 3);\n    divider(\"tray-separator\", TOP + EDGE + 27, \"#597a67\", 1.4);\n\n    const selectable = promotion === null && !makeMove;\n    const targets = new Set(selectable ? (options.get(selected) || []).map(move => move.to) : []);\n    const targeted = [...targets].map(to => \"to-\" + to);\n    const visualSquare = square => me === 0 ? square : CELLS - 1 - square;\n    const atSquare = square => ({ cell: String(visualSquare(square)) });\n    const center = square => ({ x: (visualSquare(square) % SIZE + 0.5) * UNIT, y: (Math.floor(visualSquare(square) / SIZE) + 0.5) * UNIT });\n    const asset = (value, owner) => (owner === me ? \"up_\" : \"down_\") + Math.abs(value);\n\n    for (const [at, value] of tiles.entries()) {\n      const pos = atSquare(at), xy = center(at), id = \"piece-\" + at;\n      if (view.last && (view.last.from === at || view.last.to === at)) piece(\"last-\" + at, \"last\", \"board\", pos, 0);\n      if (view.check && view.kings?.[view.toMove] === at) piece(\"warning-\" + at, \"warning\", \"board\", pos, 1);\n      if (selected === id || promotion === at) piece(\"focus-\" + at, \"focus\", \"board\", pos, 2);\n      const ready = selectable && options.has(id);\n      if (value) {\n        const owner = value > 0 ? 0 : 1;\n        const chosen = ready && selected === id;\n        piece(id, \"token\", \"board\", pos, 3, {\n          asset: asset(value, owner), aria_label: t(ready ? \"select_piece\" : \"board_piece\",\n            { side: side(owner), piece: t(nameFor(value)), square: coordinate(at) }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n      }\n      if (ready && selected !== id) piece(\"available-\" + at, \"source\", \"board\", { x: xy.x - 19, y: xy.y - 19 }, 4);\n      if (targets.has(at)) {\n        const capture = Boolean(value);\n        piece(\"marker-\" + at, capture ? \"capture\" : \"destination\", \"board\", pos, 5, capture ? { asset: \"capture\" } : {});\n        scene.targets.push({ id: \"to-\" + at, board: \"board\", position: pos, color: \"#00000000\",\n          hit_area: { x: -27, y: -27, width: UNIT, height: UNIT },\n          aria_label: t(capture ? \"capture_at\" : \"move_at\", { square: coordinate(at) }) });\n      }\n    }\n\n    for (let i = 0; i < SIZE; i++) {\n      label(\"file-\" + i, String(me === 0 ? SIZE - i : i + 1), 54 + i * UNIT, TOP + EDGE + 1, 20, \"#d4e0c7\");\n      label(\"rank-\" + i, LETTERS[me === 0 ? i : SIZE - 1 - i], 11, TOP + 17 + i * UNIT, 20, \"#d4e0c7\");\n    }\n    function rack(seat, own) {\n      const types = (view.hands?.[seat] || []).map((count, type) => ({ count, type })).filter(item => item.count);\n      const board = own ? \"reserve\" : \"opponent\";\n      const trayTop = own ? TOP + EDGE + 31 : 113;\n      if (!types.length) {\n        label(board + \"-empty\", t(own ? \"reserve_empty\" : \"opponent_empty\"), LEFT + 4, trayTop + 8, 25, \"#e0e7c4\");\n        return;\n      }\n      label(board + \"-label\", t(\"reserve_label\", { side: side(seat) }), LEFT + 4, trayTop + 2, 21, \"#e0e7c4\");\n      types.forEach(({ type, count }, index) => {\n        const id = own ? \"reserve-\" + type : \"other-\" + type;\n        const columns = own ? 8 : 16;\n        const at = { x: (index % columns + 0.5) * EDGE / columns, y: own ? 49 + Math.floor(index / columns) * 51 : 37 };\n        const ready = own && selectable && options.has(id);\n        const chosen = ready && selected === id;\n        if (chosen) piece(\"reserve-focus-\" + type, \"reserve_focus\", board, at, 0);\n        piece(id, own ? \"held\" : \"other_held\", board, at, 1, {\n          asset: asset(type, seat), aria_label: t(own ? \"your_reserve\" : \"their_reserve\", { piece: t(nameFor(type)), n: count }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n        if (ready && !chosen) piece(\"reserve-available-\" + type, \"source\", board, { x: at.x - 17, y: at.y - 17 }, 3);\n        if (count > 1) piece(board + \"-count-\" + type, \"badge\", board, { x: at.x + (own ? 17 : 10), y: at.y + 10 }, 4, { text: String(count) });\n      });\n    }\n    rack(1 - me, false);\n    rack(me, true);\n    if (promotion !== null) {\n      scene.controls.push({ id: \"promote\", kind: \"button\", label: t(\"promote\") });\n      scene.controls.push({ id: \"keep\", kind: \"button\", label: t(\"keep\") });\n    }\n    if (selected) scene.controls.push({ id: \"clear\", kind: \"button\", label: t(\"clear\") });\n    const result = { scene, local_state: { ply: view.ply, seat: m.acting_for_player_index ?? null, selected, promotion } };\n    if (makeMove) result.make_move = makeMove;\n    return result;\n  },\n  getLastMoveAnimations(view, scene) {\n    const last = view.last;\n    if (last?.from === undefined) return [];\n    const end = scene.pieces.find(piece => piece.id === \"piece-\" + last.to);\n    if (!end) return [];\n    const flipped = scene.labels.some(label => label.id === \"rank-0\" && label.text === LETTERS[SIZE - 1]);\n    const at = flipped ? CELLS - 1 - last.from : last.from;\n    return [{ piece_id: end.id, duration_ms: 320, path: [{ board: \"board\", position: { cell: String(at) } }, { board: \"board\", position: end.position }] }];\n  },\n};\n"
+    "ui_code": "const PIECES = [null,{\"key\":\"crane\",\"name\":\"Crane King\",\"seal\":\"鶴\",\"rays\":[1,1,1,1,1],\"leaps\":[]},{\"key\":\"sparrow\",\"name\":\"Sparrow Pawn\",\"seal\":\"雀\",\"rays\":[1,0,0,0,0],\"promoted\":{\"name\":\"Golden Bird\",\"seal\":\"金\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"oxcart\",\"name\":\"Oxcart\",\"seal\":\"車\",\"rays\":[10,0,0,0,0],\"promoted\":{\"name\":\"Plodding Ox\",\"seal\":\"牛\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"dog\",\"name\":\"Blind Dog\",\"seal\":\"犬\",\"rays\":[0,1,1,0,1],\"promoted\":{\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"crow\",\"name\":\"Strutting Crow\",\"seal\":\"烏\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"goose\",\"name\":\"Flying Goose\",\"seal\":\"雁\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"wolf\",\"name\":\"Violent Wolf\",\"seal\":\"狼\",\"rays\":[1,1,1,0,1],\"promoted\":{\"name\":\"Bear’s Eyes\",\"seal\":\"熊\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"stag\",\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"promoted\":{\"name\":\"Roaming Boar\",\"seal\":\"猪\",\"rays\":[1,1,1,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"cock\",\"name\":\"Flying Cock\",\"seal\":\"鶏\",\"rays\":[0,1,1,0,0],\"promoted\":{\"name\":\"Raiding Falcon\",\"seal\":\"延\",\"rays\":[10,1,1,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"owl\",\"name\":\"Swooping Owl\",\"seal\":\"鴟\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"monkey\",\"name\":\"Climbing Monkey\",\"seal\":\"猿\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Violent Stag\",\"seal\":\"鹿\",\"rays\":[1,1,0,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"horse\",\"name\":\"Liberated Horse\",\"seal\":\"馬\",\"rays\":[10,0,0,0,2],\"promoted\":{\"name\":\"Heavenly Horse\",\"seal\":\"天\",\"rays\":[0,0,0,0,0],\"leaps\":[[-2,-1],[-2,1],[2,-1],[2,1]]},\"leaps\":[]},{\"key\":\"falcon\",\"name\":\"Flying Falcon\",\"seal\":\"鷹\",\"rays\":[1,10,0,10,0],\"promoted\":{\"name\":\"Tenacious Falcon\",\"seal\":\"執\",\"rays\":[10,10,1,10,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"swallow\",\"name\":\"Swallow’s Wings\",\"seal\":\"羽\",\"rays\":[1,0,10,0,1],\"promoted\":{\"name\":\"Gliding Swallow\",\"seal\":\"燕\",\"rays\":[10,0,10,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"eagle\",\"name\":\"Cloud Eagle\",\"seal\":\"鷲\",\"rays\":[10,3,1,1,10],\"leaps\":[]},{\"key\":\"fox\",\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"promoted\":null,\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},{\"key\":\"rabbit\",\"name\":\"Running Rabbit\",\"seal\":\"兎\",\"rays\":[10,1,0,1,1],\"promoted\":{\"name\":\"Treacherous Fox\",\"seal\":\"狐\",\"rays\":[1,1,0,1,1],\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},\"leaps\":[]}];\nconst WORDS = {\"black\":\"Black\",\"board_piece\":\"{side} {piece} at {square}\",\"capture_at\":\"Capture at {square}\",\"check\":\"{side} is in check\",\"choose_promotion\":\"Promote to {piece}?\",\"choose_square\":\"{piece} · choose a marked square\",\"clear\":\"Clear selection\",\"draw\":\"Draw\",\"hint\":\"Choose a marked piece to move or drop.\",\"keep\":\"Keep original form\",\"move_at\":\"Move to {square}\",\"next\":\"{side} to move\",\"opponent_empty\":\"Opponent’s reserve is empty\",\"piece_1\":\"Crane King\",\"piece_10\":\"Swooping Owl\",\"piece_10_promoted\":\"Cloud Eagle\",\"piece_11\":\"Climbing Monkey\",\"piece_11_promoted\":\"Violent Stag\",\"piece_12\":\"Liberated Horse\",\"piece_12_promoted\":\"Heavenly Horse\",\"piece_13\":\"Flying Falcon\",\"piece_13_promoted\":\"Tenacious Falcon\",\"piece_14\":\"Swallow’s Wings\",\"piece_14_promoted\":\"Gliding Swallow\",\"piece_15\":\"Cloud Eagle\",\"piece_16\":\"Treacherous Fox\",\"piece_17\":\"Running Rabbit\",\"piece_17_promoted\":\"Treacherous Fox\",\"piece_2\":\"Sparrow Pawn\",\"piece_2_promoted\":\"Golden Bird\",\"piece_3\":\"Oxcart\",\"piece_3_promoted\":\"Plodding Ox\",\"piece_4\":\"Blind Dog\",\"piece_4_promoted\":\"Violent Wolf\",\"piece_5\":\"Strutting Crow\",\"piece_5_promoted\":\"Flying Falcon\",\"piece_6\":\"Flying Goose\",\"piece_6_promoted\":\"Swallow’s Wings\",\"piece_7\":\"Violent Wolf\",\"piece_7_promoted\":\"Bear’s Eyes\",\"piece_8\":\"Violent Stag\",\"piece_8_promoted\":\"Roaming Boar\",\"piece_9\":\"Flying Cock\",\"piece_9_promoted\":\"Raiding Falcon\",\"promote\":\"Promote\",\"replay\":\"Match replay\",\"reserve_empty\":\"Your reserve is empty\",\"select_piece\":\"Select {side} {piece} at {square}\",\"server_checkmate\":\"Checkmate\",\"server_fourfold_repetition\":\"Fourfold repetition\",\"server_impasse\":\"Impasse\",\"server_it_is_not_your_turn\":\"it is not your turn\",\"server_no_legal_move\":\"No legal move\",\"server_perpetual_check\":\"Perpetual check\",\"server_that_move_is_not_allowed\":\"that move is not allowed\",\"server_the_game_is_over\":\"the game is over\",\"their_reserve\":\"Opponent’s reserve: {n} × {piece}\",\"white\":\"White\",\"wins\":\"{side} wins\",\"your_reserve\":\"Your reserve: {n} × {piece}\",\"your_turn\":\"Your turn · {side}\",\"choose_drop\":\"{piece} · choose a drop square\",\"wait\":\"Waiting for the next move\",\"ended\":\"Match ended\",\"last_move\":\"Last move · {squares}\",\"last_drop\":\"Last drop · {piece} · {square}\",\"reserve_label\":\"{side} reserve\"};\nconst UNIT = 54, EDGE = 594, TOP = 166, LEFT = 33, SIZE = 11, CELLS = 121, FORMS = PIECES.length - 1;\nconst LETTERS = \"abcdefghijk\";\nconst RESULTS = {\n  \"Checkmate\": \"server_checkmate\", \"No legal move\": \"server_no_legal_move\", \"Impasse\": \"server_impasse\",\n  \"Fourfold repetition\": \"server_fourfold_repetition\", \"Perpetual check\": \"server_perpetual_check\",\n};\nconst nameFor = piece => \"piece_\" + ((Math.abs(piece) - 1) % FORMS + 1) + (Math.abs(piece) > FORMS ? \"_promoted\" : \"\");\nconst coordinate = at => (SIZE - at % SIZE) + LETTERS[Math.floor(at / SIZE)];\n\nconst gameUI = {\n  reduce(message, local) {\n    const m = message.state_changed || message;\n    const view = m.view || {};\n    const words = { ...WORDS, ...m.strings };\n    const t = (key, values = {}) => words[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const me = m.my_player_index ?? m.acting_for_player_index ?? 0;\n    const active = m.status === \"ongoing\" && view.winner === null && !m.replay && m.acting_for_player_index === view.toMove;\n    const side = seat => t(seat === 0 ? \"black\" : \"white\");\n    const tiles = view.board || [];\n    const options = new Map();\n    for (const move of active ? view.moves || [] : []) {\n      const key = move.drop === undefined ? \"piece-\" + move.from : \"reserve-\" + move.drop;\n      if (!options.has(key)) options.set(key, []);\n      options.get(key).push(move);\n    }\n    const sameTurn = active && local?.ply === view.ply && local?.seat === m.acting_for_player_index;\n    let selected = sameTurn && options.has(local.selected) ? local.selected : null;\n    let promotion = selected && sameTurn ? local.promotion : null;\n    let makeMove;\n    const choose = to => {\n      const available = options.get(selected)?.filter(move => move.to === to) || [];\n      if (available.length === 1) makeMove = available[0];\n      if (available.length > 1) promotion = to;\n    };\n    const event = active ? message.event : null;\n    if (event?.type === \"tap\") {\n      const dest = /^to-(\\d+)$/.exec(event.id);\n      if (event.id === \"clear\") { selected = null; promotion = null; }\n      else if (promotion !== null && (event.id === \"promote\" || event.id === \"keep\")) {\n        makeMove = options.get(selected)?.find(move => move.to === promotion && move.promote === (event.id === \"promote\"));\n      } else if (promotion === null && options.has(event.id)) {\n        selected = selected === event.id ? null : event.id;\n      } else if (promotion === null && dest) choose(Number(dest[1]));\n    } else if (event?.type === \"drop\" && selected === (event.piece_id ?? event.id) && promotion === null) {\n      const dest = /^to-(\\d+)$/.exec(event.target_id);\n      if (dest) choose(Number(dest[1]));\n    }\n    if (makeMove) { selected = null; promotion = null; }\n\n    const scene = { pieces: [], labels: [], paths: [], targets: [], controls: [] };\n    const label = (id, text, x, y, nominal, color = \"#f4e8c9\") => {\n      const units = Array.from(text).reduce((total, character) => total + (/\\p{Mark}/u.test(character) ? 0 : /[\\u2e80-\\uffef]/u.test(character) ? 1 : 0.68), 0);\n      scene.labels.push({ id, text, x, y, font_size: Math.min(nominal, (646 - x) / Math.max(1, units)), color });\n    };\n    const divider = (id, y, color, width) =>\n      scene.paths.push({ id, color, width, points: [{ x: LEFT, y }, { x: LEFT + EDGE, y }] });\n    const piece = (id, type, board, position, z, detail = {}) =>\n      scene.pieces.push({ id, type, board, position, z, actions: [], ...detail });\n    const ended = m.status === \"over\" || Number.isInteger(view.winner);\n    const status = ended\n      ? view.winner === -1 ? t(\"draw\")\n        : Number.isInteger(view.winner) ? t(\"wins\", { side: side(view.winner) }) : t(\"ended\")\n      : active ? t(\"your_turn\", { side: side(view.toMove) }) : t(\"next\", { side: side(view.toMove) });\n    label(\"status\", status, LEFT, 5, 38);\n    const dropping = selected?.startsWith(\"reserve-\");\n    const selectedValue = !selected ? 0 : dropping ? Number(selected.slice(8)) : tiles[Number(selected.slice(6))];\n    const detail = ended ? (RESULTS[view.reason] ? t(RESULTS[view.reason]) : \"\")\n      : m.replay ? t(\"replay\")\n      : promotion !== null ? t(\"choose_promotion\", { piece: t(nameFor(Math.abs(selectedValue) + FORMS)) })\n      : selected ? t(dropping ? \"choose_drop\" : \"choose_square\", { piece: t(nameFor(selectedValue)) })\n      : view.check ? t(\"check\", { side: side(view.toMove) })\n      : active ? t(\"hint\") : t(\"wait\");\n    if (detail) label(\"instruction\", detail, LEFT, 48, 28, view.check ? \"#ffd0b4\" : \"#f2e3b6\");\n    const last = view.last;\n    if (last) {\n      const text = last.from === undefined\n        ? t(\"last_drop\", { piece: t(nameFor(last.drop)), square: coordinate(last.to) })\n        : t(\"last_move\", { squares: coordinate(last.from) + \" → \" + coordinate(last.to) + (last.promote ? \" +\" : \"\") });\n      label(\"last_move\", text, LEFT, 81, 25, \"#e0e7c4\");\n    }\n    divider(\"rule-top\", 111, \"#597a67\", 1.4);\n    divider(\"far-zone\", TOP + 3 * UNIT, \"#8d5730\", 3);\n    divider(\"near-zone\", TOP + 8 * UNIT, \"#8d5730\", 3);\n    divider(\"tray-separator\", TOP + EDGE + 27, \"#597a67\", 1.4);\n\n    const selectable = promotion === null && !makeMove;\n    const targets = new Set(selectable ? (options.get(selected) || []).map(move => move.to) : []);\n    const targeted = [...targets].map(to => \"to-\" + to);\n    const visualSquare = square => me === 0 ? square : CELLS - 1 - square;\n    const atSquare = square => ({ cell: String(visualSquare(square)) });\n    const center = square => ({ x: (visualSquare(square) % SIZE + 0.5) * UNIT, y: (Math.floor(visualSquare(square) / SIZE) + 0.5) * UNIT });\n    const asset = (value, owner) => (owner === me ? \"up_\" : \"down_\") + Math.abs(value);\n\n    for (const [at, value] of tiles.entries()) {\n      const pos = atSquare(at), xy = center(at), id = \"piece-\" + at;\n      if (view.last && (view.last.from === at || view.last.to === at)) piece(\"last-\" + at, \"last\", \"board\", pos, 0);\n      if (view.check && view.kings?.[view.toMove] === at) piece(\"warning-\" + at, \"warning\", \"board\", pos, 1);\n      if (selected === id || promotion === at) piece(\"focus-\" + at, \"focus\", \"board\", pos, 2);\n      const ready = selectable && options.has(id);\n      if (value) {\n        const owner = value > 0 ? 0 : 1;\n        const chosen = ready && selected === id;\n        piece(id, \"token\", \"board\", pos, 3, {\n          asset: asset(value, owner), aria_label: t(ready ? \"select_piece\" : \"board_piece\",\n            { side: side(owner), piece: t(nameFor(value)), square: coordinate(at) }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n      }\n      if (ready && selected !== id) piece(\"available-\" + at, \"source\", \"board\", { x: xy.x - 19, y: xy.y - 19 }, 4);\n      if (targets.has(at)) {\n        const capture = Boolean(value);\n        piece(\"marker-\" + at, capture ? \"capture\" : \"destination\", \"board\", pos, 5, capture ? { asset: \"capture\" } : {});\n        scene.targets.push({ id: \"to-\" + at, board: \"board\", position: pos, color: \"#00000000\",\n          hit_area: { x: -27, y: -27, width: UNIT, height: UNIT },\n          aria_label: t(capture ? \"capture_at\" : \"move_at\", { square: coordinate(at) }) });\n      }\n    }\n\n    for (let i = 0; i < SIZE; i++) {\n      label(\"file-\" + i, String(me === 0 ? SIZE - i : i + 1), 54 + i * UNIT, TOP + EDGE + 1, 20, \"#d4e0c7\");\n      label(\"rank-\" + i, LETTERS[me === 0 ? i : SIZE - 1 - i], 11, TOP + 17 + i * UNIT, 20, \"#d4e0c7\");\n    }\n    function rack(seat, own) {\n      const types = (view.hands?.[seat] || []).map((count, type) => ({ count, type })).filter(item => item.count);\n      const board = own ? \"reserve\" : \"opponent\";\n      const trayTop = own ? TOP + EDGE + 31 : 113;\n      if (!types.length) {\n        label(board + \"-empty\", t(own ? \"reserve_empty\" : \"opponent_empty\"), LEFT + 4, trayTop + 8, 25, \"#e0e7c4\");\n        return;\n      }\n      label(board + \"-label\", t(\"reserve_label\", { side: side(seat) }), LEFT + 4, trayTop + 2, 21, \"#e0e7c4\");\n      types.forEach(({ type, count }, index) => {\n        const id = own ? \"reserve-\" + type : \"other-\" + type;\n        const columns = own ? 8 : 16;\n        const at = { x: (index % columns + 0.5) * EDGE / columns, y: own ? 49 + Math.floor(index / columns) * 51 : 37 };\n        const ready = own && selectable && options.has(id);\n        const chosen = ready && selected === id;\n        if (chosen) piece(\"reserve-focus-\" + type, \"reserve_focus\", board, at, 0);\n        piece(id, own ? \"held\" : \"other_held\", board, at, 1, {\n          asset: asset(type, seat), aria_label: t(own ? \"your_reserve\" : \"their_reserve\", { piece: t(nameFor(type)), n: count }),\n          actions: chosen ? [\"tap\", \"move\"] : ready ? [\"tap\"] : [],\n          ...(chosen ? { selected: true, move_targets: targeted } : {}),\n        });\n        if (ready && !chosen) piece(\"reserve-available-\" + type, \"source\", board, { x: at.x - 17, y: at.y - 17 }, 3);\n        if (count > 1) piece(board + \"-count-\" + type, \"badge\", board, { x: at.x + (own ? 17 : 10), y: at.y + 10 }, 4, { text: String(count) });\n      });\n    }\n    rack(1 - me, false);\n    rack(me, true);\n    if (promotion !== null) {\n      scene.controls.push({ id: \"promote\", kind: \"button\", label: t(\"promote\") });\n      scene.controls.push({ id: \"keep\", kind: \"button\", label: t(\"keep\") });\n    }\n    if (selected) scene.controls.push({ id: \"clear\", kind: \"button\", label: t(\"clear\") });\n    const result = { scene, local_state: { ply: view.ply, seat: m.acting_for_player_index ?? null, selected, promotion } };\n    if (makeMove) result.make_move = makeMove;\n    return result;\n  },\n  getLastMoveAnimations(view, scene) {\n    const last = view.last;\n    if (last?.from === undefined) return [];\n    const end = scene.pieces.find(piece => piece.id === \"piece-\" + last.to);\n    if (!end) return [];\n    const flipped = scene.labels.some(label => label.id === \"rank-0\" && label.text === LETTERS[SIZE - 1]);\n    const at = flipped ? CELLS - 1 - last.from : last.from;\n    return [{ piece_id: end.id, duration_ms: 320, path: [{ board: \"board\", position: { cell: String(at) } }, { board: \"board\", position: end.position }] }];\n  },\n};\n\n\n// Derive the viewer’s presentation from the public rules state.\n{\nconst presentPublicState=(()=>{class InvalidMove extends Error{}const PIECES=[null,{\"key\":\"crane\",\"name\":\"Crane King\",\"seal\":\"\\u9DB4\",\"rays\":[1,1,1,1,1],\"leaps\":[]},{\"key\":\"sparrow\",\"name\":\"Sparrow Pawn\",\"seal\":\"\\u96C0\",\"rays\":[1,0,0,0,0],\"promoted\":{\"name\":\"Golden Bird\",\"seal\":\"\\u91D1\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"oxcart\",\"name\":\"Oxcart\",\"seal\":\"\\u8ECA\",\"rays\":[10,0,0,0,0],\"promoted\":{\"name\":\"Plodding Ox\",\"seal\":\"\\u725B\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"dog\",\"name\":\"Blind Dog\",\"seal\":\"\\u72AC\",\"rays\":[0,1,1,0,1],\"promoted\":{\"name\":\"Violent Wolf\",\"seal\":\"\\u72FC\",\"rays\":[1,1,1,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"crow\",\"name\":\"Strutting Crow\",\"seal\":\"\\u70CF\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Flying Falcon\",\"seal\":\"\\u9DF9\",\"rays\":[1,10,0,10,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"goose\",\"name\":\"Flying Goose\",\"seal\":\"\\u96C1\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Swallow\\u2019s Wings\",\"seal\":\"\\u7FBD\",\"rays\":[1,0,10,0,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"wolf\",\"name\":\"Violent Wolf\",\"seal\":\"\\u72FC\",\"rays\":[1,1,1,0,1],\"promoted\":{\"name\":\"Bear\\u2019s Eyes\",\"seal\":\"\\u718A\",\"rays\":[1,1,1,1,1],\"leaps\":[]},\"leaps\":[]},{\"key\":\"stag\",\"name\":\"Violent Stag\",\"seal\":\"\\u9E7F\",\"rays\":[1,1,0,1,0],\"promoted\":{\"name\":\"Roaming Boar\",\"seal\":\"\\u732A\",\"rays\":[1,1,1,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"cock\",\"name\":\"Flying Cock\",\"seal\":\"\\u9D8F\",\"rays\":[0,1,1,0,0],\"promoted\":{\"name\":\"Raiding Falcon\",\"seal\":\"\\u5EF6\",\"rays\":[10,1,1,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"owl\",\"name\":\"Swooping Owl\",\"seal\":\"\\u9D1F\",\"rays\":[1,0,0,1,0],\"promoted\":{\"name\":\"Cloud Eagle\",\"seal\":\"\\u9DF2\",\"rays\":[10,3,1,1,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"monkey\",\"name\":\"Climbing Monkey\",\"seal\":\"\\u733F\",\"rays\":[1,1,0,0,1],\"promoted\":{\"name\":\"Violent Stag\",\"seal\":\"\\u9E7F\",\"rays\":[1,1,0,1,0],\"leaps\":[]},\"leaps\":[]},{\"key\":\"horse\",\"name\":\"Liberated Horse\",\"seal\":\"\\u99AC\",\"rays\":[10,0,0,0,2],\"promoted\":{\"name\":\"Heavenly Horse\",\"seal\":\"\\u5929\",\"rays\":[0,0,0,0,0],\"leaps\":[[-2,-1],[-2,1],[2,-1],[2,1]]},\"leaps\":[]},{\"key\":\"falcon\",\"name\":\"Flying Falcon\",\"seal\":\"\\u9DF9\",\"rays\":[1,10,0,10,0],\"promoted\":{\"name\":\"Tenacious Falcon\",\"seal\":\"\\u57F7\",\"rays\":[10,10,1,10,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"swallow\",\"name\":\"Swallow\\u2019s Wings\",\"seal\":\"\\u7FBD\",\"rays\":[1,0,10,0,1],\"promoted\":{\"name\":\"Gliding Swallow\",\"seal\":\"\\u71D5\",\"rays\":[10,0,10,0,10],\"leaps\":[]},\"leaps\":[]},{\"key\":\"eagle\",\"name\":\"Cloud Eagle\",\"seal\":\"\\u9DF2\",\"rays\":[10,3,1,1,10],\"leaps\":[]},{\"key\":\"fox\",\"name\":\"Treacherous Fox\",\"seal\":\"\\u72D0\",\"rays\":[1,1,0,1,1],\"promoted\":null,\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},{\"key\":\"rabbit\",\"name\":\"Running Rabbit\",\"seal\":\"\\u514E\",\"rays\":[10,1,0,1,1],\"promoted\":{\"name\":\"Treacherous Fox\",\"seal\":\"\\u72D0\",\"rays\":[1,1,0,1,1],\"leaps\":[[-2,-2],[-2,0],[-2,2],[2,-2],[2,0],[2,2]]},\"leaps\":[]}];\"use strict\";const SIZE=11;const CELLS=SIZE*SIZE;const FORMS=PIECES.length-1;const KING=1,PAWN=2,OXCART=3;const DIRECTIONS=[[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1]];const RAY_GROUP=[0,1,2,3,4,3,2,1];const sign=seat=>seat===0?1:-1;const baseOf=value=>(Math.abs(value)-1)%FORMS+1;const modelOf=value=>Math.abs(value)>FORMS?PIECES[baseOf(value)].promoted:PIECES[baseOf(value)];const rowOf=at=>Math.floor(at/SIZE);const fileOf=at=>at%SIZE;const valid=at=>Number.isInteger(at)&&at>=0&&at<CELLS;const zone=(at,seat)=>seat===0?rowOf(at)<=2:rowOf(at)>=8;const lastRank=(at,seat)=>rowOf(at)===(seat===0?0:10);const cannotLive=(type,at,seat)=>(type===PAWN||type===OXCART)&&lastRank(at,seat);const inside=(row,file)=>row>=0&&row<SIZE&&file>=0&&file<SIZE;const LINES=Array.from({length:CELLS},(_,at)=>DIRECTIONS.map(([dr,dc])=>{const cells=[];for(let row=rowOf(at)+dr,file=fileOf(at)+dc;inside(row,file);row+=dr,file+=dc){cells.push(row*SIZE+file)}return cells}));const LEAPS=Array.from({length:CELLS},(_,cell)=>[-2,2].flatMap(dr=>[-2,-1,0,1,2].map(dc=>({dr,dc,row:rowOf(cell)+dr,file:fileOf(cell)+dc})).filter(({row,file})=>inside(row,file)).map(({dr:dr2,dc,row,file})=>({source:row*SIZE+file,dr:-dr2,dc:-dc}))));function makeBoard(){const board=Array(CELLS).fill(0);const line=[3,4,5,6,7,KING,8,9,10,11,12];for(const[file,type]of line.entries())board[110+file]=type;board[100]=13;board[104]=14;board[108]=15;for(let file=0;file<SIZE;file++)board[88+file]=PAWN;board[91]=16;board[95]=17;board[80]=PAWN;board[84]=PAWN;for(let at=77;at<CELLS;at++)board[CELLS-1-at]=-board[at];return board}function threatened(board,target,attacker){const positive=sign(attacker);for(const[direction,line]of LINES[target].entries()){for(let i=0;i<line.length;i++){const value=board[line[i]];if(!value)continue;const ray=RAY_GROUP[(direction+(attacker===0?4:0))%8];if(value*positive>0&&modelOf(value).rays[ray]>i)return true;break}}for(const{source,dr,dc}of LEAPS[target]){const value=board[source];if(value*positive>0&&modelOf(value).leaps.some(([r,c])=>r===dr*positive&&c===dc*positive))return true}return false}function boardTargets(board,from,value){const model=modelOf(value);const seat=value>0?0:1;const targets=[];for(let direction=0;direction<DIRECTIONS.length;direction++){const limit=model.rays[RAY_GROUP[(direction+seat*4)%8]];const line=LINES[from][direction];for(let i=0;i<limit&&i<line.length;i++){const to=line[i],other=board[to];if(other*value<=0&&Math.abs(other)!==KING)targets.push(to);if(other)break}}for(const[dr,dc]of model.leaps){const row=rowOf(from)+dr*sign(seat),file=fileOf(from)+dc*sign(seat);if(!inside(row,file))continue;const to=row*SIZE+file;if(board[to]*value<=0&&Math.abs(board[to])!==KING)targets.push(to)}return targets}function*legalBoardMoves(board,kings,seat,restrictFrom=null){for(let from=restrictFrom??0;from<(restrictFrom===null?CELLS:restrictFrom+1);from++){const value=board[from];if(value*sign(seat)<=0)continue;for(const to of boardTargets(board,from,value)){const taken=board[to];board[from]=0;board[to]=value;const ownKing=Math.abs(value)===KING?to:kings[seat];const safe=!threatened(board,ownKing,1-seat);board[from]=value;board[to]=taken;if(!safe)continue;const type=Math.abs(value);const promote=type<=FORMS&&PIECES[type].promoted&&(zone(from,seat)||zone(to,seat));if(!promote||!cannotLive(type,to,seat))yield{from,to,promote:false};if(promote)yield{from,to,promote:true}}}}function dropLegal(board,kings,seat,type,to,ownPawnFiles){if(board[to]||cannotLive(type,to,seat)||type===PAWN&&ownPawnFiles.has(fileOf(to)))return false;board[to]=sign(seat)*type;const safe=!threatened(board,kings[seat],1-seat);const checksDirectly=type===PAWN&&to-sign(seat)*SIZE===kings[1-seat];const pawnMate=safe&&checksDirectly&&legalBoardMoves(board,kings,1-seat).next().done;board[to]=0;return safe&&!pawnMate}function*legalDrops(state,board,typeFilter=null){const seat=state.seat,hand=state.hands[seat];const pawnFiles=new Set;if(hand[PAWN])for(let to=0;to<CELLS;to++){if(board[to]===PAWN*sign(seat))pawnFiles.add(fileOf(to))}for(let type=typeFilter??2;type<(typeFilter===null?FORMS+1:typeFilter+1);type++){if(!hand[type])continue;for(let to=0;to<CELLS;to++){if(dropLegal(board,state.kings,seat,type,to,pawnFiles))yield{drop:type,to}}}}function*eachMove(state){const board=state.board.slice();yield*legalBoardMoves(board,state.kings,state.seat);yield*legalDrops(state,board)}function keyFor(board,hands,seat){let first=2166136261,second=2654435769;const add=number=>{first=Math.imul(first^number,16777619);second=Math.imul(second^number*91+first,2654435761)};for(const value of board)add(value+36);for(const hand of hands)for(const value of hand)add(value);add(seat);return(first>>>0)+\".\"+(second>>>0)}function start(){const board=makeBoard();const hands=[Array(FORMS+1).fill(0),Array(FORMS+1).fill(0)];return{board,hands,kings:[115,5],seat:0,winner:null,reason:null,ply:0,checks:\"\",repetitions:{[keyFor(board,hands,0)]:[0]},last:null}}function movedMatch(state,last){const seat=state.seat,board=state.board.slice(),hands=state.hands.map(hand=>hand.slice());const kings=state.kings.slice();if(last.drop!==void 0){board[last.to]=sign(seat)*last.drop;hands[seat][last.drop]--}else{const value=board[last.from],taken=board[last.to];if(taken)hands[seat][baseOf(taken)]++;board[last.from]=0;board[last.to]=last.promote?value+sign(seat)*FORMS:value;if(Math.abs(value)===KING)kings[seat]=last.to}const next=1-seat;const check=threatened(board,kings[next],seat);const checks=state.checks+(seat===0?check?\"A\":\"a\":check?\"B\":\"b\");const ply=state.ply+1;const key=keyFor(board,hands,next);const occurs=[...state.repetitions[key]||[],ply];const repetitions={...state.repetitions,[key]:occurs};const result={...state,board,hands,kings,ply,checks,repetitions,seat:next,last};if(eachMove(result).next().done){result.winner=seat;result.reason=check?\"Checkmate\":\"No legal move\"}else if(zone(kings[0],0)&&zone(kings[1],1)&&!check&&!threatened(board,kings[seat],next)){result.winner=-1;result.reason=\"Impasse\"}else if(occurs.length===4){const segment=checks.slice(occurs[0]);const blackChecks=segment.includes(\"A\")&&!segment.includes(\"a\");const whiteChecks=segment.includes(\"B\")&&!segment.includes(\"b\");result.winner=blackChecks===whiteChecks?-1:blackChecks?1:0;result.reason=result.winner===-1?\"Fourfold repetition\":\"Perpetual check\"}return result}function sameMove(a,b){return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(key=>a[key]===b[key])}function scoreResult(state,ctx){if(state.winner===null)return{state,turn:[ctx.players[state.seat].id]};const humans=ctx.players.map((player,seat)=>({...player,seat})).filter(player=>player.kind===\"human\"&&player.active!==false);const winningHuman=humans.find(player=>player.seat===state.winner);const payout={};humans.forEach(({id},i)=>{payout[id]=winningHuman?id===winningHuman.id?ctx.pot:0:Math.floor(ctx.pot/humans.length)+Number(i<ctx.pot%humans.length)});const outcome=state.winner===-1?{kind:\"draw\"}:{kind:\"win\",winner_ids:[ctx.players[state.winner].id]};return{state,turn:null,payouts:payout,outcome}}const VALUE=[0,800,12,37,20,19,19,21,21,20,20,19,41,45,44,63,50,53];function bot(state,ctx){const seat=state.seat,start2=state.board;const enemy=state.kings[1-seat];const distance=to=>Math.max(Math.abs(rowOf(to)-rowOf(enemy)),Math.abs(fileOf(to)-fileOf(enemy)));const candidates=[];for(const move of eachMove(state)){const capture=start2[move.to];const own=move.drop?move.drop*sign(seat):start2[move.from];const rankGain=move.drop?(seat===0?10-rowOf(move.to):rowOf(move.to))/2:sign(seat)*(rowOf(move.from)-rowOf(move.to));const dropPressure=move.drop?(5-distance(move.to))*3-5:0;const pressure=13-distance(move.to)*1.6;const exposedKing=Math.abs(own)===KING&&!zone(move.to,seat)&&distance(move.to)<4?-14:0;const score=(capture?VALUE[baseOf(capture)]*2+(Math.abs(capture)>FORMS?24:0):0)+(move.promote?22:0)+rankGain*5+pressure+dropPressure+exposedKing+ctx.random()*12;if(candidates.length<14||candidates[13].score<score){candidates.push({move,score,own});candidates.sort((a,b)=>b.score-a.score);if(candidates.length>14)candidates.pop()}}let best=null,max=-Infinity;for(const{move,score,own}of candidates){const scratch=start2.slice();if(move.from!==void 0)scratch[move.from]=0;scratch[move.to]=move.promote?own+sign(seat)*FORMS:own;let total=score;if(threatened(scratch,enemy,seat))total+=25;if(threatened(scratch,move.to,1-seat))total-=VALUE[baseOf(own)]*1.15;if(total>max){best=move;max=total}}return best}const game={viewFor(state,playerId,ctx){const active=state.winner===null&&ctx.players[state.seat].id===playerId;return{board:state.board,hands:state.hands,kings:state.kings,toMove:state.seat,winner:state.winner,reason:state.reason,check:state.winner===null&&threatened(state.board,state.kings[state.seat],1-state.seat),last:state.last,ply:state.ply,moves:active?[...eachMove(state)]:[]}}};return(state,viewer,ctx)=>game.viewFor(state,viewer,ctx)})();gameUI.presentView=presentPublicState;const reduce=gameUI.reduce;const animations=gameUI.getLastMoveAnimations;let rawState;let presentedState;if(animations)gameUI.getLastMoveAnimations=function(view,scene){return animations.call(this,view===rawState?presentedState:view,scene)};gameUI.reduce=function(input,local){const message=input.type===\"ui_event\"?input.state_changed:input;const state=message?.view??message?.state;if(state==null)return reduce.call(this,input,local);const players=(message.players||[]).map(player=>({id:player.player_id??player.id,display_name:player.name??player.display_name??\"\",picture_url:player.picture_url??\"\",kind:player.kind,active:player.active!==false}));const viewer=players[message.my_player_index]?.id??null;const project=(position,moveCount)=>position==null?position:presentPublicState(position,viewer,{players,move_count:moveCount??0,pot:message.token_pot??0});const view=project(state,message.move_count);rawState=state;presentedState=view;const displayed={...message,state:view,view};if(message.presentation_history)displayed.presentation_history=message.presentation_history.map(frame=>({...frame,view:project(frame.view,frame.move_count)}));if(input.type===\"ui_event\")return reduce.call(this,{...input,state_changed:displayed},local);return reduce.call(this,displayed,local)};\n}\n"
   },
   "translations": {
     "es": {
@@ -1314,9 +1314,9 @@
         "reason",
         "last",
         "ply",
-        "toMove",
-        "check",
-        "moves"
+        "seat",
+        "checks",
+        "repetitions"
       ],
       "properties": {
         "board": {
@@ -1431,66 +1431,29 @@
           "type": "integer",
           "minimum": 0
         },
-        "toMove": {
+        "seat": {
           "type": "integer",
           "minimum": 0,
           "maximum": 1
         },
-        "check": {
-          "type": "boolean"
+        "checks": {
+          "type": "string",
+          "pattern": "^[aAbB]*$"
         },
-        "moves": {
-          "type": "array",
-          "items": {
-            "oneOf": [
-              {
-                "type": "object",
-                "required": [
-                  "from",
-                  "to",
-                  "promote"
-                ],
-                "properties": {
-                  "from": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 120
-                  },
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 120
-                  },
-                  "promote": {
-                    "type": "boolean"
-                  }
-                },
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "required": [
-                  "drop",
-                  "to"
-                ],
-                "properties": {
-                  "drop": {
-                    "type": "integer",
-                    "minimum": 2,
-                    "maximum": 17
-                  },
-                  "to": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 120
-                  }
-                },
-                "additionalProperties": false
-              }
-            ]
+        "repetitions": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+\\.[0-9]+$"
           },
-          "minItems": 0,
-          "maxItems": 2178
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 1,
+            "maxItems": 4
+          }
         }
       },
       "additionalProperties": false
@@ -2120,269 +2083,17 @@
             115,
             5
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": [
-            {
-              "from": 80,
-              "to": 69,
-              "promote": false
-            },
-            {
-              "from": 84,
-              "to": 73,
-              "promote": false
-            },
-            {
-              "from": 88,
-              "to": 77,
-              "promote": false
-            },
-            {
-              "from": 89,
-              "to": 78,
-              "promote": false
-            },
-            {
-              "from": 90,
-              "to": 79,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 81,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 103,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 102,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 101,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 79,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 67,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 69,
-              "promote": false
-            },
-            {
-              "from": 91,
-              "to": 71,
-              "promote": false
-            },
-            {
-              "from": 92,
-              "to": 81,
-              "promote": false
-            },
-            {
-              "from": 93,
-              "to": 82,
-              "promote": false
-            },
-            {
-              "from": 94,
-              "to": 83,
-              "promote": false
-            },
-            {
-              "from": 95,
-              "to": 85,
-              "promote": false
-            },
-            {
-              "from": 95,
-              "to": 107,
-              "promote": false
-            },
-            {
-              "from": 95,
-              "to": 106,
-              "promote": false
-            },
-            {
-              "from": 95,
-              "to": 105,
-              "promote": false
-            },
-            {
-              "from": 95,
-              "to": 83,
-              "promote": false
-            },
-            {
-              "from": 96,
-              "to": 85,
-              "promote": false
-            },
-            {
-              "from": 97,
-              "to": 86,
-              "promote": false
-            },
-            {
-              "from": 98,
-              "to": 87,
-              "promote": false
-            },
-            {
-              "from": 104,
-              "to": 105,
-              "promote": false
-            },
-            {
-              "from": 104,
-              "to": 106,
-              "promote": false
-            },
-            {
-              "from": 104,
-              "to": 107,
-              "promote": false
-            },
-            {
-              "from": 104,
-              "to": 103,
-              "promote": false
-            },
-            {
-              "from": 104,
-              "to": 102,
-              "promote": false
-            },
-            {
-              "from": 104,
-              "to": 101,
-              "promote": false
-            },
-            {
-              "from": 108,
-              "to": 109,
-              "promote": false
-            },
-            {
-              "from": 108,
-              "to": 107,
-              "promote": false
-            },
-            {
-              "from": 110,
-              "to": 99,
-              "promote": false
-            },
-            {
-              "from": 111,
-              "to": 101,
-              "promote": false
-            },
-            {
-              "from": 111,
-              "to": 99,
-              "promote": false
-            },
-            {
-              "from": 112,
-              "to": 101,
-              "promote": false
-            },
-            {
-              "from": 113,
-              "to": 102,
-              "promote": false
-            },
-            {
-              "from": 113,
-              "to": 103,
-              "promote": false
-            },
-            {
-              "from": 113,
-              "to": 101,
-              "promote": false
-            },
-            {
-              "from": 114,
-              "to": 103,
-              "promote": false
-            },
-            {
-              "from": 114,
-              "to": 102,
-              "promote": false
-            },
-            {
-              "from": 115,
-              "to": 105,
-              "promote": false
-            },
-            {
-              "from": 115,
-              "to": 103,
-              "promote": false
-            },
-            {
-              "from": 116,
-              "to": 105,
-              "promote": false
-            },
-            {
-              "from": 116,
-              "to": 106,
-              "promote": false
-            },
-            {
-              "from": 117,
-              "to": 107,
-              "promote": false
-            },
-            {
-              "from": 117,
-              "to": 105,
-              "promote": false
-            },
-            {
-              "from": 118,
-              "to": 107,
-              "promote": false
-            },
-            {
-              "from": 119,
-              "to": 109,
-              "promote": false
-            },
-            {
-              "from": 119,
-              "to": 107,
-              "promote": false
-            },
-            {
-              "from": 120,
-              "to": 109,
-              "promote": false
-            }
-          ]
+          "checks": "",
+          "repetitions": {
+            "3800522079.1239547255": [
+              0
+            ]
+          },
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -2554,13 +2265,17 @@
             115,
             5
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": []
+          "checks": "",
+          "repetitions": {
+            "3800522079.1239547255": [
+              0
+            ]
+          },
+          "last": null
         },
         "expected_view_of_mover": {
           "board": [
@@ -2732,17 +2447,24 @@
             115,
             5
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": null,
           "reason": null,
-          "check": false,
+          "ply": 1,
+          "checks": "a",
+          "repetitions": {
+            "3800522079.1239547255": [
+              0
+            ],
+            "553947928.3913171861": [
+              1
+            ]
+          },
           "last": {
             "from": 80,
             "to": 69,
             "promote": false
-          },
-          "ply": 1,
-          "moves": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -2914,273 +2636,24 @@
             115,
             5
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": null,
           "reason": null,
-          "check": false,
+          "ply": 1,
+          "checks": "a",
+          "repetitions": {
+            "3800522079.1239547255": [
+              0
+            ],
+            "553947928.3913171861": [
+              1
+            ]
+          },
           "last": {
             "from": 80,
             "to": 69,
             "promote": false
-          },
-          "ply": 1,
-          "moves": [
-            {
-              "from": 0,
-              "to": 11,
-              "promote": false
-            },
-            {
-              "from": 1,
-              "to": 13,
-              "promote": false
-            },
-            {
-              "from": 1,
-              "to": 11,
-              "promote": false
-            },
-            {
-              "from": 2,
-              "to": 13,
-              "promote": false
-            },
-            {
-              "from": 3,
-              "to": 15,
-              "promote": false
-            },
-            {
-              "from": 3,
-              "to": 13,
-              "promote": false
-            },
-            {
-              "from": 4,
-              "to": 15,
-              "promote": false
-            },
-            {
-              "from": 4,
-              "to": 14,
-              "promote": false
-            },
-            {
-              "from": 5,
-              "to": 17,
-              "promote": false
-            },
-            {
-              "from": 5,
-              "to": 15,
-              "promote": false
-            },
-            {
-              "from": 6,
-              "to": 18,
-              "promote": false
-            },
-            {
-              "from": 6,
-              "to": 17,
-              "promote": false
-            },
-            {
-              "from": 7,
-              "to": 19,
-              "promote": false
-            },
-            {
-              "from": 7,
-              "to": 18,
-              "promote": false
-            },
-            {
-              "from": 7,
-              "to": 17,
-              "promote": false
-            },
-            {
-              "from": 8,
-              "to": 19,
-              "promote": false
-            },
-            {
-              "from": 9,
-              "to": 21,
-              "promote": false
-            },
-            {
-              "from": 9,
-              "to": 19,
-              "promote": false
-            },
-            {
-              "from": 10,
-              "to": 21,
-              "promote": false
-            },
-            {
-              "from": 12,
-              "to": 13,
-              "promote": false
-            },
-            {
-              "from": 12,
-              "to": 11,
-              "promote": false
-            },
-            {
-              "from": 16,
-              "to": 17,
-              "promote": false
-            },
-            {
-              "from": 16,
-              "to": 18,
-              "promote": false
-            },
-            {
-              "from": 16,
-              "to": 19,
-              "promote": false
-            },
-            {
-              "from": 16,
-              "to": 15,
-              "promote": false
-            },
-            {
-              "from": 16,
-              "to": 14,
-              "promote": false
-            },
-            {
-              "from": 16,
-              "to": 13,
-              "promote": false
-            },
-            {
-              "from": 22,
-              "to": 33,
-              "promote": false
-            },
-            {
-              "from": 23,
-              "to": 34,
-              "promote": false
-            },
-            {
-              "from": 24,
-              "to": 35,
-              "promote": false
-            },
-            {
-              "from": 25,
-              "to": 14,
-              "promote": false
-            },
-            {
-              "from": 25,
-              "to": 15,
-              "promote": false
-            },
-            {
-              "from": 25,
-              "to": 37,
-              "promote": false
-            },
-            {
-              "from": 25,
-              "to": 35,
-              "promote": false
-            },
-            {
-              "from": 25,
-              "to": 13,
-              "promote": false
-            },
-            {
-              "from": 26,
-              "to": 37,
-              "promote": false
-            },
-            {
-              "from": 27,
-              "to": 38,
-              "promote": false
-            },
-            {
-              "from": 28,
-              "to": 39,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 18,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 19,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 41,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 39,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 17,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 53,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 51,
-              "promote": false
-            },
-            {
-              "from": 29,
-              "to": 49,
-              "promote": false
-            },
-            {
-              "from": 30,
-              "to": 41,
-              "promote": false
-            },
-            {
-              "from": 31,
-              "to": 42,
-              "promote": false
-            },
-            {
-              "from": 32,
-              "to": 43,
-              "promote": false
-            },
-            {
-              "from": 36,
-              "to": 47,
-              "promote": false
-            },
-            {
-              "from": 40,
-              "to": 51,
-              "promote": false
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -3777,39 +3250,17 @@
             120,
             10
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": [
-            {
-              "from": 37,
-              "to": 26,
-              "promote": false
-            },
-            {
-              "from": 37,
-              "to": 26,
-              "promote": true
-            },
-            {
-              "from": 120,
-              "to": 109,
-              "promote": false
-            },
-            {
-              "from": 120,
-              "to": 119,
-              "promote": false
-            },
-            {
-              "from": 120,
-              "to": 108,
-              "promote": false
-            }
-          ]
+          "checks": "",
+          "repetitions": {
+            "624512824.2474827662": [
+              0
+            ]
+          },
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -3981,13 +3432,17 @@
             120,
             10
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": []
+          "checks": "",
+          "repetitions": {
+            "624512824.2474827662": [
+              0
+            ]
+          },
+          "last": null
         },
         "expected_view_of_mover": {
           "board": [
@@ -4159,17 +3614,24 @@
             120,
             10
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": null,
           "reason": null,
-          "check": false,
+          "ply": 1,
+          "checks": "a",
+          "repetitions": {
+            "624512824.2474827662": [
+              0
+            ],
+            "2091776988.2885758752": [
+              1
+            ]
+          },
           "last": {
             "from": 37,
             "to": 26,
             "promote": true
-          },
-          "ply": 1,
-          "moves": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -4341,17 +3803,24 @@
             120,
             10
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": null,
           "reason": null,
-          "check": false,
+          "ply": 1,
+          "checks": "a",
+          "repetitions": {
+            "624512824.2474827662": [
+              0
+            ],
+            "2091776988.2885758752": [
+              1
+            ]
+          },
           "last": {
             "from": 37,
             "to": 26,
             "promote": true
-          },
-          "ply": 1,
-          "moves": []
+          }
         },
         "images": [
           {
@@ -4946,465 +4415,17 @@
             120,
             10
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": [
-            {
-              "from": 120,
-              "to": 109,
-              "promote": false
-            },
-            {
-              "from": 120,
-              "to": 119,
-              "promote": false
-            },
-            {
-              "from": 120,
-              "to": 108,
-              "promote": false
-            },
-            {
-              "drop": 3,
-              "to": 11
-            },
-            {
-              "drop": 3,
-              "to": 12
-            },
-            {
-              "drop": 3,
-              "to": 13
-            },
-            {
-              "drop": 3,
-              "to": 14
-            },
-            {
-              "drop": 3,
-              "to": 15
-            },
-            {
-              "drop": 3,
-              "to": 16
-            },
-            {
-              "drop": 3,
-              "to": 17
-            },
-            {
-              "drop": 3,
-              "to": 18
-            },
-            {
-              "drop": 3,
-              "to": 19
-            },
-            {
-              "drop": 3,
-              "to": 20
-            },
-            {
-              "drop": 3,
-              "to": 21
-            },
-            {
-              "drop": 3,
-              "to": 22
-            },
-            {
-              "drop": 3,
-              "to": 23
-            },
-            {
-              "drop": 3,
-              "to": 24
-            },
-            {
-              "drop": 3,
-              "to": 25
-            },
-            {
-              "drop": 3,
-              "to": 26
-            },
-            {
-              "drop": 3,
-              "to": 27
-            },
-            {
-              "drop": 3,
-              "to": 28
-            },
-            {
-              "drop": 3,
-              "to": 29
-            },
-            {
-              "drop": 3,
-              "to": 30
-            },
-            {
-              "drop": 3,
-              "to": 31
-            },
-            {
-              "drop": 3,
-              "to": 32
-            },
-            {
-              "drop": 3,
-              "to": 33
-            },
-            {
-              "drop": 3,
-              "to": 34
-            },
-            {
-              "drop": 3,
-              "to": 35
-            },
-            {
-              "drop": 3,
-              "to": 36
-            },
-            {
-              "drop": 3,
-              "to": 37
-            },
-            {
-              "drop": 3,
-              "to": 38
-            },
-            {
-              "drop": 3,
-              "to": 39
-            },
-            {
-              "drop": 3,
-              "to": 40
-            },
-            {
-              "drop": 3,
-              "to": 41
-            },
-            {
-              "drop": 3,
-              "to": 42
-            },
-            {
-              "drop": 3,
-              "to": 43
-            },
-            {
-              "drop": 3,
-              "to": 44
-            },
-            {
-              "drop": 3,
-              "to": 45
-            },
-            {
-              "drop": 3,
-              "to": 46
-            },
-            {
-              "drop": 3,
-              "to": 47
-            },
-            {
-              "drop": 3,
-              "to": 48
-            },
-            {
-              "drop": 3,
-              "to": 49
-            },
-            {
-              "drop": 3,
-              "to": 50
-            },
-            {
-              "drop": 3,
-              "to": 51
-            },
-            {
-              "drop": 3,
-              "to": 52
-            },
-            {
-              "drop": 3,
-              "to": 53
-            },
-            {
-              "drop": 3,
-              "to": 54
-            },
-            {
-              "drop": 3,
-              "to": 55
-            },
-            {
-              "drop": 3,
-              "to": 56
-            },
-            {
-              "drop": 3,
-              "to": 57
-            },
-            {
-              "drop": 3,
-              "to": 58
-            },
-            {
-              "drop": 3,
-              "to": 59
-            },
-            {
-              "drop": 3,
-              "to": 60
-            },
-            {
-              "drop": 3,
-              "to": 61
-            },
-            {
-              "drop": 3,
-              "to": 62
-            },
-            {
-              "drop": 3,
-              "to": 63
-            },
-            {
-              "drop": 3,
-              "to": 64
-            },
-            {
-              "drop": 3,
-              "to": 65
-            },
-            {
-              "drop": 3,
-              "to": 66
-            },
-            {
-              "drop": 3,
-              "to": 67
-            },
-            {
-              "drop": 3,
-              "to": 68
-            },
-            {
-              "drop": 3,
-              "to": 69
-            },
-            {
-              "drop": 3,
-              "to": 70
-            },
-            {
-              "drop": 3,
-              "to": 71
-            },
-            {
-              "drop": 3,
-              "to": 72
-            },
-            {
-              "drop": 3,
-              "to": 73
-            },
-            {
-              "drop": 3,
-              "to": 74
-            },
-            {
-              "drop": 3,
-              "to": 75
-            },
-            {
-              "drop": 3,
-              "to": 76
-            },
-            {
-              "drop": 3,
-              "to": 77
-            },
-            {
-              "drop": 3,
-              "to": 78
-            },
-            {
-              "drop": 3,
-              "to": 79
-            },
-            {
-              "drop": 3,
-              "to": 80
-            },
-            {
-              "drop": 3,
-              "to": 81
-            },
-            {
-              "drop": 3,
-              "to": 82
-            },
-            {
-              "drop": 3,
-              "to": 83
-            },
-            {
-              "drop": 3,
-              "to": 84
-            },
-            {
-              "drop": 3,
-              "to": 85
-            },
-            {
-              "drop": 3,
-              "to": 86
-            },
-            {
-              "drop": 3,
-              "to": 87
-            },
-            {
-              "drop": 3,
-              "to": 88
-            },
-            {
-              "drop": 3,
-              "to": 89
-            },
-            {
-              "drop": 3,
-              "to": 90
-            },
-            {
-              "drop": 3,
-              "to": 91
-            },
-            {
-              "drop": 3,
-              "to": 92
-            },
-            {
-              "drop": 3,
-              "to": 93
-            },
-            {
-              "drop": 3,
-              "to": 94
-            },
-            {
-              "drop": 3,
-              "to": 95
-            },
-            {
-              "drop": 3,
-              "to": 96
-            },
-            {
-              "drop": 3,
-              "to": 97
-            },
-            {
-              "drop": 3,
-              "to": 98
-            },
-            {
-              "drop": 3,
-              "to": 99
-            },
-            {
-              "drop": 3,
-              "to": 100
-            },
-            {
-              "drop": 3,
-              "to": 101
-            },
-            {
-              "drop": 3,
-              "to": 102
-            },
-            {
-              "drop": 3,
-              "to": 103
-            },
-            {
-              "drop": 3,
-              "to": 104
-            },
-            {
-              "drop": 3,
-              "to": 105
-            },
-            {
-              "drop": 3,
-              "to": 106
-            },
-            {
-              "drop": 3,
-              "to": 107
-            },
-            {
-              "drop": 3,
-              "to": 108
-            },
-            {
-              "drop": 3,
-              "to": 109
-            },
-            {
-              "drop": 3,
-              "to": 110
-            },
-            {
-              "drop": 3,
-              "to": 111
-            },
-            {
-              "drop": 3,
-              "to": 112
-            },
-            {
-              "drop": 3,
-              "to": 113
-            },
-            {
-              "drop": 3,
-              "to": 114
-            },
-            {
-              "drop": 3,
-              "to": 115
-            },
-            {
-              "drop": 3,
-              "to": 116
-            },
-            {
-              "drop": 3,
-              "to": 117
-            },
-            {
-              "drop": 3,
-              "to": 118
-            },
-            {
-              "drop": 3,
-              "to": 119
-            }
-          ]
+          "checks": "",
+          "repetitions": {
+            "1190348278.3286552488": [
+              0
+            ]
+          },
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -5576,13 +4597,17 @@
             120,
             10
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": []
+          "checks": "",
+          "repetitions": {
+            "1190348278.3286552488": [
+              0
+            ]
+          },
+          "last": null
         },
         "expected_view_of_mover": {
           "board": [
@@ -5754,16 +4779,23 @@
             120,
             10
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": null,
           "reason": null,
-          "check": false,
+          "ply": 1,
+          "checks": "a",
+          "repetitions": {
+            "1190348278.3286552488": [
+              0
+            ],
+            "4182167997.1620342579": [
+              1
+            ]
+          },
           "last": {
             "drop": 3,
             "to": 45
-          },
-          "ply": 1,
-          "moves": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -5935,32 +4967,23 @@
             120,
             10
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": null,
           "reason": null,
-          "check": false,
+          "ply": 1,
+          "checks": "a",
+          "repetitions": {
+            "1190348278.3286552488": [
+              0
+            ],
+            "4182167997.1620342579": [
+              1
+            ]
+          },
           "last": {
             "drop": 3,
             "to": 45
-          },
-          "ply": 1,
-          "moves": [
-            {
-              "from": 10,
-              "to": 21,
-              "promote": false
-            },
-            {
-              "from": 10,
-              "to": 20,
-              "promote": false
-            },
-            {
-              "from": 10,
-              "to": 9,
-              "promote": false
-            }
-          ]
+          }
         },
         "images": [
           {
@@ -6553,561 +5576,17 @@
             22,
             0
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": [
-            {
-              "from": 22,
-              "to": 23,
-              "promote": false
-            },
-            {
-              "from": 22,
-              "to": 34,
-              "promote": false
-            },
-            {
-              "from": 22,
-              "to": 33,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 34,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 23,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 12,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 1,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 46,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 47,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 48,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 49,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 50,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 51,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 52,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 53,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 54,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 56,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 67,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 78,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 89,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 100,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 111,
-              "promote": false
-            },
-            {
-              "from": 45,
-              "to": 44,
-              "promote": false
-            },
-            {
-              "drop": 3,
-              "to": 11
-            },
-            {
-              "drop": 3,
-              "to": 12
-            },
-            {
-              "drop": 3,
-              "to": 13
-            },
-            {
-              "drop": 3,
-              "to": 14
-            },
-            {
-              "drop": 3,
-              "to": 15
-            },
-            {
-              "drop": 3,
-              "to": 16
-            },
-            {
-              "drop": 3,
-              "to": 17
-            },
-            {
-              "drop": 3,
-              "to": 18
-            },
-            {
-              "drop": 3,
-              "to": 19
-            },
-            {
-              "drop": 3,
-              "to": 20
-            },
-            {
-              "drop": 3,
-              "to": 21
-            },
-            {
-              "drop": 3,
-              "to": 23
-            },
-            {
-              "drop": 3,
-              "to": 24
-            },
-            {
-              "drop": 3,
-              "to": 25
-            },
-            {
-              "drop": 3,
-              "to": 26
-            },
-            {
-              "drop": 3,
-              "to": 27
-            },
-            {
-              "drop": 3,
-              "to": 28
-            },
-            {
-              "drop": 3,
-              "to": 29
-            },
-            {
-              "drop": 3,
-              "to": 30
-            },
-            {
-              "drop": 3,
-              "to": 31
-            },
-            {
-              "drop": 3,
-              "to": 32
-            },
-            {
-              "drop": 3,
-              "to": 33
-            },
-            {
-              "drop": 3,
-              "to": 34
-            },
-            {
-              "drop": 3,
-              "to": 35
-            },
-            {
-              "drop": 3,
-              "to": 36
-            },
-            {
-              "drop": 3,
-              "to": 37
-            },
-            {
-              "drop": 3,
-              "to": 38
-            },
-            {
-              "drop": 3,
-              "to": 39
-            },
-            {
-              "drop": 3,
-              "to": 40
-            },
-            {
-              "drop": 3,
-              "to": 41
-            },
-            {
-              "drop": 3,
-              "to": 42
-            },
-            {
-              "drop": 3,
-              "to": 43
-            },
-            {
-              "drop": 3,
-              "to": 44
-            },
-            {
-              "drop": 3,
-              "to": 46
-            },
-            {
-              "drop": 3,
-              "to": 47
-            },
-            {
-              "drop": 3,
-              "to": 48
-            },
-            {
-              "drop": 3,
-              "to": 49
-            },
-            {
-              "drop": 3,
-              "to": 50
-            },
-            {
-              "drop": 3,
-              "to": 51
-            },
-            {
-              "drop": 3,
-              "to": 52
-            },
-            {
-              "drop": 3,
-              "to": 53
-            },
-            {
-              "drop": 3,
-              "to": 54
-            },
-            {
-              "drop": 3,
-              "to": 55
-            },
-            {
-              "drop": 3,
-              "to": 56
-            },
-            {
-              "drop": 3,
-              "to": 57
-            },
-            {
-              "drop": 3,
-              "to": 58
-            },
-            {
-              "drop": 3,
-              "to": 59
-            },
-            {
-              "drop": 3,
-              "to": 60
-            },
-            {
-              "drop": 3,
-              "to": 61
-            },
-            {
-              "drop": 3,
-              "to": 62
-            },
-            {
-              "drop": 3,
-              "to": 63
-            },
-            {
-              "drop": 3,
-              "to": 64
-            },
-            {
-              "drop": 3,
-              "to": 65
-            },
-            {
-              "drop": 3,
-              "to": 66
-            },
-            {
-              "drop": 3,
-              "to": 67
-            },
-            {
-              "drop": 3,
-              "to": 68
-            },
-            {
-              "drop": 3,
-              "to": 69
-            },
-            {
-              "drop": 3,
-              "to": 70
-            },
-            {
-              "drop": 3,
-              "to": 71
-            },
-            {
-              "drop": 3,
-              "to": 72
-            },
-            {
-              "drop": 3,
-              "to": 73
-            },
-            {
-              "drop": 3,
-              "to": 74
-            },
-            {
-              "drop": 3,
-              "to": 75
-            },
-            {
-              "drop": 3,
-              "to": 76
-            },
-            {
-              "drop": 3,
-              "to": 77
-            },
-            {
-              "drop": 3,
-              "to": 78
-            },
-            {
-              "drop": 3,
-              "to": 79
-            },
-            {
-              "drop": 3,
-              "to": 80
-            },
-            {
-              "drop": 3,
-              "to": 81
-            },
-            {
-              "drop": 3,
-              "to": 82
-            },
-            {
-              "drop": 3,
-              "to": 83
-            },
-            {
-              "drop": 3,
-              "to": 84
-            },
-            {
-              "drop": 3,
-              "to": 85
-            },
-            {
-              "drop": 3,
-              "to": 86
-            },
-            {
-              "drop": 3,
-              "to": 87
-            },
-            {
-              "drop": 3,
-              "to": 88
-            },
-            {
-              "drop": 3,
-              "to": 89
-            },
-            {
-              "drop": 3,
-              "to": 90
-            },
-            {
-              "drop": 3,
-              "to": 91
-            },
-            {
-              "drop": 3,
-              "to": 92
-            },
-            {
-              "drop": 3,
-              "to": 93
-            },
-            {
-              "drop": 3,
-              "to": 94
-            },
-            {
-              "drop": 3,
-              "to": 95
-            },
-            {
-              "drop": 3,
-              "to": 96
-            },
-            {
-              "drop": 3,
-              "to": 97
-            },
-            {
-              "drop": 3,
-              "to": 98
-            },
-            {
-              "drop": 3,
-              "to": 99
-            },
-            {
-              "drop": 3,
-              "to": 100
-            },
-            {
-              "drop": 3,
-              "to": 101
-            },
-            {
-              "drop": 3,
-              "to": 102
-            },
-            {
-              "drop": 3,
-              "to": 103
-            },
-            {
-              "drop": 3,
-              "to": 104
-            },
-            {
-              "drop": 3,
-              "to": 105
-            },
-            {
-              "drop": 3,
-              "to": 106
-            },
-            {
-              "drop": 3,
-              "to": 107
-            },
-            {
-              "drop": 3,
-              "to": 108
-            },
-            {
-              "drop": 3,
-              "to": 109
-            },
-            {
-              "drop": 3,
-              "to": 110
-            },
-            {
-              "drop": 3,
-              "to": 111
-            },
-            {
-              "drop": 3,
-              "to": 112
-            },
-            {
-              "drop": 3,
-              "to": 113
-            },
-            {
-              "drop": 3,
-              "to": 114
-            },
-            {
-              "drop": 3,
-              "to": 115
-            },
-            {
-              "drop": 3,
-              "to": 116
-            },
-            {
-              "drop": 3,
-              "to": 117
-            },
-            {
-              "drop": 3,
-              "to": 118
-            },
-            {
-              "drop": 3,
-              "to": 119
-            },
-            {
-              "drop": 3,
-              "to": 120
-            }
-          ]
+          "checks": "",
+          "repetitions": {
+            "432217951.3274829670": [
+              0
+            ]
+          },
+          "last": null
         },
         "view_of_other": {
           "board": [
@@ -7279,13 +5758,17 @@
             22,
             0
           ],
-          "toMove": 0,
+          "seat": 0,
           "winner": null,
           "reason": null,
-          "check": false,
-          "last": null,
           "ply": 0,
-          "moves": []
+          "checks": "",
+          "repetitions": {
+            "432217951.3274829670": [
+              0
+            ]
+          },
+          "last": null
         },
         "expected_view_of_mover": {
           "board": [
@@ -7457,16 +5940,23 @@
             22,
             0
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": 0,
           "reason": "Checkmate",
-          "check": false,
+          "ply": 1,
+          "checks": "A",
+          "repetitions": {
+            "432217951.3274829670": [
+              0
+            ],
+            "413554680.3220042397": [
+              1
+            ]
+          },
           "last": {
             "drop": 3,
             "to": 11
-          },
-          "ply": 1,
-          "moves": []
+          }
         },
         "expected_view_of_other": {
           "board": [
@@ -7638,16 +6128,23 @@
             22,
             0
           ],
-          "toMove": 1,
+          "seat": 1,
           "winner": 0,
           "reason": "Checkmate",
-          "check": false,
+          "ply": 1,
+          "checks": "A",
+          "repetitions": {
+            "432217951.3274829670": [
+              0
+            ],
+            "413554680.3220042397": [
+              1
+            ]
+          },
           "last": {
             "drop": 3,
             "to": 11
-          },
-          "ply": 1,
-          "moves": []
+          }
         },
         "expected_payouts": {
           "seat-0": 0,

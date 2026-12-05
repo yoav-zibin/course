@@ -5,6 +5,7 @@ import type {Account, Match} from './types';
 import {isMissingSaveRoute, missingRouteReason, RetryableSyncCompatibilityError} from './sync-compatibility';
 import bundled from './bundled-tictactoe.json';
 import bundledUpdate from './bundled-tictactoe-outcome.json';
+import bundledPublic from './bundled-tictactoe-public.json';
 
 function isTransferredAncestor(remote:Match, snapshot:Match):boolean {
   const saved=remote.single_player_state;
@@ -81,7 +82,7 @@ export async function syncSinglePlayerMatches(api: PortalApi, repository: Accoun
         options.guard();
         if (!(error instanceof ApiError) || error.status >= 500) throw error;
         const bundledVersionUnavailable=error.status===404 && inflight.expected_revision===0
-          && snapshot.game_id===bundled.id && snapshot.game_version===bundledUpdate.version;
+          && snapshot.game_id===bundled.id && [bundledUpdate.version, bundledPublic.version].includes(snapshot.game_version);
         if(isMissingSaveRoute(error)||bundledVersionUnavailable)throw new RetryableSyncCompatibilityError(error);
         let server: Match | undefined;
         if (error.status === 409) try {server = await api.request('GET', `/matches/${encodeURIComponent(id)}`, undefined, account); options.guard();} catch {options.guard();}
