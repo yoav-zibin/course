@@ -12173,3 +12173,25 @@ The final draw leaves its player a turn before scoring by sets and bank totals.
 The table highlights legal cards and theft targets and explains the latest
 play and final result. [Hasbro's rules](https://instructions.hasbro.com/en-us/instruction/monopoly-deal-card-game)
 document the five-card deal, draw-before-play order and three-set objective.
+
+### Conflict of Heroes v2
+
+Export [pinned v1](https://buildplay.fun/games/da40fe81-42a6-4347-8a7e-e75026cbffc3/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export the seven submitted locales as `translations.json` and `game_ui_rules`
+as `ui-instructions.txt`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/conflict_of_heroes.json).
+Use sorted two-space UTF-8 JSON, LF endings, and a final newline.
+Apply [the repair](conflict-of-heroes-v1-player-repair.patch) with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/conflict_of_heroes.json)
+contains the complete candidate. The readable sources are
+[the board reducer](../declarative/conflict_of_heroes_ui.js) and
+[the game adapter](../declarative/conflict_of_heroes_server.js), which follows the
+shared JavaScript engines in the package.
+
+BuildPlay's two-player 4×4 variant uses three units per army, orthogonal
+moves, deterministic strength comparisons, and a 30-action limit. The board
+shows legal units and destinations, the active player, each army's remaining
+strength, the latest exchange, and why the match ended. The
+[Academy Games rulebooks](https://www.academygames.com/pages/conflict-of-heroes-resources)
+describe the publisher's scenario-based hex game.
