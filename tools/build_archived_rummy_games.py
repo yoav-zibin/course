@@ -20,7 +20,7 @@ TEXT = {
 
 def rebuild_samba(package):
     presentation = package["declarative_ui"]
-    text = json.loads((PACKAGES / "samba_text.json").read_text(encoding="utf-8"))
+    text = json.loads((PACKAGES / "locales" / "samba.json").read_text(encoding="utf-8"))
     unused = {"title", "close", "pass", "cards", "pile", "turn"}
     for locale, phrases in text.items():
         strings = presentation["strings"] if locale == "en" else package["translations"][locale]["client_strings"]
