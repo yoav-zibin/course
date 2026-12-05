@@ -10961,6 +10961,28 @@ as `ui.js` with a final LF. Apply [the repair](dobutsu-shogi-v6-opening-slide.pa
 
 The board animates one-square piece transfers, including captures, when successive live states show the same owner moving a piece. Replay remains static.
 
+### Dobutsu Shogi v8
+
+Export [pinned v7](https://buildplay.fun/games/2c52e88d-f9e7-4210-bb35-233c9d08ef64/versions/7)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` with a final LF. Use sorted two-space UTF-8 JSON and
+preserve JavaScript line endings. Apply
+[the repair](dobutsu-shogi-v7-player-repair.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`.
+
+The compact board shows both reserves, whose turn it is, selectable animals,
+legal moves and captures, the last move, and the reason the game ended.
+Captured Hens turn back into Chicks. Terminal moves report wins or draws
+through the match API, including in zero-token games.
+
+BuildPlay uses the 3×4, two-player game with automatic promotion. Its published
+variant restricts Chick drops by file and far rank, awards immediate far-rank
+Try wins, and draws after 120 plies. Nekomado allows unrestricted drops as a
+Chick, requires a safe Try, and uses threefold repetition.
+[Nekomado rules](https://nekomado.com/wp/wp-content/uploads/2023/04/jp.pdf) ·
+[Japan Ladies Professional Shogi Association](https://joshi-shogi.com/5965/).
+
 ### Catan v17
 
 Export [pinned v16](https://buildplay.fun/games/eef4cdd2-ab5a-4e00-a3c9-9e801e7239c9/versions/16)
