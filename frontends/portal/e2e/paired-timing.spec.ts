@@ -16,6 +16,25 @@ test('time the sending indicator and the acknowledged peer move',async({page,req
   await expect(second.getByTestId('game-stage')).toBeVisible();
   const button=page.getByRole('button',{name:'Cell 1',exact:true});
   await expect(button).toBeEnabled();
+  await page.evaluate(id=>{
+   const w=window as any, disk=w.BuildPlayStorage;
+   const get=disk.getItem.bind(disk), put=disk.setItem.bind(disk), fetch=w.fetch.bind(w);
+   let queued=false;w.__turnReads=0;w.__readsAtSend=-1;
+   disk.setItem=async(key:string,value:string)=>{
+     await put(key,value);
+     if(key.startsWith('buildplay.shared.v1.')&&JSON.parse(value).queues?.[id]?.length)queued=true;
+   };
+   disk.getItem=async(key:string)=>{
+     if(queued&&key.startsWith('buildplay.shared.v1.'))w.__turnReads++;
+     return get(key);
+   };
+   w.fetch=(...args:any[])=>{
+     if(String(args[0]).endsWith('/matches/'+id+'/moves')&&args[1]?.method==='POST'){
+       w.__readsAtSend=w.__turnReads;queued=false;
+     }
+     return fetch(...args);
+   };
+  },id);
   let postAt=0,ackAt=0;
   await page.route('**/matches/'+id+'/moves',async route=>{
    if(route.request().method()!=='POST')return route.continue();
@@ -29,5 +48,9 @@ test('time the sending indicator and the acknowledged peer move',async({page,req
   await expect(second.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
   expect(ackAt).toBeGreaterThan(0);
   console.log(JSON.stringify({tapToFeedback:feedback,tapToPost:postAt-start,postToAck:ackAt-postAt,ackToOpponent:Date.now()-ackAt}));
+  const reads=await page.evaluate(()=>(window as any).__readsAtSend);
+  console.log('Account snapshot reads between queued write and POST',reads);
+  expect(reads).toBeGreaterThanOrEqual(1);
+  expect(reads).toBeLessThanOrEqual(2);
  }finally{await peer.close();}
 });
