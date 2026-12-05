@@ -12421,3 +12421,21 @@ move, and reports why the match ended. Repetition counts an en passant
 target only if a legal capture exists. [Green Chess rules](https://greenchess.net/rules.php?v=dunsany) ·
 [Historical account](https://www.dieschwalbe.de/hefte/schwalbe_201_Juni_2003.pdf#page=26) ·
 [FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023)
+
+### Mariage v2
+
+Export [pinned v1](https://buildplay.fun/games/eee27630-a296-42a5-9a75-6b82ce46d697/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, the seven submitted
+locales as `translations.json`, and `game_ui_rules` as `ui-instructions.txt`.
+Use sorted two-space UTF-8 JSON, LF endings and a final newline. Apply
+[the repair](mariage-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+authored reducer with `python3 tools/build_archived_trick_games.py mariage`.
+
+The table shows total points, the current trump upcard, valid plays, trick
+winners and the final result. Select a meld once, then tap a card to lead.
+BuildPlay uses a single 32-card deal for two players, a 101-point target,
+a 40-point trump amour before any marriage, and strict suit and trump
+obligations once the stock runs out. Historical sources record several
+variants and differ in how they score amour and complete a deal.
+[Historical Mariagespiel rules](https://storage.lib.uchicago.edu/pres/2015/pres2015-0997.pdf#page=106)
+· [David Parlett's Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=378)
