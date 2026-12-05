@@ -2290,6 +2290,24 @@ game and retains the previous starter when the cumulative scores are tied.
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Lingo v3
+
+Export [pinned v2](https://buildplay.fun/games/2b153861-650a-4c26-af5c-36d5efcfe27d/versions/2) as
+`server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the rest of `declarative_ui`, and
+`ui_instructions.txt` from `game_ui_rules`. Export `translations.json`
+from `translations` with the generated English bundle omitted. Use sorted
+two-space UTF-8 JSON and one final LF per file. Apply
+[the v3 repair](lingo-v2.patch) with `patch -p1 --fuzz=0`.
+
+Keep BuildPlay's untimed, ten-word adaptation of the 2002–07 Game Show
+Network format. The board shows the current phase, named turn, letter
+feedback, both scores, and the latest ball and card replacement. The Guess
+button previews the exact word it will send. A wild ball now removes the
+numbered ball for the square it marks from the hopper.
+[2002 format coverage](https://www.c21media.net/news/game-show-network-commissions-more-lingo/) ·
+[2002–07 scoring and draw rules](https://www.illustriousgameshowpage.com/lingo.html#RULES)
+
 ### Dordle v3
 
 Export [pinned v2](https://buildplay.fun/games/8a4d1761-2f39-43d9-ae9d-43ef77c0d73a/versions/2)
