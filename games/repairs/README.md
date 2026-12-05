@@ -11335,6 +11335,13 @@ the reason for ending. BuildPlay uses nine fixed piles, automatic treasure, an
 extra card in the next Alchemist hand, and a 30-turn-per-player cap. See
 [Rio Grande Games’ Alchemy rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/Dominion-Alchemy-Rules.pdf).
 
+### Dominion: Alchemy v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/58af0def-640f-45b4-ba1f-a80a8c99d597/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-alchemy-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and both discard reshuffle paths
+use the match random stream.
+
 ### Mini Golf Duels (Declarative) v2
 
 Export [pinned v1](https://buildplay.fun/games/df547d72-4116-4a25-b3ae-44e3b4e44a7d/versions/1)
