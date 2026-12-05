@@ -13734,3 +13734,26 @@ reveals the winner's ten cards, and makes both piles and the current
 turn actionable and visible on a compact table.
 [Fournier's rules](https://www.nhfournier.es/en/como-jugar/remigio/) ·
 [Ludoteka's rules](https://www.ludoteka.com/games/remigio/rules)
+
+### Annan shogi v2
+
+Export [pinned v1](https://buildplay.fun/games/f7fba4e2-5a2b-444d-af93-85de49f40400/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the remaining presentation fields, and
+`translations.json` without synthesized English. Use `game_logic_rules`
+and `game_ui_rules` for `rules.txt` and `ui-instructions.txt`. Take
+`unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/3c7e8133781f486fa85f7579d7d6af070079838c/games/declarative/annan_shogi.json).
+Use sorted two-space UTF-8 JSON with one final LF, and preserve the exported
+JavaScript line endings. Apply [the repair](annan-shogi-v1.patch) with
+`patch -p1 --fuzz=0`. Rebuild the embedded sources with
+`python3 tools/build_archived_shogi_games.py annan_shogi`.
+
+The game advances the rook- and bishop-file pawns at setup, borrows the
+adjacent friendly piece's own movement, allows far-rank drops and optional
+promotion, and applies the same-file pawn restriction only to drops. Pawn
+drops that give immediate mate remain illegal. Fourfold repetition and the
+150-ply limit draw. The board distinguishes both sides, marks legal sources
+and destinations, shows the supporting piece, and reports check, the latest
+move, and the result.
+[Lishogi Annan rules](https://lishogi.org/variant/annanshogi) ·
+[Japan Shogi Association base rules](https://www.shogi.or.jp/match/taikyoku_rules/)

@@ -34,6 +34,57 @@ INSTRUCTIONS = (
 )
 
 
+def build_annan_shogi(package):
+    locales = json.loads((PACKAGES / "locales" / "annan_shogi.json").read_text(encoding="utf-8"))
+    retained = ("title", "server_illegal", "board_wins", "board_draw", "board_finished",
+                "shogi_clear", "shogi_drop", "shogi_to", "shogi_promote", "shogi_plain")
+    for locale, copy in locales.items():
+        old = (package["declarative_ui"]["strings"] if locale == "en"
+               else package["translations"][locale]["client_strings"])
+        strings = {key: old[key] for key in retained} | copy["strings"]
+        if locale == "en":
+            english = strings
+            package["rules"] = copy["rules"]
+            package["ui_instructions"] = copy["instructions"]
+        else:
+            package["translations"][locale].update(
+                client_strings=strings, game_logic_rules=copy["rules"], game_ui_rules=copy["instructions"])
+
+    width, height = 588, 742
+    board_size = 540
+    source = (PACKAGES / "annan_shogi_ui.js").read_text(encoding="utf-8")
+    package["server_code"] = (PACKAGES / "annan_shogi_server.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#22343b", "line_color": "#22343b"},
+            {"id": "board_0", "kind": "grid", "x": 24, "y": 130, "width": board_size, "height": board_size,
+             "rows": 9, "columns": 9, "color": "#e4bf88", "alternate_color": "#cba26e",
+             "line_color": "#795335"},
+        ],
+        "piece_types": {
+            "bottom": dict(piece("rect", 45, "#fff0cb", "#263337"), font_size=27),
+            "top": dict(piece("rect", 45, "#244752", "#e8fbff"), font_size=27),
+            "hand_bottom": dict(piece("rect", 45, "#fff0cb", "#263337"), font_size=20),
+            "hand_top": dict(piece("rect", 45, "#244752", "#e8fbff"), font_size=20),
+            "hand_ready": dict(piece("rect", 45, "#aee9cc", "#173e35"), font_size=20),
+            "hand_selected": dict(piece("rect", 45, "#6fe1ae", "#173e35"), font_size=20),
+            "ready": piece("rect", 53, "#175846"),
+            "recent": piece("rect", 58, "#ffdf78"),
+            "selected": piece("rect", 58, "#137755"),
+            "support": piece("rect", 56, "#5e4592"),
+            "check": piece("rect", 58, "#a12e22"),
+            "capture": piece("rect", 56, "#12664a"),
+            "hint": piece("circle", 24, "#155a43"),
+        },
+        "strings": english,
+        "ui_code": "const WORDS = " + json.dumps(english, ensure_ascii=False) + ";\n\n" + source,
+        "motion": {"move_ms": 230, "turn_pause_ms": 0},
+    }
+
+
 def build_dai_shogi(package):
     server = (PACKAGES / "dai_shogi_server.js").read_text(encoding="utf-8")
     source = (PACKAGES / "dai_shogi_ui.js").read_text(encoding="utf-8")
@@ -165,6 +216,9 @@ def build_microshogi(package):
 
 
 def build(kind, package, source):
+    if kind == "annan_shogi":
+        build_annan_shogi(package)
+        return
     if kind == "microshogi":
         build_microshogi(package)
         return
