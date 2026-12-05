@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Yaniv v2
+
+Export [pinned v1](https://buildplay.fun/games/1724a9f7-cee8-4c00-b1fe-d4326163cd47/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and
+`ui-instructions.txt` from `game_ui_rules`. Take `unit-tests.json` from
+the [v1 authoring package](https://github.com/yoav-zibin/course/blob/178527fe322653939d3eaf6e5e40f764497ce634/games/declarative/yaniv.json).
+Use sorted two-space UTF-8 JSON with LF endings and a final newline. Apply
+[the repair](yaniv-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+bundled reducer with `python3 tools/build_archived_meld_actions.py yaniv`.
+
+The board shows the hand total, ordered discard, legal draw sources, and
+both hands and their scores after a call. The rules expose the last draw's
+public source for feedback. BuildPlay keeps its two-player seven-point
+variant, including the Asaf penalty and the exact 100 and 200 reductions.
+[Pagat](https://www.pagat.com/draw/yaniv.html) ·
+[Bullets Playing Cards](https://bulletscards.com/pages/backpackers-playing-cards-games)
+
 ### Yote v2
 
 Export [pinned v1](https://buildplay.fun/games/f7955bff-d213-4a08-a3a7-ae2b558adda7/versions/1)
