@@ -13955,3 +13955,9 @@ Export `server_code` from [Dominion: Seaside v2](https://buildplay.fun/games/e97
 The [Poch rules edit](poch-v2-sequence.patch) clarifies that anyone holding the next card must play it. The [Jaipur description edit](jaipur-v5-solo.patch) identifies the computer opponent in solo play before a match starts. Both edits apply in place to the existing gameplay versions, Poch v2 and Jaipur v5, in all eight languages.
 
 For these patches, serialize JSON as sorted two-space UTF-8 with unescaped Unicode and a final newline. Export plain text fields as UTF-8 with a final newline.
+
+### Catan: Seafarers v7 dice
+
+Export `server_code` from [pinned v6](https://buildplay.fun/games/2b0eb3d7-d297-4aee-86e2-306fd5b29b2b/versions/6)
+as `server.js` and apply [the dice repair](catan-seafarers-v6-dice.patch) with
+`patch -p1 --fuzz=0`. The match random stream generates each game's roll sequence.
