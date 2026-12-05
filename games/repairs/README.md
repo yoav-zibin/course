@@ -9987,6 +9987,13 @@ available destinations with fit and overflow counts, and displays the last
 draft and the ending scores. The rules return explicit wins and draws,
 including in free matches.
 
+### Azul: Stained Glass of Sintra v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/8ec6ee12-8803-45b7-8a13-e040f7b1e8e4/versions/2)
+as `server.js` and apply [the shuffle repair](sintra-v2-shuffle.patch) with
+`patch -p1 --fuzz=0`. The tile bag uses the match random stream. Tile counts,
+factory setup and round rules stay the same.
+
 ### Hackenbush (Green) v2
 
 Export [pinned v1](https://buildplay.fun/games/feefeb75-ed42-4c50-a253-57875a54d5b2/versions/1)
