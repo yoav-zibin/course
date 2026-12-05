@@ -40,18 +40,17 @@ const gameUI = {
       ? options.find(move => move.from === local.from && move.to === cell) : undefined;
     const destinations = new Set(options.filter(move => move.from === local.from).map(move => move.to));
     const scene = {pieces: [], targets: [], labels: [], paths: [], controls: []};
-    const rtl = state.direction === 'rtl';
     const label = (id, text, x, y, font_size, color = '#fff8eb') => {
       scene.labels.push({id, text, x, y, font_size, color});
     };
     const caption = (id, content, y, size, color) =>
-      label(id, content, rtl ? 417 : 15, y, size, color);
+      label(id, content, 15, y, size, color);
     const piece = (id, type, cell, text) => {
       scene.pieces.push({id, type, board: 'board', position: position(cell), text, actions: []});
     };
     const name = index => {
       const chars = Array.from(state.players?.[index]?.name || '');
-      return chars.length > 18 ? chars.slice(0, 17).join('') + '…' : chars.join('');
+      return chars.length > 14 ? chars.slice(0, 13).join('') + '…' : chars.join('');
     };
     const turn = state.turn_of_player_indices?.[0] ?? view.seat;
     const status = done
@@ -78,8 +77,8 @@ const gameUI = {
     }
 
     for (let index = 0; index < 8; index++) {
-      label('file_' + index, FILES[index], position(index).x + (rtl ? 4 : -4), 487, 15);
-      label('rank_' + index, String(8 - index), rtl ? 12 : 5, position(8 * index).y - 10, 15);
+      label('file_' + index, FILES[index], position(index).x - 4, 487, 15);
+      label('rank_' + index, String(8 - index), 5, position(8 * index).y - 10, 15);
     }
 
     view.board.forEach((side, index) => {
