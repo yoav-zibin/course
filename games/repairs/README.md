@@ -11780,3 +11780,21 @@ The table shows legal disc counts on suit seals, which disc a hukm reply
 requires, and the previous trick's winner alongside an automatic lead.
 [IGNCA's Mughal deck and scoring account](https://ignca.gov.in/ganjifa-traditional-playing-cards-of-india/)
 and [John McLeod's account of the lead and reply sequence](https://groups.google.com/g/rec.games.playing-cards/c/m3h8xA9rLh4).
+
+### Bulls and Cows (Bulgarian) v2
+
+Export [pinned v1](https://buildplay.fun/games/8d7471fa-fd7b-412c-9f81-c03dc6ab8112/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt`. Use sorted two-space UTF-8 JSON and a final LF per file.
+Apply [the repair](bulls-and-cows-bulgarian-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+The packaged reducer prepends the English string table as `SOURCE` to
+[the reducer source](../declarative/bulls_and_cows_bulgarian_ui.js).
+
+The keypad prevents leading zeros and repeated digits. The board identifies
+setup, turns, and the winner, gives both clue definitions, and keeps the codes
+private until a player solves the opponent’s code. BuildPlay ends on the first
+guess with four bulls.
+[Technical University of Gabrovo rules](https://kst.tugab.bg/students/IvayloBelev/BullsAndCows/BullsAndCows.pdf#page=2) ·
+[Netea’s two-player implementation](https://www.future.netea.bg/bulls-and-cows/).
