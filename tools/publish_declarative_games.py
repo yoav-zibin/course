@@ -1065,8 +1065,13 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     raise ValueError(f"no offered UI action emits {move!r}")
 
 
-def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_event=scene_event):
-    """Finish a match through offered JSON UI events and authoritative rules."""
+def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_event=scene_event,
+               stop_after_human_move=False):
+    """Record a game through offered UI events and authoritative rules.
+
+    A computer-play seat check can stop as soon as that seat makes a move.
+    Pass-and-play and multiplayer evidence always plays to completion.
+    """
     count = num_players if num_players is not None else min(body.allowed_player_counts)
     players = [{"id": f"authoring-seat-{i}", "kind": "human" if mode != "against_computers" or i == human_seat else "computer",
                 "display_name": f"Seat {i + 1}", "picture_url": "", "max_loss": 0}
@@ -1079,7 +1084,9 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_even
     public_rules_state = uses_public_rules_state(body.all_state_public, body.server_code)
     local = [None] * count
     for index in range(1000):
-        if result["turn"] is None:
+        if result["turn"] is None or (
+                stop_after_human_move and human_seat is not None and moves
+                and moves[-1]["player_index"] == human_seat):
             return {"players": players, "pot": 0, "match_seed": seed,
                     "states": states, "moves": moves}, observations
         ctx["move_count"] = index

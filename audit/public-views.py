@@ -68,7 +68,7 @@ def generate_sessions(body):
         observation = None
         for attempt in range(6):
             trace, observations = play_trace(body, seed=903 + i + 1009 * attempt, mode=mode,
-                                             human_seat=seat, num_players=count)
+                                             human_seat=seat, num_players=count, stop_after_human_move=seat is not None)
             if seat is None:
                 break
             observation = next((item for item in observations if item['player_index'] == seat), None)

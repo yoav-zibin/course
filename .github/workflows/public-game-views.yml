@@ -49,6 +49,7 @@ jobs:
       - run: npm ci
         if: inputs.mode == 'live'
       - name: Verify selected games
+        timeout-minutes: 32
         run: |
           args=(--shards 12 --shard "$SHARD")
           if [[ -n "$GAME" ]]; then args=(--game "$GAME"); fi
