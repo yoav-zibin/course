@@ -2312,7 +2312,7 @@
         "x": 0,
         "y": 0,
         "width": 390,
-        "height": 538,
+        "height": 580,
         "color": "#322436",
         "line_color": "#322436"
       },
@@ -2320,9 +2320,9 @@
         "id": "lower_panel",
         "kind": "zone",
         "x": 0,
-        "y": 341,
+        "y": 372,
         "width": 390,
-        "height": 197,
+        "height": 208,
         "color": "#473649",
         "line_color": "#473649"
       }
@@ -2388,15 +2388,15 @@
       "vote_locked": "You chose {answer}.",
       "votes_in": "{count} of {total} votes in",
       "round_results": "Round {round} results",
-      "scoring_votes": "{answer} · {count} votes · +1 per voter",
-      "option_votes": "{answer} · {count} votes",
+      "scoring_votes": "{answer} · Votes: {count} · +1 per voter",
+      "option_votes": "{answer} · Votes: {count}",
       "scoring_hint": "Votes stay secret until everyone answers. Picking the most popular option earns 1 point. If the vote is tied, everyone scores."
     },
-    "ui_code": "const WIDTH = 390;\nconst MARGIN = 18;\nconst BODY = WIDTH - 2 * MARGIN;\nconst VOTE_HEIGHT = 58;\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) =>\n      (state.strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (token, name) => String(values[name] ?? token));\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const itemText = item => t(item.k, item.p);\n    const name = seat => {\n      const player = state.players[seat];\n      const letters = Array.from(player?.name || String(seat + 1));\n      return letters.length > 14 ? letters.slice(0, 13).join('') + '…' : letters.join('');\n    };\n    const names = seats => seats.map(name).join(', ');\n    const label = (id, text, x, y, fontSize, color, width = BODY, maxLines = 1) => {\n      const measure = value => Array.from(value).reduce((units, letter) =>\n        units + (/[a-z0-9 .,:;!|]/u.test(letter) ? 0.65 : 1), 0);\n      const lines = [];\n      let line = '';\n      for (const word of text.split(/\\s+/u)) {\n        const next = line ? line + ' ' + word : word;\n        if (line && lines.length < maxLines - 1 && measure(next) * fontSize > width) {\n          lines.push(line);\n          line = word;\n        } else {\n          line = next;\n        }\n      }\n      lines.push(line);\n      lines.forEach((value, index) => scene.labels.push({\n        id: id + '_' + index, text: value,\n        x: state.direction === 'rtl' ? WIDTH - x - width : x,\n        y: y + index * (fontSize + 3),\n        font_size: Math.min(fontSize, width / Math.max(1, measure(value))), color,\n      }));\n    };\n    const accent = '#ffdd9e';\n    const text = '#f8edf5';\n    const muted = '#e1cbdc';\n    const turn = state.turn_of_player_indices || [];\n    const done = view.over || state.status === 'over';\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const turnStatus = state.replay ? t('replay', state.replay)\n      : done ? view.winners.length > 1 ? t('shared_win', {names: names(view.winners)})\n        : view.winners.length === 1 ? t('over_wins', {name: name(view.winners[0])}) : t('over_none')\n      : active ? t('choose_answer') : turn.length ? t('waiting_for', {names: names(turn)}) : t('waiting_platform');\n    label('turn', turnStatus, MARGIN, 13, 20, accent, BODY, 2);\n\n    for (let seat = 0; seat < view.n; seat++) {\n      const key = seat === state.my_player_index ? 'player_you_score' : 'player_score';\n      label('score_' + seat, t(key, {name: name(seat), score: view.scores[seat]}),\n        MARGIN + (seat % 2) * (BODY / 2 + 4), 64 + Math.floor(seat / 2) * 24, 17, text, BODY / 2 - 4);\n    }\n\n    const round = view.panels.find(panel => panel.id === 'round').items;\n    const answers = view.panels.find(panel => panel.id === 'answers')?.items || [];\n    const question = round[1];\n    let recapY = 341;\n    let move;\n    if (!done && question) {\n      label('round', itemText(round[0]), MARGIN, 124, 16, accent);\n      label('question', itemText(question), MARGIN, 148, 21, text, BODY, 2);\n\n      for (const pick of [0, 1]) {\n        const optionKey = question.k.slice(0, -1) + (pick === 0 ? 'a' : 'b');\n        const option = t('vote_option', {letter: pick === 0 ? 'A' : 'B', answer: t(optionKey)});\n        const id = 'vote_' + pick;\n        const position = {x: WIDTH / 2, y: 226 + pick * 66};\n        const choice = active && view.legal.find(entry => entry.move.pick === pick);\n        scene.pieces.push({id: id + '_card', board: 'table', type: id, position, aria_label: option, actions: []});\n        label(id, option, MARGIN + 15, position.y - 21, 19, '#271b2b', BODY - 30, 2);\n        if (choice) {\n          scene.targets.push({id, board: 'table', position, aria_label: option, color: accent,\n            hit_area: {x: -BODY / 2, y: -VOTE_HEIGHT / 2, width: BODY, height: VOTE_HEIGHT}});\n          if (event?.type === 'tap' && event.id === id) move = choice.move;\n        }\n      }\n\n      const ownAnswer = state.my_player_index == null ? null : answers[state.my_player_index * 2 + 1];\n      const votes = answers.filter((item, index) => index % 2 === 1 && item.t !== '…').length;\n      const progress = ownAnswer?.k ? t('vote_locked', {answer: itemText(ownAnswer)})\n        : t('votes_in', {count: votes, total: view.n});\n      label('progress', progress, MARGIN, 323, 16, muted);\n    } else {\n      recapY = 124;\n    }\n\n    const recap = view.panels.find(panel => panel.id === 'recap');\n    if (recap) {\n      const votes = recap.items.filter((item, index) => index % 2 === 1);\n      const prompt = votes[0].k.slice(0, -1);\n      const groups = ['a', 'b'].map(letter => votes.flatMap((vote, seat) => vote.k === prompt + letter ? [seat] : []));\n      const lastRound = done ? round[0].p.r : round[0].p.r - 1;\n      label('recap_round', t('round_results', {round: lastRound}), MARGIN, recapY + 7, 18, accent);\n      label('recap_question', t(prompt + 'q'), MARGIN, recapY + 32, 16, text, BODY, 2);\n      groups.forEach((seats, index) => {\n        const scored = seats.length >= groups[1 - index].length;\n        const option = t(scored ? 'scoring_votes' : 'option_votes', {\n          answer: t(prompt + (index === 0 ? 'a' : 'b')), count: seats.length,\n        });\n        const y = recapY + 80 + index * 55;\n        label('recap_option_' + index, option, MARGIN, y, 17, scored ? accent : text);\n        if (seats.length) label('recap_voters_' + index, names(seats), MARGIN, y + 21, 15, muted, BODY, 2);\n      });\n    } else if (!done) {\n      label('scoring_hint', t('scoring_hint'), MARGIN, recapY + 32, 17, muted, BODY, 3);\n    }\n\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "const WIDTH = 390;\nconst MARGIN = 18;\nconst BODY = WIDTH - 2 * MARGIN;\nconst VOTE_HEIGHT = 58;\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const t = (key, values = {}) =>\n      (state.strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (token, name) => String(values[name] ?? token));\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const itemText = item => t(item.k, item.p);\n    const name = (seat, limit = 14) => {\n      const player = state.players[seat];\n      const letters = Array.from(player?.name || String(seat + 1));\n      return letters.length > limit ? letters.slice(0, limit - 1).join('') + '…' : letters.join('');\n    };\n    const names = seats => seats.map(name).join(', ');\n    const label = (id, text, x, y, fontSize, color, width = BODY, maxLines = 1) => {\n      const measure = value => Array.from(value).reduce((units, letter) =>\n        units + (/[a-z0-9 .,:;!|]/u.test(letter) ? 0.65 : 1), 0);\n      const lines = [];\n      let line = '';\n      for (const word of text.split(/\\s+/u)) {\n        const next = line ? line + ' ' + word : word;\n        if (line && lines.length < maxLines - 1 && measure(next) * fontSize > width) {\n          lines.push(line);\n          line = word;\n        } else {\n          line = next;\n        }\n      }\n      lines.push(line);\n      lines.forEach((value, index) => scene.labels.push({\n        id: id + '_' + index, text: value,\n        x: state.direction === 'rtl' ? WIDTH - x - width : x,\n        y: y + index * (fontSize + 3),\n        font_size: Math.min(fontSize, width / Math.max(1, measure(value))), color,\n      }));\n    };\n    const accent = '#ffdd9e';\n    const text = '#f8edf5';\n    const muted = '#e1cbdc';\n    const turn = state.turn_of_player_indices || [];\n    const done = view.over || state.status === 'over';\n    const active = !done && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const turnStatus = state.replay ? t('replay', state.replay)\n      : done ? view.winners.length > 1 ? t('shared_win', {names: names(view.winners)})\n        : view.winners.length === 1 ? t('over_wins', {name: name(view.winners[0])}) : t('over_none')\n      : active ? t('choose_answer') : turn.length ? t('waiting_for', {names: names(turn)}) : t('waiting_platform');\n    label('turn', turnStatus, MARGIN, 13, 19, accent, BODY, 3);\n\n    for (let seat = 0; seat < view.n; seat++) {\n      const key = seat === state.my_player_index ? 'player_you_score' : 'player_score';\n      label('score_' + seat, t(key, {name: name(seat, 12), score: view.scores[seat]}),\n        MARGIN + (seat % 2) * (BODY / 2 + 4), 78 + Math.floor(seat / 2) * 34, 15, text, BODY / 2 - 4, 2);\n    }\n\n    const round = view.panels.find(panel => panel.id === 'round').items;\n    const answers = view.panels.find(panel => panel.id === 'answers')?.items || [];\n    const question = round[1];\n    let recapY = 372;\n    let move;\n    if (!done && question) {\n      label('round', itemText(round[0]), MARGIN, 153, 16, accent);\n      label('question', itemText(question), MARGIN, 177, 21, text, BODY, 2);\n\n      for (const pick of [0, 1]) {\n        const optionKey = question.k.slice(0, -1) + (pick === 0 ? 'a' : 'b');\n        const option = t('vote_option', {letter: pick === 0 ? 'A' : 'B', answer: t(optionKey)});\n        const id = 'vote_' + pick;\n        const position = {x: WIDTH / 2, y: 252 + pick * 66};\n        const choice = active && view.legal.find(entry => entry.move.pick === pick);\n        scene.pieces.push({id: id + '_card', board: 'table', type: id, position, aria_label: option, actions: []});\n        label(id, option, MARGIN + 15, position.y - 21, 19, '#271b2b', BODY - 30, 2);\n        if (choice) {\n          scene.targets.push({id, board: 'table', position, aria_label: option, color: accent,\n            hit_area: {x: -BODY / 2, y: -VOTE_HEIGHT / 2, width: BODY, height: VOTE_HEIGHT}});\n          if (event?.type === 'tap' && event.id === id) move = choice.move;\n        }\n      }\n\n      const ownAnswer = state.my_player_index == null ? null : answers[state.my_player_index * 2 + 1];\n      const votes = answers.filter((item, index) => index % 2 === 1 && item.t !== '…').length;\n      const progress = ownAnswer?.k ? t('vote_locked', {answer: itemText(ownAnswer)})\n        : t('votes_in', {count: votes, total: view.n});\n      label('progress', progress, MARGIN, 351, 16, muted);\n    } else {\n      recapY = 151;\n    }\n\n    const recap = view.panels.find(panel => panel.id === 'recap');\n    if (recap) {\n      const votes = recap.items.filter((item, index) => index % 2 === 1);\n      const prompt = votes[0].k.slice(0, -1);\n      const groups = ['a', 'b'].map(letter => votes.flatMap((vote, seat) => vote.k === prompt + letter ? [seat] : []));\n      const lastRound = done ? round[0].p.r : round[0].p.r - 1;\n      label('recap_round', t('round_results', {round: lastRound}), MARGIN, recapY + 7, 18, accent);\n      label('recap_question', t(prompt + 'q'), MARGIN, recapY + 28, 16, text, BODY, 2);\n      groups.forEach((seats, index) => {\n        const scored = seats.length >= groups[1 - index].length;\n        const option = t(scored ? 'scoring_votes' : 'option_votes', {\n          answer: t(prompt + (index === 0 ? 'a' : 'b')), count: seats.length,\n        });\n        const y = recapY + 68 + index * 68;\n        label('recap_option_' + index, option, MARGIN, y, 16, scored ? accent : text, BODY, 2);\n        if (seats.length) label('recap_voters_' + index, names(seats), MARGIN, y + 36, 14, muted, BODY, 2);\n      });\n    } else if (!done) {\n      label('scoring_hint', t('scoring_hint'), MARGIN, recapY + 30, 17, muted, BODY, 8);\n    }\n\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n",
     "version": 1,
     "viewport": {
       "width": 390,
-      "height": 538
+      "height": 580
     }
   },
   "translations": {
@@ -2507,8 +2507,8 @@
         "vote_locked": "Deine Wahl: {answer}.",
         "votes_in": "{count} von {total} Stimmen abgegeben",
         "round_results": "Ergebnis der Runde {round}",
-        "scoring_votes": "{answer} · {count} Stimmen · +1 pro Person",
-        "option_votes": "{answer} · {count} Stimmen",
+        "scoring_votes": "{answer} · Stimmen: {count} · +1 pro Person",
+        "option_votes": "{answer} · Stimmen: {count}",
         "scoring_hint": "Die Stimmen bleiben geheim, bis alle geantwortet haben. Die beliebteste Antwort bringt 1 Punkt. Bei Gleichstand punkten alle."
       }
     },
@@ -2563,8 +2563,8 @@
         "vote_locked": "Elegiste {answer}.",
         "votes_in": "{count} de {total} votos emitidos",
         "round_results": "Resultados de la ronda {round}",
-        "scoring_votes": "{answer} · {count} votos · +1 por votante",
-        "option_votes": "{answer} · {count} votos",
+        "scoring_votes": "{answer} · Votos: {count} · +1 por votante",
+        "option_votes": "{answer} · Votos: {count}",
         "scoring_hint": "Los votos son secretos hasta que todos respondan. Elegir la opción más votada da 1 punto. Si hay empate, todos puntúan."
       }
     },
@@ -2619,8 +2619,8 @@
         "vote_locked": "Tu as choisi {answer}.",
         "votes_in": "{count} votes sur {total}",
         "round_results": "Résultats de la manche {round}",
-        "scoring_votes": "{answer} · {count} votes · +1 par votant",
-        "option_votes": "{answer} · {count} votes",
+        "scoring_votes": "{answer} · Votes : {count} · +1 par votant",
+        "option_votes": "{answer} · Votes : {count}",
         "scoring_hint": "Les votes restent secrets jusqu’à ce que tout le monde ait répondu. L’option la plus populaire rapporte 1 point. En cas d’égalité, chacun marque."
       }
     },
@@ -2675,8 +2675,8 @@
         "vote_locked": "आपने {answer} चुना।",
         "votes_in": "{total} में से {count} वोट पड़े",
         "round_results": "राउंड {round} के नतीजे",
-        "scoring_votes": "{answer} · {count} वोट · हर मतदाता को +1",
-        "option_votes": "{answer} · {count} वोट",
+        "scoring_votes": "{answer} · वोट: {count} · हर मतदाता को +1",
+        "option_votes": "{answer} · वोट: {count}",
         "scoring_hint": "जब तक सभी जवाब नहीं देते, वोट गुप्त रहते हैं। सबसे लोकप्रिय विकल्प चुनने पर 1 अंक मिलता है। बराबरी में सभी को अंक मिलता है।"
       }
     },
@@ -2731,8 +2731,8 @@
         "vote_locked": "Você escolheu {answer}.",
         "votes_in": "{count} de {total} votos registrados",
         "round_results": "Resultados da rodada {round}",
-        "scoring_votes": "{answer} · {count} votos · +1 por votante",
-        "option_votes": "{answer} · {count} votos",
+        "scoring_votes": "{answer} · Votos: {count} · +1 por votante",
+        "option_votes": "{answer} · Votos: {count}",
         "scoring_hint": "Os votos são secretos até todos responderem. Escolher a opção mais votada vale 1 ponto. Em caso de empate, todos pontuam."
       }
     },

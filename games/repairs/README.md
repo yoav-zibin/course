@@ -11985,7 +11985,7 @@ as `ui.js`, the rest of `declarative_ui` as `presentation.json`, and
 `translations` excluding synthesized English as `translations.json`.
 Use sorted two-space UTF-8 JSON, LF endings and one final LF per file.
 Apply [the repair](would-you-rather-v2.patch) with `patch -p1 --fuzz=0`.
-The [authoring package](../declarative/would_you_rather.json) contains the complete result.
+The [v3 authoring package](https://github.com/yoav-zibin/course/blob/530e856ca0ca37d92599948e239dc6e7b1310989/games/declarative/would_you_rather.json) contains the complete result.
 
 Both choices stay visible to players and spectators, with tap targets only for
 the current voter. The ballot shows vote progress, keeps choices private until
@@ -11993,6 +11993,18 @@ the reveal and explains point awards beside the named results. The final board
 shows the winner or shared win with final scores and the last round's results.
 The existing six-round, 3–4-player majority-scoring variant follows the
 private voting and majority scoring seen in [Spin Master's published variant](https://www.youtube.com/watch?v=cY8y_CoYSOE).
+
+### Would You Rather v4
+
+Export [pinned v3](https://buildplay.fun/games/9d194cfb-928d-4d05-9327-a8db5fc1bc82/versions/3)
+as `ui.js`, the rest of `declarative_ui` as `presentation.json`, and
+`translations` excluding synthesized English as `translations.json`.
+Use sorted two-space UTF-8 JSON, LF endings and one final LF per file.
+Apply [the repair](would-you-rather-v3.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/would_you_rather.json) contains the complete result.
+
+Long score captions and round tallies wrap, with more room for localized
+instructions and shared-win announcements at phone widths.
 
 ### Chicken Cha Cha Cha v2
 
