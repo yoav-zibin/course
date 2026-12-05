@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Briscan v2
+
+Export [pinned v1](https://buildplay.fun/games/257a6ef6-3158-44a8-87d9-c15af3dcd5c2/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` with a final LF. Use sorted two-space UTF-8 JSON and
+preserve JavaScript line endings. Apply [briscan-v1.patch](briscan-v1.patch)
+with `patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Rebuild the [authoring package](../declarative/briscan.json) with
+`python3 tools/build_archived_trick_games.py briscan`.
+
+The table shows each player's running total with captured card points, the
+current and previous tricks, and the final score. Legal cards and follow
+requirements update when the stock runs out. A suit button stages a marriage
+for the next lead. BuildPlay keeps its two-player, single-deal variant with
+a 32-card pack, marriage declarations, end-of-deal bonuses, and a vole for
+winning all sixteen tricks. The historical game plays to 600 points and
+recognizes additional declarations.
+[Académie des jeux oubliés](https://salondesjeux.fr/briscan.htm) ·
+[David Parlett's Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=379).
+
 ### Cram v2
 
 Export [pinned v1](https://buildplay.fun/games/7a8ebfd1-f278-491b-bd24-03349614f459/versions/1)

@@ -5,7 +5,7 @@ import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
-ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "briscan", "put", "koenigrufen"}
+ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "put", "koenigrufen"}
 STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche"}
 SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
@@ -18,7 +18,7 @@ STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabr
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-AUTHORED_TABLE_GAMES = {"boston", "cucu", "cucumber", "michigan", "one_thousand_one", "reversis", "triomphe", "twenty_nine"}
+AUTHORED_TABLE_GAMES = {"boston", "briscan", "cucu", "cucumber", "michigan", "one_thousand_one", "reversis", "triomphe", "twenty_nine"}
 GAMES = AUTHORED_TABLE_GAMES | CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {

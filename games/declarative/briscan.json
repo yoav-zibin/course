@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Briscan is an 18th-century French ace-ten card game for two players (rules after the French Academy of Games, with the trick-play rules of its parent game Brisque). It uses a 32-card piquet pack: ranks ace, ten, king, queen, jack, 9, 8, 7 in each suit, in that order — the ace is highest and the ten second. Card points: ace 11, ten 10, king 4, queen 3, jack 2; the 9, 8 and 7 are worth nothing, and the pack holds 120 card points in all. This package uses one fixed variant, described here: a single hand is one match (the historical game was a race to 600 points over many hands with a much larger table of melds). Setup: seat 1 deals five cards to each player; the next card is turned up for trump and placed at the bottom of the talon (the remaining 21 cards, face down). If the turned-up card is an ace, ten or court card, the dealer scores 10 points. Play: seat 0 leads the first trick and the winner of each trick leads the next; the highest trump wins a trick, and if no trump is played the highest card of the led suit wins. After each trick the winner draws the top card of the talon and then the loser draws the next; the turned-up card is drawn last, so a hand has 16 tricks. While the talon lasts, the follower may play any card. Once the talon is gone, for the last five tricks, the follower must follow suit if able and must beat the led card if able; a player who cannot follow suit must play a trump if able. Marriages: a player who is about to lead a trick, has already won a trick, and holds the king and queen of a suit may declare that marriage as part of the lead, scoring 20 points, or 40 if it is in trumps; each marriage can be declared once, and the king and queen stay in hand. Only marriages are declared in this variant — the historical sequences, quartets and cartes blanches are not. Other bonuses: if, when the talon runs out, a player's last five cards are all trumps, that player scores 30; winning the last trick scores 10; winning all of the last five tricks scores 20 more; taking more cards than the opponent scores 10. Winning every trick (the vole) wins the hand outright. End: the player with the higher total of card points, marriage points and bonuses wins the hand; an exact tie is a draw. Against the computer, it declares any marriage it can, leads its cheapest plain card, wins tricks cheaply when the led card is worth points or in the last phase, and otherwise sheds its cheapest card.",
-  "ui_instructions": "At the top show the trump suit, the face-up trump card, and how many cards are left in the stock. Show the running score (each player's marriage and bonus points plus the points of the cards they have captured), how many cards each player has captured, and the final score when the hand ends. In the centre show the current trick and the last completed trick with its winner. Below, when the viewer is about to lead and can declare a marriage, show one toggle button per available marriage and a No marriage button; the selected marriage is highlighted and is declared when the viewer plays a card. Show the viewer's hand as large tappable cards, red for hearts and diamonds, black for spades and clubs; only legal cards are enabled — while the stock lasts every card is legal, and in the last five tricks the cards that break the follow, beat or trump rules are disabled. Show each player's declared marriages next to their name. When the hand ends, show who won and, for a draw, that the hand was drawn.",
+  "ui_instructions": "Tap a highlighted card to play it. With a marriage available, tap its suit to select it, then play a card to declare it. Tap the suit again to cancel. The board shows the stock, the last trick winner and each player’s running score, including captured card points. When the stock empties, follow the hint above your hand.",
   "unit_tests": {
     "state_schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -5045,7 +5045,7 @@
       "display_name": "Briscan",
       "short_description": "Un juego francés de bazas as-diez para dos jugadores: captura ases y dieces, declara matrimonios de rey y reina y termina con la puntuación más alta.",
       "game_logic_rules": "Briscan es un juego de cartas francés as-diez del siglo XVIII para dos jugadores (reglas según la Academia Francesa de Juegos, con las reglas de bazas de su juego padre, Brisque). Se juega con una baraja piquet de 32 cartas: as, diez, rey, reina, jota, 9, 8 y 7 en cada palo, en ese orden: el as es el más alto y el diez el segundo. Puntos de las cartas: as 11, diez 10, rey 4, reina 3, jota 2; el 9, el 8 y el 7 no valen nada, y la baraja suma 120 puntos de cartas. Este paquete usa una sola variante, descrita aquí: una sola mano es una partida (el juego histórico era una carrera a 600 puntos en muchas manos con una tabla de combinaciones mucho mayor). Preparación: el asiento 1 reparte cinco cartas a cada jugador; la siguiente carta se descubre como triunfo y se coloca al fondo del talón (las 21 cartas restantes, boca abajo). Si la carta descubierta es un as, un diez o una figura, el repartidor anota 10 puntos. Juego: el asiento 0 abre la primera baza y el ganador de cada baza abre la siguiente; el triunfo más alto gana la baza, y si no se juega ningún triunfo, gana la carta más alta del palo abierto. Tras cada baza, el ganador roba la carta superior del talón y luego el perdedor roba la siguiente; la carta descubierta se roba la última, así que una mano tiene 16 bazas. Mientras quede talón, quien sigue puede jugar cualquier carta. Cuando el talón se acaba, en las últimas cinco bazas, quien sigue debe seguir el palo si puede y superar la carta abierta si puede; quien no pueda seguir el palo debe jugar un triunfo si puede. Matrimonios: un jugador que va a abrir una baza, ya ha ganado una baza y tiene el rey y la reina de un palo puede declarar ese matrimonio como parte de la apertura, anotando 20 puntos, o 40 si es de triunfo; cada matrimonio puede declararse una vez, y el rey y la reina se quedan en la mano. En esta variante solo se declaran matrimonios: las secuencias, los cuartetos y las cartes blanches históricos no están. Otras bonificaciones: si, cuando el talón se acaba, las últimas cinco cartas de un jugador son todas triunfos, ese jugador anota 30; ganar la última baza anota 10; ganar las últimas cinco bazas anota 20 más; capturar más cartas que el rival anota 10. Ganar todas las bazas (la vole) gana la mano directamente. Final: gana la mano el total más alto de puntos de cartas, matrimonios y bonificaciones; un empate exacto es un empate. Contra el ordenador, este declara cualquier matrimonio que pueda, abre con su carta sencilla más barata, gana bazas barato cuando la carta abierta vale puntos o en la fase final, y si no, descarta su carta más barata.",
-      "game_ui_rules": "Arriba muestra el palo de triunfo, la carta de triunfo boca arriba y cuántas cartas quedan en el mazo. Muestra la puntuación actual (los puntos de matrimonios y bonificaciones de cada jugador más los puntos de las cartas que han capturado), cuántas cartas ha capturado cada jugador y la puntuación final cuando termina la mano. En el centro muestra la baza actual y la última baza completada con su ganador. Abajo, cuando el espectador va a abrir y puede declarar un matrimonio, muestra un botón de alternancia por cada matrimonio disponible y un botón Sin matrimonio; el matrimonio seleccionado se resalta y se declara cuando el espectador juega una carta. Muestra la mano del jugador como cartas grandes que se pueden tocar, rojas para corazones y diamantes, negras para picas y tréboles; solo las cartas legales están activadas: mientras quede mazo, toda carta es legal, y en las últimas cinco bazas las cartas que rompen las reglas de seguir el palo, superar o jugar triunfo están desactivadas. Muestra los matrimonios declarados de cada jugador junto a su nombre. Cuando termina la mano, muestra quién ganó y, en caso de empate, que la mano fue un empate.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Si hay un matrimonio disponible, toca su palo y juega una carta para declararlo. Toca el palo de nuevo para cancelar. La mesa muestra el mazo, quién ganó la última baza y la puntuación de cada jugador, incluidos los puntos de las cartas capturadas. Cuando se agote el mazo, sigue la indicación sobre tu mano.",
       "tutorial_strings": {
         "How to play": "Cómo se juega",
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Cinco cartas por jugador de una baraja de 32 cartas (del as al 7). La siguiente carta se descubre como triunfo y queda al fondo del mazo.",
@@ -5108,14 +5108,30 @@
         "table_cards_before": "Cartas anteriores",
         "table_cards_after": "Más cartas",
         "table_swap": "Cambiar {card}",
-        "table_team_wins": "Ganan {names}"
+        "table_team_wins": "Ganan {names}",
+        "seat_turn": "Juega {name}",
+        "seat_score": "{points} pts · {tricks} bazas",
+        "seat_final_score": "Final: {points} pts",
+        "declared_suits": "Matrimonios {suits}",
+        "completed_trick": "Última baza · {n}",
+        "trick_winner": "Ganó {name}",
+        "lead_hint": "Toca una carta resaltada para abrir.",
+        "open_hint": "Con mazo · Puedes jugar cualquier carta.",
+        "follow_hint": "Mazo vacío · Sigue {suit}.",
+        "beat_hint": "Mazo vacío · Supera la salida en {suit}.",
+        "trump_hint": "Mazo vacío · Juega un triunfo.",
+        "free_hint": "Sin palo de salida ni triunfo · Cualquier carta.",
+        "marriage_hint": "Matrimonio opcional · Elige un palo.",
+        "marriage_ready": "Juega una carta para declarar. Toca el palo para cancelar.",
+        "marriage_choose": "Elegir matrimonio de {suit} por {points} puntos",
+        "marriage_cancel": "Cancelar matrimonio de {suit}"
       }
     },
     "fr": {
       "display_name": "Briscan",
       "short_description": "Un jeu de levées français as-dix pour deux joueurs : capturez les as et les dix, déclarez des mariages roi-dame et terminez avec le score le plus élevé.",
       "game_logic_rules": "Briscan est un jeu de cartes français as-dix du XVIIIe siècle pour deux joueurs (règles d'après l'Académie des jeux, avec les règles de levées de son jeu parent, Brisque). Il se joue avec un paquet piquet de 32 cartes : as, dix, roi, dame, valet, 9, 8, 7 dans chaque couleur, dans cet ordre — l'as est le plus fort et le dix le second. Points des cartes : as 11, dix 10, roi 4, dame 3, valet 2 ; le 9, le 8 et le 7 ne valent rien, et le paquet contient 120 points de cartes en tout. Ce paquet utilise une seule variante, décrite ici : une seule main forme une partie (le jeu historique était une course à 600 points sur de nombreuses mains, avec une table de combinaisons bien plus grande). Préparation : le siège 1 distribue cinq cartes à chaque joueur ; la carte suivante est retournée pour l'atout et placée au fond du talon (les 21 cartes restantes, face cachée). Si la carte retournée est un as, un dix ou une figure, le donneur marque 10 points. Jeu : le siège 0 entame la première levée et le gagnant de chaque levée entame la suivante ; l'atout le plus fort remporte la levée, et si aucun atout n'est joué, c'est la carte la plus forte de la couleur entamée qui gagne. Après chaque levée, le gagnant pioche la carte du dessus du talon, puis le perdant pioche la suivante ; la carte retournée est piochée en dernier, donc une main compte 16 levées. Tant qu'il reste du talon, le second joueur peut jouer n'importe quelle carte. Une fois le talon épuisé, pour les cinq dernières levées, le second doit suivre la couleur s'il le peut et battre la carte entamée s'il le peut ; un joueur qui ne peut pas suivre doit jouer un atout s'il le peut. Mariages : un joueur qui va entamer une levée, a déjà remporté une levée et détient le roi et la dame d'une couleur peut déclarer ce mariage dans son entame, marquant 20 points, ou 40 si c'est la couleur d'atout ; chaque mariage ne peut être déclaré qu'une fois, et le roi et la dame restent en main. Dans cette variante, seuls les mariages sont déclarés — les séquences, les carrés et les cartes blanches historiques n'y sont pas. Autres bonus : si, quand le talon s'épuise, les cinq dernières cartes d'un joueur sont toutes des atouts, ce joueur marque 30 ; remporter la dernière levée marque 10 ; remporter les cinq dernières levées marque 20 de plus ; capturer plus de cartes que l'adversaire marque 10. Remporter toutes les levées (la vole) gagne la main directement. Fin : le total le plus élevé de points de cartes, de mariages et de bonus remporte la main ; une égalité exacte est une main nulle. Contre l'ordinateur, celui-ci déclare tout mariage possible, entame avec sa carte ordinaire la moins chère, remporte les levées à moindre coût quand la carte entamée vaut des points ou dans la phase finale, et sinon se défausse de sa carte la moins chère.",
-      "game_ui_rules": "En haut, affichez la couleur d'atout, la carte d'atout face visible et le nombre de cartes restant dans le talon. Affichez le score en cours (les points de mariages et de bonus de chaque joueur plus les points des cartes qu'ils ont capturées), le nombre de cartes capturées par chaque joueur et le score final quand la main se termine. Au centre, affichez la levée en cours et la dernière levée terminée avec son gagnant. En bas, quand le spectateur va entamer et peut déclarer un mariage, affichez un bouton bascule par mariage disponible et un bouton Pas de mariage ; le mariage sélectionné est mis en évidence et est déclaré quand le spectateur joue une carte. Affichez la main du spectateur sous forme de grandes cartes à toucher, rouges pour les cœurs et les carreaux, noires pour les piques et les trèfles ; seules les cartes légales sont activées — tant qu'il reste du talon, toute carte est légale, et dans les cinq dernières levées, les cartes qui enfreignent les règles de suivi, de dépassement ou d'atout sont désactivées. Affichez les mariages déclarés de chaque joueur à côté de son nom. Quand la main se termine, affichez qui a gagné et, en cas d'égalité, que la main était nulle.",
+      "game_ui_rules": "Touchez une carte surlignée pour la jouer. Si un mariage est disponible, sélectionnez sa couleur, puis jouez une carte pour l’annoncer. Retouchez la couleur pour annuler. La table affiche le talon, le gagnant du dernier pli et les scores, points des cartes prises compris. Une fois le talon épuisé, suivez l’indication au-dessus de votre main.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Cinq cartes chacun, avec un paquet de 32 cartes (de l'as au 7). La carte suivante est retournée pour l'atout et reste au fond du talon.",
@@ -5178,14 +5194,30 @@
         "table_cards_before": "Cartes précédentes",
         "table_cards_after": "Plus de cartes",
         "table_swap": "Échanger {card}",
-        "table_team_wins": "{names} gagnent"
+        "table_team_wins": "{names} gagnent",
+        "seat_turn": "À {name} de jouer",
+        "seat_score": "{points} pts · {tricks} plis",
+        "seat_final_score": "Total final : {points} pts",
+        "declared_suits": "Mariages {suits}",
+        "completed_trick": "Dernier pli · {n}",
+        "trick_winner": "Pli pris par {name}",
+        "lead_hint": "Touchez une carte surlignée pour entamer.",
+        "open_hint": "Talon ouvert · Toute carte est permise.",
+        "follow_hint": "Talon épuisé · Fournissez {suit}.",
+        "beat_hint": "Talon épuisé · Montez à {suit}.",
+        "trump_hint": "Talon épuisé · Coupez à l’atout.",
+        "free_hint": "Sans la couleur demandée ni atout · Toute carte.",
+        "marriage_hint": "Mariage facultatif · Choisissez une couleur.",
+        "marriage_ready": "Jouez une carte pour annoncer. Retouchez la couleur pour annuler.",
+        "marriage_choose": "Choisir le mariage de {suit} pour {points} points",
+        "marriage_cancel": "Annuler le mariage de {suit}"
       }
     },
     "de": {
       "display_name": "Briscan",
       "short_description": "Ein französisches Ass-Zehn-Stichspiel für zwei Spieler: erobere Asse und Zehnen, sage König-Dame-Hochzeiten an und schließe mit der höchsten Punktzahl ab.",
       "game_logic_rules": "Briscan ist ein französisches Ass-Zehn-Kartenspiel des 18. Jahrhunderts für zwei Spieler (Regeln nach der französischen Spieleakademie, mit den Stichregeln seines Ursprungsspiels Brisque). Gespielt wird mit einem 32-Karten-Piquetblatt: Ass, Zehn, König, Dame, Bube, 9, 8, 7 in jeder Farbe, in dieser Reihenfolge — das Ass ist am höchsten und die Zehn die zweite. Kartenpunkte: Ass 11, Zehn 10, König 4, Dame 3, Bube 2; 9, 8 und 7 zählen nichts, und das Blatt enthält insgesamt 120 Kartenpunkte. Dieses Paket verwendet eine einzige Variante, die hier beschrieben wird: Eine einzige Hand ist ein Spiel (das historische Spiel war ein Rennen auf 600 Punkte über viele Hände mit einer viel größeren Kombinationstabelle). Vorbereitung: Platz 1 gibt jedem Spieler fünf Karten; die nächste Karte wird als Trumpf aufgedeckt und unten in den Talon gelegt (die restlichen 21 Karten, verdeckt). Ist die aufgedeckte Karte ein Ass, eine Zehn oder eine Bildkarte, erhält der Geber 10 Punkte. Spiel: Platz 0 spielt zum ersten Stich aus, und der Gewinner jedes Stichs spielt zum nächsten aus; der höchste Trumpf gewinnt den Stich, und wird kein Trumpf gespielt, gewinnt die höchste Karte der ausgespielten Farbe. Nach jedem Stich zieht der Gewinner die oberste Karte des Talons und dann der Verlierer die nächste; die aufgedeckte Karte wird zuletzt gezogen, also hat eine Hand 16 Stiche. Solange der Talon reicht, darf der Folgende jede Karte spielen. Ist der Talon aufgebraucht, muss der Folgende in den letzten fünf Stichen die Farbe bedienen, wenn er kann, und die ausgespielte Karte übertreffen, wenn er kann; wer nicht bedienen kann, muss einen Trumpf spielen, wenn er kann. Hochzeiten: Ein Spieler, der einen Stich ausspielen wird, bereits einen Stich gewonnen hat und König und Dame einer Farbe hält, kann diese Hochzeit als Teil seines Ausspiels ansagen und erhält 20 Punkte, oder 40 in Trumpf; jede Hochzeit kann einmal angesagt werden, und König und Dame bleiben auf der Hand. In dieser Variante werden nur Hochzeiten angesagt — die historischen Sequenzen, Quartette und Cartes blanches fehlen. Weitere Boni: Sind, wenn der Talon ausgeht, die letzten fünf Karten eines Spielers alle Trümpfe, erhält dieser Spieler 30; den letzten Stich zu gewinnen zählt 10; alle letzten fünf Stiche zu gewinnen zählt 20 mehr; mehr Karten als der Gegner zu erobern zählt 10. Alle Stiche zu gewinnen (die Vole) gewinnt die Hand sofort. Ende: Die höchste Summe aus Kartenpunkten, Hochzeiten und Boni gewinnt die Hand; ein genaues Unentschieden ist ein Remis. Gegen den Computer sagt dieser jede mögliche Hochzeit an, spielt seine billigste einfache Karte aus, gewinnt Stiche billig, wenn die ausgespielte Karte Punkte wert ist oder in der Endphase, und wirft sonst seine billigste Karte ab.",
-      "game_ui_rules": "Oben zeigen wir die Trumpffarbe, die aufgedeckte Trumpfkarte und wie viele Karten noch im Stapel sind. Zeige den laufenden Punktestand (die Hochzeits- und Bonuspunkte jedes Spielers plus die Punkte der Karten, die sie erobert haben), wie viele Karten jeder Spieler erobert hat, und den Endstand, wenn die Hand endet. In der Mitte zeigen wir den aktuellen Stich und den letzten abgeschlossenen Stich mit seinem Gewinner. Unten, wenn der Zuschauer ausspielen wird und eine Hochzeit ansagen kann, zeigen wir einen Umschaltknopf pro verfügbarer Hochzeit und einen Knopf Keine Hochzeit; die gewählte Hochzeit ist hervorgehoben und wird angesagt, wenn der Zuschauer eine Karte spielt. Zeige die Hand des Spielers als große, antipbare Karten, rot für Herz und Karo, schwarz für Pik und Treff; nur legale Karten sind aktiviert — solange der Stapel reicht, ist jede Karte legal, und in den letzten fünf Stichen sind die Karten deaktiviert, die gegen die Regeln des Bedienens, Übertreffens oder Trumpfens verstoßen. Zeige die angesagten Hochzeiten jedes Spielers neben seinem Namen. Wenn die Hand endet, zeigen wir, wer gewonnen hat, und bei einem Unentschieden, dass die Hand unentschieden war.",
+      "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen. Ist eine Hochzeit möglich, wähle ihre Farbe und spiele eine Karte für die Ansage. Tippe die Farbe erneut an, um abzuwählen. Der Tisch zeigt den Talon, den Gewinner des letzten Stichs und die Punktestände samt Kartenpunkten. Ist der Talon leer, beachte den Hinweis über deiner Hand.",
       "tutorial_strings": {
         "How to play": "Spielanleitung",
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Fünf Karten pro Spieler aus einem 32-Karten-Blatt (vom Ass bis zur 7). Die nächste Karte wird als Trumpf aufgedeckt und liegt unten im Stapel.",
@@ -5248,14 +5280,30 @@
         "table_cards_before": "Vorherige Karten",
         "table_cards_after": "Weitere Karten",
         "table_swap": "{card} tauschen",
-        "table_team_wins": "{names} gewinnen"
+        "table_team_wins": "{names} gewinnen",
+        "seat_turn": "{name} ist am Zug",
+        "seat_score": "{points} Pkt. · {tricks} Stiche",
+        "seat_final_score": "Endstand: {points} Pkt.",
+        "declared_suits": "Hochzeiten {suits}",
+        "completed_trick": "Letzter Stich · {n}",
+        "trick_winner": "Stich für {name}",
+        "lead_hint": "Tippe zum Ausspielen auf eine markierte Karte.",
+        "open_hint": "Talon offen · Jede Karte ist erlaubt.",
+        "follow_hint": "Talon leer · Bediene {suit}.",
+        "beat_hint": "Talon leer · Überstich in {suit}.",
+        "trump_hint": "Talon leer · Spiele einen Trumpf.",
+        "free_hint": "Keine Karte in der angespielten Farbe und kein Trumpf · Jede Karte.",
+        "marriage_hint": "Optionale Hochzeit · Wähle eine Farbe.",
+        "marriage_ready": "Spiele eine Karte für die Ansage. Tippe die Farbe zum Abwählen an.",
+        "marriage_choose": "Hochzeit in {suit} für {points} Punkte wählen",
+        "marriage_cancel": "Hochzeit in {suit} abwählen"
       }
     },
     "pt": {
       "display_name": "Briscan",
       "short_description": "Um jogo de vazas francês ás-dez para dois jogadores: capture ases e dezes, declare casamentos de rei e dama e termine com a maior pontuação.",
       "game_logic_rules": "Briscan é um jogo de cartas francês ás-dez do século XVIII para dois jogadores (regras segundo a Academia Francesa de Jogos, com as regras de vazas de seu jogo pai, Brisque). Usa um baralho piquet de 32 cartas: ás, dez, rei, dama, valete, 9, 8, 7 em cada naipe, nessa ordem — o ás é o mais alto e o dez o segundo. Pontos das cartas: ás 11, dez 10, rei 4, dama 3, valete 2; o 9, o 8 e o 7 não valem nada, e o baralho soma 120 pontos de cartas. Este pacote usa uma única variante, descrita aqui: uma única mão é uma partida (o jogo histórico era uma corrida a 600 pontos em muitas mãos, com uma tabela de combinações muito maior). Preparação: o assento 1 distribui cinco cartas para cada jogador; a próxima carta é virada como trunfo e colocada no fundo do talão (as 21 cartas restantes, viradas para baixo). Se a carta virada for um ás, um dez ou uma figura, o distribuidor marca 10 pontos. Jogo: o assento 0 abre a primeira vaza e o vencedor de cada vaza abre a próxima; o maior trunfo vence a vaza, e se nenhum trunfo for jogado, vence a maior carta do naipe aberto. Após cada vaza, o vencedor compra a carta do topo do talão e depois o perdedor compra a seguinte; a carta virada é comprada por último, portanto uma mão tem 16 vazas. Enquanto houver talão, quem segue pode jogar qualquer carta. Quando o talão acaba, nas últimas cinco vazas, quem segue deve seguir o naipe se puder e superar a carta aberta se puder; quem não puder seguir o naipe deve jogar um trunfo se puder. Casamentos: um jogador que vai abrir uma vaza, já venceu uma vaza e tem o rei e a dama de um naipe pode declarar esse casamento como parte da abertura, marcando 20 pontos, ou 40 se for em trunfo; cada casamento pode ser declarado uma vez, e o rei e a dama ficam na mão. Nesta variante só se declaram casamentos — as sequências, os quartetos e as cartes blanches históricos não estão incluídos. Outros bônus: se, quando o talão acaba, as últimas cinco cartas de um jogador forem todas de trunfo, esse jogador marca 30; vencer a última vaza marca 10; vencer todas as últimas cinco vazas marca mais 20; capturar mais cartas que o adversário marca 10. Vencer todas as vazas (a vole) ganha a mão diretamente. Fim: o maior total de pontos de cartas, casamentos e bônus vence a mão; um empate exato é um empate. Contra o computador, ele declara qualquer casamento que possa, abre com sua carta simples mais barata, vence vazas barato quando a carta aberta vale pontos ou na fase final, e senão descarta sua carta mais barata.",
-      "game_ui_rules": "No topo mostre o naipe de trunfo, a carta de trunfo virada para cima e quantas cartas restam no monte. Mostre o placar atual (os pontos de casamentos e bônus de cada jogador mais os pontos das cartas que capturaram), quantas cartas cada jogador capturou e o placar final quando a mão terminar. No centro mostre a vaza atual e a última vaza concluída com seu vencedor. Abaixo, quando o espectador vai abrir e pode declarar um casamento, mostre um botão de alternância para cada casamento disponível e um botão Sem casamento; o casamento selecionado fica destacado e é declarado quando o espectador joga uma carta. Mostre a mão do jogador como cartas grandes que podem ser tocadas, vermelhas para copas e ouros, pretas para espadas e paus; somente as cartas legais estão ativadas — enquanto houver monte, toda carta é legal, e nas últimas cinco vazas as cartas que quebram as regras de seguir, superar ou jogar trunfo estão desativadas. Mostre os casamentos declarados de cada jogador ao lado de seu nome. Quando a mão terminar, mostre quem venceu e, em caso de empate, que a mão empatou.",
+      "game_ui_rules": "Toque numa carta destacada para jogá-la. Se houver um casamento disponível, toque no naipe e jogue uma carta para declará-lo. Toque no naipe novamente para cancelar. A mesa mostra o monte, quem ganhou a última vaza e os placares, com os pontos das cartas capturadas. Quando o monte acabar, siga a indicação acima da sua mão.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "Cinco cartas por jogador, de um baralho de 32 cartas (do ás ao 7). A próxima carta é virada como trunfo e fica no fundo do monte.",
@@ -5318,14 +5366,30 @@
         "table_cards_before": "Cartas anteriores",
         "table_cards_after": "Mais cartas",
         "table_swap": "Trocar {card}",
-        "table_team_wins": "{names} vencem"
+        "table_team_wins": "{names} vencem",
+        "seat_turn": "Vez de {name}",
+        "seat_score": "{points} pts · {tricks} vazas",
+        "seat_final_score": "Final: {points} pts",
+        "declared_suits": "Casamentos {suits}",
+        "completed_trick": "Última vaza · {n}",
+        "trick_winner": "Ganha por {name}",
+        "lead_hint": "Toque numa carta destacada para abrir.",
+        "open_hint": "Há monte · Qualquer carta é válida.",
+        "follow_hint": "Monte vazio · Siga {suit}.",
+        "beat_hint": "Monte vazio · Cubra a saída em {suit}.",
+        "trump_hint": "Monte vazio · Jogue um trunfo.",
+        "free_hint": "Sem naipe de saída nem trunfo · Qualquer carta.",
+        "marriage_hint": "Casamento opcional · Escolha um naipe.",
+        "marriage_ready": "Jogue uma carta para declarar. Toque no naipe para cancelar.",
+        "marriage_choose": "Escolher casamento de {suit} por {points} pontos",
+        "marriage_cancel": "Cancelar casamento de {suit}"
       }
     },
     "zh": {
       "display_name": "布里斯坎",
       "short_description": "适合两名玩家的法国 A-10 墩牌游戏：俘获 A 和 10，宣布 K 与 Q 的婚牌，以最高分获胜。",
       "game_logic_rules": "布里斯坎是 18 世纪法国的 A-10 双人纸牌游戏（规则依据法国游戏学院的记载，跟牌规则沿用其前身游戏 Brisque）。使用 32 张皮克牌组：每种花色有 A、10、K、Q、J、9、8、7，顺序如此——A 最大，10 次之。牌面分：A 11 分，10 计 10 分，K 4 分，Q 3 分，J 2 分；9、8、7 不计分，全副牌共 120 分。本包含下述唯一变体：一手牌即为一局（历史玩法是多手牌 race 到 600 分，并有大得多的组合表）。准备：1 号座位每人发五张牌；翻开下一张牌作为王牌，置于牌堆（其余 21 张，面朝下）底部。若翻开的牌是 A、10 或人头牌，发牌者得 10 分。打牌：0 号座位领出第一墩，每墩赢家领出下一墩；最大的王牌赢得该墩，无人出王牌时以领出花色中最大的牌获胜。每墩结束后，赢家先抽牌堆顶部的牌，然后输家抽下一张；翻开的王牌最后被抽走，因此一手牌共 16 墩。只要牌堆还有牌，跟牌者可以出任意牌。牌堆抽完后，在最后五墩中，跟牌者有同花色必须跟，并尽可能大过领出的牌；无法跟花色时，若有王牌必须出王牌。婚牌：轮到某位玩家领出、且其已赢得过一墩、并持有某花色的 K 和 Q 时，可以在该次领出中宣布这组婚牌，计 20 分，王牌花色计 40 分；每组婚牌只能宣布一次，K 和 Q 留在手中。本变体只宣布婚牌——历史上的顺子、四条和全人头/全数字组合不在其中。其他奖励：当牌堆抽完时，若某位玩家的最后五张牌全是王牌，该玩家得 30 分；赢得最后一墩得 10 分；赢下最后五墩再得 20 分；俘获的牌多于对手得 10 分。赢下所有墩（vole）直接赢得这一手牌。结束：牌面分、婚牌分和奖励分总和较高者赢得这一手牌；完全相同则为平局。对战电脑时，电脑会宣布所有能宣布的婚牌，领出最便宜的普通牌，在领出的牌有分时或在最后阶段以最便宜的方式赢墩，否则丢弃最便宜的牌。",
-      "game_ui_rules": "顶部显示王牌花色、翻开的王牌以及牌堆中还剩多少张牌。显示当前比分（每位玩家的婚牌分和奖励分，加上他们俘获的牌的分值）、每位玩家俘获了多少张牌，以及这一手牌结束时的最终比分。中间显示当前墩和上一墩的完成情况及其赢家。下方，当观看者即将领出并可以宣布婚牌时，为每组可宣布的婚牌显示一个切换按钮，并显示一个“不宣布婚牌”按钮；被选中的婚牌会高亮显示，并在观看者出牌时宣布。将观看者的手牌显示为可点击的大牌，红桃和方块为红色，黑桃和梅花为黑色；只有合法的牌可用——只要牌堆还有牌，任何牌都合法；在最后五墩中，违反跟牌、压过或出王牌规则的牌会被禁用。在每位玩家的名字旁显示其已宣布的婚牌。一手牌结束时显示获胜者，平局时显示平局。",
+      "game_ui_rules": "点击高亮牌出牌。可以宣告婚牌时，先点击相应花色，再出一张牌完成宣告。再次点击花色可取消。牌桌显示牌堆、上一墩的赢家和双方得分，得分包括赢得的牌的分值。牌堆用完后，请按手牌上方的提示出牌。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "每人五张牌，使用 32 张牌的牌组（从 A 到 7）。翻开下一张牌作为王牌，它位于牌堆底部。",
@@ -5388,14 +5452,30 @@
         "table_cards_before": "前一组牌",
         "table_cards_after": "更多手牌",
         "table_swap": "交换 {card}",
-        "table_team_wins": "{names} 获胜"
+        "table_team_wins": "{names} 获胜",
+        "seat_turn": "轮到{name}",
+        "seat_score": "{points} 分 · {tricks} 墩",
+        "seat_final_score": "最终得分：{points}",
+        "declared_suits": "已报婚牌 {suits}",
+        "completed_trick": "上一墩 · {n}",
+        "trick_winner": "{name}赢得此墩",
+        "lead_hint": "点击高亮牌首出。",
+        "open_hint": "牌堆未空 · 可出任意牌。",
+        "follow_hint": "牌堆已空 · 须跟{suit}。",
+        "beat_hint": "牌堆已空 · 须用更大的{suit}。",
+        "trump_hint": "牌堆已空 · 须出主牌。",
+        "free_hint": "无领出花色或主牌 · 可出任意牌。",
+        "marriage_hint": "可选婚牌 · 选择花色。",
+        "marriage_ready": "出牌即宣告。再次点击花色可取消。",
+        "marriage_choose": "选择{suit}婚牌，得{points}分",
+        "marriage_cancel": "取消{suit}婚牌"
       }
     },
     "hi": {
       "display_name": "ब्रिस्कन",
       "short_description": "दो खिलाड़ियों के लिए फ्रांसीसी इक्का-दहला बाज़ी खेल: इक्के और दहले बटोरें, बादशाह-बेगम विवाह घोषित करें और सबसे अधिक अंक के साथ जीतें।",
       "game_logic_rules": "ब्रिस्कन 18वीं शताब्दी का फ्रांसीसी इक्का-दहला पत्तों का दो खिलाड़ियों वाला खेल है (नियम फ्रांसीसी खेल अकादमी के अनुसार, बाज़ी के नियम इसके जनक खेल Brisque के हैं)। इसमें 32 पत्तों की पीके गड्डी होती है: हर रंग में इक्का, दहला, बादशाह, बेगम, गुलाम, 9, 8, 7 — इसी क्रम में; इक्का सबसे बड़ा और दहला दूसरा होता है। पत्तों के अंक: इक्का 11, दहला 10, बादशाह 4, बेगम 3, गुलाम 2; 9, 8 और 7 का कोई मूल्य नहीं, और पूरी गड्डी में कुल 120 अंक होते हैं। यह पैकेज नीचे बताए गए एक ही रूप का उपयोग करता है: एक ही हाथ एक मैच होता है (ऐतिहासिक खेल कई हाथों में 600 अंकों की दौड़ था, जिसमें संयोजनों की बहुत बड़ी तालिका थी)। तैयारी: आसन 1 प्रत्येक खिलाड़ी को पाँच पत्ते बाँटता है; अगला पत्ता तुरुप के रूप में पलटा जाता है और गड्डी (शेष 21 पत्ते, उल्टे) के नीचे रखा जाता है। यदि पलटा गया पत्ता इक्का, दहला या दरबारी पत्ता हो, तो बाँटने वाले को 10 अंक मिलते हैं। खेल: आसन 0 पहली बाज़ी की शुरुआत करता है और हर बाज़ी का विजेता अगली बाज़ी की शुरुआत करता है; सबसे बड़ा तुरुप बाज़ी जीतता है, और यदि कोई तुरुप न खेला गया हो तो खुले रंग का सबसे बड़ा पत्ता जीतता है। हर बाज़ी के बाद विजेता गड्डी का सबसे ऊपर का पत्ता उठाता है, फिर हारने वाला अगला पत्ता उठाता है; पलटा गया पत्ता सबसे अंत में उठता है, इसलिए एक हाथ में 16 बाज़ियाँ होती हैं। जब तक गड्डी है, अनुसरण करने वाला कोई भी पत्ता खेल सकता है। गड्डी खत्म होने पर, अंतिम पाँच बाज़ियों में, अनुसरण करने वाले को यदि हो सके तो उसी रंग का पत्ता खेलना होगा और हो सके तो खुले पत्ते से बड़ा खेलना होगा; जो रंग का अनुसरण न कर सके, उसे यदि हो तो तुरुप खेलना होगा। विवाह: जो खिलाड़ी बाज़ी शुरू करने वाला है, पहले एक बाज़ी जीत चुका है और किसी रंग के बादशाह और बेगम रखता है, वह उस शुरुआत के हिस्से के रूप में वह विवाह घोषित कर सकता है — 20 अंक, या तुरुप में हो तो 40 अंक; हर विवाह एक बार घोषित हो सकता है, और बादशाह व बेगम हाथ में रहते हैं। इस रूप में केवल विवाह घोषित होते हैं — ऐतिहासिक अनुक्रम, चौके और कार्ट ब्लांश नहीं हैं। अन्य बोनस: जब गड्डी खत्म हो, यदि किसी खिलाड़ी के अंतिम पाँच पत्ते सभी तुरुप हों, तो उसे 30 अंक; अंतिम बाज़ी जीतने पर 10 अंक; अंतिम पाँचों बाज़ियाँ जीतने पर 20 अंक और; प्रतिद्वंद्वी से अधिक पत्ते बटोरने पर 10 अंक। सभी बाज़ियाँ जीतना (वोल) हाथ सीधे जिताता है। अंत: पत्तों के अंक, विवाह और बोनस का सबसे अधिक कुल हाथ जीतता है; ठीक बराबरी पर हाथ बराबर रहता है। कंप्यूटर के विरुद्ध, वह जो विवाह हो सके घोषित करता है, अपना सबसे सस्ता सादा पत्ता चलता है, खुला पत्ता अंकों वाला हो या अंतिम चरण हो तो सस्ते में बाज़ी जीतता है, और वरना अपना सबसे सस्ता पत्ता फेंकता है।",
-      "game_ui_rules": "ऊपर तुरुप का रंग, खुला हुआ तुरुप का पत्ता और गड्डी में कितने पत्ते बचे हैं, दिखाएँ। वर्तमान स्कोर (प्रत्येक खिलाड़ी के विवाह और बोनस अंक तथा उनके द्वारा बटोरे गए पत्तों के अंक), प्रत्येक खिलाड़ी ने कितने पत्ते बटोरे हैं, और हाथ समाप्त होने पर अंतिम स्कोर दिखाएँ। बीच में वर्तमान बाज़ी और पिछली पूरी हुई बाज़ी उसके विजेता सहित दिखाएँ। नीचे, जब दर्शक शुरुआत करने वाला हो और विवाह घोषित कर सकता हो, तो प्रत्येक उपलब्ध विवाह के लिए एक टॉगल बटन और एक कोई विवाह नहीं बटन दिखाएँ; चुना हुआ विवाह उजागर होता है और दर्शक के पत्ता खेलते ही घोषित हो जाता है। दर्शक के पत्ते बड़े छूने योग्य पत्तों के रूप में दिखाएँ, दिल और ईंट के लिए लाल, हुकुम और चिड़ी के लिए काले; केवल वैध पत्ते ही सक्षम हों — जब तक गड्डी है, हर पत्ता वैध है, और अंतिम पाँच बाज़ियों में जो पत्ते अनुसरण, बड़े पत्ते या तुरुप के नियम तोड़ते हैं, वे अक्षम हों। प्रत्येक खिलाड़ी के घोषित विवाह उसके नाम के बगल में दिखाएँ। जब हाथ समाप्त हो, तो दिखाएँ कि कौन जीता और, बराबरी होने पर, कि हाथ बराबर रहा।",
+      "game_ui_rules": "चमकते पत्ते पर टैप करके उसे खेलें। विवाह उपलब्ध हो तो उसका सूट चुनें, फिर घोषणा के लिए एक पत्ता खेलें। रद्द करने के लिए सूट दोबारा टैप करें। मेज़ पर ढेर, पिछली चाल का विजेता और पकड़े गए पत्तों के अंकों समेत दोनों के स्कोर दिखते हैं। ढेर खत्म हो जाए तो हाथ के ऊपर दिया संकेत देखें।",
       "tutorial_strings": {
         "How to play": "खेलने का तरीका",
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "32 पत्तों की गड्डी (इक्के से 7 तक) से प्रत्येक खिलाड़ी को पाँच पत्ते। अगला पत्ता तुरुप के रूप में पलटा जाता है और गड्डी के नीचे रहता है।",
@@ -5458,14 +5538,30 @@
         "table_cards_before": "पिछले पत्ते",
         "table_cards_after": "और पत्ते",
         "table_swap": "{card} बदलें",
-        "table_team_wins": "{names} जीतते हैं"
+        "table_team_wins": "{names} जीतते हैं",
+        "seat_turn": "{name} की बारी",
+        "seat_score": "{points} अंक · {tricks} चालें",
+        "seat_final_score": "अंतिम स्कोर: {points} अंक",
+        "declared_suits": "विवाह {suits}",
+        "completed_trick": "पिछली चाल · {n}",
+        "trick_winner": "{name} ने जीती",
+        "lead_hint": "चाल शुरू करने के लिए चमकता पत्ता टैप करें।",
+        "open_hint": "ढेर बाकी है · कोई भी पत्ता खेलें।",
+        "follow_hint": "ढेर खाली · {suit} का पत्ता खेलें।",
+        "beat_hint": "ढेर खाली · {suit} का बड़ा पत्ता खेलें।",
+        "trump_hint": "ढेर खाली · तुरुप खेलें।",
+        "free_hint": "न वही सूट, न तुरुप · कोई भी पत्ता खेलें।",
+        "marriage_hint": "वैकल्पिक विवाह · सूट चुनें।",
+        "marriage_ready": "घोषणा के लिए पत्ता खेलें। रद्द करने के लिए सूट टैप करें।",
+        "marriage_choose": "{points} अंकों के लिए {suit} विवाह चुनें",
+        "marriage_cancel": "{suit} विवाह रद्द करें"
       }
     },
     "ar": {
       "display_name": "بريسكان",
       "short_description": "لعبة جولات فرنسية آس-عشرة للاعبين: التقط الآسات والعشرات، وأعلن زيجات الملك والملكة، واختم بأعلى نتيجة.",
       "game_logic_rules": "بريسكان هي لعبة ورق فرنسية آس-عشرة من القرن الثامن عشر للاعبين (القواعد وفق أكاديمية الألعاب الفرنسية، مع قواعد الجولات من لعبتها الأم بريسك). تُستخدم رزمة بيكيه من 32 بطاقة: آس وعشرة وملك وملكة وجاك و9 و8 و7 في كل لون، بهذا الترتيب — الآس هو الأعلى والعشرة هي الثانية. نقاط البطاقات: الآس 11، والعشرة 10، والملك 4، والملكة 3، والجاك 2؛ والتسعة والثمانية والسبعة لا تساوي شيئًا، ومجموع نقاط الرزمة 120. تستخدم هذه الحزمة نسخة واحدة ثابتة، موصوفة هنا: جولة يد واحدة هي مباراة واحدة (كانت اللعبة التاريخية سباقًا إلى 600 نقطة عبر أيدٍ كثيرة مع جدول تركيبات أكبر بكثير). الإعداد: يوزّع المقعد 1 خمس بطاقات لكل لاعب؛ تُقلب البطاقة التالية لتكون الرابح وتوضع في أسفل الرزمة (البطاقات الـ21 المتبقية، مقلوبة). إذا كانت البطاقة المقلوبة آسًا أو عشرة أو بطاقة بلاط، يسجّل الموزّع 10 نقاط. اللعب: يبدأ المقعد 0 الجولة الأولى، وفائز كل جولة يبدأ التالية؛ أعلى ورقة رابحة تفوز بالجولة، وإذا لم تُلعب أي ورقة رابحة، تفوز أعلى بطاقة من اللون المطروح. بعد كل جولة يسحب الفائز البطاقة العليا من الرزمة ثم يسحب الخاسر التالية؛ والبطاقة المقلوبة تُسحب أخيرًا، لذا تتكون اليد من 16 جولة. ما دامت الرزمة موجودة، يمكن للتالي أن يلعب أي بطاقة. وبمجرد نفاد الرزمة، في الجولات الخمس الأخيرة، يجب على التالي أن يتبع اللون إن استطاع وأن يتغلب على البطاقة المطروحة إن استطاع؛ ومن لا يستطيع اتباع اللون يجب أن يلعب ورقة رابحة إن استطاع. الزيجات: اللاعب الذي سيبدأ جولة، وقد فاز بجولة من قبل، ويحمل ملك وملكة من نفس اللون، يمكنه إعلان ذلك الزواج كجزء من بدئه، مسجلًا 20 نقطة، أو 40 إذا كان بلون الرابح؛ ويمكن إعلان كل زواج مرة واحدة، ويبقى الملك والملكة في اليد. في هذه النسخة تُعلن الزيجات فقط — أما التسلسلات والرباعيات والكارت بلانش التاريخية فليست موجودة. مكافآت أخرى: إذا كانت البطاقات الخمس الأخيرة للاعب كلها رابحة عند نفاد الرزمة، يسجّل ذلك اللاعب 30 نقطة؛ والفوز بالجولة الأخيرة يسجّل 10؛ والفوز بالجولات الخمس الأخيرة كلها يسجّل 20 إضافية؛ والتقاط بطاقات أكثر من الخصم يسجّل 10. والفوز بكل الجولات (الفول) يفوز باليد مباشرة. النهاية: أعلى مجموع من نقاط البطاقات والزيجات والمكافآت يفوز باليد؛ والتعادل التام تعادل. ضد الحاسوب، يعلن أي زواج ممكن، ويبدأ بأرخص بطاقة عادية لديه، ويفوز بالجولات بأرخص طريقة عندما تكون البطاقة المطروحة ذات نقاط أو في المرحلة الأخيرة، وإلا يتخلص من أرخص بطاقة لديه.",
-      "game_ui_rules": "في الأعلى اعرض لون الرابح وبطاقة الرابح المكشوفة وعدد البطاقات المتبقية في الرزمة. اعرض النتيجة الجارية (نقاط الزيجات والمكافآت لكل لاعب بالإضافة إلى نقاط البطاقات التي التقطوها)، وعدد البطاقات التي التقطها كل لاعب، والنتيجة النهائية عندما تنتهي اليد. في الوسط اعرض الجولة الحالية وآخر جولة مكتملة مع فائزها. وفي الأسفل، عندما يكون المشاهد على وشك البدء ويمكنه إعلان زواج، اعرض زر تبديل لكل زواج متاح وزرًا بدون زواج؛ ويُبرز الزواج المختار ويُعلن عندما يلعب المشاهد بطاقة. اعرض يد المشاهد كبطاقات كبيرة قابلة للنقر، حمراء للقلوب والديناري، وسوداء للبستوني والسباتي؛ البطاقات القانونية فقط مفعّلة — ما دامت الرزمة موجودة فكل بطاقة قانونية، وفي الجولات الخمس الأخيرة تكون البطاقات التي تخرق قواعد الاتباع أو التغلب أو الورقة الرابحة معطّلة. اعرض الزيجات المعلنة لكل لاعب بجانب اسمه. وعند انتهاء اليد، اعرض من فاز، وفي حالة التعادل اعرض أن اليد تعادلت.",
+      "game_ui_rules": "اضغط على ورقة مميزة لتلعبها. عند توفر زواج، اختر لونه ثم العب ورقة لإعلانه. اضغط على اللون مجددًا للإلغاء. تعرض الطاولة الرزمة والفائز بآخر أكلة ونتيجة كل لاعب، بما فيها نقاط الأوراق المأخوذة. عند نفاد الرزمة، اتبع التلميح فوق أوراقك.",
       "tutorial_strings": {
         "How to play": "طريقة اللعب",
         "Five cards each from a 32-card pack (ace down to 7). The next card is turned up for trump and sits at the bottom of the stock.": "خمس بطاقات لكل لاعب من رزمة من 32 بطاقة (من الآس إلى السبعة). تُقلب البطاقة التالية لتكون الرابح وتبقى في أسفل الرزمة.",
@@ -5528,7 +5624,23 @@
         "table_cards_before": "الأوراق السابقة",
         "table_cards_after": "أوراق أخرى",
         "table_swap": "بدّل {card}",
-        "table_team_wins": "فاز {names}"
+        "table_team_wins": "فاز {names}",
+        "seat_turn": "دور {name}",
+        "seat_score": "{points} نقطة · {tricks} أكلة",
+        "seat_final_score": "النتيجة النهائية: {points} نقطة",
+        "declared_suits": "الزيجات {suits}",
+        "completed_trick": "آخر أكلة · {n}",
+        "trick_winner": "فاز بها {name}",
+        "lead_hint": "اضغط على ورقة مميزة لتبدأ الأكلة.",
+        "open_hint": "الرزمة مفتوحة · يمكنك لعب أي ورقة.",
+        "follow_hint": "نفدت الرزمة · العب من {suit}.",
+        "beat_hint": "نفدت الرزمة · العب ورقة أعلى من {suit}.",
+        "trump_hint": "نفدت الرزمة · العب ورقة حكم.",
+        "free_hint": "لا ورقة من اللون المطلوب ولا حكم · العب أي ورقة.",
+        "marriage_hint": "زواج اختياري · اختر لونًا.",
+        "marriage_ready": "العب ورقة للإعلان. اضغط اللون للإلغاء.",
+        "marriage_choose": "اختر زواج {suit} لنيل {points} نقطة",
+        "marriage_cancel": "ألغِ زواج {suit}"
       }
     }
   },
@@ -5537,8 +5649,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 590
+      "width": 400,
+      "height": 535
     },
     "boards": [
       {
@@ -5546,18 +5658,18 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 590,
+        "width": 400,
+        "height": 535,
         "color": "#162f2e",
         "line_color": "#162f2e"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
+        "x": 9,
+        "y": 185,
+        "width": 382,
+        "height": 142,
         "color": "#29473d",
         "line_color": "#8d7650"
       }
@@ -5565,25 +5677,41 @@
     "piece_types": {
       "red_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
+        "width": 62,
+        "height": 72,
+        "font_size": 26,
         "color": "#fff5df",
         "text_color": "#902934"
       },
       "black_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
-        "font_size": 25,
+        "width": 62,
+        "height": 72,
+        "font_size": 26,
         "color": "#fff5df",
         "text_color": "#233137"
       },
       "halo": {
         "shape": "rect",
-        "width": 76,
-        "height": 91,
+        "width": 69,
+        "height": 79,
         "color": "#c9a962"
+      },
+      "marriage_option": {
+        "shape": "rect",
+        "width": 102,
+        "height": 50,
+        "font_size": 23,
+        "color": "#426257",
+        "text_color": "#fff5e2"
+      },
+      "marriage_selected": {
+        "shape": "rect",
+        "width": 102,
+        "height": 50,
+        "font_size": 23,
+        "color": "#f8d386",
+        "text_color": "#233137"
       }
     },
     "strings": {
@@ -5641,9 +5769,25 @@
       "table_cards_before": "Previous cards",
       "table_cards_after": "More cards",
       "table_swap": "Exchange {card}",
-      "table_team_wins": "{names} win"
+      "table_team_wins": "{names} win",
+      "seat_turn": "{name} to play",
+      "seat_score": "{points} pts · {tricks} tricks",
+      "seat_final_score": "Final: {points} pts",
+      "declared_suits": "Marriages {suits}",
+      "completed_trick": "Last trick · {n}",
+      "trick_winner": "Won by {name}",
+      "lead_hint": "Tap a highlighted card to lead.",
+      "open_hint": "Stock open · Any card may follow.",
+      "follow_hint": "Stock empty · Follow {suit}.",
+      "beat_hint": "Stock empty · Beat the lead in {suit}.",
+      "trump_hint": "Stock empty · Play a trump.",
+      "free_hint": "No lead suit or trump · Any card.",
+      "marriage_hint": "Optional marriage · Choose a suit.",
+      "marriage_ready": "Play a card to declare. Tap the suit to cancel.",
+      "marriage_choose": "Choose {suit} marriage for {points} points",
+      "marriage_cancel": "Cancel {suit} marriage"
     },
-    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false, \"choice_table\": true, \"action_table\": true, \"team_scores\": false, \"archived_table\": \"briscan\"};\nconst WORDS = {\"cards_score\": \"Cards: {mine} – {theirs}\", \"current_trick_one\": \"Current trick: {first}\", \"current_trick_two\": \"Current trick: {first} and {second}\", \"declare_marriage\": \"Marriage {suit}\", \"draw\": \"The hand is a draw.\", \"final_score\": \"Final score: {mine} – {theirs}\", \"hand_label\": \"Your hand\", \"last_trick\": \"{winner} won the last trick with {first} and {second}.\", \"no_marriage\": \"No marriage\", \"opponent_cards\": \"Opponent cards: {count}\", \"over\": \"The match is over.\", \"play_card\": \"Play {card}\", \"player_marriages\": \"{name} · marriages {suits}\", \"points_score\": \"Score: {mine} – {theirs}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_card_like_as\": \"send a card like AS\", \"server_send_a_marriage_suit_like_s\": \"send a marriage suit like S\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_that_marriage_is_already_declared\": \"that marriage is already declared\", \"server_the_game_is_over\": \"the game is over\", \"server_you_can_only_declare_a_marriage_when_you_lead\": \"you can only declare a marriage when you lead\", \"server_you_do_not_hold_that_marriage\": \"you do not hold that marriage\", \"server_you_must_beat_the_led_card\": \"you must beat the led card\", \"server_you_must_follow_suit\": \"you must follow suit\", \"server_you_must_play_a_trump\": \"you must play a trump\", \"server_you_must_win_a_trick_before_declaring_a_marriage\": \"you must win a trick before declaring a marriage\", \"spectating\": \"You are spectating.\", \"stock\": \"Stock: {count}\", \"title\": \"Briscan\", \"trump\": \"Trump: {suit}\", \"trump_card\": \"Trump card: {card}\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\", \"table_reveal_play\": \"Reveal trump and play {card}\", \"table_cards_before\": \"Previous cards\", \"table_cards_after\": \"More cards\", \"table_swap\": \"Exchange {card}\", \"table_team_wins\": \"{names} win\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (TABLE.choice_table ? view.choices : view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = Array.isArray(view.hand) ? view.hand : view.handCards || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const exchange = TABLE.exchange && view.phase === 0;\n    const selecting = active && (TABLE.multi_discard && view.phase < 3 ||\n      exchange && (TABLE.exchange !== 'rams' || view.canSwap));\n    const key = state.move_count + ':' + seat + ':' + view.phase;\n    let picked = selecting && previous?.key === key ? previous.picked : [];\n    let page = TABLE.action_table && previous?.key === key ? previous.page : 0;\n    const uiTap = message.event?.type === 'tap' ? message.event.id : '';\n    const pages = Math.max(1, Math.ceil(cards.length / 14));\n    if (uiTap === 'earlier') page = Math.max(0, page - 1);\n    if (uiTap === 'later') page = Math.min(pages - 1, page + 1);\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★', A: '⚜', L: '❧', B: '♢'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const handCard = move => move.card ?? move.discard ?? move.rob ?? (TABLE.contract ? move.swap : undefined);\n    const permitted = new Map();\n    for (const move of options) {\n      const value = handCard(move);\n      if (value !== undefined && (!TABLE.action_table || !permitted.has(value))) permitted.set(value, move);\n    }\n    const describeAction = move => {\n      const [rank, symbol] = cardFace(move.card);\n      const face = rank === undefined ? '' : String(rank) + symbol;\n      if (TABLE.archived_table) {\n        if (move.type === 'ready') return text('ready');\n        if (move.type === 'next') return text(TABLE.archived_table === 'bisca' ? 'next_deal' : 'next');\n        if (move.type === 'contra' || move.type === 're') return text(move.type);\n        if (move.action === 'schlag') return (strings.schlag_rank || 'Schlag') + ' · ' + move.rank;\n        if (move.action === 'suit') return text('table_trump', {suit:suit(move.suit)});\n        if (['bet','see','fold','put'].includes(move.action)) return text(move.action+'_button');\n        if (move.call) return text('call_button') + ' · ' + face;\n        if (move.king !== undefined) return text('call_button',{suit:suit(move.king)});\n        if (Object.prototype.hasOwnProperty.call(move,'rob')) {\n          if (move.rob === null) return text('rob_keep');\n          const [robRank,robSuit] = cardFace(move.rob);\n          return text('rob_swap',{card:robRank+robSuit});\n        }\n        if (move.exchange || move.close || move.marry) {\n          const details = [move.exchange ? text('exchange_seven') : '',\n            move.close ? text('close_stock') : '',\n            move.marry ? text('declare_marriage',{suit:suit(move.marry)}) : ''];\n          return [...details.filter(Boolean),face].join(' · ');\n        }\n      }\n      if (move.ask) return text('table_reveal_play', {card: face});\n      if (move.declare === true || move.meld !== undefined) {\n        const declaration = move.meld === 'amour' ? text('declare_amour') :\n          text('declare_marriage', {suit:suit(move.meld ?? move.card.slice(-1))});\n        return declaration + ' · ' + face;\n      }\n      if (typeof move.pair === 'boolean') return text(move.pair ? 'pair_button' : 'no_pair_button');\n      if (move.type === 'rob') return text('rob_button');\n      if (move.action === 'exchange' || move.action === 'keep') return text(move.action + '_button');\n      if (typeof move.declare === 'string') return text('declare_' + move.declare);\n      if (move.sing === 'tute') return text('sing_tute');\n      if (move.sing === 'cuarenta') return text('sing_forty');\n      if (move.sing === 'veinte') return text('sing_twenty', {suit:suit(move.suit)});\n      if (move.exchange) return text('exchange_button', {card:'7' + suit(view.trump)});\n      if (move.done) return text('no_declare');\n      if (move.stock) return text('stock_button');\n      if (move.pickup) return text('pickup_button');\n      return null;\n    };\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        const option = permitted.get(value);\n        const action = option?.swap !== undefined ? 'table_swap' :\n          selecting || option?.discard !== undefined ? 'table_discard' : 'table_play';\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: (TABLE.action_table && option && describeAction(option)) || text(action, {card: face})});\n        playable.set(target, selecting ? {select: value} : permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winner = view.winner_team ?? view.winner;\n    const winners = view.winners || (Number.isInteger(winner) && winner >= 0 ? [winner] : []);\n    if (state.status === 'over') {\n      const winning = (TABLE.choice_table && TABLE.team) && winners.length === 1 ?\n        state.players.flatMap((_, i) => i % 2 === winners[0] ? [i] : []) :\n        TABLE.team && !TABLE.contract ? [] : winners;\n      const tied = TABLE.shared_outcome || TABLE.auction || TABLE.contract ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw')\n          : (TABLE.contract || TABLE.choice_table) && winning.length ? text('table_team_wins', {names: winning.map(shortName).join(' · ')})\n            : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      (TABLE.contract === 'rook' || TABLE.action_table && view.totals ? view.totals : view.scores) || view.points || view.tricks || view.tricks_won || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      const j = TABLE.team_scores ? i % 2 : i;\n      if (typeof score[j] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[j]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.trumpCard ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (TABLE.archived_table === 'koenigrufen' && view.called >= 0) {\n      label('called', text('called_label',{suit:suit(view.called)}), 24, 146, 19, '#f3d183');\n    }\n    if (TABLE.archived_table === 'watten' && view.schlag) {\n      label('schlag', text('schlag_only_info',{schlag:view.schlag}).split(' · ')[0], 232, 147, 17, '#f3d183');\n    }\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    const bidLabel = bid => TABLE.bid_names?.[bid] || text('table_bid', {n: bid});\n    const currentBid = view.high_bid ?? view.bid ?? view.contract?.bid;\n    if (currentBid > 0) label('bid', bidLabel(currentBid), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n    if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {\n      const [rank, symbol] = cardFace(value);\n      label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');\n    });\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\\d+)$/.exec(message.event.id) : null;\n    if (selectionId) {\n      const value = cards[Number(selectionId[1])];\n      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];\n    }\n    const visibleCards = TABLE.action_table ? cards.slice(page*14, page*14+14) : cards;\n    visibleCards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, visibleCards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + (i + page*14), value, position, selecting || permitted.has(value));\n    });\n    if ((selecting || active && exchange) &&\n        (TABLE.exchange !== 'rams' || picked.length === 0 || picked.length === cards.length)) {\n      control('discard_selection', text('table_discard_selection', {n: picked.length}),\n        {discard: cards.filter(value => picked.includes(value))});\n    }\n    if (active && exchange && view.canFold) control('fold', text('table_fold'), {fold: true});\n    if (page > 0) control('earlier', text('table_cards_before'));\n    if (page + 1 < pages && TABLE.action_table) control('later', text('table_cards_after'));\n    for (const [index, move] of options.entries()) {\n      const value = handCard(move);\n      if (value !== undefined && (!TABLE.action_table || permitted.get(value) === move)) {\n        if (!TABLE.archived_table || cards.includes(value)) continue;\n      }\n      const label = (TABLE.action_table && describeAction(move)) || (move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :\n        typeof move.bid === 'number' ? bidLabel(move.bid) :\n          TABLE.contract === 'swedish_whist' && typeof move.bid === 'string' ? text(move.bid) : text('table_pass'));\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(TABLE.multi_discard || TABLE.exchange || TABLE.action_table ? {local_state: {key, picked, page}} : {}),\n      ...(move && move.select === undefined ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"beat_hint\": \"Stock empty · Beat the lead in {suit}.\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"cards_score\": \"Cards: {mine} – {theirs}\", \"completed_trick\": \"Last trick · {n}\", \"current_trick_one\": \"Current trick: {first}\", \"current_trick_two\": \"Current trick: {first} and {second}\", \"declare_marriage\": \"Marriage {suit}\", \"declared_suits\": \"Marriages {suits}\", \"draw\": \"The hand is a draw.\", \"final_score\": \"Final score: {mine} – {theirs}\", \"follow_hint\": \"Stock empty · Follow {suit}.\", \"free_hint\": \"No lead suit or trump · Any card.\", \"hand_label\": \"Your hand\", \"last_trick\": \"{winner} won the last trick with {first} and {second}.\", \"lead_hint\": \"Tap a highlighted card to lead.\", \"marriage_cancel\": \"Cancel {suit} marriage\", \"marriage_choose\": \"Choose {suit} marriage for {points} points\", \"marriage_hint\": \"Optional marriage · Choose a suit.\", \"marriage_ready\": \"Play a card to declare. Tap the suit to cancel.\", \"no_marriage\": \"No marriage\", \"open_hint\": \"Stock open · Any card may follow.\", \"opponent_cards\": \"Opponent cards: {count}\", \"over\": \"The match is over.\", \"play_card\": \"Play {card}\", \"player_marriages\": \"{name} · marriages {suits}\", \"points_score\": \"Score: {mine} – {theirs}\", \"replay\": \"Viewing move {index} of {total} · read only\", \"seat_final_score\": \"Final: {points} pts\", \"seat_score\": \"{points} pts · {tricks} tricks\", \"seat_turn\": \"{name} to play\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_send_a_card_like_as\": \"send a card like AS\", \"server_send_a_marriage_suit_like_s\": \"send a marriage suit like S\", \"server_that_card_is_not_in_your_hand\": \"that card is not in your hand\", \"server_that_is_not_a_valid_card\": \"that is not a valid card\", \"server_that_marriage_is_already_declared\": \"that marriage is already declared\", \"server_the_game_is_over\": \"the game is over\", \"server_you_can_only_declare_a_marriage_when_you_lead\": \"you can only declare a marriage when you lead\", \"server_you_do_not_hold_that_marriage\": \"you do not hold that marriage\", \"server_you_must_beat_the_led_card\": \"you must beat the led card\", \"server_you_must_follow_suit\": \"you must follow suit\", \"server_you_must_play_a_trump\": \"you must play a trump\", \"server_you_must_win_a_trick_before_declaring_a_marriage\": \"you must win a trick before declaring a marriage\", \"spectating\": \"You are spectating.\", \"stock\": \"Stock: {count}\", \"table_accept\": \"Accept trump\", \"table_bid\": \"Bid {n}\", \"table_cards_after\": \"More cards\", \"table_cards_before\": \"Previous cards\", \"table_hand\": \"Your hand\", \"table_pass\": \"Pass\", \"table_play\": \"Play {card}\", \"table_player\": \"Player {n}\", \"table_reveal_play\": \"Reveal trump and play {card}\", \"table_swap\": \"Exchange {card}\", \"table_team_wins\": \"{names} win\", \"table_trick\": \"Trick {n}\", \"table_trump\": \"Trump {suit}\", \"title\": \"Briscan\", \"trick_winner\": \"Won by {name}\", \"trump\": \"Trump: {suit}\", \"trump_card\": \"Trump card: {card}\", \"trump_hint\": \"Stock empty · Play a trump.\", \"waiting_for\": \"Waiting for {names}.\", \"waiting_platform\": \"Waiting for the platform…\", \"wins\": \"{name} wins!\", \"your_move\": \"Your move, {name}.\"};\n\nconst SUITS = {S: '♠', H: '♥', D: '♦', C: '♣'};\nconst INK = '#fff5e2';\nconst GOLD = '#f8d386';\nconst MUTED = '#c1dfd3';\nconst suit = card => card.slice(-1);\nconst face = card => card.slice(0, -1) + SUITS[suit(card)];\n\nconst gameUI = {\n  reduce(message, local) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const scene = {pieces: [], labels: [], targets: []};\n    if (!view.phase) return {scene};\n\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, key) => args[key] ?? token);\n    const name = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      const chars = Array.from(value);\n      return chars.length > 15 ? chars.slice(0, 14).join('') + '…' : value;\n    };\n    const label = (id, content, x, y, size, color = INK, width = 372) => {\n      scene.labels.push({id, text: content, x, y, color,\n        font_size: Math.min(size, width / (Math.max(1, Array.from(content).length) * 0.66))});\n    };\n    const piece = (id, type, position, extra) =>\n      scene.pieces.push({id, board: 'table', type, position, actions: [], ...extra});\n    const card = (value, position, opacity = 1) =>\n      piece('card_' + value, 'HD'.includes(suit(value)) ? 'red_card' : 'black_card', position, {text: face(value), opacity});\n    const target = (id, content, position, width, height) =>\n      scene.targets.push({id, board: 'table', position, color: '#00000000', aria_label: content,\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n\n    const over = state.status === 'over' || view.phase === 'over';\n    const acting = state.turn_of_player_indices?.[0] ?? view.to_move;\n    const active = !over && state.status === 'ongoing' && !state.replay && acting === state.acting_for_player_index;\n    const hand = view.hand;\n    const led = view.trick.cards[0];\n    const last = view.last_trick;\n    const choices = active ? view.choices || [] : [];\n    const marriages = [...new Set(choices.map(move => move.marry).filter(Boolean))];\n    const key = state.move_count + ':' + acting;\n    let selected = local?.key === key && marriages.includes(local.selected) ? local.selected : null;\n    const tap = active && message.event?.type === 'tap' ? message.event.id : '';\n    const tappedSuit = marriages.find(value => tap === 'marry_' + value);\n    if (tappedSuit) selected = selected === tappedSuit ? null : tappedSuit;\n    const legal = new Map(choices.filter(move => (move.marry ?? null) === selected).map(move => [move.card, move]));\n\n    const result = over ? (view.winner === -1 ? 'board_draw' : 'board_wins') : active ? 'board_turn' : 'seat_turn';\n    label('status', text(result, {name: name(over ? view.winner : acting)}), 14, 12, 30, GOLD);\n\n    const scores = view.final_scores || view.points.map((points, seat) => points + view.captured_points[seat]);\n    scores.forEach((points, seat) => {\n      const x = 14 + seat * 192;\n      label('seat_' + seat, name(seat), x, 58, 22, (over ? view.winner : acting) === seat ? GOLD : INK, 176);\n      label('score_' + seat, text(over ? 'seat_final_score' : 'seat_score', {points, tricks: view.tricks[seat]}), x, 87, 19, MUTED, 176);\n      if (view.marriages[seat].length) {\n        label('declared_' + seat, text('declared_suits', {suits: view.marriages[seat].map(value => SUITS[value]).join(' ')}),\n          x, 112, 17, MUTED, 176);\n      }\n    });\n    const trump = text('table_trump', {suit: SUITS[view.trump]});\n    const stock = text('stock', {count: view.stock_count});\n    const upcard = view.stock_count > 0 ? ' · ' + face(view.trump_card) : '';\n    label('stock', trump + upcard + '    ' + stock, 14, 149, 24, GOLD);\n\n    if (!over) {\n      label('current', text('table_trick', {n: view.trick_number + 1}), 14, 192, 22);\n      if (led) {\n        card(led.card, {x: 45, y: 258});\n        label('leader', name(led.player), 14, 299, 17, MUTED, 112);\n      }\n    }\n    if (last) {\n      const x = over ? 14 : 155;\n      label('last', text('completed_trick', {n: view.trick_number}), x, 192, 22, INK, over ? 372 : 230);\n      last.cards.forEach((entry, index) => {\n        const position = {x: x + 31 + index * 73, y: 258};\n        if (entry.player === last.winner) piece('winner_halo', 'halo', position);\n        card(entry.card, position);\n      });\n      label('last_winner', text('trick_winner', {name: name(last.winner)}), x, 299, 17, GOLD, over ? 372 : 230);\n    }\n\n    if (active) {\n      let hint = 'lead_hint';\n      if (led) {\n        const leadSuit = suit(led.card);\n        const followers = hand.filter(value => suit(value) === leadSuit);\n        if (view.stock_count > 0) hint = 'open_hint';\n        else if (followers.length) hint = followers.some(value => !legal.has(value)) ? 'beat_hint' : 'follow_hint';\n        else hint = hand.some(value => suit(value) === view.trump) ? 'trump_hint' : 'free_hint';\n      }\n      label('hint', text(hint, {suit: led && SUITS[suit(led.card)]}), 14, 335, 22, INK);\n    }\n    if (marriages.length) {\n      label('marriage_hint', text(selected ? 'marriage_ready' : 'marriage_hint'), 14, 366, 18, MUTED);\n      marriages.forEach((value, index) => {\n        const points = value === view.trump ? 40 : 20;\n        const position = {x: 67 + index * 112, y: 417};\n        piece('marriage_' + value, selected === value ? 'marriage_selected' : 'marriage_option', position,\n          {text: SUITS[value] + '  +' + points});\n        target('marry_' + value, text(selected === value ? 'marriage_cancel' : 'marriage_choose',\n          {suit: SUITS[value], points}), position, 104, 52);\n      });\n    }\n\n    if (hand.length && !over) {\n      if (!active) label('hand', text('hand_label'), 14, 365, 22, MUTED);\n      hand.forEach((value, index) => {\n        const position = {x: 200 + (index - (hand.length - 1) / 2) * 74, y: 486};\n        const move = legal.get(value);\n        if (move) piece('legal_' + value, 'halo', position);\n        card(value, position, active && !move ? 0.56 : 1);\n        if (move) target('play_' + value, text('play_card', {card: face(value)}), position, 70, 80);\n      });\n    }\n    const move = tap.startsWith('play_') && legal.get(tap.slice(5));\n    return {scene, local_state: {key, selected: move ? null : selected}, ...(move ? {make_move: move} : {})};\n  }\n};\n",
     "motion": {
       "move_ms": 260,
       "turn_pause_ms": 0
