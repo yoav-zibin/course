@@ -12683,3 +12683,23 @@ and keeps the last move visible on replay or reconnect. It names the winner and
 the reason the round ended. It preserves the 3×3 rules from
 [Martin Gardner's account](https://www.cs.tufts.edu/comp/150FP/archive/martin-gardner/matchbox-game-learner.pdf#page=5),
 with red moving first toward the top and blue toward the bottom.
+
+### For Sale v2
+
+Export [pinned v1](https://buildplay.fun/games/ce8cf242-f89f-43dc-89e6-b8de8add3861/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Save its English text as `rules.txt` and `ui-instructions.txt` and its
+non-English translations as `translations.json`. Take `unit-tests.json` from
+the [v1 authoring package](https://github.com/yoav-zibin/course/blob/696fb33/games/declarative/for_sale.json).
+Use sorted two-space UTF-8 JSON with LF endings and a final newline per file.
+Apply [the repair](for-sale-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/for_sale.json) with
+`python3 tools/build_archived_auction_games.py for_sale`.
+
+The board shows the legal bid range, the price and property on a pass, the
+last purchases, and the properties and checks revealed in a sale. Players
+with equal final totals compare the cash they kept from the auction, as in
+the [Eagle-Gryphon rulebook](https://www.gameplace.link/tabletop/multi/For_Sale/Rules.pdf)
+and the [IELLO rulebook](https://iellogames.com/wp-content/uploads/2020/07/For-Sale_Rulebook_EN_V2.pdf).
+BuildPlay retains the Eagle-Gryphon setup for 3–6 players, public running
+balances, and private sale choices submitted in seat order.

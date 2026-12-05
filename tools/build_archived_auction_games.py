@@ -164,6 +164,36 @@ def rebuild_no_thanks(package):
     }
 
 
+def rebuild_for_sale(package):
+    localized = json.loads((PACKAGES / "locales/for_sale.json").read_text(encoding="utf-8"))
+    keep = ("activity_turn", "balance", "bid", "board_draw", "choose_bid",
+            "property_checks", "property_sale", "sell", "server_illegal", "winners")
+    for i, locale in enumerate(LOCALES):
+        bundle = package["declarative_ui"] if i == 0 else package["translations"][locale]
+        field = "strings" if i == 0 else "client_strings"
+        strings = {key: bundle[field][key] for key in keep}
+        strings.update({key: values[i] for key, values in localized.items()
+                        if key not in ("rules_suffix", "instructions")})
+        bundle[field] = strings
+    english = package["declarative_ui"]["strings"]
+    reducer = (PACKAGES / "for_sale_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 450, "height": 615},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 450, "height": 615,
+             "color": "#213e39", "line_color": "#436d5f"},
+            {"id": "scoreboard", "kind": "zone", "x": 7, "y": 86, "width": 436, "height": 163,
+             "color": "#2d5147", "line_color": "#446f61"},
+        ],
+        "piece_types": {
+            "property": {**piece("rect", 62, "#f2d9af"), "height": 54, "font_size": 26},
+            "check": {**piece("rect", 62, "#c6dec0"), "height": 54, "font_size": 21},
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
@@ -180,6 +210,8 @@ if __name__ == "__main__":
             rebuild_high_society(package)
         elif GAMES[kind] == "thanks":
             rebuild_no_thanks(package)
+        elif GAMES[kind] == "property":
+            rebuild_for_sale(package)
         else:
             rebuild(package, GAMES[kind], reducer)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
