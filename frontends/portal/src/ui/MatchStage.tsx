@@ -54,7 +54,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   },[game,fittedBoard]);
   const singlePlayer=isSinglePlayerMatch(match),randomOpponent=Boolean(match.random_opponent);
   const sendingMove=!singlePlayer&&p.sendingMoveIds.includes(match.id);
-  const boardInput=useCallback((view:View|null)=>{
+  const boardInput=useCallback((view:React.ComponentRef<typeof View>|null)=>{
     if(Platform.OS==='web'&&view) (view as unknown as HTMLElement).inert=sendingMove;
   },[sendingMove]);
   const owner=Boolean(p.account&&[p.account.id,p.account.canonical_user_id,p.profile?.id].includes(match.owner_user_id)),local=Boolean(match.localMode),seat=match.players.find(player=>player.active!==false&&(match.localMode==='computer'?player.kind==='human':player.user_id===p.account?.id)),participant=local||Boolean(seat),waiting=match.status==='waiting_for_players',over=match.status==='over';
@@ -205,7 +205,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
           {game?.declarative_ui&&message?<GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} soundEnabled={Platform.OS==='web'&&soundEnabled} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/>
             :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
         </View>
-        {sendingMove&&<View testID="sending-move" style={styles.moveOverlay} accessible accessibilityRole="progressbar"
+        {sendingMove&&<View testID="sending-move" style={[StyleSheet.absoluteFill,styles.moveOverlay]} accessible accessibilityRole="progressbar"
           accessibilityLabel={copyText('Sending move…')} accessibilityLiveRegion="polite">
           <View style={styles.moveSpinner}><ActivityIndicator color={colors.accent} size="large"/></View>
         </View>}
@@ -228,7 +228,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   </View>;
 }
 const styles=StyleSheet.create({
-  moveOverlay: {...StyleSheet.absoluteFillObject, alignItems:'center', justifyContent:'center', zIndex:1},
+  moveOverlay: {alignItems:'center', justifyContent:'center', zIndex:1},
   moveSpinner: {padding:12, borderRadius:30, backgroundColor:colors.surface},
 });
 
