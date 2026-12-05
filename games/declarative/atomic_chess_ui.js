@@ -97,8 +97,13 @@ const gameUI = {
       dropTargets.set(move.to, isCapture(move) || dropTargets.get(move.to) || false);
     }
     for (const [point, capture] of dropTargets) {
+      // Transparent drop zones support dragging an unselected piece. A
+      // rectangular outline is only drawn for the selected piece's moves.
+      const geometry = destinations.has(point)
+        ? {hit_area: {x: -UNIT / 2, y: -UNIT / 2, width: UNIT, height: UNIT}}
+        : {hit_shape: {kind: 'line', from: {x: -2, y: 0}, to: {x: 2, y: 0}, width: 64}};
       scene.targets.push({id: targetId(point), board: BOARD, position: position(point),
-        hit_area: {x: -UNIT / 2, y: -UNIT / 2, width: UNIT, height: UNIT}, color: '#00000000',
+        ...geometry, color: '#00000000',
         aria_label: text(capture ? 'chess_blast' : 'chess_destination', {square: coordinate(point)})});
     }
     for (const [point, value] of board.entries()) {

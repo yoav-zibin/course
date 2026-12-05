@@ -1253,6 +1253,11 @@ smugglers who remain aboard once they reach the boat.
   and drops, the current side, the last blast and the result. The 300-half-move
   limit remains part of the BuildPlay variant.
   [Lichess Atomic rules](https://lichess.org/variant/atomic)
+- **Atomic Chess v5.** Export `declarative_ui.ui_code` from
+  [pinned v4](https://buildplay.fun/games/e5549d5d-ab7a-4f31-aed4-3396c1bea2de/versions/4)
+  as `ui.js` and apply [atomic-chess-v4.patch](atomic-chess-v4.patch).
+  Keep drop zones available for grabs from any legal piece and show outlines
+  only for the selected piece's destinations.
 
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
