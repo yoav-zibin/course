@@ -13449,3 +13449,23 @@ shortcuts, a delay, bumps back to start, and extra rolls on six. The board
 highlights the actual destination after road effects and shows the last
 roll and drive, current player, and winner.
 [Schmidt Spiele rulebook](https://www.schmidtspiele.de/files/Produkte/4/49090%20-%20Auf%20Achse/Auf_Achse49090D.pdf)
+
+### Lines of Action v2
+
+Export [pinned v1](https://buildplay.fun/games/740ddeda-e7b1-4303-807b-154d6a4fd682/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the remaining presentation fields, and
+`translations.json` without synthesized English. Export `game_logic_rules`
+as `rules.txt` and `game_ui_rules` as `ui-instructions.txt`. Take
+`unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/8c99f858/games/declarative/lines_of_action.json).
+Use sorted two-space UTF-8 JSON with LF line endings and one final LF per
+file. Apply [the repair](lines-of-action-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/lines_of_action.json)
+with `python3 tools/build_archived_abstract_games.py lines_of_action`.
+
+The 8×8 BuildPlay game keeps mover priority on simultaneous connection,
+loss when blocked, and a 200-ply draw. Centered tap areas match the marked
+pieces and destinations. The board shows the side to move, distinguishes
+captures, and records the latest move and reason for the result.
+[International Computer Games Association rules](https://icga.org/icga/games/Loa/) ·
+[Mind Sports Olympiad rules](https://mindsportsolympiad.com/product/lines-of-action-wc/)

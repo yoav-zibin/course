@@ -1602,6 +1602,11 @@ def build_teeko(package):
     }
 
 
+def build_lines_of_action(package):
+    # The checked-in package holds the board and all eight string tables.
+    package["declarative_ui"]["ui_code"] = (PACKAGES / "lines_of_action_ui.js").read_text()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=[*GAMES, *GRAPH_GAMES])
@@ -1653,6 +1658,8 @@ def main():
             build_bagh_chal(package)
         elif kind == "ultimate_tic_tac_toe":
             build_ultimate_tic_tac_toe(package)
+        elif kind == "lines_of_action":
+            build_lines_of_action(package)
         elif kind in GRAPH_GAMES:
             build_graph(kind, package, graph_source)
         else:
