@@ -1921,6 +1921,18 @@ patch with `patch -p1` in its own export directory.
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Three-card Monte v4
+
+Export [version 3](https://buildplay.fun/games/f135e20e-5a32-4eb7-91a6-a7e2e3a55801/versions/3)
+as `ui.js` (normalize line endings), `strings.json`, `translations.json`
+(exclude synthesized English), `layout.json` (the declarative package's
+`boards`, `piece_types`, and `viewport`), and `ui_instructions.txt` (the public
+`game_ui_rules`). Use sorted two-space UTF-8 JSON and one trailing newline per
+file. Apply [three-card-monte-v3-player-repair.patch](three-card-monte-v3-player-repair.patch)
+with `patch -p1`. Align the starting and betting rows, present the swaps in
+order, keep stake selection and bet actions consistent, and reveal the final
+cards with the winner or draw and final chip counts.
+
 ### Hazard v2
 
 Export [pinned v1](https://buildplay.fun/games/48ab0f18-765a-46df-8741-8fc991a7ec81/versions/1)
