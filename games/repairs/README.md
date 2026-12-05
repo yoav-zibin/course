@@ -27,6 +27,13 @@ bare-kings and 400-move draws.
 [John Beasley's endgame analysis](https://www.jsbeasley.co.uk/besn/s8.pdf#page=4) ·
 [Mats Winther's rules](https://mats-winther.github.io/bg/marseillaischess.htm).
 
+For v3, export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/857ae766-2e09-4ba5-86b9-2960adc43940/versions/2)
+as `ui.js` with its original line endings. Apply
+[the follow-up repair](marseillais-chess-v2-passive-artwork.patch) with
+`patch -p1 --fuzz=0`. Piece and marker artwork is passive, so the game’s
+declared legal squares and promotion choices handle all actions.
+
 ### Briscan v2
 
 Export [pinned v1](https://buildplay.fun/games/257a6ef6-3158-44a8-87d9-c15af3dcd5c2/versions/1)
