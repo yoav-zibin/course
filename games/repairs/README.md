@@ -13800,3 +13800,22 @@ legal cards direct tap actions, identifies trump cards and the suit to
 follow, and shows the last trick winner and the final team scores.
 [Schafkopfschule 2024 rules](https://schafkopfschule.de/regeln.html?file=files/inhalte/dokumente/Spielen/Regeln/Schafkopfregeln-Aktuell-2024-04.pdf)
 cover the traditional Rufspiel ranking and trick play used by this variant.
+
+### President (Duel) v2
+
+Export [pinned v1](https://buildplay.fun/games/bd0119f6-4e95-47d1-b750-407661bb6b9a/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the other
+presentation fields, `translations.json` without synthesized English, and
+`ui-instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON
+with one final LF. Apply [the repair](president-duel-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the embedded reducer in the
+[authoring package](../declarative/president_duel.json) with
+`python3 tools/build_archived_shedding.py president_duel`.
+
+BuildPlay deals 26 cards to each of two players for one hand. The opening play
+includes 3♣, 2 is the highest rank, and a pass clears the pile for the last
+player to lead again. The first empty hand wins. The repair shows the full hand,
+marks legal cards and selected cards, and displays the latest play or pass,
+the next action, and the winner.
+[Bicycle Presidents](https://bicyclecards.com/how-to-play/presidents) ·
+[Pagat President](https://www.pagat.com/climbing/president.html)
