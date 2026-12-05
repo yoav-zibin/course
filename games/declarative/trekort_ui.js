@@ -30,8 +30,8 @@ const gameUI = {
       const red = value.endsWith('H') || value.endsWith('D');
       const isHand = id.startsWith('hand_');
       const type = isHand && active && !declaring && !move ? 'unavailable_card' : red ? 'red_card' : 'black_card';
-      if (move) scene.pieces.push({id: 'highlight_' + id, board: 'table', type: 'halo', position});
-      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face(value)});
+      if (move) scene.pieces.push({id: 'highlight_' + id, board: 'table', type: 'halo', position, actions: []});
+      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face(value), actions: []});
       if (move) {
         const target = 'play_' + id;
         scene.targets.push({id: target, board: 'table', position, color: '#00000000',

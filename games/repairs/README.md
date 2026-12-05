@@ -12842,6 +12842,11 @@ the reason a hand ended without play.
 [Historical account of Danish play](https://www.tommeruparkiv.dk/wp-content/uploads/2020/10/A-Christensens-Fynske-Boenders-Liv.pdf#page=86)
 · [Historical rules summary](https://en.wikipedia.org/wiki/Trekort#Rules)
 
+For v3, export `ui.js` from [pinned v2](https://buildplay.fun/games/45aa4ac2-08ec-4600-a92e-572126f798dc/versions/2)
+with one final LF and apply [the v2 repair](trekort-v2.patch). Cards and
+highlights are passive graphics. Only the server-authorized card targets
+and declaration buttons are announced as actions.
+
 ### Laurel Chariots v2
 
 Export [pinned v1](https://buildplay.fun/games/25c93f3a-a172-4738-b10f-a0a3bd778c29/versions/1)
