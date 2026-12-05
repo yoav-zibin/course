@@ -13,7 +13,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.",
-  "ui_instructions": "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.",
+  "ui_instructions": "The deal starts with three private cards. On your turn, choose Stay to enter the final comparison or Fold to give up the deal. After everyone has chosen, players who stayed reveal their hands if at least two stayed. A lone player who stays wins without revealing. Equal strongest hands or an all-fold deal are draws.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.</p>",
     "text": "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn."
@@ -111,7 +111,9 @@
           ],
           "seat": 1,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": true,
+          "showdown": []
         },
         "expected_view_of_other": {
           "counts": [
@@ -126,7 +128,9 @@
           ],
           "seat": 1,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": null,
+          "showdown": []
         },
         "images": [
           {
@@ -188,7 +192,9 @@
           ],
           "seat": 0,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": null,
+          "showdown": []
         },
         "view_of_other": {
           "counts": [
@@ -203,7 +209,9 @@
           ],
           "seat": 0,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": null,
+          "showdown": []
         }
       },
       {
@@ -279,7 +287,9 @@
           ],
           "seat": 2,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": false,
+          "showdown": []
         },
         "expected_view_of_other": {
           "counts": [
@@ -294,7 +304,9 @@
           ],
           "seat": 2,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": true,
+          "showdown": []
         },
         "images": [
           {
@@ -358,7 +370,9 @@
           ],
           "seat": 1,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": null,
+          "showdown": []
         },
         "view_of_other": {
           "counts": [
@@ -373,7 +387,9 @@
           ],
           "seat": 1,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": true,
+          "showdown": []
         }
       },
       {
@@ -458,6 +474,27 @@
           ],
           "winners": [
             0
+          ],
+          "decision": true,
+          "showdown": [
+            {
+              "seat": 0,
+              "cards": [
+                0,
+                10,
+                2
+              ],
+              "category": 3
+            },
+            {
+              "seat": 2,
+              "cards": [
+                25,
+                8,
+                45
+              ],
+              "category": 0
+            }
           ]
         },
         "expected_view_of_other": {
@@ -478,6 +515,27 @@
           ],
           "winners": [
             0
+          ],
+          "decision": true,
+          "showdown": [
+            {
+              "seat": 0,
+              "cards": [
+                0,
+                10,
+                2
+              ],
+              "category": 3
+            },
+            {
+              "seat": 2,
+              "cards": [
+                25,
+                8,
+                45
+              ],
+              "category": 0
+            }
           ]
         },
         "images": [
@@ -542,7 +600,9 @@
           ],
           "seat": 2,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": null,
+          "showdown": []
         },
         "view_of_other": {
           "counts": [
@@ -557,7 +617,9 @@
           ],
           "seat": 2,
           "stayed": [],
-          "winners": []
+          "winners": [],
+          "decision": true,
+          "showdown": []
         },
         "expected_outcome": {
           "kind": "win",
@@ -670,6 +732,53 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "decision": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "showdown": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seat",
+              "cards",
+              "category"
+            ],
+            "properties": {
+              "seat": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "cards": {
+                "items": {
+                  "maximum": 51,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 3,
+                "type": "array",
+                "minItems": 3
+              },
+              "category": {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              }
+            }
+          }
         }
       },
       "required": [
@@ -677,271 +786,361 @@
         "stayed",
         "winners",
         "hand",
-        "counts"
+        "counts",
+        "decision",
+        "showdown"
       ],
       "type": "object"
     }
   },
-  "server_code": "const brag = \"brag\" === \"brag\";\nfunction value(hand) {\n  const r=hand.map(c=>c%13).sort((a,b)=>b-a);\n  const flush=hand.every(c=>Math.floor(c/13)===Math.floor(hand[0]/13));\n  const low=r.join() === \"12,1,0\";\n  const straight=low||(r[0]-r[1]===1&&r[1]-r[2]===1);\n  if(r[0]===r[2])return 60000+(brag&&r[0]===1?14:r[0]);\n  if(straight&&flush)return 50000+(brag&&low?14:low?1:r[0]);\n  if(brag&&straight)return 40000+(low?14:r[0]);\n  if(flush)return 30000+169*r[0]+13*r[1]+r[2];\n  if(straight)return 20000+(low?1:r[0]);\n  if(r[0]===r[1]||r[1]===r[2])return 10000+13*r[1]+(r[0]===r[1]?r[2]:r[0]);\n  return 169*r[0]+13*r[1]+r[2];\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){const j = Math.floor(ctx.random() * (i + 1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  return {state:{hands:ctx.players.map((_,i)=>deck.slice(i*3,i*3+3)),seat:0,stayed:[],winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  if(s.winners.length||s.seat>=ctx.players.length||ctx.players[s.seat].id!==id||!m||Object.keys(m).length!==1||typeof m.stay!==\"boolean\")throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const stayed=m.stay?[...s.stayed,s.seat]:s.stayed;\n  const next={...s,stayed,seat:s.seat+1};\n  if(next.seat<ctx.players.length)return {state:next,turn:[ctx.players[next.seat].id]};\n  const best=Math.max(...stayed.map(i=>value(s.hands[i])));\n  next.winners=stayed.filter(i=>value(s.hands[i])===best);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winning=humans.filter(p=>next.winners.includes(ctx.players.indexOf(p)));\n  const paid=winning.length?winning:humans;\n  return {state:next,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n },\n viewFor(s,id,ctx){\n  const viewer=ctx.players.findIndex(p=>p.id===id),over=s.seat>=ctx.players.length;\n  return {seat:s.seat,winners:s.winners,hand:s.hands[viewer]??[],stayed:over?s.stayed:[],counts:s.hands.map(h=>h.length)};\n },\n computerMove(s){return {stay:value(s.hands[s.seat])>=10000||s.hands[s.seat].some(c=>c%13===12)};},\n randomMove(s,id,ctx){return {stay:ctx.random()<.7};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const brag = \"brag\" === \"brag\";\nfunction value(hand) {\n  const r=hand.map(c=>c%13).sort((a,b)=>b-a);\n  const flush=hand.every(c=>Math.floor(c/13)===Math.floor(hand[0]/13));\n  const low=r.join() === \"12,1,0\";\n  const straight=low||(r[0]-r[1]===1&&r[1]-r[2]===1);\n  if(r[0]===r[2])return 60000+(brag&&r[0]===1?14:r[0]);\n  if(straight&&flush)return 50000+(brag&&low?14:low?1:r[0]);\n  if(brag&&straight)return 40000+(low?14:r[0]);\n  if(flush)return 30000+169*r[0]+13*r[1]+r[2];\n  if(straight)return 20000+(low?1:r[0]);\n  if(r[0]===r[1]||r[1]===r[2])return 10000+13*r[1]+(r[0]===r[1]?r[2]:r[0]);\n  return 169*r[0]+13*r[1]+r[2];\n}\nconst game={\n newMatch(ctx){\n  const deck=Array.from({length:52},(_,i)=>i);\n  for(let i=51;i>0;i--){const j = Math.floor(ctx.random() * (i + 1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n  return {state:{hands:ctx.players.map((_,i)=>deck.slice(i*3,i*3+3)),seat:0,stayed:[],winners:[]},turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  if(s.winners.length||s.seat>=ctx.players.length||ctx.players[s.seat].id!==id||!m||Object.keys(m).length!==1||typeof m.stay!==\"boolean\")throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const stayed=m.stay?[...s.stayed,s.seat]:s.stayed;\n  const next={...s,stayed,seat:s.seat+1};\n  if(next.seat<ctx.players.length)return {state:next,turn:[ctx.players[next.seat].id]};\n  const best=Math.max(...stayed.map(i=>value(s.hands[i])));\n  next.winners=stayed.filter(i=>value(s.hands[i])===best);\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const winning=humans.filter(p=>next.winners.includes(ctx.players.indexOf(p)));\n  const paid=winning.length?winning:humans;\n  return {state:next,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n },\n viewFor(s,id,ctx){\n  const viewer=ctx.players.findIndex(p=>p.id===id),over=s.seat>=ctx.players.length;\n  const decision = viewer >= 0 && viewer < s.seat ? s.stayed.includes(viewer) : null;\n  const showdown = over && s.stayed.length > 1 ? s.stayed.map(seat => ({\n    seat, cards: s.hands[seat], category: Math.floor(value(s.hands[seat]) / 10000),\n  })) : [];\n  return {seat:s.seat,winners:s.winners,hand:s.hands[viewer]??[],stayed:over?s.stayed:[],\n    counts:s.hands.map(h=>h.length),decision,showdown};\n },\n computerMove(s){return {stay:value(s.hands[s.seat])>=10000||s.hands[s.seat].some(c=>c%13===12)};},\n randomMove(s,id,ctx){return {stay:ctx.random()<.7};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Brag",
       "short_description": "انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا.",
       "game_logic_rules": "انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا.",
-      "game_ui_rules": "انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا.",
+      "game_ui_rules": "تبدأ الجولة بثلاث أوراق خاصة لكل لاعب. في دورك، اختر البقاء للمقارنة النهائية أو الانسحاب من الجولة. بعد أن يختار الجميع، يكشف الباقون أوراقهم إذا بقي لاعبان على الأقل. إذا بقي لاعب واحد يفوز دون كشف أوراقه. تتعادل الجولة إذا تساوت أقوى الأيدي أو انسحب الجميع.",
       "tutorial_strings": {
         "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "انظر إلى ثلاث بطاقات وابق أو انسحب. تتفوق الثلاثية على المتتالية من نوع واحد والمتتالية والنوع الواحد والزوج والبطاقة العليا."
       },
       "client_strings": {
-        "cards": "البطاقات: {cards}",
-        "fold": "انسحب",
-        "pile": "الكومة: {cards}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "stay": "ابق",
-        "tie": "تعادل",
-        "title": "Brag",
-        "turn": "دور {name}",
-        "winners": "الفائز: {names}",
+        "board_draw": "تعادل",
+        "board_finished": "انتهت اللعبة",
         "board_turn": "دورك",
         "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة"
+        "fold": "انسحب",
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "stay": "ابق",
+        "waiting_table": "بانتظار توزيع الأوراق",
+        "progress": "القرار {step} من {total}",
+        "your_hand": "أوراقك",
+        "you_stayed": "اخترت البقاء",
+        "you_folded": "انسحبت من الجولة",
+        "stay_help": "ابقَ لمقارنة الأوراق في النهاية.",
+        "fold_help": "انسحب للتخلي عن هذه الجولة.",
+        "all_folded": "انسحب جميع اللاعبين",
+        "only_stayed": "بقي لاعب واحد فقط",
+        "tied_hands": "تعادلت أقوى الأيدي",
+        "best_hand": "أقوى يد عند كشف الأوراق",
+        "high_card": "أعلى ورقة",
+        "pair": "زوج",
+        "flush": "لون",
+        "run": "تسلسل",
+        "running_flush": "تسلسل من لون واحد",
+        "prial": "ثلاثية"
       }
     },
     "de": {
       "display_name": "Brag",
       "short_description": "Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte.",
       "game_logic_rules": "Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte.",
-      "game_ui_rules": "Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte.",
+      "game_ui_rules": "Die Runde beginnt mit drei verdeckten Karten pro Person. Bleib am Zug dabei, um am Ende Hände zu vergleichen, oder passe. Wenn alle gewählt haben, decken die Verbliebenen ihre Hände auf, sofern mindestens zwei dabei sind. Wer allein bleibt, gewinnt ohne Aufdecken. Sind die besten Hände gleich stark oder passen alle, endet die Runde unentschieden.",
       "tutorial_strings": {
         "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Sieh drei Karten an und bleibe oder passe. Ein Drilling schlägt gleichfarbige Straße, Straße, Flush, Paar und hohe Karte."
       },
       "client_strings": {
-        "cards": "Karten: {cards}",
-        "fold": "Passen",
-        "pile": "Stapel: {cards}",
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "stay": "Bleiben",
-        "tie": "Unentschieden",
-        "title": "Brag",
-        "turn": "{name} ist am Zug",
-        "winners": "Gewonnen: {names}",
+        "board_draw": "Unentschieden",
+        "board_finished": "Spiel beendet",
         "board_turn": "Du bist am Zug",
         "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet"
+        "fold": "Passen",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "stay": "Bleiben",
+        "waiting_table": "Warte auf das Austeilen",
+        "progress": "Entscheidung {step} von {total}",
+        "your_hand": "Deine Hand",
+        "you_stayed": "Du bleibst dabei",
+        "you_folded": "Du hast gepasst",
+        "stay_help": "Bleib dabei, um am Ende zu vergleichen.",
+        "fold_help": "Passe, um diese Runde aufzugeben.",
+        "all_folded": "Alle haben gepasst",
+        "only_stayed": "Nur eine Person blieb dabei",
+        "tied_hands": "Beste Hände sind gleich stark",
+        "best_hand": "Stärkste Hand im Vergleich",
+        "high_card": "Höchste Karte",
+        "pair": "Paar",
+        "flush": "Flush",
+        "run": "Straße",
+        "running_flush": "Straight Flush",
+        "prial": "Drilling"
       }
     },
     "es": {
       "display_name": "Brag",
       "short_description": "Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta.",
       "game_logic_rules": "Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta.",
-      "game_ui_rules": "Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta.",
+      "game_ui_rules": "El reparto empieza con tres cartas privadas. En tu turno, sigue para comparar manos al final o retírate para abandonar la mano. Cuando todos hayan elegido, quienes sigan muestran sus cartas si hay al menos dos. Si solo sigue uno, gana sin mostrar. Si las mejores manos empatan o todos se retiran, hay empate.",
       "tutorial_strings": {
         "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Mira tres cartas y sigue o retírate. El trío supera la escalera de color, escalera, color, pareja y carta alta."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "fold": "Retirarse",
-        "pile": "Pila: {cards}",
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "stay": "Seguir",
-        "tie": "Empate",
-        "title": "Brag",
-        "turn": "Turno de {name}",
-        "winners": "Gana: {names}",
+        "board_draw": "Empate",
+        "board_finished": "Partida terminada",
         "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada"
+        "fold": "Retirarse",
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "stay": "Seguir",
+        "waiting_table": "Esperando el reparto",
+        "progress": "Decisión {step} de {total}",
+        "your_hand": "Tu mano",
+        "you_stayed": "Sigues en juego",
+        "you_folded": "Te retiraste",
+        "stay_help": "Sigue para comparar manos al final.",
+        "fold_help": "Retírate para abandonar la mano.",
+        "all_folded": "Todos se retiraron",
+        "only_stayed": "Solo un jugador siguió",
+        "tied_hands": "Empate entre las mejores manos",
+        "best_hand": "Mejor mano en la comparación",
+        "high_card": "Carta alta",
+        "pair": "Pareja",
+        "flush": "Color",
+        "run": "Escalera",
+        "running_flush": "Escalera de color",
+        "prial": "Trío"
       }
     },
     "fr": {
       "display_name": "Brag",
       "short_description": "Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute.",
       "game_logic_rules": "Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute.",
-      "game_ui_rules": "Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute.",
+      "game_ui_rules": "La donne commence avec trois cartes privées. À votre tour, restez en jeu pour comparer les mains à la fin ou couchez-vous pour abandonner. Après le choix de tous, ceux qui restent montrent leurs cartes si au moins deux restent. Si un seul reste, il gagne sans montrer. Si tous se couchent ou que les meilleures mains sont égales, la donne est nulle.",
       "tutorial_strings": {
         "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Regardez trois cartes et restez ou couchez-vous. Le brelan bat la suite assortie, la suite, la couleur, la paire et la carte haute."
       },
       "client_strings": {
-        "cards": "Cartes : {cards}",
-        "fold": "Se coucher",
-        "pile": "Pile : {cards}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "stay": "Rester",
-        "tie": "Égalité",
-        "title": "Brag",
-        "turn": "Tour de {name}",
-        "winners": "Victoire : {names}",
+        "board_draw": "Match nul",
+        "board_finished": "Partie terminée",
         "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée"
+        "fold": "Se coucher",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "stay": "Rester",
+        "waiting_table": "En attente de la donne",
+        "progress": "Choix {step} sur {total}",
+        "your_hand": "Votre main",
+        "you_stayed": "Vous restez en jeu",
+        "you_folded": "Vous vous êtes couché",
+        "stay_help": "Restez pour comparer les mains à la fin.",
+        "fold_help": "Couchez-vous pour abandonner la donne.",
+        "all_folded": "Tout le monde s’est couché",
+        "only_stayed": "Un seul joueur est resté",
+        "tied_hands": "Meilleures mains à égalité",
+        "best_hand": "Meilleure main à l’abattage",
+        "high_card": "Carte haute",
+        "pair": "Paire",
+        "flush": "Couleur",
+        "run": "Suite",
+        "running_flush": "Suite couleur",
+        "prial": "Brelan"
       }
     },
     "hi": {
       "display_name": "Brag",
       "short_description": "तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।",
       "game_logic_rules": "तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।",
-      "game_ui_rules": "तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।",
+      "game_ui_rules": "बाज़ी तीन निजी पत्तों से शुरू होती है। अपनी बारी में अंतिम मुक़ाबले के लिए बने रहें या हाथ छोड़ दें। सभी के फ़ैसले के बाद, कम से कम दो खिलाड़ी बचे हों तो वे अपने पत्ते दिखाते हैं। अकेला बचा खिलाड़ी बिना पत्ते दिखाए जीतता है। सबसे अच्छे हाथ बराबर हों या सभी छोड़ दें, तो बाज़ी बराबर है।",
       "tutorial_strings": {
         "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "तीन पत्ते देखकर रहें या छोड़ें। तिकड़ी समान सूट की सीढ़ी, सीढ़ी, फ्लश, जोड़ी और ऊँचे पत्ते से बड़ी है।"
       },
       "client_strings": {
-        "cards": "पत्ते: {cards}",
-        "fold": "छोड़ें",
-        "pile": "ढेर: {cards}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "stay": "रहें",
-        "tie": "बराबरी",
-        "title": "Brag",
-        "turn": "{name} की बारी",
-        "winners": "विजेता: {names}",
+        "board_draw": "बराबरी",
+        "board_finished": "खेल समाप्त",
         "board_turn": "आपकी बारी",
         "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त"
+        "fold": "छोड़ें",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "stay": "रहें",
+        "waiting_table": "पत्ते बँटने की प्रतीक्षा",
+        "progress": "फ़ैसला {step} / {total}",
+        "your_hand": "आपके पत्ते",
+        "you_stayed": "आप खेल में बने रहे",
+        "you_folded": "आपने हाथ छोड़ दिया",
+        "stay_help": "अंत में पत्ते मिलाने के लिए बने रहें।",
+        "fold_help": "इस बाज़ी से हटने के लिए हाथ छोड़ें।",
+        "all_folded": "सभी ने हाथ छोड़ दिया",
+        "only_stayed": "सिर्फ़ एक खिलाड़ी बना रहा",
+        "tied_hands": "सबसे अच्छे हाथ बराबर रहे",
+        "best_hand": "मुक़ाबले में सबसे अच्छा हाथ",
+        "high_card": "ऊँचा पत्ता",
+        "pair": "जोड़ी",
+        "flush": "फ़्लश",
+        "run": "क्रम",
+        "running_flush": "समान रंगत का क्रम",
+        "prial": "तिकड़ी"
       }
     },
     "pt": {
       "display_name": "Brag",
       "short_description": "Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta.",
       "game_logic_rules": "Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta.",
-      "game_ui_rules": "Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta.",
+      "game_ui_rules": "A rodada começa com três cartas privadas. Na sua vez, fique para comparar as mãos no fim ou desista da rodada. Após todos escolherem, quem ficou mostra a mão se houver pelo menos dois. Quem ficar sozinho vence sem mostrar. Se as melhores mãos forem iguais ou todos desistirem, há empate.",
       "tutorial_strings": {
         "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "Vê três cartas e continua ou desiste. A trinca vence sequência do mesmo naipe, sequência, cor, par e carta alta."
       },
       "client_strings": {
-        "cards": "Cartas: {cards}",
-        "fold": "Desistir",
-        "pile": "Pilha: {cards}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "stay": "Ficar",
-        "tie": "Empate",
-        "title": "Brag",
-        "turn": "Vez de {name}",
-        "winners": "Vitória: {names}",
+        "board_draw": "Empate",
+        "board_finished": "Fim da partida",
         "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida"
+        "fold": "Desistir",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "stay": "Ficar",
+        "waiting_table": "Aguardando a distribuição",
+        "progress": "Decisão {step} de {total}",
+        "your_hand": "Sua mão",
+        "you_stayed": "Você ficou na disputa",
+        "you_folded": "Você desistiu",
+        "stay_help": "Fique para comparar as mãos no final.",
+        "fold_help": "Desista para sair desta rodada.",
+        "all_folded": "Todos desistiram",
+        "only_stayed": "Só um jogador ficou",
+        "tied_hands": "Melhores mãos empatadas",
+        "best_hand": "Melhor mão na comparação",
+        "high_card": "Carta alta",
+        "pair": "Par",
+        "flush": "Flush",
+        "run": "Sequência",
+        "running_flush": "Sequência de cor",
+        "prial": "Trinca"
       }
     },
     "zh": {
       "display_name": "Brag",
       "short_description": "查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。",
       "game_logic_rules": "查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。",
-      "game_ui_rules": "查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。",
+      "game_ui_rules": "开局每人获得三张私有手牌。轮到你时，可选择留局参与最后比牌，或弃牌退出本局。所有人选择后，至少两人留局才亮牌比大小。仅一人留局时直接获胜，无须亮牌。最强手牌并列或所有人弃牌时，本局为平局。",
       "tutorial_strings": {
         "Three-card single-showdown variant. Look at your cards and stay or fold. A prial beats a running flush, run, flush, pair and high card. If everyone folds, the deal is drawn.": "查看三张牌并选择继续或弃牌。三条大于同花顺、顺子、同花、对子和高牌。"
       },
       "client_strings": {
-        "cards": "手牌：{cards}",
-        "fold": "弃牌",
-        "pile": "牌堆：{cards}",
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "stay": "继续",
-        "tie": "平局",
-        "title": "Brag",
-        "turn": "轮到 {name}",
-        "winners": "获胜：{names}",
+        "board_draw": "平局",
+        "board_finished": "游戏结束",
         "board_turn": "轮到你了",
         "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束"
+        "fold": "弃牌",
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "stay": "继续",
+        "waiting_table": "等待发牌",
+        "progress": "第 {step} 次选择，共 {total} 次",
+        "your_hand": "你的手牌",
+        "you_stayed": "你选择了留局",
+        "you_folded": "你已弃牌",
+        "stay_help": "留局后，最后比较手牌。",
+        "fold_help": "弃牌即退出本局。",
+        "all_folded": "所有玩家均已弃牌",
+        "only_stayed": "只有一位玩家留局",
+        "tied_hands": "最强手牌并列",
+        "best_hand": "亮牌时手牌最强",
+        "high_card": "高牌",
+        "pair": "对子",
+        "flush": "同花",
+        "run": "顺子",
+        "running_flush": "同花顺",
+        "prial": "三条"
       }
     }
   },
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 620,
-      "height": 488
-    },
     "boards": [
       {
+        "color": "#193a38",
+        "height": 456,
         "id": "table",
         "kind": "free",
+        "line_color": "#193a38",
+        "width": 390,
         "x": 0,
-        "y": 0,
-        "width": 620,
-        "height": 488,
-        "color": "#273d48",
-        "line_color": "#273d48"
+        "y": 0
       },
       {
+        "color": "#244b45",
+        "height": 373,
         "id": "felt",
         "kind": "zone",
-        "x": 16,
-        "y": 151,
-        "width": 588,
-        "height": 320,
-        "color": "#3b564e",
-        "line_color": "#97826a"
+        "line_color": "#648075",
+        "width": 380,
+        "x": 5,
+        "y": 78
       }
     ],
+    "format": "buildplay-ui",
+    "motion": {
+      "move_ms": 180
+    },
     "piece_types": {
-      "back": {
-        "shape": "card",
-        "width": 60,
-        "height": 78,
-        "color": "#68637b",
+      "dark": {
+        "color": "#faefd6",
         "font_size": 20,
-        "text_color": "#d9c9a6"
+        "height": 53,
+        "shape": "card",
+        "text_color": "#283a47",
+        "width": 48
       },
       "red": {
-        "shape": "card",
-        "width": 60,
-        "height": 78,
         "color": "#faefd6",
-        "font_size": 25,
-        "text_color": "#a44a53"
-      },
-      "dark": {
+        "font_size": 20,
+        "height": 53,
         "shape": "card",
-        "width": 60,
-        "height": 78,
-        "color": "#faefd6",
-        "font_size": 25,
-        "text_color": "#283a47"
+        "text_color": "#a22f42",
+        "width": 48
       },
-      "halo": {
-        "shape": "rect",
-        "width": 65,
-        "height": 84,
-        "color": "#efc678",
-        "font_size": 38,
-        "text_color": "#231f27"
+      "red_large": {
+        "color": "#faefd6",
+        "font_size": 34,
+        "height": 112,
+        "shape": "card",
+        "text_color": "#a22f42",
+        "width": 90
+      },
+      "dark_large": {
+        "color": "#faefd6",
+        "font_size": 34,
+        "height": 112,
+        "shape": "card",
+        "text_color": "#283a47",
+        "width": 90
       }
     },
     "strings": {
-      "title": "Brag",
-      "stay": "Stay",
-      "fold": "Fold",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
-      "tie": "Draw",
-      "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
+      "board_draw": "Draw",
+      "board_finished": "Game over",
       "board_turn": "Your move",
       "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over"
+      "fold": "Fold",
+      "server_illegal": "Choose a legal move on your turn.",
+      "stay": "Stay",
+      "waiting_table": "Waiting for the deal",
+      "progress": "Choice {step} of {total}",
+      "your_hand": "Your hand",
+      "you_stayed": "You stayed in",
+      "you_folded": "You folded",
+      "stay_help": "Stay to compare hands at the end.",
+      "fold_help": "Fold to give up this deal.",
+      "all_folded": "Everyone folded",
+      "only_stayed": "Only one player stayed",
+      "tied_hands": "Best hands tied",
+      "best_hand": "Strongest hand at showdown",
+      "high_card": "High card",
+      "pair": "Pair",
+      "flush": "Flush",
+      "run": "Run",
+      "running_flush": "Running flush",
+      "prial": "Prial"
     },
-    "ui_code": "const TABLE = {\"kind\": \"stay\", \"game\": \"brag\"};\nconst WORDS = {\"title\": \"Brag\", \"stay\": \"Stay\", \"fold\": \"Fold\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"tie\": \"Draw\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\"};\n\nconst FACES = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'};\nconst SUITS = ['♠', '♥', '♦', '♣'];\nconst rankText = rank => FACES[rank] || String(rank);\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const kind = TABLE.kind;\n    const indexed = kind === 'indexed';\n    const staying = kind === 'stay';\n    const draw = kind === 'five_card_draw' && view.phase === 'draw';\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const key = state.move_count + ':' + seat;\n    let picked = active && draw && previous?.key === key ? previous.picked : [];\n    const cardTap = /^discard_(\\d+)$/.exec(event);\n    if (draw && cardTap) {\n      const i = Number(cardTap[1]);\n      if (view.hand?.[i] !== undefined && picked.includes(i)) picked = picked.filter(j => i !== j);\n      else if (view.hand?.[i] !== undefined) picked = [...picked, i].sort((a,b) => a - b);\n    }\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#f8ebd7') => scene.labels.push({id,text,x,y,font_size,color});\n    const piece = (id, type, position, text) => scene.pieces.push({id, type, position, board: 'table',\n      ...(text === undefined ? {} : {text})});\n    const name = i => state.players?.[i]?.name;\n    let makeMove;\n    const control = (id, key, move, args) => {\n      scene.controls.push({id, label: t(key, args), kind: 'button'});\n      if (event === id) makeMove = move;\n    };\n    const displayCard = value => {\n      if (value == null) return '';\n      if (typeof value === 'object') return rankText(value.rank) + SUITS[value.suit];\n      if (indexed) {\n        const rank = value % 20 + 1;\n        return (rank === 1 ? 'A' : rankText(rank)) + ['♣','♦','♥','♠'][Math.floor(value / 20)];\n      }\n      if (kind === 'faro') return rankText(value % 13 + 2) + SUITS[Math.floor(value / 13)];\n      if (staying) return rankText(value % 13 + 2) + ['♣','♦','♥','♠'][Math.floor(value / 13)];\n      return rankText(value);\n    };\n    const row = (id, values, y, selectable = false) => {\n      const spacing = Math.min(70, 531 / Math.max(1, values.length - 1));\n      values.forEach((value, i) => {\n        const position = {x: 310 + (i - (values.length - 1) / 2) * spacing, y};\n        const face = displayCard(value);\n        if (selectable && picked.includes(i)) piece('halo_' + i, 'halo', position);\n        const style = !face ? 'back' : /[♥♦]/.test(face) ? 'red' : 'dark';\n        piece(`card_${id}_${i}`, style, position, face || '◆');\n        if (selectable) scene.targets.push({id: 'discard_' + i, position, board: 'table', color: '#00000000',\n          aria_label: t('draw_card', {card: face}), hit_area: {x: 0, y: 0, width: 65, height: 81}});\n      });\n    };\n    const winners = view.winners || (view.winner != null ? [view.winner] : []);\n    const winner = winners.length === 1 ? name(winners[0]) : null;\n    const customStatus = staying || indexed;\n    let status = active ? t(customStatus ? 'board_turn' : 'your_move', {name: name(turn)}) :\n      turn !== undefined ? t(customStatus ? 'board_wait' : 'waiting_for', {name: name(turn), names: name(turn)}) : '';\n    if (state.status === 'over') {\n      if (kind === 'baccarat') {\n        const {playerTotal: ptotal, bankerTotal: btotal} = view;\n        const key = view.outcome === 'player' ? 'player_wins_coup' : view.outcome === 'banker' ? 'banker_wins_coup' : 'tie_coup';\n        status = t(key, {ptotal, btotal, total: ptotal});\n      } else if (kind === 'three_card_brag') {\n        const hand = view.handRanks?.[winners[0]];\n        const category = ['high','pair','flush','run','running_flush','prial'][hand];\n        status = winner ? view.folded != null ? t('fold_win',{name: winner, loser: name(view.folded)}) :\n          t('showdown_win', {name: winner, hand: category ? t('cat_' + category) : ''}) : t('draw');\n      } else if (customStatus) status = winner ? t('board_wins', {name: winner}) :\n        winners.length ? t('winners', {names: winners.map(name).join(' · ')}) : t('board_draw');\n      else status = winner ? t('wins', {name: winner}) : t(kind === 'war' ? 'draw' : 'tie');\n    }\n    label('title', t('title'), 24, 15, 32);\n    if (status) label('status', status, 25, 60, 21);\n    if (kind === 'war') {\n      const last = view.lastResult;\n      if (last) label('last', last === 'war' ? t('war_declared') : t('collects', {name: name(last === 'p0' ? 0 : 1)}),\n        25, 102, 18, '#edce93');\n      (view.counts || []).forEach((count, i) => {\n        label('player_' + i, name(i), 25 + i * 282, 152, 21);\n        label('deck_' + i, t('cards', {count}), 25 + i * 282, 187, 18);\n        label('won_' + i, t('won_cards', {count: view.wonCounts?.[i]}), 25 + i * 282, 218, 17);\n      });\n      row('battle', view.battle || [null, null], 328);\n      label('spoils', t('pile', {count: view.spoils || 0}), 25, 420, 21, '#e9cf9c');\n      if (active) control('flip', 'flip', {type: 'flip'});\n    } else if (kind === 'faro') {\n      if (view.round != null) label('round', t('round_label', {round: Math.min(view.round + 1, 13), total: 13}), 25, 103, 18);\n      (view.chips || []).forEach((score, i) => label('score_' + i, t('score', {name: name(i), count: score}),\n        25 + 285 * (i % 2), 146 + 29 * Math.floor(i / 2), 18));\n      label('revealed', t('revealed_label'), 25, 231, 20, '#e9cf9c');\n      row('revealed', (view.revealed || []).slice(-8), 324);\n      if (active) for (let i = 0; i < 13; i++) control('rank_' + i, 'rank_button', {rank: i}, {rank: rankText(i + 2)});\n    } else if (kind === 'baccarat') {\n      (view.bets || []).forEach((bet, i) => label('bet_' + i, t(bet ? 'placed_bet' : 'no_bet_yet',\n        {name: name(i), side: bet ? t('side_' + bet) : ''}), 25, 106 + 29 * i, 18, '#e8cf9e'));\n      for (const [i, [role, hand, total]] of [\n        ['player',view.playerHand,view.playerTotal], ['banker',view.bankerHand,view.bankerTotal],\n      ].entries()) {\n        label(role, t(role + '_hand_label') + (total == null ? '' : ' · ' + total), 25, 168 + 157 * i, 20);\n        row(role, hand || [null,null], 250 + 157 * i);\n      }\n      if (active) for (const role of ['player','banker','tie']) control('bet_' + role, 'bet_on_' + role, {bet: role});\n    } else if (kind === 'three_card_brag') {\n      (view.hands || [null,null]).forEach((hand, i) => {\n        if (name(i)) label('player_' + i, name(i), 25, 125 + 167 * i, 22);\n        if (view.called?.[i]) label('called_' + i, t('called_badge'), 455, 125 + 167 * i, 18, '#e3cf9e');\n        row('hand_' + i, hand || [null,null,null], 215 + 167 * i);\n      });\n      if (active) {\n        control('call', 'call_button', {action: 'call'});\n        control('fold', 'fold_button', {action: 'fold'});\n      }\n    } else if (staying) {\n      if (view.hand?.length) row('hand', view.hand, 267);\n      if (seat != null) label('you', name(seat), 25, 151, 21);\n      if (view.stayed?.length) label('stayed', view.stayed.map(name).join(' · '), 25, 382, 17);\n      if (active) for (const stay of [true,false]) control(stay ? 'stay' : 'fold', stay ? 'stay' : 'fold', {stay});\n    } else if (indexed) {\n      for (const [i, score] of (view.scores || []).entries()) {\n        label('score_' + i, `${name(i)} · ${score}`, 25 + 192 * (i % 3), 107 + 25 * Math.floor(i / 3), 16);\n      }\n      if (view.hand?.length) {\n        label('hand', t('hand'), 25, 166, 20);\n        row('hand', view.hand, 263);\n      }\n      if (TABLE.game === 'trente_et_quarante') {\n        for (const [i, cards] of (view.layout || []).slice(0,2).entries()) {\n          if (!cards.length) continue;\n          label('row_' + i, String(view.totals?.[i] ?? ''), 25, 171 + i * 135, 19);\n          row('table_' + i, cards, 239 + 135 * i);\n        }\n      } else if (TABLE.game === 'red_dog' && view.last_reveal?.length) {\n        label('revealed_cards', t('red_dog_revealed'), 25, 168, 20);\n        row('reveal', view.last_reveal, 246);\n        if (!view.over && view.table?.length) {\n          label('table_cards', t('table'), 25, 331, 20);\n          row('table', view.table, 410);\n        }\n      } else if (view.table?.length) {\n        label('table_cards', t('table'), 25, 331, 20);\n        row('table', view.table, 410);\n      }\n      if (active) for (const move of view.legal || []) {\n        const label = TABLE.game === 'trente_et_quarante' ?\n          ['bet_red','bet_black','bet_colour','bet_inverse'][move.value] : move.action;\n        const id = move.action + (move.value == null ? '' : '_' + move.value);\n        control(id, label, move, {amount: move.value});\n      }\n    } else {\n      label('phase', t(draw ? 'phase_draw' : view.phase === 'showdown' ? 'phase_showdown' : 'phase_betting'),\n        25, 104, 18, '#edd196');\n      if (view.showdown) {\n        view.showdown.hands.forEach((hand, i) => {\n          label('player_' + i, name(i), 25, 153 + 164 * i, 20);\n          row('showdown_' + i, hand, 236 + 164 * i);\n        });\n      } else if (view.hand) {\n        if (view.you != null) label('you', name(view.you), 25, 191, 21);\n        row('hand', view.hand, 283, active && draw);\n      }\n      if (active && draw) {\n        label('selection', t('selected_count', {count: picked.length}), 25, 401, 20);\n        control('draw', 'draw_button', {discard: picked.slice()});\n      } else if (active) {\n        for (const action of view.bet ? ['call','fold'] : ['check','bet']) control(action, action + '_button', {action});\n      }\n    }\n    return {scene, ...(draw ? {local_state: {key, picked}} : {}), ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
-    "motion": {
-      "move_ms": 180
+    "ui_code": "const WORDS = {\"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"fold\": \"Fold\", \"server_illegal\": \"Choose a legal move on your turn.\", \"stay\": \"Stay\", \"waiting_table\": \"Waiting for the deal\", \"progress\": \"Choice {step} of {total}\", \"your_hand\": \"Your hand\", \"you_stayed\": \"You stayed in\", \"you_folded\": \"You folded\", \"stay_help\": \"Stay to compare hands at the end.\", \"fold_help\": \"Fold to give up this deal.\", \"all_folded\": \"Everyone folded\", \"only_stayed\": \"Only one player stayed\", \"tied_hands\": \"Best hands tied\", \"best_hand\": \"Strongest hand at showdown\", \"high_card\": \"High card\", \"pair\": \"Pair\", \"flush\": \"Flush\", \"run\": \"Run\", \"running_flush\": \"Running flush\", \"prial\": \"Prial\"};\n\nconst RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst CATEGORIES = ['high_card', 'pair', null, 'flush', 'run', 'running_flush', 'prial'];\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const players = state.players || [];\n    const turn = state.turn_of_player_indices?.[0];\n    const viewer = state.acting_for_player_index ?? state.my_player_index;\n    const ongoing = state.status === 'ongoing';\n    const active = ongoing && !state.replay && turn != null && state.acting_for_player_index === turn;\n    const settled = state.status === 'over' && view.seat === players.length && players.length > 0;\n    const stayed = view.stayed || [];\n    const winners = view.winners || [];\n    const showdown = view.showdown || [];\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g,\n      (token, name) => args[name] ?? token);\n    const label = (id, text, x, y, font_size, color = '#fff3db') => {\n      scene.labels.push({id, text, x, y, font_size, color});\n    };\n    const name = (seat, limit) => {\n      const text = players[seat]?.name || String((seat ?? 0) + 1);\n      const chars = Array.from(text);\n      return chars.length > limit ? chars.slice(0, limit - 1).join('') + '…' : text;\n    };\n    const hand = (cards, seat, x, y, spacing, large = false) => {\n      cards.forEach((card, index) => {\n        const suit = Math.floor(card / 13);\n        const color = suit === 1 || suit === 2 ? 'red' : 'dark';\n        scene.pieces.push({\n          id: 'card_' + seat + '_' + index,\n          type: large ? color + '_large' : color,\n          board: 'table',\n          position: {x: x + index * spacing, y},\n          text: RANKS[card % 13] + SUITS[suit],\n          actions: [],\n        });\n      });\n    };\n\n    let status = 'waiting_table';\n    let detail;\n    if (settled) {\n      status = winners.length === 1 ? 'board_wins' : 'board_draw';\n      detail = stayed.length === 0 ? 'all_folded' : stayed.length === 1 ? 'only_stayed' :\n        winners.length > 1 ? 'tied_hands' : 'best_hand';\n    } else if (state.status === 'over') {\n      status = 'board_finished';\n    } else if (ongoing && turn != null) {\n      status = active ? 'board_turn' : 'board_wait';\n      detail = view.decision == null ? 'progress' : view.decision ? 'you_stayed' : 'you_folded';\n    }\n\n    label('status', t(status, {name: name(settled ? winners[0] : turn, 12)}), 14, 16, 24);\n    if (detail) label('detail', t(detail, {step: view.seat + 1, total: players.length}), 14, 48, 19, '#ffd88f');\n\n    if (settled && showdown.length > 0) {\n      for (const [index, entry] of showdown.entries()) {\n        const x = 14 + 188 * (index % 2);\n        const y = 83 + 125 * Math.floor(index / 2);\n        const winner = winners.includes(entry.seat);\n        const color = winner ? '#ffd88f' : '#fff3db';\n        label('seat_' + entry.seat, (winner ? '★ ' : '') + name(entry.seat, 11), x, y, 19, color);\n        label('category_' + entry.seat, t(CATEGORIES[entry.category]), x, y + 23, 17, color);\n        hand(entry.cards, entry.seat, x + 25, y + 79, 54);\n      }\n    } else if (view.hand?.length) {\n      label('private_hand', t('your_hand'), 14, 112, 22);\n      hand(view.hand, viewer, 77, 215, 113, true);\n      if (active) {\n        label('help_stay', t('stay_help'), 14, 299, 19);\n        label('help_fold', t('fold_help'), 14, 329, 19);\n      }\n    }\n\n    if (active) {\n      for (const id of ['stay', 'fold']) scene.controls.push({id, label: t(id), kind: 'button'});\n      const event = message.event;\n      if (event?.type === 'tap' && (event.id === 'stay' || event.id === 'fold')) {\n        return {scene, make_move: {stay: event.id === 'stay'}};\n      }\n    }\n    return {scene};\n  }\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 390,
+      "height": 456
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-brag"

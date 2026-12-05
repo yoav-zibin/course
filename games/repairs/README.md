@@ -13819,3 +13819,24 @@ marks legal cards and selected cards, and displays the latest play or pass,
 the next action, and the winner.
 [Bicycle Presidents](https://bicyclecards.com/how-to-play/presidents) ·
 [Pagat President](https://www.pagat.com/climbing/president.html)
+
+### Brag v2
+
+Export [pinned v1](https://buildplay.fun/games/442a937b-879e-4b40-b91d-c2f122b21dbe/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+and `presentation.json` from the other presentation fields. Export
+`translations.json` without synthesized English and `ui-instructions.txt`
+from `game_ui_rules`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/6e85b6a9/games/declarative/brag.json).
+Serialize JSON as sorted two-space UTF-8 with one final LF and preserve the
+exported JavaScript line endings. Apply [the repair](brag-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the embedded reducer with
+`python3 tools/build_archived_card_tables.py brag`.
+
+BuildPlay uses one deal for three to six players. Each player chooses Stay or
+Fold once. Three 3s are the highest prial, and A-2-3 is the highest run or
+running flush. The table confirms the viewer’s own choice during the deal and
+shows the compared hands and their ranks after two or more players stay. A lone
+stayer wins without revealing. Equal best hands and all-fold deals are draws.
+[Pagat Three Card Brag](https://www.pagat.com/vying/brag.html) ·
+[Card Games Cafe's table rules](https://cardgamescafe.com/rules/brag-card-game)

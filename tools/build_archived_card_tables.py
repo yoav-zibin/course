@@ -24,7 +24,7 @@ def rebuild(kind, package, source):
             PACKAGES / f"{kind}_ui.js"
         ).read_text(encoding="utf-8")
         return
-    if kind in {"faro", "guts", "red_dog", "sette_e_mezzo_single_deal", "trente_et_quarante"}:
+    if kind in {"faro", "brag", "guts", "red_dog", "sette_e_mezzo_single_deal", "trente_et_quarante"}:
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         separator = "\n" if kind == "guts" else "\n\n"
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};" + separator + reducer
