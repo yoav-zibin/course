@@ -271,6 +271,8 @@ class QueryStore:
             raise ValueError(
                 "query store namespace is not initialized; run the migration/init command"
             )
+        if getattr(client, "ram_first", False):
+            client.warm_namespace(namespace, self._retired_matches_path())
 
     @classmethod
     def initialize(cls, client, *, namespace: str):
@@ -300,7 +302,8 @@ class QueryStore:
             return
         tx = self.client.transaction()
         tx._begin(retry_id=retry_id)
-        uow = {"tx": tx, "reads": {}, "writes": {}, "creates": set(), "after": []}
+        uow = {"tx": tx, "reads": {}, "writes": {}, "creates": set(),
+               "new_match_events": set(), "after": []}
         self._local.uow = uow
         try:
             yield
@@ -366,7 +369,8 @@ class QueryStore:
                 if previous != data:
                     raise ValueError("funnel events are insert-only" if kind == "funnel_events" else "token ledger is insert-only")
                 return
-            self._local.uow["creates"].add(ref.path)
+            if ref.path not in self._local.uow["new_match_events"]:
+                self._local.uow["creates"].add(ref.path)
         if data is not None:
             if "/referral_nodes/" in ref.path:
                 self.assert_account_write_allowed([data.get("id"), data.get("parent_id")])
@@ -462,6 +466,39 @@ class QueryStore:
     def public_game_payload(self, key, fetch):
         """Shared serialized game data whose result never depends on the caller."""
         return self._public_game_payloads.get_or_fetch(key, fetch)
+
+    def _retired_matches_path(self):
+        from game_platform.legacy_games import RUN_ID
+
+        return self.ref("migration", RUN_ID).path + "/matches"
+
+    def client_match_id_was_deleted(self, match_id):
+        if getattr(self.client, "ram_first", False):
+            if self._registered_key_exists("match_deletion_fences", match_id):
+                return True
+            retired = self.client.collection(self._retired_matches_path())
+            if self._key_exists(retired.document(key(match_id))):
+                return True
+        row = self.raw_get(self.ref("matches", match_id))
+        return bool(row and row.get("tombstone"))
+
+    def prepare_initial_invite_analytics(self, match_id, owner_id):
+        """Use the checked new match ID to reserve its first invite's analytics keys."""
+        if not getattr(self.client, "ram_first", False):
+            return None
+        from game_platform.conversion_funnel import match_total_ids
+
+        allocation = "initial-match:" + key(match_id)
+        event = self.ref("funnel_events", "invite:" + allocation)
+        uow = self._local.uow
+        # These keys belong to this match alone. Creation already read its
+        # match key and put_invite checks the permanent deletion marker.
+        uow["reads"].setdefault(self.ref("invite_history", allocation).path, None)
+        uow["reads"].setdefault(event.path, None)
+        uow["new_match_events"].add(event.path)
+        for identity in match_total_ids(owner_id, match_id):
+            uow["reads"].setdefault(self.ref("funnel_totals", identity).path, None)
+        return allocation
 
     def get_analytics(self, kind, identity):
         analytics_query(kind)
@@ -1556,13 +1593,13 @@ class QueryStore:
             return
         if getattr(self._local, "uow", None) is None:
             raise RuntimeError("lifecycle checks require an active unit of work")
-        if match_id and self.raw_get(self.ref("match_deletion_fences", match_id)):
+        if match_id and self._registered_key_exists("match_deletion_fences", match_id):
             raise conflict("the match has been deleted")
         seen = set()
         for user_id in filter(None, user_ids):
             while user_id and user_id not in seen:
                 seen.add(user_id)
-                if self.raw_get(self.ref("account_deletion_fences", user_id)):
+                if self._registered_key_exists("account_deletion_fences", user_id):
                     raise conflict("account deletion has already started")
                 user = self.get_user(user_id)
                 if user is None:
@@ -1799,6 +1836,24 @@ class QueryStore:
 
     def get_invite(self, token):
         return self._get("invites", token)
+
+    def _registered_key_exists(self, kind, identity):
+        ref = self.ref(kind, identity)
+        if getattr(self.client, "ram_first", False):
+            return self._key_exists(ref)
+        return bool(self.raw_get(ref))
+
+    def _key_exists(self, ref):
+        uow = getattr(self._local, "uow", None)
+        if uow and ref.path in uow["writes"]:
+            value = uow["writes"][ref.path][1]
+            return value is not None and not value.get("tombstone")
+        return self.client.key_exists(ref)
+
+    def invite_code_is_claimed(self, token):
+        if getattr(self.client, "ram_first", False):
+            return self._registered_key_exists("invites", token)
+        return self.get_invite(token) is not None
 
     def delete_invite(self, token):
         from game_platform.conversion_funnel import archive_invite

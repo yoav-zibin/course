@@ -187,6 +187,11 @@ class Collection:
     def document(self, name: str) -> Document:
         return Document(self.client, f"{self.path}/{name}")
 
+    def select(self, field_paths: list[str]) -> Query:
+        # The fake returns complete snapshots. Projection does not change
+        # which documents match or how cursors are applied.
+        return Query(self)
+
     def where(self, *, filter: Any) -> Query:
         return Query(self).where(filter=filter)
 

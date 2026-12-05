@@ -53,6 +53,8 @@ class WriteBackFirestore:
         self._max_pending_bytes = max_pending_bytes
         self._pending = deque()
         self._dirty = {}
+        self._complete_keys = {}
+        self._complete_documents = {}
         self._pending_bytes = 0
         self._active = set()
         self._transactions = threading.local()
@@ -65,6 +67,47 @@ class WriteBackFirestore:
 
     def _run(self, operation, *args):
         return self._owner.submit(operation, *args).result()
+
+    def warm_namespace(self, namespace, retired_matches_path):
+        """Load authoritative membership and small counters before accepting writes."""
+        self._run(self._warm_namespace, namespace, retired_matches_path)
+
+    def _warm_namespace(self, namespace, retired_matches_path):
+        for kind in ("invites", "invite_expirations", "account_deletion_fences",
+                     "match_deletion_fences"):
+            fields = ["tombstone"] if kind == "invites" else ["__name__"]
+            self._load_keys(f"{namespace}_{kind}", fields)
+        self._load_keys(retired_matches_path, ["__name__"])
+        counters = f"{namespace}_counters"
+        self._complete_documents[counters] = {
+            row.id: row.to_dict()
+            for row in self.native.collection(counters).stream(**self._rpc)
+        }
+
+    def _load_keys(self, path, fields):
+        keys = {}
+        page = self.native.collection(path).select(fields).order_by("__name__").limit(1000)
+        query = page
+        while True:
+            rows = list(query.stream(**self._rpc))
+            keys.update((row.id, not (row.to_dict() or {}).get("tombstone")) for row in rows)
+            if len(rows) < 1000:
+                break
+            query = page.start_after({"__name__": rows[-1].reference})
+        self._complete_keys[path] = keys
+
+    def _key_exists(self, ref, transaction):
+        path = ref.path
+        if transaction is not None:
+            if path in transaction.writes:
+                value = transaction.writes[path][1]
+                return value is not None and not value.get("tombstone")
+            transaction.reads.add(path)
+        collection, name = path.rsplit("/", 1)
+        return self._complete_keys[collection].get(name, False)
+
+    def key_exists(self, ref):
+        return self._run(self._key_exists, ref, self._current_transaction())
 
     def _write(self):
         while not self._stopping.is_set():
@@ -112,6 +155,17 @@ class WriteBackFirestore:
     def _cached(self, path):
         if path in self._dirty:
             return self._dirty[path].writes[path][1]
+        collection, name = path.rsplit("/", 1)
+        if collection in self._complete_documents:
+            return self._complete_documents[collection].get(name)
+        if collection in self._complete_keys:
+            active = self._complete_keys[collection].get(name)
+            if active is None:
+                return None
+            if not active:
+                # Invite tombstones contain only this flag. The code can be
+                # reused as soon as the release commits in RAM.
+                return {"tombstone": True}
         if path in self._cache:
             value, size = self._cache[path]
             # Firestore TTL removes these records independently of this process.
@@ -174,6 +228,20 @@ class WriteBackFirestore:
         self._pending_bytes += size
         self._pending.append(item)
         self._dirty.update(dict.fromkeys(writes, item))
+        for path, (_, value) in writes.items():
+            collection, name = path.rsplit("/", 1)
+            if collection in self._complete_keys:
+                keys = self._complete_keys[collection]
+                if value is None:
+                    keys.pop(name, None)
+                else:
+                    keys[name] = not value.get("tombstone")
+            if collection in self._complete_documents:
+                documents = self._complete_documents[collection]
+                if value is None:
+                    documents.pop(name, None)
+                else:
+                    documents[name] = value
         self._flush_queue.put(item)
 
     def _wait_for(self, pending):

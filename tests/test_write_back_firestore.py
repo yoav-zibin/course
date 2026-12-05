@@ -6,7 +6,7 @@ from threading import Event
 import pytest
 from google.cloud.firestore_v1.base_query import FieldFilter
 
-from game_platform.query_store import QueryStore
+from game_platform.query_store import QueryStore, key
 from game_platform.service import ConflictError
 from game_platform.tests.fake_firestore import FakeClient
 from game_platform.write_back_firestore import WriteBackFirestore
@@ -131,3 +131,106 @@ def test_expiry_candidates_only_use_persisted_index(ram_store):
     remote.allow_commit.set()
     cache.flush()
     assert store.expired_invite_candidates(now, limit=10) == [(ref.id, "abcd")]
+
+
+def test_invite_registry_tracks_persisted_and_pending_claims_without_reads():
+    remote = PausedFirestore()
+    persisted = f"writeback_invites/{key('aaaa')}"
+    remote.docs[persisted] = {"json": "cold invite"}
+    remote.docs[f"writeback_invites/{key('cccc')}"] = {"tombstone": True}
+    cache = WriteBackFirestore(remote, max_cache_bytes=0)
+    store = QueryStore(cache, namespace="writeback")
+    try:
+        remote.read_paths.clear()
+        assert store.invite_code_is_claimed("aaaa")
+        assert not store.invite_code_is_claimed("bbbb")
+        assert not store.invite_code_is_claimed("cccc")
+        assert store.raw_get(store.ref("invites", "cccc")) == {"tombstone": True}
+        assert remote.read_paths == []
+
+        fresh = store.ref("invites", "bbbb")
+        with pytest.raises(ValueError, match="rollback"):
+            with store.atomic():
+                store.raw_put(fresh, {})
+                assert store.invite_code_is_claimed("bbbb")
+                raise ValueError("rollback")
+        assert not store.invite_code_is_claimed("bbbb")
+
+        with store.atomic():
+            store.raw_put(fresh, {})
+        assert remote.entered_commit.wait(timeout=5)
+        assert fresh.path not in remote.docs
+        assert store.invite_code_is_claimed("bbbb")
+        assert remote.read_paths == []
+
+        # A read racing the release cannot commit its stale decision.
+        with ThreadPoolExecutor(max_workers=1) as concurrent_writer:
+            with pytest.raises(ConflictError, match="concurrent update"):
+                with store.atomic():
+                    assert store.invite_code_is_claimed("bbbb")
+                    concurrent_writer.submit(
+                        store.raw_put, fresh, {"tombstone": True}
+                    ).result(timeout=5)
+                    store.raw_put(store.ref("meta", "side_effect"), {"written": True})
+        assert not store.invite_code_is_claimed("bbbb")
+
+        remote.allow_commit.set()
+        cache.flush()
+        assert remote.docs[fresh.path] == {"tombstone": True}
+        assert store.invite_code_is_claimed("aaaa")
+        assert store.ref("invites", "aaaa").get().exists
+        assert remote.read_paths[-1] == persisted
+    finally:
+        remote.allow_commit.set()
+        store.close()
+        cache.close()
+
+
+def test_create_match_reads_only_unseen_match_when_creator_and_game_are_warm():
+    from game_platform.conversion_funnel import summary
+    from game_platform.tests.helpers import Api
+
+    remote = PausedFirestore()
+    remote.allow_commit.set()
+    cache = WriteBackFirestore(remote)
+    store = QueryStore(cache, namespace="writeback")
+    try:
+        api = Api(store=store)
+        owner = api.new_user("Match owner")
+        game_id = api.new_game(owner=owner)
+        codes = iter(("aaaa", "aaaa", "bbbb"))
+        api.platform._new_invite_token = lambda: next(codes)
+
+        def create(match_id):
+            return api.request("POST", "/matches", as_user=owner,
+                               json={"game_id": game_id, "client_match_id": match_id})
+
+        first = create("first-match")
+        assert first.status_code == 201, first.text
+        assert first.json()["invite_code"] == "aaaa"
+
+        remote.read_paths.clear()
+        second = create("second-match")
+        assert second.status_code == 201, second.text
+        assert second.json()["invite_code"] == "bbbb"
+        match_ref = store.ref("matches", "second-match")
+        assert remote.read_paths == [match_ref.path]
+        assert summary(store, match_id="second-match")["events"] == {"invite_created": 1}
+        assert summary(store, owner_user_id=owner)["events"] == {"invite_created": 2}
+
+        remote.read_paths.clear()
+        replay = create("second-match")
+        assert replay.status_code == 201, replay.text
+        assert replay.json()["invite_code"] == "bbbb"
+        assert remote.read_paths == []
+
+        # A purged match has no body left, but its deletion marker survives.
+        with store.atomic():
+            store.raw_put(store.ref("match_deletion_fences", "second-match"), {"deleted": True})
+            store.raw_put(match_ref, None)
+        api.platform._new_invite_token = lambda: "cccc"
+        assert create("second-match").status_code == 409
+        assert not store.invite_code_is_claimed("cccc")
+    finally:
+        store.close()
+        cache.close()
