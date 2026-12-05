@@ -6,6 +6,8 @@ import threading
 import json
 from concurrent.futures import ThreadPoolExecutor
 
+from game_platform import i18n
+from game_platform.api import preload_language_bundles
 from game_platform.service import GamePlatform
 from game_platform.tests.fake_firestore import query_store
 from game_platform.tests.helpers import Api
@@ -43,6 +45,37 @@ def test_public_bundle_cache_reuses_etag_and_drops_unpublished_game():
         updated = api.client.get(path, headers=headers)
         assert updated.status_code == 200
         assert game_id not in updated.json()["games"]
+    finally:
+        store.close()
+
+
+def test_startup_preloads_all_public_bundles_without_calling_translator():
+    store = query_store()
+    api = Api(store=store)
+    translator = Mock()
+    api.platform._translation._translator = translator
+    try:
+        owner = api.new_user("Bundle owner")
+        game_id = api.new_game(owner=owner)
+        store.clear_cache()
+        assert preload_language_bundles(api.platform) == len(i18n.LOCALE_CODES)
+        assert not translator.method_calls
+
+        scheduled = []
+        with (
+            patch.object(store._public_game_payloads, "_submit", side_effect=scheduled.append),
+            patch.object(api.platform, "translation_bundle", side_effect=AssertionError("cold bundle")),
+        ):
+            for code in i18n.LOCALE_CODES:
+                path = f"/i18n/bundle/{code}"
+                response = api.client.get(path)
+                assert response.status_code == 200
+                assert game_id in response.json()["games"]
+                assert api.client.get(path, headers={
+                    "If-None-Match": response.headers["etag"],
+                }).status_code == 304
+        assert scheduled
+        assert not translator.method_calls
     finally:
         store.close()
 

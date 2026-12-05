@@ -179,14 +179,16 @@ class ReadCache:
 
     # -- writes ------------------------------------------------------------
 
-    def put(self, key, value):
-        """Store [value] under [key] (write-through and refresh completion),
+    def put(self, key, value, *, stale=False):
+        """Store [value] under [key], optionally refreshing on the next read,
         evicting least-recently-used entries until the cache fits its budget.
         A single value larger than the whole budget is not cached."""
         size = estimate_size(value)
         with self._lock:
             self._loading.pop(key, None)
             self._put_locked(key, value, size)
+            if stale and (entry := self._entries.get(key)) is not None:
+                entry.fresh_until = entry.refresh_after = self._clock()
 
     def update_if_present(self, key, update):
         """Patch a cached value without fetching or extending its freshness.

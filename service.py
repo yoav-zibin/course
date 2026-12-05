@@ -2215,7 +2215,7 @@ class GamePlatform:
             return "translated"
         return "partial" if any(status in ("translated", "partial") for status in statuses) else "unavailable"
 
-    def translation_bundle(self, locale: str) -> TranslationBundle:
+    def translation_bundle(self, locale: str, *, request_translation: bool = True) -> TranslationBundle:
         """The names, descriptions and string tables of the published games in [locale],
         all at once. Reads only memory once the games are known (the translations are in
         memory, and so are the tables of versions seen before). Texts without a translation
@@ -2238,7 +2238,8 @@ class GamePlatform:
             for game in games if prepared[game.id] is None
             for text in (game.name, game.description, *(tables[game.id] or {}).values())
         ]
-        translated = self._translate_for_bundle(wanted, code)
+        translated = (self._translate_for_bundle(wanted, code) if request_translation
+                      else self._translation.translate(wanted, code, remote=False))
         shown = lambda text: translated.texts.get(text, text)  # noqa: E731
 
         def status_of(texts: list[str]) -> str:

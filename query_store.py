@@ -248,7 +248,7 @@ class QueryStore:
         # their Firestore transaction.
         self._cache = ReadCache(refresh_seconds_for_key=_read_refresh_seconds)
         self._public_game_payloads = ReadCache(
-            max_bytes=32 * 1024 * 1024, refresh_seconds=GAME_CATALOG_REFRESH_SECONDS,
+            max_bytes=64 * 1024 * 1024, refresh_seconds=GAME_CATALOG_REFRESH_SECONDS,
             copy_value=lambda value: value,
         )
         # Cache decoding by complete source JSON, after the ordinary document
@@ -467,6 +467,9 @@ class QueryStore:
     def public_game_payload(self, key, fetch):
         """Shared serialized game data whose result never depends on the caller."""
         return self._public_game_payloads.get_or_fetch(key, fetch)
+
+    def seed_language_bundle(self, locale, payload, *, refresh_on_read):
+        self._public_game_payloads.put(("i18n-bundle", locale), payload, stale=refresh_on_read)
 
     def _retired_matches_path(self):
         from game_platform.legacy_games import RUN_ID

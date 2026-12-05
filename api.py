@@ -1602,7 +1602,29 @@ def get_bundle(request: Request, platform: Platform, locale: str) -> Response:
     return Response(content=body, media_type="application/json", headers=headers)
 
 
+def preload_language_bundles(platform: GamePlatform) -> int:
+    """Fill the HTTP bundle cache from the catalog and saved translations."""
+    seed = getattr(platform._store, "seed_language_bundle", None)
+    if seed is None or platform._bundle_games_ttl_seconds <= 0:
+        return 0
+    loaded = 0
+    for code in i18n.LOCALE_CODES:
+        try:
+            bundle = platform.translation_bundle(code, request_translation=False)
+            seed(code, _encode_game_bundle(bundle, code),
+                 refresh_on_read=(platform._translation.enabled
+                                  and bundle.status in ("partial", "unavailable")))
+            loaded += 1
+        except Exception:
+            logging.getLogger(__name__).exception("Could not preload language bundle %s", code)
+    return loaded
+
+
 def _render_game_bundle(platform: GamePlatform, code: str) -> tuple[bytes, str]:
+    return _encode_game_bundle(platform.translation_bundle(code), code)
+
+
+def _encode_game_bundle(bundle, code: str) -> tuple[bytes, str]:
     catalog = CatalogOut(
         locale=code,
         direction=i18n.get_locale(code).direction,
@@ -1610,7 +1632,7 @@ def _render_game_bundle(platform: GamePlatform, code: str) -> tuple[bytes, str]:
         messages=i18n.messages(code),
     )
     body = json.dumps(
-        BundleOut.of(platform.translation_bundle(code), catalog).model_dump(),
+        BundleOut.of(bundle, catalog).model_dump(),
         ensure_ascii=False,
         sort_keys=True,
         separators=(",", ":"),
