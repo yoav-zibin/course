@@ -13712,3 +13712,25 @@ The table labels the active hand, keeps the last round result visible after
 the redeal, and shows the locked total when a player stands with the wild king.
 [Pagat rules](https://www.pagat.com/banking/sette_e_mezzo.html) ·
 [Sisal rulebook](https://www.sisal.it/content/dam/new-dam/italy/canali/sisal-it/doc-pdf/giochi-di-carte/regolamenti-giochi/setteemezzo.pdf#page=4)
+
+### Remigio v2
+
+Export [pinned v1](https://buildplay.fun/games/e1f8080e-23e3-42ef-a910-e1367eb8cb75/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the remaining presentation fields, and
+`translations.json` without synthesized English. Use `game_logic_rules`
+and `game_ui_rules` for `rules.txt` and `ui-instructions.txt`. Take
+`unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/2d24815346f3b0bb34462081a2106486ce142fd1/games/declarative/remigio.json).
+Use sorted two-space UTF-8 JSON and one final LF in each file. Apply
+[the repair](remigio-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/remigio.json) with
+`python3 tools/build_archived_rummy_games.py remigio`.
+
+BuildPlay plays a single deal for two to four players with two decks and
+four jokers. Players close with ten cards in sets or suited runs, with
+aces high or low and at least two natural cards per meld. The repair
+recognizes complete ace-low runs, allows any legal closing discard,
+reveals the winner's ten cards, and makes both piles and the current
+turn actionable and visible on a compact table.
+[Fournier's rules](https://www.nhfournier.es/en/como-jugar/remigio/) ·
+[Ludoteka's rules](https://www.ludoteka.com/games/remigio/rules)
