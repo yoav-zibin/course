@@ -15,7 +15,7 @@
   ],
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
   "rules": "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.",
   "ui_instructions": "Choose an unused Japanese word starting with the previous word’s last kana. A word ending in ん or a pass eliminates you. Last player remaining wins.",
