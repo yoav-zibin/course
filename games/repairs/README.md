@@ -1951,8 +1951,9 @@ patch with `patch -p1` in its own export directory.
 
 Export [pinned v2](https://buildplay.fun/games/8a4d1761-2f39-43d9-ae9d-43ef77c0d73a/versions/2)
 as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
-`translations.json` without synthesized English. Save `game_ui_rules` as
-`ui-instructions.txt` with a final LF. Use sorted two-space UTF-8 JSON with
+`translations.json` without synthesized English. Save `game_logic_rules` as
+`rules.txt` and `game_ui_rules` as `ui-instructions.txt`, each with a final LF.
+Use sorted two-space UTF-8 JSON with
 a final LF and preserve JavaScript line endings. Apply
 [the repair](dordle-v2-player-repair.patch) with `patch -p1 --fuzz=0`, then
 restore `ui.js` to `declarative_ui.ui_code`. Rebuild the authoring package's
@@ -1962,7 +1963,8 @@ The compact board identifies both words, explains duplicate-aware clues, and
 keeps solved words visible in the headings. Invalid input gets a specific
 explanation, and the result credits the player who found the second word.
 BuildPlay uses a fresh puzzle per match, with one to four players and seven
-guesses per player. [Original game by zaratustra](https://zaratustra.itch.io/dordle).
+guesses per player. The rules explain the solo loss and multiplayer draw
+when guesses run out. [Original game by zaratustra](https://zaratustra.itch.io/dordle).
 
 ### Shiritori v3
 

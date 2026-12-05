@@ -441,8 +441,9 @@
 +      "waiting": "{name} يخمن."
      },
      "display_name": "دوردل",
-     "game_logic_rules": "تُخفى كلمتان إنجليزيتان مختلفتان من خمسة أحرف. يُقيّم كل تخمين مكتوب ضد الكلمتين في آن واحد، بأحرف خضراء وصفراء ورمادية لكل لوحة. تُحل اللوحة عندما يكتب أحدهم كلمتها بدقة. ومن يحل اللوحة الثانية يفوز بالمباراة. لكل لاعب 7 محاولات؛ إذا نفدت لدى الجميع قبل ذلك تنتهي المباراة بالتعادل.",
+-    "game_logic_rules": "تُخفى كلمتان إنجليزيتان مختلفتان من خمسة أحرف. يُقيّم كل تخمين مكتوب ضد الكلمتين في آن واحد، بأحرف خضراء وصفراء ورمادية لكل لوحة. تُحل اللوحة عندما يكتب أحدهم كلمتها بدقة. ومن يحل اللوحة الثانية يفوز بالمباراة. لكل لاعب 7 محاولات؛ إذا نفدت لدى الجميع قبل ذلك تنتهي المباراة بالتعادل.",
 -    "game_ui_rules": "اكتب تخمينًا واحدًا في كل دور؛ يُقيّم ضد اللوحتين. تبرز الكلمات المحلولة في السجل.",
++    "game_logic_rules": "تُخفى كلمتان إنجليزيتان مختلفتان من خمسة أحرف. يُقيّم كل تخمين مكتوب ضد الكلمتين في آن واحد، بأحرف خضراء وصفراء ورمادية لكل لوحة. تُحل اللوحة عندما يكتب أحدهم كلمتها بدقة. ومن يحل اللوحة الثانية يفوز بالمباراة. لكل لاعب سبع محاولات. في اللعب الفردي تخسر إذا استخدمت المحاولات السبع قبل إيجاد الكلمتين. وفي اللعب الجماعي تنتهي المباراة بالتعادل إذا نفدت محاولات الجميع قبل إيجاد الكلمتين.",
 +    "game_ui_rules": "في دورك أدخل كلمة إنجليزية من خمسة أحرف واختر «خمّن». كل تخمين مقبول يستهلك محاولة من محاولاتك السبع ويعطي أدلة للكلمتين. علامة الصح تعني الموضع الصحيح، والسهم يعني موضعًا آخر، وعلامة الخطأ تعني حرفًا غير مطابق، بما في ذلك التكرارات الزائدة. علامة الصح في عنوان الكلمة تعني أنها حُلّت. في اللعب الجماعي يفوز من يجد الكلمة الثانية حتى لو وجد شخص آخر الأولى.",
      "short_description": "دوردل: كلمتان مخفيتان من خمسة أحرف في آن واحد. كل تخمين يختبر الاثنتين؛ حلّهما للفوز.",
      "tutorial_strings": {
@@ -496,11 +497,14 @@
 -      "won": "{name} hat das Wort gefunden!",
 -      "won_dordle": "{name} hat beide Wörter gelöst!",
 -      "your_turn": "Du bist dran. Tippe ein Wort mit fünf Buchstaben."
-+      "waiting": "{name} rät."
-     },
-     "display_name": "Dordle",
-     "game_logic_rules": "Zwei verschiedene englische Wörter mit fünf Buchstaben sind versteckt. Jeder Tipp wird gegen beide Wörter zugleich bewertet, mit grünen, gelben und grauen Buchstaben für jedes Brett. Ein Brett ist gelöst, wenn jemand sein Wort genau tippt. Wer das zweite Brett löst, gewinnt. Jeder Spieler hat 7 Tipps; verbrauchen alle sie vorher, ist die Partie unentschieden.",
+-    },
+-    "display_name": "Dordle",
+-    "game_logic_rules": "Zwei verschiedene englische Wörter mit fünf Buchstaben sind versteckt. Jeder Tipp wird gegen beide Wörter zugleich bewertet, mit grünen, gelben und grauen Buchstaben für jedes Brett. Ein Brett ist gelöst, wenn jemand sein Wort genau tippt. Wer das zweite Brett löst, gewinnt. Jeder Spieler hat 7 Tipps; verbrauchen alle sie vorher, ist die Partie unentschieden.",
 -    "game_ui_rules": "Tippe einen Tipp pro Zug; er wird gegen beide Bretter markiert. Gelöste Wörter leuchten in der Historie.",
++      "waiting": "{name} rät."
++    },
++    "display_name": "Dordle",
++    "game_logic_rules": "Zwei verschiedene englische Wörter mit fünf Buchstaben sind versteckt. Jeder Tipp wird gegen beide Wörter zugleich bewertet, mit grünen, gelben und grauen Buchstaben für jedes Brett. Ein Brett ist gelöst, wenn jemand sein Wort genau tippt. Wer das zweite Brett löst, gewinnt. Jeder Spieler hat sieben Versuche. Im Solospiel verlierst du, wenn du alle sieben Versuche verbrauchst, bevor du beide Wörter findest. Im Mehrspielermodus endet die Partie unentschieden, wenn alle ihre Versuche verbrauchen, bevor beide Wörter gefunden sind.",
 +    "game_ui_rules": "Gib in deinem Zug ein englisches Wort mit fünf Buchstaben ein und wähle Raten. Jeder gültige Tipp verbraucht einen deiner sieben Versuche und liefert Hinweise für beide Wörter. Ein Häkchen markiert die richtige Stelle, ein Pfeil eine andere Stelle und ein Kreuz einen Buchstaben ohne Treffer, auch überzählige Wiederholungen. Ein Häkchen in der Überschrift zeigt ein gelöstes Wort. Im Mehrspielermodus gewinnt, wer das zweite Wort findet, auch wenn jemand anderes das erste gefunden hat.",
      "short_description": "Dordle: Zwei versteckte Wörter mit fünf Buchstaben zugleich. Jeder Tipp prüft beide; löse beide, um zu gewinnen.",
      "tutorial_strings": {
@@ -554,11 +558,14 @@
 -      "won": "¡{name} encontró la palabra!",
 -      "won_dordle": "¡{name} resolvió ambas palabras!",
 -      "your_turn": "Tu turno. Escribe una palabra de cinco letras."
-+      "waiting": "{name} está adivinando."
-     },
-     "display_name": "Dordle",
-     "game_logic_rules": "Se ocultan dos palabras inglesas distintas de cinco letras. Cada intento escrito se puntúa contra ambas a la vez, con letras verdes, amarillas y grises para cada tablero. Un tablero se resuelve cuando alguien escribe su palabra exacta. Gana quien resuelva el segundo tablero. Cada jugador tiene 7 intentos; si todos los agotan antes, la partida es un empate.",
+-    },
+-    "display_name": "Dordle",
+-    "game_logic_rules": "Se ocultan dos palabras inglesas distintas de cinco letras. Cada intento escrito se puntúa contra ambas a la vez, con letras verdes, amarillas y grises para cada tablero. Un tablero se resuelve cuando alguien escribe su palabra exacta. Gana quien resuelva el segundo tablero. Cada jugador tiene 7 intentos; si todos los agotan antes, la partida es un empate.",
 -    "game_ui_rules": "Escribe un intento por turno; se marca contra ambos tableros. Las palabras resueltas brillan en el historial.",
++      "waiting": "{name} está adivinando."
++    },
++    "display_name": "Dordle",
++    "game_logic_rules": "Se ocultan dos palabras inglesas distintas de cinco letras. Cada intento escrito se puntúa contra ambas a la vez, con letras verdes, amarillas y grises para cada tablero. Un tablero se resuelve cuando alguien escribe su palabra exacta. Gana quien resuelva el segundo tablero. Cada jugador tiene siete intentos. En solitario, pierdes si agotas los siete antes de encontrar las dos palabras. Con varios jugadores, hay empate si todos agotan sus intentos antes de encontrar ambas palabras.",
 +    "game_ui_rules": "En tu turno escribe una palabra inglesa de cinco letras y elige Adivinar. Cada intento aceptado usa una de tus siete oportunidades y da pistas para las dos palabras. La marca de verificación indica la posición correcta, la flecha otra posición y la cruz una letra sin pareja, incluidas las repeticiones de más. La marca en el encabezado indica una palabra resuelta. En multijugador gana quien encuentre la segunda palabra, aunque otra persona haya encontrado la primera.",
      "short_description": "Dordle: dos palabras ocultas de cinco letras a la vez. Cada intento prueba ambas; resuelve las dos para ganar.",
      "tutorial_strings": {
@@ -612,11 +619,14 @@
 -      "won": "{name} a trouvé le mot !",
 -      "won_dordle": "{name} a résolu les deux mots !",
 -      "your_turn": "À vous. Tapez un mot de cinq lettres."
-+      "waiting": "{name} devine."
-     },
-     "display_name": "Dordle",
-     "game_logic_rules": "Deux mots anglais différents de cinq lettres sont cachés. Chaque proposition est notée contre les deux mots à la fois, avec des lettres vertes, jaunes et grises pour chaque tableau. Un tableau est résolu quand quelqu'un tape son mot exactement. Le joueur qui résout le second tableau gagne. Chacun a 7 propositions ; si tout le monde les épuise avant, la partie est nulle.",
+-    },
+-    "display_name": "Dordle",
+-    "game_logic_rules": "Deux mots anglais différents de cinq lettres sont cachés. Chaque proposition est notée contre les deux mots à la fois, avec des lettres vertes, jaunes et grises pour chaque tableau. Un tableau est résolu quand quelqu'un tape son mot exactement. Le joueur qui résout le second tableau gagne. Chacun a 7 propositions ; si tout le monde les épuise avant, la partie est nulle.",
 -    "game_ui_rules": "Tapez une proposition par tour ; elle est notée contre les deux tableaux. Les mots résolus brillent dans l'historique.",
++      "waiting": "{name} devine."
++    },
++    "display_name": "Dordle",
++    "game_logic_rules": "Deux mots anglais différents de cinq lettres sont cachés. Chaque proposition est notée contre les deux mots à la fois, avec des lettres vertes, jaunes et grises pour chaque tableau. Un tableau est résolu quand quelqu'un tape son mot exactement. Le joueur qui résout le second tableau gagne. Chaque joueur dispose de sept essais. En solo, vous perdez si vous utilisez les sept sans trouver les deux mots. À plusieurs, la partie est nulle si tout le monde épuise ses essais avant que les deux mots soient trouvés.",
 +    "game_ui_rules": "À votre tour, saisissez un mot anglais de cinq lettres et choisissez Deviner. Chaque essai accepté utilise une de vos sept tentatives et donne des indices pour les deux mots. La coche indique la bonne place, la flèche une autre place et la croix une lettre sans correspondance, y compris les répétitions en trop. Une coche dans l’en-tête indique un mot trouvé. À plusieurs, la personne qui trouve le deuxième mot gagne, même si quelqu’un d’autre a trouvé le premier.",
      "short_description": "Dordle : deux mots cachés de cinq lettres à la fois. Chaque proposition teste les deux ; résolvez les deux pour gagner.",
      "tutorial_strings": {
@@ -670,11 +680,14 @@
 -      "won": "{name} ने शब्द खोज लिया!",
 -      "won_dordle": "{name} ने दोनों शब्द हल कर दिए!",
 -      "your_turn": "आपकी बारी। पाँच अक्षरों का शब्द लिखें।"
-+      "waiting": "{name} अनुमान लगा रहा है।"
-     },
-     "display_name": "Dordle",
-     "game_logic_rules": "दो अलग पाँच अक्षरों के अंग्रेज़ी शब्द छिपे हैं। हर लिखा अनुमान एक साथ दोनों शब्दों पर परखा जाता है, हर बोर्ड के लिए हरे, पीले और धूसर अक्षरों के साथ। जब कोई किसी बोर्ड का शब्द ठीक-ठीक लिख दे तो वह बोर्ड हल हो जाता है। दूसरा बोर्ड हल करने वाला जीतता है। हर खिलाड़ी के पास 7 अनुमान हैं; यदि सभी पहले खत्म कर दें तो मैच ड्रॉ होता है।",
+-    },
+-    "display_name": "Dordle",
+-    "game_logic_rules": "दो अलग पाँच अक्षरों के अंग्रेज़ी शब्द छिपे हैं। हर लिखा अनुमान एक साथ दोनों शब्दों पर परखा जाता है, हर बोर्ड के लिए हरे, पीले और धूसर अक्षरों के साथ। जब कोई किसी बोर्ड का शब्द ठीक-ठीक लिख दे तो वह बोर्ड हल हो जाता है। दूसरा बोर्ड हल करने वाला जीतता है। हर खिलाड़ी के पास 7 अनुमान हैं; यदि सभी पहले खत्म कर दें तो मैच ड्रॉ होता है।",
 -    "game_ui_rules": "हर बारी एक अनुमान लिखें; वह दोनों बोर्डों पर परखा जाता है। हल हुए शब्द इतिहास में चमकते हैं।",
++      "waiting": "{name} अनुमान लगा रहा है।"
++    },
++    "display_name": "Dordle",
++    "game_logic_rules": "दो अलग पाँच अक्षरों के अंग्रेज़ी शब्द छिपे हैं। हर लिखा अनुमान एक साथ दोनों शब्दों पर परखा जाता है, हर बोर्ड के लिए हरे, पीले और धूसर अक्षरों के साथ। जब कोई किसी बोर्ड का शब्द ठीक-ठीक लिख दे तो वह बोर्ड हल हो जाता है। दूसरा बोर्ड हल करने वाला जीतता है। हर खिलाड़ी के पास सात अनुमान हैं। अकेले खेलते समय, दोनों शब्द ढूँढने से पहले सातों अनुमान खत्म हों तो आप हार जाते हैं। कई खिलाड़ियों के खेल में, दोनों शब्द मिलने से पहले सभी के अनुमान खत्म हों तो मैच बराबर होता है।",
 +    "game_ui_rules": "अपनी बारी में पाँच अक्षरों का अंग्रेज़ी शब्द लिखें और अनुमान लगाएँ चुनें। हर मान्य अनुमान आपके सात प्रयासों में से एक लेता है और दोनों शब्दों के संकेत देता है। सही निशान सही जगह, तीर दूसरी जगह और क्रॉस बेमेल अक्षर बताता है, जिसमें अतिरिक्त प्रतियाँ भी शामिल हैं। शीर्षक में सही निशान सुलझा हुआ शब्द बताता है। कई खिलाड़ियों के खेल में दूसरा शब्द ढूँढने वाला जीतता है, भले ही पहला शब्द किसी और ने ढूँढा हो।",
      "short_description": "Dordle: एक साथ दो छिपे पाँच अक्षरों के शब्द। हर अनुमान दोनों को परखता है; दोनों हल करें तो जीत।",
      "tutorial_strings": {
@@ -728,11 +741,14 @@
 -      "won": "{name} encontrou a palavra!",
 -      "won_dordle": "{name} resolveu as duas palavras!",
 -      "your_turn": "Sua vez. Digite uma palavra de cinco letras."
-+      "waiting": "{name} está adivinhando."
-     },
-     "display_name": "Dordle",
-     "game_logic_rules": "Duas palavras inglesas diferentes de cinco letras ficam ocultas. Cada palpite digitado é avaliado contra as duas ao mesmo tempo, com letras verdes, amarelas e cinzas para cada quadro. Um quadro é resolvido quando alguém digita sua palavra exatamente. Vence quem resolver o segundo quadro. Cada jogador tem 7 palpites; se todos acabarem antes, a partida empata.",
+-    },
+-    "display_name": "Dordle",
+-    "game_logic_rules": "Duas palavras inglesas diferentes de cinco letras ficam ocultas. Cada palpite digitado é avaliado contra as duas ao mesmo tempo, com letras verdes, amarelas e cinzas para cada quadro. Um quadro é resolvido quando alguém digita sua palavra exatamente. Vence quem resolver o segundo quadro. Cada jogador tem 7 palpites; se todos acabarem antes, a partida empata.",
 -    "game_ui_rules": "Digite um palpite por turno; ele é marcado contra os dois quadros. Palavras resolvidas brilham no histórico.",
++      "waiting": "{name} está adivinhando."
++    },
++    "display_name": "Dordle",
++    "game_logic_rules": "Duas palavras inglesas diferentes de cinco letras ficam ocultas. Cada palpite digitado é avaliado contra as duas ao mesmo tempo, com letras verdes, amarelas e cinzas para cada quadro. Um quadro é resolvido quando alguém digita sua palavra exatamente. Vence quem resolver o segundo quadro. Cada jogador tem sete palpites. No modo solo, você perde se usar os sete antes de descobrir as duas palavras. No multijogador, a partida empata se todos ficarem sem palpites antes de as duas palavras serem descobertas.",
 +    "game_ui_rules": "Na sua vez, digite uma palavra inglesa de cinco letras e escolha Adivinhar. Cada palpite aceito consome uma das suas sete tentativas e dá pistas para as duas palavras. O visto marca a posição certa, a seta indica outra posição e a cruz marca uma letra sem par, inclusive cópias excedentes. Um visto no cabeçalho indica uma palavra resolvida. No multijogador, vence quem encontrar a segunda palavra, mesmo que outra pessoa tenha descoberto a primeira.",
      "short_description": "Dordle: duas palavras ocultas de cinco letras ao mesmo tempo. Cada palpite testa as duas; resolva ambas para vencer.",
      "tutorial_strings": {
@@ -786,11 +802,14 @@
 -      "won": "{name} 猜中了单词！",
 -      "won_dordle": "{name} 解开了两个单词！",
 -      "your_turn": "轮到你了，输入一个五字母单词。"
-+      "waiting": "{name} 正在猜。"
-     },
-     "display_name": "Dordle",
-     "game_logic_rules": "对局隐藏着两个不同的五字母英文单词。每次输入的猜测会同时对照两个单词评分，每个面板都有绿色、黄色和灰色字母。当有人准确输入某个单词时，该面板即被解开。解开第二个面板的玩家获胜。每位玩家有 7 次猜测；若所有人先用完，则平局。",
+-    },
+-    "display_name": "Dordle",
+-    "game_logic_rules": "对局隐藏着两个不同的五字母英文单词。每次输入的猜测会同时对照两个单词评分，每个面板都有绿色、黄色和灰色字母。当有人准确输入某个单词时，该面板即被解开。解开第二个面板的玩家获胜。每位玩家有 7 次猜测；若所有人先用完，则平局。",
 -    "game_ui_rules": "每回合输入一个猜测；它会同时对照两个面板评分。解开的单词会在记录中标明。",
++      "waiting": "{name} 正在猜。"
++    },
++    "display_name": "Dordle",
++    "game_logic_rules": "对局隐藏着两个不同的五字母英文单词。每次输入的猜测会同时对照两个单词评分，每个面板都有绿色、黄色和灰色字母。当有人准确输入某个单词时，该面板即被解开。解开第二个面板的玩家获胜。每位玩家有七次猜测机会。单人对局中，用完七次机会仍未解开两个单词即告失败。多人对局中，如果所有人用完机会时仍有单词未解开，则判为平局。",
 +    "game_ui_rules": "轮到你时，输入一个五字母英文单词并选择“猜测”。每次有效猜测消耗你的七次机会之一，并为两个单词提供线索。对勾表示位置正确，箭头表示字母在其他位置，叉号表示未匹配的字母（包括多余的重复字母）。标题中的对勾表示该单词已解开。多人游戏中，猜中第二个单词的玩家获胜，即使第一个单词由别人猜中。",
      "short_description": "Dordle：同时隐藏两个五字母单词，每次猜测同时检验两个；解开两个才能获胜。",
      "tutorial_strings": {
@@ -800,3 +819,8 @@
 @@ -1 +1 @@
 -Type one guess per turn; it is marked against both boards. Solved words light up in the history.
 +On your turn, enter a five-letter English word and select Guess. Each accepted guess uses one of your seven attempts and gives clues for both words. A check marks the right spot, an arrow marks a letter elsewhere, and a cross marks an unmatched letter, including extra copies. A check in a word heading marks a solved word. In multiplayer, finding the second word wins, even if someone else found the first.
+--- a/rules.txt
++++ b/rules.txt
+@@ -1 +1 @@
+-Two different five-letter words are hidden. Every typed guess is scored against both words at once, with green, yellow and gray letters for each board. A board is solved when someone types its word exactly. The player who solves the second board wins the match. Each player has 7 guesses; if everyone runs out first, the match is a draw.
++Two different five-letter words are hidden. Every typed guess is scored against both words at once, with green, yellow and gray letters for each board. A board is solved when someone types its word exactly. The player who solves the second board wins the match. Each player has seven guesses. In solo play, you lose if you use all seven before finding both words. With multiple players, the match is a draw if everyone runs out before both words are found.
