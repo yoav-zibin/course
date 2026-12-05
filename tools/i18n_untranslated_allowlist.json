@@ -58,9 +58,6 @@
   "feedback.js": [
    "GET /admin/feedback: {}"
   ],
-  "site-bug-report.js": [
-   "HTTP {} {} {}"
-  ],
   "invites.js": [
    "GET /admin/invites: {}"
   ],
