@@ -50,7 +50,7 @@ const gameUI = {
     const label = (id, value, x, y, font_size, color = '#fff4df') =>
       scene.labels.push({id, text: value, x, y, font_size, color});
     const piece = (id, type, position, aria_label) =>
-      scene.pieces.push({id, type, board: 'play', position, ...(aria_label ? {aria_label} : {})});
+      scene.pieces.push({id, type, board: 'play', position, actions: [], ...(aria_label ? {aria_label} : {})});
     const {cells, columns: size, unit, left, top} = BOARD;
     const stagePoint = i => ({x: cells[i].x + left, y: cells[i].y + top});
     const coordinate = i => String.fromCharCode(65 + i % size) + (size - Math.floor(i / size));
@@ -101,9 +101,8 @@ const gameUI = {
       }
       const move = options.get(index);
       if (move) {
-        piece('legal_' + index, 'legal', position);
         const id = 'at_' + index;
-        scene.targets.push({id, board: 'play', position, color: '#00000000',
+        scene.targets.push({id, board: 'play', position, color: '#00000000', label: '●',
           aria_label: text('place_on_point', {point}),
           hit_area: {x: -unit / 2, y: -unit / 2, width: unit, height: unit}});
         if (event === id) makeMove = move;

@@ -13361,3 +13361,8 @@ outcome, with rings on a winning connection. The 13×13 BuildPlay variant
 uses fixed starting colours, positional superko and a 600-move capture
 tiebreak. [João Pedro Neto’s rules](https://jpneto.github.io/world_abstract_games/gonnect.htm) ·
 [Nestorgames rulebook](https://nestorgames.com/rulebooks/GONNECT_JP.pdf)
+
+For v3, export `ui.js` and `presentation.json` from
+[pinned v2](https://buildplay.fun/games/42977447-e304-458d-9570-f9d898f99d21/versions/2).
+Apply [the tap-target repair](gonnect-v2.patch) with `patch -p1 --fuzz=0`.
+Each dot is drawn by its tap target. Stones and outcome markers are inert.

@@ -72,7 +72,6 @@ def rebuild_gonnect(package):
             "second": {**piece("circle", 33, "#fff3dc"), "border_color": "#70573d"},
             "last": {**piece("circle", 12, "#ffd871"), "border_color": "#513b1c"},
             "winning": {**piece("circle", 27, "#00000000"), "border_color": "#d58016"},
-            "legal": piece("circle", 9, "#4e3525"),
         },
         "strings": strings,
         "ui_code": f"const BOARD = {json.dumps(board)};\n"
