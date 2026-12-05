@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Put v2
+
+Export [pinned v1](https://buildplay.fun/games/b58e8007-dd7c-4b51-893d-46b84fa1f4ef/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` with a final LF. Use sorted two-space UTF-8 JSON with
+a final LF. Apply [put-v1-player-repair.patch](put-v1-player-repair.patch)
+with `patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Rebuild the authored reducer in [put.json](../declarative/put.json) with
+`python3 tools/build_archived_trick_games.py put`.
+
+The two-player game uses the seventeenth-century rank order and plays to five.
+A player can call Put before a lead or a reply. BuildPlay also permits
+voluntary folds before a Put is accepted and ends a hand when either player
+takes two tricks. The compact table explains the stakes of a Put, identifies
+whose turn it is, and keeps the closing trick visible across a fresh deal.
+[Pagat’s account of Cotton and Willughby](https://www.pagat.com/put/put.html).
+
 ### Marseillais Chess v2
 
 Export [pinned v1](https://buildplay.fun/games/857ae766-2e09-4ba5-86b9-2960adc43940/versions/1)
