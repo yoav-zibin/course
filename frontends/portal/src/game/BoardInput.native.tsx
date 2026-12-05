@@ -104,8 +104,8 @@ function DragPreview({id,feedback,children}:{
   return <AnimatedGroup animatedProps={animatedProps}>{children}</AnimatedGroup>;
 }
 
-function DestinationHint({id,shown,targets,children}:{id:string;shown:boolean;targets:SharedValue<string[]>;children:React.ReactNode}) {
-  const animatedProps=useAnimatedProps<GProps>(()=>({...identity,display:shown||targets.value.includes(id)?'inline':'none'}));
+function DestinationHint({id,active,shown,targets,children}:{id:string;active:boolean;shown:boolean;targets:SharedValue<string[]>;children:React.ReactNode}) {
+  const animatedProps=useAnimatedProps<GProps>(()=>({...identity,display:active&&(shown||targets.value.includes(id))?'inline':'none'}));
   return <AnimatedGroup animatedProps={animatedProps}>{children}</AnimatedGroup>;
 }
 
@@ -420,7 +420,7 @@ export function useBoardInput(props:BoardInputProps):BoardInput {
   const held=active&&lifted?.epoch===epoch.current?lifted:null;
   const spriteOnly=android&&held&&selected===null&&directSources.includes(held.id);
   const destinations=held&&!spriteOnly?play.geometry.pieces[held.id]?.targets:undefined;
-  const selectedTargets=selectionRequired&&!held&&selected!==null&&directSources.includes(selected)
+  const selectedTargets=active&&selectionRequired&&!held&&selected!==null&&directSources.includes(selected)
     ?play.geometry.pieces[selected].targets:undefined;
   return {
     heldId:spriteOnly?undefined:held?.id,
@@ -430,7 +430,7 @@ export function useBoardInput(props:BoardInputProps):BoardInput {
     // Android SVG groups skip display:none children before allocating a draw layer.
     destinationHints:hintedTargets.length?<G key="destination-hints">{hintedTargets.map(target=>{
       const shown=!!selectedTargets?.some(dest=>dest.id===target.id);
-      return <DestinationHint key={target.id} id={target.id} shown={shown} targets={pressedTargets}>
+      return <DestinationHint key={target.id} id={target.id} active={active} shown={shown} targets={pressedTargets}>
         {props.renderDestination(target,shown)}
       </DestinationHint>;
     })}</G>:null,

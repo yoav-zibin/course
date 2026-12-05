@@ -39,6 +39,7 @@ export type GameRendererProps = {
     visibleBoard?: (board: Board) => boolean;
     presentScene: (scene: Scene, message: StateMessage, previousScene?: Scene, previousMessage?: StateMessage | null) => Scene;
     pieceTypeOverrides?: Record<string, Partial<PieceType>>;
+    activeOutlineWidth?: number;
     controlsBelowBoard?: boolean;
     animateOwnPaths?: boolean;
     motion?: Partial<Motion>;
@@ -708,7 +709,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       const graphic=<PieceGraphic key={`${item.ghost?'ghost':'piece'}:${item.piece.id}`} piece={item.piece} previous={item.previous}
         spec={spec} {...item.options} serial={display.serial} enabled={active&&!item.ghost} selected={item.piece.selected||rootId===selected}
         started={display.started} concealed={rootId===draggedId} onPress={pressPiece}
-        artworkRef={templates.ids.get(item.piece)}/>;
+        artworkRef={templates.ids.get(item.piece)} outlineWidth={boardPresentation?.activeOutlineWidth}/>;
       (item.z<=STATIC_PIECE_Z_MAX?lower:upper).push(!item.ghost&&pieceActions(item.piece).length&&boardInput.wrapPiece?
         boardInput.wrapPiece(graphic,rootId):graphic);
     }
@@ -851,7 +852,7 @@ const BoardGraphic=memo(function BoardGraphic({board,spec}:{board:Board;spec:Gam
   </G>;
 });
 
-const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,feedback=false,serial,enabled,selected,onPress,effect,inferMovement=true,moveTrack,sceneTrack,started,pulseEnabled=false,concealed=false,dragged=false,artworkRef}:{piece:Piece;previous?:Piece;spec:GameSpec;animate:boolean;feedback?:boolean;serial:number;enabled:boolean;selected?:boolean;onPress?:(piece:Piece)=>void;effect?:'enter'|'change'|'exit';inferMovement?:boolean;moveTrack?:MoveTrack;sceneTrack?:SceneTrack;started?:number;pulseEnabled?:boolean;concealed?:boolean;dragged?:boolean;artworkRef?:string}) {
+const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,feedback=false,serial,enabled,selected,onPress,effect,inferMovement=true,moveTrack,sceneTrack,started,pulseEnabled=false,concealed=false,dragged=false,artworkRef,outlineWidth=2}:{piece:Piece;previous?:Piece;spec:GameSpec;animate:boolean;feedback?:boolean;serial:number;enabled:boolean;selected?:boolean;onPress?:(piece:Piece)=>void;effect?:'enter'|'change'|'exit';inferMovement?:boolean;moveTrack?:MoveTrack;sceneTrack?:SceneTrack;started?:number;pulseEnabled?:boolean;concealed?:boolean;dragged?:boolean;artworkRef?:string;outlineWidth?:number}) {
   const [frameState,setFrameState]=useState({serial:-1,phase:1});
   const animation=pieceAnimation(spec,piece,previous,
     {animate,effect,inferMovement,moveTrack,sceneTrack,pulseEnabled});
@@ -907,7 +908,7 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,feedb
      visualType.shape==='group' ? null : visualType.shape==='circle'?<Ellipse rx={size.width/2} ry={size.height/2} fill={visualType.color||'#d2ff5a'} stroke={visualType.border_color||'#0d202c'} strokeWidth={2}/>:visualType.shape==='hex'?<Polygon points={Array.from({length:6},(_,i)=>`${Math.cos((i*60+30)*Math.PI/180)*size.width/2},${Math.sin((i*60+30)*Math.PI/180)*size.height/2}`).join(' ')} fill={visualType.color||'#d2ff5a'} stroke={visualType.border_color||'#0d202c'} strokeWidth={2}/>:visualType.shape==='rect'?<Rect x={-size.width/2} y={-size.height/2} width={size.width} height={size.height} rx={4} fill={visualType.color||'#e4eced'} stroke={visualType.border_color||'#1d3544'} strokeWidth={2}/>:null}
     {!shared && (artworkRef?<Use href={`#${artworkRef}`}/>:<Asset spec={spec} id={visualPiece.asset??visualType.asset} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>)}
     {!shared&&visualPiece.text!==undefined&&<SvgText textAnchor="middle" alignmentBaseline="central" fill={visualType.text_color||(visualType.shape==='text'?'#ecf4fa':'#122735')} fontSize={visualType.font_size??Math.min(size.width*.5,size.height*.6,40)} fontWeight="700">{playerText(visualPiece.text||'')}</SvgText>}
-    {type.action_outline!=='none'&&(type.action_outline==='ellipse'?<Ellipse rx={size.width/2+4} ry={size.height/2+4} fill="none" stroke={outline} strokeWidth={selected?4:2}/>:<Rect x={-size.width/2-4} y={-size.height/2-4} width={size.width+8} height={size.height+8} rx={8} fill="none" stroke={outline} strokeWidth={selected?4:2}/>)}
+    {type.action_outline!=='none'&&(type.action_outline==='ellipse'?<Ellipse rx={size.width/2+4} ry={size.height/2+4} fill="none" stroke={outline} strokeWidth={selected?4:outlineWidth}/>:<Rect x={-size.width/2-4} y={-size.height/2-4} width={size.width+8} height={size.height+8} rx={8} fill="none" stroke={outline} strokeWidth={selected?4:outlineWidth}/>)}
   </G>;
 });
 

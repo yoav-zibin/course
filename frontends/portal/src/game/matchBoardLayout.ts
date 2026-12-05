@@ -15,6 +15,7 @@ export function fillsMatchLandscape(gameId:string|undefined,width:number,height:
 }
 
 const chessPresentation:NonNullable<GameRendererProps['boardPresentation']>={
+  activeOutlineWidth:4,
   presentScene:(scene,message)=>{
     const strings=message.strings as Record<string,string>|undefined;
     return {...scene,labels:scene.labels?.filter(label=>label.id!=='title'),
