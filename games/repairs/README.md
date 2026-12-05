@@ -949,6 +949,12 @@ and their [inherited Bridge scoring](https://en.wikisource.org/wiki/Hoyle%27s_Ga
 including a mandatory dealer opening, value-based overcalls, full odd-trick
 scoring on a made contract, and a 250-point rubber bonus.
 
+### Tichu v5
+
+Export `server_code` from [pinned v4](https://buildplay.fun/games/b920cb91-0d2f-4952-a7d9-48e17ccd5e6c/versions/4)
+as `server.js` and apply [the shuffle repair](tichu-v4-shuffle.patch) with
+`patch -p1 --fuzz=0`. The opening deal uses the match random stream.
+
 ### Tichu v4
 
 Export [pinned v3](https://buildplay.fun/games/b920cb91-0d2f-4952-a7d9-48e17ccd5e6c/versions/3)
@@ -7692,6 +7698,13 @@ as `ui.js` and apply [the exchange repair](aurora-stations-v11-exchange.patch)
 with `patch -p1 --fuzz=0`. The exchange shows one option for each distinct
 resource, uses the board's resource colors and leaves slot numbers out of the
 picker and the market row.
+
+### Aurora Stations v13 exchange offer
+
+Export the reducer from [pinned v12](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/12)
+as `ui.js` and apply [the offer repair](aurora-stations-v12-offer.patch) with
+`patch -p1 --fuzz=0`. Eligible inventory resources on the active player's row
+become the offer controls during an exchange.
 
 ### Escoba v2
 
