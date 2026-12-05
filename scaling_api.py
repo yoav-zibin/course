@@ -4,6 +4,7 @@ import re
 from dataclasses import replace
 from fastapi import HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
+from google.api_core.exceptions import DeadlineExceeded, ServiceUnavailable
 from game_platform.schemas import (
     CursorPageOut, GameSummaryOut, MatchOut, UserOut, UserWithPasswordOut, MoveOut,
 )
@@ -121,11 +122,21 @@ def install(app, *, debug_tools):
             filters.append(("search_tokens", "array_contains", token))
 
         def render():
-            result = page(store, "games", filters=filters, limit=limit, cursor=cursor, scope="public")
+            try:
+                result = page(store, "games", filters=filters, limit=limit, cursor=cursor, scope="public")
+            except (DeadlineExceeded, ServiceUnavailable):
+                # Retry outside the RAM adapter's single-owner executor so
+                # other queued operations can proceed between attempts.
+                result = page(store, "games", filters=filters, limit=limit, cursor=cursor, scope="public")
             payload = game_page_out(items=[GameSummaryOut.of(x) for x in result.items if x.is_declarative],
                                     next_cursor=result.next_cursor)
             return PublicPayload.build(payload.model_dump_json().encode())
-        return cached_public_payload(platform, ("catalog-page", token, limit, cursor), render).response(request)
+        try:
+            payload = cached_public_payload(platform, ("catalog-page", token, limit, cursor), render)
+        except (DeadlineExceeded, ServiceUnavailable) as exc:
+            raise HTTPException(503, "Game catalog temporarily unavailable",
+                                headers={"Retry-After": "1"}) from exc
+        return payload.response(request)
 
     @app.get("/v2/builder/games", response_model=game_page_out)
     def platform_games(

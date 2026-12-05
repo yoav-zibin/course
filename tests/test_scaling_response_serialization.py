@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import pytest
 from fastapi.encoders import jsonable_encoder
+from google.api_core.exceptions import DeadlineExceeded
 from starlette.requests import Request
 from starlette.responses import Response
 
@@ -116,6 +117,23 @@ def test_catalog_alias_preserves_public_visibility_and_shared_cursors(paginated_
     assert [item["id"] for item in api.ok("GET", "/v2/games")["items"]] == [games[1]]
     assert api.ok("GET", "/v2/users/me/saved-games", as_user=other)["items"] == []
     assert [item["id"] for item in api.ok("GET", "/v2/builder/games", as_user=owner)["items"]] == [games[1]]
+
+
+@pytest.mark.parametrize("recovers", [True, False])
+def test_public_catalog_retries_firestore_deadline_once(paginated_api, recovers):
+    api, store, _, _, games, _ = paginated_api
+    deadline = DeadlineExceeded("catalog query timed out")
+    result = store.page("games", filters=[("deleted", "==", False), ("published", "==", True)],
+                        limit=50, cursor=None, scope="public") if recovers else deadline
+    with patch.object(store, "page", side_effect=[deadline, result]) as page:
+        response = api.request("GET", "/v2/games")
+    assert page.call_count == 2
+    if recovers:
+        assert response.status_code == 200
+        assert {item["id"] for item in response.json()["items"]} == set(games)
+    else:
+        assert response.status_code == 503
+        assert response.headers["Retry-After"] == "1"
 
 
 def test_catalog_indexes_alternative_name_prefixes(paginated_api):

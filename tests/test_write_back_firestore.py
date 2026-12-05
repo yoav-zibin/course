@@ -4,7 +4,11 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
 import pytest
+from google.api_core.exceptions import DeadlineExceeded
+from google.auth.credentials import AnonymousCredentials
+from google.cloud import firestore
 from google.cloud.firestore_v1.base_query import FieldFilter
+from google.cloud.firestore_v1.query import Query
 
 from game_platform.query_store import QueryStore, key
 from game_platform.service import ConflictError
@@ -43,6 +47,25 @@ def ram_store():
     finally:
         client.allow_commit.set()
         store.close()
+        cache.close()
+
+
+def test_native_query_stream_preserves_firestore_deadline(monkeypatch):
+    def fail_while_reading(*args, **kwargs):
+        def responses():
+            yield from ()
+            raise DeadlineExceeded("query stream timed out")
+
+        return responses(), ""
+
+    monkeypatch.setattr(Query, "_get_stream_iterator", fail_while_reading)
+    cache = WriteBackFirestore(
+        firestore.Client(project="test-write-back", credentials=AnonymousCredentials())
+    )
+    try:
+        with pytest.raises(DeadlineExceeded, match="query stream timed out"):
+            cache.collection("games").limit(2).stream()
+    finally:
         cache.close()
 
 

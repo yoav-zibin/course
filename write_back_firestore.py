@@ -22,6 +22,7 @@ from dataclasses import dataclass, replace
 from functools import cmp_to_key
 
 from google.api_core.exceptions import Aborted, AlreadyExists, ServiceUnavailable
+from google.api_core.retry import Retry, if_exception_type
 from google.cloud import firestore
 from google.cloud.firestore_v1.field_path import get_nested_value
 
@@ -49,6 +50,11 @@ class WriteBackFirestore:
                  max_pending_bytes=64 * 1024 * 1024, flush_timeout=10):
         self.native = client
         self._rpc = {"timeout": 5, "retry": None} if isinstance(client, firestore.Client) else {}
+        # Query.stream() consults the retry predicate if the response stream
+        # fails, even when the caller passed None to disable SDK retries.
+        self._stream_rpc = (
+            {**self._rpc, "retry": Retry(predicate=if_exception_type())} if self._rpc else {}
+        )
         self._cache = OrderedDict()
         self._cache_bytes = 0
         self._max_cache_bytes = max_cache_bytes
@@ -96,7 +102,7 @@ class WriteBackFirestore:
             self._portal_query_kinds[f"{namespace}_{kind}"] = kind
         self._complete_documents[counters] = {
             row.id: row.to_dict()
-            for row in self.native.collection(counters).stream(**self._rpc)
+            for row in self.native.collection(counters).stream(**self._stream_rpc)
         }
 
     def _load_keys(self, path, fields):
@@ -104,7 +110,7 @@ class WriteBackFirestore:
         page = self.native.collection(path).select(fields).order_by("__name__").limit(1000)
         query = page
         while True:
-            rows = list(query.stream(**self._rpc))
+            rows = list(query.stream(**self._stream_rpc))
             for row in rows:
                 data = row.to_dict() or {}
                 keys[row.id] = not data.get("tombstone")
@@ -348,7 +354,7 @@ class WriteBackFirestore:
             native = native.limit(spec.limit + len(pending))
         with timed_external("firestore"):
             rows = [_Snapshot(_Document(self, row.reference), row.to_dict())
-                    for row in native.stream(**self._rpc) if row.reference.path not in pending]
+                    for row in native.stream(**self._stream_rpc) if row.reference.path not in pending]
         if not pending:
             return rows
         for ref, value in pending.values():
