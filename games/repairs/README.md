@@ -11816,3 +11816,19 @@ keeps its two-player variant with 20 starting points, eight turns each and
 a limit of six virtual points per roll, at most three per symbol.
 [Thanh Thùy Secondary School's account of the traditional game](https://thcsthanhthuy.xatamhung.edu.vn/giao-duc-trung-hoc-co-so/tro-choi-dan-gian-trong-ket-noi-duong-dai-113.html)
 describes the six symbols and scoring from three dice.
+
+### Crazy Eights v10 pending-card selection
+
+Export `ui.js` from
+[pinned v9](https://buildplay.fun/games/af765df8-d2c2-4074-959d-dbd1a6f0c621/versions/9).
+Use LF endings, final newlines and sorted two-space UTF-8 JSON where applicable.
+Apply [crazy-eights-v9-change-pending-card.patch](crazy-eights-v9-change-pending-card.patch) with `patch -p1`.
+A pending eight can be replaced directly by another legal card before the player chooses its suit.
+
+### Teen Patti v3 chip limits
+
+Export `server.js`, `rules.txt` and `translations.json` from
+[pinned v2](https://buildplay.fun/games/f2c58bf9-618b-4255-8319-887c4393903b/versions/2).
+Use LF endings, final newlines and sorted two-space UTF-8 JSON where applicable.
+Apply [teen-patti-v2-funded-bets.patch](teen-patti-v2-funded-bets.patch) with `patch -p1`.
+Calls, raises and shows require sufficient chips. Seats below the next boot sit out, and the match settles early when fewer than two seats can fund another hand.
