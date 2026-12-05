@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Medina v2
+
+Export [pinned v1](https://buildplay.fun/games/bbad2d78-c567-4b0a-9b35-41d481619d07/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_logic_rules`,
+`game_ui_rules`, `tutorial_text`, and `tutorial_html` as `rules.txt`,
+`ui-instructions.txt`, `tutorial.txt`, and `tutorial.html`. Take
+`unit-tests.json` from [the v1 authoring package](https://github.com/yoav-zibin/course/blob/55a6a77/games/declarative/medina.json).
+Use sorted two-space UTF-8 JSON and end each file with one LF. Apply
+[the repair](medina-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/medina.json) with
+`python3 tools/build_archived_economy_games.py medina`.
+
+Short Medina keeps its 6×6 city, two placements per turn, market stalls, and
+34-placement cap. The board gives each tool its own legal highlights, marks
+palace ownership and the last placement, and shows points throughout the match.
+A block cannot connect to a closed palace. Equal-size palaces leave the
+largest-palace bonus with the earlier claim.
+[2014 publisher rulebook](https://world-of-board-games.com.sg/docs/Medina2ed.pdf#page=2)
+
 ### Mexico v2
 
 Export [pinned v1](https://buildplay.fun/games/a67f255a-fe36-4f01-b6ac-7989c9473077/versions/1)

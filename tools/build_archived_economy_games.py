@@ -1,5 +1,6 @@
 """Rebuild the portfolio tables and city boards."""
 import argparse
+from html import escape
 import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
@@ -86,9 +87,54 @@ def rebuild_ra(package):
     }
 
 
+def rebuild_medina(package):
+    localized = json.loads((PACKAGES / "locales" / "medina.json").read_text(encoding="utf-8"))
+    retained = ("title", "turn", "winners", "server_illegal", "board_draw", "board_cell")
+    for locale, additions in localized.items():
+        translation = package["translations"].get(locale)
+        existing = package["declarative_ui"]["strings"] if locale == "en" else translation["client_strings"]
+        strings = {key: existing[key] for key in retained}
+        strings.update({key: value for key, value in additions.items() if key not in {"rules", "ui"}})
+        if locale == "en":
+            english = strings
+            rules = additions["rules"]
+            package.update(rules=rules, ui_instructions=additions["ui"], tutorial={
+                "text": rules,
+                "html": '<meta name="viewport" content="width=device-width"><p>' + escape(rules) + "</p>",
+            })
+        else:
+            translation.update(client_strings=strings, game_logic_rules=additions["rules"],
+                               game_ui_rules=additions["ui"],
+                               tutorial_strings={localized["en"]["rules"]: additions["rules"]})
+    types = {
+        kind: {**piece("rect", 54, color, ink), "font_size": font}
+        for kind, color, ink, font in (
+            ("city_0", "#dfb87c", "#231f27", 24), ("city_1", "#86bbbc", "#231f27", 24),
+            ("city_2", "#d4939d", "#231f27", 24), ("city_3", "#b6a3d7", "#231f27", 24),
+            ("field", "#526b5d", "#f5eee0", 16), ("market", "#ddcb8c", "#231f27", 28),
+            ("roof", "#d9e6d7", "#231f27", 28),
+        )
+    }
+    package["server_code"] = (PACKAGES / "medina_server.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 360, "height": 594},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": 360, "height": 594,
+                    "color": "#263e36", "line_color": "#849b88"}],
+        "piece_types": types,
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n"
+                   + (PACKAGES / "medina_ui.js").read_text(encoding="utf-8"),
+    }
+
+
 def rebuild(package,mode,reducer):
     if mode == "ra":
         rebuild_ra(package)
+        return
+    if mode == "medina":
+        rebuild_medina(package)
         return
     height={"medina":631,"acquire":686}[mode]
     english=package["declarative_ui"]["strings"]
