@@ -51,8 +51,8 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
   });
   const rematched = page.waitForResponse(response => response.request().method() === 'POST'
     && new URL(response.url()).pathname === rematchPath);
-  const playAgain = page.getByRole('dialog', {name: 'Match menu', exact: true}).getByRole('button', {name: 'Play again', exact: true});
-  await page.getByTestId('match-menu-button').click();
+  const playAgain = page.getByRole('button', {name: 'Play again', exact: true});
+  await expect(page.getByTestId('finished-board-outcome')).toHaveText('You won');
   await playAgain.click();
   const response = await rematched;
   expect(response.ok(), await response.text()).toBeTruthy();

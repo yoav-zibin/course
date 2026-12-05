@@ -571,6 +571,8 @@ test('two browser players share turns, a lost reply cannot duplicate a move, and
   await ensureMatchMenuClosed(page);
   await page.context().setOffline(false);await expect(bob.getByRole('button',{name:'Cell 5',exact:true})).toBeVisible({timeout:20000});
   await bob.getByRole('button',{name:'Cell 5',exact:true}).click();await expect(page.getByRole('button',{name:'Cell 3',exact:true})).toBeVisible();await page.getByRole('button',{name:'Cell 3',exact:true}).click();
+  await expect(page.getByTestId('finished-board-outcome')).toHaveText('You won');
+  await expect(bob.getByTestId('finished-board-outcome')).toHaveText('You lost · Shared Alice won');
   await ensureMatchMenuOpen(page);await ensureMatchMenuOpen(bob);
   await expect(page.getByTestId('match-outcome')).toHaveText('You won');
   await expect(bob.getByTestId('match-outcome')).toHaveText('You lost · Shared Alice won');

@@ -6,7 +6,7 @@ import {Copy,colors} from './components';
 import {text,useApp} from './context';
 import {matchKind} from './match-kind';
 
-export function MatchOutcome({match}:{match:Match}) {
+export function MatchOutcome({match,testID='match-outcome'}:{match:Match;testID?:string}) {
   const {p}=useApp();
   // A shared local device names the winner. A computer practice has one human
   // viewer even when that player is using the app without an account.
@@ -25,5 +25,5 @@ export function MatchOutcome({match}:{match:Match}) {
     ?copyText('Time expired'):text(p,key,fallback,{name});
   if(match.outcome?.kind==='win'&&outcome.kind==='loss')label+=' · '+text(p,'ui.match.won','{name} won',{name});
   if(match.pending||match.conflict)label+=' · '+text(p,'ui.match.awaiting_sync','awaiting sync');
-  return <Copy testID="match-outcome" accessibilityLiveRegion="polite" style={{fontWeight:'700',color:outcome.kind==='win'?colors.accent:outcome.kind==='loss'||outcome.kind==='defeat'?colors.error:outcome.kind==='draw'?colors.purple:colors.muted}}>{label}</Copy>;
+  return <Copy testID={testID} accessibilityLiveRegion="polite" style={{fontWeight:'700',color:outcome.kind==='win'?colors.accent:outcome.kind==='loss'||outcome.kind==='defeat'?colors.error:outcome.kind==='draw'?colors.purple:colors.muted}}>{label}</Copy>;
 }

@@ -171,8 +171,14 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     </View>;
   if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>
     <Button secondary onPress={()=>navigate('matches')}>{copyText('Matches')}</Button></Card>;
+  const showBoardOutcome=match.end_reason!=='timed_out'||Boolean(match.outcome);
   return <View style={fittedBoard?{flex:1,minHeight:0,minWidth:0}:{gap:22,minWidth:0}}>
     {waiting&&details}
+    {!singlePlayer&&over&&(showBoardOutcome||playAgainButton)&&
+      <Row style={{paddingHorizontal:14,paddingVertical:6,justifyContent:'space-between',backgroundColor:colors.surface}}>
+        {showBoardOutcome&&<MatchOutcome match={match} testID="finished-board-outcome"/>}
+        {playAgainButton}
+      </Row>}
     {singlePlayer&&waiting?<Card><Copy muted>{copyText('Private to your account')}</Copy>{owner&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
       :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
       :!singlePlayer&&waiting?<Card style={randomOpponent?{padding:24,borderColor:colors.accent}:undefined}><Title small={!randomOpponent}>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>
