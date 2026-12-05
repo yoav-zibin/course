@@ -12006,6 +12006,13 @@ target. The table names the player to act, explains legal replies, and shows
 pair bonuses, trump, and scores. The previous trick and its winner stay visible
 as the next trick starts, including across a redeal.
 
+### Dominion: Cornucopia v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/65925258-7f49-404b-96ec-e6a4c94dbd1d/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-cornucopia-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+match random stream.
+
 ### Dominion: Renaissance v2
 
 Export [pinned v1](https://buildplay.fun/games/15caad5c-330c-400e-aed0-0091b887f74f/versions/1)
