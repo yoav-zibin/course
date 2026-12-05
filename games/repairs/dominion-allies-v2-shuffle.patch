@@ -1,7 +1,7 @@
 --- a/server.js
 +++ b/server.js
 @@ -2,7 +2,7 @@
- 
+
  // Dominion: Allies (simplified) for BuildPlay, 2-4 players.
  // Deck-builder: each player starts with 7 Coppers and 3 Estates,
 -// shuffled deterministically, and draws 5 cards. On a turn the player
@@ -12,7 +12,7 @@
 @@ -34,29 +34,10 @@
  const ALLY_COSTS = [2, 3];
  const FAVOR_MAX_COST = 4;
- 
+
 -function hashContext(ctx) {
 -  const s = ctx.players.map(function (p) { return p.id; }).join(",") + "|" + ctx.pot + "|" + ctx.players.length;
 -  let h = 2166136261 >>> 0;
@@ -43,7 +43,7 @@
    return a;
 @@ -154,13 +135,13 @@
  }
- 
+
  // Draw n cards for seat on the given (already cloned) state, reshuffling
 -// the discard pile deterministically when the deck runs out.
 +// the discard pile with the match random stream when the deck runs out.
