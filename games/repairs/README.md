@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Daifugo v2
+
+Export [pinned v1](https://buildplay.fun/games/dbd12ef7-d087-46e8-948a-c3ca657cb0de/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the remaining presentation fields,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/8768a1795a1274dc0812fd85c5e955befc0286c2/games/declarative/daifugo.json).
+Use sorted, two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](daifugo-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+bundled reducer with `python3 tools/build_archived_shedding.py daifugo`.
+
+BuildPlay keeps its one-round, three-player variant with one joker, a 3♠
+opening, natural-eight cuts, sequence skips, and revolutions that take effect
+when the pile clears. The full hand stays visible. The board shows the turn,
+legal selections, the last action, rank changes and final places. When the
+remaining opponent passes after a sequence skip, the sequence player leads
+a fresh pile.
+[Pagat's Daifugo rules and variants](https://www.pagat.com/climbing/daifugo.html) ·
+[Japan Daifugo Federation rulebook](https://daifugojapan.com/rule-book)
+
 ### 1830 v2
 
 Export [pinned v1](https://buildplay.fun/games/6b586dd4-724c-418f-a5e4-051fda8c010a/versions/1)
