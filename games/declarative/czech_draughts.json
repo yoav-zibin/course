@@ -3486,7 +3486,7 @@
         "draw_limit": "200 Züge gespielt",
         "won_blocked": "Die Gegenseite kann nicht ziehen",
         "won_capture": "Alle gegnerischen Figuren geschlagen",
-        "pick_king": "Eine Dame muss schlagen. Wähle eine markierte Dame."
+        "pick_king": "Schlagpflicht: Wähle eine markierte Dame."
       }
     },
     "es": {
@@ -3642,7 +3642,7 @@
         "draw_limit": "200 jogadas disputadas",
         "won_blocked": "O adversário ficou sem jogada",
         "won_capture": "Todas as peças rivais foram capturadas",
-        "pick_king": "Uma dama deve capturar. Escolha uma marcada."
+        "pick_king": "Captura obrigatória com dama."
       }
     },
     "zh": {
