@@ -71,7 +71,7 @@ HIDDEN_FIXTURES.update({
     "cabo", "golf_face_up_columns", "schwimmen",
     "goita", "nain_jaune", "spellbinder", "the_little_orchard",
     "cheat_bs", "cheat_duel", "monopoly_deal", "sleeping_queens", "unstable_unicorns",
-    "anagrams", "categories_elimination", "categories_two_player", "geography",
+    "anagrams", "categories_two_player", "geography",
     "biriba", "continental_rummy", "remigio", "samba",
     "bastra", "last_card", "macau", "one_card", "tablanette", "whot", "zwickern",
     "dala", "eleven_mens_morris", "lasker_morris", "shax",
