@@ -12400,3 +12400,24 @@ owners and the score breakdown. The computer counts the full pair bonus
 when choosing a card. [Ultimate Camp Resource](https://ultimatecampresource.com/ice-breakers/name-games/four-on-the-couch/)
 and [Penn State’s printable instructions](https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/8/138840/files/2021/09/Four-on-the-Couch-Printable-Instructions.pdf#page=1)
 document the traditional names-and-seating game that shares the title.
+
+### Dunsany's chess v2
+
+Export [pinned v1](https://buildplay.fun/games/fa71a87f-73ce-48c8-8edf-497346f8f229/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules` and `ui-instructions.txt` from `game_ui_rules`.
+Use `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/b166337000139f38d9ee9716d7327a70210c6f03/games/declarative/dunsanys_chess.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline. Apply
+[the repair](dunsanys-chess-v1.patch) with `patch -p1 --fuzz=0` and
+restore `ui.js` to `declarative_ui.ui_code` in the
+[authoring package](../declarative/dunsanys_chess.json).
+
+BuildPlay starts with White to move and gives Black a full chess army and
+White 32 pawns. White wins by checkmate and Black by taking every white
+piece. The board marks movable pieces, destinations, check and the last
+move, and reports why the match ended. Repetition counts an en passant
+target only if a legal capture exists. [Green Chess rules](https://greenchess.net/rules.php?v=dunsany) ·
+[Historical account](https://www.dieschwalbe.de/hefte/schwalbe_201_Juni_2003.pdf#page=26) ·
+[FIDE Laws of Chess](https://handbook.fide.com/chapter/E012023)
