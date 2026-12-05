@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Stack Duel v2
+
+Export [pinned v1](https://buildplay.fun/games/3988e799-53c0-4e22-8049-7ae8e94cf5da/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the
+remaining presentation fields, `translations.json` without synthesized
+English, and `ui-instructions.txt` from `game_ui_rules`. Use sorted
+two-space UTF-8 JSON and one final LF in each file. Apply
+[the repair](stack-duel-v1.patch) with `patch -p1 --fuzz=0`. The checked-in
+authoring package can be rebuilt with `python3 tools/build_stack_duel.py`.
+
+BuildPlay's turn-based variant has two to four players on a shared 8×10
+board. Each cleared row earns one point for the mover. The highest score
+wins when the next piece has no legal placement, with a draw for tied
+leaders. The compact board highlights legal columns, previews the landing,
+names the active player, and shows the previous turn and its points.
+[Tetris publisher rules for the underlying block and row-clear mechanics](https://play.tetris.com/about)
+
 ### Whot! v2
 
 Export [pinned v1](https://buildplay.fun/games/53e45500-7dae-4cc7-bee1-3aaa02cd4abb/versions/1)

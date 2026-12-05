@@ -2,7 +2,7 @@
   "name": "Stack Duel",
   "description": "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.",
   "rules": "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.",
-  "ui_instructions": "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.",
+  "ui_instructions": "Use Rotate piece to cycle through the orientations that fit. Tap a highlighted column to preview the landing. The column marks the left edge of the piece. Tap Drop piece to confirm.",
   "language": "en",
   "allowed_player_counts": [
     2,
@@ -19,8 +19,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 638,
-      "height": 528
+      "width": 400,
+      "height": 641,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -28,28 +29,18 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 638,
-        "height": 528,
+        "width": 400,
+        "height": 641,
         "color": "#162e39"
       },
       {
         "id": "stack",
         "kind": "zone",
-        "x": 23,
-        "y": 119,
-        "width": 331,
-        "height": 406,
+        "x": 19,
+        "y": 177,
+        "width": 361,
+        "height": 412,
         "color": "#1f3e49",
-        "line_color": "#407180"
-      },
-      {
-        "id": "tray",
-        "kind": "zone",
-        "x": 365,
-        "y": 93,
-        "width": 255,
-        "height": 429,
-        "color": "#203d49",
         "line_color": "#407180"
       }
     ],
@@ -104,25 +95,21 @@
       },
       "preview": {
         "shape": "rect",
-        "width": 29,
-        "height": 29,
+        "width": 13,
+        "height": 13,
         "color": "#8dc8d1",
-        "font_size": 17,
+        "font_size": 8,
         "text_color": "#231f27"
       }
     },
     "strings": {
       "title": "Stack Duel",
       "server_illegal_move": "Illegal move",
-      "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
       "board_draw": "Draw",
-      "stack_aim": "Choose a rotation and column",
       "stack_column": "Preview column {n}",
       "stack_current": "Current · {piece}",
       "stack_next": "Next · {piece}",
-      "stack_rows": "Cleared rows · {n}",
-      "stack_rotate": "Rotation {n}",
       "stack_drop": "Drop piece",
       "server_match_is_over": "match is over",
       "server_unknown_player": "unknown player",
@@ -132,9 +119,16 @@
       "server_bad_column": "bad column",
       "server_does_not_fit": "does not fit",
       "server_no_room_there": "no room there",
-      "server_no_moves": "no moves"
+      "server_no_moves": "no moves",
+      "board_finished": "Game over",
+      "stack_turn": "{name}’s turn",
+      "stack_choose": "Tap a highlighted column",
+      "stack_landing": "Column {n} selected",
+      "stack_placed": "{name} dropped {piece}",
+      "stack_cleared": "{name} cleared rows · +{n}",
+      "stack_rotate_piece": "Rotate piece"
     },
-    "ui_code": "const WORDS = {\"title\": \"Stack Duel\", \"server_illegal_move\": \"Illegal move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"stack_aim\": \"Choose a rotation and column\", \"stack_column\": \"Preview column {n}\", \"stack_current\": \"Current · {piece}\", \"stack_next\": \"Next · {piece}\", \"stack_rows\": \"Cleared rows · {n}\", \"stack_rotate\": \"Rotation {n}\", \"stack_drop\": \"Drop piece\", \"server_match_is_over\": \"match is over\", \"server_unknown_player\": \"unknown player\", \"server_not_your_turn\": \"not your turn\", \"server_missing_move\": \"missing move\", \"server_bad_rotation\": \"bad rotation\", \"server_bad_column\": \"bad column\", \"server_does_not_fit\": \"does not fit\", \"server_no_room_there\": \"no room there\", \"server_no_moves\": \"no moves\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const players = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.turnSeat;\n    const key = state.move_count + ':' + view.turnSeat;\n    const placements = active ? view.placements : [];\n    const rotations = [...new Set(placements.map(move => move.rot))];\n    const chosenRotation = /^rotation_([0-3])$/.exec(event);\n    const rot = chosenRotation ? Number(chosenRotation[1]) :\n      key === previous?.key && rotations.includes(previous.rot) ? previous.rot : rotations[0];\n    const available = placements.filter(move => move.rot === rot);\n    const selectedColumn = /^col_([0-7])$/.exec(event);\n    const col = selectedColumn ? Number(selectedColumn[1]) :\n      !chosenRotation && key === previous?.key ? previous.col : null;\n    const selected = available.find(move => move.col === col);\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#f8e9d2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const tile = (id, type, x, y, opacity = 1) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, opacity});\n    const control = (id, text, disabled = false) =>\n      scene.controls.push({id, kind: 'button', label: text, disabled});\n    const x = col => 48 + 40 * col;\n    const y = row => 141 + 40 * row;\n    const winner = view.winners?.length === 1 ? players[view.winners[0]] : null;\n    label('title', t('title'), 22, 15, 33);\n    label('status', view.over || state.status === 'over' ?\n      winner ? t('board_wins', {name: winner}) : t('board_draw') :\n      active ? t('stack_aim') : t('board_wait', {name: players[view.turnSeat]}),\n    22, 62, 19, '#b5dbd2');\n\n    view.board.forEach((row, r) => row.forEach((seat, c) =>\n      tile('cell_' + r + '_' + c, seat === -1 ? ((r + c) % 2 ? 'light' : 'dark') : 'seat_' + seat,\n        x(c), y(r))));\n    if (selected) selected.cells.forEach(([r, c], i) =>\n      tile('shadow_' + i, 'seat_' + view.turnSeat, x(c + selected.col), y(r + selected.row), 0.56));\n    for (const move of available) {\n      const col = move.col;\n      scene.targets.push({id: 'col_' + col, board: 'table', position: {x: x(col), y: 108},\n        label: String(col + 1), aria_label: t('stack_column', {n: col + 1}),\n        color: selected?.col === col ? '#ffdf95' : '#a9c7cb',\n        hit_area: {x: -19, y: -14, width: 38, height: 28}});\n    }\n    label('falling', t('stack_current', {piece: view.current}), 376, 109, 18);\n    (available[0]?.cells ?? view.currentShape).forEach(([r, c], i) =>\n      tile('falling_' + i, 'preview', 391 + c * 32, 164 + r * 32));\n    label('upcoming', t('stack_next', {piece: view.next}), 376, 295, 18, '#b5dbd2');\n    view.nextShape.forEach(([r, c], i) =>\n      tile('upcoming_' + i, 'preview', 391 + c * 32, 342 + r * 32, 0.75));\n    label('lines', t('stack_rows', {n: view.lines}), 376, 425, 18, '#b5dbd2');\n    const palettes = ['#f3b971', '#8ed5c7', '#c5aeef', '#ef9ca9'];\n    view.scores.forEach((score, index) => {\n      const x = 376 + index % 2 * 122;\n      const y = 470 + Math.floor(index / 2) * 39;\n      label('score_' + index, players[index] + ' · ' + score, x, y, 13, palettes[index]);\n    });\n    for (const rotation of rotations) {\n      control('rotation_' + rotation, t('stack_rotate', {n: rotation + 1}), rotation === rot);\n    }\n    if (active) control('drop', t('stack_drop'), !selected);\n    const move = active && event === 'drop' && selected ? {rot, col} : null;\n    return {scene, local_state: {key, rot: rot ?? null, col}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Stack Duel\", \"server_illegal_move\": \"Illegal move\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"stack_column\": \"Preview column {n}\", \"stack_current\": \"Current · {piece}\", \"stack_next\": \"Next · {piece}\", \"stack_drop\": \"Drop piece\", \"server_match_is_over\": \"match is over\", \"server_unknown_player\": \"unknown player\", \"server_not_your_turn\": \"not your turn\", \"server_missing_move\": \"missing move\", \"server_bad_rotation\": \"bad rotation\", \"server_bad_column\": \"bad column\", \"server_does_not_fit\": \"does not fit\", \"server_no_room_there\": \"no room there\", \"server_no_moves\": \"no moves\", \"board_finished\": \"Game over\", \"stack_turn\": \"{name}’s turn\", \"stack_choose\": \"Tap a highlighted column\", \"stack_landing\": \"Column {n} selected\", \"stack_placed\": \"{name} dropped {piece}\", \"stack_cleared\": \"{name} cleared rows · +{n}\", \"stack_rotate_piece\": \"Rotate piece\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const players = state.players.map(({name}) => {\n      const letters = Array.from(name);\n      return letters.length > 14 ? letters.slice(0, 13).join('') + '…' : name;\n    });\n    const over = view.over || state.status === 'over';\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.turnSeat;\n    const key = state.move_count + ':' + view.turnSeat;\n    const placements = active ? view.placements : [];\n    const rotations = [...new Set(placements.map(move => move.rot))];\n    const sameTurn = active && key === previous?.key;\n    const previousRotation = sameTurn ? rotations.indexOf(previous.rot) : -1;\n    const rot = event === 'rotate' && previousRotation !== -1\n      ? rotations[(previousRotation + 1) % rotations.length]\n      : rotations[Math.max(0, previousRotation)];\n    const available = placements.filter(move => move.rot === rot);\n    const column = /^col_([0-7])$/.exec(event);\n    const requestedColumn = column ? Number(column[1]) : sameTurn ? previous.col : null;\n    const selected = available.find(move => move.col === requestedColumn);\n\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#f8e9d2') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const tile = (id, type, x, y, opacity = 1, scale = 1) =>\n      scene.pieces.push({id, type, board: 'table', position: {x, y}, opacity, scale, actions: []});\n    const control = (id, label, disabled = false) =>\n      scene.controls.push({id, kind: 'button', label, disabled});\n    const x = col => 42 + 45 * col;\n    const y = row => 198 + 41 * row;\n    const palettes = ['#f3b971', '#8ed5c7', '#c5aeef', '#ef9ca9'];\n\n    let status = t('stack_turn', {name: players[view.turnSeat]});\n    if (over) {\n      status = view.winners?.length === 1\n        ? t('board_wins', {name: players[view.winners[0]]})\n        : t(view.winners?.length > 1 ? 'board_draw' : 'board_finished');\n    }\n    label('status', status, 18, 10, 22, over ? '#f8e9d2' : palettes[view.turnSeat]);\n\n    if (view.last_move) {\n      const {seat, piece, cleared} = view.last_move;\n      label('last_move', t(cleared ? 'stack_cleared' : 'stack_placed',\n        {name: players[seat], piece, n: cleared}), 18, 38, 16, '#b5dbd2');\n    }\n    if (active) label('aim', t(selected ? 'stack_landing' : 'stack_choose',\n      {n: selected ? selected.col + 1 : undefined}), 18, 61, 16);\n\n    label('falling', t('stack_current', {piece: view.current}), 18, 88, 17);\n    (available[0]?.cells ?? view.currentShape).forEach(([r, c], i) =>\n      tile('falling_' + i, 'preview', 148 + c * 15, 90 + r * 15));\n    label('upcoming', t('stack_next', {piece: view.next}), 224, 88, 17, '#b5dbd2');\n    view.nextShape.forEach(([r, c], i) =>\n      tile('upcoming_' + i, 'preview', 337 + c * 15, 90 + r * 15, 0.78));\n\n    view.board.forEach((row, r) => row.forEach((seat, c) =>\n      tile('cell_' + r + '_' + c, seat === -1 ? ((r + c) % 2 ? 'light' : 'dark') : 'seat_' + seat,\n        x(c), y(r))));\n    if (selected) selected.cells.forEach(([r, c], i) => {\n      tile('shadow_' + i, 'seat_' + view.turnSeat, x(c + selected.col), y(r + selected.row), 0.86, 0.76);\n    });\n    for (let col = 0; col < view.board[0].length; col++) {\n      if (available.some(move => move.col === col)) {\n        scene.targets.push({id: 'col_' + col, board: 'table', position: {x: x(col), y: 155},\n          label: String(col + 1), aria_label: t('stack_column', {n: col + 1}),\n          color: selected?.col === col ? '#ffdf95' : '#b5dbd2',\n          hit_area: {x: -20, y: -20, width: 40, height: 40}});\n      } else {\n        label('blocked_' + col, String(col + 1), x(col) - 4, 147, 15, '#9ab2b8');\n      }\n    }\n\n    view.scores.forEach((score, index) => {\n      const scoreX = 18 + index % 2 * 190;\n      const scoreY = 592 + Math.floor(index / 2) * 24;\n      const caption = players[index] + ' · ' + score;\n      const size = Math.min(16, Math.floor(180 / Array.from(caption).length));\n      label('score_' + index, caption, scoreX, scoreY, size, palettes[index]);\n    });\n    if (active) {\n      control('rotate', t('stack_rotate_piece'), rotations.length < 2);\n      control('drop', t('stack_drop'), !selected);\n    }\n    const move = active && event === 'drop' && selected ? {rot, col: selected.col} : null;\n    return {scene, local_state: {key, rot: rot ?? null, col: selected?.col ?? null},\n      ...(move ? {make_move: move} : {})};\n  },\n};\n"
   },
   "tutorial": {
     "text": "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.",
@@ -7264,22 +7258,18 @@
       "display_name": "Duelo de bloques",
       "short_description": "Coloca piezas por turnos en el tablero común. Gira la pieza, elige una columna para previsualizar la caída y suéltala. Gana un punto por cada fila completa. Cuando ninguna orientación de la siguiente pieza encaje, gana quien tenga más puntos.",
       "game_logic_rules": "Coloca piezas por turnos en el tablero común. Gira la pieza, elige una columna para previsualizar la caída y suéltala. Gana un punto por cada fila completa. Cuando ninguna orientación de la siguiente pieza encaje, gana quien tenga más puntos.",
-      "game_ui_rules": "Coloca piezas por turnos en el tablero común. Gira la pieza, elige una columna para previsualizar la caída y suéltala. Gana un punto por cada fila completa. Cuando ninguna orientación de la siguiente pieza encaje, gana quien tenga más puntos.",
+      "game_ui_rules": "Pulsa Girar pieza para recorrer las orientaciones que caben. Toca una columna resaltada para ver dónde caerá la pieza. La columna marca su borde izquierdo. Pulsa Soltar pieza para confirmar.",
       "tutorial_strings": {
         "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Coloca piezas por turnos en el tablero común. Gira la pieza, elige una columna para previsualizar la caída y suéltala. Gana un punto por cada fila completa. Cuando ninguna orientación de la siguiente pieza encaje, gana quien tenga más puntos."
       },
       "client_strings": {
         "title": "Duelo de bloques",
         "server_illegal_move": "Jugada no válida",
-        "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
         "board_draw": "Empate",
-        "stack_aim": "Elige un giro y una columna",
         "stack_column": "Vista previa de columna {n}",
         "stack_current": "Actual · {piece}",
         "stack_next": "Siguiente · {piece}",
-        "stack_rows": "Filas eliminadas · {n}",
-        "stack_rotate": "Giro {n}",
         "stack_drop": "Soltar pieza",
         "server_match_is_over": "La partida terminó",
         "server_unknown_player": "Jugador desconocido",
@@ -7289,29 +7279,32 @@
         "server_bad_column": "Columna no válida",
         "server_does_not_fit": "La pieza no cabe",
         "server_no_room_there": "No hay sitio",
-        "server_no_moves": "No hay jugadas"
+        "server_no_moves": "No hay jugadas",
+        "board_finished": "Partida terminada",
+        "stack_turn": "Turno de {name}",
+        "stack_choose": "Toca una columna resaltada",
+        "stack_landing": "Columna {n} elegida",
+        "stack_placed": "{name} soltó {piece}",
+        "stack_cleared": "{name} eliminó filas · +{n}",
+        "stack_rotate_piece": "Girar pieza"
       }
     },
     "fr": {
       "display_name": "Duel de blocs",
       "short_description": "Posez chacun votre tour une pièce sur le plateau partagé. Tournez-la, choisissez une colonne pour prévisualiser son arrivée, puis lâchez-la. Chaque ligne complète rapporte un point. Si la pièce suivante ne tient dans aucune orientation, le meilleur score gagne.",
       "game_logic_rules": "Posez chacun votre tour une pièce sur le plateau partagé. Tournez-la, choisissez une colonne pour prévisualiser son arrivée, puis lâchez-la. Chaque ligne complète rapporte un point. Si la pièce suivante ne tient dans aucune orientation, le meilleur score gagne.",
-      "game_ui_rules": "Posez chacun votre tour une pièce sur le plateau partagé. Tournez-la, choisissez une colonne pour prévisualiser son arrivée, puis lâchez-la. Chaque ligne complète rapporte un point. Si la pièce suivante ne tient dans aucune orientation, le meilleur score gagne.",
+      "game_ui_rules": "Utilisez Tourner la pièce pour parcourir les orientations possibles. Touchez une colonne en surbrillance pour voir où la pièce tombera. La colonne indique son bord gauche. Touchez Poser la pièce pour confirmer.",
       "tutorial_strings": {
         "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Posez chacun votre tour une pièce sur le plateau partagé. Tournez-la, choisissez une colonne pour prévisualiser son arrivée, puis lâchez-la. Chaque ligne complète rapporte un point. Si la pièce suivante ne tient dans aucune orientation, le meilleur score gagne."
       },
       "client_strings": {
         "title": "Duel de blocs",
         "server_illegal_move": "Coup non valide",
-        "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
         "board_draw": "Match nul",
-        "stack_aim": "Choisis une rotation et une colonne",
         "stack_column": "Aperçu colonne {n}",
         "stack_current": "Actuelle · {piece}",
         "stack_next": "Suivante · {piece}",
-        "stack_rows": "Lignes effacées · {n}",
-        "stack_rotate": "Rotation {n}",
         "stack_drop": "Poser la pièce",
         "server_match_is_over": "La partie est terminée",
         "server_unknown_player": "Joueur inconnu",
@@ -7321,29 +7314,32 @@
         "server_bad_column": "Colonne invalide",
         "server_does_not_fit": "La pièce ne rentre pas",
         "server_no_room_there": "Pas de place",
-        "server_no_moves": "Aucun coup possible"
+        "server_no_moves": "Aucun coup possible",
+        "board_finished": "Partie terminée",
+        "stack_turn": "Au tour de {name}",
+        "stack_choose": "Touchez une colonne en surbrillance",
+        "stack_landing": "Colonne {n} sélectionnée",
+        "stack_placed": "{name} a posé {piece}",
+        "stack_cleared": "{name} a effacé des lignes · +{n}",
+        "stack_rotate_piece": "Tourner la pièce"
       }
     },
     "de": {
       "display_name": "Stapelduell",
       "short_description": "Lasst abwechselnd Teile auf das gemeinsame Brett fallen. Drehe das Teil, wähle eine Spalte für die Vorschau und lass es fallen. Jede volle Reihe bringt einen Punkt. Passt das nächste Teil in keiner Ausrichtung, gewinnt die höchste Punktzahl.",
       "game_logic_rules": "Lasst abwechselnd Teile auf das gemeinsame Brett fallen. Drehe das Teil, wähle eine Spalte für die Vorschau und lass es fallen. Jede volle Reihe bringt einen Punkt. Passt das nächste Teil in keiner Ausrichtung, gewinnt die höchste Punktzahl.",
-      "game_ui_rules": "Lasst abwechselnd Teile auf das gemeinsame Brett fallen. Drehe das Teil, wähle eine Spalte für die Vorschau und lass es fallen. Jede volle Reihe bringt einen Punkt. Passt das nächste Teil in keiner Ausrichtung, gewinnt die höchste Punktzahl.",
+      "game_ui_rules": "Wähle Stein drehen, um die möglichen Ausrichtungen durchzugehen. Tippe auf eine markierte Spalte, um die Landeposition zu sehen. Die Spalte markiert die linke Kante des Steins. Bestätige mit Stein fallen lassen.",
       "tutorial_strings": {
         "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Lasst abwechselnd Teile auf das gemeinsame Brett fallen. Drehe das Teil, wähle eine Spalte für die Vorschau und lass es fallen. Jede volle Reihe bringt einen Punkt. Passt das nächste Teil in keiner Ausrichtung, gewinnt die höchste Punktzahl."
       },
       "client_strings": {
         "title": "Stapelduell",
         "server_illegal_move": "Ungültiger Zug",
-        "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
-        "stack_aim": "Wähle eine Drehung und Spalte",
         "stack_column": "Vorschau für Spalte {n}",
         "stack_current": "Aktuell · {piece}",
         "stack_next": "Nächster · {piece}",
-        "stack_rows": "Gelöschte Reihen · {n}",
-        "stack_rotate": "Drehung {n}",
         "stack_drop": "Stein fallen lassen",
         "server_match_is_over": "Das Spiel ist vorbei",
         "server_unknown_player": "Unbekannter Spieler",
@@ -7353,29 +7349,32 @@
         "server_bad_column": "Ungültige Spalte",
         "server_does_not_fit": "Der Stein passt nicht",
         "server_no_room_there": "Dort ist kein Platz",
-        "server_no_moves": "Keine Züge"
+        "server_no_moves": "Keine Züge",
+        "board_finished": "Spiel beendet",
+        "stack_turn": "{name} ist am Zug",
+        "stack_choose": "Tippe auf eine markierte Spalte",
+        "stack_landing": "Spalte {n} ausgewählt",
+        "stack_placed": "{name} legte {piece}",
+        "stack_cleared": "{name} löschte Reihen · +{n}",
+        "stack_rotate_piece": "Stein drehen"
       }
     },
     "pt": {
       "display_name": "Duelo de blocos",
       "short_description": "Deixem cair peças alternadamente no tabuleiro comum. Gire a peça, escolha uma coluna para ver onde ela cairá e solte. Cada linha completa rende um ponto. Se a próxima peça não couber em nenhuma orientação, vence a maior pontuação.",
       "game_logic_rules": "Deixem cair peças alternadamente no tabuleiro comum. Gire a peça, escolha uma coluna para ver onde ela cairá e solte. Cada linha completa rende um ponto. Se a próxima peça não couber em nenhuma orientação, vence a maior pontuação.",
-      "game_ui_rules": "Deixem cair peças alternadamente no tabuleiro comum. Gire a peça, escolha uma coluna para ver onde ela cairá e solte. Cada linha completa rende um ponto. Se a próxima peça não couber em nenhuma orientação, vence a maior pontuação.",
+      "game_ui_rules": "Use Girar peça para alternar entre as orientações que cabem. Toque em uma coluna destacada para ver onde a peça vai cair. A coluna marca a borda esquerda da peça. Toque em Soltar peça para confirmar.",
       "tutorial_strings": {
         "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "Deixem cair peças alternadamente no tabuleiro comum. Gire a peça, escolha uma coluna para ver onde ela cairá e solte. Cada linha completa rende um ponto. Se a próxima peça não couber em nenhuma orientação, vence a maior pontuação."
       },
       "client_strings": {
         "title": "Duelo de blocos",
         "server_illegal_move": "Jogada inválida",
-        "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
         "board_draw": "Empate",
-        "stack_aim": "Escolha uma rotação e coluna",
         "stack_column": "Prévia da coluna {n}",
         "stack_current": "Atual · {piece}",
         "stack_next": "Próxima · {piece}",
-        "stack_rows": "Linhas eliminadas · {n}",
-        "stack_rotate": "Rotação {n}",
         "stack_drop": "Soltar peça",
         "server_match_is_over": "A partida terminou",
         "server_unknown_player": "Jogador desconhecido",
@@ -7385,29 +7384,32 @@
         "server_bad_column": "Coluna inválida",
         "server_does_not_fit": "A peça não cabe",
         "server_no_room_there": "Não há espaço",
-        "server_no_moves": "Sem jogadas"
+        "server_no_moves": "Sem jogadas",
+        "board_finished": "Fim da partida",
+        "stack_turn": "Vez de {name}",
+        "stack_choose": "Toque em uma coluna destacada",
+        "stack_landing": "Coluna {n} selecionada",
+        "stack_placed": "{name} soltou {piece}",
+        "stack_cleared": "{name} eliminou linhas · +{n}",
+        "stack_rotate_piece": "Girar peça"
       }
     },
     "zh": {
       "display_name": "方块对决",
       "short_description": "轮流在共用棋盘上放下方块。旋转方块，选择一列预览落点，然后放下。每消除一整行得一分。下一块无论怎样旋转都无法放入时，得分最高者获胜。",
       "game_logic_rules": "轮流在共用棋盘上放下方块。旋转方块，选择一列预览落点，然后放下。每消除一整行得一分。下一块无论怎样旋转都无法放入时，得分最高者获胜。",
-      "game_ui_rules": "轮流在共用棋盘上放下方块。旋转方块，选择一列预览落点，然后放下。每消除一整行得一分。下一块无论怎样旋转都无法放入时，得分最高者获胜。",
+      "game_ui_rules": "点击“旋转方块”切换可放入的方向。点击高亮列预览落点。该列对应方块的左边缘。点击“落下方块”确认。",
       "tutorial_strings": {
         "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "轮流在共用棋盘上放下方块。旋转方块，选择一列预览落点，然后放下。每消除一整行得一分。下一块无论怎样旋转都无法放入时，得分最高者获胜。"
       },
       "client_strings": {
         "title": "方块对决",
         "server_illegal_move": "无效走法",
-        "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
         "board_draw": "平局",
-        "stack_aim": "选择旋转方向和列",
         "stack_column": "预览第 {n} 列",
         "stack_current": "当前 · {piece}",
         "stack_next": "下一个 · {piece}",
-        "stack_rows": "已消除行数 · {n}",
-        "stack_rotate": "方向 {n}",
         "stack_drop": "落下方块",
         "server_match_is_over": "比赛已结束",
         "server_unknown_player": "未知玩家",
@@ -7417,29 +7419,32 @@
         "server_bad_column": "列无效",
         "server_does_not_fit": "方块放不下",
         "server_no_room_there": "那里没有空间",
-        "server_no_moves": "没有可走步"
+        "server_no_moves": "没有可走步",
+        "board_finished": "游戏结束",
+        "stack_turn": "轮到 {name}",
+        "stack_choose": "点击高亮列",
+        "stack_landing": "已选第 {n} 列",
+        "stack_placed": "{name} 放下了 {piece}",
+        "stack_cleared": "{name} 消除了行 · +{n}",
+        "stack_rotate_piece": "旋转方块"
       }
     },
     "hi": {
       "display_name": "स्टैक ड्यूल",
       "short_description": "साझा बोर्ड पर बारी-बारी से टुकड़े गिराएँ। टुकड़ा घुमाएँ, उतरने की जगह देखने के लिए कॉलम चुनें और उसे गिराएँ। हर भरी कतार हटाने पर एक अंक मिलता है। अगला टुकड़ा किसी दिशा में भी फिट न हो तो सबसे अधिक अंक वाला जीतता है।",
       "game_logic_rules": "साझा बोर्ड पर बारी-बारी से टुकड़े गिराएँ। टुकड़ा घुमाएँ, उतरने की जगह देखने के लिए कॉलम चुनें और उसे गिराएँ। हर भरी कतार हटाने पर एक अंक मिलता है। अगला टुकड़ा किसी दिशा में भी फिट न हो तो सबसे अधिक अंक वाला जीतता है।",
-      "game_ui_rules": "साझा बोर्ड पर बारी-बारी से टुकड़े गिराएँ। टुकड़ा घुमाएँ, उतरने की जगह देखने के लिए कॉलम चुनें और उसे गिराएँ। हर भरी कतार हटाने पर एक अंक मिलता है। अगला टुकड़ा किसी दिशा में भी फिट न हो तो सबसे अधिक अंक वाला जीतता है।",
+      "game_ui_rules": "फिट होने वाली दिशाओं में बदलने के लिए “टुकड़ा घुमाएँ” दबाएँ। टुकड़ा कहाँ गिरेगा, यह देखने के लिए किसी हाइलाइट किए गए कॉलम पर टैप करें। कॉलम टुकड़े के बाएँ किनारे को दर्शाता है। पुष्टि के लिए “टुकड़ा गिराएँ” दबाएँ।",
       "tutorial_strings": {
         "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "साझा बोर्ड पर बारी-बारी से टुकड़े गिराएँ। टुकड़ा घुमाएँ, उतरने की जगह देखने के लिए कॉलम चुनें और उसे गिराएँ। हर भरी कतार हटाने पर एक अंक मिलता है। अगला टुकड़ा किसी दिशा में भी फिट न हो तो सबसे अधिक अंक वाला जीतता है।"
       },
       "client_strings": {
         "title": "स्टैक ड्यूल",
         "server_illegal_move": "अमान्य चाल",
-        "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
-        "stack_aim": "घुमाव और कॉलम चुनें",
         "stack_column": "कॉलम {n} का पूर्वावलोकन",
         "stack_current": "वर्तमान · {piece}",
         "stack_next": "अगला · {piece}",
-        "stack_rows": "मिटाई गई कतारें · {n}",
-        "stack_rotate": "घुमाव {n}",
         "stack_drop": "टुकड़ा गिराएँ",
         "server_match_is_over": "मैच खत्म हो गया है",
         "server_unknown_player": "अनजान खिलाड़ी",
@@ -7449,29 +7454,32 @@
         "server_bad_column": "अमान्य कॉलम",
         "server_does_not_fit": "टुकड़ा नहीं समाता",
         "server_no_room_there": "वहाँ जगह नहीं है",
-        "server_no_moves": "कोई चाल नहीं"
+        "server_no_moves": "कोई चाल नहीं",
+        "board_finished": "खेल समाप्त",
+        "stack_turn": "{name} की बारी",
+        "stack_choose": "हाइलाइट किए गए कॉलम पर टैप करें",
+        "stack_landing": "कॉलम {n} चुना गया",
+        "stack_placed": "{name} ने {piece} गिराया",
+        "stack_cleared": "{name} ने पंक्तियाँ हटाईं · +{n}",
+        "stack_rotate_piece": "टुकड़ा घुमाएँ"
       }
     },
     "ar": {
       "display_name": "مبارزة التكديس",
       "short_description": "تناوبوا على إسقاط القطع في اللوحة المشتركة. أدر القطعة واختر عمودًا لمعاينة موضعها ثم أسقطها. اكسب نقطة عن كل صف مكتمل. عندما لا تتسع اللوحة للقطعة التالية بأي اتجاه يفوز صاحب أعلى نقاط.",
       "game_logic_rules": "تناوبوا على إسقاط القطع في اللوحة المشتركة. أدر القطعة واختر عمودًا لمعاينة موضعها ثم أسقطها. اكسب نقطة عن كل صف مكتمل. عندما لا تتسع اللوحة للقطعة التالية بأي اتجاه يفوز صاحب أعلى نقاط.",
-      "game_ui_rules": "تناوبوا على إسقاط القطع في اللوحة المشتركة. أدر القطعة واختر عمودًا لمعاينة موضعها ثم أسقطها. اكسب نقطة عن كل صف مكتمل. عندما لا تتسع اللوحة للقطعة التالية بأي اتجاه يفوز صاحب أعلى نقاط.",
+      "game_ui_rules": "استخدم «أدر القطعة» للتنقل بين الاتجاهات التي يمكن وضع القطعة بها. اضغط على عمود مميز لمعاينة موضع الهبوط. يشير العمود إلى الحافة اليسرى للقطعة. اضغط على «أسقط القطعة» للتأكيد.",
       "tutorial_strings": {
         "Take turns dropping pieces on the shared board. Rotate the piece, choose a column to preview the landing, then drop it. Score a point for each full row you clear. When no rotation of the next piece fits, the most points wins.": "تناوبوا على إسقاط القطع في اللوحة المشتركة. أدر القطعة واختر عمودًا لمعاينة موضعها ثم أسقطها. اكسب نقطة عن كل صف مكتمل. عندما لا تتسع اللوحة للقطعة التالية بأي اتجاه يفوز صاحب أعلى نقاط."
       },
       "client_strings": {
         "title": "مبارزة التكديس",
         "server_illegal_move": "حركة غير صالحة",
-        "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
         "board_draw": "تعادل",
-        "stack_aim": "اختر اتجاهًا وعمودًا",
         "stack_column": "معاينة العمود {n}",
         "stack_current": "الحالية · {piece}",
         "stack_next": "التالية · {piece}",
-        "stack_rows": "الصفوف المكتملة · {n}",
-        "stack_rotate": "الاتجاه {n}",
         "stack_drop": "أسقط القطعة",
         "server_match_is_over": "انتهت المباراة",
         "server_unknown_player": "لاعب غير معروف",
@@ -7481,7 +7489,14 @@
         "server_bad_column": "عمود غير صالح",
         "server_does_not_fit": "القطعة لا تتسع",
         "server_no_room_there": "لا مساحة هناك",
-        "server_no_moves": "لا حركات متاحة"
+        "server_no_moves": "لا حركات متاحة",
+        "board_finished": "انتهت اللعبة",
+        "stack_turn": "دور {name}",
+        "stack_choose": "اضغط على عمود مميز",
+        "stack_landing": "تم اختيار العمود {n}",
+        "stack_placed": "أسقط {name} القطعة {piece}",
+        "stack_cleared": "أزال {name} صفوفًا · +{n}",
+        "stack_rotate_piece": "أدر القطعة"
       }
     }
   },
