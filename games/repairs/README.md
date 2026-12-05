@@ -13050,3 +13050,8 @@ describe optional captures of disjoint matching groups, card values, tablas,
 and scoring. BuildPlay plays a single 52-card deal for two players. The repair
 centers tap areas, highlights cards that can belong to a capture, keeps the
 whole table accessible by paging, and displays the last play and final scores.
+
+For v3, export `ui.js` from
+[pinned v2](https://buildplay.fun/games/61ad178e-ded1-4435-b04b-fc789a15cb75/versions/2)
+and apply [tablanet-v2.patch](tablanet-v2.patch) with `patch -p1`. The board
+routes taps through the card targets and fits the full table into read-only views.
