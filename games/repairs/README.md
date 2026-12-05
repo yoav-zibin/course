@@ -2045,6 +2045,13 @@ Played Actions stay out of reshuffles through cleanup. Computer opponents can
 buy a Traveller in the opening. The board groups identical cards, shows prices,
 remaining stock and the last accepted action, and guides the Lost Arts choice.
 
+### Dominion: Adventures v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/ccc9d64a-91f6-4f35-ad19-c3f1a7f120d4/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-adventures-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+match random stream.
+
 ### Hangman v4
 
 Export [pinned v3](https://buildplay.fun/games/bc6adadc-c9c6-4dda-a22a-233aa0528f56/versions/3)
