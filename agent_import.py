@@ -15,6 +15,7 @@ from starlette.concurrency import run_in_threadpool
 from game_platform.game_artifacts import text, validate_artifact, validate_test_rosters
 from game_platform.game_catalog import NEW_GAMES_CATEGORY, game_categories
 from game_platform.i18n import LOCALE_CODES as LANGUAGES
+from game_platform.public_game_state import uses_public_rules_state
 from game_platform.models import GameRules, package_secret_hash, with_package_secret_hash
 from game_platform.schemas import GameOut, Name, PlayerCounts
 from game_platform.service import InvalidRequestError
@@ -244,6 +245,9 @@ def merge_update(game, patch):
         if 'declarative_ui' in changed and 'client_code' not in patch.model_fields_set:
             body.client_code = None
         body._normalize_presentation()
+    if (body.all_state_public and uses_public_rules_state(game.all_state_public, game.server_code)
+            and not uses_public_rules_state(body.all_state_public, body.server_code)):
+        raise InvalidRequestError('Keep the public identity viewFor when editing the server code')
     if body.language not in LANGUAGES:
         raise InvalidRequestError(f'Unsupported language: {body.language!r}')
     return body, changed
@@ -284,7 +288,6 @@ def prepare(body, *, changed_fields=None):
     """Validate without writes. Run in a killable process, including user schemas."""
     creating = changed_fields is None
     changed = set(GameImport.model_fields) if creating else set(changed_fields)
-    from game_platform.public_game_state import uses_public_rules_state
     public_rules_state = uses_public_rules_state(body.all_state_public, body.server_code)
     if creating and body.game_id is None and body.all_state_public and not public_rules_state:
         raise InvalidRequestError('New public games must declare the identity viewFor described in the server-side game API')
