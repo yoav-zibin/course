@@ -13368,3 +13368,25 @@ For v3, export `ui.js` and `presentation.json` from
 [pinned v2](https://buildplay.fun/games/42977447-e304-458d-9570-f9d898f99d21/versions/2).
 Apply [the tap-target repair](gonnect-v2.patch) with `patch -p1 --fuzz=0`.
 Each dot is drawn by its tap target. Stones and outcome markers are inert.
+
+### Omega Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/69fbdf94-8703-4467-8ee8-a0bf1b14d6cd/versions/1).
+Use `server_code` as `server.js`, `declarative_ui.ui_code` as `ui.js`,
+the remaining presentation as `presentation.json`, the seven submitted
+locales as `translations.json`, and `game_ui_rules` as `ui-instructions.txt`.
+Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/50f9dcd1/games/declarative/omega_chess.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](omega-chess-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the authoring package with
+`python3 tools/build_archived_chess_family.py omega_chess`.
+
+The board puts White at the bottom and uses the Omega Chess square names.
+Legal pieces and destinations are marked, with centered tap areas. The
+board shows the side to move, previous move, check, and the reason the
+game ended. A move can give check or checkmate. The king stays on the board.
+The published BuildPlay variant keeps the Champion's single square diagonal
+step, two-square pawn openings, no castling or en passant, and the 160
+half-move cap. See the [Omega Chess rules](https://www.omegachess.com/rules)
+for the 104-square standard variant.

@@ -10,7 +10,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. The four wizard squares beyond the corners are part of the board. The champion (letter C) steps one square in any direction or leaps two squares straight or diagonally, jumping over pieces. The wizard (letter W) leaps like a camel (one square one way and three the other) or steps one square diagonally. There is no castling and no en passant; pawns step two squares from their home rank and promote on the far rank. If 160 half-moves pass with no winner, the match is a draw.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "ui_instructions": "White moves first. Tap a marked piece, then a highlighted square. Choose a new piece when a pawn promotes. The board marks the last move and any king in check.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.</p>",
     "text": "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares."
@@ -205,11 +205,16 @@
             "#",
             "W"
           ],
-          "draw": false,
-          "over": false,
-          "plies": 1,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "over": false,
+          "draw": false,
+          "plies": 1,
+          "last_move": {
+            "from": 109,
+            "to": 97,
+            "promo": ""
+          }
         },
         "expected_turn": [
           "u2"
@@ -361,165 +366,171 @@
             "#",
             "W"
           ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 159,
           "options": [
             {
               "from": 0,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             },
             {
               "from": 20,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 20,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 22,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 22,
-              "promo": "",
-              "to": 44
+              "to": 44,
+              "promo": ""
             },
             {
               "from": 25,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 25,
-              "promo": "",
-              "to": 49
+              "to": 49,
+              "promo": ""
             },
             {
               "from": 26,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             },
             {
               "from": 26,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 51
+              "to": 51,
+              "promo": ""
             },
             {
               "from": 28,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 28,
-              "promo": "",
-              "to": 52
+              "to": 52,
+              "promo": ""
             },
             {
               "from": 29,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 29,
-              "promo": "",
-              "to": 53
+              "to": 53,
+              "promo": ""
             },
             {
               "from": 30,
-              "promo": "",
-              "to": 42
+              "to": 42,
+              "promo": ""
             },
             {
               "from": 30,
-              "promo": "",
-              "to": 54
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 31,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 31,
-              "promo": "",
-              "to": 55
+              "to": 55,
+              "promo": ""
             },
             {
               "from": 32,
-              "promo": "",
-              "to": 44
+              "to": 44,
+              "promo": ""
             },
             {
               "from": 32,
-              "promo": "",
-              "to": 56
+              "to": 56,
+              "promo": ""
             },
             {
               "from": 33,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 33,
-              "promo": "",
-              "to": 57
+              "to": 57,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 58
+              "to": 58,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 159,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "last_move": {
+            "from": 109,
+            "to": 97,
+            "promo": ""
+          },
+          "check": null
         },
         "expected_view_of_other": {
           "board": [
@@ -668,165 +679,171 @@
             "#",
             "W"
           ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 159,
           "options": [
             {
               "from": 0,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             },
             {
               "from": 20,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 20,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 22,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 22,
-              "promo": "",
-              "to": 44
+              "to": 44,
+              "promo": ""
             },
             {
               "from": 25,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 25,
-              "promo": "",
-              "to": 49
+              "to": 49,
+              "promo": ""
             },
             {
               "from": 26,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             },
             {
               "from": 26,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 51
+              "to": 51,
+              "promo": ""
             },
             {
               "from": 28,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 28,
-              "promo": "",
-              "to": 52
+              "to": 52,
+              "promo": ""
             },
             {
               "from": 29,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 29,
-              "promo": "",
-              "to": 53
+              "to": 53,
+              "promo": ""
             },
             {
               "from": 30,
-              "promo": "",
-              "to": 42
+              "to": 42,
+              "promo": ""
             },
             {
               "from": 30,
-              "promo": "",
-              "to": 54
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 31,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 31,
-              "promo": "",
-              "to": 55
+              "to": 55,
+              "promo": ""
             },
             {
               "from": 32,
-              "promo": "",
-              "to": 44
+              "to": 44,
+              "promo": ""
             },
             {
               "from": 32,
-              "promo": "",
-              "to": 56
+              "to": 56,
+              "promo": ""
             },
             {
               "from": 33,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 33,
-              "promo": "",
-              "to": 57
+              "to": 57,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 58
+              "to": 58,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 159,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "last_move": {
+            "from": 109,
+            "to": 97,
+            "promo": ""
+          },
+          "check": null
         },
         "images": [
           {
@@ -1155,165 +1172,166 @@
             "#",
             "W"
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 160,
           "options": [
             {
               "from": 109,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 109,
-              "promo": "",
-              "to": 85
+              "to": 85,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 86
+              "to": 86,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 87
+              "to": 87,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 88
+              "to": 88,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 101
+              "to": 101,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 89
+              "to": 89,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 102
+              "to": 102,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 90
+              "to": 90,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 92
+              "to": 92,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 93
+              "to": 93,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 94
+              "to": 94,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 132,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 143,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 160,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "check": null
         },
         "view_of_other": {
           "board": [
@@ -1462,165 +1480,166 @@
             "#",
             "W"
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 160,
           "options": [
             {
               "from": 109,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 109,
-              "promo": "",
-              "to": 85
+              "to": 85,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 86
+              "to": 86,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 87
+              "to": 87,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 88
+              "to": 88,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 101
+              "to": 101,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 89
+              "to": 89,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 102
+              "to": 102,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 90
+              "to": 90,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 92
+              "to": 92,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 93
+              "to": 93,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 94
+              "to": 94,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 132,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 143,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 160,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "check": null
         }
       },
       {
@@ -1793,11 +1812,16 @@
             "#",
             "."
           ],
-          "draw": false,
-          "over": false,
-          "plies": 21,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "over": false,
+          "draw": false,
+          "plies": 21,
+          "last_move": {
+            "from": 65,
+            "to": 91,
+            "promo": ""
+          }
         },
         "expected_turn": [
           "u2"
@@ -1949,40 +1973,46 @@
             "#",
             "."
           ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 139,
           "options": [
             {
               "from": 18,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 17
+              "to": 17,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 139,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "last_move": {
+            "from": 65,
+            "to": 91,
+            "promo": ""
+          },
+          "check": null
         },
         "expected_view_of_other": {
           "board": [
@@ -2131,40 +2161,46 @@
             "#",
             "."
           ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 139,
           "options": [
             {
               "from": 18,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 17
+              "to": 17,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             },
             {
               "from": 18,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 139,
-          "seat": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "last_move": {
+            "from": 65,
+            "to": 91,
+            "promo": ""
+          },
+          "check": null
         },
         "images": [
           {
@@ -2493,120 +2529,121 @@
             "#",
             "."
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 140,
           "options": [
             {
               "from": 65,
-              "promo": "",
-              "to": 77
+              "to": 77,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 53
+              "to": 53,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 66
+              "to": 66,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 64
+              "to": 64,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 78
+              "to": 78,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 76
+              "to": 76,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 54
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 52
+              "to": 52,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 89
+              "to": 89,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 67
+              "to": 67,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 63
+              "to": 63,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 87
+              "to": 87,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 114
+              "to": 114,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 127
+              "to": 127,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 125
+              "to": 125,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 115
+              "to": 115,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 113
+              "to": 113,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 140,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "check": null
         },
         "view_of_other": {
           "board": [
@@ -2755,120 +2792,121 @@
             "#",
             "."
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 140,
           "options": [
             {
               "from": 65,
-              "promo": "",
-              "to": 77
+              "to": 77,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 53
+              "to": 53,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 66
+              "to": 66,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 64
+              "to": 64,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 78
+              "to": 78,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 76
+              "to": 76,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 54
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 52
+              "to": 52,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 89
+              "to": 89,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 67
+              "to": 67,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 63
+              "to": 63,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 87
+              "to": 87,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 65,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 114
+              "to": 114,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 127
+              "to": 127,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 125
+              "to": 125,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 115
+              "to": 115,
+              "promo": ""
             },
             {
               "from": 126,
-              "promo": "",
-              "to": 113
+              "to": 113,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 140,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "check": null
         }
       },
       {
@@ -3045,11 +3083,17 @@
             "#",
             "."
           ],
-          "draw": false,
-          "over": true,
-          "plies": 48,
           "seat": 1,
-          "winner": 0
+          "winner": 0,
+          "over": true,
+          "draw": false,
+          "plies": 48,
+          "last_move": {
+            "from": 52,
+            "to": 26,
+            "promo": ""
+          },
+          "end_reason": "mate"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -3199,14 +3243,21 @@
             "#",
             "."
           ],
-          "draw": false,
-          "options": [],
-          "over": true,
-          "plies_left": 112,
           "seat": 1,
+          "your_seat": 0,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "over": true,
+          "draw": false,
+          "plies_left": 112,
+          "options": [],
+          "last_move": {
+            "from": 52,
+            "to": 26,
+            "promo": ""
+          },
+          "end_reason": "mate",
+          "check": 13
         },
         "expected_view_of_other": {
           "board": [
@@ -3355,14 +3406,21 @@
             "#",
             "."
           ],
-          "draw": false,
-          "options": [],
-          "over": true,
-          "plies_left": 112,
           "seat": 1,
+          "your_seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "over": true,
+          "draw": false,
+          "plies_left": 112,
+          "options": [],
+          "last_move": {
+            "from": 52,
+            "to": 26,
+            "promo": ""
+          },
+          "end_reason": "mate",
+          "check": 13
         },
         "images": [
           {
@@ -3691,240 +3749,236 @@
             "#",
             "."
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 113,
           "options": [
             {
               "from": 15,
-              "promo": "",
-              "to": 28
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 0
+              "to": 0,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 51
+              "to": 51,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 49
+              "to": 49,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 65
+              "to": 65,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 78
+              "to": 78,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 117
+              "to": 117,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 130
+              "to": 130,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 143
+              "to": 143,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 63
+              "to": 63,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 74
+              "to": 74,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 85
+              "to": 85,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 13
+              "to": 64,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 64
+              "to": 76,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 76
+              "to": 88,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 88
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 100
+              "to": 112,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 112
+              "to": 124,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 124
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 40
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 28
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 16
+              "to": 53,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 53
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 54
+              "to": 55,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 55
+              "to": 56,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 56
+              "to": 57,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 57
+              "to": 58,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 58
+              "to": 51,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 51
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 50
-            },
-            {
-              "from": 52,
-              "promo": "",
-              "to": 49
+              "to": 49,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 113,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "check": null
         },
         "view_of_other": {
           "board": [
@@ -4073,240 +4127,236 @@
             "#",
             "."
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 113,
           "options": [
             {
               "from": 15,
-              "promo": "",
-              "to": 28
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 0
+              "to": 0,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 51
+              "to": 51,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 49
+              "to": 49,
+              "promo": ""
             },
             {
               "from": 38,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 65
+              "to": 65,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 78
+              "to": 78,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 117
+              "to": 117,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 130
+              "to": 130,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 143
+              "to": 143,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 63
+              "to": 63,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 74
+              "to": 74,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 85
+              "to": 85,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 13
+              "to": 64,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 64
+              "to": 76,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 76
+              "to": 88,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 88
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 100
+              "to": 112,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 112
+              "to": 124,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 124
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 40
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 28
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 16
+              "to": 53,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 53
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 54
+              "to": 55,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 55
+              "to": 56,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 56
+              "to": 57,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 57
+              "to": 58,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 58
+              "to": 51,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 51
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 50
-            },
-            {
-              "from": 52,
-              "promo": "",
-              "to": 49
+              "to": 49,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 113,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "check": null
         },
         "expected_outcome": {
           "kind": "win",
@@ -4489,11 +4539,17 @@
             "#",
             "W"
           ],
-          "draw": true,
-          "over": true,
-          "plies": 160,
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "over": true,
+          "draw": true,
+          "plies": 160,
+          "last_move": {
+            "from": 109,
+            "to": 97,
+            "promo": ""
+          },
+          "end_reason": "move_limit"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -4643,14 +4699,21 @@
             "#",
             "W"
           ],
-          "draw": true,
-          "options": [],
-          "over": true,
-          "plies_left": 0,
           "seat": 1,
+          "your_seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "over": true,
+          "draw": true,
+          "plies_left": 0,
+          "options": [],
+          "last_move": {
+            "from": 109,
+            "to": 97,
+            "promo": ""
+          },
+          "end_reason": "move_limit",
+          "check": null
         },
         "expected_view_of_other": {
           "board": [
@@ -4799,14 +4862,21 @@
             "#",
             "W"
           ],
-          "draw": true,
-          "options": [],
-          "over": true,
-          "plies_left": 0,
           "seat": 1,
+          "your_seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "over": true,
+          "draw": true,
+          "plies_left": 0,
+          "options": [],
+          "last_move": {
+            "from": 109,
+            "to": 97,
+            "promo": ""
+          },
+          "end_reason": "move_limit",
+          "check": null
         },
         "images": [
           {
@@ -5135,165 +5205,166 @@
             "#",
             "W"
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 1,
           "options": [
             {
               "from": 109,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 109,
-              "promo": "",
-              "to": 85
+              "to": 85,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 86
+              "to": 86,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 87
+              "to": 87,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 88
+              "to": 88,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 101
+              "to": 101,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 89
+              "to": 89,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 102
+              "to": 102,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 90
+              "to": 90,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 92
+              "to": 92,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 93
+              "to": 93,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 94
+              "to": 94,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 132,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 143,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 1,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          "check": null
         },
         "view_of_other": {
           "board": [
@@ -5442,165 +5513,166 @@
             "#",
             "W"
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 1,
           "options": [
             {
               "from": 109,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 109,
-              "promo": "",
-              "to": 85
+              "to": 85,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 110,
-              "promo": "",
-              "to": 86
+              "to": 86,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 111,
-              "promo": "",
-              "to": 87
+              "to": 87,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 112,
-              "promo": "",
-              "to": 88
+              "to": 88,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 101
+              "to": 101,
+              "promo": ""
             },
             {
               "from": 113,
-              "promo": "",
-              "to": 89
+              "to": 89,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 102
+              "to": 102,
+              "promo": ""
             },
             {
               "from": 114,
-              "promo": "",
-              "to": 90
+              "to": 90,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 115,
-              "promo": "",
-              "to": 91
+              "to": 91,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 116,
-              "promo": "",
-              "to": 92
+              "to": 92,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 117,
-              "promo": "",
-              "to": 93
+              "to": 93,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 118,
-              "promo": "",
-              "to": 94
+              "to": 94,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 121,
-              "promo": "",
-              "to": 99
+              "to": 99,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 100
+              "to": 100,
+              "promo": ""
             },
             {
               "from": 123,
-              "promo": "",
-              "to": 98
+              "to": 98,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 105
+              "to": 105,
+              "promo": ""
             },
             {
               "from": 128,
-              "promo": "",
-              "to": 103
+              "to": 103,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             },
             {
               "from": 130,
-              "promo": "",
-              "to": 104
+              "to": 104,
+              "promo": ""
             },
             {
               "from": 132,
-              "promo": "",
-              "to": 97
+              "to": 97,
+              "promo": ""
             },
             {
               "from": 143,
-              "promo": "",
-              "to": 106
+              "to": 106,
+              "promo": ""
             }
           ],
-          "over": false,
-          "plies_left": 1,
-          "seat": 0,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          "check": null
         },
         "expected_outcome": {
           "kind": "draw"
@@ -5687,6 +5759,42 @@
           "type": [
             "integer",
             "null"
+          ]
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 143,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "R",
+                "B",
+                "N",
+                "C",
+                "W"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 143,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "end_reason": {
+          "enum": [
+            "mate",
+            "stalemate",
+            "bare_kings",
+            "move_limit"
           ]
         }
       },
@@ -5795,6 +5903,50 @@
           "maximum": 9,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 143,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "R",
+                "B",
+                "N",
+                "C",
+                "W"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 143,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "end_reason": {
+          "enum": [
+            "mate",
+            "stalemate",
+            "bare_kings",
+            "move_limit"
+          ]
+        },
+        "check": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 143
         }
       },
       "required": [
@@ -5806,18 +5958,19 @@
         "over",
         "draw",
         "plies_left",
-        "options"
+        "options",
+        "check"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst BUDGET = 160;\nconst START = [\"w\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"w\", \"#\", \"c\", \"r\", \"n\", \"b\", \"q\", \"k\", \"b\", \"n\", \"r\", \"c\", \"#\", \"#\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"#\", \"#\", \"C\", \"R\", \"N\", \"B\", \"Q\", \"K\", \"B\", \"N\", \"R\", \"C\", \"#\", \"W\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"W\"];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, C: 450, W: 300, K: 0 };\nconst D8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];\nconst ORTHO = [[1, 0], [-1, 0], [0, 1], [0, -1]];\nconst DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]];\nconst KNIGHT = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];\nconst CLEAP = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, 2], [2, -2], [-2, 2], [-2, -2]];\nconst CAMEL = [[1, 3], [3, 1], [-1, 3], [-3, 1], [1, -3], [3, -1], [-1, -3], [-3, -1]];\nfunction rc(i) { return [ (i / 12) | 0, i % 12 ]; }\nfunction idx(r, c) { return r * 12 + c; }\nfunction onboard(r, c) {\n  if (r === 0 || r === 11) return c === 0 || c === 11;\n  return r >= 1 && r <= 10 && c >= 1 && c <= 10;\n}\nfunction seatOf(p) { return (p === \".\" || p === \"#\") ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction kingSq(board, seat) { return board.indexOf(seat === 0 ? \"K\" : \"k\"); }\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\nfunction attacked(board, sq, by) {\n  const [r, c] = rc(sq);\n  for (const [group, types] of [[ORTHO, \"RQ\"], [DIAG, \"BQ\"]]) {\n    for (const [dr, dc] of group) {\n      let rr = r + dr, cc = c + dc;\n      while (onboard(rr, cc)) {\n        const p = board[idx(rr, cc)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        rr += dr; cc += dc;\n      }\n    }\n  }\n  const leapers = [[KNIGHT, \"N\"], [CLEAP.concat(D8), \"C\"], [CAMEL.concat(DIAG), \"W\"], [D8, \"K\"]];\n  for (const [steps, t] of leapers) {\n    for (const [dr, dc] of steps) {\n      const rr = r + dr, cc = c + dc;\n      if (onboard(rr, cc) && board[idx(rr, cc)] === (by === 0 ? t : t.toLowerCase())) return true;\n    }\n  }\n  const fwd = by === 0 ? 1 : -1;\n  for (const dc of [-1, 1]) {\n    const rr = r + fwd, cc = c + dc;\n    if (onboard(rr, cc) && board[idx(rr, cc)] === (by === 0 ? \"P\" : \"p\")) return true;\n  }\n  return false;\n}\nfunction pseudoMoves(board, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < 144; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p);\n    const [r, c] = rc(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? -1 : 1;\n      const home = seat === 0 ? 9 : 2;\n      const last = seat === 0 ? 1 : 10;\n      const r1 = r + dir;\n      if (onboard(r1, c) && board[idx(r1, c)] === \".\") {\n        const j = idx(r1, c);\n        if (r1 === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\", \"C\", \"W\"]) push(i, j, pr); }\n        else push(i, j);\n        const r2 = r + 2 * dir;\n        if (r === home && onboard(r2, c) && board[idx(r2, c)] === \".\") push(i, idx(r2, c));\n      }\n      for (const dc of [-1, 1]) {\n        const rr = r + dir, cc = c + dc;\n        if (!onboard(rr, cc)) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) === enemy) {\n          if (rr === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\", \"C\", \"W\"]) push(i, j, pr); }\n          else push(i, j);\n        }\n      }\n    } else if (t === \"N\" || t === \"K\" || t === \"C\" || t === \"W\") {\n      const steps = t === \"N\" ? KNIGHT : t === \"K\" ? D8 : t === \"C\" ? D8.concat(CLEAP) : DIAG.concat(CAMEL);\n      for (const [dr, dc] of steps) {\n        const rr = r + dr, cc = c + dc;\n        if (!onboard(rr, cc)) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n    } else {\n      const groups = [];\n      if (t === \"B\" || t === \"Q\") groups.push(DIAG);\n      if (t === \"R\" || t === \"Q\") groups.push(ORTHO);\n      for (const group of groups) {\n        for (const [dr, dc] of group) {\n          let rr = r + dr, cc = c + dc;\n          while (onboard(rr, cc)) {\n            const j = idx(rr, cc);\n            const target = board[j];\n            if (target === \".\") push(i, j);\n            else { if (seatOf(target) === enemy) push(i, j); break; }\n            rr += dr; cc += dc;\n          }\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction applyOn(board, seat, move) {\n  const b = board.slice();\n  const piece = b[move.from];\n  b[move.from] = \".\";\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return b;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  return pseudoMoves(state.board, seat).filter((m) => {\n    const nb = applyOn(state.board, seat, m);\n    const k = kingSq(nb, seat);\n    return k >= 0 && !attacked(nb, k, 1 - seat);\n  });\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const nb = applyOn(state.board, seat, found);\n    const opp = 1 - seat;\n    const plies = state.plies + 1;\n    const next = { board: nb, seat: opp, winner: null, over: false, draw: false, plies };\n    if (legalMoves(next).length === 0) {\n      next.over = true;\n      const k = kingSq(nb, opp);\n      if (k >= 0 && attacked(nb, k, seat)) {\n        next.winner = seat;\n        return { state: next, turn: null, payouts: settle(playerId, ctx) };\n      }\n      next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    let total = 0;\n    for (const p of nb) if (p !== \".\" && p !== \"#\") total++;\n    if (total === 2 || plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[opp].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const nb = applyOn(state.board, seat, m);\n      const score = (material(nb, seat) - material(nb, 1 - seat)) * 2 + (hashStr(JSON.stringify(nb) + \"|\" + playerId) % 13);\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst BUDGET = 160;\nconst START = [\"w\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"w\", \"#\", \"c\", \"r\", \"n\", \"b\", \"q\", \"k\", \"b\", \"n\", \"r\", \"c\", \"#\", \"#\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"p\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \".\", \"#\", \"#\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"P\", \"#\", \"#\", \"C\", \"R\", \"N\", \"B\", \"Q\", \"K\", \"B\", \"N\", \"R\", \"C\", \"#\", \"W\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"#\", \"W\"];\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, C: 450, W: 300, K: 0 };\nconst D8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];\nconst ORTHO = [[1, 0], [-1, 0], [0, 1], [0, -1]];\nconst DIAG = [[1, 1], [1, -1], [-1, 1], [-1, -1]];\nconst KNIGHT = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];\nconst CLEAP = [[2, 0], [-2, 0], [0, 2], [0, -2], [2, 2], [2, -2], [-2, 2], [-2, -2]];\nconst CAMEL = [[1, 3], [3, 1], [-1, 3], [-3, 1], [1, -3], [3, -1], [-1, -3], [-3, -1]];\nfunction rc(i) { return [ (i / 12) | 0, i % 12 ]; }\nfunction idx(r, c) { return r * 12 + c; }\nfunction onboard(r, c) {\n  if (r === 0 || r === 11) return c === 0 || c === 11;\n  return r >= 1 && r <= 10 && c >= 1 && c <= 10;\n}\nfunction seatOf(p) { return (p === \".\" || p === \"#\") ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction kingSq(board, seat) { return board.indexOf(seat === 0 ? \"K\" : \"k\"); }\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\nfunction attacked(board, sq, by) {\n  const [r, c] = rc(sq);\n  for (const [group, types] of [[ORTHO, \"RQ\"], [DIAG, \"BQ\"]]) {\n    for (const [dr, dc] of group) {\n      let rr = r + dr, cc = c + dc;\n      while (onboard(rr, cc)) {\n        const p = board[idx(rr, cc)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        rr += dr; cc += dc;\n      }\n    }\n  }\n  const leapers = [[KNIGHT, \"N\"], [CLEAP.concat(D8), \"C\"], [CAMEL.concat(DIAG), \"W\"], [D8, \"K\"]];\n  for (const [steps, t] of leapers) {\n    for (const [dr, dc] of steps) {\n      const rr = r + dr, cc = c + dc;\n      if (onboard(rr, cc) && board[idx(rr, cc)] === (by === 0 ? t : t.toLowerCase())) return true;\n    }\n  }\n  const fwd = by === 0 ? 1 : -1;\n  for (const dc of [-1, 1]) {\n    const rr = r + fwd, cc = c + dc;\n    if (onboard(rr, cc) && board[idx(rr, cc)] === (by === 0 ? \"P\" : \"p\")) return true;\n  }\n  return false;\n}\nfunction pseudoMoves(board, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < 144; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p);\n    const [r, c] = rc(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? -1 : 1;\n      const home = seat === 0 ? 9 : 2;\n      const last = seat === 0 ? 1 : 10;\n      const r1 = r + dir;\n      if (onboard(r1, c) && board[idx(r1, c)] === \".\") {\n        const j = idx(r1, c);\n        if (r1 === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\", \"C\", \"W\"]) push(i, j, pr); }\n        else push(i, j);\n        const r2 = r + 2 * dir;\n        if (r === home && onboard(r2, c) && board[idx(r2, c)] === \".\") push(i, idx(r2, c));\n      }\n      for (const dc of [-1, 1]) {\n        const rr = r + dir, cc = c + dc;\n        if (!onboard(rr, cc)) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) === enemy) {\n          if (rr === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\", \"C\", \"W\"]) push(i, j, pr); }\n          else push(i, j);\n        }\n      }\n    } else if (t === \"N\" || t === \"K\" || t === \"C\" || t === \"W\") {\n      const steps = t === \"N\" ? KNIGHT : t === \"K\" ? D8 : t === \"C\" ? D8.concat(CLEAP) : DIAG.concat(CAMEL);\n      for (const [dr, dc] of steps) {\n        const rr = r + dr, cc = c + dc;\n        if (!onboard(rr, cc)) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n    } else {\n      const groups = [];\n      if (t === \"B\" || t === \"Q\") groups.push(DIAG);\n      if (t === \"R\" || t === \"Q\") groups.push(ORTHO);\n      for (const group of groups) {\n        for (const [dr, dc] of group) {\n          let rr = r + dr, cc = c + dc;\n          while (onboard(rr, cc)) {\n            const j = idx(rr, cc);\n            const target = board[j];\n            if (target === \".\") push(i, j);\n            else { if (seatOf(target) === enemy) push(i, j); break; }\n            rr += dr; cc += dc;\n          }\n        }\n      }\n    }\n  }\n  return out;\n}\nfunction applyOn(board, seat, move) {\n  const b = board.slice();\n  const piece = b[move.from];\n  b[move.from] = \".\";\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return b;\n}\nfunction legalMoves(state) {\n  if (state.over) return [];\n  const seat = state.seat;\n  const enemyKing = kingSq(state.board, 1 - seat);\n  return pseudoMoves(state.board, seat).filter((m) => {\n    if (m.to === enemyKing) return false;\n    const nb = applyOn(state.board, seat, m);\n    const k = kingSq(nb, seat);\n    return k >= 0 && !attacked(nb, k, 1 - seat);\n  });\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = { board: START.slice(), seat: 0, winner: null, over: false, draw: false, plies: 0 };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalMoves(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const nb = applyOn(state.board, seat, found);\n    const opp = 1 - seat;\n    const plies = state.plies + 1;\n    const next = { board: nb, seat: opp, winner: null, over: false, draw: false, plies, last_move: found };\n    if (legalMoves(next).length === 0) {\n      next.over = true;\n      const k = kingSq(nb, opp);\n      if (k >= 0 && attacked(nb, k, seat)) {\n        next.winner = seat;\n        next.end_reason = \"mate\";\n        return { state: next, turn: null, payouts: settle(playerId, ctx) };\n      }\n      next.draw = true;\n      next.end_reason = \"stalemate\";\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    let total = 0;\n    for (const p of nb) if (p !== \".\" && p !== \"#\") total++;\n    if (total === 2 || plies >= BUDGET) {\n      next.over = true; next.draw = true;\n      next.end_reason = total === 2 ? \"bare_kings\" : \"move_limit\";\n      return { state: next, turn: null, payouts: settle(null, ctx) };\n    }\n    return { state: next, turn: [ctx.players[opp].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    const seat = state.seat;\n    let best = legal[0] ?? null, bestScore = -Infinity;\n    for (const m of legal) {\n      const nb = applyOn(state.board, seat, m);\n      const score = (material(nb, seat) - material(nb, 1 - seat)) * 2 + (hashStr(JSON.stringify(nb) + \"|\" + playerId) % 13);\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalMoves(state);\n    return legal[Math.floor(ctx.random() * legal.length)] ?? null;\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const king = kingSq(state.board, state.seat);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: legalMoves(state),\n      ...(state.last_move ? { last_move: state.last_move } : {}),\n      ...(state.end_reason ? { end_reason: state.end_reason } : {}),\n      check: king >= 0 && attacked(state.board, king, 1 - state.seat) ? king : null,\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 600,
-      "height": 703,
+      "height": 694,
       "camera_controls": true
     },
     "boards": [
@@ -5827,7 +5980,7 @@
         "x": 0,
         "y": 0,
         "width": 600,
-        "height": 703,
+        "height": 694,
         "color": "#26313b",
         "line_color": "#26313b"
       },
@@ -5835,32 +5988,33 @@
         "id": "board_0",
         "kind": "grid",
         "x": 25,
-        "y": 95,
+        "y": 113,
         "width": 552,
         "height": 552,
         "rows": 12,
         "columns": 12,
-        "color": "#dbc6a4",
-        "alternate_color": "#526c6b",
+        "color": "#55716b",
+        "alternate_color": "#dbc6a4",
         "line_color": "#405150"
       }
     ],
     "piece_types": {
       "selected": {
         "shape": "rect",
-        "width": 44,
-        "height": 44,
-        "color": "#f2ce76",
-        "font_size": 26,
+        "width": 46,
+        "height": 46,
+        "color": "#f6d77c",
+        "font_size": 27,
         "text_color": "#231f27"
       },
       "hint": {
         "shape": "circle",
-        "width": 33.12,
-        "height": 33.12,
-        "color": "#adcab8",
-        "font_size": 20,
-        "text_color": "#231f27"
+        "width": 15,
+        "height": 15,
+        "color": "#123b37",
+        "font_size": 9,
+        "text_color": "#231f27",
+        "border_color": "#f0faec"
       },
       "void": {
         "shape": "rect",
@@ -5869,22 +6023,6 @@
         "color": "#26313b",
         "font_size": 27,
         "text_color": "#231f27"
-      },
-      "light_man": {
-        "shape": "circle",
-        "width": 33.58,
-        "height": 33.58,
-        "color": "#f7dba2",
-        "font_size": 20,
-        "text_color": "#3d2d2e"
-      },
-      "dark_man": {
-        "shape": "circle",
-        "width": 33.58,
-        "height": 33.58,
-        "color": "#352e42",
-        "font_size": 20,
-        "text_color": "#f7e1ad"
       },
       "white_fairy": {
         "shape": "circle",
@@ -5906,6 +6044,40 @@
         "shape": "image",
         "width": 42.32,
         "height": 42.32
+      },
+      "capture": {
+        "shape": "rect",
+        "width": 43,
+        "height": 43,
+        "color": "#00000000",
+        "font_size": 25,
+        "text_color": "#231f27",
+        "border_color": "#073b32"
+      },
+      "source": {
+        "shape": "circle",
+        "width": 11,
+        "height": 11,
+        "color": "#b5f6d7",
+        "font_size": 6,
+        "text_color": "#231f27",
+        "border_color": "#15342d"
+      },
+      "last": {
+        "shape": "rect",
+        "width": 46,
+        "height": 46,
+        "color": "#96b3ac",
+        "font_size": 27,
+        "text_color": "#231f27"
+      },
+      "check": {
+        "shape": "rect",
+        "width": 46,
+        "height": 46,
+        "color": "#e18d7d",
+        "font_size": 27,
+        "text_color": "#231f27"
       }
     },
     "assets": {
@@ -5987,19 +6159,34 @@
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_the_game_is_over": "the game is over",
       "title": "Omega Chess",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
       "board_draw": "Draw",
       "board_finished": "Game over",
       "chess_origin": "Select piece on {square}",
       "chess_destination": "Move to {square}",
       "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
+      "chess_reset": "Clear selection",
+      "side_white": "White",
+      "side_black": "Black",
+      "side_your_turn": "Your move · {side}",
+      "side_turn": "{side} to move",
+      "side_wins": "{side} wins",
+      "side_check": "{side} in check",
+      "pick_piece": "Tap a marked piece",
+      "pick_destination": "Tap a highlighted square",
+      "pick_promotion": "Choose a promotion piece",
+      "last_move": "Last move: {from} → {to}",
+      "end_mate": "Checkmate",
+      "end_stalemate": "Stalemate",
+      "end_bare_kings": "Only kings remain",
+      "end_move_limit": "160 half-moves played",
+      "piece_Q": "Queen",
+      "piece_R": "Rook",
+      "piece_B": "Bishop",
+      "piece_N": "Knight",
+      "piece_C": "Champion",
+      "piece_W": "Wizard"
     },
-    "ui_code": "const BOARD = {\"mode\": \"letters\", \"columns\": 12, \"rows\": 12, \"unit\": 46, \"reverseRanks\": true, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 703};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Omega Chess\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height, geometry} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const current = previous?.count === state.move_count && previous?.seat === seat;\n    const local = {count: state.move_count, seat, board: 0, path: [],\n      ...(BOARD.drawControls ? {offer: current && previous?.offer === true, resign: current && previous?.resign === true} : {})};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (BOARD.drawControls && event === 'offer_draw') {\n      local.offer = !local.offer;\n    } else if (BOARD.drawControls && event === 'confirm_resign') {\n      local.resign = !local.resign;\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => {\n      if (geometry === 'ring') {\n        const angle = -Math.PI / 2 + Math.PI / 8 * Math.floor(point / 4);\n        const radius = 93 + 45 * (point % 4);\n        return {x: 276 + radius * Math.cos(angle), y: 276 + radius * Math.sin(angle)};\n      }\n      const row = Math.floor(point / columns);\n      if (geometry === 'hex') {\n        return {x: (0.5 + point % columns + (row - (rows - 1) / 2) / 2) * unit,\n          y: (1 + (rows - 1 - row) * 0.85) * unit};\n      }\n      return {x: (point % columns + 0.5) * unit,\n        y: ((reverseRanks ? rows - 1 - row : row) + 0.5) * unit};\n    };\n    const coordinate = point => geometry === 'ring' ? `${String.fromCharCode(97 + Math.floor(point / 4))}${1 + point % 4}` :\n      String.fromCharCode(97 + point % columns) +\n        (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const rawBoard = boards[boardIndex] || [];\n      const boardState = typeof rawBoard === 'string' ? rawBoard.split('') : rawBoard;\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; !geometry && col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; !geometry && row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        if (geometry && value === '#') continue;\n        const pos = position(point);\n        if (geometry) {\n          const tone = geometry === 'hex' ? (point % columns + 2 * Math.floor(point / columns)) % 3 :\n            (point + Math.floor(point / 4)) % 2;\n          piece(`surface_${point}`, 'surface_' + tone, board, pos);\n        }\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.' && value !== '_') {\n          if (mode === 'tower') {\n            piece(`man_${point}`, value[0].toLowerCase() === 'a' ? 'light_man' : 'dark_man', board, pos,\n              {text: (value[0] === value[0].toUpperCase() ? '◆' : '') + (value.length > 1 ? value.length : '')});\n          } else if (mode === 'runners') {\n            piece(`man_${point}`, value === 1 ? 'light_man' : 'dark_man', board, pos);\n          } else if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (typeof move.promote === 'string' ? move.promote :\n          move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    if (active && BOARD.drawControls) {\n      const drawActions = [];\n      const variant = BOARD.drawControls;\n      const type = (type, action) => variant === 'three' ? {action} : {type};\n      const described = move => `${coordinate(move.from)} → ${coordinate(move.to)}`;\n      if (variant === 'three') {\n        for (const claim of view.claims) {\n          const key = 'claim_' + (claim.move ? 'intended_' : 'current_') + claim.claim;\n          drawActions.push([text(key, {move: claim.move ? described(claim.move) : ''}), claim]);\n        }\n      } else {\n        if (view.claim_now) drawActions.push([text('claim'), {type: 'claim'}]);\n        for (const entry of view.claim_moves) {\n          const move = variant === 'embassy' ? view.moves[entry] : entry;\n          if (!move) continue;\n          const args = {from: coordinate(move.from), to: coordinate(move.to), promo: move.promo || move.promote || ''};\n          const intent = variant === 'embassy' ? {from: move.from, to: move.to, promote: move.promote} : move;\n          drawActions.push([text('claim_after', args), {type: 'claim', ...intent}]);\n        }\n      }\n      const plies = view.ply ?? 300 - view.plies_left;\n      if ((view.offer ?? view.draw_offer) === 1 - seat && plies >= 2) {\n        drawActions.push([text(variant === 'three' ? 'accept_draw' : 'accept'), type('accept', 'accept_draw')]);\n      }\n      if (local.resign) {\n        drawActions.push([text('chess_resign_confirm'), type('resign', 'resign')]);\n        control('confirm_resign', text('chess_reset'));\n      } else control('confirm_resign', text('resign'));\n      control('offer_draw', (local.offer ? '✓ ' : '') + text(variant === 'los' ? 'offer' : 'offer_draw'));\n      drawActions.forEach(([label, move], index) => {\n        const id = 'draw_action_' + index;\n        control(id, label);\n        if (event === id) makeMove = move;\n      });\n      if (makeMove?.from !== undefined && !makeMove.type && !makeMove.action && local.offer) {\n        makeMove = variant === 'embassy' ? {...makeMove, offer: true} : {...makeMove, offer_draw: true};\n      }\n    }\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Omega Chess\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_reset\": \"Clear selection\", \"side_white\": \"White\", \"side_black\": \"Black\", \"side_your_turn\": \"Your move · {side}\", \"side_turn\": \"{side} to move\", \"side_wins\": \"{side} wins\", \"side_check\": \"{side} in check\", \"pick_piece\": \"Tap a marked piece\", \"pick_destination\": \"Tap a highlighted square\", \"pick_promotion\": \"Choose a promotion piece\", \"last_move\": \"Last move: {from} → {to}\", \"end_mate\": \"Checkmate\", \"end_stalemate\": \"Stalemate\", \"end_bare_kings\": \"Only kings remain\", \"end_move_limit\": \"160 half-moves played\", \"piece_Q\": \"Queen\", \"piece_R\": \"Rook\", \"piece_B\": \"Bishop\", \"piece_N\": \"Knight\", \"piece_C\": \"Champion\", \"piece_W\": \"Wizard\"};\n\n// Square indices are shared with the rules. The padded outer row and column\n// are empty except for the four corner squares.\nconst UNIT = 46;\nconst LEFT = 25;\nconst TOP = 113;\nconst CORNERS = {0: 'w4', 11: 'w3', 132: 'w1', 143: 'w2'};\n\nfunction position(point) {\n  return {x: (point % 12 + 0.5) * UNIT, y: (Math.floor(point / 12) + 0.5) * UNIT};\n}\n\nfunction coordinate(point) {\n  return CORNERS[point] ?? (String.fromCharCode(96 + point % 12) + (10 - Math.floor(point / 12)));\n}\n\nconst gameUI = {\n  getLastMoveAnimations(view) {\n    const move = view.last_move;\n    return move ? [{piece_id: 'man_' + move.to,\n      path: [move.from, move.to].map(point => ({board: 'board_0', position: position(point)}))}] : [];\n  },\n\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const side = index => text(index === 0 ? 'side_white' : 'side_black');\n    const options = active ? (view.options || []) : [];\n    const sources = new Set(options.map(move => move.from));\n    const local = {count: state.move_count, seat, from: null, to: null};\n    if (previous && previous.count === local.count && previous.seat === seat && sources.has(previous.from)) {\n      local.from = previous.from;\n      local.to = previous.to;\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const square = /^(from|to)_0_(\\d+)$/.exec(event);\n    const choices = () => options.filter(move => move.from === local.from && move.to === local.to);\n    let makeMove;\n    if (event === 'reset') {\n      local.from = null;\n      local.to = null;\n    } else if (square) {\n      const point = Number(square[2]);\n      if (square[1] === 'from' && sources.has(point) && local.to === null) {\n        local.from = local.from === point ? null : point;\n      } else if (square[1] === 'to' && local.to === null && options.some(move => move.from === local.from && move.to === point)) {\n        local.to = point;\n        if (choices().length === 1) makeMove = choices()[0];\n      }\n    } else if (event.startsWith('choose_') && local.to !== null) {\n      makeMove = choices()[Number(event.slice(7))];\n    }\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 24, color = '#fff6e5') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const control = (id, value) => scene.controls.push({id, label: value, kind: 'button'});\n    const piece = (id, type, pos, extra = {}) =>\n      scene.pieces.push({id, type, board: 'board_0', position: pos, actions: [], ...extra});\n    const over = state.status === 'over' || view.over;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const winner = view.winner;\n    const heading = over\n      ? winner != null ? text('side_wins', {side: side(winner)}) : text(view.draw ? 'board_draw' : 'board_finished')\n      : turn == null ? text('title') : text(active ? 'side_your_turn' : 'side_turn', {side: side(turn)});\n    label('status', heading, LEFT, 14, 31);\n    const detail = view.end_reason ? text('end_' + view.end_reason)\n      : active && local.to !== null ? text('pick_promotion')\n      : !over && view.check != null ? text('side_check', {side: side(turn)})\n      : !active ? '' : text(local.from !== null ? 'pick_destination' : 'pick_piece');\n    if (detail) label('detail', detail, LEFT, 51);\n    if (view.last_move) {\n      label('last_move', text('last_move', {from: coordinate(view.last_move.from), to: coordinate(view.last_move.to)}),\n        LEFT, 82, 21, '#bfd7ce');\n    }\n\n    const board = view.board || [];\n    const destinations = new Set(options.filter(move => move.from === local.from).map(move => move.to));\n    for (let i = 1; i <= 10; i++) {\n      const pos = position(i);\n      label('file_' + i, String.fromCharCode(96 + i), LEFT + pos.x - 5, TOP + UNIT * 12 + 3, 19);\n      label('rank_' + i, String(10 - i), LEFT + 13, TOP + position(i * 12).y - 9, 19);\n    }\n    for (const [point, value] of board.entries()) {\n      const pos = position(point);\n      if (value === '#') {\n        piece('void_' + point, 'void', pos);\n        continue;\n      }\n      if (point === view.last_move?.from || point === view.last_move?.to) piece('last_' + point, 'last', pos);\n      if (point === view.check) piece('check_' + point, 'check', pos);\n      if (point === local.from || point === local.to) piece('selected_' + point, 'selected', pos);\n\n      if (value !== '.') {\n        const token = value.toUpperCase();\n        const color = value === token ? 'white' : 'black';\n        const standard = ' PNBRQK'.indexOf(token);\n        piece('man_' + point, standard > 0 ? 'chess_piece' : color + '_fairy', pos,\n          standard > 0 ? {asset: color + '_' + standard} : {text: token});\n      }\n      const destination = local.to === null && destinations.has(point);\n      const source = local.to === null && sources.has(point);\n      if (!destination && !source) continue;\n      if (destination) {\n        piece('hint_' + point, value === '.' ? 'hint' : 'capture', pos, {z: 2});\n      } else if (local.from === null) {\n        piece('source_' + point, 'source', {x: pos.x + 15, y: pos.y + 15}, {z: 2});\n      }\n      scene.targets.push({id: (destination ? 'to_0_' : 'from_0_') + point,\n        board: 'board_0', position: pos, hit_area: {x: -23, y: -23, width: UNIT, height: UNIT},\n        color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin', {square: coordinate(point)})});\n    }\n\n    if (local.to !== null && !makeMove) {\n      choices().forEach((move, i) => control('choose_' + i, text('chess_promote', {piece: text('piece_' + move.promo)})));\n    }\n    if (local.from !== null) control('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
@@ -6010,7 +6197,7 @@
       "display_name": "شطرنج أوميغا",
       "short_description": "شطرنج أوميغا يكبّر اللوحة إلى 10 في 10 مع أربع خانات ساحر إضافية خارج الزوايا, ويضيف قطعتين خياليتين: البطل والساحر. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة.",
       "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. خانات الساحر الأربع خارج الزوايا جزء من اللوحة. البطل (الحرف C) يخطو خانة واحدة في أي اتجاه أو يقفز خانتين بشكل مستقيم أو قطري, قافزًا فوق القطع. والساحر (الحرف W) يقفز كالجمل (خانة في اتجاه وثلاث في الآخر) أو يخطو خانة واحدة قطريًا. لا قلعة ولا أسر بالمرور; يتقدم الجنود خانتين من صف بدايتهم ويُرقَّون على الصف الأخير. إذا مرت 160 نصف حركة دون فائز, تنتهي المباراة بالتعادل.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "game_ui_rules": "يبدأ الأبيض. المس قطعة عليها علامة ثم مربعًا مميزًا. اختر قطعة جديدة عند ترقية البيدق. تبيّن الرقعة النقلة الأخيرة وأي ملك في كش.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "شطرنج أوميغا يكبّر اللوحة إلى 10 في 10 مع أربع خانات ساحر إضافية خارج الزوايا, ويضيف قطعتين خياليتين: البطل والساحر. يقود لاعبان جيوشًا كاملة على لوحة 10 في 10 ذات خانات متناوبة."
@@ -6020,24 +6207,39 @@
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
         "title": "شطرنج أوميغا",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
         "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "chess_origin": "حدد القطعة على {square}",
         "chess_destination": "انتقل إلى {square}",
         "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "chess_reset": "امسح التحديد",
+        "side_white": "الأبيض",
+        "side_black": "الأسود",
+        "side_your_turn": "دورك · {side}",
+        "side_turn": "الدور لـ{side}",
+        "side_wins": "فاز {side}",
+        "side_check": "ملك {side} في كش",
+        "pick_piece": "المس قطعة عليها علامة",
+        "pick_destination": "المس مربعًا مميزًا",
+        "pick_promotion": "اختر قطعة للترقية",
+        "last_move": "النقلة الأخيرة: ⁦{from} → {to}⁩",
+        "end_mate": "كش مات",
+        "end_stalemate": "تعادل بالردب",
+        "end_bare_kings": "لم يبق سوى الملكين",
+        "end_move_limit": "اكتملت 160 نصف نقلة",
+        "piece_Q": "وزير",
+        "piece_R": "رخ",
+        "piece_B": "فيل",
+        "piece_N": "حصان",
+        "piece_C": "بطل",
+        "piece_W": "ساحر"
       }
     },
     "de": {
       "display_name": "Omega-Schach",
       "short_description": "Omega-Schach vergrößert das Brett auf 10 mal 10 mit vier zusätzlichen Zaubererfeldern außerhalb der Ecken und fügt zwei Feenfiguren hinzu: den Champion und den Zauberer. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern.",
       "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die vier Zaubererfelder jenseits der Ecken gehören zum Brett. Der Champion (Buchstabe C) geht ein Feld in jede Richtung oder springt zwei Felder geradeaus oder diagonal und überspringt dabei Figuren. Der Zauberer (Buchstabe W) springt wie ein Kamel (ein Feld in eine Richtung und drei in die andere) oder geht ein Feld diagonal. Keine Rochade, kein En passant; Bauern ziehen von ihrer Startreihe zwei Felder und wandeln auf der letzten Reihe um. Vergehen 160 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "game_ui_rules": "Weiß beginnt. Tippe auf eine markierte Figur und dann auf ein hervorgehobenes Feld. Wähle bei der Bauernumwandlung eine neue Figur. Das Brett zeigt den letzten Zug und einen König im Schach an.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Omega-Schach vergrößert das Brett auf 10 mal 10 mit vier zusätzlichen Zaubererfeldern außerhalb der Ecken und fügt zwei Feenfiguren hinzu: den Champion und den Zauberer. Zwei Spieler befehligen volle Armeen auf einem 10-mal-10-Brett mit abwechselnden Feldern."
@@ -6047,24 +6249,39 @@
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
         "title": "Omega-Schach",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
         "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "chess_origin": "Figur auf {square} auswählen",
         "chess_destination": "Nach {square} ziehen",
         "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "chess_reset": "Auswahl aufheben",
+        "side_white": "Weiß",
+        "side_black": "Schwarz",
+        "side_your_turn": "Du bist am Zug · {side}",
+        "side_turn": "{side} am Zug",
+        "side_wins": "{side} gewinnt",
+        "side_check": "{side} steht im Schach",
+        "pick_piece": "Tippe auf eine markierte Figur",
+        "pick_destination": "Tippe auf ein markiertes Feld",
+        "pick_promotion": "Wähle eine Figur zur Umwandlung",
+        "last_move": "Letzter Zug: {from} → {to}",
+        "end_mate": "Schachmatt",
+        "end_stalemate": "Patt",
+        "end_bare_kings": "Nur die Könige sind übrig",
+        "end_move_limit": "160 Halbzüge gespielt",
+        "piece_Q": "Dame",
+        "piece_R": "Turm",
+        "piece_B": "Läufer",
+        "piece_N": "Springer",
+        "piece_C": "Champion",
+        "piece_W": "Zauberer"
       }
     },
     "es": {
       "display_name": "Ajedrez Omega",
       "short_description": "El ajedrez omega agranda el tablero a 10 por 10 con cuatro casillas de mago extra fuera de las esquinas, y añade dos piezas mágicas: el campeón y el mago. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas.",
       "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Las cuatro casillas de mago más allá de las esquinas forman parte del tablero. El campeón (letra C) avanza una casilla en cualquier dirección o salta dos casillas en línea recta o diagonal, saltando sobre las piezas. El mago (letra W) salta como un camello (una casilla en una dirección y tres en la otra) o avanza una casilla en diagonal. No hay enroque ni captura al paso; los peones avanzan dos casillas desde su fila inicial y coronan en la última fila. Si pasan 160 medias jugadas sin ganador, la partida es empate.",
-      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "game_ui_rules": "Las blancas empiezan. Toca una pieza marcada y luego una casilla resaltada. Elige una nueva pieza al coronar un peón. El tablero marca la última jugada y el rey en jaque.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "El ajedrez omega agranda el tablero a 10 por 10 con cuatro casillas de mago extra fuera de las esquinas, y añade dos piezas mágicas: el campeón y el mago. Dos jugadores comandan ejércitos completos en un tablero de 10 por 10 de casillas alternas."
@@ -6074,24 +6291,39 @@
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
         "title": "Ajedrez Omega",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
         "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "chess_origin": "Seleccionar pieza en {square}",
         "chess_destination": "Mover a {square}",
         "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "chess_reset": "Borrar selección",
+        "side_white": "Blancas",
+        "side_black": "Negras",
+        "side_your_turn": "Tu turno · {side}",
+        "side_turn": "Juegan las {side}",
+        "side_wins": "Ganan las {side}",
+        "side_check": "Jaque a las {side}",
+        "pick_piece": "Toca una pieza marcada",
+        "pick_destination": "Toca una casilla resaltada",
+        "pick_promotion": "Elige una pieza para coronar",
+        "last_move": "Última jugada: {from} → {to}",
+        "end_mate": "Jaque mate",
+        "end_stalemate": "Rey ahogado",
+        "end_bare_kings": "Solo quedan los reyes",
+        "end_move_limit": "160 medias jugadas",
+        "piece_Q": "Dama",
+        "piece_R": "Torre",
+        "piece_B": "Alfil",
+        "piece_N": "Caballo",
+        "piece_C": "Campeón",
+        "piece_W": "Mago"
       }
     },
     "fr": {
       "display_name": "Échecs Omega",
       "short_description": "Les échecs oméga agrandissent le plateau à 10 sur 10 avec quatre cases sorcier supplémentaires hors des coins, et ajoutent deux pièces féeriques : le champion et le sorcier. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées.",
       "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Les quatre cases sorcier au-delà des coins font partie du plateau. Le champion (lettre C) avance d'une case dans toute direction ou saute de deux cases en ligne droite ou en diagonale, par-dessus les pièces. Le sorcier (lettre W) saute comme un chameau (une case dans un sens et trois dans l'autre) ou avance d'une case en diagonale. Ni roque ni prise en passant ; les pions avancent de deux cases depuis leur rangée initiale et sont promus sur la dernière rangée. Si 160 demi-coups passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "game_ui_rules": "Les blancs commencent. Touchez une pièce marquée puis une case surlignée. Choisissez une nouvelle pièce lors de la promotion d’un pion. Le plateau indique le dernier coup et tout roi en échec.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "Les échecs oméga agrandissent le plateau à 10 sur 10 avec quatre cases sorcier supplémentaires hors des coins, et ajoutent deux pièces féeriques : le champion et le sorcier. Deux joueurs commandent des armées complètes sur un plateau de 10 sur 10 aux cases alternées."
@@ -6101,24 +6333,39 @@
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
         "title": "Échecs Omega",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
         "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "chess_origin": "Choisir la pièce en {square}",
         "chess_destination": "Déplacer en {square}",
         "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "chess_reset": "Effacer la sélection",
+        "side_white": "Blancs",
+        "side_black": "Noirs",
+        "side_your_turn": "À vous · {side}",
+        "side_turn": "Aux {side} de jouer",
+        "side_wins": "Les {side} gagnent",
+        "side_check": "Échec aux {side}",
+        "pick_piece": "Touchez une pièce marquée",
+        "pick_destination": "Touchez une case surlignée",
+        "pick_promotion": "Choisissez la pièce de promotion",
+        "last_move": "Dernier coup : {from} → {to}",
+        "end_mate": "Échec et mat",
+        "end_stalemate": "Pat",
+        "end_bare_kings": "Il ne reste que les rois",
+        "end_move_limit": "160 demi-coups joués",
+        "piece_Q": "Dame",
+        "piece_R": "Tour",
+        "piece_B": "Fou",
+        "piece_N": "Cavalier",
+        "piece_C": "Champion",
+        "piece_W": "Sorcier"
       }
     },
     "hi": {
       "display_name": "ओमेगा शतरंज",
       "short_description": "ओमेगा शतरंज बोर्ड को कोनों के बाहर चार अतिरिक्त विज़ार्ड घरों के साथ 10 गुणा 10 तक बड़ा करता है, और दो परी मोहरे जोड़ता है: चैंपियन और विज़ार्ड। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
       "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। कोनों के पार के चार विज़ार्ड घर बोर्ड का हिस्सा हैं। चैंपियन (अक्षर C) किसी भी दिशा में एक घर चलता है या सीधे या तिरछे दो घर कूदता है, मोहरों के ऊपर से। विज़ार्ड (अक्षर W) ऊँट की तरह कूदता है (एक दिशा में एक घर और दूसरी में तीन) या तिरछे एक घर चलता है। कोई कैसलिंग और एन पैसां नहीं; प्यादे अपनी घरेलू पंक्ति से दो घर चलते हैं और आखिरी पंक्ति पर पदोन्नत होते हैं। यदि 160 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
-      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "game_ui_rules": "सफ़ेद पहले चलता है। निशान वाले मोहरे पर, फिर चमकते खाने पर टैप करें। प्यादे के प्रमोशन पर नया मोहरा चुनें। बोर्ड पिछली चाल और शह में पड़े बादशाह को दिखाता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "ओमेगा शतरंज बोर्ड को कोनों के बाहर चार अतिरिक्त विज़ार्ड घरों के साथ 10 गुणा 10 तक बड़ा करता है, और दो परी मोहरे जोड़ता है: चैंपियन और विज़ार्ड। दो खिलाड़ी 10 गुणा 10 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
@@ -6128,24 +6375,39 @@
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
         "title": "ओमेगा शतरंज",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
         "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "chess_origin": "{square} की गोटी चुनें",
         "chess_destination": "{square} पर चलें",
         "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "chess_reset": "चयन हटाएँ",
+        "side_white": "सफ़ेद",
+        "side_black": "काले",
+        "side_your_turn": "आपकी चाल · {side}",
+        "side_turn": "{side} की चाल",
+        "side_wins": "{side} की जीत",
+        "side_check": "{side} को शह",
+        "pick_piece": "निशान वाले मोहरे पर टैप करें",
+        "pick_destination": "चमकते खाने पर टैप करें",
+        "pick_promotion": "प्रमोशन के लिए मोहरा चुनें",
+        "last_move": "पिछली चाल: {from} → {to}",
+        "end_mate": "शह-मात",
+        "end_stalemate": "गतिरोध",
+        "end_bare_kings": "केवल बादशाह बचे हैं",
+        "end_move_limit": "160 अर्धचालें पूरी",
+        "piece_Q": "वज़ीर",
+        "piece_R": "हाथी",
+        "piece_B": "ऊँट",
+        "piece_N": "घोड़ा",
+        "piece_C": "चैंपियन",
+        "piece_W": "जादूगर"
       }
     },
     "pt": {
       "display_name": "Xadrez Ômega",
       "short_description": "O xadrez ómega amplia o tabuleiro para 10 por 10 com quatro casas de mago extra fora dos cantos, e acrescenta duas peças mágicas: o campeão e o mago. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas.",
       "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. As quatro casas de mago além dos cantos fazem parte do tabuleiro. O campeão (letra C) anda uma casa em qualquer direção ou salta duas casas em linha reta ou diagonal, saltando sobre as peças. O mago (letra W) salta como um camelo (uma casa num sentido e três no outro) ou anda uma casa em diagonal. Sem roque nem en passant; os peões avançam duas casas a partir da fileira inicial e promovem na última fileira. Se passarem 160 meios-lances sem vencedor, a partida empata.",
-      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "game_ui_rules": "As brancas começam. Toque numa peça marcada e depois numa casa destacada. Escolha uma nova peça quando um peão for promovido. O tabuleiro destaca a última jogada e o rei em xeque.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "O xadrez ómega amplia o tabuleiro para 10 por 10 com quatro casas de mago extra fora dos cantos, e acrescenta duas peças mágicas: o campeão e o mago. Dois jogadores comandam exércitos completos num tabuleiro de 10 por 10 de casas alternadas."
@@ -6155,24 +6417,39 @@
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
         "title": "Xadrez Ômega",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
         "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "chess_origin": "Selecionar peça em {square}",
         "chess_destination": "Mover para {square}",
         "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "chess_reset": "Limpar seleção",
+        "side_white": "Brancas",
+        "side_black": "Pretas",
+        "side_your_turn": "Sua vez · {side}",
+        "side_turn": "{side} jogam",
+        "side_wins": "{side} vencem",
+        "side_check": "{side} em xeque",
+        "pick_piece": "Toque numa peça marcada",
+        "pick_destination": "Toque numa casa destacada",
+        "pick_promotion": "Escolha uma peça para a promoção",
+        "last_move": "Última jogada: {from} → {to}",
+        "end_mate": "Xeque-mate",
+        "end_stalemate": "Afogamento",
+        "end_bare_kings": "Só restam os reis",
+        "end_move_limit": "160 meios-lances jogados",
+        "piece_Q": "Dama",
+        "piece_R": "Torre",
+        "piece_B": "Bispo",
+        "piece_N": "Cavalo",
+        "piece_C": "Campeão",
+        "piece_W": "Mago"
       }
     },
     "zh": {
       "display_name": "欧米茄棋",
       "short_description": "欧米茄棋将棋盘扩大到 10 乘 10,并在四角外侧增加四个巫师格,还加入两种神话棋子:勇士和巫师。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。",
       "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。四角之外的四个巫师格属于棋盘。勇士(字母 C)可向任意方向走一格,或直线或对角跳两格(可越过棋子)。巫师(字母 W)像骆驼一样跳跃(一个方向一格、另一个方向三格),或对角走一格。没有王车易位和吃过路兵;兵可从起始横线走两格,并在底线升变。 若 160 半步后仍无胜者,本局平局。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "game_ui_rules": "白方先走。先点击带标记的棋子，再点击高亮格。兵升变时请选择新棋子。棋盘标记上一步和被将军的王。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Omega Chess enlarges the board to 10 by 10 with four extra wizard squares outside the corners, and adds two fairy pieces: the champion and the wizard. Two players command full armies on an 10 by 10 board of alternating squares.": "欧米茄棋将棋盘扩大到 10 乘 10,并在四角外侧增加四个巫师格,还加入两种神话棋子:勇士和巫师。 两名玩家在 10 乘 10 的黑白相间棋盘上指挥完整的军队。"
@@ -6182,17 +6459,32 @@
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
         "title": "欧米茄棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
         "board_draw": "平局",
         "board_finished": "游戏结束",
         "chess_origin": "选择 {square} 上的棋子",
         "chess_destination": "移到 {square}",
         "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "chess_reset": "清除选择",
+        "side_white": "白方",
+        "side_black": "黑方",
+        "side_your_turn": "轮到你 · {side}",
+        "side_turn": "轮到{side}",
+        "side_wins": "{side}获胜",
+        "side_check": "{side}被将军",
+        "pick_piece": "点击带标记的棋子",
+        "pick_destination": "点击高亮格",
+        "pick_promotion": "选择升变棋子",
+        "last_move": "上一步：{from} → {to}",
+        "end_mate": "将死",
+        "end_stalemate": "逼和",
+        "end_bare_kings": "仅剩双王",
+        "end_move_limit": "已走160个半回合",
+        "piece_Q": "后",
+        "piece_R": "车",
+        "piece_B": "象",
+        "piece_N": "马",
+        "piece_C": "冠军",
+        "piece_W": "巫师"
       }
     }
   },

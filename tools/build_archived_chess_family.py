@@ -273,6 +273,9 @@ def rebuild_yote(package):
 
 
 def rebuild(kind, package, source, assets):
+    if kind == "omega_chess":
+        rebuild_omega_chess(package)
+        return
     if kind == "yote":
         rebuild_yote(package)
         return
@@ -486,6 +489,28 @@ def rebuild(kind, package, source, assets):
                    f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,
         "motion": {"move_ms": 240, "turn_pause_ms": 0},
     }
+
+
+def rebuild_omega_chess(package):
+    ui = package["declarative_ui"]
+    ui["viewport"].update(height=694)
+    background, board = ui["boards"]
+    background.update(height=694)
+    board.update(y=113, color="#55716b", alternate_color="#dbc6a4")
+    types = ui["piece_types"]
+    for unused in ("light_man", "dark_man"):
+        types.pop(unused, None)
+    types.update(
+        selected=piece("rect", 46, "#f6d77c"),
+        hint={**piece("circle", 15, "#123b37"), "border_color": "#f0faec"},
+        capture={**piece("rect", 43, "#00000000"), "border_color": "#073b32"},
+        source={**piece("circle", 11, "#b5f6d7"), "border_color": "#15342d"},
+        last=piece("rect", 46, "#96b3ac"),
+        check=piece("rect", 46, "#e18d7d"),
+    )
+    ui["ui_code"] = "const WORDS = " + json.dumps(ui["strings"], ensure_ascii=False) + ";\n\n" + (
+        PACKAGES / "omega_chess_ui.js").read_text(encoding="utf-8")
+    package["server_code"] = (PACKAGES / "omega_chess_server.js").read_text(encoding="utf-8")
 
 
 def main():
