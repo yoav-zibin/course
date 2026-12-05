@@ -11761,3 +11761,22 @@ as `ui.js` with LF endings and a final newline. Apply
 [connect-four-v10-fall-timing.patch](connect-four-v10-fall-timing.patch)
 with `patch -p1`. The drop path keeps its original endpoints and adjusts the
 duration for each row according to the distance the disc falls.
+
+### Ganjifa v2
+
+Export [pinned v1](https://buildplay.fun/games/790952dc-98f6-4a64-9187-5aab21c0c337/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Save `game_ui_rules` as `ui-instructions.txt`.
+Use sorted two-space UTF-8 JSON and one final LF in each file. Normalize
+JavaScript line endings to LF before applying [the repair](ganjifa-v1.patch)
+with `patch -p1 --fuzz=0`. Rebuild the
+[authoring package](../declarative/ganjifa.json) with
+`python3 tools/build_archived_trick_games.py ganjifa`.
+
+BuildPlay plays one three-player daytime Mughal deal with a Surkh Mir
+opening, deni and optional doubling, and 12-card and two-card endgame
+rules. The game scores captured discs and recognizes shared first place.
+The table shows legal disc counts on suit seals, which disc a hukm reply
+requires, and the previous trick's winner alongside an automatic lead.
+[IGNCA's Mughal deck and scoring account](https://ignca.gov.in/ganjifa-traditional-playing-cards-of-india/)
+and [John McLeod's account of the lead and reply sequence](https://groups.google.com/g/rec.games.playing-cards/c/m3h8xA9rLh4).
