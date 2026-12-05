@@ -12485,3 +12485,10 @@ the swept totals before choosing a finishing move. The traditional Wetawit
 game uses two rows with five stones per pit, single-lap sowing and captures
 of two or four. [Pankhurst bibliography](https://richardpankhurst.wordpress.com/bibliography/)
 · [Rules and recorded games](https://mancala.fandom.com/wiki/Alemungula)
+
+### Dunsany's chess v3
+
+Apply [the presentation repair](dunsanys-chess-v2.patch) to `ui.js`
+from [pinned v2](https://buildplay.fun/games/fa71a87f-73ce-48c8-8edf-497346f8f229/versions/2).
+The Portal exposes only legal source and destination targets as board
+buttons. Pieces, dots and highlights are passive.
