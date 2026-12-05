@@ -69,7 +69,7 @@ def rebuild(package, kind, source):
     color, field, height = GAMES[kind]
     strings = package["declarative_ui"]["strings"]
     if kind == "lost_cities_single_round":
-        additions = json.loads((PACKAGES / "lost_cities_single_round_strings.json").read_text(encoding="utf-8"))
+        additions = json.loads((PACKAGES / "locales" / "lost_cities_single_round.json").read_text(encoding="utf-8"))
         for locale, translated in package["translations"].items():
             translated["client_strings"].update(additions[locale])
         return single_round_board({**strings, **additions["en"]})
