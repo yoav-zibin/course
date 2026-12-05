@@ -13670,3 +13670,21 @@ Players earn bank interest and score cash plus bond value. The new market shows
 bond ownership and interest. The map highlights legal moves and the board states
 the last action and the final scores. Computer players prioritize scoring bonds.
 [Rio Grande Games rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Imperial-Rules.pdf)
+
+### Progressive Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/f30b4335-8f6a-4767-85c7-4f5cae876fe5/versions/1)
+as `server.js` and `ui.js` from `server_code` and `declarative_ui.ui_code`.
+Apply [the repair](progressive-chess-v1.patch) with `patch -p1 --fuzz=0`.
+Take the presentation, rules, translations and example payloads from
+[the authoring package](../declarative/progressive_chess.json). Regenerate the
+embedded scripts with `python3 tools/build_archived_chess_family.py progressive_chess`.
+
+BuildPlay uses the Italian last-move check rule, with temporary self-check
+inside a series, a forced mid-series pass, and a 400-move draw limit. Mate and
+stalemate now depend on the side that must move next. En passant is available
+on the first move of a series for qualifying pawns from the previous series.
+The board marks legal pieces and destinations, shows progress through the
+series, and gives explicit pass, promotion, check and result feedback.
+[Variant Chess tournament rules](https://www.mayhematics.com/s/iprog.htm)
+· [Learn and Master Progressive Chess](https://zalozba.fri.uni-lj.si/guid2017.pdf)

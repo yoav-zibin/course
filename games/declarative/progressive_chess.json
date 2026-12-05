@@ -9,8 +9,8 @@
   "allows_join_mid_match": false,
   "all_state_public": true,
   "alternative_names": [],
-  "rules": "Pieces move as in standard chess: pawns step forward (two squares from their home rank where allowed), capture diagonally, and promote on the last rank; knights leap; bishops, rooks and queens slide; the king steps one square. Capturing the enemy king is never allowed where the king is royal: instead a king under attack must be saved, and checkmate or stalemate ends the game. Turns grow by one move each time: White plays one move, Black two, White three, and so on. You may never capture the enemy king, and check may only be given with the last move of your series (a checking final move that checkmates wins at once); your own king must not be left in check at the end of your turn. If you have no move partway through a turn, tap your own king to pass that part. If 400 half-moves pass with no winner, the match is a draw.",
-  "ui_instructions": "Tap one of your pieces, then tap a highlighted square. If the move promotes, choose the new piece.",
+  "rules": "White plays one move, Black plays two, White plays three, and each new turn adds one move to the series. Chess piece movement, castling and promotion apply. You may give check only on the last move of your series. If your king starts the turn in check, your first move must get it out of check. During the rest of your series you may temporarily expose your king, but it must be safe when the series ends. If you have no legal move in the middle of a series, pass one move when offered. If play cannot continue, checkmate wins and stalemate draws. For en passant, use the first move of your series to capture a pawn that moved two squares in the previous series and stayed on that square. Only the two kings remaining, or reaching 400 individual moves without a winner, is a draw.",
+  "ui_instructions": "Tap a piece marked with a dot, then tap a highlighted square, or drag the piece there. The board shows who plays and which move of the series comes next. Choose a piece when you promote a pawn. Use Pass one move when it appears.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.</p>",
     "text": "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares."
@@ -127,13 +127,20 @@
           ],
           "castling": "AHah",
           "draw": false,
-          "ep": null,
+          "ep": [],
           "over": false,
           "plies": 1,
           "seat": 1,
           "sub": 2,
           "turns": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 1,
+            "to": 16,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": null
         },
         "expected_turn": [
           "u2"
@@ -205,116 +212,125 @@
             "n",
             "r"
           ],
+          "seat": 1,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 399,
+          "sub": 2,
+          "series_length": 2,
+          "check_square": null,
+          "last_move": {
+            "from": 1,
+            "to": 16,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": null,
           "options": [
             {
               "from": 48,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 48,
-              "promo": "",
-              "to": 32
+              "to": 32,
+              "promo": ""
             },
             {
               "from": 49,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 49,
-              "promo": "",
-              "to": 33
+              "to": 33,
+              "promo": ""
             },
             {
               "from": 50,
-              "promo": "",
-              "to": 42
+              "to": 42,
+              "promo": ""
             },
             {
               "from": 50,
-              "promo": "",
-              "to": 34
+              "to": 34,
+              "promo": ""
             },
             {
               "from": 51,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 51,
-              "promo": "",
-              "to": 35
+              "to": 35,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 44
+              "to": 44,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 36
+              "to": 36,
+              "promo": ""
             },
             {
               "from": 53,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 53,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 54,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 54,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             },
             {
               "from": 55,
-              "promo": "",
-              "to": 47
+              "to": 47,
+              "promo": ""
             },
             {
               "from": 55,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 57,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 57,
-              "promo": "",
-              "to": 42
+              "to": 42,
+              "promo": ""
             },
             {
               "from": 62,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 62,
-              "promo": "",
-              "to": 47
+              "to": 47,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 399,
-          "seat": 1,
-          "sub": 2,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -383,116 +399,125 @@
             "n",
             "r"
           ],
+          "seat": 1,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 399,
+          "sub": 2,
+          "series_length": 2,
+          "check_square": null,
+          "last_move": {
+            "from": 1,
+            "to": 16,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": null,
           "options": [
             {
               "from": 48,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 48,
-              "promo": "",
-              "to": 32
+              "to": 32,
+              "promo": ""
             },
             {
               "from": 49,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 49,
-              "promo": "",
-              "to": 33
+              "to": 33,
+              "promo": ""
             },
             {
               "from": 50,
-              "promo": "",
-              "to": 42
+              "to": 42,
+              "promo": ""
             },
             {
               "from": 50,
-              "promo": "",
-              "to": 34
+              "to": 34,
+              "promo": ""
             },
             {
               "from": 51,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 51,
-              "promo": "",
-              "to": 35
+              "to": 35,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 44
+              "to": 44,
+              "promo": ""
             },
             {
               "from": 52,
-              "promo": "",
-              "to": 36
+              "to": 36,
+              "promo": ""
             },
             {
               "from": 53,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 53,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 54,
-              "promo": "",
-              "to": 46
+              "to": 46,
+              "promo": ""
             },
             {
               "from": 54,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             },
             {
               "from": 55,
-              "promo": "",
-              "to": 47
+              "to": 47,
+              "promo": ""
             },
             {
               "from": 55,
-              "promo": "",
-              "to": 39
+              "to": 39,
+              "promo": ""
             },
             {
               "from": 57,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 57,
-              "promo": "",
-              "to": 42
+              "to": 42,
+              "promo": ""
             },
             {
               "from": 62,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 62,
-              "promo": "",
-              "to": 47
+              "to": 47,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 399,
-          "seat": 1,
-          "sub": 2,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         },
         "images": [
           {
@@ -590,13 +615,15 @@
           ],
           "castling": "AHah",
           "draw": false,
-          "ep": null,
+          "ep": [],
           "over": false,
           "plies": 0,
           "seat": 0,
           "sub": 1,
           "turns": 0,
-          "winner": null
+          "winner": null,
+          "last_move": null,
+          "finish": null
         },
         "view_of_mover": {
           "board": [
@@ -665,116 +692,120 @@
             "n",
             "r"
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 400,
+          "sub": 1,
+          "series_length": 1,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 1,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 1,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 24
+              "to": 24,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 17
+              "to": 17,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 20
+              "to": 20,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 28
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 22
+              "to": 22,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 400,
-          "seat": 0,
-          "sub": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -843,116 +874,120 @@
             "n",
             "r"
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 400,
+          "sub": 1,
+          "series_length": 1,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 1,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 1,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 24
+              "to": 24,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 17
+              "to": 17,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 20
+              "to": 20,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 28
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 22
+              "to": 22,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 400,
-          "seat": 0,
-          "sub": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         }
       },
       {
@@ -1047,13 +1082,20 @@
           ],
           "castling": "",
           "draw": false,
-          "ep": null,
+          "ep": [],
           "over": false,
           "plies": 53,
           "seat": 0,
           "sub": 2,
           "turns": 4,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 27,
+            "to": 34,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": null
         },
         "expected_turn": [
           "u1"
@@ -1125,126 +1167,135 @@
             ".",
             "."
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 347,
+          "sub": 2,
+          "series_length": 5,
+          "check_square": null,
+          "last_move": {
+            "from": 27,
+            "to": 34,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": null,
           "options": [
             {
               "from": 4,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 5
+              "to": 5,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 12
+              "to": 12,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 6
+              "to": 6,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 48
+              "to": 48,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 10
+              "to": 10,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 2
+              "to": 2,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 32
+              "to": 32,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 35
+              "to": 35,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 347,
-          "seat": 0,
-          "sub": 2,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "expected_view_of_other": {
           "board": [
@@ -1313,126 +1364,135 @@
             ".",
             "."
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 347,
+          "sub": 2,
+          "series_length": 5,
+          "check_square": null,
+          "last_move": {
+            "from": 27,
+            "to": 34,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": null,
           "options": [
             {
               "from": 4,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 5
+              "to": 5,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 12
+              "to": 12,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 6
+              "to": 6,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 41
+              "to": 41,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 48
+              "to": 48,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 10
+              "to": 10,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 2
+              "to": 2,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 50
+              "to": 50,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 32
+              "to": 32,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 35
+              "to": 35,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 37
+              "to": 37,
+              "promo": ""
             },
             {
               "from": 34,
-              "promo": "",
-              "to": 38
+              "to": 38,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 347,
-          "seat": 0,
-          "sub": 2,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         },
         "images": [
           {
@@ -1530,13 +1590,15 @@
           ],
           "castling": "",
           "draw": false,
-          "ep": null,
+          "ep": [],
           "over": false,
           "plies": 52,
           "seat": 0,
           "sub": 3,
           "turns": 4,
-          "winner": null
+          "winner": null,
+          "last_move": null,
+          "finish": null
         },
         "view_of_mover": {
           "board": [
@@ -1605,131 +1667,135 @@
             ".",
             "."
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 348,
+          "sub": 3,
+          "series_length": 5,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 4,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 5
+              "to": 5,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 12
+              "to": 12,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 9
+              "to": 9,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 0
+              "to": 0,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 6
+              "to": 6,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 34
+              "to": 34,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 54
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 35
+              "to": 35,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 348,
-          "seat": 0,
-          "sub": 3,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -1798,131 +1864,135 @@
             ".",
             "."
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 348,
+          "sub": 3,
+          "series_length": 5,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 4,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 5
+              "to": 5,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 12
+              "to": 12,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 9
+              "to": 9,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 0
+              "to": 0,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 6
+              "to": 6,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 34
+              "to": 34,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 45
+              "to": 45,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 54
+              "to": 54,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 35
+              "to": 35,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 43
+              "to": 43,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 27,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 348,
-          "seat": 0,
-          "sub": 3,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         }
       },
       {
@@ -2021,13 +2091,20 @@
           ],
           "castling": "",
           "draw": false,
-          "ep": null,
+          "ep": [],
           "over": true,
           "plies": 81,
           "seat": 0,
           "sub": 1,
           "turns": 9,
-          "winner": 0
+          "winner": 0,
+          "last_move": {
+            "from": 0,
+            "to": 56,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": "checkmate"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2097,15 +2174,24 @@
             "k",
             "."
           ],
-          "draw": false,
-          "options": [],
-          "over": true,
-          "plies_left": 319,
           "seat": 0,
-          "sub": 1,
+          "your_seat": 0,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 0
+          "over": true,
+          "draw": false,
+          "plies_left": 319,
+          "sub": 1,
+          "series_length": 10,
+          "check_square": 62,
+          "last_move": {
+            "from": 0,
+            "to": 56,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": "checkmate",
+          "options": []
         },
         "expected_view_of_other": {
           "board": [
@@ -2174,15 +2260,24 @@
             "k",
             "."
           ],
-          "draw": false,
-          "options": [],
-          "over": true,
-          "plies_left": 319,
           "seat": 0,
-          "sub": 1,
+          "your_seat": 1,
           "winner": 0,
           "winner_name": "Alice",
-          "your_seat": 1
+          "over": true,
+          "draw": false,
+          "plies_left": 319,
+          "sub": 1,
+          "series_length": 10,
+          "check_square": 62,
+          "last_move": {
+            "from": 0,
+            "to": 56,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": "checkmate",
+          "options": []
         },
         "images": [
           {
@@ -2280,13 +2375,15 @@
           ],
           "castling": "",
           "draw": false,
-          "ep": null,
+          "ep": [],
           "over": false,
           "plies": 80,
           "seat": 0,
           "sub": 1,
           "turns": 9,
-          "winner": null
+          "winner": null,
+          "last_move": null,
+          "finish": null
         },
         "view_of_mover": {
           "board": [
@@ -2355,91 +2452,95 @@
             "k",
             "."
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 320,
+          "sub": 1,
+          "series_length": 10,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 0,
-              "promo": "",
-              "to": 8
+              "to": 8,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 24
+              "to": 24,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 32
+              "to": 32,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 48
+              "to": 48,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 56
+              "to": 56,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 1
+              "to": 1,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 2
+              "to": 2,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 5
+              "to": 5,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 12
+              "to": 12,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 320,
-          "seat": 0,
-          "sub": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -2508,91 +2609,95 @@
             "k",
             "."
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 320,
+          "sub": 1,
+          "series_length": 10,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 0,
-              "promo": "",
-              "to": 8
+              "to": 8,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 24
+              "to": 24,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 32
+              "to": 32,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 40
+              "to": 40,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 48
+              "to": 48,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 56
+              "to": 56,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 1
+              "to": 1,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 2
+              "to": 2,
+              "promo": ""
             },
             {
               "from": 0,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 3
+              "to": 3,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 5
+              "to": 5,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 11
+              "to": 11,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 12
+              "to": 12,
+              "promo": ""
             },
             {
               "from": 4,
-              "promo": "",
-              "to": 13
+              "to": 13,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 320,
-          "seat": 0,
-          "sub": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         },
         "expected_outcome": {
           "kind": "win",
@@ -2697,13 +2802,20 @@
           ],
           "castling": "AHah",
           "draw": true,
-          "ep": null,
+          "ep": [],
           "over": true,
           "plies": 400,
           "seat": 0,
           "sub": 1,
           "turns": 0,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "from": 1,
+            "to": 16,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": "move_limit"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -2773,15 +2885,24 @@
             "n",
             "r"
           ],
-          "draw": true,
-          "options": [],
-          "over": true,
-          "plies_left": 0,
           "seat": 0,
-          "sub": 1,
+          "your_seat": 0,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "over": true,
+          "draw": true,
+          "plies_left": 0,
+          "sub": 1,
+          "series_length": 1,
+          "check_square": null,
+          "last_move": {
+            "from": 1,
+            "to": 16,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": "move_limit",
+          "options": []
         },
         "expected_view_of_other": {
           "board": [
@@ -2850,15 +2971,24 @@
             "n",
             "r"
           ],
-          "draw": true,
-          "options": [],
-          "over": true,
-          "plies_left": 0,
           "seat": 0,
-          "sub": 1,
+          "your_seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "over": true,
+          "draw": true,
+          "plies_left": 0,
+          "sub": 1,
+          "series_length": 1,
+          "check_square": null,
+          "last_move": {
+            "from": 1,
+            "to": 16,
+            "promo": "",
+            "seat": 0
+          },
+          "finish": "move_limit",
+          "options": []
         },
         "images": [
           {
@@ -2956,13 +3086,15 @@
           ],
           "castling": "AHah",
           "draw": false,
-          "ep": null,
+          "ep": [],
           "over": false,
           "plies": 399,
           "seat": 0,
           "sub": 1,
           "turns": 0,
-          "winner": null
+          "winner": null,
+          "last_move": null,
+          "finish": null
         },
         "view_of_mover": {
           "board": [
@@ -3031,116 +3163,120 @@
             "n",
             "r"
           ],
+          "seat": 0,
+          "your_seat": 0,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 1,
+          "sub": 1,
+          "series_length": 1,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 1,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 1,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 24
+              "to": 24,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 17
+              "to": 17,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 20
+              "to": 20,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 28
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 22
+              "to": 22,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 1,
-          "seat": 0,
-          "sub": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 0
+          ]
         },
         "view_of_other": {
           "board": [
@@ -3209,116 +3345,120 @@
             "n",
             "r"
           ],
+          "seat": 0,
+          "your_seat": 1,
+          "winner": null,
+          "winner_name": null,
+          "over": false,
           "draw": false,
+          "plies_left": 1,
+          "sub": 1,
+          "series_length": 1,
+          "check_square": null,
+          "last_move": null,
+          "finish": null,
           "options": [
             {
               "from": 1,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 1,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 6,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 16
+              "to": 16,
+              "promo": ""
             },
             {
               "from": 8,
-              "promo": "",
-              "to": 24
+              "to": 24,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 17
+              "to": 17,
+              "promo": ""
             },
             {
               "from": 9,
-              "promo": "",
-              "to": 25
+              "to": 25,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 18
+              "to": 18,
+              "promo": ""
             },
             {
               "from": 10,
-              "promo": "",
-              "to": 26
+              "to": 26,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 19
+              "to": 19,
+              "promo": ""
             },
             {
               "from": 11,
-              "promo": "",
-              "to": 27
+              "to": 27,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 20
+              "to": 20,
+              "promo": ""
             },
             {
               "from": 12,
-              "promo": "",
-              "to": 28
+              "to": 28,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 21
+              "to": 21,
+              "promo": ""
             },
             {
               "from": 13,
-              "promo": "",
-              "to": 29
+              "to": 29,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 22
+              "to": 22,
+              "promo": ""
             },
             {
               "from": 14,
-              "promo": "",
-              "to": 30
+              "to": 30,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 23
+              "to": 23,
+              "promo": ""
             },
             {
               "from": 15,
-              "promo": "",
-              "to": 31
+              "to": 31,
+              "promo": ""
             }
-          ],
-          "over": false,
-          "plies_left": 1,
-          "seat": 0,
-          "sub": 1,
-          "winner": null,
-          "winner_name": null,
-          "your_seat": 1
+          ]
         },
         "expected_outcome": {
           "kind": "draw"
@@ -3384,12 +3524,14 @@
           "type": "boolean"
         },
         "ep": {
-          "maximum": 63,
-          "minimum": 0,
-          "type": [
-            "integer",
-            "null"
-          ]
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 63
+          },
+          "uniqueItems": true,
+          "maxItems": 8
         },
         "over": {
           "type": "boolean"
@@ -3421,6 +3563,55 @@
             "integer",
             "null"
           ]
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "R",
+                "B",
+                "N"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "from",
+            "to",
+            "promo",
+            "seat"
+          ]
+        },
+        "finish": {
+          "enum": [
+            null,
+            "checkmate",
+            "stalemate",
+            "bare_kings",
+            "move_limit"
+          ]
         }
       },
       "required": [
@@ -3433,7 +3624,9 @@
         "winner",
         "over",
         "draw",
-        "plies"
+        "plies",
+        "last_move",
+        "finish"
       ],
       "type": "object"
     },
@@ -3530,6 +3723,68 @@
           "maximum": 9,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "promo": {
+              "enum": [
+                "",
+                "Q",
+                "R",
+                "B",
+                "N"
+              ],
+              "type": "string"
+            },
+            "to": {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "from",
+            "to",
+            "promo",
+            "seat"
+          ]
+        },
+        "finish": {
+          "enum": [
+            null,
+            "checkmate",
+            "stalemate",
+            "bare_kings",
+            "move_limit"
+          ]
+        },
+        "series_length": {
+          "maximum": 999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "check_square": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 63
         }
       },
       "required": [
@@ -3542,19 +3797,23 @@
         "draw",
         "plies_left",
         "sub",
-        "options"
+        "options",
+        "last_move",
+        "finish",
+        "series_length",
+        "check_square"
       ],
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\nconst W = 8, H = 8, BUDGET = 400;\nconst MODE = \"progressive\";\nconst SETUP = \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR\";\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0 };\nfunction row(i) { return (i / W) | 0; }\nfunction col(i) { return i % W; }\nfunction idx(r, c) { return r * W + c; }\nfunction seatOf(p) { return p === \".\" ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction kingSq(board, seat) { return board.indexOf(seat === 0 ? \"K\" : \"k\"); }\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\nfunction countPieces(board, seat) {\n  let n = 0;\n  for (const p of board) if (seatOf(p) === seat) n++;\n  return n;\n}\nfunction parseSetup(s) {\n  const board = new Array(W * H).fill(\".\");\n  const rows = s.split(\"/\");\n  for (let ri = 0; ri < rows.length; ri++) {\n    const r = H - 1 - ri;\n    let c = 0;\n    for (const ch of rows[ri]) {\n      if (ch >= \"0\" && ch <= \"9\") { c += Number(ch); continue; }\n      board[idx(r, c)] = ch;\n      c++;\n    }\n  }\n  return board;\n}\nfunction attacked(board, sq, by) {\n  const r = row(sq), c = col(sq);\n  const pdir = by === 0 ? 1 : -1;\n  const pr = r - pdir;\n  if (pr >= 0 && pr < H) {\n    for (const dc of [-1, 1]) {\n      const cc = c + dc;\n      if (cc >= 0 && cc < W && board[idx(pr, cc)] === (by === 0 ? \"P\" : \"p\")) return true;\n    }\n  }\n  const leaps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];\n  for (const [dr, dc] of leaps) {\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < H && cc >= 0 && cc < W && board[idx(rr, cc)] === (by === 0 ? \"N\" : \"n\")) return true;\n  }\n  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {\n    if (!dr && !dc) continue;\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < H && cc >= 0 && cc < W && board[idx(rr, cc)] === (by === 0 ? \"K\" : \"k\")) return true;\n  }\n  const rays = [\n    [[-1, -1], [-1, 1], [1, -1], [1, 1], \"BQ\"],\n    [[-1, 0], [1, 0], [0, -1], [0, 1], \"RQ\"],\n  ];\n  for (const group of rays) {\n    const types = group[4];\n    for (let gi = 0; gi < 4; gi++) {\n      const [dr, dc] = group[gi];\n      let rr = r + dr, cc = c + dc;\n      while (rr >= 0 && rr < H && cc >= 0 && cc < W) {\n        const p = board[idx(rr, cc)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        rr += dr; cc += dc;\n      }\n    }\n  }\n  return false;\n}\nfunction castleMoves(board, state, seat) {\n  const letters = state.castling.split(\"\").filter((ch) => seat === 0 ? (ch >= \"A\" && ch <= \"H\") : (ch >= \"a\" && ch <= \"h\"));\n  if (!letters.length) return [];\n  const ksq = kingSq(board, seat);\n  if (ksq < 0) return [];\n  const home = seat === 0 ? 0 : H - 1;\n  if (row(ksq) !== home) return [];\n  const out = [];\n  for (const ch of letters) {\n    const rf = \"abcdefgh\".indexOf(ch.toLowerCase());\n    const rsq = idx(home, rf);\n    if (board[rsq] !== (seat === 0 ? \"R\" : \"r\")) continue;\n    const kingside = rf > col(ksq);\n    const kFin = idx(home, kingside ? W - 2 : 2);\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let ok = true;\n    const lo = Math.min(ksq, kFin), hi = Math.max(ksq, kFin);\n    for (let s = lo; s <= hi && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    const lo2 = Math.min(rsq, rFin), hi2 = Math.max(rsq, rFin);\n    for (let s = lo2; s <= hi2 && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    if (!ok) continue;\n    const step = kFin > ksq ? 1 : -1;\n    let s = ksq;\n    while (true) {\n      if (attacked(board, s, 1 - seat)) { ok = false; break; }\n      if (s === kFin) break;\n      s += step;\n    }\n    if (ok) out.push({ from: ksq, to: kFin, promo: \"\" });\n  }\n  return out;\n}\nfunction pseudoMoves(board, state, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < board.length; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p), r = row(i), c = col(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? 1 : -1;\n      const last = seat === 0 ? H - 1 : 0;\n      const home = seat === 0 ? 1 : H - 2;\n      const oneR = r + dir;\n      if (oneR >= 0 && oneR < H && board[idx(oneR, c)] === \".\") {\n        if (oneR === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\"]) push(i, idx(oneR, c), pr); }\n        else push(i, idx(oneR, c));\n        const twoR = r + 2 * dir;\n        if (r === home && board[idx(twoR, c)] === \".\") push(i, idx(twoR, c));\n      }\n      for (const dc of [-1, 1]) {\n        const cc = c + dc, rr = r + dir;\n        if (rr < 0 || rr >= H || cc < 0 || cc >= W) continue;\n        const j = idx(rr, cc);\n        const target = board[j];\n        if (seatOf(target) === enemy) {\n          if (rr === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\"]) push(i, j, pr); }\n          else push(i, j);\n        } else if (state.ep === j && target === \".\") {\n          push(i, j);\n        }\n      }\n    } else if (t === \"N\" || t === \"K\") {\n      const leaps = t === \"N\"\n        ? [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]\n        : [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\n      for (const [dr, dc] of leaps) {\n        const rr = r + dr, cc = c + dc;\n        if (rr < 0 || rr >= H || cc < 0 || cc >= W) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n    } else {\n      const dirs = [];\n      if (t === \"B\" || t === \"Q\") dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n      if (t === \"R\" || t === \"Q\") dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);\n      for (const [dr, dc] of dirs) {\n        let rr = r + dr, cc = c + dc;\n        while (rr >= 0 && rr < H && cc >= 0 && cc < W) {\n          const j = idx(rr, cc);\n          const target = board[j];\n          if (target === \".\") push(i, j);\n          else { if (seatOf(target) === enemy) push(i, j); break; }\n          rr += dr; cc += dc;\n        }\n      }\n    }\n  }\n  for (const m of castleMoves(board, state, seat)) out.push(m);\n  return out;\n}\nfunction applyOnBoard(board, state, seat, move) {\n  const b = board.slice();\n  const piece = b[move.from];\n  const t = typeOf(piece);\n  const castles = (t === \"K\") ? castleMoves(board, state, seat) : [];\n  const castle = castles.find((m) => m.from === move.from && m.to === move.to);\n  if (castle) {\n    const home = seat === 0 ? 0 : H - 1;\n    const kingside = col(move.to) > 3;\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let rsq = -1;\n    for (let cc = 0; cc < W; cc++) {\n      const s = idx(home, cc);\n      if (b[s] === (seat === 0 ? \"R\" : \"r\") && ((cc > col(move.from)) === kingside)) {\n        if (kingside ? (rsq < 0 || cc < col(rsq)) : (rsq < 0 || cc > col(rsq))) rsq = s;\n      }\n    }\n    const rook = b[rsq];\n    b[move.from] = \".\"; b[rsq] = \".\";\n    b[move.to] = piece; b[rFin] = rook;\n    return b;\n  }\n  if (t === \"P\" && state.ep === move.to && b[move.to] === \".\" && col(move.to) !== col(move.from)) {\n    b[idx(row(move.from), col(move.to))] = \".\";\n  }\n  b[move.from] = \".\";\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return b;\n}\nfunction seriesLen(turns) {\n  if (MODE === \"progressive\") return turns + 1;\n  return turns === 0 ? 1 : 2;\n}\nfunction legalSub(state) {\n  if (state.over) return [];\n  const seat = state.seat, board = state.board;\n  let moves = pseudoMoves(board, state, seat);\n  moves = moves.filter((m) => typeOf(board[m.to]) !== \"K\");\n  if (MODE === \"progressive\" && state.sub > 1) {\n    moves = moves.filter((m) => {\n      const nb = applyOnBoard(board, state, seat, m);\n      const ek = kingSq(nb, 1 - seat);\n      return ek < 0 || !attacked(nb, ek, seat);\n    });\n  }\n  if (state.sub === 1) {\n    moves = moves.filter((m) => {\n      const nb = applyOnBoard(board, state, seat, m);\n      const k = kingSq(nb, seat);\n      return k >= 0 && !attacked(nb, k, 1 - seat);\n    });\n  }\n  if (!moves.length && state.sub > 1) {\n    const k = kingSq(board, seat);\n    if (k >= 0) return [{ from: k, to: k, promo: \"\" }];\n  }\n  return moves;\n}\nfunction oppHasReply(board, state, opp) {\n  const s2 = { board, castling: state.castling, ep: state.ep };\n  let moves = pseudoMoves(board, s2, opp);\n  moves = moves.filter((m) => typeOf(board[m.to]) !== \"K\");\n  moves = moves.filter((m) => {\n    const nb = applyOnBoard(board, s2, opp, m);\n    const k = kingSq(nb, opp);\n    return k >= 0 && !attacked(nb, k, 1 - opp);\n  });\n  return moves.length > 0;\n}\nfunction rightsAfter(state, seat, move, boardBefore) {\n  let rights = state.castling;\n  const piece = boardBefore[move.from];\n  const drop = (ch) => { rights = rights.split(\"\").filter((x) => x !== ch).join(\"\"); };\n  if (typeOf(piece) === \"K\") {\n    for (const ch of rights.slice()) {\n      const isUpper = ch === ch.toUpperCase();\n      if ((seat === 0 && isUpper) || (seat === 1 && !isUpper)) drop(ch);\n    }\n  }\n  const homes = [];\n  for (const ch of state.castling) {\n    const isUpper = ch === ch.toUpperCase();\n    homes.push([idx(isUpper ? 0 : H - 1, \"abcdefgh\".indexOf(ch.toLowerCase())), ch]);\n  }\n  for (const [sq, ch] of homes) if (move.from === sq || move.to === sq) drop(ch);\n  return rights;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {\n      board: parseSetup(SETUP), seat: 0, castling: \"AHah\", ep: null,\n      sub: 1, turns: 0, winner: null, over: false, draw: false, plies: 0,\n    };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalSub(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const isPass = found.from === found.to;\n    const nb = isPass ? state.board : applyOnBoard(state.board, state, seat, found);\n    let ep = null;\n    if (!isPass) {\n      const piece = state.board[found.from];\n      if (typeOf(piece) === \"P\" && Math.abs(row(found.to) - row(found.from)) === 2) {\n        ep = idx((row(found.to) + row(found.from)) / 2, col(found.from));\n      }\n    }\n    const opp = 1 - seat;\n    const plies = state.plies + 1;\n    const mid = {\n      board: nb, seat, castling: isPass ? state.castling : rightsAfter(state, seat, found, state.board),\n      ep, sub: state.sub, turns: state.turns, winner: null, over: false, draw: false, plies,\n    };\n    if (!oppHasReply(nb, mid, opp)) {\n      const ok = kingSq(nb, opp);\n      mid.over = true;\n      if (ok >= 0 && attacked(nb, ok, seat)) {\n        mid.winner = seat;\n        return { state: mid, turn: null, payouts: settle(playerId, ctx) };\n      }\n      mid.draw = true;\n      return { state: mid, turn: null, payouts: settle(null, ctx) };\n    }\n    if (countPieces(nb, 0) + countPieces(nb, 1) === 2) {\n      mid.over = true; mid.draw = true;\n      return { state: mid, turn: null, payouts: settle(null, ctx) };\n    }\n    if (plies >= BUDGET) {\n      mid.over = true; mid.draw = true;\n      return { state: mid, turn: null, payouts: settle(null, ctx) };\n    }\n    if (state.sub > 1) {\n      mid.sub = state.sub - 1;\n      return { state: mid, turn: [playerId] };\n    }\n    mid.seat = opp;\n    mid.turns = state.turns + 1;\n    mid.sub = seriesLen(mid.turns);\n    return { state: mid, turn: [ctx.players[opp].id] };\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalSub(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const nb = m.from === m.to ? state.board : applyOnBoard(state.board, state, seat, m);\n      let score = (material(nb, seat) - material(nb, 1 - seat)) * 2 + (hashStr(JSON.stringify(nb) + \"|\" + playerId) % 13);\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalSub(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      sub: state.sub,\n      options: legalSub(state),\n    };\n  },\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\nconst W = 8, H = 8, BUDGET = 400;\nconst SETUP = \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR\";\n\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\n\nconst VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0 };\nfunction row(i) { return (i / W) | 0; }\nfunction col(i) { return i % W; }\nfunction idx(r, c) { return r * W + c; }\nfunction seatOf(p) { return p === \".\" ? -1 : (p === p.toUpperCase() ? 0 : 1); }\nfunction typeOf(p) { return p.toUpperCase(); }\nfunction kingSq(board, seat) { return board.indexOf(seat === 0 ? \"K\" : \"k\"); }\nfunction material(board, seat) {\n  let s = 0;\n  for (const p of board) if (seatOf(p) === seat) s += VAL[typeOf(p)] || 0;\n  return s;\n}\nfunction countPieces(board, seat) {\n  let n = 0;\n  for (const p of board) if (seatOf(p) === seat) n++;\n  return n;\n}\nfunction parseSetup(s) {\n  const board = new Array(W * H).fill(\".\");\n  const rows = s.split(\"/\");\n  for (let ri = 0; ri < rows.length; ri++) {\n    const r = H - 1 - ri;\n    let c = 0;\n    for (const ch of rows[ri]) {\n      if (ch >= \"0\" && ch <= \"9\") { c += Number(ch); continue; }\n      board[idx(r, c)] = ch;\n      c++;\n    }\n  }\n  return board;\n}\nfunction attacked(board, sq, by) {\n  const r = row(sq), c = col(sq);\n  const pdir = by === 0 ? 1 : -1;\n  const pr = r - pdir;\n  if (pr >= 0 && pr < H) {\n    for (const dc of [-1, 1]) {\n      const cc = c + dc;\n      if (cc >= 0 && cc < W && board[idx(pr, cc)] === (by === 0 ? \"P\" : \"p\")) return true;\n    }\n  }\n  const leaps = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];\n  for (const [dr, dc] of leaps) {\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < H && cc >= 0 && cc < W && board[idx(rr, cc)] === (by === 0 ? \"N\" : \"n\")) return true;\n  }\n  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {\n    if (!dr && !dc) continue;\n    const rr = r + dr, cc = c + dc;\n    if (rr >= 0 && rr < H && cc >= 0 && cc < W && board[idx(rr, cc)] === (by === 0 ? \"K\" : \"k\")) return true;\n  }\n  const rays = [\n    [[-1, -1], [-1, 1], [1, -1], [1, 1], \"BQ\"],\n    [[-1, 0], [1, 0], [0, -1], [0, 1], \"RQ\"],\n  ];\n  for (const group of rays) {\n    const types = group[4];\n    for (let gi = 0; gi < 4; gi++) {\n      const [dr, dc] = group[gi];\n      let rr = r + dr, cc = c + dc;\n      while (rr >= 0 && rr < H && cc >= 0 && cc < W) {\n        const p = board[idx(rr, cc)];\n        if (p !== \".\") {\n          if (seatOf(p) === by && types.includes(typeOf(p))) return true;\n          break;\n        }\n        rr += dr; cc += dc;\n      }\n    }\n  }\n  return false;\n}\nfunction castleMoves(board, state, seat) {\n  const letters = state.castling.split(\"\").filter((ch) => seat === 0 ? (ch >= \"A\" && ch <= \"H\") : (ch >= \"a\" && ch <= \"h\"));\n  if (!letters.length) return [];\n  const ksq = kingSq(board, seat);\n  if (ksq < 0) return [];\n  const home = seat === 0 ? 0 : H - 1;\n  if (row(ksq) !== home) return [];\n  const out = [];\n  for (const ch of letters) {\n    const rf = \"abcdefgh\".indexOf(ch.toLowerCase());\n    const rsq = idx(home, rf);\n    if (board[rsq] !== (seat === 0 ? \"R\" : \"r\")) continue;\n    const kingside = rf > col(ksq);\n    const kFin = idx(home, kingside ? W - 2 : 2);\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let ok = true;\n    const lo = Math.min(ksq, kFin), hi = Math.max(ksq, kFin);\n    for (let s = lo; s <= hi && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    const lo2 = Math.min(rsq, rFin), hi2 = Math.max(rsq, rFin);\n    for (let s = lo2; s <= hi2 && ok; s++) if (s !== ksq && s !== rsq && board[s] !== \".\") ok = false;\n    if (!ok) continue;\n    const step = kFin > ksq ? 1 : -1;\n    let s = ksq;\n    while (true) {\n      if (attacked(board, s, 1 - seat)) { ok = false; break; }\n      if (s === kFin) break;\n      s += step;\n    }\n    if (ok) out.push({ from: ksq, to: kFin, promo: \"\" });\n  }\n  return out;\n}\nfunction pseudoMoves(board, state, seat) {\n  const out = [];\n  const enemy = 1 - seat;\n  const push = (from, to, promo) => out.push({ from, to, promo: promo || \"\" });\n  for (let i = 0; i < board.length; i++) {\n    const p = board[i];\n    if (seatOf(p) !== seat) continue;\n    const t = typeOf(p), r = row(i), c = col(i);\n    if (t === \"P\") {\n      const dir = seat === 0 ? 1 : -1;\n      const last = seat === 0 ? H - 1 : 0;\n      const home = seat === 0 ? 1 : H - 2;\n      const oneR = r + dir;\n      if (oneR >= 0 && oneR < H && board[idx(oneR, c)] === \".\") {\n        if (oneR === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\"]) push(i, idx(oneR, c), pr); }\n        else push(i, idx(oneR, c));\n        const twoR = r + 2 * dir;\n        if (r === home && board[idx(twoR, c)] === \".\") push(i, idx(twoR, c));\n      }\n      for (const dc of [-1, 1]) {\n        const cc = c + dc, rr = r + dir;\n        if (rr < 0 || rr >= H || cc < 0 || cc >= W) continue;\n        const j = idx(rr, cc);\n        const target = board[j];\n        if (seatOf(target) === enemy) {\n          if (rr === last) { for (const pr of [\"Q\", \"R\", \"B\", \"N\"]) push(i, j, pr); }\n          else push(i, j);\n        } else if (canEnPassant(state, i, j)) {\n          push(i, j);\n        }\n      }\n    } else if (t === \"N\" || t === \"K\") {\n      const leaps = t === \"N\"\n        ? [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]]\n        : [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];\n      for (const [dr, dc] of leaps) {\n        const rr = r + dr, cc = c + dc;\n        if (rr < 0 || rr >= H || cc < 0 || cc >= W) continue;\n        const j = idx(rr, cc);\n        if (seatOf(board[j]) !== seat) push(i, j);\n      }\n    } else {\n      const dirs = [];\n      if (t === \"B\" || t === \"Q\") dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);\n      if (t === \"R\" || t === \"Q\") dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);\n      for (const [dr, dc] of dirs) {\n        let rr = r + dr, cc = c + dc;\n        while (rr >= 0 && rr < H && cc >= 0 && cc < W) {\n          const j = idx(rr, cc);\n          const target = board[j];\n          if (target === \".\") push(i, j);\n          else { if (seatOf(target) === enemy) push(i, j); break; }\n          rr += dr; cc += dc;\n        }\n      }\n    }\n  }\n  for (const m of castleMoves(board, state, seat)) out.push(m);\n  return out;\n}\nfunction applyOnBoard(board, state, seat, move) {\n  const b = board.slice();\n  const piece = b[move.from];\n  const t = typeOf(piece);\n  const castles = (t === \"K\") ? castleMoves(board, state, seat) : [];\n  const castle = castles.find((m) => m.from === move.from && m.to === move.to);\n  if (castle) {\n    const home = seat === 0 ? 0 : H - 1;\n    const kingside = col(move.to) > 3;\n    const rFin = idx(home, kingside ? W - 3 : 3);\n    let rsq = -1;\n    for (let cc = 0; cc < W; cc++) {\n      const s = idx(home, cc);\n      if (b[s] === (seat === 0 ? \"R\" : \"r\") && ((cc > col(move.from)) === kingside)) {\n        if (kingside ? (rsq < 0 || cc < col(rsq)) : (rsq < 0 || cc > col(rsq))) rsq = s;\n      }\n    }\n    const rook = b[rsq];\n    b[move.from] = \".\"; b[rsq] = \".\";\n    b[move.to] = piece; b[rFin] = rook;\n    return b;\n  }\n  if (t === \"P\" && canEnPassant(state, move.from, move.to)) {\n    b[idx(row(move.from), col(move.to))] = \".\";\n  }\n  b[move.from] = \".\";\n  let placed = piece;\n  if (move.promo) placed = seat === 0 ? move.promo : move.promo.toLowerCase();\n  b[move.to] = placed;\n  return b;\n}\nfunction canEnPassant(state, from, to) {\n  const {board, seat, sub, turns, ep} = state;\n  return sub === turns + 1 && col(from) !== col(to) && board[to] === \".\" &&\n    ep.includes(to) && board[idx(row(from), col(to))] === (seat === 0 ? \"p\" : \"P\");\n}\n\nfunction inCheck(board, seat) {\n  const king = kingSq(board, seat);\n  return king >= 0 && attacked(board, king, 1 - seat);\n}\n\nfunction legalSub(state) {\n  if (state.over) return [];\n  const {seat, board, sub, turns} = state;\n  const checked = inCheck(board, seat);\n  const mustBeSafe = sub === 1 || (sub === turns + 1 && checked);\n  const moves = pseudoMoves(board, state, seat).filter(move => {\n    if (typeOf(board[move.to]) === \"K\") return false;\n    const next = applyOnBoard(board, state, seat, move);\n    return (!mustBeSafe || !inCheck(next, seat)) &&\n      (sub === 1 || !inCheck(next, 1 - seat));\n  });\n  if (!moves.length && sub > 1 && !mustBeSafe) {\n    const king = kingSq(board, seat);\n    return [{from: king, to: king, promo: \"\"}];\n  }\n  return moves;\n}\n\nfunction enPassantAfter(state, move, nextBoard) {\n  // A series can leave more than one double-stepped pawn available.\n  const direction = state.seat === 0 ? 8 : -8;\n  const pawn = state.seat === 0 ? \"P\" : \"p\";\n  const targets = state.sub === state.turns + 1 ? [] : state.ep.filter(\n    square => move.from !== square + direction && nextBoard[square + direction] === pawn,\n  );\n  if (state.board[move.from] === pawn && move.to - move.from === 2 * direction) {\n    targets.push(move.from + direction);\n  }\n  return targets;\n}\n\nfunction rightsAfter(state, seat, move, boardBefore) {\n  let rights = state.castling;\n  const piece = boardBefore[move.from];\n  const drop = (ch) => { rights = rights.split(\"\").filter((x) => x !== ch).join(\"\"); };\n  if (typeOf(piece) === \"K\") {\n    for (const ch of rights.slice()) {\n      const isUpper = ch === ch.toUpperCase();\n      if ((seat === 0 && isUpper) || (seat === 1 && !isUpper)) drop(ch);\n    }\n  }\n  const homes = [];\n  for (const ch of state.castling) {\n    const isUpper = ch === ch.toUpperCase();\n    homes.push([idx(isUpper ? 0 : H - 1, \"abcdefgh\".indexOf(ch.toLowerCase())), ch]);\n  }\n  for (const [sq, ch] of homes) if (move.from === sq || move.to === sq) drop(ch);\n  return rights;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const state = {\n      board: parseSetup(SETUP), seat: 0, castling: \"AHah\", ep: [],\n      last_move: null, finish: null,\n      sub: 1, turns: 0, winner: null, over: false, draw: false, plies: 0,\n    };\n    return { state, turn: [ctx.players[0].id] };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\") throw new InvalidMove(\"that move is not allowed\");\n    const found = legalSub(state).find((m) =>\n      m.from === move.from && m.to === move.to && (m.promo || \"\") === (move.promo || \"\"));\n    if (!found) throw new InvalidMove(\"that move is not allowed\");\n    const isPass = found.from === found.to;\n    const nb = isPass ? state.board : applyOnBoard(state.board, state, seat, found);\n    const opp = 1 - seat;\n    const plies = state.plies + 1;\n    const next = {\n      ...state, board: nb, plies, ep: enPassantAfter(state, found, nb),\n      castling: isPass ? state.castling : rightsAfter(state, seat, found, state.board),\n      last_move: {...found, seat},\n    };\n    const following = state.sub > 1\n      ? {...next, sub: state.sub - 1}\n      : {...next, seat: opp, turns: state.turns + 1, sub: state.turns + 2};\n    const finish = (reason, winner = null) => ({\n      state: {...next, over: true, draw: winner === null, winner, finish: reason},\n      turn: null,\n      payouts: settle(winner === null ? null : ctx.players[winner].id, ctx),\n      outcome: winner === null ? {kind: \"draw\"} : {kind: \"win\", winner_ids: [ctx.players[winner].id]},\n    });\n    if (!legalSub(following).length) {\n      return inCheck(nb, following.seat)\n        ? finish(\"checkmate\", 1 - following.seat)\n        : finish(\"stalemate\");\n    }\n    if (countPieces(nb, 0) + countPieces(nb, 1) === 2) return finish(\"bare_kings\");\n    if (plies >= BUDGET) return finish(\"move_limit\");\n    return {state: following, turn: [ctx.players[following.seat].id]};\n  },\n  computerMove(state, playerId, ctx) {\n    const legal = legalSub(state);\n    const seat = state.seat;\n    let best = legal[0], bestScore = -Infinity;\n    for (const m of legal) {\n      const nb = m.from === m.to ? state.board : applyOnBoard(state.board, state, seat, m);\n      let score = (material(nb, seat) - material(nb, 1 - seat)) * 2 + (hashStr(JSON.stringify(nb) + \"|\" + playerId) % 13);\n      if (score > bestScore) { bestScore = score; best = m; }\n    }\n    return best;\n  },\n  randomMove(state, playerId, ctx) {\n    const legal = legalSub(state);\n    return legal[Math.floor(ctx.random() * legal.length)];\n  },\n  viewFor(state, playerId, ctx) {\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    const checkedSeat = state.finish === \"checkmate\" ? 1 - state.winner : state.seat;\n    return {\n      board: state.board,\n      seat: state.seat,\n      your_seat: seat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over,\n      draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      sub: state.sub,\n      series_length: state.turns + 1,\n      check_square: inCheck(state.board, checkedSeat) ? kingSq(state.board, checkedSeat) : null,\n      last_move: state.last_move ?? null,\n      finish: state.finish ?? null,\n      options: legalSub(state),\n    };\n  },\n};\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
       "width": 600,
-      "height": 703,
-      "camera_controls": false
+      "height": 706,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -3563,7 +3822,7 @@
         "x": 0,
         "y": 0,
         "width": 600,
-        "height": 703,
+        "height": 706,
         "color": "#26313b",
         "line_color": "#26313b"
       },
@@ -3571,7 +3830,7 @@
         "id": "board_0",
         "kind": "grid",
         "x": 25,
-        "y": 95,
+        "y": 93,
         "width": 552,
         "height": 552,
         "rows": 8,
@@ -3584,64 +3843,47 @@
     "piece_types": {
       "selected": {
         "shape": "rect",
-        "width": 67,
-        "height": 67,
-        "color": "#f2ce76",
-        "font_size": 40,
-        "text_color": "#231f27"
-      },
-      "hint": {
-        "shape": "circle",
-        "width": 49.68,
-        "height": 49.68,
-        "color": "#adcab8",
-        "font_size": 29,
-        "text_color": "#231f27"
-      },
-      "void": {
-        "shape": "rect",
-        "width": 69,
-        "height": 69,
-        "color": "#26313b",
-        "font_size": 41,
-        "text_color": "#231f27"
-      },
-      "light_man": {
-        "shape": "circle",
-        "width": 50.37,
-        "height": 50.37,
-        "color": "#f7dba2",
-        "font_size": 30,
-        "text_color": "#3d2d2e"
-      },
-      "dark_man": {
-        "shape": "circle",
-        "width": 50.37,
-        "height": 50.37,
-        "color": "#352e42",
-        "font_size": 30,
-        "text_color": "#f7e1ad"
-      },
-      "white_fairy": {
-        "shape": "circle",
-        "width": 49.68,
-        "height": 49.68,
-        "color": "#f5e8c8",
-        "font_size": 29,
-        "text_color": "#292b35"
-      },
-      "black_fairy": {
-        "shape": "circle",
-        "width": 49.68,
-        "height": 49.68,
-        "color": "#2d3042",
-        "font_size": 29,
-        "text_color": "#f8e3b2"
+        "width": 66,
+        "height": 66,
+        "color": "#f2ce76"
       },
       "chess_piece": {
         "shape": "image",
         "width": 63.480000000000004,
         "height": 63.480000000000004
+      },
+      "ready": {
+        "shape": "circle",
+        "width": 12,
+        "height": 12,
+        "color": "#ffe3a0",
+        "border_color": "#26313b"
+      },
+      "recent": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#93beb0"
+      },
+      "checked": {
+        "shape": "rect",
+        "width": 67,
+        "height": 67,
+        "color": "#fa9087"
+      },
+      "move_hint": {
+        "shape": "circle",
+        "width": 22,
+        "height": 22,
+        "color": "#fff1c7",
+        "border_color": "#26313b"
+      },
+      "capture_hint": {
+        "shape": "rect",
+        "width": 66,
+        "height": 66,
+        "color": "#ff996055",
+        "border_color": "#61240c"
       }
     },
     "assets": {
@@ -3722,20 +3964,38 @@
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
       "server_the_game_is_over": "the game is over",
-      "title": "Progressive Chess",
-      "board_turn": "Your move",
-      "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "board_finished": "Game over",
+      "white": "White",
+      "black": "Black",
+      "your_turn": "Your move · {side}",
+      "side_turn": "To move · {side}",
+      "choose_promotion": "Choose a promotion piece.",
+      "choose_piece": "Select a piece marked with a dot.",
       "chess_origin": "Select piece on {square}",
       "chess_destination": "Move to {square}",
       "chess_promote": "Promote to {piece}",
-      "chess_play": "Play move",
-      "chess_continue": "Choose the next landing square",
-      "chess_reset": "Clear selection"
+      "chess_reset": "Clear selection",
+      "queen": "Queen",
+      "rook": "Rook",
+      "bishop": "Bishop",
+      "knight": "Knight",
+      "board_finished": "Game over",
+      "mate": "{side} wins by checkmate",
+      "bare_kings": "Draw · Only the kings remain",
+      "stalemate": "Draw · Stalemate",
+      "move_limit": "Draw · Move limit",
+      "series_progress": "Move {move} of {total}",
+      "choose_destination": "Tap a marked destination.",
+      "last_in_series": "Final move · Check is allowed.",
+      "answer_check": "King in check",
+      "restore_safety": "King in check · Make it safe before the turn ends.",
+      "forced_pass": "No legal move for this step.",
+      "pass": "Pass one move",
+      "last_pass": "{side} passed one move",
+      "last_move": "{side} played {from} → {to}",
+      "chess_capture": "Capture on {square}",
+      "board_draw": "Draw"
     },
-    "ui_code": "const BOARD = {\"mode\": \"letters\", \"columns\": 8, \"rows\": 8, \"unit\": 69, \"reverseRanks\": true, \"tables\": [{\"x\": 25, \"y\": 95}], \"height\": 703};\nconst WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"title\": \"Progressive Chess\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_play\": \"Play move\", \"chess_continue\": \"Choose the next landing square\", \"chess_reset\": \"Clear selection\"};\n\n// The server supplies complete legal moves. The board only builds a choice\n// among those moves and preserves their payloads, including promotion codes.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const {mode, columns, rows, unit, reverseRanks, tables, height} = BOARD;\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const moves = active ? (view.options || view.legal || view.moves || []) : [];\n    const pathFor = move => move.path || [move.from, move.to];\n    const boardFor = move => move.board ?? 0;\n    const boardMoves = moves.filter(move => Number.isInteger(pathFor(move)[0]));\n    const same = (prefix, path) => prefix.every((point, i) => point === path[i]);\n    const matching = (board, prefix) => boardMoves.filter(move => boardFor(move) === board && same(prefix, pathFor(move)));\n    const local = {count: state.move_count, seat, board: 0, path: []};\n    if (previous?.count === local.count && previous?.seat === seat && previous.path?.length &&\n        matching(previous.board, previous.path).length) {\n      local.board = previous.board;\n      local.path = previous.path.slice();\n    }\n\n    const event = active && message.event?.type === 'tap' ? message.event.id : '';\n    const targeted = /^(from|to)_(\\d+)_(\\d+)$/.exec(event);\n    const promotion = /^choose_(\\d+)$/.exec(event);\n    let makeMove;\n    if (targeted) {\n      const board = Number(targeted[2]), point = Number(targeted[3]);\n      if (targeted[1] === 'from' && matching(board, [point]).length) {\n        local.path = local.board === board && local.path.length === 1 && local.path[0] === point ? [] : [point];\n        local.board = board;\n      } else if (targeted[1] === 'to' && board === local.board && local.path.length) {\n        const path = [...local.path, point];\n        const choices = matching(board, path);\n        if (choices.length) {\n          local.path = path;\n          if (choices.length === 1 && pathFor(choices[0]).length === path.length) makeMove = choices[0];\n        }\n      }\n    } else if (event === 'reset') {\n      local.path = [];\n    } else if (promotion && local.path.length > 1) {\n      makeMove = matching(local.board, local.path)\n        .filter(move => pathFor(move).length === local.path.length)[Number(promotion[1])];\n    }\n\n    const scene = {pieces: [], labels: [], paths: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size = 20, color = '#eeeada') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const piece = (id, type, board, position, extra = {}) =>\n      scene.pieces.push({id, type, board, position, ...extra});\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const position = point => ({x: (point % columns + 0.5) * unit,\n      y: ((reverseRanks ? rows - 1 - Math.floor(point / columns) : Math.floor(point / columns)) + 0.5) * unit});\n    const coordinate = point => String.fromCharCode(97 + point % columns) +\n      (reverseRanks ? Math.floor(point / columns) + 1 : rows - Math.floor(point / columns));\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    const winnerName = state.players?.[winner]?.name;\n    const turn = state.turn_of_player_indices?.[0];\n    const name = state.players?.[turn]?.name;\n    label('title', text('title'), 22, 15, 30);\n    if (state.status === 'over') {\n      label('status', winnerName ? text('board_wins', {name: winnerName}) :\n        text(view.draw || winner === -1 || view.winners?.length === 0 ? 'board_draw' : 'board_finished'), 22, 54);\n    } else if (active || name) {\n      label('status', active ? text('board_turn') : text('board_wait', {name}), 22, 54);\n    }\n\n    const sourceCells = tables.map((_, board) => new Set(boardMoves.filter(move => boardFor(move) === board)\n      .map(move => pathFor(move)[0])));\n    const routes = local.path.length ? matching(local.board, local.path) : [];\n    const destinationCells = new Set(routes.map(move => pathFor(move)[local.path.length]).filter(Number.isInteger));\n    const boards = view.boards || [view.board || []];\n    for (const [boardIndex, table] of tables.entries()) {\n      const board = `board_${boardIndex}`;\n      const boardState = boards[boardIndex] || [];\n      const selectedBoard = boardIndex === local.board;\n      if (tables.length > 1) label(`table_${boardIndex}`, ['A', 'B'][boardIndex], table.x, table.y - 23, 17);\n      for (let col = 0; col < columns; col++) {\n        label(`file_${boardIndex}_${col}`, String.fromCharCode(97 + col),\n          table.x + col * unit + unit / 2 - 4, table.y + rows * unit + 5, 14);\n      }\n      for (let row = 0; row < rows; row++) {\n        label(`rank_${boardIndex}_${row}`, String(rows - row), table.x - (rows - row > 9 ? 19 : 13),\n          table.y + row * unit + unit / 2 - 7, 14);\n      }\n      for (const [point, value] of boardState.entries()) {\n        const pos = position(point);\n        const destination = selectedBoard && destinationCells.has(point);\n        const source = sourceCells[boardIndex].has(point) && local.path.length < 2;\n        if (selectedBoard && local.path.includes(point)) piece(`selected_${boardIndex}_${point}`, 'selected', board, pos);\n        if (destination) piece(`hint_${boardIndex}_${point}`, 'hint', board, pos);\n        if (value === '#') {\n          piece(`void_${point}`, 'void', board, pos);\n        } else if (value && value !== '.') {\n          if (mode === 'draughts') {\n            piece(`man_${point}`, value > 2 ? 'dark_man' : 'light_man', board, pos,\n              value % 2 === 0 ? {text: '◆'} : {});\n          } else {\n            const token = mode === 'numeric' ? '.PNBRQKCA'[Math.abs(value)] : value.toUpperCase();\n            const white = mode === 'numeric' ? value > 0 : value === token;\n            const color = white ? 'white' : 'black';\n            const standard = '.PNBRQK'.indexOf(token);\n            piece(`man_${boardIndex}_${point}`, standard > 0 ? 'chess_piece' : `${color}_fairy`, board, pos,\n              standard > 0 ? {asset: `${color}_${standard}`} : {text: token || '?'});\n          }\n        }\n        if (!destination && !source) continue;\n        scene.targets.push({id: `${destination ? 'to' : 'from'}_${boardIndex}_${point}`,\n          board, position: pos, hit_area: {x: 0, y: 0, width: unit - 1, height: unit - 1},\n          color: '#00000000', aria_label: text(destination ? 'chess_destination' : 'chess_origin',\n            {square: (tables.length > 1 ? ['A ', 'B '][boardIndex] : '') + coordinate(point)})});\n      }\n    }\n\n    const table = tables[local.board];\n    if (local.path.length > 1) {\n      scene.paths.push({id: 'route', color: '#ffda7c', width: 5, points: local.path.map(point => {\n        const pos = position(point);\n        return {x: table.x + pos.x, y: table.y + pos.y};\n      })});\n      const complete = routes.filter(move => pathFor(move).length === local.path.length);\n      for (const [i, move] of complete.entries()) {\n        const code = move.promo || (move.promote ? '.PNBRQKCA'[move.promote] : '');\n        control(`choose_${i}`, code ? text('chess_promote', {piece: code}) : text('chess_play'));\n      }\n      if (destinationCells.size) label('continue', text('chess_continue'), 22, height - 29, 18);\n    }\n    if (local.path.length) control('reset', text('chess_reset'));\n    return {scene, local_state: local, ...(makeMove ? {make_move: makeMove} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_the_game_is_over\": \"the game is over\", \"white\": \"White\", \"black\": \"Black\", \"your_turn\": \"Your move · {side}\", \"side_turn\": \"To move · {side}\", \"choose_promotion\": \"Choose a promotion piece.\", \"choose_piece\": \"Select a piece marked with a dot.\", \"chess_origin\": \"Select piece on {square}\", \"chess_destination\": \"Move to {square}\", \"chess_promote\": \"Promote to {piece}\", \"chess_reset\": \"Clear selection\", \"queen\": \"Queen\", \"rook\": \"Rook\", \"bishop\": \"Bishop\", \"knight\": \"Knight\", \"board_finished\": \"Game over\", \"mate\": \"{side} wins by checkmate\", \"bare_kings\": \"Draw · Only the kings remain\", \"stalemate\": \"Draw · Stalemate\", \"move_limit\": \"Draw · Move limit\", \"series_progress\": \"Move {move} of {total}\", \"choose_destination\": \"Tap a marked destination.\", \"last_in_series\": \"Final move · Check is allowed.\", \"answer_check\": \"King in check\", \"restore_safety\": \"King in check · Make it safe before the turn ends.\", \"forced_pass\": \"No legal move for this step.\", \"pass\": \"Pass one move\", \"last_pass\": \"{side} passed one move\", \"last_move\": \"{side} played {from} → {to}\", \"chess_capture\": \"Capture on {square}\", \"board_draw\": \"Draw\"};\n\nconst UNIT = 69;\nconst BOARD = 'board_0';\nconst coordinate = square => 'abcdefgh'[square % 8] + (Math.floor(square / 8) + 1);\nconst position = square => ({x: (square % 8 + 0.5) * UNIT, y: (7.5 - Math.floor(square / 8)) * UNIT});\nconst pieceId = square => `man_0_${square}`;\nconst targetId = square => `to_0_${square}`;\nconst promotionKeys = {Q: 'queen', R: 'rook', B: 'bishop', N: 'knight'};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => values[name] ?? token);\n    const seat = state.acting_for_player_index;\n    const turn = state.turn_of_player_indices?.[0];\n    const active = state.status === 'ongoing' && !state.replay && seat === turn && seat != null;\n    const board = view.board || [];\n    const offered = active ? view.options || [] : [];\n    const pass = offered.find(move => move.from === move.to);\n    const moves = offered.filter(move => move.from !== move.to);\n    const bySource = new Map();\n    for (const move of moves) {\n      if (!bySource.has(move.from)) bySource.set(move.from, []);\n      bySource.get(move.from).push(move);\n    }\n    const choices = (from, to) => (bySource.get(from) || []).filter(move => move.to === to);\n    const current = active && previous?.seat === seat && previous.count === state.move_count;\n    let source = current && bySource.has(previous.source) ? previous.source : null;\n    let destination = source != null ? previous.destination : null;\n    if (!choices(source, destination).length) destination = null;\n\n    let makeMove;\n    const stage = (from, to) => {\n      const options = choices(from, to);\n      if (options.length === 1) makeMove = options[0];\n      if (options.length > 1) {\n        source = from;\n        destination = to;\n      }\n    };\n    const event = active ? message.event : null;\n    const pieceEvent = /^man_0_(\\d+)$/.exec(event?.id);\n    const targetEvent = /^to_0_(\\d+)$/.exec(event?.type === 'drop' ? event.target_id : event?.id);\n    if (event?.type === 'tap') {\n      if (event.id === 'pass') {\n        makeMove = pass;\n      } else if (event.id === 'reset') {\n        source = destination = null;\n      } else if (pieceEvent && destination == null && bySource.has(Number(pieceEvent[1]))) {\n        const point = Number(pieceEvent[1]);\n        source = source === point ? null : point;\n      } else if (targetEvent && destination == null) {\n        stage(source, Number(targetEvent[1]));\n      } else if (event.id.startsWith('choose_')) {\n        makeMove = choices(source, destination).find(move => event.id === 'choose_' + move.promo);\n      }\n    } else if (event?.type === 'drop' && pieceEvent && targetEvent && destination == null) {\n      stage(Number(pieceEvent[1]), Number(targetEvent[1]));\n    }\n    if (makeMove) source = destination = null;\n\n    const scene = {pieces: [], labels: [], targets: [], controls: []};\n    const label = (id, value, x, y, font_size, color = '#fff4e5') =>\n      scene.labels.push({id, text: value, x, y, font_size, color});\n    const mark = (id, type, point) =>\n      scene.pieces.push({id, type, board: BOARD, position: position(point), actions: []});\n    const isCapture = move => board[move.to] !== '.' ||\n      (board[move.from].toUpperCase() === 'P' && move.from % 8 !== move.to % 8);\n    const control = (id, key, values) =>\n      scene.controls.push({id, kind: 'button', label: text(key, values)});\n    const sideName = index => text(index === 0 ? 'white' : 'black');\n    let headline = 'board_finished';\n    let values;\n    if (state.status === 'over' || view.over) {\n      if (view.winner != null) {\n        headline = 'mate';\n        values = {side: sideName(view.winner)};\n      } else if (view.draw) {\n        headline = view.finish || 'board_draw';\n      }\n    } else if (turn != null) {\n      headline = active ? 'your_turn' : 'side_turn';\n      values = {side: sideName(turn)};\n    }\n    label('turn', text(headline, values), 22, 5, 26);\n    if (state.status === 'ongoing' && !view.over && turn != null) {\n      const length = view.series_length;\n      label('series', text('series_progress', {move: length - view.sub + 1, total: length}), 22, 36, 22);\n      const checked = view.check_square != null;\n      let prompt;\n      if (destination != null) prompt = 'choose_promotion';\n      else if (checked && (view.sub === length || view.sub === 1)) prompt = 'answer_check';\n      else if (pass) prompt = 'forced_pass';\n      else if (checked) prompt = 'restore_safety';\n      else if (active) prompt = source != null ? 'choose_destination' :\n        view.sub === 1 && length > 1 ? 'last_in_series' : 'choose_piece';\n      if (prompt) label('prompt', text(prompt), 22, 65, 19, checked ? '#ffb0a9' : '#ffdd94');\n    }\n\n    const playable = destination == null && !makeMove;\n    const destinations = new Set(playable ? (bySource.get(source) || []).map(move => move.to) : []);\n    const dropTargets = new Map();\n    for (const move of playable ? moves : []) {\n      dropTargets.set(move.to, isCapture(move) || dropTargets.get(move.to) || false);\n    }\n    for (const [point, capture] of dropTargets) {\n      // Transparent drop zones support dragging an unselected piece. A\n      // rectangular outline is only drawn for the selected piece's moves.\n      const geometry = destinations.has(point)\n        ? {hit_area: {x: -UNIT / 2, y: -UNIT / 2, width: UNIT, height: UNIT}}\n        : {hit_shape: {kind: 'line', from: {x: -2, y: 0}, to: {x: 2, y: 0}, width: 64}};\n      scene.targets.push({id: targetId(point), board: BOARD, position: position(point),\n        ...geometry, color: '#00000000',\n        aria_label: text(capture ? 'chess_capture' : 'chess_destination', {square: coordinate(point)})});\n    }\n    for (const [point, value] of board.entries()) {\n      const landed = view.last_move?.to === point || view.last_move?.from === point;\n      if (landed) mark(`recent_${point}`, 'recent', point);\n      if (point === source || point === destination) mark(`selected_${point}`, 'selected', point);\n      if (point === view.check_square) mark(`check_${point}`, 'checked', point);\n      if (destinations.has(point)) {\n        mark(`hint_${point}`, dropTargets.get(point) ? 'capture_hint' : 'move_hint', point);\n      }\n\n      if (value === '.') continue;\n      const token = value.toUpperCase();\n      const side = value === token ? 'white' : 'black';\n      const options = playable ? bySource.get(point) : null;\n      const pos = position(point);\n      scene.pieces.push({id: pieceId(point), type: 'chess_piece', board: BOARD,\n        position: pos, asset: `${side}_${'.PNBRQK'.indexOf(token)}`,\n        aria_label: text('chess_origin', {square: coordinate(point)}),\n        ...(options ? {actions: ['tap', 'move'], selected: source === point,\n          move_targets: [...new Set(options.map(move => targetId(move.to)))]} : {actions: []})});\n      if (options && source !== point) {\n        scene.pieces.push({id: `ready_${point}`, type: 'ready', board: BOARD, actions: [],\n          position: {x: pos.x + 24, y: pos.y + 24}});\n      }\n    }\n\n    for (let index = 0; index < 8; index++) {\n      label(`file_${index}`, 'abcdefgh'[index], 25 + position(index).x - 4, 651, 17);\n      label(`rank_${index}`, String(8 - index), 6, 93 + (index + 0.5) * UNIT - 9, 17);\n    }\n\n    const last = view.last_move;\n    if (last) label('last_move', text(last.from === last.to ? 'last_pass' : 'last_move', {\n      side: sideName(last.seat), from: coordinate(last.from), to: coordinate(last.to),\n    }), 22, 676, 21);\n    if (!makeMove) {\n      if (pass) control('pass', 'pass');\n      for (const move of choices(source, destination)) {\n        control('choose_' + move.promo, 'chess_promote', {piece: text(promotionKeys[move.promo])});\n      }\n      if (source != null) control('reset', 'chess_reset');\n    }\n    return {\n      scene, local_state: {seat, count: state.move_count, source, destination},\n      ...(makeMove ? {make_move: makeMove} : {}),\n    };\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    if (!last || last.from === last.to) return [];\n    return [{piece_id: pieceId(last.to), path: [last.from, last.to].map(square => ({\n      board: BOARD, position: position(square),\n    }))}];\n  },\n};\n",
     "motion": {
       "move_ms": 240,
       "turn_pause_ms": 0
@@ -3745,8 +4005,8 @@
     "ar": {
       "display_name": "الشطرنج التصاعدي",
       "short_description": "الشطرنج التصاعدي يطيل كل دور: حركة واحدة, ثم اثنتين, ثم ثلاث, ويستمر التسلسل في النمو حتى يُمات أحدهم. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة.",
-      "game_logic_rules": "تتحرك القطع كما في الشطرنج القياسي: يتقدم الجنود (خطوتين من صف البداية حيث يُسمح), ويأسرون قطريًا, ويُرقَّون على الصف الأخير; وتقفز الخيول; وتنزلق الأساقفة والقلاع والوزراء; ويخطو الملك خانة واحدة. لا يُسمح أبدًا بأسر ملك العدو حيث الملك ملكي: بل يجب إنقاذ الملك المهاجَم, وتنهي كش مات أو الجمود المباراة. تنمو الأدوار حركة واحدة في كل مرة: يلعب الأبيض حركة, والأسود اثنتين, والأبيض ثلاثًا, وهكذا. لا يمكنك أبدًا أسر ملك العدو, ولا يمكن إعطاء كش إلا بالحركة الأخيرة من سلسلتك (حركة أخيرة معطية للكش وتكون ماتًا تفوز فورًا); ولا يجب أن يبقى ملكك في كش نهاية دورك. إذا لم يتبق لديك حركة في منتصف الدور, اضغط ملكك لتخطي ذلك الجزء. إذا مرت 400 نصف حركة دون فائز, تنتهي المباراة بالتعادل.",
-      "game_ui_rules": "اضغط على إحدى قطعك ثم على مربع مميز. إذا أدت النقلة إلى ترقية، اختر القطعة الجديدة.",
+      "game_logic_rules": "يلعب الأبيض نقلة، ثم الأسود نقلتين، ثم الأبيض ثلاث نقلات. يزداد طول السلسلة نقلة في كل دور. تسري حركات قطع الشطرنج والتبييت والترقية. يجوز إعطاء الكش في آخر نقلة من السلسلة فقط. إذا بدأ دورك والملك في كش، فأخرجه منه في النقلة الأولى. بعدها يجوز تعريضه مؤقتًا للهجوم، لكن يجب أن يكون آمنًا في نهاية السلسلة. إذا لم تتوفر نقلة قانونية أثناء السلسلة، فتخطَّ نقلة حين يظهر الخيار. إذا تعذّر استمرار اللعب، يفوز من حقق كش مات، ويؤدي الجمود إلى التعادل. لا يجوز الأخذ بالتجاوز إلا في النقلة الأولى من السلسلة، ضد بيدق تقدم مربعين في السلسلة السابقة وبقي هناك. تتعادل المباراة إذا بقي الملكان وحدهما أو انقضت 400 نقلة فردية دون فائز.",
+      "game_ui_rules": "اضغط على قطعة عليها نقطة ثم على مربع مميز، أو اسحب القطعة إليه. تعرض الرقعة صاحب الدور ورقم النقلة في السلسلة. اختر قطعة عند ترقية البيدق. استخدم تخطَّ نقلة واحدة عند ظهور الزر.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "الشطرنج التصاعدي يطيل كل دور: حركة واحدة, ثم اثنتين, ثم ثلاث, ويستمر التسلسل في النمو حتى يُمات أحدهم. يقود لاعبان جيوشًا كاملة على لوحة 8 في 8 ذات خانات متناوبة."
@@ -3755,25 +4015,43 @@
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "title": "الشطرنج التصاعدي",
-        "board_turn": "دورك",
-        "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "board_finished": "انتهت اللعبة",
+        "white": "الأبيض",
+        "black": "الأسود",
+        "your_turn": "دورك · {side}",
+        "side_turn": "الدور · {side}",
+        "choose_promotion": "اختر قطعة الترقية.",
+        "choose_piece": "اختر قطعة تحمل علامة النقطة.",
         "chess_origin": "حدد القطعة على {square}",
         "chess_destination": "انتقل إلى {square}",
         "chess_promote": "رقِّ إلى {piece}",
-        "chess_play": "العب النقلة",
-        "chess_continue": "اختر مربع الهبوط التالي",
-        "chess_reset": "امسح التحديد"
+        "chess_reset": "امسح التحديد",
+        "queen": "وزير",
+        "rook": "رخ",
+        "bishop": "فيل",
+        "knight": "حصان",
+        "board_finished": "انتهت اللعبة",
+        "mate": "فاز {side} بكش مات",
+        "bare_kings": "تعادل · لم يبقَ إلا الملكان",
+        "stalemate": "تعادل · ردب",
+        "move_limit": "تعادل · حد النقلات",
+        "series_progress": "النقلة {move} من {total}",
+        "choose_destination": "اضغط على مربع محدد.",
+        "last_in_series": "النقلة الأخيرة · يمكن إعطاء الكش.",
+        "answer_check": "الملك في كش",
+        "restore_safety": "الملك في كش · أمّنه قبل انتهاء الدور.",
+        "forced_pass": "لا توجد نقلة قانونية في هذه الخطوة.",
+        "pass": "تخطَّ نقلة واحدة",
+        "last_pass": "تخطّى {side} نقلة واحدة",
+        "last_move": "لعب {side} من {from} إلى {to}",
+        "chess_capture": "أسر على {square}",
+        "board_draw": "تعادل"
       }
     },
     "de": {
       "display_name": "Progressives Schach",
       "short_description": "Progressives Schach verlängert jeden Zug: ein Teilzug, dann zwei, dann drei, und die Serie wächst weiter, bis jemand matt ist. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern.",
-      "game_logic_rules": "Die Figuren ziehen wie im Standardschach: Bauern rücken vor (zwei Felder von ihrer Grundreihe, wo erlaubt), schlagen diagonal und wandeln auf der letzten Reihe um; Springer springen; Läufer, Türme und Damen gleiten; der König geht ein Feld. Den feindlichen König zu schlagen ist nie erlaubt, wo der König königlich ist: Stattdessen muss ein angegriffener König gerettet werden, und Schachmatt oder Patt beendet die Partie. Die Züge wachsen jedes Mal um einen Teilzug: Weiß spielt einen, Schwarz zwei, Weiß drei, und so weiter. Du darfst nie den feindlichen König schlagen, und Schach darf nur mit dem letzten Teilzug deiner Serie gegeben werden (ein abschließendes Schach, das matt ist, gewinnt sofort); dein eigener König darf am Ende deines Zuges nicht im Schach stehen. Hast du mitten im Zug keinen Teilzug, tippe auf deinen eigenen König, um diesen Teil auszulassen. Vergehen 400 Halbzüge ohne Sieger, ist die Partie unentschieden.",
-      "game_ui_rules": "Tippe auf eine deiner Figuren und dann auf ein markiertes Feld. Wähle bei einer Umwandlung die neue Figur.",
+      "game_logic_rules": "Weiß spielt einen Teilzug, Schwarz zwei, Weiß drei. In jedem neuen Zug wächst die Serie um einen Teilzug. Figurenbewegung, Rochade und Umwandlung folgen den Schachregeln. Schach darf erst im letzten Teilzug gegeben werden. Steht dein König zu Zugbeginn im Schach, musst du ihn mit dem ersten Teilzug retten. Danach darfst du ihn vorübergehend entblößen. Am Ende der Serie muss er sicher sein. Gibt es mitten in der Serie keinen legalen Zug, setze einen Teilzug aus, wenn es angeboten wird. Kann die Partie nicht fortgesetzt werden, gewinnt Matt und Patt ist remis. En passant darfst du nur im ersten Teilzug einen Bauern schlagen, der in der vorherigen Serie zwei Felder gezogen und dort geblieben ist. Sind nur noch die Könige übrig oder wurden 400 Teilzüge ohne Sieger gespielt, endet die Partie remis.",
+      "game_ui_rules": "Tippe auf eine Figur mit Punkt und danach auf ein markiertes Feld oder ziehe die Figur dorthin. Das Brett zeigt, wer am Zug ist und welcher Teilzug folgt. Wähle bei der Umwandlung eines Bauern eine Figur. Nutze Einen Teilzug aussetzen, wenn es angezeigt wird.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
         "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "Progressives Schach verlängert jeden Zug: ein Teilzug, dann zwei, dann drei, und die Serie wächst weiter, bis jemand matt ist. Zwei Spieler befehligen volle Armeen auf einem 8-mal-8-Brett mit abwechselnden Feldern."
@@ -3782,25 +4060,43 @@
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Progressives Schach",
-        "board_turn": "Du bist am Zug",
-        "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "board_finished": "Spiel beendet",
+        "white": "Weiß",
+        "black": "Schwarz",
+        "your_turn": "Du bist am Zug · {side}",
+        "side_turn": "Am Zug · {side}",
+        "choose_promotion": "Wähle eine Figur für die Umwandlung.",
+        "choose_piece": "Wähle eine Figur mit Punkt.",
         "chess_origin": "Figur auf {square} auswählen",
         "chess_destination": "Nach {square} ziehen",
         "chess_promote": "In {piece} umwandeln",
-        "chess_play": "Zug spielen",
-        "chess_continue": "Wähle das nächste Landefeld",
-        "chess_reset": "Auswahl aufheben"
+        "chess_reset": "Auswahl aufheben",
+        "queen": "Dame",
+        "rook": "Turm",
+        "bishop": "Läufer",
+        "knight": "Springer",
+        "board_finished": "Spiel beendet",
+        "mate": "{side} gewinnt durch Matt",
+        "bare_kings": "Remis · Nur die Könige bleiben",
+        "stalemate": "Remis · Patt",
+        "move_limit": "Remis · Zuglimit",
+        "series_progress": "Teilzug {move} von {total}",
+        "choose_destination": "Tippe auf ein markiertes Feld.",
+        "last_in_series": "Letzter Teilzug · Schach ist erlaubt.",
+        "answer_check": "König im Schach",
+        "restore_safety": "König im Schach · Bringe ihn vor Zugende in Sicherheit.",
+        "forced_pass": "Kein legaler Zug möglich.",
+        "pass": "Einen Teilzug aussetzen",
+        "last_pass": "{side} hat einen Teilzug ausgesetzt",
+        "last_move": "{side} zog {from} → {to}",
+        "chess_capture": "Auf {square} schlagen",
+        "board_draw": "Remis"
       }
     },
     "es": {
       "display_name": "Ajedrez progresivo",
       "short_description": "El ajedrez progresivo alarga cada turno: un movimiento, luego dos, luego tres, y la serie sigue creciendo hasta que alguien recibe mate. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas.",
-      "game_logic_rules": "Las piezas se mueven como en el ajedrez estándar: los peones avanzan (dos casillas desde su fila inicial donde se permite), capturan en diagonal y coronan en la última fila; los caballos saltan; alfiles, torres y damas se deslizan; el rey avanza una casilla. Capturar al rey enemigo nunca está permitido donde el rey es real: en su lugar, un rey atacado debe ser salvado, y el jaque mate o el ahogado terminan la partida. Los turnos crecen un movimiento cada vez: las blancas juegan un movimiento, las negras dos, las blancas tres, y así sucesivamente. Nunca puedes capturar al rey enemigo, y solo puedes dar jaque con el último movimiento de tu serie (un último movimiento de jaque que sea mate gana al instante); tu propio rey no debe quedar en jaque al final de tu turno. Si te quedas sin movimientos a mitad de turno, toca tu propio rey para pasar esa parte. Si pasan 400 medias jugadas sin ganador, la partida es empate.",
-      "game_ui_rules": "Toca una de tus piezas y luego una casilla resaltada. Si hay promoción, elige la nueva pieza.",
+      "game_logic_rules": "Blancas juegan un movimiento, negras dos, blancas tres y cada turno añade uno a la serie. Se aplican los movimientos del ajedrez, el enroque y la promoción. Solo puedes dar jaque en el último movimiento de la serie. Si tu rey empieza el turno en jaque, debes salvarlo con el primer movimiento. Después puedes exponerlo temporalmente, pero debe estar a salvo al terminar la serie. Si no hay movimiento legal en mitad de la serie, pasa un movimiento cuando se ofrezca. Si la partida no puede continuar, el mate da la victoria y el ahogado produce tablas. La captura al paso se hace al iniciar la serie y se aplica a un peón que avanzó dos casillas en la serie anterior y permaneció allí. Si solo quedan los reyes o se llega a 400 movimientos individuales sin ganador, hay tablas.",
+      "game_ui_rules": "Toca una pieza marcada con un punto y después una casilla resaltada, o arrastra la pieza hasta allí. El tablero indica quién juega y el movimiento dentro de la serie. Elige una pieza al promocionar un peón. Usa Pasar un movimiento cuando aparezca.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "El ajedrez progresivo alarga cada turno: un movimiento, luego dos, luego tres, y la serie sigue creciendo hasta que alguien recibe mate. Dos jugadores comandan ejércitos completos en un tablero de 8 por 8 de casillas alternas."
@@ -3809,25 +4105,43 @@
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
-        "title": "Ajedrez progresivo",
-        "board_turn": "Tu turno",
-        "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "board_finished": "Partida terminada",
+        "white": "Blancas",
+        "black": "Negras",
+        "your_turn": "Tu turno · {side}",
+        "side_turn": "Turno · {side}",
+        "choose_promotion": "Elige la pieza de promoción.",
+        "choose_piece": "Elige una pieza marcada con un punto.",
         "chess_origin": "Seleccionar pieza en {square}",
         "chess_destination": "Mover a {square}",
         "chess_promote": "Coronar a {piece}",
-        "chess_play": "Jugar movimiento",
-        "chess_continue": "Elige la siguiente casilla de llegada",
-        "chess_reset": "Borrar selección"
+        "chess_reset": "Borrar selección",
+        "queen": "Dama",
+        "rook": "Torre",
+        "bishop": "Alfil",
+        "knight": "Caballo",
+        "board_finished": "Partida terminada",
+        "mate": "{side} gana por jaque mate",
+        "bare_kings": "Tablas · Solo quedan los reyes",
+        "stalemate": "Tablas · Rey ahogado",
+        "move_limit": "Tablas · Límite de jugadas",
+        "series_progress": "Movimiento {move} de {total}",
+        "choose_destination": "Toca una casilla marcada.",
+        "last_in_series": "Último movimiento · Se permite dar jaque.",
+        "answer_check": "Rey en jaque",
+        "restore_safety": "Rey en jaque · Ponlo a salvo antes de terminar el turno.",
+        "forced_pass": "No hay movimiento legal en este paso.",
+        "pass": "Pasar un movimiento",
+        "last_pass": "{side} pasó un movimiento",
+        "last_move": "{side} jugó {from} → {to}",
+        "chess_capture": "Capturar en {square}",
+        "board_draw": "Tablas"
       }
     },
     "fr": {
       "display_name": "Échecs progressifs",
       "short_description": "Les échecs progressifs allongent chaque tour : un coup, puis deux, puis trois, et la série continue de grandir jusqu'au mat. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées.",
-      "game_logic_rules": "Les pièces se déplacent comme aux échecs classiques : les pions avancent (de deux cases depuis leur rangée de départ lorsque c'est permis), capturent en diagonale et sont promus sur la dernière rangée ; les cavaliers sautent ; fous, tours et dame glissent ; le roi avance d'une case. Capturer le roi ennemi n'est jamais permis là où le roi est royal : un roi attaqué doit être sauvé, et le mat ou le pat termine la partie. Les tours grandissent d'un coup à chaque fois : les blancs jouent un coup, les noirs deux, les blancs trois, et ainsi de suite. Vous ne pouvez jamais capturer le roi ennemi, et l'échec ne peut être donné qu'avec le dernier coup de votre série (un coup final donnant mat gagne aussitôt) ; votre propre roi ne doit pas rester en échec à la fin de votre tour. Si vous n'avez plus de coup au milieu d'un tour, touchez votre propre roi pour passer cette partie. Si 400 demi-coups passent sans vainqueur, la partie est nulle.",
-      "game_ui_rules": "Touchez une de vos pièces, puis une case en surbrillance. En cas de promotion, choisissez la nouvelle pièce.",
+      "game_logic_rules": "Les blancs jouent un coup, les noirs deux, puis les blancs trois. Chaque tour ajoute un coup à la série. Les déplacements, le roque et la promotion suivent les règles des échecs. L’échec est permis au dernier coup de la série. Si votre roi est en échec en début de tour, le premier coup doit le sauver. Ensuite, vous pouvez l’exposer temporairement, mais il doit être à l’abri en fin de série. Si aucun coup légal n’est possible en cours de série, passez un coup lorsque le jeu le propose. Quand la partie ne peut pas continuer, le mat donne la victoire et le pat entraîne la nulle. La prise en passant se joue au premier coup de la série contre un pion qui a avancé de deux cases pendant la série précédente et est resté sur sa case. La partie est nulle s’il ne reste que les rois ou après 400 coups individuels sans vainqueur.",
+      "game_ui_rules": "Touchez une pièce marquée d’un point puis une case mise en évidence, ou faites-y glisser la pièce. L’échiquier indique qui joue et le coup à jouer dans la série. Choisissez une pièce pour promouvoir un pion. Utilisez Passer un coup lorsque le bouton apparaît.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
         "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "Les échecs progressifs allongent chaque tour : un coup, puis deux, puis trois, et la série continue de grandir jusqu'au mat. Deux joueurs commandent des armées complètes sur un plateau de 8 sur 8 aux cases alternées."
@@ -3836,25 +4150,43 @@
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "title": "Échecs progressifs",
-        "board_turn": "À vous de jouer",
-        "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "board_finished": "Partie terminée",
+        "white": "Blancs",
+        "black": "Noirs",
+        "your_turn": "À vous de jouer · {side}",
+        "side_turn": "Au trait · {side}",
+        "choose_promotion": "Choisissez la pièce de promotion.",
+        "choose_piece": "Choisissez une pièce marquée d’un point.",
         "chess_origin": "Choisir la pièce en {square}",
         "chess_destination": "Déplacer en {square}",
         "chess_promote": "Promouvoir en {piece}",
-        "chess_play": "Jouer le coup",
-        "chess_continue": "Choisissez la prochaine case d’arrivée",
-        "chess_reset": "Effacer la sélection"
+        "chess_reset": "Effacer la sélection",
+        "queen": "Dame",
+        "rook": "Tour",
+        "bishop": "Fou",
+        "knight": "Cavalier",
+        "board_finished": "Partie terminée",
+        "mate": "{side} gagne par échec et mat",
+        "bare_kings": "Nulle · Il ne reste que les rois",
+        "stalemate": "Nulle · Pat",
+        "move_limit": "Nulle · Limite de coups",
+        "series_progress": "Coup {move} sur {total}",
+        "choose_destination": "Touchez une case marquée.",
+        "last_in_series": "Dernier coup · Échec autorisé.",
+        "answer_check": "Roi en échec",
+        "restore_safety": "Roi en échec · Mettez-le à l’abri avant la fin du tour.",
+        "forced_pass": "Aucun coup légal à cette étape.",
+        "pass": "Passer un coup",
+        "last_pass": "{side} a passé un coup",
+        "last_move": "{side} a joué {from} → {to}",
+        "chess_capture": "Capturer en {square}",
+        "board_draw": "Partie nulle"
       }
     },
     "hi": {
       "display_name": "प्रोग्रेसिव शतरंज",
       "short_description": "प्रोग्रेसिव शतरंज हर बारी को बढ़ाता है: एक चाल, फिर दो, फिर तीन, और यह क्रम तब तक लंबा होता है जब तक कोई मात न खा जाए। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।",
-      "game_logic_rules": "मोहरे मानक शतरंज की तरह चलते हैं: प्यादे आगे बढ़ते हैं (जहाँ अनुमति हो, अपनी शुरुआती पंक्ति से दो घर), तिरछे मारते हैं, और अंतिम पंक्ति पर पदोन्नत होते हैं; घोड़े कूदते हैं; ऊँट, रूक और वज़ीर फिसलते हैं; राजा एक घर चलता है। जहाँ राजा शाही है, शत्रु राजा को मारना कभी अनुमत नहीं: इसके बजाय हमले में आए राजा को बचाना होता है, और शह-मात या गतिरोध खेल समाप्त करता है। बारी हर बार एक चाल बढ़ती है: सफ़ेद एक चाल खेलता है, काला दो, सफ़ेद तीन, और इसी तरह। आप कभी शत्रु राजा को नहीं मार सकते, और शह केवल अपनी शृंखला की आखिरी चाल से दी जा सकती है (शह देने वाली आखिरी चाल जो मात हो, तुरंत जिताती है); बारी के अंत में आपका अपना राजा शह में नहीं रहना चाहिए। यदि बारी के बीच में कोई चाल न हो, तो उस हिस्से को छोड़ने के लिए अपने राजा को दबाएँ। यदि 400 आधी-चालों तक कोई विजेता न हो, तो खेल बराबरी पर छूटता है।",
-      "game_ui_rules": "अपनी किसी गोटी पर टैप करें, फिर चमकते खाने पर टैप करें। पदोन्नति हो तो नई गोटी चुनें।",
+      "game_logic_rules": "सफ़ेद एक चाल चलता है, काला दो, फिर सफ़ेद तीन। हर नई बारी में क्रम एक चाल बढ़ता है। मोहरों की चाल, कैसलिंग और प्रोमोशन शतरंज के अनुसार हैं। शह केवल बारी की अंतिम चाल में दे सकते हैं। बारी की शुरुआत में राजा को शह है तो पहली चाल में उसे बचाना होगा। इसके बाद राजा अस्थायी रूप से शह में आ सकता है, लेकिन बारी के अंत में सुरक्षित होना चाहिए। बीच में कोई वैध चाल न हो तो विकल्प मिलने पर एक चाल छोड़ें। खेल आगे न बढ़ सके तो मात से जीत और गतिरोध से ड्रॉ होता है। एन पासां केवल बारी की पहली चाल में उस प्यादे पर कर सकते हैं जो पिछली बारी में दो खाने चला और वहीं रहा। केवल दोनों राजा बचें या बिना विजेता 400 चालें हो जाएँ तो ड्रॉ है।",
+      "game_ui_rules": "बिंदु वाले मोहरे पर टैप करें, फिर चिह्नित खाने पर टैप करें या मोहरे को वहाँ खींचें। बोर्ड बताता है कि किसकी बारी है और क्रम की कौन सी चाल अगली है। प्यादे के प्रोमोशन के लिए मोहरा चुनें। विकल्प दिखने पर एक चाल छोड़ें बटन दबाएँ।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "प्रोग्रेसिव शतरंज हर बारी को बढ़ाता है: एक चाल, फिर दो, फिर तीन, और यह क्रम तब तक लंबा होता है जब तक कोई मात न खा जाए। दो खिलाड़ी 8 गुणा 8 के एकांतर घरों वाले बोर्ड पर पूरी सेनाओं का संचालन करते हैं।"
@@ -3863,25 +4195,43 @@
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "प्रोग्रेसिव शतरंज",
-        "board_turn": "आपकी बारी",
-        "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "board_finished": "खेल समाप्त",
+        "white": "सफ़ेद",
+        "black": "काला",
+        "your_turn": "आपकी चाल · {side}",
+        "side_turn": "चाल की बारी · {side}",
+        "choose_promotion": "पदोन्नति की गोटी चुनें।",
+        "choose_piece": "बिंदु वाली गोटी चुनें।",
         "chess_origin": "{square} की गोटी चुनें",
         "chess_destination": "{square} पर चलें",
         "chess_promote": "{piece} में पदोन्नति",
-        "chess_play": "चाल चलें",
-        "chess_continue": "अगला उतरने का खाना चुनें",
-        "chess_reset": "चयन हटाएँ"
+        "chess_reset": "चयन हटाएँ",
+        "queen": "रानी",
+        "rook": "हाथी",
+        "bishop": "ऊँट",
+        "knight": "घोड़ा",
+        "board_finished": "खेल समाप्त",
+        "mate": "{side} की शह-मात से जीत",
+        "bare_kings": "ड्रॉ · केवल राजा बचे",
+        "stalemate": "ड्रॉ · गतिरोध",
+        "move_limit": "ड्रॉ · चालों की सीमा",
+        "series_progress": "कुल {total} में से चाल {move}",
+        "choose_destination": "चिह्नित खाने पर टैप करें।",
+        "last_in_series": "अंतिम चाल · शह दे सकते हैं।",
+        "answer_check": "राजा को शह",
+        "restore_safety": "राजा को शह · बारी खत्म होने से पहले उसे बचाएँ।",
+        "forced_pass": "इस चरण में कोई वैध चाल नहीं है।",
+        "pass": "एक चाल छोड़ें",
+        "last_pass": "{side} ने एक चाल छोड़ी",
+        "last_move": "{side} ने {from} → {to} खेला",
+        "chess_capture": "{square} पर मोहरा मारें",
+        "board_draw": "ड्रॉ"
       }
     },
     "pt": {
       "display_name": "Xadrez progressivo",
       "short_description": "O xadrez progressivo alonga cada turno: uma jogada, depois duas, depois três, e a série continua a crescer até alguém levar mate. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas.",
-      "game_logic_rules": "As peças movem-se como no xadrez padrão: os peões avançam (duas casas a partir da fileira inicial, onde permitido), capturam na diagonal e promovem na última fileira; os cavalos saltam; bispos, torres e rainhas deslizam; o rei anda uma casa. Capturar o rei inimigo nunca é permitido onde o rei é real: em vez disso, um rei atacado tem de ser salvo, e o xeque-mate ou o afogamento termina a partida. Os turnos crescem uma jogada de cada vez: as brancas jogam uma, as pretas duas, as brancas três, e assim por diante. Nunca pode capturar o rei inimigo, e o xeque só pode ser dado com a última jogada da sua série (uma jogada final de xeque que seja mate ganha de imediato); o seu próprio rei não deve ficar em xeque no fim do seu turno. Se ficar sem jogadas a meio do turno, toque no seu próprio rei para passar essa parte. Se passarem 400 meios-lances sem vencedor, a partida empata.",
-      "game_ui_rules": "Toque numa das suas peças e depois numa casa destacada. Se houver promoção, escolha a nova peça.",
+      "game_logic_rules": "Brancas jogam uma vez, pretas duas, brancas três, e cada turno acrescenta uma jogada à série. Valem os movimentos do xadrez, o roque e a promoção. Só se pode dar xeque na última jogada da série. Se o seu rei começa o turno em xeque, deve sair dele na primeira jogada. Depois pode ficar temporariamente exposto, mas deve estar seguro no fim da série. Se não houver jogada legal a meio da série, passe uma jogada quando essa opção aparecer. Se a partida não puder continuar, o xeque-mate dá vitória e o afogamento dá empate. A captura en passant só pode ser feita na primeira jogada da série, contra um peão que avançou duas casas na série anterior e lá ficou. Se só restarem os reis ou forem atingidas 400 jogadas individuais sem vencedor, há empate.",
+      "game_ui_rules": "Toque numa peça marcada com um ponto e depois numa casa realçada, ou arraste a peça até lá. O tabuleiro indica quem joga e qual é a próxima jogada da série. Escolha uma peça ao promover um peão. Use Passar uma jogada quando aparecer.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "O xadrez progressivo alonga cada turno: uma jogada, depois duas, depois três, e a série continua a crescer até alguém levar mate. Dois jogadores comandam exércitos completos num tabuleiro de 8 por 8 de casas alternadas."
@@ -3890,25 +4240,43 @@
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "title": "Xadrez progressivo",
-        "board_turn": "Sua vez",
-        "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "board_finished": "Fim da partida",
+        "white": "Brancas",
+        "black": "Pretas",
+        "your_turn": "Sua vez · {side}",
+        "side_turn": "Vez de jogar · {side}",
+        "choose_promotion": "Escolha a peça para a promoção.",
+        "choose_piece": "Selecione uma peça marcada com um ponto.",
         "chess_origin": "Selecionar peça em {square}",
         "chess_destination": "Mover para {square}",
         "chess_promote": "Promover a {piece}",
-        "chess_play": "Jogar lance",
-        "chess_continue": "Escolha a próxima casa de chegada",
-        "chess_reset": "Limpar seleção"
+        "chess_reset": "Limpar seleção",
+        "queen": "Dama",
+        "rook": "Torre",
+        "bishop": "Bispo",
+        "knight": "Cavalo",
+        "board_finished": "Fim da partida",
+        "mate": "{side} vence por xeque-mate",
+        "bare_kings": "Empate · Restam apenas os reis",
+        "stalemate": "Empate · Afogamento",
+        "move_limit": "Empate · Limite de lances",
+        "series_progress": "Jogada {move} de {total}",
+        "choose_destination": "Toque numa casa marcada.",
+        "last_in_series": "Última jogada · Pode dar xeque.",
+        "answer_check": "Rei em xeque",
+        "restore_safety": "Rei em xeque · Proteja-o antes de terminar o turno.",
+        "forced_pass": "Não há jogada legal nesta etapa.",
+        "pass": "Passar uma jogada",
+        "last_pass": "{side} passou uma jogada",
+        "last_move": "{side} jogou {from} → {to}",
+        "chess_capture": "Capturar em {square}",
+        "board_draw": "Empate"
       }
     },
     "zh": {
       "display_name": "渐进棋",
       "short_description": "渐进棋让每回合不断变长:先走一步,再走两步,然后三步,系列持续增长,直到有人被将杀。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。",
-      "game_logic_rules": "棋子按标准国际象棋规则移动:兵向前走(在允许时可从起始行走两格),斜着吃子,到达底线升变;马跳跃;象、车、后滑动;王走一格。在王为王室棋子的变体中,永远不允许吃掉对方的王:受到攻击的王必须被解救,将杀或逼和结束对局。回合每次增加一步:白方走一步,黑方走两步,白方走三步,以此类推。永远不能吃掉对方的王,且只能用系列的最后一步将军(若最后一步将军构成将杀则立即获胜);回合结束时自己的王不能处于被将军状态。如果在回合中途无棋可走,点击自己的王跳过该步。 若 400 半步后仍无胜者,本局平局。",
-      "game_ui_rules": "点击己方棋子，再点击高亮格。如果发生升变，请选择新的棋子。",
+      "game_logic_rules": "白方先走一步，黑方走两步，接着白方走三步。此后每回合的步数增加一步。棋子走法、王车易位和升变遵循国际象棋规则。只能在本回合的最后一步将军。如果回合开始时王被将军，第一步必须解围。随后可以暂时让王受到攻击，但回合结束时王必须安全。如果回合中途无合法走法，可在出现选项时跳过一步。无法继续时，将死者获胜，逼和则为和棋。吃过路兵须在回合第一步进行，对方的兵须在上一回合走了两格且仍停在该格。只剩双王或走满400步仍无赢家，即为和棋。",
+      "game_ui_rules": "点按带圆点的棋子，再点按高亮的格子，也可以把棋子拖到那里。棋盘会显示当前走棋方和回合中的步数。兵升变时请选择棋子。出现“跳过一步”时可使用该按钮。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Progressive Chess grows every turn: one move, then two, then three, and the series keeps lengthening until someone is mated. Two players command full armies on an 8 by 8 board of alternating squares.": "渐进棋让每回合不断变长:先走一步,再走两步,然后三步,系列持续增长,直到有人被将杀。 两名玩家在 8 乘 8 的黑白相间棋盘上指挥完整的军队。"
@@ -3917,18 +4285,36 @@
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
-        "title": "渐进棋",
-        "board_turn": "轮到你了",
-        "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "board_finished": "游戏结束",
+        "white": "白方",
+        "black": "黑方",
+        "your_turn": "轮到你了 · {side}",
+        "side_turn": "当前回合 · {side}",
+        "choose_promotion": "选择升变棋子。",
+        "choose_piece": "选择带圆点标记的棋子。",
         "chess_origin": "选择 {square} 上的棋子",
         "chess_destination": "移到 {square}",
         "chess_promote": "升变为 {piece}",
-        "chess_play": "落子",
-        "chess_continue": "选择下一个落点",
-        "chess_reset": "清除选择"
+        "chess_reset": "清除选择",
+        "queen": "后",
+        "rook": "车",
+        "bishop": "象",
+        "knight": "马",
+        "board_finished": "游戏结束",
+        "mate": "{side}将死获胜",
+        "bare_kings": "和棋 · 只剩双王",
+        "stalemate": "和棋 · 逼和",
+        "move_limit": "和棋 · 达到步数上限",
+        "series_progress": "第 {move} 步，共 {total} 步",
+        "choose_destination": "点按标记的目标格。",
+        "last_in_series": "本回合最后一步，可将军。",
+        "answer_check": "王被将军",
+        "restore_safety": "王被将军 · 请在回合结束前解围。",
+        "forced_pass": "这一步无合法走法。",
+        "pass": "跳过一步",
+        "last_pass": "{side}跳过了一步",
+        "last_move": "{side}走了 {from} → {to}",
+        "chess_capture": "在 {square} 吃子",
+        "board_draw": "和棋"
       }
     }
   },
