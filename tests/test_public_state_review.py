@@ -88,7 +88,7 @@ HIDDEN_FIXTURES.update({
     "dark_souls_the_board_game", "demon_dice", "dialect", "diceland",
     "dinosaur_island", "doom_the_board_game", "doppelkopf", "dordle", "dragon_dice",
     "dream_home", "dreidel", "dreierles", "dreiertarock", "embassy_chess",
-    "fall_of_magic", "falling_sky", "fallout_the_board_game", "fiasco",
+    "fall_of_magic", "falling_sky", "fiasco",
     "fire_in_the_lake", "fireball_island", "firefly_the_game", "five_hundred",
     "for_the_queen", "friedrich", "funfzehnern", "gator_golf",
     "general_knowledge_trivia", "geography_trivia", "german_whist",
