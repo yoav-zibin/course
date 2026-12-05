@@ -260,6 +260,78 @@ def rebuild(kind, package, source):
     }
 
 
+def rebuild_bau_cua(package):
+    spec = package["declarative_ui"]
+    copy = {key: CROWN_COPY[key] for key in (
+        "seat_name", "seat_turn", "round_progress", "match_ended", "first_roll",
+    )}
+    copy.update({key: COPY[key] for key in ("dice_add", "dice_remove")})
+    copy.update({
+        "gourd": ("Gourd", "Calabaza", "Calebasse", "Kürbis", "Cabaça", "葫芦", "लौकी", "قرع"),
+        "crab": ("Crab", "Cangrejo", "Crabe", "Krabbe", "Caranguejo", "螃蟹", "केकड़ा", "سلطعون"),
+        "fish": ("Fish", "Pez", "Poisson", "Fisch", "Peixe", "鱼", "मछली", "سمكة"),
+        "deer": ("Deer", "Ciervo", "Cerf", "Hirsch", "Cervo", "鹿", "हिरण", "غزال"),
+        "rooster": ("Rooster", "Gallo", "Coq", "Hahn", "Galo", "公鸡", "मुर्गा", "ديك"),
+        "prawn": ("Prawn", "Gamba", "Crevette", "Garnele", "Camarão", "虾", "झींगा", "روبيان"),
+        "last_result": ("{name} rolled · {net} pts", "{name} tiró · {net} pts", "{name} a lancé · {net} pts", "{name} würfelte · {net} Pkt.", "{name} rolou · {net} pts", "{name} 掷骰 · {net} 分", "{name} ने फेंका · {net} अंक", "رمى {name} · {net} نقطة"),
+        "edit_hint": ("Use + and − to set your stakes.", "Usa + y − para ajustar tus apuestas.", "Ajustez vos mises avec + et −.", "Setze deine Punkte mit + und −.", "Use + e − para ajustar as apostas.", "用 + 和 − 调整下注。", "+ और − से दाँव तय करें।", "استخدم + و− لضبط الرهان."),
+        "draft_total": ("Stake: {n}/6 · Max 3 per symbol", "Apuesta: {n}/6 · Máx. 3 por símbolo", "Mise : {n}/6 · 3 max. par symbole", "Einsatz: {n}/6 · Max. 3 je Symbol", "Aposta: {n}/6 · Máx. 3 por símbolo", "下注：{n}/6 · 每个图案最多 3 分", "दाँव: {n}/6 · हर चिह्न पर अधिकतम 3", "الرهان: {n}/6 · ٣ لكل رمز كحد أقصى"),
+        "roll_stakes": ("Roll three dice", "Tirar tres dados", "Lancer les trois dés", "Drei Würfel werfen", "Rolar três dados", "掷三颗骰子", "तीन पासे फेंकें", "ارمِ ثلاثة أحجار نرد"),
+    })
+    instructions = (
+        "Use + and − to allocate 1–6 virtual points across the six symbols, with at most 3 on any symbol. "
+        "Select Roll three dice to play your stakes. Each appearance of a staked symbol earns its stake in points. "
+        "If it never appears, you lose its stake. The roll shows who played and each staked symbol’s point change. "
+        "Both players start at 20 points. After eight turns each, the higher score wins and equal scores draw.",
+        "Usa + y − para repartir entre 1 y 6 puntos virtuales entre los seis símbolos, con un máximo de 3 por símbolo. Pulsa Tirar tres dados para jugar. Cada aparición de un símbolo apostado suma los puntos apostados. Si no aparece, pierdes esos puntos. La tirada muestra quién jugó y el cambio de puntos de cada símbolo apostado. Ambos jugadores empiezan con 20 puntos. Tras ocho turnos por persona, gana la puntuación más alta y las puntuaciones iguales empatan.",
+        "Utilisez + et − pour répartir 1 à 6 points virtuels entre les six symboles, avec 3 au maximum par symbole. Choisissez Lancer les trois dés pour jouer vos mises. Chaque apparition d’un symbole misé rapporte sa mise en points. S’il n’apparaît pas, vous perdez sa mise. Le résultat indique qui a joué et la variation de points pour chaque symbole misé. Chaque joueur part de 20 points. Après huit tours chacun, le meilleur score gagne et les scores identiques font match nul.",
+        "Verteile mit + und − insgesamt 1 bis 6 virtuelle Punkte auf die sechs Symbole, höchstens 3 pro Symbol. Wähle Drei Würfel werfen, um den Einsatz zu spielen. Jedes Auftreten eines gewählten Symbols bringt dessen Einsatz als Punkte. Erscheint es nie, verlierst du den Einsatz. Das Ergebnis zeigt, wer gespielt hat und wie sich die Punkte je gesetztem Symbol ändern. Beide beginnen mit 20 Punkten. Nach je acht Zügen gewinnt die höhere Punktzahl. Gleiche Punktzahlen bedeuten Unentschieden.",
+        "Use + e − para distribuir de 1 a 6 pontos virtuais pelos seis símbolos, com até 3 por símbolo. Selecione Rolar três dados para jogar. Cada vez que um símbolo apostado aparece, você ganha os pontos nele apostados. Se não aparecer, você perde esses pontos. O resultado mostra quem jogou e a variação de pontos de cada símbolo apostado. Ambos começam com 20 pontos. Após oito turnos por pessoa, vence a maior pontuação. Pontuações iguais empatam.",
+        "用 + 和 − 在六个图案上分配 1 到 6 个虚拟积分，每个图案最多下注 3 分。选择“掷三颗骰子”来确认下注。下注的图案每出现一次，就赢得该图案的下注分数。如果一次都没出现，就扣除该图案的下注分数。结果会显示投掷者及每个下注图案的分数变化。双方各从 20 分开始。每人完成八个回合后，得分较高者获胜，同分则打平。",
+        "+ और − से छह चिह्नों पर कुल 1 से 6 आभासी अंक लगाएँ। एक चिह्न पर अधिकतम 3 अंक लगा सकते हैं। दाँव खेलने के लिए तीन पासे फेंकें चुनें। जिस चिह्न पर दाँव लगा है, वह जितनी बार आए उतनी बार उसके दाँव के अंक मिलते हैं। अगर वह एक बार भी न आए तो दाँव के अंक कटते हैं। नतीजे में खेलने वाले का नाम और हर चुने हुए चिह्न पर अंकों का बदलाव दिखता है। दोनों खिलाड़ी 20 अंकों से शुरू करते हैं। दोनों की आठ-आठ बारियों के बाद अधिक अंक वाला जीतता है। बराबर अंक होने पर मुकाबला ड्रॉ होता है।",
+        "استخدم + و− لتوزيع ١ إلى ٦ نقاط افتراضية على الرموز الستة، بحد أقصى ٣ نقاط لكل رمز. اختر ارمِ ثلاثة أحجار نرد لتثبيت الرهان. في كل مرة يظهر فيها رمز راهنت عليه، تكسب مقدار رهانه من النقاط. وإذا لم يظهر، تخسر نقاط رهانه. تعرض النتيجة اسم اللاعب وتغيّر نقاط كل رمز راهن عليه. يبدأ اللاعبان برصيد ٢٠ نقطة لكل منهما. بعد ثمانية أدوار لكل لاعب يفوز صاحب الرصيد الأعلى، وتتعادل النتيجة إذا تساوى الرصيدان.",
+    )
+    rules = (
+        "Stake 1–6 virtual points per turn across gourd, crab, fish, deer, rooster and prawn, with at most 3 on any symbol. Roll three dice. For each staked symbol, gain its stake once per matching die or lose its stake if there are no matches. Each player starts at 20 points and takes eight turns. The higher final score wins. Equal scores draw and split any match pot.",
+        "Apuesta de 1 a 6 puntos virtuales por turno entre calabaza, cangrejo, pez, ciervo, gallo y camarón, con un máximo de 3 por símbolo. Tira tres dados. Cada dado que coincida con un símbolo apostado suma su apuesta. Sin coincidencias, se pierde esa apuesta. Cada jugador empieza con 20 puntos y juega ocho turnos. Gana la mayor puntuación final. Un empate divide cualquier bote de la partida.",
+        "Misez 1 à 6 points virtuels par tour sur la courge, le crabe, le poisson, le cerf, le coq et la crevette, avec 3 au maximum par symbole. Lancez trois dés. Chaque dé correspondant à un symbole misé rapporte sa mise. Sans correspondance, la mise est perdue. Chaque joueur commence à 20 points et joue huit tours. Le meilleur score final gagne. À égalité, le pot éventuel est partagé.",
+        "Setze pro Zug 1 bis 6 virtuelle Punkte auf Kürbis, Krabbe, Fisch, Hirsch, Hahn und Garnele, maximal 3 pro Symbol. Wirf drei Würfel. Jeder Treffer bringt den Einsatz des Symbols. Ohne Treffer geht der Einsatz verloren. Beide starten mit 20 Punkten und spielen je acht Züge. Die höhere Endpunktzahl gewinnt. Bei Gleichstand wird ein vorhandener Topf geteilt.",
+        "Aposte de 1 a 6 pontos virtuais por turno em cabaça, caranguejo, peixe, cervo, galo e camarão, com até 3 por símbolo. Jogue três dados. Cada dado que mostrar um símbolo apostado rende a sua aposta. Sem correspondências, perde-se a aposta. Cada jogador começa com 20 pontos e joga oito turnos. Vence a maior pontuação final. Em caso de empate, divide-se qualquer pote da partida.",
+        "每回合可在葫芦、蟹、鱼、鹿、鸡和虾上下注 1 到 6 个虚拟积分，每个图案最多 3 分。掷三颗骰子。下注的图案每出现一次，就赢得该图案的下注分数。如果一次都没出现，就扣除该图案的下注分数。双方各从 20 分开始，每人玩八回合。最终得分较高者获胜。同分则打平，若有奖池则平分。",
+        "हर बारी में लौकी, केकड़ा, मछली, हिरण, मुर्गा और झींगा पर कुल 1 से 6 आभासी अंक लगाएँ। हर चिह्न पर अधिकतम 3 अंक लगा सकते हैं। तीन पासे फेंकें। जिस चिह्न पर दाँव लगा है, हर मेल खाते पासे पर उसके दाँव के अंक मिलते हैं। कोई मेल न होने पर उसका दाँव कटता है। दोनों खिलाड़ी 20 अंकों से शुरू करते हैं और आठ-आठ बार खेलते हैं। अधिक अंतिम अंक वाला जीतता है। बराबरी पर मुकाबला ड्रॉ होता है और कोई भी पुरस्कार राशि बाँटी जाती है।",
+        "راهن في كل دور بما بين نقطة و٦ نقاط افتراضية على القرع والسلطعون والسمك والغزال والديك والروبيان، بحد أقصى ٣ نقاط لكل رمز. ارمِ ثلاثة أحجار نرد. تكسب مقدار رهان الرمز عن كل حجر يطابقه، وتخسر رهانه عند عدم ظهوره. يبدأ كل لاعب برصيد ٢٠ نقطة ويلعب ثمانية أدوار. يفوز صاحب الرصيد النهائي الأعلى. عند التعادل يُقسَم أي وعاء للجولة.",
+    )
+    keep = ("title", "waiting", "your_turn", "winner", "draw", "score", "replay", "server_illegal")
+    for index, locale in enumerate(LOCALES):
+        entry = spec if locale == "en" else package["translations"][locale]
+        field = "strings" if locale == "en" else "client_strings"
+        entry[field] = {key: entry[field][key] for key in keep}
+        entry[field].update({key: variants[index] for key, variants in copy.items()})
+        if locale != "en":
+            entry["game_ui_rules"] = instructions[index]
+            entry["game_logic_rules"] = rules[index]
+    package["ui_instructions"] = instructions[0]
+    package["rules"] = rules[0]
+
+    spec["viewport"] = {"width": 360, "height": 480}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+         "color": "#352527", "line_color": "#352527"},
+        {"id": "tray", "kind": "zone", "x": 8, "y": 103, "width": 344, "height": 125,
+         "color": "#513334", "line_color": "#8e6259"},
+    ]
+    spec["piece_types"] = {
+        "die": dict(piece("rect", 52, "#f3e4c7", "#352527"), font_size=30),
+        "matched_die": dict(piece("rect", 52, "#ffd793", "#352527"), font_size=30, border_color="#fff2b9"),
+        "animal": dict(piece("rect", 104, "#5c3a3a", "#fff1dc"), height=34, font_size=22),
+        "selection": dict(piece("rect", 104, "#ffd793", "#352527"), height=34, font_size=22),
+        "button": dict(piece("rect", 50, "#8d4c42", "#fff1dc"), font_size=29, border_color="#dd9b83"),
+        "disabled": dict(piece("rect", 50, "#473337", "#bba1a3"), font_size=24),
+    }
+    source = (PACKAGES / "bau_cua_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
+
+
 def rebuild_poker_dice(package):
     spec = package["declarative_ui"]
     spec["viewport"] = {"width": 450, "height": 396}
@@ -292,6 +364,8 @@ def main():
         package = json.loads(path.read_text(encoding="utf-8"))
         if kind == "crown_and_anchor":
             rebuild_crown_and_anchor(package)
+        elif kind == "bau_cua":
+            rebuild_bau_cua(package)
         elif kind == "chuck_a_luck":
             rebuild_chuck_a_luck(package)
         elif kind == "kitsune_bakuchi":

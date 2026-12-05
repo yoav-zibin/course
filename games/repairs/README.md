@@ -11798,3 +11798,21 @@ private until a player solves the opponent’s code. BuildPlay ends on the first
 guess with four bulls.
 [Technical University of Gabrovo rules](https://kst.tugab.bg/students/IvayloBelev/BullsAndCows/BullsAndCows.pdf#page=2) ·
 [Netea’s two-player implementation](https://www.future.netea.bg/bulls-and-cows/).
+
+### Bầu cua cá cọp v2
+
+Export [pinned v1](https://buildplay.fun/games/84498279-b3de-4b48-9e56-d67af632fbb7/versions/1)
+as `ui.js` and `presentation.json`, removing `ui_code` from the presentation
+JSON. Export `translations.json` without synthesized English. Save
+`game_logic_rules` and `game_ui_rules` as `rules.txt` and `ui-instructions.txt`.
+Sort JSON keys and use two-space indentation, UTF-8, and a final LF in each file.
+Apply [the repair](bau-cua-v1.patch) with `patch -p1 --fuzz=0` and restore
+`ui.js` to `declarative_ui.ui_code`. Regenerate the authoring package with
+`python3 tools/build_archived_dice_games.py bau_cua`.
+
+The compact table shows legal stake adjustments, the draft total, the last
+bettor, each staked symbol's score change, and the final result. BuildPlay
+keeps its two-player variant with 20 starting points, eight turns each and
+a limit of six virtual points per roll, at most three per symbol.
+[Thanh Thùy Secondary School's account of the traditional game](https://thcsthanhthuy.xatamhung.edu.vn/giao-duc-trung-hoc-co-so/tro-choi-dan-gian-trong-ket-noi-duong-dai-113.html)
+describes the six symbols and scoring from three dice.
