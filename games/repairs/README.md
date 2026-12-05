@@ -1242,6 +1242,17 @@ smugglers who remain aboard once they reach the boat.
   as `server.js` and apply [atomic-chess-v2-bot.patch](atomic-chess-v2-bot.patch).
   The computer evaluates legal capture replies and avoids immediate losses
   when a safer move is available.
+- **Atomic Chess v4.** Export `server_code` as `server.js` and
+  `declarative_ui.ui_code` as `ui.js` from
+  [pinned v3](https://buildplay.fun/games/e5549d5d-ab7a-4f31-aed4-3396c1bea2de/versions/3).
+  Apply [atomic-chess-v3.patch](atomic-chess-v3.patch) and take the remaining
+  presentation, rules, translations and example fields from
+  [the Atomic Chess package](../declarative/atomic_chess.json).
+  Adjacent kings suppress direct check, a winning blast can answer check,
+  and an exploded rook loses its castling right. The board shows legal taps
+  and drops, the current side, the last blast and the result. The 300-half-move
+  limit remains part of the BuildPlay variant.
+  [Lichess Atomic rules](https://lichess.org/variant/atomic)
 
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
