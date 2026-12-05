@@ -13905,3 +13905,11 @@ Export `declarative_ui.ui_code` from [Jungle v12](https://buildplay.fun/games/b2
 ### Dominion: Seaside v3
 
 Export `server_code` from [Dominion: Seaside v2](https://buildplay.fun/games/e9748f6a-df2a-4ba8-9694-d2ac733bf333/versions/2) as `server.js` and apply [the shuffle repair](dominion-seaside-v2-shuffle.patch). Opening hands and discard reshuffles use the match random stream, so rematches can deal different cards and a given seed still replays the same deal.
+
+### Trivial Pursuit difficulty, Poch sequence play and Jaipur solo description
+
+[Trivial Pursuit v9](https://buildplay.fun/games/ae0fe2d3-95c1-4a52-be83-5b6100cb091f/versions/9) lets the first human to roll choose Easy, Standard or Hard for the match. Each category has five easier and five harder questions. Standard draws from all ten. Computer answer accuracy is 40%, 60% and 85%, respectively. The [difficulty patch](trivial-pursuit-v8-difficulty.patch) applies to v8. Export the server and UI reducers as `server.js` and `ui.js`, the rest of the UI as `declarative_ui.json`, and the unit tests and translations under their field names.
+
+The [Poch rules edit](poch-v2-sequence.patch) clarifies that anyone holding the next card must play it. The [Jaipur description edit](jaipur-v5-solo.patch) identifies the computer opponent in solo play before a match starts. Both edits apply in place to the existing gameplay versions, Poch v2 and Jaipur v5, in all eight languages.
+
+For these patches, serialize JSON as sorted two-space UTF-8 with unescaped Unicode and a final newline. Export plain text fields as UTF-8 with a final newline.
