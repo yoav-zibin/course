@@ -11631,6 +11631,24 @@ describe the four-peg codes, repeated colors, and feedback. In BuildPlay both
 players set a code and take turns guessing. The first to crack a code wins.
 Two sets of ten unsuccessful guesses result in a draw.
 
+### Mastermind (Shared Code) v2
+
+Export [pinned v1](https://buildplay.fun/games/4641508d-a213-4f2f-9fe6-4232147d1273/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `translations.json` without
+synthesized English, and `ui-instructions.txt` from `game_ui_rules`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[mastermind-shared-code-v1.patch](mastermind-shared-code-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the [authoring package](../declarative/mastermind_shared_code.json)
+with `python3 tools/build_archived_guess_games.py mastermind_shared_code`.
+
+One to four players guess the same generated code of four pegs from six
+colors, with repeats allowed. The first exact guess wins. If every player
+uses ten guesses, the match is a draw. The board names the active player,
+puts Undo and Guess beside the draft, shows both clue counts in shared
+history, and reveals the code with the result.
+[Hasbro rules](https://www.hasbro.com/common/documents/430e4f3f6bfd10148a8ef35124427085/E0A7EB4950569047F5C0080A51F685F8.pdf#page=2)
+· [Pressman rules](https://www.gameon.cafe/Pdf/GameInstructions/Mastermind_EN.pdf#page=2)
+
 ### Hare and Hounds v2
 
 Export [pinned v1](https://buildplay.fun/games/9880c088-3031-4a20-b1e2-edb1772f7ff6/versions/1)
