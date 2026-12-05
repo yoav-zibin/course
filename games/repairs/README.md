@@ -13469,3 +13469,25 @@ pieces and destinations. The board shows the side to move, distinguishes
 captures, and records the latest move and reason for the result.
 [International Computer Games Association rules](https://icga.org/icga/games/Loa/) ·
 [Mind Sports Olympiad rules](https://mindsportsolympiad.com/product/lines-of-action-wc/)
+
+### Chicago v2
+
+Export [pinned v1](https://buildplay.fun/games/646b085d-c0ff-40e8-bd5e-5f07391c5b81/versions/1)
+as `server.js`, `ui.js` from `declarative_ui.ui_code`, and
+`presentation.json` from the remaining presentation fields. Export
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui-instructions.txt` from `game_ui_rules`.
+Take `unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/8c99f858/games/declarative/chicago.json).
+Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [the repair](chicago-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/chicago.json) embeds the
+[reducer](../declarative/chicago_ui.js) via
+`python3 tools/build_archived_trick_games.py chicago`.
+
+The 2–4-player BuildPlay variant uses one deal, three poker awards, no trumps,
+and a five-point bonus for the fifth trick. The compact board shows the current
+phase, legal cards, exchanges, the latest poker award, and the winner and
+cards of the last completed trick. Running out of stock now shuffles the
+previous discards before dealing replacements.
+[Pagat rules](https://www.pagat.com/last/chicago.html) ·
+[Poker-SM tournament rules](https://pokersm.com/wp-content/uploads/2025/06/chicago-regler-juni-2025.pdf)

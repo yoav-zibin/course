@@ -75,7 +75,7 @@ INSTRUCTIONS = (
 
 
 def rebuild(kind, package, source):
-    if kind in {"karnoffel", "trappola"}:
+    if kind in {"chicago", "karnoffel", "trappola"}:
         if kind == "karnoffel":
             package["server_code"] = (PACKAGES / "karnoffel_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
@@ -152,8 +152,6 @@ def rebuild(kind, package, source):
         settings.update(contract=kind, team_scores=kind != "brandeln")
     if kind in AUCTION_GAMES:
         settings.update(auction=True, uses_points=kind in TAROT_GAMES | {"coinche"})
-    if kind == "chicago":
-        settings["multi_discard"] = True
     if kind in {"calabresella", "karnoffel", "knuffeln", "ramsch", "ristikontra", "kille_varmland"}:
         settings["shared_outcome"] = True
     selector = package["declarative_ui"]["strings"]
@@ -166,9 +164,9 @@ def rebuild(kind, package, source):
             strings.update({key: words[index] for key, words in ACTION_TEXT.items()})
         if kind in CONTRACT_GAMES | CHOICE_GAMES:
             strings.update({key: words[index] for key, words in CONTRACT_TEXT.items()})
-        if kind in AUCTION_GAMES | CONTRACT_GAMES | EXCHANGE_GAMES | {"calabresella", "reversis", "chicago", "fox_in_the_forest"}:
+        if kind in AUCTION_GAMES | CONTRACT_GAMES | EXCHANGE_GAMES | {"calabresella", "reversis", "fox_in_the_forest"}:
             strings.update({key: words[index] for key, words in AUCTION_TEXT.items()})
-        if kind in EXCHANGE_GAMES | {"chicago", "ristikontra"}:
+        if kind in EXCHANGE_GAMES | {"ristikontra"}:
             strings.update({key: words[index] for key, words in EXCHANGE_TEXT.items()})
         if locale == "en":
             source_strings = strings
