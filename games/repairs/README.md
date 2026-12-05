@@ -13302,3 +13302,24 @@ For v3, export `declarative_ui.ui_code` from
 as `ui.js`. Apply [the card interaction repair](doppelkopf-v2-card-actions.patch)
 with `patch -p1 --fuzz=0`. Legal cards receive the tap directly. The
 highlight and cards outside the legal set are inert.
+
+### Niagara v2
+
+Export [pinned v1](https://buildplay.fun/games/7ae651a2-56d3-4c09-93ba-f29c28d4e9ad/versions/1).
+Use `server_code` as `server.js`, `declarative_ui.ui_code` as `ui.js`,
+the remaining presentation as `presentation.json`, and translations
+without synthesized English as `translations.json`. Export
+`game_logic_rules` and `game_ui_rules` as `rules.txt` and
+`ui-instructions.txt`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5e9abc00/games/declarative/niagara.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](niagara-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the bundled reducer with
+`python3 tools/build_archived_race_adventures.py --game niagara`.
+
+The 3–5-player game retains sequential secret commitments, alternating
+fork flow, and shared wins at the end of the round. Players choose a
+paddle, canoe, destination, and any cargo option directly. The board
+shows the latest public action, current, cargo, banked gems and winners.
+Players who lost both canoes must spend a banked gem on a replacement
+if they have one. [Zoch Verlag rulebook](https://www.zoch-verlag.com/zoch_en/categories/family-games/niagara-601124900-en.html#downloads)

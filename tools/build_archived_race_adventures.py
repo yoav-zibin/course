@@ -91,6 +91,32 @@ def rebuild(package, kind, source):
         presentation["piece_types"] = types
         game_source = (PACKAGES / "smugglers_tide_ui.js").read_text(encoding="utf-8")
         presentation["ui_code"] = f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + game_source
+    if kind == "niagara":
+        width, height = 600, 572
+        presentation["viewport"].update(width=width, height=height, camera_controls=True)
+        presentation["boards"][0].update(width=width, height=height)
+        presentation["boards"][1].update(x=7, y=151, width=586, height=195)
+        water = ("water", "water_active", "harbor", "falls")
+        teams = tuple(f"team_{i}" for i in range(5))
+        gems = tuple(f"gem_{i}" for i in range(5))
+        types = {key: types[key] for key in water + teams + gems + ("card",)}
+        for key in water:
+            types[key].update(width=46, height=46)
+        types["water_active"]["color"] = "#baf6c2"
+        types["card"].update(width=64, height=52)
+        types.update({
+            "water_selected": tile(49, 49, "#ffe395", 24, "circle"),
+            "boat_location": tile(35, 25, "#b5c9c9", 17),
+            "boat_available": tile(39, 28, "#baf6c2", 19),
+            "boat_selected": tile(41, 30, "#ffe395", 19),
+            "paddle_small": tile(24, 25, "#e2d9b9", 17),
+            "winner": tile(26, 26, "#ffe395", 17, "circle"),
+        })
+        for i, key in enumerate(teams):
+            types[f"mini_{i}"] = tile(12, 12, types[key]["color"], 10, "circle")
+        presentation["piece_types"] = types
+        game_source = (PACKAGES / "niagara_ui.js").read_text(encoding="utf-8")
+        presentation["ui_code"] = f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + game_source
     return presentation
 
 
