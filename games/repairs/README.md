@@ -11730,3 +11730,23 @@ The BuildPlay variant uses one randomly hidden thimble on a 5×4 grid and
 one search per turn for two to four players. Clues use horizontal and
 vertical steps. [National Folklore Collection](https://www.duchas.ie/en/cbes/5008845/4960628/5076929)
 · [Oklahoma Ag in the Classroom rules](https://cdn.agclassroom.org/ok/lessons/lessons/games.pdf#page=6).
+
+### Rams v2
+
+Export [pinned v1](https://buildplay.fun/games/53502ff0-f38b-4d25-9b27-a4f4a437e4d1/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` with a final LF. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/adfa51938801ec2c73937aa63030132197033ebd/games/declarative/rams.json).
+Use sorted two-space UTF-8 JSON with a final LF and preserve JavaScript line
+endings. Apply [rams-v1.patch](rams-v1.patch) with
+`patch -p1 --fuzz=0`. Restore `ui.js` to `declarative_ui.ui_code`.
+Rebuild the [authoring package](../declarative/rams.json) with
+`python3 tools/build_archived_trick_games.py rams`.
+
+The compact table makes keeping the hand and swapping all five cards
+separate actions. It shows the active seat, legal cards, trick counts and the
+latest trick winner. The last trick stays on the table at the end of the deal.
+BuildPlay uses the compulsory opening deal for three to five players, with
+ace-high ranks, one blind swap, and a draw when the highest trick count is
+shared. [David Parlett’s Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=185).

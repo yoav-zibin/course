@@ -11,14 +11,14 @@ SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
 ACTION_GAMES = ARCHIVED_TABLE_GAMES | {"mariage", "skitgubbe", "trappola", "trekort", "tute", "twenty_nine"}
 CHOICE_GAMES = ACTION_GAMES | {"auction_whist", "bid_euchre", "oh_hell", "pinochle"}
-EXCHANGE_GAMES = {"bourre", "rams"}
+EXCHANGE_GAMES = {"bourre"}
 CONTRACT_GAMES = {"brandeln", "forty_five", "rook"}
 INDEXED_GAMES = {"doppelkopf", "jass", "klaberjass", "schafkopf", "tarneeb"}
 STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabresella", "chicago",
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-AUTHORED_TABLE_GAMES = {"boston", "briscan", "cucu", "cucumber", "michigan", "one_thousand_one", "put", "reversis", "triomphe", "twenty_nine"}
+AUTHORED_TABLE_GAMES = {"boston", "briscan", "cucu", "cucumber", "michigan", "one_thousand_one", "put", "rams", "reversis", "triomphe", "twenty_nine"}
 GAMES = AUTHORED_TABLE_GAMES | CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
@@ -83,7 +83,7 @@ def rebuild(kind, package, source):
         return
 
     if kind in AUTHORED_TABLE_GAMES:
-        if kind in {"cucumber", "one_thousand_one"}:
+        if kind in {"cucumber", "one_thousand_one", "rams"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=True)
