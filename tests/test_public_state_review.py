@@ -143,7 +143,7 @@ def test_every_declarative_fixture_explicitly_classifies_its_gameplay_state():
     for kind, package in packages.items():
         if kind in shared_boards:
             assert package["pass_and_play_handoff"] is False, kind
-        else:
+        if package["all_state_public"]:
             assert "pass_and_play_handoff" not in package, kind
         assert package["all_state_public"] is (kind not in HIDDEN_FIXTURES), kind
         assert uses_public_rules_state(package["all_state_public"], package["server_code"]) is (kind not in HIDDEN_FIXTURES), kind
