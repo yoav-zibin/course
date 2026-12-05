@@ -1,4 +1,4 @@
-import type {GameSpec, Piece, Scene} from './types';
+import type {GameSpec, MoveAnimation, Piece, Scene} from './types';
 
 export type MoveSound = 'move' | 'place' | 'capture' | 'hit' | 'miss' | 'card' | 'dice';
 
@@ -17,8 +17,9 @@ function eventKey(moveCount: number, pieceId: string) {
 }
 
 /** Add small, replay-safe flourishes to ordinary declarative scenes on accepted moves. */
-export function animateMoveScene(spec: GameSpec, before: Scene, after: Scene, moveCount: number): Scene {
+export function animateMoveScene(spec: GameSpec, before: Scene, after: Scene, moveCount: number, paths?: MoveAnimation[] | null): Scene {
   if (!after.pieces?.length) return after;
+  const movingPieces = new Set(paths?.filter(path => path.path.length > 1).map(path => path.piece_id));
   const previous = new Map((before.pieces || []).map(piece => [piece.id, piece]));
   return {
     ...after,
@@ -32,7 +33,9 @@ export function animateMoveScene(spec: GameSpec, before: Scene, after: Scene, mo
         (prior.face !== piece.face || prior.type !== piece.type)) kind = 'flip';
       else if (!prior) kind = 'pulse';
       else if (!samePosition(prior, piece) || prior.rotation !== piece.rotation || prior.scale !== piece.scale || prior.type !== piece.type) kind = 'pulse';
-      if (!kind) return piece;
+      // Destination-based IDs can make a moving piece look newly placed.
+      // Its authored travel already provides feedback for the accepted move.
+      if (!kind || (kind === 'pulse' && movingPieces.has(piece.id))) return piece;
       const duration_ms = kind === 'roll' ? 480 : kind === 'flip' ? 420 : 400;
       return {...piece, animation: {kind, key: eventKey(moveCount, piece.id), duration_ms}};
     }),

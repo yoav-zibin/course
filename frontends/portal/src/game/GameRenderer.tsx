@@ -229,7 +229,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     }
     if(newMove&&typeof moveCount==='number'){
       const before=sceneRef.current;
-      const decorated=animateMoveScene(spec,before,next,moveCount);
+      const decorated=animateMoveScene(spec,before,next,moveCount,result.last_move_animations);
       next.pieces=decorated.pieces;
       if(soundEnabledRef.current)playGameMoveSound(moveSoundForScene(spec,before,next));
     }
