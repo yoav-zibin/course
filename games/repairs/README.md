@@ -223,6 +223,22 @@ kitty, joker and bowers, and follow-suit rules follow Australian partnership
 play. [Pagat](https://www.pagat.com/euchre/500.html) and
 [Australian Card Games](https://australiancardgames.com.au/500-game/).
 
+### Kayles (13 pins) v2
+
+Export [pinned v1](https://buildplay.fun/games/612303be-4a72-4359-bce0-cab5f649f5e2/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `ui-instructions.txt`
+from `game_ui_rules`, and `translations.json` without the English entry.
+Use sorted two-space UTF-8 JSON with LF endings and a final newline per file.
+Apply [the repair](kayles-13-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/kayles_13.json) with
+`python3 tools/build_archived_line_games.py kayles_13`.
+
+The lane folds at pins 7 and 8 and marks the legal neighbors of the selected
+pin. The board names the player on turn and shows the last removal and
+winner. The 13-pin normal-play rules still require original adjacency for a
+pair and award the win to the player who removes the last pin.
+[Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/site-legacy-archive-sp20/games.php?game=kayles)
+
 ### Dots and Boxes (3×3) v2
 
 Export [pinned v1](https://buildplay.fun/games/fe1b356a-fc75-4064-b29d-0c9f5519f07e/versions/1)

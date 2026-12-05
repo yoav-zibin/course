@@ -4,14 +4,8 @@ import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
 
-LAYOUTS = {
-    "kayles_13": ("kayles", 7, 2, 72),
-}
-# Score Four and six-by-six SOS keep their own presentations.
 TEXT = {
     **STRINGS,
-    "line_remove_one": ("Remove one pin", "Quitar un bolo", "Enlever une quille", "Einen Kegel entfernen", "Tirar um pino", "取走一个瓶", "एक पिन हटाएँ", "أزل قطعة واحدة"),
-    "line_remove_pair": ("Remove this pin and the next", "Quitar este bolo y el siguiente", "Enlever cette quille et la suivante", "Diesen und den nächsten Kegel entfernen", "Tirar este pino e o seguinte", "取走这一个及下一个瓶", "यह पिन और अगला हटाएँ", "أزل هذه القطعة والتي تليها"),
     "line_level": ("Level {n}", "Nivel {n}", "Niveau {n}", "Ebene {n}", "Nível {n}", "第 {n} 层", "स्तर {n}", "المستوى {n}"),
     "line_level_position": ("Level {level}, square {n}", "Nivel {level}, casilla {n}", "Niveau {level}, case {n}", "Ebene {level}, Feld {n}", "Nível {level}, casa {n}", "第 {level} 层，第 {n} 格", "स्तर {level}, खाना {n}", "المستوى {level}، المربع {n}"),
 }
@@ -71,57 +65,47 @@ def rebuild_qubic(package):
     }
 
 
-def rebuild(kind, package, source):
-    if kind == "qubic":
-        rebuild_qubic(package)
-        return
-    mode, columns, rows, unit = LAYOUTS[kind]
-    top = 95
-    offset = (595 - columns * unit) // 2
-    height = top + unit * rows + 30
-    settings = {"mode": mode, "columns": columns, "cell": unit, "top": top, "offset": offset}
+def rebuild_kayles(package):
+    texts = json.loads((PACKAGES / "locales/kayles_13.json").read_text(encoding="utf-8"))
     english = package["declarative_ui"]["strings"]
-    used = {"board_turn", "board_wait", "board_draw", "board_wins", "board_finished",
-            "board_select", "board_position"}
-    if mode == "kayles":
-        used.update({"line_remove_one", "line_remove_pair"})
-    for index, locale in enumerate(LOCALES):
-        strings = english if locale == "en" else package["translations"][locale]["client_strings"]
-        strings.update({key: TEXT[key][index] for key in sorted(used)})
+    for locale in LOCALES:
+        revision = package if locale == "en" else package["translations"][locale]
+        strings = english if locale == "en" else revision["client_strings"]
+        strings.update(texts[locale])
+        revision["ui_instructions" if locale == "en" else "game_ui_rules"] = strings["hint"]
+
+    width, height = 448, 241
+    source = (PACKAGES / "kayles_13_ui.js").read_text(encoding="utf-8")
     package["declarative_ui"] = {
         "format": "buildplay-ui", "version": 1,
-        "viewport": {"width": 595, "height": height, "camera_controls": mode == "gomoku"},
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "motion": {"scene_transitions": True},
         "boards": [
-            {"id": "background", "kind": "free", "x": 0, "y": 0, "height": height, "width": 595,
-             "color": "#253038", "line_color": "#253038"},
-            {"id": "play", "kind": "grid", "x": offset, "y": top,
-             "width": columns * unit, "height": rows * unit, "rows": rows, "columns": columns,
-             "color": "#906b4c", "alternate_color": "#a27e57", "line_color": "#564238"},
+            {"id": "play", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#253638", "line_color": "#253638"}
         ],
         "piece_types": {
-            "first": piece("circle", unit * .76, "#e9c78c", "#28242d"),
-            "second": piece("circle", unit * .76, "#70bfb7", "#18262f"),
-            "pin": {**piece("circle", 38, "#e2c696"), "height": 54},
-            "selected": {**piece("circle", 42, "#f5dc83"), "height": 58},
-            "winner": piece("rect", unit - 5, "#f5d882"),
+            "pin": {**piece("circle", 45, "#ddc298"), "font_size": 25},
+            "ready": {**piece("circle", 49, "#ffe2ae"), "font_size": 26},
+            "selected": {**piece("circle", 55, "#ffd47e"), "font_size": 27},
+            "neighbor": {**piece("circle", 51, "#a3ded0"), "font_size": 26},
+            "slot": {**piece("circle", 35, "#324747", "#b3c7bd"), "font_size": 17},
+            "removed": {**piece("circle", 39, "#456761", "#f0fff6"), "font_size": 21},
         },
         "strings": english,
-        "ui_code": f"const BOARD = {json.dumps(settings)};\n"
-                   f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("games", nargs="*", default=[*LAYOUTS, "qubic"])
+    builders = {"kayles_13": rebuild_kayles, "qubic": rebuild_qubic}
+    parser.add_argument("games", nargs="*", choices=builders, default=list(builders))
     args = parser.parse_args()
-    source = (PACKAGES / "archived_line_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
-        if kind != "qubic" and kind not in LAYOUTS:
-            parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        rebuild(kind, package, source)
+        builders[kind](package)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 

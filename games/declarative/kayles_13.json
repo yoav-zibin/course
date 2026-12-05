@@ -1,7 +1,7 @@
 {
   "name": "Kayles (13 pins)",
   "rules": "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.",
-  "ui_instructions": "Select a piece, then its destination, or use a legal move below.",
+  "ui_instructions": "Select a numbered pin. Then choose to remove it alone or with a highlighted neighbor. Empty spots stay in place. The last removal wins.",
   "description": "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.",
   "unit_tests": {
     "cases": [
@@ -1200,7 +1200,7 @@
       "display_name": "Kayles (13)",
       "short_description": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز.",
       "game_logic_rules": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز.",
-      "game_ui_rules": "اختر قطعة ثم وجهتها، أو حركة قانونية أدناه.",
+      "game_ui_rules": "اختر قطعة مرقّمة، ثم أزلها وحدها أو مع القطعة المجاورة المميّزة. تبقى الفراغات في مكانها. يفوز من يزيل آخر قطعة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
         "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "تبدأ ثلاثة عشر قطعة في صف. أزل قطعة واحدة أو قطعتين متجاورتين في الصف الأصلي في دورك. تبقى الفجوات فارغة ولا تتحرك القطع لتتقارب. من يزيل آخر قطعة يفوز."
@@ -1214,7 +1214,7 @@
         "draw": "تعادل.",
         "gobble": "الكومة {stack}: الحجم {size} → {to}",
         "help": "كيفية اللعب",
-        "hint": "اختر قطعة ثم وجهتها، أو حركة قانونية أدناه.",
+        "hint": "اختر قطعة مرقّمة، ثم أزلها وحدها أو مع القطعة المجاورة المميّزة. تبقى الفراغات في مكانها. يفوز من يزيل آخر قطعة.",
         "move": "{from} → {to}",
         "moves": "الحركات: {count}",
         "one_pin": "أزل القطعة {to}",
@@ -1242,14 +1242,20 @@
         "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
         "line_remove_one": "أزل قطعة واحدة",
-        "line_remove_pair": "أزل هذه القطعة والتي تليها"
+        "line_remove_pair": "أزل هذه القطعة والتي تليها",
+        "select_pin": "اختر قطعة مرقّمة.",
+        "choose_removal": "اختر القطع التي تريد إزالتها.",
+        "turn_named": "الدور على {name}",
+        "board_waiting": "بانتظار بدء اللعب",
+        "removed_one": "آخر إزالة: القطعة {to}",
+        "removed_pair": "آخر إزالة: القطعتان {from} و{to}"
       }
     },
     "de": {
       "display_name": "Kayles (13)",
       "short_description": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
       "game_logic_rules": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
-      "game_ui_rules": "Wähle eine Figur und ihr Ziel oder unten einen erlaubten Zug.",
+      "game_ui_rules": "Wähle einen nummerierten Kegel. Entferne ihn allein oder mit einem markierten Nachbarkegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
       "tutorial_strings": {
         "How to play": "Spielregeln",
         "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Dreizehn Kegel stehen in einer Reihe. Entferne einen Kegel oder zwei in der ursprünglichen Reihe benachbarte Kegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt."
@@ -1263,7 +1269,7 @@
         "draw": "Unentschieden.",
         "gobble": "Stapel {stack}: Größe {size} → {to}",
         "help": "Spielregeln",
-        "hint": "Wähle eine Figur und ihr Ziel oder unten einen erlaubten Zug.",
+        "hint": "Wähle einen nummerierten Kegel. Entferne ihn allein oder mit einem markierten Nachbarkegel. Lücken bleiben bestehen. Wer den letzten Kegel entfernt, gewinnt.",
         "move": "{from} → {to}",
         "moves": "Züge: {count}",
         "one_pin": "Kegel {to} entfernen",
@@ -1291,14 +1297,20 @@
         "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
         "line_remove_one": "Einen Kegel entfernen",
-        "line_remove_pair": "Diesen und den nächsten Kegel entfernen"
+        "line_remove_pair": "Diesen und den nächsten Kegel entfernen",
+        "select_pin": "Wähle einen nummerierten Kegel.",
+        "choose_removal": "Wähle die Kegel zum Entfernen.",
+        "turn_named": "{name} ist am Zug",
+        "board_waiting": "Das Spiel beginnt gleich",
+        "removed_one": "Zuletzt entfernt: Kegel {to}",
+        "removed_pair": "Zuletzt entfernt: Kegel {from} und {to}"
       }
     },
     "es": {
       "display_name": "Kayles (13)",
       "short_description": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo.",
       "game_logic_rules": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo.",
-      "game_ui_rules": "Selecciona una pieza y su destino, o usa una jugada legal de abajo.",
+      "game_ui_rules": "Selecciona un bolo numerado. Elige quitarlo solo o junto con un vecino resaltado. Los huecos se conservan. Gana quien quite el último bolo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
         "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Hay trece bolos en una fila. En tu turno quita un bolo, o dos bolos contiguos en la fila original. Los huecos quedan vacíos y los bolos no se juntan. Gana quien quite el último bolo."
@@ -1312,7 +1324,7 @@
         "draw": "Empate.",
         "gobble": "Pila {stack}: tamaño {size} → {to}",
         "help": "Cómo jugar",
-        "hint": "Selecciona una pieza y su destino, o usa una jugada legal de abajo.",
+        "hint": "Selecciona un bolo numerado. Elige quitarlo solo o junto con un vecino resaltado. Los huecos se conservan. Gana quien quite el último bolo.",
         "move": "{from} → {to}",
         "moves": "Jugadas: {count}",
         "one_pin": "Quitar bolo {to}",
@@ -1340,14 +1352,20 @@
         "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
         "line_remove_one": "Quitar un bolo",
-        "line_remove_pair": "Quitar este bolo y el siguiente"
+        "line_remove_pair": "Quitar este bolo y el siguiente",
+        "select_pin": "Selecciona un bolo numerado.",
+        "choose_removal": "Elige qué bolos quitar.",
+        "turn_named": "Turno de {name}",
+        "board_waiting": "Esperando el inicio de la partida",
+        "removed_one": "Último derribo: bolo {to}",
+        "removed_pair": "Último derribo: bolos {from} y {to}"
       }
     },
     "fr": {
       "display_name": "Kayles (13)",
       "short_description": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner.",
       "game_logic_rules": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner.",
-      "game_ui_rules": "Sélectionnez une pièce puis sa destination, ou un coup légal ci-dessous.",
+      "game_ui_rules": "Sélectionnez une quille numérotée. Retirez-la seule ou avec une voisine mise en évidence. Les espaces restent vides. Retirer la dernière quille fait gagner.",
       "tutorial_strings": {
         "How to play": "Règles du jeu",
         "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Treize quilles forment une rangée. Retirez une quille ou deux quilles voisines dans la rangée d’origine. Les espaces restent vides, sans rapprocher les quilles. La dernière quille retirée fait gagner."
@@ -1361,7 +1379,7 @@
         "draw": "Match nul.",
         "gobble": "Pile {stack} : taille {size} → {to}",
         "help": "Règles du jeu",
-        "hint": "Sélectionnez une pièce puis sa destination, ou un coup légal ci-dessous.",
+        "hint": "Sélectionnez une quille numérotée. Retirez-la seule ou avec une voisine mise en évidence. Les espaces restent vides. Retirer la dernière quille fait gagner.",
         "move": "{from} → {to}",
         "moves": "Coups : {count}",
         "one_pin": "Retirer la quille {to}",
@@ -1389,14 +1407,20 @@
         "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
         "line_remove_one": "Enlever une quille",
-        "line_remove_pair": "Enlever cette quille et la suivante"
+        "line_remove_pair": "Enlever cette quille et la suivante",
+        "select_pin": "Sélectionnez une quille numérotée.",
+        "choose_removal": "Choisissez les quilles à retirer.",
+        "turn_named": "À {name} de jouer",
+        "board_waiting": "En attente du début de la partie",
+        "removed_one": "Dernier retrait : quille {to}",
+        "removed_pair": "Dernier retrait : quilles {from} et {to}"
       }
     },
     "hi": {
       "display_name": "Kayles (13)",
       "short_description": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।",
       "game_logic_rules": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।",
-      "game_ui_rules": "मोहरा और फिर गंतव्य चुनें, या नीचे वैध चाल चुनें।",
+      "game_ui_rules": "नंबर वाला पिन चुनें। फिर उसे अकेले या उसके साथ हाइलाइट किए गए पड़ोसी पिन को हटाएँ। खाली जगहें बनी रहती हैं। आखिरी पिन हटाने वाला जीतता है।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
         "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "एक पंक्ति में तेरह पिन हैं। अपनी बारी में एक पिन या मूल पंक्ति के दो सटे हुए पिन हटाएँ। खाली जगहें बनी रहती हैं; पिन पास नहीं खिसकते। अंतिम पिन हटाने वाला जीतता है।"
@@ -1410,7 +1434,7 @@
         "draw": "बराबरी।",
         "gobble": "ढेर {stack}: आकार {size} → {to}",
         "help": "कैसे खेलें",
-        "hint": "मोहरा और फिर गंतव्य चुनें, या नीचे वैध चाल चुनें।",
+        "hint": "नंबर वाला पिन चुनें। फिर उसे अकेले या उसके साथ हाइलाइट किए गए पड़ोसी पिन को हटाएँ। खाली जगहें बनी रहती हैं। आखिरी पिन हटाने वाला जीतता है।",
         "move": "{from} → {to}",
         "moves": "चालें: {count}",
         "one_pin": "पिन {to} हटाएँ",
@@ -1438,14 +1462,20 @@
         "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
         "line_remove_one": "एक पिन हटाएँ",
-        "line_remove_pair": "यह पिन और अगला हटाएँ"
+        "line_remove_pair": "यह पिन और अगला हटाएँ",
+        "select_pin": "नंबर वाला पिन चुनें।",
+        "choose_removal": "हटाने के लिए पिन चुनें।",
+        "turn_named": "{name} की बारी",
+        "board_waiting": "खेल शुरू होने की प्रतीक्षा",
+        "removed_one": "पिछली चाल में पिन {to} हटाया",
+        "removed_pair": "पिछली चाल में पिन {from} और {to} हटाए"
       }
     },
     "pt": {
       "display_name": "Kayles (13)",
       "short_description": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence.",
       "game_logic_rules": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence.",
-      "game_ui_rules": "Selecione uma peça e o destino, ou uma jogada válida abaixo.",
+      "game_ui_rules": "Selecione um pino numerado. Retire-o sozinho ou com um vizinho destacado. Os espaços vazios ficam no lugar. Ganha quem retirar o último pino.",
       "tutorial_strings": {
         "How to play": "Como jogar",
         "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "Treze pinos começam em fila. Retire um pino ou dois pinos adjacentes na fila original. As lacunas continuam vazias; os pinos não se aproximam. Quem retirar o último pino vence."
@@ -1459,7 +1489,7 @@
         "draw": "Empate.",
         "gobble": "Pilha {stack}: tamanho {size} → {to}",
         "help": "Como jogar",
-        "hint": "Selecione uma peça e o destino, ou uma jogada válida abaixo.",
+        "hint": "Selecione um pino numerado. Retire-o sozinho ou com um vizinho destacado. Os espaços vazios ficam no lugar. Ganha quem retirar o último pino.",
         "move": "{from} → {to}",
         "moves": "Jogadas: {count}",
         "one_pin": "Retirar pino {to}",
@@ -1487,14 +1517,20 @@
         "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
         "line_remove_one": "Tirar um pino",
-        "line_remove_pair": "Tirar este pino e o seguinte"
+        "line_remove_pair": "Tirar este pino e o seguinte",
+        "select_pin": "Selecione um pino numerado.",
+        "choose_removal": "Escolha quais pinos retirar.",
+        "turn_named": "Vez de {name}",
+        "board_waiting": "Aguardando o início da partida",
+        "removed_one": "Última retirada: pino {to}",
+        "removed_pair": "Última retirada: pinos {from} e {to}"
       }
     },
     "zh": {
       "display_name": "Kayles (13)",
       "short_description": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。",
       "game_logic_rules": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。",
-      "game_ui_rules": "先选棋子再选目标，或使用下方的合法走法。",
+      "game_ui_rules": "选择一个有编号的球瓶，再选择单独移除它，或连同高亮的相邻球瓶一起移除。空位保持不变。移除最后一个球瓶的玩家获胜。",
       "tutorial_strings": {
         "How to play": "玩法",
         "Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.": "初始有一排十三枚棋子。每回合移走一枚，或原位置相邻的两枚棋子。空隙保持不变，棋子不会靠拢。移走最后一枚者获胜。"
@@ -1508,7 +1544,7 @@
         "draw": "平局。",
         "gobble": "外堆{stack}：尺寸{size} → {to}",
         "help": "玩法",
-        "hint": "先选棋子再选目标，或使用下方的合法走法。",
+        "hint": "选择一个有编号的球瓶，再选择单独移除它，或连同高亮的相邻球瓶一起移除。空位保持不变。移除最后一个球瓶的玩家获胜。",
         "move": "{from} → {to}",
         "moves": "步数：{count}",
         "one_pin": "移除棋子{to}",
@@ -1536,7 +1572,13 @@
         "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
         "line_remove_one": "取走一个瓶",
-        "line_remove_pair": "取走这一个及下一个瓶"
+        "line_remove_pair": "取走这一个及下一个瓶",
+        "select_pin": "选择一个有编号的球瓶。",
+        "choose_removal": "选择要移除的球瓶。",
+        "turn_named": "轮到{name}",
+        "board_waiting": "等待开局",
+        "removed_one": "上一步移除：{to}号球瓶",
+        "removed_pair": "上一步移除：{from}号和{to}号球瓶"
       }
     }
   },
@@ -1553,67 +1595,73 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 595,
-      "height": 269,
-      "camera_controls": false
+      "width": 448,
+      "height": 241,
+      "camera_controls": true
+    },
+    "motion": {
+      "scene_transitions": true
     },
     "boards": [
       {
-        "id": "background",
+        "id": "play",
         "kind": "free",
         "x": 0,
         "y": 0,
-        "height": 269,
-        "width": 595,
-        "color": "#253038",
-        "line_color": "#253038"
-      },
-      {
-        "id": "play",
-        "kind": "grid",
-        "x": 45,
-        "y": 95,
-        "width": 504,
-        "height": 144,
-        "rows": 2,
-        "columns": 7,
-        "color": "#906b4c",
-        "alternate_color": "#a27e57",
-        "line_color": "#564238"
+        "width": 448,
+        "height": 241,
+        "color": "#253638",
+        "line_color": "#253638"
       }
     ],
     "piece_types": {
-      "first": {
-        "shape": "circle",
-        "width": 54.72,
-        "height": 54.72,
-        "color": "#e9c78c",
-        "font_size": 32,
-        "text_color": "#28242d"
-      },
-      "second": {
-        "shape": "circle",
-        "width": 54.72,
-        "height": 54.72,
-        "color": "#70bfb7",
-        "font_size": 32,
-        "text_color": "#18262f"
-      },
       "pin": {
         "shape": "circle",
-        "width": 38,
-        "height": 54,
-        "color": "#e2c696",
-        "font_size": 22,
+        "width": 45,
+        "height": 45,
+        "color": "#ddc298",
+        "font_size": 25,
+        "text_color": "#231f27"
+      },
+      "ready": {
+        "shape": "circle",
+        "width": 49,
+        "height": 49,
+        "color": "#ffe2ae",
+        "font_size": 26,
         "text_color": "#231f27"
       },
       "selected": {
         "shape": "circle",
-        "width": 42,
-        "height": 58,
-        "color": "#f5dc83",
-        "font_size": 25,
+        "width": 55,
+        "height": 55,
+        "color": "#ffd47e",
+        "font_size": 27,
         "text_color": "#231f27"
+      },
+      "neighbor": {
+        "shape": "circle",
+        "width": 51,
+        "height": 51,
+        "color": "#a3ded0",
+        "font_size": 26,
+        "text_color": "#231f27"
+      },
+      "slot": {
+        "shape": "circle",
+        "width": 35,
+        "height": 35,
+        "color": "#324747",
+        "font_size": 17,
+        "text_color": "#b3c7bd"
+      },
+      "removed": {
+        "shape": "circle",
+        "width": 39,
+        "height": 39,
+        "color": "#456761",
+        "font_size": 21,
+        "text_color": "#f0fff6"
       }
     },
     "strings": {
@@ -1625,7 +1673,7 @@
       "help": "How to play",
       "red": "Red: player 1",
       "blue": "Blue: player 2",
-      "hint": "Select a piece, then its destination, or use a legal move below.",
+      "hint": "Select a numbered pin. Then choose to remove it alone or with a highlighted neighbor. Empty spots stay in place. The last removal wins.",
       "place": "Place at {to}",
       "move": "{from} → {to}",
       "remove": "Remove {to}",
@@ -1653,9 +1701,15 @@
       "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
       "line_remove_one": "Remove one pin",
-      "line_remove_pair": "Remove this pin and the next"
+      "line_remove_pair": "Remove this pin and the next",
+      "select_pin": "Select a numbered pin.",
+      "choose_removal": "Choose which pins to remove.",
+      "turn_named": "{name} to move",
+      "board_waiting": "Waiting for play to start",
+      "removed_one": "Last removal: pin {to}",
+      "removed_pair": "Last removal: pins {from} + {to}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"kayles\", \"columns\": 7, \"cell\": 72, \"top\": 95, \"offset\": 45};\nconst WORDS = {\"yourturn\": \"Your move, {name}.\", \"waiting\": \"Waiting for {name}.\", \"winner\": \"{name} wins.\", \"draw\": \"Draw.\", \"moves\": \"Moves: {count}\", \"help\": \"How to play\", \"red\": \"Red: player 1\", \"blue\": \"Blue: player 2\", \"hint\": \"Select a piece, then its destination, or use a legal move below.\", \"place\": \"Place at {to}\", \"move\": \"{from} → {to}\", \"remove\": \"Remove {to}\", \"pass\": \"Pass\", \"cell\": \"Position {n}: {value}\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"server_legal\": \"Choose a legal move\", \"one_pin\": \"Remove pin {to}\", \"two_pins\": \"Remove pins {from} + {to}\", \"pin_hint\": \"Remove one pin or a neighboring pair. Empty gaps never close.\", \"cover\": \"Cover {from} + {to}\", \"color_edge\": \"Color edge {to}\", \"cut_edge\": \"Cut edge {to}\", \"sow\": \"Sow pit {to}\", \"gobble\": \"Stack {stack}: size {size} → {to}\", \"title\": \"Kayles (13 pins)\", \"subtitle\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"rules\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"line_remove_one\": \"Remove one pin\", \"line_remove_pair\": \"Remove this pin and the next\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g,\n      (_, arg) => String(values[arg] ?? ''));\n    const scene = {pieces: [], labels: [], targets: [], controls: [], paths: []};\n    const moves = new Map();\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const active = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null;\n    const turn = state.turn_of_player_indices?.[0];\n    const names = state.players.map(player => Array.from(player.name).slice(0, 21).join(''));\n    const id = state.move_count ?? 0;\n    let letter = previous?.id === id ? previous.letter : 'S';\n    let pin = previous?.id === id ? previous.pin : null;\n    const label = (id, text, x, y, font_size, color = '#fff0d7') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    label('title', t('title'), 20, 15, 26);\n    label('status', over ? view.winner >= 0 && view.winner != null ? t('board_wins', {name: names[view.winner]}) :\n      t(view.draw || view.winner === -1 ? 'board_draw' : 'board_finished') :\n      active ? t('board_turn') : t('board_wait', {name: names[turn]}), 20, 53, 19, '#b6ded2');\n    if (view.scores) view.scores.forEach((score, seat) =>\n      label('score_' + seat, names[seat] + ' · ' + score, 20 + seat * 270, 82, 17));\n    if (active && BOARD.mode === 'sos' && event?.type === 'tap' && ['letter_s', 'letter_o'].includes(event.id)) {\n      letter = event.id === 'letter_s' ? 'S' : 'O';\n    }\n    if (active && BOARD.mode === 'kayles' && event?.type === 'tap' && /^pin_\\d+$/.test(event.id)) {\n      const at = Number(event.id.slice(4));\n      if (view.actions.some(action => action.b === at)) pin = pin === at ? null : at;\n    }\n    const control = (id, label) => scene.controls.push({id, label, kind: 'button'});\n    const locate = point => ({x: (point % BOARD.columns + 0.5) * BOARD.cell,\n      y: (Math.floor(point / BOARD.columns) + 0.5) * BOARD.cell});\n    const piece = (id, point, type, text) =>\n      scene.pieces.push({id, type, board: 'play', position: locate(point), text, actions: []});\n    const target = (id, point, name) => {\n      scene.targets.push({id, board: 'play', position: locate(point), aria_label: name,\n        color: '#f1cc81', hit_area: {x: 0, y: 0, width: BOARD.cell - 2, height: BOARD.cell - 2}});\n    };\n    if (BOARD.mode === 'kayles') {\n      view.board.forEach((standing, point) => {\n        if (!standing) return;\n        piece('peg_' + point, point, point === pin ? 'selected' : 'pin');\n        if (active) target('pin_' + point, point, t('board_select', {n: point + 1}));\n      });\n      if (active && pin != null) {\n        for (const action of view.actions.filter(move => move.b === pin)) {\n          const id = 'remove_' + action.c;\n          control(id, t(action.c === 1 ? 'line_remove_one' : 'line_remove_pair'));\n          moves.set(id, action);\n        }\n      }\n    } else {\n      view.board.forEach((value, point) => {\n        if (active && !value) {\n          const id = 'cell_' + point;\n          target(id, point, t('board_position', {n: point + 1}));\n          moves.set(id, BOARD.mode === 'sos' ? {idx: point, letter} : {cell: point});\n        }\n        if (!value) return;\n        const first = value === 1 || value === 'S';\n        piece('tile_' + point, point, first ? 'first' : 'second', typeof value === 'string' ? value : '');\n      });\n      if (active && BOARD.mode === 'sos') {\n        control('letter_s', letter === 'S' ? '✓ S' : 'S');\n        control('letter_o', letter === 'O' ? '✓ O' : 'O');\n      }\n      const lines = view.lines || (view.winLine?.length ? [view.winLine] : []);\n      for (const [i, line] of lines.entries()) {\n        const points = line.map(point => {\n          const at = locate(point);\n          return {x: BOARD.offset + at.x, y: BOARD.top + at.y};\n        });\n        scene.paths.push({id: 'line_' + i, points, color: '#ffca7b', width: 6});\n      }\n    }\n    const selected = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, local_state: {id, letter, pin}, ...(selected ? {make_move: selected} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"yourturn\": \"Your move, {name}.\", \"waiting\": \"Waiting for {name}.\", \"winner\": \"{name} wins.\", \"draw\": \"Draw.\", \"moves\": \"Moves: {count}\", \"help\": \"How to play\", \"red\": \"Red: player 1\", \"blue\": \"Blue: player 2\", \"hint\": \"Select a numbered pin. Then choose to remove it alone or with a highlighted neighbor. Empty spots stay in place. The last removal wins.\", \"place\": \"Place at {to}\", \"move\": \"{from} → {to}\", \"remove\": \"Remove {to}\", \"pass\": \"Pass\", \"cell\": \"Position {n}: {value}\", \"server_over\": \"The game is over\", \"server_turn\": \"It is not your turn\", \"server_legal\": \"Choose a legal move\", \"one_pin\": \"Remove pin {to}\", \"two_pins\": \"Remove pins {from} + {to}\", \"pin_hint\": \"Remove one pin or a neighboring pair. Empty gaps never close.\", \"cover\": \"Cover {from} + {to}\", \"color_edge\": \"Color edge {to}\", \"cut_edge\": \"Cut edge {to}\", \"sow\": \"Sow pit {to}\", \"gobble\": \"Stack {stack}: size {size} → {to}\", \"title\": \"Kayles (13 pins)\", \"subtitle\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"rules\": \"Thirteen pins begin in one row. On your turn remove one standing pin, or two standing pins that are adjacent in the original row. Removed gaps stay empty: pins never slide together. The player who removes the last pin wins.\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"board_position\": \"Play at position {n}\", \"board_select\": \"Select position {n}\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"line_remove_one\": \"Remove one pin\", \"line_remove_pair\": \"Remove this pin and the next\", \"select_pin\": \"Select a numbered pin.\", \"choose_removal\": \"Choose which pins to remove.\", \"turn_named\": \"{name} to move\", \"board_waiting\": \"Waiting for play to start\", \"removed_one\": \"Last removal: pin {to}\", \"removed_pair\": \"Last removal: pins {from} + {to}\"};\n\n// The lane folds at 7–8 so each pin stays large enough to tap on a phone.\nfunction pinPosition(pin) {\n  return pin < 7 ? {x: 41 + 61 * pin, y: 101} : {x: 407 - 61 * (pin - 7), y: 169};\n}\n\nfunction includesPin(move, pin) {\n  return move.b === pin || (move.c === 2 && move.b + 1 === pin);\n}\n\nfunction lastRemoved(state, previous) {\n  const count = state.move_count ?? state.view.ply;\n  if (count === 0) return [];\n  const before = state.presentation_history?.find(item => item.move_count === count - 1)?.view?.board;\n  const beforeBoard = before ?? (previous?.count === count - 1 ? previous.board : null);\n  if (!beforeBoard) return previous?.count === count ? previous.removed : [];\n  return state.view.board.flatMap((standing, pin) => !standing && beforeBoard[pin] ? [pin] : []);\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const {view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 16).join(''));\n    const count = state.move_count ?? view.ply;\n    const turn = state.turn_of_player_indices?.[0];\n    const over = state.status === 'over' || view.winner != null || view.draw;\n    const legal = !over && state.status === 'ongoing' && !state.replay && state.acting_for_player_index != null\n      ? view.actions : [];\n    const acting = legal.length > 0;\n    const canSelect = pin => legal.some(move => move.b === pin);\n    let pin = acting && previous?.count === count && previous.turn === turn && canSelect(previous.pin)\n      ? previous.pin : null;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const choicesFor = selected => selected == null ? [] : legal.filter(move => includesPin(move, selected));\n    const moveId = move => 'remove_' + move.b + '_' + move.c;\n    const move = choicesFor(pin).find(choice => moveId(choice) === tap);\n    if (move) pin = null;\n    if (/^pin_\\d+$/.test(tap)) {\n      const tapped = Number(tap.slice(4));\n      if (canSelect(tapped)) pin = tapped === pin ? null : tapped;\n    }\n\n    const removed = lastRemoved(state, previous);\n    const scene = {pieces: [], targets: [], labels: [], controls: [], paths: []};\n    const label = (id, text, y, font_size, color) =>\n      scene.labels.push({id, text, x: 14, y, font_size, color});\n    const status = view.winner != null ? t('board_wins', {name: names[view.winner]})\n      : over ? t(view.draw ? 'board_draw' : 'board_finished')\n      : turn != null ? t(acting ? 'yourturn' : 'turn_named', {name: names[turn]})\n      : t('board_waiting');\n    label('status', status, 12, 22, '#fff3d7');\n    if (acting) {\n      label('instruction', t(pin == null ? 'select_pin' : 'choose_removal'), 44, 19, '#bbded2');\n    }\n    if (removed.length) {\n      const one = removed.length === 1;\n      label('last', t(one ? 'removed_one' : 'removed_pair', {\n        from: removed[0] + 1, to: removed[removed.length - 1] + 1\n      }), 208, 19, '#bbded2');\n    }\n\n    // Draw links only along the actual lane, including the fold.\n    const choices = choicesFor(pin);\n    for (let at = 0; at < view.board.length - 1; at++) {\n      const start = pinPosition(at);\n      const end = pinPosition(at + 1);\n      const highlighted = pin != null && (pin === at || pin === at + 1) &&\n        choices.some(choice => choice.c === 2 && choice.b === at);\n      scene.paths.push({id: 'link_' + at, points: [start, end],\n        color: highlighted ? '#ffd47e' : '#5c8d83', width: highlighted ? 7 : 3});\n    }\n    view.board.forEach((standing, at) => {\n      const position = pinPosition(at);\n      const neighbor = choices.some(choice => choice.c === 2 && includesPin(choice, at));\n      const type = standing ? at === pin ? 'selected' : neighbor ? 'neighbor' : acting ? 'ready' : 'pin'\n        : removed.includes(at) ? 'removed' : 'slot';\n      scene.pieces.push({id: (standing ? 'peg_' : 'slot_') + at, type, board: 'play', position,\n        text: String(at + 1), actions: []});\n      if (canSelect(at)) {\n        scene.targets.push({id: 'pin_' + at, board: 'play', position,\n          aria_label: t('board_select', {n: at + 1}), color: '#00000000',\n          hit_area: {x: 0, y: 0, width: 60, height: 60}});\n      }\n    });\n    for (const choice of choices) {\n      scene.controls.push({id: moveId(choice), kind: 'button',\n        label: t(choice.c === 1 ? 'one_pin' : 'two_pins',\n          {from: choice.b + 1, to: choice.b + choice.c})});\n    }\n    return {scene, local_state: {count, turn, pin, board: view.board, removed}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-kayles_13"
 }
