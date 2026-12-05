@@ -12439,3 +12439,21 @@ obligations once the stock runs out. Historical sources record several
 variants and differ in how they score amour and complete a deal.
 [Historical Mariagespiel rules](https://storage.lib.uchicago.edu/pres/2015/pres2015-0997.pdf#page=106)
 · [David Parlett's Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=378)
+
+### Laurel Chariots v2
+
+Export [pinned v1](https://buildplay.fun/games/25c93f3a-a172-4738-b10f-a0a3bd778c29/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui-instructions.txt` from `game_ui_rules`, and `translations.json` without
+synthesized English. Use sorted two-space UTF-8 JSON, LF endings, and a final
+newline. Apply [the repair](laurel-chariots-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Regenerate the [authoring package](../declarative/laurel_chariots.json) with
+`python3 tools/build_archived_race_adventures.py --game laurel_chariots`.
+
+The shared circuit blocks cars on the same physical square across laps.
+The separate starting grid, legal-card and destination buttons, driver
+markers and race feedback show how to move and who finished. BuildPlay keeps
+one three-lap race for two to six drivers, its own track and race order, a
+discard on a blocked turn, and its lap-one-or-two salute.
+[English Ave Caesar rulebook](https://goblins.net/files/downloads/AveCaesar_rulesENG.PDF#page=2)

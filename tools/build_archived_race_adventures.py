@@ -53,6 +53,23 @@ def rebuild(package, kind, source):
         "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
                    f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
     }
+    if kind == "laurel_chariots":
+        height = 730
+        presentation["viewport"].update(height=height, camera_controls=True)
+        presentation["boards"][0]["height"] = height
+        presentation["boards"][1].update(x=7, y=119, width=666, height=307)
+        common = ("track_light", "track_dark", "track_active", "finish_line", "box")
+        types = {key: types[key] for key in common + tuple(f"team_{i}" for i in range(6))}
+        for key in common:
+            types[key].update(width=44, height=38, font_size=19)
+        for key in (f"team_{i}" for i in range(6)):
+            types[key].update(width=29, height=29, font_size=17)
+        types["track_active"].update(color="#ffe48e")
+        types["grid"] = tile(40, 38, "#907a6d", 19)
+        types["turn_marker"] = tile(11, 11, "#fff1b4", 10, "circle")
+        presentation["piece_types"] = types
+        game_source = (PACKAGES / "laurel_chariots_ui.js").read_text(encoding="utf-8")
+        presentation["ui_code"] = f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + game_source
     if kind == "smugglers_tide":
         width = 600
         presentation["viewport"].update(width=width, camera_controls=True)
