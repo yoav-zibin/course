@@ -23,6 +23,11 @@ between turns.
 [Fantasy Flight base rules](https://images-cdn.fantasyflightgames.com/filer_public/76/1a/761a5a45-2e93-47bb-be7b-2ea61e6469a3/zx02_rules_reference.pdf) ·
 [Atomic Bonds cooperative rules](https://images-cdn.fantasyflightgames.com/filer_public/8c/a1/8ca189ab-e871-4af6-b744-0489a3b32ad6/zx05_cooperative_card_pack_rules.pdf)
 
+For v3, export `ui.js` from the [pinned v2 presentation](https://buildplay.fun/games/e42f17cd-38c6-4322-bcf3-b6eccefa8c5b/versions/2)
+with a final LF and apply [the v2 repair](fallout-the-board-game-v2.patch)
+with `patch -p1 --fuzz=0`. The decorative cards are passive so a tap reaches
+the action target underneath.
+
 ### Dominion: Nocturne v2
 
 Export [pinned v1](https://buildplay.fun/games/8320da1f-b123-48bb-adf7-4ce34b3ba720/versions/1).
