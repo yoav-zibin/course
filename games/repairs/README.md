@@ -12914,3 +12914,23 @@ two pinned mothers draw. The board shows legal sources and destinations,
 remaining dice, pin and release feedback, the last move, and the end reason.
 [Backgammon Galore](https://www.bkgm.com/variants/Plakoto.html) ·
 [Three Mountain Games](https://threemountaingames.com/backgammon-variant-plakoto/)
+
+### Pirate’s Cove v2
+
+Export [pinned v1](https://buildplay.fun/games/bd03a42c-e3ad-4c5a-87cd-2c0a49d8ff5b/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`.
+Use `unit_tests` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/c539dd2/games/declarative/pirates_cove.json)
+as `unit-tests.json`. Use sorted two-space UTF-8 JSON with a final newline.
+Trim trailing whitespace from the end of each JavaScript file before adding
+one final newline. Apply [the repair](pirates-cove-v1.patch) with
+`patch -p1 --fuzz=0`.
+
+The [authoring package](../declarative/pirates_cove.json) embeds the
+[track reducer](../declarative/pirates_cove_ui.js). BuildPlay uses a
+two-to-four-player dice race with one ship per player. Squares 6 and 10
+redirect ships to 8, a rival on the final landing square goes back to Start,
+a 6 earns another turn, and reaching or passing 14 wins. The
+[Days of Wonder rulebook](https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/pc_rules_en.pdf)
+describes the 12-month fame game of the same name.
