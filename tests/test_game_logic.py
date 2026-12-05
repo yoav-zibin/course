@@ -13,6 +13,7 @@ import threading
 from functools import partial
 
 import pytest
+import quickjs
 
 from game_platform.game_logic import (
     GameLogic as _GameLogic,
@@ -75,6 +76,48 @@ def test_new_match_returns_state_and_turn():
     result = logic.call("newMatch", ctx=_ctx(), seed=7)
     assert result["turn"] == ["u1"]
     assert result["state"]["count"] == 0
+
+
+def test_game_bytecode_is_shared_by_source_with_a_fresh_context(monkeypatch):
+    source = """
+        let calls = 0;
+        const game = { viewFor() { return {calls: ++calls}; } };
+    """
+    updated = source.replace("++calls", "(calls += 2)")
+    compiled = []
+    evaluated = []
+    new_context = quickjs.Context
+
+    class TrackedContext:
+        def __init__(self):
+            self.context = new_context()
+
+        def __getattr__(self, name):
+            return getattr(self.context, name)
+
+        def compile(self, script):
+            bytecode = self.context.compile(script)
+            if script in (source, updated):
+                compiled.append((script, bytecode))
+            return bytecode
+
+        def eval_bytecode(self, bytecode):
+            if any(bytecode is code for _, code in compiled):
+                evaluated.append(bytecode)
+            return self.context.eval_bytecode(bytecode)
+
+    monkeypatch.setattr(quickjs, "Context", TrackedContext)
+    first = GameLogic(source, game_id="first", game_version=1)
+    same = GameLogic(source, game_id="other", game_version=7)
+    revised = GameLogic(updated, game_id="first", game_version=2)
+
+    def view(logic):
+        return logic.call("viewFor", {}, "u1", ctx=_ctx())
+
+    assert view(first) == view(first) == view(same) == {"calls": 1}
+    assert view(revised) == {"calls": 2}
+    assert [script for script, _ in compiled] == [source, updated]
+    assert evaluated == [compiled[0][1]] * 3 + [compiled[1][1]]
 
 
 def test_apply_move_and_invalid_move():

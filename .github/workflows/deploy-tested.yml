@@ -151,6 +151,16 @@ jobs:
           chmod -R a+rX "$release"
           git show "$sha:requirements.txt" > "$staging/requirements.txt"
           git show "$previous:requirements.txt" > "$staging/previous-requirements.txt"
+          if git cat-file -e "$sha:deploy/switch-quickjs.sh"; then
+            git show "$sha:deploy/switch-quickjs.sh" > "$staging/switch-quickjs.sh"
+          fi
+          install_requirements() {
+            local requirements=$1 python=/opt/game-platform/.venv/bin/python
+            if [ -f "$staging/switch-quickjs.sh" ]; then
+              bash "$staging/switch-quickjs.sh" "$python" "$(sed -nE '/^quickjs(-ng)?[<=>]/p' "$requirements")" || return
+            fi
+            "$python" -m pip install --disable-pip-version-check --quiet -r "$requirements"
+          }
           rollback() {
             status=$?
             trap - ERR
@@ -171,7 +181,7 @@ jobs:
             git -c core.hooksPath=/dev/null checkout --quiet --detach "$previous" || restored=false
             ln -s "$previous_app" "static/.app-rollback-$deployment" || restored=false
             mv -Tf "static/.app-rollback-$deployment" static/app || restored=false
-            /opt/game-platform/.venv/bin/python -m pip install --disable-pip-version-check --quiet -r "$staging/previous-requirements.txt" >/dev/null 2>&1 || restored=false
+            install_requirements "$staging/previous-requirements.txt" >/dev/null 2>&1 || restored=false
             systemctl restart game-platform.service || restored=false
             test "$(git rev-parse HEAD)" = "$previous" || restored=false
             test "$(readlink static/app)" = "$previous_app" || restored=false
@@ -180,7 +190,7 @@ jobs:
             exit "$status"
           }
           trap rollback ERR
-          /opt/game-platform/.venv/bin/python -m pip install --disable-pip-version-check --quiet -r "$staging/requirements.txt"
+          install_requirements "$staging/requirements.txt"
           git diff --quiet
           git diff --cached --quiet
           git -c core.hooksPath=/dev/null checkout --quiet --detach "$sha"

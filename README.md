@@ -635,7 +635,9 @@ pip install -r game_platform/requirements.txt
 ```
 
 The virtual environment (`.venv`) keeps these packages separate from the rest of your
-system; activate it again in each new shell before running the server.
+system; activate it again in each new shell before running the server. When
+upgrading an existing environment from the old `quickjs` package, run
+`pip uninstall quickjs` before installing these requirements.
 
 ### Run
 

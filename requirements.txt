@@ -13,8 +13,8 @@ httpx>=0.28,<1
 pywebpush>=1.9,<3
 cryptography>=42
 # Needed to run games' server-side logic (game_logic.py): QuickJS bindings with
-# per-context time and memory limits.
-quickjs>=1.19,<2
+# per-context limits and bytecode serialization.
+quickjs-ng==0.18.0.2
 # Query-backed Firestore persistence when firestore.enabled is set (query_store.py).
 google-cloud-firestore>=2.34,<3
 # Directly used for Google ID-token signature verification.

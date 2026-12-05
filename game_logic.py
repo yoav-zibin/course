@@ -10,10 +10,11 @@ playerLeft. This module is the only place Python talks to that JavaScript.
 Design notes:
 
 - One fresh QuickJS context per call. A context evaluates a small prelude
-  and then the game's server code, and is discarded after the result. Calls
-  are stateless: arguments and results cross the boundary as JSON, and no
-  game global or closure can retain private data for a later caller. The
-  offline verifier alone keeps a context to detect forbidden stateful code.
+  and then the game's server code from cached bytecode. The context is
+  discarded after the result. Arguments and results cross the boundary as
+  JSON, and no game global or closure can retain private data for a later
+  caller. The offline verifier alone keeps a context to detect forbidden
+  stateful code.
 - Determinism is a contract, not a hope: given the same arguments, the
   same seed and the same frozen time, a function must return the same
   result. Game code gets randomness only from ctx.random() (Math.random is
@@ -42,10 +43,12 @@ from jsonschema.exceptions import SchemaError
 
 from game_platform.game_input_metrics import record_invalid_game_input
 from game_platform.game_schemas import compile_game_schemas, validation_message
+from game_platform.quickjs_bytecode import eval_cached
 # The per-call limits from the spec: a game function that needs more than
 # this is buggy, however interesting its reasons.
 TIME_LIMIT_SECONDS = 0.1
 MEMORY_LIMIT_BYTES = 64 * 1024 * 1024
+STACK_LIMIT_BYTES = 256 * 1024
 
 # Every function the platform may call on a game's server code.
 GAME_FUNCTIONS = (
@@ -522,17 +525,19 @@ class GameLogic:
         context = quickjs.Context()
         context.set_time_limit(self._time_limit_seconds)
         context.set_memory_limit(self._memory_limit_bytes)
+        context.set_max_stack_size(STACK_LIMIT_BYTES)
         try:
             schemas_json = json.dumps(self._game_schemas, separators=(",", ":"))
             context.eval(
                 "__gameSchemas = JSON.parse(" + json.dumps(schemas_json) + ")"
             )
-            context.eval(_PRELUDE)
-            invoke = context.eval(
+            eval_cached(context, _PRELUDE)
+            invoke = eval_cached(
+                context,
                 "(function(){ const run = __invoke; return function(name, input, seed, now) {"
                 " return run(name, input, seed, now); }; })()"
             )
-            context.eval(self._server_code)
+            eval_cached(context, self._server_code)
             defined = context.eval(
                 "typeof game === 'object' && game !== null"
             )
@@ -701,7 +706,11 @@ class GameLogic:
     def has(self, function: str) -> bool:
         """Whether the game defines [function] (some functions are optional)."""
         with self._lock:
-            return self._has(function)
+            try:
+                return self._has(function)
+            finally:
+                if self._isolate_calls:
+                    self._drop_context()
 
     def _has(self, function: str) -> bool:
         if function in self._available_functions:

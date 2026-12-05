@@ -75,7 +75,14 @@ def test_invalid_move_from_view_for_never_exposes_its_diagnostic(api):
     match_id = _start(api, alice, game_id, joiner=bob)
     api.ok("POST", f"/matches/{match_id}/moves", as_user=alice, json={"move": {"add": 1}})
     logic = api.platform._logic_for(api.platform._store.get_game(game_id))
-    api.platform._view_cache.clear()
+    # Reuse the identical match object to exercise repeated viewFor calls.
+    with api.platform._store.atomic():
+        match = api.platform._store.get_match(match_id)
+        with patch.object(logic, "call", wraps=logic.call) as execute:
+            first = api.platform.view_state(match, None)
+            assert first is not None
+            assert api.platform.view_state(match, None) == first
+            assert execute.call_count == 2
     diagnostic = "private-hidden-hand-diagnostic"
     with patch.object(logic, "call", side_effect=InvalidMoveError(diagnostic)):
         for caller in (alice, bob, None):

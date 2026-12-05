@@ -31,9 +31,8 @@ from game_platform.service import (
 
 logger = logging.getLogger(__name__)
 
-# Compiled game-logic (QuickJS) contexts kept in memory, oldest evicted
-# first. The catalog is far smaller than this; the cap only bounds memory if
-# game versions multiply.
+# Game runners and their schema validators are cached separately from bytecode.
+# Evict the oldest runner when the version count reaches the limit.
 LOGIC_CACHE_LIMIT = 2000
 
 

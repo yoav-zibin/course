@@ -61,7 +61,7 @@ Match jobs move to `failed_jobs` after five failures. Outbox deliveries retry on
 lease expiry. Shared verification records persist expiry, attempts and request
 rate limits. Linked identities have transactional lookup reservations. Shared
 multiplayer invitation codes use transactional reservations; personal referral
-codes are retired. The compiled QuickJS cache is capped at 2000 versions.
+codes are retired. The game-runner cache is capped at 2000 versions.
 
 The store uses the Firestore SDK's private transaction begin/commit methods to
 support the existing context-manager service boundaries. Emulator and cloud

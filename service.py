@@ -539,12 +539,6 @@ class GamePlatform:
         # One QuickJS runner per game version; versions are immutable, so a
         # cached runner's code can never go stale.
         self._logic_cache: dict[tuple[str, int], GameLogic] = {}
-        # viewFor results by (match id, caller): match records are immutable
-        # and replaced wholesale on every change, so a cached view stays
-        # valid exactly while the same Match object is current. The entry
-        # holds the object itself, both as the validity check and to keep
-        # its identity from being recycled while the entry lives.
-        self._view_cache: dict[tuple[str, str | None], tuple[Match, JsonValue]] = {}
         # Consecutive computer-chain timeouts per match, so a stalled chain
         # is re-armed a bounded number of times instead of dying silently.
         self._chain_timeout_retries: dict[str, int] = {}
@@ -4309,20 +4303,10 @@ class GamePlatform:
         # player, the game's public view.
         own_view = seat is not None and (seat.active or match.status != "ongoing")
         player_id = match.player_id_of(seat) if own_view else None
-        # viewFor is deterministic for a given match record (its seed is
-        # derived from the record, and game code must not depend on the
-        # wall clock), and every poll of every player used to pay a full
-        # QuickJS call for the same result. Serve repeats from the cache
-        # while this exact record is current; any change replaces the
-        # record and misses.
-        key = (match.id, caller_id)
-        cached = self._view_cache.get(key)
-        if cached is not None and cached[0] is match:
-            return cached[1]
         invocation = {"ctx": self._game_ctx(match), "seed": self._view_seed(match, player_id),
                       "now": self._clock()}
         try:
-            view = self._logic_for(game).call(
+            return self._logic_for(game).call(
                 "viewFor",
                 match.state,
                 player_id,
@@ -4334,10 +4318,6 @@ class GamePlatform:
                 match=match, args=(match.state, player_id), invocation=invocation,
             )
             return None
-        if len(self._view_cache) > 1024:
-            self._view_cache.clear()
-        self._view_cache[key] = (match, view)
-        return view
 
     def view_history(
         self, match: Match, caller_id: str | None

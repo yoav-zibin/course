@@ -46,8 +46,19 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: game_platform/requirements.txt
+      - name: Upgrade the existing QuickJS binding
+        run: |
+          python -m pip install quickjs==1.19.4
+          bash game_platform/deploy/switch-quickjs.sh "$(command -v python)" "$(sed -n '/^quickjs-ng==/p' game_platform/requirements.txt)"
       - run: pip install -r game_platform/requirements.txt
       - run: python -c "import game_platform.main; import game_platform.scaling_service"
+      - name: Verify bytecode in the production Python runtime
+        run: |
+          python - <<'PYTHON'
+          import quickjs
+          source = quickjs.Context().compile("20 + 22")
+          assert quickjs.Context().eval_bytecode(source) == 42
+          PYTHON
 
   backend-shards:
     name: Backend tests (${{ matrix.shard }}/4)
@@ -152,6 +163,7 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: deploy
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: BuildPlay-web
@@ -181,6 +193,11 @@ jobs:
           scp -i ~/.ssh/id_deploy portal-web.tar.gz "$VM_USER@$VM_HOST:/tmp/buildplay-web-$GITHUB_SHA.tar.gz"
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo mkdir -p /opt/game-platform/web-builds/$GITHUB_SHA && sudo tar -xzf /tmp/buildplay-web-$GITHUB_SHA.tar.gz -C /opt/game-platform/web-builds/$GITHUB_SHA && if [ -d /opt/game-platform/game_platform/static/app ] && [ ! -L /opt/game-platform/game_platform/static/app ]; then sudo mv /opt/game-platform/game_platform/static/app /opt/game-platform/web-builds/$GITHUB_SHA/previous-app; fi && sudo ln -sfnT /opt/game-platform/web-builds/$GITHUB_SHA/app /opt/game-platform/game_platform/static/app"
+          if grep -q '^quickjs-ng==' requirements.txt; then
+            requirement=$(sed -n '/^quickjs-ng==/p' requirements.txt)
+            ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+              "sudo bash -s -- /opt/game-platform/.venv/bin/python '$requirement'" < deploy/switch-quickjs.sh
+          fi
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" "$VM_DEPLOY_COMMAND"
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "test \"\$(sudo git -C /opt/game-platform/game_platform rev-parse HEAD)\" = \"$GITHUB_SHA\""

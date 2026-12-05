@@ -318,7 +318,9 @@ on the game version.
 
 - Every runtime call gets a fresh QuickJS context that evaluates a small
   prelude (`InvalidMove`, the seeded `Math.random`, the frozen `Date`, a call
-  helper), then `server_code`. The context is discarded after every result
+  helper), then `server_code`. A bounded process-wide cache reuses bytecode for
+  identical source across games and versions. It stores compiler output in memory.
+  The context is discarded after every result
   or error, so mutable game globals and closures cannot retain one match's
   private data for a later caller. Schema validators remain cached. Offline
   publication checks retain an isolated test context to detect stateful code.
