@@ -243,3 +243,39 @@ test('first confirmed turn handoff asks once and profile controls register and d
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();await page.reload();
   await expect(page.getByRole('heading',{name:'Know when it’s your turn',exact:true})).toHaveCount(0);
 });
+
+test('a late refresh of the previous match cannot undo opening a turn notification',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Notification recipient'));
+  const other=await createUser(request,uniqueName('Notification opponent'));
+  const game=await createGame(request,uniqueName('Notification navigation'));
+  const waiting=await createMatch(request,owner,game);
+  const ongoing=await createMatch(request,owner,game);
+  await acceptInvite(request,owner,other,ongoing.id);
+  await move(request,other,ongoing.id,0,0);
+  const item=(await inbox(request,owner)).items.find((entry:any)=>entry.event==='turn'&&entry.match_id===ongoing.id);
+  expect(item).toBeTruthy();
+  await loginAs(page,owner);
+  await page.goto('/portal#match='+waiting.id);
+  await expect(page).toHaveURL(new RegExp('/invite/'+waiting.invite_code+'$'));
+  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  let releaseNew!:()=>void,releaseOld!:()=>void;
+  const opening=new Promise<void>(resolve=>{releaseNew=resolve;});
+  const polling=new Promise<void>(resolve=>{releaseOld=resolve;});
+  await page.route('**/matches/'+ongoing.id,async route=>{await opening;await route.continue();});
+  const requested=page.waitForRequest(request=>new URL(request.url()).pathname==='/matches/'+ongoing.id);
+  await page.getByTestId('notification-'+item.id).click();
+  await requested;
+  const oldPoll=page.waitForRequest(request=>new URL(request.url()).pathname==='/matches/'+waiting.id);
+  await page.route('**/matches/'+waiting.id,async route=>{await polling;await route.continue();});
+  try {
+    await oldPoll;
+    releaseNew();
+    await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
+    const finished=page.waitForResponse(response=>new URL(response.url()).pathname==='/matches/'+waiting.id);
+    releaseOld();await (await finished).finished();
+    // The next poll must follow the notification's board after the old response settles.
+    const next=await page.waitForRequest(request=>new URL(request.url()).pathname.match(/^\/matches\/[^/]+$/)!==null);
+    expect(new URL(next.url()).pathname).toBe('/matches/'+ongoing.id);
+    await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
+  } finally {releaseNew();releaseOld();}
+});
