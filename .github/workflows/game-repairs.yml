@@ -30,4 +30,4 @@ jobs:
           pip install -r requirements.txt
           npm ci
           npx playwright install --with-deps --only-shell chromium
-          npx playwright test -c frontends/portal/playwright.config.ts notifications.spec.ts --project mobile --grep "first confirmed turn handoff" --retries 0
+          npx playwright test -c frontends/portal/playwright.config.ts offline-matches.spec.ts --project mobile --retries 0
