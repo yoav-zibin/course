@@ -197,19 +197,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [
-                {
-                  "c": 3,
-                  "t": "D"
-                }
-              ],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -287,19 +274,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [
-                {
-                  "c": 3,
-                  "t": "D"
-                }
-              ],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -474,14 +448,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -563,14 +529,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -754,19 +712,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [
-                {
-                  "c": 3,
-                  "t": "D"
-                }
-              ],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -851,19 +796,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [
-                {
-                  "c": 3,
-                  "t": "D"
-                }
-              ],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1045,14 +977,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1137,14 +1061,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1274,14 +1190,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1356,14 +1264,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1542,19 +1442,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [
-                {
-                  "c": 3,
-                  "t": "D"
-                }
-              ],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1639,19 +1526,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [
-                {
-                  "c": 3,
-                  "t": "D"
-                }
-              ],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1842,14 +1716,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -1934,14 +1800,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -2126,14 +1984,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -2218,14 +2068,6 @@
                 }
               ],
               "kind": "text"
-            },
-            {
-              "id": "shown",
-              "items": [],
-              "kind": "row",
-              "title": {
-                "k": "sequence_title"
-              }
             }
           ],
           "scores": [
@@ -2328,252 +2170,50 @@
       "type": "object"
     }
   },
-  "server_code": "\"use strict\";\n// ---- BuildPlay shared kit (prepended to every kit-based game's server code) ----\n// A game supplies a spec; defineGame(spec) builds the platform's global `game` object.\n//   spec.setup({n, R})            -> initial state object (plain JSON)\n//   spec.legal(S, seat)           -> [{move, k?, p?, t?, at?:[panelId, index]}]  (never empty while the seat is to move)\n//   spec.apply(S, seat, move, R)  -> mutates S: sets S.cur (next seat or null) and optionally S.over / S.winners / S.last\n//   spec.panels(S, viewerSeat)    -> [{id, kind, title?, cols?, items:[{t?, k?, p?, c?, h?}]}]  (viewer-specific: hide secrets here)\n//   spec.winners(S)               -> [seats]   (optional; defaults to S.winners)\n//   spec.status(S)                -> {k, p}    (optional)\n//   spec.ai(S, seat, legal, R)    -> index into legal (optional; default random)\nconst MSG_OVER = \"the game is over\";\nconst MSG_TURN = \"it is not your turn\";\nconst MSG_MOVE = \"that move is not allowed\";\nfunction illegal(message) { throw new InvalidMove(message); }\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction range(n) { const out = []; for (let i = 0; i < n; i++) out.push(i); return out; }\nfunction pick(list, R) { return list[Math.floor(R() * list.length)]; }\nfunction shuffle(list, R) {\n  const a = list.slice();\n  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }\n  return a;\n}\nfunction sum(list) { let s = 0; for (const x of list) s += x; return s; }\nfunction roll(R, sides) { return 1 + Math.floor(R() * (sides || 6)); }\nfunction maxSeats(scores) {\n  const best = Math.max.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction minSeats(scores) {\n  const best = Math.min.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction deck52(R) {\n  const cards = [];\n  for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) cards.push({ r, s });\n  return shuffle(cards, R);\n}\nconst SUITS = [\"♠\", \"♥\", \"♦\", \"♣\"];\nconst RANKS = [\"\", \"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\"];\nfunction cardText(c) { return RANKS[c.r] + SUITS[c.s]; }\nfunction cardColor(c) { return c.s === 1 || c.s === 2 ? 1 : 0; }\n\n// The pot goes to the human winner(s), split evenly (remainder to the earliest seat). If only\n// computers won, it is split among all the humans so a human playing only computers is repaid.\nfunction endPayouts(winners, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\" && p.active !== false);\n  const winning = humans.filter((p) => winners.indexOf(ctx.players.indexOf(p)) >= 0);\n  const takers = winning.length > 0 ? winning : humans;\n  const payouts = {};\n  for (const h of humans) payouts[h.id] = 0;\n  if (takers.length === 0) return payouts;\n  const share = Math.floor(ctx.pot / takers.length);\n  let rest = ctx.pot - share * takers.length;\n  for (const t of takers) { payouts[t.id] = share + (rest > 0 ? 1 : 0); if (rest > 0) rest--; }\n  return payouts;\n}\n\nfunction defineGame(spec) {\n  function finish(S, ctx) {\n    S.over = true;\n    S.cur = null;\n    S.winners = spec.winners ? spec.winners(S) : (S.winners || []);\n    const outcome = S.winners.length === 1\n      ? {kind: \"win\", winner_ids: S.winners.map(i => ctx.players[i].id)} : {kind: \"draw\"};\n    return { state: S, turn: null, payouts: endPayouts(S.winners, ctx), outcome };\n  }\n  function settle(S, ctx) {\n    if (S.over || S.cur === null) return finish(S, ctx);\n    let tries = 0;\n    while (spec.legal(S, S.cur).length === 0) {\n      if (++tries > S.n) return finish(S, ctx);\n      if (spec.stuck) spec.stuck(S, S.cur); else S.cur = (S.cur + 1) % S.n;\n      if (S.over || S.cur === null) return finish(S, ctx);\n    }\n    return { state: S, turn: [ctx.players[S.cur].id] };\n  }\n  const game = {\n    newMatch(ctx) {\n      const R = () => ctx.random();\n      const S = spec.setup({ n: ctx.players.length, R });\n      S.n = ctx.players.length;\n      if (S.cur === undefined) S.cur = 0;\n      S.over = false;\n      S.winners = [];\n      if (S.last === undefined) S.last = null;\n      const r = settle(S, ctx);\n      return { state: r.state, turn: r.turn };\n    },\n    applyMove(state, playerId, move, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      if (state.over) illegal(MSG_OVER);\n      if (seat < 0 || seat !== state.cur) illegal(MSG_TURN);\n      const canonical = value => JSON.stringify(value, (key, item) => {\n        if (item === null || typeof item !== \"object\" || Array.isArray(item)) return item;\n        return Object.fromEntries(Object.keys(item).sort().map(name => [name, item[name]]));\n      });\n      const key = canonical(move);\n      const found = spec.legal(state, seat).find(entry => canonical(entry.move) === key);\n      if (!found) illegal(MSG_MOVE);\n      const S = clone(state);\n      spec.apply(S, seat, found.move, () => ctx.random());\n      return settle(S, ctx);\n    },\n    viewFor(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const me = playerId === null || seat < 0 ? null : seat;\n      const mine = !state.over && me !== null && me === state.cur;\n      return {\n        n: state.n,\n        cur: state.cur,\n        over: state.over,\n        winners: state.winners,\n        scores: spec.scores ? spec.scores(state) : null,\n        status: spec.status && !state.over ? spec.status(state) : null,\n        last: state.last === undefined ? null : state.last,\n        panels: spec.panels(state, me),\n        legal: mine ? spec.legal(state, me).map((l) => {\n          const o = { move: l.move };\n          if (l.k) o.k = l.k;\n          if (l.p) o.p = l.p;\n          if (l.t !== undefined) o.t = l.t;\n          if (l.at) o.at = l.at;\n          return o;\n        }) : [],\n      };\n    },\n    computerMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const legal = spec.legal(state, seat);\n      const R = () => ctx.random();\n      if (spec.ai) { const i = spec.ai(state, seat, legal, R); if (i >= 0 && i < legal.length) return legal[i].move; }\n      return pick(legal, R).move;\n    },\n    randomMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      return pick(spec.legal(state, seat), () => ctx.random()).move;\n    },\n  };\n  return game;\n}\n// ---- end of kit ----\n\n// ---- shared game engines built on defineGame (prepended after kit.js) ----\r\nfunction seatsList(n) { return range(n); }\r\nfunction scoreItems(scores, c) { return scores.map((s, i) => ({ t: String(s), c: c || 0 })); }\r\n\r\n// riskSpec: a hidden \"bad\" slot ends the match for whoever presses it; everyone else wins.\r\n// cfg: {slots, bad, cols, title(key), over(key) shown after the match}\r\nfunction riskSpec(cfg) {\r\n  return {\r\n    setup({ n, R }) {\r\n      const order = shuffle(range(cfg.slots), R);\r\n      const bad = order.slice(0, cfg.bad || 1);\r\n      return { slots: range(cfg.slots).map(() => 0), bad, cur: 0, loser: null };\r\n    },\r\n    legal(S, seat) {\r\n      const out = [];\r\n      S.slots.forEach((v, i) => { if (!v) out.push({ move: { slot: i }, at: [\"slots\", i] }); });\r\n      return out;\r\n    },\r\n    apply(S, seat, move) {\r\n      S.slots[move.slot] = 1;\r\n      S.last = { seat, slot: move.slot };\r\n      if (S.bad.indexOf(move.slot) >= 0) { S.loser = seat; S.over = true; S.winners = range(S.n).filter((i) => i !== seat); }\r\n      else S.cur = (seat + 1) % S.n;\r\n    },\r\n    panels(S) {\r\n      const items = S.slots.map((v, i) => ({ t: String(i + 1), c: v ? (S.bad.indexOf(i) >= 0 ? 1 : 6) : 0 }));\r\n      const panels = [{ id: \"slots\", kind: \"grid\", cols: cfg.cols || 4, title: { k: cfg.title }, items }];\r\n      if (S.over) panels.push({ id: \"info\", kind: \"text\", items: [{ k: cfg.over }, { t: S.bad.map((b) => b + 1).join(\", \") }] });\r\n      return panels;\r\n    },\r\n  };\r\n}\r\n\r\n// collectSpec: every slot hides a number; taking a slot adds it to your penalty; after all slots are taken the lowest penalty wins.\r\n// cfg: {slots, cols, title, values(R) -> array of hidden values}\r\nfunction collectSpec(cfg) {\r\n  return {\r\n    setup({ n, R }) {\r\n      const vals = cfg.values(R);\r\n      return { vals, taken: vals.map(() => -1), pen: range(n).map(() => 0), cur: 0 };\r\n    },\r\n    legal(S, seat) {\r\n      const out = [];\r\n      S.taken.forEach((v, i) => { if (v < 0) out.push({ move: { slot: i }, at: [\"slots\", i] }); });\r\n      return out;\r\n    },\r\n    apply(S, seat, move) {\r\n      S.taken[move.slot] = seat;\r\n      S.pen[seat] += S.vals[move.slot];\r\n      S.last = { seat, slot: move.slot, value: S.vals[move.slot] };\r\n      if (S.taken.every((v) => v >= 0)) { S.over = true; S.winners = cfg.high ? maxSeats(S.pen) : minSeats(S.pen); }\r\n      else S.cur = (seat + 1) % S.n;\r\n    },\r\n    scores(S) { return S.pen; },\r\n    panels(S) {\r\n      const items = S.taken.map((v, i) => (v < 0 ? { t: String(i + 1), c: 0 } : { t: String(S.vals[i]), c: 2 + (v % 4) }));\r\n      return [{ id: \"slots\", kind: \"grid\", cols: cfg.cols || 4, title: { k: cfg.title }, items }];\r\n    },\r\n  };\r\n}\r\n\r\n// pushSpec: roll again or bank. cfg: {target, sides, bust:[faces], pts(face), title}\r\nfunction pushSpec(cfg) {\r\n  return {\r\n    setup({ n }) { return { sc: range(n).map(() => 0), run: 0, face: 0, cur: 0 }; },\r\n    legal(S, seat) {\r\n      const out = [{ move: { a: \"roll\" }, k: \"roll\" }];\r\n      if (S.run > 0) out.push({ move: { a: \"bank\" }, k: \"bank\" });\r\n      return out;\r\n    },\r\n    apply(S, seat, move, R) {\r\n      if (move.a === \"roll\") {\r\n        const f = roll(R, cfg.sides);\r\n        S.face = f;\r\n        S.last = { seat, face: f };\r\n        if (cfg.bust.indexOf(f) >= 0) { S.run = 0; S.cur = (seat + 1) % S.n; }\r\n        else S.run += cfg.pts(f);\r\n      } else {\r\n        S.sc[seat] += S.run;\r\n        S.run = 0;\r\n        S.last = { seat, bank: true };\r\n        if (S.sc[seat] >= cfg.target) { S.over = true; S.winners = [seat]; }\r\n        else S.cur = (seat + 1) % S.n;\r\n      }\r\n    },\r\n    scores(S) { return S.sc; },\r\n    ai(S, seat, legal) { return S.run >= (cfg.stop || 8) && legal.length > 1 ? 1 : 0; },\r\n    panels(S) {\r\n      return [\r\n        { id: \"dice\", kind: \"row\", title: { k: cfg.title }, items: [{ t: S.face ? String(S.face) : \"-\", c: S.face && cfg.bust.indexOf(S.face) >= 0 ? 1 : 4 }, { t: String(S.run), c: 3 }] },\r\n      ];\r\n    },\r\n  };\r\n}\r\n\r\n// memorySpec: flip two tiles; a match is kept and you go again. cfg: {symbols:[...], title}\r\nfunction memorySpec(cfg) {\r\n  return {\r\n    setup({ n, R }) {\r\n      const tiles = shuffle(cfg.symbols.concat(cfg.symbols), R);\r\n      return { tiles, owner: tiles.map(() => -1), first: -1, shown: [], pairs: range(n).map(() => 0), cur: 0 };\r\n    },\r\n    legal(S, seat) {\r\n      const out = [];\r\n      S.tiles.forEach((v, i) => { if (S.owner[i] < 0 && i !== S.first) out.push({ move: { flip: i }, at: [\"tiles\", i] }); });\r\n      return out;\r\n    },\r\n    apply(S, seat, move) {\r\n      const i = move.flip;\r\n      S.shown = [];\r\n      if (S.first < 0) { S.first = i; S.last = { seat, flip: i }; return; }\r\n      const a = S.first;\r\n      S.first = -1;\r\n      S.shown = [a, i];\r\n      if (S.tiles[a] === S.tiles[i]) {\r\n        S.owner[a] = seat; S.owner[i] = seat; S.pairs[seat]++;\r\n        S.last = { seat, match: true };\r\n        if (S.owner.every((o) => o >= 0)) { S.over = true; S.winners = maxSeats(S.pairs); }\r\n      } else { S.last = { seat, match: false }; S.cur = (seat + 1) % S.n; }\r\n    },\r\n    scores(S) { return S.pairs; },\r\n    panels(S) {\r\n      const items = S.tiles.map((v, i) => {\r\n        if (S.owner[i] >= 0) return { t: v, c: 2 + (S.owner[i] % 4) };\r\n        if (i === S.first || S.shown.indexOf(i) >= 0) return { t: v, c: 4 };\r\n        return { t: \"\", h: 1 };\r\n      });\r\n      return [{ id: \"tiles\", kind: \"grid\", cols: cfg.cols || 4, title: { k: cfg.title }, items }];\r\n    },\r\n  };\r\n}\r\n// ---- end of libs ----\r\n\n// ---- party-game engine ----\n// promptSpec: party games on a shared pool of 8 two-option questions.\n// cfg.mode: \"majority\" | \"minority\" | \"target\" (guess the target's pick) | \"psych\" (target guesses the majority)\nfunction promptSpec(cfg) {\n  const roundsOf = (S) => (typeof cfg.rounds === \"function\" ? cfg.rounds(S.n) : cfg.rounds || 6);\n  function startRound(S) {\n    const n = S.n, r = S.round;\n    S.prompt = S.order[r % S.order.length];\n    S.ans = range(n).map(() => -1);\n    if (cfg.mode === \"target\" || cfg.mode === \"psych\") {\n      S.target = r % n;\n      const others = range(n).filter((i) => i !== S.target);\n      S.actors = cfg.mode === \"target\" ? [S.target].concat(others) : others.concat([S.target]);\n    } else { S.target = -1; S.actors = range(n); }\n    S.step = 0;\n    S.cur = S.actors[0];\n  }\n  function resolve(S) {\n    const n = S.n, a = S.ans;\n    const count = [0, 0];\n    if (cfg.mode === \"majority\" || cfg.mode === \"minority\") range(n).forEach((s) => count[a[s]]++);\n    if (cfg.mode === \"psych\") range(n).forEach((s) => { if (s !== S.target) count[a[s]]++; });\n    if (cfg.mode === \"majority\") {\n      const maj = count[0] > count[1] ? 0 : count[1] > count[0] ? 1 : -1;\n      range(n).forEach((s) => { if (maj < 0 || a[s] === maj) S.sc[s]++; });\n    } else if (cfg.mode === \"minority\") {\n      const mi = count[0] < count[1] ? 0 : count[1] < count[0] ? 1 : -1;\n      range(n).forEach((s) => { if (mi >= 0 && a[s] === mi) S.sc[s]++; });\n    } else if (cfg.mode === \"target\") {\n      range(n).forEach((s) => { if (s !== S.target) { if (a[s] === a[S.target]) S.sc[s]++; else S.sc[S.target]++; } });\n    } else {\n      const maj = count[0] > count[1] ? 0 : count[1] > count[0] ? 1 : -1;\n      if (maj < 0 || a[S.target] === maj) S.sc[S.target] += 2;\n    }\n    S.recap = { prompt: S.prompt, ans: a.slice(), target: S.target };\n    S.round++;\n    if (S.round >= roundsOf(S)) { S.over = true; S.winners = maxSeats(S.sc); } else startRound(S);\n  }\n  return {\n    setup({ n, R }) {\n      const S = { order: shuffle(range(8), R), round: 0, sc: range(n).map(() => 0), recap: null, n };\n      startRound(S);\n      return S;\n    },\n    legal(S, seat) {\n      return [0, 1].map((o) => ({ move: { pick: o }, k: \"p\" + S.prompt + (o === 0 ? \"a\" : \"b\") }));\n    },\n    apply(S, seat, move) {\n      S.ans[seat] = move.pick;\n      S.last = { seat };\n      S.step++;\n      if (S.step >= S.actors.length) resolve(S); else S.cur = S.actors[S.step];\n    },\n    scores(S) { return S.sc; },\n    status(S) { return { k: \"round_of\", p: { r: S.round + 1, total: roundsOf(S) } }; },\n    ai(S, seat, legal, R) { return Math.floor(R() * 2); },\n    panels(S, me) {\n      const lines = [{ k: \"round_of\", p: { r: Math.min(S.round + 1, roundsOf(S)), total: roundsOf(S) } }];\n      if (!S.over) lines.push({ k: \"p\" + S.prompt + \"q\" });\n      if (!S.over && S.target >= 0) lines.push({ k: \"target_is\", p: { seat: S.target + 1 } });\n      const panels = [{ id: \"round\", kind: \"text\", items: lines }];\n      if (!S.over) {\n        const items = [];\n        S.ans.forEach((v, i) => {\n          items.push({ t: \"P\" + (i + 1), c: i === S.target ? 4 : 0 });\n          if (v < 0) items.push({ t: \"…\", c: 6 });\n          else if (i === me) items.push({ k: \"p\" + S.prompt + (v === 0 ? \"a\" : \"b\"), c: 3 });\n          else items.push({ t: \"✓\", c: 3 });\n        });\n        panels.push({ id: \"answers\", kind: \"row\", title: { k: \"answers_title\" }, items });\n      }\n      if (S.recap) {\n        const items = [];\n        S.recap.ans.forEach((v, i) => {\n          items.push({ t: \"P\" + (i + 1), c: i === S.recap.target ? 4 : 0 });\n          items.push({ k: \"p\" + S.recap.prompt + (v === 0 ? \"a\" : \"b\"), c: 2 });\n        });\n        panels.push({ id: \"recap\", kind: \"row\", title: { k: \"recap_title\" }, items });\n      }\n      return panels;\n    },\n  };\n}\n// ---- end of party-game engine ----\n\n// ---- card-shedding and memory-chain engines ----\n// shedSpec: play a card that matches the top card (cfg.match(card, top)); draw when you cannot; first to empty the hand wins.\n// cfg: {hand, deck(R) -> [{c, v, t}], match(card, top), title(key for the table), topTitle, handTitle}\nfunction shedSpec(cfg) {\n  function canPlay(S, seat) { return S.hands[seat].some((c) => cfg.match(c, S.top)); }\n  return {\n    setup({ n, R }) {\n      const deck = cfg.deck(R);\n      const hands = range(n).map(() => deck.splice(0, cfg.hand));\n      const top = deck.shift();\n      return { hands, deck, top, passes: 0, cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      S.hands[seat].forEach((c, i) => { if (cfg.match(c, S.top)) out.push({ move: { play: i }, at: [\"hand\", i] }); });\n      if (out.length === 0) out.push(S.deck.length > 0 ? { move: { draw: 1 }, k: \"draw\" } : { move: { pass: 1 }, k: \"pass\" });\n      return out;\n    },\n    apply(S, seat, move) {\n      if (move.play !== undefined) {\n        const c = S.hands[seat].splice(move.play, 1)[0];\n        S.top = c; S.passes = 0;\n        S.last = { seat, played: c.t };\n        if (S.hands[seat].length === 0) { S.over = true; S.winners = [seat]; return; }\n      } else if (move.draw) {\n        S.hands[seat].push(S.deck.shift());\n        S.last = { seat, drew: 1 }; S.passes = 0;\n      } else {\n        S.passes++;\n        S.last = { seat, passed: 1 };\n        if (S.passes >= S.n) { S.over = true; S.winners = minSeats(S.hands.map((h) => h.length)); return; }\n      }\n      S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return S.hands.map((h) => h.length); },\n    ai(S, seat, legal) { return 0; },\n    panels(S, me) {\n      const hand = me === null ? [] : S.hands[me].map((c) => ({ t: c.t, c: c.c }));\n      const others = [];\n      S.hands.forEach((h, i) => { if (i !== me) { others.push({ t: \"P\" + (i + 1), c: 0 }); others.push({ k: \"cards_count\", p: { count: h.length }, c: 6 }); } });\n      return [\n        { id: \"top\", kind: \"row\", title: { k: cfg.topTitle }, items: [{ t: S.top.t, c: S.top.c }, { k: \"deck_count\", p: { count: S.deck.length }, c: 6 }] },\n        { id: \"hand\", kind: \"row\", title: { k: cfg.handTitle }, items: hand },\n        { id: \"others\", kind: \"row\", items: others },\n      ];\n    },\n  };\n}\n\n// simonSpec: players repeat a growing sequence from memory, then add one item; a mistake eliminates; last player standing wins.\n// cfg: {items:[labels], title(key)}\nfunction simonSpec(cfg) {\n  const m = cfg.items.length;\n  return {\n    setup({ n, R }) {\n      const first = Math.floor(R() * m);\n      return { seq: [first], lastAdded: first, pos: 0, alive: range(n).map(() => true), cur: 0, adding: false };\n    },\n    legal(S, seat) {\n      return range(m).map((i) => ({ move: { item: i }, t: cfg.items[i], at: [\"items\", i] }));\n    },\n    apply(S, seat, move) {\n      const next = () => {\n        let s = seat;\n        for (let k = 0; k < S.n; k++) { s = (s + 1) % S.n; if (S.alive[s]) return s; }\n        return seat;\n      };\n      if (S.adding) {\n        S.seq.push(move.item); S.lastAdded = move.item; S.adding = false; S.pos = 0; S.last = { seat, added: move.item };\n        if (S.seq.length >= (cfg.cap || 6)) { S.over = true; S.winners = range(S.n).filter((i) => S.alive[i]); return; }\n        S.cur = next();\n        return;\n      }\n      if (S.seq[S.pos] !== move.item) {\n        S.alive[seat] = false; S.last = { seat, wrong: 1 }; S.pos = 0; S.adding = false;\n        const left = range(S.n).filter((i) => S.alive[i]);\n        if (left.length <= 1) { S.over = true; S.winners = left; return; }\n        S.cur = next();\n        return;\n      }\n      S.pos++;\n      S.last = { seat, right: 1 };\n      if (S.pos >= S.seq.length) S.adding = true;\n    },\n    scores(S) { return S.alive.map((a) => (a ? 1 : 0)); },\n    ai(S, seat, legal) { return S.adding ? 0 : S.seq[S.pos]; },\n    status(S) { return { k: S.adding ? \"add_item\" : \"repeat_item\", p: { count: S.seq.length } }; },\n    panels(S) {\n      const items = cfg.items.map((t, i) => ({ t, c: 2 + (i % 4) }));\n      const info = [{ k: \"seq_length\", p: { count: S.seq.length } }];\n      if (!S.adding && !S.over) info.push({ k: \"next_position\", p: { pos: S.pos + 1, count: S.seq.length } });\n      return [\n        { id: \"items\", kind: \"row\", title: { k: cfg.title }, items },\n        { id: \"lastadded\", kind: \"row\", title: { k: \"last_added\" }, items: [{ t: cfg.items[S.lastAdded], c: 4 }] },\n        { id: \"info\", kind: \"text\", items: info },\n        { id: \"shown\", kind: \"row\", title: { k: \"sequence_title\" }, items: S.seq.slice(0, S.pos).map((i) => ({ t: cfg.items[i], c: 3 })) },\n      ];\n    },\n  };\n}\n// ---- end of card-shedding and memory-chain engines ----\n\n// ---- grid search engines ----\nfunction dist2(a, b, cols) { return Math.abs(Math.floor(a / cols) - Math.floor(b / cols)) + Math.abs((a % cols) - (b % cols)); }\n\n// huntSpec: find a hidden cell; each guess is answered hot / warm / cold. First to find it wins.\n// cfg: {cols, rows, title}\nfunction huntSpec(cfg) {\n  const cells = cfg.cols * cfg.rows;\n  return {\n    setup({ n, R }) {\n      return { target: Math.floor(R() * cells), seen: range(cells).map(() => -1), cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      S.seen.forEach((v, i) => { if (v < 0) out.push({ move: { cell: i }, at: [\"grid\", i] }); });\n      return out;\n    },\n    apply(S, seat, move) {\n      const d = dist2(S.target, move.cell, cfg.cols);\n      S.seen[move.cell] = d === 0 ? 3 : d <= 1 ? 2 : d <= 2 ? 1 : 0;\n      S.last = { seat, cell: move.cell };\n      if (d === 0) { S.over = true; S.winners = [seat]; } else S.cur = (seat + 1) % S.n;\n    },\n    ai(S, seat, legal) {\n      // search next to the warmest cell seen so far\n      let best = -1, bestV = -1;\n      S.seen.forEach((v, i) => { if (v > bestV) { bestV = v; best = i; } });\n      if (bestV >= 1) {\n        let idx = -1, bd = 99;\n        legal.forEach((l, k) => { const d = dist2(l.move.cell, best, cfg.cols); if (d < bd) { bd = d; idx = k; } });\n        if (idx >= 0) return idx;\n      }\n      return 0;\n    },\n    panels(S) {\n      const items = S.seen.map((v, i) => (v < 0 ? { t: String(i + 1), c: 0 } : v === 3 ? { k: \"found\", c: 3 } : v === 2 ? { k: \"hot\", c: 1 } : v === 1 ? { k: \"warm\", c: 4 } : { k: \"cold\", c: 2 }));\n      return [{ id: \"grid\", kind: \"grid\", cols: cfg.cols, title: { k: cfg.title }, items }];\n    },\n  };\n}\n\n// pinSpec: each player places pins on the board; after all pins are down, the pin closest to the hidden target wins.\n// cfg: {cols, rows, pins, title}\nfunction pinSpec(cfg) {\n  const cells = cfg.cols * cfg.rows;\n  return {\n    setup({ n, R }) {\n      return { target: Math.floor(R() * cells), pins: [], cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      for (let i = 0; i < cells; i++) if (!S.pins.some((p) => p.cell === i)) out.push({ move: { cell: i }, at: [\"grid\", i] });\n      return out;\n    },\n    apply(S, seat, move) {\n      S.pins.push({ seat, cell: move.cell });\n      S.last = { seat, cell: move.cell };\n      if (S.pins.length >= S.n * cfg.pins) {\n        S.over = true;\n        const best = Math.min.apply(null, S.pins.map((p) => dist2(p.cell, S.target, cfg.cols)));\n        S.winners = [];\n        S.pins.forEach((p) => { if (dist2(p.cell, S.target, cfg.cols) === best && S.winners.indexOf(p.seat) < 0) S.winners.push(p.seat); });\n      } else S.cur = S.pins.length % S.n;\n    },\n    ai(S, seat, legal) {\n      // aim near the middle of the board\n      const mid = Math.floor(cells / 2);\n      let idx = 0, bd = 99;\n      legal.forEach((l, k) => { const d = dist2(l.move.cell, mid, cfg.cols); if (d < bd) { bd = d; idx = k; } });\n      return idx;\n    },\n    panels(S) {\n      const items = range(cells).map((i) => {\n        const pin = S.pins.find((p) => p.cell === i);\n        if (S.over && i === S.target) return { k: \"target_cell\", c: 3 };\n        if (pin) return { t: \"P\" + (pin.seat + 1), c: 2 + (pin.seat % 4) };\n        return { t: String(i + 1), c: 0 };\n      });\n      return [{ id: \"grid\", kind: \"grid\", cols: cfg.cols, title: { k: cfg.title }, items }];\n    },\n  };\n}\n// ---- end of grid search engines ----\n\n// ---- party / story / deduction engines ----\n\n// draftSpec: take items from a shared pool one at a time. Score = sum of values + cfg.bonus per full colour set.\n// cfg: {colors, per, title, bonus}\nfunction draftSpec(cfg) {\n  const colors = cfg.colors || 4, per = cfg.per || 3, bonus = cfg.bonus === undefined ? 4 : cfg.bonus;\n  function score(S, seat) {\n    let total = 0;\n    const counts = range(colors).map(() => 0);\n    S.items.forEach((it, i) => { if (S.owner[i] === seat) { total += it.v; counts[it.c]++; } });\n    counts.forEach((c) => { if (c === per) total += bonus; });\n    return total;\n  }\n  return {\n    setup({ n, R }) {\n      const items = [];\n      for (let c = 0; c < colors; c++) for (let k = 0; k < per; k++) items.push({ c, v: 1 + Math.floor(R() * 4) });\n      return { items: shuffle(items, R), owner: range(colors * per).map(() => -1), cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      S.owner.forEach((o, i) => { if (o < 0) out.push({ move: { take: i }, at: [\"pool\", i] }); });\n      return out;\n    },\n    apply(S, seat, move) {\n      S.owner[move.take] = seat;\n      S.last = { seat, item: move.take };\n      if (S.owner.every((o) => o >= 0)) { S.over = true; S.winners = maxSeats(range(S.n).map((s) => score(S, s))); }\n      else S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return range(S.n).map((s) => score(S, s)); },\n    ai(S, seat, legal) {\n      let best = 0, bv = -1;\n      legal.forEach((l, k) => { const it = S.items[l.move.take]; const have = S.items.filter((x, i) => S.owner[i] === seat && x.c === it.c).length; const val = it.v + have * 2; if (val > bv) { bv = val; best = k; } });\n      return best;\n    },\n    panels(S) {\n      const items = S.items.map((it, i) => ({ t: String(it.v), c: S.owner[i] < 0 ? 1 + it.c : 6 }));\n      const mine = [];\n      S.items.forEach((it, i) => { if (S.owner[i] >= 0) mine.push({ t: \"P\" + (S.owner[i] + 1) + \":\" + it.v, c: 1 + it.c }); });\n      return [{ id: \"pool\", kind: \"grid\", cols: per, title: { k: cfg.title }, items }, { id: \"taken\", kind: \"row\", title: { k: \"taken_title\" }, items: mine }];\n    },\n  };\n}\n\n// voteSpec: each round every player secretly plays one card, then every player votes for the best other card.\n// cfg: {rounds, title(hand title key)}\nfunction voteSpec(cfg) {\n  const rounds = cfg.rounds || 3;\n  const FACES = [\"★\", \"●\", \"■\", \"▲\", \"◆\", \"♥\"];\n  function deal(S, R) {\n    for (let s = 0; s < S.n; s++) while (S.hands[s].length < 3) { if (S.deck.length === 0) S.deck = shuffle(range(24), R); S.hands[s].push(S.deck.shift()); }\n  }\n  function label(card) { return FACES[card % 6] + (1 + Math.floor(card / 6)); }\n  return {\n    setup({ n, R }) {\n      const S = { deck: shuffle(range(24), R), hands: range(n).map(() => []), phase: \"play\", played: range(n).map(() => -1), order: [], votes: range(n).map(() => -1), sc: range(n).map(() => 0), round: 0, recap: null, step: 0, cur: 0, n };\n      deal(S, () => 0.5);\n      return S;\n    },\n    legal(S, seat) {\n      if (S.phase === \"play\") return S.hands[seat].map((c, i) => ({ move: { play: i }, at: [\"hand\", i] }));\n      const out = [];\n      S.order.forEach((owner, i) => { if (owner !== seat) out.push({ move: { vote: owner }, at: [\"table\", i] }); });\n      return out;\n    },\n    apply(S, seat, move, R) {\n      if (S.phase === \"play\") {\n        S.played[seat] = S.hands[seat].splice(move.play, 1)[0];\n        S.last = { seat, played: 1 };\n        if (S.played.every((p) => p >= 0)) { S.phase = \"vote\"; S.order = shuffle(range(S.n), R); S.cur = 0; }\n        else S.cur = (seat + 1) % S.n;\n        return;\n      }\n      S.votes[seat] = move.vote;\n      S.last = { seat, voted: 1 };\n      if (S.votes.every((v) => v >= 0)) {\n        const counts = range(S.n).map(() => 0);\n        S.votes.forEach((v) => counts[v]++);\n        const top = Math.max.apply(null, counts);\n        counts.forEach((c, s) => { if (c === top) S.sc[s]++; });\n        S.recap = S.played.map((c, s) => ({ seat: s, card: c, votes: counts[s] }));\n        S.round++;\n        if (S.round >= rounds) { S.over = true; S.winners = maxSeats(S.sc); return; }\n        S.phase = \"play\"; S.played = range(S.n).map(() => -1); S.votes = range(S.n).map(() => -1); S.order = [];\n        deal(S, R);\n        S.cur = 0;\n      } else S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return S.sc; },\n    ai(S, seat, legal, R) { return Math.floor(R() * legal.length); },\n    status(S) { return { k: S.phase === \"play\" ? \"play_card\" : \"vote_card\", p: { r: S.round + 1, total: rounds } }; },\n    panels(S, me) {\n      const hand = me === null ? [] : S.hands[me].map((c) => ({ t: label(c), c: 1 + (c % 4) }));\n      const panels = [{ id: \"hand\", kind: \"row\", title: { k: cfg.title }, items: hand }];\n      if (S.phase === \"vote\") panels.push({ id: \"table\", kind: \"row\", title: { k: \"table_title\" }, items: S.order.map((o, i) => ({ t: String.fromCharCode(65 + i) + \": \" + label(S.played[o]), c: 1 + (S.played[o] % 4) })) });\n      else panels.push({ id: \"table\", kind: \"row\", title: { k: \"table_title\" }, items: S.played.map((p, i) => ({ t: \"P\" + (i + 1), c: p >= 0 ? 3 : 6 })) });\n      if (S.recap) panels.push({ id: \"recap\", kind: \"row\", title: { k: \"recap_title\" }, items: S.recap.map((r) => ({ t: \"P\" + (r.seat + 1) + \": \" + label(r.card) + \" x\" + r.votes, c: 2 })) });\n      return panels;\n    },\n  };\n}\n\n// timelineSpec: place your next card into the shared timeline in the right order; mistakes cost a penalty card.\n// cfg: {title}\nfunction timelineSpec(cfg) {\n  return {\n    setup({ n, R }) {\n      const deck = shuffle(range(40).map((i) => i + 1), R);\n      const hands = range(n).map(() => deck.splice(0, 4));\n      return { line: [deck.shift()], hands, deck, cur: 0 };\n    },\n    legal(S, seat) {\n      return range(S.line.length + 1).map((j) => ({ move: { slot: j }, at: [\"line\", 2 * j] }));\n    },\n    apply(S, seat, move) {\n      const card = S.hands[seat][0];\n      const lo = move.slot > 0 ? S.line[move.slot - 1] : -1, hi = move.slot < S.line.length ? S.line[move.slot] : 99;\n      const ok = card > lo && card < hi;\n      S.hands[seat].shift();\n      if (ok) { S.line.splice(move.slot, 0, card); S.last = { seat, ok: 1 }; }\n      else { S.last = { seat, ok: 0 }; if (S.deck.length > 0) S.hands[seat].push(S.deck.shift()); }\n      if (S.hands[seat].length === 0) { S.over = true; S.winners = [seat]; return; }\n      S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return S.hands.map((h) => h.length); },\n    ai(S, seat, legal) {\n      const card = S.hands[seat][0];\n      let idx = 0;\n      for (let j = 0; j <= S.line.length; j++) { if (j < S.line.length && card > S.line[j]) idx = j + 1; }\n      return Math.min(idx, legal.length - 1);\n    },\n    panels(S, me) {\n      const items = [];\n      range(S.line.length + 1).forEach((j) => { items.push({ t: \"+\", c: 0 }); if (j < S.line.length) items.push({ t: String(S.line[j]), c: 2 }); });\n      const next = me === null || S.hands[me].length === 0 ? [] : [{ t: String(S.hands[me][0]), c: 4 }];\n      return [\n        { id: \"line\", kind: \"row\", title: { k: cfg.title }, items },\n        { id: \"next\", kind: \"row\", title: { k: \"your_next_card\" }, items: next },\n        { id: \"others\", kind: \"row\", items: S.hands.map((h, i) => ({ t: \"P\" + (i + 1) + \": \" + h.length, c: 6 })) },\n      ];\n    },\n  };\n}\n\n// codeSpec: crack a hidden code. Each guess is told how many positions are right; first to crack it wins.\n// cfg: {len, symbols:[...], title}\nfunction codeSpec(cfg) {\n  const m = cfg.symbols.length;\n  const total = Math.pow(m, cfg.len);\n  function decode(g) { const out = []; for (let i = 0; i < cfg.len; i++) { out.push(g % m); g = Math.floor(g / m); } return out; }\n  function text(g) { return decode(g).map((x) => cfg.symbols[x]).join(\" \"); }\n  return {\n    setup({ n, R }) { return { code: Math.floor(R() * total), tried: [], cur: 0 }; },\n    legal(S, seat) {\n      const out = [];\n      for (let g = 0; g < total; g++) if (!S.tried.some((t) => t.g === g)) out.push({ move: { guess: g }, t: text(g) });\n      return out;\n    },\n    apply(S, seat, move) {\n      const a = decode(S.code), b = decode(move.guess);\n      let right = 0;\n      a.forEach((x, i) => { if (x === b[i]) right++; });\n      S.tried.push({ g: move.guess, right, seat });\n      S.last = { seat, right };\n      if (right === cfg.len) { S.over = true; S.winners = [seat]; } else S.cur = (seat + 1) % S.n;\n    },\n    ai(S, seat, legal, R) { return Math.floor(R() * legal.length); },\n    panels(S) {\n      const items = [];\n      S.tried.forEach((t) => { items.push({ t: \"P\" + (t.seat + 1), c: 0 }); items.push({ t: text(t.g), c: 2 }); items.push({ t: t.right + \"/\" + cfg.len, c: t.right === cfg.len ? 3 : 4 }); });\n      return [{ id: \"tries\", kind: \"row\", title: { k: cfg.title }, items }];\n    },\n  };\n}\n// ---- end of party / story / deduction engines ----\n\n\nconst game = defineGame(simonSpec({ items: [\"A\", \"B\", \"C\", \"D\", \"E\"], title: \"chant_title\", cap: 7 }));\n\n",
+  "server_code": "\"use strict\";\n// ---- BuildPlay shared kit (prepended to every kit-based game's server code) ----\n// A game supplies a spec; defineGame(spec) builds the platform's global `game` object.\n//   spec.setup({n, R})            -> initial state object (plain JSON)\n//   spec.legal(S, seat)           -> [{move, k?, p?, t?, at?:[panelId, index]}]  (never empty while the seat is to move)\n//   spec.apply(S, seat, move, R)  -> mutates S: sets S.cur (next seat or null) and optionally S.over / S.winners / S.last\n//   spec.panels(S, viewerSeat)    -> [{id, kind, title?, cols?, items:[{t?, k?, p?, c?, h?}]}]  (viewer-specific: hide secrets here)\n//   spec.winners(S)               -> [seats]   (optional; defaults to S.winners)\n//   spec.status(S)                -> {k, p}    (optional)\n//   spec.ai(S, seat, legal, R)    -> index into legal (optional; default random)\nconst MSG_OVER = \"the game is over\";\nconst MSG_TURN = \"it is not your turn\";\nconst MSG_MOVE = \"that move is not allowed\";\nfunction illegal(message) { throw new InvalidMove(message); }\nfunction clone(x) { return JSON.parse(JSON.stringify(x)); }\nfunction range(n) { const out = []; for (let i = 0; i < n; i++) out.push(i); return out; }\nfunction pick(list, R) { return list[Math.floor(R() * list.length)]; }\nfunction shuffle(list, R) {\n  const a = list.slice();\n  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }\n  return a;\n}\nfunction sum(list) { let s = 0; for (const x of list) s += x; return s; }\nfunction roll(R, sides) { return 1 + Math.floor(R() * (sides || 6)); }\nfunction maxSeats(scores) {\n  const best = Math.max.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction minSeats(scores) {\n  const best = Math.min.apply(null, scores);\n  const out = [];\n  scores.forEach((s, i) => { if (s === best) out.push(i); });\n  return out;\n}\nfunction deck52(R) {\n  const cards = [];\n  for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) cards.push({ r, s });\n  return shuffle(cards, R);\n}\nconst SUITS = [\"♠\", \"♥\", \"♦\", \"♣\"];\nconst RANKS = [\"\", \"A\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\"];\nfunction cardText(c) { return RANKS[c.r] + SUITS[c.s]; }\nfunction cardColor(c) { return c.s === 1 || c.s === 2 ? 1 : 0; }\n\n// The pot goes to the human winner(s), split evenly (remainder to the earliest seat). If only\n// computers won, it is split among all the humans so a human playing only computers is repaid.\nfunction endPayouts(winners, ctx) {\n  const humans = ctx.players.filter((p) => p.kind === \"human\" && p.active !== false);\n  const winning = humans.filter((p) => winners.indexOf(ctx.players.indexOf(p)) >= 0);\n  const takers = winning.length > 0 ? winning : humans;\n  const payouts = {};\n  for (const h of humans) payouts[h.id] = 0;\n  if (takers.length === 0) return payouts;\n  const share = Math.floor(ctx.pot / takers.length);\n  let rest = ctx.pot - share * takers.length;\n  for (const t of takers) { payouts[t.id] = share + (rest > 0 ? 1 : 0); if (rest > 0) rest--; }\n  return payouts;\n}\n\nfunction defineGame(spec) {\n  function finish(S, ctx) {\n    S.over = true;\n    S.cur = null;\n    S.winners = spec.winners ? spec.winners(S) : (S.winners || []);\n    const outcome = S.winners.length === 1 || (spec.sharedWin && S.winners.length > 1)\n      ? {kind: \"win\", winner_ids: S.winners.map(i => ctx.players[i].id)} : {kind: \"draw\"};\n    return { state: S, turn: null, payouts: endPayouts(S.winners, ctx), outcome };\n  }\n  function settle(S, ctx) {\n    if (S.over || S.cur === null) return finish(S, ctx);\n    let tries = 0;\n    while (spec.legal(S, S.cur).length === 0) {\n      if (++tries > S.n) return finish(S, ctx);\n      if (spec.stuck) spec.stuck(S, S.cur); else S.cur = (S.cur + 1) % S.n;\n      if (S.over || S.cur === null) return finish(S, ctx);\n    }\n    return { state: S, turn: [ctx.players[S.cur].id] };\n  }\n  const game = {\n    newMatch(ctx) {\n      const R = () => ctx.random();\n      const S = spec.setup({ n: ctx.players.length, R });\n      S.n = ctx.players.length;\n      if (S.cur === undefined) S.cur = 0;\n      S.over = false;\n      S.winners = [];\n      if (S.last === undefined) S.last = null;\n      const r = settle(S, ctx);\n      return { state: r.state, turn: r.turn };\n    },\n    applyMove(state, playerId, move, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      if (state.over) illegal(MSG_OVER);\n      if (seat < 0 || seat !== state.cur) illegal(MSG_TURN);\n      const canonical = value => JSON.stringify(value, (key, item) => {\n        if (item === null || typeof item !== \"object\" || Array.isArray(item)) return item;\n        return Object.fromEntries(Object.keys(item).sort().map(name => [name, item[name]]));\n      });\n      const key = canonical(move);\n      const found = spec.legal(state, seat).find(entry => canonical(entry.move) === key);\n      if (!found) illegal(MSG_MOVE);\n      const S = clone(state);\n      spec.apply(S, seat, found.move, () => ctx.random());\n      return settle(S, ctx);\n    },\n    viewFor(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const me = playerId === null || seat < 0 ? null : seat;\n      const mine = !state.over && me !== null && me === state.cur;\n      return {\n        n: state.n,\n        cur: state.cur,\n        over: state.over,\n        winners: state.winners,\n        scores: spec.scores ? spec.scores(state) : null,\n        status: spec.status && !state.over ? spec.status(state) : null,\n        last: state.last === undefined ? null : state.last,\n        panels: spec.panels(state, me),\n        legal: mine ? spec.legal(state, me).map((l) => {\n          const o = { move: l.move };\n          if (l.k) o.k = l.k;\n          if (l.p) o.p = l.p;\n          if (l.t !== undefined) o.t = l.t;\n          if (l.at) o.at = l.at;\n          return o;\n        }) : [],\n      };\n    },\n    computerMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      const legal = spec.legal(state, seat);\n      const R = () => ctx.random();\n      if (spec.ai) { const i = spec.ai(state, seat, legal, R); if (i >= 0 && i < legal.length) return legal[i].move; }\n      return pick(legal, R).move;\n    },\n    randomMove(state, playerId, ctx) {\n      const seat = ctx.players.findIndex((p) => p.id === playerId);\n      return pick(spec.legal(state, seat), () => ctx.random()).move;\n    },\n  };\n  return game;\n}\n// ---- end of kit ----\n\n// ---- shared game engines built on defineGame (prepended after kit.js) ----\r\nfunction seatsList(n) { return range(n); }\r\nfunction scoreItems(scores, c) { return scores.map((s, i) => ({ t: String(s), c: c || 0 })); }\r\n\r\n// riskSpec: a hidden \"bad\" slot ends the match for whoever presses it; everyone else wins.\r\n// cfg: {slots, bad, cols, title(key), over(key) shown after the match}\r\nfunction riskSpec(cfg) {\r\n  return {\r\n    setup({ n, R }) {\r\n      const order = shuffle(range(cfg.slots), R);\r\n      const bad = order.slice(0, cfg.bad || 1);\r\n      return { slots: range(cfg.slots).map(() => 0), bad, cur: 0, loser: null };\r\n    },\r\n    legal(S, seat) {\r\n      const out = [];\r\n      S.slots.forEach((v, i) => { if (!v) out.push({ move: { slot: i }, at: [\"slots\", i] }); });\r\n      return out;\r\n    },\r\n    apply(S, seat, move) {\r\n      S.slots[move.slot] = 1;\r\n      S.last = { seat, slot: move.slot };\r\n      if (S.bad.indexOf(move.slot) >= 0) { S.loser = seat; S.over = true; S.winners = range(S.n).filter((i) => i !== seat); }\r\n      else S.cur = (seat + 1) % S.n;\r\n    },\r\n    panels(S) {\r\n      const items = S.slots.map((v, i) => ({ t: String(i + 1), c: v ? (S.bad.indexOf(i) >= 0 ? 1 : 6) : 0 }));\r\n      const panels = [{ id: \"slots\", kind: \"grid\", cols: cfg.cols || 4, title: { k: cfg.title }, items }];\r\n      if (S.over) panels.push({ id: \"info\", kind: \"text\", items: [{ k: cfg.over }, { t: S.bad.map((b) => b + 1).join(\", \") }] });\r\n      return panels;\r\n    },\r\n  };\r\n}\r\n\r\n// collectSpec: every slot hides a number; taking a slot adds it to your penalty; after all slots are taken the lowest penalty wins.\r\n// cfg: {slots, cols, title, values(R) -> array of hidden values}\r\nfunction collectSpec(cfg) {\r\n  return {\r\n    setup({ n, R }) {\r\n      const vals = cfg.values(R);\r\n      return { vals, taken: vals.map(() => -1), pen: range(n).map(() => 0), cur: 0 };\r\n    },\r\n    legal(S, seat) {\r\n      const out = [];\r\n      S.taken.forEach((v, i) => { if (v < 0) out.push({ move: { slot: i }, at: [\"slots\", i] }); });\r\n      return out;\r\n    },\r\n    apply(S, seat, move) {\r\n      S.taken[move.slot] = seat;\r\n      S.pen[seat] += S.vals[move.slot];\r\n      S.last = { seat, slot: move.slot, value: S.vals[move.slot] };\r\n      if (S.taken.every((v) => v >= 0)) { S.over = true; S.winners = cfg.high ? maxSeats(S.pen) : minSeats(S.pen); }\r\n      else S.cur = (seat + 1) % S.n;\r\n    },\r\n    scores(S) { return S.pen; },\r\n    panels(S) {\r\n      const items = S.taken.map((v, i) => (v < 0 ? { t: String(i + 1), c: 0 } : { t: String(S.vals[i]), c: 2 + (v % 4) }));\r\n      return [{ id: \"slots\", kind: \"grid\", cols: cfg.cols || 4, title: { k: cfg.title }, items }];\r\n    },\r\n  };\r\n}\r\n\r\n// pushSpec: roll again or bank. cfg: {target, sides, bust:[faces], pts(face), title}\r\nfunction pushSpec(cfg) {\r\n  return {\r\n    setup({ n }) { return { sc: range(n).map(() => 0), run: 0, face: 0, cur: 0 }; },\r\n    legal(S, seat) {\r\n      const out = [{ move: { a: \"roll\" }, k: \"roll\" }];\r\n      if (S.run > 0) out.push({ move: { a: \"bank\" }, k: \"bank\" });\r\n      return out;\r\n    },\r\n    apply(S, seat, move, R) {\r\n      if (move.a === \"roll\") {\r\n        const f = roll(R, cfg.sides);\r\n        S.face = f;\r\n        S.last = { seat, face: f };\r\n        if (cfg.bust.indexOf(f) >= 0) { S.run = 0; S.cur = (seat + 1) % S.n; }\r\n        else S.run += cfg.pts(f);\r\n      } else {\r\n        S.sc[seat] += S.run;\r\n        S.run = 0;\r\n        S.last = { seat, bank: true };\r\n        if (S.sc[seat] >= cfg.target) { S.over = true; S.winners = [seat]; }\r\n        else S.cur = (seat + 1) % S.n;\r\n      }\r\n    },\r\n    scores(S) { return S.sc; },\r\n    ai(S, seat, legal) { return S.run >= (cfg.stop || 8) && legal.length > 1 ? 1 : 0; },\r\n    panels(S) {\r\n      return [\r\n        { id: \"dice\", kind: \"row\", title: { k: cfg.title }, items: [{ t: S.face ? String(S.face) : \"-\", c: S.face && cfg.bust.indexOf(S.face) >= 0 ? 1 : 4 }, { t: String(S.run), c: 3 }] },\r\n      ];\r\n    },\r\n  };\r\n}\r\n\r\n// memorySpec: flip two tiles; a match is kept and you go again. cfg: {symbols:[...], title}\r\nfunction memorySpec(cfg) {\r\n  return {\r\n    setup({ n, R }) {\r\n      const tiles = shuffle(cfg.symbols.concat(cfg.symbols), R);\r\n      return { tiles, owner: tiles.map(() => -1), first: -1, shown: [], pairs: range(n).map(() => 0), cur: 0 };\r\n    },\r\n    legal(S, seat) {\r\n      const out = [];\r\n      S.tiles.forEach((v, i) => { if (S.owner[i] < 0 && i !== S.first) out.push({ move: { flip: i }, at: [\"tiles\", i] }); });\r\n      return out;\r\n    },\r\n    apply(S, seat, move) {\r\n      const i = move.flip;\r\n      S.shown = [];\r\n      if (S.first < 0) { S.first = i; S.last = { seat, flip: i }; return; }\r\n      const a = S.first;\r\n      S.first = -1;\r\n      S.shown = [a, i];\r\n      if (S.tiles[a] === S.tiles[i]) {\r\n        S.owner[a] = seat; S.owner[i] = seat; S.pairs[seat]++;\r\n        S.last = { seat, match: true };\r\n        if (S.owner.every((o) => o >= 0)) { S.over = true; S.winners = maxSeats(S.pairs); }\r\n      } else { S.last = { seat, match: false }; S.cur = (seat + 1) % S.n; }\r\n    },\r\n    scores(S) { return S.pairs; },\r\n    panels(S) {\r\n      const items = S.tiles.map((v, i) => {\r\n        if (S.owner[i] >= 0) return { t: v, c: 2 + (S.owner[i] % 4) };\r\n        if (i === S.first || S.shown.indexOf(i) >= 0) return { t: v, c: 4 };\r\n        return { t: \"\", h: 1 };\r\n      });\r\n      return [{ id: \"tiles\", kind: \"grid\", cols: cfg.cols || 4, title: { k: cfg.title }, items }];\r\n    },\r\n  };\r\n}\r\n// ---- end of libs ----\r\n\n// ---- party-game engine ----\n// promptSpec: party games on a shared pool of 8 two-option questions.\n// cfg.mode: \"majority\" | \"minority\" | \"target\" (guess the target's pick) | \"psych\" (target guesses the majority)\nfunction promptSpec(cfg) {\n  const roundsOf = (S) => (typeof cfg.rounds === \"function\" ? cfg.rounds(S.n) : cfg.rounds || 6);\n  function startRound(S) {\n    const n = S.n, r = S.round;\n    S.prompt = S.order[r % S.order.length];\n    S.ans = range(n).map(() => -1);\n    if (cfg.mode === \"target\" || cfg.mode === \"psych\") {\n      S.target = r % n;\n      const others = range(n).filter((i) => i !== S.target);\n      S.actors = cfg.mode === \"target\" ? [S.target].concat(others) : others.concat([S.target]);\n    } else { S.target = -1; S.actors = range(n); }\n    S.step = 0;\n    S.cur = S.actors[0];\n  }\n  function resolve(S) {\n    const n = S.n, a = S.ans;\n    const count = [0, 0];\n    if (cfg.mode === \"majority\" || cfg.mode === \"minority\") range(n).forEach((s) => count[a[s]]++);\n    if (cfg.mode === \"psych\") range(n).forEach((s) => { if (s !== S.target) count[a[s]]++; });\n    if (cfg.mode === \"majority\") {\n      const maj = count[0] > count[1] ? 0 : count[1] > count[0] ? 1 : -1;\n      range(n).forEach((s) => { if (maj < 0 || a[s] === maj) S.sc[s]++; });\n    } else if (cfg.mode === \"minority\") {\n      const mi = count[0] < count[1] ? 0 : count[1] < count[0] ? 1 : -1;\n      range(n).forEach((s) => { if (mi >= 0 && a[s] === mi) S.sc[s]++; });\n    } else if (cfg.mode === \"target\") {\n      range(n).forEach((s) => { if (s !== S.target) { if (a[s] === a[S.target]) S.sc[s]++; else S.sc[S.target]++; } });\n    } else {\n      const maj = count[0] > count[1] ? 0 : count[1] > count[0] ? 1 : -1;\n      if (maj < 0 || a[S.target] === maj) S.sc[S.target] += 2;\n    }\n    S.recap = { prompt: S.prompt, ans: a.slice(), target: S.target };\n    S.round++;\n    if (S.round >= roundsOf(S)) { S.over = true; S.winners = maxSeats(S.sc); } else startRound(S);\n  }\n  return {\n    setup({ n, R }) {\n      const S = { order: shuffle(range(8), R), round: 0, sc: range(n).map(() => 0), recap: null, n };\n      startRound(S);\n      return S;\n    },\n    legal(S, seat) {\n      return [0, 1].map((o) => ({ move: { pick: o }, k: \"p\" + S.prompt + (o === 0 ? \"a\" : \"b\") }));\n    },\n    apply(S, seat, move) {\n      S.ans[seat] = move.pick;\n      S.last = { seat };\n      S.step++;\n      if (S.step >= S.actors.length) resolve(S); else S.cur = S.actors[S.step];\n    },\n    scores(S) { return S.sc; },\n    status(S) { return { k: \"round_of\", p: { r: S.round + 1, total: roundsOf(S) } }; },\n    ai(S, seat, legal, R) { return Math.floor(R() * 2); },\n    panels(S, me) {\n      const lines = [{ k: \"round_of\", p: { r: Math.min(S.round + 1, roundsOf(S)), total: roundsOf(S) } }];\n      if (!S.over) lines.push({ k: \"p\" + S.prompt + \"q\" });\n      if (!S.over && S.target >= 0) lines.push({ k: \"target_is\", p: { seat: S.target + 1 } });\n      const panels = [{ id: \"round\", kind: \"text\", items: lines }];\n      if (!S.over) {\n        const items = [];\n        S.ans.forEach((v, i) => {\n          items.push({ t: \"P\" + (i + 1), c: i === S.target ? 4 : 0 });\n          if (v < 0) items.push({ t: \"…\", c: 6 });\n          else if (i === me) items.push({ k: \"p\" + S.prompt + (v === 0 ? \"a\" : \"b\"), c: 3 });\n          else items.push({ t: \"✓\", c: 3 });\n        });\n        panels.push({ id: \"answers\", kind: \"row\", title: { k: \"answers_title\" }, items });\n      }\n      if (S.recap) {\n        const items = [];\n        S.recap.ans.forEach((v, i) => {\n          items.push({ t: \"P\" + (i + 1), c: i === S.recap.target ? 4 : 0 });\n          items.push({ k: \"p\" + S.recap.prompt + (v === 0 ? \"a\" : \"b\"), c: 2 });\n        });\n        panels.push({ id: \"recap\", kind: \"row\", title: { k: \"recap_title\" }, items });\n      }\n      return panels;\n    },\n  };\n}\n// ---- end of party-game engine ----\n\n// ---- card-shedding and memory-chain engines ----\n// shedSpec: play a card that matches the top card (cfg.match(card, top)); draw when you cannot; first to empty the hand wins.\n// cfg: {hand, deck(R) -> [{c, v, t}], match(card, top), title(key for the table), topTitle, handTitle}\nfunction shedSpec(cfg) {\n  function canPlay(S, seat) { return S.hands[seat].some((c) => cfg.match(c, S.top)); }\n  return {\n    setup({ n, R }) {\n      const deck = cfg.deck(R);\n      const hands = range(n).map(() => deck.splice(0, cfg.hand));\n      const top = deck.shift();\n      return { hands, deck, top, passes: 0, cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      S.hands[seat].forEach((c, i) => { if (cfg.match(c, S.top)) out.push({ move: { play: i }, at: [\"hand\", i] }); });\n      if (out.length === 0) out.push(S.deck.length > 0 ? { move: { draw: 1 }, k: \"draw\" } : { move: { pass: 1 }, k: \"pass\" });\n      return out;\n    },\n    apply(S, seat, move) {\n      if (move.play !== undefined) {\n        const c = S.hands[seat].splice(move.play, 1)[0];\n        S.top = c; S.passes = 0;\n        S.last = { seat, played: c.t };\n        if (S.hands[seat].length === 0) { S.over = true; S.winners = [seat]; return; }\n      } else if (move.draw) {\n        S.hands[seat].push(S.deck.shift());\n        S.last = { seat, drew: 1 }; S.passes = 0;\n      } else {\n        S.passes++;\n        S.last = { seat, passed: 1 };\n        if (S.passes >= S.n) { S.over = true; S.winners = minSeats(S.hands.map((h) => h.length)); return; }\n      }\n      S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return S.hands.map((h) => h.length); },\n    ai(S, seat, legal) { return 0; },\n    panels(S, me) {\n      const hand = me === null ? [] : S.hands[me].map((c) => ({ t: c.t, c: c.c }));\n      const others = [];\n      S.hands.forEach((h, i) => { if (i !== me) { others.push({ t: \"P\" + (i + 1), c: 0 }); others.push({ k: \"cards_count\", p: { count: h.length }, c: 6 }); } });\n      return [\n        { id: \"top\", kind: \"row\", title: { k: cfg.topTitle }, items: [{ t: S.top.t, c: S.top.c }, { k: \"deck_count\", p: { count: S.deck.length }, c: 6 }] },\n        { id: \"hand\", kind: \"row\", title: { k: cfg.handTitle }, items: hand },\n        { id: \"others\", kind: \"row\", items: others },\n      ];\n    },\n  };\n}\n\n// simonSpec: players repeat a growing sequence from memory, then add one item; a mistake eliminates; last player standing wins.\n// cfg: {items:[labels], title(key)}\nfunction simonSpec(cfg) {\n  const m = cfg.items.length;\n  return {\n    sharedWin: true,\n    setup({ n, R }) {\n      const first = Math.floor(R() * m);\n      return { seq: [first], lastAdded: first, pos: 0, alive: range(n).map(() => true), cur: 0, adding: false };\n    },\n    legal(S, seat) {\n      return range(m).map((i) => ({ move: { item: i }, t: cfg.items[i], at: [\"items\", i] }));\n    },\n    apply(S, seat, move) {\n      const next = () => {\n        let s = seat;\n        for (let k = 0; k < S.n; k++) { s = (s + 1) % S.n; if (S.alive[s]) return s; }\n        return seat;\n      };\n      if (S.adding) {\n        S.seq.push(move.item); S.lastAdded = move.item; S.adding = false; S.pos = 0; S.last = { seat, added: move.item };\n        if (S.seq.length >= (cfg.cap || 6)) { S.over = true; S.winners = range(S.n).filter((i) => S.alive[i]); return; }\n        S.cur = next();\n        return;\n      }\n      if (S.seq[S.pos] !== move.item) {\n        S.alive[seat] = false; S.last = { seat, wrong: 1 }; S.pos = 0; S.adding = false;\n        const left = range(S.n).filter((i) => S.alive[i]);\n        if (left.length <= 1) { S.over = true; S.winners = left; return; }\n        S.cur = next();\n        return;\n      }\n      S.pos++;\n      S.last = { seat, right: 1 };\n      if (S.pos >= S.seq.length) S.adding = true;\n    },\n    scores(S) { return S.alive.map((a) => (a ? 1 : 0)); },\n    ai(S, seat, legal) { return S.adding ? 0 : S.seq[S.pos]; },\n    status(S) { return { k: S.adding ? \"add_item\" : \"repeat_item\", p: { count: S.seq.length } }; },\n    panels(S) {\n      const items = cfg.items.map((t, i) => ({ t, c: 2 + (i % 4) }));\n      const info = [{ k: \"seq_length\", p: { count: S.seq.length } }];\n      if (!S.adding && !S.over) info.push({ k: \"next_position\", p: { pos: S.pos + 1, count: S.seq.length } });\n      return [\n        { id: \"items\", kind: \"row\", title: { k: cfg.title }, items },\n        { id: \"lastadded\", kind: \"row\", title: { k: \"last_added\" }, items: [{ t: cfg.items[S.lastAdded], c: 4 }] },\n        { id: \"info\", kind: \"text\", items: info },\n      ];\n    },\n  };\n}\n// ---- end of card-shedding and memory-chain engines ----\n\n// ---- grid search engines ----\nfunction dist2(a, b, cols) { return Math.abs(Math.floor(a / cols) - Math.floor(b / cols)) + Math.abs((a % cols) - (b % cols)); }\n\n// huntSpec: find a hidden cell; each guess is answered hot / warm / cold. First to find it wins.\n// cfg: {cols, rows, title}\nfunction huntSpec(cfg) {\n  const cells = cfg.cols * cfg.rows;\n  return {\n    setup({ n, R }) {\n      return { target: Math.floor(R() * cells), seen: range(cells).map(() => -1), cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      S.seen.forEach((v, i) => { if (v < 0) out.push({ move: { cell: i }, at: [\"grid\", i] }); });\n      return out;\n    },\n    apply(S, seat, move) {\n      const d = dist2(S.target, move.cell, cfg.cols);\n      S.seen[move.cell] = d === 0 ? 3 : d <= 1 ? 2 : d <= 2 ? 1 : 0;\n      S.last = { seat, cell: move.cell };\n      if (d === 0) { S.over = true; S.winners = [seat]; } else S.cur = (seat + 1) % S.n;\n    },\n    ai(S, seat, legal) {\n      // search next to the warmest cell seen so far\n      let best = -1, bestV = -1;\n      S.seen.forEach((v, i) => { if (v > bestV) { bestV = v; best = i; } });\n      if (bestV >= 1) {\n        let idx = -1, bd = 99;\n        legal.forEach((l, k) => { const d = dist2(l.move.cell, best, cfg.cols); if (d < bd) { bd = d; idx = k; } });\n        if (idx >= 0) return idx;\n      }\n      return 0;\n    },\n    panels(S) {\n      const items = S.seen.map((v, i) => (v < 0 ? { t: String(i + 1), c: 0 } : v === 3 ? { k: \"found\", c: 3 } : v === 2 ? { k: \"hot\", c: 1 } : v === 1 ? { k: \"warm\", c: 4 } : { k: \"cold\", c: 2 }));\n      return [{ id: \"grid\", kind: \"grid\", cols: cfg.cols, title: { k: cfg.title }, items }];\n    },\n  };\n}\n\n// pinSpec: each player places pins on the board; after all pins are down, the pin closest to the hidden target wins.\n// cfg: {cols, rows, pins, title}\nfunction pinSpec(cfg) {\n  const cells = cfg.cols * cfg.rows;\n  return {\n    setup({ n, R }) {\n      return { target: Math.floor(R() * cells), pins: [], cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      for (let i = 0; i < cells; i++) if (!S.pins.some((p) => p.cell === i)) out.push({ move: { cell: i }, at: [\"grid\", i] });\n      return out;\n    },\n    apply(S, seat, move) {\n      S.pins.push({ seat, cell: move.cell });\n      S.last = { seat, cell: move.cell };\n      if (S.pins.length >= S.n * cfg.pins) {\n        S.over = true;\n        const best = Math.min.apply(null, S.pins.map((p) => dist2(p.cell, S.target, cfg.cols)));\n        S.winners = [];\n        S.pins.forEach((p) => { if (dist2(p.cell, S.target, cfg.cols) === best && S.winners.indexOf(p.seat) < 0) S.winners.push(p.seat); });\n      } else S.cur = S.pins.length % S.n;\n    },\n    ai(S, seat, legal) {\n      // aim near the middle of the board\n      const mid = Math.floor(cells / 2);\n      let idx = 0, bd = 99;\n      legal.forEach((l, k) => { const d = dist2(l.move.cell, mid, cfg.cols); if (d < bd) { bd = d; idx = k; } });\n      return idx;\n    },\n    panels(S) {\n      const items = range(cells).map((i) => {\n        const pin = S.pins.find((p) => p.cell === i);\n        if (S.over && i === S.target) return { k: \"target_cell\", c: 3 };\n        if (pin) return { t: \"P\" + (pin.seat + 1), c: 2 + (pin.seat % 4) };\n        return { t: String(i + 1), c: 0 };\n      });\n      return [{ id: \"grid\", kind: \"grid\", cols: cfg.cols, title: { k: cfg.title }, items }];\n    },\n  };\n}\n// ---- end of grid search engines ----\n\n// ---- party / story / deduction engines ----\n\n// draftSpec: take items from a shared pool one at a time. Score = sum of values + cfg.bonus per full colour set.\n// cfg: {colors, per, title, bonus}\nfunction draftSpec(cfg) {\n  const colors = cfg.colors || 4, per = cfg.per || 3, bonus = cfg.bonus === undefined ? 4 : cfg.bonus;\n  function score(S, seat) {\n    let total = 0;\n    const counts = range(colors).map(() => 0);\n    S.items.forEach((it, i) => { if (S.owner[i] === seat) { total += it.v; counts[it.c]++; } });\n    counts.forEach((c) => { if (c === per) total += bonus; });\n    return total;\n  }\n  return {\n    setup({ n, R }) {\n      const items = [];\n      for (let c = 0; c < colors; c++) for (let k = 0; k < per; k++) items.push({ c, v: 1 + Math.floor(R() * 4) });\n      return { items: shuffle(items, R), owner: range(colors * per).map(() => -1), cur: 0 };\n    },\n    legal(S, seat) {\n      const out = [];\n      S.owner.forEach((o, i) => { if (o < 0) out.push({ move: { take: i }, at: [\"pool\", i] }); });\n      return out;\n    },\n    apply(S, seat, move) {\n      S.owner[move.take] = seat;\n      S.last = { seat, item: move.take };\n      if (S.owner.every((o) => o >= 0)) { S.over = true; S.winners = maxSeats(range(S.n).map((s) => score(S, s))); }\n      else S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return range(S.n).map((s) => score(S, s)); },\n    ai(S, seat, legal) {\n      let best = 0, bv = -1;\n      legal.forEach((l, k) => { const it = S.items[l.move.take]; const have = S.items.filter((x, i) => S.owner[i] === seat && x.c === it.c).length; const val = it.v + have * 2; if (val > bv) { bv = val; best = k; } });\n      return best;\n    },\n    panels(S) {\n      const items = S.items.map((it, i) => ({ t: String(it.v), c: S.owner[i] < 0 ? 1 + it.c : 6 }));\n      const mine = [];\n      S.items.forEach((it, i) => { if (S.owner[i] >= 0) mine.push({ t: \"P\" + (S.owner[i] + 1) + \":\" + it.v, c: 1 + it.c }); });\n      return [{ id: \"pool\", kind: \"grid\", cols: per, title: { k: cfg.title }, items }, { id: \"taken\", kind: \"row\", title: { k: \"taken_title\" }, items: mine }];\n    },\n  };\n}\n\n// voteSpec: each round every player secretly plays one card, then every player votes for the best other card.\n// cfg: {rounds, title(hand title key)}\nfunction voteSpec(cfg) {\n  const rounds = cfg.rounds || 3;\n  const FACES = [\"★\", \"●\", \"■\", \"▲\", \"◆\", \"♥\"];\n  function deal(S, R) {\n    for (let s = 0; s < S.n; s++) while (S.hands[s].length < 3) { if (S.deck.length === 0) S.deck = shuffle(range(24), R); S.hands[s].push(S.deck.shift()); }\n  }\n  function label(card) { return FACES[card % 6] + (1 + Math.floor(card / 6)); }\n  return {\n    setup({ n, R }) {\n      const S = { deck: shuffle(range(24), R), hands: range(n).map(() => []), phase: \"play\", played: range(n).map(() => -1), order: [], votes: range(n).map(() => -1), sc: range(n).map(() => 0), round: 0, recap: null, step: 0, cur: 0, n };\n      deal(S, () => 0.5);\n      return S;\n    },\n    legal(S, seat) {\n      if (S.phase === \"play\") return S.hands[seat].map((c, i) => ({ move: { play: i }, at: [\"hand\", i] }));\n      const out = [];\n      S.order.forEach((owner, i) => { if (owner !== seat) out.push({ move: { vote: owner }, at: [\"table\", i] }); });\n      return out;\n    },\n    apply(S, seat, move, R) {\n      if (S.phase === \"play\") {\n        S.played[seat] = S.hands[seat].splice(move.play, 1)[0];\n        S.last = { seat, played: 1 };\n        if (S.played.every((p) => p >= 0)) { S.phase = \"vote\"; S.order = shuffle(range(S.n), R); S.cur = 0; }\n        else S.cur = (seat + 1) % S.n;\n        return;\n      }\n      S.votes[seat] = move.vote;\n      S.last = { seat, voted: 1 };\n      if (S.votes.every((v) => v >= 0)) {\n        const counts = range(S.n).map(() => 0);\n        S.votes.forEach((v) => counts[v]++);\n        const top = Math.max.apply(null, counts);\n        counts.forEach((c, s) => { if (c === top) S.sc[s]++; });\n        S.recap = S.played.map((c, s) => ({ seat: s, card: c, votes: counts[s] }));\n        S.round++;\n        if (S.round >= rounds) { S.over = true; S.winners = maxSeats(S.sc); return; }\n        S.phase = \"play\"; S.played = range(S.n).map(() => -1); S.votes = range(S.n).map(() => -1); S.order = [];\n        deal(S, R);\n        S.cur = 0;\n      } else S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return S.sc; },\n    ai(S, seat, legal, R) { return Math.floor(R() * legal.length); },\n    status(S) { return { k: S.phase === \"play\" ? \"play_card\" : \"vote_card\", p: { r: S.round + 1, total: rounds } }; },\n    panels(S, me) {\n      const hand = me === null ? [] : S.hands[me].map((c) => ({ t: label(c), c: 1 + (c % 4) }));\n      const panels = [{ id: \"hand\", kind: \"row\", title: { k: cfg.title }, items: hand }];\n      if (S.phase === \"vote\") panels.push({ id: \"table\", kind: \"row\", title: { k: \"table_title\" }, items: S.order.map((o, i) => ({ t: String.fromCharCode(65 + i) + \": \" + label(S.played[o]), c: 1 + (S.played[o] % 4) })) });\n      else panels.push({ id: \"table\", kind: \"row\", title: { k: \"table_title\" }, items: S.played.map((p, i) => ({ t: \"P\" + (i + 1), c: p >= 0 ? 3 : 6 })) });\n      if (S.recap) panels.push({ id: \"recap\", kind: \"row\", title: { k: \"recap_title\" }, items: S.recap.map((r) => ({ t: \"P\" + (r.seat + 1) + \": \" + label(r.card) + \" x\" + r.votes, c: 2 })) });\n      return panels;\n    },\n  };\n}\n\n// timelineSpec: place your next card into the shared timeline in the right order; mistakes cost a penalty card.\n// cfg: {title}\nfunction timelineSpec(cfg) {\n  return {\n    setup({ n, R }) {\n      const deck = shuffle(range(40).map((i) => i + 1), R);\n      const hands = range(n).map(() => deck.splice(0, 4));\n      return { line: [deck.shift()], hands, deck, cur: 0 };\n    },\n    legal(S, seat) {\n      return range(S.line.length + 1).map((j) => ({ move: { slot: j }, at: [\"line\", 2 * j] }));\n    },\n    apply(S, seat, move) {\n      const card = S.hands[seat][0];\n      const lo = move.slot > 0 ? S.line[move.slot - 1] : -1, hi = move.slot < S.line.length ? S.line[move.slot] : 99;\n      const ok = card > lo && card < hi;\n      S.hands[seat].shift();\n      if (ok) { S.line.splice(move.slot, 0, card); S.last = { seat, ok: 1 }; }\n      else { S.last = { seat, ok: 0 }; if (S.deck.length > 0) S.hands[seat].push(S.deck.shift()); }\n      if (S.hands[seat].length === 0) { S.over = true; S.winners = [seat]; return; }\n      S.cur = (seat + 1) % S.n;\n    },\n    scores(S) { return S.hands.map((h) => h.length); },\n    ai(S, seat, legal) {\n      const card = S.hands[seat][0];\n      let idx = 0;\n      for (let j = 0; j <= S.line.length; j++) { if (j < S.line.length && card > S.line[j]) idx = j + 1; }\n      return Math.min(idx, legal.length - 1);\n    },\n    panels(S, me) {\n      const items = [];\n      range(S.line.length + 1).forEach((j) => { items.push({ t: \"+\", c: 0 }); if (j < S.line.length) items.push({ t: String(S.line[j]), c: 2 }); });\n      const next = me === null || S.hands[me].length === 0 ? [] : [{ t: String(S.hands[me][0]), c: 4 }];\n      return [\n        { id: \"line\", kind: \"row\", title: { k: cfg.title }, items },\n        { id: \"next\", kind: \"row\", title: { k: \"your_next_card\" }, items: next },\n        { id: \"others\", kind: \"row\", items: S.hands.map((h, i) => ({ t: \"P\" + (i + 1) + \": \" + h.length, c: 6 })) },\n      ];\n    },\n  };\n}\n\n// codeSpec: crack a hidden code. Each guess is told how many positions are right; first to crack it wins.\n// cfg: {len, symbols:[...], title}\nfunction codeSpec(cfg) {\n  const m = cfg.symbols.length;\n  const total = Math.pow(m, cfg.len);\n  function decode(g) { const out = []; for (let i = 0; i < cfg.len; i++) { out.push(g % m); g = Math.floor(g / m); } return out; }\n  function text(g) { return decode(g).map((x) => cfg.symbols[x]).join(\" \"); }\n  return {\n    setup({ n, R }) { return { code: Math.floor(R() * total), tried: [], cur: 0 }; },\n    legal(S, seat) {\n      const out = [];\n      for (let g = 0; g < total; g++) if (!S.tried.some((t) => t.g === g)) out.push({ move: { guess: g }, t: text(g) });\n      return out;\n    },\n    apply(S, seat, move) {\n      const a = decode(S.code), b = decode(move.guess);\n      let right = 0;\n      a.forEach((x, i) => { if (x === b[i]) right++; });\n      S.tried.push({ g: move.guess, right, seat });\n      S.last = { seat, right };\n      if (right === cfg.len) { S.over = true; S.winners = [seat]; } else S.cur = (seat + 1) % S.n;\n    },\n    ai(S, seat, legal, R) { return Math.floor(R() * legal.length); },\n    panels(S) {\n      const items = [];\n      S.tried.forEach((t) => { items.push({ t: \"P\" + (t.seat + 1), c: 0 }); items.push({ t: text(t.g), c: 2 }); items.push({ t: t.right + \"/\" + cfg.len, c: t.right === cfg.len ? 3 : 4 }); });\n      return [{ id: \"tries\", kind: \"row\", title: { k: cfg.title }, items }];\n    },\n  };\n}\n// ---- end of party / story / deduction engines ----\n\n\nconst game = defineGame(simonSpec({ items: [\"A\", \"B\", \"C\", \"D\", \"E\"], title: \"chant_title\", cap: 7 }));\n\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 650
+      "width": 420,
+      "height": 402
     },
     "boards": [
       {
         "id": "table",
-        "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 650,
-        "color": "#192038",
-        "line_color": "#192038"
-      },
-      {
-        "id": "body",
-        "kind": "zone",
-        "x": 13,
-        "y": 143,
-        "width": 594,
-        "height": 494,
-        "color": "#343755",
-        "line_color": "#343755"
+        "width": 420,
+        "height": 402,
+        "color": "#172b29",
+        "line_color": "#172b29",
+        "kind": "free"
       }
     ],
     "piece_types": {
-      "tile_1_0": {
+      "cue": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#f3ede1"
+        "width": 54,
+        "height": 50,
+        "color": "#47675f",
+        "text_color": "#ffffff",
+        "font_size": 33
       },
-      "tile_1_1": {
+      "choice": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#fac1be"
+        "width": 68,
+        "height": 74,
+        "color": "#ffda8e",
+        "text_color": "#252018",
+        "font_size": 36
       },
-      "tile_1_2": {
+      "inactive": {
         "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_1_3": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_1_4": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_1_5": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_1_6": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_1_7": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_1_8": {
-        "shape": "rect",
-        "width": 564.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_2_0": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_2_1": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_2_2": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_2_3": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_2_4": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_2_5": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_2_6": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_2_7": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_2_8": {
-        "shape": "rect",
-        "width": 278.0,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_3_0": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_3_1": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_3_2": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_3_3": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_3_4": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_3_5": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_3_6": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_3_7": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_3_8": {
-        "shape": "rect",
-        "width": 182.667,
-        "height": 67,
-        "color": "#acb6c6"
-      },
-      "tile_4_0": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#f3ede1"
-      },
-      "tile_4_1": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#fac1be"
-      },
-      "tile_4_2": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b8d5f2"
-      },
-      "tile_4_3": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#b9e2cd"
-      },
-      "tile_4_4": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#eed9a2"
-      },
-      "tile_4_5": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#dfcbec"
-      },
-      "tile_4_6": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#d4d5dc"
-      },
-      "tile_4_7": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#3e445d"
-      },
-      "tile_4_8": {
-        "shape": "rect",
-        "width": 135.0,
-        "height": 67,
-        "color": "#acb6c6"
+        "width": 68,
+        "height": 74,
+        "color": "#304943",
+        "text_color": "#d2dfd9",
+        "font_size": 36
       }
     },
     "strings": {
@@ -2602,9 +2242,23 @@
       "panel_previous": "Previous page",
       "panel_next": "Next page",
       "panel_select": "Choose this option",
-      "panel_team_wins": "{names} win together!"
+      "panel_team_wins": "{names} win together!",
+      "turn_you": "Your turn",
+      "turn_named": "{name}’s turn",
+      "recall_prompt": "Repeat from the start",
+      "recall_progress": "Recalled {recalled} of {count}",
+      "out": "Out: {names}",
+      "shared_win": "Shared win!",
+      "first_letter": "First letter",
+      "latest_letter": "Last letter added",
+      "add_letter": "Add one letter",
+      "any_letter": "Choose any letter, including repeats",
+      "correct_letter": "{name} recalled a letter.",
+      "wrong_letter": "{name} tapped a wrong letter and is out.",
+      "added_letter": "{name} added {letter}.",
+      "chant_full": "The chant reached seven letters."
     },
-    "ui_code": "const BOARD = {\"height\": 650, \"max_cols\": 4, \"team\": false, \"palette\": \"indigo\"};\nconst WORDS = {\"title\": \"Here Comes an Old Soldier from Botany Bay\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_turn\": \"Your turn: tap a highlighted item or a button.\", \"waiting_for\": \"Waiting for {names}.\", \"over_wins\": \"{name} wins!\", \"over_draw\": \"It is a draw: {names}.\", \"over_none\": \"The match is over.\", \"player_plain\": \"{name}\", \"player_you\": \"{name} (you)\", \"player_score\": \"{name}: {score}\", \"player_you_score\": \"{name} (you): {score}\", \"add_item\": \"Add one new item to the sequence ({count} so far).\", \"repeat_item\": \"Repeat the sequence from memory ({count} items).\", \"seq_length\": \"Sequence length: {count}\", \"next_position\": \"Item {pos} of {count}\", \"sequence_title\": \"Your answers this turn\", \"last_added\": \"Last item added\", \"chant_title\": \"Letters: tap in order\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"panel_previous\": \"Previous page\", \"panel_next\": \"Next page\", \"panel_select\": \"Choose this option\", \"panel_team_wins\": \"{names} win together!\"};\n\nconst MARGIN = 24;\nconst WIDTH = 620;\nconst BODY_WIDTH = WIDTH - 2 * MARGIN;\nconst START = 150;\nconst SEAT_COLORS = ['#f3cd8e', '#a9ded3', '#b5ccff', '#efd0fc', '#ffaeb1', '#d2e4a8'];\n\nfunction words(text, width) {\n  const lines = [];\n  let line = '';\n  for (const word of text.trim().split(/\\s+/u)) {\n    if (line && line.length + 1 + word.length > width) {\n      lines.push(line);\n      line = '';\n    }\n    const chunks = Array.from(word);\n    while (chunks.length > width) lines.push(chunks.splice(0, width).join(''));\n    const tail = chunks.join('');\n    if (tail) line = line ? line + ' ' + tail : tail;\n  }\n  if (line) lines.push(line);\n  return lines;\n}\n\nfunction plan(panels, text) {\n  const pages = [[]];\n  let y = START;\n  const add = row => {\n    const height = row.height;\n    if (y + height > BOARD.height - 25) {\n      pages.push([]);\n      y = START;\n    }\n    pages[pages.length - 1].push({...row, y});\n    y += height;\n  };\n  for (const panel of panels) {\n    if (!panel.items.length) continue;\n    if (panel.title) add({title: text(panel.title), height: 36});\n    const list = panel.kind === 'list' || panel.kind === 'text';\n    const longest = Math.max(...panel.items.map(item => text(item).length));\n    const columns = longest > 72 ? 1 : longest > 42 ? 2 : 4;\n    const cols = list ? 1 : panel.kind === 'grid' ? panel.cols || 4 : Math.min(columns, panel.items.length);\n    for (let i = 0; i < panel.items.length; i += cols) {\n      const items = panel.items.slice(i, i + cols);\n      const height = list ? Math.max(30, Math.min(5, words(text(items[0]), 55).length) * 20 + 10) : 77;\n      add({items, first: i, panel: panel.id, height, list, cols});\n    }\n    y += 14;\n  }\n  return pages;\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      (strings[key] ?? key).replace(/\\{(\\w+)\\}/g, (token, arg) => String(values[arg] ?? token));\n    const itemText = item => item.h ? '?' : item.k ? t(item.k, item.p) : String(item.t ?? '');\n    const names = state.players.map(player => {\n      const name = Array.from(player.name);\n      return name.length > 16 ? name.slice(0, 15).join('') + '…' : name.join('');\n    });\n    const turn = state.turn_of_player_indices || [];\n    const active = !view.over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.cur && turn.includes(view.cur);\n    const legal = active ? view.legal : [];\n    const pages = plan(view.panels, itemText);\n    const key = String(state.move_count ?? 0) + ':' + view.cur;\n    let page = Math.min(previous?.key === key ? previous.page : 0, pages.length - 1);\n    if (event?.type === 'tap') {\n      if (event.id === 'panel_previous') page = Math.max(0, page - 1);\n      if (event.id === 'panel_next') page = Math.min(pages.length - 1, page + 1);\n    }\n\n    const scene = {pieces: [], targets: [], controls: [], labels: [], paths: []};\n    const moves = new Map();\n    const control = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) moves.set(id, move);\n    };\n    const label = (id, text, x, y, font_size, color = '#f2f1f6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const lines = (id, text, x, y, size, width, limit, color) => {\n      const wrapped = words(text, width);\n      if (wrapped.length > limit) wrapped[limit - 1] = wrapped[limit - 1].slice(0, width - 1) + '…';\n      wrapped.slice(0, limit).forEach((line, index) => label(id + '_' + index, line, x,\n        y + index * (size + 3), size, color));\n    };\n\n    lines('title', t('title'), MARGIN, 15, 25, 45, 2, '#fff3d9');\n    const done = view.over || state.status === 'over';\n    const winners = view.winners.map(seat => names[seat]).join(', ');\n    const status = state.replay ? t('replay', state.replay) :\n      done ? view.winners.length === 1 ? t('over_wins', {name: winners})\n        : view.winners.length > 1 && BOARD.team ? t('panel_team_wins', {names: winners})\n        : view.winners.length > 1 ? t('over_draw', {names: winners})\n        : t('over_none') :\n      active ? view.status ? itemText(view.status) : t('your_turn') :\n      t('waiting_for', {names: turn.map(seat => names[seat]).join(', ')});\n    lines('status', status, MARGIN, 74, 17, 57, 2, '#c7dfdc');\n    const slots = Math.min(3, view.n);\n    names.slice(0, view.n).forEach((name, seat) => {\n      const score = view.scores?.[seat];\n      const you = state.my_player_index === seat;\n      const content = score == null ? t(you ? 'player_you' : 'player_plain', {name}) :\n        t(you ? 'player_you_score' : 'player_score', {name, score});\n      lines('player_' + seat, content, MARGIN + (seat % slots) * BODY_WIDTH / slots,\n        115 + Math.floor(seat / slots) * 21, 14, slots === 3 ? 22 : 30, 1, SEAT_COLORS[seat % SEAT_COLORS.length]);\n    });\n    scene.paths.push({id: 'separator', points: [{x: MARGIN, y: START - 4}, {x: WIDTH - MARGIN, y: START - 4}],\n      width: 2, color: '#686a88'});\n\n    const attached = new Map();\n    legal.forEach((entry, index) => {\n      const location = entry.at?.join(':');\n      const name = itemText(entry);\n      if (location && !attached.has(location)) {\n        attached.set(location, {entry, index, name});\n      } else {\n        control('panel_action_' + index, name || t('panel_select'), entry.move);\n      }\n    });\n    pages[page].forEach((row, rowIndex) => {\n      if (row.title !== undefined) {\n        lines('section_' + rowIndex, row.title, MARGIN, row.y + 4, 19, 54, 1, '#f3cd8e');\n        return;\n      }\n      const width = BODY_WIDTH / row.cols;\n      row.items.forEach((item, offset) => {\n        const index = row.first + offset;\n        const id = 'item_' + rowIndex + '_' + offset;\n        const content = itemText(item);\n        const left = MARGIN + offset * width;\n        const position = {x: left + width / 2, y: row.y + row.height / 2};\n        const treatment = item.h ? 8 : Math.max(0, Math.min(7, item.c ?? 0));\n        if (row.list) {\n          lines(id, content, left + 8, row.y + 5, 17, 55, 5, '#dae6e9');\n        } else {\n          scene.pieces.push({id, type: 'tile_' + row.cols + '_' + treatment,\n            board: 'table', position, aria_label: content || undefined, actions: []});\n          const columns = Math.max(7, Math.floor((width - 16) / 8.7));\n          lines(id, content, left + 9, row.y + 12, 16, columns, 3, treatment === 7 ? '#fff3d9' : '#182231');\n        }\n        const action = attached.get(row.panel + ':' + index);\n        if (action) {\n          const target = 'panel_action_' + action.index;\n          const aria_label = action.name || content || t('panel_select');\n          scene.targets.push({id: target, board: 'table', position, aria_label,\n            color: '#f3cd8e', hit_area: {x: -(width - 8) / 2, y: -(row.height - 10) / 2,\n              width: width - 8, height: row.height - 10}});\n          moves.set(target, action.entry.move);\n        }\n      });\n    });\n    if (page > 0) control('panel_previous', t('panel_previous'));\n    if (page + 1 < pages.length) control('panel_next', t('panel_next'));\n\n    const move = active && event?.type === 'tap' ? moves.get(event.id) : null;\n    return {scene, local_state: {key, page}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "ui_code": "\nconst WORDS = {\"title\": \"Here Comes an Old Soldier from Botany Bay\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"your_turn\": \"Your turn: tap a highlighted item or a button.\", \"waiting_for\": \"Waiting for {names}.\", \"over_wins\": \"{name} wins!\", \"over_draw\": \"It is a draw: {names}.\", \"over_none\": \"The match is over.\", \"player_plain\": \"{name}\", \"player_you\": \"{name} (you)\", \"player_score\": \"{name}: {score}\", \"player_you_score\": \"{name} (you): {score}\", \"add_item\": \"Add one new item to the sequence ({count} so far).\", \"repeat_item\": \"Repeat the sequence from memory ({count} items).\", \"seq_length\": \"Sequence length: {count}\", \"next_position\": \"Item {pos} of {count}\", \"sequence_title\": \"Your answers this turn\", \"last_added\": \"Last item added\", \"chant_title\": \"Letters: tap in order\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"panel_previous\": \"Previous page\", \"panel_next\": \"Next page\", \"panel_select\": \"Choose this option\", \"panel_team_wins\": \"{names} win together!\", \"turn_you\": \"Your turn\", \"turn_named\": \"{name}’s turn\", \"recall_prompt\": \"Repeat from the start\", \"recall_progress\": \"Recalled {recalled} of {count}\", \"out\": \"Out: {names}\", \"shared_win\": \"Shared win!\", \"first_letter\": \"First letter\", \"latest_letter\": \"Last letter added\", \"add_letter\": \"Add one letter\", \"any_letter\": \"Choose any letter, including repeats\", \"correct_letter\": \"{name} recalled a letter.\", \"wrong_letter\": \"{name} tapped a wrong letter and is out.\", \"added_letter\": \"{name} added {letter}.\", \"chant_full\": \"The chant reached seven letters.\"};\n\nconst LETTERS = ['A', 'B', 'C', 'D', 'E'];\nconst INK = '#fff4dd';\nconst MUTED = '#d2dfd9';\nconst ACCENT = '#ffda8e';\n\nconst gameUI = {\n  reduce(message) {\n    const input = message.type === 'ui_event' ? message.event : null;\n    const state = input ? message.state_changed : message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, arg) => String(values[arg] ?? ''));\n    const names = state.players.map(({name}) => {\n      const chars = Array.from(name);\n      return chars.length > 18 ? chars.slice(0, 17).join('') + '…' : name;\n    });\n    const panels = Object.fromEntries(view.panels.map(({id, items}) => [id, items]));\n    const count = panels.info[0].p.count;\n    const adding = view.status?.k === 'add_item';\n    const recalled = adding ? count : (panels.info[1]?.p.pos ?? 1) - 1;\n    const turn = state.turn_of_player_indices?.[0];\n    const done = view.over || state.status === 'over';\n    const active = state.status === 'ongoing' && !done && !state.replay &&\n      turn != null && turn === view.cur && turn === state.acting_for_player_index;\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const moves = new Map();\n\n    function label(id, content, x, y, size, color = INK, width = 376) {\n      const units = Array.from(content).reduce((sum, char) =>\n        sum + (/[\\u2e80-\\uffef]/u.test(char) ? 1 : 0.62), 0);\n      scene.labels.push({id, text: content, x, y, font_size: Math.min(size, width / (units || 1)), color});\n    }\n\n    function tile(id, type, text, x, y) {\n      const position = {x, y};\n      scene.pieces.push({id, type, text, board: 'table', position, actions: []});\n      return position;\n    }\n\n    if (state.replay) label('replay', t('replay', state.replay), 22, 8, 15, MUTED);\n    if (done) {\n      const winners = view.winners.map(seat => names[seat]);\n      const result = winners.length > 1 ? 'shared_win' : winners.length ? 'over_wins' : 'over_none';\n      label('result', t(result, {name: winners[0]}), 22, 35, 30, ACCENT);\n      if (winners.length > 1) {\n        label('winners', winners.slice(0, 2).join(' · '), 22, 76, 22);\n        if (winners.length > 2) label('other_winners', winners.slice(2).join(' · '), 22, 105, 22);\n      }\n      if (view.over && count === 7) label('cap', t('chant_full'), 22, 140, 22);\n    } else {\n      const who = turn == null ? 'waiting_platform' : active ? 'turn_you' : 'turn_named';\n      label('turn', t(who, {name: names[turn]}), 22, 35, 30, ACCENT);\n      if (adding) {\n        label('phase', t('add_letter'), 22, 78, 25);\n        label('progress', t('any_letter'), 22, 111, 20, MUTED);\n      } else {\n        label('phase', t('recall_prompt'), 22, 78, 25);\n        label('progress', t('recall_progress', {recalled, count}), 22, 111, 20, MUTED);\n      }\n    }\n\n    const cueY = done ? 202 : 172;\n    tile('cue', 'cue', panels.lastadded[0].t, 49, cueY);\n    label('cue_label', t(view.last == null ? 'first_letter' : 'latest_letter'), 89, cueY - 13, 23, MUTED, 309);\n\n    if (!done) {\n      const legal = new Map((active ? view.legal : []).map(({move}) => [move.item, move]));\n      LETTERS.forEach((letter, index) => {\n        const id = 'letter_' + letter;\n        const move = legal.get(index);\n        const position = tile('tile_' + id, move ? 'choice' : 'inactive', letter, 58 + index * 76, 257);\n        if (move) {\n          scene.targets.push({id, board: 'table', position, aria_label: letter,\n            color: '#00000000', hit_area: {x: -34, y: -37, width: 68, height: 74}});\n          moves.set(id, move);\n        }\n      });\n    }\n\n    const last = view.last;\n    if (last) {\n      const key = last.wrong ? 'wrong_letter' : last.right ? 'correct_letter' : 'added_letter';\n      label('feedback', t(key, {name: names[last.seat], letter: LETTERS[last.added]}), 22,\n        done ? 254 : 310, 20, last.wrong ? '#ffb8aa' : '#c3efd7');\n    }\n    const out = (view.scores || []).flatMap((alive, seat) => alive === 0 ? [names[seat]] : []);\n    if (out.length) {\n      const y = done ? 292 : 346;\n      label('eliminated', t('out', {names: out.slice(0, 2).join(' · ')}), 22, y, 18, MUTED);\n      if (out.length > 2) label('other_eliminated', out[2], 22, y + 24, 18, MUTED);\n    }\n\n    const move = input?.type === 'tap' ? moves.get(input.id) : null;\n    return move ? {scene, make_move: move} : {scene};\n  }\n};\n",
     "motion": {
       "move_ms": 190,
       "turn_pause_ms": 0
@@ -2646,7 +2300,21 @@
         "panel_previous": "الصفحة السابقة",
         "panel_next": "الصفحة التالية",
         "panel_select": "اختر هذا الخيار",
-        "panel_team_wins": "فاز {names} معًا!"
+        "panel_team_wins": "فاز {names} معًا!",
+        "turn_you": "دورك",
+        "turn_named": "دور {name}",
+        "recall_prompt": "كرّر التسلسل من البداية",
+        "recall_progress": "تذكّرت {recalled} من {count}",
+        "out": "خارج اللعبة: {names}",
+        "shared_win": "فوز مشترك!",
+        "first_letter": "الحرف الأول",
+        "latest_letter": "آخر حرف مضاف",
+        "add_letter": "أضف حرفًا واحدًا",
+        "any_letter": "اختر أي حرف، ويمكنك تكرار حرف سابق",
+        "correct_letter": "تذكّر {name} حرفًا صحيحًا.",
+        "wrong_letter": "ضغط {name} على حرف خاطئ وخرج من اللعبة.",
+        "added_letter": "أضاف {name} الحرف {letter}.",
+        "chant_full": "بلغ التسلسل سبعة أحرف."
       }
     },
     "de": {
@@ -2684,7 +2352,21 @@
         "panel_previous": "Vorherige Seite",
         "panel_next": "Nächste Seite",
         "panel_select": "Diese Option wählen",
-        "panel_team_wins": "{names} gewinnen gemeinsam!"
+        "panel_team_wins": "{names} gewinnen gemeinsam!",
+        "turn_you": "Du bist dran",
+        "turn_named": "{name} ist dran",
+        "recall_prompt": "Wiederhole die Folge von Anfang an",
+        "recall_progress": "{recalled} von {count} richtig",
+        "out": "Ausgeschieden: {names}",
+        "shared_win": "Gemeinsamer Sieg!",
+        "first_letter": "Erster Buchstabe",
+        "latest_letter": "Zuletzt hinzugefügter Buchstabe",
+        "add_letter": "Füge einen Buchstaben hinzu",
+        "any_letter": "Wähle einen beliebigen Buchstaben, auch einen bereits verwendeten",
+        "correct_letter": "{name} hat sich richtig an einen Buchstaben erinnert.",
+        "wrong_letter": "{name} hat den falschen Buchstaben getippt und scheidet aus.",
+        "added_letter": "{name} hat {letter} hinzugefügt.",
+        "chant_full": "Die Folge hat sieben Buchstaben erreicht."
       }
     },
     "es": {
@@ -2722,7 +2404,21 @@
         "panel_previous": "Página anterior",
         "panel_next": "Página siguiente",
         "panel_select": "Elegir esta opción",
-        "panel_team_wins": "¡{names} ganan juntos!"
+        "panel_team_wins": "¡{names} ganan juntos!",
+        "turn_you": "Tu turno",
+        "turn_named": "Turno de {name}",
+        "recall_prompt": "Repite desde el principio",
+        "recall_progress": "Recordadas: {recalled} de {count}",
+        "out": "Fuera: {names}",
+        "shared_win": "¡Victoria compartida!",
+        "first_letter": "Primera letra",
+        "latest_letter": "Última letra añadida",
+        "add_letter": "Añade una letra",
+        "any_letter": "Elige cualquier letra, incluso una repetida",
+        "correct_letter": "{name} recordó una letra.",
+        "wrong_letter": "{name} pulsó una letra incorrecta y quedó fuera.",
+        "added_letter": "{name} añadió la letra {letter}.",
+        "chant_full": "La secuencia llegó a siete letras."
       }
     },
     "fr": {
@@ -2760,7 +2456,21 @@
         "panel_previous": "Page précédente",
         "panel_next": "Page suivante",
         "panel_select": "Choisir cette option",
-        "panel_team_wins": "{names} gagnent ensemble !"
+        "panel_team_wins": "{names} gagnent ensemble !",
+        "turn_you": "À vous de jouer",
+        "turn_named": "Au tour de {name}",
+        "recall_prompt": "Répétez depuis le début",
+        "recall_progress": "Formes retrouvées : {recalled} sur {count}",
+        "out": "Éliminés : {names}",
+        "shared_win": "Victoire partagée !",
+        "first_letter": "Première lettre",
+        "latest_letter": "Dernière lettre ajoutée",
+        "add_letter": "Ajoutez une lettre",
+        "any_letter": "Choisissez une lettre, même déjà utilisée",
+        "correct_letter": "{name} a retrouvé une lettre.",
+        "wrong_letter": "{name} a choisi une mauvaise lettre et est éliminé.",
+        "added_letter": "{name} a ajouté la lettre {letter}.",
+        "chant_full": "La suite a atteint sept lettres."
       }
     },
     "hi": {
@@ -2798,7 +2508,21 @@
         "panel_previous": "पिछला पृष्ठ",
         "panel_next": "अगला पृष्ठ",
         "panel_select": "यह विकल्प चुनें",
-        "panel_team_wins": "{names} एक साथ जीतते हैं!"
+        "panel_team_wins": "{names} एक साथ जीतते हैं!",
+        "turn_you": "आपकी बारी",
+        "turn_named": "{name} की बारी",
+        "recall_prompt": "शुरू से क्रम दोहराएँ",
+        "recall_progress": "{count} में से {recalled} सही",
+        "out": "खेल से बाहर: {names}",
+        "shared_win": "साझा जीत!",
+        "first_letter": "पहला अक्षर",
+        "latest_letter": "आखिरी जोड़ा गया अक्षर",
+        "add_letter": "एक अक्षर जोड़ें",
+        "any_letter": "कोई भी अक्षर चुनें, उसे दोहरा भी सकते हैं",
+        "correct_letter": "{name} ने एक अक्षर सही याद किया।",
+        "wrong_letter": "{name} ने गलत अक्षर दबाया और खेल से बाहर हो गए।",
+        "added_letter": "{name} ने {letter} जोड़ा।",
+        "chant_full": "क्रम में सात अक्षर हो गए हैं।"
       }
     },
     "pt": {
@@ -2836,7 +2560,21 @@
         "panel_previous": "Página anterior",
         "panel_next": "Página seguinte",
         "panel_select": "Escolher esta opção",
-        "panel_team_wins": "{names} vencem juntos!"
+        "panel_team_wins": "{names} vencem juntos!",
+        "turn_you": "Sua vez",
+        "turn_named": "Vez de {name}",
+        "recall_prompt": "Repita desde o início",
+        "recall_progress": "Lembrou {recalled} de {count}",
+        "out": "Fora: {names}",
+        "shared_win": "Vitória compartilhada!",
+        "first_letter": "Primeira letra",
+        "latest_letter": "Última letra adicionada",
+        "add_letter": "Adicione uma letra",
+        "any_letter": "Escolha qualquer letra, mesmo que já tenha sido usada",
+        "correct_letter": "{name} lembrou uma letra.",
+        "wrong_letter": "{name} tocou na letra errada e saiu do jogo.",
+        "added_letter": "{name} adicionou a letra {letter}.",
+        "chant_full": "A sequência chegou a sete letras."
       }
     },
     "zh": {
@@ -2874,7 +2612,21 @@
         "panel_previous": "上一页",
         "panel_next": "下一页",
         "panel_select": "选择此项",
-        "panel_team_wins": "{names} 共同获胜！"
+        "panel_team_wins": "{names} 共同获胜！",
+        "turn_you": "轮到你了",
+        "turn_named": "轮到{name}了",
+        "recall_prompt": "从头复述",
+        "recall_progress": "已记对 {recalled} / {count} 个",
+        "out": "已出局：{names}",
+        "shared_win": "共同获胜！",
+        "first_letter": "首个字母",
+        "latest_letter": "最后添加的字母",
+        "add_letter": "添加一个字母",
+        "any_letter": "任选一个字母，可以重复",
+        "correct_letter": "{name} 正确回忆了一个字母。",
+        "wrong_letter": "{name} 点错字母，已出局。",
+        "added_letter": "{name} 添加了字母 {letter}。",
+        "chant_full": "字母序列已达到七个字母。"
       }
     }
   },

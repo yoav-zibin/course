@@ -12628,3 +12628,22 @@ BuildPlay uses an individual two-capital victory, strength by unit count,
 and an eight-round or 200-action limit on its simplified 12-territory map.
 [Hasbro instructions](https://instructions.hasbro.com/en-us/instruction/axis-and-allies-europe) ·
 [Avalon Hill 1999 rulebook](https://www.axisandallies.org/wp-content/uploads/2011/12/Axis-Allies-Europe-1999.pdf).
+
+### Here Comes an Old Soldier from Botany Bay v2
+
+Export [pinned v1](https://buildplay.fun/games/52ac432d-0aaa-46e1-8bf5-0bab93a6f845/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `unit_tests` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/b7ab9c0/games/declarative/here_comes_an_old_soldier_from_botany_bay.json)
+as `unit-tests.json`. Use sorted two-space UTF-8 JSON, LF endings, and one
+final newline. Apply [the repair](here-comes-an-old-soldier-from-botany-bay-v1.patch)
+with `patch -p1 --fuzz=0` and put `ui.js` back in `declarative_ui.ui_code`.
+
+The five letter targets fit on one row. The board identifies the active
+player, shows recall versus add phases and reports accepted taps and
+eliminations. Views expose recall progress and the latest addition. At
+seven letters the rules report a win for all surviving players. BuildPlay
+keeps its two- to four-player growing chant. The traditional children's
+game uses spoken replies and forbidden words, with regional variations
+recorded by [Alice Gomme](https://electricscotland.com/kids/traditionalgames02gommuoft.pdf#page=36)
+and [Dorothy Canfield and the Lucases](https://www.gutenberg.org/files/31186/31186-h/31186-h.htm).
