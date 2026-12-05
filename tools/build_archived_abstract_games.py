@@ -543,6 +543,71 @@ TSORO_INSTRUCTIONS = (
 )
 
 
+NINE_HOLES_STRINGS = {
+    **{key: TSORO_STRINGS[key] for key in
+       ("turn", "player", "place_hint", "placing", "moving", "winning_line", "history", "stone_at", "landing")},
+    "orthogonal_goal": ("Line up three across or down", "Alinea tres en fila o columna", "Alignez trois en ligne ou colonne",
+                        "Drei in einer Reihe oder Spalte", "Alinhe três na horizontal ou vertical", "横向或纵向连成三子",
+                        "तीन गोटियाँ आड़ी या खड़ी पंक्ति में लगाएँ", "صفّ ثلاث قطع أفقياً أو عمودياً"),
+    "choose_piece": ("Tap one of your ringed pieces", "Toca una de tus fichas con aro", "Touchez une de vos pierres cerclées",
+                     "Tippe einen deiner markierten Steine an", "Toque numa das suas peças com aro",
+                     "点击一枚带圆环的己方棋子", "घेरे वाली अपनी एक गोटी चुनें", "اضغط على إحدى قطعك المحاطة بحلقة"),
+    "choose_hole": ("Tap any marked empty hole", "Toca cualquier hueco vacío marcado", "Touchez un trou vide marqué",
+                    "Tippe auf ein markiertes freies Loch", "Toque num orifício vazio marcado",
+                    "点击任一标出的空位", "किसी भी चिह्नित खाली स्थान को दबाएँ", "اضغط على أي حفرة فارغة مميزة"),
+    "deselect_piece": ("Deselect piece at hole {n}", "Deselecciona la ficha del hueco {n}", "Désélectionner la pierre au trou {n}",
+                       "Stein an Loch {n} abwählen", "Desmarcar a peça do orifício {n}", "取消选择第 {n} 个孔的棋子",
+                       "स्थान {n} की गोटी का चयन हटाएँ", "ألغِ اختيار القطعة في الحفرة {n}"),
+    "repetition": ("Same position and turn three times", "Misma posición y turno tres veces",
+                   "Même position et même tour trois fois", "Dreimal gleiche Stellung und Zugseite",
+                   "Mesma posição e vez três vezes", "同一局面和行动方出现三次",
+                   "वही स्थिति और बारी तीन बार आई", "تكرر الوضع نفسه مع دور اللاعب نفسه ثلاث مرات"),
+}
+
+
+def build_nine_holes(package):
+    spec = package["declarative_ui"]
+    retained = {"title", "board_wins", "board_draw", "board_finished", "board_position", "board_select", "board_reserve"}
+    retained.update(key for key in spec["strings"] if key.startswith("server_"))
+    for index, locale in enumerate(LOCALES):
+        translation = package["translations"].get(locale)
+        old = spec["strings"] if translation is None else translation["client_strings"]
+        localized = {key: old[key] for key in sorted(retained)}
+        localized.update({key: variants[index] for key, variants in NINE_HOLES_STRINGS.items()})
+        if translation is None:
+            strings = localized
+        else:
+            translation["client_strings"] = localized
+    cfg = json.loads(package["server_code"].splitlines()[0].removeprefix("const CFG=").removesuffix(";"))
+    source = (PACKAGES / "nine_holes_ui.js").read_text()
+    width, height = 380, 440
+    background, panel = "#39334a", "#4e435d"
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": background, "line_color": background},
+            {"id": "panel", "kind": "zone", "x": 13, "y": 104, "width": 354, "height": 306,
+             "color": panel, "line_color": panel},
+        ],
+        "piece_types": {
+            "socket": piece("circle", 14, "#ccb9d8"),
+            "destination": {**piece("circle", 30, "#c1e8d4"), "border_color": "#1f4c42"},
+            "first": piece("circle", 64, "#e2cbff"),
+            "second": piece("circle", 64, "#e2d09a"),
+            "available": piece("circle", 76, "#a5d6bf"),
+            "selected": piece("circle", 83, "#fdf7e5"),
+            "win": piece("circle", 83, "#ffe099"),
+            "last": {**piece("circle", 14, "#ffd282"), "border_color": background},
+        },
+        "strings": strings,
+        "ui_code": f"const LINES = {json.dumps(cfg['lines'])};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": spec["motion"],
+    }
+
+
 PICARIA_STRINGS = {
     **{key: TSORO_STRINGS[key] for key in
        ("goal", "turn", "player", "place_hint", "placing", "moving", "winning_line", "history", "stone_at", "landing")},
@@ -1486,6 +1551,8 @@ def main():
             build_wythoff(package)
         elif kind == "felli":
             build_felli(package)
+        elif kind == "nine_holes":
+            build_nine_holes(package)
         elif kind == "picaria":
             build_picaria(package)
         elif kind == "petteia":
