@@ -203,10 +203,6 @@ jobs:
             "test \"\$(sudo git -C /opt/game-platform/game_platform rev-parse HEAD)\" = \"$GITHUB_SHA\""
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo ln -sfnT /opt/game-platform/web-builds/$GITHUB_SHA/app /opt/game-platform/game_platform/static/app && rm -f /tmp/buildplay-web-$GITHUB_SHA.tar.gz"
-          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
-            "sudo bash /opt/game-platform/game_platform/deploy/install-account-deletion-timer.sh"
-          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
-            "sudo bash /opt/game-platform/game_platform/deploy/install-invite-code-timer.sh"
       - name: Verify deployed service health
         if: steps.revision.outputs.current == 'true'
         env:
@@ -232,6 +228,17 @@ jobs:
           # Narrow startup diagnostics: no config, credentials or user records.
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" 'sudo systemctl is-active game-platform.service; sudo journalctl -u game-platform.service --since "5 minutes ago" --no-pager | grep -E "missing required game_schemas|Backfill these versions|ModuleNotFoundError|ImportError|Address already in use" | tail -n 3' || true
           exit 1
+
+      - name: Install production maintenance timers
+        if: steps.revision.outputs.current == 'true'
+        env:
+          VM_HOST: ${{ secrets.GCP_VM_HOST }}
+          VM_USER: ${{ secrets.GCP_VM_USER }}
+        run: |
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+            "sudo bash /opt/game-platform/game_platform/deploy/install-account-deletion-timer.sh"
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+            "sudo bash /opt/game-platform/game_platform/deploy/install-invite-code-timer.sh"
 
       - name: Keep production configuration readable on the VM
         if: steps.revision.outputs.current == 'true'
