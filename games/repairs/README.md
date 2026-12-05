@@ -12021,6 +12021,13 @@ as `server.js` and apply [the shuffle repair](dominion-cornucopia-v2-shuffle.pat
 with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
 match random stream.
 
+### Dominion: Intrigue v6
+
+Export `server_code` from [pinned v5](https://buildplay.fun/games/da81c5be-d96a-45f4-9d0c-565ea248db9b/versions/5)
+as `server.js` and apply [the shuffle repair](dominion-intrigue-v5-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+match random stream.
+
 ### Dominion: Renaissance v2
 
 Export [pinned v1](https://buildplay.fun/games/15caad5c-330c-400e-aed0-0091b887f74f/versions/1)
