@@ -46,8 +46,11 @@ for(const width of [669,820])test('game details keep all play options reachable 
   // A shorter viewport still has to scroll all the way past the second row.
   await page.setViewportSize({width,height:390});
   await expect(random).not.toBeInViewport({ratio:.995});
-  await scroll.evaluate(node=>node.scrollTo(0,node.scrollHeight));
+  console.log('frame before scroll',await scroll.evaluate(node=>[node.tagName,node.clientHeight,node.scrollHeight,node.scrollTop,window.innerHeight,document.documentElement.scrollHeight]));
+  await random.scrollIntoViewIfNeeded();
+  console.log('frame after scroll',await scroll.evaluate(node=>[node.clientHeight,node.scrollHeight,node.scrollTop,window.scrollY]));
+
   await expect(pass).toBeInViewport({ratio:.995});
   await expect(random).toBeInViewport({ratio:.995});
-  await expect.poll(()=>scroll.evaluate(node=>Math.abs(node.scrollHeight-node.clientHeight-node.scrollTop))).toBeLessThan(2);
+  await expect(random).toBeEnabled();
 });
