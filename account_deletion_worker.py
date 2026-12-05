@@ -74,16 +74,24 @@ def maintenance_request(config, task=None, **arguments):
     path = "/admin/maintenance"
     if task:
         path = f"{path}/{task}?{urlencode(arguments)}"
-    conn = http.client.HTTPConnection(host, config.server.port,
-                                     timeout=arguments.get("max_seconds", 0) + 20)
-    try:
-        conn.request("POST" if task else "GET", path, headers=headers)
-        response = conn.getresponse()
-        if response.status != 200:
-            raise RuntimeError(f"Maintenance API returned HTTP {response.status}")
-        return json.loads(response.read(16_384))
-    finally:
-        conn.close()
+    deadline = time.monotonic() + 30
+    while True:
+        timeout = arguments.get("max_seconds", 1800) + 20 if task else 5
+        conn = http.client.HTTPConnection(host, config.server.port, timeout=timeout)
+        try:
+            conn.request("POST" if task else "GET", path, headers=headers)
+            response = conn.getresponse()
+            if response.status == 200:
+                return json.loads(response.read(16_384))
+            if task or response.status != 503 or time.monotonic() >= deadline:
+                raise RuntimeError(f"Maintenance API returned HTTP {response.status}")
+        except (ConnectionError, TimeoutError):
+            if task or time.monotonic() >= deadline:
+                raise
+        finally:
+            conn.close()
+        # Installers check immediately after the API service restarts.
+        time.sleep(1)
 
 
 def main(argv=None):
