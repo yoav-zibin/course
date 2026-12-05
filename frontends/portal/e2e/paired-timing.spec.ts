@@ -25,11 +25,28 @@ test('time the sending indicator and the acknowledged peer move',async({page,req
      if(key.startsWith('buildplay.shared.v1.')&&JSON.parse(value).queues?.[id]?.length)queued=true;
    };
    disk.getItem=async(key:string)=>{
-     if(queued&&key.startsWith('buildplay.shared.v1.'))w.__turnReads++;
+     if(queued&&key.startsWith('buildplay.shared.v1.')){
+       w.__turnReads++;
+       await new Promise(resolve=>setTimeout(resolve,150));
+     }
      return get(key);
    };
    w.__stopReadCount=()=>{queued=false;w.__readsAtSend=w.__turnReads;};
   },id);
+  await second.evaluate(()=>{
+   const w=window as any;
+   new MutationObserver(()=>{
+     const target=document.querySelector('[role="button"][aria-label="Cell 2"]');
+     if(target&&target.getAttribute('aria-disabled')!=='true'&&!target.hasAttribute('disabled'))w.__turnReady??=Date.now();
+   }).observe(document.body,{subtree:true,childList:true,attributes:true});
+  });
+  await page.evaluate(()=>{
+   const w=window as any;
+   document.addEventListener('click',()=>{w.__tap??=Date.now();},true);
+   new MutationObserver(()=>{
+     if(w.__tap&&document.querySelector('[data-testid="sending-move"]'))w.__sending??=Date.now();
+   }).observe(document.body,{subtree:true,childList:true,attributes:true});
+  });
   let postAt=0,ackAt=0;
   await page.route('**/matches/'+id+'/moves',async route=>{
    if(route.request().method()!=='POST')return route.continue();
@@ -44,6 +61,9 @@ test('time the sending indicator and the acknowledged peer move',async({page,req
   expect(ackAt).toBeGreaterThan(0);
   console.log(JSON.stringify({tapToFeedback:feedback,tapToPost:postAt-start,postToAck:ackAt-postAt,ackToOpponent:Date.now()-ackAt}));
   const reads=await page.evaluate(()=>(window as any).__readsAtSend);
+  const event=await page.evaluate(()=>({tap:(window as any).__tap,sending:(window as any).__sending}));
+  const peerReady=await second.evaluate(()=>(window as any).__turnReady);
+  console.log('DOM timing',JSON.stringify({clickToSending:event.sending-event.tap,clickToPost:postAt-event.tap,ackToPeerDOM:peerReady-ackAt}));
   console.log('Account snapshot reads between queued write and POST',reads);
   expect(reads).toBeGreaterThanOrEqual(1);
   expect(reads).toBeLessThanOrEqual(2);
