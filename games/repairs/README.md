@@ -13553,3 +13553,6 @@ Apply [the follow-up repair](mini-bulls-and-cows-v2.patch) to `ui.js` from
 [pinned v2](https://buildplay.fun/games/f919521f-7714-486e-b16b-7db87b26e2be/versions/2).
 The tap area fill is transparent so the renderer preserves the contrast of
 the digit and action labels.
+Regenerate the embedded reducer in the
+[authoring package](../declarative/mini_bulls_and_cows.json) with
+`python3 tools/build_archived_guess_games.py mini_bulls_and_cows`.

@@ -67,11 +67,14 @@ def main():
             continue
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind in {"dordle", "mastermind_shared_code"}:
+        if kind in {"dordle", "mastermind_shared_code", "mini_bulls_and_cows"}:
             ui = package["declarative_ui"]
             reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
-            constant = "WORDS" if kind == "dordle" else "SOURCE_STRINGS"
-            ui["ui_code"] = f"const {constant} = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + reducer
+            if kind == "mini_bulls_and_cows":
+                ui["ui_code"] = reducer
+            else:
+                constant = "WORDS" if kind == "dordle" else "SOURCE_STRINGS"
+                ui["ui_code"] = f"const {constant} = {json.dumps(ui['strings'], ensure_ascii=False)};\n\n" + reducer
             path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             continue
         ui_code = package["declarative_ui"]["ui_code"]
