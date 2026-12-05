@@ -12741,3 +12741,11 @@ after each round. BuildPlay uses a two-option majority guess, two rounds per
 player, and two points for a correct guess or a tied vote. The
 [University of Northern Iowa activity guide](https://union.uni.edu/involvement/student-leadership-team-building-activities)
 describes the traditional hidden-pattern party game.
+
+### Black Peter v3
+
+Apply [the repair](black-peter-v2.patch) to `ui.js` from
+[pinned v2](https://buildplay.fun/games/fe3b5df9-2d01-452f-b30a-7d07ed708994/versions/2).
+Card artwork is passive, leaving each offered card's draw target as the
+only interactive element at that position. Regenerate the presentation
+with `python3 tools/build_archived_matching_games.py black_peter`.

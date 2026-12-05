@@ -18,7 +18,7 @@ const gameUI = {
       scene.labels.push({id, text, x, y, font_size, color});
     const card = (id, type, column, row, text) => {
       const position = {x: 39 + column * 56, y: row};
-      scene.pieces.push({id, type, board: 'table', position, text});
+      scene.pieces.push({id, type, board: 'table', position, text, actions: []});
       return position;
     };
 
