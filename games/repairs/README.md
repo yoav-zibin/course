@@ -13840,3 +13840,22 @@ shows the compared hands and their ranks after two or more players stay. A lone
 stayer wins without revealing. Equal best hands and all-fold deals are draws.
 [Pagat Three Card Brag](https://www.pagat.com/vying/brag.html) ·
 [Card Games Cafe's table rules](https://cardgamescafe.com/rules/brag-card-game)
+
+### Acquire v2
+
+Export [pinned v1](https://buildplay.fun/games/670ba042-5a03-4459-b594-09fccd4c9804/versions/1)
+as `server.js`, `ui.js` from `declarative_ui.ui_code`, and `presentation.json`
+from the remaining presentation fields. Export `translations.json` without
+synthesized English and `ui-instructions.txt` from `game_ui_rules`. Take
+`unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac557/games/declarative/acquire.json).
+Use sorted two-space UTF-8 JSON with one final LF per file. Apply
+[the repair](acquire-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+embedded reducer with `python3 tools/build_archived_economy_games.py acquire`.
+
+BuildPlay deals six tiles to each of two to four players on a 6×6 board with
+four hotel chains. The oldest chain survives a size tie, acquired stock is
+sold automatically, and the game ends at 11 tiles in a chain or when the bag
+runs out. The board marks legal tiles and destinations, prompts for a chain
+when founding, displays the share market and holdings, and shows the latest
+action and final wealth.
+[Renegade Game Studios rulebook](https://renegadegamestudios.com/content/File%20Storage%20for%20site/Rulebooks/Acquire/Acquire_RGS_Rulebook_WEB.pdf)

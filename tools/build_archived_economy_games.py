@@ -129,43 +129,47 @@ def rebuild_medina(package):
     }
 
 
-def rebuild(package,mode,reducer):
-    if mode == "ra":
-        rebuild_ra(package)
-        return
-    if mode == "medina":
-        rebuild_medina(package)
-        return
-    height={"medina":631,"acquire":686}[mode]
-    english=package["declarative_ui"]["strings"]
-    for i,locale in enumerate(LOCALES):
-        strings=english if i==0 else package["translations"][locale]["client_strings"]
-        strings.update({key:values[i] for key,values in TEXT.items()})
-    colors=("#dfb87c","#86bbbc","#d4939d","#b6a3d7","#b4c581")
-    types={f"city_{i}":piece("rect",59,color) for i,color in enumerate(colors)}
-    types.update({f"color_{i}":{**piece("rect",86,color),"height":63} for i,color in enumerate(colors)})
-    types.update(
-        field=piece("rect",61,"#6c8375","#34463a"),
-        lone=piece("rect",59,"#d3c2a3","#36453e"),
-        market=piece("rect",58,"#ddcb8c","#524d3b"),
-        sun=piece("circle",49,"#e9cd85","#564a37"),
-        gold=piece("rect",73,"#eed09a","#66513c"),
-        coral=piece("rect",73,"#dda18d","#524351"),
-        blue=piece("rect",73,"#a9d2d9","#344451"),
-        lilac=piece("rect",73,"#caacd3","#5e435d"),
-    )
-    values={"mode":mode,"icons":list("▲✦◉◆■")}
-    package["declarative_ui"]={
-        "format":"buildplay-ui","version":1,"viewport":{"width":642,"height":height},
-        "boards":[
-            {"id":"main","kind":"free","x":0,"y":0,"width":642,"height":height,
-             "color":"#344b41" if mode in {"medina","acquire"} else "#354653","line_color":"#778477"},
-            {"id":"scores","kind":"zone","x":13,"y":94,"width":615,"height":79,
-             "color":"#415a50","line_color":"#698477"},
-        ],
-        "piece_types":types,"strings":english,
-        "ui_code":f"const BOARD = {json.dumps(values,ensure_ascii=False)};\n"
-                  f"const WORDS = {json.dumps(english,ensure_ascii=False)};\n\n"+reducer,
+def rebuild_acquire(package):
+    localized = json.loads((PACKAGES / "locales" / "acquire.json").read_text(encoding="utf-8"))
+    retained = {
+        "wins", "tie", "over", "your_move", "waiting_for", "player_label", "hand_label",
+        "buy_button", "end_turn", "chain_tower", "chain_luxor", "chain_worldwide", "chain_festival",
+        "cell_empty", "cell_lone", "cell_chain", "tile_label", "bag_line", "clear",
+    }
+    for locale, additions in localized.items():
+        translation = package["translations"].get(locale)
+        existing = translation["client_strings"] if translation else package["declarative_ui"]["strings"]
+        strings = {key: value for key, value in existing.items() if key in retained or key.startswith("server_")}
+        strings.update({key: value for key, value in additions.items() if key != "ui"})
+        if translation:
+            translation.update(client_strings=strings, game_ui_rules=additions["ui"])
+        else:
+            english = strings
+            package["ui_instructions"] = additions["ui"]
+
+    palette = ("#dfb87c", "#86bbbc", "#d4939d", "#b6a3d7")
+    types = {
+        f"chain_{index}": {**piece("rect", 43, color, "#231f27"), "font_size": 23}
+        for index, color in enumerate(palette)
+    }
+    for kind, color, ink in (
+        ("field", "#4a665a", "#e2ece5"),
+        ("lone", "#d3c2a3", "#23362e"),
+        ("legal", "#ba9b57", "#221b0e"),
+        ("hand_legal", "#eccc82", "#221b0e"),
+    ):
+        types[kind] = {**piece("rect", 43, color, ink), "font_size": 17}
+    package["server_code"] = (PACKAGES / "acquire_server.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": 394, "height": 620, "camera_controls": True},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": 394, "height": 620,
+                    "color": "#263e36", "line_color": "#849b88"}],
+        "piece_types": types,
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n"
+                   + (PACKAGES / "acquire_ui.js").read_text(encoding="utf-8"),
     }
 
 
@@ -173,11 +177,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games",nargs="*",default=list(GAMES))
     args=parser.parse_args()
-    reducer=(PACKAGES/"archived_economy_ui.js").read_text(encoding="utf-8")
+    builders = {"ra": rebuild_ra, "medina": rebuild_medina, "acquire": rebuild_acquire}
     for kind in args.games:
         if kind not in GAMES:
             parser.error(f"Unknown game: {kind}")
         path=PACKAGES/f"{kind}.json"
         package=json.loads(path.read_text(encoding="utf-8"))
-        rebuild(package,GAMES[kind],reducer)
+        builders[kind](package)
         path.write_text(json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
