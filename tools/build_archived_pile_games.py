@@ -76,6 +76,48 @@ LAST_CARD_INSTRUCTIONS = (
     "اضغط على ورقة مميزة للعبها. اضغط على الآس ثم اختر نوع الورق. عند وجود عقوبة، العب ورقة من الرتبة نفسها أو اسحب لإنهاء دورك. استخدم «أوراق أخرى» لتصفح يد كبيرة.",
 )
 
+WHOT_TEXT = {
+    "whot_open": ("Lead with any card", "Abre con cualquier carta", "Entamez avec la carte de votre choix",
+                  "Spiele eine beliebige Karte aus", "Comece com qualquer carta", "可先出任意一张牌",
+                  "किसी भी पत्ते से शुरू करें", "ابدأ بأي ورقة"),
+    "whot_select": ("Select {card} to call a shape", "Selecciona {card} para pedir una figura",
+                    "Sélectionnez {card} pour annoncer une forme", "Wähle {card}, um eine Form anzusagen",
+                    "Selecione {card} para pedir uma forma", "选择 {card} 后指定图形",
+                    "आकार चुनने के लिए {card} दबाएँ", "اختر {card} لتحديد شكل"),
+    "whot_choose": ("Call a shape for Whot", "Pide una figura para Whot", "Annoncez une forme pour Whot",
+                    "Sage eine Form für Whot an", "Peça uma forma para Whot", "为 Whot 指定一个图形",
+                    "Whot के लिए आकार चुनें", "حدّد شكلاً لورقة Whot"),
+    "whot_stack_pass": ("Play a {rank} or pass", "Juega un {rank} o pasa", "Jouez un {rank} ou passez",
+                        "Lege {rank} oder passe", "Jogue um {rank} ou passe", "叠加 {rank} 或跳过",
+                        "{rank} खेलें या बारी छोड़ें", "العب {rank} أو مرّر"),
+    "whot_again": ("{name} played {card} · plays again", "{name} jugó {card} · repite turno",
+                   "{name} a joué {card} · rejoue", "{name} spielte {card} · ist erneut dran",
+                   "{name} jogou {card} · joga de novo", "{name} 打出 {card} 并再出一张",
+                   "{name} ने {card} खेला · फिर खेलेंगे", "لعب {name} الورقة {card} وسيلعب مجددًا"),
+    "whot_skip": ("{name} played {card} · skipped {number}", "{name} jugó {card} · salta {number} turno(s)",
+                  "{name} a joué {card} · tours sautés : {number}", "{name} spielte {card} · Aussetzer: {number}",
+                  "{name} jogou {card} · pulou {number}", "{name} 打出 {card}，跳过 {number} 位",
+                  "{name} ने {card} खेला · {number} बारी छूटीं", "لعب {name} الورقة {card} وتخطى {number}"),
+    "whot_market": ("{name} played {card} · market draws: {number}", "{name} jugó {card} · cartas robadas: {number}",
+                    "{name} a joué {card} · cartes piochées : {number}", "{name} spielte {card} · gezogene Karten: {number}",
+                    "{name} jogou {card} · cartas compradas: {number}", "{name} 打出 {card}，其他人共摸 {number} 张",
+                    "{name} ने {card} खेला · दूसरों ने {number} पत्ते लिए", "لعب {name} الورقة {card} وسحب الباقون {number}"),
+    "whot_tie": ("Tie", "Empate", "Égalité", "Unentschieden", "Empate", "平局", "बराबरी", "تعادل"),
+    "whot_points": ("{number} pts", "{number} ptos.", "{number} pts", "{number} Pkt.",
+                    "{number} pts", "{number} 分", "{number} अंक", "{number} نقطة"),
+}
+
+WHOT_INSTRUCTIONS = (
+    "Tap a highlighted card to play it. Tap Whot (20), then choose a shape. Against a draw penalty, play another card of the same number or draw. Drawing ends your turn. Use More cards to browse a large hand.",
+    "Toca una carta resaltada para jugarla. Toca Whot (20) y elige una figura. Ante una penalización, juega otra carta del mismo número o roba. Robar termina tu turno. Usa Más cartas para ver una mano grande.",
+    "Touchez une carte marquée pour la jouer. Touchez Whot (20), puis choisissez une forme. En cas de pénalité, jouez une autre carte du même numéro ou piochez. Piocher termine votre tour. Utilisez Plus de cartes pour parcourir une grande main.",
+    "Tippe eine markierte Karte an, um sie zu spielen. Tippe auf Whot (20) und wähle eine Form. Bei einer Ziehstrafe spielst du eine Karte derselben Zahl oder ziehst. Ziehen beendet deinen Zug. Mit Mehr Karten blätterst du durch eine große Hand.",
+    "Toque numa carta destacada para jogar. Toque em Whot (20) e escolha uma forma. Perante uma penalidade, jogue outra carta com o mesmo número ou compre. Comprar termina a sua vez. Use Mais cartas para ver uma mão grande.",
+    "点按高亮的牌即可打出。点按 Whot（20）后选择图形。遇到罚抽时，打出同点数的牌或摸牌。摸牌会结束你的回合。手牌较多时可用「更多牌」翻页。",
+    "चमकता पत्ता टैप करके खेलें। Whot (20) टैप करें और आकार चुनें। दंड में उसी अंक का दूसरा पत्ता खेलें या पत्ते लें। पत्ते लेने पर बारी खत्म होती है। बड़े हाथ के लिए और पत्ते चुनें।",
+    "اضغط على ورقة مميزة للعبها. اضغط على Whot (20) ثم اختر شكلاً. عند عقوبة السحب العب ورقة أخرى تحمل الرقم نفسه أو اسحب. السحب ينهي دورك. اختر «أوراق أخرى» لتصفّح يد كبيرة.",
+)
+
 
 ONE_CARD_TEXT = {
     "one_select_seven": (
@@ -172,7 +214,7 @@ def rebuild(kind, package, source):
     if kind == "tablanette":
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source
         return
-    if kind in {"last_card", "one_card"}:
+    if kind in {"last_card", "one_card", "whot"}:
         rebuild_shedding_table(kind, package, source)
         return
     for i, locale in enumerate(LOCALES):
@@ -216,6 +258,12 @@ def rebuild_shedding_table(kind, package, source):
         texts = {key: translations for key, translations in LAST_CARD_TEXT.items() if key != "last_select_ace"}
         texts.update(ONE_CARD_TEXT)
         instructions = ONE_CARD_INSTRUCTIONS
+    if kind == "whot":
+        unused = {"last_choose", "last_select_ace", "last_skipped"}
+        texts = {key: translations for key, translations in LAST_CARD_TEXT.items() if key not in unused}
+        texts.update({key: ONE_CARD_TEXT[key] for key in ("one_empty_stock", "one_pass")})
+        texts.update(WHOT_TEXT)
+        instructions = WHOT_INSTRUCTIONS
     ui["viewport"] = {"width": 416, "height": 443, "camera_controls": True}
     ui["boards"][0].update(width=416, height=443)
     ui["boards"][1].update(x=12, y=111, width=392, height=144)
@@ -243,7 +291,7 @@ def main():
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind in {"basra", "last_card", "one_card", "tablanet", "tablanette", "zwickern"}:
+        if kind in {"basra", "last_card", "one_card", "tablanet", "tablanette", "whot", "zwickern"}:
             renderer = f"{kind}_ui.js"
         else:
             renderer = "archived_capture_ui.js" if kind in PARTITION_GAMES else "archived_pile_ui.js"

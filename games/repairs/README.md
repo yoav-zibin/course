@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Whot! v2
+
+Export [pinned v1](https://buildplay.fun/games/53e45500-7dae-4cc7-bee1-3aaa02cd4abb/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the remaining presentation fields, and
+`ui-instructions.txt` from `game_ui_rules`. Export `translations.json`
+without synthesized English and take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/8c99f858/games/declarative/whot.json).
+Use sorted two-space UTF-8 JSON and one final LF in every file.
+Apply [the repair](whot-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the embedded presentation with
+`python3 tools/build_archived_pile_games.py whot`.
+
+The 2–6-player BuildPlay variant uses the Nigerian deck and special cards.
+It keeps the open lead, six-card deal, and 200-turn hand-point limit.
+The star 8 skips up to two opponents. The compact board shows the current
+match condition, draw penalties, legal cards, the last public action, and
+the score when the turn limit decides the outcome.
+[Pagat's Nigerian Whot rules](https://www.pagat.com/com/whot.html#nigerian)
+
 ### Biblios v2
 
 Export [pinned v1](https://buildplay.fun/games/3ee92652-d233-4309-9c14-022e5b24efe8/versions/1)

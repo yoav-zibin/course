@@ -14,7 +14,7 @@
   "all_state_public": false,
   "alternative_names": [],
   "rules": "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.",
-  "ui_instructions": "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.",
+  "ui_instructions": "Tap a highlighted card to play it. Tap Whot (20), then choose a shape. Against a draw penalty, play another card of the same number or draw. Drawing ends your turn. Use More cards to browse a large hand.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.</p>",
     "text": "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double."
@@ -133,7 +133,13 @@
             34
           ],
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "card": 43,
+            "drawn": 0,
+            "market": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -156,7 +162,15 @@
           "shape": 2,
           "top": 43,
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "card": 43,
+            "drawn": 0,
+            "market": 0
+          },
+          "drawable": 42,
+          "scores": null
         },
         "expected_view_of_other": {
           "counts": [
@@ -180,7 +194,15 @@
           "shape": 2,
           "top": 43,
           "turns": 1,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "card": 43,
+            "drawn": 0,
+            "market": 0
+          },
+          "drawable": 42,
+          "scores": null
         },
         "images": [
           {
@@ -275,7 +297,8 @@
             34
           ],
           "turns": 0,
-          "winners": []
+          "winners": [],
+          "last": null
         },
         "view_of_mover": {
           "counts": [
@@ -303,7 +326,10 @@
           "shape": 0,
           "top": null,
           "turns": 0,
-          "winners": []
+          "winners": [],
+          "last": null,
+          "drawable": 42,
+          "scores": null
         },
         "view_of_other": {
           "counts": [
@@ -324,7 +350,10 @@
           "shape": 0,
           "top": null,
           "turns": 0,
-          "winners": []
+          "winners": [],
+          "last": null,
+          "drawable": 42,
+          "scores": null
         }
       },
       {
@@ -421,7 +450,13 @@
             34
           ],
           "turns": 43,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "card": 27,
+            "drawn": 0,
+            "market": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -446,7 +481,15 @@
           "shape": 1,
           "top": 27,
           "turns": 43,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "card": 27,
+            "drawn": 0,
+            "market": 0
+          },
+          "drawable": 35,
+          "scores": null
         },
         "expected_view_of_other": {
           "counts": [
@@ -475,7 +518,15 @@
           "shape": 1,
           "top": 27,
           "turns": 43,
-          "winners": []
+          "winners": [],
+          "last": {
+            "seat": 0,
+            "card": 27,
+            "drawn": 0,
+            "market": 0
+          },
+          "drawable": 35,
+          "scores": null
         },
         "images": [
           {
@@ -571,7 +622,8 @@
             34
           ],
           "turns": 42,
-          "winners": []
+          "winners": [],
+          "last": null
         },
         "view_of_mover": {
           "counts": [
@@ -599,7 +651,10 @@
           "shape": 1,
           "top": 25,
           "turns": 42,
-          "winners": []
+          "winners": [],
+          "last": null,
+          "drawable": 34,
+          "scores": null
         },
         "view_of_other": {
           "counts": [
@@ -625,7 +680,10 @@
           "shape": 1,
           "top": 25,
           "turns": 42,
-          "winners": []
+          "winners": [],
+          "last": null,
+          "drawable": 34,
+          "scores": null
         }
       },
       {
@@ -726,7 +784,13 @@
           "turns": 84,
           "winners": [
             1
-          ]
+          ],
+          "last": {
+            "seat": 1,
+            "card": 87,
+            "drawn": 0,
+            "market": 0
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -743,7 +807,15 @@
           "turns": 84,
           "winners": [
             1
-          ]
+          ],
+          "last": {
+            "seat": 1,
+            "card": 87,
+            "drawn": 0,
+            "market": 0
+          },
+          "drawable": 45,
+          "scores": null
         },
         "expected_view_of_other": {
           "counts": [
@@ -768,7 +840,15 @@
           "turns": 84,
           "winners": [
             1
-          ]
+          ],
+          "last": {
+            "seat": 1,
+            "card": 87,
+            "drawn": 0,
+            "market": 0
+          },
+          "drawable": 45,
+          "scores": null
         },
         "images": [
           {
@@ -864,7 +944,8 @@
             41
           ],
           "turns": 83,
-          "winners": []
+          "winners": [],
+          "last": null
         },
         "view_of_mover": {
           "counts": [
@@ -882,7 +963,10 @@
           "shape": 4,
           "top": 102,
           "turns": 83,
-          "winners": []
+          "winners": [],
+          "last": null,
+          "drawable": 44,
+          "scores": null
         },
         "view_of_other": {
           "counts": [
@@ -905,7 +989,10 @@
           "shape": 4,
           "top": 102,
           "turns": 83,
-          "winners": []
+          "winners": [],
+          "last": null,
+          "drawable": 44,
+          "scores": null
         },
         "expected_outcome": {
           "kind": "win",
@@ -1027,6 +1114,52 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "seat",
+                "card",
+                "drawn",
+                "market"
+              ],
+              "properties": {
+                "seat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "card": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 104
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "drawn": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 54
+                },
+                "market": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -1037,7 +1170,8 @@
         "winners",
         "hands",
         "stock",
-        "pile"
+        "pile",
+        "last"
       ],
       "type": "object"
     },
@@ -1111,6 +1245,73 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "last": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "seat",
+                "card",
+                "drawn",
+                "market"
+              ],
+              "properties": {
+                "seat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "card": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 104
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "drawn": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 54
+                },
+                "market": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "drawable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 54
+        },
+        "scores": {
+          "anyOf": [
+            {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1080
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -1122,18 +1323,21 @@
         "hand",
         "legal",
         "counts",
-        "top"
+        "top",
+        "last",
+        "drawable",
+        "scores"
       ],
       "type": "object"
     }
   },
-  "server_code": "const shapes=[[1,2,3,4,5,7,8,10,11,12,13,14],[1,2,3,4,5,7,8,10,11,12,13,14],[1,2,3,5,7,10,11,13,14],[1,2,3,5,7,10,11,13,14],[1,2,3,4,5,7,8]];\nconst rank=c=>c>=100?20:c%20;\nconst suit=c=>c>=100?5:Math.floor(c/20);\nfunction shuffle(deck, random) {\n  for (let index = deck.length - 1; index > 0; index--) {\n    const other = Math.floor(random() * (index + 1));\n    [deck[index], deck[other]] = [deck[other], deck[index]];\n  }\n  return deck;\n}\nfunction choices(s){\n  return s.hands[s.seat].filter(c=>s.debt?rank(c)===rank(s.pile[s.pile.length-1]):\n    rank(c)===20||s.pile.length===0||suit(c)===s.shape||rank(c)===rank(s.pile[s.pile.length-1]));\n}\nconst game={\n  newMatch(ctx){\n    const stock=shuffle([...shapes.flatMap((values,i)=>values.map(n=>20*i+n)),100,101,102,103,104], () => ctx.random());\n    const hands=ctx.players.map(()=>stock.splice(0,6));\n    return {state:{stock,hands,pile:[],shape:0,seat:0,debt:0,turns:0,winners:[]},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||s.winners.length||s.turns>=200||ctx.players[s.seat].id!==id)throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(h=>[...h]),stock=[...s.stock],pile=[...s.pile];\n    const turns=s.turns+1, hand=hands[s.seat];\n    let debt=s.debt,shape=s.shape,advance=1;\n    function draw(to,count){\n      for(let i=0;i<count;i++){\n        if(!stock.length&&pile.length>1)stock.push(...shuffle(pile.splice(0,pile.length-1), () => ctx.random()));\n        if(stock.length)to.push(stock.shift());\n      }\n    }\n    if(m.draw===true&&Object.keys(m).length===1){\n      draw(hand,debt||1);\n      debt=0;\n    }else{\n      const wild=Number.isInteger(m.card)&&rank(m.card)===20;\n      if(!choices(s).includes(m.card)||Object.keys(m).length!==(wild?2:1)||\n        (wild&&(!Number.isInteger(m.shape)||m.shape<0||m.shape>4)))throw new InvalidMove(\"Choose a legal move on your turn.\");\n      hand.splice(hand.indexOf(m.card),1);\n      pile.push(m.card);\n      shape=wild?m.shape:suit(m.card);\n      const n=rank(m.card);\n      if(n===1)advance=0;\n      if(n===2||n===5)debt+=n===2?2:3;\n      if(n===8)advance=shape===4?3:2;\n      if(n===14)for(let i=0;i<hands.length;i++)if(i!==s.seat)draw(hands[i],1);\n    }\n    const score=h=>h.reduce((sum,c)=>sum+rank(c)*(suit(c)===4?2:1),0);\n    const low=Math.min(...hands.map(score));\n    const winners=!hand.length?[s.seat]:turns===200?hands.flatMap((h,i)=>score(h)===low?[i]:[]):[];\n    const seat=(s.seat+advance)%hands.length;\n    const state={stock,hands,pile,shape,seat,debt,turns,winners};\n    if(!winners.length)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const win=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=win.length?win:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {hand:s.hands[seat]??[],counts:s.hands.map(h=>h.length),top:s.pile[s.pile.length-1]??null,shape:s.shape,\n      legal:seat===s.seat&&!s.winners.length?choices(s):[],seat:s.seat,debt:s.debt,turns:s.turns,winners:s.winners};\n  },\n  computerMove(s){\n    const card=choices(s)[0];\n    if(card===undefined)return {draw:true};\n    if(rank(card)===20)return {card,shape:suit(s.hands[s.seat].find(c=>rank(c)!==20)??0)};\n    return {card};\n  },\n  randomMove(s,id,ctx){\n    const cards=choices(s);\n    const card=cards[Math.floor(ctx.random()*cards.length)];\n    return card===undefined?{draw:true}:rank(card)===20?{card,shape:Math.floor(ctx.random()*5)}:{card};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const shapes=[[1,2,3,4,5,7,8,10,11,12,13,14],[1,2,3,4,5,7,8,10,11,12,13,14],[1,2,3,5,7,10,11,13,14],[1,2,3,5,7,10,11,13,14],[1,2,3,4,5,7,8]];\nconst rank=c=>c>=100?20:c%20;\nconst suit=c=>c>=100?5:Math.floor(c/20);\nfunction shuffle(deck, random) {\n  for (let index = deck.length - 1; index > 0; index--) {\n    const other = Math.floor(random() * (index + 1));\n    [deck[index], deck[other]] = [deck[other], deck[index]];\n  }\n  return deck;\n}\nconst points = hand => hand.reduce((sum, card) => sum + rank(card) * (suit(card) === 4 ? 2 : 1), 0);\nfunction choices(s){\n  return s.hands[s.seat].filter(c=>s.debt?rank(c)===rank(s.pile[s.pile.length-1]):\n    rank(c)===20||s.pile.length===0||suit(c)===s.shape||rank(c)===rank(s.pile[s.pile.length-1]));\n}\nconst game={\n  newMatch(ctx){\n    const stock=shuffle([...shapes.flatMap((values,i)=>values.map(n=>20*i+n)),100,101,102,103,104], () => ctx.random());\n    const hands=ctx.players.map(()=>stock.splice(0,6));\n    return {state:{stock,hands,pile:[],shape:0,seat:0,debt:0,turns:0,winners:[],last:null},turn:[ctx.players[0].id]};\n  },\n  applyMove(s,id,m,ctx){\n    if(!m||s.winners.length||s.turns>=200||ctx.players[s.seat].id!==id)throw new InvalidMove(\"Choose a legal move on your turn.\");\n    const hands=s.hands.map(h=>[...h]),stock=[...s.stock],pile=[...s.pile];\n    const turns=s.turns+1, hand=hands[s.seat];\n    let debt=s.debt,shape=s.shape,advance=1;\n    const last = {seat: s.seat, card: null, drawn: 0, market: 0};\n    function draw(to,count){\n      const before = to.length;\n      for(let i=0;i<count;i++){\n        if(!stock.length&&pile.length>1)stock.push(...shuffle(pile.splice(0,pile.length-1), () => ctx.random()));\n        if(stock.length)to.push(stock.shift());\n        else break;\n      }\n      return to.length - before;\n    }\n    if(m.draw===true&&Object.keys(m).length===1){\n      last.drawn = draw(hand,debt||1);\n      debt=0;\n    }else{\n      const wild=Number.isInteger(m.card)&&rank(m.card)===20;\n      if(!choices(s).includes(m.card)||Object.keys(m).length!==(wild?2:1)||\n        (wild&&(!Number.isInteger(m.shape)||m.shape<0||m.shape>4)))throw new InvalidMove(\"Choose a legal move on your turn.\");\n      hand.splice(hand.indexOf(m.card),1);\n      pile.push(m.card);\n      last.card = m.card;\n      shape=wild?m.shape:suit(m.card);\n      const n=rank(m.card);\n      if(n===1)advance=0;\n      if(n===2||n===5)debt+=n===2?2:3;\n      if(n===8)advance=Math.min(hands.length, shape===4?3:2);\n      if(n===14)for(let i=0;i<hands.length;i++)if(i!==s.seat)last.market += draw(hands[i],1);\n    }\n    let winners = [];\n    if (!hand.length) winners = [s.seat];\n    else if (turns === 200) {\n      const scores = hands.map(points);\n      const low = Math.min(...scores);\n      winners = scores.flatMap((score, i) => score === low ? [i] : []);\n    }\n    const seat=(s.seat+advance)%hands.length;\n    const state={stock,hands,pile,shape,seat,debt,turns,winners,last};\n    if(!winners.length)return {state,turn:[ctx.players[seat].id]};\n    const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n    const win=humans.filter(p=>winners.includes(ctx.players.indexOf(p)));\n    const paid=win.length?win:humans;\n    return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n  },\n  viewFor(s,id,ctx){\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {hand:s.hands[seat]??[],counts:s.hands.map(h=>h.length),top:s.pile[s.pile.length-1]??null,shape:s.shape,\n      legal:seat===s.seat&&!s.winners.length?choices(s):[],seat:s.seat,debt:s.debt,turns:s.turns,winners:s.winners,\n      last:s.last??null,drawable:s.stock.length + Math.max(0,s.pile.length-1),\n      scores:s.winners.length && s.hands.every(hand => hand.length) ? s.hands.map(points) : null};\n  },\n  computerMove(s){\n    const card=choices(s)[0];\n    if(card===undefined)return {draw:true};\n    if(rank(card)===20)return {card,shape:suit(s.hands[s.seat].find(c=>rank(c)!==20)??0)};\n    return {card};\n  },\n  randomMove(s,id,ctx){\n    const cards=choices(s);\n    const card=cards[Math.floor(ctx.random()*cards.length)];\n    return card===undefined?{draw:true}:rank(card)===20?{card,shape:Math.floor(ctx.random()*5)}:{card};\n  }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "Whot!",
       "short_description": "طابق الشكل أو الرقم. اختر شكلاً ببطاقة ووت. الواحد يعطي دوراً إضافياً. تتراكم عقوبات سحب بطاقتين وثلاث للاثنين والخمسة. الثمانية تتخطى لاعباً ونجمة الثمانية تتخطى اثنين. الأربعة عشر تجعل الآخرين يسحبون. يفوز من يفرغ يده، وبعد 200 دور يفوز أقل مجموع مع احتساب النجوم مرتين.",
       "game_logic_rules": "طابق الشكل أو الرقم. اختر شكلاً ببطاقة ووت. الواحد يعطي دوراً إضافياً. تتراكم عقوبات سحب بطاقتين وثلاث للاثنين والخمسة. الثمانية تتخطى لاعباً ونجمة الثمانية تتخطى اثنين. الأربعة عشر تجعل الآخرين يسحبون. يفوز من يفرغ يده، وبعد 200 دور يفوز أقل مجموع مع احتساب النجوم مرتين.",
-      "game_ui_rules": "طابق الشكل أو الرقم. اختر شكلاً ببطاقة ووت. الواحد يعطي دوراً إضافياً. تتراكم عقوبات سحب بطاقتين وثلاث للاثنين والخمسة. الثمانية تتخطى لاعباً ونجمة الثمانية تتخطى اثنين. الأربعة عشر تجعل الآخرين يسحبون. يفوز من يفرغ يده، وبعد 200 دور يفوز أقل مجموع مع احتساب النجوم مرتين.",
+      "game_ui_rules": "اضغط على ورقة مميزة للعبها. اضغط على Whot (20) ثم اختر شكلاً. عند عقوبة السحب العب ورقة أخرى تحمل الرقم نفسه أو اسحب. السحب ينهي دورك. اختر «أوراق أخرى» لتصفّح يد كبيرة.",
       "tutorial_strings": {
         "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.": "طابق الشكل أو الرقم. اختر شكلاً ببطاقة ووت. الواحد يعطي دوراً إضافياً. تتراكم عقوبات سحب بطاقتين وثلاث للاثنين والخمسة. الثمانية تتخطى لاعباً ونجمة الثمانية تتخطى اثنين. الأربعة عشر تجعل الآخرين يسحبون. يفوز من يفرغ يده، وبعد 200 دور يفوز أقل مجموع مع احتساب النجوم مرتين."
       },
@@ -1151,22 +1355,42 @@
         "board_wins": "فاز {name}",
         "pile_play": "العب {card}",
         "pile_hand": "أوراقك",
-        "pile_table": "الأوراق على الطاولة",
         "pile_discard": "كومة الأوراق المستبعدة",
         "pile_matching": "طابق {symbol}",
         "pile_choose": "اختر {symbol}",
         "pile_cancel": "ألغِ التحديد",
         "pile_cards_prev": "الأوراق السابقة",
         "pile_cards_next": "أوراق أخرى",
-        "pile_table_prev": "أوراق الطاولة السابقة",
-        "pile_table_next": "المزيد من أوراق الطاولة"
+        "last_match": "طابق {rank} أو {symbol}",
+        "last_debt": "عقوبة السحب: {number}",
+        "last_stack": "العب {rank} أو اسحب",
+        "last_highlight": "اضغط على ورقة مميزة",
+        "last_draw_hint": "اسحب لإنهاء دورك",
+        "last_played": "لعب {name} الورقة {card}",
+        "last_changed": "لعب {name} الورقة {card} واختار {symbol}",
+        "last_drew": "سحب {name} عدد {number} من الأوراق",
+        "last_stock_empty": "مرّر {name} دوره · الرزمة فارغة",
+        "last_ended": "انتهت المباراة",
+        "last_empty_hand": "نفدت أوراق اليد",
+        "last_turn_limit": "تم بلوغ حد 200 دور",
+        "one_empty_stock": "لا توجد أوراق للسحب",
+        "one_pass": "مرّر",
+        "whot_open": "ابدأ بأي ورقة",
+        "whot_select": "اختر {card} لتحديد شكل",
+        "whot_choose": "حدّد شكلاً لورقة Whot",
+        "whot_stack_pass": "العب {rank} أو مرّر",
+        "whot_again": "لعب {name} الورقة {card} وسيلعب مجددًا",
+        "whot_skip": "لعب {name} الورقة {card} وتخطى {number}",
+        "whot_market": "لعب {name} الورقة {card} وسحب الباقون {number}",
+        "whot_tie": "تعادل",
+        "whot_points": "{number} نقطة"
       }
     },
     "de": {
       "display_name": "Whot!",
       "short_description": "Bediene Symbol oder Zahl. Whot wählt das Symbol. Eine Eins spielt erneut. Zwei und fünf stapeln Ziehstrafen von zwei und drei. Acht überspringt einen Spieler, die Sternacht zwei. Bei vierzehn ziehen alle anderen. Die leere Hand gewinnt. Nach 200 Zügen gewinnt der kleinste Wert, Sterne zählen doppelt.",
       "game_logic_rules": "Bediene Symbol oder Zahl. Whot wählt das Symbol. Eine Eins spielt erneut. Zwei und fünf stapeln Ziehstrafen von zwei und drei. Acht überspringt einen Spieler, die Sternacht zwei. Bei vierzehn ziehen alle anderen. Die leere Hand gewinnt. Nach 200 Zügen gewinnt der kleinste Wert, Sterne zählen doppelt.",
-      "game_ui_rules": "Bediene Symbol oder Zahl. Whot wählt das Symbol. Eine Eins spielt erneut. Zwei und fünf stapeln Ziehstrafen von zwei und drei. Acht überspringt einen Spieler, die Sternacht zwei. Bei vierzehn ziehen alle anderen. Die leere Hand gewinnt. Nach 200 Zügen gewinnt der kleinste Wert, Sterne zählen doppelt.",
+      "game_ui_rules": "Tippe eine markierte Karte an, um sie zu spielen. Tippe auf Whot (20) und wähle eine Form. Bei einer Ziehstrafe spielst du eine Karte derselben Zahl oder ziehst. Ziehen beendet deinen Zug. Mit Mehr Karten blätterst du durch eine große Hand.",
       "tutorial_strings": {
         "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.": "Bediene Symbol oder Zahl. Whot wählt das Symbol. Eine Eins spielt erneut. Zwei und fünf stapeln Ziehstrafen von zwei und drei. Acht überspringt einen Spieler, die Sternacht zwei. Bei vierzehn ziehen alle anderen. Die leere Hand gewinnt. Nach 200 Zügen gewinnt der kleinste Wert, Sterne zählen doppelt."
       },
@@ -1184,22 +1408,42 @@
         "board_wins": "{name} gewinnt",
         "pile_play": "{card} spielen",
         "pile_hand": "Deine Hand",
-        "pile_table": "Karten auf dem Tisch",
         "pile_discard": "Ablagestapel",
         "pile_matching": "{symbol} passend spielen",
         "pile_choose": "{symbol} wählen",
         "pile_cancel": "Auswahl abbrechen",
         "pile_cards_prev": "Vorherige Karten",
         "pile_cards_next": "Weitere Karten",
-        "pile_table_prev": "Frühere Tischkarten",
-        "pile_table_next": "Weitere Tischkarten"
+        "last_match": "Passend: {rank} oder {symbol}",
+        "last_debt": "Ziehstrafe: {number}",
+        "last_stack": "Lege {rank} oder ziehe",
+        "last_highlight": "Markierte Karte antippen",
+        "last_draw_hint": "Ziehe, um den Zug zu beenden",
+        "last_played": "{name} spielte {card}",
+        "last_changed": "{name} spielte {card} · wählte {symbol}",
+        "last_drew": "{name} zog {number}",
+        "last_stock_empty": "{name} passt · Stapel leer",
+        "last_ended": "Partie beendet",
+        "last_empty_hand": "Hand leer",
+        "last_turn_limit": "Limit von 200 Zügen erreicht",
+        "one_empty_stock": "Keine Karten zum Ziehen",
+        "one_pass": "Passen",
+        "whot_open": "Spiele eine beliebige Karte aus",
+        "whot_select": "Wähle {card}, um eine Form anzusagen",
+        "whot_choose": "Sage eine Form für Whot an",
+        "whot_stack_pass": "Lege {rank} oder passe",
+        "whot_again": "{name} spielte {card} · ist erneut dran",
+        "whot_skip": "{name} spielte {card} · Aussetzer: {number}",
+        "whot_market": "{name} spielte {card} · gezogene Karten: {number}",
+        "whot_tie": "Unentschieden",
+        "whot_points": "{number} Pkt."
       }
     },
     "es": {
       "display_name": "Whot!",
       "short_description": "Iguala símbolo o número. Whot elige símbolo. Uno repite el turno. Dos y cinco acumulan robos de dos y tres. Ocho salta y el ocho estrella salta dos. Catorce obliga a los demás a robar. Gana quien vacía su mano. Tras 200 turnos gana el menor valor, con estrellas dobles.",
       "game_logic_rules": "Iguala símbolo o número. Whot elige símbolo. Uno repite el turno. Dos y cinco acumulan robos de dos y tres. Ocho salta y el ocho estrella salta dos. Catorce obliga a los demás a robar. Gana quien vacía su mano. Tras 200 turnos gana el menor valor, con estrellas dobles.",
-      "game_ui_rules": "Iguala símbolo o número. Whot elige símbolo. Uno repite el turno. Dos y cinco acumulan robos de dos y tres. Ocho salta y el ocho estrella salta dos. Catorce obliga a los demás a robar. Gana quien vacía su mano. Tras 200 turnos gana el menor valor, con estrellas dobles.",
+      "game_ui_rules": "Toca una carta resaltada para jugarla. Toca Whot (20) y elige una figura. Ante una penalización, juega otra carta del mismo número o roba. Robar termina tu turno. Usa Más cartas para ver una mano grande.",
       "tutorial_strings": {
         "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.": "Iguala símbolo o número. Whot elige símbolo. Uno repite el turno. Dos y cinco acumulan robos de dos y tres. Ocho salta y el ocho estrella salta dos. Catorce obliga a los demás a robar. Gana quien vacía su mano. Tras 200 turnos gana el menor valor, con estrellas dobles."
       },
@@ -1217,22 +1461,42 @@
         "board_wins": "Gana {name}",
         "pile_play": "Jugar {card}",
         "pile_hand": "Tu mano",
-        "pile_table": "Cartas en la mesa",
         "pile_discard": "Pila de descartes",
         "pile_matching": "Coincide con {symbol}",
         "pile_choose": "Elegir {symbol}",
         "pile_cancel": "Cancelar selección",
         "pile_cards_prev": "Cartas anteriores",
         "pile_cards_next": "Más cartas",
-        "pile_table_prev": "Cartas anteriores de la mesa",
-        "pile_table_next": "Más cartas de la mesa"
+        "last_match": "Iguala {rank} o {symbol}",
+        "last_debt": "Penalización: {number}",
+        "last_stack": "Juega un {rank} o roba",
+        "last_highlight": "Toca una carta marcada",
+        "last_draw_hint": "Roba para pasar el turno",
+        "last_played": "{name} jugó {card}",
+        "last_changed": "{name} jugó {card} · eligió {symbol}",
+        "last_drew": "{name} robó {number}",
+        "last_stock_empty": "{name} pasó · mazo vacío",
+        "last_ended": "Partida terminada",
+        "last_empty_hand": "Mano vacía",
+        "last_turn_limit": "Límite de 200 turnos",
+        "one_empty_stock": "No quedan cartas para robar",
+        "one_pass": "Pasar",
+        "whot_open": "Abre con cualquier carta",
+        "whot_select": "Selecciona {card} para pedir una figura",
+        "whot_choose": "Pide una figura para Whot",
+        "whot_stack_pass": "Juega un {rank} o pasa",
+        "whot_again": "{name} jugó {card} · repite turno",
+        "whot_skip": "{name} jugó {card} · salta {number} turno(s)",
+        "whot_market": "{name} jugó {card} · cartas robadas: {number}",
+        "whot_tie": "Empate",
+        "whot_points": "{number} ptos."
       }
     },
     "fr": {
       "display_name": "Whot!",
       "short_description": "Suivez le symbole ou le nombre. Whot choisit le symbole. Un rejoue. Deux et cinq imposent deux et trois pioches cumulables. Huit passe un joueur, ou deux avec l’étoile. Quatorze fait piocher les autres. La première main vide gagne. Après 200 tours, gagne la plus petite valeur, étoiles doubles.",
       "game_logic_rules": "Suivez le symbole ou le nombre. Whot choisit le symbole. Un rejoue. Deux et cinq imposent deux et trois pioches cumulables. Huit passe un joueur, ou deux avec l’étoile. Quatorze fait piocher les autres. La première main vide gagne. Après 200 tours, gagne la plus petite valeur, étoiles doubles.",
-      "game_ui_rules": "Suivez le symbole ou le nombre. Whot choisit le symbole. Un rejoue. Deux et cinq imposent deux et trois pioches cumulables. Huit passe un joueur, ou deux avec l’étoile. Quatorze fait piocher les autres. La première main vide gagne. Après 200 tours, gagne la plus petite valeur, étoiles doubles.",
+      "game_ui_rules": "Touchez une carte marquée pour la jouer. Touchez Whot (20), puis choisissez une forme. En cas de pénalité, jouez une autre carte du même numéro ou piochez. Piocher termine votre tour. Utilisez Plus de cartes pour parcourir une grande main.",
       "tutorial_strings": {
         "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.": "Suivez le symbole ou le nombre. Whot choisit le symbole. Un rejoue. Deux et cinq imposent deux et trois pioches cumulables. Huit passe un joueur, ou deux avec l’étoile. Quatorze fait piocher les autres. La première main vide gagne. Après 200 tours, gagne la plus petite valeur, étoiles doubles."
       },
@@ -1250,22 +1514,42 @@
         "board_wins": "{name} gagne",
         "pile_play": "Jouer {card}",
         "pile_hand": "Votre main",
-        "pile_table": "Cartes sur la table",
         "pile_discard": "Défausse",
         "pile_matching": "Correspond à {symbol}",
         "pile_choose": "Choisir {symbol}",
         "pile_cancel": "Annuler la sélection",
         "pile_cards_prev": "Cartes précédentes",
         "pile_cards_next": "Plus de cartes",
-        "pile_table_prev": "Cartes précédentes de la table",
-        "pile_table_next": "Autres cartes de la table"
+        "last_match": "Suis {rank} ou {symbol}",
+        "last_debt": "Pénalité : {number}",
+        "last_stack": "Joue un {rank} ou pioche",
+        "last_highlight": "Touche une carte marquée",
+        "last_draw_hint": "Pioche pour finir ton tour",
+        "last_played": "{name} a joué {card}",
+        "last_changed": "{name} a joué {card} · choix {symbol}",
+        "last_drew": "{name} a pioché {number}",
+        "last_stock_empty": "{name} a passé · pioche vide",
+        "last_ended": "Partie terminée",
+        "last_empty_hand": "Main vide",
+        "last_turn_limit": "Limite de 200 tours",
+        "one_empty_stock": "Plus de cartes à piocher",
+        "one_pass": "Passer",
+        "whot_open": "Entamez avec la carte de votre choix",
+        "whot_select": "Sélectionnez {card} pour annoncer une forme",
+        "whot_choose": "Annoncez une forme pour Whot",
+        "whot_stack_pass": "Jouez un {rank} ou passez",
+        "whot_again": "{name} a joué {card} · rejoue",
+        "whot_skip": "{name} a joué {card} · tours sautés : {number}",
+        "whot_market": "{name} a joué {card} · cartes piochées : {number}",
+        "whot_tie": "Égalité",
+        "whot_points": "{number} pts"
       }
     },
     "hi": {
       "display_name": "Whot!",
       "short_description": "आकार या संख्या मिलाएँ। व्हॉट से आकार चुनें। एक फिर खेलने देता है। दो और पाँच क्रमशः दो और तीन पत्ते खिंचवाते हैं। आठ एक बारी और तारे का आठ दो बारियाँ छोड़ता है। चौदह पर बाकी सभी खींचते हैं। हाथ खाली करने वाला जीतता है। 200 बारियों के बाद सबसे कम अंक जीतते हैं, तारों के अंक दोगुने हैं।",
       "game_logic_rules": "आकार या संख्या मिलाएँ। व्हॉट से आकार चुनें। एक फिर खेलने देता है। दो और पाँच क्रमशः दो और तीन पत्ते खिंचवाते हैं। आठ एक बारी और तारे का आठ दो बारियाँ छोड़ता है। चौदह पर बाकी सभी खींचते हैं। हाथ खाली करने वाला जीतता है। 200 बारियों के बाद सबसे कम अंक जीतते हैं, तारों के अंक दोगुने हैं।",
-      "game_ui_rules": "आकार या संख्या मिलाएँ। व्हॉट से आकार चुनें। एक फिर खेलने देता है। दो और पाँच क्रमशः दो और तीन पत्ते खिंचवाते हैं। आठ एक बारी और तारे का आठ दो बारियाँ छोड़ता है। चौदह पर बाकी सभी खींचते हैं। हाथ खाली करने वाला जीतता है। 200 बारियों के बाद सबसे कम अंक जीतते हैं, तारों के अंक दोगुने हैं।",
+      "game_ui_rules": "चमकता पत्ता टैप करके खेलें। Whot (20) टैप करें और आकार चुनें। दंड में उसी अंक का दूसरा पत्ता खेलें या पत्ते लें। पत्ते लेने पर बारी खत्म होती है। बड़े हाथ के लिए और पत्ते चुनें।",
       "tutorial_strings": {
         "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.": "आकार या संख्या मिलाएँ। व्हॉट से आकार चुनें। एक फिर खेलने देता है। दो और पाँच क्रमशः दो और तीन पत्ते खिंचवाते हैं। आठ एक बारी और तारे का आठ दो बारियाँ छोड़ता है। चौदह पर बाकी सभी खींचते हैं। हाथ खाली करने वाला जीतता है। 200 बारियों के बाद सबसे कम अंक जीतते हैं, तारों के अंक दोगुने हैं।"
       },
@@ -1283,22 +1567,42 @@
         "board_wins": "{name} की जीत",
         "pile_play": "{card} खेलें",
         "pile_hand": "आपके पत्ते",
-        "pile_table": "मेज़ पर पत्ते",
         "pile_discard": "छोड़े हुए पत्ते",
         "pile_matching": "{symbol} से मिलाएँ",
         "pile_choose": "{symbol} चुनें",
         "pile_cancel": "चयन रद्द करें",
         "pile_cards_prev": "पिछले पत्ते",
         "pile_cards_next": "और पत्ते",
-        "pile_table_prev": "मेज़ के पिछले पत्ते",
-        "pile_table_next": "मेज़ के और पत्ते"
+        "last_match": "{rank} या {symbol} मिलाएँ",
+        "last_debt": "दंड: {number} पत्ते",
+        "last_stack": "{rank} खेलें या पत्ते लें",
+        "last_highlight": "चमकता पत्ता टैप करें",
+        "last_draw_hint": "बारी खत्म करने के लिए पत्ते लें",
+        "last_played": "{name} ने {card} खेला",
+        "last_changed": "{name} ने {card} खेला · {symbol} चुना",
+        "last_drew": "{name} ने {number} पत्ते लिए",
+        "last_stock_empty": "{name} ने बारी छोड़ी · गड्डी खाली",
+        "last_ended": "मैच समाप्त",
+        "last_empty_hand": "हाथ खाली",
+        "last_turn_limit": "200 बारियों की सीमा पूरी",
+        "one_empty_stock": "लेने के लिए पत्ते नहीं बचे",
+        "one_pass": "बारी छोड़ें",
+        "whot_open": "किसी भी पत्ते से शुरू करें",
+        "whot_select": "आकार चुनने के लिए {card} दबाएँ",
+        "whot_choose": "Whot के लिए आकार चुनें",
+        "whot_stack_pass": "{rank} खेलें या बारी छोड़ें",
+        "whot_again": "{name} ने {card} खेला · फिर खेलेंगे",
+        "whot_skip": "{name} ने {card} खेला · {number} बारी छूटीं",
+        "whot_market": "{name} ने {card} खेला · दूसरों ने {number} पत्ते लिए",
+        "whot_tie": "बराबरी",
+        "whot_points": "{number} अंक"
       }
     },
     "pt": {
       "display_name": "Whot!",
       "short_description": "Segue o símbolo ou número. Whot escolhe símbolo. Um joga novamente. Dois e cinco acumulam compras de dois e três. Oito salta um jogador, ou dois se for estrela. Catorze faz os outros comprar. Vence quem ficar sem cartas. Após 200 turnos vence o menor valor, com estrelas a dobrar.",
       "game_logic_rules": "Segue o símbolo ou número. Whot escolhe símbolo. Um joga novamente. Dois e cinco acumulam compras de dois e três. Oito salta um jogador, ou dois se for estrela. Catorze faz os outros comprar. Vence quem ficar sem cartas. Após 200 turnos vence o menor valor, com estrelas a dobrar.",
-      "game_ui_rules": "Segue o símbolo ou número. Whot escolhe símbolo. Um joga novamente. Dois e cinco acumulam compras de dois e três. Oito salta um jogador, ou dois se for estrela. Catorze faz os outros comprar. Vence quem ficar sem cartas. Após 200 turnos vence o menor valor, com estrelas a dobrar.",
+      "game_ui_rules": "Toque numa carta destacada para jogar. Toque em Whot (20) e escolha uma forma. Perante uma penalidade, jogue outra carta com o mesmo número ou compre. Comprar termina a sua vez. Use Mais cartas para ver uma mão grande.",
       "tutorial_strings": {
         "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.": "Segue o símbolo ou número. Whot escolhe símbolo. Um joga novamente. Dois e cinco acumulam compras de dois e três. Oito salta um jogador, ou dois se for estrela. Catorze faz os outros comprar. Vence quem ficar sem cartas. Após 200 turnos vence o menor valor, com estrelas a dobrar."
       },
@@ -1316,22 +1620,42 @@
         "board_wins": "{name} venceu",
         "pile_play": "Jogar {card}",
         "pile_hand": "Sua mão",
-        "pile_table": "Cartas na mesa",
         "pile_discard": "Pilha de descarte",
         "pile_matching": "Combine com {symbol}",
         "pile_choose": "Escolher {symbol}",
         "pile_cancel": "Cancelar seleção",
         "pile_cards_prev": "Cartas anteriores",
         "pile_cards_next": "Mais cartas",
-        "pile_table_prev": "Cartas anteriores na mesa",
-        "pile_table_next": "Mais cartas na mesa"
+        "last_match": "Combine {rank} ou {symbol}",
+        "last_debt": "Penalidade: {number}",
+        "last_stack": "Jogue um {rank} ou compre",
+        "last_highlight": "Toque numa carta marcada",
+        "last_draw_hint": "Compre para encerrar a vez",
+        "last_played": "{name} jogou {card}",
+        "last_changed": "{name} jogou {card} · escolheu {symbol}",
+        "last_drew": "{name} comprou {number}",
+        "last_stock_empty": "{name} passou · monte vazio",
+        "last_ended": "Partida encerrada",
+        "last_empty_hand": "Mão vazia",
+        "last_turn_limit": "Limite de 200 turnos",
+        "one_empty_stock": "Sem cartas para comprar",
+        "one_pass": "Passar",
+        "whot_open": "Comece com qualquer carta",
+        "whot_select": "Selecione {card} para pedir uma forma",
+        "whot_choose": "Peça uma forma para Whot",
+        "whot_stack_pass": "Jogue um {rank} ou passe",
+        "whot_again": "{name} jogou {card} · joga de novo",
+        "whot_skip": "{name} jogou {card} · pulou {number}",
+        "whot_market": "{name} jogou {card} · cartas compradas: {number}",
+        "whot_tie": "Empate",
+        "whot_points": "{number} pts"
       }
     },
     "zh": {
       "display_name": "Whot!",
       "short_description": "跟形状或数字。Whot 可指定形状。1 再出一次。2 和 5 分别罚抽两张和三张，可叠加。8 跳过一人，星形 8 跳过两人。14 让其余玩家各抽一张。先出完获胜。200 回合后手牌分最低者获胜，星形双倍计分。",
       "game_logic_rules": "跟形状或数字。Whot 可指定形状。1 再出一次。2 和 5 分别罚抽两张和三张，可叠加。8 跳过一人，星形 8 跳过两人。14 让其余玩家各抽一张。先出完获胜。200 回合后手牌分最低者获胜，星形双倍计分。",
-      "game_ui_rules": "跟形状或数字。Whot 可指定形状。1 再出一次。2 和 5 分别罚抽两张和三张，可叠加。8 跳过一人，星形 8 跳过两人。14 让其余玩家各抽一张。先出完获胜。200 回合后手牌分最低者获胜，星形双倍计分。",
+      "game_ui_rules": "点按高亮的牌即可打出。点按 Whot（20）后选择图形。遇到罚抽时，打出同点数的牌或摸牌。摸牌会结束你的回合。手牌较多时可用「更多牌」翻页。",
       "tutorial_strings": {
         "Match the shape or number. Play Whot to choose a shape. A one lets you play again. Twos and fives stack draw penalties of two and three. Eights skip, and a star eight skips two. Fourteens make everyone else draw. Empty your hand to win. At 200 turns, lowest hand points wins, with stars counting double.": "跟形状或数字。Whot 可指定形状。1 再出一次。2 和 5 分别罚抽两张和三张，可叠加。8 跳过一人，星形 8 跳过两人。14 让其余玩家各抽一张。先出完获胜。200 回合后手牌分最低者获胜，星形双倍计分。"
       },
@@ -1349,15 +1673,35 @@
         "board_wins": "{name} 获胜",
         "pile_play": "打出 {card}",
         "pile_hand": "你的手牌",
-        "pile_table": "桌面牌",
         "pile_discard": "弃牌堆",
         "pile_matching": "匹配 {symbol}",
         "pile_choose": "选择 {symbol}",
         "pile_cancel": "取消选择",
         "pile_cards_prev": "上一组牌",
         "pile_cards_next": "更多牌",
-        "pile_table_prev": "上组桌面牌",
-        "pile_table_next": "更多桌面牌"
+        "last_match": "跟出 {rank} 或 {symbol}",
+        "last_debt": "罚抽 {number} 张",
+        "last_stack": "叠加 {rank} 或摸牌",
+        "last_highlight": "点按高亮的牌",
+        "last_draw_hint": "摸牌以结束回合",
+        "last_played": "{name} 打出 {card}",
+        "last_changed": "{name} 打出 {card} 并选了 {symbol}",
+        "last_drew": "{name} 摸了 {number} 张",
+        "last_stock_empty": "{name} 跳过，牌堆已空",
+        "last_ended": "对局结束",
+        "last_empty_hand": "手牌已出完",
+        "last_turn_limit": "达到 200 回合上限",
+        "one_empty_stock": "牌堆已空",
+        "one_pass": "跳过",
+        "whot_open": "可先出任意一张牌",
+        "whot_select": "选择 {card} 后指定图形",
+        "whot_choose": "为 Whot 指定一个图形",
+        "whot_stack_pass": "叠加 {rank} 或跳过",
+        "whot_again": "{name} 打出 {card} 并再出一张",
+        "whot_skip": "{name} 打出 {card}，跳过 {number} 位",
+        "whot_market": "{name} 打出 {card}，其他人共摸 {number} 张",
+        "whot_tie": "平局",
+        "whot_points": "{number} 分"
       }
     }
   },
@@ -1365,8 +1709,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 491
+      "width": 416,
+      "height": 443,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -1374,18 +1719,18 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 491,
+        "width": 416,
+        "height": 443,
         "color": "#243b41",
         "line_color": "#243b41"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 17,
-        "y": 138,
-        "width": 586,
-        "height": 128,
+        "x": 12,
+        "y": 111,
+        "width": 392,
+        "height": 144,
         "color": "#36565a",
         "line_color": "#867758"
       }
@@ -1393,25 +1738,31 @@
     "piece_types": {
       "red": {
         "shape": "card",
-        "width": 65,
-        "height": 70,
-        "font_size": 24,
+        "width": 82,
+        "height": 58,
+        "font_size": 26,
         "color": "#fff1d6",
         "text_color": "#963941"
       },
       "dark": {
         "shape": "card",
-        "width": 65,
-        "height": 70,
-        "font_size": 24,
+        "width": 82,
+        "height": 58,
+        "font_size": 26,
         "color": "#fff1d6",
         "text_color": "#21333e"
       },
       "highlight": {
         "shape": "rect",
-        "width": 73,
-        "height": 78,
+        "width": 90,
+        "height": 66,
         "color": "#f1cd80"
+      },
+      "selected": {
+        "shape": "rect",
+        "width": 90,
+        "height": 66,
+        "color": "#95e8d4"
       }
     },
     "strings": {
@@ -1428,17 +1779,37 @@
       "board_wins": "{name} wins",
       "pile_play": "Play {card}",
       "pile_hand": "Your hand",
-      "pile_table": "Cards on the table",
       "pile_discard": "Discard pile",
       "pile_matching": "Match {symbol}",
       "pile_choose": "Choose {symbol}",
       "pile_cancel": "Cancel selection",
       "pile_cards_prev": "Previous cards",
       "pile_cards_next": "More cards",
-      "pile_table_prev": "Earlier table cards",
-      "pile_table_next": "More table cards"
+      "last_match": "Match {rank} or {symbol}",
+      "last_debt": "Draw penalty: {number}",
+      "last_stack": "Stack a {rank} or draw",
+      "last_highlight": "Tap a highlighted card",
+      "last_draw_hint": "Draw to end your turn",
+      "last_played": "{name} played {card}",
+      "last_changed": "{name} played {card} · chose {symbol}",
+      "last_drew": "{name} drew {number}",
+      "last_stock_empty": "{name} passed · deck empty",
+      "last_ended": "Match ended",
+      "last_empty_hand": "Hand emptied",
+      "last_turn_limit": "200-turn limit reached",
+      "one_empty_stock": "No cards left to draw",
+      "one_pass": "Pass",
+      "whot_open": "Lead with any card",
+      "whot_select": "Select {card} to call a shape",
+      "whot_choose": "Call a shape for Whot",
+      "whot_stack_pass": "Play a {rank} or pass",
+      "whot_again": "{name} played {card} · plays again",
+      "whot_skip": "{name} played {card} · skipped {number}",
+      "whot_market": "{name} played {card} · market draws: {number}",
+      "whot_tie": "Tie",
+      "whot_points": "{number} pts"
     },
-    "ui_code": "const TABLE = {\"kind\": \"whot\", \"wild\": null};\nconst WORDS = {\"title\": \"Whot!\", \"draw\": \"Draw {number}\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_draw\": \"Draw\", \"board_wins\": \"{name} wins\", \"pile_play\": \"Play {card}\", \"pile_hand\": \"Your hand\", \"pile_table\": \"Cards on the table\", \"pile_discard\": \"Discard pile\", \"pile_matching\": \"Match {symbol}\", \"pile_choose\": \"Choose {symbol}\", \"pile_cancel\": \"Cancel selection\", \"pile_cards_prev\": \"Previous cards\", \"pile_cards_next\": \"More cards\", \"pile_table_prev\": \"Earlier table cards\", \"pile_table_next\": \"More table cards\"};\n\nconst SUITS = '♣♦♥♠';\nconst SHAPES = '●△✚□★';\n\nfunction face(card) {\n  if (TABLE.kind === 'whot') return card >= 100 ? '20✦' : String(card % 20) + SHAPES[Math.floor(card / 20)];\n  const rank = '23456789TJQKA'[card % 13];\n  return (rank === 'T' ? '10' : rank) + SUITS[Math.floor(card / 13) % 4];\n}\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const whot = TABLE.kind === 'whot';\n    const capture = TABLE.kind === 'capture';\n    const symbols = whot ? SHAPES : SUITS;\n    const over = state.status === 'over' || v.winners.length > 0;\n    const active = !over && state.status === 'ongoing' && state.acting_for_player_index === v.seat && !state.replay;\n    const key = state.move_count + ':' + v.seat;\n    const local = previous?.key === key ? previous : {key, hand: 0, table: 0, wild: null};\n    let hand = local.hand;\n    let table = local.table;\n    let wild = active ? local.wild : null;\n    const available = new Set(active ? capture ? v.hand : v.legal : []);\n    const maxHand = Math.max(0, Math.ceil(v.hand.length / 14) - 1);\n    const maxTable = Math.max(0, Math.ceil((v.table?.length || 0) / 14) - 1);\n    const commands = new Map();\n    const scene = {labels: [], pieces: [], targets: [], controls: []};\n    const label = (id, text, x, y, font_size, color = '#fff1d8') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const control = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n    const piece = (id, type, position, text) => scene.pieces.push({id, type, position,\n      board: 'main', text, actions: []});\n    const card = (id, value, x, y, enabled) => {\n      const position = {x, y};\n      const shown = face(value);\n      if (enabled) piece('highlight_' + id, 'highlight', position);\n      piece('face_' + id, shown.endsWith('♦') || shown.endsWith('♥') ? 'red' : 'dark', position, shown);\n      if (enabled) {\n        scene.targets.push({id, board: 'main', position, color: '#00000000', aria_label: t('pile_play', {card: shown}),\n          hit_area: {x: 0, y: 0, width: 75, height: 76}});\n      }\n    };\n    const isWild = value => whot ? value >= 100 : value % 13 === TABLE.wild;\n    let move;\n    if (event?.type === 'tap') {\n      if (event.id === 'hand_next') hand = Math.min(hand + 1, maxHand);\n      if (event.id === 'hand_prev') hand = Math.max(hand - 1, 0);\n      if (event.id === 'table_next') table = Math.min(table + 1, maxTable);\n      if (event.id === 'table_prev') table = Math.max(table - 1, 0);\n      if (event.id === 'wild_cancel') wild = null;\n      const hit = /^card_(\\d+)$/.exec(event.id);\n      if (hit) {\n        const value = Number(hit[1]);\n        if (available.has(value)) {\n          if (!capture && isWild(value)) wild = value;\n          else move = {card: value};\n        }\n      }\n    }\n    label('title', t('title'), 25, 17, 30);\n    const status = over ? v.winners.length === 1 ? t('board_wins', {name: names[v.winners[0]]}) : t('board_draw') :\n      active ? t('board_turn') : t('board_wait', {name: names[v.seat]});\n    label('status', status, 25, 56, 19, '#beded4');\n    v.counts.forEach((count, i) => label('count_' + i, names[i] + ' · ' + count,\n      25 + i % 3 * 195, 94 + Math.floor(i / 3) * 23, 15));\n    if (capture) {\n      label('table', t('pile_table'), 25, 146, 20, '#f0cc88');\n      v.table.slice(table * 14, (table + 1) * 14).forEach((value, i) =>\n        card('table_' + value, value, 61 + (i % 7) * 83, 220 + Math.floor(i / 7) * 86, false));\n      if (table > 0) control('table_prev', t('pile_table_prev'));\n      if (table < maxTable) control('table_next', t('pile_table_next'));\n    } else {\n      label('table', t('pile_discard'), 25, 146, 20, '#f0cc88');\n      if (v.top != null) {\n        card('top', v.top, 308, 219, false);\n        label('suit', t('pile_matching', {symbol: symbols[whot ? v.shape : v.suit]}), 385, 205, 17);\n      }\n      if (active) control('draw', t('draw', {number: v.debt || 1}), {draw: true});\n    }\n    const handTop = capture ? 357 : 282;\n    if (v.hand.length) label('hand', t('pile_hand'), 25, handTop, 20, '#beded4');\n    v.hand.slice(hand * 14, (hand + 1) * 14).forEach((value, i) =>\n      card('card_' + value, value, 61 + (i % 7) * 83, handTop + 64 + Math.floor(i / 7) * 86,\n        available.has(value)));\n    if (hand > 0) control('hand_prev', t('pile_cards_prev'));\n    if (hand < maxHand) control('hand_next', t('pile_cards_next'));\n    if (wild != null && available.has(wild)) {\n      Array.from(symbols).forEach((symbol, i) => control('wild_' + i, t('pile_choose', {symbol}),\n        {card: wild, [whot ? 'shape' : 'suit']: i}));\n      control('wild_cancel', t('pile_cancel'));\n    }\n    if (!move && active && event?.type === 'tap') move = commands.get(event.id);\n    return {scene, local_state: {key, hand, table, wild}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"title\": \"Whot!\", \"draw\": \"Draw {number}\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_draw\": \"Draw\", \"board_wins\": \"{name} wins\", \"pile_play\": \"Play {card}\", \"pile_hand\": \"Your hand\", \"pile_discard\": \"Discard pile\", \"pile_matching\": \"Match {symbol}\", \"pile_choose\": \"Choose {symbol}\", \"pile_cancel\": \"Cancel selection\", \"pile_cards_prev\": \"Previous cards\", \"pile_cards_next\": \"More cards\", \"last_match\": \"Match {rank} or {symbol}\", \"last_debt\": \"Draw penalty: {number}\", \"last_stack\": \"Stack a {rank} or draw\", \"last_highlight\": \"Tap a highlighted card\", \"last_draw_hint\": \"Draw to end your turn\", \"last_played\": \"{name} played {card}\", \"last_changed\": \"{name} played {card} · chose {symbol}\", \"last_drew\": \"{name} drew {number}\", \"last_stock_empty\": \"{name} passed · deck empty\", \"last_ended\": \"Match ended\", \"last_empty_hand\": \"Hand emptied\", \"last_turn_limit\": \"200-turn limit reached\", \"one_empty_stock\": \"No cards left to draw\", \"one_pass\": \"Pass\", \"whot_open\": \"Lead with any card\", \"whot_select\": \"Select {card} to call a shape\", \"whot_choose\": \"Call a shape for Whot\", \"whot_stack_pass\": \"Play a {rank} or pass\", \"whot_again\": \"{name} played {card} · plays again\", \"whot_skip\": \"{name} played {card} · skipped {number}\", \"whot_market\": \"{name} played {card} · market draws: {number}\", \"whot_tie\": \"Tie\", \"whot_points\": \"{number} pts\"};\n\nconst SHAPES = '●△✚□★';\nconst PAGE_SIZE = 8;\nconst rank = card => card >= 100 ? 20 : card % 20;\nconst face = card => card >= 100 ? '20✦' : rank(card) + SHAPES[Math.floor(card / 20)];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const v = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const over = state.status === 'over' || v.winners.length > 0;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === v.seat;\n    const legal = new Set(active ? v.legal : []);\n    const key = [state.move_count, state.my_player_index, v.seat, active, Boolean(state.replay)].join(':');\n    const same = previous?.key === key;\n    const tap = event?.type === 'tap' ? event.id : null;\n    const maxPage = Math.max(0, Math.ceil(v.hand.length / PAGE_SIZE) - 1);\n    const firstLegal = v.hand.findIndex(card => legal.has(card));\n    let page = same ? Math.min(previous.page, maxPage) : Math.max(0, Math.floor(firstLegal / PAGE_SIZE));\n    let wild = same && legal.has(previous.wild) ? previous.wild : null;\n    if (tap === 'wild_cancel') wild = null;\n    if (wild === null && tap === 'hand_next') page = Math.min(page + 1, maxPage);\n    if (wild === null && tap === 'hand_prev') page = Math.max(page - 1, 0);\n\n    const cards = v.hand.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);\n    const selected = wild === null ? cards.find(card => legal.has(card) && tap === 'card_' + card) : undefined;\n    let move;\n    if (selected !== undefined) {\n      if (rank(selected) === 20) wild = selected;\n      else move = {card: selected};\n    }\n\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, text, x, y, size, color = '#fff1d8', width = 416 - x - 12) => {\n      const font_size = Math.min(size, Math.floor(width / Math.max(1, Array.from(text).length * 0.64)));\n      scene.labels.push({id, text, x, y, font_size, color});\n    };\n    const control = (id, label, intent) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (tap === id && intent) move = intent;\n    };\n    const card = (id, value, x, y, enabled, selected = false) => {\n      const position = {x, y};\n      if (enabled || selected) scene.pieces.push({id: 'border_' + id, board: 'main', position,\n        type: selected ? 'selected' : 'highlight', actions: []});\n      const text = face(value);\n      scene.pieces.push({id, board: 'main', position, text,\n        type: rank(value) === 20 ? 'red' : 'dark', actions: enabled ? ['tap'] : [],\n        ...(enabled ? {aria_label: t(rank(value) === 20 ? 'whot_select' : 'pile_play', {card: text})} : {})});\n    };\n\n    const status = over\n      ? v.winners.length === 1 ? t('board_wins', {name: names[v.winners[0]]})\n        : t(v.winners.length ? 'whot_tie' : 'last_ended')\n      : active ? t('board_turn') : t('board_wait', {name: names[v.seat]});\n    label('status', status, 14, 12, 25, '#f6d68e');\n    v.counts.forEach((count, seat) => {\n      const marked = over ? v.winners.includes(seat) : seat === v.seat;\n      const name = Array.from(names[seat]).slice(0, 10).join('');\n      const value = v.scores ? t('whot_points', {number: v.scores[seat]}) : String(count);\n      label('count_' + seat, (marked ? '› ' : '') + name + ' · ' + value,\n        14 + seat % 3 * 132, 53 + Math.floor(seat / 3) * 24, 17,\n        marked ? '#f6d68e' : '#e0eee9', 128);\n    });\n\n    if (v.top !== null) {\n      label('discard_label', t('pile_discard'), 22, 118, 14, '#e0eee9', 102);\n      card('card_' + v.top, v.top, 63, 181, false);\n    }\n    const symbol = SHAPES[v.shape];\n    const matching = v.top === null ? t('whot_open')\n      : rank(v.top) === 20 ? t('pile_matching', {symbol})\n        : t('last_match', {rank: rank(v.top), symbol});\n    const drawCount = Math.min(v.debt || 1, v.drawable);\n    if (over) {\n      if (v.winners.length) label('ending',\n        t(v.scores ? 'last_turn_limit' : 'last_empty_hand'), 121, 140, 21, '#f6d68e');\n    } else {\n      label('matching', v.debt ? t('last_debt', {number: v.debt}) : matching, 121, 138, 22);\n      if (wild !== null) {\n        label('hint', t('whot_choose'), 121, 175, 20, '#f6d68e');\n        Array.from(SHAPES).forEach((symbol, shape) =>\n          control('wild_' + shape, t('pile_choose', {symbol}), {card: wild, shape}));\n        control('wild_cancel', t('pile_cancel'));\n      } else if (active) {\n        const hint = v.debt && legal.size ? t(drawCount ? 'last_stack' : 'whot_stack_pass', {rank: rank(v.top)})\n          : legal.size ? t('last_highlight') : t(drawCount ? 'last_draw_hint' : 'one_empty_stock');\n        label('hint', hint, 121, 175, 18);\n        control('draw', drawCount ? t('draw', {number: drawCount}) : t('one_pass'), {draw: true});\n      }\n    }\n\n    if (v.last) {\n      const {seat, card: played, drawn, market} = v.last;\n      const name = names[seat];\n      const card = played === null ? '' : face(played);\n      let feedback;\n      if (played === null) feedback = drawn ? t('last_drew', {name, number: drawn}) : t('last_stock_empty', {name});\n      else if (rank(played) === 20) feedback = t('last_changed', {name, card, symbol});\n      else if (rank(played) === 1 && !over) feedback = t('whot_again', {name, card});\n      else if (rank(played) === 8 && !over) feedback = t('whot_skip', {name, card,\n        number: Math.min(v.counts.length - 1, played === 88 ? 2 : 1)});\n      else if (rank(played) === 14) feedback = t('whot_market', {name, card, number: market});\n      else feedback = t('last_played', {name, card});\n      label('feedback', feedback, 22, 222, 18, '#e0eee9');\n    }\n\n    if (v.hand.length) {\n      label('hand', t('pile_hand'), 14, 267, 21);\n      if (maxPage) label('page', (page + 1) + ' / ' + (maxPage + 1), 350, 269, 17);\n    }\n    cards.forEach((value, i) =>\n      card('card_' + value, value, 55 + i % 4 * 102, 326 + Math.floor(i / 4) * 71,\n        wild === null && legal.has(value), wild === value));\n    if (wild === null) {\n      if (page > 0) control('hand_prev', t('pile_cards_prev'));\n      if (page < maxPage) control('hand_next', t('pile_cards_next'));\n    }\n    return {scene, local_state: {key, page, wild}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   },
   "game_addition_request_id_and_secret": "unpublished-example-whot"
 }
