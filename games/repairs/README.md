@@ -4501,6 +4501,21 @@ as `server.js` and apply [the outcome repair](splendor-v3-outcome.patch)
 with `patch -p1 --fuzz=0`. The terminal response reports a win, draw, or
 solo defeat using the existing standings and tiebreaker.
 
+For Splendor v5, export `server_code` and `declarative_ui.ui_code` from
+[pinned v4](https://buildplay.fun/games/56db43a3-4ec6-4707-aa76-cdc53c46cf5f/versions/4)
+as `server.js` and `ui.js`. Write the other declarative UI fields to
+`presentation.json` and the seven authored locales to `translations.json`.
+Use sorted, two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](splendor-v4.patch) with `patch -p1 --fuzz=0`.
+
+The compact board names the active seat and highlights legal purchases,
+reservations, discards and noble choices. Gem selections show the exact
+colors chosen, and the board shows final-round and shared-victory status.
+The forced pass still resolves a qualifying noble, and match stakes settle
+to active human seats. BuildPlay keeps the base game for two to four seats
+and its solo game against a built-in opponent.
+[Space Cowboys rulebook](https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2022/01/SCSPL01EN_SPLENDOR_RULES_LIGHT.pdf)
+
 | Game | Base version | Game ID |
 | --- | --- | --- |
 | Beat the Landlord | 5 | `096152e8-296d-49cc-b662-23a006f7c2ce` |
