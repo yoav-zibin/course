@@ -12359,3 +12359,23 @@ shows the public vote and dawn results, and reveals the roles at the end.
 document the core day and night structure. [Cornell's Mafia activity](https://scl.cornell.edu/sub/sites/scl/files/downloads/basic_page/Group%20Teambuilding%20Games%20and%20Initiatives%20.pdf#page=43)
 documents the Detective role. The [UC Berkeley experimental rules](https://escholarship.org/content/qt77s0r5cd/qt77s0r5cd.pdf#page=67)
 use parity.
+
+### Dominion: Menagerie v2
+
+Export [pinned v1](https://buildplay.fun/games/4c94c0b7-c7ec-4ffa-8327-bc76be04dd14/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, the retained authoring
+`unit_tests.json`, and `game_logic_rules` and `game_ui_rules` as
+`rules.txt` and `ui_instructions.txt`. Use sorted two-space UTF-8 JSON and
+a final LF per file. Apply [the repair](dominion-menagerie-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` as `declarative_ui.ui_code`.
+
+The table groups identical cards, highlights legal buys and plays, and shows
+prices, stock, the active player, the last action, and final scores. The
+computer can buy Camel Train early, played Actions stay out of reshuffles
+until cleanup, and new shuffles use the match random stream. The Horse reserve
+is excluded from the three-pile ending. BuildPlay uses a fixed market for two
+to four players, automatic treasure, simplified Horse, Camel Train, and Way
+effects, and a 30-turn limit per player.
+[Rio Grande Games’ Menagerie rules](https://www.riograndegames.com/wp-content/uploads/2020/01/Dominion-Menagerie-Rules.pdf#page=1) ·
+[Base Dominion rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2nd.pdf)
